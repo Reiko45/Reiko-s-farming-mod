@@ -164,6 +164,12 @@ In data files (recipes, loot modifiers, and so on), load a file only when Harves
 }
 ```
 
+## Releases
+
+Publishing a release on GitHub runs the **Release** workflow, which builds the mod at the release's
+tag and attaches the jar to the release. The jar's version number comes from `mod_version` in
+`gradle.properties`, so bump it before tagging a new release.
+
 ## Licence
 
 Set to **All Rights Reserved** for now (`mod_license` in `gradle.properties`). Change it there,
