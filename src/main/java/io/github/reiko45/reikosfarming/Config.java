@@ -22,6 +22,19 @@ public final class Config {
             .comment("How far a sickle reaches from the crop you click: 1 harvests a 3x3 square, 2 a 5x5 square, 3 a 7x7 square.")
             .defineInRange("sickleRadius", 1, 1, 3);
 
+    public static final ModConfigSpec.DoubleValue WATERING_CAN_GROWTH_CHANCE = BUILDER
+            .comment("Chance, on each pour of a watering can (5 a second), that each crop it reaches gets an extra growth tick.")
+            .defineInRange("wateringCanGrowthChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SPRINKLER_RADIUS = BUILDER
+            .comment("How far a sprinkler reaches to each side: 4 waters a 9x9 square, the same area that water hydrates.")
+            .defineInRange("sprinklerRadius", 4, 1, 8);
+
+    public static final ModConfigSpec.DoubleValue SPRINKLER_GROWTH_CHANCE = BUILDER
+            .comment("Chance, once a second, that each crop in a sprinkler's area gets an extra growth tick.",
+                    "0.05 makes crops grow roughly 4 times as fast.")
+            .defineInRange("sprinklerGrowthChance", 0.05, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

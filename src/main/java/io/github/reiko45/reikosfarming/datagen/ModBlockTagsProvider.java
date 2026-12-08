@@ -5,7 +5,9 @@ import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
@@ -22,5 +24,16 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         // HarvestCraft's tree fruit is left out: HarvestCraft Trees has its own right-click harvesting.
         var harvestable = tag(ModTags.Blocks.RIGHT_CLICK_HARVESTABLE).addTag(BlockTags.CROPS);
         HarvestCraftTagsProviders.cropBlocks().forEach(harvestable::addOptional);
+
+        // Plants that watering cans and sprinklers speed up: crops, saplings and a few other
+        // plants that grow on their own, plus HarvestCraft's crops and tree fruit.
+        var waterable = tag(ModTags.Blocks.WATERABLE)
+                .addTag(BlockTags.CROPS)
+                .addTag(BlockTags.SAPLINGS)
+                .add(Blocks.SWEET_BERRY_BUSH, Blocks.SUGAR_CANE, Blocks.COCOA, Blocks.BAMBOO, Blocks.BAMBOO_SAPLING);
+        HarvestCraftTagsProviders.cropBlocks().forEach(waterable::addOptional);
+        HarvestCraftTagsProviders.treeFruitBlocks().forEach(waterable::addOptional);
+
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModRegistries.SPRINKLER.get());
     }
 }

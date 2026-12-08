@@ -23,6 +23,8 @@ public final class ModTags {
     public static final class Blocks {
         /** Crops that right-click harvesting works on. Must also be a ripe CropBlock. */
         public static final TagKey<Block> RIGHT_CLICK_HARVESTABLE = BlockTags.create(ReikosFarming.id("right_click_harvestable"));
+        /** Plants that watering cans and sprinklers help grow. */
+        public static final TagKey<Block> WATERABLE = BlockTags.create(ReikosFarming.id("waterable"));
 
         private Blocks() {
         }

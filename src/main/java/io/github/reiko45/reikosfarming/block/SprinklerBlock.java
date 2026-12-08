@@ -1,0 +1,132 @@
+package io.github.reiko45.reikosfarming.block;
+
+import com.mojang.serialization.MapCodec;
+import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.feature.Watering;
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * A sprinkler. Place it in water (for example the water hole in the middle of a 9×9 field) and
+ * once a second it waters the crops around it: {@code sprinklerRadius} blocks to each side
+ * (4 = 9×9 by default), one block up and down. Each crop gets an extra growth tick with chance
+ * {@code sprinklerGrowthChance}. It does nothing unless it is waterlogged.
+ */
+public class SprinklerBlock extends Block implements SimpleWaterloggedBlock {
+    public static final MapCodec<SprinklerBlock> CODEC = simpleCodec(SprinklerBlock::new);
+    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+    /** Ticks between sprinkles. */
+    public static final int INTERVAL = 20;
+    private static final VoxelShape SHAPE = Shapes.or(
+            box(5, 0, 5, 11, 1, 11),   // base
+            box(7, 1, 7, 9, 9, 9),     // pipe
+            box(5, 9, 5, 11, 12, 11),  // head
+            box(7, 12, 7, 9, 13, 9));  // nozzle
+
+    public SprinklerBlock(Properties properties) {
+        super(properties);
+        registerDefaultState(stateDefinition.any().setValue(WATERLOGGED, false));
+    }
+
+    @Override
+    protected MapCodec<? extends Block> codec() {
+        return CODEC;
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(WATERLOGGED);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+
+    @Nullable
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        boolean inWater = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
+        return defaultBlockState().setValue(WATERLOGGED, inWater);
+    }
+
+    @Override
+    protected FluidState getFluidState(BlockState state) {
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level,
+            BlockPos pos, BlockPos neighborPos) {
+        if (state.getValue(WATERLOGGED)) {
+            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        }
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        if (!level.isClientSide()) {
+            level.scheduleTick(pos, this, INTERVAL);
+        }
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        sprinkle(level, pos, state, random, Config.SPRINKLER_RADIUS.get(), Config.SPRINKLER_GROWTH_CHANCE.get());
+        level.scheduleTick(pos, this, INTERVAL);
+    }
+
+    /** Waters the area around the sprinkler. Returns false and does nothing if it is not in water. */
+    public static boolean sprinkle(ServerLevel level, BlockPos pos, BlockState state, RandomSource random, int radius, double growthChance) {
+        if (!state.hasProperty(WATERLOGGED) || !state.getValue(WATERLOGGED)) {
+            return false;
+        }
+        Watering.waterArea(level, pos, radius, 1, 1, growthChance, random);
+        return true;
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (!state.getValue(WATERLOGGED)) {
+            return;
+        }
+        // Spray: droplets thrown out from the head, landing in a ring around it.
+        for (int i = 0; i < 8; i++) {
+            double angle = random.nextDouble() * Math.PI * 2;
+            double speed = 0.15 + random.nextDouble() * 0.2;
+            level.addParticle(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 0.85, pos.getZ() + 0.5,
+                    Math.cos(angle) * speed, 0.2, Math.sin(angle) * speed);
+        }
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("block.reikosfarming.sprinkler.hint").withStyle(ChatFormatting.GRAY));
+    }
+}

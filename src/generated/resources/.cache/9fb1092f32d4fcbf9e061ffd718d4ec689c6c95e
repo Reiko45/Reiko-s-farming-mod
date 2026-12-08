@@ -1,3 +1,7 @@
-// 1.21.1	2026-12-08T20:36:41.309064279	Recipes
+// 1.21.1	2026-12-08T21:18:50.478912956	Recipes
+6cf96ba2f76482416023ccd87b774644078c68f5 data/reikosfarming/advancement/recipes/misc/sprinkler.json
 286fad26d5395f18c45862c55b4cd185b41dd1f4 data/reikosfarming/advancement/recipes/tools/iron_sickle.json
+721277595faa4965fab9570f1d0fe2beff1e8f1b data/reikosfarming/advancement/recipes/tools/watering_can.json
 a3294a5c7c816035d1c863b4d730d6c2748322e7 data/reikosfarming/recipe/iron_sickle.json
+55c429e166dfe328c6ca92e849065288565d7a85 data/reikosfarming/recipe/sprinkler.json
+de5766e18cb9f1b4071f7a4c583f86963c4dacdf data/reikosfarming/recipe/watering_can.json

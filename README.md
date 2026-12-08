@@ -39,6 +39,9 @@ src/main/java/io/github/reiko45/reikosfarming/
   compat/HarvestCraftTagFixes.java  registers the HarvestCraft Tag Fixes data pack
   feature/RightClickHarvest.java  right-click harvesting
   item/SickleItem.java        the sickle
+  item/WateringCanItem.java   the watering can
+  block/SprinklerBlock.java   the sprinkler
+  feature/Watering.java       watering logic shared by the can and the sprinkler
   datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
 src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
@@ -102,6 +105,34 @@ working if that is switched off.
 - Found in the Tools & Utilities creative tab.
 - Set its reach with `sickleRadius` in `config/reikosfarming-common.toml`: 1 = 3×3 (default),
   2 = 5×5, 3 = 7×7.
+
+### Watering Can
+
+Right-click a water source to fill the can (the water source stays). Then hold right-click while
+looking at crops to water the 3×3 patch you're looking at:
+
+- Farmland in the patch is fully hydrated, as if it were next to water.
+- Each crop has a 25% chance per pour (five pours a second) to get an extra growth tick. That's
+  the same tick that grows crops naturally, so stages aren't skipped, just reached sooner.
+- A full can holds 100 pours, about 20 seconds of watering. The blue bar shows how much is left.
+- Recipe: four copper ingots around a bucket (`C  ` / `CBC` / ` C `), unlocked by a copper ingot.
+  In the Tools & Utilities creative tab.
+
+### Sprinkler
+
+Place a sprinkler in water, for example the water hole in the middle of a classic 9×9 field.
+Once a second it waters the 9×9 area around it (one block up and down): farmland is hydrated and
+each crop has a 5% chance to get an extra growth tick, which makes crops grow about four times
+as fast. It does nothing out of water. Breaks with a pickaxe or by hand and drops itself.
+
+- Recipe: copper head on an iron pipe (` C ` / `CIC` / ` I `), unlocked by a copper ingot.
+  In the Functional Blocks creative tab.
+
+Both work on the plants in the `reikosfarming:waterable` block tag: `#minecraft:crops`,
+`#minecraft:saplings`, sweet berries, sugar cane, cocoa, bamboo, and HarvestCraft's crops and tree
+fruit. The growth chances and the sprinkler's reach can be changed in
+`config/reikosfarming-common.toml` (`wateringCanGrowthChance`, `sprinklerRadius`,
+`sprinklerGrowthChance`).
 
 ## Working with Pam's HarvestCraft 2
 
