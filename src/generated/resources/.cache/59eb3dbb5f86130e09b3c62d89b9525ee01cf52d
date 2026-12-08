@@ -1,3 +1,4 @@
-// 1.21.1	2026-12-08T21:58:26.693151869	Loot Tables
+// 1.21.1	2026-12-08T22:36:38.620671599	Loot Tables
 e5f0414aeb91ddffaf8c73e794ba7b64891a5edc data/reikosfarming/loot_table/blocks/produce_crate.json
+b6a773ee8e7d7f875f0412511b189f17238fc8fc data/reikosfarming/loot_table/blocks/seed_maker.json
 f13660ec3d484eaf795c08bf9eeae09d801ea350 data/reikosfarming/loot_table/blocks/sprinkler.json

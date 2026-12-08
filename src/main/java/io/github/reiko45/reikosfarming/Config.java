@@ -18,9 +18,23 @@ public final class Config {
                     "Which crops count is set by the reikosfarming:right_click_harvestable block tag.")
             .define("rightClickHarvest", true);
 
-    public static final ModConfigSpec.IntValue SICKLE_RADIUS = BUILDER
-            .comment("How far a sickle reaches from the crop you click: 1 harvests a 3x3 square, 2 a 5x5 square, 3 a 7x7 square.")
-            .defineInRange("sickleRadius", 1, 1, 3);
+    // How far each sickle reaches from the crop you click: 1 harvests a 3x3 square, 2 a 5x5
+    // square, 3 a 7x7 square, 4 a 9x9 square.
+    public static final ModConfigSpec.IntValue IRON_SICKLE_RADIUS = BUILDER
+            .comment("How far the Iron Sickle reaches: 1 harvests a 3x3 square, 2 a 5x5, 3 a 7x7, 4 a 9x9.")
+            .defineInRange("ironSickleRadius", 1, 1, 4);
+
+    public static final ModConfigSpec.IntValue GOLDEN_SICKLE_RADIUS = BUILDER
+            .comment("How far the Golden Sickle reaches: 1 harvests a 3x3 square, 2 a 5x5, 3 a 7x7, 4 a 9x9.")
+            .defineInRange("goldenSickleRadius", 2, 1, 4);
+
+    public static final ModConfigSpec.IntValue DIAMOND_SICKLE_RADIUS = BUILDER
+            .comment("How far the Diamond Sickle reaches: 1 harvests a 3x3 square, 2 a 5x5, 3 a 7x7, 4 a 9x9.")
+            .defineInRange("diamondSickleRadius", 2, 1, 4);
+
+    public static final ModConfigSpec.IntValue NETHERITE_SICKLE_RADIUS = BUILDER
+            .comment("How far the Netherite Sickle reaches: 1 harvests a 3x3 square, 2 a 5x5, 3 a 7x7, 4 a 9x9.")
+            .defineInRange("netheriteSickleRadius", 3, 1, 4);
 
     public static final ModConfigSpec.DoubleValue WATERING_CAN_GROWTH_CHANCE = BUILDER
             .comment("Chance, on each pour of a watering can (5 a second), that each crop it reaches gets an extra growth tick.")
@@ -34,6 +48,10 @@ public final class Config {
             .comment("Chance, once a second, that each crop in a sprinkler's area gets an extra growth tick.",
                     "0.05 makes crops grow roughly 4 times as fast.")
             .defineInRange("sprinklerGrowthChance", 0.05, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SEED_MAKER_SEEDS_PER_CROP = BUILDER
+            .comment("How many seeds the Seed Maker makes from each crop.")
+            .defineInRange("seedMakerSeedsPerCrop", 2, 1, 8);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

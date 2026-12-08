@@ -38,7 +38,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   compat/HarvestCraftCompat.java  checks which HarvestCraft 2 modules are installed
   compat/HarvestCraftTagFixes.java  registers the HarvestCraft Tag Fixes data pack
   feature/RightClickHarvest.java  right-click harvesting
-  item/SickleItem.java        the sickle
+  item/SickleItem.java        the sickles (all four tiers)
   item/WateringCanItem.java   the watering can
   block/SprinklerBlock.java   the sprinkler
   feature/Watering.java       watering logic shared by the can and the sprinkler
@@ -46,6 +46,11 @@ src/main/java/io/github/reiko45/reikosfarming/
   client/ProduceCrateRenderer.java  draws the item and count on a crate's front
   item/SeedBagItem.java       the seed bag
   storage/BulkContents.java   "one item and a count", shared by the crate and the seed bag
+  block/SeedMakerBlock.java, SeedMakerBlockEntity.java  the seed maker
+  feature/SeedMaking.java     which seed each crop turns into (paired by c: tag name)
+  item/AlmanacItem.java       the Farmer's Almanac item
+  feature/Almanac.java        the almanac's list of crops, built from the registries
+  client/AlmanacBook.java     lays the almanac out as book pages
   datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
 src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
@@ -95,20 +100,28 @@ hand boosts the drops as usual.
   vanilla-style `CropBlock`.
 - Switch it off with `rightClickHarvest = false` in `config/reikosfarming-common.toml`.
 
-### Iron Sickle
+### Sickles
 
-Right-click a crop with an Iron Sickle to harvest and replant every ripe crop in the 3×3 square
-around it, using one durability per swing. Unripe crops are left alone, and clicking the farmland
-under a crop works too. It harvests the same crops as bare-hand right-click harvest and keeps
-working if that is switched off.
+Right-click a crop with a sickle to harvest and replant every ripe crop in a square around it,
+using one durability per swing. Unripe crops are left alone, and clicking the farmland under a
+crop works too. Sickles harvest the same crops as bare-hand right-click harvest and keep working
+if that is switched off.
 
-- Recipe: three iron ingots and a stick, shaped like a curved blade on a handle
-  (` II` / `  I` / `S  `). It shows up in the recipe book once you have an iron ingot.
-- 250 durability, repaired with iron ingots. Takes Unbreaking, Mending and Fortune (Fortune adds
-  crop drops).
-- Found in the Tools & Utilities creative tab.
-- Set its reach with `sickleRadius` in `config/reikosfarming-common.toml`: 1 = 3×3 (default),
-  2 = 5×5, 3 = 7×7.
+| Sickle | Reach | Durability | Recipe |
+| --- | --- | --- | --- |
+| Iron | 3×3 | 250 | three iron ingots and a stick (` II` / `  I` / `S  `) |
+| Golden | 5×5 | 32 | same shape with gold ingots |
+| Diamond | 5×5 | 1561 | same shape with diamonds |
+| Netherite | 7×7 | 2031, survives lava | Diamond Sickle + netherite ingot + upgrade template at a smithing table |
+
+- Each is repaired with its own material and can be enchanted at an enchanting table as well as
+  with books (Unbreaking, Mending, and Fortune for extra crop drops). Gold enchants best, like
+  vanilla gold tools, and piglins like the Golden Sickle.
+- Recipes show up in the recipe book once you have the material. Found in the Tools & Utilities
+  creative tab.
+- Each reach can be changed in `config/reikosfarming-common.toml` (`ironSickleRadius`,
+  `goldenSickleRadius`, `diamondSickleRadius`, `netheriteSickleRadius`): 1 = 3×3, 2 = 5×5,
+  3 = 7×7, 4 = 9×9.
 
 ### Watering Can
 
@@ -170,6 +183,31 @@ A leather bag that holds 8 stacks of one kind of seed and plants a 3×3 patch in
   HarvestCraft seed.
 - Recipe: string over three leather (` S ` / `L L` / ` L `), unlocked by leather. In the Tools &
   Utilities creative tab.
+
+### Seed Maker
+
+A wooden grinder that turns crops back into seeds: one crop a second becomes two seeds (set by
+`seedMakerSeedsPerCrop` in the config). HarvestCraft can already craft one crop into one seed;
+the Seed Maker gives twice as many and works on its own.
+
+- Right-click with crops to put them in. Right-click with an empty hand to take the seeds out
+  (or the crops back, if no seeds are made yet).
+- Hoppers can feed crops in from above or the sides and pull seeds out from below.
+- It pairs crops and seeds by their shared tags: anything in `c:crops/<name>` becomes the seed in
+  `c:seeds/<name>`. That covers every HarvestCraft crop, wheat, beetroot, melons and pumpkins.
+  Carrots and potatoes are their own seed, so it leaves them alone.
+- Recipe: an iron ingot over a grindstone in planks (` I ` / `PGP` / `PPP`), unlocked by any crop.
+  In the Functional Blocks creative tab.
+
+### Farmer's Almanac
+
+An in-game book with a page for every crop in the world: what to plant, how many growth stages,
+what it gives, how to get more seeds, and whether it fits in a Produce Crate or Seed Bag. It also
+has pages on the basics and on this mod's tools, and a clickable index.
+
+- The crop list is built from the game itself, so it covers vanilla, every HarvestCraft crop and
+  tree fruit (with the sapling to plant), and crops from other mods, in any language.
+- Recipe: a book and any seed. In the Tools & Utilities creative tab.
 
 ## Working with Pam's HarvestCraft 2
 

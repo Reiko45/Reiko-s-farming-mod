@@ -22,7 +22,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Tests for the sickle, on a 5×5 wheat field with the default 3×3 reach. */
+/** Tests for the sickles, on a 5×5 wheat field. The iron sickle reaches 3×3 by default. */
 @GameTestHolder(ReikosFarming.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class SickleTests {
@@ -82,6 +82,37 @@ public final class SickleTests {
 
         helper.assertFalse(event.isCanceled(), "bare-hand harvesting should leave the click to the sickle");
         helper.assertBlockState(CENTER, state -> WHEAT.isMaxAge(state), () -> "nothing should be harvested yet");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void diamondSickleHarvestsFiveByFive(GameTestHelper helper) {
+        plantField(helper);
+        helper.setBlock(UNRIPE, WHEAT.getStateForAge(WHEAT.getMaxAge()));
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModRegistries.DIAMOND_SICKLE.get()));
+
+        player.getMainHandItem().useOn(useOn(helper, player, CENTER));
+
+        for (int x = 0; x < 5; x++) {
+            for (int z = 0; z < 5; z++) {
+                BlockPos pos = new BlockPos(x, 1, z);
+                helper.assertBlockState(pos, state -> state.is(Blocks.WHEAT) && WHEAT.getAge(state) == 0,
+                        () -> "the diamond sickle should harvest and replant the whole 5x5, but not " + pos);
+            }
+        }
+        helper.assertTrue(player.getMainHandItem().getDamageValue() == 1, "one swing should cost one durability");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void betterSicklesReachFurther(GameTestHelper helper) {
+        helper.assertTrue(ModRegistries.IRON_SICKLE.get().getRadius() == 1, "iron should reach 3x3");
+        helper.assertTrue(ModRegistries.GOLDEN_SICKLE.get().getRadius() == 2, "gold should reach 5x5");
+        helper.assertTrue(ModRegistries.DIAMOND_SICKLE.get().getRadius() == 2, "diamond should reach 5x5");
+        helper.assertTrue(ModRegistries.NETHERITE_SICKLE.get().getRadius() == 3, "netherite should reach 7x7");
+        helper.assertTrue(new ItemStack(ModRegistries.NETHERITE_SICKLE.get()).has(net.minecraft.core.component.DataComponents.FIRE_RESISTANT),
+                "a netherite sickle should survive lava like other netherite tools");
         helper.succeed();
     }
 

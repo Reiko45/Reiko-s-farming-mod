@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "minecraft:block/oak_planks",
+    "front": "reikosfarming:block/seed_maker_front_on",
+    "side": "reikosfarming:block/seed_maker_side",
+    "top": "reikosfarming:block/seed_maker_top"
+  }
+}

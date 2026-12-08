@@ -16,7 +16,11 @@ public final class ModItemModelProvider extends ItemModelProvider {
     protected void registerModels() {
         // "handheld" holds the item like a tool rather than flat like a plain item.
         handheldItem(ModRegistries.IRON_SICKLE.get());
+        handheldItem(ModRegistries.GOLDEN_SICKLE.get());
+        handheldItem(ModRegistries.DIAMOND_SICKLE.get());
+        handheldItem(ModRegistries.NETHERITE_SICKLE.get());
         basicItem(ModRegistries.WATERING_CAN.get());
         basicItem(ModRegistries.SEED_BAG.get());
+        basicItem(ModRegistries.FARMERS_ALMANAC.get());
     }
 }

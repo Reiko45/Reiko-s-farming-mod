@@ -1,0 +1,152 @@
+package io.github.reiko45.reikosfarming.feature;
+
+import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.Tags;
+
+/**
+ * The list of crops the Farmer's Almanac describes, worked out from the game's registries so it
+ * covers vanilla, HarvestCraft and any other mod's crops without a hand-kept list.
+ *
+ * <p>Every {@link CropBlock} becomes an entry. HarvestCraft Trees' fruit blocks are listed as tree
+ * fruit. A few vanilla plants that grow differently (melons, nether wart, sugar cane and so on)
+ * get hand-written entries.
+ */
+public final class Almanac {
+    private Almanac() {
+    }
+
+    public enum Kind {
+        /** Planted from a seed on farmland. */
+        FIELD,
+        /** Grows on a tree. */
+        TREE,
+        /** A vanilla plant with its own rules, described by a lang key. */
+        SPECIAL
+    }
+
+    /**
+     * One crop.
+     *
+     * @param name     what it is called in the book: the produce, or the seed if there is no produce
+     * @param kind     how it grows
+     * @param modId    the mod that adds it
+     * @param seed     what you plant (for tree fruit, the fruit, or the sapling if the fruit is not known)
+     * @param produce  what a ripe plant gives, or null when unknown
+     * @param stages   growth stages, or 0 for special plants
+     * @param sapling  for tree fruit, the sapling that grows the tree, or null
+     * @param key      for special plants, the lang key prefix for its text
+     */
+    public record Entry(Component name, Kind kind, String modId, Item seed, @Nullable Item produce, int stages,
+            @Nullable Item sapling, String key) {
+        public String sortKey() {
+            return name.getString().toLowerCase(java.util.Locale.ROOT);
+        }
+    }
+
+    /** Vanilla plants that are not CropBlocks: item shown, lang key suffix. */
+    private static final List<Special> SPECIALS = List.of(
+            new Special(Items.MELON_SEEDS, Items.MELON_SLICE, "melon"),
+            new Special(Items.PUMPKIN_SEEDS, Items.PUMPKIN, "pumpkin"),
+            new Special(Items.PITCHER_POD, Items.PITCHER_PLANT, "pitcher_plant"),
+            new Special(Items.NETHER_WART, Items.NETHER_WART, "nether_wart"),
+            new Special(Items.SUGAR_CANE, Items.SUGAR_CANE, "sugar_cane"),
+            new Special(Items.COCOA_BEANS, Items.COCOA_BEANS, "cocoa_beans"),
+            new Special(Items.SWEET_BERRIES, Items.SWEET_BERRIES, "sweet_berries"));
+
+    private record Special(Item seed, Item produce, String key) {
+    }
+
+    /** Every crop, sorted by name. */
+    public static List<Entry> entries(Level level) {
+        List<Entry> entries = new ArrayList<>();
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (!(block instanceof CropBlock crop)) {
+                continue;
+            }
+            ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
+            int stages = crop.getMaxAge() + 1;
+            if (id.getNamespace().equals(HarvestCraftCompat.TREES)) {
+                // HarvestCraft's fruit blocks all report wheat seeds as their item, so go by name:
+                // block pamcherry, fruit cherryitem, sapling cherry_sapling.
+                String name = id.getPath().startsWith("pam") ? id.getPath().substring(3) : id.getPath();
+                Item fruit = item(id.getNamespace(), name + "item");
+                Item sapling = item(id.getNamespace(), name + "_sapling");
+                if (fruit == null && sapling == null) {
+                    continue;
+                }
+                Item shown = fruit != null ? fruit : sapling;
+                entries.add(new Entry(new ItemStack(shown).getHoverName(), Kind.TREE, id.getNamespace(), shown, fruit, stages,
+                        sapling, ""));
+                continue;
+            }
+            ItemStack clone = crop.getCloneItemStack(level, BlockPos.ZERO, crop.defaultBlockState());
+            if (clone.isEmpty()) {
+                continue;
+            }
+            Item seed = clone.getItem();
+            Item produce = produceFor(seed);
+            Component name = (produce != null ? new ItemStack(produce) : clone).getHoverName();
+            entries.add(new Entry(name, Kind.FIELD, id.getNamespace(), seed, produce, stages, null, ""));
+        }
+        for (Special special : SPECIALS) {
+            entries.add(new Entry(new ItemStack(special.produce()).getHoverName(), Kind.SPECIAL, "minecraft",
+                    special.seed(), special.produce(), 0, null, special.key()));
+        }
+        entries.sort(Comparator.comparing(Entry::sortKey));
+        return entries;
+    }
+
+    /** The mod's display name, e.g. "Pam's HarvestCraft 2 - Crops". */
+    public static String modName(String modId) {
+        return ModList.get().getModContainerById(modId).map(c -> c.getModInfo().getDisplayName()).orElse(modId);
+    }
+
+    /**
+     * What a seed grows into, by pairing {@code c:seeds/<name>} with {@code c:crops/<name>}. Crops
+     * that are their own seed (carrots, potatoes) return themselves.
+     */
+    @Nullable
+    public static Item produceFor(Item seed) {
+        ItemStack stack = new ItemStack(seed);
+        if (stack.is(Tags.Items.CROPS)) {
+            return seed;
+        }
+        return stack.getTags()
+                .filter(tag -> tag.location().getNamespace().equals("c") && tag.location().getPath().startsWith("seeds/"))
+                .map(tag -> cropInTag(seed, tag.location().getPath().substring("seeds/".length())))
+                .flatMap(Optional::stream)
+                .findFirst()
+                .orElse(null);
+    }
+
+    private static Optional<Item> cropInTag(Item seed, String name) {
+        TagKey<Item> cropTag = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "crops/" + name));
+        Optional<HolderSet.Named<Item>> crops = BuiltInRegistries.ITEM.getTag(cropTag);
+        return crops.flatMap(set -> set.stream().map(Holder::value).filter(item -> item != seed).findFirst());
+    }
+
+    @Nullable
+    private static Item item(String namespace, String path) {
+        return BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath(namespace, path)).orElse(null);
+    }
+}

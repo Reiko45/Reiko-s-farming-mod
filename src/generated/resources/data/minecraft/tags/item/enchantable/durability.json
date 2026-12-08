@@ -1,5 +1,8 @@
 {
   "values": [
-    "reikosfarming:iron_sickle"
+    "reikosfarming:iron_sickle",
+    "reikosfarming:golden_sickle",
+    "reikosfarming:diamond_sickle",
+    "reikosfarming:netherite_sickle"
   ]
 }
