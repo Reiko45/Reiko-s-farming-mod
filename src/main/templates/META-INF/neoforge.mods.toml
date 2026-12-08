@@ -1,0 +1,58 @@
+# Mod metadata. Placeholders like the mod_id one below are filled in from gradle.properties at build time.
+# Format reference: https://docs.neoforged.net/docs/1.21.1/gettingstarted/modfiles#neoforgemodstoml
+modLoader="javafml" #mandatory
+loaderVersion="${loader_version_range}" #mandatory
+license="${mod_license}" #mandatory
+issueTrackerURL="https://github.com/Reiko45/Reiko-s-farming-mod/issues" #optional
+
+[[mods]] #mandatory
+modId="${mod_id}" #mandatory
+version="${mod_version}" #mandatory
+displayName="${mod_name}" #mandatory
+authors="${mod_authors}" #optional
+#logoFile="reikosfarming.png" #optional
+description='''${mod_description}'''
+
+[[dependencies.${mod_id}]] #optional
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# Pam's HarvestCraft 2 modules. All are optional: the mod runs without them, and if they are
+# installed we load after them so their items and tags are registered first.
+[[dependencies.${mod_id}]]
+    modId="pamhc2foodcore"
+    type="optional"
+    versionRange="[1.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="pamhc2crops"
+    type="optional"
+    versionRange="[1.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="pamhc2trees"
+    type="optional"
+    versionRange="[1.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="pamhc2foodextended"
+    type="optional"
+    versionRange="[1.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
