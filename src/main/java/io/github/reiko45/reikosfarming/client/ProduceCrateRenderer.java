@@ -4,6 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import io.github.reiko45.reikosfarming.block.ProduceCrateBlock;
 import io.github.reiko45.reikosfarming.block.ProduceCrateBlockEntity;
+import io.github.reiko45.reikosfarming.quality.CropQuality;
+import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.storage.BulkContents;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -13,6 +15,8 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -23,6 +27,8 @@ import net.minecraft.world.level.Level;
  */
 public class ProduceCrateRenderer implements BlockEntityRenderer<ProduceCrateBlockEntity> {
     /** Width of the item on the front, in blocks. */
+    private static final int GOLD_STAR = 0xD89A00;
+    private static final int SILVER_STAR = 0x8C949E;
     private static final float ITEM_SCALE = 0.45F;
     /** How far the item and the text sit in front of the face, so they do not flicker into it. */
     private static final float GAP = 0.01F;
@@ -58,7 +64,7 @@ public class ProduceCrateRenderer implements BlockEntityRenderer<ProduceCrateBlo
         pose.mulPose(Axis.YP.rotationDegrees(180.0F - facing.toYRot())); // local -Z now points out of the front
         pose.translate(0.0F, ITEM_Y, -0.5F - GAP);
         pose.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE * 0.05F);
-        ItemStack stack = new ItemStack(contents.item());
+        ItemStack stack = contents.stack(1);
         itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, level,
                 (int) crate.getBlockPos().asLong());
         pose.popPose();
@@ -69,7 +75,13 @@ public class ProduceCrateRenderer implements BlockEntityRenderer<ProduceCrateBlo
         pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot())); // local +Z now points out of the front
         pose.translate(0.0F, LABEL_Y + font.lineHeight * TEXT_SCALE / 2.0F, 0.5F + GAP);
         pose.scale(TEXT_SCALE, -TEXT_SCALE, TEXT_SCALE);
-        String text = Integer.toString(contents.count());
+        // Quality produce gets a silver or gold star before the count.
+        Quality quality = CropQuality.get(stack);
+        MutableComponent text = Component.empty();
+        if (quality != null) {
+            text.append(Component.literal("\u2605 ").withColor(quality == Quality.GOLD ? GOLD_STAR : SILVER_STAR));
+        }
+        text.append(Integer.toString(contents.count()));
         font.drawInBatch(text, -font.width(text) / 2.0F, 0.0F, TEXT_COLOR, false, pose.last().pose(), buffers,
                 Font.DisplayMode.POLYGON_OFFSET, 0, light);
         pose.popPose();

@@ -1,7 +1,11 @@
 package io.github.reiko45.reikosfarming.registry;
 
+import com.google.common.collect.ImmutableSet;
+import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.block.AutoHarvesterBlock;
+import io.github.reiko45.reikosfarming.block.AutoHarvesterBlockEntity;
 import io.github.reiko45.reikosfarming.block.CompostBinBlock;
 import io.github.reiko45.reikosfarming.block.GreenhouseGlassBlock;
 import io.github.reiko45.reikosfarming.block.ProduceCrateBlock;
@@ -16,32 +20,35 @@ import io.github.reiko45.reikosfarming.item.ProduceCrateItem;
 import io.github.reiko45.reikosfarming.item.SeedBagItem;
 import io.github.reiko45.reikosfarming.item.SickleItem;
 import io.github.reiko45.reikosfarming.item.WateringCanItem;
+import io.github.reiko45.reikosfarming.quality.CropQualityModifier;
+import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.storage.BulkContents;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
-import com.google.common.collect.ImmutableSet;
-import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
  * Deferred registers for everything this mod adds. New blocks, items and creative tabs are
@@ -71,6 +78,19 @@ public final class ModRegistries {
             DATA_COMPONENTS.registerComponentType("bulk_contents",
                     builder -> builder.persistent(BulkContents.CODEC).networkSynchronized(BulkContents.STREAM_CODEC));
 
+    /** Silver or gold quality on harvested produce. Plain produce has none. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Quality>> QUALITY =
+            DATA_COMPONENTS.registerComponentType("quality",
+                    builder -> builder.persistent(Quality.CODEC).networkSynchronized(Quality.STREAM_CODEC));
+
+    // --- Global loot modifiers (changes to drops that apply to many loot tables at once)
+
+    public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
+            DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, ReikosFarming.MOD_ID);
+
+    public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<CropQualityModifier>> CROP_QUALITY_MODIFIER =
+            LOOT_MODIFIERS.register("crop_quality", () -> CropQualityModifier.CODEC);
+
     // --- Blocks
 
     public static final DeferredBlock<SprinklerBlock> SPRINKLER = BLOCKS.register("sprinkler",
@@ -94,6 +114,13 @@ public final class ModRegistries {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(2.5F)
                     .sound(SoundType.WOOD)));
+
+    public static final DeferredBlock<AutoHarvesterBlock> AUTO_HARVESTER = BLOCKS.register("auto_harvester",
+            () -> new AutoHarvesterBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.0F, 4.8F)
+                    .sound(SoundType.METAL)));
 
     public static final DeferredBlock<CompostBinBlock> COMPOST_BIN = BLOCKS.register("compost_bin",
             () -> new CompostBinBlock(BlockBehaviour.Properties.of()
@@ -131,6 +158,11 @@ public final class ModRegistries {
             BLOCK_ENTITY_TYPES.register("seed_maker",
                     () -> BlockEntityType.Builder.of(SeedMakerBlockEntity::new, SEED_MAKER.get()).build(null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AutoHarvesterBlockEntity>> AUTO_HARVESTER_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("auto_harvester",
+                    () -> BlockEntityType.Builder.of(AutoHarvesterBlockEntity::new, AUTO_HARVESTER.get()).build(null));
+
     // --- Items
 
     // Sickles: same durability, repair material and enchantability as vanilla tools of each material.
@@ -156,6 +188,7 @@ public final class ModRegistries {
             () -> new ProduceCrateItem(PRODUCE_CRATE.get(), new Item.Properties()));
 
     public static final DeferredItem<BlockItem> SEED_MAKER_ITEM = ITEMS.registerSimpleBlockItem(SEED_MAKER);
+    public static final DeferredItem<BlockItem> AUTO_HARVESTER_ITEM = ITEMS.registerSimpleBlockItem(AUTO_HARVESTER);
 
     public static final DeferredItem<BlockItem> COMPOST_BIN_ITEM = ITEMS.registerSimpleBlockItem(COMPOST_BIN);
     public static final DeferredItem<FertilizerItem> FERTILIZER = ITEMS.register("fertilizer",
@@ -178,6 +211,7 @@ public final class ModRegistries {
         BLOCK_ENTITY_TYPES.register(modEventBus);
         POI_TYPES.register(modEventBus);
         DATA_COMPONENTS.register(modEventBus);
+        LOOT_MODIFIERS.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
         modEventBus.addListener(ModRegistries::addToCreativeTabs);
         modEventBus.addListener(ModRegistries::registerCapabilities);
@@ -189,6 +223,8 @@ public final class ModRegistries {
                 (crate, side) -> crate.getItemHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SEED_MAKER_BLOCK_ENTITY.get(),
                 (maker, side) -> maker.getAutomationHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, AUTO_HARVESTER_BLOCK_ENTITY.get(),
+                (harvester, side) -> harvester.getOutputHandler());
         event.registerBlock(Capabilities.ItemHandler.BLOCK,
                 (level, pos, state, blockEntity, side) -> CompostBinBlock.itemHandler(level, pos, state, side), COMPOST_BIN.get());
     }
@@ -207,6 +243,7 @@ public final class ModRegistries {
             event.accept(SPRINKLER_ITEM);
             event.accept(PRODUCE_CRATE_ITEM);
             event.accept(SEED_MAKER_ITEM);
+            event.accept(AUTO_HARVESTER_ITEM);
             event.accept(COMPOST_BIN_ITEM);
             event.accept(SCARECROW_ITEM);
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {

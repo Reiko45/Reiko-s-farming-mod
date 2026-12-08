@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "reikosfarming:block/auto_harvester_bottom",
+    "side": "reikosfarming:block/auto_harvester_side_off",
+    "top": "reikosfarming:block/auto_harvester_top"
+  }
+}

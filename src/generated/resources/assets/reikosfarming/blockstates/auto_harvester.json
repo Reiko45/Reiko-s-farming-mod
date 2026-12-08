@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "reikosfarming:block/auto_harvester"
+    },
+    "powered=true": {
+      "model": "reikosfarming:block/auto_harvester_off"
+    }
+  }
+}

@@ -27,6 +27,8 @@ public final class ModTags {
         public static final TagKey<Block> WATERABLE = BlockTags.create(ReikosFarming.id("waterable"));
         /** Glass that makes a greenhouse: plants under it need no water and grow faster. */
         public static final TagKey<Block> GREENHOUSE_GLASS = BlockTags.create(ReikosFarming.id("greenhouse_glass"));
+        /** Crops whose ripe harvest can come out silver or gold quality. */
+        public static final TagKey<Block> QUALITY_CROPS = BlockTags.create(ReikosFarming.id("quality_crops"));
 
         private Blocks() {
         }

@@ -82,6 +82,18 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_crop", has(Tags.Items.CROPS))
                 .save(output);
 
+        // An iron sickle on a hopper, in an iron case with redstone to run it.
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModRegistries.AUTO_HARVESTER_ITEM.get())
+                .pattern(" S ")
+                .pattern("IHI")
+                .pattern("IRI")
+                .define('S', ModRegistries.IRON_SICKLE.get())
+                .define('H', Items.HOPPER)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('R', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_sickle", has(ModRegistries.IRON_SICKLE.get()))
+                .save(output);
+
         // A wooden bin with a layer of dirt to start the compost.
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModRegistries.COMPOST_BIN_ITEM.get())
                 .pattern("P P")

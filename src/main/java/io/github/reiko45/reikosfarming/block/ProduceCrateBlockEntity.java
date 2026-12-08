@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.block;
 
+import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.storage.BulkContents;
 import io.github.reiko45.reikosfarming.tags.ModTags;
@@ -9,8 +11,10 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -47,9 +51,12 @@ public class ProduceCrateBlockEntity extends BlockEntity {
         super(ModRegistries.PRODUCE_CRATE_BLOCK_ENTITY.get(), pos, state);
     }
 
-    /** Whether any crate can hold this item: produce from the crate tag, without extra data. */
+    /**
+     * Whether any crate can hold this item: produce from the crate tag, with no extra data except
+     * crop quality.
+     */
     public static boolean isStorable(ItemStack stack) {
-        return !stack.isEmpty() && stack.is(ModTags.Items.CRATE_STORABLE) && stack.isComponentsPatchEmpty();
+        return !stack.isEmpty() && stack.is(ModTags.Items.CRATE_STORABLE) && CropQuality.isPlainOrQuality(stack);
     }
 
     public BulkContents contents() {
@@ -77,7 +84,7 @@ public class ProduceCrateBlockEntity extends BlockEntity {
         int space = contents.capacity(STACKS, stack) - contents.count();
         int moved = Math.min(space, stack.getCount());
         if (moved > 0 && !simulate) {
-            setContents(BulkContents.of(stack.getItem(), contents.count() + moved));
+            setContents(BulkContents.of(stack, contents.count() + moved));
         }
         return Math.max(moved, 0);
     }
@@ -154,6 +161,10 @@ public class ProduceCrateBlockEntity extends BlockEntity {
             CompoundTag contentsTag = new CompoundTag();
             contentsTag.putString("id", BuiltInRegistries.ITEM.getKey(contents.item()).toString());
             contentsTag.putInt("count", contents.count());
+            if (!contents.components().isEmpty()) {
+                DataComponentPatch.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), contents.components())
+                        .ifSuccess(components -> contentsTag.put("components", components));
+            }
             tag.put(CONTENTS_TAG, contentsTag);
         }
     }
@@ -167,8 +178,13 @@ public class ProduceCrateBlockEntity extends BlockEntity {
             ResourceLocation id = ResourceLocation.tryParse(contentsTag.getString("id"));
             if (id != null) {
                 // An item from a mod that was removed comes back as empty instead of failing.
+                DataComponentPatch components = contentsTag.contains("components")
+                        ? DataComponentPatch.CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), contentsTag.get("components"))
+                                .resultOrPartial(error -> ReikosFarming.LOGGER.warn("Produce crate at {}: {}", worldPosition, error))
+                                .orElse(DataComponentPatch.EMPTY)
+                        : DataComponentPatch.EMPTY;
                 contents = BuiltInRegistries.ITEM.getOptional(id)
-                        .map(item -> BulkContents.of(item, contentsTag.getInt("count")))
+                        .map(item -> BulkContents.of(item, components, contentsTag.getInt("count")))
                         .orElse(BulkContents.EMPTY);
             }
         }
@@ -218,7 +234,7 @@ public class ProduceCrateBlockEntity extends BlockEntity {
         @Override
         public ItemStack getStackInSlot(int slot) {
             // May be larger than a normal stack; the item handler rules allow that.
-            return contents.isEmpty() ? ItemStack.EMPTY : new ItemStack(contents.item(), contents.count());
+            return contents.stack(contents.count());
         }
 
         @Override
