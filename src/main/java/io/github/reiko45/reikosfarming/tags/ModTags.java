@@ -25,6 +25,8 @@ public final class ModTags {
         public static final TagKey<Block> RIGHT_CLICK_HARVESTABLE = BlockTags.create(ReikosFarming.id("right_click_harvestable"));
         /** Plants that watering cans and sprinklers help grow. */
         public static final TagKey<Block> WATERABLE = BlockTags.create(ReikosFarming.id("waterable"));
+        /** Glass that makes a greenhouse: plants under it need no water and grow faster. */
+        public static final TagKey<Block> GREENHOUSE_GLASS = BlockTags.create(ReikosFarming.id("greenhouse_glass"));
 
         private Blocks() {
         }

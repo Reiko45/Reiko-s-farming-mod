@@ -2,12 +2,16 @@ package io.github.reiko45.reikosfarming.registry;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.block.CompostBinBlock;
+import io.github.reiko45.reikosfarming.block.GreenhouseGlassBlock;
 import io.github.reiko45.reikosfarming.block.ProduceCrateBlock;
 import io.github.reiko45.reikosfarming.block.ProduceCrateBlockEntity;
+import io.github.reiko45.reikosfarming.block.ScarecrowBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlockEntity;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
 import io.github.reiko45.reikosfarming.item.AlmanacItem;
+import io.github.reiko45.reikosfarming.item.FertilizerItem;
 import io.github.reiko45.reikosfarming.item.ProduceCrateItem;
 import io.github.reiko45.reikosfarming.item.SeedBagItem;
 import io.github.reiko45.reikosfarming.item.SickleItem;
@@ -21,7 +25,10 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
+import com.google.common.collect.ImmutableSet;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -45,6 +52,8 @@ public final class ModRegistries {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ReikosFarming.MOD_ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ReikosFarming.MOD_ID);
+    public static final DeferredRegister<PoiType> POI_TYPES =
+            DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, ReikosFarming.MOD_ID);
     public static final DeferredRegister.DataComponents DATA_COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ReikosFarming.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
@@ -86,6 +95,30 @@ public final class ModRegistries {
                     .strength(2.5F)
                     .sound(SoundType.WOOD)));
 
+    public static final DeferredBlock<CompostBinBlock> COMPOST_BIN = BLOCKS.register("compost_bin",
+            () -> new CompostBinBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(0.6F)
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava()));
+
+    public static final DeferredBlock<ScarecrowBlock> SCARECROW = BLOCKS.register("scarecrow",
+            () -> new ScarecrowBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(1.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()
+                    .ignitedByLava()));
+
+    public static final DeferredBlock<GreenhouseGlassBlock> GREENHOUSE_GLASS = BLOCKS.register("greenhouse_glass",
+            () -> new GreenhouseGlassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)));
+
+    // --- Points of interest (blocks the game can find quickly, like villagers find beds)
+
+    /** Lets scarecrows be found nearby without scanning every block. */
+    public static final DeferredHolder<PoiType, PoiType> SCARECROW_POI = POI_TYPES.register("scarecrow",
+            () -> new PoiType(ImmutableSet.copyOf(SCARECROW.get().getStateDefinition().getPossibleStates()), 0, 1));
+
     // --- Block entities (blocks that store data)
 
     @SuppressWarnings("DataFlowIssue") // The data fixer type is null for modded block entities.
@@ -124,6 +157,12 @@ public final class ModRegistries {
 
     public static final DeferredItem<BlockItem> SEED_MAKER_ITEM = ITEMS.registerSimpleBlockItem(SEED_MAKER);
 
+    public static final DeferredItem<BlockItem> COMPOST_BIN_ITEM = ITEMS.registerSimpleBlockItem(COMPOST_BIN);
+    public static final DeferredItem<FertilizerItem> FERTILIZER = ITEMS.register("fertilizer",
+            () -> new FertilizerItem(new Item.Properties()));
+    public static final DeferredItem<BlockItem> SCARECROW_ITEM = ITEMS.registerSimpleBlockItem(SCARECROW);
+    public static final DeferredItem<BlockItem> GREENHOUSE_GLASS_ITEM = ITEMS.registerSimpleBlockItem(GREENHOUSE_GLASS);
+
     public static final DeferredItem<AlmanacItem> FARMERS_ALMANAC = ITEMS.register("farmers_almanac",
             () -> new AlmanacItem(new Item.Properties().stacksTo(1)));
 
@@ -137,6 +176,7 @@ public final class ModRegistries {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
+        POI_TYPES.register(modEventBus);
         DATA_COMPONENTS.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
         modEventBus.addListener(ModRegistries::addToCreativeTabs);
@@ -149,6 +189,8 @@ public final class ModRegistries {
                 (crate, side) -> crate.getItemHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SEED_MAKER_BLOCK_ENTITY.get(),
                 (maker, side) -> maker.getAutomationHandler());
+        event.registerBlock(Capabilities.ItemHandler.BLOCK,
+                (level, pos, state, blockEntity, side) -> CompostBinBlock.itemHandler(level, pos, state, side), COMPOST_BIN.get());
     }
 
     private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
@@ -160,10 +202,15 @@ public final class ModRegistries {
             event.accept(WATERING_CAN);
             event.accept(SEED_BAG);
             event.accept(FARMERS_ALMANAC);
+            event.accept(FERTILIZER);
         } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(SPRINKLER_ITEM);
             event.accept(PRODUCE_CRATE_ITEM);
             event.accept(SEED_MAKER_ITEM);
+            event.accept(COMPOST_BIN_ITEM);
+            event.accept(SCARECROW_ITEM);
+        } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(GREENHOUSE_GLASS_ITEM);
         }
     }
 }

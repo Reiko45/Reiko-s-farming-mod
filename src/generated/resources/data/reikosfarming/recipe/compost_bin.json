@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:dirt"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "P P",
+    "P P",
+    "PDP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:compost_bin"
+  }
+}

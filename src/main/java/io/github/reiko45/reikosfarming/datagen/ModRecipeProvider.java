@@ -82,6 +82,37 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_crop", has(Tags.Items.CROPS))
                 .save(output);
 
+        // A wooden bin with a layer of dirt to start the compost.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModRegistries.COMPOST_BIN_ITEM.get())
+                .pattern("P P")
+                .pattern("P P")
+                .pattern("PDP")
+                .define('P', ItemTags.PLANKS)
+                .define('D', Items.DIRT)
+                .unlockedBy("has_crop", has(Tags.Items.CROPS))
+                .save(output);
+
+        // A carved pumpkin head on a hay body, with stick arms and post.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModRegistries.SCARECROW_ITEM.get())
+                .pattern(" C ")
+                .pattern("SHS")
+                .pattern(" S ")
+                .define('C', Items.CARVED_PUMPKIN)
+                .define('H', Items.HAY_BLOCK)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_crop", has(Tags.Items.CROPS))
+                .save(output);
+
+        // Eight glass around bone meal makes eight greenhouse glass.
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModRegistries.GREENHOUSE_GLASS_ITEM.get(), 8)
+                .pattern("GGG")
+                .pattern("GBG")
+                .pattern("GGG")
+                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .define('B', Items.BONE_MEAL)
+                .unlockedBy("has_glass", has(Tags.Items.GLASS_BLOCKS_COLORLESS))
+                .save(output);
+
         // A book and any seed.
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModRegistries.FARMERS_ALMANAC.get())
                 .requires(Items.BOOK)

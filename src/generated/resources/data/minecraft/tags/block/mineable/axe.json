@@ -1,6 +1,8 @@
 {
   "values": [
     "reikosfarming:produce_crate",
-    "reikosfarming:seed_maker"
+    "reikosfarming:seed_maker",
+    "reikosfarming:compost_bin",
+    "reikosfarming:scarecrow"
   ]
 }

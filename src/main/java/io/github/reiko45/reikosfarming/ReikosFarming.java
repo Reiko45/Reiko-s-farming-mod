@@ -5,7 +5,10 @@ import io.github.reiko45.reikosfarming.block.ProduceCrateBlock;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftTagFixes;
 import io.github.reiko45.reikosfarming.datagen.ModDataGenerators;
+import io.github.reiko45.reikosfarming.feature.Greenhouse;
 import io.github.reiko45.reikosfarming.feature.RightClickHarvest;
+import io.github.reiko45.reikosfarming.feature.Scarecrows;
+import io.github.reiko45.reikosfarming.item.FertilizerItem;
 import io.github.reiko45.reikosfarming.feature.SeedMaking;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -37,10 +40,14 @@ public final class ReikosFarming {
         NeoForge.EVENT_BUS.addListener(RightClickHarvest::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(ProduceCrateBlock::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(SeedMaking::onTagsUpdated);
+        NeoForge.EVENT_BUS.addListener(Scarecrows::onFarmlandTrample);
+        NeoForge.EVENT_BUS.addListener(Scarecrows::onMobGriefing);
+        NeoForge.EVENT_BUS.addListener(Greenhouse::onCropGrow);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
         HarvestCraftCompat.logDetectedModules();
+        event.enqueueWork(() -> FertilizerItem.registerDispenserBehavior(ModRegistries.FERTILIZER.get()));
     }
 
     /** Builds a resource location in this mod's namespace, e.g. {@code reikosfarming:watering_can}. */

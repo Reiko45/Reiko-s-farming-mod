@@ -1,6 +1,7 @@
-// 1.21.1	2026-12-08T22:40:01.971817657	Item Models: reikosfarming
+// 1.21.1	2026-12-08T22:52:51.191754083	Item Models: reikosfarming
 4e625e98b7d32c49fd1ecd1bd7f9791b96e075c2 assets/reikosfarming/models/item/diamond_sickle.json
 50d1a14f45e6d23d4ec79977e487d58f865aea69 assets/reikosfarming/models/item/farmers_almanac.json
+34940e6c884f9ece10d7f4eb28b09e3147c8a057 assets/reikosfarming/models/item/fertilizer.json
 136963297762b834f8164a45dcd9986f1422a3a1 assets/reikosfarming/models/item/golden_sickle.json
 20c36430b46c7c8634c33f0f21d616a3af8dcdf8 assets/reikosfarming/models/item/iron_sickle.json
 15b326b9ce690a847e3c033b42d198267ab47128 assets/reikosfarming/models/item/netherite_sickle.json
