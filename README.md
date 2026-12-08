@@ -38,6 +38,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   compat/HarvestCraftCompat.java  checks which HarvestCraft 2 modules are installed
   compat/HarvestCraftTagFixes.java  registers the HarvestCraft Tag Fixes data pack
   feature/RightClickHarvest.java  right-click harvesting
+  item/SickleItem.java        the sickle
   datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
 src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
@@ -86,6 +87,21 @@ hand boosts the drops as usual.
   `#minecraft:crops`), so modpacks can add other mods' crops with a data pack. The block must be a
   vanilla-style `CropBlock`.
 - Switch it off with `rightClickHarvest = false` in `config/reikosfarming-common.toml`.
+
+### Iron Sickle
+
+Right-click a crop with an Iron Sickle to harvest and replant every ripe crop in the 3×3 square
+around it, using one durability per swing. Unripe crops are left alone, and clicking the farmland
+under a crop works too. It harvests the same crops as bare-hand right-click harvest and keeps
+working if that is switched off.
+
+- Recipe: three iron ingots and a stick, shaped like a curved blade on a handle
+  (` II` / `  I` / `S  `). It shows up in the recipe book once you have an iron ingot.
+- 250 durability, repaired with iron ingots. Takes Unbreaking, Mending and Fortune (Fortune adds
+  crop drops).
+- Found in the Tools & Utilities creative tab.
+- Set its reach with `sickleRadius` in `config/reikosfarming-common.toml`: 1 = 3×3 (default),
+  2 = 5×5, 3 = 7×7.
 
 ## Working with Pam's HarvestCraft 2
 

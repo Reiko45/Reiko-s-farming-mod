@@ -1,8 +1,10 @@
 package io.github.reiko45.reikosfarming.feature;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.item.SickleItem;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.List;
+import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -19,7 +21,6 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
@@ -43,6 +44,9 @@ public final class RightClickHarvest {
             return;
         }
         Player player = event.getEntity();
+        if (player.getMainHandItem().getItem() instanceof SickleItem) {
+            return; // the sickle harvests a whole area itself
+        }
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
@@ -55,7 +59,7 @@ public final class RightClickHarvest {
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (level instanceof ServerLevel serverLevel) {
-            harvest(serverLevel, pos, state, player, event.getHitVec());
+            harvest(serverLevel, pos, state, player, player.getMainHandItem());
         }
     }
 
@@ -74,22 +78,19 @@ public final class RightClickHarvest {
     }
 
     /**
-     * Harvests a ripe crop and replants it. Returns false (and changes nothing) if the block is not
-     * a ripe, harvestable crop.
+     * Harvests a ripe crop and replants it. {@code tool} is used for the loot table, so Fortune on
+     * it adds drops. Returns false (and changes nothing) if the block is not a ripe, harvestable crop.
      */
-    public static boolean harvest(ServerLevel level, BlockPos pos, BlockState state, @Nullable Player player, @Nullable BlockHitResult hit) {
+    public static boolean harvest(ServerLevel level, BlockPos pos, BlockState state, @Nullable Player player, ItemStack tool) {
         if (!isRipeHarvestableCrop(state)) {
             return false;
         }
         CropBlock crop = (CropBlock) state.getBlock();
-        ItemStack tool = player != null ? player.getMainHandItem() : ItemStack.EMPTY;
         List<ItemStack> drops = Block.getDrops(state, level, pos, null, player, tool);
 
         // Use one of the drops to replant: the crop's own seed if it dropped one, otherwise any
         // drop that plants this crop (a carrot for carrots, a tomato for HarvestCraft tomatoes).
-        Item seed = hit != null && player != null
-                ? state.getCloneItemStack(hit, level, pos, player).getItem()
-                : crop.getCloneItemStack(level, pos, state).getItem();
+        Item seed = crop.getCloneItemStack(level, pos, state).getItem();
         boolean replanted = takeOne(drops, stack -> stack.is(seed))
                 || takeOne(drops, stack -> stack.getItem() instanceof BlockItem blockItem && blockItem.getBlock() == crop);
         BlockState newState = replanted ? crop.getStateForAge(0) : level.getFluidState(pos).createLegacyBlock();
@@ -106,7 +107,7 @@ public final class RightClickHarvest {
         return true;
     }
 
-    private static boolean takeOne(List<ItemStack> drops, java.util.function.Predicate<ItemStack> filter) {
+    private static boolean takeOne(List<ItemStack> drops, Predicate<ItemStack> filter) {
         for (ItemStack stack : drops) {
             if (!stack.isEmpty() && filter.test(stack)) {
                 stack.shrink(1);

@@ -6,5 +6,8 @@
   "reikosfarming.configuration.harvestcraftIntegration.tooltip": "Use Pam's HarvestCraft 2 crops, fruits and cooking tools when HarvestCraft 2 is installed.",
   "pack.reikosfarming.harvestcraft_tag_fixes": "HarvestCraft Tag Fixes",
   "reikosfarming.configuration.rightClickHarvest": "Right-click harvest",
-  "reikosfarming.configuration.rightClickHarvest.tooltip": "Right-click a ripe crop to harvest and replant it. Sneak to use items on crops instead."
+  "reikosfarming.configuration.rightClickHarvest.tooltip": "Right-click a ripe crop to harvest and replant it. Sneak to use items on crops instead.",
+  "item.reikosfarming.iron_sickle": "Iron Sickle",
+  "reikosfarming.configuration.sickleRadius": "Sickle reach",
+  "reikosfarming.configuration.sickleRadius.tooltip": "How far a sickle reaches from the crop you click: 1 is 3x3, 2 is 5x5, 3 is 7x7."
 }

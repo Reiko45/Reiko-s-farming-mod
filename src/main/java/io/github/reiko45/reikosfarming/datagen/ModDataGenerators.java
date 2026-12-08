@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.compat.HarvestCraftTagFixes;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.minecraft.data.metadata.PackMetadataGenerator;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -32,17 +33,21 @@ public final class ModDataGenerators {
                     + " Set harvestcraft_in_dev=true in gradle.properties and run ./gradlew runData again.");
         }
 
-        // Tags in the mod's own data (always loaded).
-        generator.addProvider(event.includeServer(), new ModBlockTagsProvider(generator.getPackOutput(), lookup, existingFiles));
+        // The mod's own data and assets (always loaded).
+        PackOutput output = generator.getPackOutput();
+        var blockTags = generator.addProvider(event.includeServer(), new ModBlockTagsProvider(output, lookup, existingFiles));
+        generator.addProvider(event.includeServer(), new ModItemTagsProvider(output, lookup, blockTags.contentsGetter(), existingFiles));
+        generator.addProvider(event.includeServer(), new ModRecipeProvider(output, lookup));
+        generator.addProvider(event.includeClient(), new ModItemModelProvider(output, existingFiles));
 
         // The HarvestCraft Tag Fixes data pack.
         DataGenerator.PackGenerator tagFixes = generator.getBuiltinDatapack(
                 event.includeServer(), ReikosFarming.MOD_ID, HarvestCraftTagFixes.PACK_NAME);
-        tagFixes.addProvider(output -> PackMetadataGenerator.forFeaturePack(output,
+        tagFixes.addProvider(packOutput -> PackMetadataGenerator.forFeaturePack(packOutput,
                 Component.literal("Makes Pam's HarvestCraft 2 crops work with bees, villagers and farmland like vanilla crops")));
-        var blockTags = tagFixes.addProvider(output ->
-                new HarvestCraftTagsProviders.Blocks(output, lookup, existingFiles));
-        tagFixes.addProvider(output ->
-                new HarvestCraftTagsProviders.Items(output, lookup, blockTags.contentsGetter(), existingFiles));
+        var fixBlockTags = tagFixes.addProvider(packOutput ->
+                new HarvestCraftTagsProviders.Blocks(packOutput, lookup, existingFiles));
+        tagFixes.addProvider(packOutput ->
+                new HarvestCraftTagsProviders.Items(packOutput, lookup, fixBlockTags.contentsGetter(), existingFiles));
     }
 }

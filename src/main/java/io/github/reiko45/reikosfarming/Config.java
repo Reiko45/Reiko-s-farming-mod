@@ -18,6 +18,10 @@ public final class Config {
                     "Which crops count is set by the reikosfarming:right_click_harvestable block tag.")
             .define("rightClickHarvest", true);
 
+    public static final ModConfigSpec.IntValue SICKLE_RADIUS = BUILDER
+            .comment("How far a sickle reaches from the crop you click: 1 harvests a 3x3 square, 2 a 5x5 square, 3 a 7x7 square.")
+            .defineInRange("sickleRadius", 1, 1, 3);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

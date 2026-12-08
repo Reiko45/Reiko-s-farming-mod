@@ -1,0 +1,20 @@
+package io.github.reiko45.reikosfarming.datagen;
+
+import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import net.minecraft.data.PackOutput;
+import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+
+/** Item models. Textures live in src/main/resources/assets/reikosfarming/textures/item. */
+public final class ModItemModelProvider extends ItemModelProvider {
+    public ModItemModelProvider(PackOutput output, ExistingFileHelper existingFiles) {
+        super(output, ReikosFarming.MOD_ID, existingFiles);
+    }
+
+    @Override
+    protected void registerModels() {
+        // "handheld" holds the item like a tool rather than flat like a plain item.
+        handheldItem(ModRegistries.IRON_SICKLE.get());
+    }
+}
