@@ -1,3 +1,244 @@
 # Reiko's Farming
 
-A farming mod for Minecraft 1.21.1 (NeoForge) that works alongside Pam's HarvestCraft 2.
+A farming mod for **Minecraft 1.21.1** on **NeoForge**, built to work alongside
+[Pam's HarvestCraft 2](https://modrinth.com/user/matrexsvigil). HarvestCraft 2 is optional:
+the mod runs on its own, and turns on its HarvestCraft features when HarvestCraft is installed.
+
+| | |
+|---|---|
+| Mod ID | `reikosfarming` |
+| Minecraft | 1.21.1 |
+| NeoForge | 21.1.268 (works with 21.1.0 and later) |
+| Java | 21 |
+
+## Getting started
+
+You need a Java 21 JDK. Everything else is downloaded by Gradle the first time you build.
+
+```sh
+./gradlew build              # builds the mod jar into build/libs/
+./gradlew runClient          # starts Minecraft with the mod (and HarvestCraft 2) loaded
+./gradlew runServer          # starts a dedicated server
+./gradlew runGameTestServer  # runs the in-game tests on a headless server, then exits
+./gradlew runData            # runs data generators into src/generated/resources
+```
+
+On Windows use `gradlew.bat` instead of `./gradlew`. In IntelliJ IDEA, open the folder as a
+Gradle project and the run configurations above appear automatically.
+
+## Project layout
+
+```
+src/main/java/io/github/reiko45/reikosfarming/
+  ReikosFarming.java          mod entry point
+  ReikosFarmingClient.java    client-only setup (config screen, crate label renderer)
+  Config.java                 common config (config/reikosfarming-common.toml)
+  registry/ModRegistries.java where new blocks, items and creative tabs are registered
+  tags/ModTags.java           the shared c: item tags the mod reads
+  compat/HarvestCraftCompat.java  checks which HarvestCraft 2 modules are installed
+  compat/HarvestCraftTagFixes.java  registers the HarvestCraft Tag Fixes data pack
+  feature/RightClickHarvest.java  right-click harvesting
+  item/SickleItem.java        the sickle
+  item/WateringCanItem.java   the watering can
+  block/SprinklerBlock.java   the sprinkler
+  feature/Watering.java       watering logic shared by the can and the sprinkler
+  block/ProduceCrateBlock.java, ProduceCrateBlockEntity.java  the produce crate
+  client/ProduceCrateRenderer.java  draws the item and count on a crate's front
+  item/SeedBagItem.java       the seed bag
+  storage/BulkContents.java   "one item and a count", shared by the crate and the seed bag
+  datagen/                    data generators (./gradlew runData)
+  gametest/                   in-game tests
+src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
+src/main/resources/           textures, models, lang files, recipes, tags
+gradle.properties             versions, mod ID, name and licence
+```
+
+## Features
+
+### HarvestCraft tag fixes
+
+When HarvestCraft 2 is installed, a built-in data pack, **HarvestCraft Tag Fixes**, makes its
+crops behave like vanilla crops:
+
+- **Bees** help HarvestCraft crops grow, and fruit on HarvestCraft trees (crop blocks go in
+  `minecraft:crops`, tree fruit in `minecraft:bee_growables`).
+- **Dry farmland** under a HarvestCraft crop stays farmland instead of turning back into dirt
+  (`minecraft:maintains_farmland`).
+- **Farmer villagers** pick up HarvestCraft seeds and plant them
+  (`minecraft:villager_plantable_seeds`).
+- Fills gaps in HarvestCraft's own tags: bok choy seeds go into `c:seeds`, avocado into
+  `c:fruits`, and cucumber into `c:salad_ingredients`.
+
+The pack is on by default in every world. Players can switch it off per world on the Data Packs
+screen or with `/datapack disable "mod/reikosfarming:data/reikosfarming/datapacks/harvestcraft_tag_fixes"`,
+or everywhere by setting `harvestcraftIntegration = false` in `config/reikosfarming-common.toml`.
+
+The tag lists are made by data generation from HarvestCraft's registered blocks and items, and
+saved in `src/generated/resources/data/reikosfarming/datapacks/harvestcraft_tag_fixes/`. After
+updating the HarvestCraft versions in `gradle.properties`, run `./gradlew runData` to pick up new
+crops, then `./gradlew runGameTestServer` to check them. Data generation stops with an error if
+HarvestCraft isn't loaded, so it can't wipe the lists by accident.
+
+### Right-click harvest
+
+Right-click a ripe crop to harvest it and replant it in one go. It works on vanilla crops (wheat,
+carrots, potatoes, beetroots) and every HarvestCraft 2 crop. The crop drops what it would drop if
+broken, minus one seed used to replant it; for crops without a separate seed (carrots, potatoes,
+HarvestCraft's crops) one of the harvested crops is used instead. A hoe with Fortune in your main
+hand boosts the drops as usual.
+
+- Sneak while right-clicking to use the item in your hand on the crop instead.
+- Doesn't work in Adventure mode or on spawn-protected blocks, the same as breaking.
+- HarvestCraft tree fruit is left to HarvestCraft Trees, which has its own right-click harvesting.
+- Which crops count is the `reikosfarming:right_click_harvestable` block tag (it includes
+  `#minecraft:crops`), so modpacks can add other mods' crops with a data pack. The block must be a
+  vanilla-style `CropBlock`.
+- Switch it off with `rightClickHarvest = false` in `config/reikosfarming-common.toml`.
+
+### Iron Sickle
+
+Right-click a crop with an Iron Sickle to harvest and replant every ripe crop in the 3×3 square
+around it, using one durability per swing. Unripe crops are left alone, and clicking the farmland
+under a crop works too. It harvests the same crops as bare-hand right-click harvest and keeps
+working if that is switched off.
+
+- Recipe: three iron ingots and a stick, shaped like a curved blade on a handle
+  (` II` / `  I` / `S  `). It shows up in the recipe book once you have an iron ingot.
+- 250 durability, repaired with iron ingots. Takes Unbreaking, Mending and Fortune (Fortune adds
+  crop drops).
+- Found in the Tools & Utilities creative tab.
+- Set its reach with `sickleRadius` in `config/reikosfarming-common.toml`: 1 = 3×3 (default),
+  2 = 5×5, 3 = 7×7.
+
+### Watering Can
+
+Right-click a water source to fill the can (the water source stays). Then hold right-click while
+looking at crops to water the 3×3 patch you're looking at:
+
+- Farmland in the patch is fully hydrated, as if it were next to water.
+- Each crop has a 25% chance per pour (five pours a second) to get an extra growth tick. That's
+  the same tick that grows crops naturally, so stages aren't skipped, just reached sooner.
+- A full can holds 100 pours, about 20 seconds of watering. The blue bar shows how much is left.
+- Recipe: four copper ingots around a bucket (`C  ` / `CBC` / ` C `), unlocked by a copper ingot.
+  In the Tools & Utilities creative tab.
+
+### Sprinkler
+
+Place a sprinkler in water, for example the water hole in the middle of a classic 9×9 field.
+Once a second it waters the 9×9 area around it (one block up and down): farmland is hydrated and
+each crop has a 5% chance to get an extra growth tick, which makes crops grow about four times
+as fast. It does nothing out of water. Breaks with a pickaxe or by hand and drops itself.
+
+- Recipe: copper head on an iron pipe (` C ` / `CIC` / ` I `), unlocked by a copper ingot.
+  In the Functional Blocks creative tab.
+
+Both work on the plants in the `reikosfarming:waterable` block tag: `#minecraft:crops`,
+`#minecraft:saplings`, sweet berries, sugar cane, cocoa, bamboo, and HarvestCraft's crops and tree
+fruit. The growth chances and the sprinkler's reach can be changed in
+`config/reikosfarming-common.toml` (`wateringCanGrowthChance`, `sprinklerRadius`,
+`sprinklerGrowthChance`).
+
+### Produce Crate
+
+A wooden crate for one kind of crop. It holds 32 stacks (2,048 carrots; a chest holds 27 stacks)
+and shows what's inside, and how many, on its front, so a wall of crates reads like a market stall.
+
+- Right-click holding a crop to put that stack in. Right-click again straight away to put in
+  every matching crop from your inventory.
+- Right-click with an empty hand to take a stack out. Sneak and right-click (empty hand, or
+  holding the same crop) to take one.
+- Hoppers, item pipes and other mods' machines can fill and empty it, and a comparator reads how
+  full it is.
+- Break it with an axe and it keeps its contents, like a shulker box; the tooltip shows them.
+- It takes anything in the `reikosfarming:crate_storable` item tag: `#c:crops`, `#c:seeds`,
+  apples, melon slices, sweet and glow berries, poisonous potatoes, and HarvestCraft's `#c:fruits`,
+  `#c:vegetables`, `#c:berries`, `#c:nuts` and `#c:grain`. Items with extra data, such as a custom
+  name, are left out so nothing is lost.
+- Recipe: a chest framed with planks and sticks (`PSP` / `SCS` / `PSP`), unlocked by a chest.
+  In the Functional Blocks creative tab.
+
+### Seed Bag
+
+A leather bag that holds 8 stacks of one kind of seed and plants a 3×3 patch in one click.
+
+- Fill it like a bundle: in your inventory, right-click seeds onto the bag, or pick up the bag
+  and right-click it onto seeds. Right-click the bag with nothing held to take a stack out.
+- Use it on farmland, or on a crop growing in farmland, to plant every empty spot in the 3×3
+  around it. A nearly empty bag plants the middle first. The green bar shows how full it is.
+- It takes anything in the `reikosfarming:seed_bag_seeds` item tag that plants a block:
+  `#c:seeds`, `#minecraft:villager_plantable_seeds` (so potatoes and carrots too), and every
+  HarvestCraft seed.
+- Recipe: string over three leather (` S ` / `L L` / ` L `), unlocked by leather. In the Tools &
+  Utilities creative tab.
+
+## Working with Pam's HarvestCraft 2
+
+HarvestCraft 2 for 1.21.1 NeoForge comes as four separate mods. All four are declared as
+**optional** dependencies, so players can install any mix of them, or none.
+
+| Module | Mod ID | Version tested | Download |
+|---|---|---|---|
+| Food Core | `pamhc2foodcore` | 1.0.2 | [Modrinth](https://modrinth.com/mod/pams-harvestcraft-2-food-core) |
+| Crops | `pamhc2crops` | 1.0.0 | [Modrinth](https://modrinth.com/mod/pams-harvestcraft-2-crops) |
+| Trees | `pamhc2trees` | 1.0.4 | [Modrinth](https://modrinth.com/mod/pams-harvestcraft-2-trees) |
+| Food Extended | `pamhc2foodextended` | 1.0.0 | [Modrinth](https://modrinth.com/mod/pams-harvestcraft-2-food-extended) |
+
+### In the dev environment
+
+With `harvestcraft_in_dev=true` in `gradle.properties` (the default), Gradle downloads all four
+modules from Modrinth and loads them in `runClient`, `runServer` and `runGameTestServer`. They are
+never packed into this mod's jar. To test without them, set it to `false`, or run once with
+`./gradlew runClient -Pharvestcraft_in_dev=false`.
+
+### Use tags, not item IDs
+
+The mod does not compile against HarvestCraft's code. Instead it uses the shared `c:` item tags
+that HarvestCraft fills in. That keeps it working when HarvestCraft is missing, and also picks up
+crops from vanilla and other farming mods that use the same tags.
+
+| Tag | What is in it | Example from HarvestCraft |
+|---|---|---|
+| `c:crops`, `c:crops/<name>` | harvested crops | `c:crops/tomato` → `pamhc2crops:tomatoitem` |
+| `c:seeds`, `c:seeds/<name>` | plantable seeds | `c:seeds/tomato` → `pamhc2crops:tomatoseeditem` |
+| `c:fruits`, `c:fruits/<name>` | fruits (crops and trees) | `c:fruits/banana` |
+| `c:vegetables`, `c:berries`, `c:nuts`, `c:grain` | groupings | `c:nuts/almond` |
+| `c:tool_cuttingboard`, `c:tool_pot`, `c:tool_skillet`, `c:tool_saucepan`, `c:tool_bakeware`, `c:tool_mixingbowl`, `c:tool_juicer`, `c:tool_grinder`, `c:tool_roller` | Food Core cooking tools | `c:tool_cuttingboard` → `pamhc2foodcore:cuttingboarditem` |
+
+Item IDs follow the pattern `pamhc2crops:<name>item` and `pamhc2crops:<name>seeditem`; crop
+blocks are `pamhc2crops:pam<name>crop` and are ordinary vanilla `CropBlock`s, so anything that
+handles vanilla crops handles HarvestCraft's too.
+
+Worth knowing: HarvestCraft uses its own `c:fruits` / `c:vegetables` tags rather than NeoForge's
+`c:foods/fruit` / `c:foods/vegetable`. On its own it also leaves its crop blocks out of
+`minecraft:crops`, which the tag fixes above take care of.
+
+In Java code, check before using a HarvestCraft feature:
+
+```java
+if (HarvestCraftCompat.isEnabled()) { ... }                      // any module, and not turned off in config
+if (HarvestCraftCompat.isLoaded(HarvestCraftCompat.CROPS)) { ... } // a specific module
+```
+
+In data files (recipes, loot modifiers, and so on), load a file only when HarvestCraft is present:
+
+```json
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "pamhc2foodcore" }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [ { "tag": "c:tool_cuttingboard" }, { "tag": "c:crops/tomato" } ],
+  "result": { "id": "reikosfarming:example_item" }
+}
+```
+
+## Releases
+
+Publishing a release on GitHub runs the **Release** workflow, which builds the mod at the release's
+tag and attaches the jar to the release. The jar's version number comes from `mod_version` in
+`gradle.properties`, so bump it before tagging a new release.
+
+## Licence
+
+Set to **All Rights Reserved** for now (`mod_license` in `gradle.properties`). Change it there,
+and add a `LICENSE` file, if you want to open-source the mod.

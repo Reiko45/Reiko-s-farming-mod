@@ -1,0 +1,31 @@
+{
+  "values": [
+    "#c:crops",
+    "#c:seeds",
+    "minecraft:apple",
+    "minecraft:melon_slice",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "minecraft:poisonous_potato",
+    {
+      "id": "#c:fruits",
+      "required": false
+    },
+    {
+      "id": "#c:vegetables",
+      "required": false
+    },
+    {
+      "id": "#c:berries",
+      "required": false
+    },
+    {
+      "id": "#c:nuts",
+      "required": false
+    },
+    {
+      "id": "#c:grain",
+      "required": false
+    }
+  ]
+}

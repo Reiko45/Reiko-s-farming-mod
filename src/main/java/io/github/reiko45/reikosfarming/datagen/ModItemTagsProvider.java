@@ -1,0 +1,51 @@
+package io.github.reiko45.reikosfarming.datagen;
+
+import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.tags.ModTags;
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+
+/** Item tags that belong to this mod, in its own data. */
+public final class ModItemTagsProvider extends ItemTagsProvider {
+    public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup,
+            CompletableFuture<TagLookup<Block>> blockTags, ExistingFileHelper existingFiles) {
+        super(output, lookup, blockTags, ReikosFarming.MOD_ID, existingFiles);
+    }
+
+    @Override
+    protected void addTags(HolderLookup.Provider provider) {
+        // Lets the sickle take Unbreaking and Mending, and Fortune for extra crop drops.
+        tag(ItemTags.DURABILITY_ENCHANTABLE).add(ModRegistries.IRON_SICKLE.get());
+        tag(ItemTags.MINING_LOOT_ENCHANTABLE).add(ModRegistries.IRON_SICKLE.get());
+        // Shared tag other mods use to recognise tools.
+        tag(Tags.Items.TOOLS).add(ModRegistries.IRON_SICKLE.get());
+
+        // What a Produce Crate holds: every crop and seed, the vanilla fruit and berries, and
+        // HarvestCraft's fruit, vegetable, berry, nut and grain groups (when HarvestCraft is there).
+        tag(ModTags.Items.CRATE_STORABLE)
+                .addTag(Tags.Items.CROPS)
+                .addTag(Tags.Items.SEEDS)
+                .add(Items.APPLE, Items.MELON_SLICE, Items.SWEET_BERRIES, Items.GLOW_BERRIES, Items.POISONOUS_POTATO)
+                .addOptionalTag(ModTags.Items.FRUITS.location())
+                .addOptionalTag(ModTags.Items.VEGETABLES.location())
+                .addOptionalTag(ModTags.Items.BERRIES.location())
+                .addOptionalTag(ModTags.Items.NUTS.location())
+                .addOptionalTag(ModTags.Items.GRAIN.location());
+
+        // What a Seed Bag holds: seeds, plus potatoes, carrots and anything else villagers plant.
+        // HarvestCraft's seeds are also listed directly, so the bag takes them even when the
+        // HarvestCraft Tag Fixes pack is turned off.
+        var seedBagSeeds = tag(ModTags.Items.SEED_BAG_SEEDS)
+                .addTag(Tags.Items.SEEDS)
+                .addTag(ItemTags.VILLAGER_PLANTABLE_SEEDS);
+        HarvestCraftTagsProviders.seedItems().forEach(seedBagSeeds::addOptional);
+    }
+}

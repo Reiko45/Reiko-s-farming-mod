@@ -1,0 +1,48 @@
+package io.github.reiko45.reikosfarming;
+
+import com.mojang.logging.LogUtils;
+import io.github.reiko45.reikosfarming.block.ProduceCrateBlock;
+import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
+import io.github.reiko45.reikosfarming.compat.HarvestCraftTagFixes;
+import io.github.reiko45.reikosfarming.datagen.ModDataGenerators;
+import io.github.reiko45.reikosfarming.feature.RightClickHarvest;
+import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import org.slf4j.Logger;
+
+/**
+ * Entry point for Reiko's Farming. NeoForge constructs this class once when the mod loads.
+ */
+@Mod(ReikosFarming.MOD_ID)
+public final class ReikosFarming {
+    /** Must match {@code mod_id} in gradle.properties. */
+    public static final String MOD_ID = "reikosfarming";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public ReikosFarming(IEventBus modEventBus, ModContainer modContainer) {
+        ModRegistries.register(modEventBus);
+        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+
+        modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(HarvestCraftTagFixes::addPackFinders);
+        modEventBus.addListener(ModDataGenerators::gatherData);
+        NeoForge.EVENT_BUS.addListener(HarvestCraftCompat::onServerStarted);
+        NeoForge.EVENT_BUS.addListener(RightClickHarvest::onRightClickBlock);
+        NeoForge.EVENT_BUS.addListener(ProduceCrateBlock::onRightClickBlock);
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        HarvestCraftCompat.logDetectedModules();
+    }
+
+    /** Builds a resource location in this mod's namespace, e.g. {@code reikosfarming:watering_can}. */
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    }
+}

@@ -1,0 +1,85 @@
+package io.github.reiko45.reikosfarming.tags;
+
+import io.github.reiko45.reikosfarming.ReikosFarming;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+
+/**
+ * Item tags this mod reads. Using tags instead of item IDs is what lets the mod work with
+ * Pam's HarvestCraft 2 without depending on it: HarvestCraft fills these {@code c:} tags in,
+ * and so do vanilla (through NeoForge) and many other farming mods.
+ *
+ * <p>For NeoForge's own convention tags, such as {@code c:foods/fruit}, use
+ * {@link net.neoforged.neoforge.common.Tags.Items} instead.
+ */
+public final class ModTags {
+    private ModTags() {
+    }
+
+    public static final class Blocks {
+        /** Crops that right-click harvesting works on. Must also be a ripe CropBlock. */
+        public static final TagKey<Block> RIGHT_CLICK_HARVESTABLE = BlockTags.create(ReikosFarming.id("right_click_harvestable"));
+        /** Plants that watering cans and sprinklers help grow. */
+        public static final TagKey<Block> WATERABLE = BlockTags.create(ReikosFarming.id("waterable"));
+
+        private Blocks() {
+        }
+    }
+
+    public static final class Items {
+        /** What a Produce Crate holds: crops, fruit, vegetables, berries, nuts and seeds. */
+        public static final TagKey<Item> CRATE_STORABLE = ItemTags.create(ReikosFarming.id("crate_storable"));
+        /** What a Seed Bag holds and plants. Only items that plant a block are taken. */
+        public static final TagKey<Item> SEED_BAG_SEEDS = ItemTags.create(ReikosFarming.id("seed_bag_seeds"));
+
+        /** Every harvested crop, e.g. HarvestCraft's tomato is in {@code c:crops/tomato}. */
+        public static final TagKey<Item> CROPS = common("crops");
+        /** Every plantable seed, e.g. {@code c:seeds/tomato}. */
+        public static final TagKey<Item> SEEDS = common("seeds");
+
+        // Groupings that HarvestCraft 2 uses (note: these are not NeoForge's c:foods/... tags).
+        public static final TagKey<Item> FRUITS = common("fruits");
+        public static final TagKey<Item> VEGETABLES = common("vegetables");
+        public static final TagKey<Item> BERRIES = common("berries");
+        public static final TagKey<Item> NUTS = common("nuts");
+        public static final TagKey<Item> GRAIN = common("grain");
+
+        // HarvestCraft 2 Food Core cooking tools. Recipes use these as ingredients that are
+        // kept in the crafting grid.
+        public static final TagKey<Item> TOOL_CUTTING_BOARD = common("tool_cuttingboard");
+        public static final TagKey<Item> TOOL_POT = common("tool_pot");
+        public static final TagKey<Item> TOOL_SKILLET = common("tool_skillet");
+        public static final TagKey<Item> TOOL_SAUCEPAN = common("tool_saucepan");
+        public static final TagKey<Item> TOOL_BAKEWARE = common("tool_bakeware");
+        public static final TagKey<Item> TOOL_MIXING_BOWL = common("tool_mixingbowl");
+        public static final TagKey<Item> TOOL_JUICER = common("tool_juicer");
+        public static final TagKey<Item> TOOL_GRINDER = common("tool_grinder");
+        public static final TagKey<Item> TOOL_ROLLER = common("tool_roller");
+
+        private Items() {
+        }
+
+        /** {@code c:crops/<name>}, e.g. {@code crop("tomato")}. */
+        public static TagKey<Item> crop(String name) {
+            return common("crops/" + name);
+        }
+
+        /** {@code c:seeds/<name>}, e.g. {@code seed("tomato")}. */
+        public static TagKey<Item> seed(String name) {
+            return common("seeds/" + name);
+        }
+
+        /** {@code c:fruits/<name>}, e.g. {@code fruit("banana")}. */
+        public static TagKey<Item> fruit(String name) {
+            return common("fruits/" + name);
+        }
+
+        private static TagKey<Item> common(String path) {
+            return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", path));
+        }
+    }
+}
