@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "reikosfarming:block/produce_crate_front",
+    "side": "reikosfarming:block/produce_crate_side",
+    "top": "reikosfarming:block/produce_crate_top"
+  }
+}

@@ -31,6 +31,11 @@ public final class ModTags {
     }
 
     public static final class Items {
+        /** What a Produce Crate holds: crops, fruit, vegetables, berries, nuts and seeds. */
+        public static final TagKey<Item> CRATE_STORABLE = ItemTags.create(ReikosFarming.id("crate_storable"));
+        /** What a Seed Bag holds and plants. Only items that plant a block are taken. */
+        public static final TagKey<Item> SEED_BAG_SEEDS = ItemTags.create(ReikosFarming.id("seed_bag_seeds"));
+
         /** Every harvested crop, e.g. HarvestCraft's tomato is in {@code c:crops/tomato}. */
         public static final TagKey<Item> CROPS = common("crops");
         /** Every plantable seed, e.g. {@code c:seeds/tomato}. */

@@ -19,5 +19,11 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     protected void registerStatesAndModels() {
         // Same model in and out of water; the game draws the water around it.
         simpleBlockWithItem(ModRegistries.SPRINKLER.get(), models().getExistingFile(modLoc("block/sprinkler")));
+
+        // A box with a labelled front that turns to face the player who placed it.
+        var crate = models().orientable("produce_crate",
+                modLoc("block/produce_crate_side"), modLoc("block/produce_crate_front"), modLoc("block/produce_crate_top"));
+        horizontalBlock(ModRegistries.PRODUCE_CRATE.get(), crate);
+        simpleBlockItem(ModRegistries.PRODUCE_CRATE.get(), crate);
     }
 }

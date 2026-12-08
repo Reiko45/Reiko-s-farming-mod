@@ -7,6 +7,11 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 /** What this mod's blocks drop when broken. */
 public final class ModBlockLootProvider extends BlockLootSubProvider {
@@ -17,6 +22,14 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         dropSelf(ModRegistries.SPRINKLER.get());
+
+        // A broken crate keeps what was in it, like a shulker box.
+        Block crate = ModRegistries.PRODUCE_CRATE.get();
+        add(crate, LootTable.lootTable().withPool(applyExplosionCondition(crate, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(crate)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(ModRegistries.BULK_CONTENTS.get()))))));
     }
 
     @Override

@@ -35,5 +35,6 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         HarvestCraftTagsProviders.treeFruitBlocks().forEach(waterable::addOptional);
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModRegistries.SPRINKLER.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModRegistries.PRODUCE_CRATE.get());
     }
 }

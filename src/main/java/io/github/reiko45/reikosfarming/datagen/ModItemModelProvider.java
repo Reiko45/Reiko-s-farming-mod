@@ -17,5 +17,6 @@ public final class ModItemModelProvider extends ItemModelProvider {
         // "handheld" holds the item like a tool rather than flat like a plain item.
         handheldItem(ModRegistries.IRON_SICKLE.get());
         basicItem(ModRegistries.WATERING_CAN.get());
+        basicItem(ModRegistries.SEED_BAG.get());
     }
 }

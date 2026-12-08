@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/produce_crate",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/produce_crate"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/produce_crate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/produce_crate",
+      "y": 270
+    }
+  }
+}

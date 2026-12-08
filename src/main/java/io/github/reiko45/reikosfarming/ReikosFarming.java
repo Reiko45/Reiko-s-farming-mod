@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming;
 
 import com.mojang.logging.LogUtils;
+import io.github.reiko45.reikosfarming.block.ProduceCrateBlock;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftTagFixes;
 import io.github.reiko45.reikosfarming.datagen.ModDataGenerators;
@@ -33,6 +34,7 @@ public final class ReikosFarming {
         modEventBus.addListener(ModDataGenerators::gatherData);
         NeoForge.EVENT_BUS.addListener(HarvestCraftCompat::onServerStarted);
         NeoForge.EVENT_BUS.addListener(RightClickHarvest::onRightClickBlock);
+        NeoForge.EVENT_BUS.addListener(ProduceCrateBlock::onRightClickBlock);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

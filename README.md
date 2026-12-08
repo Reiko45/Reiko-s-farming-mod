@@ -31,7 +31,7 @@ Gradle project and the run configurations above appear automatically.
 ```
 src/main/java/io/github/reiko45/reikosfarming/
   ReikosFarming.java          mod entry point
-  ReikosFarmingClient.java    client-only setup (config screen)
+  ReikosFarmingClient.java    client-only setup (config screen, crate label renderer)
   Config.java                 common config (config/reikosfarming-common.toml)
   registry/ModRegistries.java where new blocks, items and creative tabs are registered
   tags/ModTags.java           the shared c: item tags the mod reads
@@ -42,6 +42,10 @@ src/main/java/io/github/reiko45/reikosfarming/
   item/WateringCanItem.java   the watering can
   block/SprinklerBlock.java   the sprinkler
   feature/Watering.java       watering logic shared by the can and the sprinkler
+  block/ProduceCrateBlock.java, ProduceCrateBlockEntity.java  the produce crate
+  client/ProduceCrateRenderer.java  draws the item and count on a crate's front
+  item/SeedBagItem.java       the seed bag
+  storage/BulkContents.java   "one item and a count", shared by the crate and the seed bag
   datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
 src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
@@ -133,6 +137,39 @@ Both work on the plants in the `reikosfarming:waterable` block tag: `#minecraft:
 fruit. The growth chances and the sprinkler's reach can be changed in
 `config/reikosfarming-common.toml` (`wateringCanGrowthChance`, `sprinklerRadius`,
 `sprinklerGrowthChance`).
+
+### Produce Crate
+
+A wooden crate for one kind of crop. It holds 32 stacks (2,048 carrots; a chest holds 27 stacks)
+and shows what's inside, and how many, on its front, so a wall of crates reads like a market stall.
+
+- Right-click holding a crop to put that stack in. Right-click again straight away to put in
+  every matching crop from your inventory.
+- Right-click with an empty hand to take a stack out. Sneak and right-click (empty hand, or
+  holding the same crop) to take one.
+- Hoppers, item pipes and other mods' machines can fill and empty it, and a comparator reads how
+  full it is.
+- Break it with an axe and it keeps its contents, like a shulker box; the tooltip shows them.
+- It takes anything in the `reikosfarming:crate_storable` item tag: `#c:crops`, `#c:seeds`,
+  apples, melon slices, sweet and glow berries, poisonous potatoes, and HarvestCraft's `#c:fruits`,
+  `#c:vegetables`, `#c:berries`, `#c:nuts` and `#c:grain`. Items with extra data, such as a custom
+  name, are left out so nothing is lost.
+- Recipe: a chest framed with planks and sticks (`PSP` / `SCS` / `PSP`), unlocked by a chest.
+  In the Functional Blocks creative tab.
+
+### Seed Bag
+
+A leather bag that holds 8 stacks of one kind of seed and plants a 3×3 patch in one click.
+
+- Fill it like a bundle: in your inventory, right-click seeds onto the bag, or pick up the bag
+  and right-click it onto seeds. Right-click the bag with nothing held to take a stack out.
+- Use it on farmland, or on a crop growing in farmland, to plant every empty spot in the 3×3
+  around it. A nearly empty bag plants the middle first. The green bar shows how full it is.
+- It takes anything in the `reikosfarming:seed_bag_seeds` item tag that plants a block:
+  `#c:seeds`, `#minecraft:villager_plantable_seeds` (so potatoes and carrots too), and every
+  HarvestCraft seed.
+- Recipe: string over three leather (` S ` / `L L` / ` L `), unlocked by leather. In the Tools &
+  Utilities creative tab.
 
 ## Working with Pam's HarvestCraft 2
 

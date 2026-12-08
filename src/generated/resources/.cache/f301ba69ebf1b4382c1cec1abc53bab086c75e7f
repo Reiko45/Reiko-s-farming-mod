@@ -1,4 +1,6 @@
-// 1.21.1	2026-12-08T20:36:41.309357207	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-08T21:58:26.695043039	Tags for minecraft:item mod id reikosfarming
 5180c15498e49c5a0e0ac5ed596d3f38cd802dc8 data/c/tags/item/tools.json
 5180c15498e49c5a0e0ac5ed596d3f38cd802dc8 data/minecraft/tags/item/enchantable/durability.json
 5180c15498e49c5a0e0ac5ed596d3f38cd802dc8 data/minecraft/tags/item/enchantable/mining_loot.json
+54e8647b82633d04eaf169a1c4c28ed86410ed68 data/reikosfarming/tags/item/crate_storable.json
+51be688976a1068f3c2b8908bcb2b3956d80799a data/reikosfarming/tags/item/seed_bag_seeds.json

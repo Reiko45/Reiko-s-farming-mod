@@ -20,5 +20,15 @@
   "reikosfarming.configuration.sprinklerRadius": "Sprinkler reach",
   "reikosfarming.configuration.sprinklerRadius.tooltip": "Blocks to each side a sprinkler waters: 4 is a 9x9 square.",
   "reikosfarming.configuration.sprinklerGrowthChance": "Sprinkler growth chance",
-  "reikosfarming.configuration.sprinklerGrowthChance.tooltip": "Chance each second that each crop near a sprinkler gets an extra growth tick."
+  "reikosfarming.configuration.sprinklerGrowthChance.tooltip": "Chance each second that each crop near a sprinkler gets an extra growth tick.",
+  "block.reikosfarming.produce_crate": "Produce Crate",
+  "block.reikosfarming.produce_crate.hint": "Holds 32 stacks of one crop. Right-click to put in or take out.",
+  "block.reikosfarming.produce_crate.contents": "%s: %s / %s",
+  "block.reikosfarming.produce_crate.full": "%s: %s / %s (full)",
+  "block.reikosfarming.produce_crate.holds": "This crate holds %s",
+  "block.reikosfarming.produce_crate.empty": "This crate is empty",
+  "item.reikosfarming.seed_bag": "Seed Bag",
+  "item.reikosfarming.seed_bag.contents": "%s: %s / %s",
+  "item.reikosfarming.seed_bag.hint": "Right-click seeds onto it to fill. Use on farmland to plant 3x3.",
+  "tooltip.reikosfarming.empty": "Empty"
 }

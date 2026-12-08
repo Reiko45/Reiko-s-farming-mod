@@ -1,9 +1,14 @@
 package io.github.reiko45.reikosfarming.registry;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.block.ProduceCrateBlock;
+import io.github.reiko45.reikosfarming.block.ProduceCrateBlockEntity;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
+import io.github.reiko45.reikosfarming.item.ProduceCrateItem;
+import io.github.reiko45.reikosfarming.item.SeedBagItem;
 import io.github.reiko45.reikosfarming.item.SickleItem;
 import io.github.reiko45.reikosfarming.item.WateringCanItem;
+import io.github.reiko45.reikosfarming.storage.BulkContents;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -13,9 +18,13 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -30,6 +39,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModRegistries {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ReikosFarming.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ReikosFarming.MOD_ID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ReikosFarming.MOD_ID);
     public static final DeferredRegister.DataComponents DATA_COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ReikosFarming.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
@@ -42,6 +53,11 @@ public final class ModRegistries {
             DATA_COMPONENTS.registerComponentType("water",
                     builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** What a seed bag, or a produce crate that was broken, holds: one item and a count. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<BulkContents>> BULK_CONTENTS =
+            DATA_COMPONENTS.registerComponentType("bulk_contents",
+                    builder -> builder.persistent(BulkContents.CODEC).networkSynchronized(BulkContents.STREAM_CODEC));
+
     // --- Blocks
 
     public static final DeferredBlock<SprinklerBlock> SPRINKLER = BLOCKS.register("sprinkler",
@@ -50,6 +66,21 @@ public final class ModRegistries {
                     .strength(1.5F, 6.0F)
                     .sound(SoundType.COPPER)
                     .noOcclusion()));
+
+    public static final DeferredBlock<ProduceCrateBlock> PRODUCE_CRATE = BLOCKS.register("produce_crate",
+            () -> new ProduceCrateBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.5F)
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava()));
+
+    // --- Block entities (blocks that store data)
+
+    @SuppressWarnings("DataFlowIssue") // The data fixer type is null for modded block entities.
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ProduceCrateBlockEntity>> PRODUCE_CRATE_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("produce_crate",
+                    () -> BlockEntityType.Builder.of(ProduceCrateBlockEntity::new, PRODUCE_CRATE.get()).build(null));
 
     // --- Items
 
@@ -62,23 +93,39 @@ public final class ModRegistries {
 
     public static final DeferredItem<BlockItem> SPRINKLER_ITEM = ITEMS.registerSimpleBlockItem(SPRINKLER);
 
+    public static final DeferredItem<ProduceCrateItem> PRODUCE_CRATE_ITEM = ITEMS.register("produce_crate",
+            () -> new ProduceCrateItem(PRODUCE_CRATE.get(), new Item.Properties()));
+
+    public static final DeferredItem<SeedBagItem> SEED_BAG = ITEMS.register("seed_bag",
+            () -> new SeedBagItem(new Item.Properties().stacksTo(1)));
+
     private ModRegistries() {
     }
 
     public static void register(IEventBus modEventBus) {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
+        BLOCK_ENTITY_TYPES.register(modEventBus);
         DATA_COMPONENTS.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
         modEventBus.addListener(ModRegistries::addToCreativeTabs);
+        modEventBus.addListener(ModRegistries::registerCapabilities);
+    }
+
+    /** Lets hoppers, pipes and other mods' machines put crops into crates and take them out. */
+    private static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PRODUCE_CRATE_BLOCK_ENTITY.get(),
+                (crate, side) -> crate.getItemHandler());
     }
 
     private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(IRON_SICKLE);
             event.accept(WATERING_CAN);
+            event.accept(SEED_BAG);
         } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(SPRINKLER_ITEM);
+            event.accept(PRODUCE_CRATE_ITEM);
         }
     }
 }
