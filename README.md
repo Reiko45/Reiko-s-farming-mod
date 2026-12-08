@@ -55,6 +55,9 @@ src/main/java/io/github/reiko45/reikosfarming/
   item/FertilizerItem.java    fertilizer (3x3 bone meal for crops)
   block/ScarecrowBlock.java, feature/Scarecrows.java  the scarecrow and what it guards
   block/GreenhouseGlassBlock.java, feature/Greenhouse.java  greenhouse glass and its growth boost
+  block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
+  quality/                    crop quality: the quality component, the loot modifier, food values
+  client/QualityClient.java   the quality star on items and the tooltip line
   datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
 src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
@@ -169,8 +172,9 @@ and shows what's inside, and how many, on its front, so a wall of crates reads l
 - Break it with an axe and it keeps its contents, like a shulker box; the tooltip shows them.
 - It takes anything in the `reikosfarming:crate_storable` item tag: `#c:crops`, `#c:seeds`,
   apples, melon slices, sweet and glow berries, poisonous potatoes, and HarvestCraft's `#c:fruits`,
-  `#c:vegetables`, `#c:berries`, `#c:nuts` and `#c:grain`. Items with extra data, such as a custom
-  name, are left out so nothing is lost.
+  `#c:vegetables`, `#c:berries`, `#c:nuts` and `#c:grain`. Silver and gold quality produce goes
+  in too, as its own kind (a crate holds plain or gold carrots, not both), with a star on the
+  label. Items with other extra data, such as a custom name, are left out so nothing is lost.
 - Recipe: a chest framed with planks and sticks (`PSP` / `SCS` / `PSP`), unlocked by a chest.
   In the Functional Blocks creative tab.
 
@@ -256,6 +260,42 @@ anywhere up to 16 blocks above it, with nothing solid in between, is in a greenh
   block tag.
 - Recipe: 8 glass around bone meal makes 8 (`GGG` / `GBG` / `GGG`). In the Building Blocks
   creative tab.
+
+### Auto-Harvester
+
+An iron machine that harvests and replants ripe crops by itself. Every 2 seconds
+(`autoHarvesterInterval`) it picks every ripe crop within 4 blocks (`autoHarvesterRadius`, a
+9x9 square) on its own level and one block up or down, the same way right-click harvesting does,
+and keeps what it picks in 18 slots.
+
+- Right-click it to take everything out. Hoppers and pipes can pull from any side; nothing can be
+  put in. Comparators read how full it is.
+- A redstone signal pauses it, like a hopper: the lamp on its sides turns from green to red.
+- When every slot is in use it stops and leaves the crops on the plant until you empty it.
+- It works on everything right-click harvest works on (`reikosfarming:right_click_harvestable`),
+  so every HarvestCraft crop too, and its harvest can come out silver or gold quality.
+- Recipe: an iron sickle over a hopper in iron, with redstone (` S ` / `IHI` / `IRI`), unlocked
+  by the iron sickle. In the Functional Blocks creative tab.
+
+### Crop quality
+
+Ripe crops sometimes give silver or gold quality produce. Each food item from a ripe crop has a
+15% chance to be silver (`cropQualitySilverChance`) and a 5% chance to be gold
+(`cropQualityGoldChance`). It works however the crop is harvested: by hand, right-click, sickle
+or Auto-Harvester.
+
+- Silver fills you up a quarter more and gold half as much again (at least 1 and 2 more hunger
+  points), with saturation to match. A gold carrot gives 5 instead of 3.
+- Quality items show a silver or gold star in inventories and a line in their tooltip. Each
+  quality stacks with itself, not with plain produce.
+- Only food gets quality, and only plain food with no side effects: wheat, seeds and poisonous
+  potatoes stay as they are. Replanting always uses a plain item when there is one.
+- Crops are picked by the `reikosfarming:quality_crops` block tag (`#minecraft:crops` and every
+  HarvestCraft crop and tree fruit). It is done with a global loot modifier
+  (`reikosfarming:crop_quality`), so no loot tables are replaced. Set both chances to 0 to turn
+  it off.
+- Quality items carry the `reikosfarming:quality` component and their own `minecraft:food`
+  values, so food mods show the right numbers.
 
 ## Working with Pam's HarvestCraft 2
 

@@ -2,8 +2,10 @@ package io.github.reiko45.reikosfarming.feature;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.item.SickleItem;
+import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -82,6 +84,16 @@ public final class RightClickHarvest {
      * it adds drops. Returns false (and changes nothing) if the block is not a ripe, harvestable crop.
      */
     public static boolean harvest(ServerLevel level, BlockPos pos, BlockState state, @Nullable Player player, ItemStack tool) {
+        return harvest(level, pos, state, player, tool, stack -> Block.popResource(level, pos, stack));
+    }
+
+    /**
+     * Like {@link #harvest(ServerLevel, BlockPos, BlockState, Player, ItemStack)}, but hands each
+     * drop to {@code drops} instead of dropping it on the ground. The Auto-Harvester uses this to
+     * keep what it harvests.
+     */
+    public static boolean harvest(ServerLevel level, BlockPos pos, BlockState state, @Nullable Player player, ItemStack tool,
+            Consumer<ItemStack> dropSink) {
         if (!isRipeHarvestableCrop(state)) {
             return false;
         }
@@ -98,7 +110,7 @@ public final class RightClickHarvest {
         level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state)); // break sound and particles
         level.setBlock(pos, newState, Block.UPDATE_ALL);
         level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, newState));
-        drops.forEach(stack -> Block.popResource(level, pos, stack));
+        drops.stream().filter(stack -> !stack.isEmpty()).forEach(dropSink);
 
         if (player != null) {
             player.awardStat(Stats.BLOCK_MINED.get(crop));
@@ -107,7 +119,12 @@ public final class RightClickHarvest {
         return true;
     }
 
+    /** Uses up one matching drop, a plain one if there is one, so quality produce is kept. */
     private static boolean takeOne(List<ItemStack> drops, Predicate<ItemStack> filter) {
+        return takeFirst(drops, filter.and(stack -> CropQuality.get(stack) == null)) || takeFirst(drops, filter);
+    }
+
+    private static boolean takeFirst(List<ItemStack> drops, Predicate<ItemStack> filter) {
         for (ItemStack stack : drops) {
             if (!stack.isEmpty() && filter.test(stack)) {
                 stack.shrink(1);

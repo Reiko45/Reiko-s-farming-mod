@@ -34,7 +34,12 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         HarvestCraftTagsProviders.cropBlocks().forEach(waterable::addOptional);
         HarvestCraftTagsProviders.treeFruitBlocks().forEach(waterable::addOptional);
 
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModRegistries.SPRINKLER.get());
+        // Crops whose ripe harvest can come out silver or gold quality.
+        var qualityCrops = tag(ModTags.Blocks.QUALITY_CROPS).addTag(BlockTags.CROPS);
+        HarvestCraftTagsProviders.cropBlocks().forEach(qualityCrops::addOptional);
+        HarvestCraftTagsProviders.treeFruitBlocks().forEach(qualityCrops::addOptional);
+
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModRegistries.SPRINKLER.get(), ModRegistries.AUTO_HARVESTER.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModRegistries.PRODUCE_CRATE.get(), ModRegistries.SEED_MAKER.get(),
                 ModRegistries.COMPOST_BIN.get(), ModRegistries.SCARECROW.get());
         tag(ModTags.Blocks.GREENHOUSE_GLASS).add(ModRegistries.GREENHOUSE_GLASS.get());

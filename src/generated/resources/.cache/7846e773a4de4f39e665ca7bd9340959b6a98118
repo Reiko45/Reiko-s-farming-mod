@@ -1,10 +1,13 @@
-// 1.21.1	2026-12-08T22:53:21.967312028	Block States: reikosfarming
+// 1.21.1	2026-12-08T23:06:24.378024415	Block States: reikosfarming
+21475431c3213822b3b3bdad2e25145bcd3a3cec assets/reikosfarming/blockstates/auto_harvester.json
 737d58444865b6d33e00939a73e0a65671c4cf47 assets/reikosfarming/blockstates/compost_bin.json
 d39656b9be9f03fe3dd0683c3b9d6ce15afaf5b8 assets/reikosfarming/blockstates/greenhouse_glass.json
 245ca326291498c464b0bbb5c1635d1e36c2e32d assets/reikosfarming/blockstates/produce_crate.json
 3cbd8d986d765f454299871e0e73b256b7b3fc43 assets/reikosfarming/blockstates/scarecrow.json
 af5431bf9c114d70dfddb8b3a2fb1381aee37d6e assets/reikosfarming/blockstates/seed_maker.json
 89001554bb473fd87c9ed6a248b356434abe7bfe assets/reikosfarming/blockstates/sprinkler.json
+5e76dd776856c7f24f0476f3027211fc7113e552 assets/reikosfarming/models/block/auto_harvester.json
+76ecbc0aa60d4d2e494d262670732c7ab7ea9821 assets/reikosfarming/models/block/auto_harvester_off.json
 5307cf85973bbfb7ae840e2ceefd43418dd4a993 assets/reikosfarming/models/block/compost_bin.json
 24161adb2d1ebaf0553d56fdf5ab46a0530c64ed assets/reikosfarming/models/block/compost_bin_contents1.json
 5322d83c33736069435fe75b48187d1f44abe964 assets/reikosfarming/models/block/compost_bin_contents2.json
@@ -18,6 +21,7 @@ ca724bb0d68fdd58512c54e0fbd8fb733f55db2d assets/reikosfarming/models/block/green
 bfc191ca1ffae947e2a9245e09d42ddf5b2ef886 assets/reikosfarming/models/block/produce_crate.json
 b5430f14c006383ea7d762611076fd852b95b5a6 assets/reikosfarming/models/block/seed_maker.json
 330ffa750a9c87ccaaabddd1c2c9e76f22087da0 assets/reikosfarming/models/block/seed_maker_on.json
+b9cc20ec223f5ab9382270b2385e11c0f6cf5dfd assets/reikosfarming/models/item/auto_harvester.json
 a0654381c230094f18e174fb1d10661f23158a1c assets/reikosfarming/models/item/compost_bin.json
 0f2bcd4a329bf4d56746156d292bb8cb16796758 assets/reikosfarming/models/item/greenhouse_glass.json
 560fbdc6dfcc0cde74a9eba44314fbc76018bd60 assets/reikosfarming/models/item/produce_crate.json

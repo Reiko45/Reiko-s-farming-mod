@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sickle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:iron_sickle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:auto_harvester"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sickle"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:auto_harvester"
+    ]
+  }
+}

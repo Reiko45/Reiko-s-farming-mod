@@ -63,6 +63,23 @@ public final class Config {
                     "0.25 makes crops on wet farmland grow about 1.5 times as fast, and dry or crowded crops much faster.")
             .defineInRange("greenhouseGrowthChance", 0.25, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue AUTO_HARVESTER_RADIUS = BUILDER
+            .comment("How far the Auto-Harvester reaches to each side: 4 is a 9x9 square.")
+            .defineInRange("autoHarvesterRadius", 4, 1, 8);
+
+    public static final ModConfigSpec.IntValue AUTO_HARVESTER_INTERVAL = BUILDER
+            .comment("Ticks between the Auto-Harvester's sweeps (20 ticks is one second).")
+            .defineInRange("autoHarvesterInterval", 40, 10, 1200);
+
+    public static final ModConfigSpec.DoubleValue CROP_QUALITY_SILVER_CHANCE = BUILDER
+            .comment("Chance that each food item from a ripe crop is silver quality (a quarter more food).",
+                    "Set both quality chances to 0 to turn crop quality off.")
+            .defineInRange("cropQualitySilverChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue CROP_QUALITY_GOLD_CHANCE = BUILDER
+            .comment("Chance that each food item from a ripe crop is gold quality (half as much food again).")
+            .defineInRange("cropQualityGoldChance", 0.05, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

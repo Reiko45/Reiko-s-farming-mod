@@ -1,11 +1,13 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.block.AutoHarvesterBlock;
 import io.github.reiko45.reikosfarming.block.CompostBinBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
+import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /**
@@ -36,6 +38,16 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModRegistries.SEED_MAKER.get(),
                 state -> state.getValue(SeedMakerBlock.WORKING) ? seedMakerOn : seedMaker);
         simpleBlockItem(ModRegistries.SEED_MAKER.get(), seedMaker);
+
+        // An iron box with a sickle on each side and a grate on top. The lamp on the sides is green
+        // while it works and red while a redstone signal pauses it.
+        var harvester = models().cubeBottomTop("auto_harvester", modLoc("block/auto_harvester_side"),
+                modLoc("block/auto_harvester_bottom"), modLoc("block/auto_harvester_top"));
+        var harvesterOff = models().cubeBottomTop("auto_harvester_off", modLoc("block/auto_harvester_side_off"),
+                modLoc("block/auto_harvester_bottom"), modLoc("block/auto_harvester_top"));
+        getVariantBuilder(ModRegistries.AUTO_HARVESTER.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(AutoHarvesterBlock.POWERED) ? harvesterOff : harvester).build());
+        simpleBlockItem(ModRegistries.AUTO_HARVESTER.get(), harvester);
 
         // The compost bin reuses the shape of the vanilla composter's models with its own
         // textures: the bin, then a layer of compost that rises with the fill level.

@@ -100,7 +100,7 @@ public class ProduceCrateBlock extends BaseEntityBlock {
         BulkContents contents = crate.contents();
 
         // Sneaking while holding the crop that is inside: take one out (see onRightClickBlock).
-        if (player.isSecondaryUseActive() && !contents.isEmpty() && stack.is(contents.item())) {
+        if (player.isSecondaryUseActive() && contents.matches(stack)) {
             return takeOut(crate, level, pos, player, hand, 1)
                     ? ItemInteractionResult.sidedSuccess(level.isClientSide())
                     : ItemInteractionResult.CONSUME;
@@ -212,7 +212,7 @@ public class ProduceCrateBlock extends BaseEntityBlock {
         }
         BulkContents contents = crate.contents();
         ItemStack held = event.getItemStack();
-        if (!contents.isEmpty() && (held.isEmpty() || held.is(contents.item()))) {
+        if (!contents.isEmpty() && (held.isEmpty() || contents.matches(held))) {
             event.setUseBlock(TriState.TRUE);
         }
     }
