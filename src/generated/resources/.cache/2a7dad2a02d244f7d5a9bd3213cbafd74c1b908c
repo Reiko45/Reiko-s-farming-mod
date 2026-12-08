@@ -1,0 +1,4 @@
+// 1.21.1	2026-12-08T20:04:04.999920252	reikosfarming_harvestcraft_tag_fixes/Tags for minecraft:block mod id reikosfarming
+4c75f1dbc9a216a49cdf7a46f1bd4e56d1766b84 data/reikosfarming/datapacks/harvestcraft_tag_fixes/data/minecraft/tags/block/bee_growables.json
+14f91b98b69225fffa998c7a7c9273805156eba4 data/reikosfarming/datapacks/harvestcraft_tag_fixes/data/minecraft/tags/block/crops.json
+14f91b98b69225fffa998c7a7c9273805156eba4 data/reikosfarming/datapacks/harvestcraft_tag_fixes/data/minecraft/tags/block/maintains_farmland.json

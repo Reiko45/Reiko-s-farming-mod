@@ -36,11 +36,39 @@ src/main/java/io/github/reiko45/reikosfarming/
   registry/ModRegistries.java where new blocks, items and creative tabs are registered
   tags/ModTags.java           the shared c: item tags the mod reads
   compat/HarvestCraftCompat.java  checks which HarvestCraft 2 modules are installed
+  compat/HarvestCraftTagFixes.java  registers the HarvestCraft Tag Fixes data pack
+  datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
 src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
 src/main/resources/           textures, models, lang files, recipes, tags
 gradle.properties             versions, mod ID, name and licence
 ```
+
+## Features
+
+### HarvestCraft tag fixes
+
+When HarvestCraft 2 is installed, a built-in data pack, **HarvestCraft Tag Fixes**, makes its
+crops behave like vanilla crops:
+
+- **Bees** help HarvestCraft crops grow, and fruit on HarvestCraft trees (crop blocks go in
+  `minecraft:crops`, tree fruit in `minecraft:bee_growables`).
+- **Dry farmland** under a HarvestCraft crop stays farmland instead of turning back into dirt
+  (`minecraft:maintains_farmland`).
+- **Farmer villagers** pick up HarvestCraft seeds and plant them
+  (`minecraft:villager_plantable_seeds`).
+- Fills gaps in HarvestCraft's own tags: bok choy seeds go into `c:seeds`, avocado into
+  `c:fruits`, and cucumber into `c:salad_ingredients`.
+
+The pack is on by default in every world. Players can switch it off per world on the Data Packs
+screen or with `/datapack disable "mod/reikosfarming:data/reikosfarming/datapacks/harvestcraft_tag_fixes"`,
+or everywhere by setting `harvestcraftIntegration = false` in `config/reikosfarming-common.toml`.
+
+The tag lists are made by data generation from HarvestCraft's registered blocks and items, and
+saved in `src/generated/resources/data/reikosfarming/datapacks/harvestcraft_tag_fixes/`. After
+updating the HarvestCraft versions in `gradle.properties`, run `./gradlew runData` to pick up new
+crops, then `./gradlew runGameTestServer` to check them. Data generation stops with an error if
+HarvestCraft isn't loaded, so it can't wipe the lists by accident.
 
 ## Working with Pam's HarvestCraft 2
 
@@ -79,9 +107,9 @@ Item IDs follow the pattern `pamhc2crops:<name>item` and `pamhc2crops:<name>seed
 blocks are `pamhc2crops:pam<name>crop` and are ordinary vanilla `CropBlock`s, so anything that
 handles vanilla crops handles HarvestCraft's too.
 
-Two things worth knowing: HarvestCraft uses its own `c:fruits` / `c:vegetables` tags rather than
-NeoForge's `c:foods/fruit` / `c:foods/vegetable`, and its crop blocks are not in Minecraft's
-`minecraft:crops` block tag.
+Worth knowing: HarvestCraft uses its own `c:fruits` / `c:vegetables` tags rather than NeoForge's
+`c:foods/fruit` / `c:foods/vegetable`. On its own it also leaves its crop blocks out of
+`minecraft:crops`, which the tag fixes above take care of.
 
 In Java code, check before using a HarvestCraft feature:
 

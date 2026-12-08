@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming;
 
 import com.mojang.logging.LogUtils;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
+import io.github.reiko45.reikosfarming.compat.HarvestCraftTagFixes;
+import io.github.reiko45.reikosfarming.datagen.ModDataGenerators;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -26,6 +28,8 @@ public final class ReikosFarming {
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(HarvestCraftTagFixes::addPackFinders);
+        modEventBus.addListener(ModDataGenerators::gatherData);
         NeoForge.EVENT_BUS.addListener(HarvestCraftCompat::onServerStarted);
     }
 

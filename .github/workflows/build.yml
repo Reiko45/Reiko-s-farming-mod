@@ -24,6 +24,11 @@ jobs:
       - name: Build the mod
         run: ./gradlew build
 
+      - name: Check generated data is up to date
+        run: |
+          ./gradlew runData
+          git diff --exit-code -- src/generated || { echo "::error::src/generated is out of date. Run ./gradlew runData and commit the result."; exit 1; }
+
       - name: Run game tests with HarvestCraft 2 installed
         run: ./gradlew runGameTestServer
 

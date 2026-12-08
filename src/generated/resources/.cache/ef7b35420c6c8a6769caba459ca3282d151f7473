@@ -1,0 +1,5 @@
+// 1.21.1	2026-12-08T20:05:20.820016032	reikosfarming_harvestcraft_tag_fixes/Tags for minecraft:item mod id reikosfarming
+cf8483987771908fd5cba642473a6dc614ac5702 data/reikosfarming/datapacks/harvestcraft_tag_fixes/data/c/tags/item/fruits.json
+2e78d09add716d990b7b6a1320554705287aea57 data/reikosfarming/datapacks/harvestcraft_tag_fixes/data/c/tags/item/salad_ingredients.json
+998d06c84667935b1afff6c17e9dde672062fee5 data/reikosfarming/datapacks/harvestcraft_tag_fixes/data/c/tags/item/seeds.json
+998d06c84667935b1afff6c17e9dde672062fee5 data/reikosfarming/datapacks/harvestcraft_tag_fixes/data/minecraft/tags/item/villager_plantable_seeds.json
