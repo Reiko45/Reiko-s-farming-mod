@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
@@ -25,5 +26,14 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 modLoc("block/produce_crate_side"), modLoc("block/produce_crate_front"), modLoc("block/produce_crate_top"));
         horizontalBlock(ModRegistries.PRODUCE_CRATE.get(), crate);
         simpleBlockItem(ModRegistries.PRODUCE_CRATE.get(), crate);
+
+        // A wooden grinder with a hopper-like mouth; the front shows the grindstone turning while it works.
+        var seedMaker = models().orientableWithBottom("seed_maker", modLoc("block/seed_maker_side"),
+                modLoc("block/seed_maker_front"), mcLoc("block/oak_planks"), modLoc("block/seed_maker_top"));
+        var seedMakerOn = models().orientableWithBottom("seed_maker_on", modLoc("block/seed_maker_side"),
+                modLoc("block/seed_maker_front_on"), mcLoc("block/oak_planks"), modLoc("block/seed_maker_top"));
+        horizontalBlock(ModRegistries.SEED_MAKER.get(),
+                state -> state.getValue(SeedMakerBlock.WORKING) ? seedMakerOn : seedMaker);
+        simpleBlockItem(ModRegistries.SEED_MAKER.get(), seedMaker);
     }
 }

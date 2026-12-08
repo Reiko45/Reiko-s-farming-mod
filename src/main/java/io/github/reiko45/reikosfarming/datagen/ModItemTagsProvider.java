@@ -23,10 +23,14 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         // Lets the sickle take Unbreaking and Mending, and Fortune for extra crop drops.
-        tag(ItemTags.DURABILITY_ENCHANTABLE).add(ModRegistries.IRON_SICKLE.get());
-        tag(ItemTags.MINING_LOOT_ENCHANTABLE).add(ModRegistries.IRON_SICKLE.get());
+        var sickles = new net.minecraft.world.item.Item[] {ModRegistries.IRON_SICKLE.get(), ModRegistries.GOLDEN_SICKLE.get(),
+                ModRegistries.DIAMOND_SICKLE.get(), ModRegistries.NETHERITE_SICKLE.get()};
+        tag(ItemTags.DURABILITY_ENCHANTABLE).add(sickles);
+        tag(ItemTags.MINING_LOOT_ENCHANTABLE).add(sickles);
         // Shared tag other mods use to recognise tools.
-        tag(Tags.Items.TOOLS).add(ModRegistries.IRON_SICKLE.get());
+        tag(Tags.Items.TOOLS).add(sickles);
+        // Piglins like gold, so they like the golden sickle too.
+        tag(ItemTags.PIGLIN_LOVED).add(ModRegistries.GOLDEN_SICKLE.get());
 
         // What a Produce Crate holds: every crop and seed, the vanilla fruit and berries, and
         // HarvestCraft's fruit, vegetable, berry, nut and grain groups (when HarvestCraft is there).

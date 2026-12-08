@@ -1,0 +1,197 @@
+package io.github.reiko45.reikosfarming.client;
+
+import io.github.reiko45.reikosfarming.feature.Almanac;
+import io.github.reiko45.reikosfarming.feature.SeedMaking;
+import io.github.reiko45.reikosfarming.block.ProduceCrateBlockEntity;
+import io.github.reiko45.reikosfarming.item.SeedBagItem;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.screens.inventory.BookViewScreen;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+
+/**
+ * Builds the Farmer's Almanac pages and opens them in the vanilla book screen. Client only.
+ *
+ * <p>Pages: a title page, the basics, this mod's tools, a clickable index, then one page for each
+ * crop (more if the text runs long).
+ */
+public final class AlmanacBook {
+    /** The book screen's text area: 114 pixels wide, 14 lines tall. */
+    private static final int PAGE_WIDTH = 114;
+    private static final int PAGE_LINES = 14;
+    private static final int INDEX_LINES_PER_PAGE = 12;
+    private static final String KEY = "almanac.reikosfarming.";
+
+    private AlmanacBook() {
+    }
+
+    public static void open(Level level) {
+        Minecraft.getInstance().setScreen(new BookViewScreen(new BookViewScreen.BookAccess(pages(level))));
+    }
+
+    public static List<Component> pages(Level level) {
+        Font font = Minecraft.getInstance().font;
+        List<Almanac.Entry> entries = Almanac.entries(level);
+
+        List<Component> front = new ArrayList<>();
+        front.add(join(List.of(
+                Component.translatable(KEY + "title").withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.BOLD),
+                Component.translatable(KEY + "subtitle", entries.size()),
+                Component.translatable(KEY + "how_to_use").withStyle(ChatFormatting.DARK_GRAY))));
+        front.addAll(paginate(font, List.of(
+                heading("basics"),
+                Component.translatable(KEY + "basics.1"),
+                Component.translatable(KEY + "basics.2"),
+                Component.translatable(KEY + "basics.3"),
+                Component.translatable(KEY + "basics.4")), true));
+        List<Component> tools = new ArrayList<>();
+        tools.add(heading("tools"));
+        for (String tool : List.of("sickles", "watering_can", "sprinkler", "seed_bag", "produce_crate", "seed_maker")) {
+            tools.add(Component.translatable(KEY + "tools." + tool));
+        }
+        front.addAll(paginate(font, tools, true));
+
+        // Crop pages first, so the index knows which page each crop starts on.
+        int indexPages = Math.max(1, (entries.size() + INDEX_LINES_PER_PAGE - 1) / INDEX_LINES_PER_PAGE);
+        int firstCropPage = front.size() + indexPages + 1; // page numbers start at 1
+        List<Component> cropPages = new ArrayList<>();
+        List<Integer> startPages = new ArrayList<>();
+        for (Almanac.Entry entry : entries) {
+            startPages.add(firstCropPage + cropPages.size());
+            cropPages.addAll(paginate(font, cropParagraphs(entry), false));
+        }
+
+        List<Component> pages = new ArrayList<>(front);
+        for (int page = 0; page < indexPages; page++) {
+            List<Component> lines = new ArrayList<>();
+            lines.add(heading("index"));
+            for (int i = page * INDEX_LINES_PER_PAGE; i < Math.min(entries.size(), (page + 1) * INDEX_LINES_PER_PAGE); i++) {
+                lines.add(Component.literal("• ").append(entries.get(i).name()).withStyle(Style.EMPTY
+                        .withColor(ChatFormatting.DARK_BLUE)
+                        .withClickEvent(new ClickEvent(ClickEvent.Action.CHANGE_PAGE, String.valueOf(startPages.get(i))))));
+            }
+            pages.add(joinLines(lines));
+        }
+        pages.addAll(cropPages);
+        return pages;
+    }
+
+    private static List<Component> cropParagraphs(Almanac.Entry entry) {
+        List<Component> paragraphs = new ArrayList<>();
+        paragraphs.add(entry.name().copy().withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.BOLD));
+        if (!entry.modId().equals("minecraft")) {
+            paragraphs.add(Component.literal(Almanac.modName(entry.modId())).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+        }
+        switch (entry.kind()) {
+            case FIELD -> {
+                Component seed = name(entry.seed());
+                paragraphs.add(entry.produce() == entry.seed()
+                        ? Component.translatable(KEY + "field.plant_itself", seed)
+                        : Component.translatable(KEY + "field.plant", seed));
+                paragraphs.add(Component.translatable(KEY + "field.grow", entry.stages()));
+                if (entry.produce() != null) {
+                    paragraphs.add(Component.translatable(KEY + "gives", name(entry.produce())));
+                    if (entry.produce() != entry.seed() && SeedMaking.seedFor(new ItemStack(entry.produce())) == entry.seed()) {
+                        paragraphs.add(Component.translatable(KEY + "field.more_seeds", name(entry.produce())));
+                    }
+                }
+            }
+            case TREE -> {
+                paragraphs.add(entry.sapling() != null
+                        ? Component.translatable(KEY + "tree.plant", name(entry.sapling()))
+                        : Component.translatable(KEY + "tree.plant_unknown"));
+                paragraphs.add(Component.translatable(KEY + "tree.grow", entry.stages()));
+                if (entry.produce() != null) {
+                    paragraphs.add(Component.translatable(KEY + "gives", name(entry.produce())));
+                }
+            }
+            case SPECIAL -> paragraphs.add(Component.translatable(KEY + "special." + entry.key()));
+        }
+        List<Component> fits = new ArrayList<>();
+        if (entry.produce() != null && ProduceCrateBlockEntity.isStorable(new ItemStack(entry.produce()))) {
+            fits.add(blueText("block.reikosfarming.produce_crate"));
+        }
+        if (SeedBagItem.canHold(new ItemStack(entry.seed()))) {
+            fits.add(blueText("item.reikosfarming.seed_bag"));
+        }
+        if (!fits.isEmpty()) {
+            MutableComponent list = Component.empty();
+            for (int i = 0; i < fits.size(); i++) {
+                list.append(i == 0 ? Component.empty() : Component.literal(", ")).append(fits.get(i));
+            }
+            paragraphs.add(Component.translatable(KEY + "fits", list).withStyle(ChatFormatting.DARK_GRAY));
+        }
+        return paragraphs;
+    }
+
+    private static Component name(net.minecraft.world.item.Item item) {
+        return new ItemStack(item).getHoverName().copy().withStyle(ChatFormatting.DARK_BLUE);
+    }
+
+    private static Component blueText(String key) {
+        return Component.translatable(key).withStyle(ChatFormatting.DARK_BLUE);
+    }
+
+    private static Component heading(String key) {
+        return Component.translatable(KEY + key).withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.BOLD);
+    }
+
+    /**
+     * Fits paragraphs onto as few pages as possible. With {@code gaps}, paragraphs are separated
+     * by a blank line; without, each starts on the next line (used for the crop pages, so each
+     * crop fits on one page).
+     */
+    private static List<Component> paginate(Font font, List<Component> paragraphs, boolean gaps) {
+        List<Component> pages = new ArrayList<>();
+        List<Component> current = new ArrayList<>();
+        int lines = 0;
+        for (Component paragraph : paragraphs) {
+            int height = font.split(paragraph, PAGE_WIDTH).size();
+            int needed = height + (current.isEmpty() || !gaps ? 0 : 1);
+            if (!current.isEmpty() && lines + needed > PAGE_LINES) {
+                pages.add(gaps ? join(current) : joinLines(current));
+                current = new ArrayList<>();
+                lines = 0;
+                needed = height;
+            }
+            current.add(paragraph);
+            lines += needed;
+        }
+        if (!current.isEmpty()) {
+            pages.add(gaps ? join(current) : joinLines(current));
+        }
+        return pages;
+    }
+
+    /** Paragraphs separated by a blank line. */
+    private static Component join(List<Component> paragraphs) {
+        MutableComponent page = Component.empty();
+        for (int i = 0; i < paragraphs.size(); i++) {
+            if (i > 0) {
+                page.append("\n\n");
+            }
+            page.append(paragraphs.get(i));
+        }
+        return page;
+    }
+
+    /** Lines with no gap between them. */
+    private static Component joinLines(List<Component> lines) {
+        MutableComponent page = Component.empty();
+        for (int i = 0; i < lines.size(); i++) {
+            if (i > 0) {
+                page.append("\n");
+            }
+            page.append(lines.get(i));
+        }
+        return page;
+    }
+}

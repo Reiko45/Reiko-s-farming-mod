@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -8,6 +9,12 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
@@ -20,15 +27,18 @@ public final class ModRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes(RecipeOutput output) {
-        // A curved iron blade on a stick. Unlocked in the recipe book once you have an iron ingot.
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.IRON_SICKLE.get())
-                .pattern(" II")
-                .pattern("  I")
-                .pattern("S  ")
-                .define('I', Tags.Items.INGOTS_IRON)
-                .define('S', Tags.Items.RODS_WOODEN)
-                .unlockedBy("has_iron_ingot", has(Tags.Items.INGOTS_IRON))
-                .save(output);
+        // A curved blade on a stick. Unlocked in the recipe book once you have the material.
+        sickle(output, ModRegistries.IRON_SICKLE.get(), Tags.Items.INGOTS_IRON, "has_iron_ingot");
+        sickle(output, ModRegistries.GOLDEN_SICKLE.get(), Tags.Items.INGOTS_GOLD, "has_gold_ingot");
+        sickle(output, ModRegistries.DIAMOND_SICKLE.get(), Tags.Items.GEMS_DIAMOND, "has_diamond");
+        // Netherite is an upgrade at a smithing table, like vanilla netherite tools.
+        SmithingTransformRecipeBuilder.smithing(
+                        Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+                        Ingredient.of(ModRegistries.DIAMOND_SICKLE.get()),
+                        Ingredient.of(Tags.Items.INGOTS_NETHERITE),
+                        RecipeCategory.TOOLS, ModRegistries.NETHERITE_SICKLE.get())
+                .unlocks("has_netherite_ingot", has(Tags.Items.INGOTS_NETHERITE))
+                .save(output, ReikosFarming.id("netherite_sickle_smithing"));
 
         // A copper can around a bucket, with a spout at the top left.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.WATERING_CAN.get())
@@ -61,6 +71,24 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_chest", has(Tags.Items.CHESTS_WOODEN))
                 .save(output);
 
+        // A grindstone in a wooden box, with an iron mouth on top. Unlocked by any crop.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModRegistries.SEED_MAKER_ITEM.get())
+                .pattern(" I ")
+                .pattern("PGP")
+                .pattern("PPP")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('G', Items.GRINDSTONE)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_crop", has(Tags.Items.CROPS))
+                .save(output);
+
+        // A book and any seed.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModRegistries.FARMERS_ALMANAC.get())
+                .requires(Items.BOOK)
+                .requires(Tags.Items.SEEDS)
+                .unlockedBy("has_seeds", has(Tags.Items.SEEDS))
+                .save(output);
+
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
                 .pattern(" S ")
@@ -69,6 +97,17 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('S', Tags.Items.STRINGS)
                 .define('L', Tags.Items.LEATHERS)
                 .unlockedBy("has_leather", has(Tags.Items.LEATHERS))
+                .save(output);
+    }
+
+    private static void sickle(RecipeOutput output, ItemLike sickle, TagKey<Item> material, String unlockName) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, sickle)
+                .pattern(" MM")
+                .pattern("  M")
+                .pattern("S  ")
+                .define('M', material)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy(unlockName, has(material))
                 .save(output);
     }
 }

@@ -22,6 +22,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         dropSelf(ModRegistries.SPRINKLER.get());
+        dropSelf(ModRegistries.SEED_MAKER.get());
 
         // A broken crate keeps what was in it, like a shulker box.
         Block crate = ModRegistries.PRODUCE_CRATE.get();

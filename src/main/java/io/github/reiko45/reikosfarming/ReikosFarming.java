@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftTagFixes;
 import io.github.reiko45.reikosfarming.datagen.ModDataGenerators;
 import io.github.reiko45.reikosfarming.feature.RightClickHarvest;
+import io.github.reiko45.reikosfarming.feature.SeedMaking;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -35,6 +36,7 @@ public final class ReikosFarming {
         NeoForge.EVENT_BUS.addListener(HarvestCraftCompat::onServerStarted);
         NeoForge.EVENT_BUS.addListener(RightClickHarvest::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(ProduceCrateBlock::onRightClickBlock);
+        NeoForge.EVENT_BUS.addListener(SeedMaking::onTagsUpdated);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

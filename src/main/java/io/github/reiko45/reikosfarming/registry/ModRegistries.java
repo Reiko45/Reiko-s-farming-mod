@@ -1,9 +1,13 @@
 package io.github.reiko45.reikosfarming.registry;
 
+import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.block.ProduceCrateBlock;
 import io.github.reiko45.reikosfarming.block.ProduceCrateBlockEntity;
+import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
+import io.github.reiko45.reikosfarming.block.SeedMakerBlockEntity;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
+import io.github.reiko45.reikosfarming.item.AlmanacItem;
 import io.github.reiko45.reikosfarming.item.ProduceCrateItem;
 import io.github.reiko45.reikosfarming.item.SeedBagItem;
 import io.github.reiko45.reikosfarming.item.SickleItem;
@@ -75,6 +79,13 @@ public final class ModRegistries {
                     .sound(SoundType.WOOD)
                     .ignitedByLava()));
 
+    public static final DeferredBlock<SeedMakerBlock> SEED_MAKER = BLOCKS.register("seed_maker",
+            () -> new SeedMakerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.5F)
+                    .sound(SoundType.WOOD)));
+
     // --- Block entities (blocks that store data)
 
     @SuppressWarnings("DataFlowIssue") // The data fixer type is null for modded block entities.
@@ -82,11 +93,26 @@ public final class ModRegistries {
             BLOCK_ENTITY_TYPES.register("produce_crate",
                     () -> BlockEntityType.Builder.of(ProduceCrateBlockEntity::new, PRODUCE_CRATE.get()).build(null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SeedMakerBlockEntity>> SEED_MAKER_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("seed_maker",
+                    () -> BlockEntityType.Builder.of(SeedMakerBlockEntity::new, SEED_MAKER.get()).build(null));
+
     // --- Items
 
-    /** Same durability as iron tools; repaired with iron ingots. */
+    // Sickles: same durability, repair material and enchantability as vanilla tools of each material.
     public static final DeferredItem<SickleItem> IRON_SICKLE = ITEMS.register("iron_sickle",
-            () -> new SickleItem(new Item.Properties().durability(250), Tags.Items.INGOTS_IRON));
+            () -> new SickleItem(new Item.Properties().durability(250), Tags.Items.INGOTS_IRON,
+                    Config.IRON_SICKLE_RADIUS::getAsInt, 14));
+    public static final DeferredItem<SickleItem> GOLDEN_SICKLE = ITEMS.register("golden_sickle",
+            () -> new SickleItem(new Item.Properties().durability(32), Tags.Items.INGOTS_GOLD,
+                    Config.GOLDEN_SICKLE_RADIUS::getAsInt, 22));
+    public static final DeferredItem<SickleItem> DIAMOND_SICKLE = ITEMS.register("diamond_sickle",
+            () -> new SickleItem(new Item.Properties().durability(1561), Tags.Items.GEMS_DIAMOND,
+                    Config.DIAMOND_SICKLE_RADIUS::getAsInt, 10));
+    public static final DeferredItem<SickleItem> NETHERITE_SICKLE = ITEMS.register("netherite_sickle",
+            () -> new SickleItem(new Item.Properties().durability(2031).fireResistant(), Tags.Items.INGOTS_NETHERITE,
+                    Config.NETHERITE_SICKLE_RADIUS::getAsInt, 15));
 
     public static final DeferredItem<WateringCanItem> WATERING_CAN = ITEMS.register("watering_can",
             () -> new WateringCanItem(new Item.Properties().stacksTo(1)));
@@ -95,6 +121,11 @@ public final class ModRegistries {
 
     public static final DeferredItem<ProduceCrateItem> PRODUCE_CRATE_ITEM = ITEMS.register("produce_crate",
             () -> new ProduceCrateItem(PRODUCE_CRATE.get(), new Item.Properties()));
+
+    public static final DeferredItem<BlockItem> SEED_MAKER_ITEM = ITEMS.registerSimpleBlockItem(SEED_MAKER);
+
+    public static final DeferredItem<AlmanacItem> FARMERS_ALMANAC = ITEMS.register("farmers_almanac",
+            () -> new AlmanacItem(new Item.Properties().stacksTo(1)));
 
     public static final DeferredItem<SeedBagItem> SEED_BAG = ITEMS.register("seed_bag",
             () -> new SeedBagItem(new Item.Properties().stacksTo(1)));
@@ -116,16 +147,23 @@ public final class ModRegistries {
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PRODUCE_CRATE_BLOCK_ENTITY.get(),
                 (crate, side) -> crate.getItemHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SEED_MAKER_BLOCK_ENTITY.get(),
+                (maker, side) -> maker.getAutomationHandler());
     }
 
     private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(IRON_SICKLE);
+            event.accept(GOLDEN_SICKLE);
+            event.accept(DIAMOND_SICKLE);
+            event.accept(NETHERITE_SICKLE);
             event.accept(WATERING_CAN);
             event.accept(SEED_BAG);
+            event.accept(FARMERS_ALMANAC);
         } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(SPRINKLER_ITEM);
             event.accept(PRODUCE_CRATE_ITEM);
+            event.accept(SEED_MAKER_ITEM);
         }
     }
 }

@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "I": {
+    "M": {
       "tag": "c:ingots/iron"
     },
     "S": {
@@ -10,8 +10,8 @@
     }
   },
   "pattern": [
-    " II",
-    "  I",
+    " MM",
+    "  M",
     "S  "
   ],
   "result": {
