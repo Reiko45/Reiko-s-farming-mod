@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.block.CompostBinBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.data.PackOutput;
@@ -35,5 +36,33 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModRegistries.SEED_MAKER.get(),
                 state -> state.getValue(SeedMakerBlock.WORKING) ? seedMakerOn : seedMaker);
         simpleBlockItem(ModRegistries.SEED_MAKER.get(), seedMaker);
+
+        // The compost bin reuses the shape of the vanilla composter's models with its own
+        // textures: the bin, then a layer of compost that rises with the fill level.
+        var bin = models().withExistingParent("compost_bin", mcLoc("block/composter"))
+                .texture("particle", modLoc("block/compost_bin_side"))
+                .texture("top", modLoc("block/compost_bin_top"))
+                .texture("bottom", modLoc("block/compost_bin_bottom"))
+                .texture("side", modLoc("block/compost_bin_side"))
+                .texture("inside", modLoc("block/compost_bin_bottom"));
+        var binParts = getMultipartBuilder(ModRegistries.COMPOST_BIN.get()).part().modelFile(bin).addModel().end();
+        for (int level = 1; level <= CompostBinBlock.READY; level++) {
+            String parent = level == CompostBinBlock.READY ? "block/composter_contents_ready" : "block/composter_contents" + level;
+            String name = level == CompostBinBlock.READY ? "compost_bin_contents_ready" : "compost_bin_contents" + level;
+            var contents = models().withExistingParent(name, mcLoc(parent))
+                    .texture("particle", modLoc("block/compost_bin_compost"))
+                    .texture("inside", modLoc(level == CompostBinBlock.READY ? "block/compost_bin_ready" : "block/compost_bin_compost"));
+            binParts.part().modelFile(contents).addModel().condition(CompostBinBlock.LEVEL, level).end();
+        }
+        simpleBlockItem(ModRegistries.COMPOST_BIN.get(), bin);
+
+        // Scarecrow: a hand-written model, turned to face the player who placed it.
+        var scarecrow = models().getExistingFile(modLoc("block/scarecrow"));
+        horizontalBlock(ModRegistries.SCARECROW.get(), scarecrow);
+        simpleBlockItem(ModRegistries.SCARECROW.get(), scarecrow);
+
+        // Greenhouse glass: see-through, drawn like vanilla glass.
+        simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
+                models().cubeAll("greenhouse_glass", modLoc("block/greenhouse_glass")).renderType("translucent"));
     }
 }

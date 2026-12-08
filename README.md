@@ -51,6 +51,10 @@ src/main/java/io/github/reiko45/reikosfarming/
   item/AlmanacItem.java       the Farmer's Almanac item
   feature/Almanac.java        the almanac's list of crops, built from the registries
   client/AlmanacBook.java     lays the almanac out as book pages
+  block/CompostBinBlock.java  the compost bin
+  item/FertilizerItem.java    fertilizer (3x3 bone meal for crops)
+  block/ScarecrowBlock.java, feature/Scarecrows.java  the scarecrow and what it guards
+  block/GreenhouseGlassBlock.java, feature/Greenhouse.java  greenhouse glass and its growth boost
   datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
 src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
@@ -208,6 +212,50 @@ has pages on the basics and on this mod's tools, and a clickable index.
 - The crop list is built from the game itself, so it covers vanilla, every HarvestCraft crop and
   tree fruit (with the sapling to plant), and crops from other mods, in any language.
 - Recipe: a book and any seed. In the Tools & Utilities creative tab.
+
+### Compost Bin and Fertilizer
+
+A wooden bin that works like the composter, but it rots crops and plant scraps into
+**Fertilizer** instead of bone meal.
+
+- Right-click with anything the composter takes (seeds, leaves, crops, food scraps), or with any
+  crop that fits a Produce Crate, which covers every HarvestCraft crop and fruit. Each item has the
+  same chance to raise the level as in a composter (crops without a value count 65% of the time).
+- After 7 levels it rots for a second, then shows dark compost. Right-click with an empty hand to
+  take out one Fertilizer.
+- Hoppers can feed it from above and pull Fertilizer out from below. Comparators read how full
+  it is.
+- **Fertilizer** is bone meal for a whole 3x3 patch: use it on a crop (or the farmland under it)
+  and every plant around it grows. It only feeds crops, saplings and other plants in
+  `reikosfarming:waterable`, so it never spreads grass or flowers. Dispensers can use it.
+- Recipe: planks in a U around dirt (`P P` / `P P` / `PDP`), unlocked by any crop. In the
+  Functional Blocks creative tab; Fertilizer is in Tools & Utilities.
+
+### Scarecrow
+
+A straw scarecrow with a carved pumpkin head. Nothing tramples farmland within 8 blocks of it
+(`scarecrowRadius` in the config): not mobs, animals or players. Rabbits stop eating carrots and
+foxes stop eating sweet berries near it too. Other mobs behave as usual, so sheep still eat
+grass and farmer villagers still harvest.
+
+- It is a point of interest, like a villager's bed, so the game finds the nearest one quickly
+  instead of searching blocks.
+- Recipe: a carved pumpkin over a hay bale between two sticks, on a stick (` C ` / `SHS` / ` S `).
+  In the Functional Blocks creative tab.
+
+### Greenhouse Glass
+
+Clear glass with a green frame for greenhouse roofs and walls. A plant with greenhouse glass
+anywhere up to 16 blocks above it, with nothing solid in between, is in a greenhouse:
+
+- Its farmland stays wet without any water, so crops grow in any biome: deserts, the Nether or
+  the End, as long as there is light (level 9 or more).
+- Each time it tries to grow and fails, it gets another 25% chance (`greenhouseGrowthChance`), so
+  it grows faster.
+- Other glass doesn't count unless a data pack adds it to the `reikosfarming:greenhouse_glass`
+  block tag.
+- Recipe: 8 glass around bone meal makes 8 (`GGG` / `GBG` / `GGG`). In the Building Blocks
+  creative tab.
 
 ## Working with Pam's HarvestCraft 2
 

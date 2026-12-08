@@ -54,7 +54,8 @@ public final class AlmanacBook {
                 Component.translatable(KEY + "basics.4")), true));
         List<Component> tools = new ArrayList<>();
         tools.add(heading("tools"));
-        for (String tool : List.of("sickles", "watering_can", "sprinkler", "seed_bag", "produce_crate", "seed_maker")) {
+        for (String tool : List.of("sickles", "watering_can", "sprinkler", "seed_bag", "produce_crate", "seed_maker",
+                "compost_bin", "scarecrow", "greenhouse_glass")) {
             tools.add(Component.translatable(KEY + "tools." + tool));
         }
         front.addAll(paginate(font, tools, true));

@@ -23,6 +23,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
     protected void generate() {
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
+        dropSelf(ModRegistries.COMPOST_BIN.get());
+        dropSelf(ModRegistries.SCARECROW.get());
+        // Unlike vanilla glass, greenhouse glass drops itself, so a greenhouse can be moved.
+        dropSelf(ModRegistries.GREENHOUSE_GLASS.get());
 
         // A broken crate keeps what was in it, like a shulker box.
         Block crate = ModRegistries.PRODUCE_CRATE.get();

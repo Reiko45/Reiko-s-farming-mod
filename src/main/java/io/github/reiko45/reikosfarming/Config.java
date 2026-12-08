@@ -53,6 +53,16 @@ public final class Config {
             .comment("How many seeds the Seed Maker makes from each crop.")
             .defineInRange("seedMakerSeedsPerCrop", 2, 1, 8);
 
+    public static final ModConfigSpec.IntValue SCARECROW_RADIUS = BUILDER
+            .comment("How far a scarecrow protects crops, in blocks. Nothing tramples farmland in that range,",
+                    "and rabbits and foxes leave the crops alone.")
+            .defineInRange("scarecrowRadius", 8, 2, 32);
+
+    public static final ModConfigSpec.DoubleValue GREENHOUSE_GROWTH_CHANCE = BUILDER
+            .comment("Under greenhouse glass, the chance that a crop which fails its normal growth roll grows anyway.",
+                    "0.25 makes crops on wet farmland grow about 1.5 times as fast, and dry or crowded crops much faster.")
+            .defineInRange("greenhouseGrowthChance", 0.25, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

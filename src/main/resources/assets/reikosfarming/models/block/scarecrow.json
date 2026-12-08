@@ -1,0 +1,109 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/hay_block_side",
+    "post": "minecraft:block/stripped_oak_log",
+    "hay": "minecraft:block/hay_block_side",
+    "hay_top": "minecraft:block/hay_block_top",
+    "face": "minecraft:block/carved_pumpkin",
+    "pumpkin": "minecraft:block/pumpkin_side",
+    "pumpkin_top": "minecraft:block/pumpkin_top",
+    "hat": "minecraft:block/brown_wool"
+  },
+  "elements": [
+    {
+      "name": "post",
+      "from": [7, 0, 7], "to": [9, 4, 9],
+      "faces": {
+        "north": {"uv": [7, 0, 9, 4], "texture": "#post"},
+        "south": {"uv": [7, 0, 9, 4], "texture": "#post"},
+        "east": {"uv": [7, 0, 9, 4], "texture": "#post"},
+        "west": {"uv": [7, 0, 9, 4], "texture": "#post"},
+        "down": {"uv": [7, 7, 9, 9], "texture": "#post", "cullface": "down"}
+      }
+    },
+    {
+      "name": "body",
+      "from": [5, 4, 6], "to": [11, 10, 10],
+      "faces": {
+        "north": {"uv": [5, 2, 11, 8], "texture": "#hay"},
+        "south": {"uv": [5, 2, 11, 8], "texture": "#hay"},
+        "east": {"uv": [6, 2, 10, 8], "texture": "#hay"},
+        "west": {"uv": [6, 2, 10, 8], "texture": "#hay"},
+        "up": {"uv": [5, 6, 11, 10], "texture": "#hay_top"},
+        "down": {"uv": [5, 6, 11, 10], "texture": "#hay_top"}
+      }
+    },
+    {
+      "name": "arms",
+      "from": [0, 8, 7.25], "to": [16, 9.5, 8.75],
+      "faces": {
+        "north": {"uv": [0, 7, 16, 8.5], "texture": "#post"},
+        "south": {"uv": [0, 7, 16, 8.5], "texture": "#post"},
+        "east": {"uv": [7, 7, 8.5, 8.5], "texture": "#post"},
+        "west": {"uv": [7, 7, 8.5, 8.5], "texture": "#post"},
+        "up": {"uv": [0, 7, 16, 8.5], "texture": "#post"},
+        "down": {"uv": [0, 7, 16, 8.5], "texture": "#post"}
+      }
+    },
+    {
+      "name": "straw hands",
+      "from": [0, 7, 7], "to": [1.5, 10.5, 9],
+      "faces": {
+        "north": {"uv": [0, 0, 1.5, 3.5], "texture": "#hay"},
+        "south": {"uv": [0, 0, 1.5, 3.5], "texture": "#hay"},
+        "east": {"uv": [0, 0, 2, 3.5], "texture": "#hay"},
+        "west": {"uv": [0, 0, 2, 3.5], "texture": "#hay"},
+        "up": {"uv": [0, 0, 1.5, 2], "texture": "#hay_top"},
+        "down": {"uv": [0, 0, 1.5, 2], "texture": "#hay_top"}
+      }
+    },
+    {
+      "name": "straw hands",
+      "from": [14.5, 7, 7], "to": [16, 10.5, 9],
+      "faces": {
+        "north": {"uv": [0, 0, 1.5, 3.5], "texture": "#hay"},
+        "south": {"uv": [0, 0, 1.5, 3.5], "texture": "#hay"},
+        "east": {"uv": [0, 0, 2, 3.5], "texture": "#hay"},
+        "west": {"uv": [0, 0, 2, 3.5], "texture": "#hay"},
+        "up": {"uv": [0, 0, 1.5, 2], "texture": "#hay_top"},
+        "down": {"uv": [0, 0, 1.5, 2], "texture": "#hay_top"}
+      }
+    },
+    {
+      "name": "head",
+      "from": [5, 10, 5], "to": [11, 15, 11],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#face"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#pumpkin"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#pumpkin"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#pumpkin"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#pumpkin_top"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#pumpkin_top"}
+      }
+    },
+    {
+      "name": "hat brim",
+      "from": [3.5, 15, 3.5], "to": [12.5, 15.75, 12.5],
+      "faces": {
+        "north": {"uv": [3.5, 0, 12.5, 0.75], "texture": "#hat"},
+        "south": {"uv": [3.5, 0, 12.5, 0.75], "texture": "#hat"},
+        "east": {"uv": [3.5, 0, 12.5, 0.75], "texture": "#hat"},
+        "west": {"uv": [3.5, 0, 12.5, 0.75], "texture": "#hat"},
+        "up": {"uv": [3.5, 3.5, 12.5, 12.5], "texture": "#hat"},
+        "down": {"uv": [3.5, 3.5, 12.5, 12.5], "texture": "#hat"}
+      }
+    },
+    {
+      "name": "hat crown",
+      "from": [5.5, 15.75, 5.5], "to": [10.5, 18.5, 10.5],
+      "faces": {
+        "north": {"uv": [5.5, 0, 10.5, 2.75], "texture": "#hat"},
+        "south": {"uv": [5.5, 0, 10.5, 2.75], "texture": "#hat"},
+        "east": {"uv": [5.5, 0, 10.5, 2.75], "texture": "#hat"},
+        "west": {"uv": [5.5, 0, 10.5, 2.75], "texture": "#hat"},
+        "up": {"uv": [5.5, 5.5, 10.5, 10.5], "texture": "#hat"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/composter_contents_ready",
+  "textures": {
+    "inside": "reikosfarming:block/compost_bin_ready",
+    "particle": "reikosfarming:block/compost_bin_compost"
+  }
+}
