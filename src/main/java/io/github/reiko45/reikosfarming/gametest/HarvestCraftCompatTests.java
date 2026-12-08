@@ -50,11 +50,11 @@ public final class HarvestCraftCompatTests {
         helper.assertTrue(HarvestCraftCompat.tagSize(ModTags.Items.seed("tomato")) > 0,
                 "c:seeds/tomato should contain HarvestCraft's tomato seeds");
         // HarvestCraft leaves bok choy seeds out of c:seeds; the tag fix-up adds them back.
-        helper.assertTrue(BuiltInRegistries.ITEM.get(BOK_CHOY_SEEDS).builtInRegistryHolder().is(ModTags.Items.SEEDS),
+        helper.assertTrue(BuiltInRegistries.ITEM.get(BOK_CHOY_SEEDS).getDefaultInstance().is(ModTags.Items.SEEDS),
                 BOK_CHOY_SEEDS + " should be in c:seeds");
         if (HarvestCraftCompat.isLoaded(HarvestCraftCompat.TREES)) {
             // Same for avocado in c:fruits.
-            helper.assertTrue(BuiltInRegistries.ITEM.get(AVOCADO).builtInRegistryHolder().is(ModTags.Items.FRUITS),
+            helper.assertTrue(BuiltInRegistries.ITEM.get(AVOCADO).getDefaultInstance().is(ModTags.Items.FRUITS),
                     AVOCADO + " should be in c:fruits");
         }
         helper.succeed();
@@ -111,7 +111,7 @@ public final class HarvestCraftCompatTests {
             return;
         }
         Item tomatoSeeds = BuiltInRegistries.ITEM.get(TOMATO_SEEDS);
-        helper.assertTrue(tomatoSeeds.builtInRegistryHolder().is(ItemTags.VILLAGER_PLANTABLE_SEEDS),
+        helper.assertTrue(tomatoSeeds.getDefaultInstance().is(ItemTags.VILLAGER_PLANTABLE_SEEDS),
                 TOMATO_SEEDS + " should be in #minecraft:villager_plantable_seeds");
 
         int count = 0;

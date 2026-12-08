@@ -32,6 +32,10 @@ public final class ModDataGenerators {
                     + " Set harvestcraft_in_dev=true in gradle.properties and run ./gradlew runData again.");
         }
 
+        // Tags in the mod's own data (always loaded).
+        generator.addProvider(event.includeServer(), new ModBlockTagsProvider(generator.getPackOutput(), lookup, existingFiles));
+
+        // The HarvestCraft Tag Fixes data pack.
         DataGenerator.PackGenerator tagFixes = generator.getBuiltinDatapack(
                 event.includeServer(), ReikosFarming.MOD_ID, HarvestCraftTagFixes.PACK_NAME);
         tagFixes.addProvider(output -> PackMetadataGenerator.forFeaturePack(output,

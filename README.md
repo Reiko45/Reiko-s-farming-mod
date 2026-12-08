@@ -37,6 +37,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   tags/ModTags.java           the shared c: item tags the mod reads
   compat/HarvestCraftCompat.java  checks which HarvestCraft 2 modules are installed
   compat/HarvestCraftTagFixes.java  registers the HarvestCraft Tag Fixes data pack
+  feature/RightClickHarvest.java  right-click harvesting
   datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
 src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
@@ -69,6 +70,22 @@ saved in `src/generated/resources/data/reikosfarming/datapacks/harvestcraft_tag_
 updating the HarvestCraft versions in `gradle.properties`, run `./gradlew runData` to pick up new
 crops, then `./gradlew runGameTestServer` to check them. Data generation stops with an error if
 HarvestCraft isn't loaded, so it can't wipe the lists by accident.
+
+### Right-click harvest
+
+Right-click a ripe crop to harvest it and replant it in one go. It works on vanilla crops (wheat,
+carrots, potatoes, beetroots) and every HarvestCraft 2 crop. The crop drops what it would drop if
+broken, minus one seed used to replant it; for crops without a separate seed (carrots, potatoes,
+HarvestCraft's crops) one of the harvested crops is used instead. A hoe with Fortune in your main
+hand boosts the drops as usual.
+
+- Sneak while right-clicking to use the item in your hand on the crop instead.
+- Doesn't work in Adventure mode or on spawn-protected blocks, the same as breaking.
+- HarvestCraft tree fruit is left to HarvestCraft Trees, which has its own right-click harvesting.
+- Which crops count is the `reikosfarming:right_click_harvestable` block tag (it includes
+  `#minecraft:crops`), so modpacks can add other mods' crops with a data pack. The block must be a
+  vanilla-style `CropBlock`.
+- Switch it off with `rightClickHarvest = false` in `config/reikosfarming-common.toml`.
 
 ## Working with Pam's HarvestCraft 2
 

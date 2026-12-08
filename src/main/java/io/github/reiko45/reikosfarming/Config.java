@@ -13,6 +13,11 @@ public final class Config {
                     "when HarvestCraft 2 is installed. Has no effect when it is not installed.")
             .define("harvestcraftIntegration", true);
 
+    public static final ModConfigSpec.BooleanValue RIGHT_CLICK_HARVEST = BUILDER
+            .comment("Right-click a ripe crop to harvest and replant it. Sneak to use items on crops instead.",
+                    "Which crops count is set by the reikosfarming:right_click_harvestable block tag.")
+            .define("rightClickHarvest", true);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

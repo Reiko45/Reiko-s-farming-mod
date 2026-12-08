@@ -1,9 +1,12 @@
 package io.github.reiko45.reikosfarming.tags;
 
+import io.github.reiko45.reikosfarming.ReikosFarming;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 
 /**
  * Item tags this mod reads. Using tags instead of item IDs is what lets the mod work with
@@ -15,6 +18,14 @@ import net.minecraft.world.item.Item;
  */
 public final class ModTags {
     private ModTags() {
+    }
+
+    public static final class Blocks {
+        /** Crops that right-click harvesting works on. Must also be a ripe CropBlock. */
+        public static final TagKey<Block> RIGHT_CLICK_HARVESTABLE = BlockTags.create(ReikosFarming.id("right_click_harvestable"));
+
+        private Blocks() {
+        }
     }
 
     public static final class Items {
