@@ -10,11 +10,14 @@ import io.github.reiko45.reikosfarming.block.CompostBinBlock;
 import io.github.reiko45.reikosfarming.block.GreenhouseGlassBlock;
 import io.github.reiko45.reikosfarming.block.ProduceCrateBlock;
 import io.github.reiko45.reikosfarming.block.ProduceCrateBlockEntity;
+import io.github.reiko45.reikosfarming.block.RainCollectorBlock;
+import io.github.reiko45.reikosfarming.block.RainCollectorBlockEntity;
 import io.github.reiko45.reikosfarming.block.ScarecrowBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlockEntity;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
 import io.github.reiko45.reikosfarming.item.AlmanacItem;
+import io.github.reiko45.reikosfarming.item.AnimalFeedItem;
 import io.github.reiko45.reikosfarming.item.FertilizerItem;
 import io.github.reiko45.reikosfarming.item.ProduceCrateItem;
 import io.github.reiko45.reikosfarming.item.SeedBagItem;
@@ -124,6 +127,14 @@ public final class ModRegistries {
                     .strength(3.0F, 4.8F)
                     .sound(SoundType.METAL)));
 
+    public static final DeferredBlock<RainCollectorBlock> RAIN_COLLECTOR = BLOCKS.register("rain_collector",
+            () -> new RainCollectorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F)
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava()));
+
     public static final DeferredBlock<CompostBinBlock> COMPOST_BIN = BLOCKS.register("compost_bin",
             () -> new CompostBinBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
@@ -161,6 +172,11 @@ public final class ModRegistries {
                     () -> BlockEntityType.Builder.of(SeedMakerBlockEntity::new, SEED_MAKER.get()).build(null));
 
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RainCollectorBlockEntity>> RAIN_COLLECTOR_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("rain_collector",
+                    () -> BlockEntityType.Builder.of(RainCollectorBlockEntity::new, RAIN_COLLECTOR.get()).build(null));
+
+    @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AutoHarvesterBlockEntity>> AUTO_HARVESTER_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("auto_harvester",
                     () -> BlockEntityType.Builder.of(AutoHarvesterBlockEntity::new, AUTO_HARVESTER.get()).build(null));
@@ -191,11 +207,14 @@ public final class ModRegistries {
 
     public static final DeferredItem<BlockItem> SEED_MAKER_ITEM = ITEMS.registerSimpleBlockItem(SEED_MAKER);
     public static final DeferredItem<BlockItem> AUTO_HARVESTER_ITEM = ITEMS.registerSimpleBlockItem(AUTO_HARVESTER);
+    public static final DeferredItem<BlockItem> RAIN_COLLECTOR_ITEM = ITEMS.registerSimpleBlockItem(RAIN_COLLECTOR);
 
     public static final DeferredItem<BlockItem> COMPOST_BIN_ITEM = ITEMS.registerSimpleBlockItem(COMPOST_BIN);
     public static final DeferredItem<FertilizerItem> FERTILIZER = ITEMS.register("fertilizer",
             () -> new FertilizerItem(new Item.Properties()));
     public static final DeferredItem<BlockItem> SCARECROW_ITEM = ITEMS.registerSimpleBlockItem(SCARECROW);
+    public static final DeferredItem<AnimalFeedItem> ANIMAL_FEED = ITEMS.register("animal_feed",
+            () -> new AnimalFeedItem(new Item.Properties()));
     public static final DeferredItem<BlockItem> GREENHOUSE_GLASS_ITEM = ITEMS.registerSimpleBlockItem(GREENHOUSE_GLASS);
 
     public static final DeferredItem<AlmanacItem> FARMERS_ALMANAC = ITEMS.register("farmers_almanac",
@@ -213,8 +232,8 @@ public final class ModRegistries {
     public static List<DeferredItem<? extends Item>> creativeTabItems() {
         return List.of(
                 IRON_SICKLE, GOLDEN_SICKLE, DIAMOND_SICKLE, NETHERITE_SICKLE,
-                WATERING_CAN, SEED_BAG, FERTILIZER, FARMERS_ALMANAC,
-                SPRINKLER_ITEM, PRODUCE_CRATE_ITEM, SEED_MAKER_ITEM, COMPOST_BIN_ITEM,
+                WATERING_CAN, SEED_BAG, FERTILIZER, ANIMAL_FEED, FARMERS_ALMANAC,
+                SPRINKLER_ITEM, RAIN_COLLECTOR_ITEM, PRODUCE_CRATE_ITEM, SEED_MAKER_ITEM, COMPOST_BIN_ITEM,
                 AUTO_HARVESTER_ITEM, SCARECROW_ITEM, GREENHOUSE_GLASS_ITEM);
     }
 
@@ -245,6 +264,8 @@ public final class ModRegistries {
                 (maker, side) -> maker.getAutomationHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, AUTO_HARVESTER_BLOCK_ENTITY.get(),
                 (harvester, side) -> harvester.getOutputHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, RAIN_COLLECTOR_BLOCK_ENTITY.get(),
+                (collector, side) -> collector.getFluidHandler());
         event.registerBlock(Capabilities.ItemHandler.BLOCK,
                 (level, pos, state, blockEntity, side) -> CompostBinBlock.itemHandler(level, pos, state, side), COMPOST_BIN.get());
     }

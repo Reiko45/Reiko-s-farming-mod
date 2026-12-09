@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/composter",
+  "textures": {
+    "bottom": "reikosfarming:block/rain_collector_bottom",
+    "inside": "reikosfarming:block/rain_collector_inside",
+    "particle": "reikosfarming:block/rain_collector_side",
+    "side": "reikosfarming:block/rain_collector_side",
+    "top": "reikosfarming:block/rain_collector_top"
+  }
+}

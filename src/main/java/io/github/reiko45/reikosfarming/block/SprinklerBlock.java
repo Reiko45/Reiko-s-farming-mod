@@ -30,16 +30,26 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
- * A sprinkler. Place it in water (for example the water hole in the middle of a 9×9 field) and
- * once a second it waters the crops around it: {@code sprinklerRadius} blocks to each side
- * (4 = 9×9 by default), one block up and down. Each crop gets an extra growth tick with chance
- * {@code sprinklerGrowthChance}. It does nothing unless it is waterlogged.
+ * A sprinkler. Place it in water (for example the water hole in the middle of a 9×9 field), or on
+ * top of or next to a Rain Collector or any other water tank, and once a second it waters the
+ * crops around it: {@code sprinklerRadius} blocks to each side (4 = 9×9 by default), one block up
+ * and down. Each crop gets an extra growth tick with chance {@code sprinklerGrowthChance}. Fed
+ * from a tank, it drinks {@value #WATER_PER_SPRINKLE} mB a sprinkle. With no water it does nothing.
  */
 public class SprinklerBlock extends Block implements SimpleWaterloggedBlock {
     public static final MapCodec<SprinklerBlock> CODEC = simpleCodec(SprinklerBlock::new);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+    /** True while it is drinking from a tank next to it (so clients can show the spray). */
+    public static final BooleanProperty FED = BooleanProperty.create("fed");
+    /** Water a sprinkler takes from a tank each time it sprinkles, in mB. */
+    public static final int WATER_PER_SPRINKLE = 2;
+    /** Where it looks for a tank: below first, then the sides. */
+    private static final Direction[] TANK_SIDES = {Direction.DOWN, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
     /** Ticks between sprinkles. */
     public static final int INTERVAL = 20;
     private static final VoxelShape SHAPE = Shapes.or(
@@ -50,7 +60,7 @@ public class SprinklerBlock extends Block implements SimpleWaterloggedBlock {
 
     public SprinklerBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(WATERLOGGED, false));
+        registerDefaultState(stateDefinition.any().setValue(WATERLOGGED, false).setValue(FED, false));
     }
 
     @Override
@@ -60,7 +70,7 @@ public class SprinklerBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(WATERLOGGED);
+        builder.add(WATERLOGGED, FED);
     }
 
     @Override
@@ -98,22 +108,43 @@ public class SprinklerBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        sprinkle(level, pos, state, random, Config.SPRINKLER_RADIUS.get(), Config.SPRINKLER_GROWTH_CHANCE.get());
+        boolean watered = sprinkle(level, pos, state, random, Config.SPRINKLER_RADIUS.get(), Config.SPRINKLER_GROWTH_CHANCE.get());
+        boolean fed = watered && !state.getValue(WATERLOGGED);
+        if (state.getValue(FED) != fed) {
+            level.setBlock(pos, state.setValue(FED, fed), Block.UPDATE_CLIENTS);
+        }
         level.scheduleTick(pos, this, INTERVAL);
     }
 
-    /** Waters the area around the sprinkler. Returns false and does nothing if it is not in water. */
+    /**
+     * Waters the area around the sprinkler, if it is in water or can drink from a tank next to it.
+     * Returns false and does nothing if it has no water.
+     */
     public static boolean sprinkle(ServerLevel level, BlockPos pos, BlockState state, RandomSource random, int radius, double growthChance) {
-        if (!state.hasProperty(WATERLOGGED) || !state.getValue(WATERLOGGED)) {
+        boolean inWater = state.hasProperty(WATERLOGGED) && state.getValue(WATERLOGGED);
+        if (!inWater && !drinkFromTank(level, pos)) {
             return false;
         }
         Watering.waterArea(level, pos, radius, 1, 1, growthChance, random);
         return true;
     }
 
+    /** Takes {@value #WATER_PER_SPRINKLE} mB of water from a tank below or beside it, if one has it. */
+    public static boolean drinkFromTank(Level level, BlockPos pos) {
+        FluidStack wanted = new FluidStack(Fluids.WATER, WATER_PER_SPRINKLE);
+        for (Direction side : TANK_SIDES) {
+            IFluidHandler tank = level.getCapability(Capabilities.FluidHandler.BLOCK, pos.relative(side), side.getOpposite());
+            if (tank != null && tank.drain(wanted, IFluidHandler.FluidAction.SIMULATE).getAmount() == WATER_PER_SPRINKLE) {
+                tank.drain(wanted, IFluidHandler.FluidAction.EXECUTE);
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (!state.getValue(WATERLOGGED)) {
+        if (!state.getValue(WATERLOGGED) && !state.getValue(FED)) {
             return;
         }
         // Spray: droplets thrown out from the head, landing in a ring around it.

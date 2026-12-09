@@ -41,7 +41,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModRegistries.SPRINKLER.get(), ModRegistries.AUTO_HARVESTER.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModRegistries.PRODUCE_CRATE.get(), ModRegistries.SEED_MAKER.get(),
-                ModRegistries.COMPOST_BIN.get(), ModRegistries.SCARECROW.get());
+                ModRegistries.COMPOST_BIN.get(), ModRegistries.SCARECROW.get(), ModRegistries.RAIN_COLLECTOR.get());
         tag(ModTags.Blocks.GREENHOUSE_GLASS).add(ModRegistries.GREENHOUSE_GLASS.get());
         // Like vanilla glass: drips from water and lava above do not show through it.
         tag(BlockTags.IMPERMEABLE).add(ModRegistries.GREENHOUSE_GLASS.get());

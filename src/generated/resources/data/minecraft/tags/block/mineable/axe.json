@@ -3,6 +3,7 @@
     "reikosfarming:produce_crate",
     "reikosfarming:seed_maker",
     "reikosfarming:compost_bin",
-    "reikosfarming:scarecrow"
+    "reikosfarming:scarecrow",
+    "reikosfarming:rain_collector"
   ]
 }

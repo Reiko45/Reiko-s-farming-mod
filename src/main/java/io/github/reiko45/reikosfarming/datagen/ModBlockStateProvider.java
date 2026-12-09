@@ -3,8 +3,10 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.block.AutoHarvesterBlock;
 import io.github.reiko45.reikosfarming.block.CompostBinBlock;
+import io.github.reiko45.reikosfarming.block.RainCollectorBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
@@ -48,6 +50,28 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModRegistries.AUTO_HARVESTER.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(state.getValue(AutoHarvesterBlock.POWERED) ? harvesterOff : harvester).build());
         simpleBlockItem(ModRegistries.AUTO_HARVESTER.get(), harvester);
+
+        // The rain collector: a wooden tub shaped like the composter, with a tinted water surface
+        // that rises in quarters. The water takes the biome's water colour (see ReikosFarmingClient).
+        var collector = models().withExistingParent("rain_collector", mcLoc("block/composter"))
+                .texture("particle", modLoc("block/rain_collector_side"))
+                .texture("top", modLoc("block/rain_collector_top"))
+                .texture("bottom", modLoc("block/rain_collector_bottom"))
+                .texture("side", modLoc("block/rain_collector_side"))
+                .texture("inside", modLoc("block/rain_collector_inside"));
+        var collectorParts = getMultipartBuilder(ModRegistries.RAIN_COLLECTOR.get()).part().modelFile(collector).addModel().end();
+        int[] waterHeights = {0, 5, 8, 11, 14};
+        for (int level = 1; level <= RainCollectorBlock.MAX_LEVEL; level++) {
+            var water = models().getBuilder("rain_collector_water" + level)
+                    .texture("particle", mcLoc("block/water_still"))
+                    .texture("water", mcLoc("block/water_still"))
+                    .renderType("translucent")
+                    .element().from(2, 2, 2).to(14, waterHeights[level], 14)
+                    .face(Direction.UP).texture("#water").tintindex(0).end()
+                    .end();
+            collectorParts.part().modelFile(water).addModel().condition(RainCollectorBlock.LEVEL, level).end();
+        }
+        simpleBlockItem(ModRegistries.RAIN_COLLECTOR.get(), collector);
 
         // The compost bin reuses the shape of the vanilla composter's models with its own
         // textures: the bin, then a layer of compost that rises with the fill level.
