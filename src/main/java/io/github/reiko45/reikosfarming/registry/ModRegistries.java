@@ -23,8 +23,10 @@ import io.github.reiko45.reikosfarming.item.WateringCanItem;
 import io.github.reiko45.reikosfarming.quality.CropQualityModifier;
 import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.storage.BulkContents;
+import java.util.List;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
@@ -32,6 +34,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -43,7 +46,6 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -205,6 +207,25 @@ public final class ModRegistries {
     private ModRegistries() {
     }
 
+    // --- Creative tab: everything the mod adds, tools first, then blocks
+
+    /** Every item in the Reiko's Farming creative tab, in order. A game test checks none is missing. */
+    public static List<DeferredItem<? extends Item>> creativeTabItems() {
+        return List.of(
+                IRON_SICKLE, GOLDEN_SICKLE, DIAMOND_SICKLE, NETHERITE_SICKLE,
+                WATERING_CAN, SEED_BAG, FERTILIZER, FARMERS_ALMANAC,
+                SPRINKLER_ITEM, PRODUCE_CRATE_ITEM, SEED_MAKER_ITEM, COMPOST_BIN_ITEM,
+                AUTO_HARVESTER_ITEM, SCARECROW_ITEM, GREENHOUSE_GLASS_ITEM);
+    }
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FARMING_TAB = CREATIVE_TABS.register("reikos_farming",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.reikosfarming"))
+                    .icon(() -> new ItemStack(IRON_SICKLE.get()))
+                    .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
+                    .displayItems((parameters, output) -> creativeTabItems().forEach(output::accept))
+                    .build());
+
     public static void register(IEventBus modEventBus) {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
@@ -213,7 +234,6 @@ public final class ModRegistries {
         DATA_COMPONENTS.register(modEventBus);
         LOOT_MODIFIERS.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
-        modEventBus.addListener(ModRegistries::addToCreativeTabs);
         modEventBus.addListener(ModRegistries::registerCapabilities);
     }
 
@@ -227,27 +247,5 @@ public final class ModRegistries {
                 (harvester, side) -> harvester.getOutputHandler());
         event.registerBlock(Capabilities.ItemHandler.BLOCK,
                 (level, pos, state, blockEntity, side) -> CompostBinBlock.itemHandler(level, pos, state, side), COMPOST_BIN.get());
-    }
-
-    private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.accept(IRON_SICKLE);
-            event.accept(GOLDEN_SICKLE);
-            event.accept(DIAMOND_SICKLE);
-            event.accept(NETHERITE_SICKLE);
-            event.accept(WATERING_CAN);
-            event.accept(SEED_BAG);
-            event.accept(FARMERS_ALMANAC);
-            event.accept(FERTILIZER);
-        } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            event.accept(SPRINKLER_ITEM);
-            event.accept(PRODUCE_CRATE_ITEM);
-            event.accept(SEED_MAKER_ITEM);
-            event.accept(AUTO_HARVESTER_ITEM);
-            event.accept(COMPOST_BIN_ITEM);
-            event.accept(SCARECROW_ITEM);
-        } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-            event.accept(GREENHOUSE_GLASS_ITEM);
-        }
     }
 }

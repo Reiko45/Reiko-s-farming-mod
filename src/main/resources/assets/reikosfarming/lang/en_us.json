@@ -5,6 +5,7 @@
   "reikosfarming.configuration.harvestcraftIntegration": "HarvestCraft 2 integration",
   "reikosfarming.configuration.harvestcraftIntegration.tooltip": "Use Pam's HarvestCraft 2 crops, fruits and cooking tools when HarvestCraft 2 is installed.",
   "pack.reikosfarming.harvestcraft_tag_fixes": "HarvestCraft Tag Fixes",
+  "itemGroup.reikosfarming": "Reiko's Farming",
   "reikosfarming.configuration.rightClickHarvest": "Right-click harvest",
   "reikosfarming.configuration.rightClickHarvest.tooltip": "Right-click a ripe crop to harvest and replant it. Sneak to use items on crops instead.",
   "item.reikosfarming.iron_sickle": "Iron Sickle",
