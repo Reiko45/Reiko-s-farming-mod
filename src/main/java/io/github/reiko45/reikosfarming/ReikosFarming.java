@@ -5,6 +5,8 @@ import io.github.reiko45.reikosfarming.block.ProduceCrateBlock;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftTagFixes;
 import io.github.reiko45.reikosfarming.datagen.ModDataGenerators;
+import io.github.reiko45.reikosfarming.disease.CropDiseases;
+import io.github.reiko45.reikosfarming.disease.CropHealthPayload;
 import io.github.reiko45.reikosfarming.feature.AnimalFeeding;
 import io.github.reiko45.reikosfarming.feature.Greenhouse;
 import io.github.reiko45.reikosfarming.feature.RightClickHarvest;
@@ -13,6 +15,7 @@ import io.github.reiko45.reikosfarming.item.FertilizerItem;
 import io.github.reiko45.reikosfarming.feature.SeedMaking;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -45,6 +48,13 @@ public final class ReikosFarming {
         NeoForge.EVENT_BUS.addListener(Scarecrows::onMobGriefing);
         NeoForge.EVENT_BUS.addListener(Greenhouse::onCropGrow);
         NeoForge.EVENT_BUS.addListener(AnimalFeeding::onEntityInteract);
+        // Low priority so a sick crop stays put whatever other growth boosts decided.
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOW, CropDiseases::onCropGrow);
+        NeoForge.EVENT_BUS.addListener(CropDiseases::onNeighborNotify);
+        NeoForge.EVENT_BUS.addListener(CropDiseases::onChunkSent);
+        NeoForge.EVENT_BUS.addListener(CropDiseases::onBonemeal);
+        NeoForge.EVENT_BUS.addListener(CropDiseases::onRightClickBlock);
+        modEventBus.addListener(CropHealthPayload::register);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

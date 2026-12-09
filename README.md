@@ -59,6 +59,9 @@ src/main/java/io/github/reiko45/reikosfarming/
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
+  disease/                    crop diseases and pests: per-chunk crop health, spreading, syncing to clients
+  item/SprayerItem.java, CropSprayItem.java  the sprayer and its refills
+  client/DiseaseClient.java, client/particle/  the spores and bugs on sick crops
   client/QualityClient.java   the quality star on items and the tooltip line
   datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
@@ -310,6 +313,40 @@ or Auto-Harvester.
   it off.
 - Quality items carry the `reikosfarming:quality` component and their own `minecraft:food`
   values, so food mods show the right numbers.
+
+### Crop diseases and pests
+
+Now and then a growing crop gets sick. There are two kinds, and you can tell them apart:
+
+- **Blight** (pale grey spores drifting off the crop): the crop stops growing, and blight spreads
+  quickly to the crops around it.
+- **Pests** (little bugs buzzing around it): the crop stops growing and the bugs eat it back one
+  stage at a time, until nothing is left. They move on to nearby crops more slowly than blight.
+
+Right-click a sick crop with an empty hand to see what it has. Bone meal and fertilizer don't
+work on sick crops.
+
+Big fields of one crop are most at risk, as on a real farm. Each time a crop tries to grow it has
+a small chance to get sick (`cropDiseaseChance`, 0.001), scaled by how many of the 8 crops around
+it are the same crop. A crop with fewer than 3 of its own kind around it never gets sick by
+itself, so fields planted in alternating rows of different crops stay healthy (a sick neighbour
+can still pass it on). Blight spreads with `cropDiseaseSpreadChance` (0.2) each time a sick crop
+would grow, pests at half that. It works on `#minecraft:crops` and every HarvestCraft field crop
+(the `reikosfarming:disease_prone` block tag), not on tree fruit. Set `cropDiseases = false` to
+turn it all off.
+
+### Sprayer and Crop Spray
+
+The cure. Right-click crops with the **Sprayer** to spray the 3x3 patch you're looking at: blight
+and pests there are cured, and the crops stay safe from both for a Minecraft day
+(`cropSprayProtection`, 24000 ticks), even next to sick crops.
+
+- It holds 8 sprays, shown as a green bar. When it runs dry it refills itself from a bottle of
+  **Crop Spray** in your inventory and gives the empty bottle back.
+- Crop Spray is a copper and lime wash, like the Bordeaux mixture real farmers use: a water
+  bottle, a copper ingot and bone meal (shapeless).
+- Sprayer recipe: an iron wand over a glass bottle on a copper tank (`  I` / `CB ` / `CC `),
+  unlocked by a copper ingot.
 
 ### Animal Feed
 

@@ -18,6 +18,12 @@ import io.github.reiko45.reikosfarming.block.SeedMakerBlockEntity;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
 import io.github.reiko45.reikosfarming.item.AlmanacItem;
 import io.github.reiko45.reikosfarming.item.AnimalFeedItem;
+import io.github.reiko45.reikosfarming.item.CropSprayItem;
+import io.github.reiko45.reikosfarming.item.SprayerItem;
+import io.github.reiko45.reikosfarming.disease.CropHealth;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.neoforged.neoforge.attachment.AttachmentType;
 import io.github.reiko45.reikosfarming.item.FertilizerItem;
 import io.github.reiko45.reikosfarming.item.ProduceCrateItem;
 import io.github.reiko45.reikosfarming.item.SeedBagItem;
@@ -70,6 +76,26 @@ public final class ModRegistries {
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ReikosFarming.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ReikosFarming.MOD_ID);
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
+            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, ReikosFarming.MOD_ID);
+    public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES =
+            DeferredRegister.create(Registries.PARTICLE_TYPE, ReikosFarming.MOD_ID);
+
+    // --- Data attachments (extra data saved on chunks)
+
+    /** Which crops in a chunk are sick or were sprayed recently. Saved with the chunk when not empty. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<CropHealth>> CROP_HEALTH =
+            ATTACHMENT_TYPES.register("crop_health",
+                    () -> AttachmentType.builder(CropHealth::new).serialize(CropHealth.CODEC, health -> !health.isEmpty()).build());
+
+    // --- Particles
+
+    /** Spores drifting off a crop with blight. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> BLIGHT_SPORE =
+            PARTICLE_TYPES.register("blight_spore", () -> new SimpleParticleType(false));
+    /** Bugs buzzing around a crop with pests. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> PEST =
+            PARTICLE_TYPES.register("pest", () -> new SimpleParticleType(false));
 
     // --- Data components (extra data stored on item stacks)
 
@@ -82,6 +108,11 @@ public final class ModRegistries {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<BulkContents>> BULK_CONTENTS =
             DATA_COMPONENTS.registerComponentType("bulk_contents",
                     builder -> builder.persistent(BulkContents.CODEC).networkSynchronized(BulkContents.STREAM_CODEC));
+
+    /** How many sprays a sprayer has left, 0 to {@link SprayerItem#CAPACITY}. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SPRAY =
+            DATA_COMPONENTS.registerComponentType("spray",
+                    builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
     /** Silver or gold quality on harvested produce. Plain produce has none. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Quality>> QUALITY =
@@ -215,6 +246,10 @@ public final class ModRegistries {
     public static final DeferredItem<BlockItem> SCARECROW_ITEM = ITEMS.registerSimpleBlockItem(SCARECROW);
     public static final DeferredItem<AnimalFeedItem> ANIMAL_FEED = ITEMS.register("animal_feed",
             () -> new AnimalFeedItem(new Item.Properties()));
+    public static final DeferredItem<SprayerItem> SPRAYER = ITEMS.register("sprayer",
+            () -> new SprayerItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<CropSprayItem> CROP_SPRAY = ITEMS.register("crop_spray",
+            () -> new CropSprayItem(new Item.Properties().stacksTo(16)));
     public static final DeferredItem<BlockItem> GREENHOUSE_GLASS_ITEM = ITEMS.registerSimpleBlockItem(GREENHOUSE_GLASS);
 
     public static final DeferredItem<AlmanacItem> FARMERS_ALMANAC = ITEMS.register("farmers_almanac",
@@ -232,7 +267,7 @@ public final class ModRegistries {
     public static List<DeferredItem<? extends Item>> creativeTabItems() {
         return List.of(
                 IRON_SICKLE, GOLDEN_SICKLE, DIAMOND_SICKLE, NETHERITE_SICKLE,
-                WATERING_CAN, SEED_BAG, FERTILIZER, ANIMAL_FEED, FARMERS_ALMANAC,
+                WATERING_CAN, SPRAYER, SEED_BAG, FERTILIZER, CROP_SPRAY, ANIMAL_FEED, FARMERS_ALMANAC,
                 SPRINKLER_ITEM, RAIN_COLLECTOR_ITEM, PRODUCE_CRATE_ITEM, SEED_MAKER_ITEM, COMPOST_BIN_ITEM,
                 AUTO_HARVESTER_ITEM, SCARECROW_ITEM, GREENHOUSE_GLASS_ITEM);
     }
@@ -253,6 +288,8 @@ public final class ModRegistries {
         DATA_COMPONENTS.register(modEventBus);
         LOOT_MODIFIERS.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
+        ATTACHMENT_TYPES.register(modEventBus);
+        PARTICLE_TYPES.register(modEventBus);
         modEventBus.addListener(ModRegistries::registerCapabilities);
     }
 

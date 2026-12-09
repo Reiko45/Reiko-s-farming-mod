@@ -39,6 +39,10 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         HarvestCraftTagsProviders.cropBlocks().forEach(qualityCrops::addOptional);
         HarvestCraftTagsProviders.treeFruitBlocks().forEach(qualityCrops::addOptional);
 
+        // Crops that can catch blight or pests: field crops, not tree fruit.
+        var diseaseProne = tag(ModTags.Blocks.DISEASE_PRONE).addTag(BlockTags.CROPS);
+        HarvestCraftTagsProviders.cropBlocks().forEach(diseaseProne::addOptional);
+
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModRegistries.SPRINKLER.get(), ModRegistries.AUTO_HARVESTER.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModRegistries.PRODUCE_CRATE.get(), ModRegistries.SEED_MAKER.get(),
                 ModRegistries.COMPOST_BIN.get(), ModRegistries.SCARECROW.get(), ModRegistries.RAIN_COLLECTOR.get());

@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming;
 
 import io.github.reiko45.reikosfarming.client.ProduceCrateRenderer;
+import io.github.reiko45.reikosfarming.client.DiseaseClient;
 import io.github.reiko45.reikosfarming.client.QualityClient;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.client.renderer.BiomeColors;
@@ -28,6 +29,11 @@ public final class ReikosFarmingClient {
         // Silver and gold stars on quality produce, and a tooltip line.
         modEventBus.addListener(QualityClient::registerDecorations);
         NeoForge.EVENT_BUS.addListener(QualityClient::onTooltip);
+        // Spores and bugs on sick crops.
+        modEventBus.addListener(DiseaseClient::registerParticles);
+        NeoForge.EVENT_BUS.addListener(DiseaseClient::onClientTick);
+        NeoForge.EVENT_BUS.addListener(DiseaseClient::onChunkUnload);
+        NeoForge.EVENT_BUS.addListener(DiseaseClient::onLoggingOut);
     }
 
     /** The water in a Rain Collector takes the colour of the biome's water, like a cauldron. */
