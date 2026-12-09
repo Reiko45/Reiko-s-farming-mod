@@ -1,9 +1,10 @@
-// 1.21.1	2026-12-09T00:57:14.993692304	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-09T03:16:51.334963406	Tags for minecraft:block mod id reikosfarming
 99083122522174cd8eb5dcba9713fa3fffc6a728 data/minecraft/tags/block/impermeable.json
 eae5558b21c08b3b8a0b19631e03e4c29ad32c30 data/minecraft/tags/block/mineable/axe.json
 c5943e371902359415e4290a547912d55bf75cde data/minecraft/tags/block/mineable/pickaxe.json
 37c8db888778151c1096c2297c941a1eb2c706bf data/reikosfarming/tags/block/disease_prone.json
 99083122522174cd8eb5dcba9713fa3fffc6a728 data/reikosfarming/tags/block/greenhouse_glass.json
+8a5cd14537a70be930af2dedcc88e38d534b0ce2 data/reikosfarming/tags/block/plowable.json
 6eaf7d8a5e58d6a6333b2ecf90e880b13246d500 data/reikosfarming/tags/block/quality_crops.json
 37c8db888778151c1096c2297c941a1eb2c706bf data/reikosfarming/tags/block/right_click_harvestable.json
 c168dff2779fc101d28756b5d30a3626a3af5f56 data/reikosfarming/tags/block/waterable.json

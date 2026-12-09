@@ -126,6 +126,13 @@ configurations {
 }
 
 dependencies {
+    // Reiko's Car Mod is a required dependency: the plow hitches to its Farm Tractor.
+    // The jars live in libs/ (built from Reiko45/Reiko-s-Car-Mod). The car mod itself needs
+    // Reiko's Economy and BuildCraft Reborn, so those two are loaded in the dev runs as well.
+    implementation files("libs/reikocars-${reikocars_version}.jar")
+    localRuntime files("libs/reikoeconomy-${reikoeconomy_version}.jar")
+    localRuntime files("libs/buildcraftreborn-${buildcraftreborn_version}.jar")
+
     // Pam's HarvestCraft 2 is an optional dependency: this mod never needs it to compile,
     // because all integration goes through shared "c:" item tags and data-driven conditions.
     // It is only added to the dev runs so the integration can be tested in-game.
@@ -151,7 +158,8 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
             mod_license            : mod_license,
             mod_version            : mod_version,
             mod_authors            : mod_authors,
-            mod_description        : mod_description
+            mod_description        : mod_description,
+            reikocars_version_range: reikocars_version_range
     ]
     inputs.properties replaceProperties
     expand replaceProperties

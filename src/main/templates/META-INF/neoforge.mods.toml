@@ -27,6 +27,14 @@ description='''${mod_description}'''
     ordering="NONE"
     side="BOTH"
 
+# Reiko's Car Mod is required: the plow hitches to its Farm Tractor.
+[[dependencies.${mod_id}]]
+    modId="reikocars"
+    type="required"
+    versionRange="${reikocars_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
 # Pam's HarvestCraft 2 modules. All are optional: the mod runs without them, and if they are
 # installed we load after them so their items and tags are registered first.
 [[dependencies.${mod_id}]]
