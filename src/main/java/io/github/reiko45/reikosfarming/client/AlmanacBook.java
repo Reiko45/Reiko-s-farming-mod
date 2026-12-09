@@ -52,10 +52,11 @@ public final class AlmanacBook {
                 Component.translatable(KEY + "basics.2"),
                 Component.translatable(KEY + "basics.3"),
                 Component.translatable(KEY + "basics.4"),
-                Component.translatable(KEY + "basics.5")), true));
+                Component.translatable(KEY + "basics.5"),
+                Component.translatable(KEY + "basics.6")), true));
         List<Component> tools = new ArrayList<>();
         tools.add(heading("tools"));
-        for (String tool : List.of("sickles", "watering_can", "sprinkler", "seed_bag", "produce_crate", "seed_maker",
+        for (String tool : List.of("sickles", "watering_can", "sprinkler", "sprayer", "seed_bag", "produce_crate", "seed_maker",
                 "rain_collector", "compost_bin", "scarecrow", "greenhouse_glass", "auto_harvester", "animal_feed")) {
             tools.add(Component.translatable(KEY + "tools." + tool));
         }

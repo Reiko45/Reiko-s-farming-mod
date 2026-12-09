@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.item;
 
+import io.github.reiko45.reikosfarming.disease.CropDiseases;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -52,9 +53,11 @@ public class FertilizerItem extends Item {
     }
 
     private static boolean isTarget(Level level, BlockPos pos, BlockState state) {
+        // Sick crops don't grow until they are sprayed.
         return state.is(ModTags.Blocks.WATERABLE)
                 && state.getBlock() instanceof BonemealableBlock plant
-                && plant.isValidBonemealTarget(level, pos, state);
+                && plant.isValidBonemealTarget(level, pos, state)
+                && !CropDiseases.isSick(level, pos);
     }
 
     private static boolean hasTarget(Level level, BlockPos center) {

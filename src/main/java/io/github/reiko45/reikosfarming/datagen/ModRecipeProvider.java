@@ -18,6 +18,10 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 
 /** Crafting recipes for this mod's items. */
 public final class ModRecipeProvider extends RecipeProvider {
@@ -137,6 +141,26 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
 
         // A book and any seed.
+        // A copper tank with a green band, an iron wand and a glass bottle for the spray.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SPRAYER.get())
+                .pattern("  I")
+                .pattern("CB ")
+                .pattern("CC ")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('C', Tags.Items.INGOTS_COPPER)
+                .define('B', Items.GLASS_BOTTLE)
+                .unlockedBy("has_copper_ingot", has(Tags.Items.INGOTS_COPPER))
+                .save(output);
+
+        // Crop Spray is a copper and lime wash, like the Bordeaux mixture real farmers use:
+        // a water bottle, a copper ingot and bone meal.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModRegistries.CROP_SPRAY.get())
+                .requires(DataComponentIngredient.of(false, DataComponents.POTION_CONTENTS, new PotionContents(Potions.WATER), Items.POTION))
+                .requires(Tags.Items.INGOTS_COPPER)
+                .requires(Items.BONE_MEAL)
+                .unlockedBy("has_copper_ingot", has(Tags.Items.INGOTS_COPPER))
+                .save(output);
+
         // Three crops and a seed make four Animal Feed. Any crops and seeds do, HarvestCraft's too.
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModRegistries.ANIMAL_FEED.get(), 4)
                 .requires(Tags.Items.CROPS)

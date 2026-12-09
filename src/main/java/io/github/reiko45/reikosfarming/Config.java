@@ -86,6 +86,26 @@ public final class Config {
                     "0.25 means four feeds make it ready at once.")
             .defineInRange("animalFeedCooldownCut", 0.25, 0.05, 1.0);
 
+    public static final ModConfigSpec.BooleanValue CROP_DISEASES = BUILDER
+            .comment("Crops can catch blight or pests, which a Sprayer cures. Off: no crop ever gets sick,",
+                    "and crops that were sick grow again.")
+            .define("cropDiseases", true);
+
+    public static final ModConfigSpec.DoubleValue CROP_DISEASE_CHANCE = BUILDER
+            .comment("Chance, each time a growing crop tries to grow, that it catches blight or pests. It is scaled by how",
+                    "many of the 8 crops around it are the same crop, and is 0 with fewer than 3, so mixed rows stay healthy.",
+                    "A crop tries about 20 times on its way to ripe, so 0.001 makes about 1 in 50 in a big field get sick.")
+            .defineInRange("cropDiseaseChance", 0.001, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue CROP_DISEASE_SPREAD_CHANCE = BUILDER
+            .comment("Chance, each time a sick crop would try to grow, that blight spreads to a crop next to it.",
+                    "Pests spread at half this chance.")
+            .defineInRange("cropDiseaseSpreadChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue CROP_SPRAY_PROTECTION = BUILDER
+            .comment("Ticks that crops a Sprayer sprays stay safe from blight and pests (24000 is one Minecraft day).")
+            .defineInRange("cropSprayProtection", 24000, 0, 240000);
+
     public static final ModConfigSpec.DoubleValue CROP_QUALITY_SILVER_CHANCE = BUILDER
             .comment("Chance that each food item from a ripe crop is silver quality (a quarter more food).",
                     "Set both quality chances to 0 to turn crop quality off.")

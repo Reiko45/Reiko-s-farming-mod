@@ -31,6 +31,8 @@ public final class ModTags {
         public static final TagKey<Block> GREENHOUSE_GLASS = BlockTags.create(ReikosFarming.id("greenhouse_glass"));
         /** Crops whose ripe harvest can come out silver or gold quality. */
         public static final TagKey<Block> QUALITY_CROPS = BlockTags.create(ReikosFarming.id("quality_crops"));
+        /** Crops that can catch blight or pests. Must also be a CropBlock. */
+        public static final TagKey<Block> DISEASE_PRONE = BlockTags.create(ReikosFarming.id("disease_prone"));
 
         private Blocks() {
         }

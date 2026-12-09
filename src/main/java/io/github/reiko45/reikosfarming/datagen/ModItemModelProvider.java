@@ -24,5 +24,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModRegistries.FARMERS_ALMANAC.get());
         basicItem(ModRegistries.FERTILIZER.get());
         basicItem(ModRegistries.ANIMAL_FEED.get());
+        basicItem(ModRegistries.SPRAYER.get());
+        basicItem(ModRegistries.CROP_SPRAY.get());
     }
 }
