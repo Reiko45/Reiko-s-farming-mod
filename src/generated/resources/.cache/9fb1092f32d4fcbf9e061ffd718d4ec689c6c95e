@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-09T00:57:14.99270308	Recipes
+// 1.21.1	2026-12-09T03:16:51.333535799	Recipes
 7667b0630685de0868512a601772b88bdedfe7cb data/reikosfarming/advancement/recipes/building_blocks/greenhouse_glass.json
 bfd5791a260464ba87e70a4d3061c96780b092d4 data/reikosfarming/advancement/recipes/decorations/compost_bin.json
 b79b224800571cdac1c981c0f3813d1c05bb2437 data/reikosfarming/advancement/recipes/decorations/produce_crate.json
@@ -14,6 +14,7 @@ f699b7e79dc340eea0e2e6187ced15a41dfceafe data/reikosfarming/advancement/recipes/
 ac7c546f44236db1fb6c37cbc6fd50ec0c0b4351 data/reikosfarming/advancement/recipes/tools/golden_sickle.json
 286fad26d5395f18c45862c55b4cd185b41dd1f4 data/reikosfarming/advancement/recipes/tools/iron_sickle.json
 fe9ae030fec2cd989081ab658111de688aa913e9 data/reikosfarming/advancement/recipes/tools/netherite_sickle_smithing.json
+69cebc9d37d4aebb336c14b18f157712f6bef975 data/reikosfarming/advancement/recipes/tools/plow.json
 74181a37223590365ffa955b0c1c71db60d09701 data/reikosfarming/advancement/recipes/tools/seed_bag.json
 6e0d41620774d1fbc0b1f904aaa7746545c7b278 data/reikosfarming/advancement/recipes/tools/sprayer.json
 721277595faa4965fab9570f1d0fe2beff1e8f1b data/reikosfarming/advancement/recipes/tools/watering_can.json
@@ -27,6 +28,7 @@ e0b19e124d0cec55ea27f5202e0dba6a75b1ecb1 data/reikosfarming/recipe/diamond_sickl
 003cae564a40d6f378d81b75ffe010cb92d7b5e9 data/reikosfarming/recipe/greenhouse_glass.json
 816c2ad94246705b2b45c45e6e432acfbf85d655 data/reikosfarming/recipe/iron_sickle.json
 6e27b5cd31c782bd89a0a0c6ba6b85e01fe471a1 data/reikosfarming/recipe/netherite_sickle_smithing.json
+38022a6bbd06197aec89ffb562fb449e0f65e8d2 data/reikosfarming/recipe/plow.json
 62ea19ea0748edb4522e445d41e73a9ce99a7ac6 data/reikosfarming/recipe/produce_crate.json
 b81e1c7aa3a5c8f42c5c4534bbe98fda33f17691 data/reikosfarming/recipe/rain_collector.json
 762d9dedd0b8b74cfe58730e3870943528f1b527 data/reikosfarming/recipe/scarecrow.json

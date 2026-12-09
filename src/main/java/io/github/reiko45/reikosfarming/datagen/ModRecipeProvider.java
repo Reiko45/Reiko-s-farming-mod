@@ -152,6 +152,15 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_copper_ingot", has(Tags.Items.INGOTS_COPPER))
                 .save(output);
 
+        // A plow: an iron toolbar over three iron hoes for its blades.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.PLOW.get())
+                .pattern("III")
+                .pattern("HHH")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('H', Items.IRON_HOE)
+                .unlockedBy("has_iron_hoe", has(Items.IRON_HOE))
+                .save(output);
+
         // Crop Spray is a copper and lime wash, like the Bordeaux mixture real farmers use:
         // a water bottle, a copper ingot and bone meal.
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModRegistries.CROP_SPRAY.get())

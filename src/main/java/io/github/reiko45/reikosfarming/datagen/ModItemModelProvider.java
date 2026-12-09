@@ -26,5 +26,6 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModRegistries.ANIMAL_FEED.get());
         basicItem(ModRegistries.SPRAYER.get());
         basicItem(ModRegistries.CROP_SPRAY.get());
+        basicItem(ModRegistries.PLOW.get());
     }
 }

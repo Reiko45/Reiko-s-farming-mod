@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-09T00:57:14.990921475	Item Models: reikosfarming
+// 1.21.1	2026-12-09T03:16:51.331426947	Item Models: reikosfarming
 4d80cee53a9bcd1bcd23182b780f7e0f5dcd7227 assets/reikosfarming/models/item/animal_feed.json
 c0aeefeb64baa8bfe978312466fd4c5aee54cdf8 assets/reikosfarming/models/item/crop_spray.json
 4e625e98b7d32c49fd1ecd1bd7f9791b96e075c2 assets/reikosfarming/models/item/diamond_sickle.json
@@ -7,6 +7,7 @@ c0aeefeb64baa8bfe978312466fd4c5aee54cdf8 assets/reikosfarming/models/item/crop_s
 136963297762b834f8164a45dcd9986f1422a3a1 assets/reikosfarming/models/item/golden_sickle.json
 20c36430b46c7c8634c33f0f21d616a3af8dcdf8 assets/reikosfarming/models/item/iron_sickle.json
 15b326b9ce690a847e3c033b42d198267ab47128 assets/reikosfarming/models/item/netherite_sickle.json
+6e1e6397ad3d7c6807ffbaa0cc225b38a6ca9fce assets/reikosfarming/models/item/plow.json
 765f209eb798958abd00c96d39d7e3fb21309cdf assets/reikosfarming/models/item/seed_bag.json
 1a9669d8f03dded08d6c894661b49b408f1f9eaa assets/reikosfarming/models/item/sprayer.json
 d2e45b89b0157a336e6c192b4cb576da140cceef assets/reikosfarming/models/item/watering_can.json

@@ -4,12 +4,17 @@ A farming mod for **Minecraft 1.21.1** on **NeoForge**, built to work alongside
 [Pam's HarvestCraft 2](https://modrinth.com/user/matrexsvigil). HarvestCraft 2 is optional:
 the mod runs on its own, and turns on its HarvestCraft features when HarvestCraft is installed.
 
+It needs **[Reiko's Car Mod](https://github.com/Reiko45/Reiko-s-Car-Mod)** 1.39.4 or later, for the
+plow that hitches to its Farm Tractor. The car mod in turn needs Reiko's Economy Mod and
+BuildCraft Reborn, so a game with Reiko's Farming needs all three.
+
 | | |
 |---|---|
 | Mod ID | `reikosfarming` |
 | Minecraft | 1.21.1 |
 | NeoForge | 21.1.268 (works with 21.1.0 and later) |
 | Java | 21 |
+| Requires | Reiko's Car Mod 1.39.4+ (and the mods it needs) |
 
 ## Getting started
 
@@ -22,6 +27,12 @@ You need a Java 21 JDK. Everything else is downloaded by Gradle the first time y
 ./gradlew runGameTestServer  # runs the in-game tests on a headless server, then exits
 ./gradlew runData            # runs data generators into src/generated/resources
 ```
+
+The car mod's jar, and the jars of the two mods it needs, are in `libs/`. They're built from
+[Reiko45/Reiko-s-Car-Mod](https://github.com/Reiko45/Reiko-s-Car-Mod) (its `libs/` has the other
+two). To move to a newer car mod, build it, copy `reikocars-<version>.jar` into `libs/`, and set
+`reikocars_version` (and `reikocars_version_range`, the oldest version players may use) in
+`gradle.properties`.
 
 On Windows use `gradlew.bat` instead of `./gradlew`. In IntelliJ IDEA, open the folder as a
 Gradle project and the run configurations above appear automatically.
@@ -59,6 +70,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
+  plow/                       the plow for Reiko's Car Mod's Farm Tractor: hitching, tilling, the driver's key
+  client/PlowModel.java, PlowRenderer.java, PlowClient.java  the plow's model, and the key on the client
   disease/                    crop diseases and pests: per-chunk crop health, spreading, syncing to clients
   item/SprayerItem.java, CropSprayItem.java  the sprayer and its refills
   client/DiseaseClient.java, client/particle/  the spores and bugs on sick crops
@@ -66,6 +79,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
 src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
+libs/                         Reiko's Car Mod and the two mods it needs, to build and test against
 src/main/resources/           textures, models, lang files, recipes, tags
 gradle.properties             versions, mod ID, name and licence
 ```
@@ -363,6 +377,27 @@ Right-click an animal with it:
   they normally eat. Horses, donkeys, llamas and camels must be tamed first, as usual.
 - If it would do nothing (the animal is already in love), the feed isn't used.
 - Recipe: any three crops and any seed make four (shapeless), HarvestCraft's included.
+
+### Plow (for Reiko's Car Mod's Farm Tractor)
+
+A three-bottom plow that hitches to the tow ball of the **Farm Tractor** from Reiko's Car Mod.
+Lowered, it tills a strip **three blocks wide** behind the tractor as you drive forward.
+
+- **Hitch it** by right-clicking a Farm Tractor with the plow. The tractor must be one you can use
+  (unlocked, yours, or you have its key) and have nothing on its tow ball. Only the Farm Tractor
+  takes it.
+- **Lower or raise it** from the driver's seat with **J** (*Lower/Raise Plow* in Controls, under
+  Reiko's Farming), or by right-clicking the plow. It goes on raised.
+- **Take it off** by sneaking and right-clicking it (it goes back into your inventory), or by
+  hitting it (it drops). If the tractor is picked up or broken, the plow drops too.
+- It tills grass, dirt, coarse dirt, rooted dirt, paths, podzol and mycelium (the
+  `reikosfarming:plowable` block tag) into farmland, turning short grass, ferns and small flowers
+  under. It leaves crops, saplings and anything solid alone, and only bites going forward with
+  someone driving: backing up or standing still does nothing.
+- It respects spawn protection and claims: it won't till where the driver couldn't build.
+- A trailer needs the tow ball too. Hitching one with the car mod's G key takes the plow off and
+  puts it in the driver's inventory (or drops it if there's no room).
+- Recipe: three iron ingots over three iron hoes (`III` / `HHH`), unlocked by an iron hoe.
 
 ## Working with Pam's HarvestCraft 2
 

@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming;
 
 import io.github.reiko45.reikosfarming.client.ProduceCrateRenderer;
 import io.github.reiko45.reikosfarming.client.DiseaseClient;
+import io.github.reiko45.reikosfarming.client.PlowClient;
 import io.github.reiko45.reikosfarming.client.QualityClient;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.client.renderer.BiomeColors;
@@ -34,6 +35,11 @@ public final class ReikosFarmingClient {
         NeoForge.EVENT_BUS.addListener(DiseaseClient::onClientTick);
         NeoForge.EVENT_BUS.addListener(DiseaseClient::onChunkUnload);
         NeoForge.EVENT_BUS.addListener(DiseaseClient::onLoggingOut);
+        // The plow: its model, and the key to lower and raise it from the tractor's seat.
+        modEventBus.addListener(PlowClient::registerKeys);
+        modEventBus.addListener(PlowClient::registerLayers);
+        modEventBus.addListener(PlowClient::registerRenderers);
+        NeoForge.EVENT_BUS.addListener(PlowClient::onClientTick);
     }
 
     /** The water in a Rain Collector takes the colour of the biome's water, like a cauldron. */

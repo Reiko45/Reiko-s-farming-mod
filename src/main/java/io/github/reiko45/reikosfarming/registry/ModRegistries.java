@@ -29,6 +29,8 @@ import io.github.reiko45.reikosfarming.item.ProduceCrateItem;
 import io.github.reiko45.reikosfarming.item.SeedBagItem;
 import io.github.reiko45.reikosfarming.item.SickleItem;
 import io.github.reiko45.reikosfarming.item.WateringCanItem;
+import io.github.reiko45.reikosfarming.plow.PlowEntity;
+import io.github.reiko45.reikosfarming.plow.PlowItem;
 import io.github.reiko45.reikosfarming.quality.CropQualityModifier;
 import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.storage.BulkContents;
@@ -38,6 +40,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -80,6 +84,8 @@ public final class ModRegistries {
             DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, ReikosFarming.MOD_ID);
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES =
             DeferredRegister.create(Registries.PARTICLE_TYPE, ReikosFarming.MOD_ID);
+    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
+            DeferredRegister.create(Registries.ENTITY_TYPE, ReikosFarming.MOD_ID);
 
     // --- Data attachments (extra data saved on chunks)
 
@@ -258,6 +264,20 @@ public final class ModRegistries {
     public static final DeferredItem<SeedBagItem> SEED_BAG = ITEMS.register("seed_bag",
             () -> new SeedBagItem(new Item.Properties().stacksTo(1)));
 
+    // --- Plow for the Farm Tractor from Reiko's Car Mod
+
+    public static final DeferredItem<PlowItem> PLOW = ITEMS.register("plow",
+            () -> new PlowItem(new Item.Properties().stacksTo(1)));
+
+    /** A hitched plow. Its hitbox is narrower than it's drawn, so it doesn't get in the way of clicking the tractor. */
+    public static final DeferredHolder<EntityType<?>, EntityType<PlowEntity>> PLOW_ENTITY = ENTITY_TYPES.register("plow",
+            () -> EntityType.Builder.<PlowEntity>of(PlowEntity::new, MobCategory.MISC)
+                    .sized(2.2F, 0.8F)
+                    .clientTrackingRange(10)
+                    .updateInterval(10)
+                    .setShouldReceiveVelocityUpdates(false)
+                    .build("plow"));
+
     private ModRegistries() {
     }
 
@@ -267,7 +287,7 @@ public final class ModRegistries {
     public static List<DeferredItem<? extends Item>> creativeTabItems() {
         return List.of(
                 IRON_SICKLE, GOLDEN_SICKLE, DIAMOND_SICKLE, NETHERITE_SICKLE,
-                WATERING_CAN, SPRAYER, SEED_BAG, FERTILIZER, CROP_SPRAY, ANIMAL_FEED, FARMERS_ALMANAC,
+                WATERING_CAN, SPRAYER, SEED_BAG, PLOW, FERTILIZER, CROP_SPRAY, ANIMAL_FEED, FARMERS_ALMANAC,
                 SPRINKLER_ITEM, RAIN_COLLECTOR_ITEM, PRODUCE_CRATE_ITEM, SEED_MAKER_ITEM, COMPOST_BIN_ITEM,
                 AUTO_HARVESTER_ITEM, SCARECROW_ITEM, GREENHOUSE_GLASS_ITEM);
     }
@@ -290,6 +310,7 @@ public final class ModRegistries {
         CREATIVE_TABS.register(modEventBus);
         ATTACHMENT_TYPES.register(modEventBus);
         PARTICLE_TYPES.register(modEventBus);
+        ENTITY_TYPES.register(modEventBus);
         modEventBus.addListener(ModRegistries::registerCapabilities);
     }
 

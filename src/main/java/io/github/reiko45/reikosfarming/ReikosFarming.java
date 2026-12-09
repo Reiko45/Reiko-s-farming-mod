@@ -13,6 +13,8 @@ import io.github.reiko45.reikosfarming.feature.RightClickHarvest;
 import io.github.reiko45.reikosfarming.feature.Scarecrows;
 import io.github.reiko45.reikosfarming.item.FertilizerItem;
 import io.github.reiko45.reikosfarming.feature.SeedMaking;
+import io.github.reiko45.reikosfarming.plow.PlowControls;
+import io.github.reiko45.reikosfarming.plow.PlowHitching;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.EventPriority;
@@ -55,6 +57,10 @@ public final class ReikosFarming {
         NeoForge.EVENT_BUS.addListener(CropDiseases::onBonemeal);
         NeoForge.EVENT_BUS.addListener(CropDiseases::onRightClickBlock);
         modEventBus.addListener(CropHealthPayload::register);
+        // The plow for Reiko's Car Mod's Farm Tractor.
+        NeoForge.EVENT_BUS.addListener(PlowHitching::onEntityInteract);
+        NeoForge.EVENT_BUS.addListener(PlowHitching::onEntityMount);
+        modEventBus.addListener(PlowControls::register);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
