@@ -1,0 +1,8 @@
+{
+  "type": "reikosfarming:crossbreeding",
+  "parents": [
+    "minecraft:wheat",
+    "minecraft:potatoes"
+  ],
+  "result": "reikosfarming:butterspud_crop"
+}

@@ -1,0 +1,8 @@
+{
+  "type": "reikosfarming:crossbreeding",
+  "parents": [
+    "reikosfarming:glowroot_crop",
+    "reikosfarming:rosy_spud_crop"
+  ],
+  "result": "reikosfarming:moonberry_crop"
+}

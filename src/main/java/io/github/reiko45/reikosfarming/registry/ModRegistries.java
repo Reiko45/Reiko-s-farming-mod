@@ -16,6 +16,10 @@ import io.github.reiko45.reikosfarming.block.ScarecrowBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlockEntity;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
+import io.github.reiko45.reikosfarming.crossbreeding.CropSticksBlock;
+import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
+import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
+import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.item.AlmanacItem;
 import io.github.reiko45.reikosfarming.item.AnimalFeedItem;
 import io.github.reiko45.reikosfarming.item.CropSprayItem;
@@ -34,11 +38,15 @@ import io.github.reiko45.reikosfarming.plow.PlowItem;
 import io.github.reiko45.reikosfarming.quality.CropQualityModifier;
 import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.storage.BulkContents;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -48,11 +56,14 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -86,6 +97,17 @@ public final class ModRegistries {
             DeferredRegister.create(Registries.PARTICLE_TYPE, ReikosFarming.MOD_ID);
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(Registries.ENTITY_TYPE, ReikosFarming.MOD_ID);
+    public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES =
+            DeferredRegister.create(Registries.RECIPE_TYPE, ReikosFarming.MOD_ID);
+    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
+            DeferredRegister.create(Registries.RECIPE_SERIALIZER, ReikosFarming.MOD_ID);
+
+    // --- Crossbreeding: which two crops make which hybrid (data files of this recipe type)
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<CrossbreedingRecipe>> CROSSBREEDING_TYPE =
+            RECIPE_TYPES.register("crossbreeding", () -> RecipeType.simple(ReikosFarming.id("crossbreeding")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CrossbreedingRecipe>> CROSSBREEDING_SERIALIZER =
+            RECIPE_SERIALIZERS.register("crossbreeding", CrossbreedingRecipe.Serializer::new);
 
     // --- Data attachments (extra data saved on chunks)
 
@@ -93,6 +115,14 @@ public final class ModRegistries {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<CropHealth>> CROP_HEALTH =
             ATTACHMENT_TYPES.register("crop_health",
                     () -> AttachmentType.builder(CropHealth::new).serialize(CropHealth.CODEC, health -> !health.isEmpty()).build());
+
+    /** The crosses a player has discovered, by recipe ID. Saved on the player and kept when they die. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<ResourceLocation>>> DISCOVERED_CROSSES =
+            ATTACHMENT_TYPES.register("discovered_crosses",
+                    () -> AttachmentType.<Set<ResourceLocation>>builder(() -> new HashSet<>())
+                            .serialize(Discoveries.CODEC, crosses -> !crosses.isEmpty())
+                            .copyOnDeath()
+                            .build());
 
     // --- Particles
 
@@ -190,6 +220,17 @@ public final class ModRegistries {
     public static final DeferredBlock<GreenhouseGlassBlock> GREENHOUSE_GLASS = BLOCKS.register("greenhouse_glass",
             () -> new GreenhouseGlassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)));
 
+    /** Marks a spot on farmland for crossbreeding. Breaks at once, like a crop, and has no hitbox to walk into. */
+    public static final DeferredBlock<CropSticksBlock> CROP_STICKS = BLOCKS.register("crop_sticks",
+            () -> new CropSticksBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .noCollission()
+                    .instabreak()
+                    .sound(SoundType.SCAFFOLDING)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.DESTROY)
+                    .ignitedByLava()));
+
     // --- Points of interest (blocks the game can find quickly, like villagers find beds)
 
     /** Lets scarecrows be found nearby without scanning every block. */
@@ -257,6 +298,7 @@ public final class ModRegistries {
     public static final DeferredItem<CropSprayItem> CROP_SPRAY = ITEMS.register("crop_spray",
             () -> new CropSprayItem(new Item.Properties().stacksTo(16)));
     public static final DeferredItem<BlockItem> GREENHOUSE_GLASS_ITEM = ITEMS.registerSimpleBlockItem(GREENHOUSE_GLASS);
+    public static final DeferredItem<BlockItem> CROP_STICKS_ITEM = ITEMS.registerSimpleBlockItem(CROP_STICKS);
 
     public static final DeferredItem<AlmanacItem> FARMERS_ALMANAC = ITEMS.register("farmers_almanac",
             () -> new AlmanacItem(new Item.Properties().stacksTo(1)));
@@ -281,15 +323,20 @@ public final class ModRegistries {
     private ModRegistries() {
     }
 
-    // --- Creative tab: everything the mod adds, tools first, then blocks
+    // --- Creative tab: everything the mod adds, tools first, then blocks, then the hybrid crops
 
     /** Every item in the Reiko's Farming creative tab, in order. A game test checks none is missing. */
     public static List<DeferredItem<? extends Item>> creativeTabItems() {
-        return List.of(
+        List<DeferredItem<? extends Item>> items = new ArrayList<>(List.of(
                 IRON_SICKLE, GOLDEN_SICKLE, DIAMOND_SICKLE, NETHERITE_SICKLE,
                 WATERING_CAN, SPRAYER, SEED_BAG, PLOW, FERTILIZER, CROP_SPRAY, ANIMAL_FEED, FARMERS_ALMANAC,
                 SPRINKLER_ITEM, RAIN_COLLECTOR_ITEM, PRODUCE_CRATE_ITEM, SEED_MAKER_ITEM, COMPOST_BIN_ITEM,
-                AUTO_HARVESTER_ITEM, SCARECROW_ITEM, GREENHOUSE_GLASS_ITEM);
+                AUTO_HARVESTER_ITEM, SCARECROW_ITEM, GREENHOUSE_GLASS_ITEM, CROP_STICKS_ITEM));
+        for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
+            items.add(hybrid.seeds());
+            items.add(hybrid.produce());
+        }
+        return items;
     }
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FARMING_TAB = CREATIVE_TABS.register("reikos_farming",
@@ -301,6 +348,7 @@ public final class ModRegistries {
                     .build());
 
     public static void register(IEventBus modEventBus) {
+        HybridCrops.bootstrap();
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
@@ -311,6 +359,8 @@ public final class ModRegistries {
         ATTACHMENT_TYPES.register(modEventBus);
         PARTICLE_TYPES.register(modEventBus);
         ENTITY_TYPES.register(modEventBus);
+        RECIPE_TYPES.register(modEventBus);
+        RECIPE_SERIALIZERS.register(modEventBus);
         modEventBus.addListener(ModRegistries::registerCapabilities);
     }
 

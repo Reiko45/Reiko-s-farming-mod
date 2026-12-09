@@ -5,6 +5,8 @@ import io.github.reiko45.reikosfarming.block.AutoHarvesterBlock;
 import io.github.reiko45.reikosfarming.block.CompostBinBlock;
 import io.github.reiko45.reikosfarming.block.RainCollectorBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
+import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
+import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
@@ -96,6 +98,19 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         var scarecrow = models().getExistingFile(modLoc("block/scarecrow"));
         horizontalBlock(ModRegistries.SCARECROW.get(), scarecrow);
         simpleBlockItem(ModRegistries.SCARECROW.get(), scarecrow);
+
+        // Crop Sticks: a hand-written frame of four posts and two rails.
+        simpleBlock(ModRegistries.CROP_STICKS.get(), models().getExistingFile(modLoc("block/crop_sticks")));
+
+        // Hybrid crops: four growth stages, drawn like vanilla crops (four crossed planes).
+        for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
+            getVariantBuilder(hybrid.crop().get()).forAllStates(state -> {
+                String stage = hybrid.name() + "_stage" + state.getValue(HybridCropBlock.AGE);
+                return ConfiguredModel.builder()
+                        .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
+                        .build();
+            });
+        }
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),

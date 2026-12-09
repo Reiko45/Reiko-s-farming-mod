@@ -115,6 +115,12 @@ public final class Config {
             .comment("Chance that each food item from a ripe crop is gold quality (half as much food again).")
             .defineInRange("cropQualityGoldChance", 0.05, 0.0, 1.0);
 
+    public static final ModConfigSpec.DoubleValue CROSSBREEDING_CHANCE = BUILDER
+            .comment("Chance, each time Crop Sticks between two ripe crops that cross get a growth tick, that a hybrid sprouts.",
+                    "Sticks get a growth tick about once a minute, more often near a sprinkler or watering can. Greenhouse Glass",
+                    "above them gives two tries a tick, and Fertilizer gives three tries at once.")
+            .defineInRange("crossbreedingChance", 0.2, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

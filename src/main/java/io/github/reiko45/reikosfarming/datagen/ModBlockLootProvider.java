@@ -1,9 +1,20 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
+import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.Set;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
@@ -29,6 +40,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModRegistries.SCARECROW.get());
         // Unlike vanilla glass, greenhouse glass drops itself, so a greenhouse can be moved.
         dropSelf(ModRegistries.GREENHOUSE_GLASS.get());
+        dropSelf(ModRegistries.CROP_STICKS.get());
+        HybridCrops.ALL.forEach(this::hybridCrop);
 
         // A broken crate keeps what was in it, like a shulker box.
         Block crate = ModRegistries.PRODUCE_CRATE.get();
@@ -37,6 +50,25 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                 .add(LootItem.lootTableItem(crate)
                         .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
                                 .include(ModRegistries.BULK_CONTENTS.get()))))));
+    }
+
+    /**
+     * A hybrid crop: ripe, it gives 1 to 3 of its produce (more with Fortune) and 1 to 4 seeds, like
+     * vanilla beetroot's seeds. Not ripe, it gives back its seed.
+     */
+    private void hybridCrop(HybridCrops.Hybrid hybrid) {
+        Block crop = hybrid.crop().get();
+        var fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+        LootItemCondition.Builder ripe = LootItemBlockStatePropertyCondition.hasBlockStateProperties(crop)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(HybridCropBlock.AGE, HybridCropBlock.MAX_AGE));
+        add(crop, applyExplosionDecay(crop, LootTable.lootTable()
+                .withPool(LootPool.lootPool().add(LootItem.lootTableItem(hybrid.produce().get())
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                        .apply(ApplyBonusCount.addUniformBonusCount(fortune))
+                        .when(ripe)
+                        .otherwise(LootItem.lootTableItem(hybrid.seeds().get()))))
+                .withPool(LootPool.lootPool().when(ripe).add(LootItem.lootTableItem(hybrid.seeds().get())
+                        .apply(ApplyBonusCount.addBonusBinomialDistributionCount(fortune, 0.5714286F, 3))))));
     }
 
     @Override

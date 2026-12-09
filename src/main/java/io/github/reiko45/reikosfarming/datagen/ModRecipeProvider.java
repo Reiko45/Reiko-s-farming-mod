@@ -1,6 +1,9 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
+import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
+import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -22,6 +25,11 @@ import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 
 /** Crafting recipes for this mod's items. */
 public final class ModRecipeProvider extends RecipeProvider {
@@ -185,6 +193,16 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_seeds", has(Tags.Items.SEEDS))
                 .save(output);
 
+        // Four sticks tied into a little frame make four Crop Sticks.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModRegistries.CROP_STICKS_ITEM.get(), 4)
+                .pattern("S S")
+                .pattern("S S")
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_seeds", has(Tags.Items.SEEDS))
+                .save(output);
+
+        crossbreeding(output);
+
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
                 .pattern(" S ")
@@ -194,6 +212,34 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('L', Tags.Items.LEATHERS)
                 .unlockedBy("has_leather", has(Tags.Items.LEATHERS))
                 .save(output);
+    }
+
+    /** Which two crops make which hybrid. See CrossbreedingRecipe for the file format. */
+    private static void crossbreeding(RecipeOutput output) {
+        // First generation: two vanilla crops each.
+        cross(output, Blocks.WHEAT, Blocks.CARROTS, HybridCrops.SUNROOT);
+        cross(output, Blocks.WHEAT, Blocks.POTATOES, HybridCrops.BUTTERSPUD);
+        cross(output, Blocks.POTATOES, Blocks.BEETROOTS, HybridCrops.ROSY_SPUD);
+        cross(output, Blocks.CARROTS, Blocks.BEETROOTS, HybridCrops.EMBERROOT);
+        // Second generation: hybrids crossed with each other.
+        cross(output, HybridCrops.SUNROOT.crop().get(), HybridCrops.EMBERROOT.crop().get(), HybridCrops.GLOWROOT);
+        cross(output, HybridCrops.GLOWROOT.crop().get(), HybridCrops.ROSY_SPUD.crop().get(), HybridCrops.MOONBERRY);
+        // With HarvestCraft 2: an easier way to Moonberries, from its strawberries and blueberries.
+        RecipeOutput harvestCraft = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.CROPS));
+        cross(harvestCraft, "moonberry_from_harvestcraft",
+                BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, "pamstrawberrycrop")),
+                BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, "pamblueberrycrop")),
+                HybridCrops.MOONBERRY);
+    }
+
+    private static void cross(RecipeOutput output, Block first, Block second, HybridCrops.Hybrid hybrid) {
+        cross(output, hybrid.name(), first, second, hybrid);
+    }
+
+    private static void cross(RecipeOutput output, String name, Block first, Block second, HybridCrops.Hybrid hybrid) {
+        output.accept(ReikosFarming.id("crossbreeding/" + name),
+                new CrossbreedingRecipe(CrossbreedingRecipe.Parent.of(first), CrossbreedingRecipe.Parent.of(second), hybrid.crop().get()),
+                null);
     }
 
     private static void sickle(RecipeOutput output, ItemLike sickle, TagKey<Item> material, String unlockName) {

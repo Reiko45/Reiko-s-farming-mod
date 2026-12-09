@@ -4,6 +4,8 @@ import com.mojang.logging.LogUtils;
 import io.github.reiko45.reikosfarming.block.ProduceCrateBlock;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftTagFixes;
+import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
+import io.github.reiko45.reikosfarming.crossbreeding.DiscoveriesPayload;
 import io.github.reiko45.reikosfarming.datagen.ModDataGenerators;
 import io.github.reiko45.reikosfarming.disease.CropDiseases;
 import io.github.reiko45.reikosfarming.disease.CropHealthPayload;
@@ -57,6 +59,9 @@ public final class ReikosFarming {
         NeoForge.EVENT_BUS.addListener(CropDiseases::onBonemeal);
         NeoForge.EVENT_BUS.addListener(CropDiseases::onRightClickBlock);
         modEventBus.addListener(CropHealthPayload::register);
+        // Crossbreeding: each player's discovered crosses, sent to their client for the almanac.
+        NeoForge.EVENT_BUS.addListener(Discoveries::onPlayerLoggedIn);
+        modEventBus.addListener(DiscoveriesPayload::register);
         // The plow for Reiko's Car Mod's Farm Tractor.
         NeoForge.EVENT_BUS.addListener(PlowHitching::onEntityInteract);
         NeoForge.EVENT_BUS.addListener(PlowHitching::onEntityMount);

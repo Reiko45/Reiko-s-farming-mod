@@ -1,0 +1,8 @@
+{
+  "type": "reikosfarming:crossbreeding",
+  "parents": [
+    "minecraft:carrots",
+    "minecraft:beetroots"
+  ],
+  "result": "reikosfarming:emberroot_crop"
+}

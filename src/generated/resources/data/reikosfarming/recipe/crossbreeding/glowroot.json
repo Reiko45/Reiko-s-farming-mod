@@ -1,0 +1,8 @@
+{
+  "type": "reikosfarming:crossbreeding",
+  "parents": [
+    "reikosfarming:sunroot_crop",
+    "reikosfarming:emberroot_crop"
+  ],
+  "result": "reikosfarming:glowroot_crop"
+}

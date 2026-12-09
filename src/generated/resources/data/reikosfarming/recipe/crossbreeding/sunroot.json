@@ -1,0 +1,8 @@
+{
+  "type": "reikosfarming:crossbreeding",
+  "parents": [
+    "minecraft:wheat",
+    "minecraft:carrots"
+  ],
+  "result": "reikosfarming:sunroot_crop"
+}
