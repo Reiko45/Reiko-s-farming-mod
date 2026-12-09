@@ -94,6 +94,17 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_sickle", has(ModRegistries.IRON_SICKLE.get()))
                 .save(output);
 
+        // An open wooden tub around a bucket, with iron hoops.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModRegistries.RAIN_COLLECTOR_ITEM.get())
+                .pattern("P P")
+                .pattern("IBI")
+                .pattern("PPP")
+                .define('P', ItemTags.PLANKS)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('B', Items.BUCKET)
+                .unlockedBy("has_bucket", has(Items.BUCKET))
+                .save(output);
+
         // A wooden bin with a layer of dirt to start the compost.
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModRegistries.COMPOST_BIN_ITEM.get())
                 .pattern("P P")
@@ -126,6 +137,15 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
 
         // A book and any seed.
+        // Three crops and a seed make four Animal Feed. Any crops and seeds do, HarvestCraft's too.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModRegistries.ANIMAL_FEED.get(), 4)
+                .requires(Tags.Items.CROPS)
+                .requires(Tags.Items.CROPS)
+                .requires(Tags.Items.CROPS)
+                .requires(Tags.Items.SEEDS)
+                .unlockedBy("has_crop", has(Tags.Items.CROPS))
+                .save(output);
+
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModRegistries.FARMERS_ALMANAC.get())
                 .requires(Items.BOOK)
                 .requires(Tags.Items.SEEDS)

@@ -71,6 +71,21 @@ public final class Config {
             .comment("Ticks between the Auto-Harvester's sweeps (20 ticks is one second).")
             .defineInRange("autoHarvesterInterval", 40, 10, 1200);
 
+    public static final ModConfigSpec.IntValue RAIN_COLLECTOR_RATE = BUILDER
+            .comment("Water a Rain Collector gains each second while it rains on it, in mB (1000 mB is a bucket).",
+                    "It holds 16000 mB; a full watering can takes 1000 and a sprinkler drinks 2 a second.")
+            .defineInRange("rainCollectorRate", 20, 1, 1000);
+
+    public static final ModConfigSpec.DoubleValue ANIMAL_FEED_GROWTH = BUILDER
+            .comment("Share of a baby animal's 20 minutes of growing up that one Animal Feed skips.",
+                    "0.25 means four feeds grow up a newborn; 1.0 makes a baby grow up at once.")
+            .defineInRange("animalFeedGrowth", 0.25, 0.01, 1.0);
+
+    public static final ModConfigSpec.DoubleValue ANIMAL_FEED_COOLDOWN_CUT = BUILDER
+            .comment("Share of an adult animal's 5 minute wait before it can breed again that one Animal Feed takes off.",
+                    "0.25 means four feeds make it ready at once.")
+            .defineInRange("animalFeedCooldownCut", 0.25, 0.05, 1.0);
+
     public static final ModConfigSpec.DoubleValue CROP_QUALITY_SILVER_CHANCE = BUILDER
             .comment("Chance that each food item from a ripe crop is silver quality (a quarter more food).",
                     "Set both quality chances to 0 to turn crop quality off.")

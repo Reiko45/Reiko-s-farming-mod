@@ -1,0 +1,41 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/rain_collector"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/rain_collector_water1"
+      },
+      "when": {
+        "level": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/rain_collector_water2"
+      },
+      "when": {
+        "level": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/rain_collector_water3"
+      },
+      "when": {
+        "level": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/rain_collector_water4"
+      },
+      "when": {
+        "level": "4"
+      }
+    }
+  ]
+}

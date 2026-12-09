@@ -3,11 +3,13 @@ package io.github.reiko45.reikosfarming;
 import io.github.reiko45.reikosfarming.client.ProduceCrateRenderer;
 import io.github.reiko45.reikosfarming.client.QualityClient;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import net.minecraft.client.renderer.BiomeColors;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
@@ -22,9 +24,16 @@ public final class ReikosFarmingClient {
         // Adds a "Config" button for this mod on the Mods screen.
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         modEventBus.addListener(ReikosFarmingClient::registerRenderers);
+        modEventBus.addListener(ReikosFarmingClient::registerBlockColors);
         // Silver and gold stars on quality produce, and a tooltip line.
         modEventBus.addListener(QualityClient::registerDecorations);
         NeoForge.EVENT_BUS.addListener(QualityClient::onTooltip);
+    }
+
+    /** The water in a Rain Collector takes the colour of the biome's water, like a cauldron. */
+    private static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, tintIndex) -> level != null && pos != null
+                ? BiomeColors.getAverageWaterColor(level, pos) : 0x3F76E4, ModRegistries.RAIN_COLLECTOR.get());
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {

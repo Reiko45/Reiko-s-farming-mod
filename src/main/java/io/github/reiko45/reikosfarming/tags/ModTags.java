@@ -2,9 +2,11 @@ package io.github.reiko45.reikosfarming.tags;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -31,6 +33,15 @@ public final class ModTags {
         public static final TagKey<Block> QUALITY_CROPS = BlockTags.create(ReikosFarming.id("quality_crops"));
 
         private Blocks() {
+        }
+    }
+
+    public static final class EntityTypes {
+        /** Animals that Animal Feed works on: farm animals that breed and grow up. */
+        public static final TagKey<EntityType<?>> EATS_ANIMAL_FEED =
+                TagKey.create(Registries.ENTITY_TYPE, ReikosFarming.id("eats_animal_feed"));
+
+        private EntityTypes() {
         }
     }
 

@@ -41,6 +41,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   item/SickleItem.java        the sickles (all four tiers)
   item/WateringCanItem.java   the watering can
   block/SprinklerBlock.java   the sprinkler
+  block/RainCollectorBlock.java, RainCollectorBlockEntity.java  the rain collector (a water tank)
   feature/Watering.java       watering logic shared by the can and the sprinkler
   block/ProduceCrateBlock.java, ProduceCrateBlockEntity.java  the produce crate
   client/ProduceCrateRenderer.java  draws the item and count on a crate's front
@@ -57,6 +58,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   block/GreenhouseGlassBlock.java, feature/Greenhouse.java  greenhouse glass and its growth boost
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
   quality/                    crop quality: the quality component, the loot modifier, food values
+  item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
   client/QualityClient.java   the quality star on items and the tooltip line
   datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
@@ -148,7 +150,11 @@ looking at crops to water the 3×3 patch you're looking at:
 Place a sprinkler in water, for example the water hole in the middle of a classic 9×9 field.
 Once a second it waters the 9×9 area around it (one block up and down): farmland is hydrated and
 each crop has a 5% chance to get an extra growth tick, which makes crops grow about four times
-as fast. It does nothing out of water. Breaks with a pickaxe or by hand and drops itself.
+as fast. Breaks with a pickaxe or by hand and drops itself.
+
+Out of water it can drink from a tank instead: a [Rain Collector](#rain-collector), or another
+mod's water tank, right below it or beside it. It takes 2 mB a second and sprays while it has
+water. With no water and no tank it does nothing.
 
 - Recipe: copper head on an iron pipe (` C ` / `CIC` / ` I `), unlocked by a copper ingot.
 
@@ -157,6 +163,20 @@ Both work on the plants in the `reikosfarming:waterable` block tag: `#minecraft:
 fruit. The growth chances and the sprinkler's reach can be changed in
 `config/reikosfarming-common.toml` (`wateringCanGrowthChance`, `sprinklerRadius`,
 `sprinklerGrowthChance`).
+
+### Rain Collector
+
+An open wooden barrel that fills with water when it rains on it: 20 mB a second
+(`rainCollectorRate`), up to 16,000 mB (16 buckets). You can see the water level inside.
+
+- Right-click with a watering can to fill it (1,000 mB for a full can). Buckets and other mods'
+  fluid containers fill from it and pour into it too.
+- A sprinkler set on top of it, or beside it, drinks from it, so a field can be watered with no
+  water source. A full collector keeps a sprinkler going for over two hours.
+- Right-click with an empty hand to see how much water it holds. Comparators read how full it is.
+  Pipes from other mods can pull water out or push it in.
+- It only fills under the open sky, in biomes where it rains (not deserts or snowy biomes).
+- Recipe: planks with iron ingots and a bucket (`P P` / `IBI` / `PPP`), unlocked by a bucket.
 
 ### Produce Crate
 
@@ -290,6 +310,22 @@ or Auto-Harvester.
   it off.
 - Quality items carry the `reikosfarming:quality` component and their own `minecraft:food`
   values, so food mods show the right numbers.
+
+### Animal Feed
+
+Feed made from crops, for farm animals: cows, mooshrooms, pigs, sheep, chickens, rabbits,
+goats, horses, donkeys, llamas and camels (the `reikosfarming:eats_animal_feed` entity type tag).
+Right-click an animal with it:
+
+- **Babies** grow up faster: each feed skips a quarter of their 20 minutes of growing up
+  (`animalFeedGrowth`), so four feeds grow up a newborn. Wheat and other foods skip a tenth of
+  what's left.
+- **Adults** that just had a baby can breed again sooner: each feed takes a quarter off the
+  5 minute wait (`animalFeedCooldownCut`).
+- **Adults** that are ready go into love mode, so feed breeds every one of these animals, whatever
+  they normally eat. Horses, donkeys, llamas and camels must be tamed first, as usual.
+- If it would do nothing (the animal is already in love), the feed isn't used.
+- Recipe: any three crops and any seed make four (shapeless), HarvestCraft's included.
 
 ## Working with Pam's HarvestCraft 2
 

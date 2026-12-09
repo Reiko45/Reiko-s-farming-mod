@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.block.ProduceCrateBlock;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftTagFixes;
 import io.github.reiko45.reikosfarming.datagen.ModDataGenerators;
+import io.github.reiko45.reikosfarming.feature.AnimalFeeding;
 import io.github.reiko45.reikosfarming.feature.Greenhouse;
 import io.github.reiko45.reikosfarming.feature.RightClickHarvest;
 import io.github.reiko45.reikosfarming.feature.Scarecrows;
@@ -43,6 +44,7 @@ public final class ReikosFarming {
         NeoForge.EVENT_BUS.addListener(Scarecrows::onFarmlandTrample);
         NeoForge.EVENT_BUS.addListener(Scarecrows::onMobGriefing);
         NeoForge.EVENT_BUS.addListener(Greenhouse::onCropGrow);
+        NeoForge.EVENT_BUS.addListener(AnimalFeeding::onEntityInteract);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
