@@ -67,6 +67,9 @@ gradle.properties             versions, mod ID, name and licence
 
 ## Features
 
+Everything the mod adds is in its own **Reiko's Farming** creative tab (the iron sickle icon):
+the tools first, then the blocks.
+
 ### HarvestCraft tag fixes
 
 When HarvestCraft 2 is installed, a built-in data pack, **HarvestCraft Tag Fixes**, makes its
@@ -124,8 +127,7 @@ if that is switched off.
 - Each is repaired with its own material and can be enchanted at an enchanting table as well as
   with books (Unbreaking, Mending, and Fortune for extra crop drops). Gold enchants best, like
   vanilla gold tools, and piglins like the Golden Sickle.
-- Recipes show up in the recipe book once you have the material. Found in the Tools & Utilities
-  creative tab.
+- Recipes show up in the recipe book once you have the material.
 - Each reach can be changed in `config/reikosfarming-common.toml` (`ironSickleRadius`,
   `goldenSickleRadius`, `diamondSickleRadius`, `netheriteSickleRadius`): 1 = 3×3, 2 = 5×5,
   3 = 7×7, 4 = 9×9.
@@ -140,7 +142,6 @@ looking at crops to water the 3×3 patch you're looking at:
   the same tick that grows crops naturally, so stages aren't skipped, just reached sooner.
 - A full can holds 100 pours, about 20 seconds of watering. The blue bar shows how much is left.
 - Recipe: four copper ingots around a bucket (`C  ` / `CBC` / ` C `), unlocked by a copper ingot.
-  In the Tools & Utilities creative tab.
 
 ### Sprinkler
 
@@ -150,7 +151,6 @@ each crop has a 5% chance to get an extra growth tick, which makes crops grow ab
 as fast. It does nothing out of water. Breaks with a pickaxe or by hand and drops itself.
 
 - Recipe: copper head on an iron pipe (` C ` / `CIC` / ` I `), unlocked by a copper ingot.
-  In the Functional Blocks creative tab.
 
 Both work on the plants in the `reikosfarming:waterable` block tag: `#minecraft:crops`,
 `#minecraft:saplings`, sweet berries, sugar cane, cocoa, bamboo, and HarvestCraft's crops and tree
@@ -176,7 +176,6 @@ and shows what's inside, and how many, on its front, so a wall of crates reads l
   in too, as its own kind (a crate holds plain or gold carrots, not both), with a star on the
   label. Items with other extra data, such as a custom name, are left out so nothing is lost.
 - Recipe: a chest framed with planks and sticks (`PSP` / `SCS` / `PSP`), unlocked by a chest.
-  In the Functional Blocks creative tab.
 
 ### Seed Bag
 
@@ -189,8 +188,7 @@ A leather bag that holds 8 stacks of one kind of seed and plants a 3×3 patch in
 - It takes anything in the `reikosfarming:seed_bag_seeds` item tag that plants a block:
   `#c:seeds`, `#minecraft:villager_plantable_seeds` (so potatoes and carrots too), and every
   HarvestCraft seed.
-- Recipe: string over three leather (` S ` / `L L` / ` L `), unlocked by leather. In the Tools &
-  Utilities creative tab.
+- Recipe: string over three leather (` S ` / `L L` / ` L `), unlocked by leather.
 
 ### Seed Maker
 
@@ -205,7 +203,6 @@ the Seed Maker gives twice as many and works on its own.
   `c:seeds/<name>`. That covers every HarvestCraft crop, wheat, beetroot, melons and pumpkins.
   Carrots and potatoes are their own seed, so it leaves them alone.
 - Recipe: an iron ingot over a grindstone in planks (` I ` / `PGP` / `PPP`), unlocked by any crop.
-  In the Functional Blocks creative tab.
 
 ### Farmer's Almanac
 
@@ -215,7 +212,7 @@ has pages on the basics and on this mod's tools, and a clickable index.
 
 - The crop list is built from the game itself, so it covers vanilla, every HarvestCraft crop and
   tree fruit (with the sapling to plant), and crops from other mods, in any language.
-- Recipe: a book and any seed. In the Tools & Utilities creative tab.
+- Recipe: a book and any seed.
 
 ### Compost Bin and Fertilizer
 
@@ -232,8 +229,7 @@ A wooden bin that works like the composter, but it rots crops and plant scraps i
 - **Fertilizer** is bone meal for a whole 3x3 patch: use it on a crop (or the farmland under it)
   and every plant around it grows. It only feeds crops, saplings and other plants in
   `reikosfarming:waterable`, so it never spreads grass or flowers. Dispensers can use it.
-- Recipe: planks in a U around dirt (`P P` / `P P` / `PDP`), unlocked by any crop. In the
-  Functional Blocks creative tab; Fertilizer is in Tools & Utilities.
+- Recipe: planks in a U around dirt (`P P` / `P P` / `PDP`), unlocked by any crop.
 
 ### Scarecrow
 
@@ -245,7 +241,6 @@ grass and farmer villagers still harvest.
 - It is a point of interest, like a villager's bed, so the game finds the nearest one quickly
   instead of searching blocks.
 - Recipe: a carved pumpkin over a hay bale between two sticks, on a stick (` C ` / `SHS` / ` S `).
-  In the Functional Blocks creative tab.
 
 ### Greenhouse Glass
 
@@ -258,8 +253,7 @@ anywhere up to 16 blocks above it, with nothing solid in between, is in a greenh
   it grows faster.
 - Other glass doesn't count unless a data pack adds it to the `reikosfarming:greenhouse_glass`
   block tag.
-- Recipe: 8 glass around bone meal makes 8 (`GGG` / `GBG` / `GGG`). In the Building Blocks
-  creative tab.
+- Recipe: 8 glass around bone meal makes 8 (`GGG` / `GBG` / `GGG`).
 
 ### Auto-Harvester
 
@@ -275,7 +269,7 @@ and keeps what it picks in 18 slots.
 - It works on everything right-click harvest works on (`reikosfarming:right_click_harvestable`),
   so every HarvestCraft crop too, and its harvest can come out silver or gold quality.
 - Recipe: an iron sickle over a hopper in iron, with redstone (` S ` / `IHI` / `IRI`), unlocked
-  by the iron sickle. In the Functional Blocks creative tab.
+  by the iron sickle.
 
 ### Crop quality
 
