@@ -8,6 +8,7 @@ import io.github.reiko45.reikosfarming.item.FertilizerItem;
 import io.github.reiko45.reikosfarming.item.SprayerItem;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.NbtOps;
@@ -45,7 +46,8 @@ public final class CropDiseaseTests {
         helper.assertTrue(CropDiseases.infect(level, pos, Affliction.BLIGHT), "a healthy wheat crop should catch blight");
         helper.assertTrue(CropDiseases.getAffliction(level, pos) == Affliction.BLIGHT, "it should have blight");
 
-        // Whatever the vanilla roll says, a sick crop does not grow.
+        // Whatever the vanilla roll says, a sick crop does not grow. (Its growth roll is also a
+        // chance to spread blight, so a neighbour may catch it here; that is checked below.)
         helper.assertFalse(CommonHooks.canCropGrow(level, pos, level.getBlockState(pos), true), "a crop with blight should not grow");
 
         // Neither bone meal nor fertilizer helps until it is cured.
@@ -57,7 +59,13 @@ public final class CropDiseaseTests {
             FertilizerItem.fertilize(level, pos, player);
         }
         helper.assertBlockState(MIDDLE, state -> WHEAT.getAge(state) == 2, () -> "the sick crop should not have grown");
-        helper.assertBlockState(MIDDLE.east(), WHEAT::isMaxAge, () -> "the healthy crop next to it should have grown");
+        // Every healthy crop around it was fertilized to ripe; one that caught the spreading blight was not.
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            BlockPos next = MIDDLE.relative(side);
+            boolean sick = CropDiseases.isSick(level, helper.absolutePos(next));
+            helper.assertBlockState(next, state -> WHEAT.isMaxAge(state) != sick,
+                    () -> sick ? "the crop that caught blight should not have grown" : "the healthy crop next to it should have grown");
+        }
         helper.succeed();
     }
 
