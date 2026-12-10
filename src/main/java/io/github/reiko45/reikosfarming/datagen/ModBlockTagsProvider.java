@@ -64,7 +64,8 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.Blocks.PLOWABLE).add(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT,
                 Blocks.DIRT_PATH, Blocks.PODZOL, Blocks.MYCELIUM);
 
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModRegistries.SPRINKLER.get(), ModRegistries.AUTO_HARVESTER.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModRegistries.SPRINKLER.get(), ModRegistries.AUTO_HARVESTER.get(),
+                ModRegistries.IRRIGATION_PIPE.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModRegistries.PRODUCE_CRATE.get(), ModRegistries.SEED_MAKER.get(),
                 ModRegistries.COMPOST_BIN.get(), ModRegistries.SCARECROW.get(), ModRegistries.RAIN_COLLECTOR.get());
         // The Apiary is a beehive: bees fly home to it and fill it with honey.

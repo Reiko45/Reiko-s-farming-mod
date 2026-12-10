@@ -67,7 +67,7 @@ public final class AlmanacBook {
         List<Component> tools = new ArrayList<>();
         tools.add(heading("tools"));
         for (String tool : List.of("sickles", "watering_can", "sprinkler", "sprayer", "seed_bag", "produce_crate", "seed_maker",
-                "rain_collector", "compost_bin", "scarecrow", "greenhouse_glass", "auto_harvester", "animal_feed", "plow",
+                "rain_collector", "irrigation_pipe", "compost_bin", "scarecrow", "greenhouse_glass", "auto_harvester", "animal_feed", "plow",
                 "crop_sticks")) {
             tools.add(Component.translatable(KEY + "tools." + tool));
         }
