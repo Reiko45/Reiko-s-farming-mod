@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -73,6 +74,18 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
 
         // A chest with a planked, stick-braced frame: bigger than a chest but only for crops.
+        // A cabinet of labelled drawers: planks, paper for the labels, a chest and a seed.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, SeedVaults.ITEM.get())
+                .pattern("PLP")
+                .pattern("PCP")
+                .pattern("PSP")
+                .define('P', ItemTags.PLANKS)
+                .define('L', Items.PAPER)
+                .define('C', Tags.Items.CHESTS_WOODEN)
+                .define('S', Tags.Items.SEEDS)
+                .unlockedBy("has_seeds", has(Tags.Items.SEEDS))
+                .save(output);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModRegistries.PRODUCE_CRATE_ITEM.get())
                 .pattern("PSP")
                 .pattern("SCS")

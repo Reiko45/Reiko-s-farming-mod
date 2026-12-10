@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.Set;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -42,6 +43,14 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModRegistries.GREENHOUSE_GLASS.get());
         dropSelf(ModRegistries.CROP_STICKS.get());
         HybridCrops.ALL.forEach(this::hybridCrop);
+
+        // A broken Seed Vault keeps its seeds too.
+        Block vault = SeedVaults.BLOCK.get();
+        add(vault, LootTable.lootTable().withPool(applyExplosionCondition(vault, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(vault)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(SeedVaults.CONTENTS.get()))))));
 
         // A broken crate keeps what was in it, like a shulker box.
         Block crate = ModRegistries.PRODUCE_CRATE.get();

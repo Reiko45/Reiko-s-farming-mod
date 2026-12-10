@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/seed_vault",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/seed_vault"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/seed_vault",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/seed_vault",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "reikosfarming:block/seed_vault_top",
+    "front": "reikosfarming:block/seed_vault_front",
+    "side": "reikosfarming:block/seed_vault_side",
+    "top": "reikosfarming:block/seed_vault_top"
+  }
+}

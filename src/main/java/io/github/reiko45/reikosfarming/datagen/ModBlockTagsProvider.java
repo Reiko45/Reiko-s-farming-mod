@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.tags.ModTags;
+import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -64,6 +65,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModRegistries.SPRINKLER.get(), ModRegistries.AUTO_HARVESTER.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModRegistries.PRODUCE_CRATE.get(), ModRegistries.SEED_MAKER.get(),
                 ModRegistries.COMPOST_BIN.get(), ModRegistries.SCARECROW.get(), ModRegistries.RAIN_COLLECTOR.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(SeedVaults.BLOCK.get());
         tag(ModTags.Blocks.GREENHOUSE_GLASS).add(ModRegistries.GREENHOUSE_GLASS.get());
         // Like vanilla glass: drips from water and lava above do not show through it.
         tag(BlockTags.IMPERMEABLE).add(ModRegistries.GREENHOUSE_GLASS.get());

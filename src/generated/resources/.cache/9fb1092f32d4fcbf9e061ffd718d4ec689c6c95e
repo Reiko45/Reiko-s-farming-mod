@@ -1,10 +1,11 @@
-// 1.21.1	2026-12-09T16:55:29.677458075	Recipes
+// 1.21.1	2026-12-10T18:20:58.169284452	Recipes
 7667b0630685de0868512a601772b88bdedfe7cb data/reikosfarming/advancement/recipes/building_blocks/greenhouse_glass.json
 bfd5791a260464ba87e70a4d3061c96780b092d4 data/reikosfarming/advancement/recipes/decorations/compost_bin.json
 b79b224800571cdac1c981c0f3813d1c05bb2437 data/reikosfarming/advancement/recipes/decorations/produce_crate.json
 0e3e6a7a46779340ec0b95592e4cfca17eacc13a data/reikosfarming/advancement/recipes/decorations/rain_collector.json
 659f07a18a8884ef899fc5f6d6d3c14d11ad19e9 data/reikosfarming/advancement/recipes/decorations/scarecrow.json
 f699b7e79dc340eea0e2e6187ced15a41dfceafe data/reikosfarming/advancement/recipes/decorations/seed_maker.json
+986947e10e348b0dc4cd04bdb33df90d31928ee0 data/reikosfarming/advancement/recipes/decorations/seed_vault.json
 4ebeb8174359a65c5531d564674da5c93c5887cc data/reikosfarming/advancement/recipes/misc/animal_feed.json
 23eb9d3f4d7f7622bb0ab4f2be51655ba2be5d49 data/reikosfarming/advancement/recipes/misc/crop_spray.json
 e55c89a574b27c3d58c003d7933b7dd3f7738b42 data/reikosfarming/advancement/recipes/misc/crop_sticks.json
@@ -43,6 +44,7 @@ b81e1c7aa3a5c8f42c5c4534bbe98fda33f17691 data/reikosfarming/recipe/rain_collecto
 762d9dedd0b8b74cfe58730e3870943528f1b527 data/reikosfarming/recipe/scarecrow.json
 8eb859e66128e7bbb6aeb59d1b9378944659e232 data/reikosfarming/recipe/seed_bag.json
 20285b0dc7dacfa68be2d4d2cae5a89ea5019327 data/reikosfarming/recipe/seed_maker.json
+b1698fc8514ee94f0450f1cfb3c187746b2646ed data/reikosfarming/recipe/seed_vault.json
 c54daf3387e5495bda7325c912e5c46958f10747 data/reikosfarming/recipe/sprayer.json
 55c429e166dfe328c6ca92e849065288565d7a85 data/reikosfarming/recipe/sprinkler.json
 de5766e18cb9f1b4071f7a4c583f86963c4dacdf data/reikosfarming/recipe/watering_can.json

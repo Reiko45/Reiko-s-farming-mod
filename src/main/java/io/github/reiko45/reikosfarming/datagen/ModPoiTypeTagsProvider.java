@@ -1,0 +1,23 @@
+package io.github.reiko45.reikosfarming.datagen;
+
+import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.villager.Grocer;
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.PoiTypeTagsProvider;
+import net.minecraft.tags.PoiTypeTags;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+
+/** Point-of-interest tags: which job sites unemployed villagers look for. */
+public final class ModPoiTypeTagsProvider extends PoiTypeTagsProvider {
+    public ModPoiTypeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup, ExistingFileHelper existingFiles) {
+        super(output, lookup, ReikosFarming.MOD_ID, existingFiles);
+    }
+
+    @Override
+    protected void addTags(HolderLookup.Provider provider) {
+        // Lets a villager without a job take a Produce Crate and become a Grocer.
+        tag(PoiTypeTags.ACQUIRABLE_JOB_SITE).add(Grocer.JOB_SITE_KEY);
+    }
+}

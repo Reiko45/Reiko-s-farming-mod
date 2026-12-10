@@ -4,6 +4,7 @@
     "reikosfarming:seed_maker",
     "reikosfarming:compost_bin",
     "reikosfarming:scarecrow",
-    "reikosfarming:rain_collector"
+    "reikosfarming:rain_collector",
+    "reikosfarming:seed_vault"
   ]
 }

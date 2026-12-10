@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-09T16:55:29.676655022	Loot Tables
+// 1.21.1	2026-12-10T18:20:58.166091474	Loot Tables
 43354c5e883bc1f3ed0eb8936c3faf08e5808db0 data/reikosfarming/loot_table/blocks/auto_harvester.json
 c7ff2cdee38a73c88a568c2edd2bc849b8eb8035 data/reikosfarming/loot_table/blocks/butterspud_crop.json
 05cb358dc853e643b9541b32387b52bc4ed31e8d data/reikosfarming/loot_table/blocks/compost_bin.json
@@ -12,5 +12,6 @@ aced0c9ee980932d07977527ace7462995f53efa data/reikosfarming/loot_table/blocks/ra
 f3b971ec209b7cbda7912e448bd51b3871546827 data/reikosfarming/loot_table/blocks/rosy_spud_crop.json
 ba24f00db07ba0fcf017b5c7c9840d79eee87242 data/reikosfarming/loot_table/blocks/scarecrow.json
 b6a773ee8e7d7f875f0412511b189f17238fc8fc data/reikosfarming/loot_table/blocks/seed_maker.json
+94cb6723e77c486f2d8de03a27fc0b336d267a65 data/reikosfarming/loot_table/blocks/seed_vault.json
 f13660ec3d484eaf795c08bf9eeae09d801ea350 data/reikosfarming/loot_table/blocks/sprinkler.json
 55db5ca8a2a0ed44093c097b8bb81652a5e3cd89 data/reikosfarming/loot_table/blocks/sunroot_crop.json

@@ -38,6 +38,8 @@ import io.github.reiko45.reikosfarming.plow.PlowItem;
 import io.github.reiko45.reikosfarming.quality.CropQualityModifier;
 import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.storage.BulkContents;
+import io.github.reiko45.reikosfarming.vault.SeedVaults;
+import io.github.reiko45.reikosfarming.villager.Grocer;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -330,7 +332,7 @@ public final class ModRegistries {
         List<DeferredItem<? extends Item>> items = new ArrayList<>(List.of(
                 IRON_SICKLE, GOLDEN_SICKLE, DIAMOND_SICKLE, NETHERITE_SICKLE,
                 WATERING_CAN, SPRAYER, SEED_BAG, PLOW, FERTILIZER, CROP_SPRAY, ANIMAL_FEED, FARMERS_ALMANAC,
-                SPRINKLER_ITEM, RAIN_COLLECTOR_ITEM, PRODUCE_CRATE_ITEM, SEED_MAKER_ITEM, COMPOST_BIN_ITEM,
+                SPRINKLER_ITEM, RAIN_COLLECTOR_ITEM, PRODUCE_CRATE_ITEM, SeedVaults.ITEM, SEED_MAKER_ITEM, COMPOST_BIN_ITEM,
                 AUTO_HARVESTER_ITEM, SCARECROW_ITEM, GREENHOUSE_GLASS_ITEM, CROP_STICKS_ITEM));
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             items.add(hybrid.seeds());
@@ -349,6 +351,8 @@ public final class ModRegistries {
 
     public static void register(IEventBus modEventBus) {
         HybridCrops.bootstrap();
+        SeedVaults.register(modEventBus);
+        Grocer.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

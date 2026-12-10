@@ -18,6 +18,7 @@ import io.github.reiko45.reikosfarming.feature.SeedMaking;
 import io.github.reiko45.reikosfarming.plow.PlowControls;
 import io.github.reiko45.reikosfarming.plow.PlowHitching;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.villager.Grocer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
@@ -66,6 +67,8 @@ public final class ReikosFarming {
         NeoForge.EVENT_BUS.addListener(PlowHitching::onEntityInteract);
         NeoForge.EVENT_BUS.addListener(PlowHitching::onEntityMount);
         modEventBus.addListener(PlowControls::register);
+        // The Grocer villager's offers.
+        NeoForge.EVENT_BUS.addListener(Grocer::onVillagerTrades);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

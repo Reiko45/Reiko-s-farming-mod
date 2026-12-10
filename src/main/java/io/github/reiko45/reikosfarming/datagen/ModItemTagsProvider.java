@@ -77,5 +77,12 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 .addTag(Tags.Items.SEEDS)
                 .addTag(ItemTags.VILLAGER_PLANTABLE_SEEDS);
         HarvestCraftTagsProviders.seedItems().forEach(seedBagSeeds::addOptional);
+
+        // What a Seed Vault stores: the same seeds as the Seed Bag.
+        tag(ModTags.Items.SEED_VAULT_SEEDS).addTag(ModTags.Items.SEED_BAG_SEEDS);
+
+        // Crops a Grocer villager may ask for in silver or gold. Only the edible ones that can come
+        // out with a quality are picked, so wheat and Glowroot are skipped even though they are here.
+        tag(ModTags.Items.GROCER_BUYS).addTag(Tags.Items.CROPS);
     }
 }
