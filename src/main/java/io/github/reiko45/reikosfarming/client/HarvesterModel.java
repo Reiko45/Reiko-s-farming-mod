@@ -11,8 +11,8 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
 /**
- * A harvester header: a pan three blocks wide with a cutter bar along its front edge, walls at the back and sides, a reel
- * of four bats that turns as it goes and sweeps the crops in, and a bin behind for what it picks. A beam across the
+ * A harvester header: a pan three blocks wide (five with its wings) with a cutter bar along its front edge, walls at the
+ * back and sides, a reel of four bats that turns as it goes and sweeps the crops in, and a bin behind for what it picks. A beam across the
  * front carries it on a short tongue from the tow ball. See {@link AttachmentModel} for how it's placed and raised.
  */
 public class HarvesterModel extends AttachmentModel {
@@ -20,10 +20,16 @@ public class HarvesterModel extends AttachmentModel {
     private static final int BATS = 4;
 
     private final ModelPart reel;
+    private final ModelPart sideWalls;
+    private final ModelPart leftReel;
+    private final ModelPart rightReel;
 
     public HarvesterModel(ModelPart root) {
         super(root);
         this.reel = frame().getChild("reel");
+        this.sideWalls = frame().getChild("side_walls");
+        this.leftReel = wing(1).getChild("reel");
+        this.rightReel = wing(-1).getChild("reel");
     }
 
     public static LayerDefinition createBodyLayer() {
@@ -38,12 +44,15 @@ public class HarvesterModel extends AttachmentModel {
                 // The pan, on the ground, with the cutter bar along its front edge.
                 .texOffs(0, 0).addBox(-22.0F, 8.0F, -26.0F, 44.0F, 2.0F, 16.0F)
                 .texOffs(0, 33).addBox(-22.0F, 9.0F, -10.0F, 44.0F, 1.0F, 2.0F)
-                // The back wall, the two side walls up to the beam, and the bin behind.
+                // The back wall, and the bin behind.
                 .texOffs(0, 18).addBox(-22.0F, 0.0F, -27.0F, 44.0F, 8.0F, 1.0F)
-                .texOffs(0, 42).addBox(22.0F, -2.0F, -26.0F, 1.0F, 12.0F, 19.0F)
-                .texOffs(0, 42).addBox(-23.0F, -2.0F, -26.0F, 1.0F, 12.0F, 19.0F)
                 .texOffs(40, 42).addBox(-12.0F, -4.0F, -37.0F, 24.0F, 12.0F, 10.0F),
                 PartPose.offset(0.0F, HITCH_Y, HITCH_Z));
+        // The two side walls up to the beam. With wings on, the wings' own walls close the ends instead.
+        frame.addOrReplaceChild("side_walls", CubeListBuilder.create()
+                .texOffs(0, 42).addBox(22.0F, -2.0F, -26.0F, 1.0F, 12.0F, 19.0F)
+                .texOffs(0, 42).addBox(-23.0F, -2.0F, -26.0F, 1.0F, 12.0F, 19.0F),
+                PartPose.ZERO);
         // The reel turns on an axle between the side walls, its bats just clear of the pan.
         PartDefinition reel = frame.addOrReplaceChild("reel", CubeListBuilder.create()
                 .texOffs(0, 36).addBox(-21.0F, -1.0F, -1.0F, 42.0F, 2.0F, 2.0F),
@@ -55,12 +64,36 @@ public class HarvesterModel extends AttachmentModel {
                     .texOffs(108, 58).addBox(19.0F, -5.0F, -0.5F, 1.0F, 5.0F, 1.0F),
                     PartPose.rotation(i * Mth.HALF_PI, 0.0F, 0.0F));
         }
+        // The wings: a block more of header each side, hinged at the pan's ends: pan, cutter bar, back wall, beam, a
+        // side wall to close the end, and a length of reel that turns with the middle one.
+        for (int side = 1; side >= -1; side -= 2) {
+            float in = Math.min(0.0F, side * WING_SPAN); // the wing's inner edge in x, whichever side it's on
+            PartDefinition wing = frame.addOrReplaceChild(side > 0 ? "left_wing" : "right_wing", CubeListBuilder.create()
+                    .texOffs(0, 0).addBox(in, -1.0F, -26.0F, WING_SPAN, 2.0F, 16.0F)
+                    .texOffs(0, 33).addBox(in, 0.0F, -10.0F, WING_SPAN, 1.0F, 2.0F)
+                    .texOffs(0, 18).addBox(in, -9.0F, -27.0F, WING_SPAN, 8.0F, 1.0F)
+                    .texOffs(0, 27).addBox(Math.min(0.0F, side * (WING_SPAN + 1.0F)), -11.0F, -10.0F, WING_SPAN + 1.0F, 3.0F, 3.0F)
+                    .texOffs(0, 42).addBox(side > 0 ? WING_SPAN : -WING_SPAN - 1.0F, -11.0F, -26.0F, 1.0F, 12.0F, 19.0F),
+                    PartPose.offset(side * HINGE_X, 9.0F, 0.0F));
+            PartDefinition wingReel = wing.addOrReplaceChild("reel", CubeListBuilder.create()
+                    .texOffs(0, 36).addBox(in, -1.0F, -1.0F, WING_SPAN, 2.0F, 2.0F),
+                    PartPose.offset(0.0F, -7.0F, -16.0F));
+            for (int i = 0; i < BATS; i++) {
+                wingReel.addOrReplaceChild("bat_" + i, CubeListBuilder.create()
+                        .texOffs(0, 40).addBox(in, -6.0F, -0.5F, WING_SPAN, 1.0F, 1.0F)
+                        .texOffs(108, 58).addBox(side * 13.0F - 0.5F, -5.0F, -0.5F, 1.0F, 5.0F, 1.0F),
+                        PartPose.rotation(i * Mth.HALF_PI, 0.0F, 0.0F));
+            }
+        }
         return LayerDefinition.create(mesh, 128, 128);
     }
 
     @Override
-    public void setupAnim(float lift, float spin) {
-        super.setupAnim(lift, spin);
+    public void setupAnim(float lift, float spin, boolean wings) {
+        super.setupAnim(lift, spin, wings);
         reel.xRot = -spin; // the top of the reel moves towards the tractor, sweeping crops back onto the cutter
+        leftReel.xRot = -spin;
+        rightReel.xRot = -spin;
+        sideWalls.visible = !wings;
     }
 }
