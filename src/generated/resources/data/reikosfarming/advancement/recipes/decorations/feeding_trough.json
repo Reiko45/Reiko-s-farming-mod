@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_animal_feed": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:animal_feed"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:feeding_trough"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_animal_feed"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:feeding_trough"
+    ]
+  }
+}
