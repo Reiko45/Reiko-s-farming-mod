@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
@@ -84,6 +85,10 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(Livestock.FEEDING_TROUGH.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(Livestock.SILO.get());
         tag(ModTags.Blocks.GREENHOUSE_GLASS).add(ModRegistries.GREENHOUSE_GLASS.get());
+        // Hydroponic Trays grow every crop, HarvestCraft's too (but not its tree fruit, which grows on leaves).
+        var hydroponic = tag(IndoorFarming.HYDROPONIC_PLANTS).addTag(BlockTags.CROPS);
+        HarvestCraftTagsProviders.cropBlocks().forEach(hydroponic::addOptional);
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(IndoorFarming.HYDROPONIC_TRAY.get(), IndoorFarming.GREENHOUSE_CONTROLLER.get());
         // Like vanilla glass: drips from water and lava above do not show through it.
         tag(BlockTags.IMPERMEABLE).add(ModRegistries.GREENHOUSE_GLASS.get());
 

@@ -12,6 +12,7 @@ import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
+import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.concurrent.CompletableFuture;
@@ -197,6 +198,28 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
                 .define('B', Items.BONE_MEAL)
                 .unlockedBy("has_glass", has(Tags.Items.GLASS_BLOCKS_COLORLESS))
+                .save(output);
+
+        // A copper basin with clay in the bottom for the pebbles. Makes two, as trays go in beds.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, IndoorFarming.HYDROPONIC_TRAY_ITEM.get(), 2)
+                .pattern("C C")
+                .pattern("CLC")
+                .pattern("CCC")
+                .define('C', Tags.Items.INGOTS_COPPER)
+                .define('L', Items.CLAY_BALL)
+                .unlockedBy("has_copper_ingot", has(Tags.Items.INGOTS_COPPER))
+                .save(output);
+
+        // An iron cabinet with a greenhouse glass screen, wired up with redstone and copper.
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, IndoorFarming.GREENHOUSE_CONTROLLER_ITEM.get())
+                .pattern("III")
+                .pattern("IGI")
+                .pattern("CRC")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('G', ModRegistries.GREENHOUSE_GLASS_ITEM.get())
+                .define('C', Tags.Items.INGOTS_COPPER)
+                .define('R', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_greenhouse_glass", has(ModRegistries.GREENHOUSE_GLASS_ITEM.get()))
                 .save(output);
 
         // A book and any seed.
