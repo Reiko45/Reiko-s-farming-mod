@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.feature;
 
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
+import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -27,7 +28,7 @@ import net.neoforged.neoforge.common.Tags;
  * The list of crops the Farmer's Almanac describes, worked out from the game's registries so it
  * covers vanilla, HarvestCraft and any other mod's crops without a hand-kept list.
  *
- * <p>Every {@link CropBlock} becomes an entry. HarvestCraft Trees' fruit blocks are listed as tree
+ * <p>Every {@link CropBlock} becomes an entry, except the hybrids' shiny forms. HarvestCraft Trees' fruit blocks are listed as tree
  * fruit. A few vanilla plants that grow differently (melons, nether wart, sugar cane and so on)
  * get hand-written entries.
  */
@@ -80,8 +81,8 @@ public final class Almanac {
     public static List<Entry> entries(Level level) {
         List<Entry> entries = new ArrayList<>();
         for (Block block : BuiltInRegistries.BLOCK) {
-            if (!(block instanceof CropBlock crop)) {
-                continue;
+            if (!(block instanceof CropBlock crop) || block instanceof HybridCropBlock hybrid && hybrid.isShiny()) {
+                continue; // a shiny hybrid is told about on its plain form's page
             }
             ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
             int stages = crop.getMaxAge() + 1;

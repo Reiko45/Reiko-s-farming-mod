@@ -39,6 +39,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             basicItem(hybrid.seeds().get());
             basicItem(hybrid.produce().get());
+            basicItem(hybrid.shinySeeds().get());
         }
         for (HybridDishes.Dish dish : HybridDishes.ALL) {
             basicItem(dish.item().get());

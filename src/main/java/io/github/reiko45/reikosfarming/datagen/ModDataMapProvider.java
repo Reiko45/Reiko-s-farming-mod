@@ -20,6 +20,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         var compostables = builder(NeoForgeDataMaps.COMPOSTABLES);
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             compostables.add(hybrid.seeds(), new Compostable(0.3F), false);
+            compostables.add(hybrid.shinySeeds(), new Compostable(0.3F), false);
             compostables.add(hybrid.produce(), new Compostable(0.65F), false);
         }
     }
