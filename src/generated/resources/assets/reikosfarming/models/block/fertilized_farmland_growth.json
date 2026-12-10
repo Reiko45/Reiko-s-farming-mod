@@ -1,0 +1,9 @@
+{
+  "parent": "reikosfarming:block/fertilized_farmland_template",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "dirt": "minecraft:block/dirt",
+    "specks": "reikosfarming:block/fertilized_farmland_growth",
+    "top": "minecraft:block/farmland"
+  }
+}

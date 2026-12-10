@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "reikosfarming:fertilizer"
+    },
+    "X": {
+      "item": "minecraft:bone_block"
+    }
+  },
+  "pattern": [
+    " F ",
+    "FXF",
+    " F "
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:yield_fertilizer"
+  }
+}

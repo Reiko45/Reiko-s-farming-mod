@@ -1,7 +1,9 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -9,6 +11,7 @@ import net.minecraft.data.PackOutput;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
@@ -64,6 +67,13 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModRegistries.SPRINKLER.get(), ModRegistries.AUTO_HARVESTER.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModRegistries.PRODUCE_CRATE.get(), ModRegistries.SEED_MAKER.get(),
                 ModRegistries.COMPOST_BIN.get(), ModRegistries.SCARECROW.get(), ModRegistries.RAIN_COLLECTOR.get());
+        // The Apiary is a beehive: bees fly home to it and fill it with honey.
+        tag(BlockTags.BEEHIVES).add(Bees.APIARY.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Bees.APIARY.get());
+        // Fertilized farmland is farmland: dug with a shovel, and farmer villagers plant on it.
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(Fertilizers.FERTILIZED_FARMLAND.get());
+        tag(Tags.Blocks.VILLAGER_FARMLANDS).add(Fertilizers.FERTILIZED_FARMLAND.get());
+
         tag(ModTags.Blocks.GREENHOUSE_GLASS).add(ModRegistries.GREENHOUSE_GLASS.get());
         // Like vanilla glass: drips from water and lava above do not show through it.
         tag(BlockTags.IMPERMEABLE).add(ModRegistries.GREENHOUSE_GLASS.get());

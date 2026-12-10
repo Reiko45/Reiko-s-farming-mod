@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "reikosfarming:block/apiary_bottom",
+    "front": "reikosfarming:block/apiary_front_honey",
+    "side": "reikosfarming:block/apiary_side",
+    "top": "reikosfarming:block/apiary_top"
+  }
+}
