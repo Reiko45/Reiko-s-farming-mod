@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.client.AttachmentClient;
 import io.github.reiko45.reikosfarming.client.QualityClient;
 import io.github.reiko45.reikosfarming.client.SeedVaultScreen;
 import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
+import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.mushroom.SporeJarItem;
 import io.github.reiko45.reikosfarming.mushroom.Spores;
@@ -60,10 +61,10 @@ public final class ReikosFarmingClient {
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> ClientDiscoveries.clear());
     }
 
-    /** The water in a Rain Collector takes the colour of the biome's water, like a cauldron. */
+    /** The water in a Rain Collector or a Hydroponic Tray takes the colour of the biome's water, like a cauldron. */
     private static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tintIndex) -> level != null && pos != null
-                ? BiomeColors.getAverageWaterColor(level, pos) : 0x3F76E4, ModRegistries.RAIN_COLLECTOR.get());
+                ? BiomeColors.getAverageWaterColor(level, pos) : 0x3F76E4, ModRegistries.RAIN_COLLECTOR.get(), IndoorFarming.HYDROPONIC_TRAY.get());
     }
 
     /** {@code reikosfarming:spores}: 0 for an empty Spore Jar, then 1, 2, 3 for each mushroom crop's spores in turn. */

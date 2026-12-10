@@ -1,14 +1,15 @@
-// 1.21.1	2026-12-10T21:50:15.942157361	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-10T23:21:05.759692964	Tags for minecraft:block mod id reikosfarming
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 8a65546316a569320dc255489a6535720f58a064 data/minecraft/tags/block/crops.json
 99083122522174cd8eb5dcba9713fa3fffc6a728 data/minecraft/tags/block/impermeable.json
 52b46866bafc7eb952a715bcab2520285973a586 data/minecraft/tags/block/maintains_farmland.json
 11ac6c69b6b154223a5be757d1735b479ce43c9e data/minecraft/tags/block/mineable/axe.json
-27b498d04e7b4817077205896ed448f30c44a232 data/minecraft/tags/block/mineable/pickaxe.json
+725b85b14bf26a1fcbd440b5b5689e0dbb5daca7 data/minecraft/tags/block/mineable/pickaxe.json
 e4cc7384562842e67b4f718daab617776e5ed7b3 data/minecraft/tags/block/mineable/shovel.json
 e4cc7384562842e67b4f718daab617776e5ed7b3 data/neoforge/tags/block/villager_farmlands.json
 a800a24634163a0c6335901ec64b0d4d0d88bc99 data/reikosfarming/tags/block/disease_prone.json
 99083122522174cd8eb5dcba9713fa3fffc6a728 data/reikosfarming/tags/block/greenhouse_glass.json
+37c8db888778151c1096c2297c941a1eb2c706bf data/reikosfarming/tags/block/hydroponic_plants.json
 8a5cd14537a70be930af2dedcc88e38d534b0ce2 data/reikosfarming/tags/block/plowable.json
 20700cc72ecc50f10b3f3f2fb7baa1f5e440d529 data/reikosfarming/tags/block/quality_crops.json
 794073b1f1db8e640fcdf3636c343367ebaffc4e data/reikosfarming/tags/block/right_click_harvestable.json

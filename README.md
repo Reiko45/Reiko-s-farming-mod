@@ -70,6 +70,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   block/ScarecrowBlock.java, feature/Scarecrows.java  the scarecrow and what it guards
   scarecrow/                  the scarecrow's outfits: hats, coats and what each does
   block/GreenhouseGlassBlock.java, feature/Greenhouse.java  greenhouse glass and its growth boost
+  greenhouse/                 indoor farming: the Hydroponic Tray and its water, the Greenhouse Controller and
+                              its check of the greenhouse (GreenhouseScan.java)
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
@@ -222,6 +224,7 @@ collector can water several fields.
 - Water reaches 64 pipes from a tank (`irrigationPipeLength`, counted along the shortest way).
   Pipes hold no water themselves: sprinklers drink straight from the nearest tanks, and move on to
   the next tank when one runs dry. Breaking a pipe cuts off everything past it.
+- Hydroponic Trays on or beside a pipe fill themselves from it, the same way.
 - Any water tank works at the far end: a Rain Collector or another mod's tank.
   Other mods' machines can also take water out of the pipes or pump it in; it goes into the tanks.
 - Right-click a pipe with an empty hand to see how many tanks it reaches and how much water they hold.
@@ -388,6 +391,43 @@ anywhere up to 16 blocks above it, with nothing solid in between, is in a greenh
 - Other glass doesn't count unless a data pack adds it to the `reikosfarming:greenhouse_glass`
   block tag.
 - Recipe: 8 glass around bone meal makes 8 (`GGG` / `GBG` / `GGG`).
+
+### Hydroponic Tray
+
+A copper basin of water with clay pebbles in the bottom that grows crops without soil, indoors
+or out. Every crop grows on it (`#minecraft:crops` and HarvestCraft's crops, through the
+`reikosfarming:hydroponic_plants` block tag); flowers and saplings still need soil.
+
+- Plant seeds on it like on farmland. With water in it, crops grow as on wet farmland, and each
+  time one tries to grow and fails it gets another 25% chance (`hydroponicGrowthChance`).
+- It holds 2,000 mB (2 buckets) and uses 5 mB each time its crop tries to grow
+  (`hydroponicWaterUse`), about 100 mB for a crop of wheat. On a dry tray the crop stops growing.
+- Fill it with a water bucket, or set it on or beside an Irrigation Pipe, a Rain Collector or
+  another mod's tank: once a second it tops itself up from them. Trays side by side even their
+  water out, so one pipe feeds a whole bed.
+- Water only goes in. Pipes don't count trays as tanks, so sprinklers never drink a tray dry.
+- The water level shows inside it. Right-click with an empty hand to see how much it holds.
+  Comparators read it too.
+- Recipe: copper ingots around a clay ball (`C C` / `CLC` / `CCC`) makes 2.
+
+### Greenhouse Controller
+
+A white cabinet with a screen that checks the greenhouse its screen faces and runs its climate.
+Put it inside the greenhouse, or set it into a wall with the screen facing in.
+
+- Every 5 seconds it spreads out from the block in front of its screen through everything air
+  passes (air, crops, torches, water, open doors, trapdoors and gates). If that reaches open sky,
+  the greenhouse isn't sealed. Over 8,192 blocks of air (`greenhouseMaxSize`) counts as open too.
+- The screen shows **red** when it is open, **amber** when it is sealed but less than half the
+  roof is Greenhouse Glass, and **green** when it works. Comparators read 0, 7 or 15, so an open
+  door can ring an alarm.
+- While it works, climate control gives every crop inside another 15% chance to grow each time it
+  fails (`greenhouseControllerGrowthChance`), on top of the glass's own 25%. Several controllers in
+  one greenhouse don't add up.
+- Right-click with an empty hand for a report: whether it is sealed and where the air gets out
+  (shown with puffs of cloud), the size of the room and its roof, the crops inside, how many are
+  under glass, on wet farmland, in Hydroponic Trays, dry or too dark, and the growth bonus.
+- Recipe: iron around Greenhouse Glass over copper and redstone (`III` / `IGI` / `CRC`).
 
 ### Mushroom Bed and Black Truffles
 

@@ -3,6 +3,8 @@
     "reikosfarming:sprinkler",
     "reikosfarming:auto_harvester",
     "reikosfarming:irrigation_pipe",
-    "reikosfarming:silo"
+    "reikosfarming:silo",
+    "reikosfarming:hydroponic_tray",
+    "reikosfarming:greenhouse_controller"
   ]
 }
