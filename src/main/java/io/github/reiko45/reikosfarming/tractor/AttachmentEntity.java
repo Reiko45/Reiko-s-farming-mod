@@ -4,8 +4,6 @@ import com.reiko.cars.car.CarEntity;
 import com.reiko.cars.car.CarType;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
-import java.util.List;
-import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -17,15 +15,11 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.util.Unit;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
@@ -37,36 +31,34 @@ import org.jetbrains.annotations.Nullable;
  * Something hitched to the tow ball of a Farm Tractor from Reiko's Car Mod: the {@link PlowEntity plow}, the
  * {@link SeederEntity seeder} or the {@link HarvesterEntity harvester}. A tractor takes one at a time.
  *
- * <p>An attachment isn't a passenger (the tractor has one seat, and a passenger that isn't a player would stop anyone
- * driving it): it follows the tractor by itself, on both sides, rigidly behind the ball. Lowered, it works a strip
- * three blocks wide as the tractor is driven forward, one block of ground at a time ({@link #work}).
+ * <p>It sits rigidly behind the ball (see {@link TractorPartEntity} for how it follows the tractor). Lowered, it works
+ * a strip three blocks wide as the tractor is driven forward, one block of ground at a time ({@link #work}); with a
+ * {@link WingKitItem Wing Kit} bolted on, five blocks wide. The wings fold up when it's raised.
  */
-public abstract class AttachmentEntity extends Entity {
+public abstract class AttachmentEntity extends TractorPartEntity {
     /** How far behind the tow ball the attachment's middle sits, in blocks. */
     public static final double DRAWBAR = 1.25;
     /** Half the width of the strip it works: three blocks wide. */
     public static final double HALF_WIDTH = 1.0;
+    /** Half the width of the strip it works with wings on: five blocks wide. */
+    public static final double WINGED_HALF_WIDTH = 2.0;
     /** How far forward (in blocks) it must move in a tick to do any work. */
     public static final double MIN_MOVE = 0.02;
     /** A jump further than this in one tick is a teleport, not driving: nothing is worked along it. */
     public static final double MAX_MOVE = 4.0;
-    /** Ticks an attachment waits for its tractor (once the chunks around it are loaded) before it comes off. */
-    public static final int LOST_TICKS = 20;
-    /** How far the tractor can be from its attachment, for the chunks that must be loaded before it gives up on it. */
-    private static final double TRACTOR_REACH = 3.5;
     /** How far around (in radians) {@link #spin} goes before it starts again, a whole number of turns. */
     private static final float SPIN_WRAP = Mth.TWO_PI * 64.0F;
 
-    private static final EntityDataAccessor<Integer> DATA_TRACTOR = SynchedEntityData.defineId(AttachmentEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_LOWERED = SynchedEntityData.defineId(AttachmentEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_WINGS = SynchedEntityData.defineId(AttachmentEntity.class, EntityDataSerializers.BOOLEAN);
 
-    @Nullable
-    private UUID tractorId;
-    private int lostTicks;
     /** Where it was last tick, on the server, so it knows what it has passed over. */
     @Nullable
     private Vec3 lastPos;
     private int soundCooldown;
+    /** The toolbox on its tractor, if there is one, looked up each tick it works: it takes overflow and holds spares. */
+    @Nullable
+    private ToolboxEntity toolbox;
     /** How far up it is, on the client, 0 lowered to 1 raised, for its animation. */
     private float lift = 1.0F;
     private float liftO = 1.0F;
@@ -77,9 +69,6 @@ public abstract class AttachmentEntity extends Entity {
     protected AttachmentEntity(EntityType<? extends AttachmentEntity> type, Level level) {
         super(type, level);
     }
-
-    /** The item it comes off as. */
-    public abstract Item item();
 
     /**
      * Works one block of ground the attachment has just passed over, as {@code driver} (whose permission it needs to
@@ -94,8 +83,9 @@ public abstract class AttachmentEntity extends Entity {
     protected abstract Component loweredMessage();
 
     /**
-     * Whether it can work at all this tick: a seeder needs seeds, a harvester room in its bin. When it can't, it may tell
-     * the driver why. Called while it's down and being driven forward.
+     * Whether it can work at all this tick: a seeder needs seeds, a harvester room in its bin (or in the tractor's
+     * {@link #toolbox() toolbox}). When it can't, it may tell the driver why. Called while it's down and being driven
+     * forward.
      */
     protected boolean canWork(Player driver) {
         return true;
@@ -109,37 +99,32 @@ public abstract class AttachmentEntity extends Entity {
         return 0.0F;
     }
 
-    /** Hitches this new attachment to {@code tractor}'s tow ball, raised. Add it to the level after this. */
-    public void hitchTo(CarEntity tractor) {
-        tractorId = tractor.getUUID();
-        entityData.set(DATA_TRACTOR, tractor.getId());
-        follow(tractor);
-        xo = getX();
-        yo = getY();
-        zo = getZ();
-        yRotO = getYRot();
+    /** The toolbox on the tractor, while the attachment is working: set before {@link #canWork} and {@link #work}. */
+    @Nullable
+    protected ToolboxEntity toolbox() {
+        return toolbox;
     }
 
-    /** Fills a new attachment with what its item held, before it's hitched. Most hold nothing. */
+    /** Fills a new attachment with what its item held, before it's hitched: its wings, if it has them. */
+    @Override
     public void loadFromItem(ItemStack stack) {
+        setWings(stack.has(TractorUpgrades.WINGS.get()));
     }
 
-    /** Its item, with anything it holds kept inside. */
+    /** Its item, with its wings and anything it holds kept on it. */
+    @Override
     public ItemStack toItem() {
-        return new ItemStack(item());
-    }
-
-    /** Whether {@code entity} is a Farm Tractor, the vehicle attachments hitch to. */
-    public static boolean isTractor(@Nullable Entity entity) {
-        return entity instanceof CarEntity car && car.carType() == CarType.FARM_TRACTOR;
+        ItemStack stack = super.toItem();
+        if (hasWings()) {
+            stack.set(TractorUpgrades.WINGS.get(), Unit.INSTANCE);
+        }
+        return stack;
     }
 
     /** What's hitched to {@code tractor}, if anything. */
     @Nullable
     public static AttachmentEntity of(CarEntity tractor) {
-        List<AttachmentEntity> attachments = tractor.level().getEntitiesOfClass(AttachmentEntity.class,
-                tractor.getBoundingBox().inflate(6.0), attachment -> attachment.isAlive() && attachment.isHitchedTo(tractor));
-        return attachments.isEmpty() ? null : attachments.get(0);
+        return find(tractor, AttachmentEntity.class);
     }
 
     /** Where an attachment on a tractor at {@code tractorPos}, heading {@code yaw}, sits: its middle, on the ground. */
@@ -151,9 +136,15 @@ public abstract class AttachmentEntity extends Entity {
     }
 
     @Override
+    public Vec3 placeOn(Vec3 tractorPos, float yaw, CarType type) {
+        return poseFor(tractorPos, yaw, type);
+    }
+
+    @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(DATA_TRACTOR, -1);
+        super.defineSynchedData(builder);
         builder.define(DATA_LOWERED, false);
+        builder.define(DATA_WINGS, false);
     }
 
     public boolean isLowered() {
@@ -164,20 +155,23 @@ public abstract class AttachmentEntity extends Entity {
         entityData.set(DATA_LOWERED, lowered);
     }
 
-    public boolean isHitchedTo(CarEntity tractor) {
-        return tractor.getUUID().equals(tractorId) || level().isClientSide && entityData.get(DATA_TRACTOR) == tractor.getId();
+    /** Whether it has a Wing Kit bolted on, and works five blocks wide. */
+    public boolean hasWings() {
+        return entityData.get(DATA_WINGS);
     }
 
-    /** The tractor it's hitched to, if that's loaded. */
-    @Nullable
-    public CarEntity tractor() {
-        Entity entity;
-        if (level() instanceof ServerLevel serverLevel) {
-            entity = tractorId == null ? null : serverLevel.getEntity(tractorId);
-        } else {
-            entity = level().getEntity(entityData.get(DATA_TRACTOR));
-        }
-        return entity instanceof CarEntity car && car.isAlive() && isTractor(car) ? car : null;
+    public void setWings(boolean wings) {
+        entityData.set(DATA_WINGS, wings);
+    }
+
+    /** Half the width of the strip it works, in blocks. */
+    public double halfWidth() {
+        return hasWings() ? WINGED_HALF_WIDTH : HALF_WIDTH;
+    }
+
+    /** How many rows (blocks across) it works at once: three, or five with wings. */
+    public int rows() {
+        return (int) Math.round(halfWidth() * 2.0) + 1;
     }
 
     /** 0 when lowered, 1 when raised, smoothly between, for drawing it. */
@@ -190,40 +184,24 @@ public abstract class AttachmentEntity extends Entity {
         return Mth.lerp(partialTick, spinO, spin);
     }
 
-    private void follow(CarEntity tractor) {
-        Vec3 at = poseFor(tractor.position(), tractor.getYRot(), tractor.carType());
-        setPos(at.x, at.y, at.z);
-        setYRot(tractor.getYRot());
+    @Override
+    protected void clientTick(@Nullable CarEntity tractor, Vec3 before) {
+        liftO = lift;
+        lift = Mth.approach(lift, isLowered() ? 0.0F : 1.0F, 0.15F);
+        spinO = spin;
+        if (tractor != null) {
+            turnWheels(before);
+        }
     }
 
     @Override
-    public void tick() {
-        super.tick();
-        CarEntity tractor = tractor();
-        if (level().isClientSide) {
-            liftO = lift;
-            lift = Mth.approach(lift, isLowered() ? 0.0F : 1.0F, 0.15F);
-            spinO = spin;
-            if (tractor != null) {
-                Vec3 before = position();
-                follow(tractor);
-                turnWheels(before);
-            }
-            return;
-        }
-        if (tractor == null) {
-            lastPos = null;
-            if (tractorChunksLoaded() && ++lostTicks >= LOST_TICKS) {
-                comeOff(null); // its tractor's gone: picked up, broken, or off to another dimension
-            }
-            return;
-        }
-        lostTicks = 0;
-        if (entityData.get(DATA_TRACTOR) != tractor.getId()) {
-            entityData.set(DATA_TRACTOR, tractor.getId());
-        }
-        follow(tractor);
+    protected void serverTick(CarEntity tractor) {
         workPass(tractor);
+    }
+
+    @Override
+    protected void tractorMissing() {
+        lastPos = null;
     }
 
     /** On the client: turns the wheels or reel by how far it went forward since {@code before}, while it's down. */
@@ -240,20 +218,6 @@ public abstract class AttachmentEntity extends Entity {
                 spinO -= SPIN_WRAP;
             }
         }
-    }
-
-    /** Whether every chunk the tractor could be in has its entities loaded, so a missing tractor really is gone. */
-    private boolean tractorChunksLoaded() {
-        ServerLevel level = (ServerLevel) level();
-        for (int dx = -1; dx <= 1; dx += 2) {
-            for (int dz = -1; dz <= 1; dz += 2) {
-                BlockPos corner = BlockPos.containing(getX() + dx * TRACTOR_REACH, getY(), getZ() + dz * TRACTOR_REACH);
-                if (!level.areEntitiesLoaded(ChunkPos.asLong(corner))) {
-                    return false;
-                }
-            }
-        }
-        return true;
     }
 
     /** Works the ground it passed over since last tick, if it's down and the tractor's being driven forward. */
@@ -274,28 +238,34 @@ public abstract class AttachmentEntity extends Entity {
         if (dx * forward.x + dz * forward.z < MIN_MOVE || distance > MAX_MOVE) {
             return; // standing still or backing up: it only works going forward
         }
-        if (!canWork(driver)) {
-            return;
-        }
-        ServerLevel level = (ServerLevel) level();
-        Vec3 side = new Vec3(forward.z, 0.0, -forward.x);
-        int steps = Math.max(1, Mth.ceil(distance / 0.5));
-        LongSet seen = new LongOpenHashSet();
-        int worked = 0;
-        for (int step = 1; step <= steps; step++) {
-            double t = (double) step / steps;
-            double x = Mth.lerp(t, before.x, now.x);
-            double z = Mth.lerp(t, before.z, now.z);
-            for (double s = -HALF_WIDTH; s <= HALF_WIDTH + 1.0E-6; s += 0.5) {
-                BlockPos ground = BlockPos.containing(x + side.x * s, getY() - 0.5, z + side.z * s);
-                if (seen.add(ground.asLong()) && level.isLoaded(ground) && work(level, ground, driver)) {
-                    worked++;
+        toolbox = find(tractor, ToolboxEntity.class);
+        try {
+            if (!canWork(driver)) {
+                return;
+            }
+            ServerLevel level = (ServerLevel) level();
+            Vec3 side = new Vec3(forward.z, 0.0, -forward.x);
+            double halfWidth = halfWidth();
+            int steps = Math.max(1, Mth.ceil(distance / 0.5));
+            LongSet seen = new LongOpenHashSet();
+            int worked = 0;
+            for (int step = 1; step <= steps; step++) {
+                double t = (double) step / steps;
+                double x = Mth.lerp(t, before.x, now.x);
+                double z = Mth.lerp(t, before.z, now.z);
+                for (double s = -halfWidth; s <= halfWidth + 1.0E-6; s += 0.5) {
+                    BlockPos ground = BlockPos.containing(x + side.x * s, getY() - 0.5, z + side.z * s);
+                    if (seen.add(ground.asLong()) && level.isLoaded(ground) && work(level, ground, driver)) {
+                        worked++;
+                    }
                 }
             }
-        }
-        if (worked > 0 && soundCooldown == 0) {
-            level.playSound(null, getX(), getY(), getZ(), workSound(), SoundSource.BLOCKS, 0.8F, 0.85F + random.nextFloat() * 0.3F);
-            soundCooldown = 4;
+            if (worked > 0 && soundCooldown == 0) {
+                level.playSound(null, getX(), getY(), getZ(), workSound(), SoundSource.BLOCKS, 0.8F, 0.85F + random.nextFloat() * 0.3F);
+                soundCooldown = 4;
+            }
+        } finally {
+            toolbox = null; // don't hang on to it between ticks
         }
     }
 
@@ -311,22 +281,6 @@ public abstract class AttachmentEntity extends Entity {
                 level.getBlockState(pos.below()), driver)).isCanceled();
     }
 
-    /**
-     * Takes it off: into {@code player}'s inventory if there's one and there's room, otherwise it drops where it is
-     * (except for a player in creative, whose inventory's full: it's just gone). Whatever it holds stays in the item.
-     */
-    public void comeOff(@Nullable Player player) {
-        if (isRemoved()) {
-            return;
-        }
-        ItemStack stack = toItem();
-        if (player == null || !player.getInventory().add(stack) && !player.getAbilities().instabuild) {
-            spawnAtLocation(stack);
-        }
-        playSound(SoundEvents.CHAIN_BREAK, 1.0F, 0.9F);
-        discard();
-    }
-
     /** Lowers it if it's raised, or raises it, and tells {@code player} which. */
     public void toggle(Player player) {
         setLowered(!isLowered());
@@ -334,96 +288,51 @@ public abstract class AttachmentEntity extends Entity {
         player.displayClientMessage(isLowered() ? loweredMessage() : Component.translatable("attachment.reikosfarming.raised", getName()), true);
     }
 
+    /**
+     * Bolts wings on, from the Wing Kit in {@code kit}, which is used up. Returns false (and tells {@code player} why) if
+     * it has them already.
+     */
+    public boolean fitWings(Player player, ItemStack kit) {
+        if (hasWings()) {
+            player.displayClientMessage(Component.translatable("attachment.reikosfarming.wings.already", getName()), true);
+            return false;
+        }
+        setWings(true);
+        kit.consume(1, player);
+        playSound(SoundEvents.SMITHING_TABLE_USE, 0.8F, 1.1F);
+        player.displayClientMessage(Component.translatable("attachment.reikosfarming.wings.fitted", getName()), true);
+        return true;
+    }
+
+    /** Right-clicking it with a Wing Kit bolts the wings on; anything else uses it ({@link #use(Player)}). */
+    @Override
+    protected final void use(Player player, InteractionHand hand) {
+        ItemStack held = player.getItemInHand(hand);
+        if (held.getItem() instanceof WingKitItem) {
+            fitWings(player, held);
+        } else {
+            use(player);
+        }
+    }
+
     /** What right-clicking it does (not sneaking): lowers or raises it, unless it has something better to do. */
     protected void use(Player player) {
         toggle(player);
     }
 
-    /** Right-click to use it; sneak and right-click to take it off. */
-    @Override
-    public InteractionResult interact(Player player, InteractionHand hand) {
-        if (level().isClientSide) {
-            return InteractionResult.SUCCESS;
-        }
-        CarEntity tractor = tractor();
-        if (tractor != null && !tractor.canBeUsedBy(player)) {
-            player.displayClientMessage(Component.translatable("attachment.reikosfarming.locked"), true);
-            return InteractionResult.CONSUME;
-        }
-        if (player.isSecondaryUseActive()) {
-            Component name = getName();
-            comeOff(player);
-            player.displayClientMessage(Component.translatable("attachment.reikosfarming.unhitched", name), true);
-        } else {
-            use(player);
-        }
-        return InteractionResult.CONSUME;
-    }
-
-    /** A player's hit knocks it off its tractor, as an item (none in creative). */
-    @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if (isInvulnerableTo(source)) {
-            return false;
-        }
-        if (level().isClientSide || isRemoved()) {
-            return true;
-        }
-        if (!(source.getEntity() instanceof Player player)) {
-            return false; // explosions, mobs and the like don't knock it off
-        }
-        CarEntity tractor = tractor();
-        if (tractor != null && !tractor.canBeUsedBy(player)) {
-            return false;
-        }
-        if (player.getAbilities().instabuild) {
-            playSound(SoundEvents.CHAIN_BREAK, 1.0F, 0.9F);
-            discard();
-        } else {
-            comeOff(null);
-        }
-        return true;
-    }
-
-    /** On the client, a hitched attachment places itself behind its tractor every tick; the server's updates would lag. */
-    @Override
-    public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
-        if (tractor() == null) {
-            super.lerpTo(x, y, z, yRot, xRot, steps);
-        }
-    }
-
-    @Override
-    public boolean isPickable() {
-        return !isRemoved();
-    }
-
-    @Override
-    public boolean canBeCollidedWith() {
-        return false;
-    }
-
-    @Override
-    public boolean isPushable() {
-        return false;
-    }
-
-    @Override
-    public ItemStack getPickResult() {
-        return new ItemStack(item());
-    }
-
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
-        tractorId = tag.hasUUID("Tractor") ? tag.getUUID("Tractor") : null;
+        super.readAdditionalSaveData(tag);
         setLowered(tag.getBoolean("Lowered"));
+        setWings(tag.getBoolean("Wings"));
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
-        if (tractorId != null) {
-            tag.putUUID("Tractor", tractorId);
-        }
+        super.addAdditionalSaveData(tag);
         tag.putBoolean("Lowered", isLowered());
+        if (hasWings()) {
+            tag.putBoolean("Wings", true);
+        }
     }
 }

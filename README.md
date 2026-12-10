@@ -72,10 +72,12 @@ src/main/java/io/github/reiko45/reikosfarming/
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
+  livestock/                  the livestock barn: the Feeding Trough and the stackable Silo
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester): hitching,
-                              working the ground, the seeder's and harvester's stores, the driver's key
+                              working the ground, the seeder's and harvester's stores, the driver's key; and its
+                              upgrades (Front Tank, Tractor Toolbox, Wing Kit)
   client/AttachmentClient.java, AttachmentRenderer.java, *Model.java  the attachments' models, screens and key
   cooking/                    the dishes made from the hybrid crops
   disease/                    crop diseases and pests: per-chunk crop health, spreading, syncing to clients
@@ -451,6 +453,46 @@ Right-click an animal with it:
 - If it would do nothing (the animal is already in love), the feed isn't used.
 - Recipe: any three crops and any seed make four (shapeless), HarvestCraft's included.
 
+### Feeding Trough
+
+A wooden trough that hands out Animal Feed by itself, for a pen of farm animals.
+
+- Right-click with Animal Feed to fill it; it holds a stack. Hoppers and pipes can fill it from
+  any side but can't take the feed back out. Empty-handed, right-click shows how much is left.
+  The feed in it rises in quarters, and comparators read how full it is.
+- Every 2 seconds it gives one feed to an animal within 6 blocks (`troughRadius`, a 13x13 pen),
+  on its own level and two blocks up or down:
+  - first a grown animal that is ready to breed, but only when it will have a partner: another of
+    its kind is already in love, or a second one is ready to feed next. So it breeds them two at a
+    time and never wastes feed on an animal alone;
+  - otherwise a baby, which grows up faster, as with hand feeding.
+- It stops breeding a kind of animal once 16 of that kind are in its reach, babies included
+  (`troughAnimalLimit`), so a pen doesn't fill up forever. It still feeds the babies.
+- Animals still waiting to breed again are left alone to save feed; the trough breeds them as soon
+  as they are ready.
+- Troughs placed end to end join into one long trough. Broken, a trough spills its feed.
+- Recipe: five wooden slabs in a U (`S S` / `SSS`), unlocked by Animal Feed.
+
+### Silo
+
+A round metal tower that slowly turns spare crops into Animal Feed.
+
+- Stack Silo blocks to build it as tall as you like (up to 64 work as one silo). The top block gets
+  a red domed roof and the bottom one a stone footing; the ladders line up.
+- Every block holds 256 crops and 256 feed (`siloCapacity`) and turns one crop into one feed every
+  5 seconds (`siloFermentTime`). All the blocks work at once, so a taller silo holds more and
+  makes feed faster. New crops are spread over the blocks evenly.
+- It takes every crop in `reikosfarming:silo_crops` (all of `c:crops`, HarvestCraft's included).
+  Crops are only counted, so their quality is lost.
+- Right-click with a crop to put the stack in; right-click again straight away to put in all of
+  that crop you carry. Right-click with an empty hand to take out a stack of feed. Either way it
+  shows how full it is.
+- Hoppers and pipes reach the whole silo through any of its blocks: crops go in, feed comes out.
+  A hopper under the silo pointing into a Feeding Trough makes a feed line. Comparators read
+  how much feed is ready.
+- Broken, a block keeps its crops and feed, like a shulker box.
+- Recipe: six iron ingots around a barrel (`I I` / `IBI` / `I I`) make two, unlocked by Animal Feed.
+
 ### Crossbreeding and hybrid crops
 
 Six brand-new crops that only come from crossing two others.
@@ -598,6 +640,35 @@ quality), and keeps the produce in its 27-slot bin. Unripe crops are left to gro
 to open the bin and take the crops out; nothing can be put in. When the bin has no empty slot it
 stops harvesting and says so. Recipe: three iron sickles over an iron ingot, a chest and an iron
 ingot (`SSS` / `ICI`).
+
+### Farm Tractor upgrades: Front Tank, Tractor Toolbox and Wing Kit
+
+Upgrades for the **Farm Tractor** itself. Fit one by right-clicking the tractor with it (a tractor
+you can use, as for attachments). A tractor takes one of each, whatever's on its tow ball. Take
+one off by sneaking and right-clicking it, or by hitting it; if the tractor is picked up or
+broken, it drops. Either keeps its fuel or what it held, listed in its tooltip.
+
+**Front Tank.** Sits on a frame in front of the tractor's nose and carries **8 more buckets of
+diesel**. Pour fuel into it by right-clicking it with a bucket (or any tank item) of the tractor's
+fuel; once the tractor's own tank is full, fuel poured into the tractor goes into the front tank
+too (where the car mod allows bucket fueling). Other mods' fluid tools and pipes can fill it as
+well. Every second it checks the tractor's tank, and when a tenth of it or more is empty it tops
+it up. Right-click it with anything else to read its gauge; the sight glass on its front shows
+the level too. It adds to the car mod's Extended Fuel Tank kit from the Tuning Bench. Recipe: an
+iron ingot, a bucket and an iron ingot over three iron ingots (`IBI` / `III`).
+
+**Tractor Toolbox.** A lidded box behind the seat with **27 slots** for anything (except things
+that can't go inside other containers, like shulker boxes or another toolbox). Open it by
+right-clicking it, or by sneaking and right-clicking the tractor with an empty hand, as with other
+vehicles' trunks in the car mod. It works with the attachments: a **harvester** whose bin is
+full carries on into the toolbox, and a **seeder** whose box runs dry sows seeds kept in the
+toolbox. Recipe: three iron ingots over an iron ingot, a chest and an iron ingot (`III` / `ICI`).
+
+**Wing Kit.** A pair of folding wings for an attachment, each a block more of toolbar with one
+more row of blades, openers or cutter. Right-click a hitched plow, seeder or harvester with it (or
+the tractor it's on) to bolt them on, and it works a strip **five blocks wide** instead of three.
+The wings fold up when the attachment is raised, for the road. They stay on the attachment when
+it comes off, shown in its tooltip. Recipe: three iron ingots over two iron hoes (`III` / `H H`).
 
 ## Working with Pam's HarvestCraft 2
 

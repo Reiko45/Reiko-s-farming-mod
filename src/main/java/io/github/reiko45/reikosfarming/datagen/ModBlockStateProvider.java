@@ -13,12 +13,16 @@ import io.github.reiko45.reikosfarming.irrigation.IrrigationPipeBlock;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizedFarmlandBlock;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizerType;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.livestock.FeedingTroughBlock;
+import io.github.reiko45.reikosfarming.livestock.Livestock;
+import io.github.reiko45.reikosfarming.livestock.SiloBlock;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.FarmBlock;
+import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
@@ -176,9 +180,145 @@ public final class ModBlockStateProvider extends BlockStateProvider {
             return ConfiguredModel.builder().modelFile(wet ? moist[type] : dry[type]).build();
         });
 
+        livestock();
+
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
                 models().cubeAll("greenhouse_glass", modLoc("block/greenhouse_glass")).renderType("translucent"));
+    }
+
+    /** The Feeding Trough and the Silo. */
+    private void livestock() {
+        // Feeding Trough: a plank box on two stripped-log feet, running east-west, turned for
+        // north-south. Feed rises inside it in quarters. Troughs set end to end join up, as the
+        // ends they share are hidden.
+        ModelFile[] troughs = new ModelFile[FeedingTroughBlock.MAX_FEED_LEVEL + 1];
+        int[] feedTops = {5, 6, 7, 8, 9};
+        for (int level = 0; level <= FeedingTroughBlock.MAX_FEED_LEVEL; level++) {
+            var trough = models().getBuilder(level == 0 ? "feeding_trough" : "feeding_trough_feed" + level)
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", modLoc("block/feeding_trough"))
+                    .texture("wood", modLoc("block/feeding_trough"))
+                    .texture("legs", mcLoc("block/stripped_spruce_log"))
+                    .texture("feed", modLoc("block/feeding_trough_feed"));
+            box(trough, 1, 0, 1, 3, 3, 15, "#legs");
+            box(trough, 13, 0, 1, 15, 3, 15, "#legs");
+            box(trough, 0, 3, 2, 16, 5, 14, "#wood");
+            box(trough, 0, 5, 2, 16, 10, 4, "#wood");
+            box(trough, 0, 5, 12, 16, 10, 14, "#wood");
+            box(trough, 0, 5, 4, 2, 10, 12, "#wood");
+            box(trough, 14, 5, 4, 16, 10, 12, "#wood");
+            if (level > 0) {
+                trough.element().from(2, 5, 4).to(14, feedTops[level], 12)
+                        .face(Direction.UP).texture("#feed").end()
+                        .end();
+            }
+            troughs[level] = trough;
+        }
+        getVariantBuilder(Livestock.FEEDING_TROUGH.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(troughs[state.getValue(FeedingTroughBlock.FEED)])
+                .rotationY(state.getValue(FeedingTroughBlock.AXIS) == Direction.Axis.X ? 0 : 90)
+                .build());
+        simpleBlockItem(Livestock.FEEDING_TROUGH.get(), troughs[2]);
+
+        // Silo: eight-sided corrugated metal walls with a ladder up the front. The bottom block
+        // stands on a smooth stone footing and the top block has a stepped dome; the shapes match
+        // SiloBlock's.
+        ModelFile[] silos = new ModelFile[4];
+        for (int i = 0; i < silos.length; i++) {
+            boolean top = (i & 1) != 0;
+            boolean bottom = (i & 2) != 0;
+            String name = top && bottom ? "silo_single" : top ? "silo_top" : bottom ? "silo_bottom" : "silo";
+            var silo = models().getBuilder(name)
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", modLoc("block/silo_side"))
+                    .texture("side", modLoc("block/silo_side"))
+                    .texture("front", modLoc("block/silo_front"))
+                    .texture("cap", modLoc("block/silo_cap"))
+                    .texture("roof", modLoc("block/silo_roof"))
+                    .texture("footing", mcLoc("block/smooth_stone"))
+                    .texture("footing_side", mcLoc("block/smooth_stone_slab_side"));
+            int wallsFrom = bottom ? SiloBlock.FOOTING_HEIGHT : 0;
+            int wallsTo = top ? SiloBlock.ROOF_START : 16;
+            octagon(silo, 0, wallsFrom, wallsTo, "#side", "#front", "#cap");
+            if (bottom) {
+                silo.element().from(0, 0, 0).to(16, SiloBlock.FOOTING_HEIGHT, 16)
+                        .allFaces((side, face) -> {
+                            face.texture(side.getAxis().isVertical() ? "#footing" : "#footing_side");
+                            if (side != Direction.UP) {
+                                face.cullface(side);
+                            }
+                        })
+                        .end();
+            }
+            if (top) {
+                octagon(silo, 1, SiloBlock.ROOF_START, 14, "#roof", "#roof", "#roof");
+                octagon(silo, 3, 14, 15, "#roof", "#roof", "#roof");
+                box(silo, 6, 15, 6, 10, 16, 10, "#cap");
+            }
+            silos[i] = silo;
+        }
+        getVariantBuilder(Livestock.SILO.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(silos[(state.getValue(SiloBlock.TOP) ? 1 : 0) | (state.getValue(SiloBlock.BOTTOM) ? 2 : 0)])
+                .rotationY(yRotation(state.getValue(SiloBlock.FACING)))
+                .build());
+        simpleBlockItem(Livestock.SILO.get(), silos[3]);
+    }
+
+    /**
+     * A box with {@code texture} on every face, its faces on the edge of the block hidden when a
+     * full block is next to them. Faces take their part of the texture from where they are.
+     */
+    private static void box(BlockModelBuilder model, float x1, float y1, float z1, float x2, float y2, float z2, String texture) {
+        model.element().from(x1, y1, z1).to(x2, y2, z2)
+                .allFaces((side, face) -> {
+                    face.texture(texture);
+                    if (onEdge(side, x1, y1, z1, x2, y2, z2)) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+    }
+
+    /**
+     * An eight-sided column like {@link SiloBlock#octagon}, as seven boxes that don't overlap (so
+     * no two faces fight over the same spot): a middle slab, a slab each side, and four corner posts.
+     * The north face of the middle slab gets {@code front}, the top and bottom faces get {@code ends}.
+     */
+    private static void octagon(BlockModelBuilder model, int inset, int fromY, int toY, String side, String front, String ends) {
+        int k = inset;
+        float[][] boxes = {
+                {2 + k, k, 14 - k, 16 - k},
+                {k, 2 + k, 2 + k, 14 - k},
+                {14 - k, 2 + k, 16 - k, 14 - k},
+                {1 + k, 1 + k, 2 + k, 2 + k},
+                {14 - k, 1 + k, 15 - k, 2 + k},
+                {1 + k, 14 - k, 2 + k, 15 - k},
+                {14 - k, 14 - k, 15 - k, 15 - k},
+        };
+        for (int i = 0; i < boxes.length; i++) {
+            float[] b = boxes[i];
+            boolean middle = i == 0;
+            model.element().from(b[0], fromY, b[1]).to(b[2], toY, b[3])
+                    .allFaces((face, builder) -> {
+                        builder.texture(face.getAxis().isVertical() ? ends : middle && face == Direction.NORTH ? front : side);
+                        if (onEdge(face, b[0], fromY, b[1], b[2], toY, b[3])) {
+                            builder.cullface(face);
+                        }
+                    })
+                    .end();
+        }
+    }
+
+    private static boolean onEdge(Direction side, float x1, float y1, float z1, float x2, float y2, float z2) {
+        return switch (side) {
+            case DOWN -> y1 == 0;
+            case UP -> y2 == 16;
+            case NORTH -> z1 == 0;
+            case SOUTH -> z2 == 16;
+            case WEST -> x1 == 0;
+            case EAST -> x2 == 16;
+        };
     }
 
     /** Blockstate turn for a model that faces north to face {@code side} instead. */

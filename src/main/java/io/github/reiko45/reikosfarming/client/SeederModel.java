@@ -11,21 +11,23 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 
 /**
  * A three-row seeder: an A-frame from the tow ball to a toolbar carrying a long seed box, and for each row an opener
- * (a leg with a disc that cuts the furrow) and a press wheel behind it that closes the furrow and turns as it goes. See
- * {@link AttachmentModel} for how it's placed and raised.
+ * (a leg with a disc that cuts the furrow) and a press wheel behind it that closes the furrow and turns as it goes, and
+ * two more rows on its wings. See {@link AttachmentModel} for how it's placed and raised.
  */
 public class SeederModel extends AttachmentModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("seeder"), "main");
     /** Where the three rows are across the toolbar, a block apart. */
     private static final float[] ROWS = {-16.0F, 0.0F, 16.0F};
 
-    private final ModelPart[] wheels = new ModelPart[ROWS.length];
+    private final ModelPart[] wheels = new ModelPart[ROWS.length + 2];
 
     public SeederModel(ModelPart root) {
         super(root);
         for (int i = 0; i < ROWS.length; i++) {
             wheels[i] = frame().getChild("wheel_" + i);
         }
+        wheels[ROWS.length] = wing(1).getChild("wheel");
+        wheels[ROWS.length + 1] = wing(-1).getChild("wheel");
     }
 
     public static LayerDefinition createBodyLayer() {
@@ -64,12 +66,29 @@ public class SeederModel extends AttachmentModel {
                     .texOffs(84, 45).addBox(-1.5F, -3.0F, -3.0F, 3.0F, 6.0F, 6.0F),
                     PartPose.offset(x, 7.0F, -26.0F));
         }
+        // The wings: a block more of toolbar each side, hinged at its ends, each with a short seed box and one more row.
+        for (int side = 1; side >= -1; side -= 2) {
+            float out = side * WING_SPAN; // the far end, from the hinge
+            float row = side * 10.0F; // the extra row, a block out from the last one
+            PartDefinition wing = frame.addOrReplaceChild(side > 0 ? "left_wing" : "right_wing", CubeListBuilder.create()
+                    .texOffs(0, 29).addBox(Math.min(0.0F, out), -2.0F, -1.5F, WING_SPAN, 3.0F, 3.0F)
+                    .texOffs(84, 35).addBox(-1.5F, -2.5F, -2.0F, 3.0F, 4.0F, 4.0F)
+                    .texOffs(0, 11).addBox(Math.min(side * 1.5F, side * 14.5F), -12.0F, -7.5F, 13.0F, 10.0F, 8.0F)
+                    .texOffs(0, 0).addBox(Math.min(side * 1.0F, side * 15.0F), -13.0F, -8.5F, 14.0F, 1.0F, 10.0F)
+                    .texOffs(100, 35).addBox(row - 1.0F, 1.0F, -0.5F, 2.0F, 8.0F, 2.0F)
+                    .texOffs(108, 35).addBox(row - 0.5F, 6.0F, -3.0F, 1.0F, 5.0F, 5.0F)
+                    .texOffs(102, 45).addBox(row + 1.5F, -2.0F, -6.5F, 1.0F, 9.0F, 2.0F),
+                    PartPose.offset(side * HINGE_X, 0.0F, -20.5F));
+            wing.addOrReplaceChild("wheel", CubeListBuilder.create()
+                    .texOffs(84, 45).addBox(-1.5F, -3.0F, -3.0F, 3.0F, 6.0F, 6.0F),
+                    PartPose.offset(row, 7.0F, -5.5F));
+        }
         return LayerDefinition.create(mesh, 128, 64);
     }
 
     @Override
-    public void setupAnim(float lift, float spin) {
-        super.setupAnim(lift, spin);
+    public void setupAnim(float lift, float spin, boolean wings) {
+        super.setupAnim(lift, spin, wings);
         for (ModelPart wheel : wheels) {
             wheel.xRot = -spin; // rolling forward: the top of the wheel moves towards the tractor
         }

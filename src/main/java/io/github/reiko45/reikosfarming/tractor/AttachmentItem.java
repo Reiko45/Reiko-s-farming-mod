@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 /**
  * A tractor attachment, ready to hitch: right-click a Farm Tractor from Reiko's Car Mod with it (see
  * {@link AttachmentHitching}). Once on, it's an {@link AttachmentEntity}. A seeder or harvester that came off keeps what
- * it held, and shows it in the tooltip.
+ * it held, and shows it in the tooltip, and any attachment keeps its wings.
  */
 public class AttachmentItem extends Item {
     /** How many kinds of item the tooltip lists before "and more". */
@@ -35,6 +35,16 @@ public class AttachmentItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        if (stack.has(TractorUpgrades.WINGS.get())) {
+            tooltip.add(Component.translatable("item.reikosfarming.attachment.wings").withStyle(ChatFormatting.BLUE));
+        }
+        appendContents(stack, tooltip);
+        tooltip.add(Component.translatable(getDescriptionId() + ".hint", Component.keybind(AttachmentControls.KEY_NAME))
+                .withStyle(ChatFormatting.DARK_GRAY));
+    }
+
+    /** Lists what's kept in {@code stack} (a seeder's seeds, a harvester's crops, a toolbox's things), a few kinds at most. */
+    static void appendContents(ItemStack stack, List<Component> tooltip) {
         ItemContainerContents contents = stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
         int shown = 0;
         int more = 0;
@@ -50,7 +60,5 @@ public class AttachmentItem extends Item {
         if (more > 0) {
             tooltip.add(Component.translatable("item.reikosfarming.attachment.more", more).withStyle(ChatFormatting.GRAY));
         }
-        tooltip.add(Component.translatable(getDescriptionId() + ".hint", Component.keybind(AttachmentControls.KEY_NAME))
-                .withStyle(ChatFormatting.DARK_GRAY));
     }
 }
