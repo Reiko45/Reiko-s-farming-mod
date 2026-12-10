@@ -1,10 +1,11 @@
-// 1.21.1	2026-12-10T18:39:49.94770434	Loot Tables
+// 1.21.1	2026-12-10T20:49:00.238367367	Loot Tables
 24efa62552f8e3dc963d835d3df00331e1414a8c data/reikosfarming/loot_table/blocks/apiary.json
 43354c5e883bc1f3ed0eb8936c3faf08e5808db0 data/reikosfarming/loot_table/blocks/auto_harvester.json
 c7ff2cdee38a73c88a568c2edd2bc849b8eb8035 data/reikosfarming/loot_table/blocks/butterspud_crop.json
 05cb358dc853e643b9541b32387b52bc4ed31e8d data/reikosfarming/loot_table/blocks/compost_bin.json
 56040df7ce4ee3c45f48371166b80ad362bbe30c data/reikosfarming/loot_table/blocks/crop_sticks.json
 122710c02f2c3d78e74251c459b5c90e0de15ab8 data/reikosfarming/loot_table/blocks/emberroot_crop.json
+d863a3d28dfcf024472a230afb98e1c5b0d743af data/reikosfarming/loot_table/blocks/feeding_trough.json
 bfc114b3a7af9470df10e94d9ea4b15c73fcc566 data/reikosfarming/loot_table/blocks/fertilized_farmland.json
 e87dcc06d5b3c1908900581c2f92bd848867fb12 data/reikosfarming/loot_table/blocks/glowroot_crop.json
 97a38a747505f6f2583bbccbc1b1386015d83326 data/reikosfarming/loot_table/blocks/greenhouse_glass.json
@@ -16,5 +17,6 @@ f3b971ec209b7cbda7912e448bd51b3871546827 data/reikosfarming/loot_table/blocks/ro
 ba24f00db07ba0fcf017b5c7c9840d79eee87242 data/reikosfarming/loot_table/blocks/scarecrow.json
 b6a773ee8e7d7f875f0412511b189f17238fc8fc data/reikosfarming/loot_table/blocks/seed_maker.json
 94cb6723e77c486f2d8de03a27fc0b336d267a65 data/reikosfarming/loot_table/blocks/seed_vault.json
+35a194b2fc513cdd1a8f6228b34b66d626998497 data/reikosfarming/loot_table/blocks/silo.json
 f13660ec3d484eaf795c08bf9eeae09d801ea350 data/reikosfarming/loot_table/blocks/sprinkler.json
 55db5ca8a2a0ed44093c097b8bb81652a5e3cd89 data/reikosfarming/loot_table/blocks/sunroot_crop.json

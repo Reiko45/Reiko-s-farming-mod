@@ -1,0 +1,213 @@
+package io.github.reiko45.reikosfarming.livestock;
+
+import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.feature.AnimalFeeding;
+import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.items.IItemHandler;
+
+/**
+ * A Feeding Trough's feed and its timer. Every {@link #INTERVAL} ticks it gives one Animal Feed to
+ * one animal in its reach, picked like this:
+ * <ol>
+ *   <li>A grown animal that can breed, if it will have a partner: either another of its kind is
+ *       already in love and waiting, or there is a second one ready to feed next time. This way
+ *       feed is never spent on an animal that has nobody to breed with. Kinds that already number
+ *       {@code troughAnimalLimit} or more around the trough are skipped.</li>
+ *   <li>Otherwise a baby, which grows up faster.</li>
+ * </ol>
+ * Grown animals still waiting to breed again are left alone, to save feed: the trough breeds them
+ * as soon as they are ready.
+ */
+public class FeedingTroughBlockEntity extends BlockEntity {
+    /** How much feed fits: one stack. */
+    public static final int CAPACITY = 64;
+    /** Ticks between feedings (two seconds), well inside the 30 seconds an animal stays in love. */
+    public static final int INTERVAL = 40;
+    /** How far up and down it reaches, so a pen on a slope still counts. */
+    public static final int HEIGHT = 2;
+
+    private int feed;
+    private int cooldown = INTERVAL;
+    private final IItemHandler itemHandler = new TroughItemHandler();
+
+    public FeedingTroughBlockEntity(BlockPos pos, BlockState state) {
+        super(Livestock.FEEDING_TROUGH_BLOCK_ENTITY.get(), pos, state);
+    }
+
+    public int feed() {
+        return feed;
+    }
+
+    public void setFeed(int amount) {
+        feed = Math.max(0, Math.min(CAPACITY, amount));
+        setChanged();
+        if (level != null && !level.isClientSide()) {
+            BlockState state = getBlockState();
+            int fill = FeedingTroughBlock.feedLevel(feed);
+            if (state.hasProperty(FeedingTroughBlock.FEED) && state.getValue(FeedingTroughBlock.FEED) != fill) {
+                level.setBlock(worldPosition, state.setValue(FeedingTroughBlock.FEED, fill), Block.UPDATE_CLIENTS);
+            }
+        }
+    }
+
+    /** Puts up to {@code amount} feed in and returns how many fit. */
+    public int insert(int amount, boolean simulate) {
+        int moved = Math.max(0, Math.min(amount, CAPACITY - feed));
+        if (moved > 0 && !simulate) {
+            setFeed(feed + moved);
+        }
+        return moved;
+    }
+
+    public IItemHandler getItemHandler() {
+        return itemHandler;
+    }
+
+    /** The space it feeds animals in. */
+    public AABB reach() {
+        int radius = Config.TROUGH_RADIUS.get();
+        return new AABB(worldPosition).inflate(radius, HEIGHT, radius);
+    }
+
+    /** Called every tick on the server. */
+    public static void serverTick(Level level, BlockPos pos, BlockState state, FeedingTroughBlockEntity trough) {
+        if (--trough.cooldown > 0) {
+            return;
+        }
+        trough.cooldown = INTERVAL;
+        if (trough.feed > 0) {
+            trough.feedOne((ServerLevel) level, trough.reach());
+        }
+    }
+
+    /**
+     * Gives one feed to the animal in {@code area} that needs it most (see the class notes).
+     * Returns that animal, or null if no animal there needed feeding or the trough is empty.
+     */
+    @Nullable
+    public Animal feedOne(ServerLevel level, AABB area) {
+        if (feed <= 0) {
+            return null;
+        }
+        List<Animal> animals = level.getEntitiesOfClass(Animal.class, area, animal -> animal.isAlive() && AnimalFeeding.eatsFeed(animal));
+        Animal choice = choose(animals, Vec3.atCenterOf(worldPosition), Config.TROUGH_ANIMAL_LIMIT.get());
+        if (choice == null || !AnimalFeeding.feed(choice, null)) {
+            return null;
+        }
+        setFeed(feed - 1);
+        return choice;
+    }
+
+    /** Picks which of {@code animals} to feed, nearest to {@code trough} first. */
+    @Nullable
+    static Animal choose(List<Animal> animals, Vec3 trough, int limit) {
+        List<Animal> nearestFirst = new ArrayList<>(animals);
+        nearestFirst.sort(Comparator.comparingDouble(animal -> animal.distanceToSqr(trough)));
+        Map<EntityType<?>, List<Animal>> byKind = new LinkedHashMap<>();
+        for (Animal animal : nearestFirst) {
+            byKind.computeIfAbsent(animal.getType(), type -> new ArrayList<>()).add(animal);
+        }
+
+        // Breeding first: a ready animal that will have a partner.
+        for (List<Animal> kind : byKind.values()) {
+            if (kind.size() >= limit) {
+                continue;
+            }
+            List<Animal> ready = new ArrayList<>();
+            int inLove = 0;
+            for (Animal animal : kind) {
+                if (animal.getAge() != 0) {
+                    continue;
+                }
+                if (animal.isInLove()) {
+                    inLove++;
+                } else if (AnimalFeeding.isTameEnough(animal)) {
+                    ready.add(animal);
+                }
+            }
+            if (!ready.isEmpty() && (inLove % 2 == 1 || ready.size() >= 2)) {
+                return ready.getFirst();
+            }
+        }
+
+        // Then babies, to grow them up.
+        for (Animal animal : nearestFirst) {
+            if (animal.getAge() < 0) {
+                return animal;
+            }
+        }
+        return null;
+    }
+
+    // --- Saving
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.putInt("Feed", feed);
+        tag.putInt("Cooldown", cooldown);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        feed = Math.max(0, Math.min(CAPACITY, tag.getInt("Feed")));
+        cooldown = tag.contains("Cooldown") ? tag.getInt("Cooldown") : INTERVAL;
+    }
+
+    /** One slot that only takes Animal Feed. Hoppers can fill it but not empty it, so a hopper under it doesn't steal the feed. */
+    private final class TroughItemHandler implements IItemHandler {
+        @Override
+        public int getSlots() {
+            return 1;
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            return feed > 0 ? new ItemStack(ModRegistries.ANIMAL_FEED.get(), feed) : ItemStack.EMPTY;
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            if (!isItemValid(slot, stack)) {
+                return stack;
+            }
+            int moved = insert(stack.getCount(), simulate);
+            return moved == 0 ? stack : stack.copyWithCount(stack.getCount() - moved);
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return CAPACITY;
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return stack.is(ModRegistries.ANIMAL_FEED.get());
+        }
+    }
+}

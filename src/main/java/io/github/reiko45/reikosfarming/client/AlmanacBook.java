@@ -76,6 +76,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.scarecrow")) + 1, Component.translatable(KEY + "tools.apiary"));
         // The tractor's upgrades after its attachments.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seeder")) + 1, Component.translatable(KEY + "tools.tractor_upgrades"));
+        // The Feeding Trough and Silo go with the Animal Feed they hand out and make.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.animal_feed")) + 1,
+                List.of(Component.translatable(KEY + "tools.feeding_trough"), Component.translatable(KEY + "tools.silo")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

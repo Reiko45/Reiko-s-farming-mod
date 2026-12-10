@@ -11,6 +11,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
+import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -286,6 +287,24 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(Tags.Items.CROPS)
                 .requires(Tags.Items.SEEDS)
                 .unlockedBy("has_crop", has(Tags.Items.CROPS))
+                .save(output);
+
+        // A long wooden box of slabs, open at the top.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Livestock.FEEDING_TROUGH_ITEM.get())
+                .pattern("S S")
+                .pattern("SSS")
+                .define('S', ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_animal_feed", has(ModRegistries.ANIMAL_FEED.get()))
+                .save(output);
+
+        // Iron walls around a barrel. Makes two blocks, as silos are built tall.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Livestock.SILO_ITEM.get(), 2)
+                .pattern("I I")
+                .pattern("IBI")
+                .pattern("I I")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('B', Items.BARREL)
+                .unlockedBy("has_animal_feed", has(ModRegistries.ANIMAL_FEED.get()))
                 .save(output);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModRegistries.FARMERS_ALMANAC.get())

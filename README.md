@@ -72,6 +72,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
+  livestock/                  the livestock barn: the Feeding Trough and the stackable Silo
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester): hitching,
                               working the ground, the seeder's and harvester's stores, the driver's key; and its
@@ -450,6 +451,46 @@ Right-click an animal with it:
   they normally eat. Horses, donkeys, llamas and camels must be tamed first, as usual.
 - If it would do nothing (the animal is already in love), the feed isn't used.
 - Recipe: any three crops and any seed make four (shapeless), HarvestCraft's included.
+
+### Feeding Trough
+
+A wooden trough that hands out Animal Feed by itself, for a pen of farm animals.
+
+- Right-click with Animal Feed to fill it; it holds a stack. Hoppers and pipes can fill it from
+  any side but can't take the feed back out. Empty-handed, right-click shows how much is left.
+  The feed in it rises in quarters, and comparators read how full it is.
+- Every 2 seconds it gives one feed to an animal within 6 blocks (`troughRadius`, a 13x13 pen),
+  on its own level and two blocks up or down:
+  - first a grown animal that is ready to breed, but only when it will have a partner: another of
+    its kind is already in love, or a second one is ready to feed next. So it breeds them two at a
+    time and never wastes feed on an animal alone;
+  - otherwise a baby, which grows up faster, as with hand feeding.
+- It stops breeding a kind of animal once 16 of that kind are in its reach, babies included
+  (`troughAnimalLimit`), so a pen doesn't fill up forever. It still feeds the babies.
+- Animals still waiting to breed again are left alone to save feed; the trough breeds them as soon
+  as they are ready.
+- Troughs placed end to end join into one long trough. Broken, a trough spills its feed.
+- Recipe: five wooden slabs in a U (`S S` / `SSS`), unlocked by Animal Feed.
+
+### Silo
+
+A round metal tower that slowly turns spare crops into Animal Feed.
+
+- Stack Silo blocks to build it as tall as you like (up to 64 work as one silo). The top block gets
+  a red domed roof and the bottom one a stone footing; the ladders line up.
+- Every block holds 256 crops and 256 feed (`siloCapacity`) and turns one crop into one feed every
+  5 seconds (`siloFermentTime`). All the blocks work at once, so a taller silo holds more and
+  makes feed faster. New crops are spread over the blocks evenly.
+- It takes every crop in `reikosfarming:silo_crops` (all of `c:crops`, HarvestCraft's included).
+  Crops are only counted, so their quality is lost.
+- Right-click with a crop to put the stack in; right-click again straight away to put in all of
+  that crop you carry. Right-click with an empty hand to take out a stack of feed. Either way it
+  shows how full it is.
+- Hoppers and pipes reach the whole silo through any of its blocks: crops go in, feed comes out.
+  A hopper under the silo pointing into a Feeding Trough makes a feed line. Comparators read
+  how much feed is ready.
+- Broken, a block keeps its crops and feed, like a shulker box.
+- Recipe: six iron ingots around a barrel (`I I` / `IBI` / `I I`) make two, unlocked by Animal Feed.
 
 ### Crossbreeding and hybrid crops
 
