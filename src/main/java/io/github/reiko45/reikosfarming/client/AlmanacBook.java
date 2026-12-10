@@ -85,6 +85,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.greenhouse_glass")) + 1, Component.translatable(KEY + "tools.mushroom_bed"));
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.greenhouse_glass")) + 1,
                 List.of(Component.translatable(KEY + "tools.hydroponic_tray"), Component.translatable(KEY + "tools.greenhouse_controller")));
+        // Spreading mushrooms with spores right after the bed, and the scarecrow's outfits right after it.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.mushroom_bed")) + 1, Component.translatable(KEY + "tools.mushroom_spores"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.scarecrow")) + 1, Component.translatable(KEY + "tools.scarecrow_outfits"));
         // The tractor's upgrades after its attachments.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seeder")) + 1, Component.translatable(KEY + "tools.tractor_upgrades"));
         // The Feeding Trough and Silo go with the Animal Feed they hand out and make.

@@ -68,6 +68,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   block/CompostBinBlock.java  the compost bin
   item/FertilizerItem.java    fertilizer (3x3 bone meal for crops)
   block/ScarecrowBlock.java, feature/Scarecrows.java  the scarecrow and what it guards
+  scarecrow/                  the scarecrow's outfits: hats, coats and what each does
   block/GreenhouseGlassBlock.java, feature/Greenhouse.java  greenhouse glass and its growth boost
   greenhouse/                 indoor farming: the Hydroponic Tray and its water, the Greenhouse Controller and
                               its check of the greenhouse (GreenhouseScan.java)
@@ -82,7 +83,8 @@ src/main/java/io/github/reiko45/reikosfarming/
                               upgrades (Front Tank, Tractor Toolbox, Wing Kit)
   client/AttachmentClient.java, AttachmentRenderer.java, *Model.java  the attachments' models, screens and key
   cooking/                    the dishes made from the hybrid crops
-  mushroom/                   the Mushroom Bed, the mushrooms and Black Truffles that grow on it, the truffle stew
+  mushroom/                   the Mushroom Bed, the mushrooms and Black Truffles that grow on it, the truffle stew,
+                              spreading spores and the Spore Jar
   disease/                    crop diseases and pests: per-chunk crop health, spreading, syncing to clients
   item/SprayerItem.java, CropSprayItem.java  the sprayer and its refills
   client/DiseaseClient.java, client/particle/  the spores and bugs on sick crops
@@ -358,6 +360,25 @@ grass and farmer villagers still harvest.
   instead of searching blocks.
 - Recipe: a carved pumpkin over a hay bale between two sticks, on a stick (` C ` / `SHS` / ` S `).
 
+#### Scarecrow outfits
+
+A scarecrow wears one hat and one coat. Right-click it with an outfit to dress it; the one it wore
+in that place comes back to you. Sneak and right-click it with an empty hand to take its coat off,
+then its hat. Right-click it with an empty hand to see how far it guards and what it wears.
+Breaking it drops the outfits too.
+
+| Outfit | Slot | What it does | Recipe |
+| --- | --- | --- | --- |
+| **Straw Hat** | hat | Guards twice as far (16 blocks), and so does its coat. | wheat around string (` W ` / `WSW`) |
+| **Lantern Hat** | hat | Shines like a lantern (light 15): monsters don't spawn close by, and crops keep growing at night. | a lantern on brown wool (` L ` / `WWW`) |
+| **Pest Poncho** | coat | Crops in its reach never catch pests, and pests already on them leave. Blight still needs the Sprayer. | green wool around Crop Spray (`WCW` / `WWW` / `W W`) |
+| **Spooky Cloak** | coat | Monsters in its reach can't grief: creepers don't break blocks, endermen don't pick them up, ravagers don't trample crops. | black wool around a spider eye (`WEW` / `WWW` / `W W`) |
+
+- The outfit is part of the scarecrow's block state (`hat`, `coat`), so it shows on the model.
+- Monsters ask "can I grief?" often (some every tick), so whether a Spooky Cloak is near each one
+  is looked up at most once a second, and again at once when a scarecrow is placed, dressed or
+  broken.
+
 ### Greenhouse Glass
 
 Clear glass with a green frame for greenhouse roofs and walls. A plant with greenhouse glass
@@ -437,6 +458,20 @@ Black Truffle to plant it on top. It grows in four stages, like beetroot, but on
   and truffles fit in Produce Crates.
 - The Farmer's Almanac has a page for each, under "Plant: ... on a Mushroom Bed".
 - Recipe: Fertilizer over dirt, in a box of planks (`PFP` / `PDP`).
+
+#### Mushroom spores
+
+- **Spreading**: a ripe mushroom or truffle left on its bed in the dark now and then drops spores
+  on an empty Mushroom Bed within 2 blocks (and a block up or down), and a young one of the same
+  kind sprouts there. Each random tick there is a 20% chance (`mushroomSpreadChance`), about once
+  every 5 minutes; truffles spread at half that. Only beds dark enough for that kind count. Ripe
+  ones give off a few drifting spores so you can tell.
+- **Spore Jar**: carries spores to beds further away. Right-click a ripe mushroom or truffle to
+  collect 4 beds' worth of spores; it drops back a stage instead of being picked. A jar holds one
+  kind at a time, up to 16. Right-click a Mushroom Bed to sow the empty beds in the 3x3 patch
+  around it, one spore each. The jar shows the colour of its spores, with a bar for how many are
+  left. Right-click harvest leaves ripe mushrooms alone while you hold it.
+- Recipe: a glass bottle and paper (shapeless).
 
 ### Auto-Harvester
 

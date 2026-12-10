@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.feature;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.item.SickleItem;
+import io.github.reiko45.reikosfarming.mushroom.SporeJarItem;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.List;
@@ -48,6 +49,9 @@ public final class RightClickHarvest {
         Player player = event.getEntity();
         if (player.getMainHandItem().getItem() instanceof SickleItem) {
             return; // the sickle harvests a whole area itself
+        }
+        if (player.getMainHandItem().getItem() instanceof SporeJarItem) {
+            return; // the jar collects spores from ripe mushrooms instead of picking them
         }
         Level level = event.getLevel();
         BlockPos pos = event.getPos();

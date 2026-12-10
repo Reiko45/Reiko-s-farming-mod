@@ -15,6 +15,94 @@
         }
       ],
       "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "reikosfarming:scarecrow",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "hat": "straw_hat"
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:straw_hat"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "reikosfarming:scarecrow",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "hat": "lantern_hat"
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:lantern_hat"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "reikosfarming:scarecrow",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "coat": "pest_poncho"
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:pest_poncho"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "reikosfarming:scarecrow",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "coat": "spooky_cloak"
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:spooky_cloak"
+        }
+      ],
+      "rolls": 1.0
     }
   ],
   "random_sequence": "reikosfarming:blocks/scarecrow"

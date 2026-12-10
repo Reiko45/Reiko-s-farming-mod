@@ -7,13 +7,18 @@ import io.github.reiko45.reikosfarming.client.QualityClient;
 import io.github.reiko45.reikosfarming.client.SeedVaultScreen;
 import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
+import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
+import io.github.reiko45.reikosfarming.mushroom.SporeJarItem;
+import io.github.reiko45.reikosfarming.mushroom.Spores;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import net.minecraft.client.renderer.BiomeColors;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
@@ -50,6 +55,8 @@ public final class ReikosFarmingClient {
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
         // The Seed Vault's screen.
         modEventBus.addListener((RegisterMenuScreensEvent event) -> event.register(SeedVaults.MENU.get(), SeedVaultScreen::new));
+        // The Spore Jar shows which spores it holds.
+        modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(ReikosFarmingClient::registerItemProperties));
         // Forget the last world's discovered crosses when leaving it.
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> ClientDiscoveries.clear());
     }
@@ -58,6 +65,22 @@ public final class ReikosFarmingClient {
     private static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tintIndex) -> level != null && pos != null
                 ? BiomeColors.getAverageWaterColor(level, pos) : 0x3F76E4, ModRegistries.RAIN_COLLECTOR.get(), IndoorFarming.HYDROPONIC_TRAY.get());
+    }
+
+    /** {@code reikosfarming:spores}: 0 for an empty Spore Jar, then 1, 2, 3 for each mushroom crop's spores in turn. */
+    private static void registerItemProperties() {
+        ItemProperties.register(MushroomFarm.SPORE_JAR.get(), ReikosFarming.id("spores"), (stack, level, entity, seed) -> {
+            Spores spores = SporeJarItem.getSpores(stack);
+            if (spores == null) {
+                return 0.0F;
+            }
+            for (int i = 0; i < MushroomFarm.CROPS.size(); i++) {
+                if (MushroomFarm.CROPS.get(i).get() == spores.crop()) {
+                    return i + 1;
+                }
+            }
+            return 0.0F;
+        });
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {

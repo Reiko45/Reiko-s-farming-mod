@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.block.AutoHarvesterBlock;
 import io.github.reiko45.reikosfarming.block.CompostBinBlock;
 import io.github.reiko45.reikosfarming.block.RainCollectorBlock;
+import io.github.reiko45.reikosfarming.block.ScarecrowBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
@@ -23,6 +24,7 @@ import io.github.reiko45.reikosfarming.livestock.FeedingTroughBlock;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.livestock.SiloBlock;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
@@ -146,9 +148,28 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         }
         simpleBlockItem(ModRegistries.COMPOST_BIN.get(), bin);
 
-        // Scarecrow: a hand-written model, turned to face the player who placed it.
+        // Scarecrow: hand-written models, turned to face the player who placed it. The straw body
+        // always shows, with the hat and coat it wears on top. The item is the whole scarecrow in
+        // its felt hat.
         var scarecrow = models().getExistingFile(modLoc("block/scarecrow"));
-        horizontalBlock(ModRegistries.SCARECROW.get(), scarecrow);
+        var scarecrowParts = getMultipartBuilder(ModRegistries.SCARECROW.get());
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            int turn = ((int) facing.toYRot() + 180) % 360;
+            scarecrowParts.part().modelFile(models().getExistingFile(modLoc("block/scarecrow_body"))).rotationY(turn).addModel()
+                    .condition(ScarecrowBlock.FACING, facing).end();
+            for (ScarecrowOutfits.Hat hat : ScarecrowOutfits.Hat.values()) {
+                scarecrowParts.part().modelFile(models().getExistingFile(modLoc("block/scarecrow_" + hat.getSerializedName())))
+                        .rotationY(turn).addModel()
+                        .condition(ScarecrowBlock.FACING, facing).condition(ScarecrowOutfits.HAT, hat).end();
+            }
+            for (ScarecrowOutfits.Coat coat : ScarecrowOutfits.Coat.values()) {
+                if (coat != ScarecrowOutfits.Coat.NONE) {
+                    scarecrowParts.part().modelFile(models().getExistingFile(modLoc("block/scarecrow_" + coat.getSerializedName())))
+                            .rotationY(turn).addModel()
+                            .condition(ScarecrowBlock.FACING, facing).condition(ScarecrowOutfits.COAT, coat).end();
+                }
+            }
+        }
         simpleBlockItem(ModRegistries.SCARECROW.get(), scarecrow);
 
         // Crop Sticks: a hand-written frame of four posts and two rails.
