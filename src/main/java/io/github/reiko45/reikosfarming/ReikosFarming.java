@@ -23,6 +23,7 @@ import io.github.reiko45.reikosfarming.feature.SeedMaking;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tractor.AttachmentControls;
 import io.github.reiko45.reikosfarming.tractor.AttachmentHitching;
+import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import io.github.reiko45.reikosfarming.villager.Grocer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.EventPriority;
@@ -77,6 +78,8 @@ public final class ReikosFarming {
         NeoForge.EVENT_BUS.addListener(AttachmentHitching::onEntityInteract);
         NeoForge.EVENT_BUS.addListener(AttachmentHitching::onEntityMount);
         modEventBus.addListener(AttachmentControls::register);
+        // The tractor's upgrades: the Front Tank, the Tractor Toolbox and the Wing Kit.
+        NeoForge.EVENT_BUS.addListener(TractorUpgrades::onEntityInteract);
         // The Grocer villager's offers.
         NeoForge.EVENT_BUS.addListener(Grocer::onVillagerTrades);
     }

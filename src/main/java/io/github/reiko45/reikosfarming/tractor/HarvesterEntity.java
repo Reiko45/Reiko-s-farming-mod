@@ -19,8 +19,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * A harvester on a Farm Tractor: a header with a turning reel, and a bin of 27 slots behind it. Lowered, it harvests
- * and replants the ripe crops it passes over, three rows at a time, the same way right-click harvesting does (unripe
- * crops are left to grow), and keeps the produce in its bin. When the bin has no empty slot left it stops and says so.
+ * and replants the ripe crops it passes over, three rows at a time (five with wings), the same way right-click
+ * harvesting does (unripe crops are left to grow), and keeps the produce in its bin. Once the bin is full the rest goes
+ * in the tractor's toolbox, if it has one; when neither has an empty slot left it stops and says so.
  */
 public class HarvesterEntity extends StorageAttachmentEntity {
     public static final int ROWS = 3;
@@ -65,9 +66,15 @@ public class HarvesterEntity extends StorageAttachmentEntity {
         return 1.0F / REEL_RADIUS;
     }
 
+    /** Whether there's an empty slot for what it picks: in its bin, or in the tractor's toolbox. */
+    private boolean hasRoom() {
+        ToolboxEntity toolbox = toolbox();
+        return hasEmptySlot() || toolbox != null && hasEmptySlot(toolbox.storage());
+    }
+
     @Override
     protected boolean canWork(Player driver) {
-        if (!hasEmptySlot()) {
+        if (!hasRoom()) {
             if (!saidFull) {
                 driver.displayClientMessage(Component.translatable("attachment.reikosfarming.harvester.full"), true);
                 saidFull = true;
@@ -78,16 +85,20 @@ public class HarvesterEntity extends StorageAttachmentEntity {
         return true;
     }
 
-    /** Harvests and replants the ripe crop on {@code ground}, if there is one and the bin has room. */
+    /** Harvests and replants the ripe crop on {@code ground}, if there is one and the bin (or toolbox) has room. */
     @Override
     protected boolean work(ServerLevel level, BlockPos ground, Player driver) {
         BlockPos crop = ground.above();
         BlockState state = level.getBlockState(crop);
-        if (!RightClickHarvest.isRipeHarvestableCrop(state) || !hasEmptySlot() || !mayChange(level, crop, driver)) {
+        if (!RightClickHarvest.isRipeHarvestableCrop(state) || !hasRoom() || !mayChange(level, crop, driver)) {
             return false;
         }
+        ToolboxEntity toolbox = toolbox();
         return RightClickHarvest.harvest(level, crop, state, driver, ItemStack.EMPTY, stack -> {
             ItemStack left = storage().addItem(stack);
+            if (!left.isEmpty() && toolbox != null) {
+                left = toolbox.storage().addItem(left); // the bin's full: the toolbox takes the overflow
+            }
             if (!left.isEmpty()) {
                 Block.popResource(level, crop, left); // the last few that didn't fit
             }

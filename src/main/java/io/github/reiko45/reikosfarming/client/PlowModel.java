@@ -11,7 +11,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 
 /**
  * A three-bottom plow: an A-frame from the tow ball to a toolbar, with a leg, moldboard and share for each of the three
- * rows it tills. See {@link AttachmentModel} for how it's placed and raised.
+ * rows it tills, and a fourth and fifth on its wings. See {@link AttachmentModel} for how it's placed and raised.
  */
 public class PlowModel extends AttachmentModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("plow"), "main");
@@ -53,6 +53,20 @@ public class PlowModel extends AttachmentModel {
                     .texOffs(100, 16).addBox(-4.0F, -4.0F, -1.0F, 8.0F, 4.0F, 2.0F)
                     .texOffs(100, 24).addBox(-1.0F, -1.0F, 1.0F, 2.0F, 1.0F, 3.0F),
                     PartPose.offsetAndRotation(x, 11.0F, -21.0F, 0.0F, 0.45F, 0.0F));
+        }
+        // The wings: a block more of toolbar each side, hinged at its ends, with one more leg and bottom on each.
+        for (int side = 1; side >= -1; side -= 2) {
+            float out = side * WING_SPAN; // the far end, from the hinge
+            float row = side * 10.0F; // the extra row, a block out from the last one
+            PartDefinition wing = frame.addOrReplaceChild(side > 0 ? "left_wing" : "right_wing", CubeListBuilder.create()
+                    .texOffs(0, 0).addBox(Math.min(0.0F, out), -2.0F, -1.5F, WING_SPAN, 3.0F, 3.0F)
+                    .texOffs(88, 8).addBox(-1.5F, -2.5F, -2.0F, 3.0F, 4.0F, 4.0F)
+                    .texOffs(88, 16).addBox(row - 1.0F, 1.0F, -0.5F, 2.0F, 7.0F, 2.0F),
+                    PartPose.offset(side * HINGE_X, 0.0F, -20.5F));
+            wing.addOrReplaceChild("bottom", CubeListBuilder.create()
+                    .texOffs(100, 16).addBox(-4.0F, -4.0F, -1.0F, 8.0F, 4.0F, 2.0F)
+                    .texOffs(100, 24).addBox(-1.0F, -1.0F, 1.0F, 2.0F, 1.0F, 3.0F),
+                    PartPose.offsetAndRotation(row, 11.0F, -0.5F, 0.0F, 0.45F, 0.0F));
         }
         return LayerDefinition.create(mesh, 128, 64);
     }

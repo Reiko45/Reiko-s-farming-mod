@@ -41,7 +41,12 @@ public abstract class StorageAttachmentEntity extends AttachmentEntity {
 
     /** True while at least one slot is empty. */
     public boolean hasEmptySlot() {
-        for (ItemStack stack : storage.getItems()) {
+        return hasEmptySlot(storage);
+    }
+
+    /** True while at least one of {@code container}'s slots is empty. */
+    static boolean hasEmptySlot(SimpleContainer container) {
+        for (ItemStack stack : container.getItems()) {
             if (stack.isEmpty()) {
                 return true;
             }
@@ -58,6 +63,7 @@ public abstract class StorageAttachmentEntity extends AttachmentEntity {
 
     @Override
     public void loadFromItem(ItemStack stack) {
+        super.loadFromItem(stack);
         stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(storage.getItems());
     }
 

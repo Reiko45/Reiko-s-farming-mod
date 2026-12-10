@@ -88,7 +88,7 @@ public final class AnimalFeeding {
     }
 
     /** Horses, donkeys, llamas and camels only breed once tamed. */
-    private static boolean isTameEnough(Animal animal) {
+    public static boolean isTameEnough(Animal animal) {
         return !(animal instanceof AbstractHorse horse) || horse.isTamed();
     }
 

@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
+import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.concurrent.CompletableFuture;
@@ -34,6 +35,9 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.TOOLS).add(sickles);
         // Piglins like gold, so they like the golden sickle too.
         tag(ItemTags.PIGLIN_LOVED).add(ModRegistries.GOLDEN_SICKLE.get());
+
+        // What a Silo turns into Animal Feed: every crop, the same as the feed recipe.
+        tag(Livestock.SILO_CROPS).addTag(Tags.Items.CROPS);
 
         // The hybrid crops join the shared tags, like HarvestCraft's crops: c:crops/sunroot and
         // c:seeds/sunroot (which also pairs them up for the Seed Maker), the HarvestCraft-style

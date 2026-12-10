@@ -144,6 +144,25 @@ public final class Config {
                     "0.25 means four feeds make it ready at once.")
             .defineInRange("animalFeedCooldownCut", 0.25, 0.05, 1.0);
 
+    public static final ModConfigSpec.IntValue TROUGH_RADIUS = BUILDER
+            .comment("How far a Feeding Trough reaches to each side, in blocks: 6 feeds animals in a 13x13 pen,",
+                    "on its own level and two blocks up or down.")
+            .defineInRange("troughRadius", 6, 1, 16);
+
+    public static final ModConfigSpec.IntValue TROUGH_ANIMAL_LIMIT = BUILDER
+            .comment("A Feeding Trough stops breeding a kind of animal once this many of that kind are in its reach,",
+                    "babies included. It still feeds the babies, so they grow up faster.")
+            .defineInRange("troughAnimalLimit", 16, 2, 256);
+
+    public static final ModConfigSpec.IntValue SILO_CAPACITY = BUILDER
+            .comment("How many crops each Silo block holds, and how much Animal Feed. A silo three blocks tall holds three times this.")
+            .defineInRange("siloCapacity", 256, 16, 100_000);
+
+    public static final ModConfigSpec.IntValue SILO_FERMENT_TIME = BUILDER
+            .comment("Ticks each Silo block takes to turn one crop into one Animal Feed (20 ticks is one second).",
+                    "Every block of a silo works at once, so a taller silo makes feed faster.")
+            .defineInRange("siloFermentTime", 100, 1, 24000);
+
     public static final ModConfigSpec.BooleanValue CROP_DISEASES = BUILDER
             .comment("Crops can catch blight or pests, which a Sprayer cures. Off: no crop ever gets sick,",
                     "and crops that were sick grow again.")

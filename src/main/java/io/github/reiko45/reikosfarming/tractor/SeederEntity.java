@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
@@ -18,11 +19,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * A seeder on a Farm Tractor: a seed box over three openers and press wheels. Lowered, it sows the empty farmland it
- * passes over, three rows at a time, from the seeds in its box (nine slots, any mix: it uses the first that will grow
- * there). It takes the same seeds a Seed Bag does.
+ * passes over, three rows at a time (five with wings), from the seeds in its box (nine slots, any mix: it uses the first
+ * that will grow there), and once those run out, from seeds in the tractor's toolbox. It takes the same seeds a Seed Bag
+ * does.
  */
 public class SeederEntity extends StorageAttachmentEntity {
     public static final int ROWS = 1;
@@ -73,7 +76,8 @@ public class SeederEntity extends StorageAttachmentEntity {
 
     @Override
     protected boolean canWork(Player driver) {
-        if (storage().isEmpty()) {
+        ToolboxEntity toolbox = toolbox();
+        if (storage().isEmpty() && (toolbox == null || !hasSeeds(toolbox.storage()))) {
             if (!saidEmpty) {
                 driver.displayClientMessage(Component.translatable("attachment.reikosfarming.seeder.empty"), true);
                 saidEmpty = true;
@@ -84,15 +88,42 @@ public class SeederEntity extends StorageAttachmentEntity {
         return true;
     }
 
-    /** Sows the farmland at {@code ground}, if nothing's growing there, with the first seeds in the box that grow on it. */
+    /** Whether {@code container} holds any seeds a seeder can sow. */
+    private static boolean hasSeeds(Container container) {
+        for (int slot = 0; slot < container.getContainerSize(); slot++) {
+            if (canSow(container.getItem(slot))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Sows the farmland at {@code ground}, if nothing's growing there, with the first seeds in the box that grow on it, or
+     * else the first in the tractor's toolbox.
+     */
     @Override
     protected boolean work(ServerLevel level, BlockPos ground, Player driver) {
         BlockPos spot = ground.above();
         if (!level.isEmptyBlock(spot)) {
             return false;
         }
-        for (int slot = 0; slot < storage().getContainerSize(); slot++) {
-            ItemStack seeds = storage().getItem(slot);
+        Boolean sown = sowFrom(storage(), level, spot, driver);
+        ToolboxEntity toolbox = toolbox();
+        if (sown == null && toolbox != null) {
+            sown = sowFrom(toolbox.storage(), level, spot, driver);
+        }
+        return sown != null && sown;
+    }
+
+    /**
+     * Sows {@code spot} with the first seeds in {@code container} that grow there. Returns true if it did, false if the
+     * driver may not plant there, or null if none of the seeds will grow there.
+     */
+    @Nullable
+    private static Boolean sowFrom(Container container, ServerLevel level, BlockPos spot, Player driver) {
+        for (int slot = 0; slot < container.getContainerSize(); slot++) {
+            ItemStack seeds = container.getItem(slot);
             if (!canSow(seeds) || !(seeds.getItem() instanceof BlockItem seed)) {
                 continue;
             }
@@ -107,10 +138,10 @@ public class SeederEntity extends StorageAttachmentEntity {
             level.gameEvent(GameEvent.BLOCK_PLACE, spot, GameEvent.Context.of(driver, plant));
             if (!driver.hasInfiniteMaterials()) {
                 seeds.shrink(1);
-                storage().setChanged();
+                container.setChanged();
             }
             return true;
         }
-        return false;
+        return null;
     }
 }
