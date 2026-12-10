@@ -124,6 +124,14 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_bucket", has(Items.BUCKET))
                 .save(output);
 
+        // Three copper ingots rolled into eight lengths of pipe.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModRegistries.IRRIGATION_PIPE_ITEM.get(), 8)
+                .pattern("CCC")
+                .define('C', Tags.Items.INGOTS_COPPER)
+                .unlockedBy("has_rain_collector", has(ModRegistries.RAIN_COLLECTOR_ITEM.get()))
+                .unlockedBy("has_sprinkler", has(ModRegistries.SPRINKLER_ITEM.get()))
+                .save(output);
+
         // A wooden bin with a layer of dirt to start the compost.
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModRegistries.COMPOST_BIN_ITEM.get())
                 .pattern("P P")

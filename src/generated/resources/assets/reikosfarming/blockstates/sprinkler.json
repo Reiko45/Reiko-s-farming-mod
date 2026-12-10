@@ -1,7 +1,44 @@
 {
-  "variants": {
-    "": {
-      "model": "reikosfarming:block/sprinkler"
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/sprinkler"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/sprinkler_inlet"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/sprinkler_inlet",
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/sprinkler_inlet",
+        "y": 180
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/sprinkler_inlet",
+        "y": 270
+      },
+      "when": {
+        "west": "true"
+      }
     }
-  }
+  ]
 }

@@ -53,6 +53,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   item/WateringCanItem.java   the watering can
   block/SprinklerBlock.java   the sprinkler
   block/RainCollectorBlock.java, RainCollectorBlockEntity.java  the rain collector (a water tank)
+  irrigation/IrrigationPipeBlock.java  irrigation pipes (how they join up)
+  irrigation/IrrigationNetwork.java    finds the tanks a run of pipes reaches and drinks from them
   feature/Watering.java       watering logic shared by the can and the sprinkler
   block/ProduceCrateBlock.java, ProduceCrateBlockEntity.java  the produce crate
   client/ProduceCrateRenderer.java  draws the item and count on a crate's front
@@ -173,8 +175,9 @@ each crop has a 5% chance to get an extra growth tick, which makes crops grow ab
 as fast. Breaks with a pickaxe or by hand and drops itself.
 
 Out of water it can drink from a tank instead: a [Rain Collector](#rain-collector), or another
-mod's water tank, right below it or beside it. It takes 2 mB a second and sprays while it has
-water. With no water and no tank it does nothing.
+mod's water tank, right below it or beside it, or one at the other end of
+[Irrigation Pipes](#irrigation-pipes). It takes 2 mB a second and sprays while it has water. With
+no water and no tank it does nothing.
 
 - Recipe: copper head on an iron pipe (` C ` / `CIC` / ` I `), unlocked by a copper ingot.
 
@@ -197,6 +200,24 @@ An open wooden barrel that fills with water when it rains on it: 20 mB a second
   Pipes from other mods can pull water out or push it in.
 - It only fills under the open sky, in biomes where it rains (not deserts or snowy biomes).
 - Recipe: planks with iron ingots and a bucket (`P P` / `IBI` / `PPP`), unlocked by a bucket.
+
+### Irrigation Pipes
+
+Thin copper pipes that carry a Rain Collector's water to sprinklers further away, so one
+collector can water several fields.
+
+- Pipes join the pipes, tanks and sprinklers next to them, in all six directions, with a joint
+  ring where two pieces meet. They go up, down and round corners, and can be buried under a field.
+- A sprinkler drinks from a pipe right below it or beside it (a pipe beside it runs into its
+  stem). A pipe above a sprinkler does not join it.
+- Water reaches 64 pipes from a tank (`irrigationPipeLength`, counted along the shortest way).
+  Pipes hold no water themselves: sprinklers drink straight from the nearest tanks, and move on to
+  the next tank when one runs dry. Breaking a pipe cuts off everything past it.
+- Any water tank works at the far end: a Rain Collector or another mod's tank.
+  Other mods' machines can also take water out of the pipes or pump it in; it goes into the tanks.
+- Right-click a pipe with an empty hand to see how many tanks it reaches and how much water they hold.
+- Recipe: three copper ingots in a row (`CCC`) make 8 pipes. Unlocked by a Rain Collector or a
+  Sprinkler. Breaks with a pickaxe or by hand and drops itself.
 
 ### Produce Crate
 
