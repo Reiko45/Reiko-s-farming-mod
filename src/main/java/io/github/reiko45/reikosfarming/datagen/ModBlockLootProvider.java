@@ -1,7 +1,9 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.Set;
 import net.minecraft.core.Holder;
@@ -18,6 +20,7 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -43,6 +46,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModRegistries.GREENHOUSE_GLASS.get());
         dropSelf(ModRegistries.CROP_STICKS.get());
         HybridCrops.ALL.forEach(this::hybridCrop);
+        // Like a vanilla beehive: always drops itself, and with Silk Touch keeps its bees and honey.
+        add(Bees.APIARY.get(), createBeeHiveDrop(Bees.APIARY.get()));
+        // Like vanilla farmland: dirt. The fertilizer is lost.
+        dropOther(Fertilizers.FERTILIZED_FARMLAND.get(), Blocks.DIRT);
 
         // A broken crate keeps what was in it, like a shulker box.
         Block crate = ModRegistries.PRODUCE_CRATE.get();

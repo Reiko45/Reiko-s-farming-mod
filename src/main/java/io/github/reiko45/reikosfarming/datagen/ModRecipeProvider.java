@@ -1,9 +1,11 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -135,6 +137,26 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_crop", has(Tags.Items.CROPS))
                 .save(output);
 
+        // Four Fertilizer around what makes each one special: honey (an old gardener's trick for
+        // strong roots) for growth, gold for quality, and a bone block (bone meal is what makes
+        // plants flower and fruit) for yield.
+        // All three unlock with the first Fertilizer.
+        soilFertilizer(output, Fertilizers.GROWTH_FERTILIZER.get(), Ingredient.of(Items.HONEY_BOTTLE));
+        soilFertilizer(output, Fertilizers.QUALITY_FERTILIZER.get(), Ingredient.of(Tags.Items.INGOTS_GOLD));
+        soilFertilizer(output, Fertilizers.YIELD_FERTILIZER.get(), Ingredient.of(Items.BONE_BLOCK));
+
+        // A hive box with a slab roof and a flower inside to welcome the first bee. No honeycomb
+        // needed, unlike a beehive, so a bee farm can start anywhere.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Bees.APIARY_ITEM.get())
+                .pattern("SSS")
+                .pattern("PFP")
+                .pattern("PPP")
+                .define('S', ItemTags.WOODEN_SLABS)
+                .define('P', ItemTags.PLANKS)
+                .define('F', ItemTags.SMALL_FLOWERS)
+                .unlockedBy("has_flower", has(ItemTags.SMALL_FLOWERS))
+                .save(output);
+
         // A carved pumpkin head on a hay body, with stick arms and post.
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModRegistries.SCARECROW_ITEM.get())
                 .pattern(" C ")
@@ -248,6 +270,18 @@ public final class ModRecipeProvider extends RecipeProvider {
         output.accept(ReikosFarming.id("crossbreeding/" + name),
                 new CrossbreedingRecipe(CrossbreedingRecipe.Parent.of(first), CrossbreedingRecipe.Parent.of(second), hybrid.crop().get()),
                 null);
+    }
+
+    /** Four Fertilizer in a plus around {@code special} make four of a soil fertilizer. */
+    private static void soilFertilizer(RecipeOutput output, ItemLike fertilizer, Ingredient special) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, fertilizer, 4)
+                .pattern(" F ")
+                .pattern("FXF")
+                .pattern(" F ")
+                .define('F', ModRegistries.FERTILIZER.get())
+                .define('X', special)
+                .unlockedBy("has_fertilizer", has(ModRegistries.FERTILIZER.get()))
+                .save(output);
     }
 
     private static void sickle(RecipeOutput output, ItemLike sickle, TagKey<Item> material, String unlockName) {
