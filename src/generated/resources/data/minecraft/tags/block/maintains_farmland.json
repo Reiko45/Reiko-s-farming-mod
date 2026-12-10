@@ -1,11 +1,17 @@
 {
   "values": [
     "reikosfarming:sunroot_crop",
+    "reikosfarming:shiny_sunroot_crop",
     "reikosfarming:butterspud_crop",
+    "reikosfarming:shiny_butterspud_crop",
     "reikosfarming:rosy_spud_crop",
+    "reikosfarming:shiny_rosy_spud_crop",
     "reikosfarming:emberroot_crop",
+    "reikosfarming:shiny_emberroot_crop",
     "reikosfarming:glowroot_crop",
+    "reikosfarming:shiny_glowroot_crop",
     "reikosfarming:moonberry_crop",
+    "reikosfarming:shiny_moonberry_crop",
     "reikosfarming:crop_sticks"
   ]
 }

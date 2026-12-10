@@ -29,8 +29,8 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         var crops = tag(BlockTags.CROPS);
         var maintainsFarmland = tag(BlockTags.MAINTAINS_FARMLAND);
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
-            crops.add(hybrid.crop().get());
-            maintainsFarmland.add(hybrid.crop().get());
+            crops.add(hybrid.crop().get(), hybrid.shinyCrop().get());
+            maintainsFarmland.add(hybrid.crop().get(), hybrid.shinyCrop().get());
         }
         // Farmland under Crop Sticks doesn't dry out into dirt, as if a crop were on it.
         maintainsFarmland.add(ModRegistries.CROP_STICKS.get());
@@ -57,9 +57,10 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         HarvestCraftTagsProviders.cropBlocks().forEach(qualityCrops::addOptional);
         HarvestCraftTagsProviders.treeFruitBlocks().forEach(qualityCrops::addOptional);
 
-        // Crops that can catch blight or pests: field crops, not tree fruit.
+        // Crops that can catch blight or pests: field crops, not tree fruit. Shiny hybrids never get sick.
         var diseaseProne = tag(ModTags.Blocks.DISEASE_PRONE).addTag(BlockTags.CROPS);
         HarvestCraftTagsProviders.cropBlocks().forEach(diseaseProne::addOptional);
+        HybridCrops.ALL.forEach(hybrid -> diseaseProne.remove(hybrid.shinyCrop().get()));
 
         // Ground a plow tills: what a hoe tills, plus podzol and mycelium (a plow turns the whole sod over).
         tag(ModTags.Blocks.PLOWABLE).add(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT,

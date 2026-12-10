@@ -164,6 +164,16 @@ public final class Config {
                     "above them gives two tries a tick, and Fertilizer gives three tries at once.")
             .defineInRange("crossbreedingChance", 0.2, 0.0, 1.0);
 
+    public static final ModConfigSpec.DoubleValue MUTATION_CHANCE = BUILDER
+            .comment("Chance that a hybrid sprouts on Crop Sticks as a rare shiny mutation. Each shiny parent doubles it.",
+                    "Shiny crops sparkle, grow twice as fast, give one more crop a harvest, have better quality odds and never",
+                    "get sick. Their seeds are shiny too. Set to 0 to turn mutations off.")
+            .defineInRange("mutationChance", 0.05, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SHINY_QUALITY_MULTIPLIER = BUILDER
+            .comment("How much a shiny crop multiplies the silver and gold quality chances of its harvest.")
+            .defineInRange("shinyQualityMultiplier", 2.0, 1.0, 20.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

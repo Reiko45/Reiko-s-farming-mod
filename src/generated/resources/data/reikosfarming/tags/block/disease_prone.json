@@ -1,4 +1,12 @@
 {
+  "remove": [
+    "reikosfarming:shiny_sunroot_crop",
+    "reikosfarming:shiny_butterspud_crop",
+    "reikosfarming:shiny_rosy_spud_crop",
+    "reikosfarming:shiny_emberroot_crop",
+    "reikosfarming:shiny_glowroot_crop",
+    "reikosfarming:shiny_moonberry_crop"
+  ],
   "values": [
     "#minecraft:crops",
     {

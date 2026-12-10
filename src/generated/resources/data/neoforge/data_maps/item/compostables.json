@@ -30,6 +30,24 @@
     "reikosfarming:rosy_spud_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:shiny_butterspud_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:shiny_emberroot_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:shiny_glowroot_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:shiny_moonberry_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:shiny_rosy_spud_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:shiny_sunroot_seeds": {
+      "chance": 0.3
+    },
     "reikosfarming:sunroot": {
       "chance": 0.65
     },

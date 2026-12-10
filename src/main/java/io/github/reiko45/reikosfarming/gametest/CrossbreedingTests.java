@@ -57,7 +57,7 @@ public final class CrossbreedingTests {
     public static void ripeParentsSproutAHybridOnTheSticks(GameTestHelper helper) {
         plot(helper, ripe(Blocks.WHEAT), ripe(Blocks.CARROTS));
 
-        helper.assertTrue(Crossbreeding.tryCrossbreed(helper.getLevel(), helper.absolutePos(STICKS), helper.getLevel().getRandom(), 1, 1.0),
+        helper.assertTrue(Crossbreeding.tryCrossbreed(helper.getLevel(), helper.absolutePos(STICKS), helper.getLevel().getRandom(), 1, 1.0, 0.0),
                 "ripe wheat and carrots should cross");
         helper.assertBlockState(STICKS, state -> state == HybridCrops.SUNROOT.crop().get().getStateForAge(0),
                 () -> "a Sunroot seedling should replace the sticks");
@@ -129,7 +129,7 @@ public final class CrossbreedingTests {
         for (int i = 0; i < 40 && sprouted == 0; i++) {
             helper.assertTrue(FertilizerItem.fertilize(helper.getLevel(), helper.absolutePos(STICKS), null),
                     "fertilizer should be used on sticks between ripe carrots and beetroot");
-            if (helper.getBlockState(STICKS).is(HybridCrops.EMBERROOT.crop().get())) {
+            if (HybridCrops.EMBERROOT.is(helper.getBlockState(STICKS))) { // plain, or now and then shiny
                 sprouted++;
             }
         }

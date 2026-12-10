@@ -72,7 +72,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
-  crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses
+  crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
+                              shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester): hitching,
                               working the ground, the seeder's and harvester's stores, the driver's key
   client/AttachmentClient.java, AttachmentRenderer.java, *Model.java  the attachments' models, screens and key
@@ -95,7 +96,7 @@ gradle.properties             versions, mod ID, name and licence
 ## Features
 
 Everything the mod adds is in its own **Reiko's Farming** creative tab (the iron sickle icon):
-the tools first, then the blocks, then the hybrid crops' seeds and produce, then the dishes made from them.
+the tools first, then the blocks, then the hybrid crops' seeds, produce and shiny seeds, then the dishes made from them.
 
 ### HarvestCraft tag fixes
 
@@ -489,6 +490,29 @@ with everything else in the mod: right-click harvest, sickles, the Auto-Harveste
 crop quality (not Glowroot, which has an effect), diseases, Produce Crates, Seed Bags, the
 Seed Maker, Animal Feed, composting and the almanac. Root hybrids are also in `c:vegetables` and
 `c:foods/vegetable`; Moonberry is in `c:fruits`, `c:berries` and `c:foods/berry`.
+
+**Shiny mutations.** Now and then a hybrid sprouts on the sticks as a rare **shiny** mutation:
+5% of sprouts (`mutationChance`), doubled for each shiny parent (so 10% with one, 20% with two).
+Every hybrid has a shiny form, `shiny_<name>_crop`, planted from **Shiny Seeds**
+(`shiny_<name>_seeds`, which glint like an enchanted item). A shiny crop has gold leaves that
+sparkle, and it is better in every way:
+
+- It grows twice as fast as the plain hybrid.
+- Ripe, it gives one more of its produce (2 to 4 instead of 1 to 3). The produce is the normal
+  item, so it cooks, sells and stores like any other.
+- Its silver and gold quality chances are doubled (`shinyQualityMultiplier`), on top of Quality
+  Fertilizer.
+- It never catches blight or pests (it is removed from `reikosfarming:disease_prone`).
+- It glows a little once ripe (light 6; Glowroot keeps its 10).
+- Its seeds are all shiny, so right-click harvest, sickles, the Auto-Harvester and the tractor's
+  harvester replant it shiny. Seed Bags, the Seeder and the Seed Vault take Shiny Seeds too, but
+  the Seed Maker always makes plain seeds.
+- In crossbreeding it counts as its plain self, so a Shiny Sunroot and an Emberroot still make
+  Glowroot, with a better chance that it comes up shiny.
+
+Players within 32 blocks see a message when a shiny hybrid sprouts, and the Farmer's Almanac
+lists the shiny forms they have seen ("Shiny hybrids seen: 2 of 6") and says on each hybrid's page
+whether they have seen its shiny form.
 
 **Crosses are data.** Each cross is a recipe of type `reikosfarming:crossbreeding` in
 `data/<namespace>/recipe/`, so a data pack can add more:

@@ -1,10 +1,16 @@
 {
   "values": [
     "#c:seeds/sunroot",
+    "reikosfarming:shiny_sunroot_seeds",
     "#c:seeds/butterspud",
+    "reikosfarming:shiny_butterspud_seeds",
     "#c:seeds/rosy_spud",
+    "reikosfarming:shiny_rosy_spud_seeds",
     "#c:seeds/emberroot",
+    "reikosfarming:shiny_emberroot_seeds",
     "#c:seeds/glowroot",
-    "#c:seeds/moonberry"
+    "reikosfarming:shiny_glowroot_seeds",
+    "#c:seeds/moonberry",
+    "reikosfarming:shiny_moonberry_seeds"
   ]
 }

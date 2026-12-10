@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-10T18:36:20.935111037	Item Models: reikosfarming
+// 1.21.1	2026-12-10T20:51:02.199431992	Item Models: reikosfarming
 4d80cee53a9bcd1bcd23182b780f7e0f5dcd7227 assets/reikosfarming/models/item/animal_feed.json
 a680e797167263055d000f2df477f6ba2e7e6e01 assets/reikosfarming/models/item/baked_butterspud.json
 b76ca4bec17f624b6319269756c0455824998ee1 assets/reikosfarming/models/item/butterspud.json
@@ -31,6 +31,12 @@ fc1368750a52643d1a490947031f03a3f77f395c assets/reikosfarming/models/item/moonbe
 dbbe5b05a47a064a1410e2d02c7d6a54a7603948 assets/reikosfarming/models/item/rosy_spud_seeds.json
 765f209eb798958abd00c96d39d7e3fb21309cdf assets/reikosfarming/models/item/seed_bag.json
 3f66ebf3935cb7556fe0219368543f91b9f5d4df assets/reikosfarming/models/item/seeder.json
+ebbcae11021912de8e4b209e72c5e97a33b96df9 assets/reikosfarming/models/item/shiny_butterspud_seeds.json
+366e80838bb38839178f862bd19cdaae4e5f1c53 assets/reikosfarming/models/item/shiny_emberroot_seeds.json
+6a22a2f5244566b0905dc76484b7cc05f938e8c2 assets/reikosfarming/models/item/shiny_glowroot_seeds.json
+600be1af333b480258b7f7213610d79982b77ae7 assets/reikosfarming/models/item/shiny_moonberry_seeds.json
+1abe62ea767d4ed2c0a8cad898fa3d960c9ad3bf assets/reikosfarming/models/item/shiny_rosy_spud_seeds.json
+3e60be98f42b0f62ea95d29aa73ccae1cd45312e assets/reikosfarming/models/item/shiny_sunroot_seeds.json
 1a9669d8f03dded08d6c894661b49b408f1f9eaa assets/reikosfarming/models/item/sprayer.json
 ec367d66a6845ea0b6759fe435f189c5c357919a assets/reikosfarming/models/item/sunroot.json
 ef2343809f7d0824acde865c159598364c85e725 assets/reikosfarming/models/item/sunroot_seeds.json

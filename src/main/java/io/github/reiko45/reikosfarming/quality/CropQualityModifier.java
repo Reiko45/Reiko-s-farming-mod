@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.quality;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.crossbreeding.Mutations;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizerType;
 import io.github.reiko45.reikosfarming.fertilizer.SoilFertilizers;
@@ -25,7 +26,7 @@ import net.neoforged.neoforge.common.loot.LootModifier;
  *       is used up. Yield Fertilizer adds extra produce, and Quality Fertilizer raises the quality
  *       chances below.</li>
  *   <li>For crops in {@code reikosfarming:quality_crops}, each edible item can come out silver or
- *       gold quality.</li>
+ *       gold quality. A shiny hybrid raises the chances too.</li>
  * </ul>
  */
 public class CropQualityModifier extends LootModifier {
@@ -55,6 +56,11 @@ public class CropQualityModifier extends LootModifier {
         double gold = CropQuality.goldChance();
         if (fertilizer == FertilizerType.QUALITY) {
             double multiplier = Config.QUALITY_FERTILIZER_MULTIPLIER.get();
+            gold = Math.min(1.0, gold * multiplier);
+            silver = Math.min(1.0 - gold, silver * multiplier);
+        }
+        if (Mutations.isShiny(state)) {
+            double multiplier = Mutations.qualityMultiplier();
             gold = Math.min(1.0, gold * multiplier);
             silver = Math.min(1.0 - gold, silver * multiplier);
         }

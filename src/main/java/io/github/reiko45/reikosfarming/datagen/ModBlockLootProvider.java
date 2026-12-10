@@ -11,6 +11,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
@@ -71,20 +72,25 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
 
     /**
      * A hybrid crop: ripe, it gives 1 to 3 of its produce (more with Fortune) and 1 to 4 seeds, like
-     * vanilla beetroot's seeds. Not ripe, it gives back its seed.
+     * vanilla beetroot's seeds. Not ripe, it gives back its seed. Its shiny form gives one more of
+     * its produce (2 to 4), and its seeds are shiny.
      */
     private void hybridCrop(HybridCrops.Hybrid hybrid) {
-        Block crop = hybrid.crop().get();
+        hybridCrop(hybrid.crop().get(), hybrid.produce().get(), hybrid.seeds().get(), 1.0F, 3.0F);
+        hybridCrop(hybrid.shinyCrop().get(), hybrid.produce().get(), hybrid.shinySeeds().get(), 2.0F, 4.0F);
+    }
+
+    private void hybridCrop(Block crop, Item produce, Item seeds, float minProduce, float maxProduce) {
         var fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
         LootItemCondition.Builder ripe = LootItemBlockStatePropertyCondition.hasBlockStateProperties(crop)
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(HybridCropBlock.AGE, HybridCropBlock.MAX_AGE));
         add(crop, applyExplosionDecay(crop, LootTable.lootTable()
-                .withPool(LootPool.lootPool().add(LootItem.lootTableItem(hybrid.produce().get())
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                .withPool(LootPool.lootPool().add(LootItem.lootTableItem(produce)
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(minProduce, maxProduce)))
                         .apply(ApplyBonusCount.addUniformBonusCount(fortune))
                         .when(ripe)
-                        .otherwise(LootItem.lootTableItem(hybrid.seeds().get()))))
-                .withPool(LootPool.lootPool().when(ripe).add(LootItem.lootTableItem(hybrid.seeds().get())
+                        .otherwise(LootItem.lootTableItem(seeds))))
+                .withPool(LootPool.lootPool().when(ripe).add(LootItem.lootTableItem(seeds)
                         .apply(ApplyBonusCount.addBonusBinomialDistributionCount(fortune, 0.5714286F, 3))))));
     }
 
