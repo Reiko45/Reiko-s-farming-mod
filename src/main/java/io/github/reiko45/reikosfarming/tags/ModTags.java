@@ -54,6 +54,13 @@ public final class ModTags {
         public static final TagKey<Item> CRATE_STORABLE = ItemTags.create(ReikosFarming.id("crate_storable"));
         /** What a Seed Bag holds and plants. Only items that plant a block are taken. */
         public static final TagKey<Item> SEED_BAG_SEEDS = ItemTags.create(ReikosFarming.id("seed_bag_seeds"));
+        /** What a Seed Vault stores. Only plain items (no names or other data) are taken. */
+        public static final TagKey<Item> SEED_VAULT_SEEDS = ItemTags.create(ReikosFarming.id("seed_vault_seeds"));
+        /**
+         * Crops a Grocer villager may ask to buy in silver or gold quality. Only edible produce
+         * that can come out with a quality is picked from it.
+         */
+        public static final TagKey<Item> GROCER_BUYS = ItemTags.create(ReikosFarming.id("grocer_buys"));
 
         /** Every harvested crop, e.g. HarvestCraft's tomato is in {@code c:crops/tomato}. */
         public static final TagKey<Item> CROPS = common("crops");

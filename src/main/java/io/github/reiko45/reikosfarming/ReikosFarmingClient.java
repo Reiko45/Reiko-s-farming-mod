@@ -4,8 +4,10 @@ import io.github.reiko45.reikosfarming.client.ProduceCrateRenderer;
 import io.github.reiko45.reikosfarming.client.DiseaseClient;
 import io.github.reiko45.reikosfarming.client.AttachmentClient;
 import io.github.reiko45.reikosfarming.client.QualityClient;
+import io.github.reiko45.reikosfarming.client.SeedVaultScreen;
 import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import net.minecraft.client.renderer.BiomeColors;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -14,6 +16,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
@@ -44,6 +47,8 @@ public final class ReikosFarmingClient {
         modEventBus.addListener(AttachmentClient::registerRenderers);
         modEventBus.addListener(AttachmentClient::registerScreens);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
+        // The Seed Vault's screen.
+        modEventBus.addListener((RegisterMenuScreensEvent event) -> event.register(SeedVaults.MENU.get(), SeedVaultScreen::new));
         // Forget the last world's discovered crosses when leaving it.
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> ClientDiscoveries.clear());
     }
