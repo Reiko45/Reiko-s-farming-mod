@@ -8,6 +8,8 @@
     "reikosfarming:apiary",
     "reikosfarming:seed_vault",
     "reikosfarming:feeding_trough",
-    "reikosfarming:mushroom_bed"
+    "reikosfarming:mushroom_bed",
+    "reikosfarming:drying_rack",
+    "reikosfarming:fish_feeder"
   ]
 }

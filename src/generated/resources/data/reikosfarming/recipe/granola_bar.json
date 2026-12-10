@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:dried_grain"
+    },
+    {
+      "item": "reikosfarming:dried_grain"
+    },
+    {
+      "item": "reikosfarming:dried_fruit"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:granola_bar"
+  }
+}

@@ -21,6 +21,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.CropSticksBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.irrigation.IrrigationNetwork;
 import io.github.reiko45.reikosfarming.irrigation.IrrigationPipeBlock;
@@ -39,6 +40,7 @@ import io.github.reiko45.reikosfarming.item.SickleItem;
 import io.github.reiko45.reikosfarming.item.WateringCanItem;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
+import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.tractor.AttachmentItem;
 import io.github.reiko45.reikosfarming.tractor.AttachmentMenu;
@@ -422,6 +424,11 @@ public final class ModRegistries {
         items.add(items.indexOf(CROP_STICKS_ITEM) + 1, MushroomFarm.MUSHROOM_BED_ITEM);
         items.add(MushroomFarm.BLACK_TRUFFLE);
         items.add(MushroomFarm.TRUFFLE_MUSHROOM_STEW);
+        // The Drying Rack after the Seed Maker (both turn crops into something else), and the Fish
+        // Feeder after the Silo, with the other things that feed animals. The dried goods go last.
+        items.add(items.indexOf(SEED_MAKER_ITEM) + 1, Drying.DRYING_RACK_ITEM);
+        items.add(items.indexOf(Livestock.SILO_ITEM) + 1, FishPonds.FISH_FEEDER_ITEM);
+        items.addAll(Drying.GOODS);
         return items;
     }
 
@@ -443,6 +450,8 @@ public final class ModRegistries {
         Grocer.register(modEventBus);
         TractorUpgrades.register(modEventBus);
         Livestock.register(modEventBus);
+        Drying.register(modEventBus);
+        FishPonds.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

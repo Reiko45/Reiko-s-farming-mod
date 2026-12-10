@@ -3,10 +3,12 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
+import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -93,5 +95,10 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         MushroomFarm.CROPS.forEach(crop -> harvestable.add(crop.get()));
         qualityCrops.add(MushroomFarm.BLACK_TRUFFLE_CROP.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(MushroomFarm.MUSHROOM_BED.get());
+
+        // The Drying Rack and the Fish Feeder are wood.
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Drying.DRYING_RACK.get(), FishPonds.FISH_FEEDER.get());
+        // What warms a Drying Rack one or two blocks above it (campfires only while lit).
+        tag(Drying.HEAT_SOURCES).addTag(BlockTags.CAMPFIRES).add(Blocks.FIRE, Blocks.SOUL_FIRE, Blocks.MAGMA_BLOCK);
     }
 }

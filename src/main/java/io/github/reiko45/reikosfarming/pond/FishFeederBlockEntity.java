@@ -1,0 +1,243 @@
+package io.github.reiko45.reikosfarming.pond;
+
+import io.github.reiko45.reikosfarming.Config;
+import java.util.ArrayList;
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemStackHandler;
+
+/**
+ * A Fish Feeder's food (up to four stacks of crops or seeds) and its timer. Every {@code fishBreedTime} ticks, while it has food, it
+ * feeds the pond around it: if two fish of a kind live there and the pond has room, one crop is
+ * used and a new fish of that kind hatches beside them. Kinds with the fewest fish go first, so a
+ * pond with cod and salmon keeps both.
+ *
+ * <p>A pond holds one fish for every {@link #WATER_PER_FISH} water blocks in reach, up to
+ * {@code fishPondMaxFish}.
+ */
+public class FishFeederBlockEntity extends BlockEntity {
+    /** How many stacks of food fit: four, of any crops or seeds. */
+    public static final int SLOTS = 4;
+    /** How much food fits in all, if it all stacks to 64. */
+    public static final int CAPACITY = SLOTS * 64;
+    /** Water blocks each fish needs. */
+    public static final int WATER_PER_FISH = 4;
+    /** How far below the feeder its pond reaches, so it can stand on the bank of a deep pond. */
+    public static final int DEPTH = 4;
+
+    private final ItemStackHandler stock = new ItemStackHandler(SLOTS) {
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return isFishFood(stack);
+        }
+
+        @Override
+        protected void onContentsChanged(int slot) {
+            foodChanged();
+        }
+    };
+    /** Ticks until the next feeding; -1 until the first tick, when it is set from the config. */
+    private int cooldown = -1;
+    private final IItemHandler itemHandler = new FeederItemHandler();
+
+    public FishFeederBlockEntity(BlockPos pos, BlockState state) {
+        super(FishPonds.FISH_FEEDER_BLOCK_ENTITY.get(), pos, state);
+    }
+
+    /** Whether a feeder takes this item: crops, seeds and Animal Feed ({@link FishPonds#FISH_FOOD}). */
+    public static boolean isFishFood(ItemStack stack) {
+        return !stack.isEmpty() && stack.is(FishPonds.FISH_FOOD);
+    }
+
+    /** How much food is in the feeder, of every kind. */
+    public int food() {
+        int food = 0;
+        for (int slot = 0; slot < SLOTS; slot++) {
+            food += stock.getStackInSlot(slot).getCount();
+        }
+        return food;
+    }
+
+    /** The food in the feeder, slot by slot. Don't change the stacks. */
+    public List<ItemStack> contents() {
+        List<ItemStack> contents = new ArrayList<>();
+        for (int slot = 0; slot < SLOTS; slot++) {
+            contents.add(stock.getStackInSlot(slot));
+        }
+        return contents;
+    }
+
+    /** Puts as much of {@code stack} in as fits and returns what didn't. Doesn't change {@code stack}. */
+    public ItemStack insert(ItemStack stack, boolean simulate) {
+        return isFishFood(stack) ? ItemHandlerHelper.insertItemStacked(stock, stack.copy(), simulate) : stack;
+    }
+
+    /** Takes one piece of food out, from the last stack put in, and returns it; empty if there is none. */
+    public ItemStack useFood() {
+        for (int slot = SLOTS - 1; slot >= 0; slot--) {
+            if (!stock.getStackInSlot(slot).isEmpty()) {
+                return stock.extractItem(slot, 1, false);
+            }
+        }
+        return ItemStack.EMPTY;
+    }
+
+    private void foodChanged() {
+        setChanged();
+        if (level != null && !level.isClientSide()) {
+            BlockState state = getBlockState();
+            boolean filled = food() > 0;
+            if (state.hasProperty(FishFeederBlock.FILLED) && state.getValue(FishFeederBlock.FILLED) != filled) {
+                level.setBlock(worldPosition, state.setValue(FishFeederBlock.FILLED, filled), Block.UPDATE_CLIENTS);
+            }
+        }
+    }
+
+    public IItemHandler getItemHandler() {
+        return itemHandler;
+    }
+
+    /** The space that is this feeder's pond: {@code fishFeederRadius} to each side, from {@link #DEPTH} below to 1 above. */
+    public AABB reach() {
+        int radius = Config.FISH_FEEDER_RADIUS.get();
+        BlockPos pos = worldPosition;
+        return new AABB(pos.getX() - radius, pos.getY() - DEPTH, pos.getZ() - radius,
+                pos.getX() + radius + 1, pos.getY() + 2, pos.getZ() + radius + 1);
+    }
+
+    /** How many fish the water in {@code area} holds: one per {@link #WATER_PER_FISH} water blocks, up to the config's limit. */
+    public static int capacity(Level level, AABB area) {
+        return Math.min(Config.FISH_POND_MAX_FISH.get(), waterBlocks(level, area) / WATER_PER_FISH);
+    }
+
+    /** How many blocks of still water (water sources, and waterlogged blocks) are in {@code area}. */
+    public static int waterBlocks(Level level, AABB area) {
+        int count = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(Mth.floor(area.minX), Mth.floor(area.minY), Mth.floor(area.minZ),
+                Mth.ceil(area.maxX) - 1, Mth.ceil(area.maxY) - 1, Mth.ceil(area.maxZ) - 1)) {
+            FluidState fluid = level.getFluidState(pos);
+            if (fluid.is(FluidTags.WATER) && fluid.isSource()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /** Called every tick on the server. */
+    public static void serverTick(Level level, BlockPos pos, BlockState state, FishFeederBlockEntity feeder) {
+        if (feeder.cooldown < 0) {
+            feeder.cooldown = Config.FISH_BREED_TIME.get();
+        }
+        if (--feeder.cooldown > 0) {
+            return;
+        }
+        feeder.cooldown = Config.FISH_BREED_TIME.get();
+        if (feeder.food() > 0) {
+            feeder.feedPond((ServerLevel) level, feeder.reach());
+        }
+    }
+
+    /**
+     * Feeds the pond in {@code area} once: if a kind of fish there can breed and the pond has room,
+     * a new fish hatches and one food is used. Returns the new fish, or null if none hatched.
+     */
+    @Nullable
+    public Mob feedPond(ServerLevel level, AABB area) {
+        if (food() <= 0) {
+            return null;
+        }
+        Vec3 center = Vec3.atCenterOf(worldPosition);
+        List<Mob> fish = PondFishing.fishIn(level, area);
+        if (fish.size() >= capacity(level, area)) {
+            return null;
+        }
+        List<Mob> parents = PondFishing.choosePair(fish, center);
+        if (parents.isEmpty()) {
+            return null;
+        }
+        Mob child = PondFishing.breed(level, parents.get(0), parents.get(1));
+        if (child == null) {
+            return null;
+        }
+        ItemStack eaten = useFood();
+        // Crumbs of what was eaten scattered from the feeder, and hearts where the new fish hatched.
+        level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, eaten.isEmpty() ? new ItemStack(Items.WHEAT_SEEDS) : eaten),
+                center.x, center.y + 0.3, center.z, 8, 0.3, 0.1, 0.3, 0.05);
+        level.sendParticles(ParticleTypes.HEART, child.getX(), child.getY() + 0.3, child.getZ(), 3, 0.3, 0.2, 0.3, 0.0);
+        level.playSound(null, child.blockPosition(), SoundEvents.FISH_SWIM, SoundSource.NEUTRAL, 0.6F, 1.2F);
+        return child;
+    }
+
+    // --- Saving
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("Food", stock.serializeNBT(registries));
+        tag.putInt("Cooldown", cooldown);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (tag.contains("Food")) {
+            stock.deserializeNBT(registries, tag.getCompound("Food"));
+        }
+        cooldown = tag.contains("Cooldown") ? tag.getInt("Cooldown") : -1;
+    }
+
+    /** The food slots, which only take fish food. Hoppers can fill them but not empty them, so a hopper under it doesn't steal the food. */
+    private final class FeederItemHandler implements IItemHandler {
+        @Override
+        public int getSlots() {
+            return SLOTS;
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            return stock.getStackInSlot(slot);
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return stock.insertItem(slot, stack, simulate);
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return stock.getSlotLimit(slot);
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return isFishFood(stack);
+        }
+    }
+}
