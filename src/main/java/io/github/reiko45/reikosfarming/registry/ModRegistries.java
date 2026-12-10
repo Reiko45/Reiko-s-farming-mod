@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.block.AutoHarvesterBlock;
 import io.github.reiko45.reikosfarming.block.AutoHarvesterBlockEntity;
 import io.github.reiko45.reikosfarming.block.CompostBinBlock;
@@ -20,6 +21,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.CropSticksBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.item.AlmanacItem;
 import io.github.reiko45.reikosfarming.item.AnimalFeedItem;
 import io.github.reiko45.reikosfarming.item.CropSprayItem;
@@ -334,6 +336,10 @@ public final class ModRegistries {
                 WATERING_CAN, SPRAYER, SEED_BAG, PLOW, FERTILIZER, CROP_SPRAY, ANIMAL_FEED, FARMERS_ALMANAC,
                 SPRINKLER_ITEM, RAIN_COLLECTOR_ITEM, PRODUCE_CRATE_ITEM, SeedVaults.ITEM, SEED_MAKER_ITEM, COMPOST_BIN_ITEM,
                 AUTO_HARVESTER_ITEM, SCARECROW_ITEM, GREENHOUSE_GLASS_ITEM, CROP_STICKS_ITEM));
+        // Growth, Quality and Yield Fertilizer next to the Fertilizer they are made from, and the
+        // Apiary with the other farm blocks.
+        items.addAll(items.indexOf(FERTILIZER) + 1, Fertilizers.ALL);
+        items.add(items.indexOf(SCARECROW_ITEM) + 1, Bees.APIARY_ITEM);
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             items.add(hybrid.seeds());
             items.add(hybrid.produce());
@@ -351,6 +357,8 @@ public final class ModRegistries {
 
     public static void register(IEventBus modEventBus) {
         HybridCrops.bootstrap();
+        Bees.bootstrap();
+        Fertilizers.bootstrap();
         SeedVaults.register(modEventBus);
         Grocer.register(modEventBus);
         BLOCKS.register(modEventBus);

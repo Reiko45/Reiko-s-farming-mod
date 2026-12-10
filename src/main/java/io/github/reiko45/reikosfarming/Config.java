@@ -67,6 +67,40 @@ public final class Config {
                     "0.25 makes crops on wet farmland grow about 1.5 times as fast, and dry or crowded crops much faster.")
             .defineInRange("greenhouseGrowthChance", 0.25, 0.0, 1.0);
 
+    public static final ModConfigSpec.DoubleValue POLLINATION_GROWTH_CHANCE = BUILDER
+            .comment("With bees nearby, the chance that a crop which fails its normal growth roll grows anyway.",
+                    "Bees count when one is flying near the crop, or when a beehive, bee nest or Apiary nearby has bees living in it.",
+                    "0.25 makes crops on wet farmland grow about 1.5 times as fast.")
+            .defineInRange("pollinationGrowthChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue POLLINATION_RADIUS = BUILDER
+            .comment("How far from a crop, in blocks, bees and their hives help it grow.")
+            .defineInRange("pollinationRadius", 8, 2, 24);
+
+    public static final ModConfigSpec.DoubleValue APIARY_BEE_CHANCE = BUILDER
+            .comment("Chance, once a minute, that a wild bee moves into an empty Apiary that has flowers within 5 blocks.",
+                    "0.1 means one usually moves in within ten minutes. 0 turns it off.")
+            .defineInRange("apiaryBeeChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue FERTILIZER_HARVESTS = BUILDER
+            .comment("How many harvests Growth, Quality and Yield Fertilizer last in the soil.")
+            .defineInRange("fertilizerHarvests", 3, 1, 5);
+
+    public static final ModConfigSpec.DoubleValue GROWTH_FERTILIZER_CHANCE = BUILDER
+            .comment("On farmland with Growth Fertilizer, the chance that a crop which fails its normal growth roll grows anyway.",
+                    "0.4 makes crops on wet farmland grow about twice as fast.")
+            .defineInRange("growthFertilizerChance", 0.4, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue QUALITY_FERTILIZER_MULTIPLIER = BUILDER
+            .comment("On farmland with Quality Fertilizer, the silver and gold quality chances are multiplied by this.",
+                    "3 turns the usual 15% silver and 5% gold into 45% silver and 15% gold.")
+            .defineInRange("qualityFertilizerMultiplier", 3.0, 1.0, 20.0);
+
+    public static final ModConfigSpec.DoubleValue YIELD_FERTILIZER_BONUS = BUILDER
+            .comment("On farmland with Yield Fertilizer, extra produce a ripe crop gives, as a share of what it drops.",
+                    "0.5 gives half as much again, and always at least one more.")
+            .defineInRange("yieldFertilizerBonus", 0.5, 0.0, 4.0);
+
     public static final ModConfigSpec.IntValue AUTO_HARVESTER_RADIUS = BUILDER
             .comment("How far the Auto-Harvester reaches to each side: 4 is a 9x9 square.")
             .defineInRange("autoHarvesterRadius", 4, 1, 8);

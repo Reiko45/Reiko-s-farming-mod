@@ -2,18 +2,31 @@ package io.github.reiko45.reikosfarming.quality;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.tags.ModTags;
+import io.github.reiko45.reikosfarming.fertilizer.FertilizerType;
+import io.github.reiko45.reikosfarming.fertilizer.SoilFertilizers;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.loot.LootModifier;
 
 /**
- * A global loot modifier that runs on every block's drops and gives quality to the produce of
- * ripe crops. Works for every crop in {@code reikosfarming:quality_crops} without touching their
- * loot tables, so it covers HarvestCraft's crops too.
+ * A global loot modifier that runs on every block's drops and changes the harvest of ripe crops.
+ * Works without touching their loot tables, so it covers HarvestCraft's crops too.
+ *
+ * <ul>
+ *   <li>If the farmland under the crop has Growth, Quality or Yield Fertilizer, one harvest of it
+ *       is used up. Yield Fertilizer adds extra produce, and Quality Fertilizer raises the quality
+ *       chances below.</li>
+ *   <li>For crops in {@code reikosfarming:quality_crops}, each edible item can come out silver or
+ *       gold quality.</li>
+ * </ul>
  */
 public class CropQualityModifier extends LootModifier {
     public static final MapCodec<CropQualityModifier> CODEC = RecordCodecBuilder.mapCodec(
@@ -26,11 +39,25 @@ public class CropQualityModifier extends LootModifier {
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
         BlockState state = context.getParamOrNull(LootContextParams.BLOCK_STATE);
-        if (state == null || !CropQuality.isQualityCrop(state)) {
+        if (state == null || !CropQuality.isRipeCrop(state)) {
+            return loot;
+        }
+        Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
+        FertilizerType fertilizer = origin == null ? null
+                : SoilFertilizers.useHarvest(context.getLevel(), BlockPos.containing(origin).below());
+        if (fertilizer == FertilizerType.YIELD) {
+            loot = SoilFertilizers.addYield(loot);
+        }
+        if (!state.is(ModTags.Blocks.QUALITY_CROPS)) {
             return loot;
         }
         double silver = CropQuality.silverChance();
         double gold = CropQuality.goldChance();
+        if (fertilizer == FertilizerType.QUALITY) {
+            double multiplier = Config.QUALITY_FERTILIZER_MULTIPLIER.get();
+            gold = Math.min(1.0, gold * multiplier);
+            silver = Math.min(1.0 - gold, silver * multiplier);
+        }
         if (silver <= 0 && gold <= 0) {
             return loot;
         }

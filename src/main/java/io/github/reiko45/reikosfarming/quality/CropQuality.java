@@ -44,7 +44,12 @@ public final class CropQuality {
 
     /** Whether a block is a ripe crop that can give quality produce. */
     public static boolean isQualityCrop(BlockState state) {
-        return state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state) && state.is(ModTags.Blocks.QUALITY_CROPS);
+        return isRipeCrop(state) && state.is(ModTags.Blocks.QUALITY_CROPS);
+    }
+
+    /** Whether a block is a fully grown crop. */
+    public static boolean isRipeCrop(BlockState state) {
+        return state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state);
     }
 
     /** A copy of {@code stack} with {@code quality} and the better food that goes with it. */

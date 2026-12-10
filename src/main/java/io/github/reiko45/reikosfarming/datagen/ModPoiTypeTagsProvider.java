@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.villager.Grocer;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -9,7 +10,10 @@ import net.minecraft.data.tags.PoiTypeTagsProvider;
 import net.minecraft.tags.PoiTypeTags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
-/** Point-of-interest tags: which job sites unemployed villagers look for. */
+/**
+ * Point of interest tags: the Apiary is a home bees look for, like beehives and bee nests, and the
+ * Produce Crate is a job site villagers look for.
+ */
 public final class ModPoiTypeTagsProvider extends PoiTypeTagsProvider {
     public ModPoiTypeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup, ExistingFileHelper existingFiles) {
         super(output, lookup, ReikosFarming.MOD_ID, existingFiles);
@@ -17,6 +21,7 @@ public final class ModPoiTypeTagsProvider extends PoiTypeTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        tag(PoiTypeTags.BEE_HOME).add(Bees.APIARY_POI.getKey());
         // Lets a villager without a job take a Produce Crate and become a Grocer.
         tag(PoiTypeTags.ACQUIRABLE_JOB_SITE).add(Grocer.JOB_SITE_KEY);
     }

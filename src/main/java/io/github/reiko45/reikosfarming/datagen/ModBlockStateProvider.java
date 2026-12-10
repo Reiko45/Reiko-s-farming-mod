@@ -1,16 +1,23 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.block.AutoHarvesterBlock;
 import io.github.reiko45.reikosfarming.block.CompostBinBlock;
 import io.github.reiko45.reikosfarming.block.RainCollectorBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.fertilizer.FertilizedFarmlandBlock;
+import io.github.reiko45.reikosfarming.fertilizer.FertilizerType;
+import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.level.block.BeehiveBlock;
+import net.minecraft.world.level.block.FarmBlock;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -119,8 +126,41 @@ public final class ModBlockStateProvider extends BlockStateProvider {
             });
         }
 
+        // Apiary: a wooden hive box with a landing board under the entrance. Honey shows around the
+        // entrance when it is full, like a vanilla beehive.
+        var apiary = models().orientableWithBottom("apiary", modLoc("block/apiary_side"),
+                modLoc("block/apiary_front"), modLoc("block/apiary_bottom"), modLoc("block/apiary_top"));
+        var apiaryHoney = models().orientableWithBottom("apiary_honey", modLoc("block/apiary_side"),
+                modLoc("block/apiary_front_honey"), modLoc("block/apiary_bottom"), modLoc("block/apiary_top"));
+        horizontalBlock(Bees.APIARY.get(),
+                state -> state.getValue(BeehiveBlock.HONEY_LEVEL) == BeehiveBlock.MAX_HONEY_LEVELS ? apiaryHoney : apiary);
+        simpleBlockItem(Bees.APIARY.get(), apiary);
+
+        // Fertilized farmland: vanilla farmland (dry or wet) with coloured specks of fertilizer on
+        // top, drawn by a hand-written template model with an extra layer just above the soil.
+        ModelFile[] dry = new ModelFile[FertilizerType.values().length];
+        ModelFile[] moist = new ModelFile[FertilizerType.values().length];
+        for (FertilizerType type : FertilizerType.values()) {
+            String name = "fertilized_farmland_" + type.getSerializedName();
+            dry[type.ordinal()] = fertilizedFarmland(name, "block/farmland", name);
+            moist[type.ordinal()] = fertilizedFarmland(name + "_moist", "block/farmland_moist", name);
+        }
+        getVariantBuilder(Fertilizers.FERTILIZED_FARMLAND.get()).forAllStates(state -> {
+            int type = state.getValue(FertilizedFarmlandBlock.FERTILIZER).ordinal();
+            boolean wet = state.getValue(FarmBlock.MOISTURE) == FarmBlock.MAX_MOISTURE;
+            return ConfiguredModel.builder().modelFile(wet ? moist[type] : dry[type]).build();
+        });
+
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
                 models().cubeAll("greenhouse_glass", modLoc("block/greenhouse_glass")).renderType("translucent"));
+    }
+
+    private ModelFile fertilizedFarmland(String name, String top, String specks) {
+        return models().withExistingParent(name, modLoc("block/fertilized_farmland_template"))
+                .texture("dirt", mcLoc("block/dirt"))
+                .texture("top", mcLoc(top))
+                .texture("specks", modLoc("block/" + specks))
+                .renderType("cutout");
     }
 }

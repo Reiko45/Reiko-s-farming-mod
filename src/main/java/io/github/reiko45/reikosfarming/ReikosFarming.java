@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming;
 
 import com.mojang.logging.LogUtils;
+import io.github.reiko45.reikosfarming.bees.Bees;
+import io.github.reiko45.reikosfarming.bees.Pollination;
 import io.github.reiko45.reikosfarming.block.ProduceCrateBlock;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftTagFixes;
@@ -10,6 +12,9 @@ import io.github.reiko45.reikosfarming.datagen.ModDataGenerators;
 import io.github.reiko45.reikosfarming.disease.CropDiseases;
 import io.github.reiko45.reikosfarming.disease.CropHealthPayload;
 import io.github.reiko45.reikosfarming.feature.AnimalFeeding;
+import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.fertilizer.SoilFertilizerItem;
+import io.github.reiko45.reikosfarming.fertilizer.SoilFertilizers;
 import io.github.reiko45.reikosfarming.feature.Greenhouse;
 import io.github.reiko45.reikosfarming.feature.RightClickHarvest;
 import io.github.reiko45.reikosfarming.feature.Scarecrows;
@@ -52,6 +57,11 @@ public final class ReikosFarming {
         NeoForge.EVENT_BUS.addListener(Scarecrows::onFarmlandTrample);
         NeoForge.EVENT_BUS.addListener(Scarecrows::onMobGriefing);
         NeoForge.EVENT_BUS.addListener(Greenhouse::onCropGrow);
+        // Bees: crops near bees grow faster, and the Apiary is a beehive to the game.
+        NeoForge.EVENT_BUS.addListener(Pollination::onCropGrow);
+        modEventBus.addListener(Bees::addApiaryToBeehives);
+        // Growth Fertilizer in the soil (quality and yield happen in the crop quality loot modifier).
+        NeoForge.EVENT_BUS.addListener(SoilFertilizers::onCropGrow);
         NeoForge.EVENT_BUS.addListener(AnimalFeeding::onEntityInteract);
         // Low priority so a sick crop stays put whatever other growth boosts decided.
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, CropDiseases::onCropGrow);
@@ -73,7 +83,10 @@ public final class ReikosFarming {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         HarvestCraftCompat.logDetectedModules();
-        event.enqueueWork(() -> FertilizerItem.registerDispenserBehavior(ModRegistries.FERTILIZER.get()));
+        event.enqueueWork(() -> {
+            FertilizerItem.registerDispenserBehavior(ModRegistries.FERTILIZER.get());
+            Fertilizers.ALL.forEach(fertilizer -> SoilFertilizerItem.registerDispenserBehavior(fertilizer.get()));
+        });
     }
 
     /** Builds a resource location in this mod's namespace, e.g. {@code reikosfarming:watering_can}. */

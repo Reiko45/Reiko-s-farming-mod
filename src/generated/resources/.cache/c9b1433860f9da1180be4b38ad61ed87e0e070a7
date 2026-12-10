@@ -1,2 +1,3 @@
-// 1.21.1	2026-12-10T18:20:58.169044499	Tags for minecraft:point_of_interest_type mod id reikosfarming
+// 1.21.1	2026-12-10T18:35:31.614144336	Tags for minecraft:point_of_interest_type mod id reikosfarming
 94d6bf9eb4cceb51f472302bdd50766f99593a1f data/minecraft/tags/point_of_interest_type/acquirable_job_site.json
+38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/point_of_interest_type/bee_home.json
