@@ -1,0 +1,364 @@
+{
+  "variants": {
+    "fertilizer=growth,harvests=1,moisture=0": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=1,moisture=1": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=1,moisture=2": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=1,moisture=3": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=1,moisture=4": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=1,moisture=5": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=1,moisture=6": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=1,moisture=7": {
+      "model": "reikosfarming:block/fertilized_farmland_growth_moist"
+    },
+    "fertilizer=growth,harvests=2,moisture=0": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=2,moisture=1": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=2,moisture=2": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=2,moisture=3": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=2,moisture=4": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=2,moisture=5": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=2,moisture=6": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=2,moisture=7": {
+      "model": "reikosfarming:block/fertilized_farmland_growth_moist"
+    },
+    "fertilizer=growth,harvests=3,moisture=0": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=3,moisture=1": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=3,moisture=2": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=3,moisture=3": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=3,moisture=4": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=3,moisture=5": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=3,moisture=6": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=3,moisture=7": {
+      "model": "reikosfarming:block/fertilized_farmland_growth_moist"
+    },
+    "fertilizer=growth,harvests=4,moisture=0": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=4,moisture=1": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=4,moisture=2": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=4,moisture=3": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=4,moisture=4": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=4,moisture=5": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=4,moisture=6": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=4,moisture=7": {
+      "model": "reikosfarming:block/fertilized_farmland_growth_moist"
+    },
+    "fertilizer=growth,harvests=5,moisture=0": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=5,moisture=1": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=5,moisture=2": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=5,moisture=3": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=5,moisture=4": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=5,moisture=5": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=5,moisture=6": {
+      "model": "reikosfarming:block/fertilized_farmland_growth"
+    },
+    "fertilizer=growth,harvests=5,moisture=7": {
+      "model": "reikosfarming:block/fertilized_farmland_growth_moist"
+    },
+    "fertilizer=quality,harvests=1,moisture=0": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=1,moisture=1": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=1,moisture=2": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=1,moisture=3": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=1,moisture=4": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=1,moisture=5": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=1,moisture=6": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=1,moisture=7": {
+      "model": "reikosfarming:block/fertilized_farmland_quality_moist"
+    },
+    "fertilizer=quality,harvests=2,moisture=0": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=2,moisture=1": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=2,moisture=2": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=2,moisture=3": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=2,moisture=4": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=2,moisture=5": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=2,moisture=6": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=2,moisture=7": {
+      "model": "reikosfarming:block/fertilized_farmland_quality_moist"
+    },
+    "fertilizer=quality,harvests=3,moisture=0": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=3,moisture=1": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=3,moisture=2": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=3,moisture=3": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=3,moisture=4": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=3,moisture=5": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=3,moisture=6": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=3,moisture=7": {
+      "model": "reikosfarming:block/fertilized_farmland_quality_moist"
+    },
+    "fertilizer=quality,harvests=4,moisture=0": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=4,moisture=1": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=4,moisture=2": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=4,moisture=3": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=4,moisture=4": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=4,moisture=5": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=4,moisture=6": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=4,moisture=7": {
+      "model": "reikosfarming:block/fertilized_farmland_quality_moist"
+    },
+    "fertilizer=quality,harvests=5,moisture=0": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=5,moisture=1": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=5,moisture=2": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=5,moisture=3": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=5,moisture=4": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=5,moisture=5": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=5,moisture=6": {
+      "model": "reikosfarming:block/fertilized_farmland_quality"
+    },
+    "fertilizer=quality,harvests=5,moisture=7": {
+      "model": "reikosfarming:block/fertilized_farmland_quality_moist"
+    },
+    "fertilizer=yield,harvests=1,moisture=0": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=1,moisture=1": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=1,moisture=2": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=1,moisture=3": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=1,moisture=4": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=1,moisture=5": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=1,moisture=6": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=1,moisture=7": {
+      "model": "reikosfarming:block/fertilized_farmland_yield_moist"
+    },
+    "fertilizer=yield,harvests=2,moisture=0": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=2,moisture=1": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=2,moisture=2": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=2,moisture=3": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=2,moisture=4": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=2,moisture=5": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=2,moisture=6": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=2,moisture=7": {
+      "model": "reikosfarming:block/fertilized_farmland_yield_moist"
+    },
+    "fertilizer=yield,harvests=3,moisture=0": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=3,moisture=1": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=3,moisture=2": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=3,moisture=3": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=3,moisture=4": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=3,moisture=5": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=3,moisture=6": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=3,moisture=7": {
+      "model": "reikosfarming:block/fertilized_farmland_yield_moist"
+    },
+    "fertilizer=yield,harvests=4,moisture=0": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=4,moisture=1": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=4,moisture=2": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=4,moisture=3": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=4,moisture=4": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=4,moisture=5": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=4,moisture=6": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=4,moisture=7": {
+      "model": "reikosfarming:block/fertilized_farmland_yield_moist"
+    },
+    "fertilizer=yield,harvests=5,moisture=0": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=5,moisture=1": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=5,moisture=2": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=5,moisture=3": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=5,moisture=4": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=5,moisture=5": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=5,moisture=6": {
+      "model": "reikosfarming:block/fertilized_farmland_yield"
+    },
+    "fertilizer=yield,harvests=5,moisture=7": {
+      "model": "reikosfarming:block/fertilized_farmland_yield_moist"
+    }
+  }
+}

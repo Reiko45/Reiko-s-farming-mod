@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-10T18:22:36.947778012	Item Models: reikosfarming
+// 1.21.1	2026-12-10T18:36:20.935111037	Item Models: reikosfarming
 4d80cee53a9bcd1bcd23182b780f7e0f5dcd7227 assets/reikosfarming/models/item/animal_feed.json
 a680e797167263055d000f2df477f6ba2e7e6e01 assets/reikosfarming/models/item/baked_butterspud.json
 b76ca4bec17f624b6319269756c0455824998ee1 assets/reikosfarming/models/item/butterspud.json
@@ -16,6 +16,7 @@ c6767ee820b2d86119a1b55c5fe16c2903884bea assets/reikosfarming/models/item/glowro
 eafa798e938bd4eec34f001251e4416bf28a93e5 assets/reikosfarming/models/item/glowroot_seeds.json
 809b18d93ee16a1820c8a47287103c41b8ba2697 assets/reikosfarming/models/item/glowroot_tea.json
 136963297762b834f8164a45dcd9986f1422a3a1 assets/reikosfarming/models/item/golden_sickle.json
+0e7889ba5ea8b7ef1dd18b9994e27565c74478de assets/reikosfarming/models/item/growth_fertilizer.json
 cdb4b71a3b3b3804d049f57960f889bddb91fbbc assets/reikosfarming/models/item/harvester.json
 97625c720e2d0bc3458c5d8f2b5857de34b7dffe assets/reikosfarming/models/item/hybrid_harvest_stew.json
 20c36430b46c7c8634c33f0f21d616a3af8dcdf8 assets/reikosfarming/models/item/iron_sickle.json
@@ -24,6 +25,7 @@ cdb4b71a3b3b3804d049f57960f889bddb91fbbc assets/reikosfarming/models/item/harves
 fc1368750a52643d1a490947031f03a3f77f395c assets/reikosfarming/models/item/moonberry_seeds.json
 15b326b9ce690a847e3c033b42d198267ab47128 assets/reikosfarming/models/item/netherite_sickle.json
 6e1e6397ad3d7c6807ffbaa0cc225b38a6ca9fce assets/reikosfarming/models/item/plow.json
+20156363154b25848c6e50f1d723a55ecaf900ed assets/reikosfarming/models/item/quality_fertilizer.json
 28005ad7e5dfe3363c7a35db371313f8249b6920 assets/reikosfarming/models/item/rosy_hash_browns.json
 17f81fc164f9ecf22a10b42b2b5aa6479ae44718 assets/reikosfarming/models/item/rosy_spud.json
 dbbe5b05a47a064a1410e2d02c7d6a54a7603948 assets/reikosfarming/models/item/rosy_spud_seeds.json
@@ -34,3 +36,4 @@ ec367d66a6845ea0b6759fe435f189c5c357919a assets/reikosfarming/models/item/sunroo
 ef2343809f7d0824acde865c159598364c85e725 assets/reikosfarming/models/item/sunroot_seeds.json
 3d4ec7b3a455881131357dbf9f1c5abb8a09178c assets/reikosfarming/models/item/sunroot_soup.json
 d2e45b89b0157a336e6c192b4cb576da140cceef assets/reikosfarming/models/item/watering_can.json
+1d9230d815e4da2ca1e5e85a5596fabcc73a75a4 assets/reikosfarming/models/item/yield_fertilizer.json

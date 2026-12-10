@@ -71,6 +71,9 @@ public final class AlmanacBook {
                 "crop_sticks", "hybrid_dishes")) {
             tools.add(Component.translatable(KEY + "tools." + tool));
         }
+        // Soil fertilizers go with the Compost Bin's Fertilizer, and the Apiary with the other farm blocks.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.compost_bin")) + 1, Component.translatable(KEY + "tools.fertilizers"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.scarecrow")) + 1, Component.translatable(KEY + "tools.apiary"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

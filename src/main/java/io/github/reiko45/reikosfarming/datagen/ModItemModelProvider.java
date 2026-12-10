@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
@@ -25,6 +26,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModRegistries.SEED_BAG.get());
         basicItem(ModRegistries.FARMERS_ALMANAC.get());
         basicItem(ModRegistries.FERTILIZER.get());
+        Fertilizers.ALL.forEach(fertilizer -> basicItem(fertilizer.get()));
         basicItem(ModRegistries.ANIMAL_FEED.get());
         basicItem(ModRegistries.SPRAYER.get());
         basicItem(ModRegistries.CROP_SPRAY.get());
