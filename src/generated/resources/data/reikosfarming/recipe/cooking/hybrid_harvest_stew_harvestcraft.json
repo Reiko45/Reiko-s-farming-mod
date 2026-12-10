@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodcore"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:tool_pot"
+    },
+    {
+      "tag": "c:crops/sunroot"
+    },
+    {
+      "tag": "c:crops/butterspud"
+    },
+    {
+      "tag": "c:crops/rosy_spud"
+    },
+    {
+      "tag": "c:crops/emberroot"
+    },
+    {
+      "tag": "c:stock"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:hybrid_harvest_stew"
+  }
+}

@@ -6,9 +6,10 @@ import com.reiko.cars.registry.ModEntities;
 import com.reiko.cars.trailer.TrailerEntity;
 import com.reiko.cars.trailer.TrailerType;
 import io.github.reiko45.reikosfarming.ReikosFarming;
-import io.github.reiko45.reikosfarming.plow.PlowEntity;
-import io.github.reiko45.reikosfarming.plow.PlowHitching;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.tractor.AttachmentEntity;
+import io.github.reiko45.reikosfarming.tractor.AttachmentHitching;
+import io.github.reiko45.reikosfarming.tractor.PlowEntity;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -33,10 +34,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class PlowTests {
     /** A field 9 wide (x) and 22 long (z), three blocks high. */
-    private static final String FIELD = "plow_field";
+    static final String FIELD = "plow_field";
     /** The tractor's line down the middle of the field; the plow's strip covers x 3 to 5. */
-    private static final double LINE_X = 4.5;
-    private static final double STEP = 0.25;
+    static final double LINE_X = 4.5;
+    static final double STEP = 0.25;
 
     private PlowTests() {
     }
@@ -139,7 +140,7 @@ public final class PlowTests {
 
         player.interactOn(tractor, InteractionHand.MAIN_HAND);
 
-        PlowEntity plow = PlowEntity.of(tractor);
+        PlowEntity plow = AttachmentEntity.of(tractor) instanceof PlowEntity hitched ? hitched : null;
         helper.assertTrue(plow != null, "the plow should be hitched");
         helper.assertTrue(player.getMainHandItem().isEmpty(), "the plow should leave the player's hand");
         Vec3 expected = PlowEntity.poseFor(tractor.position(), tractor.getYRot(), tractor.carType());
@@ -191,14 +192,14 @@ public final class PlowTests {
         PlowEntity plow = hitch(helper, tractor);
         Player driver = drive(helper, tractor);
 
-        PlowHitching.toggleFromSeat(driver);
+        AttachmentHitching.toggleFromSeat(driver);
         helper.assertTrue(plow.isLowered(), "the key should lower the plow");
-        PlowHitching.toggleFromSeat(driver);
+        AttachmentHitching.toggleFromSeat(driver);
         helper.assertFalse(plow.isLowered(), "pressed again, it should raise it");
 
         // Someone standing beside the tractor can't work it with the key.
         Player bystander = helper.makeMockPlayer(GameType.SURVIVAL);
-        PlowHitching.toggleFromSeat(bystander);
+        AttachmentHitching.toggleFromSeat(bystander);
         helper.assertFalse(plow.isLowered(), "only the driver's key should work");
         helper.succeed();
     }
@@ -257,7 +258,7 @@ public final class PlowTests {
     // ---- helpers
 
     /** Lays grass over the field and parks a Farm Tractor on its middle line at {@code z}, facing +z. */
-    private static CarEntity tractor(GameTestHelper helper, double z) {
+    static CarEntity tractor(GameTestHelper helper, double z) {
         for (int x = 0; x < 9; x++) {
             for (int fz = 0; fz < 22; fz++) {
                 helper.setBlock(new BlockPos(x, 0, fz), Blocks.GRASS_BLOCK);
@@ -273,14 +274,14 @@ public final class PlowTests {
     private static PlowEntity hitch(GameTestHelper helper, CarEntity tractor) {
         Player player = helper.makeMockPlayer(GameType.CREATIVE);
         ItemStack stack = new ItemStack(ModRegistries.PLOW.get());
-        helper.assertTrue(PlowHitching.hitch(tractor, player, stack), "the plow should hitch to the tractor");
-        PlowEntity plow = PlowEntity.of(tractor);
+        helper.assertTrue(AttachmentHitching.hitch(tractor, player, stack), "the plow should hitch to the tractor");
+        PlowEntity plow = AttachmentEntity.of(tractor) instanceof PlowEntity hitched ? hitched : null;
         helper.assertTrue(plow != null, "the hitched plow should be found");
         return plow;
     }
 
     /** Puts a (survival) driver in the tractor's seat. */
-    private static Player drive(GameTestHelper helper, CarEntity tractor) {
+    static Player drive(GameTestHelper helper, CarEntity tractor) {
         Player driver = helper.makeMockPlayer(GameType.SURVIVAL);
         driver.moveTo(tractor.getX(), tractor.getY(), tractor.getZ());
         helper.assertTrue(driver.startRiding(tractor, true), "the driver should get in");
@@ -288,7 +289,7 @@ public final class PlowTests {
         return driver;
     }
 
-    private static void move(CarEntity tractor, double dz) {
+    static void move(CarEntity tractor, double dz) {
         tractor.setPos(tractor.getX(), tractor.getY(), tractor.getZ() + dz);
     }
 
@@ -300,7 +301,7 @@ public final class PlowTests {
         }
     }
 
-    private static AABB field(GameTestHelper helper) {
+    static AABB field(GameTestHelper helper) {
         return new AABB(helper.absolutePos(new BlockPos(-2, -1, -2)).getCenter(), helper.absolutePos(new BlockPos(10, 4, 23)).getCenter());
     }
 

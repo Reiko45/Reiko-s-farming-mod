@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodcore"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_glowroot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:crops/glowroot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:cooking/glowroot_tea_harvestcraft"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_glowroot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:cooking/glowroot_tea_harvestcraft"
+    ]
+  }
+}

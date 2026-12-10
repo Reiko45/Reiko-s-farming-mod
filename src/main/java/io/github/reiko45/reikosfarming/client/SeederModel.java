@@ -1,0 +1,77 @@
+package io.github.reiko45.reikosfarming.client;
+
+import io.github.reiko45.reikosfarming.ReikosFarming;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+
+/**
+ * A three-row seeder: an A-frame from the tow ball to a toolbar carrying a long seed box, and for each row an opener
+ * (a leg with a disc that cuts the furrow) and a press wheel behind it that closes the furrow and turns as it goes. See
+ * {@link AttachmentModel} for how it's placed and raised.
+ */
+public class SeederModel extends AttachmentModel {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("seeder"), "main");
+    /** Where the three rows are across the toolbar, a block apart. */
+    private static final float[] ROWS = {-16.0F, 0.0F, 16.0F};
+
+    private final ModelPart[] wheels = new ModelPart[ROWS.length];
+
+    public SeederModel(ModelPart root) {
+        super(root);
+        for (int i = 0; i < ROWS.length; i++) {
+            wheels[i] = frame().getChild("wheel_" + i);
+        }
+    }
+
+    public static LayerDefinition createBodyLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        // Boxes below are given relative to the hitch: subtract (0, HITCH_Y, HITCH_Z) from a position on the seeder.
+        PartDefinition frame = root.addOrReplaceChild("frame", CubeListBuilder.create()
+                // The coupler on the ball, and the tongue back to the toolbar.
+                .texOffs(84, 35).addBox(-2.0F, -2.0F, -2.0F, 4.0F, 3.0F, 4.0F)
+                .texOffs(50, 35).addBox(-1.0F, -1.0F, -16.0F, 2.0F, 2.0F, 15.0F)
+                // The toolbar, 2.75 blocks across.
+                .texOffs(0, 29).addBox(-22.0F, -2.0F, -22.0F, 44.0F, 3.0F, 3.0F)
+                // The seed box on top of it, behind, and its lid.
+                .texOffs(0, 11).addBox(-20.0F, -12.0F, -28.0F, 40.0F, 10.0F, 8.0F)
+                .texOffs(0, 0).addBox(-21.0F, -13.0F, -29.0F, 42.0F, 1.0F, 10.0F),
+                PartPose.offset(0.0F, HITCH_Y, HITCH_Z));
+        float brace = (float) Math.atan2(20.0, 12.0);
+        frame.addOrReplaceChild("left_brace", CubeListBuilder.create()
+                .texOffs(0, 35).addBox(-1.0F, -1.0F, -23.0F, 2.0F, 2.0F, 23.0F),
+                PartPose.offsetAndRotation(0.0F, -0.5F, -8.0F, 0.0F, brace, 0.0F));
+        frame.addOrReplaceChild("right_brace", CubeListBuilder.create()
+                .texOffs(0, 35).addBox(-1.0F, -1.0F, -23.0F, 2.0F, 2.0F, 23.0F),
+                PartPose.offsetAndRotation(0.0F, -0.5F, -8.0F, 0.0F, -brace, 0.0F));
+        for (int i = 0; i < ROWS.length; i++) {
+            float x = ROWS[i];
+            // The opener's leg down from the toolbar, and its disc, a pixel into the ground when the seeder is down.
+            frame.addOrReplaceChild("opener_" + i, CubeListBuilder.create()
+                    .texOffs(100, 35).addBox(x - 1.0F, 1.0F, -21.0F, 2.0F, 8.0F, 2.0F)
+                    .texOffs(108, 35).addBox(x - 0.5F, 6.0F, -23.5F, 1.0F, 5.0F, 5.0F),
+                    PartPose.ZERO);
+            // The press wheel's bracket down from the seed box, and the wheel on its axle, resting on the ground.
+            frame.addOrReplaceChild("bracket_" + i, CubeListBuilder.create()
+                    .texOffs(102, 45).addBox(x + 1.5F, -2.0F, -27.0F, 1.0F, 9.0F, 2.0F),
+                    PartPose.ZERO);
+            frame.addOrReplaceChild("wheel_" + i, CubeListBuilder.create()
+                    .texOffs(84, 45).addBox(-1.5F, -3.0F, -3.0F, 3.0F, 6.0F, 6.0F),
+                    PartPose.offset(x, 7.0F, -26.0F));
+        }
+        return LayerDefinition.create(mesh, 128, 64);
+    }
+
+    @Override
+    public void setupAnim(float lift, float spin) {
+        super.setupAnim(lift, spin);
+        for (ModelPart wheel : wheels) {
+            wheel.xRot = -spin; // rolling forward: the top of the wheel moves towards the tractor
+        }
+    }
+}

@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tags.ModTags;
@@ -55,6 +56,17 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                     tag(ModTags.Items.BERRIES).add(hybrid.produce().get());
                     tag(Tags.Items.FOODS_BERRY).add(hybrid.produce().get());
                 }
+            }
+        }
+
+        // The hybrid dishes join NeoForge's shared food tags, so other mods (lunchboxes, diet trackers, ...) know them.
+        for (HybridDishes.Dish dish : HybridDishes.ALL) {
+            var item = dish.item().get();
+            switch (dish.kind()) {
+                case SOUP -> tag(Tags.Items.FOODS_SOUP).add(item);
+                case PIE -> tag(Tags.Items.FOODS_PIE).add(item);
+                case DRINK -> tag(Tags.Items.DRINKS).add(item);
+                case MEAL -> tag(Tags.Items.FOODS).add(item);
             }
         }
 

@@ -79,6 +79,16 @@ public final class ModTags {
         public static final TagKey<Item> TOOL_GRINDER = common("tool_grinder");
         public static final TagKey<Item> TOOL_ROLLER = common("tool_roller");
 
+        // HarvestCraft 2 Food Core pantry items that its recipes (and the hybrid dishes' cookware recipes) use.
+        public static final TagKey<Item> BUTTER = common("butter");
+        public static final TagKey<Item> STOCK = common("stock");
+        public static final TagKey<Item> COOKING_OIL = common("cookingoil");
+        public static final TagKey<Item> COOKED_BEEF = common("cookedbeef");
+        public static final TagKey<Item> DOUGH = common("dough");
+        public static final TagKey<Item> SUGAR = common("sugar");
+        /** Fresh water or a water bucket. */
+        public static final TagKey<Item> WATER = common("water");
+
         private Items() {
         }
 

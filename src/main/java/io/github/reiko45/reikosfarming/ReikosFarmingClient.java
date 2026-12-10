@@ -2,7 +2,7 @@ package io.github.reiko45.reikosfarming;
 
 import io.github.reiko45.reikosfarming.client.ProduceCrateRenderer;
 import io.github.reiko45.reikosfarming.client.DiseaseClient;
-import io.github.reiko45.reikosfarming.client.PlowClient;
+import io.github.reiko45.reikosfarming.client.AttachmentClient;
 import io.github.reiko45.reikosfarming.client.QualityClient;
 import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
@@ -37,11 +37,13 @@ public final class ReikosFarmingClient {
         NeoForge.EVENT_BUS.addListener(DiseaseClient::onClientTick);
         NeoForge.EVENT_BUS.addListener(DiseaseClient::onChunkUnload);
         NeoForge.EVENT_BUS.addListener(DiseaseClient::onLoggingOut);
-        // The plow: its model, and the key to lower and raise it from the tractor's seat.
-        modEventBus.addListener(PlowClient::registerKeys);
-        modEventBus.addListener(PlowClient::registerLayers);
-        modEventBus.addListener(PlowClient::registerRenderers);
-        NeoForge.EVENT_BUS.addListener(PlowClient::onClientTick);
+        // Tractor attachments: their models, the seeder's and harvester's screens, and the key to lower and raise them
+        // from the tractor's seat.
+        modEventBus.addListener(AttachmentClient::registerKeys);
+        modEventBus.addListener(AttachmentClient::registerLayers);
+        modEventBus.addListener(AttachmentClient::registerRenderers);
+        modEventBus.addListener(AttachmentClient::registerScreens);
+        NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
         // Forget the last world's discovered crosses when leaving it.
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> ClientDiscoveries.clear());
     }

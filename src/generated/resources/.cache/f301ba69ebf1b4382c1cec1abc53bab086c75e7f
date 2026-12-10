@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-09T16:55:29.680698062	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-10T18:22:36.952876533	Tags for minecraft:item mod id reikosfarming
 4962deb1f457e698d03f719385c422758026933c data/c/tags/item/berries.json
 62601bae65b94a9d69b0108fb9fd315c90eeef05 data/c/tags/item/crops.json
 785b265e0bca438586139ed2ea02e1a2f03e573f data/c/tags/item/crops/butterspud.json
@@ -7,7 +7,11 @@ b854486a835ac6d609cc915e3ecf964b6ed53316 data/c/tags/item/crops/glowroot.json
 4962deb1f457e698d03f719385c422758026933c data/c/tags/item/crops/moonberry.json
 3a3dfa117893006ee8b80140dcaec2c91ac156c2 data/c/tags/item/crops/rosy_spud.json
 477f95498184caf5f2649aaf73f946ac622b66e2 data/c/tags/item/crops/sunroot.json
+fc76262eb383560d5617c7b60a939b4cd6585c37 data/c/tags/item/drinks.json
+7da7b1d92c01c96b58b7520464f45cff0d2f96bd data/c/tags/item/foods.json
 4962deb1f457e698d03f719385c422758026933c data/c/tags/item/foods/berry.json
+d4bcc55d947dcb0bd259ecf42994ac15c9a0c39e data/c/tags/item/foods/pie.json
+5f12031a7a03c633ceadbd74cb196faf73b7a33f data/c/tags/item/foods/soup.json
 a3813e6b2d2eb1ce489810fd25e140a6465d7eac data/c/tags/item/foods/vegetable.json
 4962deb1f457e698d03f719385c422758026933c data/c/tags/item/fruits.json
 d2efa63fa22196f528b983d6af6473de35bbbf0b data/c/tags/item/seeds.json

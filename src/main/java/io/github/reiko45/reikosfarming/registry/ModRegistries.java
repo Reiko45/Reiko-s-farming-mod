@@ -33,8 +33,12 @@ import io.github.reiko45.reikosfarming.item.ProduceCrateItem;
 import io.github.reiko45.reikosfarming.item.SeedBagItem;
 import io.github.reiko45.reikosfarming.item.SickleItem;
 import io.github.reiko45.reikosfarming.item.WateringCanItem;
-import io.github.reiko45.reikosfarming.plow.PlowEntity;
-import io.github.reiko45.reikosfarming.plow.PlowItem;
+import io.github.reiko45.reikosfarming.cooking.HybridDishes;
+import io.github.reiko45.reikosfarming.tractor.AttachmentItem;
+import io.github.reiko45.reikosfarming.tractor.AttachmentMenu;
+import io.github.reiko45.reikosfarming.tractor.HarvesterEntity;
+import io.github.reiko45.reikosfarming.tractor.PlowEntity;
+import io.github.reiko45.reikosfarming.tractor.SeederEntity;
 import io.github.reiko45.reikosfarming.quality.CropQualityModifier;
 import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.storage.BulkContents;
@@ -42,6 +46,11 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Predicate;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -101,6 +110,7 @@ public final class ModRegistries {
             DeferredRegister.create(Registries.RECIPE_TYPE, ReikosFarming.MOD_ID);
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, ReikosFarming.MOD_ID);
+    public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU, ReikosFarming.MOD_ID);
 
     // --- Crossbreeding: which two crops make which hybrid (data files of this recipe type)
 
@@ -306,12 +316,16 @@ public final class ModRegistries {
     public static final DeferredItem<SeedBagItem> SEED_BAG = ITEMS.register("seed_bag",
             () -> new SeedBagItem(new Item.Properties().stacksTo(1)));
 
-    // --- Plow for the Farm Tractor from Reiko's Car Mod
+    // --- Attachments for the Farm Tractor from Reiko's Car Mod: the plow, the seeder and the harvester
 
-    public static final DeferredItem<PlowItem> PLOW = ITEMS.register("plow",
-            () -> new PlowItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<AttachmentItem> PLOW = ITEMS.register("plow",
+            () -> new AttachmentItem(new Item.Properties().stacksTo(1), ModRegistries.PLOW_ENTITY));
+    public static final DeferredItem<AttachmentItem> SEEDER = ITEMS.register("seeder",
+            () -> new AttachmentItem(new Item.Properties().stacksTo(1), ModRegistries.SEEDER_ENTITY));
+    public static final DeferredItem<AttachmentItem> HARVESTER = ITEMS.register("harvester",
+            () -> new AttachmentItem(new Item.Properties().stacksTo(1), ModRegistries.HARVESTER_ENTITY));
 
-    /** A hitched plow. Its hitbox is narrower than it's drawn, so it doesn't get in the way of clicking the tractor. */
+    // Hitched attachments. Their hitboxes are narrower than they're drawn, so they don't get in the way of clicking the tractor.
     public static final DeferredHolder<EntityType<?>, EntityType<PlowEntity>> PLOW_ENTITY = ENTITY_TYPES.register("plow",
             () -> EntityType.Builder.<PlowEntity>of(PlowEntity::new, MobCategory.MISC)
                     .sized(2.2F, 0.8F)
@@ -319,22 +333,55 @@ public final class ModRegistries {
                     .updateInterval(10)
                     .setShouldReceiveVelocityUpdates(false)
                     .build("plow"));
+    public static final DeferredHolder<EntityType<?>, EntityType<SeederEntity>> SEEDER_ENTITY = ENTITY_TYPES.register("seeder",
+            () -> EntityType.Builder.<SeederEntity>of(SeederEntity::new, MobCategory.MISC)
+                    .sized(2.2F, 1.1F)
+                    .clientTrackingRange(10)
+                    .updateInterval(10)
+                    .setShouldReceiveVelocityUpdates(false)
+                    .build("seeder"));
+    public static final DeferredHolder<EntityType<?>, EntityType<HarvesterEntity>> HARVESTER_ENTITY = ENTITY_TYPES.register("harvester",
+            () -> EntityType.Builder.<HarvesterEntity>of(HarvesterEntity::new, MobCategory.MISC)
+                    .sized(2.2F, 1.1F)
+                    .clientTrackingRange(10)
+                    .updateInterval(10)
+                    .setShouldReceiveVelocityUpdates(false)
+                    .build("harvester"));
+
+    /** The seeder's seed box: one row of nine slots that only take seeds. */
+    public static final DeferredHolder<MenuType<?>, MenuType<ChestMenu>> SEEDER_MENU =
+            attachmentMenu("seeder", SeederEntity.ROWS, SeederEntity::canSow);
+    /** The harvester's bin: three rows that crops only come out of. */
+    public static final DeferredHolder<MenuType<?>, MenuType<ChestMenu>> HARVESTER_MENU =
+            attachmentMenu("harvester", HarvesterEntity.ROWS, stack -> false);
+
+    /** A menu type for an attachment's store. On the client the store starts empty, until the server fills it in. */
+    private static DeferredHolder<MenuType<?>, MenuType<ChestMenu>> attachmentMenu(String name, int rows, Predicate<ItemStack> mayPlace) {
+        @SuppressWarnings("unchecked")
+        DeferredHolder<MenuType<?>, MenuType<ChestMenu>>[] self = new DeferredHolder[1];
+        self[0] = MENU_TYPES.register(name, () -> new MenuType<ChestMenu>((id, inventory) ->
+                new AttachmentMenu(self[0].get(), id, inventory, new SimpleContainer(rows * 9), rows, mayPlace), FeatureFlags.DEFAULT_FLAGS));
+        return self[0];
+    }
 
     private ModRegistries() {
     }
 
-    // --- Creative tab: everything the mod adds, tools first, then blocks, then the hybrid crops
+    // --- Creative tab: everything the mod adds, tools first, then blocks, then the hybrid crops and their dishes
 
     /** Every item in the Reiko's Farming creative tab, in order. A game test checks none is missing. */
     public static List<DeferredItem<? extends Item>> creativeTabItems() {
         List<DeferredItem<? extends Item>> items = new ArrayList<>(List.of(
                 IRON_SICKLE, GOLDEN_SICKLE, DIAMOND_SICKLE, NETHERITE_SICKLE,
-                WATERING_CAN, SPRAYER, SEED_BAG, PLOW, FERTILIZER, CROP_SPRAY, ANIMAL_FEED, FARMERS_ALMANAC,
+                WATERING_CAN, SPRAYER, SEED_BAG, PLOW, SEEDER, HARVESTER, FERTILIZER, CROP_SPRAY, ANIMAL_FEED, FARMERS_ALMANAC,
                 SPRINKLER_ITEM, RAIN_COLLECTOR_ITEM, PRODUCE_CRATE_ITEM, SEED_MAKER_ITEM, COMPOST_BIN_ITEM,
                 AUTO_HARVESTER_ITEM, SCARECROW_ITEM, GREENHOUSE_GLASS_ITEM, CROP_STICKS_ITEM));
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             items.add(hybrid.seeds());
             items.add(hybrid.produce());
+        }
+        for (HybridDishes.Dish dish : HybridDishes.ALL) {
+            items.add(dish.item());
         }
         return items;
     }
@@ -349,6 +396,7 @@ public final class ModRegistries {
 
     public static void register(IEventBus modEventBus) {
         HybridCrops.bootstrap();
+        HybridDishes.bootstrap();
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
@@ -361,6 +409,7 @@ public final class ModRegistries {
         ENTITY_TYPES.register(modEventBus);
         RECIPE_TYPES.register(modEventBus);
         RECIPE_SERIALIZERS.register(modEventBus);
+        MENU_TYPES.register(modEventBus);
         modEventBus.addListener(ModRegistries::registerCapabilities);
     }
 
