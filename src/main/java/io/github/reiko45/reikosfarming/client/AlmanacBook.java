@@ -80,8 +80,11 @@ public final class AlmanacBook {
         // Soil fertilizers go with the Compost Bin's Fertilizer, and the Apiary with the other farm blocks.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.compost_bin")) + 1, Component.translatable(KEY + "tools.fertilizers"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.scarecrow")) + 1, Component.translatable(KEY + "tools.apiary"));
-        // The Mushroom Bed after the greenhouse: the other place things grow indoors.
+        // The Mushroom Bed after the greenhouse: the other place things grow indoors. The Hydroponic Tray and the
+        // Greenhouse Controller come between them.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.greenhouse_glass")) + 1, Component.translatable(KEY + "tools.mushroom_bed"));
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.greenhouse_glass")) + 1,
+                List.of(Component.translatable(KEY + "tools.hydroponic_tray"), Component.translatable(KEY + "tools.greenhouse_controller")));
         // The tractor's upgrades after its attachments.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seeder")) + 1, Component.translatable(KEY + "tools.tractor_upgrades"));
         // The Feeding Trough and Silo go with the Animal Feed they hand out and make.
