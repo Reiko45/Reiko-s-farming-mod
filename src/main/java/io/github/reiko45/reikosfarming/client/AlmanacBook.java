@@ -5,6 +5,8 @@ import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
 import io.github.reiko45.reikosfarming.crossbreeding.Crossbreeding;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
+import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.crossbreeding.Mutations;
 import io.github.reiko45.reikosfarming.feature.Almanac;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.feature.SeedMaking;
@@ -19,6 +21,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -33,7 +36,8 @@ import net.minecraft.world.level.block.Block;
  * Builds the Farmer's Almanac pages and opens them in the vanilla book screen. Client only.
  *
  * <p>Pages: a title page, the basics, this mod's tools, crossbreeding and the crosses this player
- * has found, a clickable index, then one page for each crop (more if the text runs long).
+ * has found, shiny mutations and the shiny hybrids this player has seen, a clickable index, then
+ * one page for each crop (more if the text runs long).
  */
 public final class AlmanacBook {
     /** The book screen's text area: 114 pixels wide, 14 lines tall. */
@@ -88,6 +92,8 @@ public final class AlmanacBook {
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
         front.addAll(paginate(font, crossbreedingParagraphs(), true));
         front.addAll(paginate(font, foundCrossLines(crosses), false));
+        front.addAll(paginate(font, mutationParagraphs(), true));
+        front.addAll(paginate(font, seenShinyLines(), false));
         Map<Block, List<RecipeHolder<CrossbreedingRecipe>>> crossesByHybrid = new HashMap<>();
         for (RecipeHolder<CrossbreedingRecipe> cross : crosses) {
             crossesByHybrid.computeIfAbsent(cross.value().result(), block -> new ArrayList<>()).add(cross);
@@ -152,6 +158,35 @@ public final class AlmanacBook {
         return lines;
     }
 
+    /** How shiny mutations work. */
+    private static List<Component> mutationParagraphs() {
+        return List.of(
+                heading("mutations"),
+                Component.translatable(KEY + "mutations.1"),
+                Component.translatable(KEY + "mutations.2"));
+    }
+
+    /** The last word on mutations, then the shiny hybrids this player has seen sprout, under a count of how many there are. */
+    private static List<Component> seenShinyLines() {
+        List<HybridCrops.Hybrid> seen = HybridCrops.ALL.stream().filter(AlmanacBook::hasSeenShiny).toList();
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.translatable(KEY + "mutations.3"));
+        lines.add(Component.empty());
+        lines.add(Component.translatable(KEY + "mutations.found", seen.size(), HybridCrops.ALL.size())
+                .withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.BOLD));
+        if (seen.isEmpty()) {
+            lines.add(Component.translatable(KEY + "mutations.none").withStyle(ChatFormatting.DARK_GRAY));
+        }
+        for (HybridCrops.Hybrid hybrid : seen) {
+            lines.add(Component.literal("✦ ").append(Mutations.shinyName(hybrid.shinyCrop().get())).withStyle(ChatFormatting.DARK_AQUA));
+        }
+        return lines;
+    }
+
+    private static boolean hasSeenShiny(HybridCrops.Hybrid hybrid) {
+        return ClientDiscoveries.hasShiny(BuiltInRegistries.BLOCK.getKey(hybrid.shinyCrop().get()));
+    }
+
     private static List<Component> cropParagraphs(Almanac.Entry entry, Map<Block, List<RecipeHolder<CrossbreedingRecipe>>> crossesByHybrid) {
         List<Component> paragraphs = new ArrayList<>();
         paragraphs.add(entry.name().copy().withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.BOLD));
@@ -170,6 +205,12 @@ public final class AlmanacBook {
             paragraphs.add(known.isEmpty()
                     ? Component.translatable(KEY + "hybrid.unknown")
                     : Component.translatable(KEY + "hybrid.from", from.withStyle(ChatFormatting.DARK_BLUE)));
+        }
+        if (entry.seed() instanceof BlockItem blockItem) {
+            HybridCrops.of(blockItem.getBlock()).ifPresent(hybrid -> paragraphs.add(hasSeenShiny(hybrid)
+                    ? Component.translatable(KEY + "hybrid.shiny_seen",
+                            Mutations.shinyName(hybrid.shinyCrop().get()).copy().withStyle(ChatFormatting.DARK_AQUA))
+                    : Component.translatable(KEY + "hybrid.shiny_unseen").withStyle(ChatFormatting.DARK_GRAY)));
         }
         switch (entry.kind()) {
             case FIELD -> {

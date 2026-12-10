@@ -143,6 +143,14 @@ public final class ModRegistries {
                             .copyOnDeath()
                             .build());
 
+    /** The shiny hybrids a player has seen sprout, by shiny crop block ID. Saved on the player and kept when they die. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<ResourceLocation>>> DISCOVERED_SHINIES =
+            ATTACHMENT_TYPES.register("discovered_shinies",
+                    () -> AttachmentType.<Set<ResourceLocation>>builder(() -> new HashSet<>())
+                            .serialize(Discoveries.CODEC, shinies -> !shinies.isEmpty())
+                            .copyOnDeath()
+                            .build());
+
     // --- Particles
 
     /** Spores drifting off a crop with blight. */
@@ -405,6 +413,7 @@ public final class ModRegistries {
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             items.add(hybrid.seeds());
             items.add(hybrid.produce());
+            items.add(hybrid.shinySeeds());
         }
         for (HybridDishes.Dish dish : HybridDishes.ALL) {
             items.add(dish.item());

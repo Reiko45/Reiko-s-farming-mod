@@ -150,14 +150,11 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         // Crop Sticks: a hand-written frame of four posts and two rails.
         simpleBlock(ModRegistries.CROP_STICKS.get(), models().getExistingFile(modLoc("block/crop_sticks")));
 
-        // Hybrid crops: four growth stages, drawn like vanilla crops (four crossed planes).
+        // Hybrid crops: four growth stages, drawn like vanilla crops (four crossed planes). The
+        // shiny forms have their own sparkly textures.
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
-            getVariantBuilder(hybrid.crop().get()).forAllStates(state -> {
-                String stage = hybrid.name() + "_stage" + state.getValue(HybridCropBlock.AGE);
-                return ConfiguredModel.builder()
-                        .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
-                        .build();
-            });
+            hybridCrop(hybrid.crop().get(), hybrid.name());
+            hybridCrop(hybrid.shinyCrop().get(), "shiny_" + hybrid.name());
         }
 
         // Apiary: a wooden hive box with a landing board under the entrance. Honey shows around the
@@ -361,5 +358,14 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .texture("top", mcLoc(top))
                 .texture("specks", modLoc("block/" + specks))
                 .renderType("cutout");
+    }
+
+    private void hybridCrop(HybridCropBlock crop, String texturePrefix) {
+        getVariantBuilder(crop).forAllStates(state -> {
+            String stage = texturePrefix + "_stage" + state.getValue(HybridCropBlock.AGE);
+            return ConfiguredModel.builder()
+                    .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
+                    .build();
+        });
     }
 }

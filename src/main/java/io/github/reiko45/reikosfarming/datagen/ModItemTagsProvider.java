@@ -51,6 +51,9 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
             tag(Tags.Items.CROPS).addTag(crop);
             tag(Tags.Items.SEEDS).addTag(seed);
             tag(ItemTags.CHICKEN_FOOD).add(hybrid.seeds().get());
+            // Shiny seeds are seeds (so Seed Bags, the Seeder and the Seed Vault take them), but
+            // not in c:seeds/<name>: the Seed Maker must never turn produce into shiny seeds.
+            tag(Tags.Items.SEEDS).add(hybrid.shinySeeds().get());
             switch (hybrid.kind()) {
                 case VEGETABLE -> {
                     tag(ModTags.Items.VEGETABLES).add(hybrid.produce().get());
