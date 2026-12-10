@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -33,6 +34,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModRegistries.PLOW.get());
         basicItem(ModRegistries.SEEDER.get());
         basicItem(ModRegistries.HARVESTER.get());
+        TractorUpgrades.ITEMS.forEach(item -> basicItem(item.get()));
         basicItem(ModRegistries.CROP_STICKS_ITEM.get());
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             basicItem(hybrid.seeds().get());

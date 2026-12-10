@@ -74,7 +74,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester): hitching,
-                              working the ground, the seeder's and harvester's stores, the driver's key
+                              working the ground, the seeder's and harvester's stores, the driver's key; and its
+                              upgrades (Front Tank, Tractor Toolbox, Wing Kit)
   client/AttachmentClient.java, AttachmentRenderer.java, *Model.java  the attachments' models, screens and key
   cooking/                    the dishes made from the hybrid crops
   disease/                    crop diseases and pests: per-chunk crop health, spreading, syncing to clients
@@ -574,6 +575,35 @@ quality), and keeps the produce in its 27-slot bin. Unripe crops are left to gro
 to open the bin and take the crops out; nothing can be put in. When the bin has no empty slot it
 stops harvesting and says so. Recipe: three iron sickles over an iron ingot, a chest and an iron
 ingot (`SSS` / `ICI`).
+
+### Farm Tractor upgrades: Front Tank, Tractor Toolbox and Wing Kit
+
+Upgrades for the **Farm Tractor** itself. Fit one by right-clicking the tractor with it (a tractor
+you can use, as for attachments). A tractor takes one of each, whatever's on its tow ball. Take
+one off by sneaking and right-clicking it, or by hitting it; if the tractor is picked up or
+broken, it drops. Either keeps its fuel or what it held, listed in its tooltip.
+
+**Front Tank.** Sits on a frame in front of the tractor's nose and carries **8 more buckets of
+diesel**. Pour fuel into it by right-clicking it with a bucket (or any tank item) of the tractor's
+fuel; once the tractor's own tank is full, fuel poured into the tractor goes into the front tank
+too (where the car mod allows bucket fueling). Other mods' fluid tools and pipes can fill it as
+well. Every second it checks the tractor's tank, and when a tenth of it or more is empty it tops
+it up. Right-click it with anything else to read its gauge; the sight glass on its front shows
+the level too. It adds to the car mod's Extended Fuel Tank kit from the Tuning Bench. Recipe: an
+iron ingot, a bucket and an iron ingot over three iron ingots (`IBI` / `III`).
+
+**Tractor Toolbox.** A lidded box behind the seat with **27 slots** for anything (except things
+that can't go inside other containers, like shulker boxes or another toolbox). Open it by
+right-clicking it, or by sneaking and right-clicking the tractor with an empty hand, as with other
+vehicles' trunks in the car mod. It works with the attachments: a **harvester** whose bin is
+full carries on into the toolbox, and a **seeder** whose box runs dry sows seeds kept in the
+toolbox. Recipe: three iron ingots over an iron ingot, a chest and an iron ingot (`III` / `ICI`).
+
+**Wing Kit.** A pair of folding wings for an attachment, each a block more of toolbar with one
+more row of blades, openers or cutter. Right-click a hitched plow, seeder or harvester with it (or
+the tractor it's on) to bolt them on, and it works a strip **five blocks wide** instead of three.
+The wings fold up when the attachment is raised, for the road. They stay on the attachment when
+it comes off, shown in its tooltip. Recipe: three iron ingots over two iron hoes (`III` / `H H`).
 
 ## Working with Pam's HarvestCraft 2
 

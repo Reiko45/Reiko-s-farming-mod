@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_plow": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:plow"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:tractor_toolbox"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_plow"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:tractor_toolbox"
+    ]
+  }
+}

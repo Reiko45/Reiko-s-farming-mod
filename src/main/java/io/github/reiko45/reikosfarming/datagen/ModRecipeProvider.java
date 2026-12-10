@@ -10,6 +10,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -237,6 +238,36 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('C', Tags.Items.CHESTS_WOODEN)
                 .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
                 .unlockedBy("has_sickle", has(ModRegistries.IRON_SICKLE.get()))
+                .save(output);
+
+        // A Front Tank: a bucket for the tank, in an iron frame.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, TractorUpgrades.FRONT_TANK.get())
+                .pattern("IBI")
+                .pattern("III")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('B', Items.BUCKET)
+                .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
+                .unlockedBy("has_bucket", has(Items.BUCKET))
+                .save(output);
+
+        // A Tractor Toolbox: a chest with an iron lid and trim.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, TractorUpgrades.TOOLBOX.get())
+                .pattern("III")
+                .pattern("ICI")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('C', Tags.Items.CHESTS_WOODEN)
+                .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
+                .save(output);
+
+        // A Wing Kit: a block of toolbar each side (the iron), with a blade for each extra row (the hoes).
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, TractorUpgrades.WING_KIT.get())
+                .pattern("III")
+                .pattern("H H")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('H', Items.IRON_HOE)
+                .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
+                .unlockedBy("has_seeder", has(ModRegistries.SEEDER.get()))
+                .unlockedBy("has_harvester", has(ModRegistries.HARVESTER.get()))
                 .save(output);
 
         // Crop Spray is a copper and lime wash, like the Bordeaux mixture real farmers use:
