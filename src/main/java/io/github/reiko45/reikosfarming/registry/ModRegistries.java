@@ -20,6 +20,8 @@ import io.github.reiko45.reikosfarming.crossbreeding.CropSticksBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.irrigation.IrrigationNetwork;
+import io.github.reiko45.reikosfarming.irrigation.IrrigationPipeBlock;
 import io.github.reiko45.reikosfarming.item.AlmanacItem;
 import io.github.reiko45.reikosfarming.item.AnimalFeedItem;
 import io.github.reiko45.reikosfarming.item.CropSprayItem;
@@ -202,6 +204,14 @@ public final class ModRegistries {
                     .sound(SoundType.WOOD)
                     .ignitedByLava()));
 
+    /** Carries water from Rain Collectors and other tanks to sprinklers further away. */
+    public static final DeferredBlock<IrrigationPipeBlock> IRRIGATION_PIPE = BLOCKS.register("irrigation_pipe",
+            () -> new IrrigationPipeBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(1.5F, 6.0F)
+                    .sound(SoundType.COPPER)
+                    .noOcclusion()));
+
     public static final DeferredBlock<CompostBinBlock> COMPOST_BIN = BLOCKS.register("compost_bin",
             () -> new CompostBinBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
@@ -286,6 +296,7 @@ public final class ModRegistries {
     public static final DeferredItem<BlockItem> SEED_MAKER_ITEM = ITEMS.registerSimpleBlockItem(SEED_MAKER);
     public static final DeferredItem<BlockItem> AUTO_HARVESTER_ITEM = ITEMS.registerSimpleBlockItem(AUTO_HARVESTER);
     public static final DeferredItem<BlockItem> RAIN_COLLECTOR_ITEM = ITEMS.registerSimpleBlockItem(RAIN_COLLECTOR);
+    public static final DeferredItem<BlockItem> IRRIGATION_PIPE_ITEM = ITEMS.registerSimpleBlockItem(IRRIGATION_PIPE);
 
     public static final DeferredItem<BlockItem> COMPOST_BIN_ITEM = ITEMS.registerSimpleBlockItem(COMPOST_BIN);
     public static final DeferredItem<FertilizerItem> FERTILIZER = ITEMS.register("fertilizer",
@@ -330,7 +341,7 @@ public final class ModRegistries {
         List<DeferredItem<? extends Item>> items = new ArrayList<>(List.of(
                 IRON_SICKLE, GOLDEN_SICKLE, DIAMOND_SICKLE, NETHERITE_SICKLE,
                 WATERING_CAN, SPRAYER, SEED_BAG, PLOW, FERTILIZER, CROP_SPRAY, ANIMAL_FEED, FARMERS_ALMANAC,
-                SPRINKLER_ITEM, RAIN_COLLECTOR_ITEM, PRODUCE_CRATE_ITEM, SEED_MAKER_ITEM, COMPOST_BIN_ITEM,
+                SPRINKLER_ITEM, RAIN_COLLECTOR_ITEM, IRRIGATION_PIPE_ITEM, PRODUCE_CRATE_ITEM, SEED_MAKER_ITEM, COMPOST_BIN_ITEM,
                 AUTO_HARVESTER_ITEM, SCARECROW_ITEM, GREENHOUSE_GLASS_ITEM, CROP_STICKS_ITEM));
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             items.add(hybrid.seeds());
@@ -374,6 +385,9 @@ public final class ModRegistries {
                 (harvester, side) -> harvester.getOutputHandler());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, RAIN_COLLECTOR_BLOCK_ENTITY.get(),
                 (collector, side) -> collector.getFluidHandler());
+        // Pipes hand out the water of the tanks they lead to, so sprinklers (and other mods' machines) can drink through them.
+        event.registerBlock(Capabilities.FluidHandler.BLOCK,
+                (level, pos, state, blockEntity, side) -> IrrigationNetwork.handler(level, pos), IRRIGATION_PIPE.get());
         event.registerBlock(Capabilities.ItemHandler.BLOCK,
                 (level, pos, state, blockEntity, side) -> CompostBinBlock.itemHandler(level, pos, state, side), COMPOST_BIN.get());
     }

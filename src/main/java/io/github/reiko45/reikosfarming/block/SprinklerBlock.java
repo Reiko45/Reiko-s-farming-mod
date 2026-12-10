@@ -3,7 +3,9 @@ package io.github.reiko45.reikosfarming.block;
 import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.feature.Watering;
+import io.github.reiko45.reikosfarming.irrigation.IrrigationPipeBlock;
 import java.util.List;
+import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -36,7 +38,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
  * A sprinkler. Place it in water (for example the water hole in the middle of a 9×9 field), or on
- * top of or next to a Rain Collector or any other water tank, and once a second it waters the
+ * top of or next to a Rain Collector, any other water tank or an Irrigation Pipe that leads to one,
+ * and once a second it waters the
  * crops around it: {@code sprinklerRadius} blocks to each side (4 = 9×9 by default), one block up
  * and down. Each crop gets an extra growth tick with chance {@code sprinklerGrowthChance}. Fed
  * from a tank, it drinks {@value #WATER_PER_SPRINKLE} mB a sprinkle. With no water it does nothing.
@@ -46,6 +49,10 @@ public class SprinklerBlock extends Block implements SimpleWaterloggedBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     /** True while it is drinking from a tank next to it (so clients can show the spray). */
     public static final BooleanProperty FED = BooleanProperty.create("fed");
+    /** Where an Irrigation Pipe joins it from the side, so the model can draw the pipe going in. */
+    public static final Map<Direction, BooleanProperty> INLETS = Map.of(
+            Direction.NORTH, BlockStateProperties.NORTH, Direction.SOUTH, BlockStateProperties.SOUTH,
+            Direction.WEST, BlockStateProperties.WEST, Direction.EAST, BlockStateProperties.EAST);
     /** Water a sprinkler takes from a tank each time it sprinkles, in mB. */
     public static final int WATER_PER_SPRINKLE = 2;
     /** Where it looks for a tank: below first, then the sides. */
@@ -60,7 +67,11 @@ public class SprinklerBlock extends Block implements SimpleWaterloggedBlock {
 
     public SprinklerBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(WATERLOGGED, false).setValue(FED, false));
+        BlockState state = stateDefinition.any().setValue(WATERLOGGED, false).setValue(FED, false);
+        for (BooleanProperty inlet : INLETS.values()) {
+            state = state.setValue(inlet, false);
+        }
+        registerDefaultState(state);
     }
 
     @Override
@@ -71,6 +82,7 @@ public class SprinklerBlock extends Block implements SimpleWaterloggedBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(WATERLOGGED, FED);
+        INLETS.values().forEach(builder::add);
     }
 
     @Override
@@ -81,8 +93,14 @@ public class SprinklerBlock extends Block implements SimpleWaterloggedBlock {
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        boolean inWater = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
-        return defaultBlockState().setValue(WATERLOGGED, inWater);
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        boolean inWater = level.getFluidState(pos).getType() == Fluids.WATER;
+        BlockState state = defaultBlockState().setValue(WATERLOGGED, inWater);
+        for (Map.Entry<Direction, BooleanProperty> inlet : INLETS.entrySet()) {
+            state = state.setValue(inlet.getValue(), isPipe(level.getBlockState(pos.relative(inlet.getKey()))));
+        }
+        return state;
     }
 
     @Override
@@ -96,7 +114,15 @@ public class SprinklerBlock extends Block implements SimpleWaterloggedBlock {
         if (state.getValue(WATERLOGGED)) {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
+        BooleanProperty inlet = INLETS.get(direction);
+        if (inlet != null) {
+            state = state.setValue(inlet, isPipe(neighborState));
+        }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    private static boolean isPipe(BlockState state) {
+        return state.getBlock() instanceof IrrigationPipeBlock;
     }
 
     @Override

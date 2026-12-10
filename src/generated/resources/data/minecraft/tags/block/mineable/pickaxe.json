@@ -1,6 +1,7 @@
 {
   "values": [
     "reikosfarming:sprinkler",
-    "reikosfarming:auto_harvester"
+    "reikosfarming:auto_harvester",
+    "reikosfarming:irrigation_pipe"
   ]
 }

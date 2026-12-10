@@ -36,6 +36,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModRegistries.SEED_MAKER.get());
         dropSelf(ModRegistries.AUTO_HARVESTER.get());
         dropSelf(ModRegistries.RAIN_COLLECTOR.get());
+        dropSelf(ModRegistries.IRRIGATION_PIPE.get());
         dropSelf(ModRegistries.COMPOST_BIN.get());
         dropSelf(ModRegistries.SCARECROW.get());
         // Unlike vanilla glass, greenhouse glass drops itself, so a greenhouse can be moved.
