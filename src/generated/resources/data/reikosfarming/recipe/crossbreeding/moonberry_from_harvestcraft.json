@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2crops"
+    }
+  ],
+  "type": "reikosfarming:crossbreeding",
+  "parents": [
+    "pamhc2crops:pamstrawberrycrop",
+    "pamhc2crops:pamblueberrycrop"
+  ],
+  "result": "reikosfarming:moonberry_crop"
+}

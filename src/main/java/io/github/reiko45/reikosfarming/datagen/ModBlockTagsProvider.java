@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -19,6 +20,17 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        // The hybrid crops are ordinary crops, so everything that works on #minecraft:crops works on
+        // them: right-click harvest, sickles, the Auto-Harvester, watering, quality, diseases, bees.
+        var crops = tag(BlockTags.CROPS);
+        var maintainsFarmland = tag(BlockTags.MAINTAINS_FARMLAND);
+        for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
+            crops.add(hybrid.crop().get());
+            maintainsFarmland.add(hybrid.crop().get());
+        }
+        // Farmland under Crop Sticks doesn't dry out into dirt, as if a crop were on it.
+        maintainsFarmland.add(ModRegistries.CROP_STICKS.get());
+
         // Every vanilla-style crop, plus HarvestCraft's crops listed directly so right-click
         // harvesting still works if a player turns the HarvestCraft Tag Fixes pack off.
         // HarvestCraft's tree fruit is left out: HarvestCraft Trees has its own right-click harvesting.
@@ -30,7 +42,9 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         var waterable = tag(ModTags.Blocks.WATERABLE)
                 .addTag(BlockTags.CROPS)
                 .addTag(BlockTags.SAPLINGS)
-                .add(Blocks.SWEET_BERRY_BUSH, Blocks.SUGAR_CANE, Blocks.COCOA, Blocks.BAMBOO, Blocks.BAMBOO_SAPLING);
+                .add(Blocks.SWEET_BERRY_BUSH, Blocks.SUGAR_CANE, Blocks.COCOA, Blocks.BAMBOO, Blocks.BAMBOO_SAPLING)
+                // Watering Crop Sticks gives them extra growth ticks: more tries at a hybrid.
+                .add(ModRegistries.CROP_STICKS.get());
         HarvestCraftTagsProviders.cropBlocks().forEach(waterable::addOptional);
         HarvestCraftTagsProviders.treeFruitBlocks().forEach(waterable::addOptional);
 

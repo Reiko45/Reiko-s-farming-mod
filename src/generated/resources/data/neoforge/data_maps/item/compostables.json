@@ -1,0 +1,40 @@
+{
+  "values": {
+    "reikosfarming:butterspud": {
+      "chance": 0.65
+    },
+    "reikosfarming:butterspud_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:emberroot": {
+      "chance": 0.65
+    },
+    "reikosfarming:emberroot_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:glowroot": {
+      "chance": 0.65
+    },
+    "reikosfarming:glowroot_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:moonberry": {
+      "chance": 0.65
+    },
+    "reikosfarming:moonberry_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:rosy_spud": {
+      "chance": 0.65
+    },
+    "reikosfarming:rosy_spud_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:sunroot": {
+      "chance": 0.65
+    },
+    "reikosfarming:sunroot_seeds": {
+      "chance": 0.3
+    }
+  }
+}

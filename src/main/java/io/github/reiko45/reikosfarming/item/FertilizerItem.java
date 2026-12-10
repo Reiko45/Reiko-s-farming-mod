@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.item;
 
+import io.github.reiko45.reikosfarming.crossbreeding.CropSticksBlock;
+import io.github.reiko45.reikosfarming.crossbreeding.Crossbreeding;
 import io.github.reiko45.reikosfarming.disease.CropDiseases;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.List;
@@ -26,6 +28,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * Fertilizer from the Compost Bin. One use works like bone meal on every plant in the 3×3 around
  * the one you click, so a whole patch grows at once. It only feeds plants (the
  * {@code reikosfarming:waterable} tag), so it never spreads grass or flowers. Dispensers can use it.
+ *
+ * <p>On Crop Sticks between two ripe crops that cross, it gives {@link Crossbreeding#FERTILIZER_TRIES}
+ * tries at sprouting a hybrid.
  */
 public class FertilizerItem extends Item {
     public static final int RADIUS = 1;
@@ -53,6 +58,9 @@ public class FertilizerItem extends Item {
     }
 
     private static boolean isTarget(Level level, BlockPos pos, BlockState state) {
+        if (state.getBlock() instanceof CropSticksBlock) {
+            return !Crossbreeding.possibleCrosses(level, pos).isEmpty();
+        }
         // Sick crops don't grow until they are sprayed.
         return state.is(ModTags.Blocks.WATERABLE)
                 && state.getBlock() instanceof BonemealableBlock plant
@@ -85,11 +93,15 @@ public class FertilizerItem extends Item {
                 continue;
             }
             any = true;
+            level.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, target, 15);
+            if (state.getBlock() instanceof CropSticksBlock) {
+                Crossbreeding.tryCrossbreed(level, target, level.getRandom(), Crossbreeding.FERTILIZER_TRIES);
+                continue;
+            }
             BonemealableBlock plant = (BonemealableBlock) state.getBlock();
             if (plant.isBonemealSuccess(level, level.getRandom(), target, state)) {
                 plant.performBonemeal(level, level.getRandom(), target, state);
             }
-            level.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, target, 15);
         }
         return any;
     }

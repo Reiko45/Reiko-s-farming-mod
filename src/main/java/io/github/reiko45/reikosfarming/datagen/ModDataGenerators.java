@@ -48,6 +48,7 @@ public final class ModDataGenerators {
         generator.addProvider(event.includeServer(), new LootTableProvider(output, Set.of(),
                 List.of(new LootTableProvider.SubProviderEntry(ModBlockLootProvider::new, LootContextParamSets.BLOCK)), lookup));
         generator.addProvider(event.includeServer(), new ModLootModifierProvider(output, lookup));
+        generator.addProvider(event.includeServer(), new ModDataMapProvider(output, lookup));
 
         // The HarvestCraft Tag Fixes data pack.
         DataGenerator.PackGenerator tagFixes = generator.getBuiltinDatapack(

@@ -7,6 +7,7 @@
     "minecraft:cocoa",
     "minecraft:bamboo",
     "minecraft:bamboo_sapling",
+    "reikosfarming:crop_sticks",
     {
       "id": "pamhc2crops:pamagavecrop",
       "required": false

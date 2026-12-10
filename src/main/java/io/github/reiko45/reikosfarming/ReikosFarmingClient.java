@@ -4,12 +4,14 @@ import io.github.reiko45.reikosfarming.client.ProduceCrateRenderer;
 import io.github.reiko45.reikosfarming.client.DiseaseClient;
 import io.github.reiko45.reikosfarming.client.PlowClient;
 import io.github.reiko45.reikosfarming.client.QualityClient;
+import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.client.renderer.BiomeColors;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
@@ -40,6 +42,8 @@ public final class ReikosFarmingClient {
         modEventBus.addListener(PlowClient::registerLayers);
         modEventBus.addListener(PlowClient::registerRenderers);
         NeoForge.EVENT_BUS.addListener(PlowClient::onClientTick);
+        // Forget the last world's discovered crosses when leaving it.
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> ClientDiscoveries.clear());
     }
 
     /** The water in a Rain Collector takes the colour of the biome's water, like a cauldron. */

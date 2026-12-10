@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-09T03:16:51.333535799	Recipes
+// 1.21.1	2026-12-09T16:55:29.677458075	Recipes
 7667b0630685de0868512a601772b88bdedfe7cb data/reikosfarming/advancement/recipes/building_blocks/greenhouse_glass.json
 bfd5791a260464ba87e70a4d3061c96780b092d4 data/reikosfarming/advancement/recipes/decorations/compost_bin.json
 b79b224800571cdac1c981c0f3813d1c05bb2437 data/reikosfarming/advancement/recipes/decorations/produce_crate.json
@@ -7,6 +7,7 @@ b79b224800571cdac1c981c0f3813d1c05bb2437 data/reikosfarming/advancement/recipes/
 f699b7e79dc340eea0e2e6187ced15a41dfceafe data/reikosfarming/advancement/recipes/decorations/seed_maker.json
 4ebeb8174359a65c5531d564674da5c93c5887cc data/reikosfarming/advancement/recipes/misc/animal_feed.json
 23eb9d3f4d7f7622bb0ab4f2be51655ba2be5d49 data/reikosfarming/advancement/recipes/misc/crop_spray.json
+e55c89a574b27c3d58c003d7933b7dd3f7738b42 data/reikosfarming/advancement/recipes/misc/crop_sticks.json
 700a54357eeef60db130b00e481e4aea6ea0d213 data/reikosfarming/advancement/recipes/misc/farmers_almanac.json
 6cf96ba2f76482416023ccd87b774644078c68f5 data/reikosfarming/advancement/recipes/misc/sprinkler.json
 8c87847fd337820becc26db65d3a05dac0d03889 data/reikosfarming/advancement/recipes/redstone/auto_harvester.json
@@ -22,6 +23,14 @@ fe9ae030fec2cd989081ab658111de688aa913e9 data/reikosfarming/advancement/recipes/
 cd5c748ed18b31a691d88ce495ce770cb575614d data/reikosfarming/recipe/auto_harvester.json
 35aad564266946920bf68d2146e204ec463a85ec data/reikosfarming/recipe/compost_bin.json
 d93974a71a629cde05fb9ac8996a6447bde2dc1e data/reikosfarming/recipe/crop_spray.json
+17752e0636ae4147ced633fa7b6351fb9f893c44 data/reikosfarming/recipe/crop_sticks.json
+33adfcfd9828b4478553893c74c37ddb691a07de data/reikosfarming/recipe/crossbreeding/butterspud.json
+d89ec1c9a636e975e44a3e48bdec34a00bf4b081 data/reikosfarming/recipe/crossbreeding/emberroot.json
+7f7969c7c3474bef618a5d47a469b5ab801b9654 data/reikosfarming/recipe/crossbreeding/glowroot.json
+ddd0569813029ba273adf1887dc7bdf1377481bb data/reikosfarming/recipe/crossbreeding/moonberry.json
+5b82172fb37c63db98c7916bff055a8793a09bd1 data/reikosfarming/recipe/crossbreeding/moonberry_from_harvestcraft.json
+2ffc0694129e54d562ccd1b7c4d962201bd7926f data/reikosfarming/recipe/crossbreeding/rosy_spud.json
+bb3165f004983000cee5fca721f5ed4e89c1f535 data/reikosfarming/recipe/crossbreeding/sunroot.json
 e0b19e124d0cec55ea27f5202e0dba6a75b1ecb1 data/reikosfarming/recipe/diamond_sickle.json
 04272be3efc22098ea16d590764cbc11feb6742c data/reikosfarming/recipe/farmers_almanac.json
 4a4efad851b22ca370b90d2e49a77538dae1a0e2 data/reikosfarming/recipe/golden_sickle.json

@@ -1,11 +1,18 @@
 package io.github.reiko45.reikosfarming.client;
 
+import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
+import io.github.reiko45.reikosfarming.crossbreeding.Crossbreeding;
+import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.feature.Almanac;
+import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.feature.SeedMaking;
 import io.github.reiko45.reikosfarming.block.ProduceCrateBlockEntity;
 import io.github.reiko45.reikosfarming.item.SeedBagItem;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -14,14 +21,17 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 
 /**
  * Builds the Farmer's Almanac pages and opens them in the vanilla book screen. Client only.
  *
- * <p>Pages: a title page, the basics, this mod's tools, a clickable index, then one page for each
- * crop (more if the text runs long).
+ * <p>Pages: a title page, the basics, this mod's tools, crossbreeding and the crosses this player
+ * has found, a clickable index, then one page for each crop (more if the text runs long).
  */
 public final class AlmanacBook {
     /** The book screen's text area: 114 pixels wide, 14 lines tall. */
@@ -57,10 +67,19 @@ public final class AlmanacBook {
         List<Component> tools = new ArrayList<>();
         tools.add(heading("tools"));
         for (String tool : List.of("sickles", "watering_can", "sprinkler", "sprayer", "seed_bag", "produce_crate", "seed_maker",
-                "rain_collector", "compost_bin", "scarecrow", "greenhouse_glass", "auto_harvester", "animal_feed", "plow")) {
+                "rain_collector", "compost_bin", "scarecrow", "greenhouse_glass", "auto_harvester", "animal_feed", "plow",
+                "crop_sticks")) {
             tools.add(Component.translatable(KEY + "tools." + tool));
         }
         front.addAll(paginate(font, tools, true));
+
+        List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
+        front.addAll(paginate(font, crossbreedingParagraphs(), true));
+        front.addAll(paginate(font, foundCrossLines(crosses), false));
+        Map<Block, List<RecipeHolder<CrossbreedingRecipe>>> crossesByHybrid = new HashMap<>();
+        for (RecipeHolder<CrossbreedingRecipe> cross : crosses) {
+            crossesByHybrid.computeIfAbsent(cross.value().result(), block -> new ArrayList<>()).add(cross);
+        }
 
         // Crop pages first, so the index knows which page each crop starts on.
         int indexPages = Math.max(1, (entries.size() + INDEX_LINES_PER_PAGE - 1) / INDEX_LINES_PER_PAGE);
@@ -69,7 +88,7 @@ public final class AlmanacBook {
         List<Integer> startPages = new ArrayList<>();
         for (Almanac.Entry entry : entries) {
             startPages.add(firstCropPage + cropPages.size());
-            cropPages.addAll(paginate(font, cropParagraphs(entry), false));
+            cropPages.addAll(paginate(font, cropParagraphs(entry, crossesByHybrid), false));
         }
 
         List<Component> pages = new ArrayList<>(front);
@@ -87,11 +106,58 @@ public final class AlmanacBook {
         return pages;
     }
 
-    private static List<Component> cropParagraphs(Almanac.Entry entry) {
+    /** Every cross in the game, sorted by the hybrid's name. */
+    private static List<RecipeHolder<CrossbreedingRecipe>> crosses(Level level) {
+        List<RecipeHolder<CrossbreedingRecipe>> crosses =
+                new ArrayList<>(level.getRecipeManager().getAllRecipesFor(ModRegistries.CROSSBREEDING_TYPE.get()));
+        crosses.sort(Comparator.comparing((RecipeHolder<CrossbreedingRecipe> cross) ->
+                Crossbreeding.cropName(cross.value().result()).getString()).thenComparing(cross -> cross.id().toString()));
+        return crosses;
+    }
+
+    /** How crossbreeding works. */
+    private static List<Component> crossbreedingParagraphs() {
+        return List.of(
+                heading("crossbreeding"),
+                Component.translatable(KEY + "crossbreeding.1"),
+                Component.translatable(KEY + "crossbreeding.2"),
+                Component.translatable(KEY + "crossbreeding.3"));
+    }
+
+    /** The crosses this player has found, one per line, under a count of how many there are in all. */
+    private static List<Component> foundCrossLines(List<RecipeHolder<CrossbreedingRecipe>> crosses) {
+        List<RecipeHolder<CrossbreedingRecipe>> found = crosses.stream().filter(cross -> ClientDiscoveries.has(cross.id())).toList();
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.translatable(KEY + "crossbreeding.found", found.size(), crosses.size())
+                .withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.BOLD));
+        if (found.isEmpty()) {
+            lines.add(Component.translatable(KEY + "crossbreeding.none").withStyle(ChatFormatting.DARK_GRAY));
+        }
+        for (RecipeHolder<CrossbreedingRecipe> cross : found) {
+            lines.add(Component.translatable(KEY + "crossbreeding.cross", Crossbreeding.parentNames(cross.value()),
+                    Crossbreeding.cropName(cross.value().result()).copy().withStyle(ChatFormatting.DARK_BLUE)));
+        }
+        return lines;
+    }
+
+    private static List<Component> cropParagraphs(Almanac.Entry entry, Map<Block, List<RecipeHolder<CrossbreedingRecipe>>> crossesByHybrid) {
         List<Component> paragraphs = new ArrayList<>();
         paragraphs.add(entry.name().copy().withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.BOLD));
         if (!entry.modId().equals("minecraft")) {
             paragraphs.add(Component.literal(Almanac.modName(entry.modId())).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+        }
+        List<RecipeHolder<CrossbreedingRecipe>> parents = entry.seed() instanceof BlockItem blockItem
+                ? crossesByHybrid.getOrDefault(blockItem.getBlock(), List.of()) : List.of();
+        if (!parents.isEmpty()) {
+            List<Component> known = parents.stream().filter(cross -> ClientDiscoveries.has(cross.id()))
+                    .map(cross -> Crossbreeding.parentNames(cross.value())).toList();
+            MutableComponent from = Component.empty();
+            for (int i = 0; i < known.size(); i++) {
+                from.append(i == 0 ? Component.empty() : Component.translatable(KEY + "hybrid.or")).append(known.get(i));
+            }
+            paragraphs.add(known.isEmpty()
+                    ? Component.translatable(KEY + "hybrid.unknown")
+                    : Component.translatable(KEY + "hybrid.from", from.withStyle(ChatFormatting.DARK_BLUE)));
         }
         switch (entry.kind()) {
             case FIELD -> {

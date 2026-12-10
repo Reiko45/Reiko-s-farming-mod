@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.concurrent.CompletableFuture;
@@ -31,6 +32,31 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.TOOLS).add(sickles);
         // Piglins like gold, so they like the golden sickle too.
         tag(ItemTags.PIGLIN_LOVED).add(ModRegistries.GOLDEN_SICKLE.get());
+
+        // The hybrid crops join the shared tags, like HarvestCraft's crops: c:crops/sunroot and
+        // c:seeds/sunroot (which also pairs them up for the Seed Maker), the HarvestCraft-style
+        // groups and NeoForge's food tags. That is what puts them in crates, seed bags, animal
+        // feed and other mods' recipes.
+        for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
+            var crop = ModTags.Items.crop(hybrid.name());
+            var seed = ModTags.Items.seed(hybrid.name());
+            tag(crop).add(hybrid.produce().get());
+            tag(seed).add(hybrid.seeds().get());
+            tag(Tags.Items.CROPS).addTag(crop);
+            tag(Tags.Items.SEEDS).addTag(seed);
+            tag(ItemTags.CHICKEN_FOOD).add(hybrid.seeds().get());
+            switch (hybrid.kind()) {
+                case VEGETABLE -> {
+                    tag(ModTags.Items.VEGETABLES).add(hybrid.produce().get());
+                    tag(Tags.Items.FOODS_VEGETABLE).add(hybrid.produce().get());
+                }
+                case BERRY -> {
+                    tag(ModTags.Items.FRUITS).add(hybrid.produce().get());
+                    tag(ModTags.Items.BERRIES).add(hybrid.produce().get());
+                    tag(Tags.Items.FOODS_BERRY).add(hybrid.produce().get());
+                }
+            }
+        }
 
         // What a Produce Crate holds: every crop and seed, the vanilla fruit and berries, and
         // HarvestCraft's fruit, vegetable, berry, nut and grain groups (when HarvestCraft is there).

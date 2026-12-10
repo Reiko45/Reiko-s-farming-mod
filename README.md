@@ -70,6 +70,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
+  crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses
   plow/                       the plow for Reiko's Car Mod's Farm Tractor: hitching, tilling, the driver's key
   client/PlowModel.java, PlowRenderer.java, PlowClient.java  the plow's model, and the key on the client
   disease/                    crop diseases and pests: per-chunk crop health, spreading, syncing to clients
@@ -87,7 +88,7 @@ gradle.properties             versions, mod ID, name and licence
 ## Features
 
 Everything the mod adds is in its own **Reiko's Farming** creative tab (the iron sickle icon):
-the tools first, then the blocks.
+the tools first, then the blocks, then the hybrid crops' seeds and produce.
 
 ### HarvestCraft tag fixes
 
@@ -377,6 +378,61 @@ Right-click an animal with it:
   they normally eat. Horses, donkeys, llamas and camels must be tamed first, as usual.
 - If it would do nothing (the animal is already in love), the feed isn't used.
 - Recipe: any three crops and any seed make four (shapeless), HarvestCraft's included.
+
+### Crossbreeding and hybrid crops
+
+Six brand-new crops that only come from crossing two others.
+
+**How to crossbreed.** Put **Crop Sticks** on empty farmland between two different **ripe**
+crops. Each time the sticks get a growth tick there is a 20% chance (`crossbreedingChance`) that
+a hybrid sprouts on them, if the two crops make a cross. Right-click the sticks to see whether
+the pair next to them can cross.
+
+- Sticks get a growth tick about once a minute. A **Watering Can** or **Sprinkler** gives them
+  extra ticks, like it does crops. **Greenhouse Glass** above them gives two tries a tick.
+  **Fertilizer** on them gives three tries at once. Plain bone meal does nothing.
+- The parents must stay ripe and healthy: sick parents (blight or pests) don't count until they
+  are sprayed, and an Auto-Harvester nearby will pick them before they cross.
+- Any two of the four sides count, so one set of sticks can sit between up to four crops.
+- Farmland under Crop Sticks doesn't dry out into dirt, as if a crop were on it.
+- Players within 32 blocks see a message the first time they see a cross, and the Farmer's
+  Almanac lists every cross they have found ("Crosses found: 4 of 7"). Discoveries are saved
+  on the player and kept when they die.
+- Recipe: four sticks make four Crop Sticks (`S S` / `S S`).
+
+**The hybrids.**
+
+| Hybrid | Parents | Food |
+|---|---|---|
+| Sunroot | Wheat × Carrot | 5 (saturation 0.6) |
+| Butterspud | Wheat × Potato | 4 (0.6) |
+| Rosy Spud | Potato × Beetroot | 4 (0.6) |
+| Emberroot | Carrot × Beetroot | 4 (0.8) |
+| Glowroot | Sunroot × Emberroot | 5 (0.8) and 30 s of night vision; glows (light 10) when ripe |
+| Moonberry | Glowroot × Rosy Spud, or HarvestCraft Strawberry × Blueberry | 3 (0.6), quick to eat |
+
+Each one is a normal four-stage crop (`<name>_crop`) planted from its own seeds
+(`<name>_seeds`). Ripe, it drops 1 to 3 of its produce and 1 to 4 seeds; Fortune adds more.
+Because the hybrids are in `#minecraft:crops`, `c:crops/<name>` and `c:seeds/<name>`, they work
+with everything else in the mod: right-click harvest, sickles, the Auto-Harvester, watering,
+crop quality (not Glowroot, which has an effect), diseases, Produce Crates, Seed Bags, the
+Seed Maker, Animal Feed, composting and the almanac. Root hybrids are also in `c:vegetables` and
+`c:foods/vegetable`; Moonberry is in `c:fruits`, `c:berries` and `c:foods/berry`.
+
+**Crosses are data.** Each cross is a recipe of type `reikosfarming:crossbreeding` in
+`data/<namespace>/recipe/`, so a data pack can add more:
+
+```json
+{
+  "type": "reikosfarming:crossbreeding",
+  "parents": ["minecraft:wheat", "minecraft:carrots"],
+  "result": "reikosfarming:sunroot_crop"
+}
+```
+
+A parent is a crop block ID or a block tag (`"#namespace:tag"`), in either order. The result
+must be a crop block. A cross that uses another mod's crops should carry a
+`neoforge:mod_loaded` condition, like the HarvestCraft Moonberry cross does.
 
 ### Plow (for Reiko's Car Mod's Farm Tractor)
 

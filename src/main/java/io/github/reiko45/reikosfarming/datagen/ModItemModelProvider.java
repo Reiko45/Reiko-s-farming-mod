@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
@@ -27,5 +28,10 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModRegistries.SPRAYER.get());
         basicItem(ModRegistries.CROP_SPRAY.get());
         basicItem(ModRegistries.PLOW.get());
+        basicItem(ModRegistries.CROP_STICKS_ITEM.get());
+        for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
+            basicItem(hybrid.seeds().get());
+            basicItem(hybrid.produce().get());
+        }
     }
 }
