@@ -20,6 +20,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
+import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.Tags;
 
@@ -41,7 +42,9 @@ public final class Almanac {
         /** Grows on a tree. */
         TREE,
         /** A vanilla plant with its own rules, described by a lang key. */
-        SPECIAL
+        SPECIAL,
+        /** A mushroom or truffle, planted on a Mushroom Bed in the dark. */
+        CELLAR
     }
 
     /**
@@ -97,6 +100,12 @@ public final class Almanac {
                 Item shown = fruit != null ? fruit : sapling;
                 entries.add(new Entry(new ItemStack(shown).getHoverName(), Kind.TREE, id.getNamespace(), shown, fruit, stages,
                         sapling, ""));
+                continue;
+            }
+            if (crop instanceof MushroomCropBlock mushroom) {
+                // Planted and picked as itself, on a Mushroom Bed.
+                Item spawn = mushroom.spawn().asItem();
+                entries.add(new Entry(new ItemStack(spawn).getHoverName(), Kind.CELLAR, id.getNamespace(), spawn, spawn, stages, null, ""));
                 continue;
             }
             ItemStack clone = crop.getCloneItemStack(level, BlockPos.ZERO, crop.defaultBlockState());

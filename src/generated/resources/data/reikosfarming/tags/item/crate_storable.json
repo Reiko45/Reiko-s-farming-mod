@@ -26,6 +26,7 @@
     {
       "id": "#c:grain",
       "required": false
-    }
+    },
+    "#c:mushrooms"
   ]
 }

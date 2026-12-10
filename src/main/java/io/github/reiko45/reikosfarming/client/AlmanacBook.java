@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.client;
 
+import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
+import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
 import io.github.reiko45.reikosfarming.crossbreeding.Crossbreeding;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
@@ -74,6 +76,8 @@ public final class AlmanacBook {
         // Soil fertilizers go with the Compost Bin's Fertilizer, and the Apiary with the other farm blocks.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.compost_bin")) + 1, Component.translatable(KEY + "tools.fertilizers"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.scarecrow")) + 1, Component.translatable(KEY + "tools.apiary"));
+        // The Mushroom Bed after the greenhouse: the other place things grow indoors.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.greenhouse_glass")) + 1, Component.translatable(KEY + "tools.mushroom_bed"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
@@ -186,6 +190,16 @@ public final class AlmanacBook {
                 }
             }
             case SPECIAL -> paragraphs.add(Component.translatable(KEY + "special." + entry.key()));
+            case CELLAR -> {
+                MushroomCropBlock crop = MushroomFarm.cropFor(new ItemStack(entry.seed()));
+                paragraphs.add(Component.translatable(KEY + "cellar.plant", name(entry.seed())));
+                if (crop != null) {
+                    paragraphs.add(Component.translatable(KEY + "cellar.grow", entry.stages(), crop.maxLight()));
+                    if (!crop.isTruffle()) {
+                        paragraphs.add(Component.translatable(KEY + "cellar.truffle", name(MushroomFarm.BLACK_TRUFFLE.get())));
+                    }
+                }
+            }
         }
         List<Component> fits = new ArrayList<>();
         if (entry.produce() != null && ProduceCrateBlockEntity.isStorable(new ItemStack(entry.produce()))) {

@@ -13,6 +13,8 @@ import io.github.reiko45.reikosfarming.irrigation.IrrigationPipeBlock;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizedFarmlandBlock;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizerType;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
+import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import net.minecraft.core.Direction;
@@ -182,6 +184,30 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
                 models().cubeAll("greenhouse_glass", modLoc("block/greenhouse_glass")).renderType("translucent"));
+
+        // Mushroom Bed: a box of dark boards full of compost. Mushrooms on it are crossed planes
+        // drawn with vanilla's own mushroom textures (hand-written templates, from one button to a
+        // cluster); truffles are dark lumps pushing up through white spawn threads.
+        var mushroomBed = models().cubeBottomTop("mushroom_bed", modLoc("block/mushroom_bed_side"),
+                modLoc("block/mushroom_bed_bottom"), modLoc("block/mushroom_bed_top"));
+        simpleBlockWithItem(MushroomFarm.MUSHROOM_BED.get(), mushroomBed);
+        mushroomCrop(MushroomFarm.BROWN_MUSHROOM_CROP.get(), "brown_mushroom");
+        mushroomCrop(MushroomFarm.RED_MUSHROOM_CROP.get(), "red_mushroom");
+        getVariantBuilder(MushroomFarm.BLACK_TRUFFLE_CROP.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models().getExistingFile(modLoc("block/black_truffle_crop_stage" + state.getValue(MushroomCropBlock.AGE))))
+                .build());
+    }
+
+    /** A vanilla mushroom growing on a Mushroom Bed: the stage templates with {@code minecraft:block/<mushroom>}. */
+    private void mushroomCrop(MushroomCropBlock crop, String mushroom) {
+        getVariantBuilder(crop).forAllStates(state -> {
+            int age = state.getValue(MushroomCropBlock.AGE);
+            return ConfiguredModel.builder()
+                    .modelFile(models().withExistingParent(mushroom + "_crop_stage" + age, modLoc("block/mushroom_crop_stage" + age))
+                            .texture("mushroom", mcLoc("block/" + mushroom))
+                            .renderType("cutout"))
+                    .build();
+        });
     }
 
     /** Blockstate turn for a model that faces north to face {@code side} instead. */

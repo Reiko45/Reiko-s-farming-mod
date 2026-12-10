@@ -82,6 +82,21 @@ public final class Config {
                     "0.1 means one usually moves in within ten minutes. 0 turns it off.")
             .defineInRange("apiaryBeeChance", 0.1, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue MUSHROOM_MAX_LIGHT = BUILDER
+            .comment("Mushrooms on a Mushroom Bed grow only at this light level or darker. Open sky counts as light 15 by day",
+                    "and by night, so a bed needs a roof over it, like a cellar. Torches give 14 next to them, 1 less each block away.")
+            .defineInRange("mushroomMaxLight", 7, 0, 15);
+
+    public static final ModConfigSpec.IntValue TRUFFLE_MAX_LIGHT = BUILDER
+            .comment("Black Truffles on a Mushroom Bed grow only at this light level or darker.")
+            .defineInRange("truffleMaxLight", 3, 0, 15);
+
+    public static final ModConfigSpec.DoubleValue MUSHROOM_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each time a mushroom on a Mushroom Bed gets a random tick in the dark, that it grows a stage.",
+                    "A block gets a random tick about once a minute, so 0.35 ripens mushrooms in about 10 minutes.",
+                    "Black Truffles grow at half this chance, in about 20 minutes.")
+            .defineInRange("mushroomGrowthChance", 0.35, 0.0, 1.0);
+
     public static final ModConfigSpec.IntValue FERTILIZER_HARVESTS = BUILDER
             .comment("How many harvests Growth, Quality and Yield Fertilizer last in the soil.")
             .defineInRange("fertilizerHarvests", 3, 1, 5);

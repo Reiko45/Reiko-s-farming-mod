@@ -1,0 +1,7 @@
+{
+  "parent": "reikosfarming:block/mushroom_crop_stage3",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "mushroom": "minecraft:block/red_mushroom"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "__comment": "Template for a mushroom on a Mushroom Bed, growth stage 1. Children set #mushroom.",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#mushroom"
+  },
+  "elements": [
+    {
+      "from": [2.5, 0, 8],
+      "to": [13.5, 11, 8],
+      "shade": false,
+      "rotation": {
+        "origin": [8, 0, 8],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#mushroom"
+        },
+        "south": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#mushroom"
+        }
+      }
+    },
+    {
+      "from": [8, 0, 2.5],
+      "to": [8, 11, 13.5],
+      "shade": false,
+      "rotation": {
+        "origin": [8, 0, 8],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#mushroom"
+        },
+        "west": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#mushroom"
+        }
+      }
+    },
+    {
+      "from": [1.0, 0, 11],
+      "to": [7.0, 6, 11],
+      "shade": false,
+      "rotation": {
+        "origin": [4, 0, 11],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#mushroom"
+        },
+        "south": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#mushroom"
+        }
+      }
+    },
+    {
+      "from": [4, 0, 8.0],
+      "to": [4, 6, 14.0],
+      "shade": false,
+      "rotation": {
+        "origin": [4, 0, 11],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#mushroom"
+        },
+        "west": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#mushroom"
+        }
+      }
+    }
+  ]
+}

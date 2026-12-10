@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
@@ -80,5 +81,12 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.Blocks.GREENHOUSE_GLASS).add(ModRegistries.GREENHOUSE_GLASS.get());
         // Like vanilla glass: drips from water and lava above do not show through it.
         tag(BlockTags.IMPERMEABLE).add(ModRegistries.GREENHOUSE_GLASS.get());
+
+        // Mushrooms and truffles on Mushroom Beds are picked like crops (right-click, sickles, the
+        // Auto-Harvester), and truffles, being food, can come out silver or gold. They stay out of
+        // #minecraft:crops, so they don't catch blight, get watered or get tended by bees.
+        MushroomFarm.CROPS.forEach(crop -> harvestable.add(crop.get()));
+        qualityCrops.add(MushroomFarm.BLACK_TRUFFLE_CROP.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(MushroomFarm.MUSHROOM_BED.get());
     }
 }

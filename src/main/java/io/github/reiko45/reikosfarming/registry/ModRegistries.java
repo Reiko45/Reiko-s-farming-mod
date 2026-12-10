@@ -37,6 +37,7 @@ import io.github.reiko45.reikosfarming.item.ProduceCrateItem;
 import io.github.reiko45.reikosfarming.item.SeedBagItem;
 import io.github.reiko45.reikosfarming.item.SickleItem;
 import io.github.reiko45.reikosfarming.item.WateringCanItem;
+import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.tractor.AttachmentItem;
 import io.github.reiko45.reikosfarming.tractor.AttachmentMenu;
@@ -402,6 +403,10 @@ public final class ModRegistries {
         for (HybridDishes.Dish dish : HybridDishes.ALL) {
             items.add(dish.item());
         }
+        // The Mushroom Bed with the other farm blocks, and the Black Truffle and its stew at the end.
+        items.add(items.indexOf(CROP_STICKS_ITEM) + 1, MushroomFarm.MUSHROOM_BED_ITEM);
+        items.add(MushroomFarm.BLACK_TRUFFLE);
+        items.add(MushroomFarm.TRUFFLE_MUSHROOM_STEW);
         return items;
     }
 
@@ -418,6 +423,7 @@ public final class ModRegistries {
         HybridDishes.bootstrap();
         Bees.bootstrap();
         Fertilizers.bootstrap();
+        MushroomFarm.bootstrap();
         SeedVaults.register(modEventBus);
         Grocer.register(modEventBus);
         BLOCKS.register(modEventBus);
