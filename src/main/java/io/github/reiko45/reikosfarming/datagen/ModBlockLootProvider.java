@@ -8,6 +8,7 @@ import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
@@ -72,6 +73,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                 .add(LootItem.lootTableItem(vault)
                         .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
                                 .include(SeedVaults.CONTENTS.get()))))));
+
+        // The tray's water spills when it is broken; the controller checks again wherever it goes.
+        dropSelf(IndoorFarming.HYDROPONIC_TRAY.get());
+        dropSelf(IndoorFarming.GREENHOUSE_CONTROLLER.get());
 
         // The trough drops itself; the feed in it spills out (see FeedingTroughBlock.onRemove).
         dropSelf(Livestock.FEEDING_TROUGH.get());

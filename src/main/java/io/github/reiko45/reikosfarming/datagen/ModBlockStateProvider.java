@@ -15,6 +15,10 @@ import io.github.reiko45.reikosfarming.irrigation.IrrigationPipeBlock;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizedFarmlandBlock;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizerType;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.greenhouse.GreenhouseControllerBlock;
+import io.github.reiko45.reikosfarming.greenhouse.GreenhouseStatus;
+import io.github.reiko45.reikosfarming.greenhouse.HydroponicTrayBlock;
+import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.livestock.FeedingTroughBlock;
@@ -189,6 +193,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         livestock();
         dryingRack();
         fishFeeder();
+        indoorFarming();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -217,6 +222,84 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                             .renderType("cutout"))
                     .build();
         });
+    }
+
+    /** The Hydroponic Tray and the Greenhouse Controller. */
+    private void indoorFarming() {
+        // Hydroponic Tray: a metal basin with clay pebbles in the bottom, and a tinted water surface
+        // (biome water colour, see ReikosFarmingClient) that rises in thirds. Full, the water is just
+        // under the rim, where the bottom of a crop's model sits.
+        int floor = HydroponicTrayBlock.FLOOR;
+        var tray = models().getBuilder("hydroponic_tray")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/hydroponic_tray_side"))
+                .texture("side", modLoc("block/hydroponic_tray_side"))
+                .texture("bottom", modLoc("block/hydroponic_tray_bottom"))
+                .texture("rim", modLoc("block/hydroponic_tray_rim"))
+                .texture("inside", modLoc("block/hydroponic_tray_inside"))
+                .texture("pebbles", modLoc("block/hydroponic_tray_pebbles"));
+        tray.element().from(0, 0, 0).to(16, floor, 16)
+                .allFaces((side, face) -> {
+                    face.texture(side == Direction.UP ? "#pebbles" : side == Direction.DOWN ? "#bottom" : "#side");
+                    if (side != Direction.UP) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+        trayWall(tray, 0, floor, 0, 16, 16, 1, Direction.NORTH);
+        trayWall(tray, 0, floor, 15, 16, 16, 16, Direction.SOUTH);
+        trayWall(tray, 0, floor, 1, 1, 16, 15, Direction.WEST);
+        trayWall(tray, 15, floor, 1, 16, 16, 15, Direction.EAST);
+        var trayParts = getMultipartBuilder(IndoorFarming.HYDROPONIC_TRAY.get()).part().modelFile(tray).addModel().end();
+        int[] waterHeights = {floor, 7, 11, 15};
+        for (int level = 1; level <= HydroponicTrayBlock.MAX_LEVEL; level++) {
+            var water = models().getBuilder("hydroponic_tray_water" + level)
+                    .texture("particle", mcLoc("block/water_still"))
+                    .texture("water", mcLoc("block/water_still"))
+                    .renderType("translucent")
+                    .element().from(1, floor, 1).to(15, waterHeights[level], 15)
+                    .face(Direction.UP).texture("#water").tintindex(0).end()
+                    .end();
+            trayParts.part().modelFile(water).addModel().condition(HydroponicTrayBlock.WATER, level).end();
+        }
+        simpleBlockItem(IndoorFarming.HYDROPONIC_TRAY.get(), tray);
+
+        // Greenhouse Controller: a white metal cabinet with vents, its screen lit red, amber or green.
+        ModelFile[] controllers = new ModelFile[GreenhouseStatus.values().length];
+        for (GreenhouseStatus status : GreenhouseStatus.values()) {
+            controllers[status.ordinal()] = models().orientable("greenhouse_controller_" + status.getSerializedName(),
+                    modLoc("block/greenhouse_controller_side"), modLoc("block/greenhouse_controller_front_" + status.getSerializedName()),
+                    modLoc("block/greenhouse_controller_top"));
+        }
+        getVariantBuilder(IndoorFarming.GREENHOUSE_CONTROLLER.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(controllers[state.getValue(GreenhouseControllerBlock.STATUS).ordinal()])
+                .rotationY(yRotation(state.getValue(GreenhouseControllerBlock.FACING)))
+                .build());
+        simpleBlockItem(IndoorFarming.GREENHOUSE_CONTROLLER.get(), controllers[GreenhouseStatus.WORKING.ordinal()]);
+    }
+
+    /**
+     * One wall of the tray's basin: {@code #side} outside (hidden against a full block), {@code #rim}
+     * on top and {@code #inside} facing in.
+     */
+    private static void trayWall(BlockModelBuilder model, float x1, float y1, float z1, float x2, float y2, float z2, Direction outside) {
+        model.element().from(x1, y1, z1).to(x2, y2, z2)
+                .allFaces((side, face) -> {
+                    if (side == Direction.UP) {
+                        face.texture("#rim").cullface(Direction.UP);
+                    } else if (side == outside) {
+                        face.texture("#side").cullface(side);
+                    } else if (side == outside.getOpposite()) {
+                        face.texture("#inside");
+                    } else {
+                        // The ends of a wall: inside the next wall or flush with the block's edge.
+                        face.texture("#side");
+                        if (onEdge(side, x1, y1, z1, x2, y2, z2)) {
+                            face.cullface(side);
+                        }
+                    }
+                })
+                .end();
     }
 
     /** The Feeding Trough and the Silo. */

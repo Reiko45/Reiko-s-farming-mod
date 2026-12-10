@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "L": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "pattern": [
+    "C C",
+    "CLC",
+    "CCC"
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:hydroponic_tray"
+  }
+}

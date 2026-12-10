@@ -69,10 +69,15 @@ src/main/java/io/github/reiko45/reikosfarming/
   item/FertilizerItem.java    fertilizer (3x3 bone meal for crops)
   block/ScarecrowBlock.java, feature/Scarecrows.java  the scarecrow and what it guards
   block/GreenhouseGlassBlock.java, feature/Greenhouse.java  greenhouse glass and its growth boost
+  greenhouse/                 indoor farming: the Hydroponic Tray and its water, the Greenhouse Controller and
+                              its check of the greenhouse (GreenhouseScan.java)
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
   livestock/                  the livestock barn: the Feeding Trough and the stackable Silo
+  drying/                     the Drying Rack, its drying recipe type and the dried goods
+                              (client/DryingRackRenderer.java draws what lies on a rack)
+  pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester): hitching,
@@ -220,6 +225,7 @@ collector can water several fields.
 - Water reaches 64 pipes from a tank (`irrigationPipeLength`, counted along the shortest way).
   Pipes hold no water themselves: sprinklers drink straight from the nearest tanks, and move on to
   the next tank when one runs dry. Breaking a pipe cuts off everything past it.
+- Hydroponic Trays on or beside a pipe fill themselves from it, the same way.
 - Any water tank works at the far end: a Rain Collector or another mod's tank.
   Other mods' machines can also take water out of the pipes or pump it in; it goes into the tanks.
 - Right-click a pipe with an empty hand to see how many tanks it reaches and how much water they hold.
@@ -317,6 +323,34 @@ the Seed Maker gives twice as many and works on its own.
   Carrots and potatoes are their own seed, so it leaves them alone.
 - Recipe: an iron ingot over a grindstone in planks (` I ` / `PGP` / `PPP`), unlocked by any crop.
 
+### Drying Rack
+
+A low wooden table with a string mesh for drying the harvest in the open air. Dried goods are
+quick, filling snacks and go into Granola Bars and Herbal Tea.
+
+- Right-click with fruit, herbs, grain or kelp to lay one on it; it holds four, and they show on the
+  mesh. Right-click with an empty hand to take the dried goods off, or sneak to take everything
+  off. Empty-handed, it also says how long is left.
+- What dries into what (`reikosfarming:drying` recipes, so data packs can add more):
+  - fruit and berries (`reikosfarming:dryable_fruits`: apples, melon slices, sweet and glow berries,
+    `c:fruits` and `c:berries`) into Dried Fruit, 2 minutes;
+  - grain (`reikosfarming:dryable_grains`: wheat and `c:grain`) into Dried Grain, 2 minutes;
+  - herbs (`reikosfarming:dryable_herbs`: dandelions and HarvestCraft's spice leaf, tea leaf and
+    nettles) into Dried Herbs, 1 minute;
+  - kelp into Dried Kelp, 1 minute.
+- With HarvestCraft 2 Food Extended, grapes dry into its Raisins instead of Dried Fruit, so its
+  raisin recipes work. With Food Core, raw beef, chicken, pork, mutton, rabbit and fish dry into its
+  Jerky in 3 minutes.
+- Drying is twice as fast in a hot, dry biome (desert, badlands, savanna) and again faster over
+  heat: a lit campfire, fire or magma block one or two blocks below. Up to 3x in all.
+- Rain or snow falling on it pauses drying. Under a roof it keeps going.
+- Hoppers can lay things on it and take the dried goods off. Comparators read how many are dry.
+  Broken, it drops what is on it.
+- Granola Bar: 2 Dried Grain, a Dried Fruit and a honey bottle make 3. Fills 6.
+- Herbal Tea: 2 Dried Herbs, sugar and water (in HarvestCraft's pot when Food Core is there,
+  otherwise with a water bucket). Gives Regeneration for 10 seconds.
+- Recipe: string over wooden slabs on sticks (`SSS` / `WWW` / `R R`), unlocked by any crop.
+
 ### Farmer's Almanac
 
 An in-game book with a page for every crop in the world: what to plant, how many growth stages,
@@ -367,6 +401,43 @@ anywhere up to 16 blocks above it, with nothing solid in between, is in a greenh
 - Other glass doesn't count unless a data pack adds it to the `reikosfarming:greenhouse_glass`
   block tag.
 - Recipe: 8 glass around bone meal makes 8 (`GGG` / `GBG` / `GGG`).
+
+### Hydroponic Tray
+
+A copper basin of water with clay pebbles in the bottom that grows crops without soil, indoors
+or out. Every crop grows on it (`#minecraft:crops` and HarvestCraft's crops, through the
+`reikosfarming:hydroponic_plants` block tag); flowers and saplings still need soil.
+
+- Plant seeds on it like on farmland. With water in it, crops grow as on wet farmland, and each
+  time one tries to grow and fails it gets another 25% chance (`hydroponicGrowthChance`).
+- It holds 2,000 mB (2 buckets) and uses 5 mB each time its crop tries to grow
+  (`hydroponicWaterUse`), about 100 mB for a crop of wheat. On a dry tray the crop stops growing.
+- Fill it with a water bucket, or set it on or beside an Irrigation Pipe, a Rain Collector or
+  another mod's tank: once a second it tops itself up from them. Trays side by side even their
+  water out, so one pipe feeds a whole bed.
+- Water only goes in. Pipes don't count trays as tanks, so sprinklers never drink a tray dry.
+- The water level shows inside it. Right-click with an empty hand to see how much it holds.
+  Comparators read it too.
+- Recipe: copper ingots around a clay ball (`C C` / `CLC` / `CCC`) makes 2.
+
+### Greenhouse Controller
+
+A white cabinet with a screen that checks the greenhouse its screen faces and runs its climate.
+Put it inside the greenhouse, or set it into a wall with the screen facing in.
+
+- Every 5 seconds it spreads out from the block in front of its screen through everything air
+  passes (air, crops, torches, water, open doors, trapdoors and gates). If that reaches open sky,
+  the greenhouse isn't sealed. Over 8,192 blocks of air (`greenhouseMaxSize`) counts as open too.
+- The screen shows **red** when it is open, **amber** when it is sealed but less than half the
+  roof is Greenhouse Glass, and **green** when it works. Comparators read 0, 7 or 15, so an open
+  door can ring an alarm.
+- While it works, climate control gives every crop inside another 15% chance to grow each time it
+  fails (`greenhouseControllerGrowthChance`), on top of the glass's own 25%. Several controllers in
+  one greenhouse don't add up.
+- Right-click with an empty hand for a report: whether it is sealed and where the air gets out
+  (shown with puffs of cloud), the size of the room and its roof, the crops inside, how many are
+  under glass, on wet farmland, in Hydroponic Trays, dry or too dark, and the growth bonus.
+- Recipe: iron around Greenhouse Glass over copper and redstone (`III` / `IGI` / `CRC`).
 
 ### Mushroom Bed and Black Truffles
 
@@ -523,6 +594,27 @@ A round metal tower that slowly turns spare crops into Animal Feed.
   how much feed is ready.
 - Broken, a block keeps its crops and feed, like a shulker box.
 - Recipe: six iron ingots around a barrel (`I I` / `IBI` / `I I`) make two, unlocked by Animal Feed.
+
+### Fish Feeder
+
+A feed box on a post that turns any pond into a fish farm. Put it in the water or on the bank.
+
+- Fill it with crops, seeds or Animal Feed (`reikosfarming:fish_food`): right-click with a stack,
+  or feed it with a hopper. It holds 256. Empty-handed, right-click shows the food, the fish and
+  how many more the pond has room for.
+- Every minute (`fishBreedTime`) it uses one food to breed two fish of the same kind within 4
+  blocks (`fishFeederRadius`), from 4 blocks below it to 2 above. A new fish of their kind hatches
+  between them; tropical fish mix their parents' colours. It breeds the kind with the fewest fish
+  first, so a mixed pond stays mixed.
+- A pond has room for one fish per 4 water blocks in reach, up to 24 (`fishPondMaxFish`).
+  A full pond stops breeding and saves the food.
+- Pond fish are cod, salmon, tropical fish and pufferfish (`reikosfarming:pond_fish` entity tag).
+  Bring the first pair in buckets.
+- Fishing in a fed pond (`pondFishing`) catches one of its own fish: one of the kind with the most,
+  nearest the hook. It always leaves a pair of each kind, and without spare fish you get the usual
+  catch. Breeding and catching together make a steady fish supply.
+- Comparators read how full it is. Broken, it drops its food.
+- Recipe: planks around a bowl on a wooden fence (`PBP` / ` F `), unlocked by catching a fish.
 
 ### Crossbreeding and hybrid crops
 

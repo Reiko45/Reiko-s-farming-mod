@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.irrigation;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
+import io.github.reiko45.reikosfarming.greenhouse.HydroponicTrayBlock;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -81,7 +82,7 @@ public final class IrrigationNetwork {
                         queue.add(next);
                         lengths.add(length + 1);
                     }
-                } else if (!(nextState.getBlock() instanceof SprinklerBlock) && tankSpots.add(next)) {
+                } else if (!drinksFromPipes(nextState) && tankSpots.add(next)) {
                     IFluidHandler tank = level.getCapability(Capabilities.FluidHandler.BLOCK, next, nextState, null,
                             side.getOpposite());
                     if (tank != null) {
@@ -91,6 +92,14 @@ public final class IrrigationNetwork {
             }
         }
         return tanks;
+    }
+
+    /**
+     * Sprinklers and Hydroponic Trays take water from pipes and never give any back, so the pipes
+     * don't count them as tanks (a tray's water stays in the tray).
+     */
+    private static boolean drinksFromPipes(BlockState state) {
+        return state.getBlock() instanceof SprinklerBlock || state.getBlock() instanceof HydroponicTrayBlock;
     }
 
     /** How many tanks the pipe at {@code pipe} reaches, and how much water they hold in all, in mB. */

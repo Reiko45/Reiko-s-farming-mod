@@ -23,6 +23,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.irrigation.IrrigationNetwork;
 import io.github.reiko45.reikosfarming.irrigation.IrrigationPipeBlock;
 import io.github.reiko45.reikosfarming.item.AlmanacItem;
@@ -412,6 +413,8 @@ public final class ModRegistries {
         items.addAll(items.indexOf(HARVESTER) + 1, TractorUpgrades.ITEMS);
         // The Feeding Trough and Silo after the Auto-Harvester, with the other farm machines.
         items.addAll(items.indexOf(AUTO_HARVESTER_ITEM) + 1, Livestock.ITEMS);
+        // The Hydroponic Tray and Greenhouse Controller after the Greenhouse Glass.
+        items.addAll(items.indexOf(GREENHOUSE_GLASS_ITEM) + 1, IndoorFarming.ITEMS);
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             items.add(hybrid.seeds());
             items.add(hybrid.produce());
@@ -452,6 +455,7 @@ public final class ModRegistries {
         Livestock.register(modEventBus);
         Drying.register(modEventBus);
         FishPonds.register(modEventBus);
+        IndoorFarming.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
