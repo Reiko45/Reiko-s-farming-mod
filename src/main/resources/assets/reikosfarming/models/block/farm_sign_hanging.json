@@ -1,0 +1,40 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "reikosfarming:block/farm_sign",
+    "board": "reikosfarming:block/farm_sign"
+  },
+  "elements": [
+    {
+      "name": "board", "from": [0, 2, 7], "to": [16, 14, 9],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 12], "texture": "#board"},
+        "south": {"uv": [0, 0, 16, 12], "texture": "#board"},
+        "east": {"uv": [0, 0, 2, 12], "texture": "#board"},
+        "west": {"uv": [14, 0, 16, 12], "texture": "#board"},
+        "up": {"uv": [0, 12, 16, 14], "texture": "#board"},
+        "down": {"uv": [0, 12, 16, 14], "texture": "#board"}
+      }
+    },
+    {
+      "name": "rope", "from": [2.5, 14, 7.5], "to": [3.5, 16, 8.5],
+      "faces": {
+        "north": {"uv": [0, 14, 1, 16], "texture": "#board"},
+        "south": {"uv": [0, 14, 1, 16], "texture": "#board"},
+        "east": {"uv": [0, 14, 1, 16], "texture": "#board"},
+        "west": {"uv": [0, 14, 1, 16], "texture": "#board"},
+        "up": {"uv": [0, 14, 1, 15], "texture": "#board", "cullface": "up"}
+      }
+    },
+    {
+      "name": "rope", "from": [12.5, 14, 7.5], "to": [13.5, 16, 8.5],
+      "faces": {
+        "north": {"uv": [0, 14, 1, 16], "texture": "#board"},
+        "south": {"uv": [0, 14, 1, 16], "texture": "#board"},
+        "east": {"uv": [0, 14, 1, 16], "texture": "#board"},
+        "west": {"uv": [0, 14, 1, 16], "texture": "#board"},
+        "up": {"uv": [0, 14, 1, 15], "texture": "#board", "cullface": "up"}
+      }
+    }
+  ]
+}

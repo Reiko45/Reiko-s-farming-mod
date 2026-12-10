@@ -66,14 +66,20 @@ public final class AttachmentHitching {
         return true;
     }
 
-    /** The driver's key: lowers or raises whatever's hitched to the tractor they're driving. */
+    /**
+     * The driver's key: lowers or raises whatever's hitched to the tractor they're driving, or with nothing on its tow
+     * ball but a Farm Trailer, unhitches that.
+     */
     public static void toggleFromSeat(Player player) {
         if (!(player.getVehicle() instanceof CarEntity car) || !AttachmentEntity.isTractor(car) || car.getControllingPassenger() != player) {
             return;
         }
         AttachmentEntity attachment = AttachmentEntity.of(car);
         if (attachment == null) {
-            player.displayClientMessage(Component.translatable("attachment.reikosfarming.none"), true);
+            // Nothing to lower: the key unhitches a Farm Trailer instead, if one's on the ball.
+            if (!FarmTrailers.unhitchFromSeat(car, player)) {
+                player.displayClientMessage(Component.translatable("attachment.reikosfarming.none"), true);
+            }
             return;
         }
         attachment.toggle(player);

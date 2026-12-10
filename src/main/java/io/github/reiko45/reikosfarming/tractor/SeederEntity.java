@@ -24,8 +24,8 @@ import org.jetbrains.annotations.Nullable;
 /**
  * A seeder on a Farm Tractor: a seed box over three openers and press wheels. Lowered, it sows the empty farmland it
  * passes over, three rows at a time (five with wings), from the seeds in its box (nine slots, any mix: it uses the first
- * that will grow there), and once those run out, from seeds in the tractor's toolbox. It takes the same seeds a Seed Bag
- * does.
+ * that will grow there), and once those run out, from seeds in the tractor's toolbox, then in the
+ * {@link FarmTrailerEntity Farm Trailer} towed behind it. It takes the same seeds a Seed Bag does.
  */
 public class SeederEntity extends StorageAttachmentEntity {
     public static final int ROWS = 1;
@@ -69,6 +69,12 @@ public class SeederEntity extends StorageAttachmentEntity {
         return Component.translatable("attachment.reikosfarming.seeder.lowered");
     }
 
+    /** Just behind the seed box and press wheels. */
+    @Override
+    public double rearHitch() {
+        return 10.0 / 16.0;
+    }
+
     @Override
     public float spinPerBlock() {
         return 1.0F / WHEEL_RADIUS;
@@ -77,7 +83,8 @@ public class SeederEntity extends StorageAttachmentEntity {
     @Override
     protected boolean canWork(Player driver) {
         ToolboxEntity toolbox = toolbox();
-        if (storage().isEmpty() && (toolbox == null || !hasSeeds(toolbox.storage()))) {
+        FarmTrailerEntity trailer = trailer();
+        if (storage().isEmpty() && (toolbox == null || !hasSeeds(toolbox.storage())) && (trailer == null || !hasSeeds(trailer.bed()))) {
             if (!saidEmpty) {
                 driver.displayClientMessage(Component.translatable("attachment.reikosfarming.seeder.empty"), true);
                 saidEmpty = true;
@@ -100,7 +107,7 @@ public class SeederEntity extends StorageAttachmentEntity {
 
     /**
      * Sows the farmland at {@code ground}, if nothing's growing there, with the first seeds in the box that grow on it, or
-     * else the first in the tractor's toolbox.
+     * else the first in the tractor's toolbox, or else the first in the trailer.
      */
     @Override
     protected boolean work(ServerLevel level, BlockPos ground, Player driver) {
@@ -112,6 +119,10 @@ public class SeederEntity extends StorageAttachmentEntity {
         ToolboxEntity toolbox = toolbox();
         if (sown == null && toolbox != null) {
             sown = sowFrom(toolbox.storage(), level, spot, driver);
+        }
+        FarmTrailerEntity trailer = trailer();
+        if (sown == null && trailer != null) {
+            sown = sowFrom(trailer.bed(), level, spot, driver);
         }
         return sown != null && sown;
     }

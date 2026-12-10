@@ -21,7 +21,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * A harvester on a Farm Tractor: a header with a turning reel, and a bin of 27 slots behind it. Lowered, it harvests
  * and replants the ripe crops it passes over, three rows at a time (five with wings), the same way right-click
  * harvesting does (unripe crops are left to grow), and keeps the produce in its bin. Once the bin is full the rest goes
- * in the tractor's toolbox, if it has one; when neither has an empty slot left it stops and says so.
+ * into the {@link FarmTrailerEntity Farm Trailer} towed behind it, if there is one, and then the tractor's toolbox, if it
+ * has one; when none has an empty slot left it stops and says so.
  */
 public class HarvesterEntity extends StorageAttachmentEntity {
     public static final int ROWS = 3;
@@ -61,15 +62,22 @@ public class HarvesterEntity extends StorageAttachmentEntity {
         return Component.translatable("attachment.reikosfarming.harvester.lowered");
     }
 
+    /** On the back of the bin. */
+    @Override
+    public double rearHitch() {
+        return 18.0 / 16.0;
+    }
+
     @Override
     public float spinPerBlock() {
         return 1.0F / REEL_RADIUS;
     }
 
-    /** Whether there's an empty slot for what it picks: in its bin, or in the tractor's toolbox. */
+    /** Whether there's an empty slot for what it picks: in its bin, the Farm Trailer behind, or the tractor's toolbox. */
     private boolean hasRoom() {
         ToolboxEntity toolbox = toolbox();
-        return hasEmptySlot() || toolbox != null && hasEmptySlot(toolbox.storage());
+        FarmTrailerEntity trailer = trailer();
+        return hasEmptySlot() || trailer != null && hasEmptySlot(trailer.bed()) || toolbox != null && hasEmptySlot(toolbox.storage());
     }
 
     @Override
@@ -94,10 +102,14 @@ public class HarvesterEntity extends StorageAttachmentEntity {
             return false;
         }
         ToolboxEntity toolbox = toolbox();
+        FarmTrailerEntity trailer = trailer();
         return RightClickHarvest.harvest(level, crop, state, driver, ItemStack.EMPTY, stack -> {
             ItemStack left = storage().addItem(stack);
+            if (!left.isEmpty() && trailer != null) {
+                left = trailer.load(left); // the bin's full: it spills into the trailer behind
+            }
             if (!left.isEmpty() && toolbox != null) {
-                left = toolbox.storage().addItem(left); // the bin's full: the toolbox takes the overflow
+                left = toolbox.storage().addItem(left); // and once that's full too, the toolbox takes the overflow
             }
             if (!left.isEmpty()) {
                 Block.popResource(level, crop, left); // the last few that didn't fit

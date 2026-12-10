@@ -29,6 +29,8 @@ import io.github.reiko45.reikosfarming.item.AnimalFeedItem;
 import io.github.reiko45.reikosfarming.item.CropSprayItem;
 import io.github.reiko45.reikosfarming.item.SprayerItem;
 import io.github.reiko45.reikosfarming.disease.CropHealth;
+import io.github.reiko45.reikosfarming.sign.FarmSigns;
+import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -406,8 +408,11 @@ public final class ModRegistries {
         // Apiary with the other farm blocks.
         items.addAll(items.indexOf(FERTILIZER) + 1, Fertilizers.ALL);
         items.add(items.indexOf(SCARECROW_ITEM) + 1, Bees.APIARY_ITEM);
-        // The tractor's upgrades after its attachments.
+        // The tractor's upgrades after its attachments, and the Farm Trailer after them.
         items.addAll(items.indexOf(HARVESTER) + 1, TractorUpgrades.ITEMS);
+        items.add(items.indexOf(TractorUpgrades.WING_KIT) + 1, FarmTrailers.ITEM);
+        // The Farm Sign beside the Produce Crate: both label what's in them.
+        items.add(items.indexOf(PRODUCE_CRATE_ITEM) + 1, FarmSigns.FARM_SIGN_ITEM);
         // The Feeding Trough and Silo after the Auto-Harvester, with the other farm machines.
         items.addAll(items.indexOf(AUTO_HARVESTER_ITEM) + 1, Livestock.ITEMS);
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
@@ -442,6 +447,8 @@ public final class ModRegistries {
         SeedVaults.register(modEventBus);
         Grocer.register(modEventBus);
         TractorUpgrades.register(modEventBus);
+        FarmTrailers.register(modEventBus);
+        FarmSigns.bootstrap();
         Livestock.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);

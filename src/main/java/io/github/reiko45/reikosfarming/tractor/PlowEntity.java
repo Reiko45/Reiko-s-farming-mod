@@ -40,6 +40,12 @@ public class PlowEntity extends AttachmentEntity {
         return Component.translatable("attachment.reikosfarming.plow.lowered");
     }
 
+    /** Just behind the moldboards. */
+    @Override
+    public double rearHitch() {
+        return 6.0 / 16.0;
+    }
+
     /** Turns the ground at {@code ground} into farmland, clearing grass and flowers off it, if it can and may. */
     @Override
     protected boolean work(ServerLevel level, BlockPos ground, Player driver) {
