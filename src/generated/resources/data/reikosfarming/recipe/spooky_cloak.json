@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "minecraft:spider_eye"
+    },
+    "W": {
+      "item": "minecraft:black_wool"
+    }
+  },
+  "pattern": [
+    "WEW",
+    "WWW",
+    "W W"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:spooky_cloak"
+  }
+}

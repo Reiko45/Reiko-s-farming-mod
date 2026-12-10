@@ -7,6 +7,7 @@ import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
@@ -49,5 +50,13 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(MushroomFarm.BLACK_TRUFFLE.get());
         basicItem(MushroomFarm.TRUFFLE_MUSHROOM_STEW.get());
         Drying.GOODS.forEach(item -> basicItem(item.get()));
+        // The Spore Jar fills up with the colour of the spores in it (see ReikosFarmingClient).
+        var sporeJar = basicItem(MushroomFarm.SPORE_JAR.get());
+        String[] spores = {"brown", "red", "truffle"};
+        for (int i = 0; i < spores.length; i++) {
+            var filled = basicItem(ReikosFarming.id("spore_jar_" + spores[i]));
+            sporeJar.override().predicate(ReikosFarming.id("spores"), i + 1).model(filled).end();
+        }
+        ScarecrowOutfits.ALL.forEach(outfit -> basicItem(outfit.get()));
     }
 }

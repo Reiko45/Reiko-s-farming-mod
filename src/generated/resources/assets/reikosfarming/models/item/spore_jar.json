@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "reikosfarming:item/spore_jar_brown",
+      "predicate": {
+        "reikosfarming:spores": 1.0
+      }
+    },
+    {
+      "model": "reikosfarming:item/spore_jar_red",
+      "predicate": {
+        "reikosfarming:spores": 2.0
+      }
+    },
+    {
+      "model": "reikosfarming:item/spore_jar_truffle",
+      "predicate": {
+        "reikosfarming:spores": 3.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "reikosfarming:item/spore_jar"
+  }
+}

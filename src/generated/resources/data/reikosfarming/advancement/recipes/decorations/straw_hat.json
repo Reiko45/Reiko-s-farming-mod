@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_scarecrow": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:scarecrow"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:straw_hat"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_scarecrow"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:straw_hat"
+    ]
+  }
+}

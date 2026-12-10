@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-10T23:22:09.341035369	Item Models: reikosfarming
+// 1.21.1	2026-12-10T23:37:33.815226357	Item Models: reikosfarming
 4d80cee53a9bcd1bcd23182b780f7e0f5dcd7227 assets/reikosfarming/models/item/animal_feed.json
 a680e797167263055d000f2df477f6ba2e7e6e01 assets/reikosfarming/models/item/baked_butterspud.json
 93d583ce526087f644d3b85374d192f911bf161e assets/reikosfarming/models/item/black_truffle.json
@@ -27,10 +27,12 @@ cdb4b71a3b3b3804d049f57960f889bddb91fbbc assets/reikosfarming/models/item/harves
 1d8bb882c2a32192ab2880e1d41829baec418091 assets/reikosfarming/models/item/herbal_tea.json
 97625c720e2d0bc3458c5d8f2b5857de34b7dffe assets/reikosfarming/models/item/hybrid_harvest_stew.json
 20c36430b46c7c8634c33f0f21d616a3af8dcdf8 assets/reikosfarming/models/item/iron_sickle.json
+37334f8e9fe6ffa3a84f093492051978d90f5834 assets/reikosfarming/models/item/lantern_hat.json
 957deebd0674a02cf61a47bfacbe8feb92ca7e99 assets/reikosfarming/models/item/moonberry.json
 788519ce2d3ab48d84aced3550abe3ff673855ad assets/reikosfarming/models/item/moonberry_pie.json
 fc1368750a52643d1a490947031f03a3f77f395c assets/reikosfarming/models/item/moonberry_seeds.json
 15b326b9ce690a847e3c033b42d198267ab47128 assets/reikosfarming/models/item/netherite_sickle.json
+9a912f7427c6bab6650804e33b04363890f72326 assets/reikosfarming/models/item/pest_poncho.json
 6e1e6397ad3d7c6807ffbaa0cc225b38a6ca9fce assets/reikosfarming/models/item/plow.json
 20156363154b25848c6e50f1d723a55ecaf900ed assets/reikosfarming/models/item/quality_fertilizer.json
 28005ad7e5dfe3363c7a35db371313f8249b6920 assets/reikosfarming/models/item/rosy_hash_browns.json
@@ -44,7 +46,13 @@ ebbcae11021912de8e4b209e72c5e97a33b96df9 assets/reikosfarming/models/item/shiny_
 600be1af333b480258b7f7213610d79982b77ae7 assets/reikosfarming/models/item/shiny_moonberry_seeds.json
 1abe62ea767d4ed2c0a8cad898fa3d960c9ad3bf assets/reikosfarming/models/item/shiny_rosy_spud_seeds.json
 3e60be98f42b0f62ea95d29aa73ccae1cd45312e assets/reikosfarming/models/item/shiny_sunroot_seeds.json
+a110825ee6426ea40d702f50db797500be76db2a assets/reikosfarming/models/item/spooky_cloak.json
+5bd9e19b5fab1f9df6309ef22d1d7fac32f8fa6b assets/reikosfarming/models/item/spore_jar.json
+57bb42902903fb8b7a39e932a774850711fea3f1 assets/reikosfarming/models/item/spore_jar_brown.json
+acb9824da5d1795e155530e3a7f427c6fd0876c5 assets/reikosfarming/models/item/spore_jar_red.json
+d2c79a2ecd4e1054cefec5cb9030e86734df1621 assets/reikosfarming/models/item/spore_jar_truffle.json
 1a9669d8f03dded08d6c894661b49b408f1f9eaa assets/reikosfarming/models/item/sprayer.json
+16fe968763f0988fb684d6746520051300be2848 assets/reikosfarming/models/item/straw_hat.json
 ec367d66a6845ea0b6759fe435f189c5c357919a assets/reikosfarming/models/item/sunroot.json
 ef2343809f7d0824acde865c159598364c85e725 assets/reikosfarming/models/item/sunroot_seeds.json
 3d4ec7b3a455881131357dbf9f1c5abb8a09178c assets/reikosfarming/models/item/sunroot_soup.json
