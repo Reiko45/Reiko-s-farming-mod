@@ -1,0 +1,33 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/hydroponic_tray"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hydroponic_tray_water1"
+      },
+      "when": {
+        "water": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hydroponic_tray_water2"
+      },
+      "when": {
+        "water": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hydroponic_tray_water3"
+      },
+      "when": {
+        "water": "3"
+      }
+    }
+  ]
+}

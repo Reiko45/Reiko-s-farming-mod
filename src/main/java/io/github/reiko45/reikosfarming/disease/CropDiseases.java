@@ -1,10 +1,12 @@
 package io.github.reiko45.reikosfarming.disease;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.feature.Scarecrows;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,7 +35,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * growing. Blight spreads to the crops around it ({@code cropDiseaseSpreadChance} each time it
  * would grow); pests spread half as fast but eat the crop back a stage at a time, and eat a sprout
  * to nothing. A {@link io.github.reiko45.reikosfarming.item.SprayerItem Sprayer} cures both and
- * protects the crops it sprays for a while ({@code cropSprayProtection}).
+ * protects the crops it sprays for a while ({@code cropSprayProtection}). Pests stay away from crops
+ * near a scarecrow in a Pest Poncho, and leave any they were on.
  *
  * <p>Which crops are sick is kept per chunk in a {@link CropHealth} data attachment, and sent to
  * players who can see the chunk so their client can show spores and bugs.
@@ -82,9 +85,15 @@ public final class CropDiseases {
         return entry != null && entry.isProtected(level.getGameTime());
     }
 
-    /** Makes the crop at {@code pos} sick, unless it is protected or can't get sick. Returns whether it did. */
+    /**
+     * Makes the crop at {@code pos} sick, unless it is protected or can't get sick. Pests can't
+     * settle near a scarecrow in a Pest Poncho. Returns whether it did.
+     */
     public static boolean infect(ServerLevel level, BlockPos pos, Affliction affliction) {
         if (!canGetSick(level.getBlockState(pos)) || isProtected(level, pos) || getAffliction(level, pos) != null) {
+            return false;
+        }
+        if (affliction == Affliction.PESTS && Scarecrows.keepsPestsAway(level, pos)) {
             return false;
         }
         LevelChunk chunk = level.getChunkAt(pos);
@@ -162,6 +171,12 @@ public final class CropDiseases {
             if (catchChance > 0 && random.nextDouble() < catchChance * crowding(level, pos, state) && !isProtected(level, pos)) {
                 return infect(level, pos, random.nextBoolean() ? Affliction.BLIGHT : Affliction.PESTS);
             }
+            return false;
+        }
+        if (affliction == Affliction.PESTS && Scarecrows.keepsPestsAway(level, pos)) {
+            // A scarecrow in a Pest Poncho was set up nearby since: the bugs leave, and the crop grows on.
+            forget(level, pos);
+            level.sendParticles(ParticleTypes.POOF, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, 3, 0.2, 0.2, 0.2, 0.0);
             return false;
         }
         double spread = Config.CROP_DISEASE_SPREAD_CHANCE.get() * (affliction == Affliction.PESTS ? 0.5 : 1.0);

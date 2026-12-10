@@ -22,6 +22,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.irrigation.IrrigationNetwork;
 import io.github.reiko45.reikosfarming.irrigation.IrrigationPipeBlock;
 import io.github.reiko45.reikosfarming.item.AlmanacItem;
@@ -40,6 +41,7 @@ import io.github.reiko45.reikosfarming.item.SeedBagItem;
 import io.github.reiko45.reikosfarming.item.SickleItem;
 import io.github.reiko45.reikosfarming.item.WateringCanItem;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
+import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.tractor.AttachmentItem;
@@ -249,6 +251,7 @@ public final class ModRegistries {
     public static final DeferredBlock<ScarecrowBlock> SCARECROW = BLOCKS.register("scarecrow",
             () -> new ScarecrowBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_ORANGE)
+                    .lightLevel(ScarecrowOutfits::lightLevel)
                     .strength(1.0F)
                     .sound(SoundType.WOOD)
                     .noOcclusion()
@@ -415,6 +418,8 @@ public final class ModRegistries {
         items.add(items.indexOf(PRODUCE_CRATE_ITEM) + 1, FarmSigns.FARM_SIGN_ITEM);
         // The Feeding Trough and Silo after the Auto-Harvester, with the other farm machines.
         items.addAll(items.indexOf(AUTO_HARVESTER_ITEM) + 1, Livestock.ITEMS);
+        // The Hydroponic Tray and Greenhouse Controller after the Greenhouse Glass.
+        items.addAll(items.indexOf(GREENHOUSE_GLASS_ITEM) + 1, IndoorFarming.ITEMS);
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             items.add(hybrid.seeds());
             items.add(hybrid.produce());
@@ -427,6 +432,9 @@ public final class ModRegistries {
         items.add(items.indexOf(CROP_STICKS_ITEM) + 1, MushroomFarm.MUSHROOM_BED_ITEM);
         items.add(MushroomFarm.BLACK_TRUFFLE);
         items.add(MushroomFarm.TRUFFLE_MUSHROOM_STEW);
+        // The Spore Jar with the other hand tools, and the scarecrow's outfits right after it.
+        items.add(items.indexOf(SEED_BAG) + 1, MushroomFarm.SPORE_JAR);
+        items.addAll(items.indexOf(SCARECROW_ITEM) + 1, ScarecrowOutfits.ALL);
         return items;
     }
 
@@ -444,12 +452,14 @@ public final class ModRegistries {
         Bees.bootstrap();
         Fertilizers.bootstrap();
         MushroomFarm.bootstrap();
+        ScarecrowOutfits.bootstrap();
         SeedVaults.register(modEventBus);
         Grocer.register(modEventBus);
         TractorUpgrades.register(modEventBus);
         FarmTrailers.register(modEventBus);
         FarmSigns.bootstrap();
         Livestock.register(modEventBus);
+        IndoorFarming.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

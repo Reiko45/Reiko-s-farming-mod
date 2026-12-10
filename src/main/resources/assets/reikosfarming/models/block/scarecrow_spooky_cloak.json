@@ -1,0 +1,80 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "reikosfarming:block/scarecrow_spooky_cloak",
+    "cloth": "reikosfarming:block/scarecrow_spooky_cloak"
+  },
+  "elements": [
+    {
+      "name": "cape",
+      "from": [2.5, 0.5, 10.4], "to": [13.5, 10.5, 11],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#cloth"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#cloth"},
+        "east": {"uv": [0, 0, 1, 16], "texture": "#cloth"},
+        "west": {"uv": [0, 0, 1, 16], "texture": "#cloth"}
+      }
+    },
+    {
+      "name": "mantle",
+      "from": [4, 8.25, 5.5], "to": [12, 10.75, 10.4],
+      "faces": {
+        "north": {"uv": [4, 5.25, 12, 7.75], "texture": "#cloth"},
+        "south": {"uv": [4, 5.25, 12, 7.75], "texture": "#cloth"},
+        "east": {"uv": [5.6, 5.25, 10.5, 7.75], "texture": "#cloth"},
+        "west": {"uv": [5.5, 5.25, 10.4, 7.75], "texture": "#cloth"},
+        "up": {"uv": [4, 5.5, 12, 10.4], "texture": "#cloth"},
+        "down": {"uv": [4, 5.6, 12, 10.5], "texture": "#cloth"}
+      }
+    },
+    {
+      "name": "left front flap",
+      "from": [4, 1.5, 5.4], "to": [5.5, 8.25, 6],
+      "faces": {
+        "north": {"uv": [10.5, 7.75, 12, 14.5], "texture": "#cloth"},
+        "south": {"uv": [4, 7.75, 5.5, 14.5], "texture": "#cloth"},
+        "east": {"uv": [10, 7.75, 10.6, 14.5], "texture": "#cloth"},
+        "west": {"uv": [5.4, 7.75, 6, 14.5], "texture": "#cloth"}
+      }
+    },
+    {
+      "name": "right front flap",
+      "from": [10.5, 1.5, 5.4], "to": [12, 8.25, 6],
+      "faces": {
+        "north": {"uv": [4, 7.75, 5.5, 14.5], "texture": "#cloth"},
+        "south": {"uv": [10.5, 7.75, 12, 14.5], "texture": "#cloth"},
+        "east": {"uv": [10, 7.75, 10.6, 14.5], "texture": "#cloth"},
+        "west": {"uv": [5.4, 7.75, 6, 14.5], "texture": "#cloth"}
+      }
+    },
+    {
+      "name": "hood back",
+      "from": [4.4, 10, 11], "to": [11.6, 15.25, 11.6],
+      "faces": {
+        "north": {"uv": [4.4, 0.75, 11.6, 6], "texture": "#cloth"},
+        "south": {"uv": [4.4, 0.75, 11.6, 6], "texture": "#cloth"},
+        "east": {"uv": [4.4, 0.75, 5.0, 6], "texture": "#cloth"},
+        "west": {"uv": [11, 0.75, 11.6, 6], "texture": "#cloth"},
+        "up": {"uv": [4.4, 11, 11.6, 11.6], "texture": "#cloth"}
+      }
+    },
+    {
+      "name": "hood left",
+      "from": [4.4, 10, 5.6], "to": [5, 15.25, 11],
+      "faces": {
+        "north": {"uv": [11, 0.75, 11.6, 6], "texture": "#cloth"},
+        "west": {"uv": [5.6, 0.75, 11.0, 6], "texture": "#cloth"},
+        "up": {"uv": [4.4, 5.6, 5, 11], "texture": "#cloth"}
+      }
+    },
+    {
+      "name": "hood right",
+      "from": [11, 10, 5.6], "to": [11.6, 15.25, 11],
+      "faces": {
+        "north": {"uv": [4.4, 0.75, 5.0, 6], "texture": "#cloth"},
+        "east": {"uv": [5, 0.75, 10.4, 6], "texture": "#cloth"},
+        "up": {"uv": [11, 5.6, 11.6, 11], "texture": "#cloth"}
+      }
+    }
+  ]
+}

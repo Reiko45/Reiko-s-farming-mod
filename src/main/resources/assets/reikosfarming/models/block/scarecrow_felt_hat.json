@@ -1,0 +1,31 @@
+{
+  "textures": {
+    "particle": "minecraft:block/brown_wool",
+    "hat": "minecraft:block/brown_wool"
+  },
+  "elements": [
+    {
+      "name": "hat brim",
+      "from": [3.5, 15, 3.5], "to": [12.5, 15.75, 12.5],
+      "faces": {
+        "north": {"uv": [3.5, 0, 12.5, 0.75], "texture": "#hat"},
+        "south": {"uv": [3.5, 0, 12.5, 0.75], "texture": "#hat"},
+        "east": {"uv": [3.5, 0, 12.5, 0.75], "texture": "#hat"},
+        "west": {"uv": [3.5, 0, 12.5, 0.75], "texture": "#hat"},
+        "up": {"uv": [3.5, 3.5, 12.5, 12.5], "texture": "#hat"},
+        "down": {"uv": [3.5, 3.5, 12.5, 12.5], "texture": "#hat"}
+      }
+    },
+    {
+      "name": "hat crown",
+      "from": [5.5, 15.75, 5.5], "to": [10.5, 18.5, 10.5],
+      "faces": {
+        "north": {"uv": [5.5, 0, 10.5, 2.75], "texture": "#hat"},
+        "south": {"uv": [5.5, 0, 10.5, 2.75], "texture": "#hat"},
+        "east": {"uv": [5.5, 0, 10.5, 2.75], "texture": "#hat"},
+        "west": {"uv": [5.5, 0, 10.5, 2.75], "texture": "#hat"},
+        "up": {"uv": [5.5, 5.5, 10.5, 10.5], "texture": "#hat"}
+      }
+    }
+  ]
+}

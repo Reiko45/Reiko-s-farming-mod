@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "reikosfarming:block/greenhouse_controller_front_open",
+    "side": "reikosfarming:block/greenhouse_controller_side",
+    "top": "reikosfarming:block/greenhouse_controller_top"
+  }
+}

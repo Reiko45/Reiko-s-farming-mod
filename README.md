@@ -68,7 +68,10 @@ src/main/java/io/github/reiko45/reikosfarming/
   block/CompostBinBlock.java  the compost bin
   item/FertilizerItem.java    fertilizer (3x3 bone meal for crops)
   block/ScarecrowBlock.java, feature/Scarecrows.java  the scarecrow and what it guards
+  scarecrow/                  the scarecrow's outfits: hats, coats and what each does
   block/GreenhouseGlassBlock.java, feature/Greenhouse.java  greenhouse glass and its growth boost
+  greenhouse/                 indoor farming: the Hydroponic Tray and its water, the Greenhouse Controller and
+                              its check of the greenhouse (GreenhouseScan.java)
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
@@ -80,7 +83,8 @@ src/main/java/io/github/reiko45/reikosfarming/
                               upgrades (Front Tank, Tractor Toolbox, Wing Kit), and the Farm Trailer it tows
   client/AttachmentClient.java, AttachmentRenderer.java, *Model.java  the attachments' models, screens and key
   cooking/                    the dishes made from the hybrid crops
-  mushroom/                   the Mushroom Bed, the mushrooms and Black Truffles that grow on it, the truffle stew
+  mushroom/                   the Mushroom Bed, the mushrooms and Black Truffles that grow on it, the truffle stew,
+                              spreading spores and the Spore Jar
   disease/                    crop diseases and pests: per-chunk crop health, spreading, syncing to clients
   item/SprayerItem.java, CropSprayItem.java  the sprayer and its refills
   client/DiseaseClient.java, client/particle/  the spores and bugs on sick crops
@@ -222,6 +226,7 @@ collector can water several fields.
 - Water reaches 64 pipes from a tank (`irrigationPipeLength`, counted along the shortest way).
   Pipes hold no water themselves: sprinklers drink straight from the nearest tanks, and move on to
   the next tank when one runs dry. Breaking a pipe cuts off everything past it.
+- Hydroponic Trays on or beside a pipe fill themselves from it, the same way.
 - Any water tank works at the far end: a Rain Collector or another mod's tank.
   Other mods' machines can also take water out of the pipes or pump it in; it goes into the tanks.
 - Right-click a pipe with an empty hand to see how many tanks it reaches and how much water they hold.
@@ -378,6 +383,25 @@ grass and farmer villagers still harvest.
   instead of searching blocks.
 - Recipe: a carved pumpkin over a hay bale between two sticks, on a stick (` C ` / `SHS` / ` S `).
 
+#### Scarecrow outfits
+
+A scarecrow wears one hat and one coat. Right-click it with an outfit to dress it; the one it wore
+in that place comes back to you. Sneak and right-click it with an empty hand to take its coat off,
+then its hat. Right-click it with an empty hand to see how far it guards and what it wears.
+Breaking it drops the outfits too.
+
+| Outfit | Slot | What it does | Recipe |
+| --- | --- | --- | --- |
+| **Straw Hat** | hat | Guards twice as far (16 blocks), and so does its coat. | wheat around string (` W ` / `WSW`) |
+| **Lantern Hat** | hat | Shines like a lantern (light 15): monsters don't spawn close by, and crops keep growing at night. | a lantern on brown wool (` L ` / `WWW`) |
+| **Pest Poncho** | coat | Crops in its reach never catch pests, and pests already on them leave. Blight still needs the Sprayer. | green wool around Crop Spray (`WCW` / `WWW` / `W W`) |
+| **Spooky Cloak** | coat | Monsters in its reach can't grief: creepers don't break blocks, endermen don't pick them up, ravagers don't trample crops. | black wool around a spider eye (`WEW` / `WWW` / `W W`) |
+
+- The outfit is part of the scarecrow's block state (`hat`, `coat`), so it shows on the model.
+- Monsters ask "can I grief?" often (some every tick), so whether a Spooky Cloak is near each one
+  is looked up at most once a second, and again at once when a scarecrow is placed, dressed or
+  broken.
+
 ### Greenhouse Glass
 
 Clear glass with a green frame for greenhouse roofs and walls. A plant with greenhouse glass
@@ -390,6 +414,43 @@ anywhere up to 16 blocks above it, with nothing solid in between, is in a greenh
 - Other glass doesn't count unless a data pack adds it to the `reikosfarming:greenhouse_glass`
   block tag.
 - Recipe: 8 glass around bone meal makes 8 (`GGG` / `GBG` / `GGG`).
+
+### Hydroponic Tray
+
+A copper basin of water with clay pebbles in the bottom that grows crops without soil, indoors
+or out. Every crop grows on it (`#minecraft:crops` and HarvestCraft's crops, through the
+`reikosfarming:hydroponic_plants` block tag); flowers and saplings still need soil.
+
+- Plant seeds on it like on farmland. With water in it, crops grow as on wet farmland, and each
+  time one tries to grow and fails it gets another 25% chance (`hydroponicGrowthChance`).
+- It holds 2,000 mB (2 buckets) and uses 5 mB each time its crop tries to grow
+  (`hydroponicWaterUse`), about 100 mB for a crop of wheat. On a dry tray the crop stops growing.
+- Fill it with a water bucket, or set it on or beside an Irrigation Pipe, a Rain Collector or
+  another mod's tank: once a second it tops itself up from them. Trays side by side even their
+  water out, so one pipe feeds a whole bed.
+- Water only goes in. Pipes don't count trays as tanks, so sprinklers never drink a tray dry.
+- The water level shows inside it. Right-click with an empty hand to see how much it holds.
+  Comparators read it too.
+- Recipe: copper ingots around a clay ball (`C C` / `CLC` / `CCC`) makes 2.
+
+### Greenhouse Controller
+
+A white cabinet with a screen that checks the greenhouse its screen faces and runs its climate.
+Put it inside the greenhouse, or set it into a wall with the screen facing in.
+
+- Every 5 seconds it spreads out from the block in front of its screen through everything air
+  passes (air, crops, torches, water, open doors, trapdoors and gates). If that reaches open sky,
+  the greenhouse isn't sealed. Over 8,192 blocks of air (`greenhouseMaxSize`) counts as open too.
+- The screen shows **red** when it is open, **amber** when it is sealed but less than half the
+  roof is Greenhouse Glass, and **green** when it works. Comparators read 0, 7 or 15, so an open
+  door can ring an alarm.
+- While it works, climate control gives every crop inside another 15% chance to grow each time it
+  fails (`greenhouseControllerGrowthChance`), on top of the glass's own 25%. Several controllers in
+  one greenhouse don't add up.
+- Right-click with an empty hand for a report: whether it is sealed and where the air gets out
+  (shown with puffs of cloud), the size of the room and its roof, the crops inside, how many are
+  under glass, on wet farmland, in Hydroponic Trays, dry or too dark, and the growth bonus.
+- Recipe: iron around Greenhouse Glass over copper and redstone (`III` / `IGI` / `CRC`).
 
 ### Mushroom Bed and Black Truffles
 
@@ -420,6 +481,20 @@ Black Truffle to plant it on top. It grows in four stages, like beetroot, but on
   and truffles fit in Produce Crates.
 - The Farmer's Almanac has a page for each, under "Plant: ... on a Mushroom Bed".
 - Recipe: Fertilizer over dirt, in a box of planks (`PFP` / `PDP`).
+
+#### Mushroom spores
+
+- **Spreading**: a ripe mushroom or truffle left on its bed in the dark now and then drops spores
+  on an empty Mushroom Bed within 2 blocks (and a block up or down), and a young one of the same
+  kind sprouts there. Each random tick there is a 20% chance (`mushroomSpreadChance`), about once
+  every 5 minutes; truffles spread at half that. Only beds dark enough for that kind count. Ripe
+  ones give off a few drifting spores so you can tell.
+- **Spore Jar**: carries spores to beds further away. Right-click a ripe mushroom or truffle to
+  collect 4 beds' worth of spores; it drops back a stage instead of being picked. A jar holds one
+  kind at a time, up to 16. Right-click a Mushroom Bed to sow the empty beds in the 3x3 patch
+  around it, one spore each. The jar shows the colour of its spores, with a bar for how many are
+  left. Right-click harvest leaves ripe mushrooms alone while you hold it.
+- Recipe: a glass bottle and paper (shapeless).
 
 ### Auto-Harvester
 

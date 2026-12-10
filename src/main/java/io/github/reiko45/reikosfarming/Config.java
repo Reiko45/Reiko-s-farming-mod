@@ -59,13 +59,32 @@ public final class Config {
 
     public static final ModConfigSpec.IntValue SCARECROW_RADIUS = BUILDER
             .comment("How far a scarecrow protects crops, in blocks. Nothing tramples farmland in that range,",
-                    "and rabbits and foxes leave the crops alone.")
+                    "and rabbits and foxes leave the crops alone. A scarecrow in a Straw Hat guards twice as far.")
             .defineInRange("scarecrowRadius", 8, 2, 32);
 
     public static final ModConfigSpec.DoubleValue GREENHOUSE_GROWTH_CHANCE = BUILDER
             .comment("Under greenhouse glass, the chance that a crop which fails its normal growth roll grows anyway.",
                     "0.25 makes crops on wet farmland grow about 1.5 times as fast, and dry or crowded crops much faster.")
             .defineInRange("greenhouseGrowthChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue GREENHOUSE_CONTROLLER_GROWTH_CHANCE = BUILDER
+            .comment("In a sealed greenhouse that a Greenhouse Controller watches, the chance that a crop which fails its",
+                    "normal growth roll (and the glass's extra roll) grows anyway. 0 turns climate control off.")
+            .defineInRange("greenhouseControllerGrowthChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue GREENHOUSE_MAX_SIZE = BUILDER
+            .comment("The most blocks of air a Greenhouse Controller checks. A bigger room counts as open.",
+                    "8192 is a greenhouse about 32 by 32 blocks with 8 blocks of headroom.")
+            .defineInRange("greenhouseMaxSize", 8192, 64, 65536);
+
+    public static final ModConfigSpec.DoubleValue HYDROPONIC_GROWTH_CHANCE = BUILDER
+            .comment("On a Hydroponic Tray with water in it, the chance that a crop which fails its normal growth roll grows anyway.")
+            .defineInRange("hydroponicGrowthChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue HYDROPONIC_WATER_USE = BUILDER
+            .comment("Water a Hydroponic Tray uses each time its crop tries to grow, in mB (1000 mB is a bucket).",
+                    "A crop of wheat takes about 20 tries. 0 means trays never run dry.")
+            .defineInRange("hydroponicWaterUse", 5, 0, 1000);
 
     public static final ModConfigSpec.DoubleValue POLLINATION_GROWTH_CHANCE = BUILDER
             .comment("With bees nearby, the chance that a crop which fails its normal growth roll grows anyway.",
@@ -96,6 +115,12 @@ public final class Config {
                     "A block gets a random tick about once a minute, so 0.35 ripens mushrooms in about 10 minutes.",
                     "Black Truffles grow at half this chance, in about 20 minutes.")
             .defineInRange("mushroomGrowthChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue MUSHROOM_SPREAD_CHANCE = BUILDER
+            .comment("Chance, each time a ripe mushroom on a Mushroom Bed gets a random tick in the dark, that its spores",
+                    "settle on an empty Mushroom Bed within 2 blocks and a new mushroom of the same kind sprouts there.",
+                    "0.2 spreads a ripe mushroom about every 5 minutes. Black Truffles spread at half this chance. 0 turns it off.")
+            .defineInRange("mushroomSpreadChance", 0.2, 0.0, 1.0);
 
     public static final ModConfigSpec.IntValue FERTILIZER_HARVESTS = BUILDER
             .comment("How many harvests Growth, Quality and Yield Fertilizer last in the soil.")

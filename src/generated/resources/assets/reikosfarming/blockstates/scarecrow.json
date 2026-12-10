@@ -1,19 +1,234 @@
 {
-  "variants": {
-    "facing=east": {
-      "model": "reikosfarming:block/scarecrow",
-      "y": 90
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_body"
+      },
+      "when": {
+        "facing": "north"
+      }
     },
-    "facing=north": {
-      "model": "reikosfarming:block/scarecrow"
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_felt_hat"
+      },
+      "when": {
+        "facing": "north",
+        "hat": "felt_hat"
+      }
     },
-    "facing=south": {
-      "model": "reikosfarming:block/scarecrow",
-      "y": 180
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_straw_hat"
+      },
+      "when": {
+        "facing": "north",
+        "hat": "straw_hat"
+      }
     },
-    "facing=west": {
-      "model": "reikosfarming:block/scarecrow",
-      "y": 270
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_lantern_hat"
+      },
+      "when": {
+        "facing": "north",
+        "hat": "lantern_hat"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_pest_poncho"
+      },
+      "when": {
+        "coat": "pest_poncho",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_spooky_cloak"
+      },
+      "when": {
+        "coat": "spooky_cloak",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_body",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_felt_hat",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "hat": "felt_hat"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_straw_hat",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "hat": "straw_hat"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_lantern_hat",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "hat": "lantern_hat"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_pest_poncho",
+        "y": 90
+      },
+      "when": {
+        "coat": "pest_poncho",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_spooky_cloak",
+        "y": 90
+      },
+      "when": {
+        "coat": "spooky_cloak",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_body",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_felt_hat",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "hat": "felt_hat"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_straw_hat",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "hat": "straw_hat"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_lantern_hat",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "hat": "lantern_hat"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_pest_poncho",
+        "y": 180
+      },
+      "when": {
+        "coat": "pest_poncho",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_spooky_cloak",
+        "y": 180
+      },
+      "when": {
+        "coat": "spooky_cloak",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_body",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_felt_hat",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "hat": "felt_hat"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_straw_hat",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "hat": "straw_hat"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_lantern_hat",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "hat": "lantern_hat"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_pest_poncho",
+        "y": 270
+      },
+      "when": {
+        "coat": "pest_poncho",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/scarecrow_spooky_cloak",
+        "y": 270
+      },
+      "when": {
+        "coat": "spooky_cloak",
+        "facing": "west"
+      }
     }
-  }
+  ]
 }
