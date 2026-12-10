@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_rain_collector": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:rain_collector"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_sprinkler": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:sprinkler"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:irrigation_pipe"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_rain_collector",
+      "has_sprinkler"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:irrigation_pipe"
+    ]
+  }
+}

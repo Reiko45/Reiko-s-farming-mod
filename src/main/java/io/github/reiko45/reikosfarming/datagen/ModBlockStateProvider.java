@@ -8,6 +8,8 @@ import io.github.reiko45.reikosfarming.block.RainCollectorBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.block.SprinklerBlock;
+import io.github.reiko45.reikosfarming.irrigation.IrrigationPipeBlock;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizedFarmlandBlock;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizerType;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
@@ -33,8 +35,34 @@ public final class ModBlockStateProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
-        // Same model in and out of water; the game draws the water around it.
-        simpleBlockWithItem(ModRegistries.SPRINKLER.get(), models().getExistingFile(modLoc("block/sprinkler")));
+        // Same model in and out of water; the game draws the water around it. An Irrigation Pipe
+        // beside it gets a short length of pipe running into the sprinkler's stem.
+        var sprinkler = models().getExistingFile(modLoc("block/sprinkler"));
+        var sprinklerInlet = models().getExistingFile(modLoc("block/sprinkler_inlet"));
+        var sprinklerParts = getMultipartBuilder(ModRegistries.SPRINKLER.get()).part().modelFile(sprinkler).addModel().end();
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            sprinklerParts.part().modelFile(sprinklerInlet).rotationY(yRotation(side)).addModel()
+                    .condition(SprinklerBlock.INLETS.get(side), true).end();
+        }
+        simpleBlockItem(ModRegistries.SPRINKLER.get(), sprinkler);
+
+        // Irrigation Pipe: a core, plus a length of pipe (with a joint ring at the block's edge) on
+        // each side it connects. The side model points north and is turned to face the others.
+        var pipeCore = models().getExistingFile(modLoc("block/irrigation_pipe_core"));
+        var pipeSide = models().getExistingFile(modLoc("block/irrigation_pipe_side"));
+        var pipeParts = getMultipartBuilder(ModRegistries.IRRIGATION_PIPE.get()).part().modelFile(pipeCore).addModel().end();
+        for (Direction side : Direction.values()) {
+            var part = pipeParts.part().modelFile(pipeSide);
+            if (side == Direction.UP) {
+                part.rotationX(270);
+            } else if (side == Direction.DOWN) {
+                part.rotationX(90);
+            } else {
+                part.rotationY(yRotation(side));
+            }
+            part.addModel().condition(IrrigationPipeBlock.CONNECTIONS.get(side), true).end();
+        }
+        simpleBlockItem(ModRegistries.IRRIGATION_PIPE.get(), models().getExistingFile(modLoc("block/irrigation_pipe_inventory")));
 
         // A box with a labelled front that turns to face the player who placed it.
         var crate = models().orientable("produce_crate",
@@ -154,6 +182,11 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
                 models().cubeAll("greenhouse_glass", modLoc("block/greenhouse_glass")).renderType("translucent"));
+    }
+
+    /** Blockstate turn for a model that faces north to face {@code side} instead. */
+    private static int yRotation(Direction side) {
+        return ((int) side.toYRot() + 180) % 360;
     }
 
     private ModelFile fertilizedFarmland(String name, String top, String specks) {

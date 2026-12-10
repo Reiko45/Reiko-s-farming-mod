@@ -114,6 +114,11 @@ public final class Config {
                     "It holds 16000 mB; a full watering can takes 1000 and a sprinkler drinks 2 a second.")
             .defineInRange("rainCollectorRate", 20, 1, 1000);
 
+    public static final ModConfigSpec.IntValue IRRIGATION_PIPE_LENGTH = BUILDER
+            .comment("How many Irrigation Pipes water can flow through, from a Rain Collector or other water tank",
+                    "to a sprinkler. Counts the pipes along the shortest way.")
+            .defineInRange("irrigationPipeLength", 64, 1, 256);
+
     public static final ModConfigSpec.DoubleValue ANIMAL_FEED_GROWTH = BUILDER
             .comment("Share of a baby animal's 20 minutes of growing up that one Animal Feed skips.",
                     "0.25 means four feeds grow up a newborn; 1.0 makes a baby grow up at once.")
