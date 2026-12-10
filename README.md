@@ -610,8 +610,8 @@ A feed box on a post that turns any pond into a fish farm. Put it in the water o
   A full pond stops breeding and saves the food.
 - Pond fish are cod, salmon, tropical fish and pufferfish (`reikosfarming:pond_fish` entity tag).
   Bring the first pair in buckets.
-- Fishing in a fed pond (`pondFishing`) catches one of its own fish: one of the kind with the most,
-  nearest the hook. It always leaves a pair of each kind, and without spare fish you get the usual
+- Fishing within a feeder's reach (`pondFishing`) catches one of the pond's own fish: one of the
+  kind with the most, nearest the hook. It always leaves a pair of each kind, and without spare fish you get the usual
   catch. Breeding and catching together make a steady fish supply.
 - Comparators read how full it is. Broken, it drops its food.
 - Recipe: planks around a bowl on a wooden fence (`PBP` / ` F `), unlocked by catching a fish.
