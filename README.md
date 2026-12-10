@@ -79,6 +79,9 @@ src/main/java/io/github/reiko45/reikosfarming/
   item/SprayerItem.java, CropSprayItem.java  the sprayer and its refills
   client/DiseaseClient.java, client/particle/  the spores and bugs on sick crops
   client/QualityClient.java   the quality star on items and the tooltip line
+  vault/                      the Seed Vault: block, storage, screen menu, packets, registration
+  client/SeedVaultScreen.java the Seed Vault's labelled, sorted seed list
+  villager/                   the Grocer villager: job site, profession and offers
   datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
 src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
@@ -248,6 +251,51 @@ A leather bag that holds 8 stacks of one kind of seed and plants a 3×3 patch in
   `#c:seeds`, `#minecraft:villager_plantable_seeds` (so potatoes and carrots too), and every
   HarvestCraft seed.
 - Recipe: string over three leather (` S ` / `L L` / ` L `), unlocked by leather.
+
+### Seed Vault
+
+A cabinet of little labelled drawers for every seed you own. Most seeds look alike (HarvestCraft's
+are all the same green sprout), so the vault lists each one by name on its own paper label.
+
+- Right-click to open it. Each kind of seed gets a label with its name and how many there are,
+  grouped under **Hybrids**, **Minecraft**, then each mod (such as Pam's HarvestCraft - Crops),
+  and sorted A-Z, or by most first with the button at the top. The search box narrows the list.
+- Shift-click seeds in your inventory to put them in, or press **Store all** to put in every seed
+  in your inventory. Seeds on your hotbar stay where they are. Clicking the list while holding
+  seeds puts them in too (right-click puts in one).
+- Click a label to take a stack, right-click for half a stack, shift-click to send a stack
+  straight to your inventory.
+- It holds 1,024 of each kind (16 stacks; `seedVaultCapacity` in the config), with no limit on
+  how many kinds.
+- Hoppers, item pipes and other mods' machines can fill and empty it.
+- Break it with an axe and it keeps its seeds, like a shulker box; the tooltip shows how many.
+- It takes anything in the `reikosfarming:seed_vault_seeds` item tag, which is the Seed Bag's tag:
+  every seed, plus potatoes and carrots. Seeds with a custom name or other extra data are left out
+  so nothing is lost.
+- Recipe: planks around paper, a chest and a seed (`PLP` / `PCP` / `PSP`), unlocked by seeds.
+
+### Grocer villager
+
+A villager who buys your silver and gold quality crops. A villager without a job who finds a
+**Produce Crate** becomes a Grocer, the way a composter makes a Farmer. The Grocer wears a green
+apron and a flat cap.
+
+| Level | Buys | Sells |
+| --- | --- | --- |
+| Novice | 5 silver crops for 1 emerald (two different crops) | |
+| Apprentice | 5 silver crops for 1 emerald | 6 Fertilizer for 1 emerald |
+| Journeyman | 1 gold crop for 1 emerald (two different crops) | |
+| Expert | 1 gold crop for 1 emerald | 2 Crop Spray for 1 emerald |
+| Master | 1 gold hybrid crop (Sunroot, Butterspud and so on) for 2 emeralds (two of them) | |
+
+- Each offer picks its crop at random, so every Grocer wants different things. Only crops you
+  can actually harvest in silver or gold are picked: edible produce of the crops in
+  `reikosfarming:quality_crops`, with no side effects (no wheat, Glowroot or chorus fruit). The
+  `reikosfarming:grocer_buys` item tag (all of `#c:crops`) narrows it further for data packs.
+- The offers only take produce of exactly that quality: plain or gold carrots won't fill a
+  silver carrot offer.
+- With Reiko's Economy installed, its trading screen shows the offers with cash prices
+  ($10 per emerald) instead of emeralds.
 
 ### Seed Maker
 

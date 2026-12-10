@@ -42,6 +42,8 @@ import io.github.reiko45.reikosfarming.plow.PlowItem;
 import io.github.reiko45.reikosfarming.quality.CropQualityModifier;
 import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.storage.BulkContents;
+import io.github.reiko45.reikosfarming.vault.SeedVaults;
+import io.github.reiko45.reikosfarming.villager.Grocer;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -343,8 +345,8 @@ public final class ModRegistries {
         List<DeferredItem<? extends Item>> items = new ArrayList<>(List.of(
                 IRON_SICKLE, GOLDEN_SICKLE, DIAMOND_SICKLE, NETHERITE_SICKLE,
                 WATERING_CAN, SPRAYER, SEED_BAG, PLOW, FERTILIZER, CROP_SPRAY, ANIMAL_FEED, FARMERS_ALMANAC,
-                SPRINKLER_ITEM, RAIN_COLLECTOR_ITEM, IRRIGATION_PIPE_ITEM, PRODUCE_CRATE_ITEM, SEED_MAKER_ITEM, COMPOST_BIN_ITEM,
-                AUTO_HARVESTER_ITEM, SCARECROW_ITEM, GREENHOUSE_GLASS_ITEM, CROP_STICKS_ITEM));
+                SPRINKLER_ITEM, RAIN_COLLECTOR_ITEM, IRRIGATION_PIPE_ITEM, PRODUCE_CRATE_ITEM, SeedVaults.ITEM, SEED_MAKER_ITEM,
+                COMPOST_BIN_ITEM, AUTO_HARVESTER_ITEM, SCARECROW_ITEM, GREENHOUSE_GLASS_ITEM, CROP_STICKS_ITEM));
         // Growth, Quality and Yield Fertilizer next to the Fertilizer they are made from, and the
         // Apiary with the other farm blocks.
         items.addAll(items.indexOf(FERTILIZER) + 1, Fertilizers.ALL);
@@ -368,6 +370,8 @@ public final class ModRegistries {
         HybridCrops.bootstrap();
         Bees.bootstrap();
         Fertilizers.bootstrap();
+        SeedVaults.register(modEventBus);
+        Grocer.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

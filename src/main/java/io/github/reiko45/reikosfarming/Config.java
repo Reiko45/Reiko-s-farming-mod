@@ -53,6 +53,10 @@ public final class Config {
             .comment("How many seeds the Seed Maker makes from each crop.")
             .defineInRange("seedMakerSeedsPerCrop", 2, 1, 8);
 
+    public static final ModConfigSpec.IntValue SEED_VAULT_CAPACITY = BUILDER
+            .comment("How many seeds of each kind a Seed Vault holds. 1024 is 16 stacks of each kind.")
+            .defineInRange("seedVaultCapacity", 1024, 64, 1_000_000);
+
     public static final ModConfigSpec.IntValue SCARECROW_RADIUS = BUILDER
             .comment("How far a scarecrow protects crops, in blocks. Nothing tramples farmland in that range,",
                     "and rabbits and foxes leave the crops alone.")

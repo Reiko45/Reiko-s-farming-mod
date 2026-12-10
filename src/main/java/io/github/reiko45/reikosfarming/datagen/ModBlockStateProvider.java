@@ -14,6 +14,7 @@ import io.github.reiko45.reikosfarming.fertilizer.FertilizedFarmlandBlock;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizerType;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.BeehiveBlock;
@@ -68,6 +69,12 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 modLoc("block/produce_crate_side"), modLoc("block/produce_crate_front"), modLoc("block/produce_crate_top"));
         horizontalBlock(ModRegistries.PRODUCE_CRATE.get(), crate);
         simpleBlockItem(ModRegistries.PRODUCE_CRATE.get(), crate);
+
+        // A cabinet of little labelled seed drawers that faces the player who placed it.
+        var vault = models().orientableWithBottom("seed_vault", modLoc("block/seed_vault_side"),
+                modLoc("block/seed_vault_front"), modLoc("block/seed_vault_top"), modLoc("block/seed_vault_top"));
+        horizontalBlock(SeedVaults.BLOCK.get(), vault);
+        simpleBlockItem(SeedVaults.BLOCK.get(), vault);
 
         // A wooden grinder with a hopper-like mouth; the front shows the grindstone turning while it works.
         var seedMaker = models().orientableWithBottom("seed_maker", modLoc("block/seed_maker_side"),
