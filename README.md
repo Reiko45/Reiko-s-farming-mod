@@ -5,7 +5,7 @@ A farming mod for **Minecraft 1.21.1** on **NeoForge**, built to work alongside
 the mod runs on its own, and turns on its HarvestCraft features when HarvestCraft is installed.
 
 It needs **[Reiko's Car Mod](https://github.com/Reiko45/Reiko-s-Car-Mod)** 1.39.4 or later, for the
-plow that hitches to its Farm Tractor. The car mod in turn needs Reiko's Economy Mod and
+plow, seeder and harvester that hitch to its Farm Tractor. The car mod in turn needs Reiko's Economy Mod and
 BuildCraft Reborn, so a game with Reiko's Farming needs all three.
 
 | | |
@@ -73,8 +73,10 @@ src/main/java/io/github/reiko45/reikosfarming/
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses
-  plow/                       the plow for Reiko's Car Mod's Farm Tractor: hitching, tilling, the driver's key
-  client/PlowModel.java, PlowRenderer.java, PlowClient.java  the plow's model, and the key on the client
+  tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester): hitching,
+                              working the ground, the seeder's and harvester's stores, the driver's key
+  client/AttachmentClient.java, AttachmentRenderer.java, *Model.java  the attachments' models, screens and key
+  cooking/                    the dishes made from the hybrid crops
   disease/                    crop diseases and pests: per-chunk crop health, spreading, syncing to clients
   item/SprayerItem.java, CropSprayItem.java  the sprayer and its refills
   client/DiseaseClient.java, client/particle/  the spores and bugs on sick crops
@@ -93,7 +95,7 @@ gradle.properties             versions, mod ID, name and licence
 ## Features
 
 Everything the mod adds is in its own **Reiko's Farming** creative tab (the iron sickle icon):
-the tools first, then the blocks, then the hybrid crops' seeds and produce.
+the tools first, then the blocks, then the hybrid crops' seeds and produce, then the dishes made from them.
 
 ### HarvestCraft tag fixes
 
@@ -503,26 +505,75 @@ A parent is a crop block ID or a block tag (`"#namespace:tag"`), in either order
 must be a crop block. A cross that uses another mod's crops should carry a
 `neoforge:mod_loaded` condition, like the HarvestCraft Moonberry cross does.
 
-### Plow (for Reiko's Car Mod's Farm Tractor)
+### Hybrid dishes
 
-A three-bottom plow that hitches to the tow ball of the **Farm Tractor** from Reiko's Car Mod.
-Lowered, it tills a strip **three blocks wide** behind the tractor as you drive forward.
+Eight dishes cooked from the hybrid crops. With **HarvestCraft 2's Food Core** installed they're
+made the HarvestCraft way: shapeless, with its cookware (which stays in the grid) and its pantry
+items. Without it, each has a plain recipe of vanilla ingredients instead. Only one of the two
+loads, so the recipe book never shows both. Recipes unlock once you have the hybrid.
 
-- **Hitch it** by right-clicking a Farm Tractor with the plow. The tractor must be one you can use
+| Dish | With HarvestCraft's Food Core | Without it | Food |
+|---|---|---|---|
+| Baked Butterspud | furnace, smoker or campfire, either way | | 6 (0.6) |
+| Butterspud Mash | mixing bowl, 2 Butterspud, butter | 2 Butterspud, milk bucket | 8 (0.7) |
+| Sunroot Soup | pot, 2 Sunroot, stock | 2 Sunroot, water bucket | 8 (0.6) |
+| Rosy Hash Browns | skillet, 2 Rosy Spud, cooking oil | 2 Rosy Spud, egg | 7 (0.7) |
+| Emberroot Chili | pot, 2 Emberroot, cooked beef | 2 Emberroot, cooked beef | 10 (0.8) and 30 s of fire resistance |
+| Glowroot Tea | pot, Glowroot, sugar, water | Glowroot, sugar, water bucket | 2 (0.4) and 3 min of night vision; drunk, and drinkable when full |
+| Moonberry Pie | bakeware, 2 Moonberry, sugar, dough | 2 Moonberry, sugar, egg, wheat | 8 (0.3) |
+| Hybrid Harvest Stew | pot, Sunroot, Butterspud, Rosy Spud, Emberroot, stock | the four hybrids, water bucket | 12 (0.9) |
+
+Buckets come back empty. The hybrids are matched by their `c:crops/<name>` tags, and the
+HarvestCraft pantry items by HarvestCraft's own tags (`c:butter`, `c:stock`, `c:cookingoil`,
+`c:cookedbeef`, `c:sugar`, `c:dough`, `c:water`). The soups, stew and chili are in
+`c:foods/soup`, the pie in `c:foods/pie`, the tea in `c:drinks`, and the rest in `c:foods`.
+
+### Farm Tractor attachments: plow, seeder and harvester
+
+Three attachments for the tow ball of the **Farm Tractor** from Reiko's Car Mod. Each works a
+strip **three blocks wide** behind the tractor as you drive forward, once it's lowered. The
+tractor takes one attachment at a time.
+
+- **Plow**: tills the ground into farmland.
+- **Seeder**: sows the empty farmland it passes over from the seeds in its seed box.
+- **Harvester**: harvests and replants the ripe crops it passes over into its bin.
+
+How they all work:
+
+- **Hitch one** by right-clicking a Farm Tractor with it. The tractor must be one you can use
   (unlocked, yours, or you have its key) and have nothing on its tow ball. Only the Farm Tractor
-  takes it.
-- **Lower or raise it** from the driver's seat with **J** (*Lower/Raise Plow* in Controls, under
-  Reiko's Farming), or by right-clicking the plow. It goes on raised.
+  takes them.
+- **Lower or raise it** from the driver's seat with **J** (*Lower/Raise Tractor Attachment* in
+  Controls, under Reiko's Farming). The plow can also be lowered and raised by right-clicking it.
+  Each goes on raised.
 - **Take it off** by sneaking and right-clicking it (it goes back into your inventory), or by
-  hitting it (it drops). If the tractor is picked up or broken, the plow drops too.
-- It tills grass, dirt, coarse dirt, rooted dirt, paths, podzol and mycelium (the
-  `reikosfarming:plowable` block tag) into farmland, turning short grass, ferns and small flowers
-  under. It leaves crops, saplings and anything solid alone, and only bites going forward with
-  someone driving: backing up or standing still does nothing.
-- It respects spawn protection and claims: it won't till where the driver couldn't build.
-- A trailer needs the tow ball too. Hitching one with the car mod's G key takes the plow off and
-  puts it in the driver's inventory (or drops it if there's no room).
-- Recipe: three iron ingots over three iron hoes (`III` / `HHH`), unlocked by an iron hoe.
+  hitting it (it drops). If the tractor is picked up or broken, the attachment drops too. A
+  seeder or harvester that comes off keeps what it held, listed in the item's tooltip, and has
+  it again when it's hitched back on.
+- It only works going forward with someone driving: backing up or standing still does nothing.
+- It respects spawn protection and claims: it won't change anything where the driver couldn't
+  build.
+- A trailer needs the tow ball too. Hitching one with the car mod's G key takes the attachment
+  off and puts it in the driver's inventory (or drops it if there's no room).
+
+**Plow.** Tills grass, dirt, coarse dirt, rooted dirt, paths, podzol and mycelium (the
+`reikosfarming:plowable` block tag) into farmland, turning short grass, ferns and small flowers
+under. It leaves crops, saplings and anything solid alone. Recipe: three iron ingots over three
+iron hoes (`III` / `HHH`), unlocked by an iron hoe.
+
+**Seeder.** Right-click it to open its seed box: nine slots that take the same seeds a Seed Bag
+does (anything in `reikosfarming:seed_bag_seeds` that plants a crop, HarvestCraft's seeds
+included). Lowered, it plants each empty spot it passes over with the first seeds in the box that
+can grow there, one seed per spot, and leaves spots that already have something growing. It
+doesn't plant anything on ground a crop can't grow on, so plow first. When the box runs dry it
+says so. Recipe: planks, a hopper and planks over three iron ingots (`PHP` / `III`).
+
+**Harvester.** Lowered, it harvests and replants every ripe crop it passes over, the same way
+right-click harvesting does (any crop in `reikosfarming:right_click_harvestable`, with crop
+quality), and keeps the produce in its 27-slot bin. Unripe crops are left to grow. Right-click it
+to open the bin and take the crops out; nothing can be put in. When the bin has no empty slot it
+stops harvesting and says so. Recipe: three iron sickles over an iron ingot, a chest and an iron
+ingot (`SSS` / `ICI`).
 
 ## Working with Pam's HarvestCraft 2
 

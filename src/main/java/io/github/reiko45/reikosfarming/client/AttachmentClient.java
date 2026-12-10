@@ -1,0 +1,64 @@
+package io.github.reiko45.reikosfarming.client;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.tractor.AttachmentControls;
+import io.github.reiko45.reikosfarming.tractor.AttachmentEntity;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.ContainerScreen;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.settings.KeyConflictContext;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.lwjgl.glfw.GLFW;
+
+/**
+ * Tractor attachments on the client: their models, the seeder's and harvester's screens, and the key that lowers and
+ * raises them from the tractor's seat.
+ */
+public final class AttachmentClient {
+    public static final KeyMapping TOGGLE_ATTACHMENT = new KeyMapping(AttachmentControls.KEY_NAME, KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, AttachmentControls.KEY_CATEGORY);
+
+    private AttachmentClient() {
+    }
+
+    public static void registerKeys(RegisterKeyMappingsEvent event) {
+        event.register(TOGGLE_ATTACHMENT);
+    }
+
+    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(PlowModel.LAYER, PlowModel::createBodyLayer);
+        event.registerLayerDefinition(SeederModel.LAYER, SeederModel::createBodyLayer);
+        event.registerLayerDefinition(HarvesterModel.LAYER, HarvesterModel::createBodyLayer);
+    }
+
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModRegistries.PLOW_ENTITY.get(), context -> new AttachmentRenderer<>(context,
+                new PlowModel(context.bakeLayer(PlowModel.LAYER)), ReikosFarming.id("textures/entity/plow.png")));
+        event.registerEntityRenderer(ModRegistries.SEEDER_ENTITY.get(), context -> new AttachmentRenderer<>(context,
+                new SeederModel(context.bakeLayer(SeederModel.LAYER)), ReikosFarming.id("textures/entity/seeder.png")));
+        event.registerEntityRenderer(ModRegistries.HARVESTER_ENTITY.get(), context -> new AttachmentRenderer<>(context,
+                new HarvesterModel(context.bakeLayer(HarvesterModel.LAYER)), ReikosFarming.id("textures/entity/harvester.png")));
+    }
+
+    /** The seeder's seed box and the harvester's bin open in the vanilla chest screen. */
+    public static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(ModRegistries.SEEDER_MENU.get(), ContainerScreen::new);
+        event.register(ModRegistries.HARVESTER_MENU.get(), ContainerScreen::new);
+    }
+
+    public static void onClientTick(ClientTickEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        while (TOGGLE_ATTACHMENT.consumeClick()) {
+            // Only from a Farm Tractor's seat; the server checks the rest and says what happened.
+            if (mc.player != null && AttachmentEntity.isTractor(mc.player.getVehicle())) {
+                PacketDistributor.sendToServer(new AttachmentControls.ToggleAttachment());
+            }
+        }
+    }
+}

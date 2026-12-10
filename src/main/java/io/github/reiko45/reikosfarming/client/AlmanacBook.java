@@ -68,7 +68,7 @@ public final class AlmanacBook {
         tools.add(heading("tools"));
         for (String tool : List.of("sickles", "watering_can", "sprinkler", "sprayer", "seed_bag", "produce_crate", "seed_maker",
                 "rain_collector", "irrigation_pipe", "compost_bin", "scarecrow", "greenhouse_glass", "auto_harvester", "animal_feed", "plow",
-                "crop_sticks")) {
+                "seeder", "crop_sticks", "hybrid_dishes")) {
             tools.add(Component.translatable(KEY + "tools." + tool));
         }
         // Soil fertilizers go with the Compost Bin's Fertilizer, and the Apiary with the other farm blocks.

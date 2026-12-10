@@ -3,6 +3,9 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
+import io.github.reiko45.reikosfarming.cooking.HybridDishes;
+import io.github.reiko45.reikosfarming.tags.ModTags;
+import java.util.List;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
@@ -16,6 +19,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -33,6 +37,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
+import net.neoforged.neoforge.common.conditions.NotCondition;
 
 /** Crafting recipes for this mod's items. */
 public final class ModRecipeProvider extends RecipeProvider {
@@ -212,6 +217,28 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_iron_hoe", has(Items.IRON_HOE))
                 .save(output);
 
+        // A seeder: a hopper for its seed box, boxed in planks, on an iron toolbar.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEEDER.get())
+                .pattern("PHP")
+                .pattern("III")
+                .define('P', ItemTags.PLANKS)
+                .define('H', Items.HOPPER)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
+                .unlockedBy("has_hopper", has(Items.HOPPER))
+                .save(output);
+
+        // A harvester: three iron sickles for the cutter bar, over a chest between iron for its bin.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.HARVESTER.get())
+                .pattern("SSS")
+                .pattern("ICI")
+                .define('S', ModRegistries.IRON_SICKLE.get())
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('C', Tags.Items.CHESTS_WOODEN)
+                .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
+                .unlockedBy("has_sickle", has(ModRegistries.IRON_SICKLE.get()))
+                .save(output);
+
         // Crop Spray is a copper and lime wash, like the Bordeaux mixture real farmers use:
         // a water bottle, a copper ingot and bone meal.
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModRegistries.CROP_SPRAY.get())
@@ -245,6 +272,7 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
 
         crossbreeding(output);
+        hybridDishes(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -255,6 +283,75 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('L', Tags.Items.LEATHERS)
                 .unlockedBy("has_leather", has(Tags.Items.LEATHERS))
                 .save(output);
+    }
+
+    /**
+     * Dishes from the hybrid crops. With HarvestCraft 2's Food Core they're made the HarvestCraft way, with its cookware
+     * (which stays in the grid) and pantry items; without it, from plain vanilla ingredients. Only one of the two recipes
+     * for each dish loads, so the recipe book never shows both.
+     */
+    private static void hybridDishes(RecipeOutput output) {
+        // Baked Butterspud cooks like a baked potato: in a furnace, a smoker or over a campfire.
+        Ingredient butterspud = Ingredient.of(ModTags.Items.crop(HybridCrops.BUTTERSPUD.name()));
+        var baked = HybridDishes.BAKED_BUTTERSPUD.item().get();
+        var hasButterspud = has(ModTags.Items.crop(HybridCrops.BUTTERSPUD.name()));
+        SimpleCookingRecipeBuilder.smelting(butterspud, RecipeCategory.FOOD, baked, 0.35F, 200)
+                .unlockedBy("has_butterspud", hasButterspud)
+                .save(output, ReikosFarming.id("cooking/baked_butterspud"));
+        SimpleCookingRecipeBuilder.smoking(butterspud, RecipeCategory.FOOD, baked, 0.35F, 100)
+                .unlockedBy("has_butterspud", hasButterspud)
+                .save(output, ReikosFarming.id("cooking/baked_butterspud_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(butterspud, RecipeCategory.FOOD, baked, 0.35F, 600)
+                .unlockedBy("has_butterspud", hasButterspud)
+                .save(output, ReikosFarming.id("cooking/baked_butterspud_from_campfire_cooking"));
+
+        RecipeOutput withCookware = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE));
+        RecipeOutput plain = output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE)));
+        Ingredient sunroot = Ingredient.of(ModTags.Items.crop(HybridCrops.SUNROOT.name()));
+        Ingredient rosySpud = Ingredient.of(ModTags.Items.crop(HybridCrops.ROSY_SPUD.name()));
+        Ingredient emberroot = Ingredient.of(ModTags.Items.crop(HybridCrops.EMBERROOT.name()));
+        Ingredient glowroot = Ingredient.of(ModTags.Items.crop(HybridCrops.GLOWROOT.name()));
+        Ingredient moonberry = Ingredient.of(ModTags.Items.crop(HybridCrops.MOONBERRY.name()));
+
+        dish(withCookware, plain, HybridDishes.BUTTERSPUD_MASH, HybridCrops.BUTTERSPUD,
+                List.of(Ingredient.of(ModTags.Items.TOOL_MIXING_BOWL), butterspud, butterspud, Ingredient.of(ModTags.Items.BUTTER)),
+                List.of(butterspud, butterspud, Ingredient.of(Items.MILK_BUCKET)));
+        dish(withCookware, plain, HybridDishes.SUNROOT_SOUP, HybridCrops.SUNROOT,
+                List.of(Ingredient.of(ModTags.Items.TOOL_POT), sunroot, sunroot, Ingredient.of(ModTags.Items.STOCK)),
+                List.of(sunroot, sunroot, Ingredient.of(Items.WATER_BUCKET)));
+        dish(withCookware, plain, HybridDishes.ROSY_HASH_BROWNS, HybridCrops.ROSY_SPUD,
+                List.of(Ingredient.of(ModTags.Items.TOOL_SKILLET), rosySpud, rosySpud, Ingredient.of(ModTags.Items.COOKING_OIL)),
+                List.of(rosySpud, rosySpud, Ingredient.of(Tags.Items.EGGS)));
+        dish(withCookware, plain, HybridDishes.EMBERROOT_CHILI, HybridCrops.EMBERROOT,
+                List.of(Ingredient.of(ModTags.Items.TOOL_POT), emberroot, emberroot, Ingredient.of(ModTags.Items.COOKED_BEEF)),
+                List.of(emberroot, emberroot, Ingredient.of(Items.COOKED_BEEF)));
+        dish(withCookware, plain, HybridDishes.GLOWROOT_TEA, HybridCrops.GLOWROOT,
+                List.of(Ingredient.of(ModTags.Items.TOOL_POT), glowroot, Ingredient.of(ModTags.Items.SUGAR), Ingredient.of(ModTags.Items.WATER)),
+                List.of(glowroot, Ingredient.of(Items.SUGAR), Ingredient.of(Items.WATER_BUCKET)));
+        dish(withCookware, plain, HybridDishes.MOONBERRY_PIE, HybridCrops.MOONBERRY,
+                List.of(Ingredient.of(ModTags.Items.TOOL_BAKEWARE), moonberry, moonberry, Ingredient.of(ModTags.Items.SUGAR),
+                        Ingredient.of(ModTags.Items.DOUGH)),
+                List.of(moonberry, moonberry, Ingredient.of(Items.SUGAR), Ingredient.of(Tags.Items.EGGS), Ingredient.of(Items.WHEAT)));
+        // The stew takes all four first crosses.
+        dish(withCookware, plain, HybridDishes.HYBRID_HARVEST_STEW, HybridCrops.SUNROOT,
+                List.of(Ingredient.of(ModTags.Items.TOOL_POT), sunroot, butterspud, rosySpud, emberroot, Ingredient.of(ModTags.Items.STOCK)),
+                List.of(sunroot, butterspud, rosySpud, emberroot, Ingredient.of(Items.WATER_BUCKET)));
+    }
+
+    /**
+     * A dish's two shapeless recipes: {@code cooking/<dish>_harvestcraft} with HarvestCraft's cookware, and
+     * {@code cooking/<dish>} from vanilla ingredients. Both unlock once you have the hybrid it's made from.
+     */
+    private static void dish(RecipeOutput withCookware, RecipeOutput plain, HybridDishes.Dish dish, HybridCrops.Hybrid unlock,
+            List<Ingredient> cookware, List<Ingredient> vanilla) {
+        String unlockName = "has_" + unlock.name();
+        var hasHybrid = has(ModTags.Items.crop(unlock.name()));
+        ShapelessRecipeBuilder harvestCraft = ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, dish.item().get());
+        cookware.forEach(harvestCraft::requires);
+        harvestCraft.unlockedBy(unlockName, hasHybrid).save(withCookware, ReikosFarming.id("cooking/" + dish.name() + "_harvestcraft"));
+        ShapelessRecipeBuilder simple = ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, dish.item().get());
+        vanilla.forEach(simple::requires);
+        simple.unlockedBy(unlockName, hasHybrid).save(plain, ReikosFarming.id("cooking/" + dish.name()));
     }
 
     /** Which two crops make which hybrid. See CrossbreedingRecipe for the file format. */
