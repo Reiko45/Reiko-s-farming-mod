@@ -9,6 +9,7 @@ import java.util.List;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
@@ -323,6 +324,7 @@ public final class ModRecipeProvider extends RecipeProvider {
 
         crossbreeding(output);
         hybridDishes(output);
+        mushroomFarm(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -332,6 +334,29 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('S', Tags.Items.STRINGS)
                 .define('L', Tags.Items.LEATHERS)
                 .unlockedBy("has_leather", has(Tags.Items.LEATHERS))
+                .save(output);
+    }
+
+    /** The Mushroom Bed, and the stew Black Truffles make. */
+    private static void mushroomFarm(RecipeOutput output) {
+        // A wooden box of compost: Fertilizer from the Compost Bin over a layer of dirt.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, MushroomFarm.MUSHROOM_BED_ITEM.get())
+                .pattern("PFP")
+                .pattern("PDP")
+                .define('P', ItemTags.PLANKS)
+                .define('F', ModRegistries.FERTILIZER.get())
+                .define('D', ItemTags.DIRT)
+                .unlockedBy("has_mushroom", has(Tags.Items.MUSHROOMS))
+                .unlockedBy("has_fertilizer", has(ModRegistries.FERTILIZER.get()))
+                .save(output);
+
+        // Vanilla mushroom stew, with a truffle in it.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, MushroomFarm.TRUFFLE_MUSHROOM_STEW.get())
+                .requires(Items.BOWL)
+                .requires(MushroomFarm.BLACK_TRUFFLE.get())
+                .requires(Items.BROWN_MUSHROOM)
+                .requires(Items.RED_MUSHROOM)
+                .unlockedBy("has_black_truffle", has(MushroomFarm.BLACK_TRUFFLE.get()))
                 .save(output);
     }
 

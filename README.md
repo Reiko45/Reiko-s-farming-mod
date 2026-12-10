@@ -80,6 +80,7 @@ src/main/java/io/github/reiko45/reikosfarming/
                               upgrades (Front Tank, Tractor Toolbox, Wing Kit)
   client/AttachmentClient.java, AttachmentRenderer.java, *Model.java  the attachments' models, screens and key
   cooking/                    the dishes made from the hybrid crops
+  mushroom/                   the Mushroom Bed, the mushrooms and Black Truffles that grow on it, the truffle stew
   disease/                    crop diseases and pests: per-chunk crop health, spreading, syncing to clients
   item/SprayerItem.java, CropSprayItem.java  the sprayer and its refills
   client/DiseaseClient.java, client/particle/  the spores and bugs on sick crops
@@ -366,6 +367,36 @@ anywhere up to 16 blocks above it, with nothing solid in between, is in a greenh
 - Other glass doesn't count unless a data pack adds it to the `reikosfarming:greenhouse_glass`
   block tag.
 - Recipe: 8 glass around bone meal makes 8 (`GGG` / `GBG` / `GGG`).
+
+### Mushroom Bed and Black Truffles
+
+A wooden box of compost for a mushroom cellar. Right-click it with a brown or red mushroom or a
+Black Truffle to plant it on top. It grows in four stages, like beetroot, but only in the dark:
+
+- Mushrooms grow at light 7 or less (`mushroomMaxLight`), Black Truffles only at light 3 or less
+  (`truffleMaxLight`). Open sky counts as full light day and night, so a bed needs a roof: a
+  cellar, or a room with no windows and the lamps switched off. Torches give 14 next to them and
+  1 less each block away.
+- Each random tick in the dark, a mushroom grows a stage at a 35% chance (`mushroomGrowthChance`),
+  so it ripens in about 10 minutes; truffles grow at half that, in about 20. Bone meal works too,
+  in the dark only.
+- Right-click a bed or a growing mushroom with an empty hand to see the light level and whether it is
+  dark enough.
+- They are picked like crops: right-click, sickles, the Auto-Harvester and the tractor's harvester
+  all pick and replant them. A ripe mushroom gives 2 to 4 mushrooms, a ripe truffle 2 to 3
+  truffles (Fortune adds more), and one goes back in.
+- Ripe brown and red mushrooms turn up a Black Truffle 1 time in 20. That is how the first one is
+  found.
+- Black Truffles are food (3, 0.8) and can come out silver or gold like other produce. They are in
+  `c:mushrooms` and `c:mushrooms/truffle`, the tags HarvestCraft 2 uses, so its mushroom dishes
+  (risotto, lasagna, cream of mushroom and the rest) take them.
+- **Truffle Mushroom Stew**: a bowl, a Black Truffle, a brown and a red mushroom. Food 10 (0.8); the
+  bowl comes back.
+- Mushrooms on beds don't catch blight, aren't watered and aren't tended by bees: they are left out
+  of `#minecraft:crops` and listed in `reikosfarming:right_click_harvestable` directly. Mushrooms
+  and truffles fit in Produce Crates.
+- The Farmer's Almanac has a page for each, under "Plant: ... on a Mushroom Bed".
+- Recipe: Fertilizer over dirt, in a box of planks (`PFP` / `PDP`).
 
 ### Auto-Harvester
 

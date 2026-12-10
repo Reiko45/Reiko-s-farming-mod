@@ -95,6 +95,8 @@ public final class ModTags {
         public static final TagKey<Item> SUGAR = common("sugar");
         /** Fresh water or a water bucket. */
         public static final TagKey<Item> WATER = common("water");
+        /** Truffles, HarvestCraft's and the Black Truffle. HarvestCraft puts this tag in {@code c:mushrooms}. */
+        public static final TagKey<Item> TRUFFLES = common("mushrooms/truffle");
 
         private Items() {
         }

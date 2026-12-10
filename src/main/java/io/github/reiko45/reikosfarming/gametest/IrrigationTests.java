@@ -79,13 +79,18 @@ public final class IrrigationTests {
 
         ServerLevel level = helper.getLevel();
         BlockPos sprinkler = helper.absolutePos(SPRINKLER);
-        for (int i = 0; i < 100; i++) {
+        BlockPos crop = helper.absolutePos(CROP);
+        // Each sprinkle gives the wheat one random tick, and a tick grows it about 1 time in 7, so 7 stages
+        // take about 50 sprinkles. Sprinkle until it is ripe (a fixed 100 left it unripe about 1 run in 100).
+        int sprinkles = 0;
+        while (!WHEAT.isMaxAge(level.getBlockState(crop)) && sprinkles < 400) {
             helper.assertTrue(SprinklerBlock.sprinkle(level, sprinkler, level.getBlockState(sprinkler), level.getRandom(), 1, 1.0),
                     "a sprinkler at the end of the pipes should get water");
+            sprinkles++;
         }
 
         helper.assertBlockState(CROP, WHEAT::isMaxAge, () -> "wheat by a sprinkler fed through pipes should have grown");
-        int expected = 1000 - 100 * SprinklerBlock.WATER_PER_SPRINKLE;
+        int expected = 1000 - sprinkles * SprinklerBlock.WATER_PER_SPRINKLE;
         helper.assertTrue(collector.getWater() == expected,
                 "the water should come out of the collector: expected " + expected + " mB, has " + collector.getWater());
 

@@ -4,6 +4,8 @@ import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
+import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
@@ -19,6 +21,8 @@ import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
@@ -32,6 +36,9 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 /** What this mod's blocks drop when broken. */
 public final class ModBlockLootProvider extends BlockLootSubProvider {
+    /** Chance that a ripe brown or red mushroom on a Mushroom Bed also gives a Black Truffle. */
+    public static final float TRUFFLE_FIND_CHANCE = 0.05F;
+
     public ModBlockLootProvider(HolderLookup.Provider registries) {
         super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
     }
@@ -49,6 +56,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModRegistries.GREENHOUSE_GLASS.get());
         dropSelf(ModRegistries.CROP_STICKS.get());
         HybridCrops.ALL.forEach(this::hybridCrop);
+        dropSelf(MushroomFarm.MUSHROOM_BED.get());
+        MushroomFarm.CROPS.forEach(crop -> mushroomCrop(crop.get()));
         // Like a vanilla beehive: always drops itself, and with Silk Touch keeps its bees and honey.
         add(Bees.APIARY.get(), createBeeHiveDrop(Bees.APIARY.get()));
         // Like vanilla farmland: dirt. The fertilizer is lost.
@@ -103,6 +112,30 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                         .otherwise(LootItem.lootTableItem(seeds))))
                 .withPool(LootPool.lootPool().when(ripe).add(LootItem.lootTableItem(seeds)
                         .apply(ApplyBonusCount.addBonusBinomialDistributionCount(fortune, 0.5714286F, 3))))));
+    }
+
+    /**
+     * A mushroom or truffle on a Mushroom Bed: ripe, it gives 2 to 4 mushrooms or 2 to 3 truffles
+     * (more with Fortune), and one goes back in to replant it. Not ripe, it gives back what was
+     * planted. Ripe brown and red mushrooms turn up a Black Truffle 1 time in 20: that is how the
+     * first truffle is found.
+     */
+    private void mushroomCrop(MushroomCropBlock crop) {
+        var fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+        LootItemCondition.Builder ripe = LootItemBlockStatePropertyCondition.hasBlockStateProperties(crop)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(MushroomCropBlock.AGE, MushroomCropBlock.MAX_AGE));
+        Item spawn = crop.spawn().asItem();
+        LootTable.Builder table = LootTable.lootTable()
+                .withPool(LootPool.lootPool().add(LootItem.lootTableItem(spawn)
+                        .apply(SetItemCountFunction.setCount(crop.isTruffle() ? UniformGenerator.between(2.0F, 3.0F) : UniformGenerator.between(2.0F, 4.0F)))
+                        .apply(ApplyBonusCount.addUniformBonusCount(fortune))
+                        .when(ripe)
+                        .otherwise(LootItem.lootTableItem(spawn))));
+        if (!crop.isTruffle()) {
+            table.withPool(LootPool.lootPool().when(ripe).when(LootItemRandomChanceCondition.randomChance(TRUFFLE_FIND_CHANCE))
+                    .add(LootItem.lootTableItem(MushroomFarm.BLACK_TRUFFLE.get())));
+        }
+        add(crop, applyExplosionDecay(crop, table));
     }
 
     @Override

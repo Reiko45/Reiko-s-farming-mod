@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "minecraft:dirt"
+    },
+    "F": {
+      "item": "reikosfarming:fertilizer"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "PFP",
+    "PDP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:mushroom_bed"
+  }
+}

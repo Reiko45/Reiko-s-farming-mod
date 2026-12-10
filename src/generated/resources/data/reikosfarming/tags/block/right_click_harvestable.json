@@ -388,6 +388,9 @@
     {
       "id": "pamhc2crops:pamzucchinicrop",
       "required": false
-    }
+    },
+    "reikosfarming:brown_mushroom_crop",
+    "reikosfarming:red_mushroom_crop",
+    "reikosfarming:black_truffle_crop"
   ]
 }

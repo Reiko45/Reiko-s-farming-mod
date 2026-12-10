@@ -1,5 +1,8 @@
 {
   "values": {
+    "reikosfarming:black_truffle": {
+      "chance": 0.65
+    },
     "reikosfarming:butterspud": {
       "chance": 0.65
     },

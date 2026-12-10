@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tags.ModTags;
@@ -103,5 +104,13 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         // Crops a Grocer villager may ask for in silver or gold. Only the edible ones that can come
         // out with a quality are picked, so wheat and Glowroot are skipped even though they are here.
         tag(ModTags.Items.GROCER_BUYS).addTag(Tags.Items.CROPS);
+
+        // Black Truffles are truffles and mushrooms to other mods, like HarvestCraft's truffle, so
+        // HarvestCraft's mushroom recipes take them. Mushrooms and truffles fit in Produce Crates.
+        tag(ModTags.Items.TRUFFLES).add(MushroomFarm.BLACK_TRUFFLE.get());
+        tag(Tags.Items.MUSHROOMS).addTag(ModTags.Items.TRUFFLES);
+        tag(Tags.Items.FOODS).add(MushroomFarm.BLACK_TRUFFLE.get());
+        tag(Tags.Items.FOODS_SOUP).add(MushroomFarm.TRUFFLE_MUSHROOM_STEW.get());
+        tag(ModTags.Items.CRATE_STORABLE).addTag(Tags.Items.MUSHROOMS);
     }
 }

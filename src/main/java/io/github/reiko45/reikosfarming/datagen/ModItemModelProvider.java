@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
@@ -44,5 +45,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         for (HybridDishes.Dish dish : HybridDishes.ALL) {
             basicItem(dish.item().get());
         }
+        basicItem(MushroomFarm.BLACK_TRUFFLE.get());
+        basicItem(MushroomFarm.TRUFFLE_MUSHROOM_STEW.get());
     }
 }
