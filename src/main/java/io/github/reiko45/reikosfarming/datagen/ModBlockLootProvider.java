@@ -7,6 +7,8 @@ import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfitItem;
+import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.Set;
@@ -33,6 +35,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 /** What this mod's blocks drop when broken. */
 public final class ModBlockLootProvider extends BlockLootSubProvider {
@@ -51,7 +54,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModRegistries.RAIN_COLLECTOR.get());
         dropSelf(ModRegistries.IRRIGATION_PIPE.get());
         dropSelf(ModRegistries.COMPOST_BIN.get());
-        dropSelf(ModRegistries.SCARECROW.get());
+        scarecrow();
         // Unlike vanilla glass, greenhouse glass drops itself, so a greenhouse can be moved.
         dropSelf(ModRegistries.GREENHOUSE_GLASS.get());
         dropSelf(ModRegistries.CROP_STICKS.get());
@@ -112,6 +115,22 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                         .otherwise(LootItem.lootTableItem(seeds))))
                 .withPool(LootPool.lootPool().when(ripe).add(LootItem.lootTableItem(seeds)
                         .apply(ApplyBonusCount.addBonusBinomialDistributionCount(fortune, 0.5714286F, 3))))));
+    }
+
+    /** The scarecrow drops itself, and the hat and coat it wears. */
+    private void scarecrow() {
+        Block scarecrow = ModRegistries.SCARECROW.get();
+        LootTable.Builder table = createSingleItemTable(scarecrow);
+        for (DeferredItem<ScarecrowOutfitItem> outfit : ScarecrowOutfits.ALL) {
+            StatePropertiesPredicate.Builder wearing = outfit.get().hat() != null
+                    ? StatePropertiesPredicate.Builder.properties().hasProperty(ScarecrowOutfits.HAT, outfit.get().hat())
+                    : StatePropertiesPredicate.Builder.properties().hasProperty(ScarecrowOutfits.COAT, outfit.get().coat());
+            table.withPool(applyExplosionCondition(scarecrow, LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1.0F))
+                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(scarecrow).setProperties(wearing))
+                    .add(LootItem.lootTableItem(outfit.get()))));
+        }
+        add(scarecrow, table);
     }
 
     /**

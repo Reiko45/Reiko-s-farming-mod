@@ -11,6 +11,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
@@ -189,6 +190,8 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_crop", has(Tags.Items.CROPS))
                 .save(output);
 
+        scarecrowOutfits(output);
+
         // Eight glass around bone meal makes eight greenhouse glass.
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModRegistries.GREENHOUSE_GLASS_ITEM.get(), 8)
                 .pattern("GGG")
@@ -337,6 +340,44 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
     }
 
+    /** Hats and coats for the scarecrow. Both coats are cut the same way, from wool, around what gives them their power. */
+    private static void scarecrowOutfits(RecipeOutput output) {
+        // A wide hat woven from wheat, tied with string.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ScarecrowOutfits.STRAW_HAT.get())
+                .pattern(" W ")
+                .pattern("WSW")
+                .define('W', Items.WHEAT)
+                .define('S', Tags.Items.STRINGS)
+                .unlockedBy("has_scarecrow", has(ModRegistries.SCARECROW_ITEM.get()))
+                .save(output);
+        // A felt hat with a lantern on top.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ScarecrowOutfits.LANTERN_HAT.get())
+                .pattern(" L ")
+                .pattern("WWW")
+                .define('L', Items.LANTERN)
+                .define('W', Items.BROWN_WOOL)
+                .unlockedBy("has_scarecrow", has(ModRegistries.SCARECROW_ITEM.get()))
+                .save(output);
+        // Green wool soaked in Crop Spray.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ScarecrowOutfits.PEST_PONCHO.get())
+                .pattern("WCW")
+                .pattern("WWW")
+                .pattern("W W")
+                .define('W', Items.GREEN_WOOL)
+                .define('C', ModRegistries.CROP_SPRAY.get())
+                .unlockedBy("has_scarecrow", has(ModRegistries.SCARECROW_ITEM.get()))
+                .save(output);
+        // Black wool with a spider's eyes glinting in the hood.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ScarecrowOutfits.SPOOKY_CLOAK.get())
+                .pattern("WEW")
+                .pattern("WWW")
+                .pattern("W W")
+                .define('W', Items.BLACK_WOOL)
+                .define('E', Items.SPIDER_EYE)
+                .unlockedBy("has_scarecrow", has(ModRegistries.SCARECROW_ITEM.get()))
+                .save(output);
+    }
+
     /** The Mushroom Bed, and the stew Black Truffles make. */
     private static void mushroomFarm(RecipeOutput output) {
         // A wooden box of compost: Fertilizer from the Compost Bin over a layer of dirt.
@@ -348,6 +389,13 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('D', ItemTags.DIRT)
                 .unlockedBy("has_mushroom", has(Tags.Items.MUSHROOMS))
                 .unlockedBy("has_fertilizer", has(ModRegistries.FERTILIZER.get()))
+                .save(output);
+
+        // A glass bottle with a paper lid, to carry spores.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, MushroomFarm.SPORE_JAR.get())
+                .requires(Items.GLASS_BOTTLE)
+                .requires(Items.PAPER)
+                .unlockedBy("has_mushroom_bed", has(MushroomFarm.MUSHROOM_BED_ITEM.get()))
                 .save(output);
 
         // Vanilla mushroom stew, with a truffle in it.

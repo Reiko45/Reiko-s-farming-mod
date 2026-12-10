@@ -1,0 +1,56 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "minecraft:block/brown_wool",
+    "hat": "minecraft:block/brown_wool",
+    "lantern": "minecraft:block/lantern"
+  },
+  "elements": [
+    {
+      "name": "hat brim",
+      "from": [3.5, 15, 3.5], "to": [12.5, 15.75, 12.5],
+      "faces": {
+        "north": {"uv": [3.5, 0, 12.5, 0.75], "texture": "#hat"},
+        "south": {"uv": [3.5, 0, 12.5, 0.75], "texture": "#hat"},
+        "east": {"uv": [3.5, 0, 12.5, 0.75], "texture": "#hat"},
+        "west": {"uv": [3.5, 0, 12.5, 0.75], "texture": "#hat"},
+        "up": {"uv": [3.5, 3.5, 12.5, 12.5], "texture": "#hat"},
+        "down": {"uv": [3.5, 3.5, 12.5, 12.5], "texture": "#hat"}
+      }
+    },
+    {
+      "name": "hat crown",
+      "from": [5.5, 15.75, 5.5], "to": [10.5, 18.5, 10.5],
+      "faces": {
+        "north": {"uv": [5.5, 0, 10.5, 2.75], "texture": "#hat"},
+        "south": {"uv": [5.5, 0, 10.5, 2.75], "texture": "#hat"},
+        "east": {"uv": [5.5, 0, 10.5, 2.75], "texture": "#hat"},
+        "west": {"uv": [5.5, 0, 10.5, 2.75], "texture": "#hat"},
+        "up": {"uv": [5.5, 5.5, 10.5, 10.5], "texture": "#hat"}
+      }
+    },
+    {
+      "name": "lantern",
+      "from": [6.5, 18.5, 6.5], "to": [9.5, 22, 9.5],
+      "faces": {
+        "north": {"uv": [0, 2, 6, 9], "texture": "#lantern"},
+        "south": {"uv": [0, 2, 6, 9], "texture": "#lantern"},
+        "east": {"uv": [0, 2, 6, 9], "texture": "#lantern"},
+        "west": {"uv": [0, 2, 6, 9], "texture": "#lantern"},
+        "up": {"uv": [0, 9, 6, 15], "texture": "#lantern"},
+        "down": {"uv": [0, 9, 6, 15], "texture": "#lantern"}
+      }
+    },
+    {
+      "name": "lantern cap",
+      "from": [7, 22, 7], "to": [9, 23, 9],
+      "faces": {
+        "north": {"uv": [1, 0, 5, 2], "texture": "#lantern"},
+        "south": {"uv": [1, 0, 5, 2], "texture": "#lantern"},
+        "east": {"uv": [1, 0, 5, 2], "texture": "#lantern"},
+        "west": {"uv": [1, 0, 5, 2], "texture": "#lantern"},
+        "up": {"uv": [1, 10, 5, 14], "texture": "#lantern"}
+      }
+    }
+  ]
+}

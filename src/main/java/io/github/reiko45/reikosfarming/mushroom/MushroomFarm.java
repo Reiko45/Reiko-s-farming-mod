@@ -15,7 +15,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.core.component.DataComponentType;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
@@ -28,6 +30,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * as on any crop. Ripe brown and red mushrooms now and then turn up a Black Truffle, which is how
  * the first one is found; Black Truffles join {@code c:mushrooms}, so HarvestCraft's mushroom
  * recipes take them.
+ *
+ * <p>Ripe mushrooms and truffles left on their bed spread by themselves to empty beds close by, and
+ * a {@link SporeJarItem Spore Jar} takes their spores to beds anywhere else.
  */
 public final class MushroomFarm {
     public static final DeferredBlock<MushroomBedBlock> MUSHROOM_BED = ModRegistries.BLOCKS.register("mushroom_bed",
@@ -51,6 +56,15 @@ public final class MushroomFarm {
     public static final DeferredBlock<MushroomCropBlock> BROWN_MUSHROOM_CROP = crop("brown_mushroom_crop", () -> Items.BROWN_MUSHROOM, false);
     public static final DeferredBlock<MushroomCropBlock> RED_MUSHROOM_CROP = crop("red_mushroom_crop", () -> Items.RED_MUSHROOM, false);
     public static final DeferredBlock<MushroomCropBlock> BLACK_TRUFFLE_CROP = crop("black_truffle_crop", BLACK_TRUFFLE, true);
+
+    /** Carries spores from a ripe mushroom or truffle to new Mushroom Beds. */
+    public static final DeferredItem<SporeJarItem> SPORE_JAR = ModRegistries.ITEMS.register("spore_jar",
+            () -> new SporeJarItem(new Item.Properties().stacksTo(1)));
+
+    /** The spores in a Spore Jar: which crop they grow into and how many beds they sow. Saved and synced to clients. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Spores>> SPORES =
+            ModRegistries.DATA_COMPONENTS.registerComponentType("spores",
+                    builder -> builder.persistent(Spores.CODEC).networkSynchronized(Spores.STREAM_CODEC));
 
     /** Every crop that grows on a Mushroom Bed. */
     public static final List<DeferredBlock<MushroomCropBlock>> CROPS = List.of(BROWN_MUSHROOM_CROP, RED_MUSHROOM_CROP, BLACK_TRUFFLE_CROP);

@@ -1,10 +1,16 @@
 package io.github.reiko45.reikosfarming.mushroom;
 
 import io.github.reiko45.reikosfarming.Config;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -21,6 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -36,10 +43,16 @@ import net.neoforged.neoforge.common.CommonHooks;
  * right-click harvest, sickles and the Auto-Harvester pick and replant it with no special code.
  * It is kept out of {@code #minecraft:crops}, so it doesn't catch blight, isn't watered and bees
  * don't tend it.
+ *
+ * <p>A ripe one left on its bed spreads: now and then its spores settle on an empty Mushroom Bed
+ * close by ({@link #spread}), and a young one of the same kind sprouts there. A
+ * {@link SporeJarItem Spore Jar} carries spores to beds further away.
  */
 public class MushroomCropBlock extends CropBlock {
     public static final int MAX_AGE = 3;
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
+    /** How far, in blocks, a ripe crop's spores reach to sprout on another Mushroom Bed. */
+    public static final int SPREAD_RADIUS = 2;
     private static final VoxelShape[] SHAPE_BY_AGE = {
             Block.box(5.0, 0.0, 5.0, 11.0, 3.0, 11.0),
             Block.box(4.0, 0.0, 4.0, 12.0, 5.0, 12.0),
@@ -118,13 +131,57 @@ public class MushroomCropBlock extends CropBlock {
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!level.isAreaLoaded(pos, 1) || isMaxAge(state) || !isDarkEnough(level, pos)) {
+        if (!level.isAreaLoaded(pos, SPREAD_RADIUS) || !isDarkEnough(level, pos)) {
+            return;
+        }
+        if (isMaxAge(state)) {
+            double spread = Config.MUSHROOM_SPREAD_CHANCE.get() * (truffle ? 0.5 : 1.0);
+            if (random.nextDouble() < spread) {
+                spread(level, pos, random);
+            }
             return;
         }
         double chance = Config.MUSHROOM_GROWTH_CHANCE.get() * (truffle ? 0.5 : 1.0);
         if (CommonHooks.canCropGrow(level, pos, state, random.nextDouble() < chance)) {
             level.setBlock(pos, getStateForAge(getAge(state) + 1), Block.UPDATE_CLIENTS);
             CommonHooks.fireCropGrowPost(level, pos, state);
+        }
+    }
+
+    /**
+     * Lets spores drift from this ripe crop onto an empty Mushroom Bed within {@value #SPREAD_RADIUS}
+     * blocks (and a block up or down), where a young crop of the same kind sprouts. Only beds dark
+     * enough for this crop count. Returns where it sprouted, or null if no bed nearby was free.
+     */
+    @Nullable
+    public BlockPos spread(ServerLevel level, BlockPos pos, RandomSource random) {
+        List<BlockPos> free = new ArrayList<>();
+        BlockPos bed = pos.below();
+        for (BlockPos other : BlockPos.betweenClosed(bed.offset(-SPREAD_RADIUS, -1, -SPREAD_RADIUS), bed.offset(SPREAD_RADIUS, 1, SPREAD_RADIUS))) {
+            BlockPos spot = other.above();
+            if (!other.equals(bed) && level.getBlockState(other).getBlock() instanceof MushroomBedBlock
+                    && level.isEmptyBlock(spot) && isDarkEnough(level, spot)) {
+                free.add(spot.immutable());
+            }
+        }
+        if (free.isEmpty()) {
+            return null;
+        }
+        BlockPos target = free.get(random.nextInt(free.size()));
+        BlockState sprout = getStateForAge(0);
+        level.setBlock(target, sprout, Block.UPDATE_ALL);
+        level.gameEvent(GameEvent.BLOCK_PLACE, target, GameEvent.Context.of(sprout));
+        level.playSound(null, target, SoundEvents.FUNGUS_PLACE, SoundSource.BLOCKS, 0.6F, 1.2F);
+        level.sendParticles(ParticleTypes.MYCELIUM, target.getX() + 0.5, target.getY() + 0.3, target.getZ() + 0.5, 12, 0.3, 0.2, 0.3, 0.0);
+        return target;
+    }
+
+    /** Ripe mushrooms and truffles give off a few drifting spores. */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (isMaxAge(state) && random.nextInt(3) == 0) {
+            level.addParticle(ParticleTypes.MYCELIUM, pos.getX() + 0.2 + random.nextDouble() * 0.6, pos.getY() + 0.4 + random.nextDouble() * 0.3,
+                    pos.getZ() + 0.2 + random.nextDouble() * 0.6, 0.0, 0.0, 0.0);
         }
     }
 

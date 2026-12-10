@@ -1,0 +1,43 @@
+{
+  "textures": {
+    "particle": "reikosfarming:block/scarecrow_straw_hat",
+    "straw": "reikosfarming:block/scarecrow_straw_hat",
+    "band": "minecraft:block/red_wool"
+  },
+  "elements": [
+    {
+      "name": "wide brim",
+      "from": [1, 15, 1], "to": [15, 15.5, 15],
+      "faces": {
+        "north": {"uv": [1, 0.5, 15, 1], "texture": "#straw"},
+        "south": {"uv": [1, 0.5, 15, 1], "texture": "#straw"},
+        "east": {"uv": [1, 0.5, 15, 1], "texture": "#straw"},
+        "west": {"uv": [1, 0.5, 15, 1], "texture": "#straw"},
+        "up": {"uv": [1, 1, 15, 15], "texture": "#straw"},
+        "down": {"uv": [1, 1, 15, 15], "texture": "#straw"}
+      }
+    },
+    {
+      "name": "crown",
+      "from": [5, 15.5, 5], "to": [11, 18.25, 11],
+      "faces": {
+        "north": {"uv": [5, 0.0, 11, 2.75], "texture": "#straw"},
+        "south": {"uv": [5, 0.0, 11, 2.75], "texture": "#straw"},
+        "east": {"uv": [5, 0.0, 11, 2.75], "texture": "#straw"},
+        "west": {"uv": [5, 0.0, 11, 2.75], "texture": "#straw"},
+        "up": {"uv": [5, 5, 11, 11], "texture": "#straw"}
+      }
+    },
+    {
+      "name": "band",
+      "from": [4.9, 15.5, 4.9], "to": [11.1, 16.4, 11.1],
+      "faces": {
+        "north": {"uv": [4.9, 0.0, 11.1, 0.9], "texture": "#band"},
+        "south": {"uv": [4.9, 0.0, 11.1, 0.9], "texture": "#band"},
+        "east": {"uv": [4.9, 0.0, 11.1, 0.9], "texture": "#band"},
+        "west": {"uv": [4.9, 0.0, 11.1, 0.9], "texture": "#band"},
+        "up": {"uv": [4.9, 4.9, 11.1, 11.1], "texture": "#band"}
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-10T21:50:15.939115326	Loot Tables
+// 1.21.1	2026-12-10T23:19:19.164440047	Loot Tables
 24efa62552f8e3dc963d835d3df00331e1414a8c data/reikosfarming/loot_table/blocks/apiary.json
 43354c5e883bc1f3ed0eb8936c3faf08e5808db0 data/reikosfarming/loot_table/blocks/auto_harvester.json
 67ed777e87892cd56b638982b64ee84861bf1c3b data/reikosfarming/loot_table/blocks/black_truffle_crop.json
@@ -18,7 +18,7 @@ e5f0414aeb91ddffaf8c73e794ba7b64891a5edc data/reikosfarming/loot_table/blocks/pr
 aced0c9ee980932d07977527ace7462995f53efa data/reikosfarming/loot_table/blocks/rain_collector.json
 93d8067a89f02abbb4bd8c0cff5e12828dbfad0f data/reikosfarming/loot_table/blocks/red_mushroom_crop.json
 f3b971ec209b7cbda7912e448bd51b3871546827 data/reikosfarming/loot_table/blocks/rosy_spud_crop.json
-ba24f00db07ba0fcf017b5c7c9840d79eee87242 data/reikosfarming/loot_table/blocks/scarecrow.json
+60ea0289be0a159bf9e5aa6bb156772b9f3b69cb data/reikosfarming/loot_table/blocks/scarecrow.json
 b6a773ee8e7d7f875f0412511b189f17238fc8fc data/reikosfarming/loot_table/blocks/seed_maker.json
 94cb6723e77c486f2d8de03a27fc0b336d267a65 data/reikosfarming/loot_table/blocks/seed_vault.json
 49c50ffab7e3043853888c2b53b1300390fbecdb data/reikosfarming/loot_table/blocks/shiny_butterspud_crop.json
