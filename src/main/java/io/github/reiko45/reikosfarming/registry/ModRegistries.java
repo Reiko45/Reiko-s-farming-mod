@@ -37,6 +37,7 @@ import io.github.reiko45.reikosfarming.item.ProduceCrateItem;
 import io.github.reiko45.reikosfarming.item.SeedBagItem;
 import io.github.reiko45.reikosfarming.item.SickleItem;
 import io.github.reiko45.reikosfarming.item.WateringCanItem;
+import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.tractor.AttachmentItem;
 import io.github.reiko45.reikosfarming.tractor.AttachmentMenu;
@@ -395,6 +396,8 @@ public final class ModRegistries {
         // Apiary with the other farm blocks.
         items.addAll(items.indexOf(FERTILIZER) + 1, Fertilizers.ALL);
         items.add(items.indexOf(SCARECROW_ITEM) + 1, Bees.APIARY_ITEM);
+        // The Feeding Trough and Silo after the Auto-Harvester, with the other farm machines.
+        items.addAll(items.indexOf(AUTO_HARVESTER_ITEM) + 1, Livestock.ITEMS);
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             items.add(hybrid.seeds());
             items.add(hybrid.produce());
@@ -420,6 +423,7 @@ public final class ModRegistries {
         Fertilizers.bootstrap();
         SeedVaults.register(modEventBus);
         Grocer.register(modEventBus);
+        Livestock.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

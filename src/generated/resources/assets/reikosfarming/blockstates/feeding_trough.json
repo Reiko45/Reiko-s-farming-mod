@@ -1,0 +1,39 @@
+{
+  "variants": {
+    "axis=x,feed=0": {
+      "model": "reikosfarming:block/feeding_trough"
+    },
+    "axis=x,feed=1": {
+      "model": "reikosfarming:block/feeding_trough_feed1"
+    },
+    "axis=x,feed=2": {
+      "model": "reikosfarming:block/feeding_trough_feed2"
+    },
+    "axis=x,feed=3": {
+      "model": "reikosfarming:block/feeding_trough_feed3"
+    },
+    "axis=x,feed=4": {
+      "model": "reikosfarming:block/feeding_trough_feed4"
+    },
+    "axis=z,feed=0": {
+      "model": "reikosfarming:block/feeding_trough",
+      "y": 90
+    },
+    "axis=z,feed=1": {
+      "model": "reikosfarming:block/feeding_trough_feed1",
+      "y": 90
+    },
+    "axis=z,feed=2": {
+      "model": "reikosfarming:block/feeding_trough_feed2",
+      "y": 90
+    },
+    "axis=z,feed=3": {
+      "model": "reikosfarming:block/feeding_trough_feed3",
+      "y": 90
+    },
+    "axis=z,feed=4": {
+      "model": "reikosfarming:block/feeding_trough_feed4",
+      "y": 90
+    }
+  }
+}

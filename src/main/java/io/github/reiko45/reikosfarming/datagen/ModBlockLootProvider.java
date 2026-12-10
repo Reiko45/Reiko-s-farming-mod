@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.Set;
 import net.minecraft.core.Holder;
@@ -59,6 +60,16 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                 .add(LootItem.lootTableItem(vault)
                         .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
                                 .include(SeedVaults.CONTENTS.get()))))));
+
+        // The trough drops itself; the feed in it spills out (see FeedingTroughBlock.onRemove).
+        dropSelf(Livestock.FEEDING_TROUGH.get());
+        // A broken silo block keeps its crops and feed.
+        Block silo = Livestock.SILO.get();
+        add(silo, LootTable.lootTable().withPool(applyExplosionCondition(silo, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(silo)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(Livestock.SILO_CONTENTS.get()))))));
 
         // A broken crate keeps what was in it, like a shulker box.
         Block crate = ModRegistries.PRODUCE_CRATE.get();
