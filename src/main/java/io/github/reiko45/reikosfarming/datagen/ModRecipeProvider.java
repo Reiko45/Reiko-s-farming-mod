@@ -17,6 +17,7 @@ import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.drying.DryingRecipe;
 import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
@@ -141,6 +142,19 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('I', Tags.Items.INGOTS_IRON)
                 .define('R', Tags.Items.DUSTS_REDSTONE)
                 .unlockedBy("has_sickle", has(ModRegistries.IRON_SICKLE.get()))
+                .save(output);
+
+        // A Farm Golem: a carved pumpkin to wake it, on a hay bale, with iron arms and wooden legs.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, FarmGolems.ITEM.get())
+                .pattern(" P ")
+                .pattern("IHI")
+                .pattern("S S")
+                .define('P', Items.CARVED_PUMPKIN)
+                .define('H', Items.HAY_BLOCK)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_hay_block", has(Items.HAY_BLOCK))
+                .unlockedBy("has_carved_pumpkin", has(Items.CARVED_PUMPKIN))
                 .save(output);
 
         // An open wooden tub around a bucket, with iron hoops.

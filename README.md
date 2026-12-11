@@ -73,6 +73,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   greenhouse/                 indoor farming: the Hydroponic Tray and its water, the Greenhouse Controller and
                               its check of the greenhouse (GreenhouseScan.java)
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
+  golem/                      the Farm Golem: the mob, its work (FarmGolemWorkGoal.java) and its item
+                              (client/FarmGolemModel.java, FarmGolemRenderer.java draw it and its basket)
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
   livestock/                  the livestock barn: the Feeding Trough and the stackable Silo
@@ -591,12 +593,41 @@ and keeps what it picks in 18 slots.
 - Recipe: an iron sickle over a hopper in iron, with redstone (` S ` / `IHI` / `IRI`), unlocked
   by the iron sickle.
 
+### Farm Golem
+
+A helper made of a hay bale, in a burlap-sack head and a straw hat, that looks after a field by
+itself. It walks to the nearest ripe crop, harvests and replants it, then on to the next, so it
+works its way along the rows, and keeps the harvest in the basket on its back. Once the basket is
+full, or nothing's ripe, it carries the harvest to a chest by its home.
+
+- **Set it down** by right-clicking the ground with it. That spot is its home: it looks after the
+  ripe crops within 10 blocks of it (`farmGolemRadius`, a 21x21 square), three blocks up or down.
+  With nothing to do, it potters about by its home.
+- **Storage:** it unloads into a chest, barrel, Produce Crate, Seed Vault or hopper within 4
+  blocks of its home (the `reikosfarming:farm_golem_storage` block tag). It never puts the harvest
+  in a composter, Compost Bin, Seed Maker or Silo. With no storage by its home, the harvest stays
+  in its basket (18 stacks), and once that's full it stops and leaves the crops on the plant.
+- It harvests the same way right-click harvesting does, so it works on vanilla crops, every
+  HarvestCraft crop and the hybrid crops: the harvest can come out silver or gold, Fertilizer in
+  the soil is used, and a shiny hybrid is replanted shiny.
+- **Right-click** it to open its basket (the harvest only comes out) and see how many crops are
+  ripe in its field and where the harvest goes. **Sneak and right-click** with an empty hand to
+  pick it up, basket, name and all.
+- **To move it** to another field, put it on a lead and walk it there: it stops work while it's
+  on the lead, and where the lead comes off becomes its new home. Or pick it up and set it down
+  again.
+- It never tramples farmland. A **hay bale** mends 10 of its 40 health. Broken, it drops its
+  basket and the hay bale it was made from.
+- The produce it carries most of shows in its basket, heaped higher the fuller it is.
+- Recipe: a carved pumpkin on a hay bale, iron ingots either side and two sticks for legs
+  (` P ` / `IHI` / `S S`), unlocked by a hay bale or a carved pumpkin.
+
 ### Crop quality
 
 Ripe crops sometimes give silver or gold quality produce. Each food item from a ripe crop has a
 15% chance to be silver (`cropQualitySilverChance`) and a 5% chance to be gold
-(`cropQualityGoldChance`). It works however the crop is harvested: by hand, right-click, sickle
-or Auto-Harvester.
+(`cropQualityGoldChance`). It works however the crop is harvested: by hand, right-click, sickle,
+Auto-Harvester or Farm Golem.
 
 - Silver fills you up a quarter more and gold half as much again (at least 1 and 2 more hunger
   points), with saturation to match. A gold carrot gives 5 instead of 3.

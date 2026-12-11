@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-11T16:51:03.073450346	Recipes
+// 1.21.1	2026-12-11T17:01:43.186498615	Recipes
 7667b0630685de0868512a601772b88bdedfe7cb data/reikosfarming/advancement/recipes/building_blocks/greenhouse_glass.json
 567317cc2129756f9075fa9b799c57d7b17a914c data/reikosfarming/advancement/recipes/decorations/apiary.json
 b101aacde3d20408e5d7e02e93e1823fa7ead1aa data/reikosfarming/advancement/recipes/decorations/beeswax_candle.json
@@ -48,6 +48,7 @@ d942bec3dc0cff993d1c40915972bb23c825840f data/reikosfarming/advancement/recipes/
 3994413203f9b4b2ab3251e7fe214a309dadbeed data/reikosfarming/advancement/recipes/misc/beeswax_from_smoking.json
 23eb9d3f4d7f7622bb0ab4f2be51655ba2be5d49 data/reikosfarming/advancement/recipes/misc/crop_spray.json
 e55c89a574b27c3d58c003d7933b7dd3f7738b42 data/reikosfarming/advancement/recipes/misc/crop_sticks.json
+4bba1ef0e62f4a2f7f2151a584e5d756e8df4f2e data/reikosfarming/advancement/recipes/misc/farm_golem.json
 700a54357eeef60db130b00e481e4aea6ea0d213 data/reikosfarming/advancement/recipes/misc/farmers_almanac.json
 dcf3ca0bc055390328860d9d15d82a926ac14a19 data/reikosfarming/advancement/recipes/misc/growth_fertilizer.json
 cfaea0ac0d99cad869e1145e61c87216f158521d data/reikosfarming/advancement/recipes/misc/irrigation_pipe.json
@@ -125,6 +126,7 @@ c9ac20f9079f3a6f150511be9651905db8cc1cb6 data/reikosfarming/recipe/drying/dried_
 b7fa628f7596d04026be1637d130e82e1949b7e8 data/reikosfarming/recipe/drying/rabbit_jerky.json
 3f479a07ff8ae2134fe44ce266ec2ed48b06d65f data/reikosfarming/recipe/drying/raisins.json
 01ed050c79fbb1e48a5f706a892625cc43d33d46 data/reikosfarming/recipe/drying_rack.json
+c2b295cf9f1ac72ba918a1545a1d1271fe171693 data/reikosfarming/recipe/farm_golem.json
 f7097f5c86e9c547068c39e3d45677577edef851 data/reikosfarming/recipe/farm_sign.json
 2459df408cffd43ff82c606dc89c857e9050f5df data/reikosfarming/recipe/farm_trailer.json
 04272be3efc22098ea16d590764cbc11feb6742c data/reikosfarming/recipe/farmers_almanac.json

@@ -10,6 +10,7 @@ import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
+import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import net.minecraft.data.PackOutput;
@@ -42,6 +43,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModRegistries.HARVESTER.get());
         TractorUpgrades.ITEMS.forEach(item -> basicItem(item.get()));
         basicItem(FarmTrailers.ITEM.get());
+        basicItem(FarmGolems.ITEM.get());
         basicItem(ModRegistries.CROP_STICKS_ITEM.get());
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             basicItem(hybrid.seeds().get());

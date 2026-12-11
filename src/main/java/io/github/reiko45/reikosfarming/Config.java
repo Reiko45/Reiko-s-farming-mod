@@ -256,6 +256,10 @@ public final class Config {
             .comment("How many blocks down a row a Farm Sign reads the crops, from the sign.")
             .defineInRange("farmSignLength", 16, 1, 64);
 
+    public static final ModConfigSpec.IntValue FARM_GOLEM_RADIUS = BUILDER
+            .comment("How far a Farm Golem's field reaches from its home, to each side: 10 is a 21x21 square.")
+            .defineInRange("farmGolemRadius", 10, 2, 24);
+
     public static final ModConfigSpec.IntValue CHEESE_PRESS_TIME = BUILDER
             .comment("Ticks a Cheese Press takes to press four buckets of milk into a Cheese Wheel. 1200 is one minute.")
             .defineInRange("cheesePressTime", 1200, 1, 72000);
