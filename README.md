@@ -810,7 +810,7 @@ loads, so the recipe book never shows both. Recipes unlock once you have the hyb
 | Dish | With HarvestCraft's Food Core | Without it | Food |
 |---|---|---|---|
 | Baked Butterspud | furnace, smoker or campfire, either way | | 6 (0.6) |
-| Butterspud Mash | mixing bowl, 2 Butterspud, butter | 2 Butterspud, milk bucket | 8 (0.7) |
+| Butterspud Mash | mixing bowl, 2 Butterspud, butter | 2 Butterspud, milk bucket or butter | 8 (0.7) |
 | Sunroot Soup | pot, 2 Sunroot, stock | 2 Sunroot, water bucket | 8 (0.6) |
 | Rosy Hash Browns | skillet, 2 Rosy Spud, cooking oil | 2 Rosy Spud, egg | 7 (0.7) |
 | Emberroot Chili | pot, 2 Emberroot, cooked beef | 2 Emberroot, cooked beef | 10 (0.8) and 30 s of fire resistance |

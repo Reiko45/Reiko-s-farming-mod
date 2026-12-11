@@ -354,8 +354,12 @@ public final class DairyTests {
             helper.assertTrue(grilledCheese.get().value().getIngredients().stream().anyMatch(ingredient -> ingredient.test(new ItemStack(butter()))),
                     "HarvestCraft's grilled cheese should take churned butter");
         } else {
-            helper.assertTrue(recipes.byKey(ReikosFarming.id("cooking/butterspud_mash_with_butter")).isPresent(),
-                    "without HarvestCraft, butter should have a use");
+            var mash = recipes.byKey(ReikosFarming.id("cooking/butterspud_mash"));
+            helper.assertTrue(mash.isPresent(), "without HarvestCraft, the plain Butterspud Mash recipe should load");
+            ItemStack butter = new ItemStack(Dairy.BUTTER.get());
+            helper.assertTrue(mash.get().value().getIngredients().stream().anyMatch(ingredient -> ingredient.test(butter)
+                            && ingredient.test(new ItemStack(Items.MILK_BUCKET))),
+                    "without HarvestCraft, Butterspud Mash should take butter as well as a milk bucket");
         }
         helper.succeed();
     }

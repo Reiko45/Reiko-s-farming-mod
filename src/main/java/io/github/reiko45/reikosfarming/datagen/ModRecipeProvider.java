@@ -25,6 +25,7 @@ import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -590,15 +591,12 @@ public final class ModRecipeProvider extends RecipeProvider {
         foodCore.accept(ReikosFarming.id("churning/butter_harvestcraft"),
                 new ChurningRecipe(milk, new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "butteritem"), 2),
                         ChurningRecipe.DEFAULT_CHURNS), null);
+    }
 
-        // Without HarvestCraft, Butterspud Mash can be made with butter as well as with a bucket of milk.
-        Ingredient butterspud = Ingredient.of(ModTags.Items.crop(HybridCrops.BUTTERSPUD.name()));
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, HybridDishes.BUTTERSPUD_MASH.item().get())
-                .requires(butterspud)
-                .requires(butterspud)
-                .requires(Ingredient.of(ModTags.Items.BUTTER))
-                .unlockedBy("has_" + HybridCrops.BUTTERSPUD.name(), has(ModTags.Items.crop(HybridCrops.BUTTERSPUD.name())))
-                .save(noFoodCore, ReikosFarming.id("cooking/butterspud_mash_with_butter"));
+    /** A milk bucket or, once there is a Butter Churn about, a piece of butter: one ingredient, so the dish keeps one recipe. */
+    private static Ingredient milkOrButter() {
+        return Ingredient.fromValues(Stream.of(new Ingredient.ItemValue(new ItemStack(Items.MILK_BUCKET)),
+                new Ingredient.TagValue(ModTags.Items.BUTTER)));
     }
 
     /**
@@ -668,7 +666,7 @@ public final class ModRecipeProvider extends RecipeProvider {
 
         dish(withCookware, plain, HybridDishes.BUTTERSPUD_MASH, HybridCrops.BUTTERSPUD,
                 List.of(Ingredient.of(ModTags.Items.TOOL_MIXING_BOWL), butterspud, butterspud, Ingredient.of(ModTags.Items.BUTTER)),
-                List.of(butterspud, butterspud, Ingredient.of(Items.MILK_BUCKET)));
+                List.of(butterspud, butterspud, milkOrButter()));
         dish(withCookware, plain, HybridDishes.SUNROOT_SOUP, HybridCrops.SUNROOT,
                 List.of(Ingredient.of(ModTags.Items.TOOL_POT), sunroot, sunroot, Ingredient.of(ModTags.Items.STOCK)),
                 List.of(sunroot, sunroot, Ingredient.of(Items.WATER_BUCKET)));

@@ -17,9 +17,14 @@
     {
       "tag": "c:crops/butterspud"
     },
-    {
-      "item": "minecraft:milk_bucket"
-    }
+    [
+      {
+        "item": "minecraft:milk_bucket"
+      },
+      {
+        "tag": "c:butter"
+      }
+    ]
   ],
   "result": {
     "count": 1,
