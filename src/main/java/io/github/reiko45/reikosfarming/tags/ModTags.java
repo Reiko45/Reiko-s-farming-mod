@@ -61,6 +61,8 @@ public final class ModTags {
          * that can come out with a quality is picked from it.
          */
         public static final TagKey<Item> GROCER_BUYS = ItemTags.create(ReikosFarming.id("grocer_buys"));
+        /** Crops left out of the Seed Catalog: a crop whose seed or produce is in it isn't needed to fill it. */
+        public static final TagKey<Item> SEED_CATALOG_IGNORED = ItemTags.create(ReikosFarming.id("seed_catalog_ignored"));
 
         /** Every harvested crop, e.g. HarvestCraft's tomato is in {@code c:crops/tomato}. */
         public static final TagKey<Item> CROPS = common("crops");

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-11T04:33:20.043031069	Loot Tables
+// 1.21.1	2026-12-11T16:41:30.420574977	Loot Tables
 24efa62552f8e3dc963d835d3df00331e1414a8c data/reikosfarming/loot_table/blocks/apiary.json
 43354c5e883bc1f3ed0eb8936c3faf08e5808db0 data/reikosfarming/loot_table/blocks/auto_harvester.json
 67ed777e87892cd56b638982b64ee84861bf1c3b data/reikosfarming/loot_table/blocks/black_truffle_crop.json
@@ -35,3 +35,5 @@ cc1665d01a9ee7b813b9a035ab7d40320f896079 data/reikosfarming/loot_table/blocks/sh
 35a194b2fc513cdd1a8f6228b34b66d626998497 data/reikosfarming/loot_table/blocks/silo.json
 f13660ec3d484eaf795c08bf9eeae09d801ea350 data/reikosfarming/loot_table/blocks/sprinkler.json
 55db5ca8a2a0ed44093c097b8bb81652a5e3cd89 data/reikosfarming/loot_table/blocks/sunroot_crop.json
+904fe912401aafda7d0c879003efe22a22c6cba3 data/reikosfarming/loot_table/gameplay/seed_catalog/complete.json
+d97c5213d00238ccff027471d9ac91c225017a16 data/reikosfarming/loot_table/gameplay/seed_catalog/section.json

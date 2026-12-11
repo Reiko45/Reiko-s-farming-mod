@@ -39,6 +39,7 @@ import net.minecraft.world.level.block.FarmBlock;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
+import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
@@ -53,6 +54,10 @@ public final class ModBlockStateProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
+        // The Work Lights' light on the field: invisible, like the car mod's headlight glow.
+        getVariantBuilder(TractorUpgrades.WORK_LIGHT.get()).partialState()
+                .setModels(new ConfiguredModel(models().getExistingFile(mcLoc("block/air"))));
+
         // Same model in and out of water; the game draws the water around it. An Irrigation Pipe
         // beside it gets a short length of pipe running into the sprinkler's stem.
         var sprinkler = models().getExistingFile(modLoc("block/sprinkler"));

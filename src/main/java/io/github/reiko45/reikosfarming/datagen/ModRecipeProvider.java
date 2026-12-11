@@ -306,6 +306,28 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_harvester", has(ModRegistries.HARVESTER.get()))
                 .save(output);
 
+        // Work Lights: three of the car mod's Car Lights on an iron bar, wired with redstone.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, TractorUpgrades.WORK_LIGHTS.get())
+                .pattern("LLL")
+                .pattern("IRI")
+                .define('L', com.reiko.cars.registry.ModItems.CAR_LIGHT.get())
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('R', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
+                .unlockedBy("has_car_light", has(com.reiko.cars.registry.ModItems.CAR_LIGHT.get()))
+                .save(output);
+
+        // A Tractor Cab: four of the car mod's Car Windows (front, back and a door each side) in an iron frame.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, TractorUpgrades.CAB.get())
+                .pattern("IWI")
+                .pattern("W W")
+                .pattern("IWI")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('W', com.reiko.cars.registry.ModItems.CAR_WINDOW.get())
+                .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
+                .unlockedBy("has_car_window", has(com.reiko.cars.registry.ModItems.CAR_WINDOW.get()))
+                .save(output);
+
         // A Farm Trailer: a chest for the bed, wooden sides, an iron frame, and a tyre from the car mod each side.
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, FarmTrailers.ITEM.get())
                 .pattern("PCP")

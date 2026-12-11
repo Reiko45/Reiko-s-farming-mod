@@ -1,10 +1,11 @@
-// 1.21.1	2026-12-11T04:33:20.040925195	Item Models: reikosfarming
+// 1.21.1	2026-12-11T16:41:30.41830642	Item Models: reikosfarming
 4d80cee53a9bcd1bcd23182b780f7e0f5dcd7227 assets/reikosfarming/models/item/animal_feed.json
 a680e797167263055d000f2df477f6ba2e7e6e01 assets/reikosfarming/models/item/baked_butterspud.json
 93d583ce526087f644d3b85374d192f911bf161e assets/reikosfarming/models/item/black_truffle.json
 b76ca4bec17f624b6319269756c0455824998ee1 assets/reikosfarming/models/item/butterspud.json
 dc0b11b95eaab1a89ae62f7dfa3534e4108e0a92 assets/reikosfarming/models/item/butterspud_mash.json
 d5cde54744cb1deca27a3933193f43ad08fc9e28 assets/reikosfarming/models/item/butterspud_seeds.json
+6401c0a5e882046253788d62fd553051b4f6455b assets/reikosfarming/models/item/cornucopia.json
 c0aeefeb64baa8bfe978312466fd4c5aee54cdf8 assets/reikosfarming/models/item/crop_spray.json
 0904e084062fdf4f1fa5d0a75e949d8e4a5634a5 assets/reikosfarming/models/item/crop_sticks.json
 4e625e98b7d32c49fd1ecd1bd7f9791b96e075c2 assets/reikosfarming/models/item/diamond_sickle.json
@@ -57,8 +58,10 @@ d2c79a2ecd4e1054cefec5cb9030e86734df1621 assets/reikosfarming/models/item/spore_
 ec367d66a6845ea0b6759fe435f189c5c357919a assets/reikosfarming/models/item/sunroot.json
 ef2343809f7d0824acde865c159598364c85e725 assets/reikosfarming/models/item/sunroot_seeds.json
 3d4ec7b3a455881131357dbf9f1c5abb8a09178c assets/reikosfarming/models/item/sunroot_soup.json
+42ba00e60ccc27c1182dea54b62f74b046998480 assets/reikosfarming/models/item/tractor_cab.json
 dfa97896c36bd508757a4764ab1246f693f0ad76 assets/reikosfarming/models/item/tractor_toolbox.json
 b071d2f4d33d226b4a0025801fe30531aad51fe2 assets/reikosfarming/models/item/truffle_mushroom_stew.json
 d2e45b89b0157a336e6c192b4cb576da140cceef assets/reikosfarming/models/item/watering_can.json
 4a78a0c2b7de665091e5dcd4fddeefee98260d2c assets/reikosfarming/models/item/wing_kit.json
+1795d932936bfba0da358fe8ebcf6407ea9bbe76 assets/reikosfarming/models/item/work_lights.json
 1d9230d815e4da2ca1e5e85a5596fabcc73a75a4 assets/reikosfarming/models/item/yield_fertilizer.json

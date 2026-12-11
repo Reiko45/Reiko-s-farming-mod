@@ -40,6 +40,8 @@ public final class AttachmentClient {
         event.registerLayerDefinition(UpgradeModel.FRONT_TANK, UpgradeModel::createFrontTankLayer);
         event.registerLayerDefinition(UpgradeModel.TOOLBOX, UpgradeModel::createToolboxLayer);
         event.registerLayerDefinition(FarmTrailerModel.LAYER, FarmTrailerModel::createBodyLayer);
+        event.registerLayerDefinition(CabModel.LAYER, CabModel::createBodyLayer);
+        event.registerLayerDefinition(WorkLightsModel.LAYER, WorkLightsModel::createBodyLayer);
     }
 
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -54,6 +56,8 @@ public final class AttachmentClient {
         event.registerEntityRenderer(TractorUpgrades.TOOLBOX_ENTITY.get(), context -> new UpgradeRenderer<>(context,
                 new UpgradeModel(context.bakeLayer(UpgradeModel.TOOLBOX)), ReikosFarming.id("textures/entity/tractor_toolbox.png")));
         event.registerEntityRenderer(FarmTrailers.ENTITY.get(), FarmTrailerRenderer::new);
+        event.registerEntityRenderer(TractorUpgrades.CAB_ENTITY.get(), RoofUpgradeRenderers.Cab::new);
+        event.registerEntityRenderer(TractorUpgrades.WORK_LIGHTS_ENTITY.get(), RoofUpgradeRenderers.WorkLights::new);
     }
 
     /** The seeder's seed box and the harvester's bin open in the vanilla chest screen. */

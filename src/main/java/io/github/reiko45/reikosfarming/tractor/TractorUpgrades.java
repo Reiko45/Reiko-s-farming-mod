@@ -28,13 +28,18 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
  * Upgrades for the Farm Tractor from Reiko's Car Mod: the {@link FrontTankEntity Front Tank}, which carries more diesel,
- * the {@link ToolboxEntity Tractor Toolbox}, which carries anything, and the {@link WingKitItem Wing Kit}, which makes
- * the plow, seeder or harvester work five rows wide. A tractor takes one of each upgrade, whatever's on its tow ball.
+ * the {@link ToolboxEntity Tractor Toolbox}, which carries anything, the {@link WingKitItem Wing Kit}, which makes the
+ * plow, seeder or harvester work five rows wide, the {@link WorkLightsEntity Work Lights}, which light the field around
+ * it at night, and the {@link CabEntity Tractor Cab}, which keeps its driver dry. A tractor takes one of each upgrade,
+ * whatever's on its tow ball.
  */
 public final class TractorUpgrades {
     public static final DeferredItem<TractorUpgradeItem> FRONT_TANK = ModRegistries.ITEMS.register("front_tank",
@@ -43,9 +48,13 @@ public final class TractorUpgrades {
             () -> new TractorUpgradeItem(new Item.Properties().stacksTo(1), TractorUpgrades.TOOLBOX_ENTITY));
     public static final DeferredItem<WingKitItem> WING_KIT = ModRegistries.ITEMS.register("wing_kit",
             () -> new WingKitItem(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<TractorUpgradeItem> WORK_LIGHTS = ModRegistries.ITEMS.register("work_lights",
+            () -> new TractorUpgradeItem(new Item.Properties().stacksTo(1), TractorUpgrades.WORK_LIGHTS_ENTITY));
+    public static final DeferredItem<TractorUpgradeItem> CAB = ModRegistries.ITEMS.register("tractor_cab",
+            () -> new TractorUpgradeItem(new Item.Properties().stacksTo(1), TractorUpgrades.CAB_ENTITY));
 
     /** The upgrades' items, in creative tab order. */
-    public static final List<DeferredItem<? extends Item>> ITEMS = List.of(FRONT_TANK, TOOLBOX, WING_KIT);
+    public static final List<DeferredItem<? extends Item>> ITEMS = List.of(FRONT_TANK, TOOLBOX, WING_KIT, WORK_LIGHTS, CAB);
 
     // Fitted upgrades. Their hitboxes sit outside the tractor's own, so either can still be clicked.
     public static final DeferredHolder<EntityType<?>, EntityType<FrontTankEntity>> FRONT_TANK_ENTITY =
@@ -62,6 +71,33 @@ public final class TractorUpgrades {
                     .updateInterval(10)
                     .setShouldReceiveVelocityUpdates(false)
                     .build("tractor_toolbox"));
+
+    // On the roof: their hitboxes sit on top of it, so the tractor below can still be clicked to get in.
+    public static final DeferredHolder<EntityType<?>, EntityType<WorkLightsEntity>> WORK_LIGHTS_ENTITY =
+            ModRegistries.ENTITY_TYPES.register("work_lights", () -> EntityType.Builder.<WorkLightsEntity>of(WorkLightsEntity::new, MobCategory.MISC)
+                    .sized(0.5F, 0.3F)
+                    .clientTrackingRange(10)
+                    .updateInterval(10)
+                    .setShouldReceiveVelocityUpdates(false)
+                    .build("work_lights"));
+    public static final DeferredHolder<EntityType<?>, EntityType<CabEntity>> CAB_ENTITY =
+            ModRegistries.ENTITY_TYPES.register("tractor_cab", () -> EntityType.Builder.<CabEntity>of(CabEntity::new, MobCategory.MISC)
+                    .sized(0.8F, 0.25F)
+                    .clientTrackingRange(10)
+                    .updateInterval(10)
+                    .setShouldReceiveVelocityUpdates(false)
+                    .build("tractor_cab"));
+
+    /** The light the Work Lights cast on the field: invisible, and moved along with the tractor. */
+    public static final DeferredBlock<WorkLightBlock> WORK_LIGHT = ModRegistries.BLOCKS.register("work_light",
+            () -> new WorkLightBlock(BlockBehaviour.Properties.of()
+                    .replaceable()
+                    .strength(-1.0F, 3600000.8F)
+                    .noLootTable()
+                    .noOcclusion()
+                    .noCollission()
+                    .pushReaction(PushReaction.DESTROY)
+                    .lightLevel(state -> state.getValue(WorkLightBlock.LEVEL))));
 
     /** The fuel in a Front Tank that came off, in MJ. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Double>> TANK_FUEL =

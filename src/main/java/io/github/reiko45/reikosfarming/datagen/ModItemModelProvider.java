@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
+import io.github.reiko45.reikosfarming.catalog.SeedCatalog;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
@@ -30,6 +31,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModRegistries.WATERING_CAN.get());
         basicItem(ModRegistries.SEED_BAG.get());
         basicItem(ModRegistries.FARMERS_ALMANAC.get());
+        basicItem(SeedCatalog.CORNUCOPIA.get());
         basicItem(ModRegistries.FERTILIZER.get());
         Fertilizers.ALL.forEach(fertilizer -> basicItem(fertilizer.get()));
         basicItem(ModRegistries.ANIMAL_FEED.get());

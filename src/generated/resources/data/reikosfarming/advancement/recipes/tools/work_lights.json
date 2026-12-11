@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_car_light": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikocars:car_light"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_plow": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:plow"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:work_lights"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_plow",
+      "has_car_light"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:work_lights"
+    ]
+  }
+}

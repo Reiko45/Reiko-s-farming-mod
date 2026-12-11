@@ -17,6 +17,7 @@ import io.github.reiko45.reikosfarming.block.ScarecrowBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlockEntity;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
+import io.github.reiko45.reikosfarming.catalog.SeedCatalog;
 import io.github.reiko45.reikosfarming.crossbreeding.CropSticksBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
@@ -442,6 +443,8 @@ public final class ModRegistries {
         // The Spore Jar with the other hand tools, and the scarecrow's outfits right after it.
         items.add(items.indexOf(SEED_BAG) + 1, MushroomFarm.SPORE_JAR);
         items.addAll(items.indexOf(SCARECROW_ITEM) + 1, ScarecrowOutfits.ALL);
+        // The Cornucopia, the Seed Catalog's reward, next to the Farmer's Almanac the catalog is in.
+        items.add(items.indexOf(FARMERS_ALMANAC) + 1, SeedCatalog.CORNUCOPIA);
         return items;
     }
 
@@ -465,6 +468,7 @@ public final class ModRegistries {
         TractorUpgrades.register(modEventBus);
         FarmTrailers.register(modEventBus);
         FarmSigns.bootstrap();
+        SeedCatalog.bootstrap();
         Livestock.register(modEventBus);
         Drying.register(modEventBus);
         FishPonds.register(modEventBus);
