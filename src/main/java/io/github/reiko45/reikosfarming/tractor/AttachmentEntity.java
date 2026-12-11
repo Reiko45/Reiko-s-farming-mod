@@ -59,6 +59,9 @@ public abstract class AttachmentEntity extends TractorPartEntity {
     /** The toolbox on its tractor, if there is one, looked up each tick it works: it takes overflow and holds spares. */
     @Nullable
     private ToolboxEntity toolbox;
+    /** The Farm Trailer its tractor tows, if there is one, looked up each tick it works: it takes overflow and holds spares too. */
+    @Nullable
+    private FarmTrailerEntity trailer;
     /** How far up it is, on the client, 0 lowered to 1 raised, for its animation. */
     private float lift = 1.0F;
     private float liftO = 1.0F;
@@ -104,6 +107,18 @@ public abstract class AttachmentEntity extends TractorPartEntity {
     protected ToolboxEntity toolbox() {
         return toolbox;
     }
+
+    /** The Farm Trailer the tractor tows, while the attachment is working: set before {@link #canWork} and {@link #work}. */
+    @Nullable
+    protected FarmTrailerEntity trailer() {
+        return trailer;
+    }
+
+    /**
+     * How far behind its middle the hitch on its back is, in blocks, at the height of the tow ball: a Farm Trailer towed
+     * behind it hitches there.
+     */
+    public abstract double rearHitch();
 
     /** Fills a new attachment with what its item held, before it's hitched: its wings, if it has them. */
     @Override
@@ -239,6 +254,7 @@ public abstract class AttachmentEntity extends TractorPartEntity {
             return; // standing still or backing up: it only works going forward
         }
         toolbox = find(tractor, ToolboxEntity.class);
+        trailer = FarmTrailerEntity.of(tractor);
         try {
             if (!canWork(driver)) {
                 return;
@@ -265,7 +281,8 @@ public abstract class AttachmentEntity extends TractorPartEntity {
                 soundCooldown = 4;
             }
         } finally {
-            toolbox = null; // don't hang on to it between ticks
+            toolbox = null; // don't hang on to them between ticks
+            trailer = null;
         }
     }
 

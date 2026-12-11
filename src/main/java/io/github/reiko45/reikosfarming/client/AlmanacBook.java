@@ -90,6 +90,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.scarecrow")) + 1, Component.translatable(KEY + "tools.scarecrow_outfits"));
         // The tractor's upgrades after its attachments.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seeder")) + 1, Component.translatable(KEY + "tools.tractor_upgrades"));
+        // The Farm Trailer after the tractor's upgrades, and the Farm Sign after the Produce Crate.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.tractor_upgrades")) + 1, Component.translatable(KEY + "tools.farm_trailer"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.produce_crate")) + 1, Component.translatable(KEY + "tools.farm_sign"));
         // The Feeding Trough and Silo go with the Animal Feed they hand out and make.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.animal_feed")) + 1,
                 List.of(Component.translatable(KEY + "tools.feeding_trough"), Component.translatable(KEY + "tools.silo")));

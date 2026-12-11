@@ -24,6 +24,7 @@ import io.github.reiko45.reikosfarming.pond.PondFishing;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tractor.AttachmentControls;
 import io.github.reiko45.reikosfarming.tractor.AttachmentHitching;
+import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import io.github.reiko45.reikosfarming.villager.Grocer;
 import net.minecraft.resources.ResourceLocation;
@@ -81,6 +82,9 @@ public final class ReikosFarming {
         modEventBus.addListener(AttachmentControls::register);
         // The tractor's upgrades: the Front Tank, the Tractor Toolbox and the Wing Kit.
         NeoForge.EVENT_BUS.addListener(TractorUpgrades::onEntityInteract);
+        // The Farm Trailer the tractor tows.
+        NeoForge.EVENT_BUS.addListener(FarmTrailers::onEntityInteract);
+        NeoForge.EVENT_BUS.addListener(FarmTrailers::onEntityMount);
         // The Grocer villager's offers.
         NeoForge.EVENT_BUS.addListener(Grocer::onVillagerTrades);
         // Fishing in a pond with a Fish Feeder catches the pond's own fish.

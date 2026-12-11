@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-10T23:37:33.815226357	Item Models: reikosfarming
+// 1.21.1	2026-12-11T04:33:20.040925195	Item Models: reikosfarming
 4d80cee53a9bcd1bcd23182b780f7e0f5dcd7227 assets/reikosfarming/models/item/animal_feed.json
 a680e797167263055d000f2df477f6ba2e7e6e01 assets/reikosfarming/models/item/baked_butterspud.json
 93d583ce526087f644d3b85374d192f911bf161e assets/reikosfarming/models/item/black_truffle.json
@@ -14,6 +14,7 @@ d5e6771690f487b6fdd2a6dd6e8393cc39c2775e assets/reikosfarming/models/item/dried_
 ef1a422589cca3ac52d97a65a66cac15d41b28f7 assets/reikosfarming/models/item/emberroot.json
 627b6e44bd35b37ef434ccaec17765d042235b22 assets/reikosfarming/models/item/emberroot_chili.json
 d66680af927f49a2e115d337db96be6f93a3e52d assets/reikosfarming/models/item/emberroot_seeds.json
+9825e7d1d40034f2c11461bb9e144df8667b58d0 assets/reikosfarming/models/item/farm_trailer.json
 50d1a14f45e6d23d4ec79977e487d58f865aea69 assets/reikosfarming/models/item/farmers_almanac.json
 34940e6c884f9ece10d7f4eb28b09e3147c8a057 assets/reikosfarming/models/item/fertilizer.json
 5f78921acfbb0f48405bbdf886e66a8b701b39a7 assets/reikosfarming/models/item/front_tank.json

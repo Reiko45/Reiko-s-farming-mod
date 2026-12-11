@@ -13,6 +13,7 @@ import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfitItem;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.pond.FishPonds;
+import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.Set;
 import net.minecraft.core.Holder;
@@ -76,6 +77,9 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                 .add(LootItem.lootTableItem(vault)
                         .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
                                 .include(SeedVaults.CONTENTS.get()))))));
+
+        // A Farm Sign keeps a name given to it in an anvil.
+        add(FarmSigns.FARM_SIGN.get(), createNameableBlockEntityTable(FarmSigns.FARM_SIGN.get()));
 
         // The tray's water spills when it is broken; the controller checks again wherever it goes.
         dropSelf(IndoorFarming.HYDROPONIC_TRAY.get());

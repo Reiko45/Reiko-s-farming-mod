@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:chests/wooden"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "T": {
+      "item": "reikocars:tire"
+    }
+  },
+  "pattern": [
+    "PCP",
+    "III",
+    "T T"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:farm_trailer"
+  }
+}

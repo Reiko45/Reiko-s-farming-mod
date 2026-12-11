@@ -83,7 +83,7 @@ src/main/java/io/github/reiko45/reikosfarming/
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester): hitching,
                               working the ground, the seeder's and harvester's stores, the driver's key; and its
-                              upgrades (Front Tank, Tractor Toolbox, Wing Kit)
+                              upgrades (Front Tank, Tractor Toolbox, Wing Kit), and the Farm Trailer it tows
   client/AttachmentClient.java, AttachmentRenderer.java, *Model.java  the attachments' models, screens and key
   cooking/                    the dishes made from the hybrid crops
   mushroom/                   the Mushroom Bed, the mushrooms and Black Truffles that grow on it, the truffle stew,
@@ -94,6 +94,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   client/QualityClient.java   the quality star on items and the tooltip line
   vault/                      the Seed Vault: block, storage, screen menu, packets, registration
   client/SeedVaultScreen.java the Seed Vault's labelled, sorted seed list
+  sign/                       the Farm Sign: block, block entity and reading the rows (CropReading.java)
+  client/FarmSignRenderer.java  the produce, counts and growth bar on a Farm Sign's faces
   villager/                   the Grocer villager: job site, profession and offers
   datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
@@ -252,6 +254,27 @@ and shows what's inside, and how many, on its front, so a wall of crates reads l
   in too, as its own kind (a crate holds plain or gold carrots, not both), with a star on the
   label. Items with other extra data, such as a custom name, are left out so nothing is lost.
 - Recipe: a chest framed with planks and sticks (`PSP` / `SCS` / `PSP`), unlocked by a chest.
+
+### Farm Sign
+
+A signboard for the head of a row that shows what's planted there and how ripe it is, on both
+faces, so you can see from the path which rows are ready.
+
+- **Stand it** at the head of a row, facing you: it reads the row running away from you behind
+  it. Or **hang it** from a beam (place it against the underside of a block, such as a fence or a
+  slab) over the row, and it reads the row beneath it and on ahead.
+- It reads **16 blocks** of the row (the `farmSignLength` config, 1 to 64), stopping at a wall,
+  and finds crops down to four blocks below it, so it works over sunken or raised beds too.
+- It shows the crop's produce and name (or the sign's own name, if you name it in an anvil; it
+  keeps its name when broken), **how many are ripe** ("6 of 10 ripe", or "All 10 ripe!" in
+  green), how many are **sick** with blight or pests, in red, or else how far the row has grown,
+  and a bar that fills from straw to green as the row grows.
+- **Right-click** it to read 1, 3 or 5 rows side by side, centred on the sign.
+- A **comparator** reads how much is ripe: 0 when nothing is, up to 15 when all of it is. Wire
+  it to a lamp to see from afar when a row is ready.
+- It looks again every two seconds. It reads anything that grows in stages: vanilla crops, nether
+  wart, sweet berries, cocoa, and HarvestCraft's crops and fruit, which show their own produce.
+- Recipe: any sign and any seeds, unlocked by seeds. Break it with an axe.
 
 ### Seed Bag
 
@@ -827,6 +850,31 @@ more row of blades, openers or cutter. Right-click a hitched plow, seeder or har
 the tractor it's on) to bolt them on, and it works a strip **five blocks wide** instead of three.
 The wings fold up when the attachment is raised, for the road. They stay on the attachment when
 it comes off, shown in its tooltip. Recipe: three iron ingots over two iron hoes (`III` / `H H`).
+
+### Farm Trailer
+
+A trailer for the **Farm Tractor**, to haul crops and crates to and from the fields.
+It holds **54 stacks**, as much as a double chest.
+
+- **Hitch it** by right-clicking a Farm Tractor with it (one you can use). It goes on the tow ball,
+  or, if the tractor has a plow, seeder or harvester on, on the hitch at the back of that, so you
+  can harvest and haul at once. The car mod's own trailers need the tow ball to themselves.
+- It **follows** the tractor on its own wheels, swinging out behind on turns and pushed round when
+  you back up, though it never folds further than 80 degrees.
+- **Right-click** it to open its bed. You can see the load heaped in it from outside: the kinds it
+  carries most, piled higher as it fills.
+- With a **harvester**, crops go into the harvester's bin first, then the trailer once the bin is
+  full (then the Tractor Toolbox). A **seeder** whose box runs dry sows seeds from the trailer.
+- **Unhitch it** by sneaking and right-clicking it, or from the driver's seat with **J** when
+  there's no attachment on (J raises and lowers an attachment when there is one). It stays parked
+  where it is. **Back the tractor up** to its coupler to hitch it again, slowly and in line.
+- **Pick it up** by sneaking and right-clicking it while it's parked, or by hitting it. It keeps
+  its load, listed in its tooltip, and has it again when it's put down. Right-click the ground with
+  it to park it there.
+- A **hopper** under a parked trailer empties it, and hoppers, pipes and other mods' machines can
+  fill it from any side, so it can unload into a chest or a row of Produce Crates.
+- Recipe: planks, a chest and planks over three iron ingots, with a car mod Tire at each back
+  corner (`PCP` / `III` / `T T`), unlocked by a Tire or a plow.
 
 ## Working with Pam's HarvestCraft 2
 

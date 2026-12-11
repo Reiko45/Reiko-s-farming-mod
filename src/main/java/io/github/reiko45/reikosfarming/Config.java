@@ -252,6 +252,10 @@ public final class Config {
             .comment("How much a shiny crop multiplies the silver and gold quality chances of its harvest.")
             .defineInRange("shinyQualityMultiplier", 2.0, 1.0, 20.0);
 
+    public static final ModConfigSpec.IntValue FARM_SIGN_LENGTH = BUILDER
+            .comment("How many blocks down a row a Farm Sign reads the crops, from the sign.")
+            .defineInRange("farmSignLength", 16, 1, 64);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tractor.AttachmentControls;
 import io.github.reiko45.reikosfarming.tractor.AttachmentEntity;
+import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -38,6 +39,7 @@ public final class AttachmentClient {
         event.registerLayerDefinition(HarvesterModel.LAYER, HarvesterModel::createBodyLayer);
         event.registerLayerDefinition(UpgradeModel.FRONT_TANK, UpgradeModel::createFrontTankLayer);
         event.registerLayerDefinition(UpgradeModel.TOOLBOX, UpgradeModel::createToolboxLayer);
+        event.registerLayerDefinition(FarmTrailerModel.LAYER, FarmTrailerModel::createBodyLayer);
     }
 
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -51,6 +53,7 @@ public final class AttachmentClient {
                 new UpgradeModel(context.bakeLayer(UpgradeModel.FRONT_TANK)), ReikosFarming.id("textures/entity/front_tank.png")));
         event.registerEntityRenderer(TractorUpgrades.TOOLBOX_ENTITY.get(), context -> new UpgradeRenderer<>(context,
                 new UpgradeModel(context.bakeLayer(UpgradeModel.TOOLBOX)), ReikosFarming.id("textures/entity/tractor_toolbox.png")));
+        event.registerEntityRenderer(FarmTrailers.ENTITY.get(), FarmTrailerRenderer::new);
     }
 
     /** The seeder's seed box and the harvester's bin open in the vanilla chest screen. */

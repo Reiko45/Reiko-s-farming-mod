@@ -4,7 +4,9 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
+import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.tags.ModTags;
+import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import java.util.List;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
@@ -302,6 +304,26 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
                 .unlockedBy("has_seeder", has(ModRegistries.SEEDER.get()))
                 .unlockedBy("has_harvester", has(ModRegistries.HARVESTER.get()))
+                .save(output);
+
+        // A Farm Trailer: a chest for the bed, wooden sides, an iron frame, and a tyre from the car mod each side.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, FarmTrailers.ITEM.get())
+                .pattern("PCP")
+                .pattern("III")
+                .pattern("T T")
+                .define('P', ItemTags.PLANKS)
+                .define('C', Tags.Items.CHESTS_WOODEN)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('T', com.reiko.cars.registry.ModItems.TIRE.get())
+                .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
+                .unlockedBy("has_tire", has(com.reiko.cars.registry.ModItems.TIRE.get()))
+                .save(output);
+
+        // A Farm Sign: any sign, and any seeds to show it's for a crop.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, FarmSigns.FARM_SIGN_ITEM.get())
+                .requires(ItemTags.SIGNS)
+                .requires(Tags.Items.SEEDS)
+                .unlockedBy("has_seeds", has(Tags.Items.SEEDS))
                 .save(output);
 
         // Crop Spray is a copper and lime wash, like the Bordeaux mixture real farmers use:

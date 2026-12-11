@@ -7,6 +7,7 @@ import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
+import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.pond.FishPonds;
@@ -83,6 +84,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.VILLAGER_FARMLANDS).add(Fertilizers.FERTILIZED_FARMLAND.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE).add(SeedVaults.BLOCK.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(FarmSigns.FARM_SIGN.get());
         // The Feeding Trough is wood; the Silo is metal, but any tool (or none) breaks it and keeps its contents.
         tag(BlockTags.MINEABLE_WITH_AXE).add(Livestock.FEEDING_TROUGH.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(Livestock.SILO.get());

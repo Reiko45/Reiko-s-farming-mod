@@ -29,6 +29,8 @@ import io.github.reiko45.reikosfarming.pond.FishFeederBlock;
 import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
+import io.github.reiko45.reikosfarming.sign.FarmSignBlock;
+import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
@@ -151,6 +153,16 @@ public final class ModBlockStateProvider extends BlockStateProvider {
             binParts.part().modelFile(contents).addModel().condition(CompostBinBlock.LEVEL, level).end();
         }
         simpleBlockItem(ModRegistries.COMPOST_BIN.get(), bin);
+
+        // Farm Sign: hand-written models of a board on a post, or hung on two ropes, turned to face the player who put
+        // it up. Its item is a flat picture.
+        var standingSign = models().getExistingFile(modLoc("block/farm_sign"));
+        var hangingSign = models().getExistingFile(modLoc("block/farm_sign_hanging"));
+        getVariantBuilder(FarmSigns.FARM_SIGN.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(FarmSignBlock.HANGING) ? hangingSign : standingSign)
+                .rotationY(yRotation(state.getValue(FarmSignBlock.FACING)))
+                .build());
+        itemModels().basicItem(FarmSigns.FARM_SIGN_ITEM.get());
 
         // Scarecrow: hand-written models, turned to face the player who placed it. The straw body
         // always shows, with the hat and coat it wears on top. The item is the whole scarecrow in
