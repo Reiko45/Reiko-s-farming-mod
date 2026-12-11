@@ -27,6 +27,9 @@
       "id": "#c:grain",
       "required": false
     },
-    "#c:mushrooms"
+    "#c:mushrooms",
+    "reikosfarming:dried_fruit",
+    "reikosfarming:dried_herbs",
+    "reikosfarming:dried_grain"
   ]
 }

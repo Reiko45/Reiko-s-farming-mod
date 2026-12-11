@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:wheat",
+    {
+      "id": "#c:grain",
+      "required": false
+    }
+  ]
+}

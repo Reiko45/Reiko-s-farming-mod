@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:apple",
+    "minecraft:melon_slice",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    {
+      "id": "#c:fruits",
+      "required": false
+    },
+    {
+      "id": "#c:berries",
+      "required": false
+    }
+  ]
+}

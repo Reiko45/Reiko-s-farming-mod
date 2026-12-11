@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
@@ -11,6 +12,7 @@ import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfitItem;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
+import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.Set;
@@ -85,6 +87,9 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
 
         // The trough drops itself; the feed in it spills out (see FeedingTroughBlock.onRemove).
         dropSelf(Livestock.FEEDING_TROUGH.get());
+        // So do the Drying Rack and the Fish Feeder: what lies on the rack and the food in the feeder spill out.
+        dropSelf(Drying.DRYING_RACK.get());
+        dropSelf(FishPonds.FISH_FEEDER.get());
         // A broken silo block keeps its crops and feed.
         Block silo = Livestock.SILO.get();
         add(silo, LootTable.lootTable().withPool(applyExplosionCondition(silo, LootPool.lootPool()

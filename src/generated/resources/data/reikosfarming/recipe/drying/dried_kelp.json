@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:drying",
+  "category": "food",
+  "cookingtime": 1200,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "minecraft:kelp"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:dried_kelp"
+  }
+}

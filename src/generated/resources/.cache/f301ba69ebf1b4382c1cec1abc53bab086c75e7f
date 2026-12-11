@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-10T21:50:15.939723846	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-10T23:22:09.342971154	Tags for minecraft:item mod id reikosfarming
 4962deb1f457e698d03f719385c422758026933c data/c/tags/item/berries.json
 62601bae65b94a9d69b0108fb9fd315c90eeef05 data/c/tags/item/crops.json
 785b265e0bca438586139ed2ea02e1a2f03e573f data/c/tags/item/crops/butterspud.json
@@ -7,9 +7,10 @@ b854486a835ac6d609cc915e3ecf964b6ed53316 data/c/tags/item/crops/glowroot.json
 4962deb1f457e698d03f719385c422758026933c data/c/tags/item/crops/moonberry.json
 3a3dfa117893006ee8b80140dcaec2c91ac156c2 data/c/tags/item/crops/rosy_spud.json
 477f95498184caf5f2649aaf73f946ac622b66e2 data/c/tags/item/crops/sunroot.json
-fc76262eb383560d5617c7b60a939b4cd6585c37 data/c/tags/item/drinks.json
-e136db01539b1379fe08fc1b038b11e896c203ea data/c/tags/item/foods.json
+2aedb9b434c34163db8ea12882473c2ac361fac7 data/c/tags/item/drinks.json
+318facc7262e7b37ef39c7d4af2d690c0a048a2f data/c/tags/item/foods.json
 4962deb1f457e698d03f719385c422758026933c data/c/tags/item/foods/berry.json
+053224e7a55b9e3819f79f89a4b9b5131d9f729a data/c/tags/item/foods/fruit.json
 d4bcc55d947dcb0bd259ecf42994ac15c9a0c39e data/c/tags/item/foods/pie.json
 b9213437069014bc52f802c2973eb3bba4c24f3d data/c/tags/item/foods/soup.json
 a3813e6b2d2eb1ce489810fd25e140a6465d7eac data/c/tags/item/foods/vegetable.json
@@ -29,8 +30,13 @@ b18e5baff89bd56a12f16a6330c1cdc25d8b6301 data/minecraft/tags/item/chicken_food.j
 17c8ab47afe3132830d6a44b3eeeaeeeebbc3f93 data/minecraft/tags/item/enchantable/durability.json
 17c8ab47afe3132830d6a44b3eeeaeeeebbc3f93 data/minecraft/tags/item/enchantable/mining_loot.json
 971533a2b2ee08395c0a009aefcce37b51677c3f data/minecraft/tags/item/piglin_loved.json
-f50d6e7e40294e665ac8800d8c13842000d63dc4 data/reikosfarming/tags/item/crate_storable.json
+5d07df1d28f8f981e93ef2ef3b4da813cbebc7c7 data/reikosfarming/tags/item/crate_storable.json
+a6c23f766dd88e7c3d73302bba22df8c477aeb67 data/reikosfarming/tags/item/dryable_fruits.json
+4f6185814687318bbe9291c9428d990b31cebda6 data/reikosfarming/tags/item/dryable_grains.json
+3caaeee21d1a9f8d7856c075a75cbbaa982e6105 data/reikosfarming/tags/item/dryable_herbs.json
+bad2fbda8edf2cb0c6cc31140ecc439b6c5870d0 data/reikosfarming/tags/item/fish_food.json
 f38bb3187e3bfa7ff2d5f481552a7579f89f48d7 data/reikosfarming/tags/item/grocer_buys.json
+8299f7c30f18306882331b79b43559835e1216b5 data/reikosfarming/tags/item/raisin_grapes.json
 51be688976a1068f3c2b8908bcb2b3956d80799a data/reikosfarming/tags/item/seed_bag_seeds.json
 df8c91a66db7653462504ac38e0cccadd676b3f1 data/reikosfarming/tags/item/seed_vault_seeds.json
 f38bb3187e3bfa7ff2d5f481552a7579f89f48d7 data/reikosfarming/tags/item/silo_crops.json

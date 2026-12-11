@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodcore"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:tool_pot"
+    },
+    {
+      "item": "reikosfarming:dried_herbs"
+    },
+    {
+      "item": "reikosfarming:dried_herbs"
+    },
+    {
+      "tag": "c:sugar"
+    },
+    {
+      "tag": "c:water"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:herbal_tea"
+  }
+}

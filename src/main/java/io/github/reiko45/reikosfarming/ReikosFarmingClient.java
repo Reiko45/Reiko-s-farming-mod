@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming;
 
+import io.github.reiko45.reikosfarming.client.DryingRackRenderer;
 import io.github.reiko45.reikosfarming.client.FarmSignRenderer;
 import io.github.reiko45.reikosfarming.client.ProduceCrateRenderer;
 import io.github.reiko45.reikosfarming.client.DiseaseClient;
@@ -7,6 +8,7 @@ import io.github.reiko45.reikosfarming.client.AttachmentClient;
 import io.github.reiko45.reikosfarming.client.QualityClient;
 import io.github.reiko45.reikosfarming.client.SeedVaultScreen;
 import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
+import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.mushroom.SporeJarItem;
@@ -88,6 +90,8 @@ public final class ReikosFarmingClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         // Shows what a Produce Crate holds on its front.
         event.registerBlockEntityRenderer(ModRegistries.PRODUCE_CRATE_BLOCK_ENTITY.get(), ProduceCrateRenderer::new);
+        // Shows what lies drying on a Drying Rack.
+        event.registerBlockEntityRenderer(Drying.DRYING_RACK_BLOCK_ENTITY.get(), DryingRackRenderer::new);
         // Writes what's planted, and how ripe it is, on a Farm Sign's board.
         event.registerBlockEntityRenderer(FarmSigns.BLOCK_ENTITY.get(), FarmSignRenderer::new);
     }

@@ -76,6 +76,9 @@ src/main/java/io/github/reiko45/reikosfarming/
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
   livestock/                  the livestock barn: the Feeding Trough and the stackable Silo
+  drying/                     the Drying Rack, its drying recipe type and the dried goods
+                              (client/DryingRackRenderer.java draws what lies on a rack)
+  pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester): hitching,
@@ -344,6 +347,34 @@ the Seed Maker gives twice as many and works on its own.
   `c:seeds/<name>`. That covers every HarvestCraft crop, wheat, beetroot, melons and pumpkins.
   Carrots and potatoes are their own seed, so it leaves them alone.
 - Recipe: an iron ingot over a grindstone in planks (` I ` / `PGP` / `PPP`), unlocked by any crop.
+
+### Drying Rack
+
+A low wooden table with a string mesh for drying the harvest in the open air. Dried goods are
+quick, filling snacks and go into Granola Bars and Herbal Tea.
+
+- Right-click with fruit, herbs, grain or kelp to lay one on it; it holds four, and they show on the
+  mesh. Right-click with an empty hand to take the dried goods off, or sneak to take everything
+  off. Empty-handed, it also says how long is left.
+- What dries into what (`reikosfarming:drying` recipes, so data packs can add more):
+  - fruit and berries (`reikosfarming:dryable_fruits`: apples, melon slices, sweet and glow berries,
+    `c:fruits` and `c:berries`) into Dried Fruit, 2 minutes;
+  - grain (`reikosfarming:dryable_grains`: wheat and `c:grain`) into Dried Grain, 2 minutes;
+  - herbs (`reikosfarming:dryable_herbs`: dandelions and HarvestCraft's spice leaf, tea leaf and
+    nettles) into Dried Herbs, 1 minute;
+  - kelp into Dried Kelp, 1 minute.
+- With HarvestCraft 2 Food Extended, grapes dry into its Raisins instead of Dried Fruit, so its
+  raisin recipes work. With Food Core, raw beef, chicken, pork, mutton, rabbit and fish dry into its
+  Jerky in 3 minutes.
+- Drying is twice as fast in a hot, dry biome (desert, badlands, savanna) and again faster over
+  heat: a lit campfire, fire or magma block one or two blocks below. Up to 3x in all.
+- Rain or snow falling on it pauses drying. Under a roof it keeps going.
+- Hoppers can lay things on it and take the dried goods off. Comparators read how many are dry.
+  Broken, it drops what is on it.
+- Granola Bar: 2 Dried Grain, a Dried Fruit and a honey bottle make 3. Fills 6.
+- Herbal Tea: 2 Dried Herbs, sugar and water (in HarvestCraft's pot when Food Core is there,
+  otherwise with a water bucket). Gives Regeneration for 10 seconds.
+- Recipe: string over wooden slabs on sticks (`SSS` / `WWW` / `R R`), unlocked by any crop.
 
 ### Farmer's Almanac
 
@@ -621,6 +652,27 @@ A round metal tower that slowly turns spare crops into Animal Feed.
   how much feed is ready.
 - Broken, a block keeps its crops and feed, like a shulker box.
 - Recipe: six iron ingots around a barrel (`I I` / `IBI` / `I I`) make two, unlocked by Animal Feed.
+
+### Fish Feeder
+
+A feed box on a post that turns any pond into a fish farm. Put it in the water or on the bank.
+
+- Fill it with crops, seeds or Animal Feed (`reikosfarming:fish_food`): right-click with a stack,
+  or feed it with a hopper. It holds 256. Empty-handed, right-click shows the food, the fish and
+  how many more the pond has room for.
+- Every minute (`fishBreedTime`) it uses one food to breed two fish of the same kind within 4
+  blocks (`fishFeederRadius`), from 4 blocks below it to 2 above. A new fish of their kind hatches
+  between them; tropical fish mix their parents' colours. It breeds the kind with the fewest fish
+  first, so a mixed pond stays mixed.
+- A pond has room for one fish per 4 water blocks in reach, up to 24 (`fishPondMaxFish`).
+  A full pond stops breeding and saves the food.
+- Pond fish are cod, salmon, tropical fish and pufferfish (`reikosfarming:pond_fish` entity tag).
+  Bring the first pair in buckets.
+- Fishing within a feeder's reach (`pondFishing`) catches one of the pond's own fish: one of the
+  kind with the most, nearest the hook. It always leaves a pair of each kind, and without spare fish you get the usual
+  catch. Breeding and catching together make a steady fish supply.
+- Comparators read how full it is. Broken, it drops its food.
+- Recipe: planks around a bowl on a wooden fence (`PBP` / ` F `), unlocked by catching a fish.
 
 ### Crossbreeding and hybrid crops
 

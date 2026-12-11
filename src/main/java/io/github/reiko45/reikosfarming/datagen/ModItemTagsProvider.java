@@ -3,8 +3,10 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
+import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.concurrent.CompletableFuture;
@@ -112,5 +114,33 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS).add(MushroomFarm.BLACK_TRUFFLE.get());
         tag(Tags.Items.FOODS_SOUP).add(MushroomFarm.TRUFFLE_MUSHROOM_STEW.get());
         tag(ModTags.Items.CRATE_STORABLE).addTag(Tags.Items.MUSHROOMS);
+
+        // What dries on a Drying Rack. Vanilla fruit and berries, plus HarvestCraft's fruit and
+        // berry groups (which take in the Moonberry too); wheat plus HarvestCraft's grain; and
+        // dandelions (for tea) plus HarvestCraft's herb crops.
+        tag(Drying.DRYABLE_FRUITS)
+                .add(Items.APPLE, Items.MELON_SLICE, Items.SWEET_BERRIES, Items.GLOW_BERRIES)
+                .addOptionalTag(ModTags.Items.FRUITS.location())
+                .addOptionalTag(ModTags.Items.BERRIES.location());
+        tag(Drying.DRYABLE_GRAINS)
+                .add(Items.WHEAT)
+                .addOptionalTag(ModTags.Items.GRAIN.location());
+        tag(Drying.DRYABLE_HERBS)
+                .add(Items.DANDELION)
+                .addOptionalTag(ModTags.Items.crop("spiceleaf").location())
+                .addOptionalTag(ModTags.Items.crop("tealeaf").location())
+                .addOptionalTag(ModTags.Items.crop("nettles").location());
+        // Grapes dry into HarvestCraft's Raisins, which its recipes ask for.
+        tag(Drying.RAISIN_GRAPES)
+                .addOptionalTag(ModTags.Items.crop("grape").location())
+                .addOptionalTag(ModTags.Items.crop("greengrape").location());
+        // Dried goods keep in Produce Crates, and join NeoForge's food tags for other mods.
+        tag(ModTags.Items.CRATE_STORABLE).add(Drying.DRIED_FRUIT.get(), Drying.DRIED_HERBS.get(), Drying.DRIED_GRAIN.get());
+        tag(Tags.Items.FOODS_FRUIT).add(Drying.DRIED_FRUIT.get());
+        tag(Tags.Items.FOODS).add(Drying.GRANOLA_BAR.get());
+        tag(Tags.Items.DRINKS).add(Drying.HERBAL_TEA.get());
+
+        // What a Fish Feeder takes: any crop or seed, and Animal Feed.
+        tag(FishPonds.FISH_FOOD).addTag(Tags.Items.CROPS).addTag(Tags.Items.SEEDS).add(ModRegistries.ANIMAL_FEED.get());
     }
 }

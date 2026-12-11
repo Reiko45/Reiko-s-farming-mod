@@ -20,6 +20,7 @@ import io.github.reiko45.reikosfarming.feature.RightClickHarvest;
 import io.github.reiko45.reikosfarming.feature.Scarecrows;
 import io.github.reiko45.reikosfarming.item.FertilizerItem;
 import io.github.reiko45.reikosfarming.feature.SeedMaking;
+import io.github.reiko45.reikosfarming.pond.PondFishing;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tractor.AttachmentControls;
 import io.github.reiko45.reikosfarming.tractor.AttachmentHitching;
@@ -86,6 +87,8 @@ public final class ReikosFarming {
         NeoForge.EVENT_BUS.addListener(FarmTrailers::onEntityMount);
         // The Grocer villager's offers.
         NeoForge.EVENT_BUS.addListener(Grocer::onVillagerTrades);
+        // Fishing in a pond with a Fish Feeder catches the pond's own fish.
+        NeoForge.EVENT_BUS.addListener(PondFishing::onItemFished);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
