@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.block.AutoHarvesterBlock;
 import io.github.reiko45.reikosfarming.block.AutoHarvesterBlockEntity;
@@ -22,6 +23,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.CropSticksBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
@@ -445,6 +447,11 @@ public final class ModRegistries {
         items.addAll(items.indexOf(SCARECROW_ITEM) + 1, ScarecrowOutfits.ALL);
         // The Cornucopia, the Seed Catalog's reward, next to the Farmer's Almanac the catalog is in.
         items.add(items.indexOf(FARMERS_ALMANAC) + 1, SeedCatalog.CORNUCOPIA);
+        // Beeswax and Beeswax Candles right after the Apiary they come from. The Butter Churn and
+        // Cheese Press after the Drying Rack, and the butter and cheese at the end with the other food.
+        items.addAll(items.indexOf(Bees.APIARY_ITEM) + 1, BeeProducts.ITEMS);
+        items.addAll(items.indexOf(Drying.DRYING_RACK_ITEM) + 1, Dairy.MACHINES);
+        items.addAll(Dairy.GOODS);
         return items;
     }
 
@@ -460,6 +467,7 @@ public final class ModRegistries {
         HybridCrops.bootstrap();
         HybridDishes.bootstrap();
         Bees.bootstrap();
+        BeeProducts.bootstrap();
         Fertilizers.bootstrap();
         MushroomFarm.bootstrap();
         ScarecrowOutfits.bootstrap();
@@ -471,6 +479,7 @@ public final class ModRegistries {
         SeedCatalog.bootstrap();
         Livestock.register(modEventBus);
         Drying.register(modEventBus);
+        Dairy.register(modEventBus);
         FishPonds.register(modEventBus);
         IndoorFarming.register(modEventBus);
         BLOCKS.register(modEventBus);

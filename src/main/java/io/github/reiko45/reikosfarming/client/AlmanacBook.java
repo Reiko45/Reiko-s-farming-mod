@@ -105,6 +105,11 @@ public final class AlmanacBook {
         // and the Fish Feeder after the Silo, with the other ways to feed animals.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seed_maker")) + 1, Component.translatable(KEY + "tools.drying_rack"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.silo")) + 1, Component.translatable(KEY + "tools.fish_feeder"));
+        // Beeswax right after the Apiary it comes from, and the Butter Churn and Cheese Press after
+        // the Drying Rack, with the other blocks that turn what the farm makes into food.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.apiary")) + 1, Component.translatable(KEY + "tools.beeswax"));
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.drying_rack")) + 1,
+                List.of(Component.translatable(KEY + "tools.butter_churn"), Component.translatable(KEY + "tools.cheese_press")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

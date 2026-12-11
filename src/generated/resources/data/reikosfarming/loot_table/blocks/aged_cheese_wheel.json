@@ -1,0 +1,90 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "reikosfarming:aged_cheese_wheel",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cut": "0"
+              }
+            }
+          ],
+          "name": "reikosfarming:aged_cheese_wheel"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "reikosfarming:aged_cheese_wheel",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cut": "1"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "add": false,
+              "count": 3.0,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "reikosfarming:aged_cheese"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "reikosfarming:aged_cheese_wheel",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cut": "2"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "add": false,
+              "count": 2.0,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "reikosfarming:aged_cheese"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "reikosfarming:aged_cheese_wheel",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cut": "3"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "add": false,
+              "count": 1.0,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "reikosfarming:aged_cheese"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "reikosfarming:blocks/aged_cheese_wheel"
+}

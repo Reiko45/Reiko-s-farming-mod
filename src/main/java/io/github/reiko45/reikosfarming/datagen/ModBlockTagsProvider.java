@@ -1,8 +1,10 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
@@ -79,6 +81,11 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         // The Apiary is a beehive: bees fly home to it and fill it with honey.
         tag(BlockTags.BEEHIVES).add(Bees.APIARY.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(Bees.APIARY.get());
+        // A Beeswax Candle (and a cake with one) is a candle to the game: flint and steel lights it.
+        tag(BlockTags.CANDLES).add(BeeProducts.BEESWAX_CANDLE.get());
+        tag(BlockTags.CANDLE_CAKES).add(BeeProducts.BEESWAX_CANDLE_CAKE.get());
+        // The Butter Churn and the Cheese Press are wood.
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Dairy.BUTTER_CHURN.get(), Dairy.CHEESE_PRESS.get());
         // Fertilized farmland is farmland: dug with a shovel, and farmer villagers plant on it.
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(Fertilizers.FERTILIZED_FARMLAND.get());
         tag(Tags.Blocks.VILLAGER_FARMLANDS).add(Fertilizers.FERTILIZED_FARMLAND.get());

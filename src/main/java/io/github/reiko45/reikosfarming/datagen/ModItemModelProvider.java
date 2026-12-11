@@ -3,6 +3,8 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.bees.BeeProducts;
+import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.catalog.SeedCatalog;
@@ -62,5 +64,9 @@ public final class ModItemModelProvider extends ItemModelProvider {
             sporeJar.override().predicate(ReikosFarming.id("spores"), i + 1).model(filled).end();
         }
         ScarecrowOutfits.ALL.forEach(outfit -> basicItem(outfit.get()));
+        basicItem(BeeProducts.BEESWAX.get());
+        basicItem(BeeProducts.BEESWAX_CANDLE_ITEM.get());
+        basicItem(Dairy.BUTTER.get());
+        basicItem(Dairy.AGED_CHEESE.get());
     }
 }
