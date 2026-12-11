@@ -1,9 +1,15 @@
-// 1.21.1	2026-12-11T16:34:14.005338546	Loot Tables
+// 1.21.1	2026-12-11T17:01:43.184885753	Loot Tables
+a955164c002dbb2a350de88ccdcc266f70751247 data/reikosfarming/loot_table/blocks/aged_cheese_wheel.json
 24efa62552f8e3dc963d835d3df00331e1414a8c data/reikosfarming/loot_table/blocks/apiary.json
 43354c5e883bc1f3ed0eb8936c3faf08e5808db0 data/reikosfarming/loot_table/blocks/auto_harvester.json
+bff3674d95696d0e5c592a40d9495e414a950173 data/reikosfarming/loot_table/blocks/beeswax_candle.json
+74faa576ad8e2fde308585dd74599baf8381af84 data/reikosfarming/loot_table/blocks/beeswax_candle_cake.json
 67ed777e87892cd56b638982b64ee84861bf1c3b data/reikosfarming/loot_table/blocks/black_truffle_crop.json
 f293bec0e999f5cd0394abc67cc5a09516a183ed data/reikosfarming/loot_table/blocks/brown_mushroom_crop.json
+fb777ba03601f43511d9c2e0427ee1417d5414bf data/reikosfarming/loot_table/blocks/butter_churn.json
 c7ff2cdee38a73c88a568c2edd2bc849b8eb8035 data/reikosfarming/loot_table/blocks/butterspud_crop.json
+5d90e10b0239962b5eb45ba7e4fd4d9927f3e10b data/reikosfarming/loot_table/blocks/cheese_press.json
+1715c73a549b6157f9ecb8aaa7658a3f2fa0ed62 data/reikosfarming/loot_table/blocks/cheese_wheel.json
 05cb358dc853e643b9541b32387b52bc4ed31e8d data/reikosfarming/loot_table/blocks/compost_bin.json
 56040df7ce4ee3c45f48371166b80ad362bbe30c data/reikosfarming/loot_table/blocks/crop_sticks.json
 efb5e63fb38412056bdbeb8182504f9a1f36bec3 data/reikosfarming/loot_table/blocks/drying_rack.json

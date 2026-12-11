@@ -10,6 +10,9 @@ import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import java.util.List;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.bees.BeeProducts;
+import io.github.reiko45.reikosfarming.dairy.ChurningRecipe;
+import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.drying.DryingRecipe;
 import io.github.reiko45.reikosfarming.pond.FishPonds;
@@ -23,6 +26,7 @@ import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -394,6 +398,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         hybridDishes(output);
         mushroomFarm(output);
         drying(output);
+        beeProducts(output);
+        dairy(output);
         fishPond(output);
 
         // A leather bag tied with string.
@@ -540,6 +546,73 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .save(noFoodCore, ReikosFarming.id("cooking/herbal_tea"));
     }
 
+    /** Beeswax melted from honeycomb, and the candles made from it. */
+    private static void beeProducts(RecipeOutput output) {
+        // Honeycomb melts down to wax in a furnace, a smoker or over a campfire, like food cooks.
+        Ingredient honeycomb = Ingredient.of(Items.HONEYCOMB);
+        var beeswax = BeeProducts.BEESWAX.get();
+        var hasHoneycomb = has(Items.HONEYCOMB);
+        SimpleCookingRecipeBuilder.smelting(honeycomb, RecipeCategory.MISC, beeswax, 0.1F, 200)
+                .unlockedBy("has_honeycomb", hasHoneycomb)
+                .save(output, ReikosFarming.id("beeswax"));
+        SimpleCookingRecipeBuilder.smoking(honeycomb, RecipeCategory.MISC, beeswax, 0.1F, 100)
+                .unlockedBy("has_honeycomb", hasHoneycomb)
+                .save(output, ReikosFarming.id("beeswax_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(honeycomb, RecipeCategory.MISC, beeswax, 0.1F, 600)
+                .unlockedBy("has_honeycomb", hasHoneycomb)
+                .save(output, ReikosFarming.id("beeswax_from_campfire_cooking"));
+
+        // A wick over a lump of wax, like a vanilla candle, but melted wax makes two.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BeeProducts.BEESWAX_CANDLE_ITEM.get(), 2)
+                .pattern("S")
+                .pattern("W")
+                .define('S', Tags.Items.STRINGS)
+                .define('W', beeswax)
+                .unlockedBy("has_beeswax", has(beeswax))
+                .save(output);
+    }
+
+    /** The Butter Churn and the Cheese Press, what the churn makes, and a use for butter without HarvestCraft. */
+    private static void dairy(RecipeOutput output) {
+        var hasMilk = has(Dairy.DAIRY_MILK);
+        // A plank barrel with a stick for the dasher.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Dairy.BUTTER_CHURN_ITEM.get())
+                .pattern(" R ")
+                .pattern("P P")
+                .pattern("PPP")
+                .define('R', Tags.Items.RODS_WOODEN)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_milk", hasMilk)
+                .save(output);
+        // Two stick posts holding an iron screw over a plank base.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Dairy.CHEESE_PRESS_ITEM.get())
+                .pattern("RIR")
+                .pattern("R R")
+                .pattern("PPP")
+                .define('R', Tags.Items.RODS_WOODEN)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_milk", hasMilk)
+                .save(output);
+
+        // Churning: a bucket of milk makes two Butter, in eight plunges. With HarvestCraft 2 Food Core
+        // it's HarvestCraft's own Butter, so there's only one kind of butter in the game.
+        RecipeOutput foodCore = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE));
+        RecipeOutput noFoodCore = output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE)));
+        Ingredient milk = Ingredient.of(Dairy.DAIRY_MILK);
+        noFoodCore.accept(ReikosFarming.id("churning/butter"),
+                new ChurningRecipe(milk, new ItemStack(Dairy.BUTTER.get(), 2), ChurningRecipe.DEFAULT_CHURNS), null);
+        foodCore.accept(ReikosFarming.id("churning/butter_harvestcraft"),
+                new ChurningRecipe(milk, new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "butteritem"), 2),
+                        ChurningRecipe.DEFAULT_CHURNS), null);
+    }
+
+    /** A milk bucket or, once there is a Butter Churn about, a piece of butter: one ingredient, so the dish keeps one recipe. */
+    private static Ingredient milkOrButter() {
+        return Ingredient.fromValues(Stream.of(new Ingredient.ItemValue(new ItemStack(Items.MILK_BUCKET)),
+                new Ingredient.TagValue(ModTags.Items.BUTTER)));
+    }
+
     /**
      * A Drying Rack recipe, {@code drying/<name>}. Written straight out (vanilla's cooking recipe
      * builder only knows vanilla's cooking types), with no recipe book advancement, as drying
@@ -607,7 +680,7 @@ public final class ModRecipeProvider extends RecipeProvider {
 
         dish(withCookware, plain, HybridDishes.BUTTERSPUD_MASH, HybridCrops.BUTTERSPUD,
                 List.of(Ingredient.of(ModTags.Items.TOOL_MIXING_BOWL), butterspud, butterspud, Ingredient.of(ModTags.Items.BUTTER)),
-                List.of(butterspud, butterspud, Ingredient.of(Items.MILK_BUCKET)));
+                List.of(butterspud, butterspud, milkOrButter()));
         dish(withCookware, plain, HybridDishes.SUNROOT_SOUP, HybridCrops.SUNROOT,
                 List.of(Ingredient.of(ModTags.Items.TOOL_POT), sunroot, sunroot, Ingredient.of(ModTags.Items.STOCK)),
                 List.of(sunroot, sunroot, Ingredient.of(Items.WATER_BUCKET)));

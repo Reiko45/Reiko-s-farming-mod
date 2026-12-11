@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/template_cake_with_candle",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "minecraft:block/cake_bottom",
+    "candle": "reikosfarming:block/beeswax_candle",
+    "particle": "minecraft:block/cake_side",
+    "side": "minecraft:block/cake_side",
+    "top": "minecraft:block/cake_top"
+  }
+}

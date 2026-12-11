@@ -102,6 +102,11 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.silo")) + 1, Component.translatable(KEY + "tools.fish_feeder"));
         // The Farm Golem after the Auto-Harvester: both pick and replant ripe crops by themselves.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.auto_harvester")) + 1, Component.translatable(KEY + "tools.farm_golem"));
+        // Beeswax right after the Apiary it comes from, and the Butter Churn and Cheese Press after
+        // the Drying Rack, with the other blocks that turn what the farm makes into food.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.apiary")) + 1, Component.translatable(KEY + "tools.beeswax"));
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.drying_rack")) + 1,
+                List.of(Component.translatable(KEY + "tools.butter_churn"), Component.translatable(KEY + "tools.cheese_press")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,plunged=false,powered=false": {
+      "model": "reikosfarming:block/butter_churn",
+      "y": 90
+    },
+    "facing=east,plunged=false,powered=true": {
+      "model": "reikosfarming:block/butter_churn",
+      "y": 90
+    },
+    "facing=east,plunged=true,powered=false": {
+      "model": "reikosfarming:block/butter_churn_plunged",
+      "y": 90
+    },
+    "facing=east,plunged=true,powered=true": {
+      "model": "reikosfarming:block/butter_churn_plunged",
+      "y": 90
+    },
+    "facing=north,plunged=false,powered=false": {
+      "model": "reikosfarming:block/butter_churn"
+    },
+    "facing=north,plunged=false,powered=true": {
+      "model": "reikosfarming:block/butter_churn"
+    },
+    "facing=north,plunged=true,powered=false": {
+      "model": "reikosfarming:block/butter_churn_plunged"
+    },
+    "facing=north,plunged=true,powered=true": {
+      "model": "reikosfarming:block/butter_churn_plunged"
+    },
+    "facing=south,plunged=false,powered=false": {
+      "model": "reikosfarming:block/butter_churn",
+      "y": 180
+    },
+    "facing=south,plunged=false,powered=true": {
+      "model": "reikosfarming:block/butter_churn",
+      "y": 180
+    },
+    "facing=south,plunged=true,powered=false": {
+      "model": "reikosfarming:block/butter_churn_plunged",
+      "y": 180
+    },
+    "facing=south,plunged=true,powered=true": {
+      "model": "reikosfarming:block/butter_churn_plunged",
+      "y": 180
+    },
+    "facing=west,plunged=false,powered=false": {
+      "model": "reikosfarming:block/butter_churn",
+      "y": 270
+    },
+    "facing=west,plunged=false,powered=true": {
+      "model": "reikosfarming:block/butter_churn",
+      "y": 270
+    },
+    "facing=west,plunged=true,powered=false": {
+      "model": "reikosfarming:block/butter_churn_plunged",
+      "y": 270
+    },
+    "facing=west,plunged=true,powered=true": {
+      "model": "reikosfarming:block/butter_churn_plunged",
+      "y": 270
+    }
+  }
+}

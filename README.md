@@ -80,6 +80,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   livestock/                  the livestock barn: the Feeding Trough and the stackable Silo
   drying/                     the Drying Rack, its drying recipe type and the dried goods
                               (client/DryingRackRenderer.java draws what lies on a rack)
+  dairy/                      the Butter Churn, its churning recipe type, the Cheese Press and the cheese wheels
+  bees/                       the Apiary, bee pollination, Beeswax and Beeswax Candles
   pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
@@ -377,6 +379,52 @@ quick, filling snacks and go into Granola Bars and Herbal Tea.
 - Herbal Tea: 2 Dried Herbs, sugar and water (in HarvestCraft's pot when Food Core is there,
   otherwise with a water bucket). Gives Regeneration for 10 seconds.
 - Recipe: string over wooden slabs on sticks (`SSS` / `WWW` / `R R`), unlocked by any crop.
+
+### Beeswax and Beeswax Candles
+
+Honeycomb from an Apiary (or any beehive) melts down into Beeswax.
+
+- Smelt honeycomb in a furnace, smoker or on a campfire for one Beeswax.
+- Beeswax waxes copper blocks and signs the same way honeycomb does, so a hive's comb can be kept
+  for candles without losing that use.
+- A string over Beeswax makes two Beeswax Candles. They work like vanilla candles: up to four on a
+  block, lit with flint and steel, put out by hand or water, and one can go on a cake.
+- Rubbed on a fresh Cheese Wheel, Beeswax seals it so it ages twice as fast (see below).
+- Honey bottles are already in `c:honey`, so the Apiary's honey goes into every HarvestCraft
+  recipe that takes honey (Honey Muffins and the rest) without any change.
+
+### Butter Churn
+
+A wooden churn with a dasher, for turning milk into butter.
+
+- Right-click with a milk bucket to pour it in (you get the bucket back); it holds four buckets.
+  Then right-click with an empty hand to plunge the dasher. Eight plunges churn one bucket into
+  two Butter, which go straight into your hand. A redstone pulse plunges it too.
+- With HarvestCraft 2 Food Core it churns Food Core's own Butter, so HarvestCraft's many butter
+  recipes (`c:butter`) take it. Without Food Core it churns this mod's Butter, which is in
+  `c:butter` as well. Churning is the `reikosfarming:churning` recipe type, so data packs can add
+  more (each recipe says how many plunges it needs).
+- Hoppers and pipes pour milk in and take butter and empty buckets out. Comparators read how
+  much butter is waiting. Broken, it spills its milk.
+- Recipe: a stick over a planks bucket (` R ` / `P P` / `PPP`), unlocked by a milk bucket.
+
+### Cheese Press and cheese wheels
+
+A wooden press with an iron screw that makes whole wheels of cheese to age.
+
+- Pour in four buckets of milk and it presses them into a fresh Cheese Wheel in a minute
+  (`cheesePressTime`). Right-click with an empty hand to take the wheel out, or to see how long
+  is left. Hoppers fill it and take the wheel out; comparators read how full it is.
+- Put the fresh wheel down on a solid block and it ages through four stages into an Aged Cheese
+  Wheel: about one Minecraft day in a bright room (`cheeseAgingChance`). It ages twice as fast in
+  a dark cellar (light 7 or less, `cheeseCellarMaxLight`; open sky counts as bright), and twice
+  again sealed with Beeswax. Right-click a wheel with an empty hand to see its stage, how long is
+  left and what would speed it up.
+- Right-click an Aged Cheese Wheel with an empty hand to cut a slice of Aged Cheese; a wheel has
+  four. Aged Cheese fills 4 and is in `c:cheese`, so HarvestCraft's cheese recipes (Grilled
+  Cheese and many more) take it.
+- Broken, a wheel keeps its stage and wax, and a cut wheel drops its slices.
+- Recipe: sticks and an iron ingot over planks (`RIR` / `R R` / `PPP`), unlocked by a milk bucket.
 
 ### Farmer's Almanac
 
@@ -793,7 +841,7 @@ loads, so the recipe book never shows both. Recipes unlock once you have the hyb
 | Dish | With HarvestCraft's Food Core | Without it | Food |
 |---|---|---|---|
 | Baked Butterspud | furnace, smoker or campfire, either way | | 6 (0.6) |
-| Butterspud Mash | mixing bowl, 2 Butterspud, butter | 2 Butterspud, milk bucket | 8 (0.7) |
+| Butterspud Mash | mixing bowl, 2 Butterspud, butter | 2 Butterspud, milk bucket or butter | 8 (0.7) |
 | Sunroot Soup | pot, 2 Sunroot, stock | 2 Sunroot, water bucket | 8 (0.6) |
 | Rosy Hash Browns | skillet, 2 Rosy Spud, cooking oil | 2 Rosy Spud, egg | 7 (0.7) |
 | Emberroot Chili | pot, 2 Emberroot, cooked beef | 2 Emberroot, cooked beef | 10 (0.8) and 30 s of fire resistance |

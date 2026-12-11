@@ -1,0 +1,106 @@
+package io.github.reiko45.reikosfarming.dairy;
+
+import io.github.reiko45.reikosfarming.Config;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * The milk in a Cheese Press and how long it has been pressed.
+ *
+ * <p>Once {@value #CAPACITY} buckets of milk are in, the press squeezes the curds for
+ * {@code cheesePressTime} ticks into one fresh Cheese Wheel, which waits in the mould until it is
+ * taken out. The press doesn't start on the next wheel while one is waiting.
+ */
+public class CheesePressBlockEntity extends MilkMachineBlockEntity {
+    /** Ticks pressed so far. */
+    private int pressed;
+
+    public CheesePressBlockEntity(BlockPos pos, BlockState state) {
+        super(Dairy.CHEESE_PRESS_BLOCK_ENTITY.get(), pos, state);
+    }
+
+    @Override
+    public boolean accepts(ItemStack stack) {
+        return stack.is(Dairy.DAIRY_MILK);
+    }
+
+    @Override
+    protected int outputLimit() {
+        return 1;
+    }
+
+    /** Whether the mould is full and the curds are being pressed (or will be, once the wheel waiting is taken). */
+    public boolean isPressing() {
+        return milkCount() >= CAPACITY;
+    }
+
+    /** Whether a finished wheel waits in the mould, so pressing the next one has to wait. */
+    public boolean isBlocked() {
+        return isPressing() && !output().isEmpty();
+    }
+
+    /** Ticks of pressing left on the curds in the mould. */
+    public int timeLeft() {
+        return Math.max(0, pressTime() - pressed);
+    }
+
+    /** How long a wheel takes to press, in ticks. */
+    public static int pressTime() {
+        return Config.CHEESE_PRESS_TIME.get();
+    }
+
+    /** Called every tick on the server. */
+    public static void serverTick(Level level, BlockPos pos, BlockState state, CheesePressBlockEntity press) {
+        press.press(1);
+    }
+
+    /** Presses the curds in the mould for {@code ticks} ticks, and turns them into a wheel when they're done. */
+    public void press(int ticks) {
+        if (!isPressing() || isBlocked()) {
+            return;
+        }
+        pressed += ticks;
+        if (pressed >= pressTime()) {
+            pressed = 0;
+            useAllMilk();
+            addOutput(new ItemStack(Dairy.CHEESE_WHEEL_ITEM.get()));
+            changed();
+        } else {
+            setChanged();
+        }
+    }
+
+    @Override
+    protected void contentsChanged() {
+        if (level == null) {
+            return;
+        }
+        BlockState state = getBlockState();
+        CheesePressBlock.Stage stage = !output().isEmpty() ? CheesePressBlock.Stage.READY
+                : isPressing() ? CheesePressBlock.Stage.PRESSING
+                : milkCount() > 0 ? CheesePressBlock.Stage.FILLING
+                : CheesePressBlock.Stage.EMPTY;
+        if (state.hasProperty(CheesePressBlock.STAGE) && state.getValue(CheesePressBlock.STAGE) != stage) {
+            level.setBlock(worldPosition, state.setValue(CheesePressBlock.STAGE, stage), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    // --- Saving
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.putInt("Pressed", pressed);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        pressed = Math.max(0, tag.getInt("Pressed"));
+    }
+}

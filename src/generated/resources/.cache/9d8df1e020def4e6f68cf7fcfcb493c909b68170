@@ -1,9 +1,11 @@
-// 1.21.1	2026-12-11T16:34:14.008554979	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-11T17:01:43.189758978	Tags for minecraft:block mod id reikosfarming
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
+a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
+3b51aba0f2048d3d9eeb47d551e028401122d65c data/minecraft/tags/block/candles.json
 8a65546316a569320dc255489a6535720f58a064 data/minecraft/tags/block/crops.json
 99083122522174cd8eb5dcba9713fa3fffc6a728 data/minecraft/tags/block/impermeable.json
 52b46866bafc7eb952a715bcab2520285973a586 data/minecraft/tags/block/maintains_farmland.json
-1d58ec198caae0c6b1a7c0aa5137d5109ca2a997 data/minecraft/tags/block/mineable/axe.json
+7d31651ae3eef61418b0f0a6c288b15a04c3d8d9 data/minecraft/tags/block/mineable/axe.json
 725b85b14bf26a1fcbd440b5b5689e0dbb5daca7 data/minecraft/tags/block/mineable/pickaxe.json
 e4cc7384562842e67b4f718daab617776e5ed7b3 data/minecraft/tags/block/mineable/shovel.json
 e4cc7384562842e67b4f718daab617776e5ed7b3 data/neoforge/tags/block/villager_farmlands.json
