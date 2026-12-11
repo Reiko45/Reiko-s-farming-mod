@@ -74,6 +74,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   greenhouse/                 indoor farming: the Hydroponic Tray and its water, the Greenhouse Controller and
                               its check of the greenhouse (GreenhouseScan.java)
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
+  golem/                      the Farm Golem: the mob, its work (FarmGolemWorkGoal.java) and its item
+                              (client/FarmGolemModel.java, FarmGolemRenderer.java draw it and its basket)
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
   livestock/                  the livestock barn: the Feeding Trough and the stackable Silo
@@ -81,6 +83,8 @@ src/main/java/io/github/reiko45/reikosfarming/
                               (client/DryingRackRenderer.java draws what lies on a rack)
   vineyard/                   the Grape Trellis and its vines, the grapes, wild grapes from vines, the Wine Press and
                               its pressing recipe type, the juices
+  dairy/                      the Butter Churn, its churning recipe type, the Cheese Press and the cheese wheels
+  bees/                       the Apiary, bee pollination, Beeswax and Beeswax Candles
   pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
@@ -444,6 +448,52 @@ grapes and other fruit into juice.
 - Recipe: logs and an iron ingot over a plank tub (`LIL` / `P P` / `PPP`), unlocked by grapes or fruit.
 - There's no wine yet: HarvestCraft 2 has none to match, and the press stops at juice.
 
+### Beeswax and Beeswax Candles
+
+Honeycomb from an Apiary (or any beehive) melts down into Beeswax.
+
+- Smelt honeycomb in a furnace, smoker or on a campfire for one Beeswax.
+- Beeswax waxes copper blocks and signs the same way honeycomb does, so a hive's comb can be kept
+  for candles without losing that use.
+- A string over Beeswax makes two Beeswax Candles. They work like vanilla candles: up to four on a
+  block, lit with flint and steel, put out by hand or water, and one can go on a cake.
+- Rubbed on a fresh Cheese Wheel, Beeswax seals it so it ages twice as fast (see below).
+- Honey bottles are already in `c:honey`, so the Apiary's honey goes into every HarvestCraft
+  recipe that takes honey (Honey Muffins and the rest) without any change.
+
+### Butter Churn
+
+A wooden churn with a dasher, for turning milk into butter.
+
+- Right-click with a milk bucket to pour it in (you get the bucket back); it holds four buckets.
+  Then right-click with an empty hand to plunge the dasher. Eight plunges churn one bucket into
+  two Butter, which go straight into your hand. A redstone pulse plunges it too.
+- With HarvestCraft 2 Food Core it churns Food Core's own Butter, so HarvestCraft's many butter
+  recipes (`c:butter`) take it. Without Food Core it churns this mod's Butter, which is in
+  `c:butter` as well. Churning is the `reikosfarming:churning` recipe type, so data packs can add
+  more (each recipe says how many plunges it needs).
+- Hoppers and pipes pour milk in and take butter and empty buckets out. Comparators read how
+  much butter is waiting. Broken, it spills its milk.
+- Recipe: a stick over a planks bucket (` R ` / `P P` / `PPP`), unlocked by a milk bucket.
+
+### Cheese Press and cheese wheels
+
+A wooden press with an iron screw that makes whole wheels of cheese to age.
+
+- Pour in four buckets of milk and it presses them into a fresh Cheese Wheel in a minute
+  (`cheesePressTime`). Right-click with an empty hand to take the wheel out, or to see how long
+  is left. Hoppers fill it and take the wheel out; comparators read how full it is.
+- Put the fresh wheel down on a solid block and it ages through four stages into an Aged Cheese
+  Wheel: about one Minecraft day in a bright room (`cheeseAgingChance`). It ages twice as fast in
+  a dark cellar (light 7 or less, `cheeseCellarMaxLight`; open sky counts as bright), and twice
+  again sealed with Beeswax. Right-click a wheel with an empty hand to see its stage, how long is
+  left and what would speed it up.
+- Right-click an Aged Cheese Wheel with an empty hand to cut a slice of Aged Cheese; a wheel has
+  four. Aged Cheese fills 4 and is in `c:cheese`, so HarvestCraft's cheese recipes (Grilled
+  Cheese and many more) take it.
+- Broken, a wheel keeps its stage and wax, and a cut wheel drops its slices.
+- Recipe: sticks and an iron ingot over planks (`RIR` / `R R` / `PPP`), unlocked by a milk bucket.
+
 ### Farmer's Almanac
 
 An in-game book with a page for every crop in the world: what to plant, how many growth stages,
@@ -611,12 +661,41 @@ and keeps what it picks in 18 slots.
 - Recipe: an iron sickle over a hopper in iron, with redstone (` S ` / `IHI` / `IRI`), unlocked
   by the iron sickle.
 
+### Farm Golem
+
+A helper made of a hay bale, in a burlap-sack head and a straw hat, that looks after a field by
+itself. It walks to the nearest ripe crop, harvests and replants it, then on to the next, so it
+works its way along the rows, and keeps the harvest in the basket on its back. Once the basket is
+full, or nothing's ripe, it carries the harvest to a chest by its home.
+
+- **Set it down** by right-clicking the ground with it. That spot is its home: it looks after the
+  ripe crops within 10 blocks of it (`farmGolemRadius`, a 21x21 square), three blocks up or down.
+  With nothing to do, it potters about by its home.
+- **Storage:** it unloads into a chest, barrel, Produce Crate, Seed Vault or hopper within 4
+  blocks of its home (the `reikosfarming:farm_golem_storage` block tag). It never puts the harvest
+  in a composter, Compost Bin, Seed Maker or Silo. With no storage by its home, the harvest stays
+  in its basket (18 stacks), and once that's full it stops and leaves the crops on the plant.
+- It harvests the same way right-click harvesting does, so it works on vanilla crops, every
+  HarvestCraft crop and the hybrid crops: the harvest can come out silver or gold, Fertilizer in
+  the soil is used, and a shiny hybrid is replanted shiny.
+- **Right-click** it to open its basket (the harvest only comes out) and see how many crops are
+  ripe in its field and where the harvest goes. **Sneak and right-click** with an empty hand to
+  pick it up, basket, name and all.
+- **To move it** to another field, put it on a lead and walk it there: it stops work while it's
+  on the lead, and where the lead comes off becomes its new home. Or pick it up and set it down
+  again.
+- It never tramples farmland. A **hay bale** mends 10 of its 40 health. Broken, it drops its
+  basket and the hay bale it was made from.
+- The produce it carries most of shows in its basket, heaped higher the fuller it is.
+- Recipe: a carved pumpkin on a hay bale, iron ingots either side and two sticks for legs
+  (` P ` / `IHI` / `S S`), unlocked by a hay bale or a carved pumpkin.
+
 ### Crop quality
 
 Ripe crops sometimes give silver or gold quality produce. Each food item from a ripe crop has a
 15% chance to be silver (`cropQualitySilverChance`) and a 5% chance to be gold
-(`cropQualityGoldChance`). It works however the crop is harvested: by hand, right-click, sickle
-or Auto-Harvester.
+(`cropQualityGoldChance`). It works however the crop is harvested: by hand, right-click, sickle,
+Auto-Harvester or Farm Golem.
 
 - Silver fills you up a quarter more and gold half as much again (at least 1 and 2 more hunger
   points), with saturation to match. A gold carrot gives 5 instead of 3.
@@ -830,7 +909,7 @@ loads, so the recipe book never shows both. Recipes unlock once you have the hyb
 | Dish | With HarvestCraft's Food Core | Without it | Food |
 |---|---|---|---|
 | Baked Butterspud | furnace, smoker or campfire, either way | | 6 (0.6) |
-| Butterspud Mash | mixing bowl, 2 Butterspud, butter | 2 Butterspud, milk bucket | 8 (0.7) |
+| Butterspud Mash | mixing bowl, 2 Butterspud, butter | 2 Butterspud, milk bucket or butter | 8 (0.7) |
 | Sunroot Soup | pot, 2 Sunroot, stock | 2 Sunroot, water bucket | 8 (0.6) |
 | Rosy Hash Browns | skillet, 2 Rosy Spud, cooking oil | 2 Rosy Spud, egg | 7 (0.7) |
 | Emberroot Chili | pot, 2 Emberroot, cooked beef | 2 Emberroot, cooked beef | 10 (0.8) and 30 s of fire resistance |

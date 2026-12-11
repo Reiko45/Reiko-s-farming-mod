@@ -18,6 +18,12 @@ import io.github.reiko45.reikosfarming.block.ScarecrowBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.bees.BeeProducts;
+import io.github.reiko45.reikosfarming.dairy.AgedCheeseWheelBlock;
+import io.github.reiko45.reikosfarming.dairy.ButterChurnBlock;
+import io.github.reiko45.reikosfarming.dairy.CheesePressBlock;
+import io.github.reiko45.reikosfarming.dairy.CheeseWheelBlock;
+import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.drying.DryingRackBlock;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
@@ -41,9 +47,13 @@ import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.sign.FarmSignBlock;
 import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
+import java.util.EnumMap;
+import java.util.Map;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.BeehiveBlock;
+import net.minecraft.world.level.block.CandleBlock;
+import net.minecraft.world.level.block.CandleCakeBlock;
 import net.minecraft.world.level.block.FarmBlock;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
@@ -234,6 +244,10 @@ public final class ModBlockStateProvider extends BlockStateProvider {
 
         livestock();
         dryingRack();
+        beeswaxCandle();
+        butterChurn();
+        cheesePress();
+        cheeseWheels();
         fishFeeder();
         indoorFarming();
         compostTea();
@@ -454,6 +468,179 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .rotationY(yRotation(state.getValue(DryingRackBlock.FACING)))
                 .build());
         simpleBlockItem(Drying.DRYING_RACK.get(), rack);
+    }
+
+    /**
+     * Beeswax Candle: vanilla's candle models (one to four candles) with our honey-coloured candle,
+     * lit and unlit, and vanilla's cake with one on top.
+     */
+    private void beeswaxCandle() {
+        String[] counts = {"one_candle", "two_candles", "three_candles", "four_candles"};
+        String[] templates = {"template_candle", "template_two_candles", "template_three_candles", "template_four_candles"};
+        getVariantBuilder(BeeProducts.BEESWAX_CANDLE.get()).forAllStates(state -> {
+            int candles = state.getValue(CandleBlock.CANDLES);
+            boolean lit = state.getValue(CandleBlock.LIT);
+            String texture = lit ? "block/beeswax_candle_lit" : "block/beeswax_candle";
+            return ConfiguredModel.builder()
+                    .modelFile(models().withExistingParent("beeswax_candle_" + counts[candles - 1] + (lit ? "_lit" : ""),
+                                    mcLoc("block/" + templates[candles - 1]))
+                            .texture("all", modLoc(texture))
+                            .texture("particle", modLoc(texture))
+                            .renderType("cutout"))
+                    .build();
+        });
+        getVariantBuilder(BeeProducts.BEESWAX_CANDLE_CAKE.get()).forAllStates(state -> {
+            boolean lit = state.getValue(CandleCakeBlock.LIT);
+            return ConfiguredModel.builder()
+                    .modelFile(models().withExistingParent("beeswax_candle_cake" + (lit ? "_lit" : ""), mcLoc("block/template_cake_with_candle"))
+                            .texture("candle", modLoc(lit ? "block/beeswax_candle_lit" : "block/beeswax_candle"))
+                            .texture("bottom", mcLoc("block/cake_bottom"))
+                            .texture("side", mcLoc("block/cake_side"))
+                            .texture("top", mcLoc("block/cake_top"))
+                            .texture("particle", mcLoc("block/cake_side"))
+                            .renderType("cutout"))
+                    .build();
+        });
+    }
+
+    /**
+     * Butter Churn: a tall barrel of staves with two iron hoops and a plank lid, and a T-handled
+     * dasher through the lid that sits lower after each other plunge.
+     */
+    private void butterChurn() {
+        ModelFile[] churns = new ModelFile[2];
+        for (int plunged = 0; plunged < 2; plunged++) {
+            var churn = models().getBuilder(plunged == 1 ? "butter_churn_plunged" : "butter_churn")
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", modLoc("block/butter_churn_side"))
+                    .texture("side", modLoc("block/butter_churn_side"))
+                    .texture("top", modLoc("block/butter_churn_top"))
+                    .texture("hoop", mcLoc("block/iron_block"))
+                    .texture("lid", mcLoc("block/oak_planks"))
+                    .texture("dasher", mcLoc("block/stripped_oak_log"));
+            churn.element().from(4, 0, 4).to(12, 14, 12)
+                    .allFaces((side, face) -> face.texture(side.getAxis().isVertical() ? "#top" : "#side"))
+                    .face(Direction.DOWN).cullface(Direction.DOWN).end()
+                    .end();
+            box(churn, 3.75F, 2, 3.75F, 12.25F, 3, 12.25F, "#hoop");
+            box(churn, 3.75F, 10, 3.75F, 12.25F, 11, 12.25F, "#hoop");
+            box(churn, 5, 14, 5, 11, 15, 11, "#lid");
+            int top = plunged == 1 ? 19 : 23;
+            box(churn, 7.5F, 15, 7.5F, 8.5F, top, 8.5F, "#dasher");
+            box(churn, 5, top - 1, 7.5F, 11, top, 8.5F, "#dasher");
+            churns[plunged] = churn;
+        }
+        getVariantBuilder(Dairy.BUTTER_CHURN.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(churns[state.getValue(ButterChurnBlock.PLUNGED) ? 1 : 0])
+                .rotationY(yRotation(state.getValue(ButterChurnBlock.FACING)))
+                .build());
+        simpleBlockItem(Dairy.BUTTER_CHURN.get(), churns[0]);
+    }
+
+    /**
+     * Cheese Press: a plank base, two posts and a crossbar holding an iron screw with a handle. The
+     * screw drives a plank follower down into a round mould: empty, filling with curds, pressing
+     * them, or holding a finished wheel.
+     */
+    private void cheesePress() {
+        Map<CheesePressBlock.Stage, ModelFile> models = new EnumMap<>(CheesePressBlock.Stage.class);
+        for (CheesePressBlock.Stage stage : CheesePressBlock.Stage.values()) {
+            var press = models().getBuilder("cheese_press_" + stage.getSerializedName())
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", mcLoc("block/oak_planks"))
+                    .texture("planks", mcLoc("block/oak_planks"))
+                    .texture("post", mcLoc("block/stripped_oak_log"))
+                    .texture("mould", mcLoc("block/spruce_planks"))
+                    .texture("screw", mcLoc("block/iron_block"))
+                    .texture("curds", modLoc("block/cheese_curds"))
+                    .texture("wheel", modLoc("block/cheese_wheel_top"))
+                    .texture("wheel_side", modLoc("block/cheese_wheel_side"));
+            box(press, 1, 0, 1, 15, 2, 15, "#planks");
+            box(press, 1, 2, 6, 3, 16, 10, "#post");
+            box(press, 13, 2, 6, 15, 16, 10, "#post");
+            box(press, 3, 13, 6, 13, 16, 10, "#planks");
+            // The mould: four low walls around the cheese.
+            box(press, 4, 2, 4, 12, 8, 5, "#mould");
+            box(press, 4, 2, 11, 12, 8, 12, "#mould");
+            box(press, 4, 2, 5, 5, 8, 11, "#mould");
+            box(press, 11, 2, 5, 12, 8, 11, "#mould");
+            switch (stage) {
+                case FILLING -> box(press, 5, 2, 5, 11, 5, 11, "#curds");
+                case PRESSING -> box(press, 5, 2, 5, 11, 6, 11, "#curds");
+                case READY -> press.element().from(5, 2, 5).to(11, 7, 11)
+                        .allFaces((side, face) -> face.texture(side.getAxis().isVertical() ? "#wheel" : "#wheel_side"))
+                        .end();
+                default -> {
+                }
+            }
+            // The follower sits on the curds while pressing, and is wound up otherwise.
+            int follower = stage == CheesePressBlock.Stage.PRESSING ? 6 : 10;
+            box(press, 5, follower, 5, 11, follower + 1, 11, "#planks");
+            box(press, 7.5F, follower + 1, 7.5F, 8.5F, 13, 8.5F, "#screw");
+            box(press, 7.5F, 16, 7.5F, 8.5F, 18, 8.5F, "#screw");
+            box(press, 4, 17, 7.5F, 12, 18, 8.5F, "#screw");
+            models.put(stage, press);
+        }
+        getVariantBuilder(Dairy.CHEESE_PRESS.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models.get(state.getValue(CheesePressBlock.STAGE)))
+                .rotationY(yRotation(state.getValue(CheesePressBlock.FACING)))
+                .build());
+        simpleBlockItem(Dairy.CHEESE_PRESS.get(), models.get(CheesePressBlock.Stage.EMPTY));
+    }
+
+    /**
+     * Cheese wheels: a round, squat wheel built from the same columns as its outline
+     * ({@link CheeseWheelBlock#COLUMNS}). A fresh wheel has a pale rind, or a glossy coat of wax once
+     * waxed; an aged wheel has a deep orange rind, and shows its cut face once slices are cut off.
+     */
+    private void cheeseWheels() {
+        ModelFile fresh = cheeseWheel("cheese_wheel", "cheese_wheel", 0, 1);
+        ModelFile waxed = cheeseWheel("cheese_wheel_waxed", "cheese_wheel_waxed", 0, 1);
+        getVariantBuilder(Dairy.CHEESE_WHEEL.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(CheeseWheelBlock.WAXED) ? waxed : fresh)
+                .build());
+        simpleBlockItem(Dairy.CHEESE_WHEEL.get(), fresh);
+
+        ModelFile[] aged = new ModelFile[AgedCheeseWheelBlock.SLICES];
+        for (int cut = 0; cut < AgedCheeseWheelBlock.SLICES; cut++) {
+            aged[cut] = cheeseWheel(cut == 0 ? "aged_cheese_wheel" : "aged_cheese_wheel_cut" + cut, "aged_cheese_wheel", cut,
+                    AgedCheeseWheelBlock.SLICES);
+        }
+        getVariantBuilder(Dairy.AGED_CHEESE_WHEEL.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(aged[state.getValue(AgedCheeseWheelBlock.CUT)])
+                .build());
+        simpleBlockItem(Dairy.AGED_CHEESE_WHEEL.get(), aged[0]);
+    }
+
+    /** A wheel with {@code cut} of {@code slices} slices cut off its west side, textured {@code block/<textures>_top}, {@code _side} and {@code _inner}. */
+    private ModelFile cheeseWheel(String name, String textures, int cut, int slices) {
+        var wheel = models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/" + textures + "_side"))
+                .texture("top", modLoc("block/" + textures + "_top"))
+                .texture("side", modLoc("block/" + textures + "_side"));
+        if (cut > 0) {
+            wheel.texture("inner", modLoc("block/aged_cheese_wheel_inner"));
+        }
+        float cutX = CheeseWheelBlock.cutX(cut, slices);
+        boolean first = true;
+        for (float[] column : CheeseWheelBlock.COLUMNS) {
+            if (column[1] <= cutX) {
+                continue;
+            }
+            float x1 = Math.max(column[0], cutX);
+            boolean cutFace = first && cut > 0;
+            first = false;
+            wheel.element().from(x1, 0, column[2]).to(column[1], CheeseWheelBlock.HEIGHT, column[3])
+                    .allFaces((side, face) -> {
+                        face.texture(side.getAxis().isVertical() ? "#top" : side == Direction.WEST && cutFace ? "#inner" : "#side");
+                        if (side == Direction.DOWN) {
+                            face.cullface(Direction.DOWN);
+                        }
+                    })
+                    .end();
+        }
+        return wheel;
     }
 
     /**

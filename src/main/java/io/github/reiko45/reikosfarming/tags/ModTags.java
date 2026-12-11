@@ -35,6 +35,8 @@ public final class ModTags {
         public static final TagKey<Block> DISEASE_PRONE = BlockTags.create(ReikosFarming.id("disease_prone"));
         /** Ground a lowered plow turns into farmland. */
         public static final TagKey<Block> PLOWABLE = BlockTags.create(ReikosFarming.id("plowable"));
+        /** Storage a Farm Golem unloads its harvest into, when it's by the golem's home. Must take items from pipes. */
+        public static final TagKey<Block> FARM_GOLEM_STORAGE = BlockTags.create(ReikosFarming.id("farm_golem_storage"));
 
         private Blocks() {
         }
@@ -88,6 +90,8 @@ public final class ModTags {
 
         // HarvestCraft 2 Food Core pantry items that its recipes (and the hybrid dishes' cookware recipes) use.
         public static final TagKey<Item> BUTTER = common("butter");
+        /** Cheese: HarvestCraft's, and Aged Cheese cut from an Aged Cheese Wheel. */
+        public static final TagKey<Item> CHEESE = common("cheese");
         public static final TagKey<Item> STOCK = common("stock");
         public static final TagKey<Item> COOKING_OIL = common("cookingoil");
         public static final TagKey<Item> COOKED_BEEF = common("cookedbeef");

@@ -275,6 +275,25 @@ public final class Config {
             .comment("How many turns of the screw (right-clicks, redstone pulses or jumps on it) a Wine Press takes to press one batch.")
             .defineInRange("winePressTurns", 4, 1, 16);
 
+    public static final ModConfigSpec.IntValue FARM_GOLEM_RADIUS = BUILDER
+            .comment("How far a Farm Golem's field reaches from its home, to each side: 10 is a 21x21 square.")
+            .defineInRange("farmGolemRadius", 10, 2, 24);
+
+    public static final ModConfigSpec.IntValue CHEESE_PRESS_TIME = BUILDER
+            .comment("Ticks a Cheese Press takes to press four buckets of milk into a Cheese Wheel. 1200 is one minute.")
+            .defineInRange("cheesePressTime", 1200, 1, 72000);
+
+    public static final ModConfigSpec.DoubleValue CHEESE_AGING_CHANCE = BUILDER
+            .comment("Chance, each time a fresh Cheese Wheel gets a random tick (about once a minute), that it ages a stage.",
+                    "It takes four stages to age. A dark cellar doubles the chance, and so does a coat of Beeswax.",
+                    "At 0.25 a wheel left in a bright room takes about a Minecraft day; waxed and in a cellar, about five minutes.")
+            .defineInRange("cheeseAgingChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue CHEESE_CELLAR_MAX_LIGHT = BUILDER
+            .comment("Cheese Wheels age twice as fast at this light level or darker, like in a cellar. Open sky counts as light 15",
+                    "by day and by night, so a cellar needs a roof.")
+            .defineInRange("cheeseCellarMaxLight", 7, 0, 15);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

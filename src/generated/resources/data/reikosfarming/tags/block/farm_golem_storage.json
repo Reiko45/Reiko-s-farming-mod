@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:chests",
+    "#c:barrels",
+    "reikosfarming:produce_crate",
+    "reikosfarming:seed_vault",
+    "minecraft:hopper"
+  ]
+}

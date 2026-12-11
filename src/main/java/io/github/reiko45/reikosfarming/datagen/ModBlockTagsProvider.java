@@ -4,8 +4,10 @@ import net.minecraft.world.level.block.Block;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
@@ -75,6 +77,12 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.Blocks.PLOWABLE).add(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT,
                 Blocks.DIRT_PATH, Blocks.PODZOL, Blocks.MYCELIUM);
 
+        // Where a Farm Golem unloads its harvest, when it's by the golem's home: chests, barrels, Produce Crates, the Seed
+        // Vault, and a hopper, so it can feed a storage system. Not the Compost Bin, Seed Maker or Silo, which would
+        // turn the harvest into something else.
+        tag(ModTags.Blocks.FARM_GOLEM_STORAGE).addTag(Tags.Blocks.CHESTS).addTag(Tags.Blocks.BARRELS)
+                .add(ModRegistries.PRODUCE_CRATE.get(), SeedVaults.BLOCK.get(), Blocks.HOPPER);
+
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModRegistries.SPRINKLER.get(), ModRegistries.AUTO_HARVESTER.get(),
                 ModRegistries.IRRIGATION_PIPE.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModRegistries.PRODUCE_CRATE.get(), ModRegistries.SEED_MAKER.get(),
@@ -82,6 +90,11 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         // The Apiary is a beehive: bees fly home to it and fill it with honey.
         tag(BlockTags.BEEHIVES).add(Bees.APIARY.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(Bees.APIARY.get());
+        // A Beeswax Candle (and a cake with one) is a candle to the game: flint and steel lights it.
+        tag(BlockTags.CANDLES).add(BeeProducts.BEESWAX_CANDLE.get());
+        tag(BlockTags.CANDLE_CAKES).add(BeeProducts.BEESWAX_CANDLE_CAKE.get());
+        // The Butter Churn and the Cheese Press are wood.
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Dairy.BUTTER_CHURN.get(), Dairy.CHEESE_PRESS.get());
         // Fertilized farmland is farmland: dug with a shovel, and farmer villagers plant on it.
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(Fertilizers.FERTILIZED_FARMLAND.get());
         tag(Tags.Blocks.VILLAGER_FARMLANDS).add(Fertilizers.FERTILIZED_FARMLAND.get());

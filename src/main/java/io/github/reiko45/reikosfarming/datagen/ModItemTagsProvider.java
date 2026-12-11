@@ -6,8 +6,10 @@ import net.minecraft.tags.TagKey;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
@@ -170,6 +172,17 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
 
         // What a Fish Feeder takes: any crop or seed, and Animal Feed.
         tag(FishPonds.FISH_FOOD).addTag(Tags.Items.CROPS).addTag(Tags.Items.SEEDS).add(ModRegistries.ANIMAL_FEED.get());
+
+        // A Beeswax Candle is a candle to the game, so it goes on a cake like the others.
+        tag(ItemTags.CANDLES).add(BeeProducts.BEESWAX_CANDLE_ITEM.get());
+
+        // What the Cheese Press and the churn take as a bucket of milk. HarvestCraft's Fresh Milk is
+        // left out: a bucket makes eight of it, so it would be eight times the milk.
+        tag(Dairy.DAIRY_MILK).addTag(Tags.Items.BUCKETS_MILK);
+        // Our Butter and Aged Cheese go in the tags HarvestCraft's recipes ask for butter and cheese by.
+        tag(ModTags.Items.BUTTER).add(Dairy.BUTTER.get());
+        tag(ModTags.Items.CHEESE).add(Dairy.AGED_CHEESE.get());
+        tag(Tags.Items.FOODS).add(Dairy.AGED_CHEESE.get());
     }
 
     private static TagKey<Item> common(String path) {

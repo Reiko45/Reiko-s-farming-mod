@@ -1,22 +1,26 @@
 package io.github.reiko45.reikosfarming.datagen;
 
-import io.github.reiko45.reikosfarming.vineyard.Vineyard;
-import io.github.reiko45.reikosfarming.compost.CompostTea;
+import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.bees.Bees;
+import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.dairy.AgedCheeseWheelBlock;
+import io.github.reiko45.reikosfarming.dairy.CheeseWheelBlock;
+import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
+import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
+import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
-import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfitItem;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
-import io.github.reiko45.reikosfarming.livestock.Livestock;
-import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
+import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import java.util.Set;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -39,6 +43,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -106,6 +111,15 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                         .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
                                 .include(Livestock.SILO_CONTENTS.get()))))));
 
+        // Beeswax Candles drop one for each candle on the block; a cake with one drops the candle.
+        add(BeeProducts.BEESWAX_CANDLE.get(), createCandleDrops(BeeProducts.BEESWAX_CANDLE.get()));
+        add(BeeProducts.BEESWAX_CANDLE_CAKE.get(), createCandleCakeDrops(BeeProducts.BEESWAX_CANDLE.get()));
+
+        // The churn and the press drop themselves; the milk, butter, wheel and buckets inside spill out.
+        dropSelf(Dairy.BUTTER_CHURN.get());
+        dropSelf(Dairy.CHEESE_PRESS.get());
+        cheeseWheels();
+
         // A broken crate keeps what was in it, like a shulker box.
         Block crate = ModRegistries.PRODUCE_CRATE.get();
         add(crate, LootTable.lootTable().withPool(applyExplosionCondition(crate, LootPool.lootPool()
@@ -113,6 +127,30 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                 .add(LootItem.lootTableItem(crate)
                         .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
                                 .include(ModRegistries.BULK_CONTENTS.get()))))));
+    }
+
+    /**
+     * A fresh Cheese Wheel keeps how far it has aged and its wax when broken. An Aged Cheese Wheel
+     * drops itself while whole, and the slices that are left once it has been cut.
+     */
+    private void cheeseWheels() {
+        Block fresh = Dairy.CHEESE_WHEEL.get();
+        add(fresh, LootTable.lootTable().withPool(applyExplosionCondition(fresh, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(fresh)
+                        .apply(CopyBlockState.copyState(fresh).copy(CheeseWheelBlock.AGE).copy(CheeseWheelBlock.WAXED))))));
+
+        Block aged = Dairy.AGED_CHEESE_WHEEL.get();
+        LootPool.Builder pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F));
+        for (int cut = 0; cut < AgedCheeseWheelBlock.SLICES; cut++) {
+            LootItemCondition.Builder wasCut = LootItemBlockStatePropertyCondition.hasBlockStateProperties(aged)
+                    .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(AgedCheeseWheelBlock.CUT, cut));
+            pool.add(cut == 0 ? LootItem.lootTableItem(aged).when(wasCut)
+                    : LootItem.lootTableItem(Dairy.AGED_CHEESE.get())
+                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(AgedCheeseWheelBlock.SLICES - cut)))
+                            .when(wasCut));
+        }
+        add(aged, LootTable.lootTable().withPool(applyExplosionCondition(aged, pool)));
     }
 
     /**

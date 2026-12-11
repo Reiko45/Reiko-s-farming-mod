@@ -6,6 +6,7 @@ import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.block.AutoHarvesterBlock;
 import io.github.reiko45.reikosfarming.block.AutoHarvesterBlockEntity;
@@ -23,8 +24,10 @@ import io.github.reiko45.reikosfarming.crossbreeding.CropSticksBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.irrigation.IrrigationNetwork;
 import io.github.reiko45.reikosfarming.irrigation.IrrigationPipeBlock;
@@ -422,6 +425,8 @@ public final class ModRegistries {
         items.add(items.indexOf(PRODUCE_CRATE_ITEM) + 1, FarmSigns.FARM_SIGN_ITEM);
         // The Feeding Trough and Silo after the Auto-Harvester, with the other farm machines.
         items.addAll(items.indexOf(AUTO_HARVESTER_ITEM) + 1, Livestock.ITEMS);
+        // The Farm Golem right after the Auto-Harvester: both pick and replant ripe crops by themselves.
+        items.add(items.indexOf(AUTO_HARVESTER_ITEM) + 1, FarmGolems.ITEM);
         // The Hydroponic Tray and Greenhouse Controller after the Greenhouse Glass.
         items.addAll(items.indexOf(GREENHOUSE_GLASS_ITEM) + 1, IndoorFarming.ITEMS);
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
@@ -449,6 +454,11 @@ public final class ModRegistries {
         // The Grape Trellis and Wine Press after the Drying Rack, and the grapes and juice at the end.
         items.addAll(items.indexOf(Drying.DRYING_RACK_ITEM) + 1, Vineyard.BLOCK_ITEMS);
         items.addAll(Vineyard.PRODUCE);
+        // Beeswax and Beeswax Candles right after the Apiary they come from. The Butter Churn and
+        // Cheese Press after the Drying Rack, and the butter and cheese at the end with the other food.
+        items.addAll(items.indexOf(Bees.APIARY_ITEM) + 1, BeeProducts.ITEMS);
+        items.addAll(items.indexOf(Drying.DRYING_RACK_ITEM) + 1, Dairy.MACHINES);
+        items.addAll(Dairy.GOODS);
         return items;
     }
 
@@ -464,6 +474,7 @@ public final class ModRegistries {
         HybridCrops.bootstrap();
         HybridDishes.bootstrap();
         Bees.bootstrap();
+        BeeProducts.bootstrap();
         Fertilizers.bootstrap();
         MushroomFarm.bootstrap();
         ScarecrowOutfits.bootstrap();
@@ -471,9 +482,11 @@ public final class ModRegistries {
         Grocer.register(modEventBus);
         TractorUpgrades.register(modEventBus);
         FarmTrailers.register(modEventBus);
+        FarmGolems.register(modEventBus);
         FarmSigns.bootstrap();
         Livestock.register(modEventBus);
         Drying.register(modEventBus);
+        Dairy.register(modEventBus);
         FishPonds.register(modEventBus);
         IndoorFarming.register(modEventBus);
         CompostTea.register(modEventBus);

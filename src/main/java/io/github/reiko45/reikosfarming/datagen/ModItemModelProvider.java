@@ -1,17 +1,20 @@
 package io.github.reiko45.reikosfarming.datagen;
 
-import io.github.reiko45.reikosfarming.vineyard.Vineyard;
-import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.bees.BeeProducts;
+import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.drying.Drying;
-import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.golem.FarmGolems;
+import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
+import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -42,6 +45,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModRegistries.HARVESTER.get());
         TractorUpgrades.ITEMS.forEach(item -> basicItem(item.get()));
         basicItem(FarmTrailers.ITEM.get());
+        basicItem(FarmGolems.ITEM.get());
         basicItem(ModRegistries.CROP_STICKS_ITEM.get());
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             basicItem(hybrid.seeds().get());
@@ -62,6 +66,10 @@ public final class ModItemModelProvider extends ItemModelProvider {
             sporeJar.override().predicate(ReikosFarming.id("spores"), i + 1).model(filled).end();
         }
         ScarecrowOutfits.ALL.forEach(outfit -> basicItem(outfit.get()));
+        basicItem(BeeProducts.BEESWAX.get());
+        basicItem(BeeProducts.BEESWAX_CANDLE_ITEM.get());
+        basicItem(Dairy.BUTTER.get());
+        basicItem(Dairy.AGED_CHEESE.get());
         basicItem(CompostTea.BUCKET.get());
         Vineyard.PRODUCE.forEach(item -> basicItem(item.get()));
     }

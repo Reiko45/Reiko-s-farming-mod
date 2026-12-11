@@ -1,6 +1,8 @@
-// 1.21.1	2026-12-11T16:49:51.373978662	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-11T17:08:32.290889462	Tags for minecraft:item mod id reikosfarming
 4962deb1f457e698d03f719385c422758026933c data/c/tags/item/berries.json
 28cb0c1cb9f94210ca0075354cd331241e0ceda7 data/c/tags/item/buckets.json
+f731cdb83784bd516ea817797d0f23e57fc9b67f data/c/tags/item/butter.json
+ad16be8acf04b030813be4b46c3b54fa528ef656 data/c/tags/item/cheese.json
 459e4d63347c86ee2959f89882771fad0f10bccc data/c/tags/item/crops.json
 785b265e0bca438586139ed2ea02e1a2f03e573f data/c/tags/item/crops/butterspud.json
 66ec2051947f92eae25424ca5bcd61312f95dbec data/c/tags/item/crops/emberroot.json
@@ -12,7 +14,7 @@ d95fd65d1d422f145247b2c2640e20c582e6b2f6 data/c/tags/item/crops/greengrape.json
 477f95498184caf5f2649aaf73f946ac622b66e2 data/c/tags/item/crops/sunroot.json
 78717e63524d61f60eccea7d38c5aaf56b9427fa data/c/tags/item/drinks.json
 33d20a64f54c3089234920995843c3cad77ae0cc data/c/tags/item/drinks/juice.json
-318facc7262e7b37ef39c7d4af2d690c0a048a2f data/c/tags/item/foods.json
+028dce0f91547de22936902a169408a22c9ff073 data/c/tags/item/foods.json
 4962deb1f457e698d03f719385c422758026933c data/c/tags/item/foods/berry.json
 f2b9f1bdcc8fb988e1cf2b609b9b60f3c104c425 data/c/tags/item/foods/fruit.json
 d4bcc55d947dcb0bd259ecf42994ac15c9a0c39e data/c/tags/item/foods/pie.json
@@ -36,11 +38,13 @@ fae842e0c8b6426993a537564b469d07c554ab64 data/c/tags/item/seeds/rosy_spud.json
 64a64b1665e08ba3060e8200b310d3682ede6d7d data/c/tags/item/seeds/sunroot.json
 17c8ab47afe3132830d6a44b3eeeaeeeebbc3f93 data/c/tags/item/tools.json
 a3813e6b2d2eb1ce489810fd25e140a6465d7eac data/c/tags/item/vegetables.json
+3b51aba0f2048d3d9eeb47d551e028401122d65c data/minecraft/tags/item/candles.json
 b18e5baff89bd56a12f16a6330c1cdc25d8b6301 data/minecraft/tags/item/chicken_food.json
 17c8ab47afe3132830d6a44b3eeeaeeeebbc3f93 data/minecraft/tags/item/enchantable/durability.json
 17c8ab47afe3132830d6a44b3eeeaeeeebbc3f93 data/minecraft/tags/item/enchantable/mining_loot.json
 971533a2b2ee08395c0a009aefcce37b51677c3f data/minecraft/tags/item/piglin_loved.json
 5d07df1d28f8f981e93ef2ef3b4da813cbebc7c7 data/reikosfarming/tags/item/crate_storable.json
+0a5428c21b099aab5136e577b75f616c79c060df data/reikosfarming/tags/item/dairy_milk.json
 a6c23f766dd88e7c3d73302bba22df8c477aeb67 data/reikosfarming/tags/item/dryable_fruits.json
 4f6185814687318bbe9291c9428d990b31cebda6 data/reikosfarming/tags/item/dryable_grains.json
 3caaeee21d1a9f8d7856c075a75cbbaa982e6105 data/reikosfarming/tags/item/dryable_herbs.json
