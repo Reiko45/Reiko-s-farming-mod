@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/drying_rack",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/drying_rack"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/drying_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/drying_rack",
+      "y": 270
+    }
+  }
+}

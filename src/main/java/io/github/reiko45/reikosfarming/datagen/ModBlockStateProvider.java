@@ -9,6 +9,8 @@ import io.github.reiko45.reikosfarming.block.ScarecrowBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.drying.Drying;
+import io.github.reiko45.reikosfarming.drying.DryingRackBlock;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
 import io.github.reiko45.reikosfarming.irrigation.IrrigationPipeBlock;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizedFarmlandBlock;
@@ -23,6 +25,8 @@ import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.livestock.FeedingTroughBlock;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.livestock.SiloBlock;
+import io.github.reiko45.reikosfarming.pond.FishFeederBlock;
+import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
@@ -208,6 +212,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         });
 
         livestock();
+        dryingRack();
+        fishFeeder();
         indoorFarming();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
@@ -393,6 +399,69 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .rotationY(yRotation(state.getValue(SiloBlock.FACING)))
                 .build());
         simpleBlockItem(Livestock.SILO.get(), silos[3]);
+    }
+
+    /**
+     * Drying Rack: a woven mesh tray in a plank frame, on four stripped-log legs. The things drying
+     * on it are drawn by DryingRackRenderer, just above the mesh.
+     */
+    private void dryingRack() {
+        var rack = models().getBuilder("drying_rack")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/feeding_trough"))
+                .texture("wood", modLoc("block/feeding_trough"))
+                .texture("legs", mcLoc("block/stripped_spruce_log"))
+                .texture("mesh", modLoc("block/drying_rack_mesh"))
+                .renderType("cutout");
+        box(rack, 1, 0, 1, 3, 7, 3, "#legs");
+        box(rack, 13, 0, 1, 15, 7, 3, "#legs");
+        box(rack, 1, 0, 13, 3, 7, 15, "#legs");
+        box(rack, 13, 0, 13, 15, 7, 15, "#legs");
+        box(rack, 0, 7, 0, 16, 9, 2, "#wood");
+        box(rack, 0, 7, 14, 16, 9, 16, "#wood");
+        box(rack, 0, 7, 2, 2, 9, 14, "#wood");
+        box(rack, 14, 7, 2, 16, 9, 14, "#wood");
+        rack.element().from(2, 7.5F, 2).to(14, 8, 14)
+                .face(Direction.UP).texture("#mesh").end()
+                .face(Direction.DOWN).texture("#mesh").end()
+                .end();
+        getVariantBuilder(Drying.DRYING_RACK.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(rack)
+                .rotationY(yRotation(state.getValue(DryingRackBlock.FACING)))
+                .build());
+        simpleBlockItem(Drying.DRYING_RACK.get(), rack);
+    }
+
+    /**
+     * Fish Feeder: a plank feed box on a stripped-log post, in the same wood as the Feeding Trough.
+     * The box shows feed while it has food. In water the game draws the water around it.
+     */
+    private void fishFeeder() {
+        ModelFile[] feeders = new ModelFile[2];
+        for (int filled = 0; filled < 2; filled++) {
+            var feeder = models().getBuilder(filled == 1 ? "fish_feeder_filled" : "fish_feeder")
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", modLoc("block/feeding_trough"))
+                    .texture("wood", modLoc("block/feeding_trough"))
+                    .texture("legs", mcLoc("block/stripped_spruce_log"))
+                    .texture("feed", modLoc("block/feeding_trough_feed"));
+            box(feeder, 6, 0, 6, 10, 9, 10, "#legs");
+            box(feeder, 3, 9, 3, 13, 10, 13, "#wood");
+            box(feeder, 3, 10, 3, 13, 15, 4, "#wood");
+            box(feeder, 3, 10, 12, 13, 15, 13, "#wood");
+            box(feeder, 3, 10, 4, 4, 15, 12, "#wood");
+            box(feeder, 12, 10, 4, 13, 15, 12, "#wood");
+            if (filled == 1) {
+                feeder.element().from(4, 10, 4).to(12, 14, 12)
+                        .face(Direction.UP).texture("#feed").end()
+                        .end();
+            }
+            feeders[filled] = feeder;
+        }
+        getVariantBuilder(FishPonds.FISH_FEEDER.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(feeders[state.getValue(FishFeederBlock.FILLED) ? 1 : 0])
+                .build());
+        simpleBlockItem(FishPonds.FISH_FEEDER.get(), feeders[1]);
     }
 
     /**

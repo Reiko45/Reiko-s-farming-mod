@@ -93,6 +93,10 @@ public final class AlmanacBook {
         // The Feeding Trough and Silo go with the Animal Feed they hand out and make.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.animal_feed")) + 1,
                 List.of(Component.translatable(KEY + "tools.feeding_trough"), Component.translatable(KEY + "tools.silo")));
+        // The Drying Rack after the Seed Maker, the other block that turns crops into something else,
+        // and the Fish Feeder after the Silo, with the other ways to feed animals.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.seed_maker")) + 1, Component.translatable(KEY + "tools.drying_rack"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.silo")) + 1, Component.translatable(KEY + "tools.fish_feeder"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

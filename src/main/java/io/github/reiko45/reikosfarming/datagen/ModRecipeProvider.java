@@ -8,6 +8,9 @@ import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.List;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.drying.Drying;
+import io.github.reiko45.reikosfarming.drying.DryingRecipe;
+import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
@@ -28,12 +31,15 @@ import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
+import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
@@ -351,6 +357,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         crossbreeding(output);
         hybridDishes(output);
         mushroomFarm(output);
+        drying(output);
+        fishPond(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -428,6 +436,108 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.BROWN_MUSHROOM)
                 .requires(Items.RED_MUSHROOM)
                 .unlockedBy("has_black_truffle", has(MushroomFarm.BLACK_TRUFFLE.get()))
+                .save(output);
+    }
+
+    /** The Drying Rack, what dries on it, and what the dried goods make. */
+    private static void drying(RecipeOutput output) {
+        // A mesh of string on a frame of slabs, on stick legs.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Drying.DRYING_RACK_ITEM.get())
+                .pattern("SSS")
+                .pattern("WWW")
+                .pattern("R R")
+                .define('S', Tags.Items.STRINGS)
+                .define('W', ItemTags.WOODEN_SLABS)
+                .define('R', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_crop", has(Tags.Items.CROPS))
+                .save(output);
+
+        // What dries into what. Fruit and grain take two minutes, herbs and kelp one, meat and fish three.
+        RecipeOutput foodExtended = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED));
+        RecipeOutput noFoodExtended = output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED)));
+        Ingredient fruit = Ingredient.of(Drying.DRYABLE_FRUITS);
+        Ingredient grapes = Ingredient.of(Drying.RAISIN_GRAPES);
+        // With HarvestCraft 2 Food Extended, grapes dry into its Raisins (which its muesli, cookies and
+        // breads ask for), so they are left out of Dried Fruit. Without it, they are Dried Fruit too.
+        dry(noFoodExtended, "dried_fruit", fruit, Drying.DRIED_FRUIT.get(), 2400);
+        dry(foodExtended, "dried_fruit_harvestcraft", DifferenceIngredient.of(fruit, grapes), Drying.DRIED_FRUIT.get(), 2400);
+        dry(foodExtended, "raisins", grapes, harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "raisinsitem"), 2400);
+        dry(output, "dried_grain", Ingredient.of(Drying.DRYABLE_GRAINS), Drying.DRIED_GRAIN.get(), 2400);
+        dry(output, "dried_herbs", Ingredient.of(Drying.DRYABLE_HERBS), Drying.DRIED_HERBS.get(), 1200);
+        dry(output, "dried_kelp", Ingredient.of(Items.KELP), Items.DRIED_KELP, 1200);
+        // With HarvestCraft 2 Food Core, raw meat and fish dry into its Jerky.
+        RecipeOutput foodCore = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE));
+        for (String meat : List.of("beef", "chicken", "pork", "mutton", "rabbit")) {
+            dry(foodCore, meat + "_jerky", Ingredient.of(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "raw" + meat))),
+                    harvestCraftItem(HarvestCraftCompat.FOOD_CORE, meat + "jerkyitem"), 3600);
+        }
+        dry(foodCore, "fish_jerky", Ingredient.of(Tags.Items.FOODS_RAW_FISH),
+                harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "fishjerkyitem"), 3600);
+
+        // Granola Bars: dried grain and fruit, stuck together with honey.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Drying.GRANOLA_BAR.get(), 3)
+                .requires(Drying.DRIED_GRAIN.get())
+                .requires(Drying.DRIED_GRAIN.get())
+                .requires(Drying.DRIED_FRUIT.get())
+                .requires(Items.HONEY_BOTTLE)
+                .unlockedBy("has_dried_grain", has(Drying.DRIED_GRAIN.get()))
+                .save(output);
+
+        // Herbal Tea, brewed like Glowroot Tea: in HarvestCraft's pot with its sugar and water when Food
+        // Core is there, otherwise with sugar and a water bucket.
+        RecipeOutput noFoodCore = output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE)));
+        Ingredient herbs = Ingredient.of(Drying.DRIED_HERBS.get());
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Drying.HERBAL_TEA.get())
+                .requires(Ingredient.of(ModTags.Items.TOOL_POT))
+                .requires(herbs)
+                .requires(herbs)
+                .requires(Ingredient.of(ModTags.Items.SUGAR))
+                .requires(Ingredient.of(ModTags.Items.WATER))
+                .unlockedBy("has_dried_herbs", has(Drying.DRIED_HERBS.get()))
+                .save(foodCore, ReikosFarming.id("cooking/herbal_tea_harvestcraft"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Drying.HERBAL_TEA.get())
+                .requires(herbs)
+                .requires(herbs)
+                .requires(Items.SUGAR)
+                .requires(Items.WATER_BUCKET)
+                .unlockedBy("has_dried_herbs", has(Drying.DRIED_HERBS.get()))
+                .save(noFoodCore, ReikosFarming.id("cooking/herbal_tea"));
+    }
+
+    /**
+     * A Drying Rack recipe, {@code drying/<name>}. Written straight out (vanilla's cooking recipe
+     * builder only knows vanilla's cooking types), with no recipe book advancement, as drying
+     * recipes stay out of the recipe book.
+     */
+    private static void dry(RecipeOutput output, String name, Ingredient ingredient, ItemLike result, int ticks) {
+        output.accept(ReikosFarming.id("drying/" + name),
+                new DryingRecipe("", CookingBookCategory.FOOD, ingredient, new ItemStack(result), 0.0F, ticks), null);
+    }
+
+    /** One of HarvestCraft's items. Data generation runs with HarvestCraft loaded, so it must be there. */
+    private static Item harvestCraftItem(String modId, String name) {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(modId, name);
+        Item item = BuiltInRegistries.ITEM.get(id);
+        if (item == Items.AIR) {
+            throw new IllegalStateException("HarvestCraft item " + id + " is missing");
+        }
+        return item;
+    }
+
+    /** The Fish Feeder. */
+    private static void fishPond(RecipeOutput output) {
+        // A feed box (planks around a bowl) on a fence post. Unlocked by catching a fish in a bucket.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, FishPonds.FISH_FEEDER_ITEM.get())
+                .pattern("PBP")
+                .pattern(" F ")
+                .define('P', ItemTags.PLANKS)
+                .define('B', Items.BOWL)
+                .define('F', Tags.Items.FENCES_WOODEN)
+                .unlockedBy("has_cod_bucket", has(Items.COD_BUCKET))
+                .unlockedBy("has_salmon_bucket", has(Items.SALMON_BUCKET))
+                .unlockedBy("has_tropical_fish_bucket", has(Items.TROPICAL_FISH_BUCKET))
+                .unlockedBy("has_pufferfish_bucket", has(Items.PUFFERFISH_BUCKET))
+                .unlockedBy("has_fish", has(ItemTags.FISHES))
                 .save(output);
     }
 

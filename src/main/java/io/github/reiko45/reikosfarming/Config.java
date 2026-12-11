@@ -188,6 +188,25 @@ public final class Config {
                     "Every block of a silo works at once, so a taller silo makes feed faster.")
             .defineInRange("siloFermentTime", 100, 1, 24000);
 
+    public static final ModConfigSpec.IntValue FISH_FEEDER_RADIUS = BUILDER
+            .comment("How far a Fish Feeder reaches to each side, in blocks: 4 covers a 9x9 pond, from 4 blocks below the",
+                    "feeder to 1 above. Only fish and water in that space count as its pond.")
+            .defineInRange("fishFeederRadius", 4, 1, 8);
+
+    public static final ModConfigSpec.IntValue FISH_BREED_TIME = BUILDER
+            .comment("Ticks between the fish a Fish Feeder hatches (20 ticks is one second). Each one uses one crop or seed,",
+                    "and needs two fish of a kind in the pond and room for one more.")
+            .defineInRange("fishBreedTime", 1200, 20, 72000);
+
+    public static final ModConfigSpec.IntValue FISH_POND_MAX_FISH = BUILDER
+            .comment("The most fish a pond holds, however big it is. Below that, a pond holds one fish for every 4 water blocks.")
+            .defineInRange("fishPondMaxFish", 24, 2, 256);
+
+    public static final ModConfigSpec.BooleanValue POND_FISHING = BUILDER
+            .comment("Fishing with a rod in a pond that has a Fish Feeder catches the pond's own fish, one at a time, as long",
+                    "as the pond keeps two of that kind to breed.")
+            .define("pondFishing", true);
+
     public static final ModConfigSpec.BooleanValue CROP_DISEASES = BUILDER
             .comment("Crops can catch blight or pests, which a Sprayer cures. Off: no crop ever gets sick,",
                     "and crops that were sick grow again.")

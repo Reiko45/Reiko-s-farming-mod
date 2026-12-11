@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:drying",
+  "category": "food",
+  "cookingtime": 2400,
+  "experience": 0.0,
+  "ingredient": {
+    "tag": "reikosfarming:dryable_grains"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:dried_grain"
+  }
+}

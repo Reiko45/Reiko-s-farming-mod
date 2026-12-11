@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
@@ -48,6 +49,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         }
         basicItem(MushroomFarm.BLACK_TRUFFLE.get());
         basicItem(MushroomFarm.TRUFFLE_MUSHROOM_STEW.get());
+        Drying.GOODS.forEach(item -> basicItem(item.get()));
         // The Spore Jar fills up with the colour of the spores in it (see ReikosFarmingClient).
         var sporeJar = basicItem(MushroomFarm.SPORE_JAR.get());
         String[] spores = {"brown", "red", "truffle"};

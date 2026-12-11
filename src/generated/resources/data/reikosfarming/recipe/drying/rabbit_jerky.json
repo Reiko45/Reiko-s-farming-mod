@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodcore"
+    }
+  ],
+  "type": "reikosfarming:drying",
+  "category": "food",
+  "cookingtime": 3600,
+  "experience": 0.0,
+  "ingredient": {
+    "tag": "c:rawrabbit"
+  },
+  "result": {
+    "count": 1,
+    "id": "pamhc2foodcore:rabbitjerkyitem"
+  }
+}

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-10T23:19:19.162255945	Item Models: reikosfarming
+// 1.21.1	2026-12-10T23:37:33.815226357	Item Models: reikosfarming
 4d80cee53a9bcd1bcd23182b780f7e0f5dcd7227 assets/reikosfarming/models/item/animal_feed.json
 a680e797167263055d000f2df477f6ba2e7e6e01 assets/reikosfarming/models/item/baked_butterspud.json
 93d583ce526087f644d3b85374d192f911bf161e assets/reikosfarming/models/item/black_truffle.json
@@ -8,6 +8,9 @@ d5cde54744cb1deca27a3933193f43ad08fc9e28 assets/reikosfarming/models/item/butter
 c0aeefeb64baa8bfe978312466fd4c5aee54cdf8 assets/reikosfarming/models/item/crop_spray.json
 0904e084062fdf4f1fa5d0a75e949d8e4a5634a5 assets/reikosfarming/models/item/crop_sticks.json
 4e625e98b7d32c49fd1ecd1bd7f9791b96e075c2 assets/reikosfarming/models/item/diamond_sickle.json
+1ae138b986984c046e09817748ed80710fcba922 assets/reikosfarming/models/item/dried_fruit.json
+8f742450027e404cdeca34b5ad3ee610308d72ca assets/reikosfarming/models/item/dried_grain.json
+d5e6771690f487b6fdd2a6dd6e8393cc39c2775e assets/reikosfarming/models/item/dried_herbs.json
 ef1a422589cca3ac52d97a65a66cac15d41b28f7 assets/reikosfarming/models/item/emberroot.json
 627b6e44bd35b37ef434ccaec17765d042235b22 assets/reikosfarming/models/item/emberroot_chili.json
 d66680af927f49a2e115d337db96be6f93a3e52d assets/reikosfarming/models/item/emberroot_seeds.json
@@ -18,8 +21,10 @@ c6767ee820b2d86119a1b55c5fe16c2903884bea assets/reikosfarming/models/item/glowro
 eafa798e938bd4eec34f001251e4416bf28a93e5 assets/reikosfarming/models/item/glowroot_seeds.json
 809b18d93ee16a1820c8a47287103c41b8ba2697 assets/reikosfarming/models/item/glowroot_tea.json
 136963297762b834f8164a45dcd9986f1422a3a1 assets/reikosfarming/models/item/golden_sickle.json
+e34ec1312fcaf37bc0946917678475df9a6bed2d assets/reikosfarming/models/item/granola_bar.json
 0e7889ba5ea8b7ef1dd18b9994e27565c74478de assets/reikosfarming/models/item/growth_fertilizer.json
 cdb4b71a3b3b3804d049f57960f889bddb91fbbc assets/reikosfarming/models/item/harvester.json
+1d8bb882c2a32192ab2880e1d41829baec418091 assets/reikosfarming/models/item/herbal_tea.json
 97625c720e2d0bc3458c5d8f2b5857de34b7dffe assets/reikosfarming/models/item/hybrid_harvest_stew.json
 20c36430b46c7c8634c33f0f21d616a3af8dcdf8 assets/reikosfarming/models/item/iron_sickle.json
 37334f8e9fe6ffa3a84f093492051978d90f5834 assets/reikosfarming/models/item/lantern_hat.json

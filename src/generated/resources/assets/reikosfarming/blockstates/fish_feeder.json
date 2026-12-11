@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "filled=false,waterlogged=false": {
+      "model": "reikosfarming:block/fish_feeder"
+    },
+    "filled=false,waterlogged=true": {
+      "model": "reikosfarming:block/fish_feeder"
+    },
+    "filled=true,waterlogged=false": {
+      "model": "reikosfarming:block/fish_feeder_filled"
+    },
+    "filled=true,waterlogged=true": {
+      "model": "reikosfarming:block/fish_feeder_filled"
+    }
+  }
+}
