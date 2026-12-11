@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/composter",
+  "textures": {
+    "bottom": "reikosfarming:block/compost_tea_brewer_bottom",
+    "inside": "reikosfarming:block/compost_tea_brewer_inside",
+    "particle": "reikosfarming:block/compost_tea_brewer_side",
+    "side": "reikosfarming:block/compost_tea_brewer_side",
+    "top": "reikosfarming:block/compost_tea_brewer_top"
+  }
+}

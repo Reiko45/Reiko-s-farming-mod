@@ -11,6 +11,9 @@
     "reikosfarming:feeding_trough",
     "reikosfarming:mushroom_bed",
     "reikosfarming:drying_rack",
-    "reikosfarming:fish_feeder"
+    "reikosfarming:fish_feeder",
+    "reikosfarming:compost_tea_brewer",
+    "reikosfarming:grape_trellis",
+    "reikosfarming:wine_press"
   ]
 }

@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.vineyard.Vineyard;
+import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
@@ -60,5 +62,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
             sporeJar.override().predicate(ReikosFarming.id("spores"), i + 1).model(filled).end();
         }
         ScarecrowOutfits.ALL.forEach(outfit -> basicItem(outfit.get()));
+        basicItem(CompostTea.BUCKET.get());
+        Vineyard.PRODUCE.forEach(item -> basicItem(item.get()));
     }
 }

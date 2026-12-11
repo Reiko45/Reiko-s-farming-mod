@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,press=0": {
+      "model": "reikosfarming:block/wine_press",
+      "y": 90
+    },
+    "facing=east,press=1": {
+      "model": "reikosfarming:block/wine_press_pressed1",
+      "y": 90
+    },
+    "facing=east,press=2": {
+      "model": "reikosfarming:block/wine_press_pressed2",
+      "y": 90
+    },
+    "facing=east,press=3": {
+      "model": "reikosfarming:block/wine_press_pressed3",
+      "y": 90
+    },
+    "facing=north,press=0": {
+      "model": "reikosfarming:block/wine_press"
+    },
+    "facing=north,press=1": {
+      "model": "reikosfarming:block/wine_press_pressed1"
+    },
+    "facing=north,press=2": {
+      "model": "reikosfarming:block/wine_press_pressed2"
+    },
+    "facing=north,press=3": {
+      "model": "reikosfarming:block/wine_press_pressed3"
+    },
+    "facing=south,press=0": {
+      "model": "reikosfarming:block/wine_press",
+      "y": 180
+    },
+    "facing=south,press=1": {
+      "model": "reikosfarming:block/wine_press_pressed1",
+      "y": 180
+    },
+    "facing=south,press=2": {
+      "model": "reikosfarming:block/wine_press_pressed2",
+      "y": 180
+    },
+    "facing=south,press=3": {
+      "model": "reikosfarming:block/wine_press_pressed3",
+      "y": 180
+    },
+    "facing=west,press=0": {
+      "model": "reikosfarming:block/wine_press",
+      "y": 270
+    },
+    "facing=west,press=1": {
+      "model": "reikosfarming:block/wine_press_pressed1",
+      "y": 270
+    },
+    "facing=west,press=2": {
+      "model": "reikosfarming:block/wine_press_pressed2",
+      "y": 270
+    },
+    "facing=west,press=3": {
+      "model": "reikosfarming:block/wine_press_pressed3",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "reikosfarming:wild_grapes",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:blocks/vine"
+    }
+  ]
+}

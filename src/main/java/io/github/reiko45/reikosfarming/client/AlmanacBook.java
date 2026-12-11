@@ -100,6 +100,9 @@ public final class AlmanacBook {
         // and the Fish Feeder after the Silo, with the other ways to feed animals.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seed_maker")) + 1, Component.translatable(KEY + "tools.drying_rack"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.silo")) + 1, Component.translatable(KEY + "tools.fish_feeder"));
+        // Compost Tea after the pipes that carry it, and the vineyard after the Drying Rack.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.irrigation_pipe")) + 1, Component.translatable(KEY + "tools.compost_tea"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.drying_rack")) + 1, Component.translatable(KEY + "tools.vineyard"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

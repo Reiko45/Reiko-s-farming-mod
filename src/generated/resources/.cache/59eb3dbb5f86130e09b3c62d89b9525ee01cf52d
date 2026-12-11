@@ -1,10 +1,11 @@
-// 1.21.1	2026-12-11T04:33:20.043031069	Loot Tables
+// 1.21.1	2026-12-11T16:49:51.37322781	Loot Tables
 24efa62552f8e3dc963d835d3df00331e1414a8c data/reikosfarming/loot_table/blocks/apiary.json
 43354c5e883bc1f3ed0eb8936c3faf08e5808db0 data/reikosfarming/loot_table/blocks/auto_harvester.json
 67ed777e87892cd56b638982b64ee84861bf1c3b data/reikosfarming/loot_table/blocks/black_truffle_crop.json
 f293bec0e999f5cd0394abc67cc5a09516a183ed data/reikosfarming/loot_table/blocks/brown_mushroom_crop.json
 c7ff2cdee38a73c88a568c2edd2bc849b8eb8035 data/reikosfarming/loot_table/blocks/butterspud_crop.json
 05cb358dc853e643b9541b32387b52bc4ed31e8d data/reikosfarming/loot_table/blocks/compost_bin.json
+d4d2e8bb96dfd9a4ec4bcc8f8a056b6205388682 data/reikosfarming/loot_table/blocks/compost_tea_brewer.json
 56040df7ce4ee3c45f48371166b80ad362bbe30c data/reikosfarming/loot_table/blocks/crop_sticks.json
 efb5e63fb38412056bdbeb8182504f9a1f36bec3 data/reikosfarming/loot_table/blocks/drying_rack.json
 122710c02f2c3d78e74251c459b5c90e0de15ab8 data/reikosfarming/loot_table/blocks/emberroot_crop.json
@@ -13,6 +14,7 @@ d863a3d28dfcf024472a230afb98e1c5b0d743af data/reikosfarming/loot_table/blocks/fe
 bfc114b3a7af9470df10e94d9ea4b15c73fcc566 data/reikosfarming/loot_table/blocks/fertilized_farmland.json
 d73b47a0e689388b97c644416e88842bfb39c11a data/reikosfarming/loot_table/blocks/fish_feeder.json
 e87dcc06d5b3c1908900581c2f92bd848867fb12 data/reikosfarming/loot_table/blocks/glowroot_crop.json
+050a01adb8a72a47b0ba820d60f5afbf6550baf3 data/reikosfarming/loot_table/blocks/grape_trellis.json
 6f92b21bfb91d0357cfd9841c9f8f379da6e42b9 data/reikosfarming/loot_table/blocks/greenhouse_controller.json
 97a38a747505f6f2583bbccbc1b1386015d83326 data/reikosfarming/loot_table/blocks/greenhouse_glass.json
 582830a8bc75f9c90d534661459efd4a505b3cfe data/reikosfarming/loot_table/blocks/hydroponic_tray.json
@@ -35,3 +37,4 @@ cc1665d01a9ee7b813b9a035ab7d40320f896079 data/reikosfarming/loot_table/blocks/sh
 35a194b2fc513cdd1a8f6228b34b66d626998497 data/reikosfarming/loot_table/blocks/silo.json
 f13660ec3d484eaf795c08bf9eeae09d801ea350 data/reikosfarming/loot_table/blocks/sprinkler.json
 55db5ca8a2a0ed44093c097b8bb81652a5e3cd89 data/reikosfarming/loot_table/blocks/sunroot_crop.json
+5df065134040e08c10b4cfdc04a7bbad79926777 data/reikosfarming/loot_table/blocks/wine_press.json

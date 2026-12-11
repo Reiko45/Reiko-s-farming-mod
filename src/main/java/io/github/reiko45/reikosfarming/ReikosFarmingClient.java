@@ -16,7 +16,17 @@ import io.github.reiko45.reikosfarming.mushroom.Spores;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
+import io.github.reiko45.reikosfarming.compost.CompostTea;
+import io.github.reiko45.reikosfarming.compost.CompostTeaBrewerBlock;
+import net.minecraft.client.Camera;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.BiomeColors;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import org.joml.Vector3f;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -42,6 +52,8 @@ public final class ReikosFarmingClient {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         modEventBus.addListener(ReikosFarmingClient::registerRenderers);
         modEventBus.addListener(ReikosFarmingClient::registerBlockColors);
+        // Compost Tea: water's textures, tinted brown.
+        modEventBus.addListener(ReikosFarmingClient::registerClientExtensions);
         // Silver and gold stars on quality produce, and a tooltip line.
         modEventBus.addListener(QualityClient::registerDecorations);
         NeoForge.EVENT_BUS.addListener(QualityClient::onTooltip);
@@ -61,6 +73,8 @@ public final class ReikosFarmingClient {
         modEventBus.addListener((RegisterMenuScreensEvent event) -> event.register(SeedVaults.MENU.get(), SeedVaultScreen::new));
         // The Spore Jar shows which spores it holds.
         modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(ReikosFarmingClient::registerItemProperties));
+        // Compost Tea is see-through like water.
+        modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(ReikosFarmingClient::registerFluidRenderTypes));
         // Forget the last world's discovered crosses when leaving it.
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> ClientDiscoveries.clear());
     }
@@ -69,6 +83,49 @@ public final class ReikosFarmingClient {
     private static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tintIndex) -> level != null && pos != null
                 ? BiomeColors.getAverageWaterColor(level, pos) : 0x3F76E4, ModRegistries.RAIN_COLLECTOR.get(), IndoorFarming.HYDROPONIC_TRAY.get());
+        // A Compost Tea Brewer shows its tea brown, and plain water like a cauldron does.
+        event.register((state, level, pos, tintIndex) -> {
+            if (state.getValue(CompostTeaBrewerBlock.TEA)) {
+                return CompostTea.COLOR;
+            }
+            return level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : 0x3F76E4;
+        }, CompostTea.BREWER.get());
+    }
+
+    private static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() {
+                return ResourceLocation.withDefaultNamespace("block/water_still");
+            }
+
+            @Override
+            public ResourceLocation getFlowingTexture() {
+                return ResourceLocation.withDefaultNamespace("block/water_flow");
+            }
+
+            @Override
+            public ResourceLocation getOverlayTexture() {
+                return ResourceLocation.withDefaultNamespace("block/water_overlay");
+            }
+
+            @Override
+            public int getTintColor() {
+                return CompostTea.COLOR;
+            }
+
+            @Override
+            public Vector3f modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance,
+                    float darkenWorldAmount, Vector3f fluidFogColor) {
+                return new Vector3f(0.36F, 0.24F, 0.13F);
+            }
+        }, CompostTea.TYPE.get());
+    }
+
+    @SuppressWarnings("deprecation") // NeoForge still reads fluid render types from here
+    private static void registerFluidRenderTypes() {
+        ItemBlockRenderTypes.setRenderLayer(CompostTea.SOURCE.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(CompostTea.FLOWING.get(), RenderType.translucent());
     }
 
     /** {@code reikosfarming:spores}: 0 for an empty Spore Jar, then 1, 2, 3 for each mushroom crop's spores in turn. */

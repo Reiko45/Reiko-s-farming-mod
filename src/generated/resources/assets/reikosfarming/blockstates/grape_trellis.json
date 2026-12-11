@@ -1,0 +1,189 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_trellis"
+      },
+      "when": {
+        "axis": "x"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_stage0"
+      },
+      "when": {
+        "age": "0",
+        "axis": "x",
+        "vine": "red"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_stage1"
+      },
+      "when": {
+        "age": "1",
+        "axis": "x",
+        "vine": "red"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_stage2"
+      },
+      "when": {
+        "age": "2",
+        "axis": "x",
+        "vine": "red"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_red_ripe"
+      },
+      "when": {
+        "age": "3",
+        "axis": "x",
+        "vine": "red"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_stage0"
+      },
+      "when": {
+        "age": "0",
+        "axis": "x",
+        "vine": "green"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_stage1"
+      },
+      "when": {
+        "age": "1",
+        "axis": "x",
+        "vine": "green"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_stage2"
+      },
+      "when": {
+        "age": "2",
+        "axis": "x",
+        "vine": "green"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_green_ripe"
+      },
+      "when": {
+        "age": "3",
+        "axis": "x",
+        "vine": "green"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_trellis",
+        "y": 90
+      },
+      "when": {
+        "axis": "z"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_stage0",
+        "y": 90
+      },
+      "when": {
+        "age": "0",
+        "axis": "z",
+        "vine": "red"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_stage1",
+        "y": 90
+      },
+      "when": {
+        "age": "1",
+        "axis": "z",
+        "vine": "red"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_stage2",
+        "y": 90
+      },
+      "when": {
+        "age": "2",
+        "axis": "z",
+        "vine": "red"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_red_ripe",
+        "y": 90
+      },
+      "when": {
+        "age": "3",
+        "axis": "z",
+        "vine": "red"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_stage0",
+        "y": 90
+      },
+      "when": {
+        "age": "0",
+        "axis": "z",
+        "vine": "green"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_stage1",
+        "y": 90
+      },
+      "when": {
+        "age": "1",
+        "axis": "z",
+        "vine": "green"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_stage2",
+        "y": 90
+      },
+      "when": {
+        "age": "2",
+        "axis": "z",
+        "vine": "green"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/grape_vine_green_ripe",
+        "y": 90
+      },
+      "when": {
+        "age": "3",
+        "axis": "z",
+        "vine": "green"
+      }
+    }
+  ]
+}

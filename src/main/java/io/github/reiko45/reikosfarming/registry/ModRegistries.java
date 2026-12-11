@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.registry;
 
+import io.github.reiko45.reikosfarming.compost.CompostTea;
+import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.Config;
@@ -442,6 +444,11 @@ public final class ModRegistries {
         // The Spore Jar with the other hand tools, and the scarecrow's outfits right after it.
         items.add(items.indexOf(SEED_BAG) + 1, MushroomFarm.SPORE_JAR);
         items.addAll(items.indexOf(SCARECROW_ITEM) + 1, ScarecrowOutfits.ALL);
+        // The Compost Tea Brewer and its bucket after the Irrigation Pipe that carries the tea.
+        items.addAll(items.indexOf(IRRIGATION_PIPE_ITEM) + 1, CompostTea.ITEMS);
+        // The Grape Trellis and Wine Press after the Drying Rack, and the grapes and juice at the end.
+        items.addAll(items.indexOf(Drying.DRYING_RACK_ITEM) + 1, Vineyard.BLOCK_ITEMS);
+        items.addAll(Vineyard.PRODUCE);
         return items;
     }
 
@@ -469,6 +476,8 @@ public final class ModRegistries {
         Drying.register(modEventBus);
         FishPonds.register(modEventBus);
         IndoorFarming.register(modEventBus);
+        CompostTea.register(modEventBus);
+        Vineyard.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
