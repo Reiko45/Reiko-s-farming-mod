@@ -256,6 +256,10 @@ public final class Config {
             .comment("How many blocks down a row a Farm Sign reads the crops, from the sign.")
             .defineInRange("farmSignLength", 16, 1, 64);
 
+    public static final ModConfigSpec.IntValue FARM_GOLEM_RADIUS = BUILDER
+            .comment("How far a Farm Golem's field reaches from its home, to each side: 10 is a 21x21 square.")
+            .defineInRange("farmGolemRadius", 10, 2, 24);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

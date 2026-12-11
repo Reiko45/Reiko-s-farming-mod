@@ -100,6 +100,8 @@ public final class AlmanacBook {
         // and the Fish Feeder after the Silo, with the other ways to feed animals.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seed_maker")) + 1, Component.translatable(KEY + "tools.drying_rack"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.silo")) + 1, Component.translatable(KEY + "tools.fish_feeder"));
+        // The Farm Golem after the Auto-Harvester: both pick and replant ripe crops by themselves.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.auto_harvester")) + 1, Component.translatable(KEY + "tools.farm_golem"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

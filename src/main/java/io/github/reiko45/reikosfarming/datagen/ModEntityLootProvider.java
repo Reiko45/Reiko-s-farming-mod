@@ -1,0 +1,44 @@
+package io.github.reiko45.reikosfarming.datagen;
+
+import io.github.reiko45.reikosfarming.golem.FarmGolems;
+import java.util.stream.Stream;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.loot.EntityLootSubProvider;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+
+/** What the mod's mobs drop. */
+public final class ModEntityLootProvider extends EntityLootSubProvider {
+    public ModEntityLootProvider(HolderLookup.Provider registries) {
+        super(FeatureFlags.REGISTRY.allFlags(), registries);
+    }
+
+    @Override
+    public void generate() {
+        // A broken Farm Golem falls back into its hay bale, and a little wheat. Its basket spills out too (in the entity).
+        add(FarmGolems.ENTITY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.HAY_BLOCK)))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.WHEAT)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F))))));
+    }
+
+    @Override
+    protected Stream<EntityType<?>> getKnownEntityTypes() {
+        return Stream.of(FarmGolems.ENTITY.get());
+    }
+
+    /** Golems are "misc" mobs, which vanilla expects to have no loot table unless it knows them. */
+    @Override
+    protected boolean canHaveLootTable(EntityType<?> type) {
+        return type == FarmGolems.ENTITY.get() || super.canHaveLootTable(type);
+    }
+}

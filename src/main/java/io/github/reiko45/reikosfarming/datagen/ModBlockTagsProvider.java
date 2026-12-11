@@ -72,6 +72,12 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.Blocks.PLOWABLE).add(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT,
                 Blocks.DIRT_PATH, Blocks.PODZOL, Blocks.MYCELIUM);
 
+        // Where a Farm Golem unloads its harvest, when it's by the golem's home: chests, barrels, Produce Crates, the Seed
+        // Vault, and a hopper, so it can feed a storage system. Not the Compost Bin, Seed Maker or Silo, which would
+        // turn the harvest into something else.
+        tag(ModTags.Blocks.FARM_GOLEM_STORAGE).addTag(Tags.Blocks.CHESTS).addTag(Tags.Blocks.BARRELS)
+                .add(ModRegistries.PRODUCE_CRATE.get(), SeedVaults.BLOCK.get(), Blocks.HOPPER);
+
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModRegistries.SPRINKLER.get(), ModRegistries.AUTO_HARVESTER.get(),
                 ModRegistries.IRRIGATION_PIPE.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModRegistries.PRODUCE_CRATE.get(), ModRegistries.SEED_MAKER.get(),
