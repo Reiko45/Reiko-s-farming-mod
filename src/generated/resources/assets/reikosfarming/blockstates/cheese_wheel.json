@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0,waxed=false": {
+      "model": "reikosfarming:block/cheese_wheel"
+    },
+    "age=0,waxed=true": {
+      "model": "reikosfarming:block/cheese_wheel_waxed"
+    },
+    "age=1,waxed=false": {
+      "model": "reikosfarming:block/cheese_wheel"
+    },
+    "age=1,waxed=true": {
+      "model": "reikosfarming:block/cheese_wheel_waxed"
+    },
+    "age=2,waxed=false": {
+      "model": "reikosfarming:block/cheese_wheel"
+    },
+    "age=2,waxed=true": {
+      "model": "reikosfarming:block/cheese_wheel_waxed"
+    },
+    "age=3,waxed=false": {
+      "model": "reikosfarming:block/cheese_wheel"
+    },
+    "age=3,waxed=true": {
+      "model": "reikosfarming:block/cheese_wheel_waxed"
+    }
+  }
+}

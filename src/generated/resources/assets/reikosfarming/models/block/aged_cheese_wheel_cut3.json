@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#top"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#inner"
+        }
+      },
+      "from": [
+        11.5,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        6,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#top"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        13,
+        0,
+        5
+      ],
+      "to": [
+        15,
+        6,
+        11
+      ]
+    }
+  ],
+  "textures": {
+    "inner": "reikosfarming:block/aged_cheese_wheel_inner",
+    "particle": "reikosfarming:block/aged_cheese_wheel_side",
+    "side": "reikosfarming:block/aged_cheese_wheel_side",
+    "top": "reikosfarming:block/aged_cheese_wheel_top"
+  }
+}
