@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,stage=empty": {
+      "model": "reikosfarming:block/cheese_press_empty",
+      "y": 90
+    },
+    "facing=east,stage=filling": {
+      "model": "reikosfarming:block/cheese_press_filling",
+      "y": 90
+    },
+    "facing=east,stage=pressing": {
+      "model": "reikosfarming:block/cheese_press_pressing",
+      "y": 90
+    },
+    "facing=east,stage=ready": {
+      "model": "reikosfarming:block/cheese_press_ready",
+      "y": 90
+    },
+    "facing=north,stage=empty": {
+      "model": "reikosfarming:block/cheese_press_empty"
+    },
+    "facing=north,stage=filling": {
+      "model": "reikosfarming:block/cheese_press_filling"
+    },
+    "facing=north,stage=pressing": {
+      "model": "reikosfarming:block/cheese_press_pressing"
+    },
+    "facing=north,stage=ready": {
+      "model": "reikosfarming:block/cheese_press_ready"
+    },
+    "facing=south,stage=empty": {
+      "model": "reikosfarming:block/cheese_press_empty",
+      "y": 180
+    },
+    "facing=south,stage=filling": {
+      "model": "reikosfarming:block/cheese_press_filling",
+      "y": 180
+    },
+    "facing=south,stage=pressing": {
+      "model": "reikosfarming:block/cheese_press_pressing",
+      "y": 180
+    },
+    "facing=south,stage=ready": {
+      "model": "reikosfarming:block/cheese_press_ready",
+      "y": 180
+    },
+    "facing=west,stage=empty": {
+      "model": "reikosfarming:block/cheese_press_empty",
+      "y": 270
+    },
+    "facing=west,stage=filling": {
+      "model": "reikosfarming:block/cheese_press_filling",
+      "y": 270
+    },
+    "facing=west,stage=pressing": {
+      "model": "reikosfarming:block/cheese_press_pressing",
+      "y": 270
+    },
+    "facing=west,stage=ready": {
+      "model": "reikosfarming:block/cheese_press_ready",
+      "y": 270
+    }
+  }
+}

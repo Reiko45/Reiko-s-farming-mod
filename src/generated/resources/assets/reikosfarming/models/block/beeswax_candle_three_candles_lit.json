@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_three_candles",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "all": "reikosfarming:block/beeswax_candle_lit",
+    "particle": "reikosfarming:block/beeswax_candle_lit"
+  }
+}

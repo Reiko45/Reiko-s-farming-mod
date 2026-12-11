@@ -88,6 +88,8 @@ public final class ModTags {
 
         // HarvestCraft 2 Food Core pantry items that its recipes (and the hybrid dishes' cookware recipes) use.
         public static final TagKey<Item> BUTTER = common("butter");
+        /** Cheese: HarvestCraft's, and Aged Cheese cut from an Aged Cheese Wheel. */
+        public static final TagKey<Item> CHEESE = common("cheese");
         public static final TagKey<Item> STOCK = common("stock");
         public static final TagKey<Item> COOKING_OIL = common("cookingoil");
         public static final TagKey<Item> COOKED_BEEF = common("cookedbeef");

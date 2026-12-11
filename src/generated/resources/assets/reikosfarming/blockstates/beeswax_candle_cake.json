@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "reikosfarming:block/beeswax_candle_cake"
+    },
+    "lit=true": {
+      "model": "reikosfarming:block/beeswax_candle_cake_lit"
+    }
+  }
+}

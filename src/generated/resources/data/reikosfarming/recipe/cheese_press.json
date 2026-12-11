@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "R": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "RIR",
+    "R R",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:cheese_press"
+  }
+}
