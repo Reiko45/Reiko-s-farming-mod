@@ -18,6 +18,10 @@ import io.github.reiko45.reikosfarming.vineyard.GrapeTrellisBlock;
 import io.github.reiko45.reikosfarming.compost.CompostTeaBrewerBlock;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.ferment.Fermentation;
+import io.github.reiko45.reikosfarming.ferment.FermentationCrockBlock;
+import io.github.reiko45.reikosfarming.mill.Milling;
+import io.github.reiko45.reikosfarming.mill.WindmillBlock;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.block.AutoHarvesterBlock;
 import io.github.reiko45.reikosfarming.block.CompostBinBlock;
@@ -269,6 +273,9 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         wormComposter();
         grapeTrellis();
         winePress();
+        windmill();
+        grainMill();
+        fermentationCrock();
         textiles();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
@@ -918,6 +925,124 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .rotationY(yRotation(state.getValue(WinePressBlock.FACING)))
                 .build(), WinePressBlock.POWERED);
         simpleBlockItem(Vineyard.WINE_PRESS.get(), stages[0]);
+    }
+
+    /**
+     * Windmill: a plank cap under a stepped dark roof, with the axle the sails turn on sticking out of the front. The sails
+     * themselves are drawn turning by WindmillRenderer; in the inventory it shows as a flat picture of a windmill. The Mill
+     * Shaft is an upright stripped log with two iron bands.
+     */
+    private void windmill() {
+        var cap = models().getBuilder("windmill")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/oak_planks"))
+                .texture("walls", mcLoc("block/oak_planks"))
+                .texture("roof", mcLoc("block/dark_oak_planks"))
+                .texture("axle", mcLoc("block/stripped_spruce_log"))
+                .texture("axle_end", mcLoc("block/stripped_spruce_log_top"));
+        box(cap, 3, 0, 3, 13, 11, 13, "#walls");
+        box(cap, 2, 11, 2, 14, 13, 14, "#roof");
+        box(cap, 4, 13, 4, 12, 15, 12, "#roof");
+        box(cap, 6, 15, 6, 10, 16, 10, "#roof");
+        cap.element().from(6.5F, 6.5F, -2).to(9.5F, 9.5F, 3)
+                .allFaces((side, face) -> face.texture(side.getAxis() == Direction.Axis.Z ? "#axle_end" : "#axle"))
+                .end();
+        getVariantBuilder(Milling.WINDMILL.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(cap)
+                .rotationY(yRotation(state.getValue(WindmillBlock.FACING)))
+                .build());
+        itemModels().withExistingParent("windmill", mcLoc("item/generated")).texture("layer0", modLoc("item/windmill"));
+
+        var shaft = models().getBuilder("mill_shaft")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/stripped_spruce_log"))
+                .texture("side", mcLoc("block/stripped_spruce_log"))
+                .texture("end", mcLoc("block/stripped_spruce_log_top"))
+                .texture("band", mcLoc("block/iron_block"));
+        shaft.element().from(5, 0, 5).to(11, 16, 11)
+                .allFaces((side, face) -> {
+                    face.texture(side.getAxis().isVertical() ? "#end" : "#side");
+                    if (side.getAxis().isVertical()) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+        box(shaft, 4.5F, 3, 4.5F, 11.5F, 4, 11.5F, "#band");
+        box(shaft, 4.5F, 12, 4.5F, 11.5F, 13, 11.5F, "#band");
+        simpleBlockWithItem(Milling.MILL_SHAFT.get(), shaft);
+    }
+
+    /**
+     * Grain Mill: a stone-brick base, the bed stone, and the runner stone on it with furrows cut in its face and the
+     * spindle that turns it rising from the middle (up into a Mill Shaft, if there is one).
+     */
+    private void grainMill() {
+        var mill = models().getBuilder("grain_mill")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/smooth_stone"))
+                .texture("base", mcLoc("block/stone_bricks"))
+                .texture("stone", mcLoc("block/smooth_stone"))
+                .texture("face", modLoc("block/millstone_top"))
+                .texture("spindle", mcLoc("block/stripped_spruce_log"))
+                .texture("spindle_end", mcLoc("block/stripped_spruce_log_top"));
+        box(mill, 0, 0, 0, 16, 6, 16, "#base");
+        mill.element().from(1, 6, 1).to(15, 9, 15)
+                .allFaces((side, face) -> face.texture(side == Direction.UP ? "#face" : "#stone"))
+                .end();
+        mill.element().from(2, 9, 2).to(14, 13, 14)
+                .allFaces((side, face) -> face.texture(side == Direction.UP ? "#face" : "#stone"))
+                .end();
+        mill.element().from(7, 13, 7).to(9, 16, 9)
+                .allFaces((side, face) -> {
+                    face.texture(side.getAxis().isVertical() ? "#spindle_end" : "#spindle");
+                    if (side == Direction.UP) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+        getVariantBuilder(Milling.GRAIN_MILL.get()).partialState().setModels(new ConfiguredModel(mill));
+        simpleBlockItem(Milling.GRAIN_MILL.get(), mill);
+    }
+
+    /**
+     * Fermentation Crock: a round-shouldered stoneware jar. Its mouth shows what's in it, dry, brine or a finished batch,
+     * or wears a wooden lid with a knob while it ferments.
+     */
+    private void fermentationCrock() {
+        Map<FermentationCrockBlock.Look, ModelFile> looks = new EnumMap<>(FermentationCrockBlock.Look.class);
+        for (FermentationCrockBlock.Look look : FermentationCrockBlock.Look.values()) {
+            String name = "fermentation_crock" + (look == FermentationCrockBlock.Look.EMPTY ? "" : "_" + look.getSerializedName());
+            String mouth = look == FermentationCrockBlock.Look.LIDDED ? "brine" : look.getSerializedName();
+            var crock = models().getBuilder(name)
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", modLoc("block/fermentation_crock_side"))
+                    .texture("side", modLoc("block/fermentation_crock_side"))
+                    .texture("shoulder", modLoc("block/fermentation_crock_shoulder"))
+                    .texture("bottom", modLoc("block/fermentation_crock_bottom"))
+                    .texture("mouth", modLoc("block/fermentation_crock_mouth_" + mouth))
+                    .texture("lid", mcLoc("block/spruce_planks"))
+                    .texture("knob", mcLoc("block/stripped_spruce_log"));
+            crock.element().from(3, 0, 3).to(13, 12, 13)
+                    .allFaces((side, face) -> {
+                        face.texture(side == Direction.UP ? "#shoulder" : side == Direction.DOWN ? "#bottom" : "#side");
+                        if (side == Direction.DOWN) {
+                            face.cullface(side);
+                        }
+                    })
+                    .end();
+            crock.element().from(4, 12, 4).to(12, 14, 12)
+                    .allFaces((side, face) -> face.texture(side == Direction.UP ? "#mouth" : "#side"))
+                    .end();
+            if (look == FermentationCrockBlock.Look.LIDDED) {
+                box(crock, 3.5F, 14, 3.5F, 12.5F, 15, 12.5F, "#lid");
+                box(crock, 7, 15, 7, 9, 16, 9, "#knob");
+            }
+            looks.put(look, crock);
+        }
+        getVariantBuilder(Fermentation.CROCK.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(looks.get(state.getValue(FermentationCrockBlock.LOOK)))
+                .build());
+        simpleBlockItem(Fermentation.CROCK.get(), looks.get(FermentationCrockBlock.Look.LIDDED));
     }
 
     /** Flax and cotton in the field, the Weaving Loom and rope. */

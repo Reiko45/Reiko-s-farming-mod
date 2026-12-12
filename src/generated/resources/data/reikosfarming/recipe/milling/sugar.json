@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:milling",
+  "ingredient": {
+    "item": "minecraft:sugar_cane"
+  },
+  "result": {
+    "count": 2,
+    "id": "minecraft:sugar"
+  }
+}

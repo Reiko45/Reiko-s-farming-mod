@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/windmill",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/windmill"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/windmill",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/windmill",
+      "y": 270
+    }
+  }
+}

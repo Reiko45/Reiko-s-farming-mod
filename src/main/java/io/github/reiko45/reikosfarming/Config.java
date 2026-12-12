@@ -349,6 +349,32 @@ public final class Config {
                     "by day and by night, so a cellar needs a roof.")
             .defineInRange("cheeseCellarMaxLight", 7, 0, 15);
 
+    public static final ModConfigSpec.IntValue MILL_GRIND_TIME = BUILDER
+            .comment("Ticks a Grain Mill takes to grind one batch (one wheat into one Flour) with its Windmill at full speed.",
+                    "A windmill at sea level turns at half speed, 32 blocks higher at full speed, and faster in rain and storms.")
+            .defineInRange("millGrindTime", 100, 1, 6000);
+
+    public static final ModConfigSpec.IntValue MILL_HAND_TURNS = BUILDER
+            .comment("Right-clicks it takes to grind one batch in a Grain Mill by hand, with no Windmill turning it.")
+            .defineInRange("millHandTurns", 8, 1, 64);
+
+    public static final ModConfigSpec.IntValue MILL_SHAFT_LENGTH = BUILDER
+            .comment("Most Mill Shafts a Windmill can turn a Grain Mill through: how tall a windmill's tower can be.")
+            .defineInRange("millShaftLength", 16, 0, 64);
+
+    public static final ModConfigSpec.IntValue CROCK_CAPACITY = BUILDER
+            .comment("How many vegetables (or bottles of juice) a Fermentation Crock ferments in one batch.")
+            .defineInRange("crockCapacity", 8, 1, 64);
+
+    public static final ModConfigSpec.DoubleValue FERMENTATION_SPEED = BUILDER
+            .comment("Multiplies how fast Fermentation Crocks ferment. At 1, pickles, sauerkraut, kimchi and vinegar take",
+                    "two minutes and wine four; a dark cellar halves that.")
+            .defineInRange("fermentationSpeed", 1.0, 0.01, 100.0);
+
+    public static final ModConfigSpec.IntValue CROCK_CELLAR_MAX_LIGHT = BUILDER
+            .comment("Fermentation Crocks ferment twice as fast at this light level or darker, like in a cellar. Open sky counts",
+                    "as light 15 by day and by night, so a cellar needs a roof.")
+            .defineInRange("crockCellarMaxLight", 7, 0, 15);
     public static final ModConfigSpec.DoubleValue WILD_FIBER_SEED_CHANCE = BUILDER
             .comment("Chance that breaking grass or ferns (without shears) also drops flax or cotton seeds, half and half.",
                     "With HarvestCraft 2 Crops installed they are its seeds. 0 turns it off.")

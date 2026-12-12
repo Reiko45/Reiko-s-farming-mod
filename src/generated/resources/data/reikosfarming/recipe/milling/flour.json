@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "pamhc2foodcore"
+      }
+    }
+  ],
+  "type": "reikosfarming:milling",
+  "ingredient": {
+    "tag": "c:crops/wheat"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:flour"
+  }
+}

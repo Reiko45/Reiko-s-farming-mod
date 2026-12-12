@@ -6,6 +6,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.tags.TagKey;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
+import io.github.reiko45.reikosfarming.ferment.Fermentation;
+import io.github.reiko45.reikosfarming.mill.Milling;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.ReikosFarming;
@@ -24,6 +26,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.tags.ItemTags;
+import java.util.List;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
@@ -219,6 +222,28 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.BUTTER).add(Dairy.BUTTER.get());
         tag(ModTags.Items.CHEESE).add(Dairy.AGED_CHEESE.get());
         tag(Tags.Items.FOODS).add(Dairy.AGED_CHEESE.get());
+
+        // Flour goes in the tag HarvestCraft's dough and baking ask for, and keeps in Produce Crates.
+        tag(common("flour")).add(Milling.FLOUR.get());
+        tag(ModTags.Items.CRATE_STORABLE).add(Milling.FLOUR.get());
+        // The crock: Vinegar in HarvestCraft's vinegar tag, the pickles and kraut in NeoForge's foods, wine in its drinks.
+        tag(common("vinegar")).add(Fermentation.VINEGAR.get());
+        tag(Tags.Items.FOODS).add(Fermentation.PICKLED_BEETS.get(), Fermentation.PICKLES.get(), Fermentation.SAUERKRAUT.get(),
+                Fermentation.KIMCHI.get());
+        tag(Fermentation.WINES).add(Fermentation.RED_WINE.get(), Fermentation.WHITE_WINE.get());
+        tag(common("drinks/wine")).addTag(Fermentation.WINES);
+        tag(Tags.Items.DRINKS).addTag(Fermentation.WINES);
+        // Cabbage with any of these ferments into kimchi: HarvestCraft's chili peppers, garlic, ginger, radishes, scallions
+        // and spice leaves.
+        var kimchi = tag(Fermentation.KIMCHI_SEASONINGS);
+        for (String crop : List.of("chilipepper", "garlic", "ginger", "radish", "scallion", "spiceleaf")) {
+            kimchi.addOptionalTag(ModTags.Items.crop(crop).location());
+        }
+        // Fruit that sours into vinegar: everything HarvestCraft's pot makes vinegar from, and vanilla's fruit and our grapes.
+        tag(Fermentation.VINEGAR_INGREDIENTS)
+                .add(Items.APPLE, Items.SWEET_BERRIES, Items.GLOW_BERRIES, Items.MELON_SLICE, Items.CHORUS_FRUIT)
+                .add(Vineyard.GRAPES.get(), Vineyard.GREEN_GRAPES.get())
+                .addOptionalTag(common("vinegar_ingredients").location());
     }
 
     private static TagKey<Item> common(String path) {

@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "brine": true,
+  "ingredient": {
+    "tag": "c:crops/cabbage"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:sauerkraut"
+  }
+}

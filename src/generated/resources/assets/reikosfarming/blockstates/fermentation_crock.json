@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "look=brine": {
+      "model": "reikosfarming:block/fermentation_crock_brine"
+    },
+    "look=empty": {
+      "model": "reikosfarming:block/fermentation_crock"
+    },
+    "look=lidded": {
+      "model": "reikosfarming:block/fermentation_crock_lidded"
+    },
+    "look=ready": {
+      "model": "reikosfarming:block/fermentation_crock_ready"
+    }
+  }
+}
