@@ -7,6 +7,10 @@ import io.github.reiko45.reikosfarming.crossbreeding.Mutations;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizerType;
 import io.github.reiko45.reikosfarming.fertilizer.SoilFertilizers;
+import io.github.reiko45.reikosfarming.soil.CropRotation;
+import io.github.reiko45.reikosfarming.soil.RichSoil;
+import io.github.reiko45.reikosfarming.soil.SoilMemory;
+import io.github.reiko45.reikosfarming.soil.Soils;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -28,6 +32,9 @@ import net.neoforged.neoforge.common.loot.LootModifier;
  *   <li>If the farmland under the crop has Growth, Quality or Yield Fertilizer, one harvest of it
  *       is used up. Yield Fertilizer adds extra produce, and Quality Fertilizer raises the quality
  *       chances below.</li>
+ *   <li>The farmland remembers the crop, and uses up one harvest of its Vermicompost. Rich soil
+ *       raises the quality chances too. If a different crop grew there last, the crop rotation
+ *       bonus adds extra produce (see {@link CropRotation}).</li>
  *   <li>For crops in {@code reikosfarming:quality_crops}, each edible item can come out silver or
  *       gold quality. A shiny hybrid raises the chances too.</li>
  * </ul>
@@ -52,16 +59,21 @@ public class CropQualityModifier extends LootModifier {
     }
 
     /**
-     * What happens to every ripe harvest: uses up a harvest of the fertilizer in the farmland at
-     * {@code soil} (if any), adds Yield Fertilizer's extra produce, and rolls silver and gold quality
-     * for crops in {@code reikosfarming:quality_crops}. Grape vines, which aren't harvested through
+     * What happens to every ripe harvest: uses up a harvest of the fertilizer and Vermicompost in
+     * the farmland at {@code soil} (if any), adds Yield Fertilizer's extra produce and the crop
+     * rotation bonus, remembers the crop in the soil, and rolls silver and gold quality for crops in
+     * {@code reikosfarming:quality_crops}. Grape vines, which aren't harvested through
      * their loot table, call this themselves.
      */
     public static ObjectArrayList<ItemStack> improveHarvest(ObjectArrayList<ItemStack> loot, ServerLevel level, @Nullable BlockPos soil,
             BlockState state, RandomSource random) {
         FertilizerType fertilizer = soil == null ? null : SoilFertilizers.useHarvest(level, soil);
+        SoilMemory.Entry memory = soil == null ? SoilMemory.Entry.EMPTY : Soils.useHarvest(level, soil, state);
         if (fertilizer == FertilizerType.YIELD) {
             loot = SoilFertilizers.addYield(loot);
+        }
+        if (soil != null) {
+            loot = CropRotation.addBonus(loot, level, soil.above(), state, memory);
         }
         if (!state.is(ModTags.Blocks.QUALITY_CROPS)) {
             return loot;
@@ -70,6 +82,11 @@ public class CropQualityModifier extends LootModifier {
         double gold = CropQuality.goldChance();
         if (fertilizer == FertilizerType.QUALITY) {
             double multiplier = Config.QUALITY_FERTILIZER_MULTIPLIER.get();
+            gold = Math.min(1.0, gold * multiplier);
+            silver = Math.min(1.0 - gold, silver * multiplier);
+        }
+        if (memory.rich() > 0) {
+            double multiplier = RichSoil.qualityMultiplier();
             gold = Math.min(1.0, gold * multiplier);
             silver = Math.min(1.0 - gold, silver * multiplier);
         }

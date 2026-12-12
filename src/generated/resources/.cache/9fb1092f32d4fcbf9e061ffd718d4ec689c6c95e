@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-12T04:41:24.52221409	Recipes
+// 1.21.1	2026-12-12T12:11:30.850125966	Recipes
 7667b0630685de0868512a601772b88bdedfe7cb data/reikosfarming/advancement/recipes/building_blocks/greenhouse_glass.json
 567317cc2129756f9075fa9b799c57d7b17a914c data/reikosfarming/advancement/recipes/decorations/apiary.json
 b101aacde3d20408e5d7e02e93e1823fa7ead1aa data/reikosfarming/advancement/recipes/decorations/beeswax_candle.json
@@ -27,6 +27,7 @@ e647e3a756f445f5a624ec31a77eb268e03d3dd6 data/reikosfarming/advancement/recipes/
 6f21af7efdbef4607fa4f6841cf78c688f77462c data/reikosfarming/advancement/recipes/decorations/straw_hat.json
 d5785cd6adb28b2514a76864795e9954ae382181 data/reikosfarming/advancement/recipes/decorations/weaving_loom.json
 07b044a46ace069dd02fa4988fc3347044fa91d6 data/reikosfarming/advancement/recipes/decorations/wine_press.json
+92bf142af6e26f2afc91340a806bb4740df4483d data/reikosfarming/advancement/recipes/decorations/worm_composter.json
 4952021f2dd6465aea8be529493ba207d8978d63 data/reikosfarming/advancement/recipes/food/cooking/baked_butterspud.json
 80e3d8a8db528706e13baaab6ca11e66e9adebff data/reikosfarming/advancement/recipes/food/cooking/baked_butterspud_from_campfire_cooking.json
 54ce8076759a3763244955965d8a88a0f625e7df data/reikosfarming/advancement/recipes/food/cooking/baked_butterspud_from_smoking.json
@@ -242,4 +243,5 @@ b15452d10419372de251b99707006d508644cadf data/reikosfarming/recipe/weaving/linen
 737f87dbdcbef17026c6200de03269d51ca2b802 data/reikosfarming/recipe/wine_press.json
 3384920a7e9c715f43d9dcc2eb235e7bb49ce2c6 data/reikosfarming/recipe/wing_kit.json
 f4431aa0da6b8bc89d238aa8ef7a1fe06f121232 data/reikosfarming/recipe/work_lights.json
+c0531a40881d2b796cdab138b2f10b058e3ddf1a data/reikosfarming/recipe/worm_composter.json
 fe78b2c79f072576918fa06daa25800444cbb821 data/reikosfarming/recipe/yield_fertilizer.json

@@ -39,6 +39,7 @@ import io.github.reiko45.reikosfarming.item.CropSprayItem;
 import io.github.reiko45.reikosfarming.item.SprayerItem;
 import io.github.reiko45.reikosfarming.disease.CropHealth;
 import io.github.reiko45.reikosfarming.sign.FarmSigns;
+import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -469,6 +470,8 @@ public final class ModRegistries {
         items.add(items.indexOf(Drying.DRYING_RACK_ITEM) + 1, Textiles.WEAVING_LOOM_ITEM);
         items.addAll(Textiles.CROPS);
         items.addAll(Textiles.GOODS);
+        // The Worm Composter, its Earthworms and the Vermicompost they make right after the Compost Bin.
+        items.addAll(items.indexOf(COMPOST_BIN_ITEM) + 1, Soils.ITEMS);
         return items;
     }
 
@@ -503,6 +506,7 @@ public final class ModRegistries {
         CompostTea.register(modEventBus);
         Vineyard.register(modEventBus);
         Textiles.register(modEventBus);
+        Soils.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

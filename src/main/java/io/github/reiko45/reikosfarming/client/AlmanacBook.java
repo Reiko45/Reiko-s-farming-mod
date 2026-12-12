@@ -118,6 +118,9 @@ public final class AlmanacBook {
         // The Weaving Loom after the vineyard, and the Harvest Sack with the Seed Bag.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.vineyard")) + 1, Component.translatable(KEY + "tools.weaving_loom"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seed_bag")) + 1, Component.translatable(KEY + "tools.harvest_sack"));
+        // The Worm Composter and crop rotation after the soil fertilizers: more ways to look after the soil.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.fertilizers")) + 1,
+                List.of(Component.translatable(KEY + "tools.worm_composter"), Component.translatable(KEY + "tools.crop_rotation")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

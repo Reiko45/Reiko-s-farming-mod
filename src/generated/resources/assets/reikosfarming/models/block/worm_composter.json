@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/composter",
+  "textures": {
+    "bottom": "reikosfarming:block/worm_composter_bottom",
+    "inside": "reikosfarming:block/worm_composter_bottom",
+    "particle": "reikosfarming:block/worm_composter_side",
+    "side": "reikosfarming:block/worm_composter_side",
+    "top": "reikosfarming:block/worm_composter_top"
+  }
+}

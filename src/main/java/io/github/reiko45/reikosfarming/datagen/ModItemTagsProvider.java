@@ -7,6 +7,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.tags.TagKey;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
+import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
@@ -201,8 +202,9 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 .addOptionalTag(ModTags.Items.GRAIN.location())
                 .addTag(Tags.Items.MUSHROOMS)
                 .addTag(Textiles.FIBER);
-        // Compost Tea comes in a bucket.
+        // Compost Tea comes in a bucket. A brewer steeps Fertilizer or Vermicompost into it.
         tag(Tags.Items.BUCKETS).add(CompostTea.BUCKET.get());
+        tag(Soils.COMPOST_TEA_INGREDIENTS).add(ModRegistries.FERTILIZER.get(), Soils.VERMICOMPOST.get());
 
         // What a Fish Feeder takes: any crop or seed, and Animal Feed.
         tag(FishPonds.FISH_FOOD).addTag(Tags.Items.CROPS).addTag(Tags.Items.SEEDS).add(ModRegistries.ANIMAL_FEED.get());

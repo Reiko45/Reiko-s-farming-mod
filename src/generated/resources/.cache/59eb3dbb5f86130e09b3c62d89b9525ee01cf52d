@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-12T04:41:24.520291968	Loot Tables
+// 1.21.1	2026-12-12T12:11:30.846899784	Loot Tables
 a955164c002dbb2a350de88ccdcc266f70751247 data/reikosfarming/loot_table/blocks/aged_cheese_wheel.json
 24efa62552f8e3dc963d835d3df00331e1414a8c data/reikosfarming/loot_table/blocks/apiary.json
 43354c5e883bc1f3ed0eb8936c3faf08e5808db0 data/reikosfarming/loot_table/blocks/auto_harvester.json
@@ -48,6 +48,7 @@ f13660ec3d484eaf795c08bf9eeae09d801ea350 data/reikosfarming/loot_table/blocks/sp
 55db5ca8a2a0ed44093c097b8bb81652a5e3cd89 data/reikosfarming/loot_table/blocks/sunroot_crop.json
 9794a6de00e34302598bd9a9b2b6e6730ce1a439 data/reikosfarming/loot_table/blocks/weaving_loom.json
 5df065134040e08c10b4cfdc04a7bbad79926777 data/reikosfarming/loot_table/blocks/wine_press.json
+fbcd8daa9fdd569655f1d43df223e8aa77041fa8 data/reikosfarming/loot_table/blocks/worm_composter.json
 d64d52e944d3db0480a4d0a8e51ed060db0cc2cb data/reikosfarming/loot_table/entities/farm_golem.json
 904fe912401aafda7d0c879003efe22a22c6cba3 data/reikosfarming/loot_table/gameplay/seed_catalog/complete.json
 d97c5213d00238ccff027471d9ac91c225017a16 data/reikosfarming/loot_table/gameplay/seed_catalog/section.json

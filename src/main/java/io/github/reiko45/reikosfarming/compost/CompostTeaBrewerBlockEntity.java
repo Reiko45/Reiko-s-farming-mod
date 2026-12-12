@@ -1,7 +1,7 @@
 package io.github.reiko45.reikosfarming.compost;
 
 import io.github.reiko45.reikosfarming.Config;
-import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.soil.Soils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -20,8 +20,8 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * What's in a Compost Tea Brewer: a tank of water, a tank of tea, and the Fertilizer waiting to
- * steep.
+ * What's in a Compost Tea Brewer: a tank of water, a tank of tea, and the Fertilizer (or
+ * Vermicompost, in {@code reikosfarming:compost_tea_ingredients}) waiting to steep.
  *
  * <p>Once a second it tops its water up from any tank or Irrigation Pipe beside or under it (up
  * to {@value #PULL_PER_SECOND} mB), and steeps: with Fertilizer, a bucket of water and room for a
@@ -56,7 +56,7 @@ public class CompostTeaBrewerBlockEntity extends BlockEntity {
     private final ItemStackHandler fertilizer = new ItemStackHandler(1) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return stack.is(ModRegistries.FERTILIZER.get());
+            return isIngredient(stack);
         }
 
         @Override
@@ -98,6 +98,16 @@ public class CompostTeaBrewerBlockEntity extends BlockEntity {
 
     public int getFertilizer() {
         return fertilizer.getStackInSlot(0).getCount();
+    }
+
+    /** What's waiting to steep: Fertilizer or Vermicompost. Don't change the stack. */
+    public ItemStack getIngredient() {
+        return fertilizer.getStackInSlot(0);
+    }
+
+    /** Whether the brewer steeps {@code stack} into tea: Fertilizer and Vermicompost, a bucket each. */
+    public static boolean isIngredient(ItemStack stack) {
+        return stack.is(Soils.COMPOST_TEA_INGREDIENTS);
     }
 
     /** Ticks the current Fertilizer has steeped, 0 when it isn't brewing. */

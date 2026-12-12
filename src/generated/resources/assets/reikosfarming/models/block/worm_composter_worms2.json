@@ -1,0 +1,26 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "up": {
+          "texture": "#layer"
+        }
+      },
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        11.05,
+        14
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "layer": "reikosfarming:block/worm_composter_worms",
+    "particle": "reikosfarming:block/worm_composter_worms"
+  }
+}

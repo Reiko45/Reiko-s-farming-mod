@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-12T04:41:24.521042763	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-12T12:11:30.848180917	Tags for minecraft:item mod id reikosfarming
 4962deb1f457e698d03f719385c422758026933c data/c/tags/item/berries.json
 28cb0c1cb9f94210ca0075354cd331241e0ceda7 data/c/tags/item/buckets.json
 f731cdb83784bd516ea817797d0f23e57fc9b67f data/c/tags/item/butter.json
@@ -51,6 +51,7 @@ a3813e6b2d2eb1ce489810fd25e140a6465d7eac data/c/tags/item/vegetables.json
 17c8ab47afe3132830d6a44b3eeeaeeeebbc3f93 data/minecraft/tags/item/enchantable/mining_loot.json
 971533a2b2ee08395c0a009aefcce37b51677c3f data/minecraft/tags/item/piglin_loved.json
 cd7afe4f3ca67b6941720c9152e76791709fed47 data/reikosfarming/tags/item/cloth.json
+7301fb383f794199b29c6258ee720bb021890bfc data/reikosfarming/tags/item/compost_tea_ingredients.json
 5d07df1d28f8f981e93ef2ef3b4da813cbebc7c7 data/reikosfarming/tags/item/crate_storable.json
 0a5428c21b099aab5136e577b75f616c79c060df data/reikosfarming/tags/item/dairy_milk.json
 a6c23f766dd88e7c3d73302bba22df8c477aeb67 data/reikosfarming/tags/item/dryable_fruits.json

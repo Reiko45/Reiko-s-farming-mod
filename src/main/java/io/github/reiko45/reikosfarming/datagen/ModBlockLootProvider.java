@@ -6,6 +6,7 @@ import net.minecraft.world.level.block.CropBlock;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
+import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.dairy.AgedCheeseWheelBlock;
@@ -102,6 +103,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(FishPonds.FISH_FEEDER.get());
         // The brewer's water and tea spill when it is broken; its Fertilizer drops (see CompostTeaBrewerBlock.onRemove).
         dropSelf(CompostTea.BREWER.get());
+        // The Worm Composter drops itself; its worms and Vermicompost spill out (see WormComposterBlock.onRemove).
+        dropSelf(Soils.WORM_COMPOSTER.get());
         // A trellis drops itself, and its grapes if they were ripe (see GrapeTrellisBlock.spawnAfterBreak); the vine is lost.
         dropSelf(Vineyard.GRAPE_TRELLIS.get());
         // The press drops itself; the fruit and juice in it spill out (see WinePressBlock.onRemove).

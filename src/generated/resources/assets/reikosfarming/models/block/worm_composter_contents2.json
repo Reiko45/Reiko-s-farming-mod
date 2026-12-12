@@ -1,0 +1,25 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "up": {
+          "texture": "#layer"
+        }
+      },
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        11,
+        14
+      ]
+    }
+  ],
+  "textures": {
+    "layer": "reikosfarming:block/worm_composter_scraps",
+    "particle": "reikosfarming:block/worm_composter_scraps"
+  }
+}
