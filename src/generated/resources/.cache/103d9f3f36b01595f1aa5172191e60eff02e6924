@@ -1,2 +1,8 @@
-// 1.21.1	2026-12-12T14:56:55.905339332	Registries
+// 1.21.1	2026-12-12T22:28:36.332198688	Registries
 c6653320d3e1259995ce7a92ff63d2c424337dc3 data/reikosfarming/neoforge/biome_modifier/farm_dog_spawns.json
+de662e51128bfcfe94a858770f05fb634187d7b9 data/reikosfarming/neoforge/biome_modifier/wild_coffee_bushes.json
+5a64c53dcb556d3c5d07ec7562ec878c6055ec7c data/reikosfarming/neoforge/biome_modifier/wild_tea_bushes.json
+5c4d255c7def2ecc709a9bbcaec911e2f96b0eee data/reikosfarming/worldgen/configured_feature/wild_coffee_bushes.json
+5b98b5a153ada49fca8d46dabaecdc759e243b9d data/reikosfarming/worldgen/configured_feature/wild_tea_bushes.json
+1b95806d5970e0c3cd2cef34b8d585a30cb459c6 data/reikosfarming/worldgen/placed_feature/wild_coffee_bushes.json
+e39e0960d27f8e11669632a915fdf6e25e27754f data/reikosfarming/worldgen/placed_feature/wild_tea_bushes.json

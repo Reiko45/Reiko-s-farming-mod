@@ -1,7 +1,9 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
+import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
@@ -215,5 +217,15 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(MapleTapping.BOILER_HEAT_SOURCES).addTag(BlockTags.CAMPFIRES).add(Blocks.FIRE, Blocks.SOUL_FIRE, Blocks.MAGMA_BLOCK, Blocks.LAVA);
         // What a vine grows from: dirt, grass and the like, and farmland with or without fertilizer.
         tag(Vineyard.VINE_SOIL).addTag(BlockTags.DIRT).add(Blocks.FARMLAND, Fertilizers.FERTILIZED_FARMLAND.get());
+        // Tea and coffee bushes are picked like a grape vine: by right-click, sickles, the Auto-Harvester, the Farm Golem and
+        // the tractor's harvester; sprinklers, greenhouses and bees speed them up. Like sweet berry bushes, they stay out of
+        // #minecraft:crops (so no blight), and a sword cuts through them. The Cane Press is wood.
+        for (Block bush : TeaAndCoffee.bushes()) {
+            harvestable.add(bush);
+            waterable.add(bush);
+            tag(BlockTags.BEE_GROWABLES).add(bush);
+            tag(BlockTags.SWORD_EFFICIENT).add(bush);
+        }
+        tag(BlockTags.MINEABLE_WITH_AXE).add(CanePressing.CANE_PRESS.get());
     }
 }

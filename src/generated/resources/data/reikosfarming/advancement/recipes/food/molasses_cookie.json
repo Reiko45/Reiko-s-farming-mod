@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_molasses": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:molasses"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:molasses_cookie"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_molasses"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:molasses_cookie"
+    ]
+  }
+}

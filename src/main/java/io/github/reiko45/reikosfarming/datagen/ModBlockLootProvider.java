@@ -2,7 +2,9 @@ package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
+import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
 import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
@@ -160,6 +162,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // OilPressBlock.onRemove), and the boiler's sap is lost.
         dropSelf(MapleTapping.SAP_BOILER.get());
         dropSelf(OilPressing.OIL_PRESS.get());
+        // The Cane Press drops itself and spills its cane, sugar and molasses (see CanePressBlock.onRemove). A tea or coffee
+        // bush gives its cutting back, and a ripe one what was on it too (see BeverageBushBlock.spawnAfterBreak).
+        dropSelf(CanePressing.CANE_PRESS.get());
+        TeaAndCoffee.bushes().forEach(bush -> dropOther(bush, bush.kind().cutting()));
         // A broken silo block keeps its crops and feed.
         Block silo = Livestock.SILO.get();
         add(silo, LootTable.lootTable().withPool(applyExplosionCondition(silo, LootPool.lootPool()

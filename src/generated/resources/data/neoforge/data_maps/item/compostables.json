@@ -9,10 +9,22 @@
     "reikosfarming:butterspud_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:coffee_beans": {
+      "chance": 0.3
+    },
+    "reikosfarming:coffee_cherries": {
+      "chance": 0.3
+    },
+    "reikosfarming:coffee_cutting": {
+      "chance": 0.3
+    },
     "reikosfarming:cotton": {
       "chance": 0.65
     },
     "reikosfarming:cotton_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:dried_tea_leaves": {
       "chance": 0.3
     },
     "reikosfarming:emberroot": {
@@ -45,6 +57,9 @@
     "reikosfarming:madder_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:molasses_cookie": {
+      "chance": 0.85
+    },
     "reikosfarming:moonberry": {
       "chance": 0.65
     },
@@ -53,6 +68,9 @@
     },
     "reikosfarming:oil_cake": {
       "chance": 0.85
+    },
+    "reikosfarming:roasted_coffee_beans": {
+      "chance": 0.3
     },
     "reikosfarming:rosy_spud": {
       "chance": 0.65
@@ -82,6 +100,12 @@
       "chance": 0.65
     },
     "reikosfarming:sunroot_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:tea_cutting": {
+      "chance": 0.3
+    },
+    "reikosfarming:tea_leaves": {
       "chance": 0.3
     },
     "reikosfarming:weld_flowers": {

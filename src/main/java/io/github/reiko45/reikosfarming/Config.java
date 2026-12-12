@@ -457,6 +457,25 @@ public final class Config {
             .comment("Right-clicks it takes to press one batch in an Oil Press by hand, with no Windmill turning it.")
             .defineInRange("oilPressHandTurns", 8, 1, 64);
 
+    public static final ModConfigSpec.DoubleValue BEVERAGE_BUSH_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each time a Tea Bush or Coffee Bush gets a random tick (about once a minute), that it grows a stage.",
+                    "A picked bush grows one stage to ripen again. 0.2 is a sweet berry bush's pace.")
+            .defineInRange("beverageBushGrowthChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue CAFFEINE_EFFECTS = BUILDER
+            .comment("Whether a cup of tea gives Haste for a minute, and a cup of coffee Haste and Speed for a minute and a half.",
+                    "Counts every drink in the item tags reikosfarming:tea_drinks and reikosfarming:coffee_drinks, HarvestCraft's too.")
+            .define("caffeineEffects", true);
+
+    public static final ModConfigSpec.IntValue CANE_PRESS_TIME = BUILDER
+            .comment("Ticks a Cane Press takes to press one batch (two sugar cane into three Sugar and a Molasses) with a Windmill",
+                    "turning it at full speed, like a Grain Mill.")
+            .defineInRange("canePressTime", 200, 1, 6000);
+
+    public static final ModConfigSpec.IntValue CANE_PRESS_HAND_TURNS = BUILDER
+            .comment("Right-clicks it takes to press one batch in a Cane Press by hand, with no Windmill turning it.")
+            .defineInRange("canePressHandTurns", 8, 1, 64);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {
