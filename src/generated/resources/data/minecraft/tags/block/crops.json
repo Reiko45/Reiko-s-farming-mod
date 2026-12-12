@@ -13,6 +13,9 @@
     "reikosfarming:moonberry_crop",
     "reikosfarming:shiny_moonberry_crop",
     "reikosfarming:flax_crop",
-    "reikosfarming:cotton_crop"
+    "reikosfarming:cotton_crop",
+    "reikosfarming:indigo_crop",
+    "reikosfarming:madder_crop",
+    "reikosfarming:weld_crop"
   ]
 }

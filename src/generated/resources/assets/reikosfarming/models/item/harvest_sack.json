@@ -9,6 +9,7 @@
     }
   ],
   "textures": {
-    "layer0": "reikosfarming:item/harvest_sack"
+    "layer0": "reikosfarming:item/harvest_sack",
+    "layer1": "reikosfarming:item/harvest_sack_overlay"
   }
 }

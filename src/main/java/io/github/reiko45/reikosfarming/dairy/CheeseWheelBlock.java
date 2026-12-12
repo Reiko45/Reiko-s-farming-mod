@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.dairy;
 import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
+import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -10,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -166,6 +168,8 @@ public class CheeseWheelBlock extends Block {
         if (state.getValue(WAXED)) {
             chance *= 2;
         }
+        // A root cellar speeds it up again, on top of the dark.
+        chance *= RootCellars.agingSpeed(level, pos);
         return Math.min(1.0, chance);
     }
 
@@ -225,10 +229,13 @@ public class CheeseWheelBlock extends Block {
         String timeLeft = StringUtil.formatTickDuration((int) Math.min(Integer.MAX_VALUE, ticks), level.tickRateManager().tickrate());
         boolean cellar = isInCellar(level, pos);
         boolean waxed = state.getValue(WAXED);
-        String tip = cellar && waxed ? "best" : cellar ? "wax_it" : waxed ? "cellar" : "both";
-        return Component.translatable("block.reikosfarming.cheese_wheel.status", stage, MAX_AGE + 1, timeLeft)
-                .append(" ")
-                .append(Component.translatable("block.reikosfarming.cheese_wheel.tip." + tip));
+        boolean rootCellar = RootCellars.isInCellar(level, pos);
+        String tip = cellar && waxed ? (rootCellar ? "best" : "root_cellar") : cellar ? "wax_it" : waxed ? "cellar" : "both";
+        MutableComponent status = Component.translatable("block.reikosfarming.cheese_wheel.status", stage, MAX_AGE + 1, timeLeft);
+        if (rootCellar) {
+            status.append(" ").append(Component.translatable("block.reikosfarming.cheese_wheel.in_root_cellar"));
+        }
+        return status.append(" ").append(Component.translatable("block.reikosfarming.cheese_wheel.tip." + tip));
     }
 
     @Override

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_indigo_leaves": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:indigo_leaves"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:blue_dye_from_indigo_leaves"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_indigo_leaves"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:blue_dye_from_indigo_leaves"
+    ]
+  }
+}

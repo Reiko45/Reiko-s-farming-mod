@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "banner",
+  "key": {
+    "C": {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "pink"
+      },
+      "items": [
+        "reikosfarming:linen",
+        "reikosfarming:cotton_cloth"
+      ]
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "CCC",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:pink_banner"
+  }
+}

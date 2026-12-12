@@ -7,6 +7,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
 import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
+import io.github.reiko45.reikosfarming.cellar.RootCellars;
+import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import net.minecraft.world.level.block.CropBlock;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.bees.Bees;
@@ -129,6 +131,13 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         Textiles.cropBlocks().forEach(this::fiberCrop);
         dropSelf(Textiles.WEAVING_LOOM.get());
         dropSelf(Textiles.ROPE.get());
+        // Ripe indigo, madder and weld give 1 to 3 leaves, roots or flowers and some seeds, like flax; unripe, the seed.
+        // The Dye Vat drops itself and spills what's soaking in it; the thermometer and shelf drop themselves, and the
+        // shelf spills what's on it (see the blocks' onRemove).
+        Dyeing.cropBlocks().forEach(crop -> seededCrop(crop, crop.plant().produce(), crop.plant().seeds()));
+        dropSelf(Dyeing.DYE_VAT.get());
+        dropSelf(RootCellars.THERMOMETER.get());
+        dropSelf(RootCellars.SHELF.get());
         // A Tree Tap drops itself and the bucket hung on it: a Bucket of Sap if it was full, an empty bucket if not.
         Block tap = MapleTapping.TREE_TAP.get();
         add(tap, LootTable.lootTable()
@@ -229,13 +238,16 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                         .apply(ApplyBonusCount.addBonusBinomialDistributionCount(fortune, 0.5714286F, 3))))));
     }
 
-    /** The scarecrow drops itself, and the hat and coat it wears. */
+    /** Flax or cotton: fiber and seeds when ripe. */
     private void fiberCrop(FiberCropBlock crop) {
+        seededCrop(crop, crop.kind().fiber(), crop.kind().seeds());
+    }
+
+    /** A crop that gives 1 to 3 of {@code fiber} and some {@code seeds} when ripe, like wheat, and its seed back when not. */
+    private void seededCrop(CropBlock crop, Item fiber, Item seeds) {
         var fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
         LootItemCondition.Builder ripe = LootItemBlockStatePropertyCondition.hasBlockStateProperties(crop)
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE));
-        Item fiber = crop.kind().fiber();
-        Item seeds = crop.kind().seeds();
         add(crop, applyExplosionDecay(crop, LootTable.lootTable()
                 .withPool(LootPool.lootPool().add(LootItem.lootTableItem(fiber)
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))

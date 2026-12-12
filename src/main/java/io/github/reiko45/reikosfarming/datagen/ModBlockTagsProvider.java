@@ -5,6 +5,9 @@ import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
+import io.github.reiko45.reikosfarming.cellar.RootCellars;
+import io.github.reiko45.reikosfarming.dyeing.DyePlant;
+import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import net.minecraft.world.level.block.Block;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
@@ -168,6 +171,35 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         }
         tag(BlockTags.MINEABLE_WITH_AXE).add(Textiles.WEAVING_LOOM.get());
         tag(BlockTags.CLIMBABLE).add(Textiles.ROPE.get());
+        // Indigo, madder and weld are ordinary crops too. Their seeds turn up when flowers of their colour are picked.
+        // The Dye Vat, Cellar Thermometer and Cellar Shelf are wood.
+        for (Block dyeCrop : Dyeing.cropBlocks()) {
+            crops.add(dyeCrop);
+            maintainsFarmland.add(dyeCrop);
+        }
+        tag(DyePlant.INDIGO.wildFlowers()).add(Blocks.CORNFLOWER, Blocks.BLUE_ORCHID);
+        tag(DyePlant.MADDER.wildFlowers()).add(Blocks.POPPY, Blocks.RED_TULIP);
+        tag(DyePlant.WELD.wildFlowers()).add(Blocks.DANDELION);
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Dyeing.DYE_VAT.get(), RootCellars.THERMOMETER.get(), RootCellars.SHELF.get());
+        // A root cellar's walls, floor and ceiling should be mostly earth and stone, dug or laid: dirt, stone, gravel,
+        // clay, mud, and the bricks and cobbles made from them.
+        tag(RootCellars.CELLAR_WALLS)
+                .addTag(BlockTags.DIRT)
+                .addTag(BlockTags.BASE_STONE_OVERWORLD)
+                .addTag(Tags.Blocks.STONES)
+                .addTag(Tags.Blocks.COBBLESTONES)
+                .addTag(BlockTags.STONE_BRICKS)
+                .addTag(Tags.Blocks.GRAVELS)
+                .addTag(Tags.Blocks.SANDSTONE_BLOCKS)
+                .add(Blocks.CLAY, Blocks.PACKED_MUD, Blocks.MUD_BRICKS, Blocks.BRICKS, Blocks.SMOOTH_STONE,
+                        Blocks.POLISHED_GRANITE, Blocks.POLISHED_DIORITE, Blocks.POLISHED_ANDESITE, Blocks.POLISHED_TUFF,
+                        Blocks.TUFF_BRICKS, Blocks.POLISHED_DEEPSLATE, Blocks.DEEPSLATE_BRICKS, Blocks.CRACKED_DEEPSLATE_BRICKS,
+                        Blocks.DEEPSLATE_TILES, Blocks.CRACKED_DEEPSLATE_TILES);
+        // What warms a room too much to be a root cellar (campfires and furnaces only while lit).
+        tag(RootCellars.CELLAR_HEAT_SOURCES)
+                .addTag(BlockTags.CAMPFIRES)
+                .addTag(BlockTags.FIRE)
+                .add(Blocks.LAVA, Blocks.MAGMA_BLOCK, Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER);
         // The Tree Tap and the Sap Boiler are metal, the Oil Press wood. Taps go into oak, birch, dark oak and spruce; a tree
         // is a maple if it has maple leaves (Biomes O' Plenty's) or HarvestCraft 2's maple syrup log in its trunk.
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(MapleTapping.TREE_TAP.get(), MapleTapping.SAP_BOILER.get());

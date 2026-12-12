@@ -3,7 +3,8 @@
     "reikosfarming:crop_quality",
     "reikosfarming:earthworms",
     "reikosfarming:wild_grapes",
-    "reikosfarming:wild_fiber_seeds"
+    "reikosfarming:wild_fiber_seeds",
+    "reikosfarming:wild_dye_seeds"
   ],
   "replace": false
 }

@@ -7,6 +7,9 @@
     "reikosfarming:glowroot_seeds",
     "reikosfarming:moonberry_seeds",
     "reikosfarming:flax_seeds",
-    "reikosfarming:cotton_seeds"
+    "reikosfarming:cotton_seeds",
+    "reikosfarming:indigo_seeds",
+    "reikosfarming:madder_seeds",
+    "reikosfarming:weld_seeds"
   ]
 }

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "reikosfarming:item/harvest_sack_tied"
+    "layer0": "reikosfarming:item/harvest_sack_tied",
+    "layer1": "reikosfarming:item/harvest_sack_tied_overlay"
   }
 }
