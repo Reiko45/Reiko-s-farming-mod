@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.maple.MapleTapping;
+import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
@@ -88,6 +90,9 @@ public final class ModItemModelProvider extends ItemModelProvider {
         Textiles.CROPS.forEach(item -> basicItem(item.get()));
         basicItem(Textiles.LINEN.get());
         basicItem(Textiles.COTTON_CLOTH.get());
+        // Maple sap, syrup, sugar and taffy; cooking oil, olive oil and oil cake.
+        MapleTapping.GOODS.forEach(item -> basicItem(item.get()));
+        OilPressing.GOODS.forEach(item -> basicItem(item.get()));
         var sack = basicItem(Textiles.HARVEST_SACK.get());
         sack.override().predicate(ReikosFarming.id("tied"), 1).model(basicItem(ReikosFarming.id("harvest_sack_tied"))).end();
     }

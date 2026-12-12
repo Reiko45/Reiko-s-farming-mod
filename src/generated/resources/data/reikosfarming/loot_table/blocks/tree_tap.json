@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:tree_tap"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "reikosfarming:tree_tap",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "bucket": "true",
+                    "sap": "4"
+                  }
+                }
+              ],
+              "name": "reikosfarming:sap_bucket"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "reikosfarming:tree_tap",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "bucket": "true"
+                  }
+                }
+              ],
+              "name": "minecraft:bucket"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "reikosfarming:blocks/tree_tap"
+}

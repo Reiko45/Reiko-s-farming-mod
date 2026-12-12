@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:maple_syrup",
+    {
+      "id": "#c:crops/maple",
+      "required": false
+    }
+  ]
+}

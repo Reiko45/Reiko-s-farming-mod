@@ -16,6 +16,9 @@ import net.neoforged.neoforge.common.conditions.AndCondition;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.maple.MapleTapping;
+import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.oil.OilPressingRecipe;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
@@ -456,6 +459,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         milling(output);
         fermentation(output);
         textiles(output);
+        maple(output);
+        oilPressing(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -1083,6 +1088,95 @@ public final class ModRecipeProvider extends RecipeProvider {
             ItemLike result) {
         output.accept(ReikosFarming.id("fermenting/" + name),
                 new FermentingRecipe(ingredient, Optional.ofNullable(seasoning), brine, time, new ItemStack(result)), null);
+    }
+
+    /**
+     * The Tree Tap and the Sap Boiler, and what's made from the syrup and sugar the boiler boils (it makes those itself, see
+     * SapBoilerBlockEntity): Maple Taffy from syrup poured on snow, and sugar from Maple Sugar for vanilla's cakes and pies.
+     */
+    private static void maple(RecipeOutput output) {
+        // An iron spout: an ingot between two nuggets makes two.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, MapleTapping.TREE_TAP_ITEM.get(), 2)
+                .pattern("NIN")
+                .define('N', Tags.Items.NUGGETS_IRON)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_bucket", has(Items.BUCKET))
+                .save(output);
+        // A wide iron pan, with a bucket hammered into its middle.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, MapleTapping.SAP_BOILER_ITEM.get())
+                .pattern("I I")
+                .pattern("IBI")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('B', Items.BUCKET)
+                .unlockedBy("has_tree_tap", has(MapleTapping.TREE_TAP_ITEM.get()))
+                .unlockedBy("has_sap_bucket", has(MapleTapping.SAP_BUCKET.get()))
+                .save(output);
+        // Hot syrup poured on snow sets into taffy. HarvestCraft's Maple Syrup does too.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, MapleTapping.MAPLE_TAFFY.get(), 2)
+                .requires(MapleTapping.MAPLE_SYRUPS)
+                .requires(Items.SNOWBALL)
+                .unlockedBy("has_maple_syrup", has(MapleTapping.MAPLE_SYRUPS))
+                .save(output);
+        // Maple Sugar sweetens what sugar does.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.SUGAR)
+                .requires(MapleTapping.MAPLE_SUGAR.get())
+                .unlockedBy("has_maple_sugar", has(MapleTapping.MAPLE_SUGAR.get()))
+                .save(output, ReikosFarming.id("sugar_from_maple_sugar"));
+    }
+
+    /**
+     * The Oil Press and what it presses. Sunflowers and other oily crops press one at a time into two Cooking Oil, small seeds
+     * four at a time into one, and each batch leaves an Oil Cake, which crafts into Animal Feed. With HarvestCraft 2 Food Core
+     * it's HarvestCraft's Cooking Oil, which its recipes ask for, and with Food Extended sesame seeds press into its Sesame Oil.
+     * Olives (HarvestCraft 2 Trees) press into this mod's Olive Oil, which HarvestCraft doesn't have.
+     */
+    private static void oilPressing(RecipeOutput output) {
+        // A cage of logs round an iron screw, on a base of slabs.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, OilPressing.OIL_PRESS_ITEM.get())
+                .pattern(" I ")
+                .pattern("LIL")
+                .pattern("SSS")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('L', ItemTags.LOGS)
+                .define('S', ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_sunflower", has(Items.SUNFLOWER))
+                .unlockedBy("has_oil_seeds", has(OilPressing.OIL_SEEDS))
+                .save(output);
+        // Rich feed: an Oil Cake makes two Animal Feed.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModRegistries.ANIMAL_FEED.get(), 2)
+                .requires(OilPressing.OIL_CAKE.get())
+                .unlockedBy("has_oil_cake", has(OilPressing.OIL_CAKE.get()))
+                .save(output, ReikosFarming.id("animal_feed_from_oil_cake"));
+
+        var foodCoreLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        var foodExtendedLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED);
+        var cropsLoaded = new ModLoadedCondition(HarvestCraftCompat.CROPS);
+        RecipeOutput foodCore = output.withConditions(foodCoreLoaded);
+        RecipeOutput noFoodCore = output.withConditions(new NotCondition(foodCoreLoaded));
+        Item harvestCraftOil = harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "cookingoilitem");
+        Ingredient crops = Ingredient.of(OilPressing.OIL_CROPS);
+        Ingredient seeds = Ingredient.of(OilPressing.OIL_SEEDS);
+        pressOil(noFoodCore, "cooking_oil", crops, 1, OilPressing.COOKING_OIL.get(), 2);
+        pressOil(foodCore, "cooking_oil_harvestcraft", crops, 1, harvestCraftOil, 2);
+        pressOil(noFoodCore, "cooking_oil_from_seeds", seeds, 4, OilPressing.COOKING_OIL.get(), 1);
+        pressOil(foodCore, "cooking_oil_from_seeds_harvestcraft", seeds, 4, harvestCraftOil, 1);
+        // Olives grow on HarvestCraft 2 Trees' olive trees.
+        pressOil(output.withConditions(new ModLoadedCondition(HarvestCraftCompat.TREES)), "olive_oil",
+                Ingredient.of(ModTags.Items.crop("olive")), 1, OilPressing.OLIVE_OIL.get(), 2);
+        // Sesame (HarvestCraft 2 Crops) into Food Extended's Sesame Oil, or else into cooking oil.
+        Ingredient sesame = Ingredient.of(ModTags.Items.crop("sesameseeds"));
+        pressOil(output.withConditions(new AndCondition(List.of(cropsLoaded, foodExtendedLoaded))), "sesame_oil_harvestcraft", sesame, 1,
+                harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "sesameoilitem"), 2);
+        pressOil(output.withConditions(new AndCondition(List.of(cropsLoaded, foodCoreLoaded, new NotCondition(foodExtendedLoaded)))),
+                "cooking_oil_from_sesame_harvestcraft", sesame, 1, harvestCraftOil, 2);
+        pressOil(output.withConditions(new AndCondition(List.of(cropsLoaded, new NotCondition(foodCoreLoaded),
+                new NotCondition(foodExtendedLoaded)))), "cooking_oil_from_sesame", sesame, 1, OilPressing.COOKING_OIL.get(), 2);
+    }
+
+    /** An Oil Press recipe, {@code oil_pressing/<name>}: {@code count} of {@code ingredient} press into oil and an Oil Cake. */
+    private static void pressOil(RecipeOutput output, String name, Ingredient ingredient, int count, ItemLike oil, int oilCount) {
+        output.accept(ReikosFarming.id("oil_pressing/" + name),
+                new OilPressingRecipe(ingredient, count, new ItemStack(oil, oilCount), new ItemStack(OilPressing.OIL_CAKE.get())), null);
     }
 
     /** The Fish Feeder. */
