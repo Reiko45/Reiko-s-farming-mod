@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.maple.MapleTapping;
+import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.textiles.FiberKind;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
@@ -251,6 +253,30 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 .add(Items.APPLE, Items.SWEET_BERRIES, Items.GLOW_BERRIES, Items.MELON_SLICE, Items.CHORUS_FRUIT)
                 .add(Vineyard.GRAPES.get(), Vineyard.GREEN_GRAPES.get())
                 .addOptionalTag(common("vinegar_ingredients").location());
+        mapleAndOil();
+    }
+
+    /** Maple syrup and sugar, cooking oil and what presses into it. */
+    private void mapleAndOil() {
+        // Our Maple Syrup goes in the tag HarvestCraft's recipes ask for maple syrup by, and Maple Sugar in its sugar tag.
+        // The boiler boils either mod's syrup on into sugar, and either makes taffy.
+        tag(ModTags.Items.crop("maple")).add(MapleTapping.MAPLE_SYRUP.get());
+        tag(MapleTapping.MAPLE_SYRUPS).add(MapleTapping.MAPLE_SYRUP.get()).addOptionalTag(ModTags.Items.crop("maple").location());
+        tag(ModTags.Items.SUGAR).add(MapleTapping.MAPLE_SUGAR.get());
+        tag(Tags.Items.FOODS_CANDY).add(MapleTapping.MAPLE_SUGAR.get(), MapleTapping.MAPLE_TAFFY.get());
+        tag(Tags.Items.FOODS).add(MapleTapping.MAPLE_SYRUP.get());
+        // Both oils go in HarvestCraft's cooking oil tag.
+        tag(ModTags.Items.COOKING_OIL).add(OilPressing.COOKING_OIL.get(), OilPressing.OLIVE_OIL.get());
+        // Oily crops press one at a time: sunflowers, and HarvestCraft's canola, soybeans and nuts (peanuts and
+        // sunflower seeds among them). Small seeds press four at a time. Sesame and olives have their own recipes.
+        tag(OilPressing.OIL_CROPS).add(Items.SUNFLOWER)
+                .addOptionalTag(ModTags.Items.crop("canola").location())
+                .addOptionalTag(ModTags.Items.crop("soybean").location())
+                .addOptionalTag(ModTags.Items.NUTS.location());
+        tag(OilPressing.OIL_SEEDS).add(Items.WHEAT_SEEDS, Items.PUMPKIN_SEEDS, Items.MELON_SEEDS, Items.BEETROOT_SEEDS)
+                .addTag(ModTags.Items.seed("flax")).addTag(ModTags.Items.seed("cotton"));
+        // Syrup, sugar and oil cake keep in Produce Crates.
+        tag(ModTags.Items.CRATE_STORABLE).add(MapleTapping.MAPLE_SYRUP.get(), MapleTapping.MAPLE_SUGAR.get(), OilPressing.OIL_CAKE.get());
     }
 
     private static TagKey<Item> common(String path) {

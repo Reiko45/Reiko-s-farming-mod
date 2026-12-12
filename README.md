@@ -90,6 +90,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   mill/                       the Windmill, Mill Shafts and the Grain Mill, its milling recipe type and Flour
                               (client/WindmillRenderer.java turns the sails)
   ferment/                    the Fermentation Crock, its fermenting recipe type, the pickles, vinegar and wine
+  maple/                      the Tree Tap and the Sap Boiler, maple syrup, maple sugar and taffy
+  oil/                        the Oil Press, its oil_pressing recipe type, the oils and Oil Cake
   textiles/                   flax and cotton, the Weaving Loom and its weaving recipe type, linen and cotton cloth,
                               Rope and the Harvest Sack (HarvestSacks.java picks produce up into an open sack)
   bees/                       the Apiary, bee pollination, Beeswax and Beeswax Candles
@@ -565,6 +567,33 @@ A windmill on a tower whose sails turn a pair of millstones at its foot, grindin
   Shaft, two stripped logs end to end make 4; Grain Mill, a stick over smooth stone slabs over
   stone bricks (` R ` / `SSS` / `BBB`).
 
+### Oil Press
+
+A wooden screw press that squeezes sunflowers, nuts and seeds into cooking oil, by hand or by the wind.
+
+- Right-click with sunflowers (or other oily crops, or seeds) to fill its cage, up to a stack of one
+  kind; hoppers fill it too. Turn the screw by hand, right-clicking with an empty hand, 8 turns a
+  batch (`oilPressHandTurns`). Or stand it at the foot of a [Windmill](#windmill-and-grain-mill)
+  tower instead of a Grain Mill: the sails turn the screw by themselves, a batch every 10 seconds at
+  full speed (`oilPressTime`), with oil dripping from the spout while it works.
+- Right-click with an empty hand to take the oil, then the Oil Cake, or let a hopper under it;
+  sneak to take everything out.
+- What it presses (`reikosfarming:oil_pressing` recipes: an ingredient, how many a batch, the oil
+  and a byproduct):
+  - a sunflower, or one of HarvestCraft's canola, soybeans, peanuts, sunflower seeds or tree nuts
+    (`reikosfarming:oil_crops`), into 2 Cooking Oil;
+  - 4 small seeds (wheat, pumpkin, melon, beetroot, flax or cotton, `reikosfarming:oil_seeds`)
+    into 1 Cooking Oil;
+  - with HarvestCraft 2 Trees, olives into 2 Olive Oil;
+  - with HarvestCraft 2 Crops, sesame seeds into 2 oil: Food Extended's Sesame Oil when it's
+    there, otherwise Cooking Oil.
+- With HarvestCraft 2 Food Core the press makes HarvestCraft's own Cooking Oil, so it goes straight
+  into its recipes. This mod's Cooking Oil and Olive Oil are in `c:cookingoil` too, so HarvestCraft's
+  recipes take them as well.
+- Every batch leaves an Oil Cake: craft one into 2 Animal Feed, or compost it. Cooking Oil and
+  Olive Oil burn in a furnace, 4 items' worth each.
+- Recipe: an iron screw between two logs, over wooden slabs (` I ` / `LIL` / `SSS`).
+
 ### Fermentation Crock
 
 A stoneware crock that pickles, sours and ferments what the farm grows.
@@ -591,6 +620,31 @@ A stoneware crock that pickles, sours and ferments what the farm grows.
   HarvestCraft has no sauerkraut or wine, so those are always this mod's.
 - Two Vinegar in a water bottle make [Crop Spray](#crop-diseases-and-pests), no copper needed.
 - Recipe: a wooden slab over a terracotta jar (` L ` / `T T` / `TTT`).
+
+### Maple tapping: Tree Tap and Sap Boiler
+
+Tap living trees for sap and boil it down into maple syrup and maple sugar.
+
+- Put a Tree Tap on the side of an oak, birch, dark oak or spruce log (`reikosfarming:tappable_logs`)
+  and hang an empty bucket on it. Sap only runs from a living tree: a trunk with its own leaves
+  around the top, not a log wall or leaves you placed. The bucket fills a little at a time, about
+  ten minutes on an ordinary tree (`sapFlowChance`); twice as fast on a maple (HarvestCraft 2 Trees'
+  maple trees, or Biomes O' Plenty maple leaves) and twice as fast again in a cold biome.
+- Right-click the tap with an empty hand to see how it's running, or to take a full Bucket of Sap
+  down; right-click with an empty bucket to fill that one and leave the hung bucket to fill again.
+  Hoppers can hang buckets and take the full ones. Comparators read how full the bucket is.
+- Sap Boiler: a wide iron pan that sits over a campfire, fire, magma or lava
+  (`reikosfarming:sap_boiler_heat_sources`). Pour in buckets of sap, up to 4 (`sapBoilerCapacity`),
+  and it boils each one down into a Maple Syrup in 30 seconds (`sapBoilTime`), steaming as it goes.
+  Put Maple Syrup in and it boils on into 2 Maple Sugar (`syrupSugarTime`). Right-click with an
+  empty hand to take the syrup, sugar or empty buckets out, or let a hopper under it; hoppers can
+  pour sap in too.
+- With HarvestCraft 2 Trees the boiler makes HarvestCraft's Maple Syrup, so its maple pancakes,
+  waffles, oatmeal and bacon take it. This mod's Maple Syrup is in `c:crops/maple` either way.
+- Maple Syrup is a drink; Maple Sugar is in `c:sugar`, so HarvestCraft's recipes take it, and it
+  crafts into sugar. Maple Syrup and a snowball make 2 Maple Taffy.
+- Recipes: Tree Tap, an iron ingot between two iron nuggets makes 2 (`NIN`); Sap Boiler, iron
+  ingots round a bucket (`I I` / `IBI`).
 
 ### Flax and cotton
 

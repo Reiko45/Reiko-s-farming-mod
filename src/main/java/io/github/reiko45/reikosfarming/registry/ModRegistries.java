@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.registry;
 
+import io.github.reiko45.reikosfarming.maple.MapleTapping;
+import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
@@ -488,6 +490,12 @@ public final class ModRegistries {
         items.addAll(Textiles.GOODS);
         // The Worm Composter, its Earthworms and the Vermicompost they make right after the Compost Bin.
         items.addAll(items.indexOf(COMPOST_BIN_ITEM) + 1, Soils.ITEMS);
+        // The Oil Press after the Grain Mill, which a windmill turns the same way. The Tree Tap and Sap Boiler after the
+        // Fermentation Crock, with the other blocks that turn what the farm grows into food. Their oil, syrup and sugar at the end.
+        items.addAll(items.indexOf(Milling.GRAIN_MILL_ITEM) + 1, OilPressing.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Fermentation.CROCK_ITEM) + 1, MapleTapping.BLOCK_ITEMS);
+        items.addAll(MapleTapping.GOODS);
+        items.addAll(OilPressing.GOODS);
         return items;
     }
 
@@ -527,6 +535,8 @@ public final class ModRegistries {
         Fermentation.register(modEventBus);
         Textiles.register(modEventBus);
         Soils.register(modEventBus);
+        MapleTapping.register(modEventBus);
+        OilPressing.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

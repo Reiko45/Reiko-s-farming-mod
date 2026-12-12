@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
+import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.textiles.FiberKind;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
@@ -11,9 +12,10 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.data.DataMapProvider;
 import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
+import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 
-/** Data maps: how well the hybrid crops and Black Truffles compost, in a composter or a Compost Bin. */
+/** Data maps: how well the hybrid crops, Black Truffles and Oil Cake compost, in a composter or a Compost Bin, and what burns as fuel. */
 public final class ModDataMapProvider extends DataMapProvider {
     public ModDataMapProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
         super(output, lookup);
@@ -35,6 +37,13 @@ public final class ModDataMapProvider extends DataMapProvider {
         }
         // Like a vanilla mushroom.
         compostables.add(MushroomFarm.BLACK_TRUFFLE, new Compostable(0.65F), false);
+        // What's left in an Oil Press: rich stuff, like a baked potato.
+        compostables.add(OilPressing.OIL_CAKE, new Compostable(0.85F), false);
+
+        // Pressed oil burns like lamp oil: a bottle smelts four items, half a coal's worth.
+        var fuels = builder(NeoForgeDataMaps.FURNACE_FUELS);
+        fuels.add(OilPressing.COOKING_OIL, new FurnaceFuel(800), false);
+        fuels.add(OilPressing.OLIVE_OIL, new FurnaceFuel(800), false);
 
         // A hen's egg hatches into a chick in an Incubator.
         builder(ChickenCoop.HATCHES_INTO).add(Items.EGG.builtInRegistryHolder(), new ChickenCoop.Hatching(EntityType.CHICKEN), false);

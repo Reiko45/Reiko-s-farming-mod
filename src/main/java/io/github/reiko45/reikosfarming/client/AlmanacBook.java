@@ -129,6 +129,9 @@ public final class AlmanacBook {
         // The Worm Composter and crop rotation after the soil fertilizers: more ways to look after the soil.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.fertilizers")) + 1,
                 List.of(Component.translatable(KEY + "tools.worm_composter"), Component.translatable(KEY + "tools.crop_rotation")));
+        // The Oil Press after the Windmill that can turn it, and maple tapping after the Fermentation Crock.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.windmill")) + 1, Component.translatable(KEY + "tools.oil_press"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.fermentation_crock")) + 1, Component.translatable(KEY + "tools.maple"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

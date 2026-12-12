@@ -393,6 +393,32 @@ public final class Config {
                     "With HarvestCraft 2 Crops installed they are its seeds. 0 turns it off.")
             .defineInRange("wildFiberSeedChance", 0.05, 0.0, 1.0);
 
+    public static final ModConfigSpec.DoubleValue SAP_FLOW_CHANCE = BUILDER
+            .comment("Chance, each time a Tree Tap gets a random tick (about once a minute), that sap fills its bucket another",
+                    "quarter. Doubled on a maple tree and doubled again in a cold biome. 0 stops sap running.")
+            .defineInRange("sapFlowChance", 0.4, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SAP_BOILER_CAPACITY = BUILDER
+            .comment("How many buckets of sap a Sap Boiler's pan holds.")
+            .defineInRange("sapBoilerCapacity", 4, 1, 64);
+
+    public static final ModConfigSpec.IntValue SAP_BOIL_TIME = BUILDER
+            .comment("Ticks a Sap Boiler over a fire takes to boil a bucket of sap down into a Maple Syrup.")
+            .defineInRange("sapBoilTime", 600, 1, 72000);
+
+    public static final ModConfigSpec.IntValue SYRUP_SUGAR_TIME = BUILDER
+            .comment("Ticks a Sap Boiler takes to boil a Maple Syrup on into two Maple Sugar, once its sap is done.")
+            .defineInRange("syrupSugarTime", 400, 1, 72000);
+
+    public static final ModConfigSpec.IntValue OIL_PRESS_TIME = BUILDER
+            .comment("Ticks an Oil Press takes to press one batch (a sunflower into two Cooking Oil) with a Windmill turning it",
+                    "at full speed, like a Grain Mill.")
+            .defineInRange("oilPressTime", 200, 1, 6000);
+
+    public static final ModConfigSpec.IntValue OIL_PRESS_HAND_TURNS = BUILDER
+            .comment("Right-clicks it takes to press one batch in an Oil Press by hand, with no Windmill turning it.")
+            .defineInRange("oilPressHandTurns", 8, 1, 64);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

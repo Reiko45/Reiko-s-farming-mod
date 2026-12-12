@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "pamhc2crops"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:mod_loaded",
+            "modid": "pamhc2foodcore"
+          }
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:mod_loaded",
+            "modid": "pamhc2foodextended"
+          }
+        }
+      ]
+    }
+  ],
+  "type": "reikosfarming:oil_pressing",
+  "byproduct": {
+    "count": 1,
+    "id": "reikosfarming:oil_cake"
+  },
+  "ingredient": {
+    "tag": "c:crops/sesameseeds"
+  },
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:cooking_oil"
+  }
+}

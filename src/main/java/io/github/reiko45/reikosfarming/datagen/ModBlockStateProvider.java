@@ -24,6 +24,11 @@ import io.github.reiko45.reikosfarming.vineyard.GrapeTrellisBlock;
 import io.github.reiko45.reikosfarming.compost.CompostTeaBrewerBlock;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.maple.MapleTapping;
+import io.github.reiko45.reikosfarming.maple.SapBoilerBlock;
+import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
+import io.github.reiko45.reikosfarming.oil.OilPressBlock;
+import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
 import io.github.reiko45.reikosfarming.ferment.FermentationCrockBlock;
 import io.github.reiko45.reikosfarming.mill.Milling;
@@ -286,6 +291,9 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         grainMill();
         fermentationCrock();
         textiles();
+        treeTap();
+        sapBoiler();
+        oilPress();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -1203,6 +1211,165 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .modelFile(looks.get(state.getValue(FermentationCrockBlock.LOOK)))
                 .build());
         simpleBlockItem(Fermentation.CROCK.get(), looks.get(FermentationCrockBlock.Look.LIDDED));
+    }
+
+    /**
+     * Tree Tap: a short metal spout out of the side of a log, with a hook under its tip. With a bucket hung on the hook
+     * (a pail on a wire bale) the sap in it rises a quarter at a time. Built facing north, the log to the south.
+     */
+    private void treeTap() {
+        ModelFile[] withBucket = new ModelFile[TreeTapBlock.MAX_SAP + 1];
+        ModelFile spoutOnly = null;
+        for (int sap = -1; sap <= TreeTapBlock.MAX_SAP; sap++) {
+            String name = sap < 0 ? "tree_tap" : "tree_tap_bucket" + (sap == 0 ? "" : "_sap" + sap);
+            var tap = models().getBuilder(name)
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", modLoc("block/tree_tap_metal"))
+                    .texture("metal", modLoc("block/tree_tap_metal"))
+                    .texture("bucket", modLoc("block/tree_tap_bucket"))
+                    .texture("sap", modLoc("block/sap_surface"));
+            // The spout, into the log, and the hook under its tip.
+            box(tap, 7.25F, 10, 10, 8.75F, 11.5F, 16, "#metal");
+            box(tap, 7.5F, 9.5F, 10.5F, 8.5F, 10, 11.5F, "#metal");
+            if (sap >= 0) {
+                // The pail: four walls and a bottom, and the bale over the hook.
+                box(tap, 5, 1, 8, 11, 9, 8.75F, "#bucket");
+                box(tap, 5, 1, 13.25F, 11, 9, 14, "#bucket");
+                box(tap, 5, 1, 8.75F, 5.75F, 9, 13.25F, "#bucket");
+                box(tap, 10.25F, 1, 8.75F, 11, 9, 13.25F, "#bucket");
+                box(tap, 5.75F, 1, 8.75F, 10.25F, 1.5F, 13.25F, "#bucket");
+                box(tap, 5, 9, 10.75F, 5.5F, 9.5F, 11.25F, "#metal");
+                box(tap, 10.5F, 9, 10.75F, 11, 9.5F, 11.25F, "#metal");
+                box(tap, 5, 9.5F, 10.75F, 11, 10, 11.25F, "#metal");
+                if (sap > 0) {
+                    float surface = 1.5F + sap * 1.75F;
+                    tap.element().from(5.75F, surface, 8.75F).to(10.25F, surface, 13.25F)
+                            .face(Direction.UP).texture("#sap").end()
+                            .end();
+                }
+                withBucket[sap] = tap;
+            } else {
+                spoutOnly = tap;
+            }
+        }
+        ModelFile spout = spoutOnly;
+        getVariantBuilder(MapleTapping.TREE_TAP.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(TreeTapBlock.BUCKET) ? withBucket[state.getValue(TreeTapBlock.SAP)] : spout)
+                .rotationY(yRotation(state.getValue(TreeTapBlock.FACING)))
+                .build());
+        itemModels().withExistingParent("tree_tap", mcLoc("item/generated")).texture("layer0", modLoc("item/tree_tap"));
+    }
+
+    /**
+     * Sap Boiler: a wide, shallow riveted pan with a baffle across it and a draw-off tap at the front, to sit on a campfire.
+     * What's in it shows: sap at four depths, a layer of amber syrup, or a cake of maple sugar.
+     */
+    private void sapBoiler() {
+        Map<String, ModelFile> looks = new HashMap<>();
+        for (SapBoilerBlock.Look look : SapBoilerBlock.Look.values()) {
+            int levels = look == SapBoilerBlock.Look.SAP ? SapBoilerBlock.MAX_LEVEL : 1;
+            for (int level = 1; level <= levels; level++) {
+                String key = look == SapBoilerBlock.Look.SAP ? "sap" + level : look.getSerializedName();
+                var pan = models().getBuilder(look == SapBoilerBlock.Look.EMPTY ? "sap_boiler" : "sap_boiler_" + key)
+                        .parent(models().getExistingFile(mcLoc("block/block")))
+                        .texture("particle", modLoc("block/sap_boiler_side"))
+                        .texture("side", modLoc("block/sap_boiler_side"))
+                        .texture("inside", modLoc("block/sap_boiler_inside"))
+                        .texture("sap", modLoc("block/sap_surface"))
+                        .texture("syrup", modLoc("block/maple_syrup_surface"))
+                        .texture("sugar", modLoc("block/maple_sugar_surface"))
+                        .texture("tap", mcLoc("block/copper_block"));
+                pan.element().from(1, 0, 1).to(15, 1, 15)
+                        .allFaces((side, face) -> {
+                            face.texture(side == Direction.UP ? "#inside" : "#side");
+                            if (side == Direction.DOWN) {
+                                face.cullface(side);
+                            }
+                        })
+                        .end();
+                box(pan, 1, 1, 1, 15, 6, 2, "#side");
+                box(pan, 1, 1, 14, 15, 6, 15, "#side");
+                box(pan, 1, 1, 2, 2, 6, 14, "#side");
+                box(pan, 14, 1, 2, 15, 6, 14, "#side");
+                // The baffle that makes the sap wind its way across, and the draw-off tap.
+                box(pan, 2, 1, 7.5F, 10, 4, 8.5F, "#inside");
+                box(pan, 7, 2, 0, 9, 3.5F, 1, "#tap");
+                box(pan, 7.5F, 3.5F, 0.25F, 8.5F, 4.5F, 0.75F, "#tap");
+                switch (look) {
+                    case SAP -> {
+                        float surface = 1 + level * 1.2F;
+                        pan.element().from(2, surface, 2).to(14, surface, 14).face(Direction.UP).texture("#sap").end().end();
+                    }
+                    case SYRUP -> pan.element().from(2, 3, 2).to(14, 3, 14).face(Direction.UP).texture("#syrup").end().end();
+                    case SUGAR -> box(pan, 2, 1, 2, 14, 2.5F, 14, "#sugar");
+                    default -> {
+                    }
+                }
+                looks.put(key, pan);
+            }
+        }
+        getVariantBuilder(MapleTapping.SAP_BOILER.get()).forAllStatesExcept(state -> {
+            SapBoilerBlock.Look look = state.getValue(SapBoilerBlock.LOOK);
+            String key = look == SapBoilerBlock.Look.SAP ? "sap" + Math.max(1, state.getValue(SapBoilerBlock.LEVEL)) : look.getSerializedName();
+            return ConfiguredModel.builder()
+                    .modelFile(looks.get(key))
+                    .rotationY(yRotation(state.getValue(SapBoilerBlock.FACING)))
+                    .build();
+        }, SapBoilerBlock.BOILING);
+        simpleBlockItem(MapleTapping.SAP_BOILER.get(), looks.get("sap2"));
+    }
+
+    /**
+     * Oil Press: a plank base with an iron drip tray and spout, a cage of dark staves bound by two iron hoops around the
+     * seed mash, and the plate on top with the screw rising from it (up into a Mill Shaft, if there is one) and a wooden
+     * bar through it to turn it by hand.
+     */
+    private void oilPress() {
+        var press = models().getBuilder("oil_press")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/spruce_planks"))
+                .texture("base", mcLoc("block/spruce_planks"))
+                .texture("iron", mcLoc("block/anvil"))
+                .texture("stave", mcLoc("block/stripped_dark_oak_log"))
+                .texture("mash", modLoc("block/oil_press_mash"))
+                .texture("plate", mcLoc("block/oak_planks"))
+                .texture("bar", mcLoc("block/stripped_spruce_log"));
+        box(press, 1, 0, 1, 15, 3, 15, "#base");
+        box(press, 2, 3, 2, 14, 4, 14, "#iron");
+        box(press, 7, 1.5F, 0, 9, 3, 1, "#iron");
+        box(press, 4.5F, 4, 4.5F, 11.5F, 11.5F, 11.5F, "#mash");
+        // Corner staves, and two slats on each side between them.
+        for (float[] corner : new float[][] {{3, 3}, {11, 3}, {3, 11}, {11, 11}}) {
+            box(press, corner[0], 4, corner[1], corner[0] + 2, 12, corner[1] + 2, "#stave");
+        }
+        for (float along : new float[] {6.5F, 8.5F}) {
+            box(press, along, 4, 3.5F, along + 1, 12, 4.5F, "#stave");
+            box(press, along, 4, 11.5F, along + 1, 12, 12.5F, "#stave");
+            box(press, 3.5F, 4, along, 4.5F, 12, along + 1, "#stave");
+            box(press, 11.5F, 4, along, 12.5F, 12, along + 1, "#stave");
+        }
+        // Two iron hoops round the cage.
+        for (float y : new float[] {5, 9.5F}) {
+            box(press, 2.75F, y, 2.75F, 13.25F, y + 1, 3.25F, "#iron");
+            box(press, 2.75F, y, 12.75F, 13.25F, y + 1, 13.25F, "#iron");
+            box(press, 2.75F, y, 3.25F, 3.25F, y + 1, 12.75F, "#iron");
+            box(press, 12.75F, y, 3.25F, 13.25F, y + 1, 12.75F, "#iron");
+        }
+        box(press, 3, 12, 3, 13, 13.5F, 13, "#plate");
+        press.element().from(7, 13.5F, 7).to(9, 16, 9)
+                .allFaces((side, face) -> {
+                    face.texture("#iron");
+                    if (side == Direction.UP) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+        box(press, 2, 14, 7.5F, 14, 15, 8.5F, "#bar");
+        getVariantBuilder(OilPressing.OIL_PRESS.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(press)
+                .rotationY(yRotation(state.getValue(OilPressBlock.FACING)))
+                .build(), OilPressBlock.PRESSING);
+        simpleBlockItem(OilPressing.OIL_PRESS.get(), press);
     }
 
     /** Flax and cotton in the field, the Weaving Loom and rope. */

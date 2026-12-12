@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-12T12:20:02.096229085	Item Models: reikosfarming
+// 1.21.1	2026-12-12T14:58:14.054103572	Item Models: reikosfarming
 f58e66a242acdf898778f6387ef85394dfbda083 assets/reikosfarming/models/item/aged_cheese.json
 4d80cee53a9bcd1bcd23182b780f7e0f5dcd7227 assets/reikosfarming/models/item/animal_feed.json
 a680e797167263055d000f2df477f6ba2e7e6e01 assets/reikosfarming/models/item/baked_butterspud.json
@@ -10,6 +10,7 @@ b76ca4bec17f624b6319269756c0455824998ee1 assets/reikosfarming/models/item/butter
 dc0b11b95eaab1a89ae62f7dfa3534e4108e0a92 assets/reikosfarming/models/item/butterspud_mash.json
 d5cde54744cb1deca27a3933193f43ad08fc9e28 assets/reikosfarming/models/item/butterspud_seeds.json
 70cbc3e76cebbaf1298fe20ca361fc02b5115966 assets/reikosfarming/models/item/compost_tea_bucket.json
+a2295f04ebf939e3af2e6109789a14f8999230b2 assets/reikosfarming/models/item/cooking_oil.json
 6401c0a5e882046253788d62fd553051b4f6455b assets/reikosfarming/models/item/cornucopia.json
 db7e73a3606d864171a175254c8d200635580306 assets/reikosfarming/models/item/cotton.json
 f97baea78e951f466de3d25d030a64a7b04ed3bf assets/reikosfarming/models/item/cotton_cloth.json
@@ -51,10 +52,15 @@ cdb4b71a3b3b3804d049f57960f889bddb91fbbc assets/reikosfarming/models/item/harves
 f385b6b3d0d64ecb951a2a802a5af2e7a6c3a4c7 assets/reikosfarming/models/item/kimchi.json
 37334f8e9fe6ffa3a84f093492051978d90f5834 assets/reikosfarming/models/item/lantern_hat.json
 c6f3f55e1848a4fbf9d59262928f19ec52d07ee9 assets/reikosfarming/models/item/linen.json
+070c34d3574661e15eddb2a0853a59a24673e3a3 assets/reikosfarming/models/item/maple_sugar.json
+9fb63a3942838275ec3a01b97f1ba4bc4381acd7 assets/reikosfarming/models/item/maple_syrup.json
+0b4dcb461996dd187d548cbaa648da92e0609e12 assets/reikosfarming/models/item/maple_taffy.json
 957deebd0674a02cf61a47bfacbe8feb92ca7e99 assets/reikosfarming/models/item/moonberry.json
 788519ce2d3ab48d84aced3550abe3ff673855ad assets/reikosfarming/models/item/moonberry_pie.json
 fc1368750a52643d1a490947031f03a3f77f395c assets/reikosfarming/models/item/moonberry_seeds.json
 15b326b9ce690a847e3c033b42d198267ab47128 assets/reikosfarming/models/item/netherite_sickle.json
+6e834f3b899d0c26a2d3279fb56ad817fc3824a6 assets/reikosfarming/models/item/oil_cake.json
+04f99aefc70ac62fdf9cfc289b0aa2443578e9c5 assets/reikosfarming/models/item/olive_oil.json
 9a912f7427c6bab6650804e33b04363890f72326 assets/reikosfarming/models/item/pest_poncho.json
 7ec61bb84a09a2a507f68eace03ee5214d6d4b1c assets/reikosfarming/models/item/pickled_beets.json
 cfc6e587e4cf8cf1c3d5555ece2a7b8cca6403f3 assets/reikosfarming/models/item/pickles.json
@@ -64,6 +70,7 @@ b317e92f93646be5dbec3224f31ce715bb688aa8 assets/reikosfarming/models/item/red_wi
 28005ad7e5dfe3363c7a35db371313f8249b6920 assets/reikosfarming/models/item/rosy_hash_browns.json
 17f81fc164f9ecf22a10b42b2b5aa6479ae44718 assets/reikosfarming/models/item/rosy_spud.json
 dbbe5b05a47a064a1410e2d02c7d6a54a7603948 assets/reikosfarming/models/item/rosy_spud_seeds.json
+08ccc9ce49dcc1f34191ca3a7d131b1299093b20 assets/reikosfarming/models/item/sap_bucket.json
 f32b98bf89e605442d4f029d6387c1128bc01f62 assets/reikosfarming/models/item/sauerkraut.json
 765f209eb798958abd00c96d39d7e3fb21309cdf assets/reikosfarming/models/item/seed_bag.json
 3f66ebf3935cb7556fe0219368543f91b9f5d4df assets/reikosfarming/models/item/seeder.json
