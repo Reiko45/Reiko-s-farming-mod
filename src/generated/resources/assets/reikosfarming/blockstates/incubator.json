@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "eggs=0,facing=east": {
+      "model": "reikosfarming:block/incubator",
+      "y": 90
+    },
+    "eggs=0,facing=north": {
+      "model": "reikosfarming:block/incubator"
+    },
+    "eggs=0,facing=south": {
+      "model": "reikosfarming:block/incubator",
+      "y": 180
+    },
+    "eggs=0,facing=west": {
+      "model": "reikosfarming:block/incubator",
+      "y": 270
+    },
+    "eggs=1,facing=east": {
+      "model": "reikosfarming:block/incubator_eggs1",
+      "y": 90
+    },
+    "eggs=1,facing=north": {
+      "model": "reikosfarming:block/incubator_eggs1"
+    },
+    "eggs=1,facing=south": {
+      "model": "reikosfarming:block/incubator_eggs1",
+      "y": 180
+    },
+    "eggs=1,facing=west": {
+      "model": "reikosfarming:block/incubator_eggs1",
+      "y": 270
+    },
+    "eggs=2,facing=east": {
+      "model": "reikosfarming:block/incubator_eggs2",
+      "y": 90
+    },
+    "eggs=2,facing=north": {
+      "model": "reikosfarming:block/incubator_eggs2"
+    },
+    "eggs=2,facing=south": {
+      "model": "reikosfarming:block/incubator_eggs2",
+      "y": 180
+    },
+    "eggs=2,facing=west": {
+      "model": "reikosfarming:block/incubator_eggs2",
+      "y": 270
+    },
+    "eggs=3,facing=east": {
+      "model": "reikosfarming:block/incubator_eggs3",
+      "y": 90
+    },
+    "eggs=3,facing=north": {
+      "model": "reikosfarming:block/incubator_eggs3"
+    },
+    "eggs=3,facing=south": {
+      "model": "reikosfarming:block/incubator_eggs3",
+      "y": 180
+    },
+    "eggs=3,facing=west": {
+      "model": "reikosfarming:block/incubator_eggs3",
+      "y": 270
+    },
+    "eggs=4,facing=east": {
+      "model": "reikosfarming:block/incubator_eggs4",
+      "y": 90
+    },
+    "eggs=4,facing=north": {
+      "model": "reikosfarming:block/incubator_eggs4"
+    },
+    "eggs=4,facing=south": {
+      "model": "reikosfarming:block/incubator_eggs4",
+      "y": 180
+    },
+    "eggs=4,facing=west": {
+      "model": "reikosfarming:block/incubator_eggs4",
+      "y": 270
+    }
+  }
+}

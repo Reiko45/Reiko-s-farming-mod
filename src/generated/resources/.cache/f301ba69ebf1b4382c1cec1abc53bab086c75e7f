@@ -1,8 +1,9 @@
-// 1.21.1	2026-12-12T12:15:50.039656173	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-12T12:20:02.098951795	Tags for minecraft:item mod id reikosfarming
 4962deb1f457e698d03f719385c422758026933c data/c/tags/item/berries.json
 28cb0c1cb9f94210ca0075354cd331241e0ceda7 data/c/tags/item/buckets.json
 f731cdb83784bd516ea817797d0f23e57fc9b67f data/c/tags/item/butter.json
 ad16be8acf04b030813be4b46c3b54fa528ef656 data/c/tags/item/cheese.json
+b50f03e41c6728dca6991ebb76cbd3f620a163c7 data/c/tags/item/cookedpork.json
 7d10cc4ae9a569b614efc2750ec78b47fdd1d247 data/c/tags/item/crops.json
 785b265e0bca438586139ed2ea02e1a2f03e573f data/c/tags/item/crops/butterspud.json
 fe36220159f44b784c47a2e02123fff463ea0cdd data/c/tags/item/crops/cotton.json
@@ -23,6 +24,8 @@ fe36220159f44b784c47a2e02123fff463ea0cdd data/c/tags/item/fiber/cotton.json
 946bf5c2c2de6ab21aab559cfeacdfdfa9c5c0f7 data/c/tags/item/flour.json
 e08e1997b5a72ce08ea73d9154c24a9a43d83add data/c/tags/item/foods.json
 4962deb1f457e698d03f719385c422758026933c data/c/tags/item/foods/berry.json
+a1db342ea05007eeb4035a75d54c02eab4473d0d data/c/tags/item/foods/cooked_fish.json
+fedaaf09fb3ec9b123eb57a50e5c553b89faf011 data/c/tags/item/foods/cooked_meat.json
 f2b9f1bdcc8fb988e1cf2b609b9b60f3c104c425 data/c/tags/item/foods/fruit.json
 d4bcc55d947dcb0bd259ecf42994ac15c9a0c39e data/c/tags/item/foods/pie.json
 b9213437069014bc52f802c2973eb3bba4c24f3d data/c/tags/item/foods/soup.json
@@ -55,7 +58,7 @@ a3813e6b2d2eb1ce489810fd25e140a6465d7eac data/c/tags/item/vegetables.json
 971533a2b2ee08395c0a009aefcce37b51677c3f data/minecraft/tags/item/piglin_loved.json
 cd7afe4f3ca67b6941720c9152e76791709fed47 data/reikosfarming/tags/item/cloth.json
 7301fb383f794199b29c6258ee720bb021890bfc data/reikosfarming/tags/item/compost_tea_ingredients.json
-4c940eec3736205d86d914140110c3971cffaa07 data/reikosfarming/tags/item/crate_storable.json
+512dc904da6c1d077cff4663ee3a622c54d1c86f data/reikosfarming/tags/item/crate_storable.json
 0a5428c21b099aab5136e577b75f616c79c060df data/reikosfarming/tags/item/dairy_milk.json
 a6c23f766dd88e7c3d73302bba22df8c477aeb67 data/reikosfarming/tags/item/dryable_fruits.json
 4f6185814687318bbe9291c9428d990b31cebda6 data/reikosfarming/tags/item/dryable_grains.json

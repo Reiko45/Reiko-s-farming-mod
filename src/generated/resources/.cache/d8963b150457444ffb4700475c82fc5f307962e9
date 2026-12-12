@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-12T12:15:50.034786643	Item Models: reikosfarming
+// 1.21.1	2026-12-12T12:20:02.096229085	Item Models: reikosfarming
 f58e66a242acdf898778f6387ef85394dfbda083 assets/reikosfarming/models/item/aged_cheese.json
 4d80cee53a9bcd1bcd23182b780f7e0f5dcd7227 assets/reikosfarming/models/item/animal_feed.json
 a680e797167263055d000f2df477f6ba2e7e6e01 assets/reikosfarming/models/item/baked_butterspud.json
@@ -73,6 +73,14 @@ ebbcae11021912de8e4b209e72c5e97a33b96df9 assets/reikosfarming/models/item/shiny_
 600be1af333b480258b7f7213610d79982b77ae7 assets/reikosfarming/models/item/shiny_moonberry_seeds.json
 1abe62ea767d4ed2c0a8cad898fa3d960c9ad3bf assets/reikosfarming/models/item/shiny_rosy_spud_seeds.json
 3e60be98f42b0f62ea95d29aa73ccae1cd45312e assets/reikosfarming/models/item/shiny_sunroot_seeds.json
+e061422e7ea67192a0183d46d5d9a976ba7c905f assets/reikosfarming/models/item/smoked_brisket.json
+a8a4f3d1986febed09362b27b88eee28950ebed1 assets/reikosfarming/models/item/smoked_chicken.json
+9a1074323b4213054bf1ded788f5a3136f7e6173 assets/reikosfarming/models/item/smoked_cod.json
+f213166a2af0fd845c3a29597a084e5509ba467c assets/reikosfarming/models/item/smoked_fish.json
+a9bec85a50be8252749ae336b411227b920f87a6 assets/reikosfarming/models/item/smoked_ham.json
+c3383770063b461d914c84e6014187374cc38449 assets/reikosfarming/models/item/smoked_mutton.json
+793fba982c062c4c36cc8ff713e43029799e2c52 assets/reikosfarming/models/item/smoked_rabbit.json
+0de25164c102b0e60559f60662a83a6ef6e6c461 assets/reikosfarming/models/item/smoked_salmon.json
 a110825ee6426ea40d702f50db797500be76db2a assets/reikosfarming/models/item/spooky_cloak.json
 5bd9e19b5fab1f9df6309ef22d1d7fac32f8fa6b assets/reikosfarming/models/item/spore_jar.json
 57bb42902903fb8b7a39e932a774850711fea3f1 assets/reikosfarming/models/item/spore_jar_brown.json

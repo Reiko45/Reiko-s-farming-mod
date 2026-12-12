@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-12T12:15:50.04575265	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-12T12:20:02.103795201	Tags for minecraft:block mod id reikosfarming
 247d05a332ee54887820e6eb82e941117868256a data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
@@ -7,7 +7,7 @@ a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.
 1d0551fd1ef20edaa11302be488be8655cbde066 data/minecraft/tags/block/crops.json
 99083122522174cd8eb5dcba9713fa3fffc6a728 data/minecraft/tags/block/impermeable.json
 18629e481feb196b6541e72fea204a595a41c9f4 data/minecraft/tags/block/maintains_farmland.json
-5843abfd9fc000f2b146ef2685642d07bc00f0f6 data/minecraft/tags/block/mineable/axe.json
+3fafd8b4f436432c97f6575e79e6b227ff6c89e6 data/minecraft/tags/block/mineable/axe.json
 aff360c195b4bfdfcc9889e93c0b28a8601237aa data/minecraft/tags/block/mineable/pickaxe.json
 e4cc7384562842e67b4f718daab617776e5ed7b3 data/minecraft/tags/block/mineable/shovel.json
 e4cc7384562842e67b4f718daab617776e5ed7b3 data/neoforge/tags/block/villager_farmlands.json
@@ -20,6 +20,7 @@ a800a24634163a0c6335901ec64b0d4d0d88bc99 data/reikosfarming/tags/block/disease_p
 8a5cd14537a70be930af2dedcc88e38d534b0ce2 data/reikosfarming/tags/block/plowable.json
 80d5488b9b974e16012ac1f6c62a0fa990d9167c data/reikosfarming/tags/block/quality_crops.json
 ed5ae7100e57dd79638cbbb0dd2045dad059f310 data/reikosfarming/tags/block/right_click_harvestable.json
+b8aa17690b27ed9cdef06ded577fc79991acf1c4 data/reikosfarming/tags/block/smokehouse_smoke_sources.json
 93b082666294536f71c90abe614943d9d788302d data/reikosfarming/tags/block/vine_soil.json
 f8764b7c44598553f05f3de623e82bae1b37e89e data/reikosfarming/tags/block/waterable.json
 b993d3aa5260f8a6a411c786b09e596b09853bc6 data/reikosfarming/tags/block/worm_soil.json

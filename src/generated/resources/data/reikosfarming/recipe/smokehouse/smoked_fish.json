@@ -1,0 +1,27 @@
+{
+  "type": "reikosfarming:smokehouse",
+  "category": "food",
+  "cookingtime": 1800,
+  "experience": 0.0,
+  "ingredient": {
+    "type": "neoforge:difference",
+    "base": {
+      "tag": "c:foods/raw_fish"
+    },
+    "subtracted": [
+      {
+        "item": "minecraft:cod"
+      },
+      {
+        "item": "minecraft:salmon"
+      },
+      {
+        "item": "minecraft:pufferfish"
+      }
+    ]
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:smoked_fish"
+  }
+}

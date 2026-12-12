@@ -94,6 +94,10 @@ src/main/java/io/github/reiko45/reikosfarming/
                               Rope and the Harvest Sack (HarvestSacks.java picks produce up into an open sack)
   bees/                       the Apiary, bee pollination, Beeswax and Beeswax Candles
   pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
+  smokehouse/                 the Smokehouse, its smokehouse recipe type and the smoked meat and fish
+                              (client/SmokehouseRenderer.java draws what hangs inside)
+  coop/                       the chicken coop: the Nesting Box hens lay in (mixin/ChickenMixin.java) and the
+                              Incubator, with its reikosfarming:hatches_into data map
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester): hitching,
@@ -424,6 +428,32 @@ quick, filling snacks and go into Granola Bars and Herbal Tea.
 - Herbal Tea: 2 Dried Herbs, sugar and water (in HarvestCraft's pot when Food Core is there,
   otherwise with a water bucket). Gives Regeneration for 10 seconds.
 - Recipe: string over wooden slabs on sticks (`SSS` / `WWW` / `R R`), unlocked by any crop.
+
+### Smokehouse
+
+A little wooden shed on stone legs, with a slatted door and a brick chimney, that stands over a
+campfire and slowly smokes meat and fish into food that keeps you going much longer.
+
+- Put it on top of a lit campfire (or soul campfire), or one block above one
+  (`reikosfarming:smokehouse_smoke_sources`). With no lit fire under it nothing smokes; nothing is
+  lost either. Smoke rises from the chimney while it works.
+- Right-click with raw meat or fish to hang it on a hook; it holds six, and they show through the
+  bars of the door. Right-click with an empty hand to take the smoked food down, or sneak to take
+  everything down. Empty-handed, it also says how long is left.
+- What smokes into what (`reikosfarming:smokehouse` recipes, so data packs can add more):
+  porkchop into Smoked Ham, beef into Smoked Brisket, and chicken, mutton and rabbit into Smoked
+  Chicken, Mutton and Rabbit, 2 minutes each; cod and salmon (from a Fish Feeder pond too) into
+  Smoked Cod and Smoked Salmon, and any other raw fish in `c:foods/raw_fish` (tropical fish, other
+  mods' fish) into Smoked Fish, 1.5 minutes. Pufferfish stays out.
+- Nothing spoils in Minecraft, so "long-lasting" means filling: smoked food fills as much as its
+  cooked form and keeps you full about half as long again or more (saturation 1.0 to 1.2, like a
+  golden carrot). Smoked Ham fills 8 with 19.2 saturation, against a cooked porkchop's 12.8.
+- Smoked meat and fish are in `c:foods/cooked_meat` and `c:foods/cooked_fish`, keep in Produce
+  Crates, and Smoked Ham is in `c:cookedpork`, which some HarvestCraft recipes ask for.
+- Hoppers and pipes can hang things in it and take the smoked food out. Comparators read how much
+  has smoked. Broken, it drops what hangs in it.
+- Recipe: a brick over a chain between planks, on planks (` B ` / `PCP` / `PPP`), unlocked by a
+  campfire, raw meat or raw fish.
 
 ### Vineyard: Grape Trellis, grapes and the Wine Press
 
@@ -1016,6 +1046,34 @@ A feed box on a post that turns any pond into a fish farm. Put it in the water o
   catch. Breeding and catching together make a steady fish supply.
 - Comparators read how full it is. Broken, it drops its food.
 - Recipe: planks around a bowl on a wooden fence (`PBP` / ` F `), unlocked by catching a fish.
+
+### Chicken coop: Nesting Box and Incubator
+
+**Nesting Box.** A roofed plank box lined with straw. Hens within 8 blocks (`nestingBoxRadius`)
+lay their eggs straight into the nearest box with room, instead of dropping them on the ground,
+so eggs collect by themselves.
+
+- It holds 64 eggs, and shows up to three in the straw. Right-click with an empty hand to collect
+  them. Hoppers and pipes can take eggs out (only hens put them in). Comparators read how full it
+  is. Broken, it drops its eggs. When every box nearby is full, hens lay on the ground as usual.
+- Recipe: planks around wheat, open in the middle (`PPP` / `P P` / `PWP`), unlocked by an egg or
+  a feather.
+
+**Incubator.** A glass-sided box on a straw bed with a lamp under its lid. Every egg put in it
+hatches, unlike a thrown egg's one in eight.
+
+- Right-click with an egg to put it in; it holds four. The lamp lights up (light 10) while it has
+  eggs. Each egg hatches after 2 minutes (`incubatorHatchTime`) into a chick that steps out in
+  front (or beside, behind or on top if the front is blocked). Empty-handed, right-click shows how
+  long until the next chick; sneak to take the eggs back.
+- It waits while 24 chickens (`incubatorCrowdLimit`) are already within 8 blocks, so a coop never
+  fills up past that by itself. A ready egg hatches as soon as there's room.
+- What hatches from which egg is the `reikosfarming:hatches_into` item data map
+  (`{"entity": "minecraft:chicken"}` for `minecraft:egg`), so data packs can add other eggs.
+- Hoppers and pipes can put eggs in: a Nesting Box on a hopper pointing into an Incubator hatches
+  the coop's eggs by itself.
+- Recipe: a lantern between planks, glass panes at the sides, planks around wheat
+  (`PLP` / `G G` / `PWP`), unlocked by an egg.
 
 ### Crossbreeding and hybrid crops
 

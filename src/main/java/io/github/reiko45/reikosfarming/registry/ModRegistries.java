@@ -22,6 +22,7 @@ import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlockEntity;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
 import io.github.reiko45.reikosfarming.catalog.SeedCatalog;
+import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.crossbreeding.CropSticksBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
@@ -53,6 +54,7 @@ import io.github.reiko45.reikosfarming.item.SickleItem;
 import io.github.reiko45.reikosfarming.item.WateringCanItem;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
+import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
@@ -466,6 +468,12 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Bees.APIARY_ITEM) + 1, BeeProducts.ITEMS);
         items.addAll(items.indexOf(Drying.DRYING_RACK_ITEM) + 1, Dairy.MACHINES);
         items.addAll(Dairy.GOODS);
+        // The Smokehouse right after the Drying Rack, and the smoked meat and fish at the end with
+        // the other food. The Nesting Box and Incubator after the Fish Feeder, with the other
+        // things for farm animals.
+        items.add(items.indexOf(Drying.DRYING_RACK_ITEM) + 1, Smokehouse.SMOKEHOUSE_ITEM);
+        items.addAll(Smokehouse.GOODS);
+        items.addAll(items.indexOf(FishPonds.FISH_FEEDER_ITEM) + 1, ChickenCoop.ITEMS);
         // The Windmill, Mill Shaft and Grain Mill, and the Fermentation Crock, after the Wine Press: more blocks that turn
         // crops into food. Flour and the crock's pickles, vinegar and wine at the end with the other food.
         items.addAll(items.indexOf(Vineyard.WINE_PRESS_ITEM) + 1, Fermentation.BLOCK_ITEMS);
@@ -513,6 +521,8 @@ public final class ModRegistries {
         IndoorFarming.register(modEventBus);
         CompostTea.register(modEventBus);
         Vineyard.register(modEventBus);
+        Smokehouse.register(modEventBus);
+        ChickenCoop.register(modEventBus);
         Milling.register(modEventBus);
         Fermentation.register(modEventBus);
         Textiles.register(modEventBus);

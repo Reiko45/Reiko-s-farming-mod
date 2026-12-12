@@ -1,5 +1,8 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.coop.ChickenCoop;
+import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
+import io.github.reiko45.reikosfarming.smokehouse.SmokehouseRecipe;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.textiles.WeavingRecipe;
 import io.github.reiko45.reikosfarming.vineyard.PressingRecipe;
@@ -448,6 +451,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         fishPond(output);
         compostTea(output);
         vineyard(output);
+        smokehouse(output);
+        chickenCoop(output);
         milling(output);
         fermentation(output);
         textiles(output);
@@ -671,6 +676,69 @@ public final class ModRecipeProvider extends RecipeProvider {
     private static void dry(RecipeOutput output, String name, Ingredient ingredient, ItemLike result, int ticks) {
         output.accept(ReikosFarming.id("drying/" + name),
                 new DryingRecipe("", CookingBookCategory.FOOD, ingredient, new ItemStack(result), 0.0F, ticks), null);
+    }
+
+    /** The Smokehouse, and what smokes in it. */
+    private static void smokehouse(RecipeOutput output) {
+        // A plank shed with a brick chimney, and chains inside to hang the meat on.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Smokehouse.SMOKEHOUSE_ITEM.get())
+                .pattern(" B ")
+                .pattern("PCP")
+                .pattern("PPP")
+                .define('B', Items.BRICK)
+                .define('C', Items.CHAIN)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_campfire", has(Items.CAMPFIRE))
+                .unlockedBy("has_raw_meat", has(Tags.Items.FOODS_RAW_MEAT))
+                .unlockedBy("has_raw_fish", has(Tags.Items.FOODS_RAW_FISH))
+                .save(output);
+
+        // What smokes into what: meat in two minutes, fish (thinner) in a minute and a half.
+        smoke(output, "smoked_ham", Ingredient.of(Items.PORKCHOP), Smokehouse.SMOKED_HAM.get(), 2400);
+        smoke(output, "smoked_brisket", Ingredient.of(Items.BEEF), Smokehouse.SMOKED_BRISKET.get(), 2400);
+        smoke(output, "smoked_chicken", Ingredient.of(Items.CHICKEN), Smokehouse.SMOKED_CHICKEN.get(), 2400);
+        smoke(output, "smoked_mutton", Ingredient.of(Items.MUTTON), Smokehouse.SMOKED_MUTTON.get(), 2400);
+        smoke(output, "smoked_rabbit", Ingredient.of(Items.RABBIT), Smokehouse.SMOKED_RABBIT.get(), 2400);
+        smoke(output, "smoked_cod", Ingredient.of(Items.COD), Smokehouse.SMOKED_COD.get(), 1800);
+        smoke(output, "smoked_salmon", Ingredient.of(Items.SALMON), Smokehouse.SMOKED_SALMON.get(), 1800);
+        // Any other raw fish (tropical fish, or other mods' fish) smokes into plain Smoked Fish.
+        // Pufferfish is left out: smoking doesn't make it safe.
+        smoke(output, "smoked_fish", DifferenceIngredient.of(Ingredient.of(Tags.Items.FOODS_RAW_FISH),
+                Ingredient.of(Items.COD, Items.SALMON, Items.PUFFERFISH)), Smokehouse.SMOKED_FISH.get(), 1800);
+    }
+
+    /**
+     * A Smokehouse recipe, {@code smokehouse/<name>}. Written straight out, like {@link #dry}, with
+     * no recipe book advancement.
+     */
+    private static void smoke(RecipeOutput output, String name, Ingredient ingredient, ItemLike result, int ticks) {
+        output.accept(ReikosFarming.id("smokehouse/" + name),
+                new SmokehouseRecipe("", CookingBookCategory.FOOD, ingredient, new ItemStack(result), 0.0F, ticks), null);
+    }
+
+    /** The Nesting Box and the Incubator. */
+    private static void chickenCoop(RecipeOutput output) {
+        // A roofed plank box with wheat straw in the bottom.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ChickenCoop.NESTING_BOX_ITEM.get())
+                .pattern("PPP")
+                .pattern("P P")
+                .pattern("PWP")
+                .define('P', ItemTags.PLANKS)
+                .define('W', Items.WHEAT)
+                .unlockedBy("has_egg", has(Items.EGG))
+                .unlockedBy("has_feather", has(Items.FEATHER))
+                .save(output);
+        // Glass sides on a straw bed, and a lantern under the lid to keep the eggs warm.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ChickenCoop.INCUBATOR_ITEM.get())
+                .pattern("PLP")
+                .pattern("G G")
+                .pattern("PWP")
+                .define('P', ItemTags.PLANKS)
+                .define('L', Items.LANTERN)
+                .define('G', Tags.Items.GLASS_PANES)
+                .define('W', Items.WHEAT)
+                .unlockedBy("has_egg", has(Items.EGG))
+                .save(output);
     }
 
     /** One of HarvestCraft's items. Data generation runs with HarvestCraft loaded, so it must be there. */

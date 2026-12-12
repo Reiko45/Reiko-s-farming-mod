@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:smokehouse",
+  "category": "food",
+  "cookingtime": 1800,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "minecraft:salmon"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:smoked_salmon"
+  }
+}

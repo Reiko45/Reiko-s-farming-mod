@@ -1,5 +1,11 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.coop.ChickenCoop;
+import io.github.reiko45.reikosfarming.coop.IncubatorBlock;
+import io.github.reiko45.reikosfarming.coop.IncubatorBlockEntity;
+import io.github.reiko45.reikosfarming.coop.NestingBoxBlock;
+import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
+import io.github.reiko45.reikosfarming.smokehouse.SmokehouseBlock;
 import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
 import io.github.reiko45.reikosfarming.textiles.LoomCloth;
 import io.github.reiko45.reikosfarming.textiles.RopeBlock;
@@ -273,6 +279,9 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         wormComposter();
         grapeTrellis();
         winePress();
+        smokehouse();
+        nestingBox();
+        incubator();
         windmill();
         grainMill();
         fermentationCrock();
@@ -697,6 +706,157 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .modelFile(feeders[state.getValue(FishFeederBlock.FILLED) ? 1 : 0])
                 .build());
         simpleBlockItem(FishPonds.FISH_FEEDER.get(), feeders[1]);
+    }
+
+    /**
+     * Smokehouse: a little shed of sooty boards on a plank floor, with a slatted door, a plank roof
+     * and a brick chimney at the back, standing on four stone legs that reach down to the logs of
+     * the campfire under it. Inside, two rails run across under the roof; the meat and fish hanging
+     * from them are drawn by SmokehouseRenderer, and show through the bars of the door. The item
+     * has no legs.
+     */
+    private void smokehouse() {
+        ModelFile house = smokehouseModel("smokehouse", true);
+        getVariantBuilder(Smokehouse.SMOKEHOUSE.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(house)
+                .rotationY(yRotation(state.getValue(SmokehouseBlock.FACING)))
+                .build());
+        simpleBlockItem(Smokehouse.SMOKEHOUSE.get(), smokehouseModel("smokehouse_inventory", false));
+    }
+
+    private ModelFile smokehouseModel(String name, boolean legs) {
+        var house = models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/smokehouse_wall"))
+                .texture("wall", modLoc("block/smokehouse_wall"))
+                .texture("door", modLoc("block/smokehouse_door"))
+                .texture("roof", mcLoc("block/dark_oak_planks"))
+                .texture("chimney", mcLoc("block/bricks"))
+                .texture("rail", mcLoc("block/stripped_dark_oak_log"))
+                .texture("stone", mcLoc("block/stone_bricks"))
+                .renderType("cutout");
+        box(house, 1, 0, 1, 15, 1, 15, "#wall");
+        box(house, 1, 1, 1, 3, 13, 15, "#wall");
+        box(house, 13, 1, 1, 15, 13, 15, "#wall");
+        box(house, 3, 1, 13, 13, 13, 15, "#wall");
+        // The door: solid boards below, bars above to let the smoke out (and show what's inside).
+        house.element().from(3, 1, 1).to(13, 13, 2)
+                .allFaces((side, face) -> face.texture(side.getAxis() == Direction.Axis.Z ? "#door" : "#wall"))
+                .end();
+        box(house, 0, 13, 0, 16, 14, 16, "#roof");
+        box(house, 2, 14, 2, 14, 15, 14, "#roof");
+        box(house, 3, 11.5F, 5, 13, 12.5F, 6, "#rail");
+        box(house, 3, 11.5F, 9.5F, 13, 12.5F, 10.5F, "#rail");
+        // The chimney rises above the block, so its faces are given their part of the texture by hand.
+        house.element().from(3, 14, 10).to(6, 19, 13)
+                .allFaces((side, face) -> face.texture("#chimney").uvs(5, side.getAxis().isVertical() ? 5 : 3, 8, 8))
+                .end();
+        if (legs) {
+            // Down to the top of a campfire's logs, seven sixteenths up the block below.
+            for (float x : new float[] {1, 13}) {
+                for (float z : new float[] {1, 13}) {
+                    house.element().from(x, -9, z).to(x + 2, 0, z + 2)
+                            .allFaces((side, face) -> face.texture("#stone").uvs(4, side.getAxis().isVertical() ? 4 : 2, 6, side.getAxis().isVertical() ? 6 : 11))
+                            .end();
+                }
+            }
+        }
+        return house;
+    }
+
+    /**
+     * Nesting Box: a roofed plank cubby, open at the front, with straw in the bottom and up to three
+     * eggs in the straw.
+     */
+    private void nestingBox() {
+        float[][] eggs = {{4.5F, 5.5F}, {8.5F, 4.5F}, {9.5F, 8.5F}};
+        ModelFile[] models = new ModelFile[NestingBoxBlock.EGGS.getPossibleValues().size()];
+        for (int count = 0; count < models.length; count++) {
+            var nest = models().getBuilder(count == 0 ? "nesting_box" : "nesting_box_eggs" + count)
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", mcLoc("block/spruce_planks"))
+                    .texture("wood", mcLoc("block/spruce_planks"))
+                    .texture("roof", mcLoc("block/dark_oak_planks"))
+                    .texture("straw_top", mcLoc("block/hay_block_top"))
+                    .texture("straw_side", mcLoc("block/hay_block_side"))
+                    .texture("egg", modLoc("block/nest_egg"));
+            box(nest, 1, 0, 1, 15, 1, 15, "#wood");
+            box(nest, 1, 1, 1, 3, 12, 15, "#wood");
+            box(nest, 13, 1, 1, 15, 12, 15, "#wood");
+            box(nest, 3, 1, 13, 13, 12, 15, "#wood");
+            box(nest, 3, 1, 1, 13, 3.5F, 3, "#wood");
+            box(nest, 0, 12, 0, 16, 14, 16, "#roof");
+            nest.element().from(3, 1, 3).to(13, 3, 13)
+                    .allFaces((side, face) -> face.texture(side == Direction.UP ? "#straw_top" : "#straw_side"))
+                    .end();
+            for (int egg = 0; egg < count; egg++) {
+                box(nest, eggs[egg][0], 3, eggs[egg][1], eggs[egg][0] + 2.5F, 6, eggs[egg][1] + 2.5F, "#egg");
+            }
+            models[count] = nest;
+        }
+        getVariantBuilder(ChickenCoop.NESTING_BOX.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models[state.getValue(NestingBoxBlock.EGGS)])
+                .rotationY(yRotation(state.getValue(NestingBoxBlock.FACING)))
+                .build());
+        simpleBlockItem(ChickenCoop.NESTING_BOX.get(), models[2]);
+    }
+
+    /**
+     * Incubator: a plank base with a straw bed, glass sides between four posts, and a plank lid with
+     * a lamp hanging under it that glows while there are eggs inside. Up to four eggs sit in the straw.
+     */
+    private void incubator() {
+        float[][] eggs = {{3.5F, 3.5F}, {10, 10}, {10, 3.5F}, {3.5F, 10}};
+        ModelFile[] models = new ModelFile[IncubatorBlockEntity.SLOTS + 1];
+        for (int count = 0; count < models.length; count++) {
+            var incubator = models().getBuilder(count == 0 ? "incubator" : "incubator_eggs" + count)
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", mcLoc("block/spruce_planks"))
+                    .texture("wood", mcLoc("block/spruce_planks"))
+                    .texture("post", mcLoc("block/stripped_spruce_log"))
+                    .texture("glass", modLoc("block/incubator_glass"))
+                    .texture("lamp", mcLoc(count > 0 ? "block/redstone_lamp_on" : "block/redstone_lamp"))
+                    .texture("knob", mcLoc("block/iron_block"))
+                    .texture("straw_top", mcLoc("block/hay_block_top"))
+                    .texture("straw_side", mcLoc("block/hay_block_side"))
+                    .texture("egg", modLoc("block/nest_egg"))
+                    .renderType("translucent");
+            box(incubator, 1, 0, 1, 15, 3, 15, "#wood");
+            incubator.element().from(2, 3, 2).to(14, 4, 14)
+                    .allFaces((side, face) -> face.texture(side == Direction.UP ? "#straw_top" : "#straw_side"))
+                    .end();
+            for (float x : new float[] {1, 14}) {
+                for (float z : new float[] {1, 14}) {
+                    box(incubator, x, 3, z, x + 1, 11, z + 1, "#post");
+                }
+            }
+            // Glass on all four sides, drawn on both faces so it shows from inside too.
+            pane(incubator, 2, 1, 14, 2, Direction.NORTH, Direction.SOUTH);
+            pane(incubator, 2, 14, 14, 15, Direction.NORTH, Direction.SOUTH);
+            pane(incubator, 1, 2, 2, 14, Direction.WEST, Direction.EAST);
+            pane(incubator, 14, 2, 15, 14, Direction.WEST, Direction.EAST);
+            box(incubator, 1, 11, 1, 15, 13, 15, "#wood");
+            box(incubator, 7.5F, 10, 7.5F, 8.5F, 11, 8.5F, "#knob");
+            box(incubator, 6, 8, 6, 10, 10, 10, "#lamp");
+            box(incubator, 7, 13, 7, 9, 14, 9, "#knob");
+            for (int egg = 0; egg < count; egg++) {
+                box(incubator, eggs[egg][0], 4, eggs[egg][1], eggs[egg][0] + 2.5F, 7, eggs[egg][1] + 2.5F, "#egg");
+            }
+            models[count] = incubator;
+        }
+        getVariantBuilder(ChickenCoop.INCUBATOR.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models[state.getValue(IncubatorBlock.EGGS)])
+                .rotationY(yRotation(state.getValue(IncubatorBlock.FACING)))
+                .build());
+        simpleBlockItem(ChickenCoop.INCUBATOR.get(), models[2]);
+    }
+
+    /** One of the Incubator's glass panes, from y 3 to 11, with glass on its two broad faces only. */
+    private static void pane(BlockModelBuilder model, float x1, float z1, float x2, float z2, Direction face1, Direction face2) {
+        model.element().from(x1, 3, z1).to(x2, 11, z2)
+                .face(face1).texture("#glass").end()
+                .face(face2).texture("#glass").end()
+                .end();
     }
 
     /**

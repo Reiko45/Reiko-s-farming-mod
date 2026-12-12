@@ -115,6 +115,11 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.apiary")) + 1, Component.translatable(KEY + "tools.beeswax"));
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.drying_rack")) + 1,
                 List.of(Component.translatable(KEY + "tools.butter_churn"), Component.translatable(KEY + "tools.cheese_press")));
+        // The Smokehouse right after the Drying Rack, and the Nesting Box and Incubator after the
+        // Fish Feeder, with the other blocks for farm animals.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.drying_rack")) + 1, Component.translatable(KEY + "tools.smokehouse"));
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.fish_feeder")) + 1,
+                List.of(Component.translatable(KEY + "tools.nesting_box"), Component.translatable(KEY + "tools.incubator")));
         // The Windmill and the Fermentation Crock after the vineyard, whose juice the crock turns into wine.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.vineyard")) + 1,
                 List.of(Component.translatable(KEY + "tools.windmill"), Component.translatable(KEY + "tools.fermentation_crock")));

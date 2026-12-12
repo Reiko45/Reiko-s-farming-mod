@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.textiles.FiberKind;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import net.minecraft.resources.ResourceLocation;
@@ -223,6 +224,12 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.CHEESE).add(Dairy.AGED_CHEESE.get());
         tag(Tags.Items.FOODS).add(Dairy.AGED_CHEESE.get());
 
+        // Smoked meat and fish count as cooked meat and fish to other mods, keep in Produce Crates,
+        // and Smoked Ham goes in HarvestCraft's cooked pork tag, which a few of its recipes ask for.
+        Smokehouse.SMOKED_MEAT.forEach(item -> tag(Tags.Items.FOODS_COOKED_MEAT).add(item.get()));
+        Smokehouse.SMOKED_FISHES.forEach(item -> tag(Tags.Items.FOODS_COOKED_FISH).add(item.get()));
+        Smokehouse.GOODS.forEach(item -> tag(ModTags.Items.CRATE_STORABLE).add(item.get()));
+        tag(common("cookedpork")).add(Smokehouse.SMOKED_HAM.get());
         // Flour goes in the tag HarvestCraft's dough and baking ask for, and keeps in Produce Crates.
         tag(common("flour")).add(Milling.FLOUR.get());
         tag(ModTags.Items.CRATE_STORABLE).add(Milling.FLOUR.get());
