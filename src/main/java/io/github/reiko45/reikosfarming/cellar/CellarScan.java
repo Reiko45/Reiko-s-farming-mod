@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.cellar;
 
+import io.github.reiko45.reikosfarming.dairy.AgedCheeseWheelBlock;
 import io.github.reiko45.reikosfarming.dairy.CheeseWheelBlock;
 import io.github.reiko45.reikosfarming.ferment.FermentationCrockBlock;
 import io.github.reiko45.reikosfarming.greenhouse.GreenhouseScan;
@@ -32,7 +33,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * @param around      the blocks around the air (walls, and what stands in the room), as {@link BlockPos#asLong()}
  * @param earth       how many of the solid blocks around it are earth or stone
  * @param walls       how many solid blocks around it count at all (whole blocks with no block entity)
- * @param cheese      Cheese Wheels in the room
+ * @param cheese      Cheese Wheels in the room, aged ones too
  * @param crocks      Fermentation Crocks in the room
  * @param shelves     Cellar Shelves in the room
  */
@@ -137,7 +138,7 @@ public record CellarScan(CellarStatus status, Problem problem, @Nullable BlockPo
         while (iterator.hasNext()) {
             pos.set(iterator.nextLong());
             BlockState state = level.getBlockState(pos);
-            if (state.getBlock() instanceof CheeseWheelBlock) {
+            if (state.getBlock() instanceof CheeseWheelBlock || state.getBlock() instanceof AgedCheeseWheelBlock) {
                 cheese++;
             } else if (state.getBlock() instanceof FermentationCrockBlock) {
                 crocks++;
