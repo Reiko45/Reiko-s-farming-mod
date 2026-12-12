@@ -6,6 +6,8 @@ import io.github.reiko45.reikosfarming.client.DryingRackRenderer;
 import io.github.reiko45.reikosfarming.client.SmokehouseRenderer;
 import io.github.reiko45.reikosfarming.client.WindmillRenderer;
 import io.github.reiko45.reikosfarming.mill.Milling;
+import io.github.reiko45.reikosfarming.client.FarmDogModel;
+import io.github.reiko45.reikosfarming.client.FarmDogRenderer;
 import io.github.reiko45.reikosfarming.client.FarmGolemModel;
 import io.github.reiko45.reikosfarming.client.FarmGolemRenderer;
 import io.github.reiko45.reikosfarming.client.FarmSignRenderer;
@@ -19,6 +21,7 @@ import io.github.reiko45.reikosfarming.catalog.ClientCatalog;
 import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
+import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
@@ -87,6 +90,11 @@ public final class ReikosFarmingClient {
                 event.registerLayerDefinition(FarmGolemModel.LAYER, FarmGolemModel::createBodyLayer));
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerEntityRenderer(FarmGolems.ENTITY.get(), FarmGolemRenderer::new));
+        // The Farm Dog's model, in its coat and collar.
+        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
+                event.registerLayerDefinition(FarmDogModel.LAYER, FarmDogModel::createBodyLayer));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerEntityRenderer(FarmDogs.ENTITY.get(), FarmDogRenderer::new));
         // The Windmill's sails.
         modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
                 event.registerLayerDefinition(WindmillRenderer.LAYER, WindmillRenderer::createLayer));

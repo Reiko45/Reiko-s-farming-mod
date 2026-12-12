@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import java.util.stream.Stream;
 import net.minecraft.core.HolderLookup;
@@ -29,11 +30,13 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
                         .add(LootItem.lootTableItem(Items.WHEAT)
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F))))));
+        // A Farm Dog drops nothing, as wolves don't.
+        add(FarmDogs.ENTITY.get(), LootTable.lootTable());
     }
 
     @Override
     protected Stream<EntityType<?>> getKnownEntityTypes() {
-        return Stream.of(FarmGolems.ENTITY.get());
+        return Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get());
     }
 
     /** Golems are "misc" mobs, which vanilla expects to have no loot table unless it knows them. */
