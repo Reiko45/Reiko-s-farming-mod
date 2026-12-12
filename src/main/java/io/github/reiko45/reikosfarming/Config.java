@@ -228,6 +228,15 @@ public final class Config {
                     "babies included. It still feeds the babies, so they grow up faster.")
             .defineInRange("troughAnimalLimit", 16, 2, 256);
 
+    public static final ModConfigSpec.IntValue SHEARING_STATION_RADIUS = BUILDER
+            .comment("How far a Shearing Station reaches to each side, in blocks: 6 shears the sheep in a 13x13 pen,",
+                    "on its own level and two blocks up or down, like a Feeding Trough.")
+            .defineInRange("shearingStationRadius", 6, 1, 16);
+
+    public static final ModConfigSpec.IntValue SHEARING_STATION_INTERVAL = BUILDER
+            .comment("Ticks between the sheep a Shearing Station shears, one at a time. 40 is two seconds.")
+            .defineInRange("shearingStationInterval", 40, 1, 1200);
+
     public static final ModConfigSpec.IntValue SILO_CAPACITY = BUILDER
             .comment("How many crops each Silo block holds, and how much Animal Feed. A silo three blocks tall holds three times this.")
             .defineInRange("siloCapacity", 256, 16, 100_000);
@@ -353,6 +362,11 @@ public final class Config {
             .comment("Cheese Wheels age twice as fast at this light level or darker, like in a cellar. Open sky counts as light 15",
                     "by day and by night, so a cellar needs a roof.")
             .defineInRange("cheeseCellarMaxLight", 7, 0, 15);
+
+    public static final ModConfigSpec.IntValue GOAT_MILK_REFILL_TIME = BUILDER
+            .comment("Ticks a milked goat takes to have milk again by itself. Grazing (one Animal Feed, from a Feeding Trough",
+                    "or by hand) fills it up at once. 6000 is five minutes; 0 lets goats be milked any time, like cows.")
+            .defineInRange("goatMilkRefillTime", 6000, 0, 240000);
 
     public static final ModConfigSpec.IntValue NESTING_BOX_RADIUS = BUILDER
             .comment("How far from a Nesting Box hens lay their eggs in it instead of on the ground, in blocks.")

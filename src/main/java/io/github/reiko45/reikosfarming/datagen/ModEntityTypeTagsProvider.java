@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.pond.FishPonds;
+import io.github.reiko45.reikosfarming.shearing.Shearing;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -30,5 +31,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         tag(FarmDogs.HERDS).add(EntityType.COW, EntityType.MOOSHROOM, EntityType.SHEEP, EntityType.PIG, EntityType.CHICKEN);
         // Animals that raid the crops, which a working Farm Dog chases out of its field.
         tag(FarmDogs.CHASES).add(EntityType.RABBIT, EntityType.FOX);
+        // Animals a Shearing Station shears. Not mooshrooms, which shearing turns into cows.
+        tag(Shearing.SHEARS).add(EntityType.SHEEP);
     }
 }

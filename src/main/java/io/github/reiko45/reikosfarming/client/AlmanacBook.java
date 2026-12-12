@@ -138,6 +138,9 @@ public final class AlmanacBook {
         // The Oil Press after the Windmill that can turn it, and maple tapping after the Fermentation Crock.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.windmill")) + 1, Component.translatable(KEY + "tools.oil_press"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fermentation_crock")) + 1, Component.translatable(KEY + "tools.maple"));
+        // Goats and the Shearing Station after the Feeding Trough they graze at.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.feeding_trough")) + 1,
+                List.of(Component.translatable(KEY + "tools.goats"), Component.translatable(KEY + "tools.shearing_station")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

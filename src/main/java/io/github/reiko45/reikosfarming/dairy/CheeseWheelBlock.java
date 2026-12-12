@@ -1,15 +1,18 @@
 package io.github.reiko45.reikosfarming.dairy;
 
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import java.util.List;
+import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
@@ -54,9 +57,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *
  * <p>Right-click it with Beeswax to seal it, or with an empty hand to see how far along it is. Broken,
  * it keeps its stage and wax.
+ *
+ * <p>A Goat Cheese Wheel (pressed from goat milk) is the same block with its own aged wheel.
  */
 public class CheeseWheelBlock extends Block {
-    public static final MapCodec<CheeseWheelBlock> CODEC = simpleCodec(CheeseWheelBlock::new);
+    public static final MapCodec<CheeseWheelBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            BuiltInRegistries.BLOCK.byNameCodec().fieldOf("aged_wheel").forGetter(wheel -> wheel.agedWheel.get()),
+            propertiesCodec()
+    ).apply(instance, (aged, properties) -> new CheeseWheelBlock(properties, () -> aged)));
     /** Stages a fresh wheel goes through before it is aged. */
     public static final int MAX_AGE = 3;
     public static final IntegerProperty AGE = IntegerProperty.create("age", 0, MAX_AGE);
@@ -80,8 +88,12 @@ public class CheeseWheelBlock extends Block {
 
     private static final VoxelShape SHAPE = shape(0, 1);
 
-    public CheeseWheelBlock(Properties properties) {
+    /** What it becomes once it has aged. */
+    private final Supplier<? extends Block> agedWheel;
+
+    public CheeseWheelBlock(Properties properties, Supplier<? extends Block> agedWheel) {
         super(properties);
+        this.agedWheel = agedWheel;
         registerDefaultState(stateDefinition.any().setValue(AGE, 0).setValue(WAXED, false));
     }
 
@@ -149,13 +161,19 @@ public class CheeseWheelBlock extends Block {
         }
     }
 
-    /** Ages the wheel at {@code pos} one stage, or turns it into an Aged Cheese Wheel after its last stage. */
+    /** What this wheel becomes once it has aged. */
+    public Block agedWheel() {
+        return agedWheel.get();
+    }
+
+    /** Ages the wheel at {@code pos} one stage, or turns it into its aged wheel after its last stage. */
     public static void age(Level level, BlockPos pos, BlockState state) {
         if (state.getValue(AGE) < MAX_AGE) {
             level.setBlock(pos, state.setValue(AGE, state.getValue(AGE) + 1), Block.UPDATE_CLIENTS);
-        } else {
-            level.setBlock(pos, Dairy.AGED_CHEESE_WHEEL.get().defaultBlockState(), Block.UPDATE_ALL);
-            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(Dairy.AGED_CHEESE_WHEEL.get().defaultBlockState()));
+        } else if (state.getBlock() instanceof CheeseWheelBlock wheel) {
+            BlockState aged = wheel.agedWheel().defaultBlockState();
+            level.setBlock(pos, aged, Block.UPDATE_ALL);
+            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(aged));
         }
     }
 
@@ -249,6 +267,6 @@ public class CheeseWheelBlock extends Block {
         if (Boolean.TRUE.equals(waxed)) {
             tooltip.add(Component.translatable("block.reikosfarming.cheese_wheel.waxed_tooltip").withStyle(ChatFormatting.GOLD));
         }
-        tooltip.add(Component.translatable("block.reikosfarming.cheese_wheel.hint").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable(getDescriptionId() + ".hint").withStyle(ChatFormatting.GRAY));
     }
 }

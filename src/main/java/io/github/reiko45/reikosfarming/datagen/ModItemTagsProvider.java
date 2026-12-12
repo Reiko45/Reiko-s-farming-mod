@@ -199,7 +199,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
             tag(ItemTags.CHICKEN_FOOD).add(kind.seeds());
         }
         // Cloth from the loom. A Harvest Sack and a painting's canvas take either.
-        tag(Textiles.CLOTH_TAG).add(Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get());
+        tag(Textiles.CLOTH_TAG).add(Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get(), Textiles.WOOLEN_CLOTH.get());
         // Indigo, madder and weld join the shared crop and seed tags (which pair them for the Seed Maker and the Almanac);
         // their seeds feed chickens. A Dye Vat colours cloth and Harvest Sacks.
         for (DyePlant plant : DyePlant.values()) {
@@ -211,7 +211,8 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
             tag(Tags.Items.SEEDS).addTag(seed);
             tag(ItemTags.CHICKEN_FOOD).add(plant.seeds());
         }
-        tag(Dyeing.VAT_DYEABLE).addTag(Textiles.CLOTH_TAG).add(Textiles.HARVEST_SACK.get());
+        // A Dye Vat also recolours wool and carpets, four to a dye, swapping in the block of the bath's colour.
+        tag(Dyeing.VAT_DYEABLE).addTag(Textiles.CLOTH_TAG).add(Textiles.HARVEST_SACK.get()).addTag(ItemTags.WOOL).addTag(ItemTags.WOOL_CARPETS);
         // What cures on a Cellar Shelf in a root cellar: root vegetables, apples, squash and cabbage, this mod's root
         // hybrids, and HarvestCraft's when it's there. Only plain food without side effects cures (see CellarShelfBlockEntity).
         var cellarProduce = tag(RootCellars.CELLAR_PRODUCE).add(Items.POTATO, Items.CARROT, Items.BEETROOT, Items.APPLE);
@@ -251,8 +252,15 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Dairy.DAIRY_MILK).addTag(Tags.Items.BUCKETS_MILK);
         // Our Butter and Aged Cheese go in the tags HarvestCraft's recipes ask for butter and cheese by.
         tag(ModTags.Items.BUTTER).add(Dairy.BUTTER.get());
-        tag(ModTags.Items.CHEESE).add(Dairy.AGED_CHEESE.get());
-        tag(Tags.Items.FOODS).add(Dairy.AGED_CHEESE.get());
+        tag(ModTags.Items.CHEESE).add(Dairy.AGED_CHEESE.get(), Dairy.GOAT_CHEESE.get());
+        tag(Tags.Items.FOODS).add(Dairy.AGED_CHEESE.get(), Dairy.GOAT_CHEESE.get());
+        // Goat milk is milk to every recipe and machine that asks for a bucket of milk by tag, HarvestCraft's
+        // (c:milk) included. Four buckets of it press into Goat Cheese.
+        tag(Tags.Items.BUCKETS_MILK).add(Dairy.GOAT_MILK_BUCKET.get());
+        tag(Tags.Items.DRINKS_MILK).add(Dairy.GOAT_MILK_BUCKET.get());
+        tag(common("milk/goatmilk")).add(Dairy.GOAT_MILK_BUCKET.get());
+        tag(ModTags.Items.MILK).addTag(common("milk/goatmilk"));
+        tag(Dairy.GOAT_MILK).add(Dairy.GOAT_MILK_BUCKET.get());
 
         // Smoked meat and fish count as cooked meat and fish to other mods, keep in Produce Crates,
         // and Smoked Ham goes in HarvestCraft's cooked pork tag, which a few of its recipes ask for.

@@ -54,6 +54,9 @@ import io.github.reiko45.reikosfarming.dairy.ButterChurnBlock;
 import io.github.reiko45.reikosfarming.dairy.CheesePressBlock;
 import io.github.reiko45.reikosfarming.dairy.CheeseWheelBlock;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
+import io.github.reiko45.reikosfarming.shearing.Shearing;
+import io.github.reiko45.reikosfarming.shearing.ShearingStationBlock;
+import net.minecraft.world.level.block.Block;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.drying.DryingRackBlock;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
@@ -285,6 +288,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         butterChurn();
         cheesePress();
         cheeseWheels();
+        shearingStation();
         fishFeeder();
         indoorFarming();
         compostTea();
@@ -644,22 +648,29 @@ public final class ModBlockStateProvider extends BlockStateProvider {
      * waxed; an aged wheel has a deep orange rind, and shows its cut face once slices are cut off.
      */
     private void cheeseWheels() {
-        ModelFile fresh = cheeseWheel("cheese_wheel", "cheese_wheel", 0, 1);
-        ModelFile waxed = cheeseWheel("cheese_wheel_waxed", "cheese_wheel_waxed", 0, 1);
-        getVariantBuilder(Dairy.CHEESE_WHEEL.get()).forAllStates(state -> ConfiguredModel.builder()
+        cheeseWheels(Dairy.CHEESE_WHEEL.get(), Dairy.AGED_CHEESE_WHEEL.get(), "cheese_wheel");
+        // Goat cheese: a chalk-white wheel that ages under a grey, bloomy rind.
+        cheeseWheels(Dairy.GOAT_CHEESE_WHEEL.get(), Dairy.AGED_GOAT_CHEESE_WHEEL.get(), "goat_cheese_wheel");
+    }
+
+    /** A fresh wheel ({@code <name>}, waxed or not) and its aged wheel ({@code aged_<name>}, whole or cut). */
+    private void cheeseWheels(Block freshBlock, Block agedBlock, String name) {
+        ModelFile fresh = cheeseWheel(name, name, 0, 1);
+        ModelFile waxed = cheeseWheel(name + "_waxed", name + "_waxed", 0, 1);
+        getVariantBuilder(freshBlock).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(state.getValue(CheeseWheelBlock.WAXED) ? waxed : fresh)
                 .build());
-        simpleBlockItem(Dairy.CHEESE_WHEEL.get(), fresh);
+        simpleBlockItem(freshBlock, fresh);
 
         ModelFile[] aged = new ModelFile[AgedCheeseWheelBlock.SLICES];
         for (int cut = 0; cut < AgedCheeseWheelBlock.SLICES; cut++) {
-            aged[cut] = cheeseWheel(cut == 0 ? "aged_cheese_wheel" : "aged_cheese_wheel_cut" + cut, "aged_cheese_wheel", cut,
+            aged[cut] = cheeseWheel(cut == 0 ? "aged_" + name : "aged_" + name + "_cut" + cut, "aged_" + name, cut,
                     AgedCheeseWheelBlock.SLICES);
         }
-        getVariantBuilder(Dairy.AGED_CHEESE_WHEEL.get()).forAllStates(state -> ConfiguredModel.builder()
+        getVariantBuilder(agedBlock).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(aged[state.getValue(AgedCheeseWheelBlock.CUT)])
                 .build());
-        simpleBlockItem(Dairy.AGED_CHEESE_WHEEL.get(), aged[0]);
+        simpleBlockItem(agedBlock, aged[0]);
     }
 
     /** A wheel with {@code cut} of {@code slices} slices cut off its west side, textured {@code block/<textures>_top}, {@code _side} and {@code _inner}. */
@@ -670,7 +681,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .texture("top", modLoc("block/" + textures + "_top"))
                 .texture("side", modLoc("block/" + textures + "_side"));
         if (cut > 0) {
-            wheel.texture("inner", modLoc("block/aged_cheese_wheel_inner"));
+            wheel.texture("inner", modLoc("block/" + textures + "_inner"));
         }
         float cutX = CheeseWheelBlock.cutX(cut, slices);
         boolean first = true;
@@ -691,6 +702,55 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                     .end();
         }
         return wheel;
+    }
+
+    /**
+     * Shearing Station: a wool bin in the Feeding Trough's planks, open at a low front, with a stripped-log post at the
+     * back. An iron arm on top of the post holds a hook, where a pair of shears hangs once it has some. Wool piles up
+     * in the bin. Built facing north and turned to face the player who placed it.
+     */
+    private void shearingStation() {
+        ModelFile[][] models = new ModelFile[2][3];
+        for (int shears = 0; shears < 2; shears++) {
+            for (int wool = 0; wool < 3; wool++) {
+                var station = models().getBuilder("shearing_station" + (shears == 1 ? "_shears" : "") + (wool > 0 ? "_wool" + wool : ""))
+                        .parent(models().getExistingFile(mcLoc("block/block")))
+                        .texture("particle", modLoc("block/feeding_trough"))
+                        .texture("wood", modLoc("block/feeding_trough"))
+                        .texture("post", mcLoc("block/stripped_spruce_log"))
+                        .texture("iron", mcLoc("block/iron_block"))
+                        .texture("wool", mcLoc("block/white_wool"))
+                        .texture("shears", mcLoc("item/shears"))
+                        .renderType("cutout");
+                // The bin: a floor, a low front and taller back and sides.
+                box(station, 1, 0, 1, 15, 1, 15, "#wood");
+                box(station, 1, 1, 1, 15, 5, 2, "#wood");
+                box(station, 1, 1, 14, 15, 8, 15, "#wood");
+                box(station, 1, 1, 2, 2, 8, 14, "#wood");
+                box(station, 14, 1, 2, 15, 8, 14, "#wood");
+                // The post against the back wall, and the iron arm and hook at its top.
+                box(station, 6.5F, 1, 11, 9.5F, 16, 14, "#post");
+                box(station, 7.5F, 14, 7, 8.5F, 15, 11, "#iron");
+                box(station, 7.5F, 12.5F, 7, 8.5F, 14, 8, "#iron");
+                if (wool > 0) {
+                    box(station, 2, 1, 2, 14, wool == 1 ? 4 : 7, 14, "#wool");
+                }
+                if (shears == 1) {
+                    // The shears, hung by a handle from the hook: a flat picture, seen from the front and the back.
+                    station.element().from(4, 5, 7.5F).to(12, 13, 7.5F)
+                            .shade(false)
+                            .face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#shears").end()
+                            .face(Direction.SOUTH).uvs(16, 0, 0, 16).texture("#shears").end()
+                            .end();
+                }
+                models[shears][wool] = station;
+            }
+        }
+        getVariantBuilder(Shearing.SHEARING_STATION.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models[state.getValue(ShearingStationBlock.HAS_SHEARS) ? 1 : 0][state.getValue(ShearingStationBlock.WOOL)])
+                .rotationY(yRotation(state.getValue(ShearingStationBlock.FACING)))
+                .build());
+        simpleBlockItem(Shearing.SHEARING_STATION.get(), models[1][1]);
     }
 
     /**
@@ -1404,11 +1464,13 @@ public final class ModBlockStateProvider extends BlockStateProvider {
      */
     private void weavingLoom() {
         Map<LoomCloth, ModelFile[]> models = new EnumMap<>(LoomCloth.class);
+        // Built once: building a model of the same name again would add its elements to it a second time.
+        ModelFile bare = loomModel("weaving_loom", null, 0);
         for (LoomCloth cloth : LoomCloth.values()) {
             ModelFile[] stages = new ModelFile[WeavingLoomBlock.MAX_PROGRESS + 1];
             for (int progress = 0; progress <= WeavingLoomBlock.MAX_PROGRESS; progress++) {
                 if (cloth == LoomCloth.NONE || progress == 0) {
-                    stages[progress] = loomModel("weaving_loom", null, 0);
+                    stages[progress] = bare;
                 } else {
                     stages[progress] = loomModel("weaving_loom_" + cloth.getSerializedName() + progress, cloth, progress);
                 }

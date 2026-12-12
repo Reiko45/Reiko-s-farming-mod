@@ -131,7 +131,7 @@ public final class ReikosFarmingClient {
         event.register((stack, tintIndex) -> {
             DyeColor color = Dyeing.colorOf(stack);
             return tintIndex == 0 && color != null ? FastColor.ARGB32.opaque(color.getTextureDiffuseColor()) : -1;
-        }, Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get(), Textiles.HARVEST_SACK.get());
+        }, Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get(), Textiles.WOOLEN_CLOTH.get(), Textiles.HARVEST_SACK.get());
         event.getBlockColors().register((state, level, pos, tintIndex) -> {
             if (state.getValue(DyeVatBlock.DYED)) {
                 return state.getValue(DyeVatBlock.COLOR).getTextureDiffuseColor();

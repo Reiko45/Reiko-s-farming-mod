@@ -3,11 +3,13 @@ package io.github.reiko45.reikosfarming.textiles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -31,6 +33,7 @@ import net.minecraft.world.level.Level;
  * }</pre>
  *
  * <p>The loom checks the fiber it holds against these, so data packs can add more. They stay out of the recipe book.
+ * Coloured fiber (dyed wool) weaves into cloth of its colour.
  */
 public record WeavingRecipe(Ingredient ingredient, int count, int passes, ItemStack result) implements Recipe<SingleRecipeInput> {
     /** Throws of the shuttle a recipe takes when its file doesn't say. */
@@ -54,9 +57,12 @@ public record WeavingRecipe(Ingredient ingredient, int count, int passes, ItemSt
         return ingredient.test(input.item());
     }
 
+    /** The result; coloured like what was woven if that had a colour and the result can take one (blue wool weaves blue cloth). */
     @Override
     public ItemStack assemble(SingleRecipeInput input, HolderLookup.Provider registries) {
-        return result.copy();
+        ItemStack made = result.copy();
+        DyeColor color = Dyeing.colorOf(input.item());
+        return color != null && Dyeing.isDyeable(made) ? Dyeing.dyed(made, color) : made;
     }
 
     @Override

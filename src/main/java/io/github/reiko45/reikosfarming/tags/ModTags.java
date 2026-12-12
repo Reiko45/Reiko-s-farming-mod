@@ -94,6 +94,8 @@ public final class ModTags {
         public static final TagKey<Item> BUTTER = common("butter");
         /** Cheese: HarvestCraft's, and Aged Cheese cut from an Aged Cheese Wheel. */
         public static final TagKey<Item> CHEESE = common("cheese");
+        /** Milk, HarvestCraft's tag: milk buckets, its Fresh Milk, soy milk, and our Goat Milk. Most of its milk recipes take it. */
+        public static final TagKey<Item> MILK = common("milk");
         public static final TagKey<Item> STOCK = common("stock");
         public static final TagKey<Item> COOKING_OIL = common("cookingoil");
         public static final TagKey<Item> COOKED_BEEF = common("cookedbeef");

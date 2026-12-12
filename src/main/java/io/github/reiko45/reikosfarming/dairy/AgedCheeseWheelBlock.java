@@ -1,10 +1,13 @@
 package io.github.reiko45.reikosfarming.dairy;
 
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
+import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -35,7 +38,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * drops itself; broken after cutting, it drops the slices that are left.
  */
 public class AgedCheeseWheelBlock extends Block {
-    public static final MapCodec<AgedCheeseWheelBlock> CODEC = simpleCodec(AgedCheeseWheelBlock::new);
+    public static final MapCodec<AgedCheeseWheelBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            BuiltInRegistries.ITEM.byNameCodec().fieldOf("slice").forGetter(wheel -> wheel.slice.get()),
+            propertiesCodec()
+    ).apply(instance, (slice, properties) -> new AgedCheeseWheelBlock(properties, () -> slice)));
     /** Slices in a whole wheel. */
     public static final int SLICES = 4;
     /** Slices cut off so far (off the west side, like bites out of a cake). */
@@ -49,8 +55,12 @@ public class AgedCheeseWheelBlock extends Block {
         }
     }
 
-    public AgedCheeseWheelBlock(Properties properties) {
+    /** What a slice cut off it is. */
+    private final Supplier<? extends Item> slice;
+
+    public AgedCheeseWheelBlock(Properties properties, Supplier<? extends Item> slice) {
         super(properties);
+        this.slice = slice;
         registerDefaultState(stateDefinition.any().setValue(CUT, 0));
     }
 
@@ -90,7 +100,7 @@ public class AgedCheeseWheelBlock extends Block {
             InteractionHand hand, BlockHitResult hit) {
         // An empty hand cuts a slice (see useWithoutItem), and so does a hand holding the slices cut
         // so far, as the first one often lands in the hand. Anything else is used as normal.
-        return stack.isEmpty() || stack.is(Dairy.AGED_CHEESE.get()) ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+        return stack.isEmpty() || stack.is(slice.get()) ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
                 : ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
     }
 
@@ -112,7 +122,12 @@ public class AgedCheeseWheelBlock extends Block {
         } else {
             level.removeBlock(pos, false);
         }
-        return new ItemStack(Dairy.AGED_CHEESE.get());
+        return state.getBlock() instanceof AgedCheeseWheelBlock wheel ? new ItemStack(wheel.slice()) : ItemStack.EMPTY;
+    }
+
+    /** What a slice cut off this wheel is. */
+    public Item slice() {
+        return slice.get();
     }
 
     // --- Comparators read the slices left, like a cake's
@@ -129,6 +144,6 @@ public class AgedCheeseWheelBlock extends Block {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("block.reikosfarming.aged_cheese_wheel.hint").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable(getDescriptionId() + ".hint").withStyle(ChatFormatting.GRAY));
     }
 }

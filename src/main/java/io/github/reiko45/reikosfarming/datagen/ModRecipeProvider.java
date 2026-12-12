@@ -36,6 +36,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.dairy.ChurningRecipe;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
+import io.github.reiko45.reikosfarming.shearing.Shearing;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.drying.DryingRecipe;
 import io.github.reiko45.reikosfarming.pond.FishPonds;
@@ -456,6 +457,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         drying(output);
         beeProducts(output);
         dairy(output);
+        shearing(output);
         fishPond(output);
         compostTea(output);
         vineyard(output);
@@ -672,6 +674,37 @@ public final class ModRecipeProvider extends RecipeProvider {
         foodCore.accept(ReikosFarming.id("churning/butter_harvestcraft"),
                 new ChurningRecipe(milk, new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "butteritem"), 2),
                         ChurningRecipe.DEFAULT_CHURNS), null);
+
+        // Goat milk makes a cake like milk does (vanilla's cake asks for milk buckets by name), and with HarvestCraft 2
+        // Food Core it pours into eight Fresh Milk, like a bucket of milk.
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, Items.CAKE)
+                .pattern("MMM")
+                .pattern("SES")
+                .pattern("WWW")
+                .define('M', Dairy.GOAT_MILK_BUCKET.get())
+                .define('S', Items.SUGAR)
+                .define('E', Tags.Items.EGGS)
+                .define('W', Items.WHEAT)
+                .unlockedBy("has_goat_milk", has(Dairy.GOAT_MILK_BUCKET.get()))
+                .save(output, ReikosFarming.id("cake_from_goat_milk"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "freshmilkitem"), 8)
+                .requires(Dairy.GOAT_MILK_BUCKET.get())
+                .unlockedBy("has_goat_milk", has(Dairy.GOAT_MILK_BUCKET.get()))
+                .save(foodCore, ReikosFarming.id("fresh_milk_from_goat_milk"));
+    }
+
+    /** The Shearing Station: a plank bin with a stick post and an iron hook for the shears. */
+    private static void shearing(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Shearing.SHEARING_STATION_ITEM.get())
+                .pattern(" RI")
+                .pattern("P P")
+                .pattern("PPP")
+                .define('R', Tags.Items.RODS_WOODEN)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_shears", has(Tags.Items.TOOLS_SHEAR))
+                .unlockedBy("has_wool", has(ItemTags.WOOL))
+                .save(output);
     }
 
     /** A milk bucket or, once there is a Butter Churn about, a piece of butter: one ingredient, so the dish keeps one recipe. */
@@ -934,6 +967,9 @@ public final class ModRecipeProvider extends RecipeProvider {
         // Weaving: three flax into Linen, three cotton into Cotton Cloth, in four throws of the shuttle.
         weave(output, "linen", Ingredient.of(Textiles.fiber("flax")), Textiles.LINEN.get());
         weave(output, "cotton_cloth", Ingredient.of(Textiles.fiber("cotton")), Textiles.COTTON_CLOTH.get());
+        // One wool weaves into two Woolen Cloth, in the sheep's colour.
+        output.accept(ReikosFarming.id("weaving/woolen_cloth"),
+                new WeavingRecipe(Ingredient.of(ItemTags.WOOL), 1, WeavingRecipe.DEFAULT_PASSES, new ItemStack(Textiles.WOOLEN_CLOTH.get(), 2)), null);
     }
 
     private static void dyeing(RecipeOutput output) {
@@ -958,7 +994,8 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
         // Dyed cloth stands in for wool of its colour: six and a stick make a banner, three on three planks a bed.
         for (DyeColor color : DyeColor.values()) {
-            Ingredient cloth = DataComponentIngredient.of(false, Dyeing.DYE_COLOR.get(), color, Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get());
+            Ingredient cloth = DataComponentIngredient.of(false, Dyeing.DYE_COLOR.get(), color, Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get(),
+                    Textiles.WOOLEN_CLOTH.get());
             Item banner = BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(color.getName() + "_banner"));
             Item bed = BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(color.getName() + "_bed"));
             ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, banner)

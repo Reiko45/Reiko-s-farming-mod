@@ -86,6 +86,8 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(BeeProducts.BEESWAX_CANDLE_ITEM.get());
         basicItem(Dairy.BUTTER.get());
         basicItem(Dairy.AGED_CHEESE.get());
+        basicItem(Dairy.GOAT_CHEESE.get());
+        basicItem(Dairy.GOAT_MILK_BUCKET.get());
         basicItem(CompostTea.BUCKET.get());
         Vineyard.PRODUCE.forEach(item -> basicItem(item.get()));
         Smokehouse.GOODS.forEach(item -> basicItem(item.get()));
@@ -95,6 +97,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         Textiles.CROPS.forEach(item -> basicItem(item.get()));
         basicItem(Textiles.LINEN.get());
         basicItem(Textiles.COTTON_CLOTH.get());
+        basicItem(Textiles.WOOLEN_CLOTH.get());
         // Maple sap, syrup, sugar and taffy; cooking oil, olive oil and oil cake.
         MapleTapping.GOODS.forEach(item -> basicItem(item.get()));
         OilPressing.GOODS.forEach(item -> basicItem(item.get()));

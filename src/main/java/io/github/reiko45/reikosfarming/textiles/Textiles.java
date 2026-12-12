@@ -75,6 +75,8 @@ public final class Textiles {
 
     public static final DeferredItem<Item> LINEN = ModRegistries.ITEMS.registerSimpleItem("linen");
     public static final DeferredItem<Item> COTTON_CLOTH = ModRegistries.ITEMS.registerSimpleItem("cotton_cloth");
+    /** Woven from wool: one wool makes two, in the sheep's colour. */
+    public static final DeferredItem<Item> WOOLEN_CLOTH = ModRegistries.ITEMS.registerSimpleItem("woolen_cloth");
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<WeavingRecipe>> WEAVING_TYPE =
             ModRegistries.RECIPE_TYPES.register("weaving", () -> RecipeType.simple(ReikosFarming.id("weaving")));
@@ -108,7 +110,7 @@ public final class Textiles {
 
     // --- Tags
 
-    /** Cloth woven on the loom: Linen and Cotton Cloth. A Harvest Sack and a painting's canvas take any. */
+    /** Cloth woven on the loom: Linen, Cotton Cloth and Woolen Cloth. A Harvest Sack and a painting's canvas take any. */
     public static final TagKey<Item> CLOTH_TAG = ItemTags.create(ReikosFarming.id("cloth"));
     /** What a Harvest Sack holds and picks up: produce, not seeds. */
     public static final TagKey<Item> HARVEST_SACK_PRODUCE = ItemTags.create(ReikosFarming.id("harvest_sack_produce"));
@@ -118,7 +120,7 @@ public final class Textiles {
     /** The crops, in the order they go in the creative tab: seeds, then fiber. */
     public static final List<DeferredItem<? extends Item>> CROPS = List.of(FLAX_SEEDS, FLAX, COTTON_SEEDS, COTTON);
     /** What's woven and made, after the crops in the creative tab. */
-    public static final List<DeferredItem<? extends Item>> GOODS = List.of(LINEN, COTTON_CLOTH, ROPE_ITEM);
+    public static final List<DeferredItem<? extends Item>> GOODS = List.of(LINEN, COTTON_CLOTH, WOOLEN_CLOTH, ROPE_ITEM);
 
     private Textiles() {
     }
