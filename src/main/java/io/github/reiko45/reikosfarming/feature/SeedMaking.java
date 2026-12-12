@@ -64,20 +64,28 @@ public final class SeedMaking {
         if (seeds.isEmpty()) {
             return Optional.empty();
         }
+        // Two mods can share a tag (this mod's flax seeds and HarvestCraft's are both in c:seeds/flax): the crop's own
+        // mod's seed first.
+        String mod = BuiltInRegistries.ITEM.getKey(crop).getNamespace();
         Item fallback = null;
+        Item otherMod = null;
         for (Holder<Item> holder : seeds.get()) {
             Item seed = holder.value();
             if (seed == crop || !(seed instanceof BlockItem)) {
                 continue;
             }
             if (!holder.is(Tags.Items.CROPS)) {
-                return Optional.of(seed);
-            }
-            if (fallback == null) {
+                if (BuiltInRegistries.ITEM.getKey(seed).getNamespace().equals(mod)) {
+                    return Optional.of(seed);
+                }
+                if (otherMod == null) {
+                    otherMod = seed;
+                }
+            } else if (fallback == null) {
                 fallback = seed;
             }
         }
-        return Optional.ofNullable(fallback);
+        return Optional.ofNullable(otherMod != null ? otherMod : fallback);
     }
 
     /** Tags can change on /reload, so forget what was worked out. */

@@ -11,6 +11,8 @@
     "reikosfarming:glowroot_crop",
     "reikosfarming:shiny_glowroot_crop",
     "reikosfarming:moonberry_crop",
-    "reikosfarming:shiny_moonberry_crop"
+    "reikosfarming:shiny_moonberry_crop",
+    "reikosfarming:flax_crop",
+    "reikosfarming:cotton_crop"
   ]
 }

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-12T12:11:24.177455527	Loot Tables
+// 1.21.1	2026-12-12T12:15:50.037808003	Loot Tables
 a955164c002dbb2a350de88ccdcc266f70751247 data/reikosfarming/loot_table/blocks/aged_cheese_wheel.json
 24efa62552f8e3dc963d835d3df00331e1414a8c data/reikosfarming/loot_table/blocks/apiary.json
 43354c5e883bc1f3ed0eb8936c3faf08e5808db0 data/reikosfarming/loot_table/blocks/auto_harvester.json
@@ -12,6 +12,7 @@ c7ff2cdee38a73c88a568c2edd2bc849b8eb8035 data/reikosfarming/loot_table/blocks/bu
 1715c73a549b6157f9ecb8aaa7658a3f2fa0ed62 data/reikosfarming/loot_table/blocks/cheese_wheel.json
 05cb358dc853e643b9541b32387b52bc4ed31e8d data/reikosfarming/loot_table/blocks/compost_bin.json
 d4d2e8bb96dfd9a4ec4bcc8f8a056b6205388682 data/reikosfarming/loot_table/blocks/compost_tea_brewer.json
+5ff77ef1a23477b39f1464156d46009b01f8d4ad data/reikosfarming/loot_table/blocks/cotton_crop.json
 56040df7ce4ee3c45f48371166b80ad362bbe30c data/reikosfarming/loot_table/blocks/crop_sticks.json
 efb5e63fb38412056bdbeb8182504f9a1f36bec3 data/reikosfarming/loot_table/blocks/drying_rack.json
 122710c02f2c3d78e74251c459b5c90e0de15ab8 data/reikosfarming/loot_table/blocks/emberroot_crop.json
@@ -20,6 +21,7 @@ d863a3d28dfcf024472a230afb98e1c5b0d743af data/reikosfarming/loot_table/blocks/fe
 b235fd262b5e9df5552b40c95c89c903626b38cc data/reikosfarming/loot_table/blocks/fermentation_crock.json
 bfc114b3a7af9470df10e94d9ea4b15c73fcc566 data/reikosfarming/loot_table/blocks/fertilized_farmland.json
 d73b47a0e689388b97c644416e88842bfb39c11a data/reikosfarming/loot_table/blocks/fish_feeder.json
+fbbdad574abfd81025c62b2e8a1f893cd71dade3 data/reikosfarming/loot_table/blocks/flax_crop.json
 e87dcc06d5b3c1908900581c2f92bd848867fb12 data/reikosfarming/loot_table/blocks/glowroot_crop.json
 7c7c868e9b4fa767a934fdbe09989df9e984a8a2 data/reikosfarming/loot_table/blocks/grain_mill.json
 050a01adb8a72a47b0ba820d60f5afbf6550baf3 data/reikosfarming/loot_table/blocks/grape_trellis.json
@@ -33,6 +35,7 @@ a795a9b80686c270df481db954e5bdd5996debb8 data/reikosfarming/loot_table/blocks/mi
 e5f0414aeb91ddffaf8c73e794ba7b64891a5edc data/reikosfarming/loot_table/blocks/produce_crate.json
 aced0c9ee980932d07977527ace7462995f53efa data/reikosfarming/loot_table/blocks/rain_collector.json
 93d8067a89f02abbb4bd8c0cff5e12828dbfad0f data/reikosfarming/loot_table/blocks/red_mushroom_crop.json
+c69ada9d2850f91b0da560d416ee3a8373e2a45b data/reikosfarming/loot_table/blocks/rope.json
 f3b971ec209b7cbda7912e448bd51b3871546827 data/reikosfarming/loot_table/blocks/rosy_spud_crop.json
 60ea0289be0a159bf9e5aa6bb156772b9f3b69cb data/reikosfarming/loot_table/blocks/scarecrow.json
 b6a773ee8e7d7f875f0412511b189f17238fc8fc data/reikosfarming/loot_table/blocks/seed_maker.json
@@ -46,6 +49,7 @@ cc1665d01a9ee7b813b9a035ab7d40320f896079 data/reikosfarming/loot_table/blocks/sh
 35a194b2fc513cdd1a8f6228b34b66d626998497 data/reikosfarming/loot_table/blocks/silo.json
 f13660ec3d484eaf795c08bf9eeae09d801ea350 data/reikosfarming/loot_table/blocks/sprinkler.json
 55db5ca8a2a0ed44093c097b8bb81652a5e3cd89 data/reikosfarming/loot_table/blocks/sunroot_crop.json
+9794a6de00e34302598bd9a9b2b6e6730ce1a439 data/reikosfarming/loot_table/blocks/weaving_loom.json
 3dc32adbefec40cbcdc9bfa485fc5aacbace8c53 data/reikosfarming/loot_table/blocks/windmill.json
 5df065134040e08c10b4cfdc04a7bbad79926777 data/reikosfarming/loot_table/blocks/wine_press.json
 fbcd8daa9fdd569655f1d43df223e8aa77041fa8 data/reikosfarming/loot_table/blocks/worm_composter.json

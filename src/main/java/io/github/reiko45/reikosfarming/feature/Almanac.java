@@ -4,6 +4,8 @@ import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
+import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
+import io.github.reiko45.reikosfarming.textiles.FiberKind;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -89,6 +91,9 @@ public final class Almanac {
             if (!(block instanceof CropBlock crop) || block instanceof HybridCropBlock hybrid && hybrid.isShiny()) {
                 continue; // a shiny hybrid is told about on its plain form's page
             }
+            if (block instanceof FiberCropBlock && FiberKind.harvestCraftReplaces()) {
+                continue; // HarvestCraft's own flax and cotton have the pages, so there's one of each to find
+            }
             ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
             int stages = crop.getMaxAge() + 1;
             if (id.getNamespace().equals(HarvestCraftCompat.TREES)) {
@@ -157,7 +162,10 @@ public final class Almanac {
     private static Optional<Item> cropInTag(Item seed, String name) {
         TagKey<Item> cropTag = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "crops/" + name));
         Optional<HolderSet.Named<Item>> crops = BuiltInRegistries.ITEM.getTag(cropTag);
-        return crops.flatMap(set -> set.stream().map(Holder::value).filter(item -> item != seed).findFirst());
+        // Two mods can share a tag (this mod's flax and HarvestCraft's are both in c:crops/flax): the seed's own mod's crop first.
+        String mod = BuiltInRegistries.ITEM.getKey(seed).getNamespace();
+        return crops.flatMap(set -> set.stream().map(Holder::value).filter(item -> item != seed)
+                .min(Comparator.comparing((Item item) -> !BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(mod))));
     }
 
     @Nullable

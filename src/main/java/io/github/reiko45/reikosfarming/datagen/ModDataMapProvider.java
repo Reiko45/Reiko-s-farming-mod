@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.textiles.FiberKind;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import java.util.concurrent.CompletableFuture;
@@ -23,6 +24,11 @@ public final class ModDataMapProvider extends DataMapProvider {
             compostables.add(hybrid.seeds(), new Compostable(0.3F), false);
             compostables.add(hybrid.shinySeeds(), new Compostable(0.3F), false);
             compostables.add(hybrid.produce(), new Compostable(0.65F), false);
+        }
+        // Flax and cotton seeds like any seeds; the fiber like wheat.
+        for (FiberKind kind : FiberKind.values()) {
+            compostables.add(kind.seeds().builtInRegistryHolder(), new Compostable(0.3F), false);
+            compostables.add(kind.fiber().builtInRegistryHolder(), new Compostable(0.65F), false);
         }
         // Like a vanilla mushroom.
         compostables.add(MushroomFarm.BLACK_TRUFFLE, new Compostable(0.65F), false);

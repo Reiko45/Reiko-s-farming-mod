@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "cloth=cotton,facing=east,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 90
+    },
+    "cloth=cotton,facing=east,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_cotton1",
+      "y": 90
+    },
+    "cloth=cotton,facing=east,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_cotton2",
+      "y": 90
+    },
+    "cloth=cotton,facing=east,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_cotton3",
+      "y": 90
+    },
+    "cloth=cotton,facing=north,progress=0": {
+      "model": "reikosfarming:block/weaving_loom"
+    },
+    "cloth=cotton,facing=north,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_cotton1"
+    },
+    "cloth=cotton,facing=north,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_cotton2"
+    },
+    "cloth=cotton,facing=north,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_cotton3"
+    },
+    "cloth=cotton,facing=south,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 180
+    },
+    "cloth=cotton,facing=south,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_cotton1",
+      "y": 180
+    },
+    "cloth=cotton,facing=south,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_cotton2",
+      "y": 180
+    },
+    "cloth=cotton,facing=south,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_cotton3",
+      "y": 180
+    },
+    "cloth=cotton,facing=west,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 270
+    },
+    "cloth=cotton,facing=west,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_cotton1",
+      "y": 270
+    },
+    "cloth=cotton,facing=west,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_cotton2",
+      "y": 270
+    },
+    "cloth=cotton,facing=west,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_cotton3",
+      "y": 270
+    },
+    "cloth=linen,facing=east,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 90
+    },
+    "cloth=linen,facing=east,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_linen1",
+      "y": 90
+    },
+    "cloth=linen,facing=east,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_linen2",
+      "y": 90
+    },
+    "cloth=linen,facing=east,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_linen3",
+      "y": 90
+    },
+    "cloth=linen,facing=north,progress=0": {
+      "model": "reikosfarming:block/weaving_loom"
+    },
+    "cloth=linen,facing=north,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_linen1"
+    },
+    "cloth=linen,facing=north,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_linen2"
+    },
+    "cloth=linen,facing=north,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_linen3"
+    },
+    "cloth=linen,facing=south,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 180
+    },
+    "cloth=linen,facing=south,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_linen1",
+      "y": 180
+    },
+    "cloth=linen,facing=south,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_linen2",
+      "y": 180
+    },
+    "cloth=linen,facing=south,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_linen3",
+      "y": 180
+    },
+    "cloth=linen,facing=west,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 270
+    },
+    "cloth=linen,facing=west,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_linen1",
+      "y": 270
+    },
+    "cloth=linen,facing=west,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_linen2",
+      "y": 270
+    },
+    "cloth=linen,facing=west,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_linen3",
+      "y": 270
+    },
+    "cloth=none,facing=east,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 90
+    },
+    "cloth=none,facing=east,progress=1": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 90
+    },
+    "cloth=none,facing=east,progress=2": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 90
+    },
+    "cloth=none,facing=east,progress=3": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 90
+    },
+    "cloth=none,facing=north,progress=0": {
+      "model": "reikosfarming:block/weaving_loom"
+    },
+    "cloth=none,facing=north,progress=1": {
+      "model": "reikosfarming:block/weaving_loom"
+    },
+    "cloth=none,facing=north,progress=2": {
+      "model": "reikosfarming:block/weaving_loom"
+    },
+    "cloth=none,facing=north,progress=3": {
+      "model": "reikosfarming:block/weaving_loom"
+    },
+    "cloth=none,facing=south,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 180
+    },
+    "cloth=none,facing=south,progress=1": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 180
+    },
+    "cloth=none,facing=south,progress=2": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 180
+    },
+    "cloth=none,facing=south,progress=3": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 180
+    },
+    "cloth=none,facing=west,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 270
+    },
+    "cloth=none,facing=west,progress=1": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 270
+    },
+    "cloth=none,facing=west,progress=2": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 270
+    },
+    "cloth=none,facing=west,progress=3": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 270
+    }
+  }
+}

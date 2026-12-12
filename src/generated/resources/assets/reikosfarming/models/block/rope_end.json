@@ -1,0 +1,146 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#rope",
+          "uv": [
+            0.0,
+            13.0,
+            3.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#rope",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#rope",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#rope",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            16.0
+          ]
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#rope",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            3.0
+          ]
+        },
+        "west": {
+          "texture": "#rope",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        6.5,
+        0,
+        6.5
+      ],
+      "to": [
+        9.5,
+        16,
+        9.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rope",
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#rope",
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            2.5
+          ]
+        },
+        "north": {
+          "texture": "#rope",
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            2.5
+          ]
+        },
+        "south": {
+          "texture": "#rope",
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            2.5
+          ]
+        },
+        "up": {
+          "texture": "#rope",
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#rope",
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            2.5
+          ]
+        }
+      },
+      "from": [
+        6,
+        4,
+        6
+      ],
+      "to": [
+        10,
+        6.5,
+        10
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "reikosfarming:block/rope",
+    "rope": "reikosfarming:block/rope_end"
+  }
+}

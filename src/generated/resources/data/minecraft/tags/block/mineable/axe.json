@@ -19,6 +19,7 @@
     "reikosfarming:grape_trellis",
     "reikosfarming:wine_press",
     "reikosfarming:windmill",
-    "reikosfarming:mill_shaft"
+    "reikosfarming:mill_shaft",
+    "reikosfarming:weaving_loom"
   ]
 }

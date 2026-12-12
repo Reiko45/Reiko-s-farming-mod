@@ -1,5 +1,13 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
+import io.github.reiko45.reikosfarming.textiles.LoomCloth;
+import io.github.reiko45.reikosfarming.textiles.RopeBlock;
+import io.github.reiko45.reikosfarming.textiles.Textiles;
+import io.github.reiko45.reikosfarming.textiles.WeavingLoomBlock;
+import java.util.EnumMap;
+import javax.annotation.Nullable;
+import net.minecraft.world.level.block.CropBlock;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.List;
@@ -268,6 +276,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         windmill();
         grainMill();
         fermentationCrock();
+        textiles();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -1034,6 +1043,118 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .modelFile(looks.get(state.getValue(FermentationCrockBlock.LOOK)))
                 .build());
         simpleBlockItem(Fermentation.CROCK.get(), looks.get(FermentationCrockBlock.Look.LIDDED));
+    }
+
+    /** Flax and cotton in the field, the Weaving Loom and rope. */
+    private void textiles() {
+        // Eight ages drawn in four stages: sprout, leaves, flowers (blue flax, cream cotton), ripe.
+        for (FiberCropBlock crop : Textiles.cropBlocks()) {
+            String name = crop.kind().getName();
+            getVariantBuilder(crop).forAllStates(state -> {
+                String stage = name + "_stage" + FiberCropBlock.stage(state.getValue(CropBlock.AGE));
+                return ConfiguredModel.builder()
+                        .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
+                        .build();
+            });
+        }
+        weavingLoom();
+        rope();
+    }
+
+    /**
+     * Weaving Loom: an upright oak frame (two feet, two uprights, a warp beam at the top and a cloth beam at the bottom)
+     * strung with warp threads, with the beater bar in front. The cloth being woven rises up the warp as the shuttle goes
+     * across ({@link WeavingLoomBlock#PROGRESS}), in linen or cotton ({@link WeavingLoomBlock#CLOTH}).
+     */
+    private void weavingLoom() {
+        Map<LoomCloth, ModelFile[]> models = new EnumMap<>(LoomCloth.class);
+        for (LoomCloth cloth : LoomCloth.values()) {
+            ModelFile[] stages = new ModelFile[WeavingLoomBlock.MAX_PROGRESS + 1];
+            for (int progress = 0; progress <= WeavingLoomBlock.MAX_PROGRESS; progress++) {
+                if (cloth == LoomCloth.NONE || progress == 0) {
+                    stages[progress] = loomModel("weaving_loom", null, 0);
+                } else {
+                    stages[progress] = loomModel("weaving_loom_" + cloth.getSerializedName() + progress, cloth, progress);
+                }
+            }
+            models.put(cloth, stages);
+        }
+        getVariantBuilder(Textiles.WEAVING_LOOM.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(models.get(state.getValue(WeavingLoomBlock.CLOTH))[state.getValue(WeavingLoomBlock.PROGRESS)])
+                .rotationY(yRotation(state.getValue(WeavingLoomBlock.FACING)))
+                .build(), WeavingLoomBlock.POWERED);
+        // In the hand, half a length of linen on the warp.
+        simpleBlockItem(Textiles.WEAVING_LOOM.get(), models.get(LoomCloth.LINEN)[2]);
+    }
+
+    private ModelFile loomModel(String name, @Nullable LoomCloth cloth, int progress) {
+        var loom = models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/oak_planks"))
+                .texture("frame", mcLoc("block/oak_planks"))
+                .texture("beam", mcLoc("block/stripped_oak_log"))
+                .texture("warp", modLoc("block/weaving_loom_warp"))
+                .renderType("cutout");
+        // Feet, uprights, the warp beam and the cloth beam.
+        box(loom, 0, 0, 3, 3, 2, 13, "#frame");
+        box(loom, 13, 0, 3, 16, 2, 13, "#frame");
+        box(loom, 1, 2, 7, 3, 16, 9, "#frame");
+        box(loom, 13, 2, 7, 15, 16, 9, "#frame");
+        box(loom, 3, 13, 6.5F, 13, 15, 9.5F, "#beam");
+        box(loom, 3, 2, 6.5F, 13, 4, 9.5F, "#beam");
+        // The beater bar, in front of the warp.
+        box(loom, 3, 9, 5.5F, 13, 10, 6.5F, "#beam");
+        // The warp: threads from beam to beam, seen from both sides.
+        loom.element().from(3, 4, 8).to(13, 13, 8)
+                .shade(false)
+                .face(Direction.NORTH).uvs(3, 3, 13, 12).texture("#warp").end()
+                .face(Direction.SOUTH).uvs(3, 3, 13, 12).texture("#warp").end()
+                .end();
+        if (cloth != null) {
+            // The woven cloth, rising from the cloth beam.
+            loom.texture("cloth", modLoc("block/" + cloth.getSerializedName() + "_weave"));
+            float top = 4 + 3 * progress;
+            loom.element().from(3, 4, 7.5F).to(13, top, 8.5F)
+                    .face(Direction.NORTH).uvs(3, 16 - top, 13, 12).texture("#cloth").end()
+                    .face(Direction.SOUTH).uvs(3, 16 - top, 13, 12).texture("#cloth").end()
+                    .face(Direction.UP).uvs(3, 7.5F, 13, 8.5F).texture("#cloth").end()
+                    .end();
+        }
+        return loom;
+    }
+
+    /** Rope: a thin twisted strand, and at the bottom one that ends in a knot and a frayed tail. */
+    private void rope() {
+        var strand = models().getBuilder("rope")
+                .texture("particle", modLoc("block/rope"))
+                .texture("rope", modLoc("block/rope"))
+                .renderType("cutout");
+        ropeStrand(strand, 0, "#rope");
+        var end = models().getBuilder("rope_end")
+                .texture("particle", modLoc("block/rope"))
+                .texture("rope", modLoc("block/rope_end"))
+                .renderType("cutout");
+        ropeStrand(end, 0, "#rope");
+        // The knot near the bottom.
+        end.element().from(6, 4, 6).to(10, 6.5F, 10)
+                .allFaces((side, face) -> face.texture("#rope").uvs(4, 0, 8, side.getAxis() == Direction.Axis.Y ? 4 : 2.5F))
+                .end();
+        getVariantBuilder(Textiles.ROPE.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(RopeBlock.END) ? end : strand)
+                .build(), RopeBlock.WATERLOGGED);
+        itemModels().basicItem(Textiles.ROPE_ITEM.get());
+    }
+
+    /** A 3-pixel square strand of rope, the full height of the block, drawn from the texture's left three columns. */
+    private static void ropeStrand(BlockModelBuilder model, float bottom, String texture) {
+        model.element().from(6.5F, bottom, 6.5F).to(9.5F, 16, 9.5F)
+                .face(Direction.NORTH).uvs(0, 0, 3, 16).texture(texture).end()
+                .face(Direction.SOUTH).uvs(0, 0, 3, 16).texture(texture).end()
+                .face(Direction.WEST).uvs(0, 0, 3, 16).texture(texture).end()
+                .face(Direction.EAST).uvs(0, 0, 3, 16).texture(texture).end()
+                .face(Direction.UP).uvs(0, 0, 3, 3).texture(texture).cullface(Direction.UP).end()
+                .face(Direction.DOWN).uvs(0, 13, 3, 16).texture(texture).end()
+                .end();
     }
 
     /** Blockstate turn for a model that faces north to face {@code side} instead. */

@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.registry;
 
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
+import io.github.reiko45.reikosfarming.textiles.Textiles;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.Config;
@@ -471,6 +472,12 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Vineyard.WINE_PRESS_ITEM) + 1, Milling.BLOCK_ITEMS);
         items.add(Milling.FLOUR);
         items.addAll(Fermentation.GOODS);
+        // The Harvest Sack with the other bags, the Weaving Loom after the Drying Rack, with the other blocks that turn
+        // crops into something else, and the fiber crops, cloth and rope at the end.
+        items.add(items.indexOf(SEED_BAG) + 1, Textiles.HARVEST_SACK);
+        items.add(items.indexOf(Drying.DRYING_RACK_ITEM) + 1, Textiles.WEAVING_LOOM_ITEM);
+        items.addAll(Textiles.CROPS);
+        items.addAll(Textiles.GOODS);
         // The Worm Composter, its Earthworms and the Vermicompost they make right after the Compost Bin.
         items.addAll(items.indexOf(COMPOST_BIN_ITEM) + 1, Soils.ITEMS);
         return items;
@@ -508,6 +515,7 @@ public final class ModRegistries {
         Vineyard.register(modEventBus);
         Milling.register(modEventBus);
         Fermentation.register(modEventBus);
+        Textiles.register(modEventBus);
         Soils.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);

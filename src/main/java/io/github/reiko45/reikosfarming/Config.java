@@ -375,6 +375,10 @@ public final class Config {
             .comment("Fermentation Crocks ferment twice as fast at this light level or darker, like in a cellar. Open sky counts",
                     "as light 15 by day and by night, so a cellar needs a roof.")
             .defineInRange("crockCellarMaxLight", 7, 0, 15);
+    public static final ModConfigSpec.DoubleValue WILD_FIBER_SEED_CHANCE = BUILDER
+            .comment("Chance that breaking grass or ferns (without shears) also drops flax or cotton seeds, half and half.",
+                    "With HarvestCraft 2 Crops installed they are its seeds. 0 turns it off.")
+            .defineInRange("wildFiberSeedChance", 0.05, 0.0, 1.0);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 
