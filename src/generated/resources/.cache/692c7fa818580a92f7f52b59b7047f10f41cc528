@@ -1,3 +1,4 @@
-// 1.21.1	2026-12-08T23:10:50.748377697	Global Loot Modifiers : reikosfarming
-8d516c6def4828c728501373b90f16e503474e29 data/neoforge/loot_modifiers/global_loot_modifiers.json
+// 1.21.1	2026-12-11T16:49:51.374665418	Global Loot Modifiers : reikosfarming
+fb1329ff957b7537fc485cf7663afdac0b92b30b data/neoforge/loot_modifiers/global_loot_modifiers.json
 62c7ebbf88b9097d812700258e5fa1bddbb83217 data/reikosfarming/loot_modifiers/crop_quality.json
+688b3c4f4b79c8727668cd4af4f9a3a3cc5534b6 data/reikosfarming/loot_modifiers/wild_grapes.json

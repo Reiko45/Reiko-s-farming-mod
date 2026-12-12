@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.fertilizer;
 
+import io.github.reiko45.reikosfarming.vineyard.GrapeTrellisBlock;
 import io.github.reiko45.reikosfarming.Config;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import javax.annotation.Nullable;
@@ -128,11 +129,19 @@ public final class SoilFertilizers {
 
     /** Fired when a plant is about to roll whether it grows this tick. */
     public static void onCropGrow(CropGrowEvent.Pre event) {
-        if (event.getResult() != CropGrowEvent.Pre.Result.DEFAULT || !(event.getState().getBlock() instanceof CropBlock)) {
+        if (event.getResult() != CropGrowEvent.Pre.Result.DEFAULT) {
             return;
         }
         LevelAccessor level = event.getLevel();
-        if (get(level, event.getPos().below()) == FertilizerType.GROWTH
+        BlockPos soil;
+        if (event.getState().getBlock() instanceof CropBlock) {
+            soil = event.getPos().below();
+        } else if (event.getState().getBlock() instanceof GrapeTrellisBlock) {
+            soil = GrapeTrellisBlock.rootSoil(level, event.getPos()); // a whole vine feeds from the soil at its foot
+        } else {
+            return;
+        }
+        if (soil != null && get(level, soil) == FertilizerType.GROWTH
                 && level.getRandom().nextDouble() < Config.GROWTH_FERTILIZER_CHANCE.get()) {
             event.setResult(CropGrowEvent.Pre.Result.GROW);
         }

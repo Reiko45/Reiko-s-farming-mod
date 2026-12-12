@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "F": {
+      "item": "reikosfarming:fertilizer"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "PFP",
+    "PBP",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:compost_tea_brewer"
+  }
+}

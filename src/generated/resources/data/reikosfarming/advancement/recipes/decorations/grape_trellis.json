@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_grapes": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:plants_red_grapes"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_green_grapes": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:plants_green_grapes"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:grape_trellis"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_grapes",
+      "has_green_grapes"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:grape_trellis"
+    ]
+  }
+}

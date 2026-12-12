@@ -577,6 +577,7 @@
       "id": "pamhc2trees:pamwalnut",
       "required": false
     },
-    "reikosfarming:black_truffle_crop"
+    "reikosfarming:black_truffle_crop",
+    "reikosfarming:grape_trellis"
   ]
 }

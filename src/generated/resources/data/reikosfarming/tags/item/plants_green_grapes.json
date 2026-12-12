@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:crops/greengrape",
+    {
+      "id": "#c:seeds/greengrape",
+      "required": false
+    }
+  ]
+}

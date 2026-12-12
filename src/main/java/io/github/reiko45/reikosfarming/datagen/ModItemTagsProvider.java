@@ -1,5 +1,10 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.tags.TagKey;
+import io.github.reiko45.reikosfarming.vineyard.Vineyard;
+import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
@@ -142,6 +147,29 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS).add(Drying.GRANOLA_BAR.get());
         tag(Tags.Items.DRINKS).add(Drying.HERBAL_TEA.get());
 
+        // Grapes join the same shared tags as HarvestCraft's grapes (c:crops/grape, c:fruits/grapes, ...), so its
+        // recipes, the Drying Rack (raisins), crates and the Grocer all take them. Either kind plants a vine.
+        TagKey<Item> redGrapes = ModTags.Items.crop("grape");
+        TagKey<Item> greenGrapes = ModTags.Items.crop("greengrape");
+        tag(redGrapes).add(Vineyard.GRAPES.get());
+        tag(greenGrapes).add(Vineyard.GREEN_GRAPES.get());
+        tag(Tags.Items.CROPS).addTag(redGrapes).addTag(greenGrapes);
+        tag(ModTags.Items.fruit("grape")).add(Vineyard.GRAPES.get());
+        tag(ModTags.Items.fruit("grapes")).add(Vineyard.GRAPES.get());
+        tag(ModTags.Items.fruit("greengrape")).add(Vineyard.GREEN_GRAPES.get());
+        tag(ModTags.Items.FRUITS).add(Vineyard.GRAPES.get(), Vineyard.GREEN_GRAPES.get());
+        tag(Tags.Items.FOODS_FRUIT).add(Vineyard.GRAPES.get(), Vineyard.GREEN_GRAPES.get());
+        tag(Vineyard.PLANTS_RED_GRAPES).addTag(redGrapes).addOptionalTag(ModTags.Items.seed("grape").location());
+        tag(Vineyard.PLANTS_GREEN_GRAPES).addTag(greenGrapes).addOptionalTag(ModTags.Items.seed("greengrape").location());
+        // The juices join HarvestCraft's juice tags, so its smoothies, jellies and popsicles take them, and NeoForge's drinks.
+        tag(common("juices/grapejuice")).add(Vineyard.GRAPE_JUICE.get());
+        tag(common("juices/greengrapejuice")).add(Vineyard.GREEN_GRAPE_JUICE.get());
+        tag(common("juices")).add(Vineyard.GRAPE_JUICE.get(), Vineyard.GREEN_GRAPE_JUICE.get());
+        tag(Tags.Items.DRINKS_JUICE).add(Vineyard.GRAPE_JUICE.get(), Vineyard.GREEN_GRAPE_JUICE.get());
+        tag(Tags.Items.DRINKS).addTag(Tags.Items.DRINKS_JUICE);
+        // Compost Tea comes in a bucket.
+        tag(Tags.Items.BUCKETS).add(CompostTea.BUCKET.get());
+
         // What a Fish Feeder takes: any crop or seed, and Animal Feed.
         tag(FishPonds.FISH_FOOD).addTag(Tags.Items.CROPS).addTag(Tags.Items.SEEDS).add(ModRegistries.ANIMAL_FEED.get());
 
@@ -155,5 +183,9 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.BUTTER).add(Dairy.BUTTER.get());
         tag(ModTags.Items.CHEESE).add(Dairy.AGED_CHEESE.get());
         tag(Tags.Items.FOODS).add(Dairy.AGED_CHEESE.get());
+    }
+
+    private static TagKey<Item> common(String path) {
+        return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", path));
     }
 }

@@ -8,7 +8,10 @@ import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizerType;
 import io.github.reiko45.reikosfarming.fertilizer.SoilFertilizers;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -44,8 +47,19 @@ public class CropQualityModifier extends LootModifier {
             return loot;
         }
         Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
-        FertilizerType fertilizer = origin == null ? null
-                : SoilFertilizers.useHarvest(context.getLevel(), BlockPos.containing(origin).below());
+        return improveHarvest(loot, context.getLevel(), origin == null ? null : BlockPos.containing(origin).below(), state,
+                context.getRandom());
+    }
+
+    /**
+     * What happens to every ripe harvest: uses up a harvest of the fertilizer in the farmland at
+     * {@code soil} (if any), adds Yield Fertilizer's extra produce, and rolls silver and gold quality
+     * for crops in {@code reikosfarming:quality_crops}. Grape vines, which aren't harvested through
+     * their loot table, call this themselves.
+     */
+    public static ObjectArrayList<ItemStack> improveHarvest(ObjectArrayList<ItemStack> loot, ServerLevel level, @Nullable BlockPos soil,
+            BlockState state, RandomSource random) {
+        FertilizerType fertilizer = soil == null ? null : SoilFertilizers.useHarvest(level, soil);
         if (fertilizer == FertilizerType.YIELD) {
             loot = SoilFertilizers.addYield(loot);
         }
@@ -70,7 +84,7 @@ public class CropQualityModifier extends LootModifier {
         ObjectArrayList<ItemStack> result = new ObjectArrayList<>(loot.size() + 2);
         for (ItemStack stack : loot) {
             if (CropQuality.canHaveQuality(stack)) {
-                result.addAll(CropQuality.roll(stack, context.getRandom(), silver, gold));
+                result.addAll(CropQuality.roll(stack, random, silver, gold));
             } else {
                 result.add(stack);
             }

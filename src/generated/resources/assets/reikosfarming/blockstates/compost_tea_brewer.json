@@ -1,0 +1,76 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/compost_tea_brewer"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/compost_tea_brewer_tap"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/compost_tea_brewer_tap",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/compost_tea_brewer_tap",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/compost_tea_brewer_tap",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/compost_tea_brewer_liquid1"
+      },
+      "when": {
+        "level": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/compost_tea_brewer_liquid2"
+      },
+      "when": {
+        "level": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/compost_tea_brewer_liquid3"
+      },
+      "when": {
+        "level": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/compost_tea_brewer_liquid4"
+      },
+      "when": {
+        "level": "4"
+      }
+    }
+  ]
+}
