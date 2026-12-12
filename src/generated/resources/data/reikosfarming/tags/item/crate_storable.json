@@ -42,6 +42,9 @@
     "reikosfarming:flour",
     "reikosfarming:maple_syrup",
     "reikosfarming:maple_sugar",
-    "reikosfarming:oil_cake"
+    "reikosfarming:oil_cake",
+    "reikosfarming:sprouted_grain",
+    "reikosfarming:malt",
+    "reikosfarming:spent_grain"
   ]
 }

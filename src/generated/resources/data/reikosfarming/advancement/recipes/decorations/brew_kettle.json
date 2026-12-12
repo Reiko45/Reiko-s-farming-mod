@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_hops": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:brewing_hops"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_malt": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:malt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:brew_kettle"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_hops",
+      "has_malt"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:brew_kettle"
+    ]
+  }
+}

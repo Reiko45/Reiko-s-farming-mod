@@ -28,7 +28,7 @@ public class WildGrapesModifier extends LootModifier {
         RandomSource random = context.getRandom();
         if (random.nextDouble() < Config.WILD_GRAPE_CHANCE.get()) {
             VineKind kind = random.nextBoolean() ? VineKind.RED : VineKind.GREEN;
-            loot.add(new ItemStack(kind.grapes(), 1 + random.nextInt(2)));
+            loot.add(new ItemStack(kind.produce(), 1 + random.nextInt(2)));
         }
         return loot;
     }

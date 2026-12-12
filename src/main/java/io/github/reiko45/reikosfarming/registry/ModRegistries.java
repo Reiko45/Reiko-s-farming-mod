@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
+import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.MapCodec;
@@ -506,6 +507,10 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Fermentation.CROCK_ITEM) + 1, MapleTapping.BLOCK_ITEMS);
         items.addAll(MapleTapping.GOODS);
         items.addAll(OilPressing.GOODS);
+        // The Brew Kettle and Ale Cask right after the Fermentation Crock, the other block that ferments, and the hops,
+        // malt and ale at the end.
+        items.addAll(items.indexOf(Fermentation.CROCK_ITEM) + 1, Brewing.BLOCK_ITEMS);
+        items.addAll(Brewing.GOODS);
         return items;
     }
 
@@ -550,6 +555,7 @@ public final class ModRegistries {
         Soils.register(modEventBus);
         MapleTapping.register(modEventBus);
         OilPressing.register(modEventBus);
+        Brewing.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

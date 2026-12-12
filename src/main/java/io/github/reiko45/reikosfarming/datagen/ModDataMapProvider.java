@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
+import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.textiles.FiberKind;
 import io.github.reiko45.reikosfarming.dyeing.DyePlant;
@@ -50,6 +51,10 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(MushroomFarm.BLACK_TRUFFLE, new Compostable(0.65F), false);
         // What's left in an Oil Press: rich stuff, like a baked potato.
         compostables.add(OilPressing.OIL_CAKE, new Compostable(0.85F), false);
+        compostables.add(Brewing.HOPS, new Compostable(0.3F), false);
+        compostables.add(Brewing.SPROUTED_GRAIN, new Compostable(0.3F), false);
+        compostables.add(Brewing.MALT, new Compostable(0.3F), false);
+        compostables.add(Brewing.SPENT_GRAIN, new Compostable(0.5F), false);
 
         // Pressed oil burns like lamp oil: a bottle smelts four items, half a coal's worth.
         var fuels = builder(NeoForgeDataMaps.FURNACE_FUELS);

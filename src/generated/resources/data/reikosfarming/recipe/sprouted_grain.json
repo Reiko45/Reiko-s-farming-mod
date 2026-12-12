@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "tag": "reikosfarming:malting_grains"
+    },
+    {
+      "tag": "reikosfarming:malting_grains"
+    },
+    {
+      "tag": "reikosfarming:malting_grains"
+    },
+    {
+      "tag": "reikosfarming:malting_grains"
+    },
+    {
+      "tag": "reikosfarming:malting_grains"
+    },
+    {
+      "tag": "reikosfarming:malting_grains"
+    },
+    {
+      "tag": "reikosfarming:malting_grains"
+    },
+    {
+      "tag": "reikosfarming:malting_grains"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "reikosfarming:sprouted_grain"
+  }
+}

@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.brewing.WildHopsModifier;
 import io.github.reiko45.reikosfarming.dyeing.WildDyeSeedsModifier;
 import io.github.reiko45.reikosfarming.textiles.WildFiberSeedsModifier;
 import net.minecraft.advancements.critereon.ItemPredicate;
@@ -44,5 +45,8 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
                 InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
         // Indigo, madder and weld seeds now and then from picking flowers of their colour (the modifier checks the flower).
         add("wild_dye_seeds", new WildDyeSeedsModifier(new LootItemCondition[0]));
+        // Hops now and then from ferns (the modifier checks the block), but not ferns cut with shears.
+        add("wild_hops", new WildHopsModifier(new LootItemCondition[] {
+                InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
     }
 }

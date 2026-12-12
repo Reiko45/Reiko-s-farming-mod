@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
@@ -160,6 +161,14 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // OilPressBlock.onRemove), and the boiler's sap is lost.
         dropSelf(MapleTapping.SAP_BOILER.get());
         dropSelf(OilPressing.OIL_PRESS.get());
+        // The Brew Kettle drops itself (its water and wort spill); an Ale Cask keeps its ale, so it can be carried.
+        dropSelf(Brewing.BREW_KETTLE.get());
+        Block cask = Brewing.ALE_CASK.get();
+        add(cask, LootTable.lootTable().withPool(applyExplosionCondition(cask, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(cask)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(Brewing.CASK_CONTENTS.get()))))));
         // A broken silo block keeps its crops and feed.
         Block silo = Livestock.SILO.get();
         add(silo, LootTable.lootTable().withPool(applyExplosionCondition(silo, LootPool.lootPool()

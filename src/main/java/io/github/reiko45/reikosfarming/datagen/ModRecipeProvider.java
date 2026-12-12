@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.smokehouse.SmokehouseRecipe;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
+import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.dyeing.DyePlant;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
@@ -468,6 +469,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         rootCellar(output);
         maple(output);
         oilPressing(output);
+        brewing(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -1079,6 +1081,47 @@ public final class ModRecipeProvider extends RecipeProvider {
         // A crafting table gets three bone meal from a bone and one sugar from sugar cane; the mill grinds finer.
         mill(output, "bone_meal", Ingredient.of(Tags.Items.BONES), Items.BONE_MEAL, 4);
         mill(output, "sugar", Ingredient.of(Items.SUGAR_CANE), Items.SUGAR, 2);
+    }
+
+    /**
+     * The brewery: the Brew Kettle and Ale Cask, Sprouted Grain from grain soaked in a water bucket, the Grain Mill's Malt
+     * from Sprouted Grain, and Spent Grain fed to the animals. HarvestCraft 2 has no hops, malt or ale.
+     */
+    private static void brewing(RecipeOutput output) {
+        var hasHops = has(Brewing.BREWING_HOPS);
+        // A copper pot, shaped like a cauldron.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Brewing.BREW_KETTLE_ITEM.get())
+                .pattern("C C")
+                .pattern("C C")
+                .pattern("CCC")
+                .define('C', Tags.Items.INGOTS_COPPER)
+                .unlockedBy("has_hops", hasHops)
+                .unlockedBy("has_malt", has(Brewing.MALT.get()))
+                .save(output);
+        // A barrel laid on a cradle of slabs, with a gold tap.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Brewing.ALE_CASK_ITEM.get())
+                .pattern(" G ")
+                .pattern("SBS")
+                .define('G', Tags.Items.NUGGETS_GOLD)
+                .define('B', Items.BARREL)
+                .define('S', ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_brew_kettle", has(Brewing.BREW_KETTLE_ITEM.get()))
+                .unlockedBy("has_wort", has(Brewing.WORT_BUCKET.get()))
+                .save(output);
+        // Eight grain soaked in a bucket of water sprout; the bucket comes back empty.
+        var sprouting = ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Brewing.SPROUTED_GRAIN.get(), 8)
+                .requires(Items.WATER_BUCKET);
+        for (int i = 0; i < 8; i++) {
+            sprouting.requires(Brewing.MALTING_GRAINS);
+        }
+        sprouting.unlockedBy("has_malting_grain", has(Brewing.MALTING_GRAINS)).save(output);
+        // The Grain Mill grinds the sprouted grain into Malt.
+        mill(output, "malt", Ingredient.of(Brewing.SPROUTED_GRAIN.get()), Brewing.MALT.get(), 1);
+        // What's left of the malt after brewing is good feed.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModRegistries.ANIMAL_FEED.get(), 2)
+                .requires(Brewing.SPENT_GRAIN.get())
+                .unlockedBy("has_spent_grain", has(Brewing.SPENT_GRAIN.get()))
+                .save(output, ReikosFarming.id("animal_feed_from_spent_grain"));
     }
 
     private static TagKey<Item> commonTag(String path) {
