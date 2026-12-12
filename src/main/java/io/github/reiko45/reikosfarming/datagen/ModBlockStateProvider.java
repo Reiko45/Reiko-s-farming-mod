@@ -1300,7 +1300,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                         float surface = 1 + level * 1.2F;
                         pan.element().from(2, surface, 2).to(14, surface, 14).face(Direction.UP).texture("#sap").end().end();
                     }
-                    case SYRUP -> pan.element().from(2, 2, 2).to(14, 2, 14).face(Direction.UP).texture("#syrup").end().end();
+                    case SYRUP -> pan.element().from(2, 3, 2).to(14, 3, 14).face(Direction.UP).texture("#syrup").end().end();
                     case SUGAR -> box(pan, 2, 1, 2, 14, 2.5F, 14, "#sugar");
                     default -> {
                     }
