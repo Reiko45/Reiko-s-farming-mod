@@ -43,6 +43,8 @@ public final class ModDataGenerators {
         generator.addProvider(event.includeServer(), new ModItemTagsProvider(output, lookup, blockTags.contentsGetter(), existingFiles));
         generator.addProvider(event.includeServer(), new ModEntityTypeTagsProvider(output, lookup, existingFiles));
         generator.addProvider(event.includeServer(), new ModPoiTypeTagsProvider(output, lookup, existingFiles));
+        generator.addProvider(event.includeServer(), new ModBiomeTagsProvider(output, lookup, existingFiles));
+        generator.addProvider(event.includeServer(), new ModBiomeModifierProvider(output, lookup));
         generator.addProvider(event.includeServer(), new ModRecipeProvider(output, lookup));
         generator.addProvider(event.includeClient(), new ModItemModelProvider(output, existingFiles));
         generator.addProvider(event.includeClient(), new ModBlockStateProvider(output, existingFiles));

@@ -1,0 +1,718 @@
+package io.github.reiko45.reikosfarming.dog;
+
+import io.github.reiko45.reikosfarming.disease.Affliction;
+import io.github.reiko45.reikosfarming.disease.CropDiseases;
+import io.github.reiko45.reikosfarming.disease.CropHealth;
+import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.SectionPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.LongTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.BreedGoal;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.SitWhenOrderedToGoal;
+import net.minecraft.world.entity.ai.goal.TemptGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.DyeItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.EventHooks;
+
+/**
+ * A Farm Dog: a sheepdog that lives wild in plains and meadows, and tames with a bone. Its owner right-clicks it to tell
+ * it to stay, to follow, or to work the farm where it stands, and sneaks and right-clicks it to hear how the farm is doing.
+ *
+ * <p>A working dog looks after the field {@code farmDogRadius} blocks to each side of where it was told to work, and
+ * {@value #FIELD_HEIGHT} up and down. It does the most pressing thing first (see {@link FarmDogWorkGoal}):
+ * <ol>
+ *   <li>chases rabbits and foxes out of the field (they keep away from a working dog, and run from its bark);</li>
+ *   <li>sniffs out crops with bugs on them and barks the bugs away (it leaves blight to the Sprayer);</li>
+ *   <li>herds stray farm animals into pens with a Feeding Trough, opening the pen's gate to let them in and shutting it
+ *       behind them. An animal goes to a pen that already holds its kind, or else an empty one. Animals already shut in
+ *       somewhere, on a lead or being ridden are left alone.</li>
+ * </ol>
+ * With nothing to do it potters about where it was told to work. On a lead it stops work, and where the lead comes off
+ * becomes its new spot. Like wolves, it heals on meat, breeds with meat, and wears a collar its owner can dye.
+ */
+public class FarmDogEntity extends TamableAnimal {
+    /** How far up and down from its spot its field reaches. */
+    public static final int FIELD_HEIGHT = 4;
+    /** How close to its spot it stays with nothing to do. */
+    public static final int IDLE_RANGE = 5;
+    /** Ticks its head takes to jerk up and back down as it barks. */
+    public static final int BARK_ANIMATION = 8;
+    /** How long it keeps trying to shut a gate that something's standing in, in ticks. */
+    private static final int GATE_PATIENCE = 600;
+
+    public static final byte ACTION_NONE = 0;
+    public static final byte ACTION_SNIFFING = 1;
+    public static final byte ACTION_ON_THE_JOB = 2;
+    private static final byte BARK_EVENT = 120;
+
+    private static final EntityDataAccessor<Integer> DATA_COAT = SynchedEntityData.defineId(FarmDogEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_COLLAR = SynchedEntityData.defineId(FarmDogEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Byte> DATA_ACTION = SynchedEntityData.defineId(FarmDogEntity.class, EntityDataSerializers.BYTE);
+
+    /** What its owner last told it to do. */
+    public enum Mode {
+        SIT("sit"),
+        FOLLOW("follow"),
+        WORK("work");
+
+        private final String name;
+
+        Mode(String name) {
+            this.name = name;
+        }
+
+        public String getSerializedName() {
+            return name;
+        }
+
+        static Mode byName(String name) {
+            for (Mode mode : values()) {
+                if (mode.name.equals(name)) {
+                    return mode;
+                }
+            }
+            return SIT;
+        }
+
+        Mode next() {
+            return values()[(ordinal() + 1) % values().length];
+        }
+    }
+
+    private Mode mode = Mode.SIT;
+    @Nullable
+    private BlockPos home;
+    /** Where game tests keep its field to, so it leaves other tests' animals alone. Not saved. */
+    @Nullable
+    private AABB fieldLimit;
+    /** Gates it opened for the herd it's driving now, and the trough of the pen they belong to. */
+    private final Map<BlockPos, BlockPos> heldGates = new LinkedHashMap<>();
+    /** Gates it opened that it shuts once nothing stands in them: the pen's trough, and when it gives up trying. */
+    private final Map<BlockPos, GateToShut> gatesToShut = new LinkedHashMap<>();
+    /** Animals and crops it couldn't deal with, and until when it leaves them be. Not saved. */
+    private final Map<UUID, Long> ignoredMobs = new HashMap<>();
+    private final Map<Long, Long> ignoredCrops = new HashMap<>();
+    private int barkAnimation;
+
+    private record GateToShut(BlockPos trough, long giveUpAt) {
+    }
+
+    public FarmDogEntity(EntityType<? extends FarmDogEntity> type, Level level) {
+        super(type, level);
+        setTame(false, false);
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 20.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)
+                .add(Attributes.FOLLOW_RANGE, 40.0);
+    }
+
+    @Override
+    protected void registerGoals() {
+        goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new TamableAnimal.TamableAnimalPanicGoal(1.5, DamageTypeTags.PANIC_ENVIRONMENTAL_CAUSES));
+        // It sits only when told to stay: unlike a wolf, it doesn't sit down when its owner is away, so it works on.
+        goalSelector.addGoal(2, new SitWhenOrderedToGoal(this) {
+            @Override
+            public boolean canUse() {
+                return isTame() && mode == Mode.SIT && !isInWaterOrBubble() && onGround();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return mode == Mode.SIT;
+            }
+        });
+        goalSelector.addGoal(3, new FarmDogWorkGoal(this));
+        goalSelector.addGoal(4, new FollowOwnerGoal(this, 1.0, 10.0F, 2.0F) {
+            @Override
+            public boolean canUse() {
+                return mode == Mode.FOLLOW && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return mode == Mode.FOLLOW && super.canContinueToUse();
+            }
+        });
+        goalSelector.addGoal(5, new BreedGoal(this, 1.0));
+        goalSelector.addGoal(6, new TemptGoal(this, 1.0, stack -> !isTame() && stack.is(Tags.Items.BONES), false));
+        goalSelector.addGoal(7, new MoveTowardsRestrictionGoal(this, 0.9));
+        goalSelector.addGoal(8, new WaterAvoidingRandomStrollGoal(this, 0.8));
+        goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        goalSelector.addGoal(10, new RandomLookAroundGoal(this));
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_COAT, DogCoat.BLACK_AND_WHITE.ordinal());
+        builder.define(DATA_COLLAR, DyeColor.RED.getId());
+        builder.define(DATA_ACTION, ACTION_NONE);
+    }
+
+    // ---- what it's told to do
+
+    public Mode getMode() {
+        return mode;
+    }
+
+    /** Tells it to stay, follow or work. Told to work, it works the field round where it stands. */
+    public void setMode(Mode mode) {
+        this.mode = mode;
+        setOrderedToSit(mode == Mode.SIT);
+        setInSittingPose(mode == Mode.SIT);
+        jumping = false;
+        getNavigation().stop();
+        setTarget(null);
+        if (mode == Mode.WORK) {
+            setHome(blockPosition());
+        } else {
+            clearRestriction();
+        }
+        if (mode != Mode.WORK) {
+            letGatesGo();
+        }
+    }
+
+    /** True while it's looking after the farm: tame, grown up, told to work, and not on a lead. */
+    public boolean isWorking() {
+        return isTame() && mode == Mode.WORK && home != null && !isBaby() && !isLeashed() && !isOrderedToSit();
+    }
+
+    /** Where it was told to work, the middle of its field, or null if it never was. */
+    @Nullable
+    public BlockPos getHome() {
+        return home;
+    }
+
+    public void setHome(BlockPos pos) {
+        home = pos.immutable();
+        restrictTo(home, IDLE_RANGE);
+    }
+
+    /** Keeps its field inside {@code limit} (game tests use this to keep it to their own space). */
+    public void setFieldLimit(@Nullable AABB limit) {
+        fieldLimit = limit;
+    }
+
+    /** The space it looks after: {@code farmDogRadius} blocks to each side of its spot, and {@value #FIELD_HEIGHT} up and down. */
+    public AABB field() {
+        if (home == null) {
+            return new AABB(blockPosition());
+        }
+        int radius = FarmDogs.fieldRadius();
+        AABB field = new AABB(home).inflate(radius, FIELD_HEIGHT, radius);
+        return fieldLimit == null ? field : field.intersect(fieldLimit);
+    }
+
+    public boolean isInField(Vec3 pos) {
+        return home != null && field().contains(pos);
+    }
+
+    // ---- what needs doing in its field
+
+    /** The pens in its field, nearest it first. */
+    public List<Pens.Pen> pens() {
+        return level() instanceof ServerLevel level && home != null ? Pens.pensIn(level, field(), position()) : List.of();
+    }
+
+    /** Farm animals in its field that aren't in a pen or shut in anywhere else, nearest it first. */
+    public List<PathfinderMob> strays(List<Pens.Pen> pens) {
+        List<PathfinderMob> strays = new ArrayList<>(level().getEntitiesOfClass(PathfinderMob.class, field(),
+                mob -> mob.isAlive() && mob.getType().is(FarmDogs.HERDS) && Herding.canBeDriven(mob) && !isIgnored(mob)
+                        && !(mob instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null)));
+        strays.removeIf(mob -> isPenned(mob, pens));
+        strays.sort(Comparator.comparingDouble(this::distanceToSqr));
+        return strays;
+    }
+
+    /** Rabbits and foxes in its field that aren't kept in a pen, nearest it first. */
+    public List<PathfinderMob> pests(List<Pens.Pen> pens) {
+        List<PathfinderMob> pests = new ArrayList<>(level().getEntitiesOfClass(PathfinderMob.class, field(),
+                mob -> mob.isAlive() && mob.getType().is(FarmDogs.CHASES) && !mob.isLeashed() && !mob.isPassenger() && !isIgnored(mob)
+                        && !(mob instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null)));
+        pests.removeIf(mob -> isPenned(mob, pens));
+        pests.sort(Comparator.comparingDouble(this::distanceToSqr));
+        return pests;
+    }
+
+    /** True if {@code mob} is in one of {@code pens}, or shut in somewhere else. */
+    public static boolean isPenned(Entity mob, List<Pens.Pen> pens) {
+        for (Pens.Pen pen : pens) {
+            if (pen.contains(mob)) {
+                return true;
+            }
+        }
+        return Pens.isShutIn(mob);
+    }
+
+    /** Crops in its field with bugs on them, nearest it first. */
+    public List<BlockPos> buggyCrops() {
+        List<BlockPos> crops = new ArrayList<>();
+        if (!(level() instanceof ServerLevel level) || home == null || !CropDiseases.enabled()) {
+            return crops;
+        }
+        AABB field = field();
+        long now = level.getGameTime();
+        for (int cx = SectionPos.blockToSectionCoord(Mth.floor(field.minX)); cx <= SectionPos.blockToSectionCoord(Mth.floor(field.maxX)); cx++) {
+            for (int cz = SectionPos.blockToSectionCoord(Mth.floor(field.minZ)); cz <= SectionPos.blockToSectionCoord(Mth.floor(field.maxZ)); cz++) {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+                CropHealth health = chunk == null ? null : chunk.getExistingDataOrNull(ModRegistries.CROP_HEALTH);
+                if (health == null || health.isEmpty()) {
+                    continue;
+                }
+                for (Long2ObjectMap.Entry<Affliction> entry : health.afflictions().long2ObjectEntrySet()) {
+                    BlockPos pos = BlockPos.of(entry.getLongKey());
+                    if (entry.getValue() == Affliction.PESTS && field.contains(Vec3.atCenterOf(pos))
+                            && ignoredCrops.getOrDefault(pos.asLong(), Long.MIN_VALUE) < now) {
+                        crops.add(pos);
+                    }
+                }
+            }
+        }
+        Vec3 at = position();
+        crops.sort(Comparator.comparingDouble(pos -> Vec3.atCenterOf(pos).distanceToSqr(at)));
+        return crops;
+    }
+
+    /** Leaves {@code mob} be for a while: it couldn't drive it or chase it off. */
+    void ignore(Entity mob, int ticks) {
+        ignoredMobs.put(mob.getUUID(), level().getGameTime() + ticks);
+    }
+
+    void ignore(BlockPos crop, int ticks) {
+        ignoredCrops.put(crop.asLong(), level().getGameTime() + ticks);
+    }
+
+    private boolean isIgnored(Entity mob) {
+        return ignoredMobs.getOrDefault(mob.getUUID(), Long.MIN_VALUE) >= level().getGameTime();
+    }
+
+    // ---- gates
+
+    /**
+     * Opens the fence gate at {@code pos} to let animals into the pen round {@code trough}, swinging it away from itself.
+     * It shuts it again once they're in. Returns false if there's no shut gate there.
+     */
+    public boolean openGate(BlockPos pos, BlockPos trough) {
+        BlockState state = level().getBlockState(pos);
+        if (!(state.getBlock() instanceof FenceGateBlock) || state.getValue(FenceGateBlock.OPEN)) {
+            return false;
+        }
+        Direction push = Direction.getNearest(pos.getX() + 0.5 - getX(), 0.0, pos.getZ() + 0.5 - getZ());
+        if (push.getAxis().isHorizontal() && state.getValue(FenceGateBlock.FACING) == push.getOpposite()) {
+            state = state.setValue(FenceGateBlock.FACING, push);
+        }
+        level().setBlock(pos, state.setValue(FenceGateBlock.OPEN, true), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+        level().playSound(null, pos, SoundEvents.FENCE_GATE_OPEN, SoundSource.BLOCKS, 1.0F, random.nextFloat() * 0.1F + 0.9F);
+        level().gameEvent(this, GameEvent.BLOCK_OPEN, pos);
+        heldGates.put(pos.immutable(), trough.immutable());
+        gatesToShut.remove(pos);
+        return true;
+    }
+
+    /** True if it opened the gate at {@code pos} and hasn't shut it yet. */
+    public boolean isHoldingGate(BlockPos pos) {
+        return heldGates.containsKey(pos) || gatesToShut.containsKey(pos);
+    }
+
+    /** Done with the gates it opened: it shuts each one as soon as nothing stands in it. */
+    void letGatesGo() {
+        long giveUpAt = level().getGameTime() + GATE_PATIENCE;
+        heldGates.forEach((gate, trough) -> gatesToShut.put(gate, new GateToShut(trough, giveUpAt)));
+        heldGates.clear();
+    }
+
+    private void shutGates() {
+        if (gatesToShut.isEmpty()) {
+            return;
+        }
+        long now = level().getGameTime();
+        Iterator<Map.Entry<BlockPos, GateToShut>> it = gatesToShut.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry<BlockPos, GateToShut> entry = it.next();
+            BlockPos pos = entry.getKey();
+            if (!level().isLoaded(pos)) {
+                continue;
+            }
+            BlockState state = level().getBlockState(pos);
+            if (!(state.getBlock() instanceof FenceGateBlock) || !state.getValue(FenceGateBlock.OPEN)) {
+                it.remove(); // shut already, or gone
+                continue;
+            }
+            boolean clear = level().getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(0.1)).isEmpty()
+                    && !Pens.penAt(level(), entry.getValue().trough()).contains(this); // never shut itself in
+            if (clear) {
+                level().setBlock(pos, state.setValue(FenceGateBlock.OPEN, false), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+                level().playSound(null, pos, SoundEvents.FENCE_GATE_CLOSE, SoundSource.BLOCKS, 1.0F, random.nextFloat() * 0.1F + 0.9F);
+                level().gameEvent(this, GameEvent.BLOCK_CLOSE, pos);
+                it.remove();
+            } else if (now > entry.getValue().giveUpAt()) {
+                it.remove();
+            }
+        }
+    }
+
+    // ---- barking, sniffing, and how it looks
+
+    /** Barks: a pest runs from it, and its head jerks up. */
+    public void bark() {
+        playSound(SoundEvents.WOLF_AMBIENT, 1.0F, 1.1F + random.nextFloat() * 0.2F);
+        barkAnimation = BARK_ANIMATION;
+        level().broadcastEntityEvent(this, BARK_EVENT);
+    }
+
+    /** Ticks left of its bark, for drawing it. */
+    public float getBarkAnimation(float partialTick) {
+        return barkAnimation > 0 ? Math.max(0.0F, barkAnimation - partialTick) / BARK_ANIMATION : 0.0F;
+    }
+
+    public byte getAction() {
+        return entityData.get(DATA_ACTION);
+    }
+
+    void setAction(byte action) {
+        if (entityData.get(DATA_ACTION) != action) {
+            entityData.set(DATA_ACTION, action);
+        }
+    }
+
+    public DogCoat getCoat() {
+        return DogCoat.byId(entityData.get(DATA_COAT));
+    }
+
+    public void setCoat(DogCoat coat) {
+        entityData.set(DATA_COAT, coat.ordinal());
+    }
+
+    public DyeColor getCollarColor() {
+        return DyeColor.byId(entityData.get(DATA_COLLAR));
+    }
+
+    public void setCollarColor(DyeColor color) {
+        entityData.set(DATA_COLLAR, color.getId());
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == BARK_EVENT) {
+            barkAnimation = BARK_ANIMATION;
+        } else {
+            super.handleEntityEvent(id);
+        }
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (barkAnimation > 0) {
+            barkAnimation--;
+        }
+        if (!level().isClientSide) {
+            if (mode == Mode.WORK && home == null) {
+                setHome(blockPosition()); // one summoned already working
+            }
+            if (!isWorking() && getAction() != ACTION_NONE) {
+                setAction(ACTION_NONE);
+            }
+            if (tickCount % 10 == 0) {
+                shutGates();
+            }
+        }
+    }
+
+    // ---- players
+
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack held = player.getItemInHand(hand);
+        if (level().isClientSide && !(isBaby() && isFood(held))) {
+            boolean handled = isOwnedBy(player) || isTame() || held.is(Tags.Items.BONES) && !isTame();
+            return handled ? InteractionResult.CONSUME : InteractionResult.PASS;
+        }
+        if (!isTame()) {
+            if (held.is(Tags.Items.BONES)) {
+                held.consume(1, player);
+                tryToTame(player);
+                return InteractionResult.SUCCESS;
+            }
+            return super.mobInteract(player, hand);
+        }
+        if (isFood(held) && getHealth() < getMaxHealth()) {
+            FoodProperties food = held.getFoodProperties(this);
+            heal(food != null ? 2.0F * food.nutrition() : 2.0F);
+            held.consume(1, player);
+            gameEvent(GameEvent.EAT);
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        if (held.getItem() instanceof DyeItem dye && isOwnedBy(player)) {
+            if (dye.getDyeColor() != getCollarColor()) {
+                setCollarColor(dye.getDyeColor());
+                held.consume(1, player);
+                return InteractionResult.SUCCESS;
+            }
+            return super.mobInteract(player, hand);
+        }
+        InteractionResult result = super.mobInteract(player, hand);
+        if (result.consumesAction() || !isOwnedBy(player)) {
+            return result;
+        }
+        if (player.isSecondaryUseActive()) {
+            player.displayClientMessage(status(), true);
+        } else {
+            setMode(mode.next());
+            player.displayClientMessage(modeMessage(), true);
+        }
+        return InteractionResult.SUCCESS_NO_ITEM_USED;
+    }
+
+    private void tryToTame(Player player) {
+        if (random.nextInt(3) == 0 && !EventHooks.onAnimalTame(this, player)) {
+            tame(player);
+            setMode(Mode.SIT);
+            level().broadcastEntityEvent(this, (byte) 7);
+            player.displayClientMessage(Component.translatable("dog.reikosfarming.tamed", getDisplayName()), true);
+        } else {
+            level().broadcastEntityEvent(this, (byte) 6);
+        }
+    }
+
+    /** What it says when told to stay, follow or work. */
+    public Component modeMessage() {
+        return switch (mode) {
+            case SIT -> Component.translatable("dog.reikosfarming.mode.sit", getDisplayName());
+            case FOLLOW -> Component.translatable("dog.reikosfarming.mode.follow", getDisplayName());
+            case WORK -> isBaby() ? Component.translatable("dog.reikosfarming.mode.work_puppy", getDisplayName())
+                    : Component.translatable("dog.reikosfarming.mode.work", getDisplayName(), FarmDogs.fieldRadius());
+        };
+    }
+
+    /** How the farm round it is doing: strays, pens and pests. */
+    public Component status() {
+        if (mode != Mode.WORK || !isWorking()) {
+            if (mode == Mode.WORK && isLeashed()) {
+                return Component.translatable("dog.reikosfarming.status.leashed", getDisplayName());
+            }
+            return modeMessage();
+        }
+        List<Pens.Pen> pens = pens();
+        int strays = strays(pens).size();
+        Component herding;
+        if (pens.isEmpty()) {
+            herding = Component.translatable("dog.reikosfarming.status.no_pens");
+        } else if (strays > 0) {
+            herding = Component.translatable("dog.reikosfarming.status.strays", strays, pens.size());
+        } else {
+            herding = Component.translatable("dog.reikosfarming.status.penned", pens.size());
+        }
+        int bugs = buggyCrops().size();
+        int pests = pests(pens).size();
+        Component pestNews = bugs + pests == 0 ? Component.translatable("dog.reikosfarming.status.no_pests")
+                : Component.translatable("dog.reikosfarming.status.pests", bugs, pests);
+        return Component.translatable("dog.reikosfarming.status", herding, pestNews);
+    }
+
+    /** Its owner, known by name even while they're away (a wolf only knows its owner when they're about). */
+    @Override
+    public boolean isOwnedBy(LivingEntity entity) {
+        return getOwnerUUID() != null && getOwnerUUID().equals(entity.getUUID());
+    }
+
+    // ---- leads
+
+    /** Where the lead comes off is its new spot, so a player can lead a working dog to another field. */
+    @Override
+    public void dropLeash(boolean broadcastPacket, boolean dropLeash) {
+        boolean wasLeashed = isLeashed();
+        super.dropLeash(broadcastPacket, dropLeash);
+        if (wasLeashed && !isLeashed() && !level().isClientSide && !isRemoved() && mode == Mode.WORK) {
+            setHome(blockPosition());
+        }
+    }
+
+    // ---- breeding
+
+    @Override
+    public boolean isFood(ItemStack stack) {
+        return stack.is(FarmDogs.FOOD);
+    }
+
+    @Override
+    public boolean canMate(Animal other) {
+        return other != this && isTame() && other instanceof FarmDogEntity dog && dog.isTame() && !dog.isInSittingPose()
+                && isInLove() && dog.isInLove();
+    }
+
+    @Nullable
+    @Override
+    public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob otherParent) {
+        FarmDogEntity puppy = FarmDogs.ENTITY.get().create(level);
+        if (puppy != null && otherParent instanceof FarmDogEntity other) {
+            puppy.setCoat(random.nextBoolean() ? getCoat() : other.getCoat());
+            if (isTame()) {
+                puppy.setOwnerUUID(getOwnerUUID());
+                puppy.setTame(true, true);
+                puppy.setCollarColor(random.nextBoolean() ? getCollarColor() : other.getCollarColor());
+                puppy.mode = Mode.FOLLOW;
+            }
+        }
+        return puppy;
+    }
+
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType,
+            @Nullable SpawnGroupData groupData) {
+        setCoat(DogCoat.random(level.getRandom()));
+        return super.finalizeSpawn(level, difficulty, spawnType, groupData);
+    }
+
+    /** A working dog stays at its post: it doesn't hop to its owner when they wander off. */
+    @Override
+    public boolean shouldTryTeleportToOwner() {
+        return mode == Mode.FOLLOW && super.shouldTryTeleportToOwner();
+    }
+
+    // ---- the rest
+
+    /** A good farm dog keeps off the farmland. */
+    @Override
+    public boolean canTrample(BlockState state, BlockPos pos, float fallDistance) {
+        return false;
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        if (random.nextInt(3) == 0) {
+            return isTame() && getHealth() < getMaxHealth() / 2 ? SoundEvents.WOLF_WHINE : SoundEvents.WOLF_PANT;
+        }
+        return SoundEvents.WOLF_AMBIENT;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource damageSource) {
+        return SoundEvents.WOLF_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.WOLF_DEATH;
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState state) {
+        playSound(SoundEvents.WOLF_STEP, 0.15F, 1.0F);
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 0.4F;
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putString("Coat", getCoat().getSerializedName());
+        tag.putByte("CollarColor", (byte) getCollarColor().getId());
+        tag.putString("Mode", mode.getSerializedName());
+        if (home != null) {
+            tag.put("Home", NbtUtils.writeBlockPos(home));
+        }
+        // Gates it opened and hasn't shut yet: it shuts them once it's loaded again.
+        ListTag gates = new ListTag();
+        heldGates.forEach((gate, trough) -> gates.add(gateTag(gate, trough)));
+        gatesToShut.forEach((gate, toShut) -> gates.add(gateTag(gate, toShut.trough())));
+        if (!gates.isEmpty()) {
+            tag.put("OpenGates", gates);
+        }
+    }
+
+    private static CompoundTag gateTag(BlockPos gate, BlockPos trough) {
+        CompoundTag tag = new CompoundTag();
+        tag.put("Gate", LongTag.valueOf(gate.asLong()));
+        tag.put("Trough", LongTag.valueOf(trough.asLong()));
+        return tag;
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        setCoat(DogCoat.byName(tag.getString("Coat")));
+        if (tag.contains("CollarColor", Tag.TAG_ANY_NUMERIC)) {
+            setCollarColor(DyeColor.byId(tag.getInt("CollarColor")));
+        }
+        mode = tag.contains("Mode") ? Mode.byName(tag.getString("Mode")) : isOrderedToSit() ? Mode.SIT : Mode.FOLLOW;
+        NbtUtils.readBlockPos(tag, "Home").ifPresent(this::setHome);
+        if (mode != Mode.WORK) {
+            clearRestriction();
+        }
+        long giveUpAt = level().getGameTime() + GATE_PATIENCE;
+        for (Tag entry : tag.getList("OpenGates", Tag.TAG_COMPOUND)) {
+            CompoundTag gate = (CompoundTag) entry;
+            gatesToShut.put(BlockPos.of(gate.getLong("Gate")), new GateToShut(BlockPos.of(gate.getLong("Trough")), giveUpAt));
+        }
+    }
+}

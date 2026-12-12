@@ -334,6 +334,11 @@ public final class Config {
             .comment("How far a Farm Golem's field reaches from its home, to each side: 10 is a 21x21 square.")
             .defineInRange("farmGolemRadius", 10, 2, 24);
 
+    public static final ModConfigSpec.IntValue FARM_DOG_RADIUS = BUILDER
+            .comment("How far a working Farm Dog's field reaches from where it was told to work, to each side: 16 is a 33x33 square.",
+                    "In it the dog herds stray farm animals into pens with a Feeding Trough and chases pests off the crops.")
+            .defineInRange("farmDogRadius", 16, 4, 32);
+
     public static final ModConfigSpec.IntValue CHEESE_PRESS_TIME = BUILDER
             .comment("Ticks a Cheese Press takes to press four buckets of milk into a Cheese Wheel. 1200 is one minute.")
             .defineInRange("cheesePressTime", 1200, 1, 72000);
