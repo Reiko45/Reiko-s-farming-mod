@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming;
 
 import io.github.reiko45.reikosfarming.client.DryingRackRenderer;
+import io.github.reiko45.reikosfarming.client.FarmGolemModel;
+import io.github.reiko45.reikosfarming.client.FarmGolemRenderer;
 import io.github.reiko45.reikosfarming.client.FarmSignRenderer;
 import io.github.reiko45.reikosfarming.client.ProduceCrateRenderer;
 import io.github.reiko45.reikosfarming.client.DiseaseClient;
@@ -11,6 +13,7 @@ import io.github.reiko45.reikosfarming.client.SeedVaultScreen;
 import io.github.reiko45.reikosfarming.catalog.ClientCatalog;
 import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
 import io.github.reiko45.reikosfarming.drying.Drying;
+import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.mushroom.SporeJarItem;
@@ -61,6 +64,11 @@ public final class ReikosFarmingClient {
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
         // The rain sounds quieter from inside a Tractor Cab (it stops at the cab's roof by a mixin).
         NeoForge.EVENT_BUS.addListener(CabWeather::onPlaySound);
+        // The Farm Golem's model, with the harvest in its basket.
+        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
+                event.registerLayerDefinition(FarmGolemModel.LAYER, FarmGolemModel::createBodyLayer));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerEntityRenderer(FarmGolems.ENTITY.get(), FarmGolemRenderer::new));
         // The Seed Vault's screen.
         modEventBus.addListener((RegisterMenuScreensEvent event) -> event.register(SeedVaults.MENU.get(), SeedVaultScreen::new));
         // The Spore Jar shows which spores it holds.

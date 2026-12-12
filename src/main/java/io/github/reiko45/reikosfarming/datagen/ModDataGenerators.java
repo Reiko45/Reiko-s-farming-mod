@@ -48,7 +48,8 @@ public final class ModDataGenerators {
         generator.addProvider(event.includeClient(), new ModBlockStateProvider(output, existingFiles));
         generator.addProvider(event.includeServer(), new LootTableProvider(output, Set.of(),
                 List.of(new LootTableProvider.SubProviderEntry(ModBlockLootProvider::new, LootContextParamSets.BLOCK),
-                        new LootTableProvider.SubProviderEntry(ModGiftLootProvider::new, LootContextParamSets.GIFT)), lookup));
+                        new LootTableProvider.SubProviderEntry(ModGiftLootProvider::new, LootContextParamSets.GIFT),
+                        new LootTableProvider.SubProviderEntry(ModEntityLootProvider::new, LootContextParamSets.ENTITY)), lookup));
         generator.addProvider(event.includeServer(), new ModLootModifierProvider(output, lookup));
         generator.addProvider(event.includeServer(), new ModDataMapProvider(output, lookup));
 

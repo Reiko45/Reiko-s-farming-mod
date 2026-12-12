@@ -35,6 +35,8 @@ public final class ModTags {
         public static final TagKey<Block> DISEASE_PRONE = BlockTags.create(ReikosFarming.id("disease_prone"));
         /** Ground a lowered plow turns into farmland. */
         public static final TagKey<Block> PLOWABLE = BlockTags.create(ReikosFarming.id("plowable"));
+        /** Storage a Farm Golem unloads its harvest into, when it's by the golem's home. Must take items from pipes. */
+        public static final TagKey<Block> FARM_GOLEM_STORAGE = BlockTags.create(ReikosFarming.id("farm_golem_storage"));
 
         private Blocks() {
         }
