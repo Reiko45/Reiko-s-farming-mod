@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:mill_shaft"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_windmill": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:windmill"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_windmill"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:mill_shaft"
+    ]
+  }
+}

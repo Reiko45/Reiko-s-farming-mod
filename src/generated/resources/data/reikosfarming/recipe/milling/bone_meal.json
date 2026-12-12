@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:milling",
+  "ingredient": {
+    "tag": "c:bones"
+  },
+  "result": {
+    "count": 4,
+    "id": "minecraft:bone_meal"
+  }
+}

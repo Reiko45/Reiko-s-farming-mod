@@ -19,6 +19,8 @@ import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
+import io.github.reiko45.reikosfarming.ferment.Fermentation;
+import io.github.reiko45.reikosfarming.mill.Milling;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -80,6 +82,8 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(CompostTea.BUCKET.get());
         Vineyard.PRODUCE.forEach(item -> basicItem(item.get()));
         Smokehouse.GOODS.forEach(item -> basicItem(item.get()));
+        basicItem(Milling.FLOUR.get());
+        Fermentation.GOODS.forEach(item -> basicItem(item.get()));
         // Flax and cotton, their seeds, and the cloth. The Harvest Sack shows a knot when it's tied shut.
         Textiles.CROPS.forEach(item -> basicItem(item.get()));
         basicItem(Textiles.LINEN.get());

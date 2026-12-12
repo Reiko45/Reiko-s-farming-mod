@@ -1,0 +1,15 @@
+{
+  "values": [
+    "minecraft:apple",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "minecraft:melon_slice",
+    "minecraft:chorus_fruit",
+    "reikosfarming:grapes",
+    "reikosfarming:green_grapes",
+    {
+      "id": "#c:vinegar_ingredients",
+      "required": false
+    }
+  ]
+}

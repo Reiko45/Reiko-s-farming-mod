@@ -28,6 +28,8 @@ import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
+import io.github.reiko45.reikosfarming.ferment.Fermentation;
+import io.github.reiko45.reikosfarming.mill.Milling;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
@@ -472,6 +474,12 @@ public final class ModRegistries {
         items.add(items.indexOf(Drying.DRYING_RACK_ITEM) + 1, Smokehouse.SMOKEHOUSE_ITEM);
         items.addAll(Smokehouse.GOODS);
         items.addAll(items.indexOf(FishPonds.FISH_FEEDER_ITEM) + 1, ChickenCoop.ITEMS);
+        // The Windmill, Mill Shaft and Grain Mill, and the Fermentation Crock, after the Wine Press: more blocks that turn
+        // crops into food. Flour and the crock's pickles, vinegar and wine at the end with the other food.
+        items.addAll(items.indexOf(Vineyard.WINE_PRESS_ITEM) + 1, Fermentation.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Vineyard.WINE_PRESS_ITEM) + 1, Milling.BLOCK_ITEMS);
+        items.add(Milling.FLOUR);
+        items.addAll(Fermentation.GOODS);
         // The Harvest Sack with the other bags, the Weaving Loom after the Drying Rack, with the other blocks that turn
         // crops into something else, and the fiber crops, cloth and rope at the end.
         items.add(items.indexOf(SEED_BAG) + 1, Textiles.HARVEST_SACK);
@@ -515,6 +523,8 @@ public final class ModRegistries {
         Vineyard.register(modEventBus);
         Smokehouse.register(modEventBus);
         ChickenCoop.register(modEventBus);
+        Milling.register(modEventBus);
+        Fermentation.register(modEventBus);
         Textiles.register(modEventBus);
         Soils.register(modEventBus);
         BLOCKS.register(modEventBus);

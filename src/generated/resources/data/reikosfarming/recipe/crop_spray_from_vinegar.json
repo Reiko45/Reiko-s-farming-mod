@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:water"
+        }
+      },
+      "items": "minecraft:potion"
+    },
+    {
+      "tag": "c:vinegar"
+    },
+    {
+      "tag": "c:vinegar"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:crop_spray"
+  }
+}
