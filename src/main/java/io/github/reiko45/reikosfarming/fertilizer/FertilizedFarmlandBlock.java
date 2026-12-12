@@ -1,8 +1,8 @@
 package io.github.reiko45.reikosfarming.fertilizer;
 
 import com.mojang.serialization.MapCodec;
+import io.github.reiko45.reikosfarming.soil.SoilReport;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -24,7 +24,8 @@ import net.minecraft.world.phys.BlockHitResult;
  * wet near water, dries out, turns back to dirt when trampled or left dry and empty, and every crop
  * that grows on farmland grows on it. Each ripe harvest of the crop on top uses up one of its
  * {@link #HARVESTS}; after the last, it turns back into plain farmland. The specks on top show
- * which fertilizer it has. Right-click it with an empty hand to see how many harvests are left.
+ * which fertilizer it has. Right-click it with an empty hand to see how many harvests are left (see
+ * {@link SoilReport}).
  */
 public class FertilizedFarmlandBlock extends FarmBlock {
     public static final MapCodec<FertilizedFarmlandBlock> CODEC = simpleCodec(FertilizedFarmlandBlock::new);
@@ -60,8 +61,7 @@ public class FertilizedFarmlandBlock extends FarmBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide()) {
-            player.displayClientMessage(Component.translatable("block.reikosfarming.fertilized_farmland.status",
-                    Component.translatable(state.getValue(FERTILIZER).itemKey()), state.getValue(HARVESTS)), true);
+            SoilReport.show(player, level, pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

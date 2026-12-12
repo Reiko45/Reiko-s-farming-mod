@@ -138,7 +138,7 @@ public class CompostTeaBrewerBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof CompostTeaBrewerBlockEntity brewer)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-        if (stack.is(ModRegistries.FERTILIZER.get())) {
+        if (CompostTeaBrewerBlockEntity.isIngredient(stack)) {
             if (!level.isClientSide()) {
                 if (brewer.addFertilizer(stack.copyWithCount(1)) > 0) {
                     stack.consume(1, player);
@@ -171,8 +171,10 @@ public class CompostTeaBrewerBlock extends BaseEntityBlock {
 
     /** What's in the brewer and what it's doing, shown above the hotbar. */
     static Component status(Level level, CompostTeaBrewerBlockEntity brewer) {
+        ItemStack ingredient = brewer.getIngredient();
         Component contents = Component.translatable("block.reikosfarming.compost_tea_brewer.contents",
-                brewer.getTea(), brewer.getWater(), brewer.getFertilizer());
+                brewer.getTea(), brewer.getWater(), brewer.getFertilizer(),
+                ingredient.isEmpty() ? ModRegistries.FERTILIZER.get().getDescription() : ingredient.getHoverName());
         Component doing;
         if (brewer.canBrew()) {
             int left = Math.max(0, Config.COMPOST_TEA_BREW_TIME.get() - brewer.getProgress());

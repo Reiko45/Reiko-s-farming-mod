@@ -133,33 +133,49 @@ public final class SoilFertilizers {
             return;
         }
         LevelAccessor level = event.getLevel();
-        BlockPos soil;
-        if (event.getState().getBlock() instanceof CropBlock) {
-            soil = event.getPos().below();
-        } else if (event.getState().getBlock() instanceof GrapeTrellisBlock) {
-            soil = GrapeTrellisBlock.rootSoil(level, event.getPos()); // a whole vine feeds from the soil at its foot
-        } else {
-            return;
-        }
+        BlockPos soil = soilUnder(level, event.getPos(), event.getState());
         if (soil != null && get(level, soil) == FertilizerType.GROWTH
                 && level.getRandom().nextDouble() < Config.GROWTH_FERTILIZER_CHANCE.get()) {
             event.setResult(CropGrowEvent.Pre.Result.GROW);
         }
     }
 
+    /**
+     * The soil a growing plant feeds from: the block under a crop, or the soil at the foot of a
+     * grape vine (a whole vine feeds from there). Null for other plants.
+     */
+    @Nullable
+    public static BlockPos soilUnder(LevelAccessor level, BlockPos plant, BlockState state) {
+        if (state.getBlock() instanceof CropBlock) {
+            return plant.below();
+        }
+        if (state.getBlock() instanceof GrapeTrellisBlock) {
+            return GrapeTrellisBlock.rootSoil(level, plant);
+        }
+        return null;
+    }
+
     // --- Yield
 
     /** Adds the Yield Fertilizer's extra produce to a ripe crop's drops. Seeds and other drops stay as they are. */
     public static ObjectArrayList<ItemStack> addYield(ObjectArrayList<ItemStack> loot) {
-        double bonus = Config.YIELD_FERTILIZER_BONUS.get();
-        if (bonus <= 0) {
+        return addProduce(loot, Config.YIELD_FERTILIZER_BONUS.get(), 1);
+    }
+
+    /**
+     * Adds {@code share} more of each stack of produce in a ripe crop's drops, and at least
+     * {@code atLeast} more. Seeds and other drops stay as they are. Used by Yield Fertilizer and
+     * the crop rotation bonus.
+     */
+    public static ObjectArrayList<ItemStack> addProduce(ObjectArrayList<ItemStack> loot, double share, int atLeast) {
+        if (share <= 0) {
             return loot;
         }
         ObjectArrayList<ItemStack> result = new ObjectArrayList<>(loot.size() + 1);
         for (ItemStack stack : loot) {
             result.add(stack);
             if (isProduce(stack)) {
-                int extra = Math.max(1, Mth.ceil(stack.getCount() * bonus));
+                int extra = Math.max(atLeast, Mth.ceil(stack.getCount() * share));
                 // Usually this just grows the stack; split it if it would overflow.
                 int fits = Math.min(extra, stack.getMaxStackSize() - stack.getCount());
                 stack.grow(fits);

@@ -24,6 +24,11 @@ import io.github.reiko45.reikosfarming.item.FertilizerItem;
 import io.github.reiko45.reikosfarming.feature.SeedMaking;
 import io.github.reiko45.reikosfarming.pond.PondFishing;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.soil.Earthworms;
+import io.github.reiko45.reikosfarming.soil.RichSoil;
+import io.github.reiko45.reikosfarming.soil.SoilReport;
+import io.github.reiko45.reikosfarming.soil.Soils;
+import io.github.reiko45.reikosfarming.soil.VermicompostItem;
 import io.github.reiko45.reikosfarming.tractor.AttachmentControls;
 import io.github.reiko45.reikosfarming.tractor.AttachmentHitching;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
@@ -98,6 +103,12 @@ public final class ReikosFarming {
         NeoForge.EVENT_BUS.addListener(Grocer::onVillagerTrades);
         // Fishing in a pond with a Fish Feeder catches the pond's own fish.
         NeoForge.EVENT_BUS.addListener(PondFishing::onItemFished);
+        // The soil: Earthworms from tilling, rich soil from Vermicompost, what farmland remembers for
+        // crop rotation, and the report you get by right-clicking it.
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Earthworms::onToolModification);
+        NeoForge.EVENT_BUS.addListener(RichSoil::onCropGrow);
+        NeoForge.EVENT_BUS.addListener(Soils::onNeighborNotify);
+        NeoForge.EVENT_BUS.addListener(SoilReport::onRightClickBlock);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
@@ -105,6 +116,7 @@ public final class ReikosFarming {
         event.enqueueWork(() -> {
             FertilizerItem.registerDispenserBehavior(ModRegistries.FERTILIZER.get());
             Fertilizers.ALL.forEach(fertilizer -> SoilFertilizerItem.registerDispenserBehavior(fertilizer.get()));
+            VermicompostItem.registerDispenserBehavior(Soils.VERMICOMPOST.get());
         });
     }
 

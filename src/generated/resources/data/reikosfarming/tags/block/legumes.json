@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "pamhc2crops:pamalfalfacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambeancrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamchickpeacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamjicamacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamlentilcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pampeanutcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pampeascrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamsoybeancrop",
+      "required": false
+    }
+  ]
+}

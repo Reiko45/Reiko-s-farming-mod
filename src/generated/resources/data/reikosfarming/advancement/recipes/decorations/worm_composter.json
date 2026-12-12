@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_earthworm": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:earthworm"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:worm_composter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_earthworm"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:worm_composter"
+    ]
+  }
+}

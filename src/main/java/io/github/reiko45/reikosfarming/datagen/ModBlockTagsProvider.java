@@ -15,6 +15,10 @@ import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.sign.FarmSigns;
+import io.github.reiko45.reikosfarming.soil.Soils;
+import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
+import java.util.List;
+import net.minecraft.resources.ResourceLocation;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.pond.FishPonds;
@@ -100,6 +104,15 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         // Fertilized farmland is farmland: dug with a shovel, and farmer villagers plant on it.
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(Fertilizers.FERTILIZED_FARMLAND.get());
         tag(Tags.Blocks.VILLAGER_FARMLANDS).add(Fertilizers.FERTILIZED_FARMLAND.get());
+        // The Worm Composter is wood. Earthworms live in dirt, grass and mud (digging up farmland just gives the dirt back).
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Soils.WORM_COMPOSTER.get());
+        tag(Soils.WORM_SOIL).add(Blocks.DIRT, Blocks.GRASS_BLOCK, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT, Blocks.PODZOL, Blocks.MUD);
+        // Legumes feed the soil, so the next crop gets twice the crop rotation bonus. Vanilla has none; these are
+        // HarvestCraft 2's: alfalfa, beans, chickpeas, jicama, lentils, peanuts, peas and soybeans.
+        var legumes = tag(Soils.LEGUMES);
+        for (String legume : List.of("alfalfa", "bean", "chickpea", "jicama", "lentil", "peanut", "peas", "soybean")) {
+            legumes.addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, "pam" + legume + "crop"));
+        }
 
         tag(BlockTags.MINEABLE_WITH_AXE).add(SeedVaults.BLOCK.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(FarmSigns.FARM_SIGN.get());

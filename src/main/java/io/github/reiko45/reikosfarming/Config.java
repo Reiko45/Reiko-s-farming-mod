@@ -141,6 +141,45 @@ public final class Config {
                     "0.5 gives half as much again, and always at least one more.")
             .defineInRange("yieldFertilizerBonus", 0.5, 0.0, 4.0);
 
+    public static final ModConfigSpec.DoubleValue EARTHWORM_CHANCE = BUILDER
+            .comment("Chance that digging up dirt, grass or mud, or tilling it with a hoe, turns up an Earthworm.",
+                    "Worms come up in the rain, so it is twice as likely while it rains there. 0 turns it off.")
+            .defineInRange("earthwormChance", 0.05, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue VERMICOMPOST_TIME = BUILDER
+            .comment("Ticks a Worm Composter with all 16 worms takes to turn scraps into one Vermicompost (20 ticks is one second).",
+                    "Fewer worms work slower: with 4 worms it takes four times as long.")
+            .defineInRange("vermicompostTime", 600, 20, 72000);
+
+    public static final ModConfigSpec.IntValue VERMICOMPOST_HARVESTS = BUILDER
+            .comment("How many harvests Vermicompost keeps farmland rich. It stacks with Growth, Quality and Yield Fertilizer.")
+            .defineInRange("vermicompostHarvests", 4, 1, 16);
+
+    public static final ModConfigSpec.DoubleValue RICH_SOIL_GROWTH_CHANCE = BUILDER
+            .comment("On farmland made rich with Vermicompost, the chance that a crop which fails its normal growth roll grows",
+                    "anyway. It adds to Growth Fertilizer's chance.")
+            .defineInRange("richSoilGrowthChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue RICH_SOIL_QUALITY_MULTIPLIER = BUILDER
+            .comment("On farmland made rich with Vermicompost, the silver and gold quality chances are multiplied by this.",
+                    "It adds to Quality Fertilizer: both together multiply them by 4.5.")
+            .defineInRange("richSoilQualityMultiplier", 1.5, 1.0, 20.0);
+
+    public static final ModConfigSpec.BooleanValue RICH_SOIL_KEEPS_CROPS_HEALTHY = BUILDER
+            .comment("Crops on farmland made rich with Vermicompost never catch blight or pests.")
+            .define("richSoilKeepsCropsHealthy", true);
+
+    public static final ModConfigSpec.BooleanValue CROP_ROTATION = BUILDER
+            .comment("Farmland remembers the last crop harvested on it. Harvesting a different crop there next gives",
+                    "cropRotationBonus more produce. Off: the soil remembers nothing and there is no bonus.")
+            .define("cropRotation", true);
+
+    public static final ModConfigSpec.DoubleValue CROP_ROTATION_BONUS = BUILDER
+            .comment("Extra produce a ripe crop gives when a different crop was harvested on its farmland last, as a share of",
+                    "what it drops, and always at least one more. 0.25 gives a quarter more. After a legume (beans, peas,",
+                    "peanuts and the others in the reikosfarming:legumes block tag) the bonus is doubled, and at least two.")
+            .defineInRange("cropRotationBonus", 0.25, 0.0, 4.0);
+
     public static final ModConfigSpec.IntValue AUTO_HARVESTER_RADIUS = BUILDER
             .comment("How far the Auto-Harvester reaches to each side: 4 is a 9x9 square.")
             .defineInRange("autoHarvesterRadius", 4, 1, 8);
