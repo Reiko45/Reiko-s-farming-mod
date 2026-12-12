@@ -85,6 +85,9 @@ src/main/java/io/github/reiko45/reikosfarming/
   vineyard/                   the Grape Trellis and its vines, the grapes, wild grapes from vines, the Wine Press and
                               its pressing recipe type, the juices
   dairy/                      the Butter Churn, its churning recipe type, the Cheese Press and the cheese wheels
+  mill/                       the Windmill, Mill Shafts and the Grain Mill, its milling recipe type and Flour
+                              (client/WindmillRenderer.java turns the sails)
+  ferment/                    the Fermentation Crock, its fermenting recipe type, the pickles, vinegar and wine
   bees/                       the Apiary, bee pollination, Beeswax and Beeswax Candles
   pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
@@ -450,7 +453,7 @@ grapes and other fruit into juice.
     into its juices;
   - with Food Extended: its 43 fruit juices, from apricots to tamarind.
 - Recipe: logs and an iron ingot over a plank tub (`LIL` / `P P` / `PPP`), unlocked by grapes or fruit.
-- There's no wine yet: HarvestCraft 2 has none to match, and the press stops at juice.
+- Grape juice ferments into Red and White Wine in a [Fermentation Crock](#fermentation-crock).
 
 ### Beeswax and Beeswax Candles
 
@@ -497,6 +500,62 @@ A wooden press with an iron screw that makes whole wheels of cheese to age.
   Cheese and many more) take it.
 - Broken, a wheel keeps its stage and wax, and a cut wheel drops its slices.
 - Recipe: sticks and an iron ingot over planks (`RIR` / `R R` / `PPP`), unlocked by a milk bucket.
+
+### Windmill and Grain Mill
+
+A windmill on a tower whose sails turn a pair of millstones at its foot, grinding wheat into flour.
+
+- Build it as a column: a Grain Mill on the ground, Mill Shafts stacked on it (up to 16,
+  `millShaftLength`), and the Windmill on top. The Windmill's sails turn on the side that faced you
+  when you placed it, and sweep a 5x5 square in front of it: that square has to be clear of solid
+  blocks (flowers and grass are fine) and have open sky above.
+- The sails turn faster the higher the windmill stands: half speed at sea level, full speed 32
+  blocks above it, one and a half times 64 above (and a quarter speed at most below sea level).
+  Rain makes them a quarter faster, a thunderstorm half again. No wind blows in the Nether or the
+  End. Right-click the Windmill with an empty hand to see the wind and whether a mill is turning.
+- Grain Mill: right-click with wheat to fill its hopper (up to a stack); hoppers fill it too. At
+  full speed it grinds one wheat into one Flour every 5 seconds (`millGrindTime`), with flour dust
+  and a grinding sound while it works. Right-click with an empty hand to take the flour, or let a
+  hopper under it; sneak to take everything out. Comparators read how much flour is waiting.
+- No windmill? Turn the stones by hand: right-click with an empty hand, 8 turns a batch
+  (`millHandTurns`).
+- What it grinds (`reikosfarming:milling` recipes, so data packs can add more):
+  - wheat into Flour (`c:flour`), which bakes into bread in a furnace, smoker or on a campfire;
+  - with HarvestCraft 2 Food Core, HarvestCraft's own Flour instead, from everything its grinder
+    takes (`c:flour_plants`: wheat, potatoes, barley, oats, rice, nuts and more), so it goes
+    straight into HarvestCraft's dough and baking;
+  - with Food Extended, corn into its Cornmeal;
+  - a bone into 4 bone meal and sugar cane into 2 sugar, more than crafting gives.
+- Recipes: Windmill, four wool sails on sticks around an iron ingot (`WSW` / `SIS` / `WSW`); Mill
+  Shaft, two stripped logs end to end make 4; Grain Mill, a stick over smooth stone slabs over
+  stone bricks (` R ` / `SSS` / `BBB`).
+
+### Fermentation Crock
+
+A stoneware crock that pickles, sours and ferments what the farm grows.
+
+- Pour in a bucket of water (or water bottles) for brine; pipes, rain collectors and other mods'
+  tanks beside it top it up by themselves. Then right-click with up to 8 of one vegetable or fruit
+  (`crockCapacity`). The lid goes on while it ferments, about two minutes (four for wine); a dark
+  cellar (light 7 or less, `crockCellarMaxLight`) halves that, and `fermentationSpeed` scales it.
+  The lid comes off when the batch is done: right-click with an empty hand to take it out, or let a
+  hopper under it. Right-click while it works to see how far along it is; sneak to empty it.
+- What it makes (`reikosfarming:fermenting` recipes: an ingredient, an optional seasoning, whether
+  it needs brine, and how long it takes):
+  - beetroot in brine into Pickled Beets;
+  - fruit in brine (apples, berries, melon, grapes, and everything HarvestCraft's pot sours,
+    `c:vinegar_ingredients`) into Vinegar (`c:vinegar`);
+  - Grape Juice and Green Grape Juice from the [Wine Press](#vineyard-grape-trellis-grapes-and-the-wine-press)
+    (or HarvestCraft's), no brine needed, into Red Wine and White Wine. A glass of wine fills a
+    little and gives a few seconds of Regeneration. Wine fermented again sours into Vinegar;
+  - with HarvestCraft 2 Crops: cucumbers into Pickles, cabbage into Sauerkraut, and cabbage with a
+    chili pepper, garlic, ginger, radish, scallion or spice leaf in too (one is used a batch) into
+    Kimchi; with Food Extended, onions into Pickled Onions.
+- Where HarvestCraft 2 has the same food, the crock makes HarvestCraft's, so its recipes take it:
+  Vinegar and Pickled Beets with Food Core; Pickles, Pickled Onions and Kimchi with Food Extended.
+  HarvestCraft has no sauerkraut or wine, so those are always this mod's.
+- Two Vinegar in a water bottle make [Crop Spray](#crop-diseases-and-pests), no copper needed.
+- Recipe: a wooden slab over a terracotta jar (` L ` / `T T` / `TTT`).
 
 ### Farmer's Almanac
 

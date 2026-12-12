@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming;
 
 import io.github.reiko45.reikosfarming.client.DryingRackRenderer;
+import io.github.reiko45.reikosfarming.client.WindmillRenderer;
+import io.github.reiko45.reikosfarming.mill.Milling;
 import io.github.reiko45.reikosfarming.client.FarmGolemModel;
 import io.github.reiko45.reikosfarming.client.FarmGolemRenderer;
 import io.github.reiko45.reikosfarming.client.FarmSignRenderer;
@@ -81,6 +83,9 @@ public final class ReikosFarmingClient {
                 event.registerLayerDefinition(FarmGolemModel.LAYER, FarmGolemModel::createBodyLayer));
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerEntityRenderer(FarmGolems.ENTITY.get(), FarmGolemRenderer::new));
+        // The Windmill's sails.
+        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
+                event.registerLayerDefinition(WindmillRenderer.LAYER, WindmillRenderer::createLayer));
         // The Seed Vault's screen.
         modEventBus.addListener((RegisterMenuScreensEvent event) -> event.register(SeedVaults.MENU.get(), SeedVaultScreen::new));
         // The Spore Jar shows which spores it holds.
@@ -164,5 +169,7 @@ public final class ReikosFarmingClient {
         event.registerBlockEntityRenderer(Drying.DRYING_RACK_BLOCK_ENTITY.get(), DryingRackRenderer::new);
         // Writes what's planted, and how ripe it is, on a Farm Sign's board.
         event.registerBlockEntityRenderer(FarmSigns.BLOCK_ENTITY.get(), FarmSignRenderer::new);
+        // Turns a Windmill's sails in the wind.
+        event.registerBlockEntityRenderer(Milling.WINDMILL_BLOCK_ENTITY.get(), WindmillRenderer::new);
     }
 }

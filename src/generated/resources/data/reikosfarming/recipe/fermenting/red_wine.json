@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/grapejuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:red_wine"
+  },
+  "time": 4800
+}

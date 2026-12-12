@@ -2,6 +2,12 @@ package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.vineyard.PressingRecipe;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
+import io.github.reiko45.reikosfarming.ferment.Fermentation;
+import io.github.reiko45.reikosfarming.ferment.FermentingRecipe;
+import io.github.reiko45.reikosfarming.mill.MillingRecipe;
+import io.github.reiko45.reikosfarming.mill.Milling;
+import java.util.Optional;
+import net.neoforged.neoforge.common.conditions.AndCondition;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.Bees;
@@ -428,6 +434,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         fishPond(output);
         compostTea(output);
         vineyard(output);
+        milling(output);
+        fermentation(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -773,6 +781,156 @@ public final class ModRecipeProvider extends RecipeProvider {
     /** A Wine Press recipe, {@code pressing/<name>}: three of {@code fruit} press into two of {@code juice}. */
     private static void press(RecipeOutput output, String name, Ingredient fruit, ItemLike juice) {
         output.accept(ReikosFarming.id("pressing/" + name), new PressingRecipe(fruit, 3, new ItemStack(juice, 2)), null);
+    }
+
+    /**
+     * The Windmill, Mill Shaft and Grain Mill, and what the mill grinds. Wheat grinds into Flour, which bakes into bread;
+     * with HarvestCraft 2 Food Core it's HarvestCraft's Flour, from everything its grinder takes (c:flour_plants), and with
+     * Food Extended corn grinds into its Cornmeal. Bones and sugar cane give more than crafting does.
+     */
+    private static void milling(RecipeOutput output) {
+        var hasWheat = has(Tags.Items.CROPS_WHEAT);
+        // Four canvas sails on sticks around an iron hub.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Milling.WINDMILL_ITEM.get())
+                .pattern("WSW")
+                .pattern("SIS")
+                .pattern("WSW")
+                .define('W', ItemTags.WOOL)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_wheat", hasWheat)
+                .save(output);
+        // Two stripped logs end to end make four lengths of shaft.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Milling.MILL_SHAFT_ITEM.get(), 4)
+                .pattern("L")
+                .pattern("L")
+                .define('L', Tags.Items.STRIPPED_LOGS)
+                .unlockedBy("has_windmill", has(Milling.WINDMILL_ITEM.get()))
+                .save(output);
+        // A spindle through two stones on a stone-brick base.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Milling.GRAIN_MILL_ITEM.get())
+                .pattern(" R ")
+                .pattern("SSS")
+                .pattern("BBB")
+                .define('R', Tags.Items.RODS_WOODEN)
+                .define('S', Items.SMOOTH_STONE_SLAB)
+                .define('B', Items.STONE_BRICKS)
+                .unlockedBy("has_wheat", hasWheat)
+                .save(output);
+
+        // Flour bakes into bread, like HarvestCraft's dough does.
+        Ingredient flour = Ingredient.of(Milling.FLOUR.get());
+        var hasFlour = has(Milling.FLOUR.get());
+        SimpleCookingRecipeBuilder.smelting(flour, RecipeCategory.FOOD, Items.BREAD, 0.35F, 200)
+                .unlockedBy("has_flour", hasFlour)
+                .save(output, ReikosFarming.id("cooking/bread_from_flour"));
+        SimpleCookingRecipeBuilder.smoking(flour, RecipeCategory.FOOD, Items.BREAD, 0.35F, 100)
+                .unlockedBy("has_flour", hasFlour)
+                .save(output, ReikosFarming.id("cooking/bread_from_flour_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(flour, RecipeCategory.FOOD, Items.BREAD, 0.35F, 600)
+                .unlockedBy("has_flour", hasFlour)
+                .save(output, ReikosFarming.id("cooking/bread_from_flour_campfire_cooking"));
+
+        var foodCore = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        var foodExtended = new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED);
+        Ingredient corn = Ingredient.of(ModTags.Items.crop("corn"));
+        mill(output.withConditions(new NotCondition(foodCore)), "flour", Ingredient.of(Tags.Items.CROPS_WHEAT), Milling.FLOUR.get(), 1);
+        // HarvestCraft's Flour from all it grinds, corn aside: Food Extended grinds that into Cornmeal.
+        Item harvestCraftFlour = harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "flouritem");
+        mill(output.withConditions(foodCore), "flour_harvestcraft",
+                DifferenceIngredient.of(Ingredient.of(commonTag("flour_plants")), corn), harvestCraftFlour, 1);
+        mill(output.withConditions(foodExtended), "cornmeal_harvestcraft", corn,
+                harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "cornmealitem"), 1);
+        mill(output.withConditions(new AndCondition(List.of(foodCore, new NotCondition(foodExtended)))), "flour_from_corn_harvestcraft",
+                corn, harvestCraftFlour, 1);
+        // A crafting table gets three bone meal from a bone and one sugar from sugar cane; the mill grinds finer.
+        mill(output, "bone_meal", Ingredient.of(Tags.Items.BONES), Items.BONE_MEAL, 4);
+        mill(output, "sugar", Ingredient.of(Items.SUGAR_CANE), Items.SUGAR, 2);
+    }
+
+    private static TagKey<Item> commonTag(String path) {
+        return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", path));
+    }
+
+    /** A Grain Mill recipe, {@code milling/<name>}: one of {@code grain} grinds into {@code count} of {@code result}. */
+    private static void mill(RecipeOutput output, String name, Ingredient grain, ItemLike result, int count) {
+        output.accept(ReikosFarming.id("milling/" + name), new MillingRecipe(grain, 1, new ItemStack(result, count)), null);
+    }
+
+    /**
+     * The Fermentation Crock, what it ferments, and Crop Spray from vinegar. Where HarvestCraft 2 has the same food the
+     * crock makes HarvestCraft's (Vinegar and Pickled Beets with Food Core; Pickles, Pickled Onions and Kimchi with Food
+     * Extended), so only one kind of each is in the game; sauerkraut and wine are always this mod's.
+     */
+    private static void fermentation(RecipeOutput output) {
+        // A terracotta jar under a wooden lid.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Fermentation.CROCK_ITEM.get())
+                .pattern(" L ")
+                .pattern("T T")
+                .pattern("TTT")
+                .define('L', ItemTags.WOODEN_SLABS)
+                .define('T', Items.TERRACOTTA)
+                .unlockedBy("has_terracotta", has(Items.TERRACOTTA))
+                .unlockedBy("has_beetroot", has(Tags.Items.CROPS_BEETROOT))
+                .unlockedBy("has_grape_juice", has(commonTag("juices/grapejuice")))
+                .save(output);
+        // Vinegar is a weed and mildew wash too: two in a water bottle make Crop Spray, no copper needed.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModRegistries.CROP_SPRAY.get())
+                .requires(DataComponentIngredient.of(false, DataComponents.POTION_CONTENTS, new PotionContents(Potions.WATER), Items.POTION))
+                .requires(commonTag("vinegar"))
+                .requires(commonTag("vinegar"))
+                .unlockedBy("has_vinegar", has(commonTag("vinegar")))
+                .save(output, ReikosFarming.id("crop_spray_from_vinegar"));
+
+        var foodCoreLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        var foodExtendedLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED);
+        RecipeOutput foodCore = output.withConditions(foodCoreLoaded);
+        RecipeOutput noFoodCore = output.withConditions(new NotCondition(foodCoreLoaded));
+        RecipeOutput foodExtended = output.withConditions(foodExtendedLoaded);
+        RecipeOutput noFoodExtended = output.withConditions(new NotCondition(foodExtendedLoaded));
+        Item harvestCraftVinegar = harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "vinegaritem");
+        Ingredient fruit = Ingredient.of(Fermentation.VINEGAR_INGREDIENTS);
+        Ingredient wine = Ingredient.of(Fermentation.WINES);
+
+        // Fruit sours into vinegar in brine; wine sours by itself.
+        ferment(noFoodCore, "vinegar", fruit, null, true, VEGETABLE_TIME, Fermentation.VINEGAR.get());
+        ferment(foodCore, "vinegar_harvestcraft", fruit, null, true, VEGETABLE_TIME, harvestCraftVinegar);
+        ferment(noFoodCore, "vinegar_from_wine", wine, null, false, VEGETABLE_TIME, Fermentation.VINEGAR.get());
+        ferment(foodCore, "vinegar_from_wine_harvestcraft", wine, null, false, VEGETABLE_TIME, harvestCraftVinegar);
+        // Vegetables pickle in brine.
+        Ingredient beetroot = Ingredient.of(Tags.Items.CROPS_BEETROOT);
+        ferment(noFoodCore, "pickled_beets", beetroot, null, true, VEGETABLE_TIME, Fermentation.PICKLED_BEETS.get());
+        ferment(foodCore, "pickled_beets_harvestcraft", beetroot, null, true, VEGETABLE_TIME,
+                harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "pickledbeetsitem"));
+        Ingredient cucumber = Ingredient.of(ModTags.Items.crop("cucumber"));
+        ferment(noFoodExtended, "pickles", cucumber, null, true, VEGETABLE_TIME, Fermentation.PICKLES.get());
+        ferment(foodExtended, "pickles_harvestcraft", cucumber, null, true, VEGETABLE_TIME,
+                harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "picklesitem"));
+        ferment(foodExtended, "pickled_onions_harvestcraft", Ingredient.of(ModTags.Items.crop("onion")), null, true, VEGETABLE_TIME,
+                harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "pickledonionsitem"));
+        // Cabbage: sauerkraut, or kimchi with a seasoning in the crock too.
+        Ingredient cabbage = Ingredient.of(ModTags.Items.crop("cabbage"));
+        Ingredient seasoning = Ingredient.of(Fermentation.KIMCHI_SEASONINGS);
+        ferment(output, "sauerkraut", cabbage, null, true, VEGETABLE_TIME, Fermentation.SAUERKRAUT.get());
+        ferment(noFoodExtended, "kimchi", cabbage, seasoning, true, VEGETABLE_TIME, Fermentation.KIMCHI.get());
+        ferment(foodExtended, "kimchi_harvestcraft", cabbage, seasoning, true, VEGETABLE_TIME,
+                harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "kimchiitem"));
+        // Grape juice from the Wine Press (or HarvestCraft's juicer) ferments into wine.
+        ferment(output, "red_wine", Ingredient.of(commonTag("juices/grapejuice")), null, false, WINE_TIME,
+                Fermentation.RED_WINE.get());
+        ferment(output, "white_wine", Ingredient.of(commonTag("juices/greengrapejuice")), null, false, WINE_TIME,
+                Fermentation.WHITE_WINE.get());
+    }
+
+    /** Two minutes for pickles, kraut, kimchi and vinegar, four for wine (half that in a cellar). */
+    private static final int VEGETABLE_TIME = 2400;
+    private static final int WINE_TIME = 4800;
+
+    /** A Fermentation Crock recipe, {@code fermenting/<name>}: each {@code ingredient} turns into one {@code result}. */
+    private static void ferment(RecipeOutput output, String name, Ingredient ingredient, Ingredient seasoning, boolean brine, int time,
+            ItemLike result) {
+        output.accept(ReikosFarming.id("fermenting/" + name),
+                new FermentingRecipe(ingredient, Optional.ofNullable(seasoning), brine, time, new ItemStack(result)), null);
     }
 
     /** The Fish Feeder. */

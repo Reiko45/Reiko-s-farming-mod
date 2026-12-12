@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "#c:crops/chilipepper",
+      "required": false
+    },
+    {
+      "id": "#c:crops/garlic",
+      "required": false
+    },
+    {
+      "id": "#c:crops/ginger",
+      "required": false
+    },
+    {
+      "id": "#c:crops/radish",
+      "required": false
+    },
+    {
+      "id": "#c:crops/scallion",
+      "required": false
+    },
+    {
+      "id": "#c:crops/spiceleaf",
+      "required": false
+    }
+  ]
+}

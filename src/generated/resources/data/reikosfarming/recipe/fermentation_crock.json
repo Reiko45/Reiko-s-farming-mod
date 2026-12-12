@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "T": {
+      "item": "minecraft:terracotta"
+    }
+  },
+  "pattern": [
+    " L ",
+    "T T",
+    "TTT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:fermentation_crock"
+  }
+}

@@ -5,6 +5,8 @@
     "reikosfarming:irrigation_pipe",
     "reikosfarming:silo",
     "reikosfarming:hydroponic_tray",
-    "reikosfarming:greenhouse_controller"
+    "reikosfarming:greenhouse_controller",
+    "reikosfarming:grain_mill",
+    "reikosfarming:fermentation_crock"
   ]
 }

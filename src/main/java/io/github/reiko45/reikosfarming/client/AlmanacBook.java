@@ -115,6 +115,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.apiary")) + 1, Component.translatable(KEY + "tools.beeswax"));
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.drying_rack")) + 1,
                 List.of(Component.translatable(KEY + "tools.butter_churn"), Component.translatable(KEY + "tools.cheese_press")));
+        // The Windmill and the Fermentation Crock after the vineyard, whose juice the crock turns into wine.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.vineyard")) + 1,
+                List.of(Component.translatable(KEY + "tools.windmill"), Component.translatable(KEY + "tools.fermentation_crock")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

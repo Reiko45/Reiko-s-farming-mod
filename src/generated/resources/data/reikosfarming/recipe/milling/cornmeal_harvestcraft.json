@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodextended"
+    }
+  ],
+  "type": "reikosfarming:milling",
+  "ingredient": {
+    "tag": "c:crops/corn"
+  },
+  "result": {
+    "count": 1,
+    "id": "pamhc2foodextended:cornmealitem"
+  }
+}

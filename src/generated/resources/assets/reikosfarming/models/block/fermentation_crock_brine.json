@@ -1,0 +1,79 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#bottom"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#shoulder"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        12,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#mouth"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        4,
+        12,
+        4
+      ],
+      "to": [
+        12,
+        14,
+        12
+      ]
+    }
+  ],
+  "textures": {
+    "bottom": "reikosfarming:block/fermentation_crock_bottom",
+    "knob": "minecraft:block/stripped_spruce_log",
+    "lid": "minecraft:block/spruce_planks",
+    "mouth": "reikosfarming:block/fermentation_crock_mouth_brine",
+    "particle": "reikosfarming:block/fermentation_crock_side",
+    "shoulder": "reikosfarming:block/fermentation_crock_shoulder",
+    "side": "reikosfarming:block/fermentation_crock_side"
+  }
+}

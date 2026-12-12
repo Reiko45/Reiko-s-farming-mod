@@ -26,6 +26,8 @@ import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
+import io.github.reiko45.reikosfarming.ferment.Fermentation;
+import io.github.reiko45.reikosfarming.mill.Milling;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
@@ -462,6 +464,12 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Bees.APIARY_ITEM) + 1, BeeProducts.ITEMS);
         items.addAll(items.indexOf(Drying.DRYING_RACK_ITEM) + 1, Dairy.MACHINES);
         items.addAll(Dairy.GOODS);
+        // The Windmill, Mill Shaft and Grain Mill, and the Fermentation Crock, after the Wine Press: more blocks that turn
+        // crops into food. Flour and the crock's pickles, vinegar and wine at the end with the other food.
+        items.addAll(items.indexOf(Vineyard.WINE_PRESS_ITEM) + 1, Fermentation.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Vineyard.WINE_PRESS_ITEM) + 1, Milling.BLOCK_ITEMS);
+        items.add(Milling.FLOUR);
+        items.addAll(Fermentation.GOODS);
         return items;
     }
 
@@ -495,6 +503,8 @@ public final class ModRegistries {
         IndoorFarming.register(modEventBus);
         CompostTea.register(modEventBus);
         Vineyard.register(modEventBus);
+        Milling.register(modEventBus);
+        Fermentation.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

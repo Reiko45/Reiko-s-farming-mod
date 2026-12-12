@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "pamhc2foodextended"
+      }
+    }
+  ],
+  "type": "reikosfarming:fermenting",
+  "brine": true,
+  "ingredient": {
+    "tag": "c:crops/cabbage"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:kimchi"
+  },
+  "seasoning": {
+    "tag": "reikosfarming:kimchi_seasonings"
+  }
+}

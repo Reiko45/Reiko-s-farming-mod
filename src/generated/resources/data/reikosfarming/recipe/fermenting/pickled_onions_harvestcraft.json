@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodextended"
+    }
+  ],
+  "type": "reikosfarming:fermenting",
+  "brine": true,
+  "ingredient": {
+    "tag": "c:crops/onion"
+  },
+  "result": {
+    "count": 1,
+    "id": "pamhc2foodextended:pickledonionsitem"
+  }
+}
