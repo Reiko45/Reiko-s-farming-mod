@@ -1,0 +1,117 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/worm_composter"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/worm_composter_contents0"
+      },
+      "when": {
+        "fill": "0",
+        "ready": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/worm_composter_ready0"
+      },
+      "when": {
+        "fill": "0",
+        "ready": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/worm_composter_worms0"
+      },
+      "when": {
+        "fill": "0",
+        "worms": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/worm_composter_contents1"
+      },
+      "when": {
+        "fill": "1",
+        "ready": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/worm_composter_ready1"
+      },
+      "when": {
+        "fill": "1",
+        "ready": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/worm_composter_worms1"
+      },
+      "when": {
+        "fill": "1",
+        "worms": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/worm_composter_contents2"
+      },
+      "when": {
+        "fill": "2",
+        "ready": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/worm_composter_ready2"
+      },
+      "when": {
+        "fill": "2",
+        "ready": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/worm_composter_worms2"
+      },
+      "when": {
+        "fill": "2",
+        "worms": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/worm_composter_contents3"
+      },
+      "when": {
+        "fill": "3",
+        "ready": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/worm_composter_ready3"
+      },
+      "when": {
+        "fill": "3",
+        "ready": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/worm_composter_worms3"
+      },
+      "when": {
+        "fill": "3",
+        "worms": "true"
+      }
+    }
+  ]
+}

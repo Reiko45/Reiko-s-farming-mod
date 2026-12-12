@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-12T00:30:48.414915261	Item Models: reikosfarming
+// 1.21.1	2026-12-12T04:40:57.254331501	Item Models: reikosfarming
 f58e66a242acdf898778f6387ef85394dfbda083 assets/reikosfarming/models/item/aged_cheese.json
 4d80cee53a9bcd1bcd23182b780f7e0f5dcd7227 assets/reikosfarming/models/item/animal_feed.json
 a680e797167263055d000f2df477f6ba2e7e6e01 assets/reikosfarming/models/item/baked_butterspud.json
@@ -17,6 +17,7 @@ c0aeefeb64baa8bfe978312466fd4c5aee54cdf8 assets/reikosfarming/models/item/crop_s
 1ae138b986984c046e09817748ed80710fcba922 assets/reikosfarming/models/item/dried_fruit.json
 8f742450027e404cdeca34b5ad3ee610308d72ca assets/reikosfarming/models/item/dried_grain.json
 d5e6771690f487b6fdd2a6dd6e8393cc39c2775e assets/reikosfarming/models/item/dried_herbs.json
+5f31bc7b39b23acacdfa63934d2a054b7bc00d00 assets/reikosfarming/models/item/earthworm.json
 ef1a422589cca3ac52d97a65a66cac15d41b28f7 assets/reikosfarming/models/item/emberroot.json
 627b6e44bd35b37ef434ccaec17765d042235b22 assets/reikosfarming/models/item/emberroot_chili.json
 d66680af927f49a2e115d337db96be6f93a3e52d assets/reikosfarming/models/item/emberroot_seeds.json
@@ -71,6 +72,7 @@ ef2343809f7d0824acde865c159598364c85e725 assets/reikosfarming/models/item/sunroo
 42ba00e60ccc27c1182dea54b62f74b046998480 assets/reikosfarming/models/item/tractor_cab.json
 dfa97896c36bd508757a4764ab1246f693f0ad76 assets/reikosfarming/models/item/tractor_toolbox.json
 b071d2f4d33d226b4a0025801fe30531aad51fe2 assets/reikosfarming/models/item/truffle_mushroom_stew.json
+e69bbda58532fbec2e05e5ec8d275eeba49dcf54 assets/reikosfarming/models/item/vermicompost.json
 d2e45b89b0157a336e6c192b4cb576da140cceef assets/reikosfarming/models/item/watering_can.json
 4a78a0c2b7de665091e5dcd4fddeefee98260d2c assets/reikosfarming/models/item/wing_kit.json
 1795d932936bfba0da358fe8ebcf6407ea9bbe76 assets/reikosfarming/models/item/work_lights.json
