@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:sunflower",
+    {
+      "id": "#c:crops/canola",
+      "required": false
+    },
+    {
+      "id": "#c:crops/soybean",
+      "required": false
+    },
+    {
+      "id": "#c:nuts",
+      "required": false
+    }
+  ]
+}
