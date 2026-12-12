@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_potato": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:potato"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:cellar_shelf"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_thermometer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:cellar_thermometer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_thermometer",
+      "has_potato"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:cellar_shelf"
+    ]
+  }
+}

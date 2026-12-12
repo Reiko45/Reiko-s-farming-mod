@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "bed",
+  "key": {
+    "C": {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "light_gray"
+      },
+      "items": [
+        "reikosfarming:linen",
+        "reikosfarming:cotton_cloth"
+      ]
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:light_gray_bed"
+  }
+}

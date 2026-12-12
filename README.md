@@ -92,6 +92,10 @@ src/main/java/io/github/reiko45/reikosfarming/
   ferment/                    the Fermentation Crock, its fermenting recipe type, the pickles, vinegar and wine
   textiles/                   flax and cotton, the Weaving Loom and its weaving recipe type, linen and cotton cloth,
                               Rope and the Harvest Sack (HarvestSacks.java picks produce up into an open sack)
+  dyeing/                     indigo, madder and weld, the Dye Vat, the reikosfarming:dye_color component and the
+                              reikosfarming:vat_dyes data map (client/DyeVatRenderer.java draws what soaks)
+  cellar/                     root cellars: the Cellar Thermometer that checks the room (CellarScan.java) and the
+                              Cellar Shelf (client/CellarShelfRenderer.java draws what's on it)
   bees/                       the Apiary, bee pollination, Beeswax and Beeswax Candles
   pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
   smokehouse/                 the Smokehouse, its smokehouse recipe type and the smoked meat and fish
@@ -528,8 +532,8 @@ A wooden press with an iron screw that makes whole wheels of cheese to age.
 - Put the fresh wheel down on a solid block and it ages through four stages into an Aged Cheese
   Wheel: about one Minecraft day in a bright room (`cheeseAgingChance`). It ages twice as fast in
   a dark cellar (light 7 or less, `cheeseCellarMaxLight`; open sky counts as bright), and twice
-  again sealed with Beeswax. Right-click a wheel with an empty hand to see its stage, how long is
-  left and what would speed it up.
+  again sealed with Beeswax, and twice again in a [root cellar](#root-cellar). Right-click a wheel
+  with an empty hand to see its stage, how long is left and what would speed it up.
 - Right-click an Aged Cheese Wheel with an empty hand to cut a slice of Aged Cheese; a wheel has
   four. Aged Cheese fills 4 and is in `c:cheese`, so HarvestCraft's cheese recipes (Grilled
   Cheese and many more) take it.
@@ -572,7 +576,8 @@ A stoneware crock that pickles, sours and ferments what the farm grows.
 - Pour in a bucket of water (or water bottles) for brine; pipes, rain collectors and other mods'
   tanks beside it top it up by themselves. Then right-click with up to 8 of one vegetable or fruit
   (`crockCapacity`). The lid goes on while it ferments, about two minutes (four for wine); a dark
-  cellar (light 7 or less, `crockCellarMaxLight`) halves that, and `fermentationSpeed` scales it.
+  cellar (light 7 or less, `crockCellarMaxLight`) halves that, a [root cellar](#root-cellar) halves
+  it again, and `fermentationSpeed` scales it.
   The lid comes off when the batch is done: right-click with an empty hand to take it out, or let a
   hopper under it. Right-click while it works to see how far along it is; sneak to empty it.
 - What it makes (`reikosfarming:fermenting` recipes: an ingredient, an optional seasoning, whether
@@ -648,6 +653,61 @@ A cloth sack tied with rope, for carrying the harvest.
 - Sneak and right-click a chest, barrel, crate or anything with storage to empty it there.
 - Its tooltip lists what's inside; the bar shows how full it is. Broken, it spills its contents.
 - Recipe: a rope over cloth (` R ` / `C C` / `CCC`), unlocked by cloth.
+- A [Dye Vat](#dye-crops-and-the-dye-vat) dyes it any color, contents and all.
+
+### Dye crops and the Dye Vat
+
+Three old dye plants to grow, and a vat to color cloth with them.
+
+- Indigo (blue), Madder (red) and Weld (yellow). Their seeds turn up now and then when you pick a
+  flower of their color (1 time in 10, `wildDyeSeedChance`): cornflowers and blue orchids give
+  indigo, poppies and red tulips madder, dandelions weld (the block tags `reikosfarming:wild_indigo`,
+  `wild_madder` and `wild_weld`). Grow them like wheat; a ripe plant drops 1 to 3 Indigo Leaves,
+  Madder Roots or Weld Flowers and some seeds. They're crops like any other: sickles, harvesters,
+  the golem, right-click harvest, blight and pests. They're in `c:crops/<name>`, the seeds in
+  `c:seeds/<name>`; both compost and chickens eat the seeds. HarvestCraft 2 has no dye plants, so
+  these are always this mod's.
+- One leaf, root or flower crafts into two blue, red or yellow dye.
+- Dye Vat: pour in a bucket of water (or four water bottles; pipes and tanks beside it fill it too),
+  then stir in dye by right-clicking, one at a time. Any dye works, one color at a time: each colors
+  four pieces (`dyeVatClothPerDye`), and a dye plant straight from the field counts as two dyes
+  (`reikosfarming:vat_dyes` data map, so data packs can add more). Then right-click with Linen,
+  Cotton Cloth or a Harvest Sack (`reikosfarming:vat_dyeable`): up to 8 soak at a time, for 5
+  seconds (`dyeVatSoakTime`), and come out as "Blue Linen", "Red Cotton Cloth" and so on, shown in
+  their color. Right-click with an empty hand to take them out, or to see the bath; sneak to take
+  out cloth early and get its dye back.
+- The water isn't used up. In clear water, dyed cloth washes back to plain. An empty bucket scoops
+  out the whole bath, dye and all, to change colors.
+- Hoppers put cloth and dye in and take finished cloth out; comparators read how far it's soaked.
+- Six dyed cloth over a stick make a banner of that color, and three on three planks a bed, for all
+  16 colors.
+- Recipe: planks and iron ingots (`P P` / `I I` / `PPP`), unlocked by cloth.
+
+### Root cellar
+
+A cool room dug into the ground, for keeping and ageing what the farm makes.
+
+- Build a closed room in earth or stone and hang a Cellar Thermometer on a wall inside (it hangs
+  on the side of the block you click). Every 5 seconds it checks the room: sealed from the outside
+  (doors and trapdoors shut), at most 512 blocks of air (`rootCellarMaxSize`), at least half of its
+  walls, floor and ceiling earth or stone (`rootCellarMinEarth`, block tag
+  `reikosfarming:cellar_walls`: dirt, stone, bricks, deepslate, mud and more), nothing burning in it
+  (`reikosfarming:cellar_heat_sources`: fire, lava, magma, lit campfires and furnaces), and not in
+  the Nether. Then its column sits low and blue: the room is a root cellar. Orange means too warm,
+  red means air gets in.
+- Right-click the thermometer for a report: where the air gets in (with a puff of cloud), what
+  warms it (smoke), how much of it is earth and stone, and what's kept in it. Comparators read 15
+  for a root cellar, 7 for too warm, 0 for open.
+- In a root cellar, Cheese Wheels age and Fermentation Crocks ferment twice as fast
+  (`rootCellarAgingSpeed`), on top of what a dark cellar already does. A wheel or crock says so
+  when you right-click it.
+- Cellar Shelf: two boards with two spots each. Right-click a spot with crops to set them down
+  there (a stack each), and with an empty hand to take them back. In a root cellar, plain
+  potatoes, carrots, beetroot, apples and other keeping crops (`reikosfarming:cellar_produce`, with
+  HarvestCraft's onions, garlic, turnips, squash and more) cure to silver quality in about ten
+  minutes (`rootCellarCureTime`). Hoppers put things on and take off only what's done.
+- Recipes: Cellar Thermometer, a glass pane over redstone over planks; Cellar Shelf, wooden slabs
+  around two planks (`SSS` / `P P` / `SSS`).
 
 ### Farmer's Almanac
 

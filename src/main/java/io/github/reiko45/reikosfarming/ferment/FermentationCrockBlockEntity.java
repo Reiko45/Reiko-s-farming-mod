@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.ferment;
 
+import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import java.util.ArrayList;
@@ -266,6 +267,11 @@ public class FermentationCrockBlockEntity extends BlockEntity {
         return level != null && MushroomCropBlock.lightAt(level, worldPosition) <= Config.CROCK_CELLAR_MAX_LIGHT.get();
     }
 
+    /** Whether the crock stands in a working root cellar. */
+    public boolean inRootCellar() {
+        return level != null && RootCellars.isInCellar(level, worldPosition);
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, FermentationCrockBlockEntity crock) {
         if (++crock.clock >= INTERVAL) {
             crock.clock = 0;
@@ -274,7 +280,10 @@ public class FermentationCrockBlockEntity extends BlockEntity {
         }
     }
 
-    /** Lets {@code ticks} pass: the batch ferments that long (twice that in a cellar), and turns once it's had its time. */
+    /**
+     * Lets {@code ticks} pass: the batch ferments that long (twice that in a dark cellar, and faster again in a root cellar),
+     * and turns once it's had its time.
+     */
     public void ferment(int ticks) {
         if (status() != Status.FERMENTING) {
             if (progress != 0) {
@@ -284,7 +293,7 @@ public class FermentationCrockBlockEntity extends BlockEntity {
             return;
         }
         FermentingRecipe recipe = currentRecipe().orElseThrow();
-        progress += (float) (ticks * Config.FERMENTATION_SPEED.get() * (inCellar() ? 2 : 1));
+        progress += (float) (ticks * Config.FERMENTATION_SPEED.get() * (inCellar() ? 2 : 1) * RootCellars.agingSpeed(level, worldPosition));
         if (progress >= recipe.time()) {
             finish(recipe);
         }

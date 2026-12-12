@@ -126,6 +126,10 @@ public final class AlmanacBook {
         // The Weaving Loom after the vineyard, and the Harvest Sack with the Seed Bag.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.vineyard")) + 1, Component.translatable(KEY + "tools.weaving_loom"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seed_bag")) + 1, Component.translatable(KEY + "tools.harvest_sack"));
+        // The Dye Vat after the Weaving Loom whose cloth it colours, and the root cellar after the
+        // Fermentation Crock, which works faster down there.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.weaving_loom")) + 1, Component.translatable(KEY + "tools.dye_vat"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.fermentation_crock")) + 1, Component.translatable(KEY + "tools.root_cellar"));
         // The Worm Composter and crop rotation after the soil fertilizers: more ways to look after the soil.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.fertilizers")) + 1,
                 List.of(Component.translatable(KEY + "tools.worm_composter"), Component.translatable(KEY + "tools.crop_rotation")));

@@ -1,0 +1,85 @@
+{
+  "values": [
+    "minecraft:potato",
+    "minecraft:carrot",
+    "minecraft:beetroot",
+    "minecraft:apple",
+    "reikosfarming:sunroot",
+    "reikosfarming:butterspud",
+    "reikosfarming:rosy_spud",
+    "reikosfarming:emberroot",
+    "reikosfarming:glowroot",
+    {
+      "id": "#c:crops/onion",
+      "required": false
+    },
+    {
+      "id": "#c:crops/garlic",
+      "required": false
+    },
+    {
+      "id": "#c:crops/turnip",
+      "required": false
+    },
+    {
+      "id": "#c:crops/parsnip",
+      "required": false
+    },
+    {
+      "id": "#c:crops/rutabaga",
+      "required": false
+    },
+    {
+      "id": "#c:crops/sweetpotato",
+      "required": false
+    },
+    {
+      "id": "#c:crops/radish",
+      "required": false
+    },
+    {
+      "id": "#c:crops/wintersquash",
+      "required": false
+    },
+    {
+      "id": "#c:crops/cabbage",
+      "required": false
+    },
+    {
+      "id": "#c:crops/ginger",
+      "required": false
+    },
+    {
+      "id": "#c:crops/jicama",
+      "required": false
+    },
+    {
+      "id": "#c:crops/taro",
+      "required": false
+    },
+    {
+      "id": "#c:crops/cassava",
+      "required": false
+    },
+    {
+      "id": "#c:crops/arrowroot",
+      "required": false
+    },
+    {
+      "id": "#c:crops/kohlrabi",
+      "required": false
+    },
+    {
+      "id": "#c:crops/leek",
+      "required": false
+    },
+    {
+      "id": "#c:crops/sunchoke",
+      "required": false
+    },
+    {
+      "id": "#c:crops/beet",
+      "required": false
+    }
+  ]
+}

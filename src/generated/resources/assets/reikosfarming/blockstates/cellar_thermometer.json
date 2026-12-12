@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,status=cool": {
+      "model": "reikosfarming:block/cellar_thermometer_cool",
+      "y": 90
+    },
+    "facing=east,status=open": {
+      "model": "reikosfarming:block/cellar_thermometer_open",
+      "y": 90
+    },
+    "facing=east,status=warm": {
+      "model": "reikosfarming:block/cellar_thermometer_warm",
+      "y": 90
+    },
+    "facing=north,status=cool": {
+      "model": "reikosfarming:block/cellar_thermometer_cool"
+    },
+    "facing=north,status=open": {
+      "model": "reikosfarming:block/cellar_thermometer_open"
+    },
+    "facing=north,status=warm": {
+      "model": "reikosfarming:block/cellar_thermometer_warm"
+    },
+    "facing=south,status=cool": {
+      "model": "reikosfarming:block/cellar_thermometer_cool",
+      "y": 180
+    },
+    "facing=south,status=open": {
+      "model": "reikosfarming:block/cellar_thermometer_open",
+      "y": 180
+    },
+    "facing=south,status=warm": {
+      "model": "reikosfarming:block/cellar_thermometer_warm",
+      "y": 180
+    },
+    "facing=west,status=cool": {
+      "model": "reikosfarming:block/cellar_thermometer_cool",
+      "y": 270
+    },
+    "facing=west,status=open": {
+      "model": "reikosfarming:block/cellar_thermometer_open",
+      "y": 270
+    },
+    "facing=west,status=warm": {
+      "model": "reikosfarming:block/cellar_thermometer_warm",
+      "y": 270
+    }
+  }
+}

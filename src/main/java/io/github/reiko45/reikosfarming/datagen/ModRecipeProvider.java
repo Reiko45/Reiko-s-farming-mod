@@ -4,6 +4,11 @@ import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.smokehouse.SmokehouseRecipe;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
+import io.github.reiko45.reikosfarming.cellar.RootCellars;
+import io.github.reiko45.reikosfarming.dyeing.DyePlant;
+import io.github.reiko45.reikosfarming.dyeing.Dyeing;
+import net.minecraft.world.item.DyeColor;
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import io.github.reiko45.reikosfarming.textiles.WeavingRecipe;
 import io.github.reiko45.reikosfarming.vineyard.PressingRecipe;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
@@ -456,6 +461,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         milling(output);
         fermentation(output);
         textiles(output);
+        dyeing(output);
+        rootCellar(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -922,6 +929,75 @@ public final class ModRecipeProvider extends RecipeProvider {
         // Weaving: three flax into Linen, three cotton into Cotton Cloth, in four throws of the shuttle.
         weave(output, "linen", Ingredient.of(Textiles.fiber("flax")), Textiles.LINEN.get());
         weave(output, "cotton_cloth", Ingredient.of(Textiles.fiber("cotton")), Textiles.COTTON_CLOTH.get());
+    }
+
+    private static void dyeing(RecipeOutput output) {
+        // Each dye plant crafts into two of its dye, like the tall flowers.
+        for (DyePlant plant : DyePlant.values()) {
+            Item dye = BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(plant.color().getName() + "_dye"));
+            String produce = BuiltInRegistries.ITEM.getKey(plant.produce()).getPath();
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, dye, 2)
+                    .requires(plant.produce())
+                    .group(plant.color().getName() + "_dye")
+                    .unlockedBy("has_" + produce, has(plant.produce()))
+                    .save(output, ReikosFarming.id(plant.color().getName() + "_dye_from_" + produce));
+        }
+        // A tub of planks with iron hoops round it.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Dyeing.DYE_VAT_ITEM.get())
+                .pattern("P P")
+                .pattern("I I")
+                .pattern("PPP")
+                .define('P', ItemTags.PLANKS)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_cloth", has(Textiles.CLOTH_TAG))
+                .save(output);
+        // Dyed cloth stands in for wool of its colour: six and a stick make a banner, three on three planks a bed.
+        for (DyeColor color : DyeColor.values()) {
+            Ingredient cloth = DataComponentIngredient.of(false, Dyeing.DYE_COLOR.get(), color, Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get());
+            Item banner = BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(color.getName() + "_banner"));
+            Item bed = BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(color.getName() + "_bed"));
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, banner)
+                    .pattern("CCC")
+                    .pattern("CCC")
+                    .pattern(" S ")
+                    .define('C', cloth)
+                    .define('S', Tags.Items.RODS_WOODEN)
+                    .group("banner")
+                    .unlockedBy("has_dye_vat", has(Dyeing.DYE_VAT_ITEM.get()))
+                    .save(output, ReikosFarming.id(color.getName() + "_banner_from_cloth"));
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, bed)
+                    .pattern("CCC")
+                    .pattern("PPP")
+                    .define('C', cloth)
+                    .define('P', ItemTags.PLANKS)
+                    .group("bed")
+                    .unlockedBy("has_dye_vat", has(Dyeing.DYE_VAT_ITEM.get()))
+                    .save(output, ReikosFarming.id(color.getName() + "_bed_from_cloth"));
+        }
+    }
+
+    private static void rootCellar(RecipeOutput output) {
+        // A glass tube with a red bulb, on a strip of wood.
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, RootCellars.THERMOMETER_ITEM.get())
+                .pattern("G")
+                .pattern("R")
+                .pattern("P")
+                .define('G', Tags.Items.GLASS_PANES)
+                .define('R', Tags.Items.DUSTS_REDSTONE)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_crock", has(Fermentation.CROCK_ITEM.get()))
+                .unlockedBy("has_cheese_press", has(Dairy.CHEESE_PRESS_ITEM.get()))
+                .save(output);
+        // Two boards between slab ends.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RootCellars.SHELF_ITEM.get())
+                .pattern("SSS")
+                .pattern("P P")
+                .pattern("SSS")
+                .define('S', ItemTags.WOODEN_SLABS)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_thermometer", has(RootCellars.THERMOMETER_ITEM.get()))
+                .unlockedBy("has_potato", has(Items.POTATO))
+                .save(output);
     }
 
     /** A Weaving Loom recipe, {@code weaving/<name>}: three of {@code fiber} weave into one {@code cloth}. */

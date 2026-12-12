@@ -3,6 +3,9 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.textiles.FiberKind;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
+import io.github.reiko45.reikosfarming.cellar.RootCellars;
+import io.github.reiko45.reikosfarming.dyeing.DyePlant;
+import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.tags.TagKey;
@@ -194,6 +197,30 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         }
         // Cloth from the loom. A Harvest Sack and a painting's canvas take either.
         tag(Textiles.CLOTH_TAG).add(Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get());
+        // Indigo, madder and weld join the shared crop and seed tags (which pair them for the Seed Maker and the Almanac);
+        // their seeds feed chickens. A Dye Vat colours cloth and Harvest Sacks.
+        for (DyePlant plant : DyePlant.values()) {
+            var crop = ModTags.Items.crop(plant.getName());
+            var seed = ModTags.Items.seed(plant.getName());
+            tag(crop).add(plant.produce());
+            tag(seed).add(plant.seeds());
+            tag(Tags.Items.CROPS).addTag(crop);
+            tag(Tags.Items.SEEDS).addTag(seed);
+            tag(ItemTags.CHICKEN_FOOD).add(plant.seeds());
+        }
+        tag(Dyeing.VAT_DYEABLE).addTag(Textiles.CLOTH_TAG).add(Textiles.HARVEST_SACK.get());
+        // What cures on a Cellar Shelf in a root cellar: root vegetables, apples, squash and cabbage, this mod's root
+        // hybrids, and HarvestCraft's when it's there. Only plain food without side effects cures (see CellarShelfBlockEntity).
+        var cellarProduce = tag(RootCellars.CELLAR_PRODUCE).add(Items.POTATO, Items.CARROT, Items.BEETROOT, Items.APPLE);
+        for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
+            if (hybrid.kind() == HybridCrops.Kind.VEGETABLE) {
+                cellarProduce.add(hybrid.produce().get());
+            }
+        }
+        for (String name : List.of("onion", "garlic", "turnip", "parsnip", "rutabaga", "sweetpotato", "radish", "wintersquash",
+                "cabbage", "ginger", "jicama", "taro", "cassava", "arrowroot", "kohlrabi", "leek", "sunchoke", "beet")) {
+            cellarProduce.addOptionalTag(ModTags.Items.crop(name).location());
+        }
         // What a Harvest Sack holds and picks up: the Produce Crate's crops, fruit, vegetables, berries, nuts, grain and
         // mushrooms, and fiber, but not seeds, so they still land in the inventory for replanting.
         tag(Textiles.HARVEST_SACK_PRODUCE)

@@ -10,6 +10,13 @@ import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
 import io.github.reiko45.reikosfarming.textiles.LoomCloth;
 import io.github.reiko45.reikosfarming.textiles.RopeBlock;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
+import io.github.reiko45.reikosfarming.cellar.CellarShelfBlock;
+import io.github.reiko45.reikosfarming.cellar.CellarStatus;
+import io.github.reiko45.reikosfarming.cellar.CellarThermometerBlock;
+import io.github.reiko45.reikosfarming.cellar.RootCellars;
+import io.github.reiko45.reikosfarming.dyeing.DyeCropBlock;
+import io.github.reiko45.reikosfarming.dyeing.DyeVatBlock;
+import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import io.github.reiko45.reikosfarming.textiles.WeavingLoomBlock;
 import java.util.EnumMap;
 import javax.annotation.Nullable;
@@ -286,6 +293,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         grainMill();
         fermentationCrock();
         textiles();
+        dyeing();
+        rootCellar();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -1303,6 +1312,106 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .modelFile(state.getValue(RopeBlock.END) ? end : strand)
                 .build(), RopeBlock.WATERLOGGED);
         itemModels().basicItem(Textiles.ROPE_ITEM.get());
+    }
+
+    /**
+     * The dye plants in the field (eight ages drawn in four stages: sprout, leaves, buds, ripe), and the Dye Vat: a hooped
+     * tub of staves whose water rises with each bottle poured in and takes the colour of the dye stirred into it.
+     */
+    private void dyeing() {
+        for (DyeCropBlock crop : Dyeing.cropBlocks()) {
+            String name = crop.plant().getName();
+            getVariantBuilder(crop).forAllStates(state -> {
+                String stage = name + "_stage" + DyeCropBlock.stage(state.getValue(CropBlock.AGE));
+                return ConfiguredModel.builder()
+                        .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
+                        .build();
+            });
+        }
+        var vat = models().getBuilder("dye_vat")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/dye_vat_side"))
+                .texture("side", modLoc("block/dye_vat_side"))
+                .texture("top", modLoc("block/dye_vat_top"))
+                .texture("inside", modLoc("block/dye_vat_inside"))
+                .texture("bottom", modLoc("block/dye_vat_bottom"));
+        // The floor, then four walls a sixteenth thick: staves outside, wet wood inside, the rim on top.
+        vat.element().from(2, 0, 2).to(14, 2, 14)
+                .face(Direction.UP).texture("#inside").end()
+                .face(Direction.DOWN).texture("#bottom").cullface(Direction.DOWN).end()
+                .end();
+        vatWall(vat, 1, 0, 1, 15, 13, 2, Direction.SOUTH);
+        vatWall(vat, 1, 0, 14, 15, 13, 15, Direction.NORTH);
+        vatWall(vat, 1, 0, 2, 2, 13, 14, Direction.EAST);
+        vatWall(vat, 14, 0, 2, 15, 13, 14, Direction.WEST);
+        var parts = getMultipartBuilder(Dyeing.DYE_VAT.get()).part().modelFile(vat).addModel().end();
+        for (int level = 1; level <= DyeVatBlock.MAX_LEVEL; level++) {
+            var surface = models().getBuilder("dye_vat_water" + level)
+                    .texture("particle", mcLoc("block/water_still"))
+                    .texture("liquid", mcLoc("block/water_still"))
+                    .renderType("translucent")
+                    .element().from(2, 2, 2).to(14, 2 + level * 2.5F, 14)
+                    .face(Direction.UP).texture("#liquid").tintindex(0).end()
+                    .end();
+            parts.part().modelFile(surface).addModel().condition(DyeVatBlock.LEVEL, level).end();
+        }
+        simpleBlockItem(Dyeing.DYE_VAT.get(), vat);
+    }
+
+    /** One wall of the Dye Vat; {@code in} is the way its inner face looks, into the tub. */
+    private static void vatWall(BlockModelBuilder model, float x1, float y1, float z1, float x2, float y2, float z2, Direction in) {
+        model.element().from(x1, y1, z1).to(x2, y2, z2)
+                .allFaces((side, face) -> {
+                    face.texture(side == Direction.UP ? "#top" : side == in ? "#inside" : side == Direction.DOWN ? "#bottom" : "#side");
+                    if (side == Direction.DOWN) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+    }
+
+    /**
+     * The Cellar Thermometer, a narrow board hung on the wall with a glass tube on it whose column shows the reading
+     * (one texture per reading), and the Cellar Shelf, an open spruce frame with two boards.
+     */
+    private void rootCellar() {
+        Map<CellarStatus, ModelFile> readings = new EnumMap<>(CellarStatus.class);
+        for (CellarStatus status : CellarStatus.values()) {
+            String name = "cellar_thermometer_" + status.getSerializedName();
+            var thermometer = models().getBuilder(name)
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", mcLoc("block/spruce_planks"))
+                    .texture("wood", mcLoc("block/spruce_planks"))
+                    .texture("face", modLoc("block/" + name))
+                    .renderType("cutout");
+            thermometer.element().from(5, 2, 15).to(11, 14, 16)
+                    .allFaces((side, face) -> face.texture(side == Direction.NORTH ? "#face" : "#wood"))
+                    .end();
+            readings.put(status, thermometer);
+        }
+        getVariantBuilder(RootCellars.THERMOMETER.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(readings.get(state.getValue(CellarThermometerBlock.STATUS)))
+                .rotationY(yRotation(state.getValue(CellarThermometerBlock.FACING)))
+                .build());
+        itemModels().withExistingParent("cellar_thermometer", mcLoc("item/generated"))
+                .texture("layer0", modLoc("block/cellar_thermometer_cool"));
+
+        var shelf = models().getBuilder("cellar_shelf")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/spruce_planks"))
+                .texture("board", mcLoc("block/spruce_planks"))
+                .texture("frame", mcLoc("block/stripped_spruce_log"));
+        box(shelf, 0, 0, 15, 16, 16, 16, "#board");
+        box(shelf, 0, 0, 0, 1, 16, 15, "#frame");
+        box(shelf, 15, 0, 0, 16, 16, 15, "#frame");
+        box(shelf, 1, 0, 0, 15, 1, 15, "#board");
+        box(shelf, 1, 7, 0, 15, 8, 15, "#board");
+        box(shelf, 1, 15, 0, 15, 16, 15, "#board");
+        getVariantBuilder(RootCellars.SHELF.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(shelf)
+                .rotationY(yRotation(state.getValue(CellarShelfBlock.FACING)))
+                .build());
+        simpleBlockItem(RootCellars.SHELF.get(), shelf);
     }
 
     /** A 3-pixel square strand of rope, the full height of the block, drawn from the texture's left three columns. */

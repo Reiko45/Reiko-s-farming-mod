@@ -9,6 +9,9 @@
     "#c:crops/grape",
     "#c:crops/greengrape",
     "#c:crops/flax",
-    "#c:crops/cotton"
+    "#c:crops/cotton",
+    "#c:crops/indigo",
+    "#c:crops/madder",
+    "#c:crops/weld"
   ]
 }

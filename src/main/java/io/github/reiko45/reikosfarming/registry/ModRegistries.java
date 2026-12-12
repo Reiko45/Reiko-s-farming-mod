@@ -3,6 +3,8 @@ package io.github.reiko45.reikosfarming.registry;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
+import io.github.reiko45.reikosfarming.dyeing.Dyeing;
+import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.Config;
@@ -486,6 +488,11 @@ public final class ModRegistries {
         items.add(items.indexOf(Drying.DRYING_RACK_ITEM) + 1, Textiles.WEAVING_LOOM_ITEM);
         items.addAll(Textiles.CROPS);
         items.addAll(Textiles.GOODS);
+        // The Dye Vat right after the Weaving Loom whose cloth it colours, and the dye plants at the end. The Cellar
+        // Thermometer and Cellar Shelf after the Fermentation Crock, whose pickles keep in a root cellar.
+        items.add(items.indexOf(Textiles.WEAVING_LOOM_ITEM) + 1, Dyeing.DYE_VAT_ITEM);
+        items.addAll(Dyeing.CROPS);
+        items.addAll(items.indexOf(Fermentation.CROCK_ITEM) + 1, RootCellars.ITEMS);
         // The Worm Composter, its Earthworms and the Vermicompost they make right after the Compost Bin.
         items.addAll(items.indexOf(COMPOST_BIN_ITEM) + 1, Soils.ITEMS);
         return items;
@@ -526,6 +533,8 @@ public final class ModRegistries {
         Milling.register(modEventBus);
         Fermentation.register(modEventBus);
         Textiles.register(modEventBus);
+        Dyeing.register(modEventBus);
+        RootCellars.register(modEventBus);
         Soils.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
