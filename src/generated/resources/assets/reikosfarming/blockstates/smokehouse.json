@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,smoking=false": {
+      "model": "reikosfarming:block/smokehouse",
+      "y": 90
+    },
+    "facing=east,smoking=true": {
+      "model": "reikosfarming:block/smokehouse",
+      "y": 90
+    },
+    "facing=north,smoking=false": {
+      "model": "reikosfarming:block/smokehouse"
+    },
+    "facing=north,smoking=true": {
+      "model": "reikosfarming:block/smokehouse"
+    },
+    "facing=south,smoking=false": {
+      "model": "reikosfarming:block/smokehouse",
+      "y": 180
+    },
+    "facing=south,smoking=true": {
+      "model": "reikosfarming:block/smokehouse",
+      "y": 180
+    },
+    "facing=west,smoking=false": {
+      "model": "reikosfarming:block/smokehouse",
+      "y": 270
+    },
+    "facing=west,smoking=true": {
+      "model": "reikosfarming:block/smokehouse",
+      "y": 270
+    }
+  }
+}

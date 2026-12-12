@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming;
 
 import io.github.reiko45.reikosfarming.client.DryingRackRenderer;
+import io.github.reiko45.reikosfarming.client.SmokehouseRenderer;
 import io.github.reiko45.reikosfarming.client.FarmGolemModel;
 import io.github.reiko45.reikosfarming.client.FarmGolemRenderer;
 import io.github.reiko45.reikosfarming.client.FarmSignRenderer;
@@ -13,6 +14,7 @@ import io.github.reiko45.reikosfarming.client.SeedVaultScreen;
 import io.github.reiko45.reikosfarming.catalog.ClientCatalog;
 import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
 import io.github.reiko45.reikosfarming.drying.Drying;
+import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
@@ -162,6 +164,8 @@ public final class ReikosFarmingClient {
         event.registerBlockEntityRenderer(ModRegistries.PRODUCE_CRATE_BLOCK_ENTITY.get(), ProduceCrateRenderer::new);
         // Shows what lies drying on a Drying Rack.
         event.registerBlockEntityRenderer(Drying.DRYING_RACK_BLOCK_ENTITY.get(), DryingRackRenderer::new);
+        // Shows the meat and fish hanging in a Smokehouse.
+        event.registerBlockEntityRenderer(Smokehouse.SMOKEHOUSE_BLOCK_ENTITY.get(), SmokehouseRenderer::new);
         // Writes what's planted, and how ripe it is, on a Farm Sign's board.
         event.registerBlockEntityRenderer(FarmSigns.BLOCK_ENTITY.get(), FarmSignRenderer::new);
     }

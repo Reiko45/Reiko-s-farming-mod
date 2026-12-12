@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-12T00:30:48.416672351	Loot Tables
+// 1.21.1	2026-12-12T04:44:02.831010075	Loot Tables
 a955164c002dbb2a350de88ccdcc266f70751247 data/reikosfarming/loot_table/blocks/aged_cheese_wheel.json
 24efa62552f8e3dc963d835d3df00331e1414a8c data/reikosfarming/loot_table/blocks/apiary.json
 43354c5e883bc1f3ed0eb8936c3faf08e5808db0 data/reikosfarming/loot_table/blocks/auto_harvester.json
@@ -24,9 +24,11 @@ e87dcc06d5b3c1908900581c2f92bd848867fb12 data/reikosfarming/loot_table/blocks/gl
 6f92b21bfb91d0357cfd9841c9f8f379da6e42b9 data/reikosfarming/loot_table/blocks/greenhouse_controller.json
 97a38a747505f6f2583bbccbc1b1386015d83326 data/reikosfarming/loot_table/blocks/greenhouse_glass.json
 582830a8bc75f9c90d534661459efd4a505b3cfe data/reikosfarming/loot_table/blocks/hydroponic_tray.json
+d2ee79d6d75f2f81df747bda7fb351bd333cb8e1 data/reikosfarming/loot_table/blocks/incubator.json
 055bfe3667f852b3ee6399b4d6210c575e73675e data/reikosfarming/loot_table/blocks/irrigation_pipe.json
 9adbd0c821a5b031a21e1c25a042684226fd6b15 data/reikosfarming/loot_table/blocks/moonberry_crop.json
 9d53fa94f0de36dbd3100cec7e717da676cf2dcc data/reikosfarming/loot_table/blocks/mushroom_bed.json
+5d68423382f06b09fa9b1388301a3651838f4700 data/reikosfarming/loot_table/blocks/nesting_box.json
 e5f0414aeb91ddffaf8c73e794ba7b64891a5edc data/reikosfarming/loot_table/blocks/produce_crate.json
 aced0c9ee980932d07977527ace7462995f53efa data/reikosfarming/loot_table/blocks/rain_collector.json
 93d8067a89f02abbb4bd8c0cff5e12828dbfad0f data/reikosfarming/loot_table/blocks/red_mushroom_crop.json
@@ -41,6 +43,7 @@ cc1665d01a9ee7b813b9a035ab7d40320f896079 data/reikosfarming/loot_table/blocks/sh
 939b16e866e09399022bac1b8e9db990027e9d6e data/reikosfarming/loot_table/blocks/shiny_rosy_spud_crop.json
 4b4fd26dd828489c60331ca67ae3f75471d32191 data/reikosfarming/loot_table/blocks/shiny_sunroot_crop.json
 35a194b2fc513cdd1a8f6228b34b66d626998497 data/reikosfarming/loot_table/blocks/silo.json
+23218eb16168bbd518fdee509d1232f89f7bafef data/reikosfarming/loot_table/blocks/smokehouse.json
 f13660ec3d484eaf795c08bf9eeae09d801ea350 data/reikosfarming/loot_table/blocks/sprinkler.json
 55db5ca8a2a0ed44093c097b8bb81652a5e3cd89 data/reikosfarming/loot_table/blocks/sunroot_crop.json
 5df065134040e08c10b4cfdc04a7bbad79926777 data/reikosfarming/loot_table/blocks/wine_press.json

@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:smokehouse",
+  "category": "food",
+  "cookingtime": 2400,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "minecraft:porkchop"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:smoked_ham"
+  }
+}

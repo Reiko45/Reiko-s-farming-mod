@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "W": {
+      "item": "minecraft:wheat"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "P P",
+    "PWP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:nesting_box"
+  }
+}

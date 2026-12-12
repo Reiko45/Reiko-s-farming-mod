@@ -4,6 +4,7 @@
   "package": "io.github.reiko45.reikosfarming.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ChickenMixin",
     "EntityMixin"
   ],
   "client": [

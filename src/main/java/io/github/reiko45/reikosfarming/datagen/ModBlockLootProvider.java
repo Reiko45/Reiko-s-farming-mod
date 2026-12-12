@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
+import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.dairy.AgedCheeseWheelBlock;
@@ -19,6 +20,7 @@ import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfitItem;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.sign.FarmSigns;
+import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import java.util.Set;
@@ -118,6 +120,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // The churn and the press drop themselves; the milk, butter, wheel and buckets inside spill out.
         dropSelf(Dairy.BUTTER_CHURN.get());
         dropSelf(Dairy.CHEESE_PRESS.get());
+        // What hangs in a Smokehouse, the eggs in a Nesting Box and the eggs in an Incubator spill out.
+        dropSelf(Smokehouse.SMOKEHOUSE.get());
+        dropSelf(ChickenCoop.NESTING_BOX.get());
+        dropSelf(ChickenCoop.INCUBATOR.get());
         cheeseWheels();
 
         // A broken crate keeps what was in it, like a shulker box.

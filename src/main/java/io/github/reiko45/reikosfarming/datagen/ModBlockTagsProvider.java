@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.coop.ChickenCoop;
+import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import net.minecraft.world.level.block.Block;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
@@ -123,6 +125,9 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(Drying.DRYING_RACK.get(), FishPonds.FISH_FEEDER.get());
         // What warms a Drying Rack one or two blocks above it (campfires only while lit).
         tag(Drying.HEAT_SOURCES).addTag(BlockTags.CAMPFIRES).add(Blocks.FIRE, Blocks.SOUL_FIRE, Blocks.MAGMA_BLOCK);
+        // The Smokehouse, Nesting Box and Incubator are wood. A Smokehouse smokes over a lit campfire.
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Smokehouse.SMOKEHOUSE.get(), ChickenCoop.NESTING_BOX.get(), ChickenCoop.INCUBATOR.get());
+        tag(Smokehouse.SMOKE_SOURCES).addTag(BlockTags.CAMPFIRES);
 
         // The Compost Tea Brewer, Grape Trellis and Wine Press are wood.
         tag(BlockTags.MINEABLE_WITH_AXE).add(CompostTea.BREWER.get(), Vineyard.GRAPE_TRELLIS.get(), Vineyard.WINE_PRESS.get());

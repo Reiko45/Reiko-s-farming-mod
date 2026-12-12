@@ -310,6 +310,19 @@ public final class Config {
                     "by day and by night, so a cellar needs a roof.")
             .defineInRange("cheeseCellarMaxLight", 7, 0, 15);
 
+    public static final ModConfigSpec.IntValue NESTING_BOX_RADIUS = BUILDER
+            .comment("How far from a Nesting Box hens lay their eggs in it instead of on the ground, in blocks.")
+            .defineInRange("nestingBoxRadius", 8, 1, 16);
+
+    public static final ModConfigSpec.IntValue INCUBATOR_HATCH_TIME = BUILDER
+            .comment("Ticks an egg takes to hatch in an Incubator. 2400 is two minutes.")
+            .defineInRange("incubatorHatchTime", 2400, 20, 72000);
+
+    public static final ModConfigSpec.IntValue INCUBATOR_CROWD_LIMIT = BUILDER
+            .comment("An Incubator stops hatching while this many animals of the kind it would hatch are within 8 blocks of it,",
+                    "so a coop never fills up past this by itself.")
+            .defineInRange("incubatorCrowdLimit", 24, 1, 256);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

@@ -30,6 +30,14 @@
     "#c:mushrooms",
     "reikosfarming:dried_fruit",
     "reikosfarming:dried_herbs",
-    "reikosfarming:dried_grain"
+    "reikosfarming:dried_grain",
+    "reikosfarming:smoked_ham",
+    "reikosfarming:smoked_brisket",
+    "reikosfarming:smoked_chicken",
+    "reikosfarming:smoked_mutton",
+    "reikosfarming:smoked_rabbit",
+    "reikosfarming:smoked_cod",
+    "reikosfarming:smoked_salmon",
+    "reikosfarming:smoked_fish"
   ]
 }
