@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.textiles.Textiles;
+import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.catalog.SeedCatalog;
@@ -22,7 +23,9 @@ import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
 import io.github.reiko45.reikosfarming.mill.Milling;
 import net.minecraft.data.PackOutput;
+import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /** Item models. Textures live in src/main/resources/assets/reikosfarming/textures/item. */
@@ -88,7 +91,19 @@ public final class ModItemModelProvider extends ItemModelProvider {
         Textiles.CROPS.forEach(item -> basicItem(item.get()));
         basicItem(Textiles.LINEN.get());
         basicItem(Textiles.COTTON_CLOTH.get());
-        var sack = basicItem(Textiles.HARVEST_SACK.get());
-        sack.override().predicate(ReikosFarming.id("tied"), 1).model(basicItem(ReikosFarming.id("harvest_sack_tied"))).end();
+        // The sack's cloth (layer 0) takes the colour it's dyed in a Dye Vat; its outline, cord and the crops peeking out
+        // of it (layer 1) don't.
+        var sack = layered("harvest_sack");
+        sack.override().predicate(ReikosFarming.id("tied"), 1).model(layered("harvest_sack_tied")).end();
+        // The dye plants' seeds and what they give.
+        Dyeing.CROPS.forEach(item -> basicItem(item.get()));
+    }
+
+    /** An item drawn from two textures: {@code item/<name>} under {@code item/<name>_overlay}. */
+    private ItemModelBuilder layered(String name) {
+        return getBuilder(name)
+                .parent(new ModelFile.UncheckedModelFile("item/generated"))
+                .texture("layer0", modLoc("item/" + name))
+                .texture("layer1", modLoc("item/" + name + "_overlay"));
     }
 }

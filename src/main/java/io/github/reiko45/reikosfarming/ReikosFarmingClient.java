@@ -2,6 +2,13 @@ package io.github.reiko45.reikosfarming;
 
 import io.github.reiko45.reikosfarming.textiles.HarvestSackItem;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
+import io.github.reiko45.reikosfarming.cellar.RootCellars;
+import io.github.reiko45.reikosfarming.client.CellarShelfRenderer;
+import io.github.reiko45.reikosfarming.client.DyeVatRenderer;
+import io.github.reiko45.reikosfarming.dyeing.DyeVatBlock;
+import io.github.reiko45.reikosfarming.dyeing.Dyeing;
+import net.minecraft.util.FastColor;
+import net.minecraft.world.item.DyeColor;
 import io.github.reiko45.reikosfarming.client.DryingRackRenderer;
 import io.github.reiko45.reikosfarming.client.SmokehouseRenderer;
 import io.github.reiko45.reikosfarming.client.WindmillRenderer;
@@ -102,6 +109,27 @@ public final class ReikosFarmingClient {
         // A Harvest Sack shows a knot when it's tied shut.
         modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> ItemProperties.register(Textiles.HARVEST_SACK.get(),
                 ReikosFarming.id("tied"), (stack, level, entity, seed) -> HarvestSackItem.isOpen(stack) ? 0.0F : 1.0F)));
+        // Dyed cloth and Harvest Sacks show their colour, and a Dye Vat's bath its dye. The vat shows the cloth soaking in
+        // it, and a Cellar Shelf what's kept on it.
+        modEventBus.addListener(ReikosFarmingClient::registerDyeColors);
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
+            event.registerBlockEntityRenderer(Dyeing.DYE_VAT_BLOCK_ENTITY.get(), DyeVatRenderer::new);
+            event.registerBlockEntityRenderer(RootCellars.SHELF_BLOCK_ENTITY.get(), CellarShelfRenderer::new);
+        });
+    }
+
+    /** A dyed piece's colour on its cloth (layer 0), and a Dye Vat's dye in its water, or the biome's water colour. */
+    private static void registerDyeColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, tintIndex) -> {
+            DyeColor color = Dyeing.colorOf(stack);
+            return tintIndex == 0 && color != null ? FastColor.ARGB32.opaque(color.getTextureDiffuseColor()) : -1;
+        }, Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get(), Textiles.HARVEST_SACK.get());
+        event.getBlockColors().register((state, level, pos, tintIndex) -> {
+            if (state.getValue(DyeVatBlock.DYED)) {
+                return state.getValue(DyeVatBlock.COLOR).getTextureDiffuseColor();
+            }
+            return level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : 0x3F76E4;
+        }, Dyeing.DYE_VAT.get());
     }
 
     /** The water in a Rain Collector or a Hydroponic Tray takes the colour of the biome's water, like a cauldron. */

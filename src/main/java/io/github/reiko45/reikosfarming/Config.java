@@ -393,6 +393,39 @@ public final class Config {
                     "With HarvestCraft 2 Crops installed they are its seeds. 0 turns it off.")
             .defineInRange("wildFiberSeedChance", 0.05, 0.0, 1.0);
 
+    public static final ModConfigSpec.DoubleValue WILD_DYE_SEED_CHANCE = BUILDER
+            .comment("Chance that picking a flower of a dye plant's colour also gives its seeds: blue flowers indigo,",
+                    "red ones madder and dandelions weld. 0 turns it off.")
+            .defineInRange("wildDyeSeedChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue DYE_VAT_CLOTH_PER_DYE = BUILDER
+            .comment("How many pieces of cloth (or Harvest Sacks) one dye colours in a Dye Vat. A dye plant counts for two dyes.")
+            .defineInRange("dyeVatClothPerDye", 4, 1, 64);
+
+    public static final ModConfigSpec.IntValue DYE_VAT_SOAK_TIME = BUILDER
+            .comment("Ticks cloth soaks in a Dye Vat before it comes out dyed (or washed). 20 ticks is a second.")
+            .defineInRange("dyeVatSoakTime", 100, 1, 24000);
+
+    public static final ModConfigSpec.IntValue ROOT_CELLAR_MAX_SIZE = BUILDER
+            .comment("Most blocks of air a root cellar can hold. A Cellar Thermometer in a bigger room (or one open into a cave)",
+                    "says it's too big.")
+            .defineInRange("rootCellarMaxSize", 512, 8, 8192);
+
+    public static final ModConfigSpec.DoubleValue ROOT_CELLAR_MIN_EARTH = BUILDER
+            .comment("Share of a root cellar's walls, floor and ceiling that must be earth or stone (#reikosfarming:cellar_walls)",
+                    "to keep it cool. Things standing in the room, like shelves and crocks, don't count.")
+            .defineInRange("rootCellarMinEarth", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue ROOT_CELLAR_AGING_SPEED = BUILDER
+            .comment("How many times as fast Cheese Wheels age and Fermentation Crocks ferment in a root cellar, on top of",
+                    "the boost any dark place gives them.")
+            .defineInRange("rootCellarAgingSpeed", 2.0, 1.0, 16.0);
+
+    public static final ModConfigSpec.IntValue ROOT_CELLAR_CURE_TIME = BUILDER
+            .comment("Ticks plain root crops take to cure to silver quality on a Cellar Shelf in a root cellar",
+                    "(12000 is ten minutes, half a Minecraft day). 0 turns curing off.")
+            .defineInRange("rootCellarCureTime", 12000, 0, 240000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

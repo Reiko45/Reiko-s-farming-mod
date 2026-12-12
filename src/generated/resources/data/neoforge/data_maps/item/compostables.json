@@ -33,6 +33,18 @@
     "reikosfarming:glowroot_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:indigo_leaves": {
+      "chance": 0.65
+    },
+    "reikosfarming:indigo_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:madder_root": {
+      "chance": 0.65
+    },
+    "reikosfarming:madder_seeds": {
+      "chance": 0.3
+    },
     "reikosfarming:moonberry": {
       "chance": 0.65
     },
@@ -67,6 +79,12 @@
       "chance": 0.65
     },
     "reikosfarming:sunroot_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:weld_flowers": {
+      "chance": 0.65
+    },
+    "reikosfarming:weld_seeds": {
       "chance": 0.3
     }
   }

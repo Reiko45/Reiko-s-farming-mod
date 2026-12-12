@@ -1,0 +1,16 @@
+{
+  "values": {
+    "reikosfarming:indigo_leaves": {
+      "color": "blue",
+      "dyes": 2
+    },
+    "reikosfarming:madder_root": {
+      "color": "red",
+      "dyes": 2
+    },
+    "reikosfarming:weld_flowers": {
+      "color": "yellow",
+      "dyes": 2
+    }
+  }
+}

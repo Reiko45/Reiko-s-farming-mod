@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.dyeing.WildDyeSeedsModifier;
 import io.github.reiko45.reikosfarming.textiles.WildFiberSeedsModifier;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
@@ -41,5 +42,7 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
                         LootTableIdCondition.builder(Blocks.FERN.getLootTable().location()),
                         LootTableIdCondition.builder(Blocks.LARGE_FERN.getLootTable().location())).build(),
                 InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
+        // Indigo, madder and weld seeds now and then from picking flowers of their colour (the modifier checks the flower).
+        add("wild_dye_seeds", new WildDyeSeedsModifier(new LootItemCondition[0]));
     }
 }

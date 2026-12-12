@@ -15,6 +15,9 @@
     "reikosfarming:crop_sticks",
     "reikosfarming:grape_trellis",
     "reikosfarming:flax_crop",
-    "reikosfarming:cotton_crop"
+    "reikosfarming:cotton_crop",
+    "reikosfarming:indigo_crop",
+    "reikosfarming:madder_crop",
+    "reikosfarming:weld_crop"
   ]
 }
