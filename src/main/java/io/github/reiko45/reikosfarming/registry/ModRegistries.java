@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.registry;
 
+import io.github.reiko45.reikosfarming.compost.CompostTea;
+import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.Config;
@@ -450,6 +452,11 @@ public final class ModRegistries {
         items.addAll(items.indexOf(SCARECROW_ITEM) + 1, ScarecrowOutfits.ALL);
         // The Cornucopia, the Seed Catalog's reward, next to the Farmer's Almanac the catalog is in.
         items.add(items.indexOf(FARMERS_ALMANAC) + 1, SeedCatalog.CORNUCOPIA);
+        // The Compost Tea Brewer and its bucket after the Irrigation Pipe that carries the tea.
+        items.addAll(items.indexOf(IRRIGATION_PIPE_ITEM) + 1, CompostTea.ITEMS);
+        // The Grape Trellis and Wine Press after the Drying Rack, and the grapes and juice at the end.
+        items.addAll(items.indexOf(Drying.DRYING_RACK_ITEM) + 1, Vineyard.BLOCK_ITEMS);
+        items.addAll(Vineyard.PRODUCE);
         // Beeswax and Beeswax Candles right after the Apiary they come from. The Butter Churn and
         // Cheese Press after the Drying Rack, and the butter and cheese at the end with the other food.
         items.addAll(items.indexOf(Bees.APIARY_ITEM) + 1, BeeProducts.ITEMS);
@@ -486,6 +493,8 @@ public final class ModRegistries {
         Dairy.register(modEventBus);
         FishPonds.register(modEventBus);
         IndoorFarming.register(modEventBus);
+        CompostTea.register(modEventBus);
+        Vineyard.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

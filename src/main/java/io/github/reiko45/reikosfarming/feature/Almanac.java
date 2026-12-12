@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.feature;
 
+import io.github.reiko45.reikosfarming.vineyard.Vineyard;
+import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import java.util.ArrayList;
@@ -122,6 +124,9 @@ public final class Almanac {
             entries.add(new Entry(new ItemStack(special.produce()).getHoverName(), Kind.SPECIAL, "minecraft",
                     special.seed(), special.produce(), 0, null, special.key()));
         }
+        // Grapes grow on a Grape Trellis, which isn't a crop block.
+        Item grapes = Vineyard.GRAPES.get();
+        entries.add(new Entry(new ItemStack(grapes).getHoverName(), Kind.SPECIAL, ReikosFarming.MOD_ID, grapes, grapes, 0, null, "grapes"));
         entries.sort(Comparator.comparing(Entry::sortKey));
         return entries;
     }

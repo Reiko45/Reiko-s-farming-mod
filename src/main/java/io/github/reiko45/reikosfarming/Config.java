@@ -159,6 +159,16 @@ public final class Config {
                     "to a sprinkler. Counts the pipes along the shortest way.")
             .defineInRange("irrigationPipeLength", 64, 1, 256);
 
+    public static final ModConfigSpec.IntValue COMPOST_TEA_BREW_TIME = BUILDER
+            .comment("Ticks a Compost Tea Brewer steeps one Fertilizer in a bucket of water to make a bucket of tea",
+                    "(20 ticks is one second).")
+            .defineInRange("compostTeaBrewTime", 600, 20, 24000);
+
+    public static final ModConfigSpec.IntValue COMPOST_TEA_PER_FARMLAND = BUILDER
+            .comment("Compost Tea a sprinkler sprays to work Growth Fertilizer into one block of farmland, in mB.",
+                    "20 means a bucket of tea (one Fertilizer) feeds 50 blocks of farmland for fertilizerHarvests harvests.")
+            .defineInRange("compostTeaPerFarmland", 20, 1, 1000);
+
     public static final ModConfigSpec.DoubleValue ANIMAL_FEED_GROWTH = BUILDER
             .comment("Share of a baby animal's 20 minutes of growing up that one Animal Feed skips.",
                     "0.25 means four feeds grow up a newborn; 1.0 makes a baby grow up at once.")
@@ -271,6 +281,15 @@ public final class Config {
     public static final ModConfigSpec.IntValue CORNUCOPIA_COOLDOWN = BUILDER
             .comment("Ticks the Cornucopia rests after each use (20 is one second).")
             .defineInRange("cornucopiaCooldown", 100, 0, 6000);
+
+    public static final ModConfigSpec.DoubleValue WILD_GRAPE_CHANCE = BUILDER
+            .comment("Chance that breaking wild vines (in jungles and swamps) drops a bunch of grapes to plant on a Grape Trellis.",
+                    "0 turns it off (with HarvestCraft 2 its own grapes can still be planted).")
+            .defineInRange("wildGrapeChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue WINE_PRESS_TURNS = BUILDER
+            .comment("How many turns of the screw (right-clicks, redstone pulses or jumps on it) a Wine Press takes to press one batch.")
+            .defineInRange("winePressTurns", 4, 1, 16);
 
     public static final ModConfigSpec.IntValue FARM_GOLEM_RADIUS = BUILDER
             .comment("How far a Farm Golem's field reaches from its home, to each side: 10 is a 21x21 square.")

@@ -1,5 +1,8 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import net.minecraft.world.level.block.Block;
+import io.github.reiko45.reikosfarming.vineyard.Vineyard;
+import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.bees.Bees;
@@ -120,5 +123,19 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(Drying.DRYING_RACK.get(), FishPonds.FISH_FEEDER.get());
         // What warms a Drying Rack one or two blocks above it (campfires only while lit).
         tag(Drying.HEAT_SOURCES).addTag(BlockTags.CAMPFIRES).add(Blocks.FIRE, Blocks.SOUL_FIRE, Blocks.MAGMA_BLOCK);
+
+        // The Compost Tea Brewer, Grape Trellis and Wine Press are wood.
+        tag(BlockTags.MINEABLE_WITH_AXE).add(CompostTea.BREWER.get(), Vineyard.GRAPE_TRELLIS.get(), Vineyard.WINE_PRESS.get());
+        // A grape vine is a crop to the rest of the mod: picked by right-click, sickles and the Auto-Harvester, sped up by
+        // sprinklers, Fertilizer, greenhouses and bees, and its grapes come out silver or gold. It stays out of
+        // #minecraft:crops (it's a perennial that never comes up as a whole), so it doesn't catch blight.
+        Block trellis = Vineyard.GRAPE_TRELLIS.get();
+        harvestable.add(trellis);
+        waterable.add(trellis);
+        qualityCrops.add(trellis);
+        tag(BlockTags.BEE_GROWABLES).add(trellis);
+        maintainsFarmland.add(trellis); // farmland under a vine doesn't dry out to dirt
+        // What a vine grows from: dirt, grass and the like, and farmland with or without fertilizer.
+        tag(Vineyard.VINE_SOIL).addTag(BlockTags.DIRT).add(Blocks.FARMLAND, Fertilizers.FERTILIZED_FARMLAND.get());
     }
 }

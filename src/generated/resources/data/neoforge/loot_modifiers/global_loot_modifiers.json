@@ -1,6 +1,7 @@
 {
   "entries": [
-    "reikosfarming:crop_quality"
+    "reikosfarming:crop_quality",
+    "reikosfarming:wild_grapes"
   ],
   "replace": false
 }

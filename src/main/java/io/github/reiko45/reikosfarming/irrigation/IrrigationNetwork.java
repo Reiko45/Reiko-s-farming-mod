@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.irrigation;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
+import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.greenhouse.HydroponicTrayBlock;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -12,18 +13,19 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
- * Finds the water tanks a run of Irrigation Pipes reaches, and lets sprinklers and other mods'
- * machines take water from them (or pour water into them) through any pipe of the run.
+ * Finds the tanks a run of Irrigation Pipes reaches, and lets sprinklers and other mods' machines
+ * take water or Compost Tea from them (or pour it into them) through any pipe of the run.
  *
- * <p>Pipes hold no water themselves. Asking a pipe for water follows the pipes out from it, at most
- * {@code irrigationPipeLength} pipes, and drains the nearest tanks first. Pipes in chunks that are
- * not loaded are not followed.
+ * <p>Pipes hold nothing themselves. Asking a pipe for water or tea follows the pipes out from it,
+ * at most {@code irrigationPipeLength} pipes, and drains the nearest tanks first. Pipes in chunks
+ * that are not loaded are not followed. Water and tea never mix: each tank keeps its own.
  */
 public final class IrrigationNetwork {
     /** Most pipes one search follows, however they branch, so a huge grid of pipes stays cheap. */
@@ -102,22 +104,31 @@ public final class IrrigationNetwork {
         return state.getBlock() instanceof SprinklerBlock || state.getBlock() instanceof HydroponicTrayBlock;
     }
 
-    /** How many tanks the pipe at {@code pipe} reaches, and how much water they hold in all, in mB. */
+    /** How many tanks the pipe at {@code pipe} reaches, and how much water and Compost Tea they hold in all, in mB. */
     public static Reach survey(Level level, BlockPos pipe) {
         List<IFluidHandler> tanks = findTanks(level, pipe, Config.IRRIGATION_PIPE_LENGTH.get());
-        return new Reach(tanks.size(), water(tanks));
+        return new Reach(tanks.size(), amount(tanks, Fluids.WATER), amount(tanks, CompostTea.SOURCE.get()));
     }
 
-    public record Reach(int tanks, long water) {
+    public record Reach(int tanks, long water, long tea) {
     }
 
-    private static long water(List<IFluidHandler> tanks) {
+    /** The fluids pipes carry: water, and Compost Tea. Tank 0 of a pipe is the water, tank 1 the tea. */
+    private static Fluid carried(int tank) {
+        return tank == 0 ? Fluids.WATER : CompostTea.SOURCE.get();
+    }
+
+    private static boolean isCarried(FluidStack stack) {
+        return stack.is(Fluids.WATER) || CompostTea.isTea(stack);
+    }
+
+    private static long amount(List<IFluidHandler> tanks, Fluid fluid) {
         long total = 0;
         for (IFluidHandler tank : tanks) {
             for (int i = 0; i < tank.getTanks(); i++) {
-                FluidStack fluid = tank.getFluidInTank(i);
-                if (fluid.is(Fluids.WATER)) {
-                    total += fluid.getAmount();
+                FluidStack stack = tank.getFluidInTank(i);
+                if (stack.is(fluid)) {
+                    total += stack.getAmount();
                 }
             }
         }
@@ -125,8 +136,9 @@ public final class IrrigationNetwork {
     }
 
     /**
-     * The water behind one pipe. It looks the tanks up again each game tick, so a handler that
-     * another mod keeps hold of still sees pipes and tanks that were added or broken since.
+     * The water and tea behind one pipe, as two tanks: 0 is the water, 1 the tea. It looks the tanks
+     * up again each game tick, so a handler that another mod keeps hold of still sees pipes and
+     * tanks that were added or broken since.
      */
     private static final class PipeHandler implements IFluidHandler {
         private final Level level;
@@ -150,18 +162,19 @@ public final class IrrigationNetwork {
 
         @Override
         public int getTanks() {
-            return 1;
+            return 2;
         }
 
         @Override
         public FluidStack getFluidInTank(int tank) {
-            if (tank != 0 || BUSY.get()) {
+            if (tank < 0 || tank > 1 || BUSY.get()) {
                 return FluidStack.EMPTY;
             }
             BUSY.set(true);
             try {
-                int water = (int) Math.min(Integer.MAX_VALUE, water(tanks()));
-                return water > 0 ? new FluidStack(Fluids.WATER, water) : FluidStack.EMPTY;
+                Fluid fluid = carried(tank);
+                int amount = (int) Math.min(Integer.MAX_VALUE, amount(tanks(), fluid));
+                return amount > 0 ? new FluidStack(fluid, amount) : FluidStack.EMPTY;
             } finally {
                 BUSY.set(false);
             }
@@ -169,15 +182,16 @@ public final class IrrigationNetwork {
 
         @Override
         public int getTankCapacity(int tank) {
-            if (tank != 0 || BUSY.get()) {
+            if (tank < 0 || tank > 1 || BUSY.get()) {
                 return 0;
             }
             BUSY.set(true);
             try {
+                FluidStack probe = new FluidStack(carried(tank), 1);
                 long capacity = 0;
                 for (IFluidHandler handler : tanks()) {
                     for (int i = 0; i < handler.getTanks(); i++) {
-                        if (handler.isFluidValid(i, new FluidStack(Fluids.WATER, 1))) {
+                        if (handler.isFluidValid(i, probe)) {
                             capacity += handler.getTankCapacity(i);
                         }
                     }
@@ -190,13 +204,13 @@ public final class IrrigationNetwork {
 
         @Override
         public boolean isFluidValid(int tank, FluidStack stack) {
-            return tank == 0 && stack.is(Fluids.WATER);
+            return tank >= 0 && tank <= 1 && stack.is(carried(tank));
         }
 
-        /** Pours water into the nearest tanks with room. Pipes only carry water. */
+        /** Pours water or tea into the nearest tanks with room. Pipes carry nothing else. */
         @Override
         public int fill(FluidStack resource, FluidAction action) {
-            if (resource.isEmpty() || !resource.is(Fluids.WATER) || BUSY.get()) {
+            if (resource.isEmpty() || !isCarried(resource) || BUSY.get()) {
                 return 0;
             }
             BUSY.set(true);
@@ -214,33 +228,32 @@ public final class IrrigationNetwork {
             }
         }
 
+        /** Takes water or tea from the nearest tanks first, topping up from further ones when they run dry. */
         @Override
         public FluidStack drain(FluidStack resource, FluidAction action) {
-            if (resource.isEmpty() || !resource.is(Fluids.WATER)) {
-                return FluidStack.EMPTY;
-            }
-            return drain(resource.getAmount(), action);
-        }
-
-        /** Takes water from the nearest tanks first, topping up from further ones when they run dry. */
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            if (maxDrain <= 0 || BUSY.get()) {
+            if (resource.isEmpty() || !isCarried(resource) || BUSY.get()) {
                 return FluidStack.EMPTY;
             }
             BUSY.set(true);
             try {
+                int wanted = resource.getAmount();
                 int drained = 0;
                 for (IFluidHandler tank : tanks()) {
-                    drained += tank.drain(new FluidStack(Fluids.WATER, maxDrain - drained), action).getAmount();
-                    if (drained >= maxDrain) {
+                    drained += tank.drain(resource.copyWithAmount(wanted - drained), action).getAmount();
+                    if (drained >= wanted) {
                         break;
                     }
                 }
-                return drained > 0 ? new FluidStack(Fluids.WATER, drained) : FluidStack.EMPTY;
+                return drained > 0 ? resource.copyWithAmount(drained) : FluidStack.EMPTY;
             } finally {
                 BUSY.set(false);
             }
+        }
+
+        /** Takes water, as pipes always have. Ask for Compost Tea by name to get tea. */
+        @Override
+        public FluidStack drain(int maxDrain, FluidAction action) {
+            return maxDrain <= 0 ? FluidStack.EMPTY : drain(new FluidStack(Fluids.WATER, maxDrain), action);
         }
     }
 }

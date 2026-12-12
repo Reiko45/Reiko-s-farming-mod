@@ -55,6 +55,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   block/RainCollectorBlock.java, RainCollectorBlockEntity.java  the rain collector (a water tank)
   irrigation/IrrigationPipeBlock.java  irrigation pipes (how they join up)
   irrigation/IrrigationNetwork.java    finds the tanks a run of pipes reaches and drinks from them
+  compost/                    Compost Tea: the fluid and its bucket, the Compost Tea Brewer, feeding a field from a sprinkler
   feature/Watering.java       watering logic shared by the can and the sprinkler
   block/ProduceCrateBlock.java, ProduceCrateBlockEntity.java  the produce crate
   client/ProduceCrateRenderer.java  draws the item and count on a crate's front
@@ -81,6 +82,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   livestock/                  the livestock barn: the Feeding Trough and the stackable Silo
   drying/                     the Drying Rack, its drying recipe type and the dried goods
                               (client/DryingRackRenderer.java draws what lies on a rack)
+  vineyard/                   the Grape Trellis and its vines, the grapes, wild grapes from vines, the Wine Press and
+                              its pressing recipe type, the juices
   dairy/                      the Butter Churn, its churning recipe type, the Cheese Press and the cheese wheels
   bees/                       the Apiary, bee pollination, Beeswax and Beeswax Candles
   pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
@@ -203,6 +206,9 @@ mod's water tank, right below it or beside it, or one at the other end of
 [Irrigation Pipes](#irrigation-pipes). It takes 2 mB a second and sprays while it has water. With
 no water and no tank it does nothing.
 
+With a [Compost Tea Brewer](#compost-tea) beside it or below it, or at the other end of its pipes,
+it sprays Compost Tea over its field first, until all the farmland there has Growth Fertilizer.
+
 - Recipe: copper head on an iron pipe (` C ` / `CIC` / ` I `), unlocked by a copper ingot.
 
 Both work on the plants in the `reikosfarming:waterable` block tag: `#minecraft:crops`,
@@ -240,9 +246,36 @@ collector can water several fields.
 - Hydroponic Trays on or beside a pipe fill themselves from it, the same way.
 - Any water tank works at the far end: a Rain Collector or another mod's tank.
   Other mods' machines can also take water out of the pipes or pump it in; it goes into the tanks.
+- They carry [Compost Tea](#compost-tea) from a brewer the same way. Water and tea don't mix: a
+  sprinkler takes tea from the brewers and water from the water tanks.
 - Right-click a pipe with an empty hand to see how many tanks it reaches and how much water they hold.
 - Recipe: three copper ingots in a row (`CCC`) make 8 pipes. Unlocked by a Rain Collector or a
   Sprinkler. Breaks with a pickaxe or by hand and drops itself.
+
+### Compost Tea
+
+A brew of Fertilizer steeped in water, made in a Compost Tea Brewer and sprayed over a whole field
+by sprinklers. It works Growth Fertilizer into every farmland block the sprinkler reaches, so a
+field gets fed without walking it with Fertilizer.
+
+- Compost Tea Brewer: a wooden vat with a copper tap. Right-click with Fertilizer to put one in (it
+  holds 16), and pour in water with a bucket. Each Fertilizer steeps in a bucket of water into a
+  bucket of Compost Tea in 30 seconds (`compostTeaBrewTime`). It holds 4 buckets of water and 4 of
+  tea, and you can see the water or the tea inside.
+- It tops its water up by itself, 250 mB a second, from a [Rain Collector](#rain-collector) or
+  another water tank beside it or below it, or through [Irrigation Pipes](#irrigation-pipes).
+- A [Sprinkler](#sprinkler) beside or on top of the brewer, or at the far end of pipes from it,
+  sprays the tea first: each block of plain farmland in its reach, and each with Growth Fertilizer
+  that has used up some harvests, gets a full Growth Fertilizer (3 harvests, `fertilizerHarvests`)
+  for 20 mB (`compostTeaPerFarmland`), nearest first. A bucket feeds 50 blocks. Farmland with
+  Quality or Yield Fertilizer is left alone. Once the field is fed it waters with water again, or
+  with a little tea when there's no water. Sprinklers spraying tea show brown drops.
+- Buckets take tea out (a Compost Tea Bucket) and pour it back in. Hoppers can put Fertilizer in,
+  and other mods' pipes can take the tea out. Poured out, it's a brown liquid like water.
+- Right-click with an empty hand to see what's in it and what it's doing. Comparators read how
+  much tea it holds.
+- Recipe: planks round a bucket, with two Fertilizer and a copper ingot (`PFP` / `PBP` / `PCP`),
+  unlocked by Fertilizer. Breaks with an axe and drops itself and its Fertilizer.
 
 ### Produce Crate
 
@@ -383,6 +416,41 @@ quick, filling snacks and go into Granola Bars and Herbal Tea.
 - Herbal Tea: 2 Dried Herbs, sugar and water (in HarvestCraft's pot when Food Core is there,
   otherwise with a water bucket). Gives Regeneration for 10 seconds.
 - Recipe: string over wooden slabs on sticks (`SSS` / `WWW` / `R R`), unlocked by any crop.
+
+### Vineyard: Grape Trellis, grapes and the Wine Press
+
+Grape vines that climb wooden trellises and come back every year, and a press that squeezes
+grapes and other fruit into juice.
+
+- Grape Trellis: a wooden lattice. Stand it on dirt, grass or farmland and stack more on top (it
+  turns to face you, or to match the one below). Four sticks in an X (`S S` / ` S ` / `S S`) make 4.
+- Planting: right-click the bottom trellis with grapes (red or green). The vine grows in 4 stages
+  in light 9 or brighter and climbs into the empty trellises stacked above it, so one planting
+  fills a whole column. Bone meal grows it a stage.
+- Picking: right-click ripe grapes for 2 or 3; the vine stays and ripens again. Sickles, the
+  [Auto-Harvester](#auto-harvester) and the Farm Tractor's harvester pick them too. Grapes come
+  out silver or gold like other crops.
+- The vine is fed from its foot: Growth, Quality or Yield Fertilizer (or [Compost Tea](#compost-tea))
+  in the farmland under the bottom trellis works for the whole column. Sprinklers, greenhouses and bees
+  speed it up. Farmland under a trellis stays farmland.
+- Shears cut a vine off its trellis (dropping ripe grapes), and the vine above it withers.
+  Breaking a trellis brings down the ones stacked on it.
+- Getting grapes: wild vines (the ones in jungles and swamps) drop a red or green grape 1 time in
+  10 when broken (`wildGrapeChance`). With HarvestCraft 2 Crops, its grapes and grape seeds plant
+  vines too, and vines give HarvestCraft's grapes, so there's only one kind of each in the game.
+- Wine Press: a wooden tub with an iron screw. Right-click with fruit to fill it (up to a stack),
+  then turn the screw: right-click with an empty hand, power it with a redstone pulse, or jump on
+  it to tread the fruit. Every 4 turns (`winePressTurns`) the plate comes down and squeezes 3
+  fruit into 2 juice. Right-click again to take the juice; sneak to take everything out. Hoppers
+  put fruit in and take the juice out; comparators read how much juice is waiting.
+- What it presses (`reikosfarming:pressing` recipes, so data packs can add more):
+  - red and green grapes into Grape Juice and Green Grape Juice, or HarvestCraft 2 Food
+    Extended's grape juices when it's installed (so its recipes that use them work);
+  - with Food Core: apples, carrots, chorus fruit, glow berries, melon slices and sweet berries
+    into its juices;
+  - with Food Extended: its 43 fruit juices, from apricots to tamarind.
+- Recipe: logs and an iron ingot over a plank tub (`LIL` / `P P` / `PPP`), unlocked by grapes or fruit.
+- There's no wine yet: HarvestCraft 2 has none to match, and the press stops at juice.
 
 ### Beeswax and Beeswax Candles
 

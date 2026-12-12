@@ -1,5 +1,14 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.List;
+import io.github.reiko45.reikosfarming.vineyard.WinePressBlock;
+import io.github.reiko45.reikosfarming.vineyard.Vineyard;
+import io.github.reiko45.reikosfarming.vineyard.VineKind;
+import io.github.reiko45.reikosfarming.vineyard.GrapeTrellisBlock;
+import io.github.reiko45.reikosfarming.compost.CompostTeaBrewerBlock;
+import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.block.AutoHarvesterBlock;
@@ -246,6 +255,9 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         cheeseWheels();
         fishFeeder();
         indoorFarming();
+        compostTea();
+        grapeTrellis();
+        winePress();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -722,6 +734,139 @@ public final class ModBlockStateProvider extends BlockStateProvider {
             case WEST -> x1 == 0;
             case EAST -> x2 == 16;
         };
+    }
+
+    /**
+     * Compost Tea: the brewer is a stave tub shaped like the composter, with a copper tap on the front and a tinted
+     * surface that rises in quarters (brown tea or blue water, see ReikosFarmingClient). The tea poured out in the world is
+     * drawn by the fluid renderer, so its block model only gives the particles.
+     */
+    private void compostTea() {
+        var brewer = models().withExistingParent("compost_tea_brewer", mcLoc("block/composter"))
+                .texture("particle", modLoc("block/compost_tea_brewer_side"))
+                .texture("top", modLoc("block/compost_tea_brewer_top"))
+                .texture("bottom", modLoc("block/compost_tea_brewer_bottom"))
+                .texture("side", modLoc("block/compost_tea_brewer_side"))
+                .texture("inside", modLoc("block/compost_tea_brewer_inside"));
+        var tap = models().getBuilder("compost_tea_brewer_tap")
+                .texture("particle", mcLoc("block/copper_block"))
+                .texture("copper", mcLoc("block/copper_block"));
+        box(tap, 7, 3, -2, 9, 5, 0, "#copper");
+        box(tap, 7, 1.5F, -2, 9, 3, -1, "#copper");
+        box(tap, 7.5F, 5, -1.5F, 8.5F, 7, -0.5F, "#copper");
+        var parts = getMultipartBuilder(CompostTea.BREWER.get()).part().modelFile(brewer).addModel().end();
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            parts.part().modelFile(tap).rotationY(yRotation(facing)).addModel().condition(CompostTeaBrewerBlock.FACING, facing).end();
+        }
+        int[] heights = {0, 5, 8, 11, 14};
+        for (int level = 1; level <= CompostTeaBrewerBlock.MAX_LEVEL; level++) {
+            var surface = models().getBuilder("compost_tea_brewer_liquid" + level)
+                    .texture("particle", mcLoc("block/water_still"))
+                    .texture("liquid", mcLoc("block/water_still"))
+                    .renderType("translucent")
+                    .element().from(2, 2, 2).to(14, heights[level], 14)
+                    .face(Direction.UP).texture("#liquid").tintindex(0).end()
+                    .end();
+            parts.part().modelFile(surface).addModel().condition(CompostTeaBrewerBlock.LEVEL, level).end();
+        }
+        simpleBlockItem(CompostTea.BREWER.get(), brewer);
+        simpleBlock(CompostTea.BLOCK.get(), models().getBuilder("compost_tea").texture("particle", mcLoc("block/water_still")));
+    }
+
+    /**
+     * Grape Trellis: a lattice panel down the middle of the block, with the vine drawn as a leafy sheet on each side of
+     * it: young shoots, leaves, flowers with small green bunches, then ripe red or green bunches. The models run east to
+     * west and turn for a trellis that runs north to south. Its item is a flat picture of the lattice.
+     */
+    private void grapeTrellis() {
+        var frame = models().getBuilder("grape_trellis")
+                .texture("particle", modLoc("block/grape_trellis"))
+                .texture("lattice", modLoc("block/grape_trellis"))
+                .renderType("cutout");
+        frame.element().from(0, 0, 7.5F).to(16, 16, 8.5F)
+                .face(Direction.NORTH).texture("#lattice").end()
+                .face(Direction.SOUTH).texture("#lattice").end()
+                .face(Direction.UP).uvs(0, 0, 16, 1).texture("#lattice").cullface(Direction.UP).end()
+                .face(Direction.DOWN).uvs(0, 15, 16, 16).texture("#lattice").cullface(Direction.DOWN).end()
+                .face(Direction.WEST).uvs(0, 0, 1, 16).texture("#lattice").cullface(Direction.WEST).end()
+                .face(Direction.EAST).uvs(15, 0, 16, 16).texture("#lattice").cullface(Direction.EAST).end()
+                .end();
+        var parts = getMultipartBuilder(Vineyard.GRAPE_TRELLIS.get());
+        for (Direction.Axis axis : List.of(Direction.Axis.X, Direction.Axis.Z)) {
+            int turn = axis == Direction.Axis.X ? 0 : 90;
+            parts.part().modelFile(frame).rotationY(turn).addModel().condition(GrapeTrellisBlock.AXIS, axis).end();
+            for (VineKind kind : List.of(VineKind.RED, VineKind.GREEN)) {
+                for (int age = 0; age <= GrapeTrellisBlock.MAX_AGE; age++) {
+                    String texture = age < GrapeTrellisBlock.MAX_AGE ? "grape_vine_stage" + age : "grape_vine_" + kind.getSerializedName() + "_ripe";
+                    parts.part().modelFile(vine(texture)).rotationY(turn).addModel()
+                            .condition(GrapeTrellisBlock.AXIS, axis)
+                            .condition(GrapeTrellisBlock.VINE, kind)
+                            .condition(GrapeTrellisBlock.AGE, age).end();
+                }
+            }
+        }
+        itemModels().withExistingParent("grape_trellis", mcLoc("item/generated")).texture("layer0", modLoc("block/grape_trellis"));
+    }
+
+    /** A vine sheet on each side of the lattice, seen from both sides. Each texture's model is made once. */
+    private ModelFile vine(String texture) {
+        return vines.computeIfAbsent(texture, name -> {
+            var model = models().getBuilder(name)
+                    .texture("particle", modLoc("block/" + name))
+                    .texture("vine", modLoc("block/" + name))
+                    .renderType("cutout");
+            for (float z : new float[] {6.5F, 9.5F}) {
+                model.element().from(0, 0, z).to(16, 16, z)
+                        .shade(false)
+                        .face(Direction.NORTH).texture("#vine").end()
+                        .face(Direction.SOUTH).texture("#vine").end()
+                        .end();
+            }
+            return model;
+        });
+    }
+
+    private final Map<String, ModelFile> vines = new HashMap<>();
+
+    /**
+     * Wine Press: a spruce tub with a spout on the front, between two posts that hold a beam and an iron screw. The
+     * pressing plate on the screw comes down a notch each turn ({@link WinePressBlock#PRESS}). Vanilla textures throughout.
+     */
+    private void winePress() {
+        float[] plateBottoms = {10, 7.5F, 5, 2.5F};
+        ModelFile[] stages = new ModelFile[plateBottoms.length];
+        for (int stage = 0; stage < plateBottoms.length; stage++) {
+            var press = models().getBuilder("wine_press" + (stage == 0 ? "" : "_pressed" + stage))
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", mcLoc("block/spruce_planks"))
+                    .texture("tub", mcLoc("block/spruce_planks"))
+                    .texture("post", mcLoc("block/stripped_spruce_log"))
+                    .texture("plate", mcLoc("block/oak_planks"))
+                    .texture("screw", mcLoc("block/iron_block"));
+            // The tub: four walls and a floor.
+            box(press, 1, 0, 1, 15, 10, 2, "#tub");
+            box(press, 1, 0, 14, 15, 10, 15, "#tub");
+            box(press, 1, 0, 2, 2, 10, 14, "#tub");
+            box(press, 14, 0, 2, 15, 10, 14, "#tub");
+            box(press, 2, 0, 2, 14, 1, 14, "#tub");
+            // The spout, out of the front wall.
+            box(press, 7, 2, -1, 9, 4, 1, "#tub");
+            // Posts and beam.
+            box(press, 0, 0, 6, 1, 16, 10, "#post");
+            box(press, 15, 0, 6, 16, 16, 10, "#post");
+            box(press, 1, 14, 6, 15, 16, 10, "#post");
+            // The plate, the screw from it up through the beam, and the bar that turns it.
+            float bottom = plateBottoms[stage];
+            box(press, 3, bottom, 3, 13, bottom + 1.5F, 13, "#plate");
+            box(press, 7.25F, bottom + 1.5F, 7.25F, 8.75F, 16, 8.75F, "#screw");
+            box(press, 3, 16, 7.5F, 13, 17, 8.5F, "#screw");
+            stages[stage] = press;
+        }
+        getVariantBuilder(Vineyard.WINE_PRESS.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(stages[state.getValue(WinePressBlock.PRESS)])
+                .rotationY(yRotation(state.getValue(WinePressBlock.FACING)))
+                .build(), WinePressBlock.POWERED);
+        simpleBlockItem(Vineyard.WINE_PRESS.get(), stages[0]);
     }
 
     /** Blockstate turn for a model that faces north to face {@code side} instead. */

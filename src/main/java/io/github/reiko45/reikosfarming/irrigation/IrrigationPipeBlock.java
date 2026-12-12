@@ -159,9 +159,15 @@ public class IrrigationPipeBlock extends Block {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide()) {
             IrrigationNetwork.Reach reach = IrrigationNetwork.survey(level, pos);
-            player.displayClientMessage(reach.tanks() == 0
-                    ? Component.translatable("block.reikosfarming.irrigation_pipe.dry", Config.IRRIGATION_PIPE_LENGTH.get())
-                    : Component.translatable("block.reikosfarming.irrigation_pipe.reach", reach.water(), reach.tanks()), true);
+            Component message;
+            if (reach.tanks() == 0) {
+                message = Component.translatable("block.reikosfarming.irrigation_pipe.dry", Config.IRRIGATION_PIPE_LENGTH.get());
+            } else if (reach.tea() > 0) {
+                message = Component.translatable("block.reikosfarming.irrigation_pipe.reach_tea", reach.water(), reach.tea(), reach.tanks());
+            } else {
+                message = Component.translatable("block.reikosfarming.irrigation_pipe.reach", reach.water(), reach.tanks());
+            }
+            player.displayClientMessage(message, true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

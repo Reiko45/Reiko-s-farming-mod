@@ -1,5 +1,8 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.vineyard.PressingRecipe;
+import io.github.reiko45.reikosfarming.vineyard.Vineyard;
+import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
@@ -423,6 +426,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         beeProducts(output);
         dairy(output);
         fishPond(output);
+        compostTea(output);
+        vineyard(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -653,6 +658,121 @@ public final class ModRecipeProvider extends RecipeProvider {
             throw new IllegalStateException("HarvestCraft item " + id + " is missing");
         }
         return item;
+    }
+
+    /** The Compost Tea Brewer. Its tea is brewed in it, not crafted. */
+    private static void compostTea(RecipeOutput output) {
+        // A wooden tub around a bucket, with a copper tap and a Fertilizer to start the first brew.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, CompostTea.BREWER_ITEM.get())
+                .pattern("PFP")
+                .pattern("PBP")
+                .pattern("PCP")
+                .define('P', ItemTags.PLANKS)
+                .define('F', ModRegistries.FERTILIZER.get())
+                .define('B', Items.BUCKET)
+                .define('C', Tags.Items.INGOTS_COPPER)
+                .unlockedBy("has_fertilizer", has(ModRegistries.FERTILIZER.get()))
+                .save(output);
+    }
+
+    /**
+     * The Grape Trellis, the Wine Press and what it presses. Three fruit press into two juices: grapes into Grape Juice,
+     * or with HarvestCraft 2 into HarvestCraft's juices, from its grapes and every fruit its juicer takes.
+     */
+    private static void vineyard(RecipeOutput output) {
+        // Sticks crossed into a lattice.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Vineyard.GRAPE_TRELLIS_ITEM.get(), 4)
+                .pattern("S S")
+                .pattern(" S ")
+                .pattern("S S")
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_grapes", has(Vineyard.PLANTS_RED_GRAPES))
+                .unlockedBy("has_green_grapes", has(Vineyard.PLANTS_GREEN_GRAPES))
+                .save(output);
+        // Two log posts and an iron screw over a wooden tub.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Vineyard.WINE_PRESS_ITEM.get())
+                .pattern("LIL")
+                .pattern("P P")
+                .pattern("PPP")
+                .define('L', ItemTags.LOGS)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_grapes", has(Vineyard.PLANTS_RED_GRAPES))
+                .unlockedBy("has_green_grapes", has(Vineyard.PLANTS_GREEN_GRAPES))
+                .unlockedBy("has_fruit", has(ModTags.Items.FRUITS))
+                .save(output);
+
+        // Grapes: this mod's juice, or HarvestCraft 2 Food Extended's when it's there (its recipes ask for that one).
+        RecipeOutput foodExtended = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED));
+        RecipeOutput noFoodExtended = output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED)));
+        Ingredient redGrapes = Ingredient.of(ModTags.Items.crop("grape"));
+        Ingredient greenGrapes = Ingredient.of(ModTags.Items.crop("greengrape"));
+        press(noFoodExtended, "grape_juice", redGrapes, Vineyard.GRAPE_JUICE.get());
+        press(noFoodExtended, "green_grape_juice", greenGrapes, Vineyard.GREEN_GRAPE_JUICE.get());
+        press(foodExtended, "grape_juice_harvestcraft", redGrapes, harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "grapejuiceitem"));
+        press(foodExtended, "green_grape_juice_harvestcraft", greenGrapes,
+                harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "greengrapejuiceitem"));
+
+        // HarvestCraft 2 Food Core's juices, from vanilla fruit (and carrots), with the same tags its juicer takes.
+        RecipeOutput foodCore = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE));
+        for (List<String> juice : List.of(List.of("apple", "apple"), List.of("carrot", "carrot"), List.of("chorus", "chorusfruit"),
+                List.of("glowberry", "glowberry"), List.of("melon", "melon"), List.of("sweetberry", "sweetberry"))) {
+            press(foodCore, juice.get(0) + "_juice", Ingredient.of(ModTags.Items.crop(juice.get(1))),
+                    harvestCraftItem(HarvestCraftCompat.FOOD_CORE, juice.get(0) + "juiceitem"));
+        }
+        // Food Extended's fruit juices: juice name, then the c:fruits/ tag its juicer takes.
+        for (List<String> juice : List.of(
+                List.of("apricot", "apricot"),
+                List.of("banana", "banana"),
+                List.of("blackberry", "blackberries"),
+                List.of("blueberry", "blueberries"),
+                List.of("breadfruit", "breadfruit"),
+                List.of("cactusfruit", "cactus_fruit"),
+                List.of("candleberry", "candleberry"),
+                List.of("cantaloupe", "cantaloupe"),
+                List.of("cherry", "cherry"),
+                List.of("cranberry", "cranberry"),
+                List.of("date", "date"),
+                List.of("dragonfruit", "dragonfruit"),
+                List.of("durian", "durian"),
+                List.of("elderberry", "elderberry"),
+                List.of("fig", "fig"),
+                List.of("gooseberry", "gooseberry"),
+                List.of("grapefruit", "grapefruit"),
+                List.of("guava", "guava"),
+                List.of("huckleberry", "huckleberry"),
+                List.of("jackfruit", "jackfruit"),
+                List.of("juniperberry", "juniperberry"),
+                List.of("kiwi", "kiwi"),
+                List.of("lemon", "lemon"),
+                List.of("lime", "lime"),
+                List.of("lychee", "lychee"),
+                List.of("mango", "mango"),
+                List.of("mulberry", "mulberry"),
+                List.of("orange", "orange"),
+                List.of("papaya", "papaya"),
+                List.of("passionfruit", "passionfruit"),
+                List.of("pawpaw", "pawpaw"),
+                List.of("peach", "peach"),
+                List.of("pear", "pear"),
+                List.of("persimmon", "persimmon"),
+                List.of("pineapple", "pineapple"),
+                List.of("plum", "plum"),
+                List.of("pomegranate", "pomegranate"),
+                List.of("rambutan", "rambutan"),
+                List.of("raspberry", "raspberries"),
+                List.of("soursop", "soursop"),
+                List.of("starfruit", "starfruit"),
+                List.of("strawberry", "strawberries"),
+                List.of("tamarind", "tamarind"))) {
+            press(foodExtended, juice.get(0) + "_juice", Ingredient.of(ModTags.Items.fruit(juice.get(1))),
+                    harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, juice.get(0) + "juiceitem"));
+        }
+    }
+
+    /** A Wine Press recipe, {@code pressing/<name>}: three of {@code fruit} press into two of {@code juice}. */
+    private static void press(RecipeOutput output, String name, Ingredient fruit, ItemLike juice) {
+        output.accept(ReikosFarming.id("pressing/" + name), new PressingRecipe(fruit, 3, new ItemStack(juice, 2)), null);
     }
 
     /** The Fish Feeder. */

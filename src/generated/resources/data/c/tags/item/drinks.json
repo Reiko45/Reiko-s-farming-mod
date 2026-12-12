@@ -1,6 +1,7 @@
 {
   "values": [
     "reikosfarming:glowroot_tea",
-    "reikosfarming:herbal_tea"
+    "reikosfarming:herbal_tea",
+    "#c:drinks/juice"
   ]
 }

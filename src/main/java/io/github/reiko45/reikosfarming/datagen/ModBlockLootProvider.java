@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.bees.Bees;
+import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.dairy.AgedCheeseWheelBlock;
@@ -9,16 +10,17 @@ import io.github.reiko45.reikosfarming.dairy.CheeseWheelBlock;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
+import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
+import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
-import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfitItem;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
-import io.github.reiko45.reikosfarming.livestock.Livestock;
-import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
+import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import java.util.Set;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -95,6 +97,12 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // So do the Drying Rack and the Fish Feeder: what lies on the rack and the food in the feeder spill out.
         dropSelf(Drying.DRYING_RACK.get());
         dropSelf(FishPonds.FISH_FEEDER.get());
+        // The brewer's water and tea spill when it is broken; its Fertilizer drops (see CompostTeaBrewerBlock.onRemove).
+        dropSelf(CompostTea.BREWER.get());
+        // A trellis drops itself, and its grapes if they were ripe (see GrapeTrellisBlock.spawnAfterBreak); the vine is lost.
+        dropSelf(Vineyard.GRAPE_TRELLIS.get());
+        // The press drops itself; the fruit and juice in it spill out (see WinePressBlock.onRemove).
+        dropSelf(Vineyard.WINE_PRESS.get());
         // A broken silo block keeps its crops and feed.
         Block silo = Livestock.SILO.get();
         add(silo, LootTable.lootTable().withPool(applyExplosionCondition(silo, LootPool.lootPool()
