@@ -52,6 +52,8 @@ import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.sign.FarmSignBlock;
 import io.github.reiko45.reikosfarming.sign.FarmSigns;
+import io.github.reiko45.reikosfarming.soil.Soils;
+import io.github.reiko45.reikosfarming.soil.WormComposterBlock;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.EnumMap;
 import java.util.Map;
@@ -262,6 +264,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         fishFeeder();
         indoorFarming();
         compostTea();
+        wormComposter();
         grapeTrellis();
         winePress();
         smokehouse();
@@ -931,6 +934,45 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         }
         simpleBlockItem(CompostTea.BREWER.get(), brewer);
         simpleBlock(CompostTea.BLOCK.get(), models().getBuilder("compost_tea").texture("particle", mcLoc("block/water_still")));
+    }
+
+    /**
+     * Worm Composter: a slatted bin shaped like the composter, with a layer inside that rises with the scraps in it:
+     * shredded-paper bedding, then scraps, or dark crumbly castings once Vermicompost is ready. When it has worms, a
+     * see-through layer of wriggling pink worms sits just on top. Its item is the empty bin.
+     */
+    private void wormComposter() {
+        var bin = models().withExistingParent("worm_composter", mcLoc("block/composter"))
+                .texture("particle", modLoc("block/worm_composter_side"))
+                .texture("top", modLoc("block/worm_composter_top"))
+                .texture("bottom", modLoc("block/worm_composter_bottom"))
+                .texture("side", modLoc("block/worm_composter_side"))
+                .texture("inside", modLoc("block/worm_composter_bottom"));
+        var parts = getMultipartBuilder(Soils.WORM_COMPOSTER.get()).part().modelFile(bin).addModel().end();
+        for (int fill = 0; fill < WormComposterBlock.CONTENTS_HEIGHT.length; fill++) {
+            int height = WormComposterBlock.CONTENTS_HEIGHT[fill];
+            String bedding = fill == 0 ? "block/worm_composter_bedding" : "block/worm_composter_scraps";
+            parts.part().modelFile(wormComposterLayer("worm_composter_contents" + fill, bedding, height, null)).addModel()
+                    .condition(WormComposterBlock.FILL, fill).condition(WormComposterBlock.READY, false).end();
+            parts.part().modelFile(wormComposterLayer("worm_composter_ready" + fill, "block/worm_composter_castings", height, null))
+                    .addModel().condition(WormComposterBlock.FILL, fill).condition(WormComposterBlock.READY, true).end();
+            parts.part().modelFile(wormComposterLayer("worm_composter_worms" + fill, "block/worm_composter_worms", height + 0.05F, "cutout"))
+                    .addModel().condition(WormComposterBlock.FILL, fill).condition(WormComposterBlock.WORMS, true).end();
+        }
+        simpleBlockItem(Soils.WORM_COMPOSTER.get(), bin);
+    }
+
+    /** One flat layer inside the Worm Composter, seen from above. */
+    private ModelFile wormComposterLayer(String name, String texture, float height, String renderType) {
+        var layer = models().getBuilder(name)
+                .texture("particle", modLoc(texture))
+                .texture("layer", modLoc(texture));
+        if (renderType != null) {
+            layer.renderType(renderType);
+        }
+        return layer.element().from(2, 0, 2).to(14, height, 14)
+                .face(Direction.UP).texture("#layer").uvs(2, 2, 14, 14).end()
+                .end();
     }
 
     /**

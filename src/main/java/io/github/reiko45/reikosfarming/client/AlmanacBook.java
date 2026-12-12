@@ -120,6 +120,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.drying_rack")) + 1, Component.translatable(KEY + "tools.smokehouse"));
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.fish_feeder")) + 1,
                 List.of(Component.translatable(KEY + "tools.nesting_box"), Component.translatable(KEY + "tools.incubator")));
+        // The Worm Composter and crop rotation after the soil fertilizers: more ways to look after the soil.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.fertilizers")) + 1,
+                List.of(Component.translatable(KEY + "tools.worm_composter"), Component.translatable(KEY + "tools.crop_rotation")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

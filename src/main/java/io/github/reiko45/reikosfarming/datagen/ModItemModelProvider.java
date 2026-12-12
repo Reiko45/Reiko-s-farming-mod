@@ -14,6 +14,7 @@ import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
+import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
@@ -40,6 +41,8 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(SeedCatalog.CORNUCOPIA.get());
         basicItem(ModRegistries.FERTILIZER.get());
         Fertilizers.ALL.forEach(fertilizer -> basicItem(fertilizer.get()));
+        basicItem(Soils.EARTHWORM.get());
+        basicItem(Soils.VERMICOMPOST.get());
         basicItem(ModRegistries.ANIMAL_FEED.get());
         basicItem(ModRegistries.SPRAYER.get());
         basicItem(ModRegistries.CROP_SPRAY.get());

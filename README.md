@@ -56,6 +56,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   irrigation/IrrigationPipeBlock.java  irrigation pipes (how they join up)
   irrigation/IrrigationNetwork.java    finds the tanks a run of pipes reaches and drinks from them
   compost/                    Compost Tea: the fluid and its bucket, the Compost Tea Brewer, feeding a field from a sprinkler
+  soil/                       the Worm Composter, Earthworms and Vermicompost, rich soil, the soil memory behind crop
+                              rotation, and the soil report on farmland
   feature/Watering.java       watering logic shared by the can and the sprinkler
   block/ProduceCrateBlock.java, ProduceCrateBlockEntity.java  the produce crate
   client/ProduceCrateRenderer.java  draws the item and count on a crate's front
@@ -262,8 +264,9 @@ A brew of Fertilizer steeped in water, made in a Compost Tea Brewer and sprayed 
 by sprinklers. It works Growth Fertilizer into every farmland block the sprinkler reaches, so a
 field gets fed without walking it with Fertilizer.
 
-- Compost Tea Brewer: a wooden vat with a copper tap. Right-click with Fertilizer to put one in (it
-  holds 16), and pour in water with a bucket. Each Fertilizer steeps in a bucket of water into a
+- Compost Tea Brewer: a wooden vat with a copper tap. Right-click with Fertilizer or
+  [Vermicompost](#worm-composter-and-vermicompost) to put one in (it holds 16 of one kind; the
+  `reikosfarming:compost_tea_ingredients` item tag), and pour in water with a bucket. Each Fertilizer steeps in a bucket of water into a
   bucket of Compost Tea in 30 seconds (`compostTeaBrewTime`). It holds 4 buckets of water and 4 of
   tea, and you can see the water or the tea inside.
 - It tops its water up by itself, 250 mB a second, from a [Rain Collector](#rain-collector) or
@@ -576,6 +579,54 @@ A wooden bin that works like the composter, but it rots crops and plant scraps i
   `reikosfarming:waterable`, so it never spreads grass or flowers. Dispensers can use it.
 - Recipe: planks in a U around dirt (`P P` / `P P` / `PDP`), unlocked by any crop.
 
+### Worm Composter and Vermicompost
+
+Earthworms turn crops and scraps into **Vermicompost**, which makes a patch of farmland rich for a
+few harvests.
+
+- **Earthworms** turn up now and then when you dig dirt, grass, coarse dirt, rooted dirt, podzol or
+  mud, or till them with a hoe: 1 time in 20 (`earthwormChance`), twice as often in the rain. The
+  blocks are the `reikosfarming:worm_soil` block tag; digging is a global loot modifier
+  (`reikosfarming:earthworms`).
+- **Worm Composter**: a wooden bin with a bedding of shredded paper. Right-click with an Earthworm
+  to put it in (it holds 16), and with anything the [Compost Bin](#compost-bin-and-fertilizer) takes
+  to feed them: each item counts for 1 to 4 scraps by its compost value, up to 64 scraps. Every 8
+  scraps become one Vermicompost. 16 worms make one every 30 seconds (`vermicompostTime`), and
+  fewer worms work slower, so one worm alone takes 8 minutes. With two or more worms, each
+  Vermicompost also breeds a new worm, until the bin is full.
+- Right-click with an empty hand to take out the Vermicompost (it holds 16) and see what's in it
+  and how long the next one takes. Sneak with an empty hand to take a worm out. You can see the
+  bedding, the scraps, the worms and the dark castings inside.
+- Hoppers can put worms and scraps in and take Vermicompost out. Comparators read the
+  Vermicompost. Broken, it drops itself, its worms and its Vermicompost.
+- **Vermicompost**: use it on farmland or a crop, and the 3x3 patch of farmland around it becomes
+  rich for 4 harvests (`vermicompostHarvests`). Crops on rich soil get an extra 20% growth roll
+  (`richSoilGrowthChance`), come out silver or gold 1.5 times as often (`richSoilQualityMultiplier`)
+  and never catch blight or pests (`richSoilKeepsCropsHealthy`). It is kept beside the soil, so it
+  stacks with Growth, Quality or Yield Fertilizer on the same farmland. Using more tops the patch
+  back up to 4. Dispensers can use it, and a [Compost Tea Brewer](#compost-tea) steeps it into tea
+  like Fertilizer.
+- Recipe: wooden slabs round paper and dirt (`S S` / `SPS` / `SDS`), unlocked by an Earthworm.
+  Breaks with an axe.
+
+### Crop rotation
+
+Farmland remembers the last crop harvested on it, and a different crop next gives a bigger harvest.
+
+- When a ripe crop is harvested, the produce gets a quarter more (`cropRotationBonus`, at least
+  one more) if the last crop harvested on that farmland was a different one. The same crop again
+  gets no bonus, and no penalty either. Shiny crops count as their plain selves.
+- **Legumes feed the soil**: the crop after one gets twice the bonus (at least two more). The
+  legumes are the `reikosfarming:legumes` block tag, which holds HarvestCraft's alfalfa, beans,
+  chickpeas, jicama, lentils, peanuts, peas and soybeans.
+- It adds to Yield Fertilizer, and it works however the crop is harvested: by hand, right-click,
+  sickle, Auto-Harvester, Farm Golem or the tractor harvester. Happy-villager sparkles show when a
+  rotation pays off.
+- Farmland forgets when it is dug up or turns back to dirt.
+- Right-click farmland with both hands empty to see what grew there last (and how many times in a
+  row), its fertilizer and harvests left, and whether it is rich.
+- Turn it off with `cropRotation`.
+
 ### Scarecrow
 
 A straw scarecrow with a carved pumpkin head. Nothing tramples farmland within 8 blocks of it
@@ -758,6 +809,8 @@ Auto-Harvester or Farm Golem.
   quality stacks with itself, not with plain produce.
 - Only food gets quality, and only plain food with no side effects: wheat, seeds and poisonous
   potatoes stay as they are. Replanting always uses a plain item when there is one.
+- Quality Fertilizer triples both chances for its harvests, and soil made rich with
+  [Vermicompost](#worm-composter-and-vermicompost) multiplies them by 1.5.
 - Crops are picked by the `reikosfarming:quality_crops` block tag (`#minecraft:crops` and every
   HarvestCraft crop and tree fruit). It is done with a global loot modifier
   (`reikosfarming:crop_quality`), so no loot tables are replaced. Set both chances to 0 to turn
