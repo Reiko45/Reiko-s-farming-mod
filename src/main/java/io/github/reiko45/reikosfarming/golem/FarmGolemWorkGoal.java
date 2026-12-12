@@ -14,7 +14,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * A Farm Golem's work: walk to the nearest ripe crop in its field and pick it, then the next nearest, and so on down the
  * rows; and once its basket is full, or nothing's ripe, take the harvest to the storage by its home. A crop or a chest it
- * can't get to is left alone for a minute.
+ * can't get to is left alone for a minute. Called home by a Farm Bell, it only takes its harvest to the storage.
  */
 final class FarmGolemWorkGoal extends Goal {
     /** How close it has to stand to a crop to pick it, and to a chest to fill it, in blocks. */
@@ -64,7 +64,7 @@ final class FarmGolemWorkGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        return target != null && !golem.isLeashed() && golem.getHome() != null;
+        return target != null && !golem.isLeashed() && golem.getHome() != null && (unloading || !golem.isResting());
     }
 
     @Override
@@ -95,7 +95,7 @@ final class FarmGolemWorkGoal extends Goal {
             }
             return;
         }
-        if (unloading ? !golem.isStorage(target) : !RightClickHarvest.isRipeHarvestableCrop(golem.level().getBlockState(target))) {
+        if (unloading ? !golem.isStorage(target) : golem.isResting() || !RightClickHarvest.isRipeHarvestableCrop(golem.level().getBlockState(target))) {
             nextTarget(); // picked or broken by someone else meanwhile
             return;
         }
@@ -130,7 +130,7 @@ final class FarmGolemWorkGoal extends Goal {
         long now = golem.level().getGameTime();
         unreachable.values().removeIf(until -> until <= now);
         target = null;
-        if (golem.hasRoom()) {
+        if (golem.hasRoom() && !golem.isResting()) {
             BlockPos crop = nearestRipe(now);
             if (crop != null) {
                 target = crop;

@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.bell.FarmBells;
+import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
@@ -204,6 +206,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         // is a maple if it has maple leaves (Biomes O' Plenty's) or HarvestCraft 2's maple syrup log in its trunk.
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(MapleTapping.TREE_TAP.get(), MapleTapping.SAP_BOILER.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(OilPressing.OIL_PRESS.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Composting.TURNING_BIN.get(), FarmBells.FARM_BELL.get());
         tag(MapleTapping.TAPPABLE_LOGS).addTag(BlockTags.OAK_LOGS).addTag(BlockTags.BIRCH_LOGS).addTag(BlockTags.DARK_OAK_LOGS)
                 .addTag(BlockTags.SPRUCE_LOGS);
         var mapleLeaves = tag(MapleTapping.MAPLE_LEAVES);

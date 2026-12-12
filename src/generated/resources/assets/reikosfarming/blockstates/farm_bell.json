@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/farm_bell",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/farm_bell"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/farm_bell",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/farm_bell",
+      "y": 270
+    }
+  }
+}

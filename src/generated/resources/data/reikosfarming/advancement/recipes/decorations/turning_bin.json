@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_compost_bin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:compost_bin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_manure": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:manure"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:turning_bin"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_compost_bin",
+      "has_manure"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:turning_bin"
+    ]
+  }
+}
