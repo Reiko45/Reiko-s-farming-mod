@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
+import io.github.reiko45.reikosfarming.textiles.Textiles;
 import net.minecraft.world.level.block.Block;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
@@ -153,6 +154,14 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         qualityCrops.add(trellis);
         tag(BlockTags.BEE_GROWABLES).add(trellis);
         maintainsFarmland.add(trellis); // farmland under a vine doesn't dry out to dirt
+        // Flax and cotton are ordinary crops, like the hybrids: everything that works on #minecraft:crops works on them.
+        // The Weaving Loom is wood, and rope is climbed like a vine.
+        for (Block fiberCrop : Textiles.cropBlocks()) {
+            crops.add(fiberCrop);
+            maintainsFarmland.add(fiberCrop);
+        }
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Textiles.WEAVING_LOOM.get());
+        tag(BlockTags.CLIMBABLE).add(Textiles.ROPE.get());
         // What a vine grows from: dirt, grass and the like, and farmland with or without fertilizer.
         tag(Vineyard.VINE_SOIL).addTag(BlockTags.DIRT).add(Blocks.FARMLAND, Fertilizers.FERTILIZED_FARMLAND.get());
     }

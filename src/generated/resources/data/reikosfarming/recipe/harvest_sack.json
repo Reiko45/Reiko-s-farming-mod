@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "tag": "reikosfarming:cloth"
+    },
+    "R": {
+      "item": "reikosfarming:rope"
+    }
+  },
+  "pattern": [
+    " R ",
+    "C C",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:harvest_sack"
+  }
+}

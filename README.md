@@ -87,6 +87,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   vineyard/                   the Grape Trellis and its vines, the grapes, wild grapes from vines, the Wine Press and
                               its pressing recipe type, the juices
   dairy/                      the Butter Churn, its churning recipe type, the Cheese Press and the cheese wheels
+  textiles/                   flax and cotton, the Weaving Loom and its weaving recipe type, linen and cotton cloth,
+                              Rope and the Harvest Sack (HarvestSacks.java picks produce up into an open sack)
   bees/                       the Apiary, bee pollination, Beeswax and Beeswax Candles
   pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
   smokehouse/                 the Smokehouse, its smokehouse recipe type and the smoked meat and fish
@@ -530,6 +532,63 @@ A wooden press with an iron screw that makes whole wheels of cheese to age.
   Cheese and many more) take it.
 - Broken, a wheel keeps its stage and wax, and a cut wheel drops its slices.
 - Recipe: sticks and an iron ingot over planks (`RIR` / `R R` / `PPP`), unlocked by a milk bucket.
+
+### Flax and cotton
+
+Two fibre crops to grow for cloth and rope.
+
+- Flax and Cotton Seeds turn up now and then when you break grass or ferns without shears (1 time
+  in 20, `wildFiberSeedChance`), half flax and half cotton. Plant them on farmland and grow them
+  like wheat; flax flowers blue before it ripens gold, and cotton opens into white bolls.
+- A ripe plant drops 1 to 3 Flax or Cotton (more with Fortune) and some seeds. Sickles, the
+  Auto-Harvester, the Farm Golem and the tractor's harvester pick them like any crop, and right-click
+  harvest replants them. They catch blight and pests like other crops. Fibre has no quality, since it
+  isn't food.
+- Flax and Cotton are in `c:fiber` (and `c:fiber/flax`, `c:fiber/cotton`), the seeds in `c:seeds`.
+  Both compost; chickens eat the seeds.
+- Without HarvestCraft 2 Crops, two fibre spin into a string. HarvestCraft has the same recipe.
+- With HarvestCraft 2 Crops (and `harvestcraftIntegration` on), grass gives HarvestCraft's own flax
+  and cotton seeds instead, and the Almanac lists only HarvestCraft's, so there's one kind of each in
+  the game. HarvestCraft's flax and cotton weave on the loom, and its jute, kenaf, sisal and yucca
+  fibre make rope.
+
+### Weaving Loom
+
+An upright wooden loom with a white warp, for weaving fibre into cloth.
+
+- Right-click with flax or cotton to load it (up to a stack of one kind). Then throw the shuttle:
+  right-click with an empty hand, or power it with a redstone pulse. Four throws weave three flax
+  into a Linen, or three cotton into a Cotton Cloth. The cloth grows on the loom as you weave.
+- Right-click with an empty hand to take the cloth off, or sneak to take everything off. It holds up
+  to a stack of cloth before it stops.
+- Weaving is the `reikosfarming:weaving` recipe type (fibre, how many, how many throws, and the
+  cloth), so data packs can add more.
+- Hoppers load fibre and take the cloth out. Comparators read how much cloth is waiting. Broken, it
+  drops what's on it.
+- Linen and Cotton Cloth are in `reikosfarming:cloth`. Eight sticks around a cloth make a Painting.
+- Recipe: planks around a stick and a string (`PRP` / `PSP` / `P P`), unlocked by fibre.
+
+### Rope
+
+- Three fibre or string in a column twist into two Rope.
+- Rope hangs from the underside of a block and can be climbed like a vine or ladder. Right-click a
+  hanging rope with more rope to lengthen it from the bottom (up to 64 blocks), so a well or a mine
+  shaft takes one click per block. It can hang in water.
+- Cut a rope and everything below it falls and drops.
+- Five Rope make two Leads (` RR` / ` RR` / `R  `), no slime ball needed.
+
+### Harvest Sack
+
+A cloth sack tied with rope, for carrying the harvest.
+
+- It holds 9 stacks of produce (`reikosfarming:harvest_sack_produce`: crops, fruit, vegetables,
+  berries, nuts, grain, mushrooms and fibre, plain or silver or gold). Seeds stay out.
+- Right-click to open it or tie it shut. While an open sack is in your inventory, produce you pick
+  up goes into it first, and the rest into your pockets once it's full. Click items onto it in the
+  inventory, like a bundle, to put them in or take them out.
+- Sneak and right-click a chest, barrel, crate or anything with storage to empty it there.
+- Its tooltip lists what's inside; the bar shows how full it is. Broken, it spills its contents.
+- Recipe: a rope over cloth (` R ` / `C C` / `CCC`), unlocked by cloth.
 
 ### Farmer's Almanac
 

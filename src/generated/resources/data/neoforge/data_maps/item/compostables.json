@@ -9,10 +9,22 @@
     "reikosfarming:butterspud_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:cotton": {
+      "chance": 0.65
+    },
+    "reikosfarming:cotton_seeds": {
+      "chance": 0.3
+    },
     "reikosfarming:emberroot": {
       "chance": 0.65
     },
     "reikosfarming:emberroot_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:flax": {
+      "chance": 0.65
+    },
+    "reikosfarming:flax_seeds": {
       "chance": 0.3
     },
     "reikosfarming:glowroot": {

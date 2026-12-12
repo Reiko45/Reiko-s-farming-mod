@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
+import io.github.reiko45.reikosfarming.textiles.FiberKind;
+import io.github.reiko45.reikosfarming.textiles.Textiles;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.tags.TagKey;
@@ -172,6 +174,35 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(common("juices")).add(Vineyard.GRAPE_JUICE.get(), Vineyard.GREEN_GRAPE_JUICE.get());
         tag(Tags.Items.DRINKS_JUICE).add(Vineyard.GRAPE_JUICE.get(), Vineyard.GREEN_GRAPE_JUICE.get());
         tag(Tags.Items.DRINKS).addTag(Tags.Items.DRINKS_JUICE);
+        // Flax and cotton join the same shared tags as HarvestCraft's flax and cotton: c:crops/flax and c:seeds/flax (which
+        // also pair them for the Seed Maker), and HarvestCraft's c:fiber/flax and c:fiber, which its string recipe, the
+        // Weaving Loom and rope take. Their seeds feed chickens, like other seeds.
+        for (FiberKind kind : FiberKind.values()) {
+            var crop = ModTags.Items.crop(kind.getName());
+            var seed = ModTags.Items.seed(kind.getName());
+            var fiber = Textiles.fiber(kind.getName());
+            tag(crop).add(kind.fiber());
+            tag(seed).add(kind.seeds());
+            tag(fiber).add(kind.fiber());
+            tag(Tags.Items.CROPS).addTag(crop);
+            tag(Tags.Items.SEEDS).addTag(seed);
+            tag(Textiles.FIBER).addTag(fiber);
+            tag(ItemTags.CHICKEN_FOOD).add(kind.seeds());
+        }
+        // Cloth from the loom. A Harvest Sack and a painting's canvas take either.
+        tag(Textiles.CLOTH_TAG).add(Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get());
+        // What a Harvest Sack holds and picks up: the Produce Crate's crops, fruit, vegetables, berries, nuts, grain and
+        // mushrooms, and fiber, but not seeds, so they still land in the inventory for replanting.
+        tag(Textiles.HARVEST_SACK_PRODUCE)
+                .addTag(Tags.Items.CROPS)
+                .add(Items.APPLE, Items.MELON_SLICE, Items.SWEET_BERRIES, Items.GLOW_BERRIES, Items.POISONOUS_POTATO)
+                .addOptionalTag(ModTags.Items.FRUITS.location())
+                .addOptionalTag(ModTags.Items.VEGETABLES.location())
+                .addOptionalTag(ModTags.Items.BERRIES.location())
+                .addOptionalTag(ModTags.Items.NUTS.location())
+                .addOptionalTag(ModTags.Items.GRAIN.location())
+                .addTag(Tags.Items.MUSHROOMS)
+                .addTag(Textiles.FIBER);
         // Compost Tea comes in a bucket. A brewer steeps Fertilizer or Vermicompost into it.
         tag(Tags.Items.BUCKETS).add(CompostTea.BUCKET.get());
         tag(Soils.COMPOST_TEA_INGREDIENTS).add(ModRegistries.FERTILIZER.get(), Soils.VERMICOMPOST.get());

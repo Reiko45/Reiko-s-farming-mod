@@ -362,6 +362,11 @@ public final class Config {
                     "so a coop never fills up past this by itself.")
             .defineInRange("incubatorCrowdLimit", 24, 1, 256);
 
+    public static final ModConfigSpec.DoubleValue WILD_FIBER_SEED_CHANCE = BUILDER
+            .comment("Chance that breaking grass or ferns (without shears) also drops flax or cotton seeds, half and half.",
+                    "With HarvestCraft 2 Crops installed they are its seeds. 0 turns it off.")
+            .defineInRange("wildFiberSeedChance", 0.05, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {
