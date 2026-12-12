@@ -11,6 +11,8 @@
     "#c:seeds/glowroot",
     "reikosfarming:shiny_glowroot_seeds",
     "#c:seeds/moonberry",
-    "reikosfarming:shiny_moonberry_seeds"
+    "reikosfarming:shiny_moonberry_seeds",
+    "#c:seeds/flax",
+    "#c:seeds/cotton"
   ]
 }

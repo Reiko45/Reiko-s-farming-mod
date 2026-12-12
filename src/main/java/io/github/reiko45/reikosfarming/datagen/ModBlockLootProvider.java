@@ -1,5 +1,8 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
+import io.github.reiko45.reikosfarming.textiles.Textiles;
+import net.minecraft.world.level.block.CropBlock;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
@@ -106,6 +109,11 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(Vineyard.GRAPE_TRELLIS.get());
         // The press drops itself; the fruit and juice in it spill out (see WinePressBlock.onRemove).
         dropSelf(Vineyard.WINE_PRESS.get());
+        // Ripe flax and cotton give 1 to 3 fiber and some seeds, like wheat; unripe, just the seed. The loom drops itself,
+        // and the fiber and cloth on it spill out (see WeavingLoomBlock.onRemove). Rope drops itself.
+        Textiles.cropBlocks().forEach(this::fiberCrop);
+        dropSelf(Textiles.WEAVING_LOOM.get());
+        dropSelf(Textiles.ROPE.get());
         // A broken silo block keeps its crops and feed.
         Block silo = Livestock.SILO.get();
         add(silo, LootTable.lootTable().withPool(applyExplosionCondition(silo, LootPool.lootPool()
@@ -181,6 +189,22 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
     }
 
     /** The scarecrow drops itself, and the hat and coat it wears. */
+    private void fiberCrop(FiberCropBlock crop) {
+        var fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+        LootItemCondition.Builder ripe = LootItemBlockStatePropertyCondition.hasBlockStateProperties(crop)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE));
+        Item fiber = crop.kind().fiber();
+        Item seeds = crop.kind().seeds();
+        add(crop, applyExplosionDecay(crop, LootTable.lootTable()
+                .withPool(LootPool.lootPool().add(LootItem.lootTableItem(fiber)
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                        .apply(ApplyBonusCount.addUniformBonusCount(fortune))
+                        .when(ripe)
+                        .otherwise(LootItem.lootTableItem(seeds))))
+                .withPool(LootPool.lootPool().when(ripe).add(LootItem.lootTableItem(seeds)
+                        .apply(ApplyBonusCount.addBonusBinomialDistributionCount(fortune, 0.5714286F, 3))))));
+    }
+
     private void scarecrow() {
         Block scarecrow = ModRegistries.SCARECROW.get();
         LootTable.Builder table = createSingleItemTable(scarecrow);

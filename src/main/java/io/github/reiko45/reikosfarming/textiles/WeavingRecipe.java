@@ -1,0 +1,103 @@
+package io.github.reiko45.reikosfarming.textiles;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.Level;
+
+/**
+ * What a Weaving Loom weaves out of fiber: {@code count} of {@code ingredient} make {@code result}, after
+ * {@code passes} throws of the shuttle. Data files of type {@code reikosfarming:weaving}, for example:
+ *
+ * <pre>{@code
+ * {
+ *   "type": "reikosfarming:weaving",
+ *   "ingredient": { "tag": "c:fiber/flax" },
+ *   "count": 3,
+ *   "passes": 4,
+ *   "result": { "id": "reikosfarming:linen", "count": 1 }
+ * }
+ * }</pre>
+ *
+ * <p>The loom checks the fiber it holds against these, so data packs can add more. They stay out of the recipe book.
+ */
+public record WeavingRecipe(Ingredient ingredient, int count, int passes, ItemStack result) implements Recipe<SingleRecipeInput> {
+    /** Throws of the shuttle a recipe takes when its file doesn't say. */
+    public static final int DEFAULT_PASSES = 4;
+
+    public static final MapCodec<WeavingRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(WeavingRecipe::ingredient),
+            Codec.intRange(1, 64).optionalFieldOf("count", 1).forGetter(WeavingRecipe::count),
+            Codec.intRange(1, 64).optionalFieldOf("passes", DEFAULT_PASSES).forGetter(WeavingRecipe::passes),
+            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(WeavingRecipe::result)
+    ).apply(instance, WeavingRecipe::new));
+    public static final StreamCodec<RegistryFriendlyByteBuf, WeavingRecipe> STREAM_CODEC = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC, WeavingRecipe::ingredient,
+            ByteBufCodecs.VAR_INT, WeavingRecipe::count,
+            ByteBufCodecs.VAR_INT, WeavingRecipe::passes,
+            ItemStack.STREAM_CODEC, WeavingRecipe::result,
+            WeavingRecipe::new);
+
+    @Override
+    public boolean matches(SingleRecipeInput input, Level level) {
+        return ingredient.test(input.item());
+    }
+
+    @Override
+    public ItemStack assemble(SingleRecipeInput input, HolderLookup.Provider registries) {
+        return result.copy();
+    }
+
+    @Override
+    public boolean canCraftInDimensions(int width, int height) {
+        return true;
+    }
+
+    @Override
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
+        return result;
+    }
+
+    @Override
+    public NonNullList<Ingredient> getIngredients() {
+        return NonNullList.of(Ingredient.EMPTY, ingredient);
+    }
+
+    @Override
+    public boolean isSpecial() {
+        return true;
+    }
+
+    @Override
+    public RecipeSerializer<?> getSerializer() {
+        return Textiles.WEAVING_SERIALIZER.get();
+    }
+
+    @Override
+    public RecipeType<?> getType() {
+        return Textiles.WEAVING_TYPE.get();
+    }
+
+    public static final class Serializer implements RecipeSerializer<WeavingRecipe> {
+        @Override
+        public MapCodec<WeavingRecipe> codec() {
+            return CODEC;
+        }
+
+        @Override
+        public StreamCodec<RegistryFriendlyByteBuf, WeavingRecipe> streamCodec() {
+            return STREAM_CODEC;
+        }
+    }
+}

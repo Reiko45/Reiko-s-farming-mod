@@ -2,7 +2,8 @@
   "entries": [
     "reikosfarming:crop_quality",
     "reikosfarming:earthworms",
-    "reikosfarming:wild_grapes"
+    "reikosfarming:wild_grapes",
+    "reikosfarming:wild_fiber_seeds"
   ],
   "replace": false
 }
