@@ -114,6 +114,9 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         // out with a quality are picked, so wheat and Glowroot are skipped even though they are here.
         tag(ModTags.Items.GROCER_BUYS).addTag(Tags.Items.CROPS);
 
+        // Crops left out of the Seed Catalog: none, but a pack can add a crop nobody can get, so the catalog can still be filled.
+        tag(ModTags.Items.SEED_CATALOG_IGNORED);
+
         // Black Truffles are truffles and mushrooms to other mods, like HarvestCraft's truffle, so
         // HarvestCraft's mushroom recipes take them. Mushrooms and truffles fit in Produce Crates.
         tag(ModTags.Items.TRUFFLES).add(MushroomFarm.BLACK_TRUFFLE.get());

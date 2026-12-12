@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
+import io.github.reiko45.reikosfarming.catalog.SeedCatalog;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
@@ -35,6 +36,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModRegistries.WATERING_CAN.get());
         basicItem(ModRegistries.SEED_BAG.get());
         basicItem(ModRegistries.FARMERS_ALMANAC.get());
+        basicItem(SeedCatalog.CORNUCOPIA.get());
         basicItem(ModRegistries.FERTILIZER.get());
         Fertilizers.ALL.forEach(fertilizer -> basicItem(fertilizer.get()));
         basicItem(ModRegistries.ANIMAL_FEED.get());

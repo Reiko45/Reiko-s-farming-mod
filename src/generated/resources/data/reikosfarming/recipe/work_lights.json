@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "L": {
+      "item": "reikocars:car_light"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "IRI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:work_lights"
+  }
+}

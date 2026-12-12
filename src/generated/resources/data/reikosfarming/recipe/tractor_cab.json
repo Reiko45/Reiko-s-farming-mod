@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "W": {
+      "item": "reikocars:car_window"
+    }
+  },
+  "pattern": [
+    "IWI",
+    "W W",
+    "IWI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:tractor_cab"
+  }
+}

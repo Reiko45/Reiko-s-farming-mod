@@ -57,7 +57,8 @@ public class FertilizerItem extends Item {
         return InteractionResult.CONSUME;
     }
 
-    private static boolean isTarget(Level level, BlockPos pos, BlockState state) {
+    /** Whether {@code pos} holds a plant a dose would grow, or Crop Sticks it could cross. */
+    public static boolean isTarget(Level level, BlockPos pos, BlockState state) {
         if (state.getBlock() instanceof CropSticksBlock) {
             return !Crossbreeding.possibleCrosses(level, pos).isEmpty();
         }
@@ -69,7 +70,12 @@ public class FertilizerItem extends Item {
     }
 
     private static boolean hasTarget(Level level, BlockPos center) {
-        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-RADIUS, 0, -RADIUS), center.offset(RADIUS, 0, RADIUS))) {
+        return hasTarget(level, center, RADIUS);
+    }
+
+    /** Whether any plant in the square {@code radius} blocks out from {@code center} could take a dose. */
+    public static boolean hasTarget(Level level, BlockPos center, int radius) {
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, 0, -radius), center.offset(radius, 0, radius))) {
             if (isTarget(level, pos, level.getBlockState(pos))) {
                 return true;
             }
@@ -82,8 +88,13 @@ public class FertilizerItem extends Item {
      * any plant could take it (and so whether a fertilizer should be used up).
      */
     public static boolean fertilize(ServerLevel level, BlockPos center, @Nullable Player player) {
+        return fertilize(level, center, player, RADIUS);
+    }
+
+    /** As {@link #fertilize(ServerLevel, BlockPos, Player)}, for the square {@code radius} blocks out from {@code center}. */
+    public static boolean fertilize(ServerLevel level, BlockPos center, @Nullable Player player, int radius) {
         boolean any = false;
-        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-RADIUS, 0, -RADIUS), center.offset(RADIUS, 0, RADIUS))) {
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, 0, -radius), center.offset(radius, 0, radius))) {
             BlockPos target = pos.immutable();
             BlockState state = level.getBlockState(target);
             if (player != null && !level.mayInteract(player, target)) {

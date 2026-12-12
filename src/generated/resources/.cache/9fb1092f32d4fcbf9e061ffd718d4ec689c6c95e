@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-11T17:08:32.291371279	Recipes
+// 1.21.1	2026-12-12T00:30:48.418208807	Recipes
 7667b0630685de0868512a601772b88bdedfe7cb data/reikosfarming/advancement/recipes/building_blocks/greenhouse_glass.json
 567317cc2129756f9075fa9b799c57d7b17a914c data/reikosfarming/advancement/recipes/decorations/apiary.json
 b101aacde3d20408e5d7e02e93e1823fa7ead1aa data/reikosfarming/advancement/recipes/decorations/beeswax_candle.json
@@ -71,9 +71,11 @@ fe9ae030fec2cd989081ab658111de688aa913e9 data/reikosfarming/advancement/recipes/
 f11994d67be0d5aad9697b5022f81a46430fb81b data/reikosfarming/advancement/recipes/tools/seeder.json
 3c999ea21d6fadcb4dd4b12fb671895c7ce68100 data/reikosfarming/advancement/recipes/tools/spore_jar.json
 6e0d41620774d1fbc0b1f904aaa7746545c7b278 data/reikosfarming/advancement/recipes/tools/sprayer.json
+4c8b58594399b6d58a33820f9c7a91b5581476c9 data/reikosfarming/advancement/recipes/tools/tractor_cab.json
 35b16fee06cb0bb2560289a5572cfcfa32887136 data/reikosfarming/advancement/recipes/tools/tractor_toolbox.json
 721277595faa4965fab9570f1d0fe2beff1e8f1b data/reikosfarming/advancement/recipes/tools/watering_can.json
 c4c993055e96e59afe348c2fe8a63ad5b8d6598a data/reikosfarming/advancement/recipes/tools/wing_kit.json
+2d37e76274a383545176b8d347b5d2e297100cea data/reikosfarming/advancement/recipes/tools/work_lights.json
 7a214b8ff807256bd137841caf948f91d6a578f6 data/reikosfarming/advancement/recipes/transportation/farm_trailer.json
 5654b8752c9aa50a887679bcdea708e8e6d7da96 data/reikosfarming/recipe/animal_feed.json
 3a2e92c1985f815fdbfaddeae2cae20d5a2476e6 data/reikosfarming/recipe/apiary.json
@@ -219,9 +221,11 @@ dbecee577925f8e1366605abcbb756fa76ab6571 data/reikosfarming/recipe/spooky_cloak.
 c54daf3387e5495bda7325c912e5c46958f10747 data/reikosfarming/recipe/sprayer.json
 55c429e166dfe328c6ca92e849065288565d7a85 data/reikosfarming/recipe/sprinkler.json
 8de69d4c305209943170c9dfdfa6e3dc53a91043 data/reikosfarming/recipe/straw_hat.json
+cb66580e0fd5d85d4b83f03c0f92e6de333eeb29 data/reikosfarming/recipe/tractor_cab.json
 f790551eeb7f242b74bc8814db9f69a89c3d76e6 data/reikosfarming/recipe/tractor_toolbox.json
 25e54091c25e6f089ba0f29d99b7160087bbf411 data/reikosfarming/recipe/truffle_mushroom_stew.json
 de5766e18cb9f1b4071f7a4c583f86963c4dacdf data/reikosfarming/recipe/watering_can.json
 737f87dbdcbef17026c6200de03269d51ca2b802 data/reikosfarming/recipe/wine_press.json
 3384920a7e9c715f43d9dcc2eb235e7bb49ce2c6 data/reikosfarming/recipe/wing_kit.json
+f4431aa0da6b8bc89d238aa8ef7a1fe06f121232 data/reikosfarming/recipe/work_lights.json
 fe78b2c79f072576918fa06daa25800444cbb821 data/reikosfarming/recipe/yield_fertilizer.json

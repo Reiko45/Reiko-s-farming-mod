@@ -65,7 +65,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   feature/SeedMaking.java     which seed each crop turns into (paired by c: tag name)
   item/AlmanacItem.java       the Farmer's Almanac item
   feature/Almanac.java        the almanac's list of crops, built from the registries
-  client/AlmanacBook.java     lays the almanac out as book pages
+  client/AlmanacBook.java     lays the almanac out as book pages, with the Seed Catalog's pages
+  catalog/                    the Seed Catalog: which crops a player has found, its gifts, the Cornucopia
   block/CompostBinBlock.java  the compost bin
   item/FertilizerItem.java    fertilizer (3x3 bone meal for crops)
   block/ScarecrowBlock.java, feature/Scarecrows.java  the scarecrow and what it guards
@@ -90,7 +91,10 @@ src/main/java/io/github/reiko45/reikosfarming/
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester): hitching,
                               working the ground, the seeder's and harvester's stores, the driver's key; and its
-                              upgrades (Front Tank, Tractor Toolbox, Wing Kit), and the Farm Trailer it tows
+                              upgrades (Front Tank, Tractor Toolbox, Wing Kit, Work Lights, Tractor Cab), and the
+                              Farm Trailer it tows
+  mixin/                      the mod's two mixins: a driver in a Tractor Cab isn't rained on, and rain is drawn
+                              down to the cab's roof (client/CabWeather.java)
   client/AttachmentClient.java, AttachmentRenderer.java, *Model.java  the attachments' models, screens and key
   cooking/                    the dishes made from the hybrid crops
   mushroom/                   the Mushroom Bed, the mushrooms and Black Truffles that grow on it, the truffle stew,
@@ -503,6 +507,27 @@ has pages on the basics and on this mod's tools, and a clickable index.
 - The crop list is built from the game itself, so it covers vanilla, every HarvestCraft crop and
   tree fruit (with the sapling to plant), and crops from other mods, in any language.
 - Recipe: a book and any seed.
+
+#### Seed Catalog
+
+The Almanac's **Seed Catalog** pages tick off every crop you have found, grouped by the mod it
+comes from (Minecraft, Reiko's Farming, then each other mod). The title page shows how far along
+you are ("Seed Catalog: 19 of 168 found"); click it to jump to the catalog, and click a crop in
+it to go to its page.
+
+- A crop is **found** the first time you carry its seed or its produce (for tree fruit, its
+  sapling too), however you got it: farmed, traded, looted or from a chest. A line over the hotbar
+  says when one is added. Each player has their own catalog, kept through death.
+- **Fill a section** (every crop from one mod) for a gift of **4 each of Growth, Quality and Yield
+  Fertilizer**. Each section gives its gift once.
+- **Find every crop in the world** for the **Cornucopia**, a horn of plenty that is never used
+  up: right-click a crop and every plant in the 5x5 around it grows, as with Fertilizer, with a
+  5-second cooldown. It can't be crafted.
+- The gifts are loot tables (`reikosfarming:gameplay/seed_catalog/section` and `.../complete`), so
+  a data pack can change them. Crops a pack wants left out of the catalog go in the item tag
+  `reikosfarming:seed_catalog_ignored` (their seed or their produce).
+- Turn it off with `seedCatalog = false` in `config/reikosfarming-common.toml`;
+  `cornucopiaRadius` (2, so 5x5) and `cornucopiaCooldown` (100 ticks) are there too.
 
 ### Compost Bin and Fertilizer
 
@@ -997,6 +1022,24 @@ more row of blades, openers or cutter. Right-click a hitched plow, seeder or har
 the tractor it's on) to bolt them on, and it works a strip **five blocks wide** instead of three.
 The wings fold up when the attachment is raised, for the road. They stay on the attachment when
 it comes off, shown in its tooltip. Recipe: three iron ingots over two iron hoes (`III` / `H H`).
+
+### Farm Tractor roof upgrades: Work Lights and Tractor Cab
+
+The car mod's Farm Tractor already has headlights for the road and a sunshade roof. These two go
+with them, fitted the same way as the other upgrades (right-click the tractor; sneak-right-click
+or hit to take off). A tractor takes one of each.
+
+**Work Lights.** A bar of four lamps on the back of the roof that light the field **behind the
+tractor and to each side**, where the plow, seeder or harvester is working. They come on in the
+dark while the engine runs (when the car mod's real headlights are on in its config), and the
+light moves with the tractor and goes out behind it. Right-click them to switch them off or on.
+Recipe: three of the car mod's Car Lights over an iron ingot, redstone and an iron ingot
+(`LLL` / `IRI`).
+
+**Tractor Cab.** Glass all round the seat, under the roof: a windscreen with a wiper, a door each
+side and a back window. **Rain and snow stop at the roof**, and the driver **stays dry**: the
+game doesn't count them as out in the rain. Inside, the rain sounds muffled. Recipe: four of the car mod's
+Car Windows between four iron ingots (`IWI` / `W W` / `IWI`).
 
 ### Farm Trailer
 

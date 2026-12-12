@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-11T17:08:32.290889462	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-12T00:30:48.417478203	Tags for minecraft:item mod id reikosfarming
 4962deb1f457e698d03f719385c422758026933c data/c/tags/item/berries.json
 28cb0c1cb9f94210ca0075354cd331241e0ceda7 data/c/tags/item/buckets.json
 f731cdb83784bd516ea817797d0f23e57fc9b67f data/c/tags/item/butter.json
@@ -54,5 +54,6 @@ b14ea59540fddb23d153dc463a7234ed284e8b82 data/reikosfarming/tags/item/plants_gre
 d1b55a822fb010ebdfeefccaf6339f079baa68aa data/reikosfarming/tags/item/plants_red_grapes.json
 8299f7c30f18306882331b79b43559835e1216b5 data/reikosfarming/tags/item/raisin_grapes.json
 51be688976a1068f3c2b8908bcb2b3956d80799a data/reikosfarming/tags/item/seed_bag_seeds.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/item/seed_catalog_ignored.json
 df8c91a66db7653462504ac38e0cccadd676b3f1 data/reikosfarming/tags/item/seed_vault_seeds.json
 f38bb3187e3bfa7ff2d5f481552a7579f89f48d7 data/reikosfarming/tags/item/silo_crops.json

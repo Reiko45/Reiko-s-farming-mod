@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.client;
 
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
+import io.github.reiko45.reikosfarming.catalog.ClientCatalog;
+import io.github.reiko45.reikosfarming.catalog.SeedCatalog;
 import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
 import io.github.reiko45.reikosfarming.crossbreeding.Crossbreeding;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
@@ -15,8 +17,11 @@ import io.github.reiko45.reikosfarming.item.SeedBagItem;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -26,6 +31,7 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -36,8 +42,9 @@ import net.minecraft.world.level.block.Block;
  * Builds the Farmer's Almanac pages and opens them in the vanilla book screen. Client only.
  *
  * <p>Pages: a title page, the basics, this mod's tools, crossbreeding and the crosses this player
- * has found, shiny mutations and the shiny hybrids this player has seen, a clickable index, then
- * one page for each crop (more if the text runs long).
+ * has found, shiny mutations and the shiny hybrids this player has seen, the Seed Catalog of the
+ * crops this player has found, a clickable index, then one page for each crop (more if the text
+ * runs long).
  */
 public final class AlmanacBook {
     /** The book screen's text area: 114 pixels wide, 14 lines tall. */
@@ -57,11 +64,8 @@ public final class AlmanacBook {
         Font font = Minecraft.getInstance().font;
         List<Almanac.Entry> entries = Almanac.entries(level);
 
+        // The title page goes first, once it's known where the Seed Catalog starts.
         List<Component> front = new ArrayList<>();
-        front.add(join(List.of(
-                Component.translatable(KEY + "title").withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.BOLD),
-                Component.translatable(KEY + "subtitle", entries.size()),
-                Component.translatable(KEY + "how_to_use").withStyle(ChatFormatting.DARK_GRAY))));
         front.addAll(paginate(font, List.of(
                 heading("basics"),
                 Component.translatable(KEY + "basics.1"),
@@ -90,8 +94,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.scarecrow")) + 1, Component.translatable(KEY + "tools.scarecrow_outfits"));
         // The tractor's upgrades after its attachments.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seeder")) + 1, Component.translatable(KEY + "tools.tractor_upgrades"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.tractor_upgrades")) + 1, Component.translatable(KEY + "tools.roof_upgrades"));
         // The Farm Trailer after the tractor's upgrades, and the Farm Sign after the Produce Crate.
-        tools.add(tools.indexOf(Component.translatable(KEY + "tools.tractor_upgrades")) + 1, Component.translatable(KEY + "tools.farm_trailer"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.roof_upgrades")) + 1, Component.translatable(KEY + "tools.farm_trailer"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.produce_crate")) + 1, Component.translatable(KEY + "tools.farm_sign"));
         // The Feeding Trough and Silo go with the Animal Feed they hand out and make.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.animal_feed")) + 1,
@@ -122,17 +127,41 @@ public final class AlmanacBook {
             crossesByHybrid.computeIfAbsent(cross.value().result(), block -> new ArrayList<>()).add(cross);
         }
 
+        // The Seed Catalog after the front pages, then the index, then the crops. Its lines link to the crops' pages, so
+        // count its pages first (the links don't change how the text fits), then the crop pages, then write it.
+        boolean catalogOn = ClientCatalog.enabled();
+        SeedCatalog.Catalog catalog = SeedCatalog.of(entries);
+        Set<ResourceLocation> found = ClientCatalog.found();
+        int catalogPageCount = catalogOn ? catalogPages(font, catalog, found, null).size() : 0;
+        int catalogStart = front.size() + 2; // after the title page; page numbers start at 1
+
         // Crop pages first, so the index knows which page each crop starts on.
         int indexPages = Math.max(1, (entries.size() + INDEX_LINES_PER_PAGE - 1) / INDEX_LINES_PER_PAGE);
-        int firstCropPage = front.size() + indexPages + 1; // page numbers start at 1
+        int firstCropPage = 1 + front.size() + catalogPageCount + indexPages + 1;
         List<Component> cropPages = new ArrayList<>();
         List<Integer> startPages = new ArrayList<>();
+        Map<Almanac.Entry, Integer> pageOf = new IdentityHashMap<>();
         for (Almanac.Entry entry : entries) {
             startPages.add(firstCropPage + cropPages.size());
+            pageOf.put(entry, firstCropPage + cropPages.size());
             cropPages.addAll(paginate(font, cropParagraphs(entry, crossesByHybrid), false));
         }
 
-        List<Component> pages = new ArrayList<>(front);
+        List<Component> title = new ArrayList<>(List.of(
+                Component.translatable(KEY + "title").withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.BOLD),
+                Component.translatable(KEY + "subtitle", entries.size()),
+                Component.translatable(KEY + "how_to_use").withStyle(ChatFormatting.DARK_GRAY)));
+        if (catalogOn) {
+            title.add(Component.translatable(KEY + "catalog.link", catalog.found(found), catalog.size()).withStyle(Style.EMPTY
+                    .withColor(ChatFormatting.DARK_BLUE)
+                    .withClickEvent(new ClickEvent(ClickEvent.Action.CHANGE_PAGE, String.valueOf(catalogStart)))));
+        }
+        List<Component> pages = new ArrayList<>();
+        pages.add(join(title));
+        pages.addAll(front);
+        if (catalogOn) {
+            pages.addAll(catalogPages(font, catalog, found, pageOf));
+        }
         for (int page = 0; page < indexPages; page++) {
             List<Component> lines = new ArrayList<>();
             lines.add(heading("index"));
@@ -154,6 +183,45 @@ public final class AlmanacBook {
         crosses.sort(Comparator.comparing((RecipeHolder<CrossbreedingRecipe> cross) ->
                 Crossbreeding.cropName(cross.value().result()).getString()).thenComparing(cross -> cross.id().toString()));
         return crosses;
+    }
+
+    /**
+     * The Seed Catalog: how it works and how far this player has got, then each section's crops, ticked off where found.
+     * With {@code pageOf}, each crop links to its page.
+     */
+    private static List<Component> catalogPages(Font font, SeedCatalog.Catalog catalog, Set<ResourceLocation> found,
+            @Nullable Map<Almanac.Entry, Integer> pageOf) {
+        List<Component> intro = new ArrayList<>(List.of(
+                heading("catalog"),
+                Component.translatable(KEY + "catalog.1"),
+                Component.translatable(KEY + "catalog.2")));
+        List<Component> lines = new ArrayList<>();
+        lines.add(catalog.complete(found)
+                ? Component.translatable(KEY + "catalog.complete", catalog.size()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
+                : Component.translatable(KEY + "catalog.found", catalog.found(found), catalog.size())
+                        .withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.BOLD));
+        lines.add(Component.translatable(KEY + "catalog.sections", catalog.sectionsComplete(found), catalog.sections().size())
+                .withStyle(ChatFormatting.DARK_GRAY));
+        for (SeedCatalog.Section section : catalog.sections()) {
+            lines.add(Component.literal(" ")); // a blank line: an empty one would count as no lines when paginating
+            MutableComponent header = Component.translatable(KEY + "catalog.section", section.name(), section.found(found),
+                    section.entries().size()).withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.BOLD);
+            if (section.complete(found)) {
+                header.append(Component.literal(" ✔").withStyle(ChatFormatting.GOLD));
+            }
+            lines.add(header);
+            for (Almanac.Entry entry : section.entries()) {
+                boolean has = found.contains(SeedCatalog.key(entry));
+                Style style = Style.EMPTY.withColor(has ? ChatFormatting.DARK_BLUE : ChatFormatting.GRAY);
+                if (pageOf != null && pageOf.containsKey(entry)) {
+                    style = style.withClickEvent(new ClickEvent(ClickEvent.Action.CHANGE_PAGE, String.valueOf(pageOf.get(entry))));
+                }
+                lines.add(Component.literal(has ? "✔ " : "○ ").append(entry.name()).withStyle(style));
+            }
+        }
+        List<Component> pages = new ArrayList<>(paginate(font, intro, true));
+        pages.addAll(paginate(font, lines, false));
+        return pages;
     }
 
     /** How crossbreeding works. */

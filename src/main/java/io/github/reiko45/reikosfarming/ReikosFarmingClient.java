@@ -7,8 +7,10 @@ import io.github.reiko45.reikosfarming.client.FarmSignRenderer;
 import io.github.reiko45.reikosfarming.client.ProduceCrateRenderer;
 import io.github.reiko45.reikosfarming.client.DiseaseClient;
 import io.github.reiko45.reikosfarming.client.AttachmentClient;
+import io.github.reiko45.reikosfarming.client.CabWeather;
 import io.github.reiko45.reikosfarming.client.QualityClient;
 import io.github.reiko45.reikosfarming.client.SeedVaultScreen;
+import io.github.reiko45.reikosfarming.catalog.ClientCatalog;
 import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
@@ -72,6 +74,8 @@ public final class ReikosFarmingClient {
         modEventBus.addListener(AttachmentClient::registerRenderers);
         modEventBus.addListener(AttachmentClient::registerScreens);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
+        // The rain sounds quieter from inside a Tractor Cab (it stops at the cab's roof by a mixin).
+        NeoForge.EVENT_BUS.addListener(CabWeather::onPlaySound);
         // The Farm Golem's model, with the harvest in its basket.
         modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
                 event.registerLayerDefinition(FarmGolemModel.LAYER, FarmGolemModel::createBodyLayer));
@@ -85,6 +89,7 @@ public final class ReikosFarmingClient {
         modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(ReikosFarmingClient::registerFluidRenderTypes));
         // Forget the last world's discovered crosses when leaving it.
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> ClientDiscoveries.clear());
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> ClientCatalog.clear());
     }
 
     /** The water in a Rain Collector or a Hydroponic Tray takes the colour of the biome's water, like a cauldron. */

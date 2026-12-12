@@ -13,6 +13,10 @@ authors="${mod_authors}" #optional
 #logoFile="reikosfarming.png" #optional
 description='''${mod_description}'''
 
+# Two small mixins for the Tractor Cab: rain and snow stop at its roof, and whoever sits in it isn't out in the rain.
+[[mixins]]
+config="${mod_id}.mixins.json"
+
 [[dependencies.${mod_id}]] #optional
     modId="neoforge"
     type="required"

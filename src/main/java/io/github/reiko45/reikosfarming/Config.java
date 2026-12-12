@@ -266,6 +266,22 @@ public final class Config {
             .comment("How many blocks down a row a Farm Sign reads the crops, from the sign.")
             .defineInRange("farmSignLength", 16, 1, 64);
 
+    public static final ModConfigSpec.BooleanValue SEED_CATALOG = BUILDER
+            .comment("Keep a Seed Catalog of the crops each player has found, in the Farmer's Almanac. A crop counts the first",
+                    "time they carry its seed or produce. Finding every crop from one mod gives a gift of fertilizer (loot table",
+                    "reikosfarming:gameplay/seed_catalog/section), and every crop in the world the Cornucopia",
+                    "(reikosfarming:gameplay/seed_catalog/complete). Crops in the reikosfarming:seed_catalog_ignored item tag",
+                    "are left out.")
+            .define("seedCatalog", true);
+
+    public static final ModConfigSpec.IntValue CORNUCOPIA_RADIUS = BUILDER
+            .comment("How far the Cornucopia reaches from the crop you click: 2 grows a 5x5 square, 3 a 7x7.")
+            .defineInRange("cornucopiaRadius", 2, 1, 4);
+
+    public static final ModConfigSpec.IntValue CORNUCOPIA_COOLDOWN = BUILDER
+            .comment("Ticks the Cornucopia rests after each use (20 is one second).")
+            .defineInRange("cornucopiaCooldown", 100, 0, 6000);
+
     public static final ModConfigSpec.DoubleValue WILD_GRAPE_CHANCE = BUILDER
             .comment("Chance that breaking wild vines (in jungles and swamps) drops a bunch of grapes to plant on a Grape Trellis.",
                     "0 turns it off (with HarvestCraft 2 its own grapes can still be planted).")

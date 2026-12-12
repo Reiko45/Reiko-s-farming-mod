@@ -4,6 +4,8 @@ import com.mojang.logging.LogUtils;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.bees.Pollination;
 import io.github.reiko45.reikosfarming.block.ProduceCrateBlock;
+import io.github.reiko45.reikosfarming.catalog.CatalogPayload;
+import io.github.reiko45.reikosfarming.catalog.SeedCatalog;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftTagFixes;
 import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
@@ -35,6 +37,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import org.slf4j.Logger;
 
 /**
@@ -76,6 +79,12 @@ public final class ReikosFarming {
         // Crossbreeding: each player's discovered crosses, sent to their client for the almanac.
         NeoForge.EVENT_BUS.addListener(Discoveries::onPlayerLoggedIn);
         modEventBus.addListener(DiscoveriesPayload::register);
+        // The Seed Catalog: the crops each player has found, its gifts, and its copy on their client for the almanac.
+        NeoForge.EVENT_BUS.addListener(SeedCatalog::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(SeedCatalog::onPlayerLoggedIn);
+        NeoForge.EVENT_BUS.addListener(SeedCatalog::onTagsUpdated);
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> SeedCatalog.forget());
+        modEventBus.addListener(CatalogPayload::register);
         // The plow, seeder and harvester for Reiko's Car Mod's Farm Tractor.
         NeoForge.EVENT_BUS.addListener(AttachmentHitching::onEntityInteract);
         NeoForge.EVENT_BUS.addListener(AttachmentHitching::onEntityMount);
