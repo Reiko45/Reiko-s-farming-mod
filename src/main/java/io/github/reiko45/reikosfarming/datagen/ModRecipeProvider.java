@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.vineyard.PressingRecipe;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
+import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
@@ -187,6 +188,17 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('P', ItemTags.PLANKS)
                 .define('D', Items.DIRT)
                 .unlockedBy("has_crop", has(Tags.Items.CROPS))
+                .save(output);
+
+        // A slatted bin with a bed of shredded paper over soil for the worms to live in.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Soils.WORM_COMPOSTER_ITEM.get())
+                .pattern("S S")
+                .pattern("SPS")
+                .pattern("SDS")
+                .define('S', ItemTags.WOODEN_SLABS)
+                .define('P', Items.PAPER)
+                .define('D', Items.DIRT)
+                .unlockedBy("has_earthworm", has(Soils.EARTHWORM.get()))
                 .save(output);
 
         // Four Fertilizer around what makes each one special: honey (an old gardener's trick for
