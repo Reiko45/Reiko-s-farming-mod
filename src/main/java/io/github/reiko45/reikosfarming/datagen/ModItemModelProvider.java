@@ -10,6 +10,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
@@ -55,6 +56,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         TractorUpgrades.ITEMS.forEach(item -> basicItem(item.get()));
         basicItem(FarmTrailers.ITEM.get());
         basicItem(FarmGolems.ITEM.get());
+        spawnEggItem(FarmDogs.SPAWN_EGG.get());
         basicItem(ModRegistries.CROP_STICKS_ITEM.get());
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             basicItem(hybrid.seeds().get());

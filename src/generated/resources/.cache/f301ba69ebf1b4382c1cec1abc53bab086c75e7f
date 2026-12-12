@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-12T12:20:02.098951795	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-12T14:56:55.903930887	Tags for minecraft:item mod id reikosfarming
 4962deb1f457e698d03f719385c422758026933c data/c/tags/item/berries.json
 28cb0c1cb9f94210ca0075354cd331241e0ceda7 data/c/tags/item/buckets.json
 f731cdb83784bd516ea817797d0f23e57fc9b67f data/c/tags/item/butter.json
@@ -63,6 +63,7 @@ cd7afe4f3ca67b6941720c9152e76791709fed47 data/reikosfarming/tags/item/cloth.json
 a6c23f766dd88e7c3d73302bba22df8c477aeb67 data/reikosfarming/tags/item/dryable_fruits.json
 4f6185814687318bbe9291c9428d990b31cebda6 data/reikosfarming/tags/item/dryable_grains.json
 3caaeee21d1a9f8d7856c075a75cbbaa982e6105 data/reikosfarming/tags/item/dryable_herbs.json
+1df2b714140d871e368e251c04882b830d417ccd data/reikosfarming/tags/item/farm_dog_food.json
 bad2fbda8edf2cb0c6cc31140ecc439b6c5870d0 data/reikosfarming/tags/item/fish_food.json
 f38bb3187e3bfa7ff2d5f481552a7579f89f48d7 data/reikosfarming/tags/item/grocer_buys.json
 adb3bc566891401b52dffd88961f70dc455f6141 data/reikosfarming/tags/item/harvest_sack_produce.json

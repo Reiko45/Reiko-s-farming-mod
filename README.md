@@ -79,6 +79,9 @@ src/main/java/io/github/reiko45/reikosfarming/
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
   golem/                      the Farm Golem: the mob, its work (FarmGolemWorkGoal.java) and its item
                               (client/FarmGolemModel.java, FarmGolemRenderer.java draw it and its basket)
+  dog/                        the Farm Dog: the mob, its work (FarmDogWorkGoal.java), the pens it finds (Pens.java) and
+                              how herded and chased animals move (Herding.java)
+                              (client/FarmDogModel.java, FarmDogRenderer.java draw it and its collar)
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
   livestock/                  the livestock barn: the Feeding Trough and the stackable Silo
@@ -913,6 +916,35 @@ full, or nothing's ripe, it carries the harvest to a chest by its home.
 - The produce it carries most of shows in its basket, heaped higher the fuller it is.
 - Recipe: a carved pumpkin on a hay bale, iron ingots either side and two sticks for legs
   (` P ` / `IHI` / `S S`), unlocked by a hay bale or a carved pumpkin.
+
+### Farm Dog
+
+A sheepdog that looks after a farm: it herds stray animals into their pens and chases pests off
+the crops. Farm Dogs live wild in plains, sunflower plains and meadows (the
+`reikosfarming:spawns_farm_dogs` biome tag), alone or in pairs.
+
+- **Taming:** feed a wild dog bones (`c:bones`); each bone has a one in three chance. A wild dog
+  follows you while you hold a bone. A tamed dog starts out staying where it is.
+- **Right-click** your dog to switch it between **stay**, **follow you** and **work**. A dog told
+  to work looks after the farm within 16 blocks of that spot (`farmDogRadius`, a 33x33 square),
+  four blocks up or down. **Sneak and right-click** it to hear how the farm is doing: how many
+  strays and pens it sees, and how many crops have bugs or rabbits in them.
+- **Herding:** a pen is any space fenced in around a **Feeding Trough** (fences, walls, fence gates
+  or a two-high wall of blocks). Cows, mooshrooms, sheep, pigs and chickens (the
+  `reikosfarming:farm_dog_herds` entity tag) outside a pen are strays. The dog circles round behind
+  a stray and drives it, and any others of its kind close by, to the pen where that kind already
+  lives (or an empty one, or the nearest). When the fence is in the way it runs ahead, opens the
+  gate, and shuts it again once the animals are in. Animals already in a pen, or shut in anywhere
+  else, are left alone.
+- **Pests:** it sniffs the bugs off crops that have pests (blight it can't help with), and barks
+  rabbits and foxes (`reikosfarming:farm_dog_chases`) out of the field. Rabbits kept in a pen are
+  not pests.
+- On a **lead** it stops work, and where the lead comes off becomes its new spot. It never
+  tramples farmland.
+- **Meat** (`reikosfarming:farm_dog_food`: raw and cooked meat and the smoked meats) heals it and
+  breeds two tame dogs; the puppy belongs to the same owner, follows them, and takes a parent's
+  coat. Puppies don't work until they've grown. Dye colours its collar.
+- Three coats: black and white, red and white, and tricolour. It has 20 health.
 
 ### Crop quality
 

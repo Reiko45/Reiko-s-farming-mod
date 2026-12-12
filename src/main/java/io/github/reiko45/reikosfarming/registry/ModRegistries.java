@@ -32,6 +32,7 @@ import io.github.reiko45.reikosfarming.ferment.Fermentation;
 import io.github.reiko45.reikosfarming.mill.Milling;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
+import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.irrigation.IrrigationNetwork;
@@ -434,6 +435,8 @@ public final class ModRegistries {
         items.addAll(items.indexOf(AUTO_HARVESTER_ITEM) + 1, Livestock.ITEMS);
         // The Farm Golem right after the Auto-Harvester: both pick and replant ripe crops by themselves.
         items.add(items.indexOf(AUTO_HARVESTER_ITEM) + 1, FarmGolems.ITEM);
+        // The Farm Dog's spawn egg right after the Farm Golem: the other helper that looks after the farm by itself.
+        items.add(items.indexOf(FarmGolems.ITEM) + 1, FarmDogs.SPAWN_EGG);
         // The Hydroponic Tray and Greenhouse Controller after the Greenhouse Glass.
         items.addAll(items.indexOf(GREENHOUSE_GLASS_ITEM) + 1, IndoorFarming.ITEMS);
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
@@ -512,6 +515,7 @@ public final class ModRegistries {
         TractorUpgrades.register(modEventBus);
         FarmTrailers.register(modEventBus);
         FarmGolems.register(modEventBus);
+        FarmDogs.register(modEventBus);
         FarmSigns.bootstrap();
         SeedCatalog.bootstrap();
         Livestock.register(modEventBus);

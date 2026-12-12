@@ -110,6 +110,8 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.drying_rack")) + 1, Component.translatable(KEY + "tools.vineyard"));
         // The Farm Golem after the Auto-Harvester: both pick and replant ripe crops by themselves.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.auto_harvester")) + 1, Component.translatable(KEY + "tools.farm_golem"));
+        // The Farm Dog right after the Farm Golem: the other helper that looks after the farm by itself.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_golem")) + 1, Component.translatable(KEY + "tools.farm_dog"));
         // Beeswax right after the Apiary it comes from, and the Butter Churn and Cheese Press after
         // the Drying Rack, with the other blocks that turn what the farm makes into food.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.apiary")) + 1, Component.translatable(KEY + "tools.beeswax"));

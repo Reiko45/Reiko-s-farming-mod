@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.textiles.FiberKind;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
@@ -230,6 +231,9 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         Smokehouse.SMOKED_FISHES.forEach(item -> tag(Tags.Items.FOODS_COOKED_FISH).add(item.get()));
         Smokehouse.GOODS.forEach(item -> tag(ModTags.Items.CRATE_STORABLE).add(item.get()));
         tag(common("cookedpork")).add(Smokehouse.SMOKED_HAM.get());
+        // Farm Dogs eat meat, as wolves do, and the Smokehouse's smoked meat too.
+        tag(FarmDogs.FOOD).addTag(ItemTags.MEAT);
+        Smokehouse.SMOKED_MEAT.forEach(item -> tag(FarmDogs.FOOD).add(item.get()));
         // Flour goes in the tag HarvestCraft's dough and baking ask for, and keeps in Produce Crates.
         tag(common("flour")).add(Milling.FLOUR.get());
         tag(ModTags.Items.CRATE_STORABLE).add(Milling.FLOUR.get());
