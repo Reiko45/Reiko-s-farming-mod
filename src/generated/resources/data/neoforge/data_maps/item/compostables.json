@@ -39,6 +39,9 @@
     "reikosfarming:moonberry_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:oil_cake": {
+      "chance": 0.85
+    },
     "reikosfarming:rosy_spud": {
       "chance": 0.65
     },

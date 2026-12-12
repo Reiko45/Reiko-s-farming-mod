@@ -1,0 +1,10 @@
+{
+  "values": {
+    "reikosfarming:cooking_oil": {
+      "burn_time": 800
+    },
+    "reikosfarming:olive_oil": {
+      "burn_time": 800
+    }
+  }
+}

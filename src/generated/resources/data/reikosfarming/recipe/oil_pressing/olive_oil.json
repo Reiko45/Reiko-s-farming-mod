@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2trees"
+    }
+  ],
+  "type": "reikosfarming:oil_pressing",
+  "byproduct": {
+    "count": 1,
+    "id": "reikosfarming:oil_cake"
+  },
+  "ingredient": {
+    "tag": "c:crops/olive"
+  },
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:olive_oil"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sap_bucket": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:sap_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:sap_boiler"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_tree_tap": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:tree_tap"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tree_tap",
+      "has_sap_bucket"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:sap_boiler"
+    ]
+  }
+}

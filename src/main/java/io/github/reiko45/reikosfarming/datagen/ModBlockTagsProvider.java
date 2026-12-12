@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.maple.MapleTapping;
+import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
@@ -166,6 +168,19 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         }
         tag(BlockTags.MINEABLE_WITH_AXE).add(Textiles.WEAVING_LOOM.get());
         tag(BlockTags.CLIMBABLE).add(Textiles.ROPE.get());
+        // The Tree Tap and the Sap Boiler are metal, the Oil Press wood. Taps go into oak, birch, dark oak and spruce; a tree
+        // is a maple if it has maple leaves (Biomes O' Plenty's) or HarvestCraft 2's maple syrup log in its trunk.
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(MapleTapping.TREE_TAP.get(), MapleTapping.SAP_BOILER.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(OilPressing.OIL_PRESS.get());
+        tag(MapleTapping.TAPPABLE_LOGS).addTag(BlockTags.OAK_LOGS).addTag(BlockTags.BIRCH_LOGS).addTag(BlockTags.DARK_OAK_LOGS)
+                .addTag(BlockTags.SPRUCE_LOGS);
+        var mapleLeaves = tag(MapleTapping.MAPLE_LEAVES);
+        for (String colour : List.of("red", "orange", "yellow")) {
+            mapleLeaves.addOptional(ResourceLocation.fromNamespaceAndPath("biomesoplenty", colour + "_maple_leaves"));
+        }
+        tag(MapleTapping.MAPLE_TRUNKS).addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.TREES, "pammaple"));
+        // What boils a Sap Boiler from right under it (campfires only while lit).
+        tag(MapleTapping.BOILER_HEAT_SOURCES).addTag(BlockTags.CAMPFIRES).add(Blocks.FIRE, Blocks.SOUL_FIRE, Blocks.MAGMA_BLOCK, Blocks.LAVA);
         // What a vine grows from: dirt, grass and the like, and farmland with or without fertilizer.
         tag(Vineyard.VINE_SOIL).addTag(BlockTags.DIRT).add(Blocks.FARMLAND, Fertilizers.FERTILIZED_FARMLAND.get());
     }

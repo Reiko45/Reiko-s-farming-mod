@@ -1,5 +1,10 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.maple.MapleTapping;
+import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
+import io.github.reiko45.reikosfarming.oil.OilPressing;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
 import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import net.minecraft.world.level.block.CropBlock;
@@ -124,6 +129,28 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         Textiles.cropBlocks().forEach(this::fiberCrop);
         dropSelf(Textiles.WEAVING_LOOM.get());
         dropSelf(Textiles.ROPE.get());
+        // A Tree Tap drops itself and the bucket hung on it: a Bucket of Sap if it was full, an empty bucket if not.
+        Block tap = MapleTapping.TREE_TAP.get();
+        add(tap, LootTable.lootTable()
+                .withPool(applyExplosionCondition(tap, LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(tap))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(AlternativesEntry.alternatives(
+                                LootItem.lootTableItem(MapleTapping.SAP_BUCKET.get())
+                                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(tap)
+                                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                        .hasProperty(TreeTapBlock.BUCKET, true)
+                                                        .hasProperty(TreeTapBlock.SAP, TreeTapBlock.MAX_SAP))),
+                                LootItem.lootTableItem(Items.BUCKET)
+                                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(tap)
+                                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                        .hasProperty(TreeTapBlock.BUCKET, true)))))));
+        // The Sap Boiler and the Oil Press drop themselves; what's in them spills out (see SapBoilerBlock.onRemove and
+        // OilPressBlock.onRemove), and the boiler's sap is lost.
+        dropSelf(MapleTapping.SAP_BOILER.get());
+        dropSelf(OilPressing.OIL_PRESS.get());
         // A broken silo block keeps its crops and feed.
         Block silo = Livestock.SILO.get();
         add(silo, LootTable.lootTable().withPool(applyExplosionCondition(silo, LootPool.lootPool()
