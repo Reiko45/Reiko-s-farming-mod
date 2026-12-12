@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.textiles.Textiles;
+import io.github.reiko45.reikosfarming.textiles.WeavingRecipe;
 import io.github.reiko45.reikosfarming.vineyard.PressingRecipe;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
@@ -428,6 +430,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         fishPond(output);
         compostTea(output);
         vineyard(output);
+        textiles(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -768,6 +771,75 @@ public final class ModRecipeProvider extends RecipeProvider {
             press(foodExtended, juice.get(0) + "_juice", Ingredient.of(ModTags.Items.fruit(juice.get(1))),
                     harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, juice.get(0) + "juiceitem"));
         }
+    }
+
+    /**
+     * The Weaving Loom and what it weaves, rope and what's made of it, and the Harvest Sack. Fiber is HarvestCraft's
+     * {@code c:fiber} tags, so its flax, cotton, jute, kenaf, sisal and yucca work too.
+     */
+    private static void textiles(RecipeOutput output) {
+        var hasFiber = has(Textiles.FIBER);
+        // An upright frame of planks with a stick beam and string for the warp.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Textiles.WEAVING_LOOM_ITEM.get())
+                .pattern("PRP")
+                .pattern("PSP")
+                .pattern("P P")
+                .define('P', ItemTags.PLANKS)
+                .define('R', Tags.Items.RODS_WOODEN)
+                .define('S', Tags.Items.STRINGS)
+                .unlockedBy("has_fiber", hasFiber)
+                .save(output);
+        // Three fiber, or string, twisted into two lengths of rope.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Textiles.ROPE_ITEM.get(), 2)
+                .pattern("F")
+                .pattern("F")
+                .pattern("F")
+                .define('F', Ingredient.fromValues(Stream.of(new Ingredient.TagValue(Textiles.FIBER), new Ingredient.TagValue(Tags.Items.STRINGS))))
+                .unlockedBy("has_fiber", hasFiber)
+                .save(output);
+        // A coil of rope makes two leads, with no slime ball.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.LEAD, 2)
+                .pattern(" RR")
+                .pattern(" RR")
+                .pattern("R  ")
+                .define('R', Textiles.ROPE_ITEM.get())
+                .unlockedBy("has_rope", has(Textiles.ROPE_ITEM.get()))
+                .save(output, ReikosFarming.id("lead_from_rope"));
+        // A cloth sack tied with rope.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Textiles.HARVEST_SACK.get())
+                .pattern(" R ")
+                .pattern("C C")
+                .pattern("CCC")
+                .define('R', Textiles.ROPE_ITEM.get())
+                .define('C', Textiles.CLOTH_TAG)
+                .unlockedBy("has_cloth", has(Textiles.CLOTH_TAG))
+                .save(output);
+        // Cloth stretched on a frame of sticks is a canvas, like wool.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.PAINTING)
+                .pattern("RRR")
+                .pattern("RCR")
+                .pattern("RRR")
+                .define('R', Tags.Items.RODS_WOODEN)
+                .define('C', Textiles.CLOTH_TAG)
+                .unlockedBy("has_cloth", has(Textiles.CLOTH_TAG))
+                .save(output, ReikosFarming.id("painting_from_cloth"));
+        // Two fiber spin into string. HarvestCraft 2 Crops has this same recipe, so it's only here without it.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.STRING)
+                .requires(Textiles.FIBER)
+                .requires(Textiles.FIBER)
+                .unlockedBy("has_fiber", hasFiber)
+                .save(output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.CROPS))),
+                        ReikosFarming.id("string_from_fiber"));
+
+        // Weaving: three flax into Linen, three cotton into Cotton Cloth, in four throws of the shuttle.
+        weave(output, "linen", Ingredient.of(Textiles.fiber("flax")), Textiles.LINEN.get());
+        weave(output, "cotton_cloth", Ingredient.of(Textiles.fiber("cotton")), Textiles.COTTON_CLOTH.get());
+    }
+
+    /** A Weaving Loom recipe, {@code weaving/<name>}: three of {@code fiber} weave into one {@code cloth}. */
+    private static void weave(RecipeOutput output, String name, Ingredient fiber, ItemLike cloth) {
+        output.accept(ReikosFarming.id("weaving/" + name),
+                new WeavingRecipe(fiber, 3, WeavingRecipe.DEFAULT_PASSES, new ItemStack(cloth)), null);
     }
 
     /** A Wine Press recipe, {@code pressing/<name>}: three of {@code fruit} press into two of {@code juice}. */

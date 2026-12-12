@@ -1,7 +1,8 @@
 {
   "entries": [
     "reikosfarming:crop_quality",
-    "reikosfarming:wild_grapes"
+    "reikosfarming:wild_grapes",
+    "reikosfarming:wild_fiber_seeds"
   ],
   "replace": false
 }

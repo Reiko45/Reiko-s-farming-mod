@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": [
+      {
+        "tag": "c:fiber"
+      },
+      {
+        "tag": "c:strings"
+      }
+    ]
+  },
+  "pattern": [
+    "F",
+    "F",
+    "F"
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:rope"
+  }
+}

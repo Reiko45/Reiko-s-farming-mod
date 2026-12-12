@@ -1,5 +1,11 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.textiles.WildFiberSeedsModifier;
+import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
+import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchTool;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
 import net.minecraft.world.level.block.Blocks;
 import io.github.reiko45.reikosfarming.vineyard.WildGrapesModifier;
@@ -24,5 +30,13 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
         // Wild grapes now and then from vines, however they're broken.
         add("wild_grapes", new WildGrapesModifier(new LootItemCondition[] {
                 LootTableIdCondition.builder(Blocks.VINE.getLootTable().location()).build()}));
+        // Flax and cotton seeds now and then from grass and ferns, like wheat seeds: not when they're cut with shears.
+        add("wild_fiber_seeds", new WildFiberSeedsModifier(new LootItemCondition[] {
+                AnyOfCondition.anyOf(
+                        LootTableIdCondition.builder(Blocks.SHORT_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.TALL_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.FERN.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.LARGE_FERN.getLootTable().location())).build(),
+                InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
     }
 }

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "end=false": {
+      "model": "reikosfarming:block/rope"
+    },
+    "end=true": {
+      "model": "reikosfarming:block/rope_end"
+    }
+  }
+}

@@ -7,6 +7,8 @@
     "#c:crops/glowroot",
     "#c:crops/moonberry",
     "#c:crops/grape",
-    "#c:crops/greengrape"
+    "#c:crops/greengrape",
+    "#c:crops/flax",
+    "#c:crops/cotton"
   ]
 }

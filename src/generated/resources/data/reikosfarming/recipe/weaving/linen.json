@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:weaving",
+  "count": 3,
+  "ingredient": {
+    "tag": "c:fiber/flax"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:linen"
+  }
+}

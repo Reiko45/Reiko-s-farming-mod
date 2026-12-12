@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.catalog.SeedCatalog;
@@ -74,5 +75,11 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(Dairy.AGED_CHEESE.get());
         basicItem(CompostTea.BUCKET.get());
         Vineyard.PRODUCE.forEach(item -> basicItem(item.get()));
+        // Flax and cotton, their seeds, and the cloth. The Harvest Sack shows a knot when it's tied shut.
+        Textiles.CROPS.forEach(item -> basicItem(item.get()));
+        basicItem(Textiles.LINEN.get());
+        basicItem(Textiles.COTTON_CLOTH.get());
+        var sack = basicItem(Textiles.HARVEST_SACK.get());
+        sack.override().predicate(ReikosFarming.id("tied"), 1).model(basicItem(ReikosFarming.id("harvest_sack_tied"))).end();
     }
 }
