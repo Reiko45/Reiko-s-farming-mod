@@ -1,0 +1,304 @@
+{
+  "variants": {
+    "facing=east,level=0,look=empty": {
+      "model": "reikosfarming:block/sap_boiler",
+      "y": 90
+    },
+    "facing=east,level=0,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap1",
+      "y": 90
+    },
+    "facing=east,level=0,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar",
+      "y": 90
+    },
+    "facing=east,level=0,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup",
+      "y": 90
+    },
+    "facing=east,level=1,look=empty": {
+      "model": "reikosfarming:block/sap_boiler",
+      "y": 90
+    },
+    "facing=east,level=1,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap1",
+      "y": 90
+    },
+    "facing=east,level=1,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar",
+      "y": 90
+    },
+    "facing=east,level=1,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup",
+      "y": 90
+    },
+    "facing=east,level=2,look=empty": {
+      "model": "reikosfarming:block/sap_boiler",
+      "y": 90
+    },
+    "facing=east,level=2,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap2",
+      "y": 90
+    },
+    "facing=east,level=2,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar",
+      "y": 90
+    },
+    "facing=east,level=2,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup",
+      "y": 90
+    },
+    "facing=east,level=3,look=empty": {
+      "model": "reikosfarming:block/sap_boiler",
+      "y": 90
+    },
+    "facing=east,level=3,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap3",
+      "y": 90
+    },
+    "facing=east,level=3,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar",
+      "y": 90
+    },
+    "facing=east,level=3,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup",
+      "y": 90
+    },
+    "facing=east,level=4,look=empty": {
+      "model": "reikosfarming:block/sap_boiler",
+      "y": 90
+    },
+    "facing=east,level=4,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap4",
+      "y": 90
+    },
+    "facing=east,level=4,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar",
+      "y": 90
+    },
+    "facing=east,level=4,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup",
+      "y": 90
+    },
+    "facing=north,level=0,look=empty": {
+      "model": "reikosfarming:block/sap_boiler"
+    },
+    "facing=north,level=0,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap1"
+    },
+    "facing=north,level=0,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar"
+    },
+    "facing=north,level=0,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup"
+    },
+    "facing=north,level=1,look=empty": {
+      "model": "reikosfarming:block/sap_boiler"
+    },
+    "facing=north,level=1,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap1"
+    },
+    "facing=north,level=1,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar"
+    },
+    "facing=north,level=1,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup"
+    },
+    "facing=north,level=2,look=empty": {
+      "model": "reikosfarming:block/sap_boiler"
+    },
+    "facing=north,level=2,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap2"
+    },
+    "facing=north,level=2,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar"
+    },
+    "facing=north,level=2,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup"
+    },
+    "facing=north,level=3,look=empty": {
+      "model": "reikosfarming:block/sap_boiler"
+    },
+    "facing=north,level=3,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap3"
+    },
+    "facing=north,level=3,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar"
+    },
+    "facing=north,level=3,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup"
+    },
+    "facing=north,level=4,look=empty": {
+      "model": "reikosfarming:block/sap_boiler"
+    },
+    "facing=north,level=4,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap4"
+    },
+    "facing=north,level=4,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar"
+    },
+    "facing=north,level=4,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup"
+    },
+    "facing=south,level=0,look=empty": {
+      "model": "reikosfarming:block/sap_boiler",
+      "y": 180
+    },
+    "facing=south,level=0,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap1",
+      "y": 180
+    },
+    "facing=south,level=0,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar",
+      "y": 180
+    },
+    "facing=south,level=0,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup",
+      "y": 180
+    },
+    "facing=south,level=1,look=empty": {
+      "model": "reikosfarming:block/sap_boiler",
+      "y": 180
+    },
+    "facing=south,level=1,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap1",
+      "y": 180
+    },
+    "facing=south,level=1,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar",
+      "y": 180
+    },
+    "facing=south,level=1,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup",
+      "y": 180
+    },
+    "facing=south,level=2,look=empty": {
+      "model": "reikosfarming:block/sap_boiler",
+      "y": 180
+    },
+    "facing=south,level=2,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap2",
+      "y": 180
+    },
+    "facing=south,level=2,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar",
+      "y": 180
+    },
+    "facing=south,level=2,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup",
+      "y": 180
+    },
+    "facing=south,level=3,look=empty": {
+      "model": "reikosfarming:block/sap_boiler",
+      "y": 180
+    },
+    "facing=south,level=3,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap3",
+      "y": 180
+    },
+    "facing=south,level=3,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar",
+      "y": 180
+    },
+    "facing=south,level=3,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup",
+      "y": 180
+    },
+    "facing=south,level=4,look=empty": {
+      "model": "reikosfarming:block/sap_boiler",
+      "y": 180
+    },
+    "facing=south,level=4,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap4",
+      "y": 180
+    },
+    "facing=south,level=4,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar",
+      "y": 180
+    },
+    "facing=south,level=4,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup",
+      "y": 180
+    },
+    "facing=west,level=0,look=empty": {
+      "model": "reikosfarming:block/sap_boiler",
+      "y": 270
+    },
+    "facing=west,level=0,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap1",
+      "y": 270
+    },
+    "facing=west,level=0,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar",
+      "y": 270
+    },
+    "facing=west,level=0,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup",
+      "y": 270
+    },
+    "facing=west,level=1,look=empty": {
+      "model": "reikosfarming:block/sap_boiler",
+      "y": 270
+    },
+    "facing=west,level=1,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap1",
+      "y": 270
+    },
+    "facing=west,level=1,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar",
+      "y": 270
+    },
+    "facing=west,level=1,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup",
+      "y": 270
+    },
+    "facing=west,level=2,look=empty": {
+      "model": "reikosfarming:block/sap_boiler",
+      "y": 270
+    },
+    "facing=west,level=2,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap2",
+      "y": 270
+    },
+    "facing=west,level=2,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar",
+      "y": 270
+    },
+    "facing=west,level=2,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup",
+      "y": 270
+    },
+    "facing=west,level=3,look=empty": {
+      "model": "reikosfarming:block/sap_boiler",
+      "y": 270
+    },
+    "facing=west,level=3,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap3",
+      "y": 270
+    },
+    "facing=west,level=3,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar",
+      "y": 270
+    },
+    "facing=west,level=3,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup",
+      "y": 270
+    },
+    "facing=west,level=4,look=empty": {
+      "model": "reikosfarming:block/sap_boiler",
+      "y": 270
+    },
+    "facing=west,level=4,look=sap": {
+      "model": "reikosfarming:block/sap_boiler_sap4",
+      "y": 270
+    },
+    "facing=west,level=4,look=sugar": {
+      "model": "reikosfarming:block/sap_boiler_sugar",
+      "y": 270
+    },
+    "facing=west,level=4,look=syrup": {
+      "model": "reikosfarming:block/sap_boiler_syrup",
+      "y": 270
+    }
+  }
+}

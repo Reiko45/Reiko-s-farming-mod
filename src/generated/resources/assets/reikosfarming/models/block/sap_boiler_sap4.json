@@ -1,0 +1,289 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#inside"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        1,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        1,
+        1,
+        1
+      ],
+      "to": [
+        15,
+        6,
+        2
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        1,
+        1,
+        14
+      ],
+      "to": [
+        15,
+        6,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        2,
+        6,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        14,
+        1,
+        2
+      ],
+      "to": [
+        15,
+        6,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#inside"
+        },
+        "east": {
+          "texture": "#inside"
+        },
+        "north": {
+          "texture": "#inside"
+        },
+        "south": {
+          "texture": "#inside"
+        },
+        "up": {
+          "texture": "#inside"
+        },
+        "west": {
+          "texture": "#inside"
+        }
+      },
+      "from": [
+        2,
+        1,
+        7.5
+      ],
+      "to": [
+        10,
+        4,
+        8.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#tap"
+        },
+        "east": {
+          "texture": "#tap"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#tap"
+        },
+        "south": {
+          "texture": "#tap"
+        },
+        "up": {
+          "texture": "#tap"
+        },
+        "west": {
+          "texture": "#tap"
+        }
+      },
+      "from": [
+        7,
+        2,
+        0
+      ],
+      "to": [
+        9,
+        3.5,
+        1
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#tap"
+        },
+        "east": {
+          "texture": "#tap"
+        },
+        "north": {
+          "texture": "#tap"
+        },
+        "south": {
+          "texture": "#tap"
+        },
+        "up": {
+          "texture": "#tap"
+        },
+        "west": {
+          "texture": "#tap"
+        }
+      },
+      "from": [
+        7.5,
+        3.5,
+        0.25
+      ],
+      "to": [
+        8.5,
+        4.5,
+        0.75
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "texture": "#sap"
+        }
+      },
+      "from": [
+        2,
+        5.8,
+        2
+      ],
+      "to": [
+        14,
+        5.8,
+        14
+      ]
+    }
+  ],
+  "textures": {
+    "inside": "reikosfarming:block/sap_boiler_inside",
+    "particle": "reikosfarming:block/sap_boiler_side",
+    "sap": "reikosfarming:block/sap_surface",
+    "side": "reikosfarming:block/sap_boiler_side",
+    "sugar": "reikosfarming:block/maple_sugar_surface",
+    "syrup": "reikosfarming:block/maple_syrup_surface",
+    "tap": "minecraft:block/copper_block"
+  }
+}

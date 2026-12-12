@@ -1,0 +1,154 @@
+{
+  "variants": {
+    "bucket=false,facing=east,sap=0": {
+      "model": "reikosfarming:block/tree_tap",
+      "y": 90
+    },
+    "bucket=false,facing=east,sap=1": {
+      "model": "reikosfarming:block/tree_tap",
+      "y": 90
+    },
+    "bucket=false,facing=east,sap=2": {
+      "model": "reikosfarming:block/tree_tap",
+      "y": 90
+    },
+    "bucket=false,facing=east,sap=3": {
+      "model": "reikosfarming:block/tree_tap",
+      "y": 90
+    },
+    "bucket=false,facing=east,sap=4": {
+      "model": "reikosfarming:block/tree_tap",
+      "y": 90
+    },
+    "bucket=false,facing=north,sap=0": {
+      "model": "reikosfarming:block/tree_tap"
+    },
+    "bucket=false,facing=north,sap=1": {
+      "model": "reikosfarming:block/tree_tap"
+    },
+    "bucket=false,facing=north,sap=2": {
+      "model": "reikosfarming:block/tree_tap"
+    },
+    "bucket=false,facing=north,sap=3": {
+      "model": "reikosfarming:block/tree_tap"
+    },
+    "bucket=false,facing=north,sap=4": {
+      "model": "reikosfarming:block/tree_tap"
+    },
+    "bucket=false,facing=south,sap=0": {
+      "model": "reikosfarming:block/tree_tap",
+      "y": 180
+    },
+    "bucket=false,facing=south,sap=1": {
+      "model": "reikosfarming:block/tree_tap",
+      "y": 180
+    },
+    "bucket=false,facing=south,sap=2": {
+      "model": "reikosfarming:block/tree_tap",
+      "y": 180
+    },
+    "bucket=false,facing=south,sap=3": {
+      "model": "reikosfarming:block/tree_tap",
+      "y": 180
+    },
+    "bucket=false,facing=south,sap=4": {
+      "model": "reikosfarming:block/tree_tap",
+      "y": 180
+    },
+    "bucket=false,facing=west,sap=0": {
+      "model": "reikosfarming:block/tree_tap",
+      "y": 270
+    },
+    "bucket=false,facing=west,sap=1": {
+      "model": "reikosfarming:block/tree_tap",
+      "y": 270
+    },
+    "bucket=false,facing=west,sap=2": {
+      "model": "reikosfarming:block/tree_tap",
+      "y": 270
+    },
+    "bucket=false,facing=west,sap=3": {
+      "model": "reikosfarming:block/tree_tap",
+      "y": 270
+    },
+    "bucket=false,facing=west,sap=4": {
+      "model": "reikosfarming:block/tree_tap",
+      "y": 270
+    },
+    "bucket=true,facing=east,sap=0": {
+      "model": "reikosfarming:block/tree_tap_bucket",
+      "y": 90
+    },
+    "bucket=true,facing=east,sap=1": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap1",
+      "y": 90
+    },
+    "bucket=true,facing=east,sap=2": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap2",
+      "y": 90
+    },
+    "bucket=true,facing=east,sap=3": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap3",
+      "y": 90
+    },
+    "bucket=true,facing=east,sap=4": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap4",
+      "y": 90
+    },
+    "bucket=true,facing=north,sap=0": {
+      "model": "reikosfarming:block/tree_tap_bucket"
+    },
+    "bucket=true,facing=north,sap=1": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap1"
+    },
+    "bucket=true,facing=north,sap=2": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap2"
+    },
+    "bucket=true,facing=north,sap=3": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap3"
+    },
+    "bucket=true,facing=north,sap=4": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap4"
+    },
+    "bucket=true,facing=south,sap=0": {
+      "model": "reikosfarming:block/tree_tap_bucket",
+      "y": 180
+    },
+    "bucket=true,facing=south,sap=1": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap1",
+      "y": 180
+    },
+    "bucket=true,facing=south,sap=2": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap2",
+      "y": 180
+    },
+    "bucket=true,facing=south,sap=3": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap3",
+      "y": 180
+    },
+    "bucket=true,facing=south,sap=4": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap4",
+      "y": 180
+    },
+    "bucket=true,facing=west,sap=0": {
+      "model": "reikosfarming:block/tree_tap_bucket",
+      "y": 270
+    },
+    "bucket=true,facing=west,sap=1": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap1",
+      "y": 270
+    },
+    "bucket=true,facing=west,sap=2": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap2",
+      "y": 270
+    },
+    "bucket=true,facing=west,sap=3": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap3",
+      "y": 270
+    },
+    "bucket=true,facing=west,sap=4": {
+      "model": "reikosfarming:block/tree_tap_bucket_sap4",
+      "y": 270
+    }
+  }
+}
