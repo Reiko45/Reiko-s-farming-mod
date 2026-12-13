@@ -1188,8 +1188,8 @@ Right-click an animal with it:
 
 A wooden trough that hands out Animal Feed by itself, for a pen of farm animals.
 
-- Right-click with Animal Feed to fill it; it holds a stack. Hoppers and pipes can fill it from
-  any side but can't take the feed back out. Empty-handed, right-click shows how much is left.
+- Right-click with Animal Feed to fill it; it holds a stack. A hay bale from the Hay Baler is
+  9 feed. Hoppers and pipes can fill it from any side but can't take the feed back out. Empty-handed, right-click shows how much is left.
   The feed in it rises in quarters, and comparators read how full it is.
 - Every 2 seconds it gives one feed to an animal within 6 blocks (`troughRadius`, a 13x13 pen),
   on its own level and two blocks up or down:
@@ -1213,8 +1213,8 @@ A round metal tower that slowly turns spare crops into Animal Feed.
 - Every block holds 256 crops and 256 feed (`siloCapacity`) and turns one crop into one feed every
   5 seconds (`siloFermentTime`). All the blocks work at once, so a taller silo holds more and
   makes feed faster. New crops are spread over the blocks evenly.
-- It takes every crop in `reikosfarming:silo_crops` (all of `c:crops`, HarvestCraft's included).
-  Crops are only counted, so their quality is lost.
+- It takes every crop in `reikosfarming:silo_crops` (all of `c:crops`, HarvestCraft's included),
+  and hay bales as 9 crops each. Crops are only counted, so their quality is lost.
 - Right-click with a crop to put the stack in; right-click again straight away to put in all of
   that crop you carry. Right-click with an empty hand to take out a stack of feed. Either way it
   shows how full it is.
@@ -1438,6 +1438,25 @@ to open the bin and take the crops out; nothing can be put in. When the bin has 
 stops harvesting and says so. Recipe: three iron sickles over an iron ingot, a chest and an iron
 ingot (`SSS` / `ICI`).
 
+### Hay Baler
+
+A fourth Farm Tractor attachment, hitched, lowered and taken off like the others. It works the same
+**three-block strip** behind the tractor, and makes **hay bales** (vanilla hay blocks).
+
+- Lowered, it **cuts** short grass and ferns (`reikosfarming:baler_cuts`); tall grass and large
+  ferns count twice. It also **harvests and replants** ripe wheat, and HarvestCraft's barley, oats
+  and rye when they're loaded (`reikosfarming:baler_crops`). Unripe grain and other crops are left.
+- Every **9** cuttings or grain make one bale. The bales go into its bale chamber (9 slots), then a
+  Farm Trailer if one is hitched behind it, then the Tractor Toolbox; the spare seeds the grain
+  gives go the same way. Players nearby see up to three bales riding on its chamber.
+- When nothing has room for another bale it stops and says so. Right-click it to open the chamber
+  and take the bales out; nothing can be put in. Taken off, it keeps what's in its chamber.
+- A hay bale is worth **9 Animal Feed**: a Feeding Trough takes it as 9 feed, a Silo as 9 crops and
+  a Horse Stall's manger as 9 meals (whole bales only, so none is wasted). Hoppers and pipes can
+  feed bales into all three.
+- Recipe: three iron ingots over shears, a piston and shears (`III` / `SPS`), unlocked by the plow
+  or a hay bale.
+
 ### Farm Tractor upgrades: Front Tank, Tractor Toolbox and Wing Kit
 
 Upgrades for the **Farm Tractor** itself. Fit one by right-clicking the tractor with it (a tractor
@@ -1529,6 +1548,31 @@ as much as a chest.
 - A **hopper** under a parked wagon empties it, and hoppers and pipes can fill it from any side.
 - Recipe: planks, a chest and planks over planks, with a stick at each bottom corner around a lead
   (`PCP` / `PPP` / `SLS`), unlocked by a lead or a saddle.
+
+### Horse Stall
+
+A manger with a brush hook and a name plate, for the back wall of a horse's stall.
+
+- A **tame, grown horse, donkey or mule** within 3 blocks (`stallRadius`) moves in, one to a stall.
+  It stays in its stall; ridden or led away it's free, and once it's back within 16 blocks it walks
+  home. Its name shows on the plate. Foals and llamas don't move in.
+- **The manger** holds 64 meals. Fill it by right-clicking with hay bales (9 meals each), Animal
+  Feed or wheat (1 each), or with a hopper or pipe. The horse eats a meal whenever it isn't well
+  fed (with animal care off, whenever it's hurt), and a meal heals a hurt horse a little.
+- **The brush**: right-click with a Grooming Brush to hang it on the hook. It brushes the horse
+  once a day, wearing the brush a little each time.
+- **Right-click** with an empty hand to see how the horse is doing, its speed in blocks per second,
+  its jump height and health, and what's in the manger. Sneak-right-click takes the brush down,
+  or with no brush, moves the horse out. Broken, the stall drops its brush and what's in the
+  manger, and the horse is free. Comparators read how full the manger is.
+- **Horses are farm animals now** (see animal care): they get hungry, a stall cheers them up, and a
+  happy horse runs **5% faster** (very happy, **10%**), ridden or pulling a Farm Wagon. A hungry
+  tame horse eats wheat, apples, sugar or hay from your hand even at full health.
+- **Stable-bred foals**: when either parent lives at a stall, the foal's speed is the better of
+  two rolls, plus a little for each happy parent, never past the fastest a vanilla horse can be.
+  It tells the breeder how fast the foal is.
+- Recipe: three wooden fences over planks, a hay bale and planks, over two planks (`FFF` / `PHP` /
+  `P P`), unlocked by a saddle or a hay bale.
 
 ## Working with Pam's HarvestCraft 2
 

@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "brush=false,facing=east,hay=0": {
+      "model": "reikosfarming:block/horse_stall",
+      "y": 90
+    },
+    "brush=false,facing=east,hay=1": {
+      "model": "reikosfarming:block/horse_stall_hay1",
+      "y": 90
+    },
+    "brush=false,facing=east,hay=2": {
+      "model": "reikosfarming:block/horse_stall_hay2",
+      "y": 90
+    },
+    "brush=false,facing=east,hay=3": {
+      "model": "reikosfarming:block/horse_stall_hay3",
+      "y": 90
+    },
+    "brush=false,facing=north,hay=0": {
+      "model": "reikosfarming:block/horse_stall"
+    },
+    "brush=false,facing=north,hay=1": {
+      "model": "reikosfarming:block/horse_stall_hay1"
+    },
+    "brush=false,facing=north,hay=2": {
+      "model": "reikosfarming:block/horse_stall_hay2"
+    },
+    "brush=false,facing=north,hay=3": {
+      "model": "reikosfarming:block/horse_stall_hay3"
+    },
+    "brush=false,facing=south,hay=0": {
+      "model": "reikosfarming:block/horse_stall",
+      "y": 180
+    },
+    "brush=false,facing=south,hay=1": {
+      "model": "reikosfarming:block/horse_stall_hay1",
+      "y": 180
+    },
+    "brush=false,facing=south,hay=2": {
+      "model": "reikosfarming:block/horse_stall_hay2",
+      "y": 180
+    },
+    "brush=false,facing=south,hay=3": {
+      "model": "reikosfarming:block/horse_stall_hay3",
+      "y": 180
+    },
+    "brush=false,facing=west,hay=0": {
+      "model": "reikosfarming:block/horse_stall",
+      "y": 270
+    },
+    "brush=false,facing=west,hay=1": {
+      "model": "reikosfarming:block/horse_stall_hay1",
+      "y": 270
+    },
+    "brush=false,facing=west,hay=2": {
+      "model": "reikosfarming:block/horse_stall_hay2",
+      "y": 270
+    },
+    "brush=false,facing=west,hay=3": {
+      "model": "reikosfarming:block/horse_stall_hay3",
+      "y": 270
+    },
+    "brush=true,facing=east,hay=0": {
+      "model": "reikosfarming:block/horse_stall_brush",
+      "y": 90
+    },
+    "brush=true,facing=east,hay=1": {
+      "model": "reikosfarming:block/horse_stall_hay1_brush",
+      "y": 90
+    },
+    "brush=true,facing=east,hay=2": {
+      "model": "reikosfarming:block/horse_stall_hay2_brush",
+      "y": 90
+    },
+    "brush=true,facing=east,hay=3": {
+      "model": "reikosfarming:block/horse_stall_hay3_brush",
+      "y": 90
+    },
+    "brush=true,facing=north,hay=0": {
+      "model": "reikosfarming:block/horse_stall_brush"
+    },
+    "brush=true,facing=north,hay=1": {
+      "model": "reikosfarming:block/horse_stall_hay1_brush"
+    },
+    "brush=true,facing=north,hay=2": {
+      "model": "reikosfarming:block/horse_stall_hay2_brush"
+    },
+    "brush=true,facing=north,hay=3": {
+      "model": "reikosfarming:block/horse_stall_hay3_brush"
+    },
+    "brush=true,facing=south,hay=0": {
+      "model": "reikosfarming:block/horse_stall_brush",
+      "y": 180
+    },
+    "brush=true,facing=south,hay=1": {
+      "model": "reikosfarming:block/horse_stall_hay1_brush",
+      "y": 180
+    },
+    "brush=true,facing=south,hay=2": {
+      "model": "reikosfarming:block/horse_stall_hay2_brush",
+      "y": 180
+    },
+    "brush=true,facing=south,hay=3": {
+      "model": "reikosfarming:block/horse_stall_hay3_brush",
+      "y": 180
+    },
+    "brush=true,facing=west,hay=0": {
+      "model": "reikosfarming:block/horse_stall_brush",
+      "y": 270
+    },
+    "brush=true,facing=west,hay=1": {
+      "model": "reikosfarming:block/horse_stall_hay1_brush",
+      "y": 270
+    },
+    "brush=true,facing=west,hay=2": {
+      "model": "reikosfarming:block/horse_stall_hay2_brush",
+      "y": 270
+    },
+    "brush=true,facing=west,hay=3": {
+      "model": "reikosfarming:block/horse_stall_hay3_brush",
+      "y": 270
+    }
+  }
+}

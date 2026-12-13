@@ -55,6 +55,8 @@ import io.github.reiko45.reikosfarming.traps.FishTraps;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.stable.Stables;
+import io.github.reiko45.reikosfarming.tractor.HayBaling;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
@@ -296,5 +298,14 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
 
         // Besides ripe crops, these go in the Farm Ledger as a harvest when they're broken grown.
         tag(FarmLedger.LEDGER_CROPS).add(Blocks.MELON, Blocks.PUMPKIN, Blocks.COCOA, Blocks.NETHER_WART);
+
+        // The Hay Baler cuts grass and ferns, and harvests ripe wheat and HarvestCraft's barley, oats and rye. The Horse
+        // Stall is wood.
+        tag(HayBaling.BALER_CUTS).add(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN);
+        var balerCrops = tag(HayBaling.BALER_CROPS).add(Blocks.WHEAT);
+        for (String grain : new String[] {"barley", "oats", "rye"}) {
+            balerCrops.addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, "pam" + grain + "crop"));
+        }
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Stables.HORSE_STALL.get());
     }
 }

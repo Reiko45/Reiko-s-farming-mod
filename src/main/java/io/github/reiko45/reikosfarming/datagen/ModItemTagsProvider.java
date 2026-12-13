@@ -51,6 +51,8 @@ import io.github.reiko45.reikosfarming.traps.FishTraps;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
+import io.github.reiko45.reikosfarming.stable.Stables;
+import io.github.reiko45.reikosfarming.tractor.HayBaling;
 import net.minecraft.tags.ItemTags;
 import java.util.List;
 import net.minecraft.world.item.Items;
@@ -504,6 +506,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.CRATE_STORABLE).add(PastaMaking.PASTA.get(), PastaMaking.NOODLES.get(), Bakery.DOUGH.get());
         iceHouse();
         fishTraps();
+        hay();
         canning();
         pantry();
     }
@@ -603,6 +606,20 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS_RAW_FISH).add(FishTraps.RAW_CRAYFISH.get());
         tag(Tags.Items.FOODS_COOKED_FISH).add(FishTraps.COOKED_CRAYFISH.get());
         tag(Tags.Items.FOODS_SOUP).add(FishTraps.CRAYFISH_BOIL.get());
+    }
+
+    /**
+     * Hay bales, which troughs, silos and stall mangers count as nine feed, and the grain the Hay Baler packs into them:
+     * wheat, and HarvestCraft's barley, oats and rye.
+     */
+    private void hay() {
+        tag(HayBaling.HAY_BALES).add(Items.HAY_BLOCK);
+        tag(HayBaling.BALED_CROPS).addTag(Tags.Items.CROPS_WHEAT)
+                .addOptionalTag(ModTags.Items.crop("barley").location())
+                .addOptionalTag(ModTags.Items.crop("oats").location())
+                .addOptionalTag(ModTags.Items.crop("rye").location());
+        // What a Horse Stall's manger takes, besides hay bales: Animal Feed and wheat, a meal each.
+        tag(Stables.MANGER_FOOD).add(ModRegistries.ANIMAL_FEED.get()).addTag(Tags.Items.CROPS_WHEAT).addTag(HayBaling.HAY_BALES);
     }
 
     private static TagKey<Item> common(String path) {

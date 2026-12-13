@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.feature.AnimalFeeding;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.tractor.HayBaling;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -29,7 +30,8 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
- * A Feeding Trough's feed and its timer. Every {@link #INTERVAL} ticks it gives one Animal Feed to
+ * A Feeding Trough's feed and its timer. It takes Animal Feed, and hay bales from a Hay Baler as
+ * {@value HayBaling#FEED_PER_BALE} feed each. Every {@link #INTERVAL} ticks it gives one Animal Feed to
  * one animal in its reach, picked like this:
  * <ol>
  *   <li>A grown animal that can breed, if it will have a partner: either another of its kind is
@@ -90,6 +92,29 @@ public class FeedingTroughBlockEntity extends BlockEntity {
             setFeed(feed + moved);
         }
         return moved;
+    }
+
+    /** Whether the trough takes {@code stack}: Animal Feed, or hay bales, each worth {@value HayBaling#FEED_PER_BALE} feed. */
+    public static boolean accepts(ItemStack stack) {
+        return stack.is(ModRegistries.ANIMAL_FEED.get()) || HayBaling.isHayBale(stack);
+    }
+
+    /**
+     * Puts as much of {@code stack} in as fits: Animal Feed one for one, hay bales as {@value HayBaling#FEED_PER_BALE}
+     * feed each, and only whole bales. Returns how many items went in.
+     */
+    public int insertItems(ItemStack stack, boolean simulate) {
+        if (stack.is(ModRegistries.ANIMAL_FEED.get())) {
+            return insert(stack.getCount(), simulate);
+        }
+        if (!HayBaling.isHayBale(stack)) {
+            return 0;
+        }
+        int bales = Math.min(stack.getCount(), (CAPACITY - feed) / HayBaling.FEED_PER_BALE);
+        if (bales > 0 && !simulate) {
+            setFeed(feed + bales * HayBaling.FEED_PER_BALE);
+        }
+        return Math.max(0, bales);
     }
 
     public IItemHandler getItemHandler() {
@@ -243,16 +268,23 @@ public class FeedingTroughBlockEntity extends BlockEntity {
         cooldown = tag.contains("Cooldown") ? tag.getInt("Cooldown") : INTERVAL;
     }
 
-    /** One slot that only takes Animal Feed. Hoppers can fill it but not empty it, so a hopper under it doesn't steal the feed. */
+    /**
+     * Slot 0 holds the Animal Feed, and takes more feed in. Slot 1 takes hay bales in and always looks empty, so a hopper
+     * can keep filling it whatever feed is already there. Hoppers can fill the trough but not empty it, so a hopper under
+     * it doesn't steal the feed.
+     */
     private final class TroughItemHandler implements IItemHandler {
+        private static final int FEED_SLOT = 0;
+        private static final int HAY_SLOT = 1;
+
         @Override
         public int getSlots() {
-            return 1;
+            return 2;
         }
 
         @Override
         public ItemStack getStackInSlot(int slot) {
-            return feed > 0 ? new ItemStack(ModRegistries.ANIMAL_FEED.get(), feed) : ItemStack.EMPTY;
+            return slot == FEED_SLOT && feed > 0 ? new ItemStack(ModRegistries.ANIMAL_FEED.get(), feed) : ItemStack.EMPTY;
         }
 
         @Override
@@ -260,7 +292,7 @@ public class FeedingTroughBlockEntity extends BlockEntity {
             if (!isItemValid(slot, stack)) {
                 return stack;
             }
-            int moved = insert(stack.getCount(), simulate);
+            int moved = insertItems(stack, simulate);
             return moved == 0 ? stack : stack.copyWithCount(stack.getCount() - moved);
         }
 
@@ -271,12 +303,12 @@ public class FeedingTroughBlockEntity extends BlockEntity {
 
         @Override
         public int getSlotLimit(int slot) {
-            return CAPACITY;
+            return slot == FEED_SLOT ? CAPACITY : 64;
         }
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return stack.is(ModRegistries.ANIMAL_FEED.get());
+            return slot == FEED_SLOT ? stack.is(ModRegistries.ANIMAL_FEED.get()) : HayBaling.isHayBale(stack);
         }
     }
 }

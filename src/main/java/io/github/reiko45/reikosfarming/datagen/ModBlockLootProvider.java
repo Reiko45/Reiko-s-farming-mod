@@ -72,6 +72,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
+import io.github.reiko45.reikosfarming.stable.Stables;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -241,6 +242,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(Ducks.DUCK_HOUSE.get());
         // The fur in a Rabbit Hutch spills out as well.
         dropSelf(RabbitHutches.RABBIT_HUTCH.get());
+        dropSelf(Stables.HORSE_STALL.get());
         // The drinks and the ice in an Ice Box, what's in an Ice Cream Maker and the catch and bait in a Fish Trap spill out.
         dropSelf(IceHouse.ICE_BOX.get());
         dropSelf(IceHouse.ICE_CREAM_MAKER.get());

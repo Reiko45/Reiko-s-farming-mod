@@ -76,6 +76,8 @@ import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.stable.Stables;
+import io.github.reiko45.reikosfarming.tractor.HayBaling;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
@@ -390,6 +392,17 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_sickle", has(ModRegistries.IRON_SICKLE.get()))
                 .save(output);
 
+        // A Hay Baler: a piston to pack the bales, between two shears for its pick-up, under an iron bale chamber.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, HayBaling.BALER.get())
+                .pattern("III")
+                .pattern("SPS")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('S', Items.SHEARS)
+                .define('P', Items.PISTON)
+                .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
+                .unlockedBy("has_hay_block", has(Items.HAY_BLOCK))
+                .save(output);
+
         // A Front Tank: a bucket for the tank, in an iron frame.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, TractorUpgrades.FRONT_TANK.get())
                 .pattern("IBI")
@@ -563,6 +576,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         animalCare(output);
         beeQueens(output);
         rabbitHutches(output);
+        horseStalls(output);
         milling(output);
         fermentation(output);
         textiles(output);
@@ -1092,6 +1106,21 @@ public final class ModRecipeProvider extends RecipeProvider {
         output.accept(ReikosFarming.id("weaving/woolen_cloth_from_rabbit_fur"),
                 new WeavingRecipe(Ingredient.of(RabbitHutches.RABBIT_FUR.get()), 2, WeavingRecipe.DEFAULT_PASSES,
                         new ItemStack(Textiles.WOOLEN_CLOTH.get())), null);
+    }
+
+    /** The Horse Stall. */
+    private static void horseStalls(RecipeOutput output) {
+        // A hay bale in a plank manger, on a back board of planks, with fences for its hay rack.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Stables.HORSE_STALL_ITEM.get())
+                .pattern("FFF")
+                .pattern("PHP")
+                .pattern("P P")
+                .define('F', Tags.Items.FENCES_WOODEN)
+                .define('P', ItemTags.PLANKS)
+                .define('H', Items.HAY_BLOCK)
+                .unlockedBy("has_saddle", has(Items.SADDLE))
+                .unlockedBy("has_hay_block", has(Items.HAY_BLOCK))
+                .save(output);
     }
 
     /** The Grooming Brush and the Animal Tonic. */

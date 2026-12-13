@@ -8,6 +8,7 @@ import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.stable.Stables;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -38,6 +39,7 @@ import net.minecraft.world.entity.animal.MushroomCow;
 import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.goat.Goat;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -64,8 +66,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       mycelium or moss) it grazes and fills up again; ducks also forage while they swim. Animal Feed by hand or from a
  *       Feeding Trough is a meal, and its own food by hand a snack. A trough feeds any animal that isn't well fed.</li>
  *   <li><b>Mood</b> drifts towards how its life is going: up for being well fed, brushed with a Grooming Brush today
- *       and fed a treat today (a meal or snack from someone, or bugs for a duck), for ducks a swim today, and for
- *       rabbits a Rabbit Hutch to live at; down for
+ *       and fed a treat today (a meal or snack from someone, or bugs for a duck), for ducks a swim today, for
+ *       rabbits a Rabbit Hutch to live at, and for horses a Horse Stall; down for
  *       hunger, crowding ({@code animalCrowdLimit} or more animals pressed round it), being hurt, and sickness.</li>
  *   <li><b>Sickness.</b> An unhappy animal may fall sick ({@code animalSicknessChance} each check). A sick animal
  *       sneezes, moves slowly, and gives nothing: no eggs, no milk, and its wool doesn't grow back. It gets better on its
@@ -76,8 +78,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * <p>A happy animal that isn't hungry gives more: hens and ducks sometimes lay two eggs (always, when very happy),
  * sheep grow one more wool (two when very happy), cows, mooshrooms and goats give silver quality milk (gold when
  * very happy), which churns into more butter and presses into cheese faster, and rabbits shed more fur and give more
- * meat and hide ({@link RabbitHutches}). A content animal gives what it would in
- * vanilla. Sneak and right-click one with an empty hand to see how it's doing.
+ * meat and hide ({@link RabbitHutches}), and horses, donkeys and mules run faster ({@link Stables}). A content animal
+ * gives what it would in vanilla. Sneak and right-click one with an empty hand to see how it's doing (a horse: right-click
+ * its Horse Stall, or brush it).
  *
  * <p>All of it can be turned off ({@code animalCare}), and sickness on its own ({@code animalSickness}).
  */
@@ -123,12 +126,15 @@ public final class AnimalCare {
     static final float MOOD_SWIM = 10.0F;
     static final float MOOD_NO_SWIM = -10.0F;
     static final float MOOD_HUTCH = 10.0F;
+    static final float MOOD_STALL = 10.0F;
     static final float MOOD_CROWDED = -20.0F;
     static final float MOOD_HURT = -20.0F;
     static final float MOOD_SICK = -25.0F;
 
     /** How much slower a sick animal moves. */
     private static final ResourceLocation SICK_SLOWNESS = ReikosFarming.id("sick");
+    /** How much faster a happy horse runs. */
+    private static final ResourceLocation HAPPY_STRIDE = ReikosFarming.id("happy_stride");
 
     // ---- registry entries
 
@@ -206,6 +212,7 @@ public final class AnimalCare {
             state.sick = sick;
             state.sickSince = sick ? animal.level().getGameTime() : CareState.NEVER;
             updateSlowness(animal, state);
+            updateStride(animal);
             changed(animal, state);
         }
     }
@@ -249,6 +256,40 @@ public final class AnimalCare {
     /** Whether a Feeding Trough would feed {@code animal}: it isn't well fed. */
     public static boolean wantsFeeding(Animal animal) {
         return enabled() && isCaredFor(animal) && !animal.isBaby() && state(animal).fullness < WELL_FED;
+    }
+
+    /**
+     * Fills {@code animal} up by {@code amount} from its usual food, like a Horse Stall's manger: not a treat, just a
+     * meal.
+     */
+    public static void eat(Animal animal, float amount) {
+        if (!enabled() || !isCaredFor(animal)) {
+            return;
+        }
+        CareState state = state(animal);
+        state.setFullness(state.fullness + amount);
+        changed(animal, state);
+    }
+
+    /**
+     * Brushes {@code animal} without anyone holding the brush, like a Horse Stall's brush does, if it wasn't brushed within
+     * the last {@code notWithin} ticks: it stays happier all day. Returns whether it was brushed.
+     */
+    public static boolean groom(ServerLevel level, Animal animal, long notWithin) {
+        if (!enabled() || !isCaredFor(animal)) {
+            return false;
+        }
+        CareState state = state(animal);
+        long now = level.getGameTime();
+        if (now - state.lastBrushed < notWithin) {
+            return false;
+        }
+        state.lastBrushed = now;
+        state.setMood(state.mood + BRUSH_CHEER);
+        level.playSound(null, animal.getX(), animal.getY(), animal.getZ(), SoundEvents.BRUSH_GENERIC, SoundSource.NEUTRAL, 0.8F, 1.2F);
+        puff(level, animal, ParticleTypes.HAPPY_VILLAGER, 5);
+        changed(animal, state);
+        return true;
     }
 
     /** Feeds {@code animal} a meal or snack from someone: it fills up by {@code amount}, and it counts as a treat. */
@@ -366,6 +407,7 @@ public final class AnimalCare {
         float target = moodTarget(level, animal);
         float gap = target - state.mood;
         state.setMood(state.mood + Math.signum(gap) * Math.min(Math.abs(gap), MOOD_STEP));
+        updateStride(animal);
 
         showMood(level, animal, state);
         changed(animal, state);
@@ -394,6 +436,9 @@ public final class AnimalCare {
         }
         if (RabbitHutches.isKept(animal)) {
             target += MOOD_HUTCH;
+        }
+        if (Stables.isStalled(animal)) {
+            target += MOOD_STALL;
         }
         if (isCrowded(level, animal)) {
             target += MOOD_CROWDED;
@@ -432,6 +477,30 @@ public final class AnimalCare {
             speed.addOrUpdateTransientModifier(new AttributeModifier(SICK_SLOWNESS, -0.25, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         } else if (speed.hasModifier(SICK_SLOWNESS)) {
             speed.removeModifier(SICK_SLOWNESS);
+        }
+    }
+
+    /**
+     * A happy horse (or donkey or mule) runs faster, ridden or pulling a wagon: {@value Stables#HAPPY_STRIDE_PERCENT}%
+     * when happy, {@value Stables#VERY_HAPPY_STRIDE_PERCENT}% when very happy, as long as it isn't hungry or sick.
+     */
+    public static void updateStride(Animal animal) {
+        if (!(animal instanceof AbstractHorse)) {
+            return;
+        }
+        AttributeInstance speed = animal.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed == null) {
+            return;
+        }
+        int percent = switch (produce(animal)) {
+            case GOOD -> Stables.HAPPY_STRIDE_PERCENT;
+            case BEST -> Stables.VERY_HAPPY_STRIDE_PERCENT;
+            default -> 0;
+        };
+        if (percent > 0) {
+            speed.addOrUpdateTransientModifier(new AttributeModifier(HAPPY_STRIDE, percent / 100.0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        } else if (speed.hasModifier(HAPPY_STRIDE)) {
+            speed.removeModifier(HAPPY_STRIDE);
         }
     }
 
@@ -498,7 +567,9 @@ public final class AnimalCare {
             giveMedicine(event, animal, player, stack);
         } else if (stack.is(BRUSHES)) {
             brush(event, animal, player, stack);
-        } else if (stack.isEmpty() && player.isSecondaryUseActive() && event.getHand() == InteractionHand.MAIN_HAND) {
+        } else if (stack.isEmpty() && player.isSecondaryUseActive() && event.getHand() == InteractionHand.MAIN_HAND
+                && !(animal instanceof AbstractHorse)) {
+            // (Sneaking at a horse opens its saddle bags or mounts it, as usual: ask its Horse Stall how it's doing.)
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
             if (!event.getLevel().isClientSide()) {
@@ -506,7 +577,8 @@ public final class AnimalCare {
             }
         } else if (animal instanceof Cow && !animal.isBaby() && (stack.is(Items.BUCKET) || stack.is(Items.BOWL) && animal instanceof MushroomCow)) {
             milkCow(event, animal, player, stack);
-        } else if (animal.isFood(stack)) {
+        } else if (animal.isFood(stack) && !(animal instanceof AbstractHorse)) {
+            // (Horses eat their own food the vanilla way, which heals and tames them: see Stables.onHandFed.)
             handFeed(event, animal, player, stack);
         }
     }
@@ -660,6 +732,9 @@ public final class AnimalCare {
         if (RabbitHutches.isKept(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.hutch"));
         }
+        if (Stables.isStalled(animal)) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.stall"));
+        }
         if (isCrowded(level, animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.crowded"));
         }
@@ -677,6 +752,8 @@ public final class AnimalCare {
                 reasons.add(Component.translatable("care.reikosfarming.reason.milk" + best));
             } else if (animal instanceof Rabbit) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.fur" + best));
+            } else if (animal instanceof AbstractHorse) {
+                reasons.add(Component.translatable("care.reikosfarming.reason.stride" + best));
             }
         } else if (produce == Produce.NONE) {
             reasons.add(Component.translatable("care.reikosfarming.reason.gives_nothing"));

@@ -129,6 +129,8 @@ import io.github.reiko45.reikosfarming.soil.WormComposterBlock;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.EnumMap;
 import java.util.Map;
+import io.github.reiko45.reikosfarming.stable.HorseStallBlock;
+import io.github.reiko45.reikosfarming.stable.Stables;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.data.PackOutput;
@@ -357,6 +359,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         incubator();
         duckHouse();
         rabbitHutch();
+        horseStall();
         windmill();
         grainMill();
         fermentationCrock();
@@ -987,6 +990,73 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .rotationY(yRotation(state.getValue(RabbitHutchBlock.FACING)))
                 .build());
         simpleBlockItem(RabbitHutches.RABBIT_HUTCH.get(), models[1]);
+    }
+
+    /**
+     * Horse Stall: a spruce manger on two legs against a tall back board, with a slatted hay rack above it, a birch name
+     * plate on its front, and hay in the manger (and the rack, once it's half full) as it fills. A Grooming Brush hangs
+     * on a peg beside the name plate when one's hung up.
+     */
+    private void horseStall() {
+        float[] hayTops = {0.0F, 8.5F, 10.5F, 12.5F};
+        ModelFile[][] models = new ModelFile[hayTops.length][2];
+        for (int hay = 0; hay < hayTops.length; hay++) {
+            for (int brush = 0; brush < 2; brush++) {
+                String name = "horse_stall" + (hay > 0 ? "_hay" + hay : "") + (brush == 1 ? "_brush" : "");
+                var stall = models().getBuilder(name)
+                        .parent(models().getExistingFile(mcLoc("block/block")))
+                        .texture("particle", mcLoc("block/spruce_planks"))
+                        .texture("wood", mcLoc("block/spruce_planks"))
+                        .texture("frame", mcLoc("block/stripped_spruce_log"))
+                        .texture("plate", mcLoc("block/birch_planks"))
+                        .texture("hay_top", mcLoc("block/hay_block_top"))
+                        .texture("hay_side", mcLoc("block/hay_block_side"))
+                        .texture("brush", mcLoc("block/dark_oak_planks"))
+                        .texture("iron", mcLoc("block/iron_block"));
+                // The back board, and the manger on its legs: bottom, front, sides, and a rim along the front.
+                box(stall, 0, 0, 14, 16, 16, 16, "#wood");
+                box(stall, 1.5F, 0, 4.5F, 3, 6, 6, "#frame");
+                box(stall, 13, 0, 4.5F, 14.5F, 6, 6, "#frame");
+                box(stall, 1, 6, 4, 15, 7, 14, "#wood");
+                box(stall, 1, 7, 4, 15, 12, 5.5F, "#wood");
+                box(stall, 1, 7, 5.5F, 2.5F, 12, 14, "#wood");
+                box(stall, 13.5F, 7, 5.5F, 15, 12, 14, "#wood");
+                box(stall, 0.5F, 12, 3.5F, 15.5F, 13, 5.5F, "#frame");
+                // The hay rack: rails and slats in front of the back board.
+                box(stall, 1, 15, 10.5F, 15, 16, 12, "#frame");
+                box(stall, 1, 12, 10.5F, 15, 12.5F, 12, "#frame");
+                for (int slat = 0; slat < 5; slat++) {
+                    float x = 2.0F + slat * 3.0F;
+                    box(stall, x, 12.5F, 11, x + 1, 15, 11.5F, "#frame");
+                }
+                // The name plate, where the stall's horse's name is written.
+                box(stall, 4, 8, 3.5F, 10.5F, 11, 4, "#plate");
+                if (hay > 0) {
+                    hay(stall, 2.5F, 7, 5.5F, 13.5F, hayTops[hay], 14);
+                }
+                if (hay >= 2) {
+                    hay(stall, 1.5F, 12.5F, 11.5F, 14.5F, hay == 3 ? 15.0F : 14.0F, 14);
+                }
+                if (brush == 1) {
+                    box(stall, 12.5F, 10.5F, 3, 13.5F, 11.5F, 4, "#iron");
+                    box(stall, 11.5F, 8, 3, 14.5F, 10, 3.75F, "#brush");
+                    box(stall, 11.5F, 7.25F, 3, 14.5F, 8, 3.75F, "#hay_top");
+                }
+                models[hay][brush] = stall;
+            }
+        }
+        getVariantBuilder(Stables.HORSE_STALL.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models[state.getValue(HorseStallBlock.HAY)][state.getValue(HorseStallBlock.BRUSH) ? 1 : 0])
+                .rotationY(yRotation(state.getValue(HorseStallBlock.FACING)))
+                .build());
+        simpleBlockItem(Stables.HORSE_STALL.get(), models[3][1]);
+    }
+
+    /** A heap of hay: hay bale top on top, its side all round. */
+    private static void hay(BlockModelBuilder model, float x1, float y1, float z1, float x2, float y2, float z2) {
+        model.element().from(x1, y1, z1).to(x2, y2, z2)
+                .allFaces((side, face) -> face.texture(side == Direction.UP || side == Direction.DOWN ? "#hay_top" : "#hay_side"))
+                .end();
     }
 
     /**

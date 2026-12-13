@@ -88,6 +88,8 @@ import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.tractor.AttachmentItem;
 import io.github.reiko45.reikosfarming.tractor.AttachmentMenu;
 import io.github.reiko45.reikosfarming.tractor.HarvesterEntity;
+import io.github.reiko45.reikosfarming.tractor.HayBaling;
+import io.github.reiko45.reikosfarming.stable.Stables;
 import io.github.reiko45.reikosfarming.tractor.PlowEntity;
 import io.github.reiko45.reikosfarming.tractor.SeederEntity;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
@@ -587,6 +589,10 @@ public final class ModRegistries {
         // tractor. The Farm Ledger right after the Farmer's Almanac and its Cornucopia, the other books.
         items.add(items.indexOf(PLOW), SeedDrills.ITEM);
         items.add(items.indexOf(SeedCatalog.CORNUCOPIA) + 1, FarmLedger.ITEM);
+        // The Hay Baler right after the Harvester, the other attachment that picks the field, and the Horse Stall right after
+        // the Rabbit Hutch, with the other homes for farm animals.
+        items.add(items.indexOf(HARVESTER) + 1, HayBaling.BALER);
+        items.addAll(items.indexOf(RabbitHutches.RABBIT_HUTCH_ITEM) + 1, Stables.BLOCK_ITEMS);
         // The Silkworm Tray right after the Rabbit Hutch, with the other homes for farm animals. The mulberry cutting and what
         // it gives at the end with the other crops, and the silkworm eggs, cocoons, thread and Silk Cloth right after the
         // cloth the loom weaves.
@@ -667,6 +673,8 @@ public final class ModRegistries {
         Bakery.register(modEventBus);
         SeedDrills.register(modEventBus);
         FarmLedger.register(modEventBus);
+        HayBaling.register(modEventBus);
+        Stables.register(modEventBus);
         Sericulture.register(modEventBus);
         SoyFoods.register(modEventBus);
         Canning.register(modEventBus);

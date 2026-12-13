@@ -56,6 +56,27 @@ public final class SiloColumn {
         return height() * SiloBlockEntity.capacity();
     }
 
+    /** How many more crops fit in the whole silo. */
+    public int cropRoom() {
+        return Math.max(0, capacity() - crops());
+    }
+
+    /**
+     * Puts as many of {@code stack} in as fit, a crop as one crop and a hay bale as nine (only whole
+     * bales go in), and returns how many items went in.
+     */
+    public int insert(ItemStack stack, boolean simulate) {
+        int each = SiloBlockEntity.cropsIn(stack);
+        if (each <= 0) {
+            return 0;
+        }
+        int items = Math.min(stack.getCount(), cropRoom() / each);
+        if (items > 0) {
+            insertCrops(items * each, simulate);
+        }
+        return Math.max(0, items);
+    }
+
     /**
      * Puts up to {@code amount} crops in, each into the block with the fewest, and returns how many
      * fit.

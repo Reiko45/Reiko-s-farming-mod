@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T15:35:04.761307124	Loot Tables
+// 1.21.1	2026-12-13T15:40:21.800738749	Loot Tables
 14277aeecb51cb56738c0190383bf947b48df81b data/reikosfarming/loot_table/blocks/acacia_pantry_shelf.json
 a955164c002dbb2a350de88ccdcc266f70751247 data/reikosfarming/loot_table/blocks/aged_cheese_wheel.json
 ba5544e8f682cab4f3db6b692fe82cc4c52a32a7 data/reikosfarming/loot_table/blocks/aged_goat_cheese_wheel.json
@@ -50,6 +50,7 @@ e87dcc06d5b3c1908900581c2f92bd848867fb12 data/reikosfarming/loot_table/blocks/gl
 050a01adb8a72a47b0ba820d60f5afbf6550baf3 data/reikosfarming/loot_table/blocks/grape_trellis.json
 6f92b21bfb91d0357cfd9841c9f8f379da6e42b9 data/reikosfarming/loot_table/blocks/greenhouse_controller.json
 97a38a747505f6f2583bbccbc1b1386015d83326 data/reikosfarming/loot_table/blocks/greenhouse_glass.json
+5be7c028d80d81ba7d8e43f4755527438b3fc81b data/reikosfarming/loot_table/blocks/horse_stall.json
 582830a8bc75f9c90d534661459efd4a505b3cfe data/reikosfarming/loot_table/blocks/hydroponic_tray.json
 1b84ada3cfcc9322fcd4c9bf2d1fef1eff9394ad data/reikosfarming/loot_table/blocks/ice_box.json
 d374cdfeb8ce6362ac7e4138ca062b3a030c2f2b data/reikosfarming/loot_table/blocks/ice_cream_maker.json

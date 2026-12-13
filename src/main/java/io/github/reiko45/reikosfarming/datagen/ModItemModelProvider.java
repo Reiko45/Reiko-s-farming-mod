@@ -32,6 +32,7 @@ import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.tractor.HayBaling;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.soil.Soils;
@@ -79,6 +80,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModRegistries.PLOW.get());
         basicItem(ModRegistries.SEEDER.get());
         basicItem(ModRegistries.HARVESTER.get());
+        basicItem(HayBaling.BALER.get());
         TractorUpgrades.ITEMS.forEach(item -> basicItem(item.get()));
         basicItem(FarmTrailers.ITEM.get());
         basicItem(FarmWagons.ITEM.get());

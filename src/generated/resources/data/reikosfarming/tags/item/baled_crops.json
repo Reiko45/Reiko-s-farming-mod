@@ -1,0 +1,17 @@
+{
+  "values": [
+    "#c:crops/wheat",
+    {
+      "id": "#c:crops/barley",
+      "required": false
+    },
+    {
+      "id": "#c:crops/oats",
+      "required": false
+    },
+    {
+      "id": "#c:crops/rye",
+      "required": false
+    }
+  ]
+}

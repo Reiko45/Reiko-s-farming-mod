@@ -621,6 +621,11 @@ public final class Config {
             .comment("How many grown rabbits a Rabbit Hutch has room for: only this many of the rabbits that live there leave fur in it.")
             .defineInRange("hutchRabbits", 4, 1, 16);
 
+    public static final ModConfigSpec.IntValue STALL_RADIUS = BUILDER
+            .comment("How far from a Horse Stall a tame horse, donkey or mule moves in, in blocks. The horse that lives at a stall",
+                    "stays this close to it, eats from its manger and is groomed by its brush.")
+            .defineInRange("stallRadius", 3, 1, 8);
+
     public static final ModConfigSpec.IntValue ICE_BOX_CAPACITY = BUILDER
             .comment("How many blocks of ice an Ice Box holds. Packed ice counts as 9 blocks, blue ice as 81.")
             .defineInRange("iceBoxCapacity", 256, 1, 4096);

@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.livestock;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.tractor.HayBaling;
 import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nullable;
@@ -19,7 +20,8 @@ import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * One silo block's crops and feed. While it has crops and room for feed, it turns one crop into one
- * Animal Feed every {@code siloFermentTime} ticks. The contents stay on the item when it is broken.
+ * Animal Feed every {@code siloFermentTime} ticks. A hay bale goes in as nine crops. The contents stay
+ * on the item when it is broken.
  *
  * <p>Hoppers, pipes and players reach the whole column through any of its blocks (see
  * {@link SiloColumn}): crops go in, feed comes out.
@@ -44,9 +46,23 @@ public class SiloBlockEntity extends BlockEntity {
         super(Livestock.SILO_BLOCK_ENTITY.get(), pos, state);
     }
 
-    /** Whether a silo takes this item: any crop in {@code reikosfarming:silo_crops}. */
+    /** Whether a silo takes this item: any crop in {@code reikosfarming:silo_crops}, or a hay bale. */
     public static boolean isSiloCrop(ItemStack stack) {
-        return !stack.isEmpty() && stack.is(Livestock.SILO_CROPS);
+        return cropsIn(stack) > 0;
+    }
+
+    /**
+     * How many crops one of {@code stack} counts as in a silo: one for a crop, {@value HayBaling#FEED_PER_BALE} for a hay
+     * bale (it makes as much feed as the wheat it was baled from), none for anything a silo doesn't take.
+     */
+    public static int cropsIn(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return 0;
+        }
+        if (HayBaling.isHayBale(stack)) {
+            return HayBaling.FEED_PER_BALE;
+        }
+        return stack.is(Livestock.SILO_CROPS) ? 1 : 0;
     }
 
     /** How many crops fit in one block, and how much feed. */
@@ -120,7 +136,7 @@ public class SiloBlockEntity extends BlockEntity {
         for (List<ItemStack> section : List.of(player.getInventory().items, player.getInventory().offhand)) {
             for (ItemStack stack : section) {
                 if (stack.is(item) && isSiloCrop(stack)) {
-                    int moved = column.insertCrops(stack.getCount(), false);
+                    int moved = column.insert(stack, false);
                     stack.shrink(moved);
                     total += moved;
                 }
@@ -210,7 +226,7 @@ public class SiloBlockEntity extends BlockEntity {
             if (slot != CROP_SLOT || column == null || !isSiloCrop(stack)) {
                 return stack;
             }
-            int moved = column.insertCrops(stack.getCount(), simulate);
+            int moved = column.insert(stack, simulate);
             return moved == 0 ? stack : stack.copyWithCount(stack.getCount() - moved);
         }
 
