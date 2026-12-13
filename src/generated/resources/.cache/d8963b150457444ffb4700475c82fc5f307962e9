@@ -1,8 +1,9 @@
-// 1.21.1	2026-12-13T02:20:43.968272711	Item Models: reikosfarming
+// 1.21.1	2026-12-13T03:24:31.129604887	Item Models: reikosfarming
 e526109eb9d01a09866e6ffef5be462bc167729a assets/reikosfarming/models/item/aged_ale.json
 f58e66a242acdf898778f6387ef85394dfbda083 assets/reikosfarming/models/item/aged_cheese.json
 455a424fafe34812622dada4625a7108bafb4564 assets/reikosfarming/models/item/ale.json
 4d80cee53a9bcd1bcd23182b780f7e0f5dcd7227 assets/reikosfarming/models/item/animal_feed.json
+af74b704581578f8177e059f904c69db9b9ccfed assets/reikosfarming/models/item/animal_tonic.json
 a680e797167263055d000f2df477f6ba2e7e6e01 assets/reikosfarming/models/item/baked_butterspud.json
 c1d352c13b338eabadb3638022c819dd7c4f3406 assets/reikosfarming/models/item/beeswax.json
 e710107d9f126b1afe376f95551ffac6ac70050d assets/reikosfarming/models/item/beeswax_candle.json
@@ -28,6 +29,8 @@ c0aeefeb64baa8bfe978312466fd4c5aee54cdf8 assets/reikosfarming/models/item/crop_s
 8f742450027e404cdeca34b5ad3ee610308d72ca assets/reikosfarming/models/item/dried_grain.json
 d5e6771690f487b6fdd2a6dd6e8393cc39c2775e assets/reikosfarming/models/item/dried_herbs.json
 10430f423b83018ab6a8848a59a58e8b161da77e assets/reikosfarming/models/item/dried_tea_leaves.json
+7d79ce394c90d658bf11a334464a9bceabbe0a6a assets/reikosfarming/models/item/duck_egg.json
+63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/reikosfarming/models/item/duck_spawn_egg.json
 5f31bc7b39b23acacdfa63934d2a054b7bc00d00 assets/reikosfarming/models/item/earthworm.json
 ef1a422589cca3ac52d97a65a66cac15d41b28f7 assets/reikosfarming/models/item/emberroot.json
 627b6e44bd35b37ef434ccaec17765d042235b22 assets/reikosfarming/models/item/emberroot_chili.json
@@ -53,6 +56,7 @@ e34ec1312fcaf37bc0946917678475df9a6bed2d assets/reikosfarming/models/item/granol
 6e12c1c788619b0b14785b987e1cc4b1355ebb30 assets/reikosfarming/models/item/grapes.json
 f643b693963f561884d362a046f5100d72223ecf assets/reikosfarming/models/item/green_grape_juice.json
 70d1677558996833421acb42b5914566b6521a41 assets/reikosfarming/models/item/green_grapes.json
+2e8b43137565a6901399ca2958e7808c33f4e131 assets/reikosfarming/models/item/grooming_brush.json
 0e7889ba5ea8b7ef1dd18b9994e27565c74478de assets/reikosfarming/models/item/growth_fertilizer.json
 4466e069e9dbf408eb434466e02e0e878d6420ea assets/reikosfarming/models/item/harvest_sack.json
 7714cc814bb285478433386ad5d21c120542b6f8 assets/reikosfarming/models/item/harvest_sack_tied.json
@@ -86,7 +90,9 @@ fc1368750a52643d1a490947031f03a3f77f395c assets/reikosfarming/models/item/moonbe
 cfc6e587e4cf8cf1c3d5555ece2a7b8cca6403f3 assets/reikosfarming/models/item/pickles.json
 6e1e6397ad3d7c6807ffbaa0cc225b38a6ca9fce assets/reikosfarming/models/item/plow.json
 20156363154b25848c6e50f1d723a55ecaf900ed assets/reikosfarming/models/item/quality_fertilizer.json
+6e7f23bc985ddd32df30f7f9c48ba8366813d598 assets/reikosfarming/models/item/raw_duck.json
 b317e92f93646be5dbec3224f31ce715bb688aa8 assets/reikosfarming/models/item/red_wine.json
+5d86c16894d51ef4c8a1aa4722d7cd79a0c145ba assets/reikosfarming/models/item/roast_duck.json
 273d0a9eee8e4059ae3aa6b1a39d695de8879ce2 assets/reikosfarming/models/item/roasted_coffee_beans.json
 28005ad7e5dfe3363c7a35db371313f8249b6920 assets/reikosfarming/models/item/rosy_hash_browns.json
 17f81fc164f9ecf22a10b42b2b5aa6479ae44718 assets/reikosfarming/models/item/rosy_spud.json

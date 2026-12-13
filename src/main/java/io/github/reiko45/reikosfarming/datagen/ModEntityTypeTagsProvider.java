@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.ReikosFarming;
@@ -26,11 +28,12 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         tag(ModTags.EntityTypes.EATS_ANIMAL_FEED).add(
                 EntityType.COW, EntityType.MOOSHROOM, EntityType.PIG, EntityType.SHEEP, EntityType.CHICKEN,
                 EntityType.RABBIT, EntityType.GOAT, EntityType.HORSE, EntityType.DONKEY, EntityType.LLAMA,
-                EntityType.CAMEL);
+                EntityType.CAMEL, Ducks.ENTITY.get());
         // Fish that breed in a pond with a Fish Feeder.
         tag(FishPonds.POND_FISH).add(EntityType.COD, EntityType.SALMON, EntityType.TROPICAL_FISH, EntityType.PUFFERFISH);
         // Farm animals a working Farm Dog herds into pens. Goats are left out: they think with a brain, which a dog can't drive.
-        tag(FarmDogs.HERDS).add(EntityType.COW, EntityType.MOOSHROOM, EntityType.SHEEP, EntityType.PIG, EntityType.CHICKEN);
+        tag(FarmDogs.HERDS).add(EntityType.COW, EntityType.MOOSHROOM, EntityType.SHEEP, EntityType.PIG, EntityType.CHICKEN,
+                Ducks.ENTITY.get());
         // Animals that raid the crops, which a working Farm Dog chases out of its field.
         tag(FarmDogs.CHASES).add(EntityType.RABBIT, EntityType.FOX);
         // Animals a Shearing Station shears. Not mooshrooms, which shearing turns into cows.
@@ -39,6 +42,10 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         tag(Composting.MAKES_MANURE).add(
                 EntityType.COW, EntityType.MOOSHROOM, EntityType.PIG, EntityType.SHEEP, EntityType.CHICKEN, EntityType.GOAT,
                 EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.LLAMA, EntityType.CAMEL);
+        // Farm animals that get hungry, have moods and fall sick, and give more when they're happy.
+        tag(AnimalCare.CARED_FOR).add(
+                EntityType.COW, EntityType.MOOSHROOM, EntityType.SHEEP, EntityType.GOAT, EntityType.CHICKEN, EntityType.PIG,
+                Ducks.ENTITY.get());
         // The animals that pull a Farm Wagon: ones a player can ride and steer.
         tag(FarmWagons.PULLERS).add(
                 EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.CAMEL, EntityType.SKELETON_HORSE, EntityType.ZOMBIE_HORSE);

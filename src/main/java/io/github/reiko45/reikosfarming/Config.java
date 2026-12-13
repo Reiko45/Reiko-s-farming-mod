@@ -530,6 +530,42 @@ public final class Config {
             .comment("How far a Farm Bell is heard, in blocks: Farm Golems and tame Farm Dogs this close go to work or home when it rings.")
             .defineInRange("farmBellRadius", 32, 4, 128);
 
+    public static final ModConfigSpec.BooleanValue ANIMAL_CARE = BUILDER
+            .comment("Farm animals get hungry, have moods and can fall sick. Happy, well-fed ones lay extra eggs, grow extra wool and",
+                    "give silver or gold quality milk; sick ones give none until they're better. Off: animals work as in vanilla.")
+            .define("animalCare", true);
+
+    public static final ModConfigSpec.BooleanValue ANIMAL_SICKNESS = BUILDER
+            .comment("Unhappy farm animals can fall sick (they sneeze, move slowly and give no eggs, milk or wool until they're better).",
+                    "Off: animals still get hungry and have moods, but never fall sick. Nothing ever dies of it either way.")
+            .define("animalSickness", true);
+
+    public static final ModConfigSpec.IntValue ANIMAL_HUNGER_TIME = BUILDER
+            .comment("Ticks a full farm animal takes to go hungry with nothing to eat. 24000 is a Minecraft day. Animals on grass (or",
+                    "ducks on water) graze and stay fed; a Feeding Trough feeds the rest.")
+            .defineInRange("animalHungerTime", 24000, 1200, 240000);
+
+    public static final ModConfigSpec.DoubleValue ANIMAL_SICKNESS_CHANCE = BUILDER
+            .comment("Chance, every five seconds, that an unhappy farm animal falls sick. At 0.004 one stays well about 20 minutes on average.")
+            .defineInRange("animalSicknessChance", 0.004, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue ANIMAL_RECOVERY_TIME = BUILDER
+            .comment("Ticks a sick farm animal takes to get better by itself, as long as it isn't hungry. 24000 is a Minecraft day.",
+                    "An Animal Tonic cures it at once.")
+            .defineInRange("animalRecoveryTime", 24000, 1200, 240000);
+
+    public static final ModConfigSpec.IntValue ANIMAL_CROWD_LIMIT = BUILDER
+            .comment("A farm animal with this many others pressed round it (within a block and a half) feels crowded and gets unhappy.")
+            .defineInRange("animalCrowdLimit", 5, 1, 64);
+
+    public static final ModConfigSpec.IntValue DUCK_HOUSE_RADIUS = BUILDER
+            .comment("How far from a Duck House ducks lay their eggs in it instead of on the ground, in blocks.")
+            .defineInRange("duckHouseRadius", 8, 1, 16);
+
+    public static final ModConfigSpec.IntValue DUCK_PEST_RADIUS = BUILDER
+            .comment("How far a duck looks for crops with bugs on them to eat the bugs off, in blocks.")
+            .defineInRange("duckPestRadius", 8, 2, 16);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

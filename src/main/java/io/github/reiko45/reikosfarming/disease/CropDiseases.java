@@ -5,12 +5,17 @@ import io.github.reiko45.reikosfarming.feature.Scarecrows;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.soil.RichSoil;
 import io.github.reiko45.reikosfarming.tags.ModTags;
+import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
+import java.util.ArrayList;
+import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.Level;
@@ -18,6 +23,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.BonemealEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -77,6 +84,30 @@ public final class CropDiseases {
 
     public static boolean isSick(Level level, BlockPos pos) {
         return enabled() && getAffliction(level, pos) != null;
+    }
+
+    /**
+     * The crops in {@code area} that have {@code affliction}, in no particular order. Only loaded chunks are looked at,
+     * and only their list of sick crops, so it's cheap however big the area.
+     */
+    public static List<BlockPos> afflictedIn(ServerLevel level, AABB area, Affliction affliction) {
+        List<BlockPos> found = new ArrayList<>();
+        for (int cx = SectionPos.blockToSectionCoord(Mth.floor(area.minX)); cx <= SectionPos.blockToSectionCoord(Mth.floor(area.maxX)); cx++) {
+            for (int cz = SectionPos.blockToSectionCoord(Mth.floor(area.minZ)); cz <= SectionPos.blockToSectionCoord(Mth.floor(area.maxZ)); cz++) {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+                CropHealth health = chunk == null ? null : chunk.getExistingDataOrNull(ModRegistries.CROP_HEALTH);
+                if (health == null || health.isEmpty()) {
+                    continue;
+                }
+                for (Long2ObjectMap.Entry<Affliction> entry : health.afflictions().long2ObjectEntrySet()) {
+                    BlockPos pos = BlockPos.of(entry.getLongKey());
+                    if (entry.getValue() == affliction && area.contains(Vec3.atCenterOf(pos))) {
+                        found.add(pos);
+                    }
+                }
+            }
+        }
+        return found;
     }
 
     /** Whether a Sprayer's protection still covers the crop at {@code pos}. */

@@ -2,6 +2,9 @@
   "values": {
     "minecraft:egg": {
       "entity": "minecraft:chicken"
+    },
+    "reikosfarming:duck_egg": {
+      "entity": "reikosfarming:duck"
     }
   }
 }

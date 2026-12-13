@@ -1,0 +1,23 @@
+{
+  "entity.duck.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.duck.ambient",
+    "sounds": [
+      "reikosfarming:entity/duck/quack1",
+      "reikosfarming:entity/duck/quack2",
+      "reikosfarming:entity/duck/quack3"
+    ]
+  },
+  "entity.duck.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.duck.hurt",
+    "sounds": [
+      "reikosfarming:entity/duck/hurt1",
+      "reikosfarming:entity/duck/hurt2"
+    ]
+  },
+  "entity.duck.death": {
+    "subtitle": "subtitles.reikosfarming.entity.duck.death",
+    "sounds": [
+      "reikosfarming:entity/duck/death"
+    ]
+  }
+}
