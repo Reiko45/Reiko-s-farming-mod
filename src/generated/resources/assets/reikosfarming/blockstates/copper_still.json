@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/copper_still",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/copper_still"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/copper_still",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/copper_still",
+      "y": 270
+    }
+  }
+}

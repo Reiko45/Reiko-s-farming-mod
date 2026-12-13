@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.cellar;
 
 import io.github.reiko45.reikosfarming.brewing.AleCaskBlock;
+import io.github.reiko45.reikosfarming.distillery.SpiritCaskBlock;
 import io.github.reiko45.reikosfarming.dairy.AgedCheeseWheelBlock;
 import io.github.reiko45.reikosfarming.dairy.CheeseWheelBlock;
 import io.github.reiko45.reikosfarming.ferment.FermentationCrockBlock;
@@ -36,7 +37,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * @param walls       how many solid blocks around it count at all (whole blocks with no block entity)
  * @param cheese      Cheese Wheels in the room, aged ones too
  * @param crocks      Fermentation Crocks in the room
- * @param casks       Ale Casks in the room
+ * @param casks       Ale Casks and Spirit Casks in the room
  * @param shelves     Cellar Shelves in the room
  */
 public record CellarScan(CellarStatus status, Problem problem, @Nullable BlockPos at, LongSet inside, LongSet around,
@@ -145,7 +146,7 @@ public record CellarScan(CellarStatus status, Problem problem, @Nullable BlockPo
                 cheese++;
             } else if (state.getBlock() instanceof FermentationCrockBlock) {
                 crocks++;
-            } else if (state.getBlock() instanceof AleCaskBlock) {
+            } else if (state.getBlock() instanceof AleCaskBlock || state.getBlock() instanceof SpiritCaskBlock) {
                 casks++;
             } else if (state.getBlock() instanceof CellarShelfBlock) {
                 shelves++;

@@ -32,8 +32,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * The root cellar: a cool room under the earth where the harvest keeps.
  *
  * <p>A Cellar Thermometer hung in a sealed room of earth and stone tells whether it's a root cellar (see
- * {@link CellarScan}). In one, Cheese Wheels age and Fermentation Crocks and Ale Casks ferment faster ({@code rootCellarAgingSpeed}),
- * on top of the boost any dark place gives them, and root crops kept on Cellar Shelves slowly cure to silver quality.
+ * {@link CellarScan}). In one, Cheese Wheels age, Fermentation Crocks and Ale Casks ferment and Spirit Casks age faster
+ * ({@code rootCellarAgingSpeed}), on top of the boost any dark place gives them, and root crops kept on Cellar Shelves
+ * slowly cure to silver quality.
  */
 public final class RootCellars {
     public static final DeferredBlock<CellarThermometerBlock> THERMOMETER = ModRegistries.BLOCKS.register("cellar_thermometer",

@@ -49,6 +49,8 @@
     "reikosfarming:molasses",
     "reikosfarming:sprouted_grain",
     "reikosfarming:malt",
-    "reikosfarming:spent_grain"
+    "reikosfarming:spent_grain",
+    "reikosfarming:fruit_mash",
+    "reikosfarming:grain_mash"
   ]
 }

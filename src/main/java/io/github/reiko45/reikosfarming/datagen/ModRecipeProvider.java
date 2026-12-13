@@ -7,6 +7,8 @@ import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.smokehouse.SmokehouseRecipe;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
+import io.github.reiko45.reikosfarming.distillery.Distilling;
+import io.github.reiko45.reikosfarming.distillery.DistillingRecipe;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.dyeing.DyePlant;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
@@ -523,6 +525,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         teaAndCoffee(output);
         canePressing(output);
         brewing(output);
+        distilling(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -1280,6 +1283,48 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(Brewing.SPENT_GRAIN.get())
                 .unlockedBy("has_spent_grain", has(Brewing.SPENT_GRAIN.get()))
                 .save(output, ReikosFarming.id("animal_feed_from_spent_grain"));
+    }
+
+    /**
+     * The distillery: the Copper Still and Spirit Cask, Fruit Mash and Grain Mash from the Fermentation Crock, and what the
+     * still distils. HarvestCraft 2 has no spirits; its fruit and grain go into the mash through the tags.
+     */
+    private static void distilling(RecipeOutput output) {
+        // A copper pot with its neck and lyne arm running off to the side.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Distilling.COPPER_STILL_ITEM.get())
+                .pattern(" CC")
+                .pattern("C C")
+                .pattern("CCC")
+                .define('C', Tags.Items.INGOTS_COPPER)
+                .unlockedBy("has_wine", has(Fermentation.WINES))
+                .unlockedBy("has_fruit_mash", has(Distilling.FRUIT_MASH.get()))
+                .unlockedBy("has_grain_mash", has(Distilling.GRAIN_MASH.get()))
+                .save(output);
+        // A barrel charred inside, bound with iron.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Distilling.SPIRIT_CASK_ITEM.get())
+                .pattern("IKI")
+                .pattern("SBS")
+                .define('I', Tags.Items.NUGGETS_IRON)
+                .define('K', Items.CHARCOAL)
+                .define('B', Items.BARREL)
+                .define('S', ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_copper_still", has(Distilling.COPPER_STILL_ITEM.get()))
+                .unlockedBy("has_spirit", has(Distilling.SPIRITS))
+                .save(output);
+        // Fruit with a sweetener, or grain with a Malt, ferments in brine into mash; plain fruit would only sour into vinegar.
+        ferment(output, "fruit_mash", Ingredient.of(Distilling.MASH_FRUITS), Ingredient.of(Distilling.MASH_SWEETENERS), true,
+                VEGETABLE_TIME, Distilling.FRUIT_MASH.get());
+        ferment(output, "grain_mash", Ingredient.of(Distilling.MASH_GRAINS), Ingredient.of(Brewing.BREWING_MALTS), true,
+                VEGETABLE_TIME, Distilling.GRAIN_MASH.get());
+        // Three wine distil into a bottle of Brandy, four of either mash into Schnapps or Moonshine.
+        distil(output, "brandy", Ingredient.of(Fermentation.WINES), 3, Distilling.BRANDY.get());
+        distil(output, "schnapps", Ingredient.of(Distilling.FRUIT_MASH.get()), 4, Distilling.SCHNAPPS.get());
+        distil(output, "moonshine", Ingredient.of(Distilling.GRAIN_MASH.get()), 4, Distilling.MOONSHINE.get());
+    }
+
+    /** A Copper Still recipe, {@code distilling/<name>}: {@code count} of {@code wash} distil into a bottle of {@code spirit}. */
+    private static void distil(RecipeOutput output, String name, Ingredient wash, int count, ItemLike spirit) {
+        output.accept(ReikosFarming.id("distilling/" + name), new DistillingRecipe(wash, count, new ItemStack(spirit)), null);
     }
 
     private static TagKey<Item> commonTag(String path) {
