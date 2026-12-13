@@ -8,6 +8,7 @@ import io.github.reiko45.reikosfarming.tractor.AttachmentEntity;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import io.github.reiko45.reikosfarming.tractor.HayBaling;
+import io.github.reiko45.reikosfarming.tractor.SnowPlows;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import net.minecraft.client.KeyMapping;
@@ -23,12 +24,12 @@ import org.lwjgl.glfw.GLFW;
 
 /**
  * Tractor attachments and upgrades on the client: their models, the seeder's and harvester's screens, the key that
- * lowers and raises attachments from the tractor's seat, and the one that works its Front Loader.
+ * lowers and raises attachments from the tractor's seat, and the one that works its Front Loader or Snow Plow.
  */
 public final class AttachmentClient {
     public static final KeyMapping TOGGLE_ATTACHMENT = new KeyMapping(AttachmentControls.KEY_NAME, KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, AttachmentControls.KEY_CATEGORY);
-    /** Works the tractor's Front Loader: lowers, raises or tips its bucket. */
+    /** Works the tractor's Front Loader (lowers, raises or tips its bucket), or lowers and raises its Snow Plow. */
     public static final KeyMapping USE_LOADER = new KeyMapping(FrontLoaders.KEY_NAME, KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, AttachmentControls.KEY_CATEGORY);
 
@@ -52,6 +53,7 @@ public final class AttachmentClient {
         event.registerLayerDefinition(CabModel.LAYER, CabModel::createBodyLayer);
         event.registerLayerDefinition(WorkLightsModel.LAYER, WorkLightsModel::createBodyLayer);
         event.registerLayerDefinition(FrontLoaderModel.LAYER, FrontLoaderModel::createBodyLayer);
+        event.registerLayerDefinition(SnowPlowModel.LAYER, SnowPlowModel::createBodyLayer);
     }
 
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -71,6 +73,7 @@ public final class AttachmentClient {
         event.registerEntityRenderer(TractorUpgrades.CAB_ENTITY.get(), RoofUpgradeRenderers.Cab::new);
         event.registerEntityRenderer(TractorUpgrades.WORK_LIGHTS_ENTITY.get(), RoofUpgradeRenderers.WorkLights::new);
         event.registerEntityRenderer(FrontLoaders.ENTITY.get(), FrontLoaderRenderer::new);
+        event.registerEntityRenderer(SnowPlows.ENTITY.get(), SnowPlowRenderer::new);
     }
 
     /** The seeder's seed box, the harvester's bin and the baler's bale chamber open in the vanilla chest screen. */

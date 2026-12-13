@@ -56,6 +56,8 @@ import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.drill.SeedDrills;
 import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
 import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
+import io.github.reiko45.reikosfarming.tractor.SnowPlows;
+import io.github.reiko45.reikosfarming.scythe.Scythes;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
@@ -84,6 +86,8 @@ public final class ModItemModelProvider extends ItemModelProvider {
         handheldItem(ModRegistries.GOLDEN_SICKLE.get());
         handheldItem(ModRegistries.DIAMOND_SICKLE.get());
         handheldItem(ModRegistries.NETHERITE_SICKLE.get());
+        // Scythes are held like a tool too, but drawn longer in the hands: they're two-handed.
+        Scythes.ALL.forEach(scythe -> scythe(scythe.get()));
         basicItem(ModRegistries.WATERING_CAN.get());
         basicItem(ModRegistries.SEED_BAG.get());
         basicItem(ModRegistries.FARMERS_ALMANAC.get());
@@ -105,6 +109,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(SeedDrills.ITEM.get());
         basicItem(Wheelbarrows.ITEM.get());
         basicItem(FrontLoaders.ITEM.get());
+        basicItem(SnowPlows.ITEM.get());
         basicItem(FarmLedger.ITEM.get());
         basicItem(FarmGolems.ITEM.get());
         spawnEggItem(FarmDogs.SPAWN_EGG.get());
@@ -224,6 +229,26 @@ public final class ModItemModelProvider extends ItemModelProvider {
                     .texture("layer0", modLoc("item/" + kind.getSerializedName() + "_liquid"))
                     .texture("layer1", modLoc("item/" + kind.getSerializedName() + "_overlay"));
         }
+    }
+
+    /**
+     * A scythe: held like a tool, but drawn bigger in the hands than a sickle, from the end of its snath, so its long blade
+     * reaches out past the player.
+     */
+    private void scythe(net.minecraft.world.item.Item scythe) {
+        String name = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(scythe).getPath();
+        withExistingParent(name, mcLoc("item/handheld"))
+                .texture("layer0", modLoc("item/" + name))
+                .transforms()
+                .transform(net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)
+                .rotation(0.0F, -90.0F, 55.0F).translation(0.0F, 8.0F, 3.0F).scale(1.6F).end()
+                .transform(net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_LEFT_HAND)
+                .rotation(0.0F, 90.0F, -55.0F).translation(0.0F, 8.0F, 3.0F).scale(1.6F).end()
+                .transform(net.minecraft.world.item.ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
+                .rotation(0.0F, -90.0F, 25.0F).translation(1.13F, 4.2F, 1.5F).scale(0.9F).end()
+                .transform(net.minecraft.world.item.ItemDisplayContext.FIRST_PERSON_LEFT_HAND)
+                .rotation(0.0F, 90.0F, -25.0F).translation(1.13F, 4.2F, 1.5F).scale(0.9F).end()
+                .end();
     }
 
     /** An item drawn from two textures: {@code item/<name>} under {@code item/<name>_overlay}. */

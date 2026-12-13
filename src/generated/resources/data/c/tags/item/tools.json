@@ -3,6 +3,10 @@
     "reikosfarming:iron_sickle",
     "reikosfarming:golden_sickle",
     "reikosfarming:diamond_sickle",
-    "reikosfarming:netherite_sickle"
+    "reikosfarming:netherite_sickle",
+    "reikosfarming:iron_scythe",
+    "reikosfarming:golden_scythe",
+    "reikosfarming:diamond_scythe",
+    "reikosfarming:netherite_scythe"
   ]
 }
