@@ -1,0 +1,287 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#drum"
+        },
+        "east": {
+          "texture": "#end"
+        },
+        "north": {
+          "texture": "#drum"
+        },
+        "south": {
+          "texture": "#drum"
+        },
+        "up": {
+          "texture": "#drum"
+        },
+        "west": {
+          "texture": "#end"
+        }
+      },
+      "from": [
+        3.5,
+        4,
+        5.928932
+      ],
+      "to": [
+        12.5,
+        14,
+        10.071068
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#drum"
+        },
+        "east": {
+          "texture": "#end"
+        },
+        "north": {
+          "texture": "#drum"
+        },
+        "south": {
+          "texture": "#drum"
+        },
+        "up": {
+          "texture": "#drum"
+        },
+        "west": {
+          "texture": "#end"
+        }
+      },
+      "from": [
+        3.5,
+        6.928932,
+        3
+      ],
+      "to": [
+        12.5,
+        11.071068,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#drum"
+        },
+        "east": {
+          "texture": "#end"
+        },
+        "north": {
+          "texture": "#drum"
+        },
+        "south": {
+          "texture": "#drum"
+        },
+        "up": {
+          "texture": "#drum"
+        },
+        "west": {
+          "texture": "#end"
+        }
+      },
+      "from": [
+        3.6,
+        4,
+        5.928932
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "x",
+        "origin": [
+          8,
+          9,
+          8
+        ]
+      },
+      "to": [
+        12.4,
+        14,
+        10.071068
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#drum"
+        },
+        "east": {
+          "texture": "#end"
+        },
+        "north": {
+          "texture": "#drum"
+        },
+        "south": {
+          "texture": "#drum"
+        },
+        "up": {
+          "texture": "#drum"
+        },
+        "west": {
+          "texture": "#end"
+        }
+      },
+      "from": [
+        3.6,
+        6.928932,
+        3
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "x",
+        "origin": [
+          8,
+          9,
+          8
+        ]
+      },
+      "to": [
+        12.4,
+        11.071068,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#hatch"
+        },
+        "east": {
+          "texture": "#hatch"
+        },
+        "north": {
+          "texture": "#hatch"
+        },
+        "south": {
+          "texture": "#hatch"
+        },
+        "up": {
+          "texture": "#hatch"
+        },
+        "west": {
+          "texture": "#hatch"
+        }
+      },
+      "from": [
+        6,
+        14,
+        6.5
+      ],
+      "to": [
+        10,
+        14.5,
+        9.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        }
+      },
+      "from": [
+        0.5,
+        8,
+        7
+      ],
+      "to": [
+        15.5,
+        10,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        }
+      },
+      "from": [
+        15.5,
+        5,
+        7.5
+      ],
+      "to": [
+        16.5,
+        10,
+        8.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#handle"
+        },
+        "east": {
+          "texture": "#handle"
+        },
+        "north": {
+          "texture": "#handle"
+        },
+        "south": {
+          "texture": "#handle"
+        },
+        "up": {
+          "texture": "#handle"
+        },
+        "west": {
+          "texture": "#handle"
+        }
+      },
+      "from": [
+        16.5,
+        5,
+        7.25
+      ],
+      "to": [
+        18.5,
+        6.5,
+        8.75
+      ]
+    }
+  ],
+  "textures": {
+    "drum": "reikosfarming:block/turning_bin_drum",
+    "end": "reikosfarming:block/turning_bin_end",
+    "handle": "minecraft:block/stripped_spruce_log",
+    "hatch": "minecraft:block/dark_oak_planks",
+    "iron": "minecraft:block/anvil",
+    "particle": "reikosfarming:block/turning_bin_drum"
+  }
+}

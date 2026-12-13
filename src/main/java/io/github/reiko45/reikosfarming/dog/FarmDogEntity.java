@@ -7,6 +7,7 @@ import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -51,6 +52,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -89,7 +91,8 @@ import net.neoforged.neoforge.event.EventHooks;
  *       somewhere, on a lead or being ridden are left alone.</li>
  * </ol>
  * With nothing to do it potters about where it was told to work. On a lead it stops work, and where the lead comes off
- * becomes its new spot. Like wolves, it heals on meat, breeds with meat, and wears a collar its owner can dye.
+ * becomes its new spot. A Farm Bell calls it home to sit at its spot, and sends it back to work there. Like wolves, it
+ * heals on meat, breeds with meat, and wears a collar its owner can dye.
  */
 public class FarmDogEntity extends TamableAnimal {
     /** How far up and down from its spot its field reaches. */
@@ -100,6 +103,8 @@ public class FarmDogEntity extends TamableAnimal {
     public static final int BARK_ANIMATION = 8;
     /** How long it keeps trying to shut a gate that something's standing in, in ticks. */
     private static final int GATE_PATIENCE = 600;
+    /** How close to its spot it sits down when a Farm Bell calls it home. */
+    private static final double HOME_REACH = 1.5;
 
     public static final byte ACTION_NONE = 0;
     public static final byte ACTION_SNIFFING = 1;
@@ -110,11 +115,13 @@ public class FarmDogEntity extends TamableAnimal {
     private static final EntityDataAccessor<Integer> DATA_COLLAR = SynchedEntityData.defineId(FarmDogEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Byte> DATA_ACTION = SynchedEntityData.defineId(FarmDogEntity.class, EntityDataSerializers.BYTE);
 
-    /** What its owner last told it to do. */
+    /** What its owner (or a Farm Bell) last told it to do. */
     public enum Mode {
         SIT("sit"),
         FOLLOW("follow"),
-        WORK("work");
+        WORK("work"),
+        /** Called home by a Farm Bell: it goes back to its spot and sits there. Right-clicking doesn't pick it. */
+        HOME("home");
 
         private final String name;
 
@@ -135,8 +142,13 @@ public class FarmDogEntity extends TamableAnimal {
             return SIT;
         }
 
+        /** What a right-click tells it next: stay, follow, work, and round again. Called home, it follows next. */
         Mode next() {
-            return values()[(ordinal() + 1) % values().length];
+            return switch (this) {
+                case SIT, HOME -> FOLLOW;
+                case FOLLOW -> WORK;
+                case WORK -> SIT;
+            };
         }
     }
 
@@ -178,15 +190,16 @@ public class FarmDogEntity extends TamableAnimal {
         goalSelector.addGoal(2, new SitWhenOrderedToGoal(this) {
             @Override
             public boolean canUse() {
-                return isTame() && mode == Mode.SIT && !isInWaterOrBubble() && onGround();
+                return isTame() && sitsNow() && !isInWaterOrBubble() && onGround();
             }
 
             @Override
             public boolean canContinueToUse() {
-                return mode == Mode.SIT;
+                return sitsNow();
             }
         });
         goalSelector.addGoal(3, new FarmDogWorkGoal(this));
+        goalSelector.addGoal(3, new GoHomeGoal());
         goalSelector.addGoal(4, new FollowOwnerGoal(this, 1.0, 10.0F, 2.0F) {
             @Override
             public boolean canUse() {
@@ -236,6 +249,46 @@ public class FarmDogEntity extends TamableAnimal {
         if (mode != Mode.WORK) {
             letGatesGo();
         }
+    }
+
+    /** True when told to stay, or once it's home after a Farm Bell called it there. */
+    private boolean sitsNow() {
+        return mode == Mode.SIT || mode == Mode.HOME && isOrderedToSit();
+    }
+
+    // ---- the Farm Bell
+
+    /** A Farm Bell sends it to work: back to its spot's field, or where it stands if it never had one. */
+    public void callToWork() {
+        mode = Mode.WORK;
+        setOrderedToSit(false);
+        setInSittingPose(false);
+        jumping = false;
+        getNavigation().stop();
+        setTarget(null);
+        setHome(home != null ? home : blockPosition());
+    }
+
+    /** A Farm Bell calls it home: it shuts the gates it opened, goes back to its spot and sits there. */
+    public void callHome() {
+        if (mode == Mode.HOME) {
+            return;
+        }
+        mode = Mode.HOME;
+        setOrderedToSit(false);
+        setInSittingPose(false);
+        getNavigation().stop();
+        setTarget(null);
+        if (home == null) {
+            home = blockPosition().immutable(); // never told to work: it sits where it is
+        }
+        clearRestriction();
+        letGatesGo();
+    }
+
+    /** True once it's back at its spot. */
+    public boolean isAtHome() {
+        return home != null && distanceToSqr(Vec3.atBottomCenterOf(home)) <= HOME_REACH * HOME_REACH;
     }
 
     /** True while it's looking after the farm: tame, grown up, told to work, and not on a lead. */
@@ -476,6 +529,10 @@ public class FarmDogEntity extends TamableAnimal {
             if (mode == Mode.WORK && home == null) {
                 setHome(blockPosition()); // one summoned already working
             }
+            if (mode == Mode.HOME && !isOrderedToSit() && onGround() && (home == null || isAtHome())) {
+                setOrderedToSit(true); // home: sit down and wait for the bell
+                getNavigation().stop();
+            }
             if (!isWorking() && getAction() != ACTION_NONE) {
                 setAction(ACTION_NONE);
             }
@@ -548,6 +605,7 @@ public class FarmDogEntity extends TamableAnimal {
             case FOLLOW -> Component.translatable("dog.reikosfarming.mode.follow", getDisplayName());
             case WORK -> isBaby() ? Component.translatable("dog.reikosfarming.mode.work_puppy", getDisplayName())
                     : Component.translatable("dog.reikosfarming.mode.work", getDisplayName(), FarmDogs.fieldRadius());
+            case HOME -> Component.translatable("dog.reikosfarming.mode.home", getDisplayName());
         };
     }
 
@@ -713,6 +771,54 @@ public class FarmDogEntity extends TamableAnimal {
         for (Tag entry : tag.getList("OpenGates", Tag.TAG_COMPOUND)) {
             CompoundTag gate = (CompoundTag) entry;
             gatesToShut.put(BlockPos.of(gate.getLong("Gate")), new GateToShut(BlockPos.of(gate.getLong("Trough")), giveUpAt));
+        }
+    }
+
+    /** Called home by a Farm Bell, it walks back to its spot (and sits down there, see {@link #aiStep}). */
+    private final class GoHomeGoal extends Goal {
+        private static final int MAX_REPATHS = 8;
+        private int repaths;
+
+        GoHomeGoal() {
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            return isTame() && mode == Mode.HOME && home != null && !isOrderedToSit() && !isLeashed() && !isAtHome();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return mode == Mode.HOME && home != null && !isOrderedToSit() && !isLeashed() && !isAtHome() && repaths <= MAX_REPATHS;
+        }
+
+        @Override
+        public void start() {
+            repaths = 0;
+            walkHome();
+        }
+
+        @Override
+        public void tick() {
+            if (getNavigation().isDone() && (onGround() || isInLiquid())) {
+                repaths++;
+                walkHome();
+            }
+        }
+
+        @Override
+        public void stop() {
+            getNavigation().stop();
+            if (repaths > MAX_REPATHS && mode == Mode.HOME) {
+                setOrderedToSit(true); // can't get home from here: it waits where it is
+            }
+        }
+
+        private void walkHome() {
+            if (home != null) {
+                getNavigation().moveTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, 1.1);
+            }
         }
     }
 }

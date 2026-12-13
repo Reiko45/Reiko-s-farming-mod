@@ -35,6 +35,10 @@ import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.maple.SapBoilerBlock;
 import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
 import io.github.reiko45.reikosfarming.oil.OilPressBlock;
+import io.github.reiko45.reikosfarming.bell.FarmBellBlock;
+import io.github.reiko45.reikosfarming.bell.FarmBells;
+import io.github.reiko45.reikosfarming.compost.Composting;
+import io.github.reiko45.reikosfarming.compost.TurningBinBlock;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
 import io.github.reiko45.reikosfarming.ferment.FermentationCrockBlock;
@@ -88,6 +92,7 @@ import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.CandleCakeBlock;
 import net.minecraft.world.level.block.FarmBlock;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
+import net.neoforged.neoforge.client.model.generators.ModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
@@ -303,6 +308,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         treeTap();
         sapBoiler();
         oilPress();
+        turningBin();
+        farmBell();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -1379,6 +1386,147 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .rotationY(yRotation(state.getValue(OilPressBlock.FACING)))
                 .build(), OilPressBlock.PRESSING);
         simpleBlockItem(OilPressing.OIL_PRESS.get(), press);
+    }
+
+    /**
+     * Turning Bin: an eight-sided drum of slats bound with iron, on an axle between two A-frame stands, with a crank on the
+     * right. The stand is the block model; the drum, axle and crank turn, so {@code TurningBinRenderer} draws them from
+     * {@code turning_bin_drum}. The item shows both.
+     */
+    private void turningBin() {
+        var stand = models().getBuilder("turning_bin")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/stripped_spruce_log"))
+                .texture("frame", mcLoc("block/stripped_spruce_log"));
+        turningBinStand(stand);
+        var drum = models().getBuilder("turning_bin_drum")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/turning_bin_drum"));
+        turningBinDrum(drum);
+        var item = itemModels().getBuilder("turning_bin")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/stripped_spruce_log"))
+                .texture("frame", mcLoc("block/stripped_spruce_log"));
+        turningBinStand(item);
+        turningBinDrum(item);
+        getVariantBuilder(Composting.TURNING_BIN.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(stand)
+                .rotationY(yRotation(state.getValue(TurningBinBlock.FACING)))
+                .build(), TurningBinBlock.HOT, TurningBinBlock.WIND, TurningBinBlock.POWERED);
+    }
+
+    /** The two A-frame stands, each two legs leaning in to a bearing block, with a rail along the ground between their feet. */
+    private static <T extends ModelBuilder<T>> void turningBinStand(T model) {
+        for (float x : new float[] {1.5F, 13.0F}) {
+            for (float lean : new float[] {22.5F, -22.5F}) {
+                model.element().from(x, -1, 7.25F).to(x + 1.5F, 9, 8.75F)
+                        .rotation().angle(lean).axis(Direction.Axis.X).origin(x + 0.75F, 9, 8).end()
+                        .allFaces((side, face) -> face.texture("#frame"))
+                        .end();
+            }
+            model.element().from(x - 0.25F, 8, 6.5F).to(x + 1.75F, 11, 9.5F).allFaces((side, face) -> face.texture("#frame")).end();
+            model.element().from(x, 0, 3).to(x + 1.5F, 1.5F, 13)
+                    .allFaces((side, face) -> {
+                        face.texture("#frame");
+                        if (side == Direction.DOWN) {
+                            face.cullface(side);
+                        }
+                    })
+                    .end();
+        }
+    }
+
+    /**
+     * The drum about its axle (nine pixels up, through the middle): four bands of slats, two of them turned 45 degrees, that
+     * together make an eight-sided drum; a hatch on top; the iron axle; and the crank sticking out on the right.
+     */
+    private <T extends ModelBuilder<T>> void turningBinDrum(T model) {
+        model.texture("drum", modLoc("block/turning_bin_drum"))
+                .texture("end", modLoc("block/turning_bin_end"))
+                .texture("hatch", mcLoc("block/dark_oak_planks"))
+                .texture("iron", mcLoc("block/anvil"))
+                .texture("handle", mcLoc("block/stripped_spruce_log"));
+        float half = 5.0F * (float) Math.tan(Math.PI / 8.0); // half a side of an eight-sided drum five pixels to each flat
+        float[][] bands = {{4, 14, 8 - half, 8 + half}, {9 - half, 9 + half, 3, 13}};
+        for (int turned = 0; turned < 2; turned++) {
+            // The turned bands stop a hair short of the ends, so their end faces don't fight the others'.
+            float inset = turned * 0.1F;
+            for (float[] band : bands) {
+                var element = model.element().from(3.5F + inset, band[0], band[2]).to(12.5F - inset, band[1], band[3])
+                        .allFaces((side, face) -> face.texture(side.getAxis() == Direction.Axis.X ? "#end" : "#drum"));
+                if (turned == 1) {
+                    element.rotation().angle(45.0F).axis(Direction.Axis.X).origin(8, 9, 8).end();
+                }
+                element.end();
+            }
+        }
+        model.element().from(6, 14, 6.5F).to(10, 14.5F, 9.5F).allFaces((side, face) -> face.texture("#hatch")).end();
+        model.element().from(0.5F, 8, 7).to(15.5F, 10, 9).allFaces((side, face) -> face.texture("#iron")).end();
+        model.element().from(15.5F, 5, 7.5F).to(16.5F, 10, 8.5F).allFaces((side, face) -> face.texture("#iron")).end();
+        model.element().from(16.5F, 5, 7.25F).to(18.5F, 6.5F, 8.75F).allFaces((side, face) -> face.texture("#handle")).end();
+    }
+
+    /**
+     * Farm Bell: two dark posts on feet, with a yoke across their tops. The bell hangs from the yoke, with its clapper and a
+     * pull rope below; it swings, so {@code FarmBellRenderer} draws it from {@code farm_bell_bell}. The item shows both.
+     */
+    private void farmBell() {
+        var frame = models().getBuilder("farm_bell")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/stripped_dark_oak_log"))
+                .texture("post", mcLoc("block/stripped_dark_oak_log"))
+                .texture("beam", mcLoc("block/dark_oak_planks"));
+        farmBellFrame(frame);
+        var bell = models().getBuilder("farm_bell_bell")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/farm_bell_iron"));
+        farmBellBell(bell);
+        var item = itemModels().getBuilder("farm_bell")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/stripped_dark_oak_log"))
+                .texture("post", mcLoc("block/stripped_dark_oak_log"))
+                .texture("beam", mcLoc("block/dark_oak_planks"));
+        farmBellFrame(item);
+        farmBellBell(item);
+        getVariantBuilder(FarmBells.FARM_BELL.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(frame)
+                .rotationY(yRotation(state.getValue(FarmBellBlock.FACING)))
+                .build(), FarmBellBlock.POWERED);
+    }
+
+    private static <T extends ModelBuilder<T>> void farmBellFrame(T model) {
+        for (float x : new float[] {1.5F, 12.5F}) {
+            model.element().from(x, 0, 7).to(x + 2, 14, 9).allFaces((side, face) -> face.texture("#post")).end();
+            model.element().from(x - 1, 0, 5.5F).to(x + 3, 1.5F, 10.5F)
+                    .allFaces((side, face) -> {
+                        face.texture("#post");
+                        if (side == Direction.DOWN) {
+                            face.cullface(side);
+                        }
+                    })
+                    .end();
+        }
+        model.element().from(0.5F, 14, 6.5F).to(15.5F, 16, 9.5F)
+                .allFaces((side, face) -> {
+                    face.texture("#beam");
+                    if (side == Direction.UP) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+    }
+
+    /** The bell, hanging from the yoke by a strap: crown, body and flared lip, the clapper under it, and the pull rope. */
+    private <T extends ModelBuilder<T>> void farmBellBell(T model) {
+        model.texture("bell", modLoc("block/farm_bell_iron"))
+                .texture("iron", mcLoc("block/anvil"))
+                .texture("rope", modLoc("block/rope"));
+        model.element().from(7.25F, 12, 7.25F).to(8.75F, 14, 8.75F).allFaces((side, face) -> face.texture("#iron")).end();
+        model.element().from(6, 11, 6).to(10, 12, 10).allFaces((side, face) -> face.texture("#bell")).end();
+        model.element().from(5, 6.5F, 5).to(11, 11, 11).allFaces((side, face) -> face.texture("#bell")).end();
+        model.element().from(4, 5, 4).to(12, 6.5F, 12).allFaces((side, face) -> face.texture("#bell")).end();
+        model.element().from(7.25F, 4, 7.25F).to(8.75F, 5, 8.75F).allFaces((side, face) -> face.texture("#iron")).end();
+        model.element().from(7.75F, 0.5F, 7.75F).to(8.25F, 4, 8.25F).allFaces((side, face) -> face.texture("#rope")).end();
     }
 
     /** Flax and cotton in the field, the Weaving Loom and rope. */

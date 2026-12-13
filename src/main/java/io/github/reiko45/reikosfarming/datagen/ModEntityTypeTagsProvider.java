@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.pond.FishPonds;
@@ -30,5 +31,9 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         tag(FarmDogs.HERDS).add(EntityType.COW, EntityType.MOOSHROOM, EntityType.SHEEP, EntityType.PIG, EntityType.CHICKEN);
         // Animals that raid the crops, which a working Farm Dog chases out of its field.
         tag(FarmDogs.CHASES).add(EntityType.RABBIT, EntityType.FOX);
+        // Grown farm animals that leave Manure round a Feeding Trough.
+        tag(Composting.MAKES_MANURE).add(
+                EntityType.COW, EntityType.MOOSHROOM, EntityType.PIG, EntityType.SHEEP, EntityType.CHICKEN, EntityType.GOAT,
+                EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.LLAMA, EntityType.CAMEL);
     }
 }
