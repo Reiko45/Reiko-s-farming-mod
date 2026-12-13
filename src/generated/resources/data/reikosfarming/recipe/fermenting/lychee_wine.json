@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/lycheejuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:lychee_wine"
+  },
+  "time": 4800
+}

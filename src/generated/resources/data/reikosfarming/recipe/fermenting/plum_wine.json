@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/plumjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:plum_wine"
+  },
+  "time": 4800
+}

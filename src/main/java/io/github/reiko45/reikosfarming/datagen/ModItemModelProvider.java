@@ -53,6 +53,7 @@ import io.github.reiko45.reikosfarming.mill.Milling;
 import io.github.reiko45.reikosfarming.icehouse.IceHouse;
 import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
+import io.github.reiko45.reikosfarming.winery.Winery;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
@@ -133,6 +134,10 @@ public final class ModItemModelProvider extends ItemModelProvider {
         Smokehouse.GOODS.forEach(item -> basicItem(item.get()));
         basicItem(Milling.FLOUR.get());
         Fermentation.GOODS.forEach(item -> basicItem(item.get()));
+        // The winery's wines, cider, perry and juices.
+        Winery.WINES.forEach(item -> basicItem(item.get()));
+        Winery.CIDER_GOODS.forEach(item -> basicItem(item.get()));
+        Winery.JUICES.forEach(item -> basicItem(item.get()));
         // Flax and cotton, their seeds, and the cloth. The Harvest Sack shows a knot when it's tied shut.
         Textiles.CROPS.forEach(item -> basicItem(item.get()));
         basicItem(Textiles.LINEN.get());

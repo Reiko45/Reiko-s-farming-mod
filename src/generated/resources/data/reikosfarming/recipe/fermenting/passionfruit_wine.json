@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/passionfruitjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:passionfruit_wine"
+  },
+  "time": 4800
+}

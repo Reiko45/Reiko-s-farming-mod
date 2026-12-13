@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/candleberryjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:candleberry_wine"
+  },
+  "time": 4800
+}

@@ -73,6 +73,7 @@ import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
+import io.github.reiko45.reikosfarming.winery.Winery;
 import io.github.reiko45.reikosfarming.drill.SeedDrills;
 import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
 import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
@@ -636,6 +637,12 @@ public final class ModRegistries {
         items.addAll(items.indexOf(SoyFoods.TOFU_PRESS_ITEM) + 1, ChocolateMaking.BLOCK_ITEMS);
         items.addAll(items.indexOf(Brewing.AGED_ALE) + 1, Brewing.MEAD_GOODS);
         items.addAll(ChocolateMaking.GOODS);
+        // The winery's juices right after the Green Grape Juice, and its wines, cider and perry right after the White Wine.
+        // Fruit wines of HarvestCraft 2 fruit stay out without that module, and perry without its pears.
+        items.addAll(items.indexOf(Vineyard.GREEN_GRAPE_JUICE) + 1, Winery.JUICES);
+        items.addAll(items.indexOf(Fermentation.WHITE_WINE) + 1, Winery.CIDER_GOODS);
+        items.addAll(items.indexOf(Fermentation.WHITE_WINE) + 1, Winery.WINES);
+        items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
 
@@ -713,6 +720,7 @@ public final class ModRegistries {
         ColdFrames.register(modEventBus);
         MilkingParlor.register(modEventBus);
         LlamaFleece.register(modEventBus);
+        Winery.bootstrap();
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

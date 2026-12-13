@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/breadfruitjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:breadfruit_wine"
+  },
+  "time": 4800
+}

@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/greengrapejuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:rose_wine"
+  },
+  "seasoning": {
+    "tag": "c:crops/grape"
+  },
+  "time": 4800
+}

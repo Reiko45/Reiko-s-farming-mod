@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/guavajuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:guava_wine"
+  },
+  "time": 4800
+}

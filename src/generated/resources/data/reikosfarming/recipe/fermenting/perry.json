@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/pearjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:perry"
+  },
+  "time": 4800
+}

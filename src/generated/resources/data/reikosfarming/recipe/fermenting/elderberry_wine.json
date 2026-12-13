@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/elderberryjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:elderberry_wine"
+  },
+  "time": 4800
+}

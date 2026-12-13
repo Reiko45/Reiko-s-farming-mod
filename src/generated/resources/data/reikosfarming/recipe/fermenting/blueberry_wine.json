@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/blueberryjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:blueberry_wine"
+  },
+  "time": 4800
+}

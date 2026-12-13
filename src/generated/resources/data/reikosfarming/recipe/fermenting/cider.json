@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "reikosfarming:cider_bases"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:cider"
+  },
+  "time": 4800
+}
