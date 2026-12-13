@@ -1,7 +1,13 @@
 {
   "values": {
+    "reikosfarming:black_malt": {
+      "chance": 0.3
+    },
     "reikosfarming:black_truffle": {
       "chance": 0.65
+    },
+    "reikosfarming:brewers_yeast": {
+      "chance": 0.3
     },
     "reikosfarming:butterspud": {
       "chance": 0.65
@@ -96,6 +102,15 @@
     "reikosfarming:indigo_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:koji_rice": {
+      "chance": 0.85
+    },
+    "reikosfarming:koji_starter": {
+      "chance": 0.85
+    },
+    "reikosfarming:lager_yeast": {
+      "chance": 0.3
+    },
     "reikosfarming:madder_root": {
       "chance": 0.65
     },
@@ -141,7 +156,13 @@
     "reikosfarming:popcorn": {
       "chance": 0.85
     },
+    "reikosfarming:rice": {
+      "chance": 0.3
+    },
     "reikosfarming:roasted_coffee_beans": {
+      "chance": 0.3
+    },
+    "reikosfarming:roasted_malt": {
       "chance": 0.3
     },
     "reikosfarming:rosy_spud": {
@@ -177,6 +198,9 @@
     "reikosfarming:sprouted_grain": {
       "chance": 0.3
     },
+    "reikosfarming:steamed_rice": {
+      "chance": 0.85
+    },
     "reikosfarming:sunroot": {
       "chance": 0.65
     },
@@ -202,6 +226,9 @@
       "chance": 0.65
     },
     "reikosfarming:weld_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:wheat_malt": {
       "chance": 0.3
     }
   }

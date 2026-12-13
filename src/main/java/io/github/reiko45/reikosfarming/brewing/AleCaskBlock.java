@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.brewing;
 import com.mojang.serialization.MapCodec;
 import java.util.List;
 import java.util.Locale;
+import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -34,7 +35,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
@@ -42,18 +42,24 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A wooden cask on a cradle, its tap facing out, where wort ferments into ale and the ale ages, and where mead ages too.
+ * A wooden cask on a cradle, its tap facing out, where wort ferments into beer and the beer ages, and where mead and sake age
+ * too.
  *
  * <ul>
  *   <li>Pour in Buckets of Wort from a Brew Kettle (it holds {@code aleCaskCapacity} buckets), or stand it beside the
- *       kettle and the wort runs in by itself. You can add more while it's fermenting.</li>
- *   <li>It ferments into Ale in {@code aleFermentTime} ticks, and the Ale then ages into Aged Ale. Both go twice as fast
- *       in the dark, and faster again in a root cellar.</li>
- *   <li>Right-click with a glass bottle to draw off a bottle of Ale (or Aged Ale, once it has aged). Each bucket fills
+ *       kettle and the wort runs in by itself. You can add more of the same wort while it's fermenting.</li>
+ *   <li>Left alone, the wort ferments with wild yeast into an ale: pale wort into Ale, wheat wort into Wheat Beer, dark wort
+ *       into Porter and black wort into Stout. Pitch Brewer's Yeast into it (right-click with it) and it ferments twice as
+ *       fast; pitch Lager Yeast instead and it becomes Lager, Dark Lager or Black Lager, which only ferment and age somewhere
+ *       cold. Each finished bucket leaves a yeast to skim off with an empty hand.</li>
+ *   <li>It ferments in {@code aleFermentTime} ticks, and the beer then ages. Both go twice as fast in the dark, and faster
+ *       again in a root cellar.</li>
+ *   <li>Right-click with a glass bottle to draw off a bottle of beer (aged, once it has aged). Each bucket fills
  *       {@value AleCaskBlockEntity#BOTTLES_PER_BUCKET} bottles.</li>
- *   <li>Or pour in bottles of Mead from a Fermentation Crock instead: it ages into Aged Mead the way ale ages, and a honey
- *       mark on the head shows it's mead. A cask holds ale or mead, not both.</li>
- *   <li>Break it and it keeps its ale, so a full cask can be carried into the cellar.</li>
+ *   <li>Or pour in bottles of Mead from a Fermentation Crock instead: it ages into Aged Mead the way beer ages. Bottles of Rice
+ *       Wine settle into Sake the way wort ferments, and the Sake then ages into Aged Sake. A cask holds one brew at a time,
+ *       and a chalk mark on its head shows which.</li>
+ *   <li>Break it and it keeps what's in it, so a full cask can be carried into the cellar.</li>
  * </ul>
  */
 public class AleCaskBlock extends BaseEntityBlock {
@@ -61,19 +67,19 @@ public class AleCaskBlock extends BaseEntityBlock {
     /** Which way the tap faces. */
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<Stage> STAGE = EnumProperty.create("stage", Stage.class);
-    /** Whether it holds mead rather than ale: the chalk mark on the head is a honeycomb. */
-    public static final BooleanProperty MEAD = BooleanProperty.create("mead");
+    /** Which beer, mead or sake it holds: each has its own chalk mark on the head once it's ready. */
+    public static final EnumProperty<Brew> BREW = EnumProperty.create("brew", Brew.class);
 
     private static final VoxelShape SHAPE_NORTH_SOUTH = box(1, 0, 1, 15, 15, 15);
 
     /** How far along the ale is: the brewer's chalk mark on the cask head shows it. */
     public enum Stage implements StringRepresentable {
         EMPTY,
-        /** Wort, fermenting into ale. */
+        /** Wort, fermenting into beer (or rice wine settling into sake). */
         FERMENTING,
-        /** Ale (or Mead), ready to drink and ageing. */
+        /** Beer (or mead or sake), ready to drink and ageing. */
         ALE,
-        /** Aged Ale (or Aged Mead). */
+        /** Aged beer (or mead or sake). */
         AGED;
 
         @Override
@@ -84,7 +90,7 @@ public class AleCaskBlock extends BaseEntityBlock {
 
     public AleCaskBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(STAGE, Stage.EMPTY).setValue(MEAD, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(STAGE, Stage.EMPTY).setValue(BREW, Brew.ALE));
     }
 
     @Override
@@ -94,16 +100,16 @@ public class AleCaskBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, STAGE, MEAD);
+        builder.add(FACING, STAGE, BREW);
     }
 
-    /** Tap toward the placer; a cask carried with ale in it shows its mark straight away. */
+    /** Tap toward the placer; a cask carried with a brew in it shows its mark straight away. */
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         CaskContents contents = context.getItemInHand().getOrDefault(Brewing.CASK_CONTENTS.get(), CaskContents.EMPTY);
         return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite())
-                .setValue(STAGE, contents.isEmpty() ? Stage.EMPTY : contents.stage())
-                .setValue(MEAD, !contents.isEmpty() && contents.mead());
+                .setValue(STAGE, contents.isDry() ? Stage.EMPTY : contents.stage())
+                .setValue(BREW, contents.isDry() ? Brew.ALE : contents.brew());
     }
 
     @Override
@@ -146,16 +152,20 @@ public class AleCaskBlock extends BaseEntityBlock {
         if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof AleCaskBlockEntity cask)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION; // see useWithoutItem
         }
-        if (stack.is(Brewing.WORT_BUCKET.get())) {
+        String key = "block.reikosfarming.ale_cask.";
+        Wort wort = Wort.ofBucket(stack);
+        if (wort != null) {
             if (!level.isClientSide()) {
-                if (cask.addWort()) {
+                if (cask.addWort(wort)) {
                     player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
                     level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 0.9F);
                 } else {
-                    player.displayClientMessage(cask.isMead() ? Component.translatable("block.reikosfarming.ale_cask.not_while_mead")
-                            : cask.getStage() == Stage.ALE || cask.getStage() == Stage.AGED
-                            ? Component.translatable("block.reikosfarming.ale_cask.not_while_ale")
-                            : Component.translatable("block.reikosfarming.ale_cask.full", AleCaskBlockEntity.capacity()), true);
+                    player.displayClientMessage(cask.getStage() == Stage.EMPTY || cask.getStage() == Stage.FERMENTING && cask.getBrew().wort() == wort
+                            ? Component.translatable(key + "full", AleCaskBlockEntity.capacity())
+                            : cask.isMead() ? Component.translatable(key + "not_while_mead")
+                            : cask.getBrew() == Brew.SAKE ? Component.translatable(key + "not_while_sake")
+                            : cask.getStage() == Stage.FERMENTING ? Component.translatable(key + "other_wort", name(cask.getBrew().young()))
+                            : Component.translatable(key + "not_while_ale"), true);
                 }
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
@@ -168,17 +178,44 @@ public class AleCaskBlock extends BaseEntityBlock {
                 } else {
                     String refusal = cask.getStage() == Stage.EMPTY || cask.getStage() == Stage.ALE && cask.isMead() ? "full"
                             : cask.isMead() ? "mead_aged" : "not_while_ale_for_mead";
-                    player.displayClientMessage(Component.translatable("block.reikosfarming.ale_cask." + refusal, AleCaskBlockEntity.capacity()),
-                            true);
+                    player.displayClientMessage(Component.translatable(key + refusal, AleCaskBlockEntity.capacity()), true);
+                }
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
+        if (stack.is(SakeBrewing.RICE_WINE.get())) {
+            if (!level.isClientSide()) {
+                if (cask.addRiceWine()) {
+                    player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
+                    level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 0.9F);
+                } else {
+                    boolean sake = cask.getBrew() == Brew.SAKE;
+                    String refusal = cask.getStage() == Stage.EMPTY || cask.getStage() == Stage.FERMENTING && sake ? "full"
+                            : sake ? "sake_settled" : "not_while_other_for_sake";
+                    player.displayClientMessage(Component.translatable(key + refusal, AleCaskBlockEntity.capacity()), true);
+                }
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
+        boolean lagerYeast = stack.is(Brewing.LAGER_YEAST.get());
+        if (lagerYeast || stack.is(Brewing.BREWERS_YEAST.get())) {
+            if (!level.isClientSide()) {
+                AleCaskBlockEntity.Pitch pitch = cask.pitch(lagerYeast);
+                if (pitch == AleCaskBlockEntity.Pitch.PITCHED) {
+                    stack.consume(1, player);
+                    level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.6F, 1.3F);
+                    player.displayClientMessage(Component.translatable(key + "yeast.pitched", name(cask.getBrew().young())), true);
+                } else {
+                    player.displayClientMessage(Component.translatable(key + "yeast." + pitch.name().toLowerCase(Locale.ROOT)), true);
                 }
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
         if (stack.is(Items.GLASS_BOTTLE)) {
             if (!level.isClientSide()) {
-                ItemStack ale = cask.drawOff();
-                if (!ale.isEmpty()) {
-                    player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, ale));
+                ItemStack drawn = cask.drawOff();
+                if (!drawn.isEmpty()) {
+                    player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, drawn));
                     level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 0.9F);
                 } else {
                     player.displayClientMessage(status(cask), true);
@@ -189,13 +226,20 @@ public class AleCaskBlock extends BaseEntityBlock {
         return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
     }
 
+    /** An empty hand skims off the yeast waiting in the cask, if there is some; otherwise it reads the cask. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof AleCaskBlockEntity cask)) {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide()) {
-            player.displayClientMessage(status(cask), true);
+            List<ItemStack> yeast = cask.skimYeast();
+            if (!yeast.isEmpty()) {
+                yeast.forEach(stack -> player.getInventory().placeItemBackInInventory(stack));
+                level.playSound(null, pos, SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.BLOCKS, 0.6F, 1.4F);
+            } else {
+                player.displayClientMessage(status(cask), true);
+            }
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
@@ -204,19 +248,35 @@ public class AleCaskBlock extends BaseEntityBlock {
     public static Component status(AleCaskBlockEntity cask) {
         String key = "block.reikosfarming.ale_cask.";
         int percent = Math.round(cask.fraction() * 100);
-        String drink = cask.isMead() ? "mead." : "";
+        Brew brew = cask.getBrew();
         Component status = switch (cask.getStage()) {
             case EMPTY -> Component.translatable(key + "empty");
-            case FERMENTING -> Component.translatable(key + "fermenting", cask.getBottles(), percent);
-            case ALE -> Component.translatable(key + drink + "ale", cask.getBottles(), percent);
-            case AGED -> Component.translatable(key + drink + "aged", cask.getBottles());
+            case FERMENTING -> brew == Brew.SAKE ? Component.translatable(key + "settling", cask.getBottles(), percent)
+                    : Component.translatable(key + "fermenting", cask.getBottles(), name(brew.young()), percent);
+            case ALE -> Component.translatable(key + "ready", name(brew.young()), cask.getBottles(), name(brew.aged()), percent);
+            case AGED -> Component.translatable(key + "aged", name(brew.aged()), cask.getBottles());
         };
         if (cask.getStage() == Stage.FERMENTING || cask.getStage() == Stage.ALE) {
-            String where = cask.inRootCellar() && cask.inCellar() ? "root_cellar" : cask.inRootCellar() ? "root_cellar_bright"
-                    : cask.inCellar() ? "dark" : "bright";
-            status = status.copy().append(" ").append(Component.translatable(key + "where." + where));
+            if (cask.tooWarm()) {
+                status = status.copy().append(" ").append(Component.translatable(key + "too_warm"));
+            } else {
+                String where = cask.inRootCellar() && cask.inCellar() ? "root_cellar" : cask.inRootCellar() ? "root_cellar_bright"
+                        : cask.inCellar() ? "dark" : "bright";
+                status = status.copy().append(" ").append(Component.translatable(key + "where." + where));
+            }
+            if (cask.getStage() == Stage.FERMENTING && brew.isBeer() && !cask.isPitched()) {
+                status = status.copy().append(" ").append(Component.translatable(key + "wild_yeast"));
+            }
+        }
+        int yeast = cask.getBrewersYeast() + cask.getLagerYeast();
+        if (yeast > 0) {
+            status = status.copy().append(" ").append(Component.translatable(key + "yeast_waiting", yeast));
         }
         return status;
+    }
+
+    private static Component name(Item item) {
+        return item.getDescription();
     }
 
     // --- Comparators read how full it is
@@ -237,9 +297,14 @@ public class AleCaskBlock extends BaseEntityBlock {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         CaskContents contents = stack.get(Brewing.CASK_CONTENTS.get());
-        if (contents != null && !contents.isEmpty()) {
-            tooltip.add(Component.translatable("block.reikosfarming.ale_cask.holds." + (contents.mead() ? "mead." : "")
-                    + contents.stage().getSerializedName(), contents.bottles()).withStyle(ChatFormatting.GOLD));
+        if (contents != null && !contents.isDry()) {
+            Brew brew = contents.brew();
+            Component line = switch (contents.stage()) {
+                case FERMENTING -> Component.translatable("block.reikosfarming.ale_cask.holds.fermenting", name(brew.young()), contents.bottles());
+                case AGED -> Component.translatable("block.reikosfarming.ale_cask.holds.ready", name(brew.aged()), contents.bottles());
+                default -> Component.translatable("block.reikosfarming.ale_cask.holds.ready", name(brew.young()), contents.bottles());
+            };
+            tooltip.add(line.copy().withStyle(ChatFormatting.GOLD));
         }
         tooltip.add(Component.translatable("block.reikosfarming.ale_cask.hint").withStyle(ChatFormatting.GRAY));
     }

@@ -14,6 +14,8 @@ import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.soy.SoybeanCropBlock;
 import io.github.reiko45.reikosfarming.corn.CornCropBlock;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.sake.RiceCropBlock;
+import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -107,6 +109,9 @@ public final class Almanac {
             }
             if (block instanceof CornCropBlock && CornDrying.harvestCraftReplaces()) {
                 continue; // and its own corn
+            }
+            if (block instanceof RiceCropBlock && SakeBrewing.harvestCraftReplaces()) {
+                continue; // and its own rice
             }
             ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
             int stages = crop.getMaxAge() + 1;

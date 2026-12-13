@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "minecraft:wool_carpets"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    " C ",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:koji_tray"
+  }
+}
