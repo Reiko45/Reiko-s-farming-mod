@@ -191,6 +191,10 @@ public final class AlmanacBook {
         // the Pasta Maker, which a windmill turns the same way.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.dye_vat")) + 1, Component.translatable(KEY + "tools.silkworms"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.pasta_maker")) + 1, Component.translatable(KEY + "tools.tofu_press"));
+        // The Milking Machine right after the Shearing Station, the other machine that looks after a pen by itself, and llama
+        // fiber right after it: the station shears llamas too.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.shearing_station")) + 1,
+                List.of(Component.translatable(KEY + "tools.milking_machine"), Component.translatable(KEY + "tools.llama_fiber")));
         // The Wheelbarrow right before the Seed Drill, the other cart pushed by hand, and the tractor's Front Loader right after
         // the Hay Baler, whose bales it moves about.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seed_drill")), Component.translatable(KEY + "tools.wheelbarrow"));

@@ -760,6 +760,26 @@ public final class Config {
             .comment("Right-clicks on its crank it takes to grind and press one batch in a Tofu Press by hand.")
             .defineInRange("tofuPressHandTurns", 6, 1, 64);
 
+    public static final ModConfigSpec.IntValue MILKING_MACHINE_RADIUS = BUILDER
+            .comment("How far a Milking Machine's hose reaches to each side, in blocks: 4 milks the cows and goats in a 9x9 parlor,",
+                    "on its own level and one block up or down.")
+            .defineInRange("milkingMachineRadius", 4, 1, 8);
+
+    public static final ModConfigSpec.IntValue MILKING_MACHINE_INTERVAL = BUILDER
+            .comment("Ticks between the animals a Milking Machine milks, one at a time. 60 is three seconds.")
+            .defineInRange("milkingMachineInterval", 60, 1, 1200);
+
+    public static final ModConfigSpec.IntValue COW_MILK_REST_TIME = BUILDER
+            .comment("Ticks a cow (or mooshroom) a Milking Machine milked rests before the machine milks it again. Grazing (one Animal",
+                    "Feed, from a Feeding Trough or by hand) ends it at once. Milking a cow by hand is as it always was. Goats rest",
+                    "for goatMilkRefillTime instead, however they were milked. 6000 is five minutes.")
+            .defineInRange("cowMilkRestTime", 6000, 0, 240000);
+
+    public static final ModConfigSpec.IntValue LLAMA_FLEECE_REGROW_TIME = BUILDER
+            .comment("Ticks a shorn llama's fleece takes to grow back by itself. A hay bale by hand, or grazing (one Animal Feed,",
+                    "from a Feeding Trough or by hand), grows it back at once. 12000 is ten minutes.")
+            .defineInRange("llamaFleeceRegrowTime", 12000, 1, 240000);
+
     public static final ModConfigSpec.IntValue CHOCOLATE_GRINDER_TIME = BUILDER
             .comment("Ticks a Chocolate Grinder takes to grind one batch (two roasted cocoa beans or cocoa butter) with a Windmill or",
                     "Water Wheel turning it at full speed, like a Tofu Press.")

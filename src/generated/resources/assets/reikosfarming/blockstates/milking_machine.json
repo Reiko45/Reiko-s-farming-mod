@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,milk=0": {
+      "model": "reikosfarming:block/milking_machine",
+      "y": 90
+    },
+    "facing=east,milk=1": {
+      "model": "reikosfarming:block/milking_machine_milk1",
+      "y": 90
+    },
+    "facing=east,milk=2": {
+      "model": "reikosfarming:block/milking_machine_milk2",
+      "y": 90
+    },
+    "facing=north,milk=0": {
+      "model": "reikosfarming:block/milking_machine"
+    },
+    "facing=north,milk=1": {
+      "model": "reikosfarming:block/milking_machine_milk1"
+    },
+    "facing=north,milk=2": {
+      "model": "reikosfarming:block/milking_machine_milk2"
+    },
+    "facing=south,milk=0": {
+      "model": "reikosfarming:block/milking_machine",
+      "y": 180
+    },
+    "facing=south,milk=1": {
+      "model": "reikosfarming:block/milking_machine_milk1",
+      "y": 180
+    },
+    "facing=south,milk=2": {
+      "model": "reikosfarming:block/milking_machine_milk2",
+      "y": 180
+    },
+    "facing=west,milk=0": {
+      "model": "reikosfarming:block/milking_machine",
+      "y": 270
+    },
+    "facing=west,milk=1": {
+      "model": "reikosfarming:block/milking_machine_milk1",
+      "y": 270
+    },
+    "facing=west,milk=2": {
+      "model": "reikosfarming:block/milking_machine_milk2",
+      "y": 270
+    }
+  }
+}

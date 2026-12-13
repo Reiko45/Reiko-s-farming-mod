@@ -22,6 +22,9 @@ import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import net.minecraft.world.item.DyeColor;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import io.github.reiko45.reikosfarming.textiles.WeavingRecipe;
+import io.github.reiko45.reikosfarming.llama.LlamaFleece;
+import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
+import net.minecraft.core.component.DataComponentPredicate;
 import io.github.reiko45.reikosfarming.vineyard.PressingRecipe;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
@@ -629,6 +632,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         chocolate(output);
         canning(output);
         pantryShelves(output);
+        milkingParlor(output);
+        llamaFiber(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -639,6 +644,68 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('L', Tags.Items.LEATHERS)
                 .unlockedBy("has_leather", has(Tags.Items.LEATHERS))
                 .save(output);
+    }
+
+    /**
+     * The Milking Machine, and Milk Bottles: a bucket of milk pours into four bottles (the bucket comes back), and four bottles
+     * pour back into a bucket (the bottles come back); the same for goat milk. With HarvestCraft 2 Food Core a bottle pours into
+     * two Fresh Milk, a quarter of what its bucket does.
+     */
+    private static void milkingParlor(RecipeOutput output) {
+        // A steel pail (a bucket between two iron ingots) with a pump on its lid (a piston) and two rubber hoses (dried kelp).
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, MilkingParlor.MILKING_MACHINE_ITEM.get())
+                .pattern("KPK")
+                .pattern("IBI")
+                .define('K', Items.DRIED_KELP)
+                .define('P', Items.PISTON)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('B', Items.BUCKET)
+                .unlockedBy("has_milk", has(Tags.Items.BUCKETS_MILK))
+                .save(output);
+        RecipeOutput foodCore = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE));
+        bottleMilk(output, foodCore, Items.MILK_BUCKET, MilkingParlor.MILK_BOTTLE.get(), "milk");
+        bottleMilk(output, foodCore, Dairy.GOAT_MILK_BUCKET.get(), MilkingParlor.GOAT_MILK_BOTTLE.get(), "goat_milk");
+    }
+
+    private static void bottleMilk(RecipeOutput output, RecipeOutput foodCore, Item bucket, Item bottle, String name) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, bottle, MilkingParlor.BOTTLES_PER_BUCKET)
+                .requires(bucket)
+                .requires(Items.GLASS_BOTTLE, MilkingParlor.BOTTLES_PER_BUCKET)
+                .unlockedBy("has_" + name + "_bucket", has(bucket))
+                .save(output, ReikosFarming.id(name + "_bottles_from_bucket"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, bucket)
+                .requires(bottle, MilkingParlor.BOTTLES_PER_BUCKET)
+                .requires(Items.BUCKET)
+                .unlockedBy("has_" + name + "_bottle", has(bottle))
+                .save(output, ReikosFarming.id(name + "_bucket_from_bottles"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "freshmilkitem"), 2)
+                .requires(bottle)
+                .unlockedBy("has_" + name + "_bottle", has(bottle))
+                .save(foodCore, ReikosFarming.id("fresh_milk_from_" + name + "_bottle"));
+    }
+
+    /**
+     * What Llama Fiber makes: two weave into a Llama Cloth on the Weaving Loom (in the fiber's colour), and four spin into a
+     * block of wool of their colour (natural fiber into white wool).
+     */
+    private static void llamaFiber(RecipeOutput output) {
+        output.accept(ReikosFarming.id("weaving/llama_cloth"), new WeavingRecipe(Ingredient.of(LlamaFleece.LLAMA_FIBER.get()),
+                LlamaFleece.FIBER_PER_CLOTH, WeavingRecipe.DEFAULT_PASSES, new ItemStack(LlamaFleece.LLAMA_CLOTH.get())), null);
+        // Natural fiber only (strictly: no colour on it), so a coloured fiber never matches this and its colour's recipe both.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.WHITE_WOOL)
+                .requires(DataComponentIngredient.of(true, DataComponentPredicate.EMPTY, LlamaFleece.LLAMA_FIBER.get()), LlamaFleece.FIBER_PER_WOOL)
+                .group("wool_from_llama_fiber")
+                .unlockedBy("has_llama_fiber", has(LlamaFleece.LLAMA_FIBER.get()))
+                .save(output, ReikosFarming.id("white_wool_from_llama_fiber"));
+        for (DyeColor color : DyeColor.values()) {
+            Item wool = BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(color.getName() + "_wool"));
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, wool)
+                    .requires(DataComponentIngredient.of(false, Dyeing.DYE_COLOR.get(), color, LlamaFleece.LLAMA_FIBER.get()),
+                            LlamaFleece.FIBER_PER_WOOL)
+                    .group("wool_from_llama_fiber")
+                    .unlockedBy("has_llama_fiber", has(LlamaFleece.LLAMA_FIBER.get()))
+                    .save(output, ReikosFarming.id(color.getName() + "_wool_from_" + color.getName() + "_llama_fiber"));
+        }
     }
 
     /**
@@ -1659,7 +1726,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         // Dyed cloth stands in for wool of its colour: six and a stick make a banner, three on three planks a bed.
         for (DyeColor color : DyeColor.values()) {
             Ingredient cloth = DataComponentIngredient.of(false, Dyeing.DYE_COLOR.get(), color, Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get(),
-                    Textiles.WOOLEN_CLOTH.get(), Sericulture.SILK_CLOTH.get());
+                    Textiles.WOOLEN_CLOTH.get(), Sericulture.SILK_CLOTH.get(), LlamaFleece.LLAMA_CLOTH.get());
             Item banner = BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(color.getName() + "_banner"));
             Item bed = BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(color.getName() + "_bed"));
             ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, banner)

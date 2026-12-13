@@ -37,6 +37,7 @@ import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.shearing.Shearing;
+import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
@@ -134,6 +135,8 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         // The Butter Churn and the Cheese Press are wood.
         tag(BlockTags.MINEABLE_WITH_AXE).add(Dairy.BUTTER_CHURN.get(), Dairy.CHEESE_PRESS.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(Shearing.SHEARING_STATION.get());
+        // The Milking Machine is steel: a pickaxe takes it up.
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(MilkingParlor.MILKING_MACHINE.get());
         // Fertilized farmland is farmland: dug with a shovel, and farmer villagers plant on it.
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(Fertilizers.FERTILIZED_FARMLAND.get());
         tag(Tags.Blocks.VILLAGER_FARMLANDS).add(Fertilizers.FERTILIZED_FARMLAND.get());
