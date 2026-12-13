@@ -12,6 +12,9 @@ import io.github.reiko45.reikosfarming.client.SeedDrillModel;
 import io.github.reiko45.reikosfarming.stable.Stables;
 import io.github.reiko45.reikosfarming.client.SeedDrillRenderer;
 import io.github.reiko45.reikosfarming.drill.SeedDrills;
+import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
+import io.github.reiko45.reikosfarming.client.WheelbarrowModel;
+import io.github.reiko45.reikosfarming.client.WheelbarrowRenderer;
 import io.github.reiko45.reikosfarming.client.TurningBinRenderer;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import net.neoforged.neoforge.client.event.ModelEvent;
@@ -184,6 +187,11 @@ public final class ReikosFarmingClient {
                 event.registerLayerDefinition(SeedDrillModel.LAYER, SeedDrillModel::createBodyLayer));
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerEntityRenderer(SeedDrills.ENTITY.get(), SeedDrillRenderer::new));
+        // The Wheelbarrow's model, with its load heaped in the tub.
+        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
+                event.registerLayerDefinition(WheelbarrowModel.LAYER, WheelbarrowModel::createBodyLayer));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerEntityRenderer(Wheelbarrows.ENTITY.get(), WheelbarrowRenderer::new));
     }
 
     /** A dyed piece's colour on its cloth (layer 0), and a Dye Vat's dye in its water, or the biome's water colour. */

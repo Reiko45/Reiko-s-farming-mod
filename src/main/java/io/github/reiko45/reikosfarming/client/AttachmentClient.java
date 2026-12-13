@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tractor.AttachmentControls;
 import io.github.reiko45.reikosfarming.tractor.AttachmentEntity;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
+import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import io.github.reiko45.reikosfarming.tractor.HayBaling;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
@@ -21,18 +22,22 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * Tractor attachments and upgrades on the client: their models, the seeder's and harvester's screens, and the key that
- * lowers and raises attachments from the tractor's seat.
+ * Tractor attachments and upgrades on the client: their models, the seeder's and harvester's screens, the key that
+ * lowers and raises attachments from the tractor's seat, and the one that works its Front Loader.
  */
 public final class AttachmentClient {
     public static final KeyMapping TOGGLE_ATTACHMENT = new KeyMapping(AttachmentControls.KEY_NAME, KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, AttachmentControls.KEY_CATEGORY);
+    /** Works the tractor's Front Loader: lowers, raises or tips its bucket. */
+    public static final KeyMapping USE_LOADER = new KeyMapping(FrontLoaders.KEY_NAME, KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, AttachmentControls.KEY_CATEGORY);
 
     private AttachmentClient() {
     }
 
     public static void registerKeys(RegisterKeyMappingsEvent event) {
         event.register(TOGGLE_ATTACHMENT);
+        event.register(USE_LOADER);
     }
 
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -46,6 +51,7 @@ public final class AttachmentClient {
         event.registerLayerDefinition(FarmWagonModel.LAYER, FarmWagonModel::createBodyLayer);
         event.registerLayerDefinition(CabModel.LAYER, CabModel::createBodyLayer);
         event.registerLayerDefinition(WorkLightsModel.LAYER, WorkLightsModel::createBodyLayer);
+        event.registerLayerDefinition(FrontLoaderModel.LAYER, FrontLoaderModel::createBodyLayer);
     }
 
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -64,6 +70,7 @@ public final class AttachmentClient {
         event.registerEntityRenderer(FarmWagons.ENTITY.get(), FarmWagonRenderer::new);
         event.registerEntityRenderer(TractorUpgrades.CAB_ENTITY.get(), RoofUpgradeRenderers.Cab::new);
         event.registerEntityRenderer(TractorUpgrades.WORK_LIGHTS_ENTITY.get(), RoofUpgradeRenderers.WorkLights::new);
+        event.registerEntityRenderer(FrontLoaders.ENTITY.get(), FrontLoaderRenderer::new);
     }
 
     /** The seeder's seed box, the harvester's bin and the baler's bale chamber open in the vanilla chest screen. */
@@ -71,6 +78,7 @@ public final class AttachmentClient {
         event.register(ModRegistries.SEEDER_MENU.get(), ContainerScreen::new);
         event.register(ModRegistries.HARVESTER_MENU.get(), ContainerScreen::new);
         event.register(HayBaling.BALER_MENU.get(), ContainerScreen::new);
+        event.register(FrontLoaders.MENU.get(), ContainerScreen::new);
     }
 
     public static void onClientTick(ClientTickEvent.Post event) {
@@ -79,6 +87,11 @@ public final class AttachmentClient {
             // Only from a Farm Tractor's seat; the server checks the rest and says what happened.
             if (mc.player != null && AttachmentEntity.isTractor(mc.player.getVehicle())) {
                 PacketDistributor.sendToServer(new AttachmentControls.ToggleAttachment());
+            }
+        }
+        while (USE_LOADER.consumeClick()) {
+            if (mc.player != null && AttachmentEntity.isTractor(mc.player.getVehicle())) {
+                PacketDistributor.sendToServer(new FrontLoaders.UseLoader());
             }
         }
     }

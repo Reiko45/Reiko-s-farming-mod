@@ -3,6 +3,9 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
+import io.github.reiko45.reikosfarming.cart.Tipping;
+import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
+import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
@@ -52,5 +55,8 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         // The animals that pull a Farm Wagon: ones a player can ride and steer.
         tag(FarmWagons.PULLERS).add(
                 EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.CAMEL, EntityType.SKELETON_HORSE, EntityType.ZOMBIE_HORSE);
+        // The carts a Wheelbarrow or a tractor's Front Loader tips its load into.
+        tag(Tipping.TAKES_LOADS).add(FarmTrailers.ENTITY.get(), FarmWagons.ENTITY.get(), Wheelbarrows.ENTITY.get(),
+                EntityType.CHEST_MINECART, EntityType.HOPPER_MINECART);
     }
 }

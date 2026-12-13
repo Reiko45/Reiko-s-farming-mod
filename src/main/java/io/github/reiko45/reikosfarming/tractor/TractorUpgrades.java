@@ -39,7 +39,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * the {@link ToolboxEntity Tractor Toolbox}, which carries anything, the {@link WingKitItem Wing Kit}, which makes the
  * plow, seeder or harvester work five rows wide, the {@link WorkLightsEntity Work Lights}, which light the field around
  * it at night, and the {@link CabEntity Tractor Cab}, which keeps its driver dry. A tractor takes one of each upgrade,
- * whatever's on its tow ball.
+ * whatever's on its tow ball. The {@link FrontLoaderEntity Front Loader} (see {@link FrontLoaders}) is fitted the same way.
  */
 public final class TractorUpgrades {
     public static final DeferredItem<TractorUpgradeItem> FRONT_TANK = ModRegistries.ITEMS.register("front_tank",
@@ -206,7 +206,7 @@ public final class TractorUpgrades {
         level.addFreshEntity(part);
         stack.consume(1, player);
         level.playSound(null, part.getX(), part.getY(), part.getZ(), SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.NEUTRAL, 1.0F, 0.8F);
-        player.displayClientMessage(Component.translatable(item.getDescriptionId() + ".fitted"), true);
+        player.displayClientMessage(Component.translatable(item.getDescriptionId() + ".fitted", Component.keybind(FrontLoaders.KEY_NAME)), true);
         return true;
     }
 

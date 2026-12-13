@@ -1,13 +1,15 @@
-package io.github.reiko45.reikosfarming.drill;
+package io.github.reiko45.reikosfarming.cart;
 
 import io.github.reiko45.reikosfarming.tractor.AttachmentItem;
 import java.util.List;
+import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -18,15 +20,18 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * A Seed Drill, ready to use: right-click the ground to stand it there, facing the way you look (see
- * {@link SeedDrillEntity}). One that was picked up keeps its seeds, and shows them in the tooltip.
+ * A hand-pushed cart, ready to use (the Seed Drill or the Wheelbarrow): right-click the ground to stand it there, facing
+ * the way you look (see {@link PushCartEntity}). One that was picked up keeps what it carried, and shows it in the tooltip.
  */
-public class SeedDrillItem extends Item {
-    public SeedDrillItem(Properties properties) {
+public class PushCartItem extends Item {
+    private final Supplier<? extends EntityType<? extends PushCartEntity>> entityType;
+
+    public PushCartItem(Properties properties, Supplier<? extends EntityType<? extends PushCartEntity>> entityType) {
         super(properties);
+        this.entityType = entityType;
     }
 
-    /** Stands a drill on the block clicked, facing the way the player looks, its handles towards them. */
+    /** Stands a cart on the block clicked, facing the way the player looks, its handles towards them. */
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
@@ -36,28 +41,28 @@ public class SeedDrillItem extends Item {
             return InteractionResult.SUCCESS;
         }
         Player player = context.getPlayer();
-        SeedDrillEntity drill = SeedDrills.ENTITY.get().create(level);
-        if (drill == null) {
+        PushCartEntity cart = entityType.get().create(level);
+        if (cart == null) {
             return InteractionResult.FAIL;
         }
         float yaw = player != null ? player.getYRot() : 0.0F;
-        drill.moveTo(at.x, at.y, at.z, yaw, 0.0F);
+        cart.moveTo(at.x, at.y, at.z, yaw, 0.0F);
         ItemStack stack = context.getItemInHand();
-        if (!level.noCollision(drill, drill.getBoundingBox())) {
+        if (!level.noCollision(cart, cart.getBoundingBox())) {
             if (player != null) {
                 player.displayClientMessage(Component.translatable("wagon.reikosfarming.no_room", stack.getHoverName()), true);
             }
             return InteractionResult.FAIL;
         }
-        drill.loadFromItem(stack);
-        level.addFreshEntity(drill);
+        cart.loadFromItem(stack);
+        level.addFreshEntity(cart);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.WOOD_PLACE, SoundSource.NEUTRAL, 1.0F, 0.9F);
         level.gameEvent(player, GameEvent.ENTITY_PLACE, at);
         stack.consume(1, player);
         return InteractionResult.CONSUME;
     }
 
-    /** A drill full of seeds doesn't go inside other containers (a shulker box, a bundle). */
+    /** A cart with things in it doesn't go inside other containers (a shulker box, a bundle). */
     @Override
     public boolean canFitInsideContainerItems() {
         return false;

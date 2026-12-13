@@ -32,6 +32,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -190,6 +191,10 @@ public final class AlmanacBook {
         // the Pasta Maker, which a windmill turns the same way.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.dye_vat")) + 1, Component.translatable(KEY + "tools.silkworms"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.pasta_maker")) + 1, Component.translatable(KEY + "tools.tofu_press"));
+        // The Wheelbarrow right before the Seed Drill, the other cart pushed by hand, and the tractor's Front Loader right after
+        // the Hay Baler, whose bales it moves about.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.seed_drill")), Component.translatable(KEY + "tools.wheelbarrow"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hay_baler")) + 1, Component.translatable(KEY + "tools.front_loader"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
@@ -445,14 +450,30 @@ public final class AlmanacBook {
     /**
      * Fits paragraphs onto as few pages as possible. With {@code gaps}, paragraphs are separated
      * by a blank line; without, each starts on the next line (used for the crop pages, so each
-     * crop fits on one page).
+     * crop fits on one page). A paragraph too long for a page runs on over the next ones: the
+     * book screen shows only {@value #PAGE_LINES} lines of a page and cuts off the rest.
      */
     static List<Component> paginate(Font font, List<Component> paragraphs, boolean gaps) {
         List<Component> pages = new ArrayList<>();
         List<Component> current = new ArrayList<>();
         int lines = 0;
         for (Component paragraph : paragraphs) {
-            int height = font.split(paragraph, PAGE_WIDTH).size();
+            List<FormattedCharSequence> wrapped = font.split(paragraph, PAGE_WIDTH);
+            int height = wrapped.size();
+            if (height > PAGE_LINES) {
+                if (!current.isEmpty()) {
+                    pages.add(gaps ? join(current) : joinLines(current));
+                    current = new ArrayList<>();
+                }
+                int start = 0;
+                for (; height - start > PAGE_LINES; start += PAGE_LINES) {
+                    pages.add(text(wrapped.subList(start, start + PAGE_LINES)));
+                }
+                // What's left starts the next page, and the paragraphs after it can follow on.
+                current.add(text(wrapped.subList(start, height)));
+                lines = height - start;
+                continue;
+            }
             int needed = height + (current.isEmpty() || !gaps ? 0 : 1);
             if (!current.isEmpty() && lines + needed > PAGE_LINES) {
                 pages.add(gaps ? join(current) : joinLines(current));
@@ -467,6 +488,31 @@ public final class AlmanacBook {
             pages.add(gaps ? join(current) : joinLines(current));
         }
         return pages;
+    }
+
+    /** Lines already wrapped to the page's width, back as text with their styles (and click events), one under another. */
+    private static Component text(List<FormattedCharSequence> wrapped) {
+        MutableComponent text = Component.empty();
+        for (int i = 0; i < wrapped.size(); i++) {
+            if (i > 0) {
+                text.append("\n");
+            }
+            StringBuilder run = new StringBuilder();
+            Style[] runStyle = {Style.EMPTY};
+            wrapped.get(i).accept((index, style, codePoint) -> {
+                if (!style.equals(runStyle[0]) && !run.isEmpty()) {
+                    text.append(Component.literal(run.toString()).setStyle(runStyle[0]));
+                    run.setLength(0);
+                }
+                runStyle[0] = style;
+                run.appendCodePoint(codePoint);
+                return true;
+            });
+            if (!run.isEmpty()) {
+                text.append(Component.literal(run.toString()).setStyle(runStyle[0]));
+            }
+        }
+        return text;
     }
 
     /** Paragraphs separated by a blank line. */

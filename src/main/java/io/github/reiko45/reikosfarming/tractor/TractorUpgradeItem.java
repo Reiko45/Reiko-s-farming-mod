@@ -13,7 +13,8 @@ import net.minecraft.world.level.Level;
 /**
  * An upgrade for a Farm Tractor, ready to fit: right-click the tractor with it (see {@link TractorUpgrades#fit}). Once
  * on, it's a {@link TractorPartEntity}: the {@link FrontTankEntity Front Tank} or the {@link ToolboxEntity Tractor
- * Toolbox}. One that came off keeps its fuel or what it held, and shows it in the tooltip.
+ * Toolbox}. One that came off keeps its fuel or what it held (a toolbox's things, a Front Loader's load), and shows it in
+ * the tooltip.
  */
 public class TractorUpgradeItem extends Item {
     private final Supplier<? extends EntityType<? extends TractorPartEntity>> entityType;
@@ -42,6 +43,7 @@ public class TractorUpgradeItem extends Item {
                     FrontTankEntity.fuelType().displayName()).withStyle(ChatFormatting.GRAY));
         }
         AttachmentItem.appendContents(stack, tooltip);
-        tooltip.add(Component.translatable(getDescriptionId() + ".hint").withStyle(ChatFormatting.DARK_GRAY));
+        // The Front Loader's hint names the key that works it; the others don't use it.
+        tooltip.add(Component.translatable(getDescriptionId() + ".hint", Component.keybind(FrontLoaders.KEY_NAME)).withStyle(ChatFormatting.DARK_GRAY));
     }
 }
