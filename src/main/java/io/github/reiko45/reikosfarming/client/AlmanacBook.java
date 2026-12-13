@@ -174,6 +174,10 @@ public final class AlmanacBook {
         // Smokehouse, the other block that cooks over a fire.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.cane_press")) + 1, Component.translatable(KEY + "tools.pasta_maker"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.smokehouse")) + 1, Component.translatable(KEY + "tools.bakery_oven"));
+        // The Canning Stove right after the Bakery Oven, the other kitchen block with a firebox, and the Pantry Shelves right after
+        // the root cellar, the other place to keep what the farm puts by.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.bakery_oven")) + 1, Component.translatable(KEY + "tools.canning_stove"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.root_cellar")) + 1, Component.translatable(KEY + "tools.pantry_shelf"));
         // The Seed Drill right before the tractor's Plow: the hand-pushed way to sow rows before there's a tractor. The Farm
         // Ledger last: it keeps account of all of it.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.plow")), Component.translatable(KEY + "tools.seed_drill"));

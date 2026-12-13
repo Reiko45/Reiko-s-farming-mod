@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "tag": "reikosfarming:jams"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:jam_sandwich"
+  }
+}

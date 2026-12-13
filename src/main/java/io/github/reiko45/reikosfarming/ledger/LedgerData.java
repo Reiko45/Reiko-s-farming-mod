@@ -33,7 +33,9 @@ public final class LedgerData implements INBTSerializable<CompoundTag> {
         /** Animal goods: eggs, milk, wool, honey, by item. */
         GOODS("goods"),
         /** Animals raised: babies bred, by entity type. */
-        RAISED("raised");
+        RAISED("raised"),
+        /** Preserves put up: jars of jam, jelly and canned vegetables from a Canning Stove, by item. */
+        PANTRY("pantry");
 
         private final String key;
 

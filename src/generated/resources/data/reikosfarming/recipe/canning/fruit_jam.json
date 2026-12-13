@@ -1,0 +1,20 @@
+{
+  "type": "reikosfarming:canning",
+  "count": 2,
+  "ingredient": {
+    "type": "neoforge:difference",
+    "base": {
+      "tag": "reikosfarming:jam_fruits"
+    },
+    "subtracted": {
+      "tag": "reikosfarming:jam_berries"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:fruit_jam"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:canning_sweeteners"
+  }
+}

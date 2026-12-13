@@ -42,6 +42,7 @@ import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
 import io.github.reiko45.reikosfarming.mill.Milling;
 import io.github.reiko45.reikosfarming.icehouse.IceHouse;
+import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
@@ -153,6 +154,8 @@ public final class ModItemModelProvider extends ItemModelProvider {
         handheldItem(IceHouse.ICE_SAW.get());
         IceHouse.GOODS.forEach(item -> basicItem(item.get()));
         FishTraps.GOODS.forEach(item -> basicItem(item.get()));
+        // The Glass Jar, the jams, jellies and canned goods in it, and the Jam Sandwich.
+        Canning.GOODS.forEach(item -> basicItem(item.get()));
     }
 
     /** An item drawn from two textures: {@code item/<name>} under {@code item/<name>_overlay}. */
