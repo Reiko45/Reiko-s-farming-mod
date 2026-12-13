@@ -8,6 +8,9 @@
     },
     "reikosfarming:olive_oil": {
       "burn_time": 800
+    },
+    "reikosfarming:sunflower_oil": {
+      "burn_time": 800
     }
   }
 }

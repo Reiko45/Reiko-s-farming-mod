@@ -1,6 +1,9 @@
 package io.github.reiko45.reikosfarming.feature;
 
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
+import io.github.reiko45.reikosfarming.mushroomlog.LogMushroom;
+import io.github.reiko45.reikosfarming.peanut.PeanutCropBlock;
+import io.github.reiko45.reikosfarming.peanut.Peanuts;
 import io.github.reiko45.reikosfarming.grainspirits.SorghumCropBlock;
 import io.github.reiko45.reikosfarming.tea.BushKind;
 import io.github.reiko45.reikosfarming.spice.SpiceKind;
@@ -120,6 +123,9 @@ public final class Almanac {
             if (block instanceof SorghumCropBlock && GrainSpirits.harvestCraftReplaces()) {
                 continue; // and its own sorghum
             }
+            if (block instanceof PeanutCropBlock && Peanuts.harvestCraftReplaces()) {
+                continue; // and its own peanut
+            }
             ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
             int stages = crop.getMaxAge() + 1;
             if (id.getNamespace().equals(HarvestCraftCompat.TREES)) {
@@ -187,6 +193,12 @@ public final class Almanac {
                 ReikosFarming.MOD_ID, FortifiedWines.WORMWOOD_CUTTING.get(), FortifiedWines.WORMWOOD.get(), 0, null, "wormwood_plant"));
         Item hops = Brewing.HOPS.get();
         entries.add(new Entry(new ItemStack(hops).getHoverName(), Kind.SPECIAL, ReikosFarming.MOD_ID, hops, hops, 0, null, "hops"));
+        // Shiitake and oyster mushrooms grow on logs in the shade, started by pushing a mushroom into a log: named by the log.
+        for (LogMushroom mushroom : LogMushroom.values()) {
+            String key = mushroom.getSerializedName() + "_log";
+            entries.add(new Entry(Component.translatable("block." + ReikosFarming.MOD_ID + "." + key), Kind.SPECIAL, ReikosFarming.MOD_ID,
+                    mushroom.mushroom(), mushroom.mushroom(), 0, null, key));
+        }
         entries.sort(Comparator.comparing(Entry::sortKey));
         return entries;
     }

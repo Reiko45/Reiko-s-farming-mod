@@ -1,5 +1,8 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
+import io.github.reiko45.reikosfarming.peanut.Peanuts;
+import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.duck.Ducks;
@@ -137,6 +140,16 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(GrainSpirits.SORGHUM, new Compostable(0.3F), false);
         compostables.add(GrainSpirits.QU_CAKE, new Compostable(0.85F), false);
         compostables.add(KombuchaAndKvass.KOMBUCHA_MOTHER, new Compostable(0.65F), false);
+        // Shiitake and oyster mushrooms like a mushroom, sunflower seeds and peanuts like seeds and potatoes, and what's cooked
+        // from them like bread.
+        compostables.add(LogMushrooms.SHIITAKE, new Compostable(0.65F), false);
+        compostables.add(LogMushrooms.OYSTER_MUSHROOM, new Compostable(0.65F), false);
+        compostables.add(LogMushrooms.GRILLED_MUSHROOMS, new Compostable(0.85F), false);
+        compostables.add(Sunflowers.SUNFLOWER_SEEDS, new Compostable(0.3F), false);
+        compostables.add(Sunflowers.ROASTED_SUNFLOWER_SEEDS, new Compostable(0.3F), false);
+        compostables.add(Peanuts.PEANUT, new Compostable(0.65F), false);
+        compostables.add(Peanuts.ROASTED_PEANUTS, new Compostable(0.65F), false);
+        compostables.add(Peanuts.TRAIL_MIX, new Compostable(0.85F), false);
         // Manure always composts, like a cake. In a Turning Bin it heats the batch too.
         compostables.add(Composting.MANURE, new Compostable(1.0F), false);
 
@@ -144,6 +157,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         var fuels = builder(NeoForgeDataMaps.FURNACE_FUELS);
         fuels.add(OilPressing.COOKING_OIL, new FurnaceFuel(800), false);
         fuels.add(OilPressing.OLIVE_OIL, new FurnaceFuel(800), false);
+        fuels.add(Sunflowers.SUNFLOWER_OIL, new FurnaceFuel(800), false);
         // A dry corncob burns as long as a plank.
         fuels.add(CornDrying.CORNCOB, new FurnaceFuel(300), false);
 

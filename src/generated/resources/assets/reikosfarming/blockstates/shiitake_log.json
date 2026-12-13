@@ -1,0 +1,346 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/oak_log_horizontal",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "axis": "x",
+        "wood": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/oak_log"
+      },
+      "when": {
+        "axis": "y",
+        "wood": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/oak_log_horizontal",
+        "x": 90
+      },
+      "when": {
+        "axis": "z",
+        "wood": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/spruce_log_horizontal",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "axis": "x",
+        "wood": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/spruce_log"
+      },
+      "when": {
+        "axis": "y",
+        "wood": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/spruce_log_horizontal",
+        "x": 90
+      },
+      "when": {
+        "axis": "z",
+        "wood": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/birch_log_horizontal",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "axis": "x",
+        "wood": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/birch_log"
+      },
+      "when": {
+        "axis": "y",
+        "wood": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/birch_log_horizontal",
+        "x": 90
+      },
+      "when": {
+        "axis": "z",
+        "wood": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/jungle_log_horizontal",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "axis": "x",
+        "wood": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/jungle_log"
+      },
+      "when": {
+        "axis": "y",
+        "wood": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/jungle_log_horizontal",
+        "x": 90
+      },
+      "when": {
+        "axis": "z",
+        "wood": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/acacia_log_horizontal",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "axis": "x",
+        "wood": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/acacia_log"
+      },
+      "when": {
+        "axis": "y",
+        "wood": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/acacia_log_horizontal",
+        "x": 90
+      },
+      "when": {
+        "axis": "z",
+        "wood": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/dark_oak_log_horizontal",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "axis": "x",
+        "wood": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/dark_oak_log"
+      },
+      "when": {
+        "axis": "y",
+        "wood": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/dark_oak_log_horizontal",
+        "x": 90
+      },
+      "when": {
+        "axis": "z",
+        "wood": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/mangrove_log_horizontal",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "axis": "x",
+        "wood": "mangrove"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/mangrove_log"
+      },
+      "when": {
+        "axis": "y",
+        "wood": "mangrove"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/mangrove_log_horizontal",
+        "x": 90
+      },
+      "when": {
+        "axis": "z",
+        "wood": "mangrove"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/cherry_log_x"
+      },
+      "when": {
+        "axis": "x",
+        "wood": "cherry"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/cherry_log_y"
+      },
+      "when": {
+        "axis": "y",
+        "wood": "cherry"
+      }
+    },
+    {
+      "apply": {
+        "model": "minecraft:block/cherry_log_z"
+      },
+      "when": {
+        "axis": "z",
+        "wood": "cherry"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mushroom_log_plugs_x"
+      },
+      "when": {
+        "axis": "x"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shiitake_log_fruit1_x"
+      },
+      "when": {
+        "axis": "x",
+        "fruit": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shiitake_log_fruit2_x"
+      },
+      "when": {
+        "axis": "x",
+        "fruit": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shiitake_log_fruit3_x"
+      },
+      "when": {
+        "axis": "x",
+        "fruit": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mushroom_log_plugs_y"
+      },
+      "when": {
+        "axis": "y"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shiitake_log_fruit1_y"
+      },
+      "when": {
+        "axis": "y",
+        "fruit": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shiitake_log_fruit2_y"
+      },
+      "when": {
+        "axis": "y",
+        "fruit": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shiitake_log_fruit3_y"
+      },
+      "when": {
+        "axis": "y",
+        "fruit": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mushroom_log_plugs_z"
+      },
+      "when": {
+        "axis": "z"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shiitake_log_fruit1_z"
+      },
+      "when": {
+        "axis": "z",
+        "fruit": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shiitake_log_fruit2_z"
+      },
+      "when": {
+        "axis": "z",
+        "fruit": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shiitake_log_fruit3_z"
+      },
+      "when": {
+        "axis": "z",
+        "fruit": "3"
+      }
+    }
+  ]
+}

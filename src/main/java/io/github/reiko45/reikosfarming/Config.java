@@ -951,6 +951,26 @@ public final class Config {
                     "(HarvestCraft's sorghum seed, with HarvestCraft 2 Crops). 0 turns it off.")
             .defineInRange("wildSorghumChance", 0.05, 0.0, 1.0);
 
+    public static final ModConfigSpec.DoubleValue MUSHROOM_LOG_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each random tick, that a Shiitake or Oyster Log in the shade grows its mushrooms a stage (pins, young",
+                    "caps, ready to pick). Twice as likely while it rains on it or with water beside it.")
+            .defineInRange("mushroomLogGrowthChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue MUSHROOM_LOG_MIN_SKY_LIGHT = BUILDER
+            .comment("The least sky light over a Shiitake or Oyster Log that still counts as outdoors. Leaves or a roof over it (sky",
+                    "light 14 or less) give it its shade; under a closed roof the sky light drops below this and it's too shut in.")
+            .defineInRange("mushroomLogMinSkyLight", 8, 1, 14);
+
+    public static final ModConfigSpec.DoubleValue WILD_LOG_MUSHROOM_CHANCE = BUILDER
+            .comment("Chance that chopping a log of a living tree turns up a mushroom growing on it: a Shiitake on oak and dark oak,",
+                    "an Oyster Mushroom on birch (block tags reikosfarming:shiitake_trees and oyster_trees). 0 turns it off.")
+            .defineInRange("wildLogMushroomChance", 0.02, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WILD_PEANUT_CHANCE = BUILDER
+            .comment("Chance that breaking grass in a jungle or savanna (biome tag reikosfarming:wild_peanut_biomes) drops a Peanut to",
+                    "plant (HarvestCraft's peanut seed, with HarvestCraft 2 Crops). 0 turns it off.")
+            .defineInRange("wildPeanutChance", 0.04, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

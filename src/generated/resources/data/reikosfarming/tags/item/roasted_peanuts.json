@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:roasted_peanuts",
+    {
+      "id": "pamhc2crops:roastedpeanutitem",
+      "required": false
+    }
+  ]
+}

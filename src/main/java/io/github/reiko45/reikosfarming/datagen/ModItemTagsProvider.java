@@ -1,5 +1,8 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
+import io.github.reiko45.reikosfarming.peanut.Peanuts;
+import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.duck.Ducks;
@@ -651,12 +654,14 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS).add(MapleTapping.MAPLE_SYRUP.get());
         // Both oils go in HarvestCraft's cooking oil tag.
         tag(ModTags.Items.COOKING_OIL).add(OilPressing.COOKING_OIL.get(), OilPressing.OLIVE_OIL.get());
-        // Oily crops press one at a time: sunflowers, and HarvestCraft's canola, soybeans and nuts (peanuts and
-        // sunflower seeds among them). Small seeds press four at a time. Sesame and olives have their own recipes.
-        tag(OilPressing.OIL_CROPS).add(Items.SUNFLOWER)
+        // Oily crops press one at a time: HarvestCraft's canola and soybeans, and nuts (peanuts among them). Small seeds press
+        // four at a time. Sesame, olives and sunflowers have their own recipes.
+        // Sunflowers and their seeds press into Sunflower Oil instead, so they're taken back out of the nuts.
+        tag(OilPressing.OIL_CROPS)
                 .addOptionalTag(ModTags.Items.crop("canola").location())
                 .addOptionalTag(ModTags.Items.crop("soybean").location())
-                .addOptionalTag(ModTags.Items.NUTS.location());
+                .addOptionalTag(ModTags.Items.NUTS.location())
+                .remove(Sunflowers.SUNFLOWER_SEEDS_TAG);
         tag(OilPressing.OIL_SEEDS).add(Items.WHEAT_SEEDS, Items.PUMPKIN_SEEDS, Items.MELON_SEEDS, Items.BEETROOT_SEEDS)
                 .addTag(ModTags.Items.seed("flax")).addTag(ModTags.Items.seed("cotton"));
         // Syrup, sugar and oil cake keep in Produce Crates.
@@ -694,6 +699,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tavern();
         grainSpirits();
         kombuchaAndKvass();
+        mushroomLogsSunflowersPeanuts();
     }
 
     /**
@@ -974,6 +980,51 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS).add(CornDrying.CORN.get(), CornDrying.CORNBREAD.get(), CornDrying.POPCORN.get(), CornDrying.CARAMEL_CORN.get());
         tag(ModTags.Items.CRATE_STORABLE).add(CornDrying.DRIED_CORN.get(), CornDrying.CORN_KERNELS.get(), CornDrying.CORNCOB.get(),
                 CornDrying.CORNMEAL.get(), CornDrying.POPCORN.get());
+    }
+
+    /**
+     * Shiitake, oyster mushrooms, sunflowers and peanuts. The mushrooms are mushrooms to every mod (HarvestCraft's dishes and the
+     * Canning Stove take them). Sunflower seeds are nuts and seeds; this mod's and Food Core's both plant the crop and press
+     * into Sunflower Oil, a cooking oil. Peanuts join HarvestCraft's peanut tags and plant themselves, and Peanut Butter is a
+     * nut butter, which HarvestCraft's recipes ask for.
+     */
+    private void mushroomLogsSunflowersPeanuts() {
+        tag(LogMushrooms.C_SHIITAKE).add(LogMushrooms.SHIITAKE.get());
+        tag(LogMushrooms.C_OYSTER).add(LogMushrooms.OYSTER_MUSHROOM.get());
+        tag(Tags.Items.MUSHROOMS).addTag(LogMushrooms.C_SHIITAKE).addTag(LogMushrooms.C_OYSTER);
+        tag(LogMushrooms.LOG_MUSHROOMS).add(LogMushrooms.SHIITAKE.get(), LogMushrooms.OYSTER_MUSHROOM.get());
+        tag(Tags.Items.FOODS).add(LogMushrooms.GRILLED_MUSHROOMS.get(), LogMushrooms.MUSHROOM_STIR_FRY.get());
+        tag(Tags.Items.FOODS_VEGETABLE).add(LogMushrooms.GRILLED_MUSHROOMS.get());
+
+        Item seeds = Sunflowers.SUNFLOWER_SEEDS.get();
+        tag(Sunflowers.NUTS_SUNFLOWER_SEEDS).add(seeds);
+        tag(ModTags.Items.NUTS).addTag(Sunflowers.NUTS_SUNFLOWER_SEEDS);
+        tag(Sunflowers.SEEDS_SUNFLOWER).add(seeds);
+        tag(Tags.Items.SEEDS).addTag(Sunflowers.SEEDS_SUNFLOWER);
+        tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(seeds);
+        tag(common("flour_plants/sunflowerseeds")).add(seeds);
+        tag(Sunflowers.SUNFLOWER_SEEDS_TAG).add(seeds).addOptionalTag(Sunflowers.NUTS_SUNFLOWER_SEEDS.location());
+        tag(Sunflowers.ROASTED_SUNFLOWER_SEEDS_TAG).add(Sunflowers.ROASTED_SUNFLOWER_SEEDS.get())
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_CORE, "roastedsunflowerseedsitem"));
+        tag(ModTags.Items.COOKING_OIL).add(Sunflowers.SUNFLOWER_OIL.get());
+
+        Item peanut = Peanuts.PEANUT.get();
+        tag(Peanuts.CROPS_PEANUT).add(peanut);
+        tag(Tags.Items.CROPS).addTag(Peanuts.CROPS_PEANUT);
+        tag(Peanuts.NUTS_PEANUT).add(peanut);
+        tag(ModTags.Items.NUTS).addTag(Peanuts.NUTS_PEANUT);
+        tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(peanut);
+        tag(Peanuts.ROASTED_PEANUTS_TAG).add(Peanuts.ROASTED_PEANUTS.get())
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, "roastedpeanutitem"));
+        tag(Peanuts.PEANUT_BUTTERS).add(Peanuts.PEANUT_BUTTER.get());
+        tag(Peanuts.NUT_BUTTERS).addTag(Peanuts.PEANUT_BUTTERS);
+        tag(Peanuts.SANDWICH_SPREADS).addTag(Canning.JAMS_TAG).addOptionalTag(common("jellies").location());
+        tag(Peanuts.TRAIL_MIX_FRUITS).add(Drying.DRIED_FRUIT.get())
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_EXTENDED, "raisinsitem"));
+        tag(Tags.Items.FOODS).add(Sunflowers.ROASTED_SUNFLOWER_SEEDS.get(), Peanuts.ROASTED_PEANUTS.get(), Peanuts.PEANUT_BUTTER.get(),
+                Peanuts.PEANUT_BUTTER_AND_JELLY_SANDWICH.get(), Peanuts.PEANUT_BRITTLE.get(), Peanuts.TRAIL_MIX.get());
+        tag(Tags.Items.FOODS_CANDY).add(Peanuts.PEANUT_BRITTLE.get());
+        tag(ModTags.Items.CRATE_STORABLE).add(seeds, Sunflowers.ROASTED_SUNFLOWER_SEEDS.get(), peanut, Peanuts.ROASTED_PEANUTS.get());
     }
 
     private static TagKey<Item> common(String path) {

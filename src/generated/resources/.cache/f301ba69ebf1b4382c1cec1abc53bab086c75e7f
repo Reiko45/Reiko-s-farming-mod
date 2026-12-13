@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T22:23:49.939421903	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-13T23:26:01.958506428	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 ffbd83a192214e3452b3560bcc159cdd1b54cada data/c/tags/item/berries.json
 8402f9d369441393a730be02e432239bc55928bc data/c/tags/item/berries/mulberry.json
@@ -10,9 +10,9 @@ eca45c02d8caa9a69fdd97ae3ede17234f9e8f74 data/c/tags/item/chocolatebar.json
 e4a38479c21819f433fac28be42a94e7b44979dd data/c/tags/item/cocoapowder.json
 c2f7bcff6ec7df8e4413f33c19bc87245981bbd4 data/c/tags/item/condiments/soysauce.json
 b50f03e41c6728dca6991ebb76cbd3f620a163c7 data/c/tags/item/cookedpork.json
-3ea47814444c08c6aea641058d3393c500517a85 data/c/tags/item/cookingoil.json
+84413c3679884cbb8b499a95b8d432392a6e0270 data/c/tags/item/cookingoil.json
 ec55238b9bc3e02cd746d5957f152d44998c5987 data/c/tags/item/cornmeal.json
-7fb70c498d98572f74e17d4065b76bdf99b8b33a data/c/tags/item/crops.json
+4fbfac54766dfb0eef7c192ac78df4d485ba1271 data/c/tags/item/crops.json
 57c92ceb4a2f82caade240e453928e80fc69d721 data/c/tags/item/crops/agave.json
 785b265e0bca438586139ed2ea02e1a2f03e573f data/c/tags/item/crops/butterspud.json
 098212ff688e652a259e4763601b74ddf484129b data/c/tags/item/crops/cinnamon.json
@@ -31,6 +31,7 @@ ed4ba0026d25c60b189cf84d406ce435a767d3ea data/c/tags/item/crops/juniperberry.jso
 bde581982ae239e6e3df4ca904d9eabc2d8cab60 data/c/tags/item/crops/maple.json
 4962deb1f457e698d03f719385c422758026933c data/c/tags/item/crops/moonberry.json
 8402f9d369441393a730be02e432239bc55928bc data/c/tags/item/crops/mulberry.json
+4beef5404ae4c6929ca922fa92e151ecf700e157 data/c/tags/item/crops/peanut.json
 df5f4c3d2e7687055a5a29181e62112d64a72b2b data/c/tags/item/crops/peppercorn.json
 14ef266677c359f945f61453baf07ebd385ffd28 data/c/tags/item/crops/rice.json
 3a3dfa117893006ee8b80140dcaec2c91ac156c2 data/c/tags/item/crops/rosy_spud.json
@@ -82,10 +83,11 @@ fe36220159f44b784c47a2e02123fff463ea0cdd data/c/tags/item/fiber/cotton.json
 311f515981bb5a8a34c88959ce9b546acf42fc79 data/c/tags/item/fiber/flax.json
 c4bbd9c164a663a6a30db93b9369acfb476d03ba data/c/tags/item/firmtofu.json
 946bf5c2c2de6ab21aab559cfeacdfdfa9c5c0f7 data/c/tags/item/flour.json
-fe850d6bb6c556ed45c07272022766287e7f319d data/c/tags/item/foods.json
+8f5c5a034d990835d771c63b0ceb4cba8bf08ca5 data/c/tags/item/flour_plants/sunflowerseeds.json
+c738dc0bea98dc4d8b1435072739824ea9657387 data/c/tags/item/foods.json
 ffbd83a192214e3452b3560bcc159cdd1b54cada data/c/tags/item/foods/berry.json
 b404d0180298c89039d6c2af06419bafc0b50566 data/c/tags/item/foods/bread.json
-3aa9ddc644cbae12c7a690eeb2b091e75eb8b01a data/c/tags/item/foods/candy.json
+07f11a150cfc1f579185f43087642465d2bb9230 data/c/tags/item/foods/candy.json
 829df20b9bc86ed581ad87f5a4eb7e0f3a5efe32 data/c/tags/item/foods/cooked_fish.json
 edbb4d15ff9669da4968d275f1d147895bd23ca7 data/c/tags/item/foods/cooked_meat.json
 223f65c90f36edf82a0c63259644722dbca21f30 data/c/tags/item/foods/cookie.json
@@ -94,7 +96,7 @@ d4d30fd86dff55786816e49f4b96746afd58b216 data/c/tags/item/foods/pie.json
 e234585b76e12f9ef8239b1ebc39397f33e9e762 data/c/tags/item/foods/raw_fish.json
 f49ae2450ded78b988e8a47b20b6c6136483ad8d data/c/tags/item/foods/raw_meat.json
 f43386e6e9488b14c492a5ff3055a105ea64d5d0 data/c/tags/item/foods/soup.json
-9dab1a19dcc6a60f4491059f3e385c7976bd65be data/c/tags/item/foods/vegetable.json
+0d0a06132619539cf67d88611aba1cb775f71e32 data/c/tags/item/foods/vegetable.json
 655f8e7244529f051496604260b5f48970046780 data/c/tags/item/fruits.json
 e61546d04c126a879754a999fc7fd235292a05db data/c/tags/item/fruits/grape.json
 e61546d04c126a879754a999fc7fd235292a05db data/c/tags/item/fruits/grapes.json
@@ -126,10 +128,17 @@ f3c842f225d2244b057f8220d8a6267a4917058e data/c/tags/item/juices/pearjuice.json
 d94931cd2a9f36db6a4fe193516a46e9f2a87fc1 data/c/tags/item/milk/goatmilk.json
 4a2eecef03c0b92fa724d9969b8b78cc0b88f0f4 data/c/tags/item/milk/milk.json
 cb8a898bd415e8d36d7fd82e9e404f9d08b9e6d0 data/c/tags/item/milk/soymilk.json
-e65785ec15235021e157b56f3b41918efb93126a data/c/tags/item/mushrooms.json
+1754269c10e21bf180baf1bfbe433f736a0dfd86 data/c/tags/item/mushrooms.json
+84d6eec5166860299d35940e594d0b799dd36991 data/c/tags/item/mushrooms/oyster.json
+9e0072c23dea808a4b25a71028f4d52b1a3f6a9d data/c/tags/item/mushrooms/shiitake.json
 c533f31ceec05e6ce9525b1822b79e511458d719 data/c/tags/item/mushrooms/truffle.json
+8aae491f100e80e97e1f548daa5bcac41f489248 data/c/tags/item/nutbutters.json
+f0c649953ae8f8159796554fdbf0e0a8fc6fee40 data/c/tags/item/nutbutters/peanutbutter.json
+f2a9713edb72a52800ba4aab9dc734f05add1739 data/c/tags/item/nuts.json
+4beef5404ae4c6929ca922fa92e151ecf700e157 data/c/tags/item/nuts/peanut.json
+8f5c5a034d990835d771c63b0ceb4cba8bf08ca5 data/c/tags/item/nuts/sunflowerseeds.json
 aa4e541094dd264042bb43fe76ceedc0981415bf data/c/tags/item/pasta.json
-25a9f0dcae0365f97f567142d93b2133e03d9f0f data/c/tags/item/seeds.json
+7691dbc4bffd5c3796eff63f9b4b2b2d6f7c01e9 data/c/tags/item/seeds.json
 d5822399f74e7f95547e33443baa9736eccf67c0 data/c/tags/item/seeds/butterspud.json
 a23881045ab33be217c62b56c600af4e477f77e7 data/c/tags/item/seeds/cotton.json
 0c1ddd18b6c037df5ef7f72a1f68e666a0d8e69a data/c/tags/item/seeds/emberroot.json
@@ -139,6 +148,7 @@ c540bd007856cd867a863e77a40431355e2d88da data/c/tags/item/seeds/glowroot.json
 a2a5fb43de9c9da9b6d810c3591c4ef459310a98 data/c/tags/item/seeds/madder.json
 22c1c1a3e7ca23c33b62d0f75483a29cbcaca00f data/c/tags/item/seeds/moonberry.json
 fae842e0c8b6426993a537564b469d07c554ab64 data/c/tags/item/seeds/rosy_spud.json
+8f5c5a034d990835d771c63b0ceb4cba8bf08ca5 data/c/tags/item/seeds/sunflower.json
 64a64b1665e08ba3060e8200b310d3682ede6d7d data/c/tags/item/seeds/sunroot.json
 50d6ea06d3ff81c9ec2a37472e5eaba3b28a8d92 data/c/tags/item/seeds/weld.json
 c2f7bcff6ec7df8e4413f33c19bc87245981bbd4 data/c/tags/item/soysauce.json
@@ -158,7 +168,7 @@ e56275c804a071da2ed149696fd68903c67c941d data/minecraft/tags/item/chicken_food.j
 467a37745ac4354a2355a74c3a7fe3a616bac5ce data/minecraft/tags/item/meat.json
 784c4ae3a381a21c1ae0400332f49ffd83ea9e0e data/minecraft/tags/item/pig_food.json
 971533a2b2ee08395c0a009aefcce37b51677c3f data/minecraft/tags/item/piglin_loved.json
-511a07ca89bb82963a7c218557e23b26e67f7665 data/minecraft/tags/item/villager_plantable_seeds.json
+4288c548cb6d802da94f6e8d63fd68159b95451c data/minecraft/tags/item/villager_plantable_seeds.json
 6c0a6f3c3e7776d571d29c0bf2460bf4d0a279cf data/reikosfarming/tags/item/absinthe_bases.json
 a5a9cc594372203c1f8d3a493919b7cf2a7fe0dc data/reikosfarming/tags/item/absinthe_herbs.json
 aef48225647890d830e51698b1fb0e1e62ef8a66 data/reikosfarming/tags/item/ages_warm.json
@@ -193,7 +203,7 @@ e8db6c0282338a5d3b1f938fd54d71380ff264aa data/reikosfarming/tags/item/cocktail_s
 1cef327d8bc310a73f88f06da62f244ae24fb161 data/reikosfarming/tags/item/cocktails.json
 f5088ce743f25ebfe0d9dfe298889c732c1587c7 data/reikosfarming/tags/item/coffee_drinks.json
 7301fb383f794199b29c6258ee720bb021890bfc data/reikosfarming/tags/item/compost_tea_ingredients.json
-3678ff9e20fc4606e969e8555f69fadb27829f8d data/reikosfarming/tags/item/crate_storable.json
+aa7c470852b8b6f90ccbe2802069ab2cf05f51af data/reikosfarming/tags/item/crate_storable.json
 5476db9190ceb24a5b1ed7bb5aad3bab5ff263c5 data/reikosfarming/tags/item/crib_corn.json
 0a5428c21b099aab5136e577b75f616c79c060df data/reikosfarming/tags/item/dairy_milk.json
 c9eb0f5221a35811a9b3d2165f90aef024f0d869 data/reikosfarming/tags/item/drinkware.json
@@ -240,6 +250,7 @@ f35863e72de9c19b27fa84dde4300db7f06e7a17 data/reikosfarming/tags/item/liqueur_fl
 1041f5246a8c7ed39b79e9a2f46a3e9f62c5c35a data/reikosfarming/tags/item/liqueur_spirits.json
 e8db6c0282338a5d3b1f938fd54d71380ff264aa data/reikosfarming/tags/item/liqueur_sweeteners.json
 7d60468a486864f9e2c7ac5e9b9d4aa205a2b281 data/reikosfarming/tags/item/liqueurs.json
+202788e2a31ad2e8d9095ad1c0adc4aaecbaf901 data/reikosfarming/tags/item/log_mushrooms.json
 de628fbd53dfb57a41b438fe426a97f03016e4ac data/reikosfarming/tags/item/low_alcohol_drinks.json
 cc7a204716ec992b02377779d725492c4d842e90 data/reikosfarming/tags/item/malting_grains.json
 10beacf3c85c4c374f6575113f04bf10c8db5b1c data/reikosfarming/tags/item/manger_food.json
@@ -251,7 +262,7 @@ e8db6c0282338a5d3b1f938fd54d71380ff264aa data/reikosfarming/tags/item/mash_sweet
 b915debef66ca42246c76ab54cb9b042ffd39dc6 data/reikosfarming/tags/item/mead_honeys.json
 198576720840e28864adc7b0cdcbaec97a145d1b data/reikosfarming/tags/item/meads.json
 7584ff146a0c7294b3c7301555a837e624351725 data/reikosfarming/tags/item/mug_drinks.json
-d0cc16d5b2a56feb002fc648714752d18ccdef77 data/reikosfarming/tags/item/oil_crops.json
+f20567cef34bcd32fe65f6dee4aa00075a497f50 data/reikosfarming/tags/item/oil_crops.json
 65010dafc539ccd856c552f036e1d7ba7a387d68 data/reikosfarming/tags/item/oil_seeds.json
 d486b0b9cefd749a298a912fb85d07179bcb5f9e data/reikosfarming/tags/item/pantry_goods.json
 b14ea59540fddb23d153dc463a7234ed284e8b82 data/reikosfarming/tags/item/plants_green_grapes.json
@@ -268,9 +279,12 @@ b842dd836b53c45ea2c5ed0120cd7bffac47f8b3 data/reikosfarming/tags/item/roastable_
 aa729c3f079ed78a31ce3d4c97856488354fa7bb data/reikosfarming/tags/item/roastable_cocoa.json
 a3a11e6cd7b21ab92c87c065611029752625575f data/reikosfarming/tags/item/roasted_cocoa.json
 a5f46077c5ec11b8cfcdee92292f5894d51e6fa3 data/reikosfarming/tags/item/roasted_malts.json
+aee3fd8823dfeb2afddb47f09d16a845871b15db data/reikosfarming/tags/item/roasted_peanuts.json
+bd67a95073fd5bfaa5b83cd24599af19e3d5a37a data/reikosfarming/tags/item/roasted_sunflower_seeds.json
 fb107e1e3a90127f1db36dc82ea4e3e1320672d7 data/reikosfarming/tags/item/rum_spices.json
 a8c36293e98cc7b04de14e3db4595315cae296e1 data/reikosfarming/tags/item/rum_sugars.json
 572d39e29c61f322f196a0ab3a33938ddb428010 data/reikosfarming/tags/item/sakes.json
+d4bdcecc70093936542ac34b2f39ec813a72c32e data/reikosfarming/tags/item/sandwich_spreads.json
 51be688976a1068f3c2b8908bcb2b3956d80799a data/reikosfarming/tags/item/seed_bag_seeds.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/item/seed_catalog_ignored.json
 df8c91a66db7653462504ac38e0cccadd676b3f1 data/reikosfarming/tags/item/seed_vault_seeds.json
@@ -285,8 +299,10 @@ a9dfea6bb3ae590598b1f86491144b708277c262 data/reikosfarming/tags/item/soju_flavo
 e8db6c0282338a5d3b1f938fd54d71380ff264aa data/reikosfarming/tags/item/sparkling_sweeteners.json
 9989b40cb52f0512f0132ee5fda12dbd3c8ac136 data/reikosfarming/tags/item/spirits.json
 53dc07e29756f2410d953b49f1193542770762fe data/reikosfarming/tags/item/steaming_rice.json
+d103b6500c9108def3a588961c8518b2616c3180 data/reikosfarming/tags/item/sunflower_seeds.json
 2857d9cb39a2139524e41fea41823cbec233e431 data/reikosfarming/tags/item/tea_drinks.json
 5a4d6475d77523f57b25dee887e5ed627dd42aad data/reikosfarming/tags/item/tofu_coagulants.json
+f46a8304e3e34c718e34eabc5a460e1f769ef2a3 data/reikosfarming/tags/item/trail_mix_fruits.json
 37a4ec03a718eaae74df5037600b2e42b8239592 data/reikosfarming/tags/item/vat_dyeable.json
 acf24db06293ea5cfe2764951289196c86f049c7 data/reikosfarming/tags/item/vermouth_bases.json
 a5a9cc594372203c1f8d3a493919b7cf2a7fe0dc data/reikosfarming/tags/item/vermouth_herbs.json

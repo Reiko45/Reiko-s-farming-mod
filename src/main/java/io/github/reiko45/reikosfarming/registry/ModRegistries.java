@@ -99,6 +99,9 @@ import io.github.reiko45.reikosfarming.item.SeedBagItem;
 import io.github.reiko45.reikosfarming.item.SickleItem;
 import io.github.reiko45.reikosfarming.item.WateringCanItem;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
+import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
+import io.github.reiko45.reikosfarming.peanut.Peanuts;
+import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.shearing.Shearing;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
@@ -691,6 +694,14 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Spirits.TEQUILA_ANEJO) + 1, GrainSpirits.GOODS);
         items.addAll(GrainSpirits.CROPS);
         items.addAll(items.indexOf(SakeBrewing.AGED_SAKE) + 1, KombuchaAndKvass.GOODS);
+        // The Shiitake and Oyster Logs right after the Mushroom Bed, and their mushrooms and dishes right after the Truffle
+        // Mushroom Stew. Sunflower Seeds and Peanuts at the end with the other crops, and what's made of them after.
+        items.addAll(items.indexOf(MushroomFarm.MUSHROOM_BED_ITEM) + 1, LogMushrooms.BLOCK_ITEMS);
+        items.addAll(items.indexOf(MushroomFarm.TRUFFLE_MUSHROOM_STEW) + 1, LogMushrooms.GOODS);
+        items.addAll(Sunflowers.CROPS);
+        items.addAll(Peanuts.CROPS);
+        items.addAll(Sunflowers.GOODS);
+        items.addAll(Peanuts.GOODS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -782,6 +793,9 @@ public final class ModRegistries {
         Tavern.register(modEventBus);
         GrainSpirits.register(modEventBus);
         KombuchaAndKvass.register(modEventBus);
+        LogMushrooms.register(modEventBus);
+        Sunflowers.register(modEventBus);
+        Peanuts.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

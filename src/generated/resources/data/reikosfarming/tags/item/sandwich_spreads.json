@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#reikosfarming:jams",
+    {
+      "id": "#c:jellies",
+      "required": false
+    }
+  ]
+}
