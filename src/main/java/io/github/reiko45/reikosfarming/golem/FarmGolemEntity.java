@@ -66,6 +66,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  *       {@value #FIELD_HEIGHT} up and down; it unloads into storage within {@value #STORAGE_REACH} blocks of it (blocks
  *       in {@code reikosfarming:farm_golem_storage}). With nothing to do it potters about by its home.</li>
  *   <li>On a lead it stops work. Where the lead comes off becomes its new home.</li>
+ *   <li>A Farm Bell calls it home: it unloads its basket and waits by its home, until the bell sends it back to work.</li>
  *   <li>Right-click it to see its basket, and how the field is doing. Sneak and right-click with an empty hand to pick it
  *       up, basket and all. A hay bale mends it.</li>
  * </ul>
@@ -96,6 +97,8 @@ public class FarmGolemEntity extends AbstractGolem {
     private final Basket basket = new Basket();
     @Nullable
     private BlockPos home;
+    /** Called home by a Farm Bell: it picks nothing until the bell sends it back to work. */
+    private boolean resting;
     private int workAnimation;
 
     public FarmGolemEntity(EntityType<? extends FarmGolemEntity> type, Level level) {
@@ -115,7 +118,12 @@ public class FarmGolemEntity extends AbstractGolem {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new FarmGolemWorkGoal(this));
         goalSelector.addGoal(2, new MoveTowardsRestrictionGoal(this, 0.8));
-        goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.5));
+        goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.5) {
+            @Override
+            public boolean canUse() {
+                return !resting && super.canUse(); // resting, it stands by its home
+            }
+        });
         goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 6.0F));
         goalSelector.addGoal(5, new RandomLookAroundGoal(this));
     }
@@ -217,6 +225,26 @@ public class FarmGolemEntity extends AbstractGolem {
         double dx = target.x - getX();
         double dz = target.z - getZ();
         return dx * dx + dz * dz <= reach * reach && Math.abs(target.y - getY()) <= 1.5;
+    }
+
+    // ---- the Farm Bell
+
+    /** True while a Farm Bell has called it home: it unloads its basket, then waits by its home. */
+    public boolean isResting() {
+        return resting;
+    }
+
+    /** A Farm Bell calls it home: it stops picking, takes what it has to the chest, and waits by its home. */
+    public void callHome() {
+        if (!resting) {
+            resting = true;
+            getNavigation().stop();
+        }
+    }
+
+    /** A Farm Bell sends it back to work in its field. */
+    public void callToWork() {
+        resting = false;
     }
 
     // ---- work
@@ -391,6 +419,10 @@ public class FarmGolemEntity extends AbstractGolem {
         if (isLeashed()) {
             return Component.translatable("golem.reikosfarming.status.leashed");
         }
+        if (resting) {
+            return Component.translatable(basket.isEmpty() || storage().isEmpty() ? "golem.reikosfarming.status.resting"
+                    : "golem.reikosfarming.status.resting_unloading");
+        }
         int ripe = ripeCrops(pos -> true).size();
         Component field = ripe == 0 ? Component.translatable("golem.reikosfarming.status.none_ripe")
                 : Component.translatable("golem.reikosfarming.status.ripe", ripe);
@@ -507,6 +539,9 @@ public class FarmGolemEntity extends AbstractGolem {
         if (home != null) {
             tag.put("Home", NbtUtils.writeBlockPos(home));
         }
+        if (resting) {
+            tag.putBoolean("Resting", true);
+        }
         ContainerHelper.saveAllItems(tag, basket.getItems(), registryAccess());
     }
 
@@ -514,6 +549,7 @@ public class FarmGolemEntity extends AbstractGolem {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         NbtUtils.readBlockPos(tag, "Home").ifPresent(this::setHome);
+        resting = tag.getBoolean("Resting");
         NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(tag, items, registryAccess());
         for (int slot = 0; slot < SLOTS; slot++) {

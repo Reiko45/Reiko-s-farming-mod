@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.livestock;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.feature.AnimalFeeding;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.ArrayList;
@@ -13,8 +14,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -36,6 +40,9 @@ import net.neoforged.neoforge.items.IItemHandler;
  * </ol>
  * Grown animals still waiting to breed again are left alone, to save feed: the trough breeds them
  * as soon as they are ready.
+ *
+ * <p>Once a minute each grown farm animal in its reach (in {@code reikosfarming:makes_manure}) may
+ * leave a Manure behind it, for a Turning Bin, until {@value #MAX_MANURE_AROUND} lie about.
  */
 public class FeedingTroughBlockEntity extends BlockEntity {
     /** How much feed fits: one stack. */
@@ -44,9 +51,14 @@ public class FeedingTroughBlockEntity extends BlockEntity {
     public static final int INTERVAL = 40;
     /** How far up and down it reaches, so a pen on a slope still counts. */
     public static final int HEIGHT = 2;
+    /** Ticks between the animals' chances to leave Manure: a minute. */
+    public static final int MANURE_INTERVAL = 1200;
+    /** Animals leave no more Manure while this much lies in its reach. */
+    public static final int MAX_MANURE_AROUND = 8;
 
     private int feed;
     private int cooldown = INTERVAL;
+    private int manureClock;
     private final IItemHandler itemHandler = new TroughItemHandler();
 
     public FeedingTroughBlockEntity(BlockPos pos, BlockState state) {
@@ -90,6 +102,10 @@ public class FeedingTroughBlockEntity extends BlockEntity {
 
     /** Called every tick on the server. */
     public static void serverTick(Level level, BlockPos pos, BlockState state, FeedingTroughBlockEntity trough) {
+        if (++trough.manureClock >= MANURE_INTERVAL) {
+            trough.manureClock = 0;
+            trough.dropManure((ServerLevel) level, trough.reach(), Composting.manureChance());
+        }
         if (--trough.cooldown > 0) {
             return;
         }
@@ -156,6 +172,41 @@ public class FeedingTroughBlockEntity extends BlockEntity {
             }
         }
         return null;
+    }
+
+    // --- Manure
+
+    /**
+     * Gives each grown farm animal in {@code area} a {@code chance} to leave a Manure behind it, until
+     * {@value #MAX_MANURE_AROUND} lie there. Returns how many it left.
+     */
+    public int dropManure(ServerLevel level, AABB area, double chance) {
+        int lying = 0;
+        for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, area, item -> item.getItem().is(Composting.MANURE.get()))) {
+            lying += item.getItem().getCount();
+        }
+        if (lying >= MAX_MANURE_AROUND || chance <= 0.0) {
+            return 0;
+        }
+        List<Animal> animals = level.getEntitiesOfClass(Animal.class, area,
+                animal -> animal.isAlive() && !animal.isBaby() && animal.getType().is(Composting.MAKES_MANURE));
+        int dropped = 0;
+        for (Animal animal : animals) {
+            if (lying + dropped >= MAX_MANURE_AROUND) {
+                break;
+            }
+            if (level.getRandom().nextDouble() >= chance) {
+                continue;
+            }
+            Vec3 behind = animal.position().subtract(Vec3.directionFromRotation(0.0F, animal.yBodyRot).scale(animal.getBbWidth() * 0.6));
+            ItemEntity manure = new ItemEntity(level, behind.x, animal.getY() + 0.2, behind.z, new ItemStack(Composting.MANURE.get()),
+                    0.0, 0.05, 0.0);
+            manure.setDefaultPickUpDelay();
+            level.addFreshEntity(manure);
+            level.playSound(null, animal.getX(), animal.getY(), animal.getZ(), SoundEvents.MUD_PLACE, SoundSource.NEUTRAL, 0.4F, 1.2F);
+            dropped++;
+        }
+        return dropped;
     }
 
     // --- Saving

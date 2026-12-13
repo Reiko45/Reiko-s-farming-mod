@@ -26,6 +26,8 @@ import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.cane.CanePressingRecipe;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
+import io.github.reiko45.reikosfarming.bell.FarmBells;
+import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.oil.OilPressingRecipe;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
@@ -210,6 +212,32 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('P', ItemTags.PLANKS)
                 .define('D', Items.DIRT)
                 .unlockedBy("has_crop", has(Tags.Items.CROPS))
+                .save(output);
+
+        // The Compost Bin's upgrade: a drum of planks round a Compost Bin, on an iron axle with stick legs.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Composting.TURNING_BIN_ITEM.get())
+                .pattern(" I ")
+                .pattern("PCP")
+                .pattern("S S")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('P', ItemTags.PLANKS)
+                .define('C', ModRegistries.COMPOST_BIN_ITEM.get())
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_compost_bin", has(ModRegistries.COMPOST_BIN_ITEM.get()))
+                .unlockedBy("has_manure", has(Composting.MANURE.get()))
+                .save(output);
+
+        // A yoke of planks on two posts, with an iron bell and its nugget clapper hanging between them.
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, FarmBells.FARM_BELL_ITEM.get())
+                .pattern("PPP")
+                .pattern("SIS")
+                .pattern("SNS")
+                .define('P', ItemTags.PLANKS)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('N', Tags.Items.NUGGETS_IRON)
+                .unlockedBy("has_farm_golem", has(FarmGolems.ITEM.get()))
+                .unlockedBy("has_bone", has(Tags.Items.BONES))
                 .save(output);
 
         // A slatted bin with a bed of shredded paper over soil for the worms to live in.

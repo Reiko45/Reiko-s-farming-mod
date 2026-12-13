@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/turning_bin",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/turning_bin"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/turning_bin",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/turning_bin",
+      "y": 270
+    }
+  }
+}

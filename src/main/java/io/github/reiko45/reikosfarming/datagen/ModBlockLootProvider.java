@@ -5,6 +5,8 @@ import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
+import io.github.reiko45.reikosfarming.bell.FarmBells;
+import io.github.reiko45.reikosfarming.compost.Composting;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
 import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
@@ -166,6 +168,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // bush gives its cutting back, and a ripe one what was on it too (see BeverageBushBlock.spawnAfterBreak).
         dropSelf(CanePressing.CANE_PRESS.get());
         TeaAndCoffee.bushes().forEach(bush -> dropOther(bush, bush.kind().cutting()));
+        dropSelf(Composting.TURNING_BIN.get());
+        dropSelf(FarmBells.FARM_BELL.get());
         // A broken silo block keeps its crops and feed.
         Block silo = Livestock.SILO.get();
         add(silo, LootTable.lootTable().withPool(applyExplosionCondition(silo, LootPool.lootPool()

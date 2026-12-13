@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
+import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import io.github.reiko45.reikosfarming.ReikosFarming;
@@ -100,6 +101,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         // Maple sap, syrup, sugar and taffy; cooking oil, olive oil and oil cake.
         MapleTapping.GOODS.forEach(item -> basicItem(item.get()));
         OilPressing.GOODS.forEach(item -> basicItem(item.get()));
+        basicItem(Composting.MANURE.get());
         // The sack's cloth (layer 0) takes the colour it's dyed in a Dye Vat; its outline, cord and the crops peeking out
         // of it (layer 1) don't.
         var sack = layered("harvest_sack");

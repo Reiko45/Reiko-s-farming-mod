@@ -141,6 +141,10 @@ public final class AlmanacBook {
         // The Cane Press after the Oil Press it works like, and tea and coffee after the Drying Rack that dries them.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.oil_press")) + 1, Component.translatable(KEY + "tools.cane_press"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.drying_rack")) + 1, Component.translatable(KEY + "tools.tea_and_coffee"));
+        // The Turning Bin right after the Compost Bin it upgrades, and the Farm Bell right after the Farm Dog: it calls the
+        // golems and dogs home and sends them back to work.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.compost_bin")) + 1, Component.translatable(KEY + "tools.turning_bin"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_dog")) + 1, Component.translatable(KEY + "tools.farm_bell"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
