@@ -180,6 +180,66 @@
       "model": "reikosfarming:block/weaving_loom",
       "y": 270
     },
+    "cloth=silk,facing=east,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 90
+    },
+    "cloth=silk,facing=east,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_silk1",
+      "y": 90
+    },
+    "cloth=silk,facing=east,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_silk2",
+      "y": 90
+    },
+    "cloth=silk,facing=east,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_silk3",
+      "y": 90
+    },
+    "cloth=silk,facing=north,progress=0": {
+      "model": "reikosfarming:block/weaving_loom"
+    },
+    "cloth=silk,facing=north,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_silk1"
+    },
+    "cloth=silk,facing=north,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_silk2"
+    },
+    "cloth=silk,facing=north,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_silk3"
+    },
+    "cloth=silk,facing=south,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 180
+    },
+    "cloth=silk,facing=south,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_silk1",
+      "y": 180
+    },
+    "cloth=silk,facing=south,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_silk2",
+      "y": 180
+    },
+    "cloth=silk,facing=south,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_silk3",
+      "y": 180
+    },
+    "cloth=silk,facing=west,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 270
+    },
+    "cloth=silk,facing=west,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_silk1",
+      "y": 270
+    },
+    "cloth=silk,facing=west,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_silk2",
+      "y": 270
+    },
+    "cloth=silk,facing=west,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_silk3",
+      "y": 270
+    },
     "cloth=wool,facing=east,progress=0": {
       "model": "reikosfarming:block/weaving_loom",
       "y": 90

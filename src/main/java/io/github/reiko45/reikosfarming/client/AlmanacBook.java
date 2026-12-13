@@ -182,6 +182,10 @@ public final class AlmanacBook {
         // Ledger last: it keeps account of all of it.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.plow")), Component.translatable(KEY + "tools.seed_drill"));
         tools.add(Component.translatable(KEY + "tools.farm_ledger"));
+        // Silkworms right after the Dye Vat (their silk weaves on the loom and takes the dye), and the Tofu Press right after
+        // the Pasta Maker, which a windmill turns the same way.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.dye_vat")) + 1, Component.translatable(KEY + "tools.silkworms"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.pasta_maker")) + 1, Component.translatable(KEY + "tools.tofu_press"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

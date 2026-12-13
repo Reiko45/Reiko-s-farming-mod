@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_okara": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:okara"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:animal_feed_from_okara"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_okara"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:animal_feed_from_okara"
+    ]
+  }
+}

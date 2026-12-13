@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "up": {
+          "texture": "#eggs"
+        }
+      },
+      "from": [
+        3,
+        1.5,
+        3
+      ],
+      "to": [
+        13,
+        1.5,
+        13
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cocoon": "reikosfarming:block/silk_cocoon",
+    "eggs": "reikosfarming:block/silkworm_tray_eggs",
+    "leaves": "reikosfarming:block/silkworm_tray_leaves",
+    "particle": "reikosfarming:block/silkworm_tray_weave",
+    "rim": "minecraft:block/stripped_bamboo_block",
+    "weave": "reikosfarming:block/silkworm_tray_weave",
+    "worm": "reikosfarming:block/silkworm",
+    "wrapped": "reikosfarming:block/silkworm_spinning"
+  }
+}

@@ -51,6 +51,9 @@
     "reikosfarming:flax_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:fried_tofu": {
+      "chance": 0.85
+    },
     "reikosfarming:fruit_mash": {
       "chance": 0.5
     },
@@ -93,7 +96,19 @@
     "reikosfarming:moonberry_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:mulberries": {
+      "chance": 0.3
+    },
+    "reikosfarming:mulberry_cutting": {
+      "chance": 0.3
+    },
+    "reikosfarming:mulberry_leaves": {
+      "chance": 0.3
+    },
     "reikosfarming:oil_cake": {
+      "chance": 0.85
+    },
+    "reikosfarming:okara": {
       "chance": 0.85
     },
     "reikosfarming:pepper_cutting": {
@@ -128,6 +143,9 @@
     },
     "reikosfarming:shiny_sunroot_seeds": {
       "chance": 0.3
+    },
+    "reikosfarming:soybeans": {
+      "chance": 0.65
     },
     "reikosfarming:spent_grain": {
       "chance": 0.5

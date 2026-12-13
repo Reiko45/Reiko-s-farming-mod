@@ -12,6 +12,8 @@ import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.pantry.Pantry;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -276,6 +278,21 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(IceHouse.SAWABLE_ICE).add(Blocks.ICE, Blocks.PACKED_ICE, Blocks.BLUE_ICE);
         tag(IceHouse.ICE_INSULATION).add(Blocks.HAY_BLOCK, Blocks.SNOW_BLOCK, Blocks.DRIED_KELP_BLOCK).addTag(BlockTags.WOOL)
                 .addTag(BlockTags.ICE);
+
+        // A mulberry bush is picked like a tea bush: right-click, sickles, the Auto-Harvester, the Farm Golem and the
+        // tractor's harvester; sprinklers, greenhouses and bees speed it up. It stays out of #minecraft:crops too, and a sword
+        // cuts through it. The Silkworm Tray is woven bamboo, cut with an axe.
+        Block mulberry = Sericulture.MULBERRY_BUSH.get();
+        harvestable.add(mulberry);
+        waterable.add(mulberry);
+        tag(BlockTags.BEE_GROWABLES).add(mulberry);
+        tag(BlockTags.SWORD_EFFICIENT).add(mulberry);
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Sericulture.SILKWORM_TRAY.get());
+        // Soybeans are an ordinary crop, like flax and cotton: everything that works on #minecraft:crops works on them.
+        // The Tofu Press is wood.
+        crops.add(SoyFoods.SOYBEAN_CROP.get());
+        maintainsFarmland.add(SoyFoods.SOYBEAN_CROP.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(SoyFoods.TOFU_PRESS.get());
 
         // Besides ripe crops, these go in the Farm Ledger as a harvest when they're broken grown.
         tag(FarmLedger.LEDGER_CROPS).add(Blocks.MELON, Blocks.PUMPKIN, Blocks.COCOA, Blocks.NETHER_WART);

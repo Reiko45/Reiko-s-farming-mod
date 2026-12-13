@@ -58,6 +58,11 @@
     "reikosfarming:ground_vanilla",
     "reikosfarming:dried_chamomile",
     "reikosfarming:fruit_mash",
-    "reikosfarming:grain_mash"
+    "reikosfarming:grain_mash",
+    "reikosfarming:mulberry_leaves",
+    "reikosfarming:silk_cocoon",
+    "reikosfarming:silk_thread",
+    "reikosfarming:okara",
+    "reikosfarming:soy_sauce"
   ]
 }

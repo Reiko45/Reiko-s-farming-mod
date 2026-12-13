@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.feature;
 
+import io.github.reiko45.reikosfarming.silk.MulberryBushBlock;
 import io.github.reiko45.reikosfarming.tea.BeverageBushBlock;
 import io.github.reiko45.reikosfarming.spice.SpicePlantBlock;
 import io.github.reiko45.reikosfarming.vineyard.GrapeTrellisBlock;
@@ -75,7 +76,7 @@ public final class RightClickHarvest {
 
     public static boolean isRipeHarvestableCrop(BlockState state) {
         return (state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state) || GrapeTrellisBlock.isRipe(state)
-                || BeverageBushBlock.isRipe(state) || SpicePlantBlock.isRipe(state))
+                || BeverageBushBlock.isRipe(state) || SpicePlantBlock.isRipe(state) || MulberryBushBlock.isRipe(state))
                 && state.is(ModTags.Blocks.RIGHT_CLICK_HARVESTABLE);
     }
 
@@ -118,6 +119,10 @@ public final class RightClickHarvest {
         if (state.getBlock() instanceof BeverageBushBlock) {
             // A tea or coffee bush stays too: its leaves or cherries are picked, and it grows more.
             return BeverageBushBlock.pick(level, pos, state, player, dropSink);
+        }
+        if (state.getBlock() instanceof MulberryBushBlock) {
+            // And a mulberry bush: its leaves and berries are picked, and it grows more.
+            return MulberryBushBlock.pick(level, pos, state, player, dropSink);
         }
         if (state.getBlock() instanceof SpicePlantBlock) {
             // So does a spice plant: its peppercorns, bark or pods are picked, and it grows more.

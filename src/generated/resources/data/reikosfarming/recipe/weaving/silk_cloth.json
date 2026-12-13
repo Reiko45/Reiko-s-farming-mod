@@ -1,0 +1,12 @@
+{
+  "type": "reikosfarming:weaving",
+  "count": 3,
+  "ingredient": {
+    "item": "reikosfarming:silk_thread"
+  },
+  "passes": 6,
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:silk_cloth"
+  }
+}

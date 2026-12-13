@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_silken_tofu": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:silken_tofu"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:mapo_tofu"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_silken_tofu"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:mapo_tofu"
+    ]
+  }
+}

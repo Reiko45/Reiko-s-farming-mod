@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/silkworm_tray"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/silkworm_tray_leaves"
+      },
+      "when": {
+        "leaves": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/silkworm_tray_eggs"
+      },
+      "when": {
+        "stage": "eggs"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/silkworm_tray_small"
+      },
+      "when": {
+        "stage": "small"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/silkworm_tray_large"
+      },
+      "when": {
+        "stage": "large"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/silkworm_tray_spinning"
+      },
+      "when": {
+        "stage": "spinning"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/silkworm_tray_cocoons"
+      },
+      "when": {
+        "stage": "cocoons"
+      }
+    }
+  ]
+}

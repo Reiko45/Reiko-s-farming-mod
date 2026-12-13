@@ -14,6 +14,7 @@ import io.github.reiko45.reikosfarming.client.TurningBinRenderer;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import io.github.reiko45.reikosfarming.textiles.HarvestSackItem;
+import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.client.CellarShelfRenderer;
@@ -184,7 +185,8 @@ public final class ReikosFarmingClient {
         event.register((stack, tintIndex) -> {
             DyeColor color = Dyeing.colorOf(stack);
             return tintIndex == 0 && color != null ? FastColor.ARGB32.opaque(color.getTextureDiffuseColor()) : -1;
-        }, Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get(), Textiles.WOOLEN_CLOTH.get(), Textiles.HARVEST_SACK.get());
+        }, Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get(), Textiles.WOOLEN_CLOTH.get(), Sericulture.SILK_CLOTH.get(),
+                Textiles.HARVEST_SACK.get());
         event.getBlockColors().register((state, level, pos, tintIndex) -> {
             if (state.getValue(DyeVatBlock.DYED)) {
                 return state.getValue(DyeVatBlock.COLOR).getTextureDiffuseColor();

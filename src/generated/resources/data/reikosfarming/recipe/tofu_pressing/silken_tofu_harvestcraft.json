@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodextended"
+    }
+  ],
+  "type": "reikosfarming:tofu_pressing",
+  "byproduct": {
+    "count": 1,
+    "id": "reikosfarming:okara"
+  },
+  "coagulant": {
+    "tag": "reikosfarming:tofu_coagulants"
+  },
+  "count": 2,
+  "ingredient": {
+    "tag": "c:crops/soybean"
+  },
+  "mold": "silken",
+  "result": {
+    "count": 3,
+    "id": "pamhc2foodextended:silkentofuitem"
+  }
+}
