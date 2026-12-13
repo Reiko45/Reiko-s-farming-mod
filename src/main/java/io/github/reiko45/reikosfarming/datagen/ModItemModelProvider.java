@@ -232,23 +232,20 @@ public final class ModItemModelProvider extends ItemModelProvider {
     }
 
     /**
-     * A scythe: held like a tool, but drawn bigger in the hands than a sickle, from the end of its snath, so its long blade
-     * reaches out past the player.
+     * A scythe: its flat icon in the inventory, on the ground and in frames, but the long-handled {@code item/scythe_in_hand}
+     * model (snath, nibs and curved blade, drawn from the same texture) in the hands, posed for its two-handed hold.
      */
     private void scythe(net.minecraft.world.item.Item scythe) {
         String name = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(scythe).getPath();
-        withExistingParent(name, mcLoc("item/handheld"))
-                .texture("layer0", modLoc("item/" + name))
-                .transforms()
-                .transform(net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)
-                .rotation(0.0F, -90.0F, 55.0F).translation(0.0F, 8.0F, 3.0F).scale(1.6F).end()
-                .transform(net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_LEFT_HAND)
-                .rotation(0.0F, 90.0F, -55.0F).translation(0.0F, 8.0F, 3.0F).scale(1.6F).end()
-                .transform(net.minecraft.world.item.ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
-                .rotation(0.0F, -90.0F, 25.0F).translation(1.13F, 4.2F, 1.5F).scale(0.9F).end()
-                .transform(net.minecraft.world.item.ItemDisplayContext.FIRST_PERSON_LEFT_HAND)
-                .rotation(0.0F, 90.0F, -25.0F).translation(1.13F, 4.2F, 1.5F).scale(0.9F).end()
-                .end();
+        net.minecraft.resources.ResourceLocation texture = modLoc("item/" + name);
+        ItemModelBuilder builder = getBuilder(name).guiLight(net.minecraft.client.renderer.block.model.BlockModel.GuiLight.FRONT);
+        var loader = builder.customLoader(net.neoforged.neoforge.client.model.generators.loaders.SeparateTransformsModelBuilder::begin)
+                .base(nested().parent(getExistingFile(modLoc("item/scythe_in_hand"))).texture("scythe", texture));
+        for (net.minecraft.world.item.ItemDisplayContext flat : java.util.List.of(net.minecraft.world.item.ItemDisplayContext.GUI,
+                net.minecraft.world.item.ItemDisplayContext.GROUND, net.minecraft.world.item.ItemDisplayContext.FIXED)) {
+            loader.perspective(flat, nested().parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", texture));
+        }
+        builder.texture("particle", texture);
     }
 
     /** An item drawn from two textures: {@code item/<name>} under {@code item/<name>_overlay}. */

@@ -67,29 +67,35 @@ public final class ScytheClient {
         float side = right ? 1.0F : -1.0F;
         ModelPart main = right ? model.rightArm : model.leftArm;
         ModelPart other = right ? model.leftArm : model.rightArm;
-        // A little of the walking swing stays, so they don't march stiff-armed.
-        main.xRot = main.xRot * 0.2F - 0.75F + 0.3F * windUp;
-        main.yRot = side * (-0.15F + 0.9F * windUp);
+        // A little of the walking swing stays, so they don't march stiff-armed. The main hand holds the lower nib, out in
+        // front; the scythe's model leans its snath from there down to the blade on the ground (item/scythe_in_hand).
+        main.xRot = main.xRot * 0.2F - 0.7F - 0.1F * windUp;
+        main.yRot = side * (-0.2F + 0.9F * windUp);
         main.zRot = 0.0F;
-        other.xRot = other.xRot * 0.2F - 1.0F + 0.25F * windUp;
-        // The other arm reaches across with a roll rather than a turn: an empty hand's own pose resets its turn while the
-        // scythe's being wound up, but not its roll.
-        other.yRot = side * (0.35F + 0.9F * windUp);
-        other.zRot = side * (0.35F + 0.3F * windUp);
+        // The other hand reaches across to the upper nib, with a roll rather than a turn: an empty hand's own pose resets
+        // its turn while the scythe's being wound up, but not its roll.
+        other.xRot = other.xRot * 0.2F - 0.43F + 0.05F * windUp;
+        other.yRot = 0.0F;
+        other.zRot = side * (1.12F + 0.19F * windUp);
     }
 
-    /** In first person: brings the scythe back over the shoulder as it's wound up, and holds it there, trembling, once ready. */
+    /**
+     * In first person: swings the scythe back to that side about the hands, lifting the blade a little, and holds it there,
+     * trembling, once it's ready.
+     */
     private static void windUpInHand(PoseStack poseStack, LocalPlayer player, HumanoidArm arm, float partialTick, float equipProcess) {
         float side = arm == HumanoidArm.RIGHT ? 1.0F : -1.0F;
         float windUp = ScytheItem.windUp(player, partialTick);
-        // Where an item's held in that hand, as vanilla places it.
+        // Where an item's held in that hand, as vanilla places it, then about the hands on the snath (see item/scythe_in_hand).
         poseStack.translate(side * 0.56F, -0.52F + equipProcess * -0.6F, -0.72F);
-        poseStack.translate(side * 0.3F * windUp, 0.12F * windUp, 0.15F * windUp);
-        poseStack.mulPose(Axis.YP.rotationDegrees(side * 50.0F * windUp));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(side * -25.0F * windUp));
+        poseStack.translate(side * -0.14F, -0.09F, 0.05F);
+        poseStack.mulPose(Axis.YP.rotationDegrees(side * -55.0F * windUp));
+        poseStack.mulPose(Axis.XP.rotationDegrees(15.0F * windUp));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(side * -10.0F * windUp));
         if (windUp >= 1.0F) {
             float shake = Mth.sin((player.getTicksUsingItem() + partialTick) * 1.3F) * 0.006F;
             poseStack.translate(shake, shake * 0.5F, 0.0F);
         }
+        poseStack.translate(side * 0.14F, 0.09F, -0.05F);
     }
 }

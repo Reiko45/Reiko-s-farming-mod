@@ -228,8 +228,10 @@ one block up or down, so it follows a slope.
   and sorghum, and with HarvestCraft 2 its barley, oats, rye, rice, sorghum, millet, quinoa,
   amaranth and alfalfa. Unripe grain, flowers, saplings and other crops are left standing: the
   sickles are for picking a patch of anything.
-- It takes **both hands**: it only swings from the main hand, with the **off hand empty**. Held,
-  both arms are on the snath; winding up, it's swung back to the side.
+- It takes **both hands**: it only swings from the main hand, with the **off hand empty**. In the
+  hands it's a full-size scythe (model `item/scythe_in_hand`: snath, two nibs and the blade, drawn
+  from the item's own texture), held with both hands and its blade down on the ground in front;
+  winding up swings it back to the side. In the inventory it keeps its flat icon.
 - One sweep that cuts anything costs one durability. Enchantments as for the sickles (Unbreaking,
   Mending, and Fortune for more seeds and grain); gold enchants best and piglins like it.
 

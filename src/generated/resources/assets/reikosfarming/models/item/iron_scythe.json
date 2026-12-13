@@ -1,76 +1,33 @@
 {
-  "parent": "minecraft:item/handheld",
-  "display": {
-    "firstperson_lefthand": {
-      "rotation": [
-        0,
-        90,
-        -25
-      ],
-      "scale": [
-        0.9,
-        0.9,
-        0.9
-      ],
-      "translation": [
-        1.13,
-        4.2,
-        1.5
-      ]
+  "base": {
+    "parent": "reikosfarming:item/scythe_in_hand",
+    "textures": {
+      "scythe": "reikosfarming:item/iron_scythe"
+    }
+  },
+  "gui_light": "front",
+  "loader": "neoforge:separate_transforms",
+  "perspectives": {
+    "fixed": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "reikosfarming:item/iron_scythe"
+      }
     },
-    "firstperson_righthand": {
-      "rotation": [
-        0,
-        -90,
-        25
-      ],
-      "scale": [
-        0.9,
-        0.9,
-        0.9
-      ],
-      "translation": [
-        1.13,
-        4.2,
-        1.5
-      ]
+    "ground": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "reikosfarming:item/iron_scythe"
+      }
     },
-    "thirdperson_lefthand": {
-      "rotation": [
-        0,
-        90,
-        -55
-      ],
-      "scale": [
-        1.6,
-        1.6,
-        1.6
-      ],
-      "translation": [
-        0,
-        8,
-        3
-      ]
-    },
-    "thirdperson_righthand": {
-      "rotation": [
-        0,
-        -90,
-        55
-      ],
-      "scale": [
-        1.6,
-        1.6,
-        1.6
-      ],
-      "translation": [
-        0,
-        8,
-        3
-      ]
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "reikosfarming:item/iron_scythe"
+      }
     }
   },
   "textures": {
-    "layer0": "reikosfarming:item/iron_scythe"
+    "particle": "reikosfarming:item/iron_scythe"
   }
 }
