@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.vineyard;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -136,7 +137,8 @@ public class WinePressBlockEntity extends BlockEntity {
         if (fruit.getCount() < recipe.count()) {
             return Turn.NOT_ENOUGH;
         }
-        ItemStack result = recipe.assemble(new SingleRecipeInput(fruit), level.registryAccess());
+        // Silver or gold fruit gives silver or gold juice.
+        ItemStack result = DrinkQuality.carry(fruit, recipe.assemble(new SingleRecipeInput(fruit), level.registryAccess()));
         if (!fits(result)) {
             return Turn.FULL;
         }

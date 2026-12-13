@@ -253,6 +253,7 @@
     {
       "id": "pamhc2foodextended:carrotjuiceitem",
       "required": false
-    }
+    },
+    "#reikosfarming:liqueurs"
   ]
 }

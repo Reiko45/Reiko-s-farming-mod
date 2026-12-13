@@ -27,6 +27,9 @@ import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
+import io.github.reiko45.reikosfarming.drinks.Drinks;
+import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
+import io.github.reiko45.reikosfarming.cocktail.Cocktails;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.MapCodec;
@@ -636,6 +639,13 @@ public final class ModRegistries {
         items.addAll(items.indexOf(SoyFoods.TOFU_PRESS_ITEM) + 1, ChocolateMaking.BLOCK_ITEMS);
         items.addAll(items.indexOf(Brewing.AGED_ALE) + 1, Brewing.MEAD_GOODS);
         items.addAll(ChocolateMaking.GOODS);
+        // The Bottle Rack, Infusion Jar and Bar Counter right after the Spirit Cask, and the liqueurs, the Cocktail Glass and the
+        // cocktails right after the spirits.
+        items.addAll(items.indexOf(Distilling.SPIRIT_CASK_ITEM) + 1, Cocktails.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Distilling.SPIRIT_CASK_ITEM) + 1, Liqueurs.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Distilling.SPIRIT_CASK_ITEM) + 1, Drinks.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Distilling.WHISKEY) + 1, Cocktails.GOODS);
+        items.addAll(items.indexOf(Distilling.WHISKEY) + 1, Liqueurs.GOODS);
         return items;
     }
 
@@ -713,6 +723,9 @@ public final class ModRegistries {
         ColdFrames.register(modEventBus);
         MilkingParlor.register(modEventBus);
         LlamaFleece.register(modEventBus);
+        Drinks.register(modEventBus);
+        Liqueurs.register(modEventBus);
+        Cocktails.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

@@ -843,6 +843,72 @@ A cool room dug into the ground, for keeping and ageing what the farm makes.
 - Recipes: Cellar Thermometer, a glass pane over redstone over planks; Cellar Shelf, wooden slabs
   around two planks (`SSS` / `P P` / `SSS`).
 
+### Drink quality and the Bottle Rack
+
+Better ingredients and longer ageing make better drinks.
+
+- Silver and gold quality carry through: quality grapes press into quality juice in the
+  [Wine Press](#vineyard-grape-trellis-grapes-and-the-wine-press), quality juice and fruit ferment
+  into quality wine and mash in the [Fermentation Crock](#fermentation-crock), and quality wine and
+  mash distil into quality spirits. A Spirit Cask keeps the average quality of what's poured in.
+- Bottle Rack: nine cubbies for bottles of wine, ale, mead, spirits and liqueur
+  (`reikosfarming:rack_drinks`). Right-click a cubby with a bottle to lay it in, and with an empty
+  hand to take it out; sneak to see how they're coming on. Each bottle gains a quality star every
+  20 minutes (`bottleRackAgingTime`), up to gold: twice as fast in the dark, faster again in a
+  [root cellar](#root-cellar). Hoppers lay bottles in and take out only gold ones.
+- A silver drink's effects last half again as long; a gold drink's last twice as long and are a
+  level stronger (`qualityDrinkBoost` turns this off). Tooltips say so.
+- Recipe: planks crossed with sticks (`PSP` / `S S` / `PSP`).
+
+### Tipsiness
+
+Every alcoholic drink (`reikosfarming:alcoholic_drinks`) is a few units of alcohol: ale and cider
+1, wine, mead, sake and liqueur 2, spirits and cocktails 3 (the `reikosfarming:alcohol` data map;
+anything else in the tag counts 2). The dots under a drink's name show its strength.
+
+- From 6 units you're Tipsy (a status effect): the view sways a little and your steps drift. At 10
+  units it's Tipsy II, and at 14 Tipsy III, which brings Nausea too.
+- A unit wears off every 30 seconds (`tipsySoberingTime`). Tea takes 2 units off, coffee 4, a milk
+  bottle 3 and a bucket of milk (or goat milk) all of them.
+- `tipsiness` turns it all off; `tipsyWobble` keeps the effect but drops the sway and the Nausea.
+
+### Infusion Jar and liqueurs
+
+A glass jar where spirits steep into liqueurs.
+
+- Pour in up to four bottles of one spirit (any of `reikosfarming:spirits`), then a flavor for each
+  bottle and, for most, a sugar each. In about two minutes (`infusionTime`), twice as fast in the
+  dark, they steep into liqueur, which takes the quality of the spirit and the flavor. Right-click
+  with an empty hand to take it out (a hopper can too); sneak to empty the jar.
+- Coffee Liqueur from roasted coffee beans, Chocolate from cocoa powder or roasted cocoa beans,
+  Honey from honey (no sugar), Herb from dried herbs or chamomile, Berry from berries, Vanilla from
+  vanilla, Maple from maple syrup (no sugar), and Cream Liqueur from whiskey and a bottle of milk.
+  Each gives two effects; they are in `reikosfarming:liqueurs` and `c:drinks/liqueur`.
+- Recipes are `reikosfarming:infusing` (spirit, flavor, optional sweetener, colour, time, result).
+- Recipe: a wooden button over a glass jar (` B ` / `G G` / `GGG`).
+
+### Bar Counter and cocktails
+
+A dark oak counter for mixing cocktails.
+
+- Put up to four ingredients on it: spirits, liqueurs, wine, ale, juice, milk, sugar, eggs and
+  more. Drinks served on ice need ice in the bucket: pour in ice (a block is 8 drinks,
+  `barCounterIce`; packed ice nine times that), or keep an Ice Box beside the counter and it takes
+  a block when it runs out. Right-click with an empty hand to mix, then with a Cocktail Glass to
+  pour each serving. Sneak to take the last thing back.
+- A fruit garnish (an apple, berries, grapes, a melon slice or citrus) on top makes the cocktail a
+  quality star better than its ingredients. Iced cocktails come chilled.
+- From the farm: Old Fashioned, Hot Toddy, Mulled Wine, Sangria, Alexander, Brandy Eggnog, Kir,
+  Moonshine Espresso, Shandy, Berry Cobbler, Mudslide, Garden Cooler, Whiskey Coffee, Vanilla Flip,
+  Mead Punch and Maple Nightcap. Rum Punch, Hot Buttered Rum, Espresso Martini, White Russian,
+  Bramble, Gin Smash, Tequila Sunrise, Black Velvet, Mimosa, Snakebite, Spiced Cider, Sake Toddy
+  and Whiskey Sour load once something fills `c:drinks/rum`, `vodka`, `gin`, `tequila`, `stout`,
+  `sparkling_wine`, `lager`, `cider`, `sake` or citrus (`c:crops/lemon`, `c:crops/lime`).
+- Recipes are `reikosfarming:cocktail` (up to four ingredients, whether it's iced, the result and
+  how many servings).
+- Recipes: Bar Counter, wooden slabs over planks around a barrel (`SSS` / `PBP` / `PPP`); four
+  Cocktail Glasses from four glass (`G G` / ` G ` / ` G `).
+
 ### Farmer's Almanac
 
 An in-game book with a page for every crop in the world: what to plant, how many growth stages,

@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "gold",
+  "flavor": {
+    "tag": "reikosfarming:liqueur_flavors/honey"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:honey_liqueur"
+  },
+  "spirit": {
+    "tag": "reikosfarming:liqueur_spirits"
+  }
+}

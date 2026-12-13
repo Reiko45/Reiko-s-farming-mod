@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:drinks/rum"
+      }
+    }
+  ],
+  "type": "reikosfarming:cocktail",
+  "ingredients": [
+    {
+      "tag": "c:drinks/rum"
+    },
+    {
+      "tag": "c:butter"
+    },
+    {
+      "tag": "reikosfarming:cocktail_sweeteners"
+    },
+    {
+      "tag": "c:spices/groundcinnamon"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:hot_buttered_rum"
+  }
+}

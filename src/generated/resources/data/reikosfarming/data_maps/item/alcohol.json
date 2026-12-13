@@ -1,0 +1,46 @@
+{
+  "values": {
+    "#c:drinks/milk": {
+      "units": -3
+    },
+    "#reikosfarming:ales": {
+      "units": 1
+    },
+    "#reikosfarming:beers": {
+      "units": 1
+    },
+    "#reikosfarming:ciders": {
+      "units": 1
+    },
+    "#reikosfarming:cocktails": {
+      "units": 3
+    },
+    "#reikosfarming:coffee_drinks": {
+      "units": -4
+    },
+    "#reikosfarming:liqueurs": {
+      "units": 2
+    },
+    "#reikosfarming:meads": {
+      "units": 2
+    },
+    "#reikosfarming:sakes": {
+      "units": 2
+    },
+    "#reikosfarming:spirits": {
+      "units": 3
+    },
+    "#reikosfarming:tea_drinks": {
+      "units": -2
+    },
+    "#reikosfarming:wines": {
+      "units": 2
+    },
+    "minecraft:milk_bucket": {
+      "units": -24
+    },
+    "reikosfarming:goat_milk_bucket": {
+      "units": -24
+    }
+  }
+}

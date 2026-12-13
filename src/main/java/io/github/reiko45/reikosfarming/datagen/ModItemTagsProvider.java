@@ -29,6 +29,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.tags.TagKey;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
+import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.drinks.Drinks;
+import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
@@ -538,6 +541,54 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         corn();
         pantry();
         parlorAndLlamas();
+        drinks();
+    }
+
+    /**
+     * What every alcoholic drink shares (the tags drink quality, tipsiness and the Bottle Rack go by), the liqueurs and what
+     * flavours them, and the cocktails and what goes into them. The other drinks' tags (cider, beer, sake) are optional, so
+     * their drinks join in once they're there.
+     */
+    private void drinks() {
+        tag(Drinks.ALCOHOLIC_DRINKS).addTag(Fermentation.WINES).addTag(Brewing.ALES).addTag(Brewing.MEADS).addTag(Distilling.SPIRITS)
+                .addTag(Liqueurs.LIQUEURS).addTag(Cocktails.COCKTAILS)
+                .addOptionalTag(Drinks.CIDERS.location()).addOptionalTag(Drinks.BEERS.location()).addOptionalTag(Drinks.SAKES.location());
+        tag(Drinks.RACK_DRINKS).addTag(Fermentation.WINES).addTag(Brewing.ALES).addTag(Brewing.MEADS).addTag(Distilling.SPIRITS)
+                .addTag(Liqueurs.LIQUEURS)
+                .addOptionalTag(Drinks.CIDERS.location()).addOptionalTag(Drinks.BEERS.location()).addOptionalTag(Drinks.SAKES.location());
+
+        // Liqueurs: any spirit, a flavour, and sugar (or Maple Sugar, Molasses) for those that need sweetening.
+        var liqueurs = tag(Liqueurs.LIQUEURS);
+        Liqueurs.ALL.forEach(item -> liqueurs.add(item.get()));
+        tag(common("drinks/liqueur")).addTag(Liqueurs.LIQUEURS);
+        tag(Tags.Items.DRINKS).addTag(Liqueurs.LIQUEURS);
+        tag(IceHouse.CHILLABLE_DRINKS).addTag(Liqueurs.LIQUEURS);
+        tag(Liqueurs.LIQUEUR_SPIRITS).addTag(Distilling.SPIRITS);
+        tag(Liqueurs.LIQUEUR_SWEETENERS).add(Items.SUGAR).addTag(ModTags.Items.SUGAR);
+        tag(Liqueurs.COFFEE_FLAVORS).add(TeaAndCoffee.ROASTED_COFFEE_BEANS.get());
+        tag(Liqueurs.CHOCOLATE_FLAVORS).addTag(ChocolateMaking.C_COCOA_POWDER).addTag(ChocolateMaking.ROASTED_COCOA);
+        tag(Liqueurs.HONEY_FLAVORS).addTag(Brewing.MEAD_HONEYS);
+        tag(Liqueurs.HERB_FLAVORS).add(Drying.DRIED_HERBS.get(), HerbDrying.DRIED_CHAMOMILE.get());
+        tag(Liqueurs.BERRY_FLAVORS).add(Items.SWEET_BERRIES, Items.GLOW_BERRIES).addTag(IceHouse.ICE_CREAM_BERRIES)
+                .addTag(ModTags.Items.BERRIES);
+        tag(Liqueurs.VANILLA_FLAVORS).addTag(ModTags.Items.crop(SpiceKind.VANILLA.cropTagName())).addTag(SpiceGarden.SPICES_VANILLA);
+        tag(Liqueurs.MAPLE_FLAVORS).addTag(MapleTapping.MAPLE_SYRUPS);
+        tag(Liqueurs.CREAM_FLAVORS).add(MilkingParlor.MILK_BOTTLE.get(), MilkingParlor.GOAT_MILK_BOTTLE.get());
+
+        // Cocktails, and what goes into them besides the drinks' own tags.
+        var cocktails = tag(Cocktails.COCKTAILS);
+        Cocktails.ALL.forEach(item -> cocktails.add(item.get()));
+        tag(common("drinks/cocktail")).addTag(Cocktails.COCKTAILS);
+        tag(Tags.Items.DRINKS).addTag(Cocktails.COCKTAILS);
+        tag(Cocktails.SWEETENERS).add(Items.SUGAR).addTag(ModTags.Items.SUGAR);
+        tag(Cocktails.JUICES).add(Vineyard.GRAPE_JUICE.get(), Vineyard.GREEN_GRAPE_JUICE.get()).addTag(Tags.Items.DRINKS_JUICE)
+                .addOptionalTag(common("juices").location());
+        tag(Cocktails.MILK).add(MilkingParlor.MILK_BOTTLE.get(), MilkingParlor.GOAT_MILK_BOTTLE.get()).addTag(Tags.Items.DRINKS_MILK);
+        tag(Cocktails.BITTERS).addTag(Liqueurs.HERB_FLAVORS);
+        tag(Cocktails.CITRUS).addOptionalTag(ModTags.Items.crop("lemon").location()).addOptionalTag(ModTags.Items.crop("lime").location());
+        tag(Cocktails.GARNISHES).add(Items.APPLE, Items.SWEET_BERRIES, Items.GLOW_BERRIES, Items.MELON_SLICE, Vineyard.GRAPES.get(),
+                Vineyard.GREEN_GRAPES.get()).addTag(ModTags.Items.FRUITS).addTag(ModTags.Items.BERRIES).addTag(Cocktails.CITRUS);
+        tag(ModTags.Items.CRATE_STORABLE).add(Cocktails.COCKTAIL_GLASS.get());
     }
 
     /**

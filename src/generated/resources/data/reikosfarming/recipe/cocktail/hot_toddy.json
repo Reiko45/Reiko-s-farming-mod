@@ -1,0 +1,18 @@
+{
+  "type": "reikosfarming:cocktail",
+  "ingredients": [
+    {
+      "tag": "c:drinks/whiskey"
+    },
+    {
+      "tag": "reikosfarming:liqueur_flavors/honey"
+    },
+    {
+      "tag": "reikosfarming:tea_drinks"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:hot_toddy"
+  }
+}

@@ -1,5 +1,8 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.drinks.Drinks;
+import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
@@ -210,6 +213,9 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                                 .include(Brewing.CASK_CONTENTS.get()))))));
         // The Copper Still drops itself (its spirit spills, its wash drops); a Spirit Cask keeps its spirit.
         dropSelf(Distilling.COPPER_STILL.get());
+        dropSelf(Drinks.BOTTLE_RACK.get());
+        dropSelf(Liqueurs.INFUSION_JAR.get());
+        dropSelf(Cocktails.BAR_COUNTER.get());
         Block spiritCask = Distilling.SPIRIT_CASK.get();
         add(spiritCask, LootTable.lootTable().withPool(applyExplosionCondition(spiritCask, LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1.0F))

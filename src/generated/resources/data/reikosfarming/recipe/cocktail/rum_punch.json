@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:drinks/rum"
+      }
+    }
+  ],
+  "type": "reikosfarming:cocktail",
+  "ice": true,
+  "ingredients": [
+    {
+      "tag": "c:drinks/rum"
+    },
+    {
+      "tag": "reikosfarming:cocktail_juices"
+    },
+    {
+      "tag": "reikosfarming:cocktail_juices"
+    },
+    {
+      "tag": "reikosfarming:cocktail_sweeteners"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:rum_punch"
+  }
+}

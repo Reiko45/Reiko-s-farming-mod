@@ -1,0 +1,21 @@
+{
+  "values": [
+    "#reikosfarming:wines",
+    "#reikosfarming:ales",
+    "#reikosfarming:meads",
+    "#reikosfarming:spirits",
+    "#reikosfarming:liqueurs",
+    {
+      "id": "#reikosfarming:ciders",
+      "required": false
+    },
+    {
+      "id": "#reikosfarming:beers",
+      "required": false
+    },
+    {
+      "id": "#reikosfarming:sakes",
+      "required": false
+    }
+  ]
+}

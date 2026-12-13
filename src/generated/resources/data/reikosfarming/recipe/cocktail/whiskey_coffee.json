@@ -1,0 +1,21 @@
+{
+  "type": "reikosfarming:cocktail",
+  "ingredients": [
+    {
+      "tag": "c:drinks/whiskey"
+    },
+    {
+      "tag": "reikosfarming:coffee_drinks"
+    },
+    {
+      "tag": "reikosfarming:cocktail_sweeteners"
+    },
+    {
+      "tag": "reikosfarming:cocktail_milk"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:whiskey_coffee"
+  }
+}

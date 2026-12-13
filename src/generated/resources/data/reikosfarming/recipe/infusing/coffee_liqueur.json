@@ -1,0 +1,17 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "dark",
+  "flavor": {
+    "tag": "reikosfarming:liqueur_flavors/coffee"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:coffee_liqueur"
+  },
+  "spirit": {
+    "tag": "reikosfarming:liqueur_spirits"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:liqueur_sweeteners"
+  }
+}

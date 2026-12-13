@@ -1,0 +1,19 @@
+{
+  "type": "reikosfarming:cocktail",
+  "ice": true,
+  "ingredients": [
+    {
+      "item": "reikosfarming:cream_liqueur"
+    },
+    {
+      "item": "reikosfarming:chocolate_liqueur"
+    },
+    {
+      "item": "reikosfarming:coffee_liqueur"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:mudslide"
+  }
+}

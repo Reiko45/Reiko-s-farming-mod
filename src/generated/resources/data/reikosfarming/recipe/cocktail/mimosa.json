@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:drinks/sparkling_wine"
+      }
+    }
+  ],
+  "type": "reikosfarming:cocktail",
+  "ingredients": [
+    {
+      "tag": "c:drinks/sparkling_wine"
+    },
+    {
+      "tag": "reikosfarming:cocktail_juices"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:mimosa"
+  }
+}

@@ -1,6 +1,13 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.cocktail.BarCounterBlock;
+import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.drinks.BottleRackBlock;
+import io.github.reiko45.reikosfarming.drinks.Drinks;
+import io.github.reiko45.reikosfarming.liqueur.InfusionJarBlock;
+import io.github.reiko45.reikosfarming.liqueur.InfusionJarBlockEntity;
+import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.icehouse.IceBoxBlock;
 import io.github.reiko45.reikosfarming.icehouse.IceCreamMakerBlock;
 import io.github.reiko45.reikosfarming.icehouse.IceHouse;
@@ -405,6 +412,9 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         cornCrop();
         cornCrib();
         coldFrame();
+        bottleRack();
+        infusionJar();
+        barCounter();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -3302,6 +3312,176 @@ public final class ModBlockStateProvider extends BlockStateProvider {
             case WEST -> new float[] {z1, 16 - hi, z2, 16 - lo};
             case EAST -> new float[] {16 - z2, 16 - hi, 16 - z1, 16 - lo};
         };
+    }
+
+    /**
+     * Bottle Rack: a spruce frame split into nine cubbies, three by three, open at the front with a dark oak back. The bottles
+     * lying in it are drawn by {@code BottleRackRenderer}.
+     */
+    private void bottleRack() {
+        var rack = models().getBuilder("bottle_rack")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/spruce_planks"))
+                .texture("frame", mcLoc("block/stripped_spruce_log"))
+                .texture("shelf", mcLoc("block/spruce_planks"))
+                .texture("back", mcLoc("block/dark_oak_planks"));
+        box(rack, 0, 0, 15, 16, 16, 16, "#back");
+        // The outside of the frame, and the shelves and dividers between the cubbies.
+        box(rack, 0, 0, 0, 1, 16, 15, "#frame");
+        box(rack, 15, 0, 0, 16, 16, 15, "#frame");
+        box(rack, 1, 0, 0, 15, 1, 15, "#frame");
+        box(rack, 1, 15, 0, 15, 16, 15, "#frame");
+        for (float y : new float[] {5, 10}) {
+            box(rack, 1, y, 0, 15, y + 1, 15, "#shelf");
+        }
+        for (float x : new float[] {5, 10}) {
+            for (float y : new float[] {1, 6, 11}) {
+                box(rack, x, y, 0, x + 1, y + 4, 15, "#shelf");
+            }
+        }
+        getVariantBuilder(Drinks.BOTTLE_RACK.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(rack)
+                .rotationY(yRotation(state.getValue(BottleRackBlock.FACING)))
+                .build());
+        simpleBlockItem(Drinks.BOTTLE_RACK.get(), rack);
+    }
+
+    /**
+     * Infusion Jar: a squat glass jar with a neck and a cork. The liquor inside rises with the bottles in it and is tinted with
+     * the liqueur it's becoming (see {@code DrinksClient}). The item shows a jar three quarters full of amber liqueur.
+     */
+    private void infusionJar() {
+        ModelFile[] models = new ModelFile[InfusionJarBlockEntity.MAX_BOTTLES + 1];
+        for (int fill = 0; fill <= InfusionJarBlockEntity.MAX_BOTTLES; fill++) {
+            var jar = models().getBuilder(fill == 0 ? "infusion_jar" : "infusion_jar_fill" + fill)
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", modLoc("block/infusion_jar_glass"))
+                    .texture("glass", modLoc("block/infusion_jar_glass"))
+                    .texture("glass_top", modLoc("block/infusion_jar_glass_top"))
+                    .texture("liquid", modLoc("block/infusion_liquid"))
+                    .texture("cork", mcLoc("block/stripped_birch_log"))
+                    .texture("cork_top", mcLoc("block/stripped_birch_log_top"))
+                    .renderType("translucent");
+            if (fill > 0) {
+                float top = 0.5F + fill * 3.0F;
+                jar.element().from(4.5F, 0.5F, 4.5F).to(11.5F, top, 11.5F)
+                        .allFaces((side, face) -> face.texture("#liquid").tintindex(0))
+                        .end();
+            }
+            // The jar's body and shoulder, then its neck.
+            jar.element().from(4, 0, 4).to(12, 13, 12)
+                    .allFaces((side, face) -> {
+                        face.texture(side.getAxis().isVertical() ? "#glass_top" : "#glass");
+                        if (side == Direction.DOWN) {
+                            face.cullface(side);
+                        }
+                    })
+                    .end();
+            // The neck's sides take the rim along the top of the jar's glass.
+            jar.element().from(5.5F, 13, 5.5F).to(10.5F, 14, 10.5F)
+                    .allFaces((side, face) -> {
+                        face.texture(side.getAxis().isVertical() ? "#glass_top" : "#glass");
+                        if (side.getAxis().isHorizontal()) {
+                            face.uvs(5.5F, 3, 10.5F, 4);
+                        }
+                    })
+                    .end();
+            jar.element().from(6, 13.5F, 6).to(10, 15, 10)
+                    .allFaces((side, face) -> face.texture(side.getAxis().isVertical() ? "#cork_top" : "#cork"))
+                    .end();
+            models[fill] = jar;
+        }
+        getVariantBuilder(Liqueurs.INFUSION_JAR.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models[state.getValue(InfusionJarBlock.FILL)])
+                .build());
+        simpleBlockItem(Liqueurs.INFUSION_JAR.get(), models[3]);
+    }
+
+    /**
+     * Bar Counter: a dark oak counter with a smooth top that overhangs the customers' side, a brass foot rail along the bottom
+     * there, and an open shelf on the bartender's side. A little ice bucket sits in the bartender's left corner. What's being
+     * mixed on it is drawn by {@code BarCounterRenderer}.
+     */
+    private void barCounter() {
+        var counter = models().getBuilder("bar_counter")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/dark_oak_planks"))
+                .texture("body", mcLoc("block/dark_oak_planks"))
+                .texture("top", mcLoc("block/stripped_dark_oak_log"))
+                .texture("trim", mcLoc("block/stripped_dark_oak_log"))
+                .texture("shelf_back", mcLoc("block/spruce_planks"))
+                .texture("brass", mcLoc("block/gold_block"))
+                .texture("bucket", mcLoc("block/stripped_spruce_log"))
+                .texture("hoop", mcLoc("block/iron_block"));
+        // The body, with an open shelf in the bartender's side (north, before turning).
+        box(counter, 0, 0, 3, 16, 14, 16, "#body");
+        box(counter, 1, 0.5F, 2.5F, 15, 13.5F, 3, "#shelf_back");
+        box(counter, 0, 0, 0, 1, 14, 3, "#trim");
+        box(counter, 15, 0, 0, 16, 14, 3, "#trim");
+        box(counter, 1, 0, 0, 15, 1, 3, "#trim");
+        box(counter, 1, 6.5F, 0, 15, 7.5F, 3, "#trim");
+        box(counter, 1, 13, 0, 15, 14, 3, "#trim");
+        // The top, overhanging the customers' side.
+        looseBox(counter, 0, 14, 0, 16, 16, 17, "#top");
+        // A kick plate and the brass foot rail on brackets, along the customers' side.
+        looseBox(counter, 0, 0, 16, 16, 1.5F, 16.5F, "#trim");
+        for (float x : new float[] {2, 13}) {
+            looseBox(counter, x, 2.5F, 16, x + 1, 3.5F, 17.5F, "#brass");
+        }
+        looseBox(counter, 0, 2.5F, 17.5F, 16, 3.5F, 18.5F, "#brass");
+        // The ice bucket, open at the top, in the bartender's left corner (east before turning), with an iron hoop.
+        looseBox(counter, 11.5F, 16, 0.5F, 15.5F, 16.5F, 4.5F, "#bucket");
+        looseBox(counter, 11.5F, 16.5F, 0.5F, 15.5F, 19, 1, "#bucket");
+        looseBox(counter, 11.5F, 16.5F, 4, 15.5F, 19, 4.5F, "#bucket");
+        looseBox(counter, 11.5F, 16.5F, 1, 12, 19, 4, "#bucket");
+        looseBox(counter, 15, 16.5F, 1, 15.5F, 19, 4, "#bucket");
+        looseBox(counter, 11.4F, 17.5F, 0.4F, 15.6F, 18, 4.6F, "#hoop");
+        getVariantBuilder(Cocktails.BAR_COUNTER.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(counter)
+                .rotationY(yRotation(state.getValue(BarCounterBlock.FACING)))
+                .build());
+        simpleBlockItem(Cocktails.BAR_COUNTER.get(), counter);
+    }
+
+    /**
+     * A box like {@link #box} that may reach outside the block: each face's texture is taken from where the face would be if it
+     * were moved back inside, so it never reads past the edge of its texture.
+     */
+    private static void looseBox(BlockModelBuilder model, float x1, float y1, float z1, float x2, float y2, float z2, String texture) {
+        model.element().from(x1, y1, z1).to(x2, y2, z2)
+                .allFaces((side, face) -> {
+                    float[] uv = switch (side) {
+                        case DOWN -> new float[] {x1, 16 - z2, x2, 16 - z1};
+                        case UP -> new float[] {x1, z1, x2, z2};
+                        case NORTH -> new float[] {16 - x2, 16 - y2, 16 - x1, 16 - y1};
+                        case SOUTH -> new float[] {x1, 16 - y2, x2, 16 - y1};
+                        case WEST -> new float[] {z1, 16 - y2, z2, 16 - y1};
+                        case EAST -> new float[] {16 - z2, 16 - y2, 16 - z1, 16 - y1};
+                    };
+                    float[] u = inside(uv[0], uv[2]);
+                    float[] v = inside(uv[1], uv[3]);
+                    face.texture(texture).uvs(u[0], v[0], u[1], v[1]);
+                    if (onEdge(side, x1, y1, z1, x2, y2, z2)) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+    }
+
+    /** {@code from} to {@code to} moved a whole block's width at a time until it lies within 0 to 16, or 0 to 16 if it's wider. */
+    private static float[] inside(float from, float to) {
+        if (to - from >= 16) {
+            return new float[] {0, 16};
+        }
+        while (from < 0) {
+            from += 16;
+            to += 16;
+        }
+        while (to > 16) {
+            from -= 16;
+            to -= 16;
+        }
+        return new float[] {from, to};
     }
 
     private static int yRotation(Direction side) {

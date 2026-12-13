@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:infusing",
+  "flavor": {
+    "tag": "reikosfarming:liqueur_flavors/maple"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:maple_liqueur"
+  },
+  "spirit": {
+    "tag": "reikosfarming:liqueur_spirits"
+  }
+}

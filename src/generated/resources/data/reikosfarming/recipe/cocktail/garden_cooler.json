@@ -1,0 +1,19 @@
+{
+  "type": "reikosfarming:cocktail",
+  "ice": true,
+  "ingredients": [
+    {
+      "tag": "c:drinks/schnapps"
+    },
+    {
+      "item": "reikosfarming:herb_liqueur"
+    },
+    {
+      "item": "minecraft:melon_slice"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:garden_cooler"
+  }
+}

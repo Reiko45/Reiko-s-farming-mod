@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:drinks/vodka"
+      }
+    }
+  ],
+  "type": "reikosfarming:cocktail",
+  "ice": true,
+  "ingredients": [
+    {
+      "tag": "c:drinks/vodka"
+    },
+    {
+      "item": "reikosfarming:coffee_liqueur"
+    },
+    {
+      "tag": "reikosfarming:coffee_drinks"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:espresso_martini"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:drinks/stout"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:drinks/sparkling_wine"
+      }
+    }
+  ],
+  "type": "reikosfarming:cocktail",
+  "ingredients": [
+    {
+      "tag": "c:drinks/stout"
+    },
+    {
+      "tag": "c:drinks/sparkling_wine"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:black_velvet"
+  }
+}

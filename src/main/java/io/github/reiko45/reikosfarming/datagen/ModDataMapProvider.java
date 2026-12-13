@@ -21,6 +21,12 @@ import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import java.util.concurrent.CompletableFuture;
 import io.github.reiko45.reikosfarming.icehouse.IceHouse;
+import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.dairy.Dairy;
+import io.github.reiko45.reikosfarming.drinks.Drinks;
+import io.github.reiko45.reikosfarming.ferment.Fermentation;
+import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
+import net.neoforged.neoforge.common.Tags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.entity.EntityType;
@@ -133,5 +139,23 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(Items.ICE.builtInRegistryHolder(), new IceHouse.IceValue(1), false)
                 .add(Items.PACKED_ICE.builtInRegistryHolder(), new IceHouse.IceValue(9), false)
                 .add(Items.BLUE_ICE.builtInRegistryHolder(), new IceHouse.IceValue(81), false);
+
+        // Units of alcohol a drink puts on the drinker (any other #alcoholic_drinks counts as two). Tea, coffee and milk take
+        // them off again; a bucket of milk sobers you right up.
+        builder(Drinks.ALCOHOL)
+                .add(Brewing.ALES, new Drinks.Alcohol(1), false)
+                .add(Drinks.CIDERS, new Drinks.Alcohol(1), false)
+                .add(Drinks.BEERS, new Drinks.Alcohol(1), false)
+                .add(Fermentation.WINES, new Drinks.Alcohol(2), false)
+                .add(Brewing.MEADS, new Drinks.Alcohol(2), false)
+                .add(Drinks.SAKES, new Drinks.Alcohol(2), false)
+                .add(Liqueurs.LIQUEURS, new Drinks.Alcohol(2), false)
+                .add(Distilling.SPIRITS, new Drinks.Alcohol(3), false)
+                .add(Cocktails.COCKTAILS, new Drinks.Alcohol(3), false)
+                .add(TeaAndCoffee.TEA_DRINKS, new Drinks.Alcohol(-2), false)
+                .add(TeaAndCoffee.COFFEE_DRINKS, new Drinks.Alcohol(-4), false)
+                .add(Tags.Items.DRINKS_MILK, new Drinks.Alcohol(-3), false)
+                .add(Items.MILK_BUCKET.builtInRegistryHolder(), new Drinks.Alcohol(-24), false)
+                .add(Dairy.GOAT_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false);
     }
 }

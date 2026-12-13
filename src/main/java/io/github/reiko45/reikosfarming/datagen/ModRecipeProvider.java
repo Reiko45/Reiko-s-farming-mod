@@ -16,6 +16,12 @@ import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
 import io.github.reiko45.reikosfarming.chocolate.GrinderTray;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.distillery.DistillingRecipe;
+import io.github.reiko45.reikosfarming.cocktail.CocktailRecipe;
+import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.drinks.Drinks;
+import io.github.reiko45.reikosfarming.liqueur.InfusingRecipe;
+import io.github.reiko45.reikosfarming.liqueur.LiqueurColor;
+import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.dyeing.DyePlant;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
@@ -128,7 +134,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.NotCondition;
+import net.neoforged.neoforge.common.conditions.TagEmptyCondition;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 /** Crafting recipes for this mod's items. */
 public final class ModRecipeProvider extends RecipeProvider {
@@ -639,6 +648,9 @@ public final class ModRecipeProvider extends RecipeProvider {
         coldFrames(output);
         milkingParlor(output);
         llamaFiber(output);
+        drinks(output);
+        liqueurs(output);
+        cocktails(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -2137,6 +2149,160 @@ public final class ModRecipeProvider extends RecipeProvider {
     /** A Copper Still recipe, {@code distilling/<name>}: {@code count} of {@code wash} distil into a bottle of {@code spirit}. */
     private static void distil(RecipeOutput output, String name, Ingredient wash, int count, ItemLike spirit) {
         output.accept(ReikosFarming.id("distilling/" + name), new DistillingRecipe(wash, count, new ItemStack(spirit)), null);
+    }
+
+    /** The Bottle Rack, which ages bottles of wine, ale, mead and spirits up to gold quality in a dark cellar. */
+    private static void drinks(RecipeOutput output) {
+        // Planks crossed with sticks into nine cubbies.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Drinks.BOTTLE_RACK_ITEM.get())
+                .pattern("PSP")
+                .pattern("S S")
+                .pattern("PSP")
+                .define('P', ItemTags.PLANKS)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_wine", has(Fermentation.WINES))
+                .unlockedBy("has_ale", has(Brewing.ALES))
+                .unlockedBy("has_spirit", has(Distilling.SPIRITS))
+                .save(output);
+    }
+
+    /**
+     * The Infusion Jar and its liqueurs: a spirit steeps with a flavor (and most with a sweetener) into a liqueur, bottle for
+     * bottle, saved as {@code infusing/<name>}.
+     */
+    private static void liqueurs(RecipeOutput output) {
+        // A glass jar with a wooden stopper.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Liqueurs.INFUSION_JAR_ITEM.get())
+                .pattern(" B ")
+                .pattern("G G")
+                .pattern("GGG")
+                .define('B', ItemTags.WOODEN_BUTTONS)
+                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .unlockedBy("has_spirit", has(Distilling.SPIRITS))
+                .save(output);
+        Ingredient spirits = Ingredient.of(Liqueurs.LIQUEUR_SPIRITS);
+        Ingredient sugar = Ingredient.of(Liqueurs.LIQUEUR_SWEETENERS);
+        infuse(output, "coffee_liqueur", spirits, Liqueurs.COFFEE_FLAVORS, sugar, LiqueurColor.DARK, Liqueurs.COFFEE_LIQUEUR.get());
+        infuse(output, "chocolate_liqueur", spirits, Liqueurs.CHOCOLATE_FLAVORS, sugar, LiqueurColor.BROWN, Liqueurs.CHOCOLATE_LIQUEUR.get());
+        // Honey and maple syrup sweeten their own liqueurs.
+        infuse(output, "honey_liqueur", spirits, Liqueurs.HONEY_FLAVORS, null, LiqueurColor.GOLD, Liqueurs.HONEY_LIQUEUR.get());
+        infuse(output, "herb_liqueur", spirits, Liqueurs.HERB_FLAVORS, sugar, LiqueurColor.GREEN, Liqueurs.HERB_LIQUEUR.get());
+        infuse(output, "berry_liqueur", spirits, Liqueurs.BERRY_FLAVORS, sugar, LiqueurColor.RED, Liqueurs.BERRY_LIQUEUR.get());
+        infuse(output, "vanilla_liqueur", spirits, Liqueurs.VANILLA_FLAVORS, sugar, LiqueurColor.AMBER, Liqueurs.VANILLA_LIQUEUR.get());
+        infuse(output, "maple_liqueur", spirits, Liqueurs.MAPLE_FLAVORS, null, LiqueurColor.AMBER, Liqueurs.MAPLE_LIQUEUR.get());
+        // Cream liqueur is whiskey and milk, as Irish cream is.
+        infuse(output, "cream_liqueur", Ingredient.of(commonTag("drinks/whiskey")), Liqueurs.CREAM_FLAVORS, sugar, LiqueurColor.CREAM,
+                Liqueurs.CREAM_LIQUEUR.get());
+    }
+
+    /** An Infusion Jar recipe, {@code infusing/<name>}, steeping for the configured {@code infusionTime}. */
+    private static void infuse(RecipeOutput output, String name, Ingredient spirit, TagKey<Item> flavor, @Nullable Ingredient sweetener,
+            LiqueurColor color, ItemLike liqueur) {
+        output.accept(ReikosFarming.id("infusing/" + name), new InfusingRecipe(spirit, Ingredient.of(flavor), Optional.ofNullable(sweetener),
+                color, 0, new ItemStack(liqueur)), null);
+    }
+
+    /**
+     * The Bar Counter, Cocktail Glasses and the cocktails, saved as {@code cocktail/<name>}. Those made from a drink this mod
+     * doesn't brew itself (rum, vodka, gin, tequila, stout, lager, sparkling wine, cider, sake, citrus) only load once some mod
+     * fills its tag.
+     */
+    private static void cocktails(RecipeOutput output) {
+        // A dark wooden counter with a barrel under it.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Cocktails.BAR_COUNTER_ITEM.get())
+                .pattern("SSS")
+                .pattern("PBP")
+                .pattern("PPP")
+                .define('S', ItemTags.WOODEN_SLABS)
+                .define('P', ItemTags.PLANKS)
+                .define('B', Items.BARREL)
+                .unlockedBy("has_spirit", has(Distilling.SPIRITS))
+                .unlockedBy("has_liqueur", has(Liqueurs.LIQUEURS))
+                .save(output);
+        // A stemmed glass, four from four glass.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Cocktails.COCKTAIL_GLASS.get(), 4)
+                .pattern("G G")
+                .pattern(" G ")
+                .pattern(" G ")
+                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .unlockedBy("has_bar_counter", has(Cocktails.BAR_COUNTER_ITEM.get()))
+                .save(output);
+
+        Ingredient whiskey = Ingredient.of(commonTag("drinks/whiskey"));
+        Ingredient brandy = Ingredient.of(commonTag("drinks/brandy"));
+        Ingredient schnapps = Ingredient.of(commonTag("drinks/schnapps"));
+        Ingredient sweetener = Ingredient.of(Cocktails.SWEETENERS);
+        Ingredient juice = Ingredient.of(Cocktails.JUICES);
+        Ingredient milk = Ingredient.of(Cocktails.MILK);
+        Ingredient honey = Ingredient.of(Liqueurs.HONEY_FLAVORS);
+        Ingredient berries = Ingredient.of(Liqueurs.BERRY_FLAVORS);
+        Ingredient tea = Ingredient.of(TeaAndCoffee.TEA_DRINKS);
+        Ingredient coffee = Ingredient.of(TeaAndCoffee.COFFEE_DRINKS);
+        Ingredient cinnamon = Ingredient.of(SpiceGarden.SPICES_GROUND_CINNAMON);
+        Ingredient eggs = Ingredient.of(Tags.Items.EGGS);
+        Ingredient coffeeLiqueur = Ingredient.of(Liqueurs.COFFEE_LIQUEUR.get());
+        Ingredient berryLiqueur = Ingredient.of(Liqueurs.BERRY_LIQUEUR.get());
+        Ingredient herbLiqueur = Ingredient.of(Liqueurs.HERB_LIQUEUR.get());
+
+        // From what the farm brews and distils.
+        mix(output, Cocktails.OLD_FASHIONED, true, 2, whiskey, sweetener, Ingredient.of(Cocktails.BITTERS));
+        mix(output, Cocktails.HOT_TODDY, false, 2, whiskey, honey, tea);
+        mix(output, Cocktails.MULLED_WINE, false, 3, Ingredient.of(Fermentation.RED_WINE.get()), sweetener, cinnamon, Ingredient.of(Items.APPLE));
+        mix(output, Cocktails.SANGRIA, true, 4, Ingredient.of(Fermentation.RED_WINE.get()), brandy, juice, Ingredient.of(Items.APPLE));
+        mix(output, Cocktails.ALEXANDER, true, 2, brandy, Ingredient.of(Liqueurs.CHOCOLATE_LIQUEUR.get()), milk);
+        mix(output, Cocktails.BRANDY_EGGNOG, false, 3, brandy, milk, eggs, sweetener);
+        mix(output, Cocktails.KIR, false, 2, Ingredient.of(Fermentation.WHITE_WINE.get()), berryLiqueur);
+        mix(output, Cocktails.MOONSHINE_ESPRESSO, true, 2, Ingredient.of(Distilling.MOONSHINE.get()), coffeeLiqueur, coffee);
+        mix(output, Cocktails.SHANDY, false, 2, Ingredient.of(Brewing.ALES), juice);
+        mix(output, Cocktails.BERRY_COBBLER, true, 2, schnapps, berries, berries, sweetener);
+        mix(output, Cocktails.MUDSLIDE, true, 3, Ingredient.of(Liqueurs.CREAM_LIQUEUR.get()), Ingredient.of(Liqueurs.CHOCOLATE_LIQUEUR.get()),
+                coffeeLiqueur);
+        mix(output, Cocktails.GARDEN_COOLER, true, 2, schnapps, herbLiqueur, Ingredient.of(Items.MELON_SLICE));
+        mix(output, Cocktails.WHISKEY_COFFEE, false, 2, whiskey, coffee, sweetener, milk);
+        mix(output, Cocktails.VANILLA_FLIP, true, 2, brandy, Ingredient.of(Liqueurs.VANILLA_LIQUEUR.get()), eggs, sweetener);
+        mix(output, Cocktails.MEAD_PUNCH, true, 4, Ingredient.of(Brewing.MEADS), Ingredient.of(Liqueurs.HONEY_LIQUEUR.get()), juice);
+        mix(output, Cocktails.MAPLE_NIGHTCAP, false, 2, Ingredient.of(Liqueurs.MAPLE_LIQUEUR.get()), milk, cinnamon);
+
+        // From drinks other mods (or other parts of this one) bring: each only loads once its tag has something in it.
+        TagKey<Item> rum = commonTag("drinks/rum");
+        TagKey<Item> vodka = commonTag("drinks/vodka");
+        TagKey<Item> gin = commonTag("drinks/gin");
+        TagKey<Item> tequila = commonTag("drinks/tequila");
+        TagKey<Item> stout = commonTag("drinks/stout");
+        TagKey<Item> lager = commonTag("drinks/lager");
+        TagKey<Item> sparkling = commonTag("drinks/sparkling_wine");
+        TagKey<Item> cider = commonTag("drinks/cider");
+        TagKey<Item> sake = commonTag("drinks/sake");
+        mix(withAll(output, rum), Cocktails.RUM_PUNCH, true, 4, Ingredient.of(rum), juice, juice, sweetener);
+        mix(withAll(output, rum), Cocktails.HOT_BUTTERED_RUM, false, 2, Ingredient.of(rum), Ingredient.of(ModTags.Items.BUTTER), sweetener,
+                cinnamon);
+        mix(withAll(output, vodka), Cocktails.ESPRESSO_MARTINI, true, 2, Ingredient.of(vodka), coffeeLiqueur, coffee);
+        mix(withAll(output, vodka), Cocktails.WHITE_RUSSIAN, true, 2, Ingredient.of(vodka), coffeeLiqueur, milk);
+        mix(withAll(output, gin), Cocktails.BRAMBLE, true, 2, Ingredient.of(gin), berryLiqueur, sweetener);
+        mix(withAll(output, gin), Cocktails.GIN_SMASH, true, 2, Ingredient.of(gin), herbLiqueur, juice, sweetener);
+        mix(withAll(output, tequila), Cocktails.TEQUILA_SUNRISE, true, 2, Ingredient.of(tequila), juice, berryLiqueur);
+        mix(withAll(output, stout, sparkling), Cocktails.BLACK_VELVET, false, 2, Ingredient.of(stout), Ingredient.of(sparkling));
+        mix(withAll(output, sparkling), Cocktails.MIMOSA, false, 2, Ingredient.of(sparkling), juice);
+        mix(withAll(output, lager, cider), Cocktails.SNAKEBITE, false, 2, Ingredient.of(lager), Ingredient.of(cider));
+        mix(withAll(output, cider), Cocktails.SPICED_CIDER, false, 3, Ingredient.of(cider), cinnamon, honey);
+        mix(withAll(output, sake), Cocktails.SAKE_TODDY, false, 2, Ingredient.of(sake), honey, tea);
+        mix(withAll(output, Cocktails.CITRUS), Cocktails.WHISKEY_SOUR, true, 2, whiskey, Ingredient.of(Cocktails.CITRUS), sweetener);
+    }
+
+    /** {@code output} for recipes that only load when each of {@code tags} has something in it. */
+    @SafeVarargs
+    private static RecipeOutput withAll(RecipeOutput output, TagKey<Item>... tags) {
+        ICondition[] conditions = new ICondition[tags.length];
+        for (int i = 0; i < tags.length; i++) {
+            conditions[i] = new NotCondition(new TagEmptyCondition(tags[i]));
+        }
+        return output.withConditions(conditions);
+    }
+
+    /** A Bar Counter recipe, {@code cocktail/<name>}: the ingredients (and ice, if {@code iced}) mix into {@code servings}. */
+    private static void mix(RecipeOutput output, DeferredItem<? extends Item> cocktail, boolean iced, int servings, Ingredient... ingredients) {
+        output.accept(ReikosFarming.id("cocktail/" + cocktail.getId().getPath()),
+                new CocktailRecipe(List.of(ingredients), iced, new ItemStack(cocktail.get(), servings)), null);
     }
 
     private static TagKey<Item> commonTag(String path) {
