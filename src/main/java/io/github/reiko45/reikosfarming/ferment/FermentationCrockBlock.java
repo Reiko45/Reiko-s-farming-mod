@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.ferment;
 
 import com.mojang.serialization.MapCodec;
+import io.github.reiko45.reikosfarming.tavern.RareYeast;
 import java.util.List;
 import java.util.Locale;
 import javax.annotation.Nullable;
@@ -9,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -147,6 +149,23 @@ public class FermentationCrockBlock extends BaseEntityBlock {
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
+        // A rare yeast from the Barkeep is pitched into the batch.
+        RareYeast rareYeast = RareYeast.of(stack);
+        if (rareYeast != null) {
+            if (!level.isClientSide()) {
+                RareYeast.Pitch pitch = rareYeast.suitsCrock() ? crock.pitchYeast(rareYeast) : RareYeast.Pitch.WRONG_BATCH;
+                String key = "block.reikosfarming.fermentation_crock.yeast.";
+                Component yeastName = new ItemStack(rareYeast.item()).getHoverName();
+                if (pitch == RareYeast.Pitch.PITCHED) {
+                    stack.consume(1, player);
+                    level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.6F, 1.3F);
+                    player.displayClientMessage(Component.translatable(key + "pitched", yeastName, crock.getContents().getHoverName()), true);
+                } else {
+                    player.displayClientMessage(Component.translatable(key + pitch.name().toLowerCase(Locale.ROOT), yeastName), true);
+                }
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
         // A seasoning goes in beside what's fermenting; anything that ferments goes in as the batch.
         boolean seasoning = crock.seasons(stack)
                 && (!crock.ferments(stack) || !crock.getContents().isEmpty() && !ItemStack.isSameItemSameComponents(crock.getContents(), stack));
@@ -220,13 +239,20 @@ public class FermentationCrockBlock extends BaseEntityBlock {
             case BRINE -> Component.translatable(key + "brine");
             case NEEDS_BRINE -> Component.translatable(key + "needs_brine", crock.getContents().getHoverName());
             case WAITING -> Component.translatable(key + "waiting");
-            case FERMENTING -> Component.translatable(crock.inRootCellar() ? key + "fermenting_root_cellar"
+            case FERMENTING -> withYeast(crock, Component.translatable(crock.inRootCellar() ? key + "fermenting_root_cellar"
                             : crock.inCellar() ? key + "fermenting_cellar" : key + "fermenting",
                     crock.getContents().getHoverName(), Math.round(crock.fraction() * 100.0F),
                     // What it's turning into, since a seasoning can change that (green grape juice into rosé, say).
-                    crock.currentRecipe().map(recipe -> recipe.result().getHoverName()).orElse(Component.empty()));
+                    crock.currentRecipe().map(recipe -> recipe.result().getHoverName()).orElse(Component.empty())));
             case READY -> Component.translatable(key + "ready", crock.getContents().getHoverName());
         };
+    }
+
+    /** {@code status}, and the rare yeast pitched into the batch, if there is one. */
+    private static Component withYeast(FermentationCrockBlockEntity crock, MutableComponent status) {
+        RareYeast yeast = crock.getYeast();
+        return yeast == null ? status : status.append(Component.translatable("block.reikosfarming.fermentation_crock.with_yeast",
+                new ItemStack(yeast.item()).getHoverName()));
     }
 
     /** Bubbles rise from the crock's mouth now and then while it ferments. */

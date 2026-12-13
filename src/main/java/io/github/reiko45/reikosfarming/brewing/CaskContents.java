@@ -10,17 +10,18 @@ import net.minecraft.util.StringRepresentable;
 
 /**
  * What's in an Ale Cask: how far along it is, how many bottles it holds, how long it has fermented (or aged) so far, which
- * brew it is, whether yeast was pitched into it, and the yeast waiting to be skimmed off. Kept on the cask's item when it's
+ * brew it is, whether yeast (and a rare yeast) was pitched into it, and the yeast waiting to be skimmed off. Kept on the cask's item when it's
  * broken, so a full cask can be carried down into a root cellar.
  *
  * @param brew         the beer, mead or sake in it
  * @param pitched      whether yeast was pitched into the wort (Lager Yeast always is, for a lager)
  * @param brewersYeast Brewer's Yeast left by finished batches of ale, to skim off
  * @param lagerYeast   Lager Yeast left by finished batches of lager, to skim off
+ * @param yeastSteps   quality steps a rare yeast pitched into the wort adds to each bottle drawn off (Abbey Yeast 1, Heirloom 2)
  */
 public record CaskContents(AleCaskBlock.Stage stage, int bottles, float progress, Brew brew, boolean pitched, int brewersYeast,
-        int lagerYeast) {
-    public static final CaskContents EMPTY = new CaskContents(AleCaskBlock.Stage.EMPTY, 0, 0.0F, Brew.ALE, false, 0, 0);
+        int lagerYeast, int yeastSteps) {
+    public static final CaskContents EMPTY = new CaskContents(AleCaskBlock.Stage.EMPTY, 0, 0.0F, Brew.ALE, false, 0, 0, 0);
 
     private static final Codec<AleCaskBlock.Stage> STAGE_CODEC = StringRepresentable.fromEnum(AleCaskBlock.Stage::values);
     /** Casks saved before there were other brews say only whether they hold mead; it's still written for them. */
@@ -32,9 +33,10 @@ public record CaskContents(AleCaskBlock.Stage stage, int bottles, float progress
             Brew.CODEC.optionalFieldOf("brew").forGetter(contents -> Optional.of(contents.brew())),
             Codec.BOOL.optionalFieldOf("pitched", false).forGetter(CaskContents::pitched),
             Codec.intRange(0, 1024).optionalFieldOf("brewers_yeast", 0).forGetter(CaskContents::brewersYeast),
-            Codec.intRange(0, 1024).optionalFieldOf("lager_yeast", 0).forGetter(CaskContents::lagerYeast)
-    ).apply(instance, (stage, bottles, progress, mead, brew, pitched, brewersYeast, lagerYeast) -> new CaskContents(stage, bottles,
-            progress, brew.orElse(mead ? Brew.MEAD : Brew.ALE), pitched, brewersYeast, lagerYeast)));
+            Codec.intRange(0, 1024).optionalFieldOf("lager_yeast", 0).forGetter(CaskContents::lagerYeast),
+            Codec.intRange(0, 2).optionalFieldOf("rare_yeast_steps", 0).forGetter(CaskContents::yeastSteps)
+    ).apply(instance, (stage, bottles, progress, mead, brew, pitched, brewersYeast, lagerYeast, yeastSteps) -> new CaskContents(stage,
+            bottles, progress, brew.orElse(mead ? Brew.MEAD : Brew.ALE), pitched, brewersYeast, lagerYeast, yeastSteps)));
     public static final StreamCodec<ByteBuf, CaskContents> STREAM_CODEC = StreamCodec.of(
             (buf, contents) -> {
                 ByteBufCodecs.VAR_INT.encode(buf, contents.stage().ordinal());
@@ -44,10 +46,11 @@ public record CaskContents(AleCaskBlock.Stage stage, int bottles, float progress
                 ByteBufCodecs.BOOL.encode(buf, contents.pitched());
                 ByteBufCodecs.VAR_INT.encode(buf, contents.brewersYeast());
                 ByteBufCodecs.VAR_INT.encode(buf, contents.lagerYeast());
+                ByteBufCodecs.VAR_INT.encode(buf, contents.yeastSteps());
             },
             buf -> new CaskContents(AleCaskBlock.Stage.values()[ByteBufCodecs.VAR_INT.decode(buf)], ByteBufCodecs.VAR_INT.decode(buf),
                     ByteBufCodecs.FLOAT.decode(buf), Brew.values()[ByteBufCodecs.VAR_INT.decode(buf)], ByteBufCodecs.BOOL.decode(buf),
-                    ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf)));
+                    ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf)));
 
     /** Whether there's nothing in it at all: no brew, and no yeast left to skim. */
     public boolean isEmpty() {
