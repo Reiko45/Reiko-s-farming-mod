@@ -60,7 +60,7 @@ public final class VineyardTests {
         helper.setBlock(LOWER, Vineyard.GRAPE_TRELLIS.get());
         helper.setBlock(UPPER, Vineyard.GRAPE_TRELLIS.get());
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(VineKind.RED.grapes(), 3));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(VineKind.RED.produce(), 3));
 
         helper.useBlock(UPPER, player);
         helper.assertBlockProperty(UPPER, GrapeTrellisBlock.VINE, VineKind.NONE);
@@ -78,7 +78,7 @@ public final class VineyardTests {
         BlockPos dirt = new BlockPos(0, 0, 0);
         helper.setBlock(dirt, Blocks.DIRT);
         helper.setBlock(dirt.above(), Vineyard.GRAPE_TRELLIS.get());
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(VineKind.GREEN.grapes(), 1));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(VineKind.GREEN.produce(), 1));
         helper.useBlock(dirt.above(), player);
         helper.assertBlockProperty(dirt.above(), GrapeTrellisBlock.VINE, VineKind.GREEN);
 
@@ -86,7 +86,7 @@ public final class VineyardTests {
         BlockPos stone = new BlockPos(4, 0, 4);
         helper.setBlock(stone, Blocks.STONE);
         helper.setBlock(stone.above(), Vineyard.GRAPE_TRELLIS.get());
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(VineKind.RED.grapes(), 1));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(VineKind.RED.produce(), 1));
         helper.useBlock(stone.above(), player);
         helper.assertBlockProperty(stone.above(), GrapeTrellisBlock.VINE, VineKind.NONE);
         helper.succeed();
@@ -156,9 +156,9 @@ public final class VineyardTests {
             List<ItemStack> picked = new ArrayList<>();
             helper.assertTrue(RightClickHarvest.harvest(level, lower, level.getBlockState(lower), null, ItemStack.EMPTY, picked::add),
                     "ripe " + kind.getSerializedName() + " grapes should come off");
-            int grapes = count(picked, kind.grapes());
+            int grapes = count(picked, kind.produce());
             helper.assertTrue(grapes >= 2 && grapes <= 3 && grapes == picked.stream().mapToInt(ItemStack::getCount).sum(),
-                    "a bunch should be 2 or 3 " + kind.grapes() + ", got " + picked);
+                    "a bunch should be 2 or 3 " + kind.produce() + ", got " + picked);
             helper.assertBlockProperty(LOWER, GrapeTrellisBlock.VINE, kind);
             helper.assertBlockProperty(LOWER, GrapeTrellisBlock.AGE, GrapeTrellisBlock.PICKED_AGE);
             helper.assertFalse(RightClickHarvest.harvest(level, lower, level.getBlockState(lower), null, ItemStack.EMPTY, picked::add),
@@ -180,7 +180,7 @@ public final class VineyardTests {
         BlockPos upper = helper.absolutePos(UPPER);
         List<ItemStack> picked = new ArrayList<>();
         helper.assertTrue(GrapeTrellisBlock.harvest(level, upper, level.getBlockState(upper), null, picked::add), "the top vine should be picked");
-        int grapes = count(picked, VineKind.RED.grapes());
+        int grapes = count(picked, VineKind.RED.produce());
         helper.assertTrue(grapes >= 3, "Yield Fertilizer at the foot of the vine should add grapes, got " + picked);
         helper.assertTrue(helper.getBlockState(SOIL).getValue(FertilizedFarmlandBlock.HARVESTS) == harvests - 1,
                 "picking should use up one harvest of the fertilizer at the foot of the vine");
@@ -195,9 +195,9 @@ public final class VineyardTests {
         int green = 0;
         for (int i = 0; i < 300; i++) {
             for (ItemStack stack : Block.getDrops(Blocks.VINE.defaultBlockState(), level, pos, null)) {
-                if (stack.is(VineKind.RED.grapes())) {
+                if (stack.is(VineKind.RED.produce())) {
                     red += stack.getCount();
-                } else if (stack.is(VineKind.GREEN.grapes())) {
+                } else if (stack.is(VineKind.GREEN.produce())) {
                     green += stack.getCount();
                 } else {
                     helper.fail("breaking a vine by hand should drop only grapes, got " + stack);
@@ -218,8 +218,8 @@ public final class VineyardTests {
         helper.assertTrue(press.addFruit(new ItemStack(Items.DIRT)) == 0, "dirt shouldn't go in");
         helper.assertTrue(press.turn() == WinePressBlockEntity.Turn.EMPTY, "an empty press has nothing to press");
 
-        helper.assertTrue(press.addFruit(new ItemStack(VineKind.RED.grapes(), 5)) == 5, "five grapes should go in");
-        helper.assertTrue(press.addFruit(new ItemStack(VineKind.GREEN.grapes(), 1)) == 0, "green grapes shouldn't go in with red ones");
+        helper.assertTrue(press.addFruit(new ItemStack(VineKind.RED.produce(), 5)) == 5, "five grapes should go in");
+        helper.assertTrue(press.addFruit(new ItemStack(VineKind.GREEN.produce(), 1)) == 0, "green grapes shouldn't go in with red ones");
         pressBatch(helper, press);
         assertJuice(helper, press.getJuice(), redJuice());
         helper.assertTrue(press.getFruit().getCount() == 5 - FRUIT_PER_BATCH, "a batch should use " + FRUIT_PER_BATCH + " grapes");
@@ -228,7 +228,7 @@ public final class VineyardTests {
 
         // Green grapes make green grape juice, once the red is out of the way.
         press.takeAll();
-        press.addFruit(new ItemStack(VineKind.GREEN.grapes(), FRUIT_PER_BATCH));
+        press.addFruit(new ItemStack(VineKind.GREEN.produce(), FRUIT_PER_BATCH));
         pressBatch(helper, press);
         assertJuice(helper, press.getJuice(), greenJuice());
         helper.succeed();
@@ -238,7 +238,7 @@ public final class VineyardTests {
     public static void rightClicksFillTurnAndEmptyThePress(GameTestHelper helper) {
         WinePressBlockEntity press = placePress(helper);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(VineKind.RED.grapes(), FRUIT_PER_BATCH));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(VineKind.RED.produce(), FRUIT_PER_BATCH));
         helper.useBlock(PRESS, player);
         helper.assertTrue(player.getMainHandItem().isEmpty() && press.getFruit().getCount() == FRUIT_PER_BATCH,
                 "a click with grapes should put them all in");
@@ -254,10 +254,10 @@ public final class VineyardTests {
 
         // Sneaking takes back fruit that's waiting.
         player.getInventory().clearContent();
-        press.addFruit(new ItemStack(VineKind.RED.grapes(), 2));
+        press.addFruit(new ItemStack(VineKind.RED.produce(), 2));
         player.setShiftKeyDown(true);
         helper.useBlock(PRESS, player);
-        helper.assertTrue(press.getFruit().isEmpty() && player.getInventory().countItem(VineKind.RED.grapes()) == 2,
+        helper.assertTrue(press.getFruit().isEmpty() && player.getInventory().countItem(VineKind.RED.produce()) == 2,
                 "sneaking should take the grapes back");
         helper.succeed();
     }
@@ -265,7 +265,7 @@ public final class VineyardTests {
     @GameTest(template = "empty")
     public static void redstoneAndTreadingTurnTheScrew(GameTestHelper helper) {
         WinePressBlockEntity press = placePress(helper);
-        press.addFruit(new ItemStack(VineKind.RED.grapes(), 2 * FRUIT_PER_BATCH));
+        press.addFruit(new ItemStack(VineKind.RED.produce(), 2 * FRUIT_PER_BATCH));
         BlockPos beside = PRESS.east();
         for (int i = 0; i < turns(); i++) {
             helper.setBlock(beside, Blocks.REDSTONE_BLOCK);
@@ -294,7 +294,7 @@ public final class VineyardTests {
         WinePressBlockEntity press = placePress(helper);
         IItemHandler handler = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(PRESS), Direction.UP);
         helper.assertTrue(handler != null, "hoppers should reach the press");
-        helper.assertTrue(handler.insertItem(WinePressBlockEntity.FRUIT, new ItemStack(VineKind.RED.grapes(), FRUIT_PER_BATCH), false).isEmpty(),
+        helper.assertTrue(handler.insertItem(WinePressBlockEntity.FRUIT, new ItemStack(VineKind.RED.produce(), FRUIT_PER_BATCH), false).isEmpty(),
                 "grapes should go in");
         helper.assertTrue(handler.insertItem(WinePressBlockEntity.FRUIT, new ItemStack(Items.DIRT), false).getCount() == 1, "dirt shouldn't go in");
         helper.assertTrue(handler.insertItem(WinePressBlockEntity.JUICE, new ItemStack(redJuice()), false).getCount() == 1,

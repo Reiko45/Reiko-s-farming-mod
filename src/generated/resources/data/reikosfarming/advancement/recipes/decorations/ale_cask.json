@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_brew_kettle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:brew_kettle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:ale_cask"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wort": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:wort_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_brew_kettle",
+      "has_wort"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:ale_cask"
+    ]
+  }
+}

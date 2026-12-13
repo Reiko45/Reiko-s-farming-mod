@@ -29,11 +29,11 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
- * The vineyard: Grape Trellises that grape vines climb, the grapes, and the Wine Press that
- * squeezes grapes (and, with HarvestCraft 2, all its fruit) into juice.
+ * The vineyard: Trellises that grape vines (and hop bines, see {@link io.github.reiko45.reikosfarming.brewing.Brewing})
+ * climb, the grapes, and the Wine Press that squeezes grapes (and, with HarvestCraft 2, all its fruit) into juice.
  *
  * <p>Grapes come from wild vines (see {@link WildGrapesModifier}), or from HarvestCraft 2 Crops,
- * whose grapes a vine then gives back (see {@link VineKind#grapes}).
+ * whose grapes a vine then gives back (see {@link VineKind#produce}).
  */
 public final class Vineyard {
     // --- The trellis and the grapes
@@ -91,12 +91,14 @@ public final class Vineyard {
 
     // --- Tags
 
-    /** Blocks a grape vine can be planted on: dirt, grass and farmland. */
+    /** Blocks a grape vine or hop bine can be planted on: dirt, grass and farmland. */
     public static final TagKey<Block> VINE_SOIL = BlockTags.create(ReikosFarming.id("vine_soil"));
     /** Things that plant a red grape vine on a trellis: red grapes and their seeds, of any mod. */
     public static final TagKey<Item> PLANTS_RED_GRAPES = ItemTags.create(ReikosFarming.id("plants_red_grapes"));
     /** Things that plant a green grape vine on a trellis: green grapes and their seeds, of any mod. */
     public static final TagKey<Item> PLANTS_GREEN_GRAPES = ItemTags.create(ReikosFarming.id("plants_green_grapes"));
+    /** Things that plant a hop bine on a trellis: hops ({@code c:crops/hops}), of any mod. */
+    public static final TagKey<Item> PLANTS_HOPS = ItemTags.create(ReikosFarming.id("plants_hops"));
 
     private Vineyard() {
     }

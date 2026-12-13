@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:barrel"
+    },
+    "G": {
+      "tag": "c:nuggets/gold"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    " G ",
+    "SBS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:ale_cask"
+  }
+}

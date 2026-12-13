@@ -9,6 +9,7 @@
     "reikosfarming:grain_mill",
     "reikosfarming:fermentation_crock",
     "reikosfarming:tree_tap",
-    "reikosfarming:sap_boiler"
+    "reikosfarming:sap_boiler",
+    "reikosfarming:brew_kettle"
   ]
 }

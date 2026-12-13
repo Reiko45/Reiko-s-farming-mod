@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:wild_hops",
+  "conditions": [
+    {
+      "condition": "minecraft:inverted",
+      "term": {
+        "condition": "minecraft:match_tool",
+        "predicate": {
+          "items": "#c:tools/shear"
+        }
+      }
+    }
+  ]
+}

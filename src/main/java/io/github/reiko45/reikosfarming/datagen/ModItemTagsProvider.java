@@ -16,6 +16,7 @@ import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.tags.TagKey;
+import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
 import io.github.reiko45.reikosfarming.mill.Milling;
@@ -289,6 +290,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 .addOptionalTag(common("vinegar_ingredients").location());
         mapleAndOil();
         teaCoffeeAndCane();
+        brewing();
     }
 
     /** Tea leaves and coffee cherries, the drinks they make, and what a Cane Press squeezes and makes. */
@@ -321,6 +323,26 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         // The dried leaves, the beans and molasses keep in Produce Crates.
         tag(ModTags.Items.CRATE_STORABLE).add(TeaAndCoffee.DRIED_TEA_LEAVES.get(), TeaAndCoffee.COFFEE_BEANS.get(),
                 TeaAndCoffee.ROASTED_COFFEE_BEANS.get(), CanePressing.MOLASSES.get());
+    }
+
+    /** Hops, malt and ale. */
+    private void brewing() {
+        // Hops join the shared crop tags (HarvestCraft 2 has none of its own), and plant a hop bine on a trellis.
+        TagKey<Item> hops = ModTags.Items.crop("hops");
+        tag(hops).add(Brewing.HOPS.get());
+        tag(Tags.Items.CROPS).addTag(hops);
+        tag(Vineyard.PLANTS_HOPS).addTag(hops);
+        tag(Brewing.BREWING_HOPS).addTag(hops);
+        tag(Brewing.BREWING_MALTS).add(Brewing.MALT.get());
+        // Wheat sprouts for malt, and so do HarvestCraft's barley, oats and rye.
+        tag(Brewing.MALTING_GRAINS).addTag(Tags.Items.CROPS_WHEAT)
+                .addOptionalTag(ModTags.Items.crop("barley").location())
+                .addOptionalTag(ModTags.Items.crop("oats").location())
+                .addOptionalTag(ModTags.Items.crop("rye").location());
+        tag(Brewing.ALES).add(Brewing.ALE.get(), Brewing.AGED_ALE.get());
+        tag(common("drinks/ale")).addTag(Brewing.ALES);
+        tag(Tags.Items.DRINKS).addTag(Brewing.ALES);
+        tag(ModTags.Items.CRATE_STORABLE).add(Brewing.SPROUTED_GRAIN.get(), Brewing.MALT.get(), Brewing.SPENT_GRAIN.get());
     }
 
     /** Maple syrup and sugar, cooking oil and what presses into it. */

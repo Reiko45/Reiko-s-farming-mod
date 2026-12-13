@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
+import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.compost.Composting;
@@ -62,6 +63,10 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(TeaAndCoffee.COFFEE_BEANS, new Compostable(0.3F), false);
         compostables.add(TeaAndCoffee.ROASTED_COFFEE_BEANS, new Compostable(0.3F), false);
         compostables.add(CanePressing.MOLASSES_COOKIE, new Compostable(0.85F), false);
+        compostables.add(Brewing.HOPS, new Compostable(0.3F), false);
+        compostables.add(Brewing.SPROUTED_GRAIN, new Compostable(0.3F), false);
+        compostables.add(Brewing.MALT, new Compostable(0.3F), false);
+        compostables.add(Brewing.SPENT_GRAIN, new Compostable(0.5F), false);
         // Manure always composts, like a cake. In a Turning Bin it heats the batch too.
         compostables.add(Composting.MANURE, new Compostable(1.0F), false);
 

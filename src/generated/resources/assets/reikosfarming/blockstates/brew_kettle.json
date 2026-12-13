@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,look=empty": {
+      "model": "reikosfarming:block/brew_kettle",
+      "y": 90
+    },
+    "facing=east,look=mash": {
+      "model": "reikosfarming:block/brew_kettle_mash",
+      "y": 90
+    },
+    "facing=east,look=water": {
+      "model": "reikosfarming:block/brew_kettle_water",
+      "y": 90
+    },
+    "facing=east,look=wort": {
+      "model": "reikosfarming:block/brew_kettle_wort",
+      "y": 90
+    },
+    "facing=north,look=empty": {
+      "model": "reikosfarming:block/brew_kettle"
+    },
+    "facing=north,look=mash": {
+      "model": "reikosfarming:block/brew_kettle_mash"
+    },
+    "facing=north,look=water": {
+      "model": "reikosfarming:block/brew_kettle_water"
+    },
+    "facing=north,look=wort": {
+      "model": "reikosfarming:block/brew_kettle_wort"
+    },
+    "facing=south,look=empty": {
+      "model": "reikosfarming:block/brew_kettle",
+      "y": 180
+    },
+    "facing=south,look=mash": {
+      "model": "reikosfarming:block/brew_kettle_mash",
+      "y": 180
+    },
+    "facing=south,look=water": {
+      "model": "reikosfarming:block/brew_kettle_water",
+      "y": 180
+    },
+    "facing=south,look=wort": {
+      "model": "reikosfarming:block/brew_kettle_wort",
+      "y": 180
+    },
+    "facing=west,look=empty": {
+      "model": "reikosfarming:block/brew_kettle",
+      "y": 270
+    },
+    "facing=west,look=mash": {
+      "model": "reikosfarming:block/brew_kettle_mash",
+      "y": 270
+    },
+    "facing=west,look=water": {
+      "model": "reikosfarming:block/brew_kettle_water",
+      "y": 270
+    },
+    "facing=west,look=wort": {
+      "model": "reikosfarming:block/brew_kettle_wort",
+      "y": 270
+    }
+  }
+}

@@ -44,12 +44,12 @@ import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.ItemAbilities;
 
 /**
- * A wooden lattice that grape vines climb. Stack them to make a taller vine.
+ * A wooden lattice (the Trellis) that grape vines and hop bines climb. Stack them to make a taller vine.
  *
  * <ul>
  *   <li>Stand it on soil (dirt, grass or farmland) and right-click it with grapes, or grape seeds,
  *       to plant a vine. Red grapes plant a red vine, green grapes a green one: this mod's grapes
- *       or HarvestCraft 2's.</li>
+ *       or HarvestCraft 2's. Hops plant a hop bine, which grows the same way and gives hops.</li>
  *   <li>The vine grows through {@value #MAX_AGE} stages, and from its third stage it climbs into an
  *       empty trellis above it. A vine needs a vine below it all the way down to the soil, or it
  *       withers.</li>
@@ -156,7 +156,7 @@ public class GrapeTrellisBlock extends Block implements BonemealableBlock {
 
     // --- The vine
 
-    /** Whether {@code state} is a vine with ripe grapes. */
+    /** Whether {@code state} is a vine with ripe grapes (or hops). */
     public static boolean isRipe(BlockState state) {
         return state.getBlock() instanceof GrapeTrellisBlock && state.getValue(VINE) != VineKind.NONE && state.getValue(AGE) == MAX_AGE;
     }
@@ -326,13 +326,13 @@ public class GrapeTrellisBlock extends Block implements BonemealableBlock {
     }
 
     /**
-     * The grapes a ripe vine gives: two or three, with the fertilizer in the soil under the vine
-     * used up a harvest (and adding its extra grapes or better quality), and quality rolled.
+     * The grapes (or hops) a ripe vine gives: two or three, with the fertilizer in the soil under the
+     * vine used up a harvest (and adding its extra grapes or better quality), and quality rolled.
      */
     public static List<ItemStack> harvestDrops(ServerLevel level, BlockPos pos, BlockState state) {
         int count = 2 + level.getRandom().nextInt(2);
         ObjectArrayList<ItemStack> grapes = new ObjectArrayList<>();
-        grapes.add(new ItemStack(state.getValue(VINE).grapes(), count));
+        grapes.add(new ItemStack(state.getValue(VINE).produce(), count));
         return CropQualityModifier.improveHarvest(grapes, level, rootSoil(level, pos), state, level.getRandom());
     }
 

@@ -46,6 +46,9 @@
     "reikosfarming:dried_tea_leaves",
     "reikosfarming:coffee_beans",
     "reikosfarming:roasted_coffee_beans",
-    "reikosfarming:molasses"
+    "reikosfarming:molasses",
+    "reikosfarming:sprouted_grain",
+    "reikosfarming:malt",
+    "reikosfarming:spent_grain"
   ]
 }
