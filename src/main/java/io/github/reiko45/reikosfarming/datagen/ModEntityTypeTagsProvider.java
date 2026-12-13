@@ -13,6 +13,7 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
+import io.github.reiko45.reikosfarming.stable.Stables;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
@@ -45,7 +46,9 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         // Farm animals that get hungry, have moods and fall sick, and give more when they're happy.
         tag(AnimalCare.CARED_FOR).add(
                 EntityType.COW, EntityType.MOOSHROOM, EntityType.SHEEP, EntityType.GOAT, EntityType.CHICKEN, EntityType.PIG,
-                Ducks.ENTITY.get(), EntityType.RABBIT);
+                Ducks.ENTITY.get(), EntityType.RABBIT, EntityType.HORSE, EntityType.DONKEY, EntityType.MULE);
+        // The animals that live at a Horse Stall.
+        tag(Stables.STABLED).add(EntityType.HORSE, EntityType.DONKEY, EntityType.MULE);
         // The animals that pull a Farm Wagon: ones a player can ride and steer.
         tag(FarmWagons.PULLERS).add(
                 EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.CAMEL, EntityType.SKELETON_HORSE, EntityType.ZOMBIE_HORSE);

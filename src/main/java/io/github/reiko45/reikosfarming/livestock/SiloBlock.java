@@ -181,7 +181,7 @@ public class SiloBlock extends BaseEntityBlock {
         silo.markInserted(player, stack.getItem());
         if (!level.isClientSide()) {
             SiloColumn column = SiloColumn.at(level, pos);
-            int moved = column.insertCrops(stack.getCount(), false);
+            int moved = column.insert(stack, false);
             if (moved > 0) {
                 stack.consume(moved, player);
                 playSound(level, pos, SoundEvents.COMPOSTER_FILL);

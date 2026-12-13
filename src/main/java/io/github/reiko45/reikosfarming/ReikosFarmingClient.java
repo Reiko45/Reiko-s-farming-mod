@@ -7,7 +7,9 @@ import io.github.reiko45.reikosfarming.client.BakeryOvenScreen;
 import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.client.FarmBellRenderer;
+import io.github.reiko45.reikosfarming.client.HorseStallRenderer;
 import io.github.reiko45.reikosfarming.client.SeedDrillModel;
+import io.github.reiko45.reikosfarming.stable.Stables;
 import io.github.reiko45.reikosfarming.client.SeedDrillRenderer;
 import io.github.reiko45.reikosfarming.drill.SeedDrills;
 import io.github.reiko45.reikosfarming.client.TurningBinRenderer;
@@ -163,6 +165,10 @@ public final class ReikosFarmingClient {
         });
         // Drinks standing in an Ice Box, the catch in a Fish Trap, and what a chilled drink does.
         IceHouseClient.register(modEventBus);
+
+        // The name of the horse that lives at a Horse Stall, on its name plate.
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerBlockEntityRenderer(Stables.HORSE_STALL_BLOCK_ENTITY.get(), HorseStallRenderer::new));
 
         // The Seed Drill's model, with the seeds in its box.
         modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->

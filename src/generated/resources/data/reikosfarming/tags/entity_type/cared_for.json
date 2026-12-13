@@ -7,6 +7,9 @@
     "minecraft:chicken",
     "minecraft:pig",
     "reikosfarming:duck",
-    "minecraft:rabbit"
+    "minecraft:rabbit",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "minecraft:mule"
   ]
 }

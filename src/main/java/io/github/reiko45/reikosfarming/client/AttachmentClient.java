@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tractor.AttachmentControls;
 import io.github.reiko45.reikosfarming.tractor.AttachmentEntity;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
+import io.github.reiko45.reikosfarming.tractor.HayBaling;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import net.minecraft.client.KeyMapping;
@@ -38,6 +39,7 @@ public final class AttachmentClient {
         event.registerLayerDefinition(PlowModel.LAYER, PlowModel::createBodyLayer);
         event.registerLayerDefinition(SeederModel.LAYER, SeederModel::createBodyLayer);
         event.registerLayerDefinition(HarvesterModel.LAYER, HarvesterModel::createBodyLayer);
+        event.registerLayerDefinition(BalerModel.LAYER, BalerModel::createBodyLayer);
         event.registerLayerDefinition(UpgradeModel.FRONT_TANK, UpgradeModel::createFrontTankLayer);
         event.registerLayerDefinition(UpgradeModel.TOOLBOX, UpgradeModel::createToolboxLayer);
         event.registerLayerDefinition(FarmTrailerModel.LAYER, FarmTrailerModel::createBodyLayer);
@@ -53,6 +55,7 @@ public final class AttachmentClient {
                 new SeederModel(context.bakeLayer(SeederModel.LAYER)), ReikosFarming.id("textures/entity/seeder.png")));
         event.registerEntityRenderer(ModRegistries.HARVESTER_ENTITY.get(), context -> new AttachmentRenderer<>(context,
                 new HarvesterModel(context.bakeLayer(HarvesterModel.LAYER)), ReikosFarming.id("textures/entity/harvester.png")));
+        event.registerEntityRenderer(HayBaling.BALER_ENTITY.get(), BalerRenderer::new);
         event.registerEntityRenderer(TractorUpgrades.FRONT_TANK_ENTITY.get(), context -> new UpgradeRenderer<>(context,
                 new UpgradeModel(context.bakeLayer(UpgradeModel.FRONT_TANK)), ReikosFarming.id("textures/entity/front_tank.png")));
         event.registerEntityRenderer(TractorUpgrades.TOOLBOX_ENTITY.get(), context -> new UpgradeRenderer<>(context,
@@ -63,10 +66,11 @@ public final class AttachmentClient {
         event.registerEntityRenderer(TractorUpgrades.WORK_LIGHTS_ENTITY.get(), RoofUpgradeRenderers.WorkLights::new);
     }
 
-    /** The seeder's seed box and the harvester's bin open in the vanilla chest screen. */
+    /** The seeder's seed box, the harvester's bin and the baler's bale chamber open in the vanilla chest screen. */
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModRegistries.SEEDER_MENU.get(), ContainerScreen::new);
         event.register(ModRegistries.HARVESTER_MENU.get(), ContainerScreen::new);
+        event.register(HayBaling.BALER_MENU.get(), ContainerScreen::new);
     }
 
     public static void onClientTick(ClientTickEvent.Post event) {

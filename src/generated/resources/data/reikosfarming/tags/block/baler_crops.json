@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:wheat",
+    {
+      "id": "pamhc2crops:pambarleycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamoatscrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamryecrop",
+      "required": false
+    }
+  ]
+}

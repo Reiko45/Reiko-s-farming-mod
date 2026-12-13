@@ -178,6 +178,10 @@ public final class AlmanacBook {
         // Ledger last: it keeps account of all of it.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.plow")), Component.translatable(KEY + "tools.seed_drill"));
         tools.add(Component.translatable(KEY + "tools.farm_ledger"));
+        // The Hay Baler right after the tractor's upgrades and its trailer (its bales ride in the trailer), and the Horse Stall
+        // right after the Rabbit Hutch, the other home for farm animals.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_wagon")) + 1, Component.translatable(KEY + "tools.hay_baler"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.rabbit_hutch")) + 1, Component.translatable(KEY + "tools.horse_stall"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

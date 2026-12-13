@@ -42,7 +42,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * A wooden trough that feeds the animals around it by itself.
  *
  * <ul>
- *   <li>Right-click with Animal Feed to fill it (it holds a stack). Hoppers and pipes can fill it too.</li>
+ *   <li>Right-click with Animal Feed to fill it (it holds a stack), or with hay bales, worth nine feed each. Hoppers and
+ *       pipes can fill it too.</li>
  *   <li>Every two seconds it gives one feed to a farm animal within {@code troughRadius} blocks: it
  *       puts grown animals in love two at a time, so each one has a partner, and helps babies grow up.</li>
  *   <li>It stops breeding a kind of animal once {@code troughAnimalLimit} of them are around it,
@@ -125,12 +126,12 @@ public class FeedingTroughBlock extends BaseEntityBlock {
         if (stack.isEmpty()) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION; // see useWithoutItem
         }
-        if (!stack.is(ModRegistries.ANIMAL_FEED.get()) || !(level.getBlockEntity(pos) instanceof FeedingTroughBlockEntity trough)) {
+        if (!FeedingTroughBlockEntity.accepts(stack) || !(level.getBlockEntity(pos) instanceof FeedingTroughBlockEntity trough)) {
             // Anything else does what it normally does, such as placing a fence next to the trough.
             return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         }
         if (!level.isClientSide()) {
-            int moved = trough.insert(stack.getCount(), false);
+            int moved = trough.insertItems(stack, false);
             if (moved > 0) {
                 stack.consume(moved, player);
                 level.playSound(null, pos, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 1.0F, 0.8F);
