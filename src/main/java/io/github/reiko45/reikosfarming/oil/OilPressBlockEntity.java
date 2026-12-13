@@ -2,13 +2,13 @@ package io.github.reiko45.reikosfarming.oil;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.mill.GrainMillBlockEntity;
-import io.github.reiko45.reikosfarming.mill.Milling;
-import io.github.reiko45.reikosfarming.mill.WindmillBlockEntity;
+import io.github.reiko45.reikosfarming.mill.MillPower;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -30,7 +30,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The seeds in an Oil Press's cage, the oil in its jar and the oil cake left behind. The screw turns
- * by the wind, when a Windmill stands on a column of Mill Shafts above, or by hand: once it has turned
+ * by the wind, when a Windmill stands on a column of Mill Shafts above, by running water, when a Water Wheel's axle
+ * reaches it (see {@link MillPower}), or by hand: once it has turned
  * {@code oilPressTime} ticks' worth at full speed it presses one batch (as many seeds as its
  * {@link OilPressingRecipe} asks for).
  */
@@ -56,8 +57,10 @@ public class OilPressBlockEntity extends BlockEntity {
     private final IItemHandler automation = new AutomationHandler();
     /** How far the current batch is pressed, in ticks of pressing at full speed. */
     private float progress;
-    /** How fast the windmill above turns the screw, measured once a second. */
+    /** How fast the windmill above or a water wheel beside turns the screw, measured once a second. */
     private float power;
+    /** What turns the screw, a windmill or a water wheel, as last looked at. */
+    private MillPower.Power drive = MillPower.Power.NONE;
     private int clock;
 
     public OilPressBlockEntity(BlockPos pos, BlockState state) {
@@ -85,9 +88,14 @@ public class OilPressBlockEntity extends BlockEntity {
         return progress;
     }
 
-    /** How fast the windmill above turned the screw when last looked at, 0 when there's none or it's still. */
+    /** How fast the windmill or water wheel turned the screw when last looked at, 0 when there's none or it's still. */
     public float getPower() {
         return power;
+    }
+
+    /** What turned the screw when last looked at: a windmill above, a water wheel beside, or nothing. */
+    public MillPower.Power getDrive() {
+        return drive;
     }
 
     public static int pressTime() {
@@ -160,8 +168,8 @@ public class OilPressBlockEntity extends BlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState state, OilPressBlockEntity press) {
         if (++press.clock >= INTERVAL) {
             press.clock = 0;
-            WindmillBlockEntity windmill = GrainMillBlockEntity.windmillAbove(level, pos);
-            press.power = windmill != null ? windmill.getSpeed() : 0.0F;
+            press.drive = MillPower.at(level, pos);
+            press.power = press.drive.speed();
             press.showPressing(press.power > 0.0F && press.ready() == Press.TURNED);
         }
         if (press.power > 0.0F) {
@@ -254,20 +262,7 @@ public class OilPressBlockEntity extends BlockEntity {
     /** The Oil Press a windmill at {@code pos} turns, down its column of Mill Shafts, or null. */
     @Nullable
     public static OilPressBlockEntity pressBelow(Level level, BlockPos pos) {
-        BlockPos.MutableBlockPos cursor = pos.mutable();
-        int shafts = 0;
-        while (true) {
-            cursor.move(0, -1, 0);
-            if (!level.isLoaded(cursor)) {
-                return null;
-            }
-            BlockState state = level.getBlockState(cursor);
-            if (state.is(Milling.MILL_SHAFT.get()) && shafts < Config.MILL_SHAFT_LENGTH.get()) {
-                shafts++;
-                continue;
-            }
-            return level.getBlockEntity(cursor) instanceof OilPressBlockEntity press ? press : null;
-        }
+        return MillPower.atEndOfShafts(level, pos, Direction.DOWN) instanceof OilPressBlockEntity press ? press : null;
     }
 
     /** Everything in it, for dropping when it's broken. */

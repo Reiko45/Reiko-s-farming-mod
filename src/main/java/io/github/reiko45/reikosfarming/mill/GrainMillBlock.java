@@ -40,8 +40,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *
  * <ul>
  *   <li>Right-click with wheat (or other grain that grinds) to fill the hopper; hoppers fill it too.</li>
- *   <li>A Windmill on top, or on a column of Mill Shafts on top, turns the stones by itself. Without
- *       one, right-click with an empty hand to turn them: {@code millHandTurns} turns grind a batch.</li>
+ *   <li>A Windmill on top, or on a column of Mill Shafts on top, turns the stones by itself, and so does a
+ *       Water Wheel beside it, or at the end of Mill Shafts laid from its axle. Without one, right-click with an empty hand to turn them: {@code millHandTurns} turns grind a batch.</li>
  *   <li>Right-click with an empty hand to take the flour, or let a hopper underneath take it. Sneak
  *       to take everything out.</li>
  *   <li>Wheat grinds into Flour, bones into extra bone meal and sugar cane into extra sugar. With
@@ -140,7 +140,7 @@ public class GrainMillBlock extends BaseEntityBlock {
             return InteractionResult.CONSUME;
         }
         if (mill.getPower() > 0.0F && !mill.getGrain().isEmpty()) {
-            player.displayClientMessage(Component.translatable("block.reikosfarming.grain_mill.wind",
+            player.displayClientMessage(Component.translatable("block.reikosfarming.grain_mill." + mill.getDrive().messageKey(),
                     WindmillBlock.percent(mill.getPower())), true);
             return InteractionResult.CONSUME;
         }

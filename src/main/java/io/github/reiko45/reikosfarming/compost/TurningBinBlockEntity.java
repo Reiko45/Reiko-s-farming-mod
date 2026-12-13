@@ -1,13 +1,11 @@
 package io.github.reiko45.reikosfarming.compost;
 
-import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.block.CompostBinBlock;
-import io.github.reiko45.reikosfarming.mill.GrainMillBlockEntity;
-import io.github.reiko45.reikosfarming.mill.Milling;
-import io.github.reiko45.reikosfarming.mill.WindmillBlockEntity;
+import io.github.reiko45.reikosfarming.mill.MillPower;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -29,7 +27,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  *       {@value #FERTILIZER_PER_BATCH} Fertilizer: twice what the same scraps make in a Compost Bin. The pile holds
  *       {@value #BATCHES_HELD} batches' worth.</li>
  *   <li>A batch takes {@code turningBinTime} ticks while the pile has air. Turning the drum (by hand, a redstone pulse,
- *       or a Windmill above on Mill Shafts) airs it for {@value #AIR_TIME} ticks; left unturned it rots at a quarter of
+ *       a Windmill above on Mill Shafts, or a Water Wheel beside it) airs it for {@value #AIR_TIME} ticks; left unturned it rots at a quarter of
  *       the speed.</li>
  *   <li>A Manure in the pile heats the batch: a hot batch rots {@value #HOT_SPEED} times as fast. Each batch uses up
  *       the heat of one Manure.</li>
@@ -55,7 +53,7 @@ public class TurningBinBlockEntity extends BlockEntity {
     public static final float HOT_SPEED = 3.0F;
     /** Block event that spins the drum round once on the client. */
     public static final int SPIN_EVENT = 1;
-    /** How far the drum turns each tick while a windmill turns it, and while a hand turn spins it. */
+    /** How far the drum turns each tick while a windmill or water wheel turns it, and while a hand turn spins it. */
     private static final float WIND_DEGREES = 4.0F;
     private static final float HAND_DEGREES = 24.0F;
     private static final int INTERVAL = 20;
@@ -72,7 +70,7 @@ public class TurningBinBlockEntity extends BlockEntity {
     private boolean hot;
     /** Ticks of air left from the last turn. */
     private int air;
-    /** Whether a windmill above was turning it when last looked, once a second. */
+    /** Whether a windmill above or a water wheel beside was turning it when last looked, once a second. */
     private boolean windTurning;
     private int clock;
 
@@ -109,7 +107,7 @@ public class TurningBinBlockEntity extends BlockEntity {
         return hot;
     }
 
-    /** Whether the pile has air: turned within the last minute, or turned by a windmill. */
+    /** Whether the pile has air: turned within the last minute, or turned by a windmill or water wheel. */
     public boolean isAired() {
         return air > 0 || windTurning;
     }
@@ -198,8 +196,7 @@ public class TurningBinBlockEntity extends BlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState state, TurningBinBlockEntity bin) {
         if (++bin.clock >= INTERVAL) {
             bin.clock = 0;
-            WindmillBlockEntity windmill = GrainMillBlockEntity.windmillAbove(level, pos);
-            boolean turning = windmill != null && windmill.getSpeed() > 0.0F;
+            boolean turning = MillPower.at(level, pos).turning();
             if (turning != bin.windTurning) {
                 bin.windTurning = turning;
                 bin.updateState();
@@ -286,20 +283,7 @@ public class TurningBinBlockEntity extends BlockEntity {
     /** The Turning Bin a windmill at {@code pos} turns, down its column of Mill Shafts, or null. */
     @Nullable
     public static TurningBinBlockEntity binBelow(Level level, BlockPos pos) {
-        BlockPos.MutableBlockPos cursor = pos.mutable();
-        int shafts = 0;
-        while (true) {
-            cursor.move(0, -1, 0);
-            if (!level.isLoaded(cursor)) {
-                return null;
-            }
-            BlockState state = level.getBlockState(cursor);
-            if (state.is(Milling.MILL_SHAFT.get()) && shafts < Config.MILL_SHAFT_LENGTH.get()) {
-                shafts++;
-                continue;
-            }
-            return level.getBlockEntity(cursor) instanceof TurningBinBlockEntity bin ? bin : null;
-        }
+        return MillPower.atEndOfShafts(level, pos, Direction.DOWN) instanceof TurningBinBlockEntity bin ? bin : null;
     }
 
     // --- The drum, on the client

@@ -161,7 +161,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
 
         // The Compost Tea Brewer, Grape Trellis and Wine Press are wood.
         tag(BlockTags.MINEABLE_WITH_AXE).add(CompostTea.BREWER.get(), Vineyard.GRAPE_TRELLIS.get(), Vineyard.WINE_PRESS.get());
-        tag(BlockTags.MINEABLE_WITH_AXE).add(Milling.WINDMILL.get(), Milling.MILL_SHAFT.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Milling.WINDMILL.get(), Milling.MILL_SHAFT.get(), Milling.WATER_WHEEL.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(Milling.GRAIN_MILL.get(), Fermentation.CROCK.get());
         // A grape vine is a crop to the rest of the mod: picked by right-click, sickles and the Auto-Harvester, sped up by
         // sprinklers, Fertilizer, greenhouses and bees, and its grapes come out silver or gold. It stays out of

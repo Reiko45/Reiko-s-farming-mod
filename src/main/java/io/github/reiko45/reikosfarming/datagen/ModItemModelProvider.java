@@ -27,6 +27,7 @@ import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
+import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
@@ -66,6 +67,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModRegistries.HARVESTER.get());
         TractorUpgrades.ITEMS.forEach(item -> basicItem(item.get()));
         basicItem(FarmTrailers.ITEM.get());
+        basicItem(FarmWagons.ITEM.get());
         basicItem(FarmGolems.ITEM.get());
         spawnEggItem(FarmDogs.SPAWN_EGG.get());
         basicItem(ModRegistries.CROP_STICKS_ITEM.get());

@@ -154,6 +154,10 @@ public final class AlmanacBook {
         // Rack: the other way to dry herbs.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.tea_and_coffee")) + 1, Component.translatable(KEY + "tools.spice_garden"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.drying_rack")) + 1, Component.translatable(KEY + "tools.drying_hook"));
+        // The Farm Wagon right after the Farm Trailer: the horse-drawn way to haul crates before there's a tractor.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_trailer")) + 1, Component.translatable(KEY + "tools.farm_wagon"));
+        // The Water Wheel right after the Windmill: the other way to turn a mill or a press.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.windmill")) + 1, Component.translatable(KEY + "tools.water_wheel"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

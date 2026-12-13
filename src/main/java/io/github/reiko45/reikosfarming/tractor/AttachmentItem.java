@@ -44,7 +44,7 @@ public class AttachmentItem extends Item {
     }
 
     /** Lists what's kept in {@code stack} (a seeder's seeds, a harvester's crops, a toolbox's things), a few kinds at most. */
-    static void appendContents(ItemStack stack, List<Component> tooltip) {
+    public static void appendContents(ItemStack stack, List<Component> tooltip) {
         ItemContainerContents contents = stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
         int shown = 0;
         int more = 0;

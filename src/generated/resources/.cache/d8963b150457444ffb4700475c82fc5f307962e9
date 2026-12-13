@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T02:20:31.938682237	Item Models: reikosfarming
+// 1.21.1	2026-12-13T03:24:25.536059358	Item Models: reikosfarming
 e526109eb9d01a09866e6ffef5be462bc167729a assets/reikosfarming/models/item/aged_ale.json
 f58e66a242acdf898778f6387ef85394dfbda083 assets/reikosfarming/models/item/aged_cheese.json
 455a424fafe34812622dada4625a7108bafb4564 assets/reikosfarming/models/item/ale.json
@@ -42,6 +42,7 @@ d66680af927f49a2e115d337db96be6f93a3e52d assets/reikosfarming/models/item/emberr
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/reikosfarming/models/item/farm_dog_spawn_egg.json
 94a2e5f18250a40e4ce20151c294e3f294db6db4 assets/reikosfarming/models/item/farm_golem.json
 9825e7d1d40034f2c11461bb9e144df8667b58d0 assets/reikosfarming/models/item/farm_trailer.json
+ab565efcc9b6dcb3f41a40e93e07e025018385f1 assets/reikosfarming/models/item/farm_wagon.json
 50d1a14f45e6d23d4ec79977e487d58f865aea69 assets/reikosfarming/models/item/farmers_almanac.json
 34940e6c884f9ece10d7f4eb28b09e3147c8a057 assets/reikosfarming/models/item/fertilizer.json
 5f7c52516f5a4ccb2242fdc94e0afdbd5195faae assets/reikosfarming/models/item/flax.json

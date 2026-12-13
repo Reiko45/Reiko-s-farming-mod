@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T02:20:31.941679476	Loot Tables
+// 1.21.1	2026-12-13T03:24:25.540027724	Loot Tables
 a955164c002dbb2a350de88ccdcc266f70751247 data/reikosfarming/loot_table/blocks/aged_cheese_wheel.json
 ba5544e8f682cab4f3db6b692fe82cc4c52a32a7 data/reikosfarming/loot_table/blocks/aged_goat_cheese_wheel.json
 e99793164e806a6d4cfb77874587fd62dcc1833d data/reikosfarming/loot_table/blocks/ale_cask.json
@@ -74,6 +74,7 @@ f13660ec3d484eaf795c08bf9eeae09d801ea350 data/reikosfarming/loot_table/blocks/sp
 66d6dda308938e081819ad6b3746e1730745b44e data/reikosfarming/loot_table/blocks/tree_tap.json
 87b39afac0d9d77373c84782311ac96edfc3c603 data/reikosfarming/loot_table/blocks/turning_bin.json
 2c15edc3afa6c66da1d5f37d06906e155c4b9e00 data/reikosfarming/loot_table/blocks/vanilla_orchid.json
+38db559eccee380b4e8fb3fe3d9e59467403ab83 data/reikosfarming/loot_table/blocks/water_wheel.json
 9794a6de00e34302598bd9a9b2b6e6730ce1a439 data/reikosfarming/loot_table/blocks/weaving_loom.json
 9126bc5953563f38978172f8bd34f142b4f9ad86 data/reikosfarming/loot_table/blocks/weld_crop.json
 3dc32adbefec40cbcdc9bfa485fc5aacbace8c53 data/reikosfarming/loot_table/blocks/windmill.json

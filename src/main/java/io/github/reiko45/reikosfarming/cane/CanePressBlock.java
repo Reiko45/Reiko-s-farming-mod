@@ -46,8 +46,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *
  * <ul>
  *   <li>Right-click with sugar cane to feed it in; hoppers fill it too.</li>
- *   <li>A Windmill on top, or on a column of Mill Shafts on top, turns the rollers by itself. Without one, right-click
- *       with an empty hand to turn the crank: {@code canePressHandTurns} turns press a batch.</li>
+ *   <li>A Windmill on top, or on a column of Mill Shafts on top, turns the rollers by itself, and so does a Water Wheel
+ *       beside it, or at the end of Mill Shafts laid from its axle. Without one, right-click with an empty hand to turn the crank: {@code canePressHandTurns} turns press a batch.</li>
  *   <li>Right-click with an empty hand to take the sugar, then the molasses, or let a hopper underneath take them. Sneak
  *       to take everything out.</li>
  * </ul>
@@ -162,7 +162,7 @@ public class CanePressBlock extends BaseEntityBlock {
             return InteractionResult.CONSUME;
         }
         if (press.getPower() > 0.0F && !press.getCane().isEmpty()) {
-            player.displayClientMessage(Component.translatable("block.reikosfarming.cane_press.wind",
+            player.displayClientMessage(Component.translatable("block.reikosfarming.cane_press." + press.getDrive().messageKey(),
                     Math.round(press.getPower() * 100.0F)), true);
             return InteractionResult.CONSUME;
         }

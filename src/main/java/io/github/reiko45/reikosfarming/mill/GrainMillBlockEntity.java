@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -27,7 +28,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The grain in a Grain Mill's hopper and the flour in its tray. The millstones turn by the wind,
- * when a Windmill stands on a column of Mill Shafts above, or by hand: once they have turned
+ * when a Windmill stands on a column of Mill Shafts above, by running water, when a Water Wheel's
+ * axle reaches it (see {@link MillPower}), or by hand: once they have turned
  * {@code millGrindTime} ticks' worth at full speed they grind one batch (as much grain as its
  * {@link MillingRecipe} asks for).
  */
@@ -51,8 +53,10 @@ public class GrainMillBlockEntity extends BlockEntity {
     private final IItemHandler automation = new AutomationHandler();
     /** How far the current batch is ground, in ticks of grinding at full speed. */
     private float progress;
-    /** How fast the windmill above turns the stones, measured once a second. */
+    /** How fast the windmill above or a water wheel beside turns the stones, measured once a second. */
     private float power;
+    /** What turns the stones, a windmill or a water wheel, as last looked at. */
+    private MillPower.Power drive = MillPower.Power.NONE;
     private int clock;
 
     public GrainMillBlockEntity(BlockPos pos, BlockState state) {
@@ -76,9 +80,14 @@ public class GrainMillBlockEntity extends BlockEntity {
         return progress;
     }
 
-    /** How fast the windmill above turned the stones when last looked at, 0 when there's none or it's still. */
+    /** How fast the windmill or water wheel turned the stones when last looked at, 0 when there's none or it's still. */
     public float getPower() {
         return power;
+    }
+
+    /** What turned the stones when last looked at: a windmill above, a water wheel beside, or nothing. */
+    public MillPower.Power getDrive() {
+        return drive;
     }
 
     public static int grindTime() {
@@ -150,8 +159,8 @@ public class GrainMillBlockEntity extends BlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState state, GrainMillBlockEntity mill) {
         if (++mill.clock >= INTERVAL) {
             mill.clock = 0;
-            WindmillBlockEntity windmill = windmillAbove(level, pos);
-            mill.power = windmill != null ? windmill.getSpeed() : 0.0F;
+            mill.drive = MillPower.at(level, pos);
+            mill.power = mill.drive.speed();
             mill.showGrinding(mill.power > 0.0F && mill.ready() == Grind.TURNED);
         }
         if (mill.power > 0.0F) {
@@ -236,39 +245,13 @@ public class GrainMillBlockEntity extends BlockEntity {
      */
     @Nullable
     public static WindmillBlockEntity windmillAbove(Level level, BlockPos pos) {
-        BlockPos.MutableBlockPos cursor = pos.mutable();
-        int shafts = 0;
-        while (true) {
-            cursor.move(0, 1, 0);
-            if (!level.isLoaded(cursor)) {
-                return null;
-            }
-            BlockState state = level.getBlockState(cursor);
-            if (state.is(Milling.MILL_SHAFT.get()) && shafts < Config.MILL_SHAFT_LENGTH.get()) {
-                shafts++;
-                continue;
-            }
-            return level.getBlockEntity(cursor) instanceof WindmillBlockEntity windmill ? windmill : null;
-        }
+        return MillPower.atEndOfShafts(level, pos, Direction.UP) instanceof WindmillBlockEntity windmill ? windmill : null;
     }
 
     /** The Grain Mill a windmill at {@code pos} turns, down its column of shafts, or null. */
     @Nullable
     public static GrainMillBlockEntity millBelow(Level level, BlockPos pos) {
-        BlockPos.MutableBlockPos cursor = pos.mutable();
-        int shafts = 0;
-        while (true) {
-            cursor.move(0, -1, 0);
-            if (!level.isLoaded(cursor)) {
-                return null;
-            }
-            BlockState state = level.getBlockState(cursor);
-            if (state.is(Milling.MILL_SHAFT.get()) && shafts < Config.MILL_SHAFT_LENGTH.get()) {
-                shafts++;
-                continue;
-            }
-            return level.getBlockEntity(cursor) instanceof GrainMillBlockEntity mill ? mill : null;
-        }
+        return MillPower.atEndOfShafts(level, pos, Direction.DOWN) instanceof GrainMillBlockEntity mill ? mill : null;
     }
 
     /** Everything in it, for dropping when it's broken. */
