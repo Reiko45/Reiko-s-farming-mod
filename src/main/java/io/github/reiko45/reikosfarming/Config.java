@@ -684,6 +684,20 @@ public final class Config {
                     "pizzas and roasts), from the same ingredients without the bakeware.")
             .define("ovenBakewareRecipes", true);
 
+    public static final ModConfigSpec.IntValue CANNING_BATCH_SIZE = BUILDER
+            .comment("The most jars a Canning Stove fills and seals in one batch. Every batch takes the same time, however many",
+                    "jars are in it.")
+            .defineInRange("canningBatchSize", 4, 1, 64);
+
+    public static final ModConfigSpec.IntValue CANNING_WATER_PER_JAR = BUILDER
+            .comment("Millibuckets of water a Canning Stove's water bath boils away for each jar it seals. Its canner holds a bucket",
+                    "(1000). 0: the water never runs low.")
+            .defineInRange("canningWaterPerJar", 100, 0, 1000);
+
+    public static final ModConfigSpec.DoubleValue CANNING_SPEED = BUILDER
+            .comment("How fast a Canning Stove works, times its recipes' own times (20 seconds a batch). 2 is twice as fast.")
+            .defineInRange("canningSpeed", 1.0, 0.1, 10.0);
+
     public static final ModConfigSpec.BooleanValue FARM_LEDGER = BUILDER
             .comment("Keep a Farm Ledger for each player: the crops they harvest, the eggs, milk, wool and honey their animals give, and",
                     "the animals they raise, day by day. Off: nothing new is written down (what's written already stays).")

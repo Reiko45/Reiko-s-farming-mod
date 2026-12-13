@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:canning",
+  "count": 2,
+  "ingredient": {
+    "tag": "reikosfarming:jam_berries"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:berry_jam"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:canning_sweeteners"
+  }
+}

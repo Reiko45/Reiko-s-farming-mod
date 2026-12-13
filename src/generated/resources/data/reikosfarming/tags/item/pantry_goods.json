@@ -1,0 +1,36 @@
+{
+  "values": [
+    "reikosfarming:glass_jar",
+    "minecraft:glass_bottle",
+    "minecraft:honey_bottle",
+    "minecraft:honeycomb",
+    "minecraft:egg",
+    "minecraft:sugar",
+    "minecraft:cocoa_beans",
+    "minecraft:milk_bucket",
+    "reikosfarming:cheese_wheel",
+    "reikosfarming:aged_cheese_wheel",
+    "reikosfarming:goat_cheese_wheel",
+    "reikosfarming:aged_goat_cheese_wheel",
+    "#reikosfarming:preserves",
+    "#c:drinks",
+    "#c:eggs",
+    "#c:sugar",
+    "#c:flour",
+    "#c:spices",
+    "#c:vinegar",
+    "#c:cookingoil",
+    "#c:butter",
+    "#c:cheese",
+    "#c:dough",
+    "#c:pasta",
+    {
+      "id": "#c:salt",
+      "required": false
+    },
+    {
+      "id": "#c:honey",
+      "required": false
+    }
+  ]
+}

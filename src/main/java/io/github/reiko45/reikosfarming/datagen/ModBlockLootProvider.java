@@ -52,6 +52,8 @@ import io.github.reiko45.reikosfarming.mill.Milling;
 import java.util.Set;
 import net.minecraft.core.Holder;
 import io.github.reiko45.reikosfarming.icehouse.IceHouse;
+import io.github.reiko45.reikosfarming.canning.Canning;
+import io.github.reiko45.reikosfarming.pantry.Pantry;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
@@ -235,6 +237,9 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // The drinks and the ice in an Ice Box, what's in an Ice Cream Maker and the catch and bait in a Fish Trap spill out.
         dropSelf(IceHouse.ICE_BOX.get());
         dropSelf(IceHouse.ICE_CREAM_MAKER.get());
+        // The Canning Stove and the Pantry Shelves drop themselves and spill what's in them (see their onRemove).
+        dropSelf(Canning.CANNING_STOVE.get());
+        Pantry.SHELVES.forEach(shelf -> dropSelf(shelf.get()));
         dropSelf(FishTraps.FISH_TRAP.get());
         cheeseWheels();
 

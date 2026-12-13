@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:canning",
+  "count": 2,
+  "ingredient": {
+    "tag": "reikosfarming:canning_mushrooms"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:canned_mushrooms"
+  }
+}

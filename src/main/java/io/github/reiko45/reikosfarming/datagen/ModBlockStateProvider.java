@@ -56,6 +56,10 @@ import io.github.reiko45.reikosfarming.pasta.PastaMakerBlock;
 import io.github.reiko45.reikosfarming.pasta.PastaMaking;
 import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.bakery.BakeryOvenBlock;
+import io.github.reiko45.reikosfarming.canning.Canning;
+import io.github.reiko45.reikosfarming.canning.CanningStoveBlock;
+import io.github.reiko45.reikosfarming.pantry.Pantry;
+import io.github.reiko45.reikosfarming.pantry.PantryShelfBlock;
 import io.github.reiko45.reikosfarming.oil.OilPressBlock;
 import io.github.reiko45.reikosfarming.bell.FarmBellBlock;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
@@ -372,6 +376,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         iceBox();
         iceCreamMaker();
         fishTrap();
+        canningStove();
+        pantryShelves();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -2059,6 +2065,108 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                     .end();
         }
         return oven;
+    }
+
+    /**
+     * Canning Stove: a cast-iron stove on four stubby legs, with a firebox door at the front that glows while it's lit, a
+     * cooktop with an enamel water-bath canner on it (lid, knob and handles), and a stovepipe up the back corner.
+     */
+    private void canningStove() {
+        ModelFile cold = canningStoveModel("canning_stove", false);
+        ModelFile lit = canningStoveModel("canning_stove_lit", true);
+        getVariantBuilder(Canning.CANNING_STOVE.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(CanningStoveBlock.LIT) ? lit : cold)
+                .rotationY(yRotation(state.getValue(CanningStoveBlock.FACING)))
+                .build());
+        simpleBlockItem(Canning.CANNING_STOVE.get(), cold);
+    }
+
+    private ModelFile canningStoveModel(String name, boolean lit) {
+        var stove = models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/canning_stove_side"))
+                .texture("side", modLoc("block/canning_stove_side"))
+                .texture("front", modLoc(lit ? "block/canning_stove_front_lit" : "block/canning_stove_front"))
+                .texture("top", modLoc("block/canning_stove_top"))
+                .texture("canner", modLoc("block/canner"))
+                .texture("lid", modLoc("block/canner_lid"))
+                .texture("pipe", modLoc("block/canning_stove_pipe"));
+        // Legs.
+        for (float[] leg : new float[][] {{1, 1}, {13, 1}, {1, 13}, {13, 13}}) {
+            box(stove, leg[0], 0, leg[1], leg[0] + 2, 2, leg[1] + 2, "#side");
+        }
+        // The body, its front the firebox door, and the cooktop on it.
+        stove.element().from(0.5F, 2, 0.5F).to(15.5F, 10, 15.5F)
+                .allFaces((side, face) -> face.texture(side == Direction.NORTH ? "#front" : "#side"))
+                .end();
+        stove.element().from(0, 10, 0).to(16, 11, 16)
+                .allFaces((side, face) -> {
+                    face.texture(side == Direction.UP ? "#top" : "#side");
+                    if (side.getAxis().isHorizontal()) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+        // The canner rises above the block, so its faces are given their part of the texture by hand.
+        stove.element().from(2, 11, 2).to(12, 17, 12)
+                .allFaces((side, face) -> {
+                    if (side.getAxis().isVertical()) {
+                        face.texture("#lid").uvs(3, 3, 13, 13);
+                    } else {
+                        face.texture("#canner").uvs(3, 5, 13, 11);
+                    }
+                })
+                .end();
+        stove.element().from(2.5F, 17, 2.5F).to(11.5F, 17.5F, 11.5F)
+                .allFaces((side, face) -> face.texture("#lid").uvs(3.5F, side.getAxis().isVertical() ? 3.5F : 0, 12.5F,
+                        side.getAxis().isVertical() ? 12.5F : 0.5F))
+                .end();
+        stove.element().from(6, 17.5F, 6).to(8, 18.5F, 8)
+                .allFaces((side, face) -> face.texture("#pipe").uvs(0, 0, 2, side.getAxis().isVertical() ? 2 : 1))
+                .end();
+        // Handles either side of the canner.
+        stove.element().from(1, 15, 6).to(2, 16, 8).allFaces((side, face) -> face.texture("#pipe").uvs(0, 1, 2, 2)).end();
+        stove.element().from(12, 15, 6).to(13, 16, 8).allFaces((side, face) -> face.texture("#pipe").uvs(0, 1, 2, 2)).end();
+        // The stovepipe in the back corner, with a collar where it leaves the cooktop.
+        stove.element().from(12.5F, 11, 12.5F).to(15.5F, 23, 15.5F)
+                .allFaces((side, face) -> face.texture("#pipe").uvs(0, side.getAxis().isVertical() ? 13 : 2, 3,
+                        side.getAxis().isVertical() ? 16 : 14))
+                .end();
+        stove.element().from(12, 11, 12).to(16, 12.5F, 16)
+                .allFaces((side, face) -> face.texture("#pipe").uvs(4, side.getAxis().isVertical() ? 12 : 0, 8,
+                        side.getAxis().isVertical() ? 16 : 1.5F))
+                .end();
+        return stove;
+    }
+
+    /**
+     * Pantry Shelves, one for each wood: a plank back, two plank boards (the lower one thick, the upper one level with the
+     * middle of the block), stripped-log sides and top, and a log rail across the front of each board to keep the jars on.
+     * PantryShelfRenderer draws what's kept on them.
+     */
+    private void pantryShelves() {
+        for (Pantry.Wood wood : Pantry.Wood.values()) {
+            PantryShelfBlock block = Pantry.SHELVES.get(wood.ordinal()).get();
+            ResourceLocation planks = mcLoc("block/" + wood.woodName() + "_planks");
+            var shelf = models().getBuilder(wood.woodName() + "_pantry_shelf")
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", planks)
+                    .texture("planks", planks)
+                    .texture("frame", wood.frameTexture());
+            box(shelf, 0, 0, 15, 16, 16, 16, "#planks");
+            box(shelf, 0, 0, 0, 1, 16, 15, "#frame");
+            box(shelf, 15, 0, 0, 16, 16, 15, "#frame");
+            box(shelf, 1, 15, 0, 15, 16, 15, "#frame");
+            box(shelf, 1, 0, 0, 15, 2, 15, "#planks");
+            box(shelf, 1, 8, 0, 15, 9, 15, "#planks");
+            box(shelf, 1, 3.5F, 0.5F, 15, 4.5F, 1.5F, "#frame");
+            box(shelf, 1, 10.5F, 0.5F, 15, 11.5F, 1.5F, "#frame");
+            getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder()
+                    .modelFile(shelf)
+                    .rotationY(yRotation(state.getValue(PantryShelfBlock.FACING)))
+                    .build());
+            simpleBlockItem(block, shelf);
+        }
     }
 
     /** Tea and Coffee Bushes: a cross of leaves in four stages, the last with fresh tips (tea) or red cherries (coffee). */

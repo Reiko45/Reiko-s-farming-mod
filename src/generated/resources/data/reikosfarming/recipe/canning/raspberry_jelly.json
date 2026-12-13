@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodextended"
+    }
+  ],
+  "type": "reikosfarming:canning",
+  "ingredient": {
+    "tag": "c:juices/raspberryjuice"
+  },
+  "result": {
+    "count": 2,
+    "id": "pamhc2foodextended:raspberryjellyitem"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:canning_sweeteners"
+  }
+}

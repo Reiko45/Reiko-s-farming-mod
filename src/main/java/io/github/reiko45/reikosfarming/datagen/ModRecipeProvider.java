@@ -29,6 +29,7 @@ import io.github.reiko45.reikosfarming.spice.SpiceKind;
 import io.github.reiko45.reikosfarming.herbs.HangingRecipe;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
 import java.util.Optional;
+import javax.annotation.Nullable;
 import net.neoforged.neoforge.common.conditions.AndCondition;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.soil.Soils;
@@ -100,6 +101,9 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
+import io.github.reiko45.reikosfarming.canning.Canning;
+import io.github.reiko45.reikosfarming.canning.CanningRecipe;
+import io.github.reiko45.reikosfarming.pantry.Pantry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
@@ -586,6 +590,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         fishTraps(output);
         pastaMaking(output);
         baking(output);
+        canning(output);
+        pantryShelves(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -1118,6 +1124,146 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
     }
 
+    /**
+     * HarvestCraft 2 Food Extended's fruit juices: the juice's name (its item is {@code <name>juiceitem}, its jelly
+     * {@code <name>jellyitem}), then the {@code c:fruits/} tag its juicer takes.
+     */
+    private static final List<List<String>> FOOD_EXTENDED_JUICES = List.of(
+            List.of("apricot", "apricot"),
+            List.of("banana", "banana"),
+            List.of("blackberry", "blackberries"),
+            List.of("blueberry", "blueberries"),
+            List.of("breadfruit", "breadfruit"),
+            List.of("cactusfruit", "cactus_fruit"),
+            List.of("candleberry", "candleberry"),
+            List.of("cantaloupe", "cantaloupe"),
+            List.of("cherry", "cherry"),
+            List.of("cranberry", "cranberry"),
+            List.of("date", "date"),
+            List.of("dragonfruit", "dragonfruit"),
+            List.of("durian", "durian"),
+            List.of("elderberry", "elderberry"),
+            List.of("fig", "fig"),
+            List.of("gooseberry", "gooseberry"),
+            List.of("grapefruit", "grapefruit"),
+            List.of("guava", "guava"),
+            List.of("huckleberry", "huckleberry"),
+            List.of("jackfruit", "jackfruit"),
+            List.of("juniperberry", "juniperberry"),
+            List.of("kiwi", "kiwi"),
+            List.of("lemon", "lemon"),
+            List.of("lime", "lime"),
+            List.of("lychee", "lychee"),
+            List.of("mango", "mango"),
+            List.of("mulberry", "mulberry"),
+            List.of("orange", "orange"),
+            List.of("papaya", "papaya"),
+            List.of("passionfruit", "passionfruit"),
+            List.of("pawpaw", "pawpaw"),
+            List.of("peach", "peach"),
+            List.of("pear", "pear"),
+            List.of("persimmon", "persimmon"),
+            List.of("pineapple", "pineapple"),
+            List.of("plum", "plum"),
+            List.of("pomegranate", "pomegranate"),
+            List.of("rambutan", "rambutan"),
+            List.of("raspberry", "raspberries"),
+            List.of("soursop", "soursop"),
+            List.of("starfruit", "starfruit"),
+            List.of("strawberry", "strawberries"),
+            List.of("tamarind", "tamarind"));
+
+    /** HarvestCraft 2 Food Core's juices and jellies made from vanilla fruit, by name: {@code <name>juiceitem}, {@code <name>jellyitem}. */
+    private static final List<String> FOOD_CORE_JELLIES = List.of("apple", "chorus", "glowberry", "melon", "sweetberry");
+
+    /**
+     * The Canning Stove, the Glass Jars it fills and what it puts up: jam from fruit and sugar, jelly from juice and sugar
+     * (HarvestCraft's own jellies when it's installed), and canned vegetables and mushrooms. And the Jam Sandwich.
+     */
+    private static void canning(RecipeOutput output) {
+        // A cast-iron stove: a furnace in an iron case on legs, with a bucket for the canner.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Canning.CANNING_STOVE_ITEM.get())
+                .pattern(" B ")
+                .pattern("IFI")
+                .pattern("I I")
+                .define('B', Items.BUCKET)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('F', Items.FURNACE)
+                .unlockedBy("has_glass_jar", has(Canning.GLASS_JAR.get()))
+                .unlockedBy("has_furnace", has(Items.FURNACE))
+                .save(output);
+        // Jars blown like bottles, with an iron lid.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Canning.GLASS_JAR.get(), 3)
+                .pattern(" N ")
+                .pattern("G G")
+                .pattern(" G ")
+                .define('N', Tags.Items.NUGGETS_IRON)
+                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .unlockedBy("has_glass", has(Tags.Items.GLASS_BLOCKS_COLORLESS))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Canning.JAM_SANDWICH.get())
+                .requires(Items.BREAD)
+                .requires(Canning.JAMS_TAG)
+                .unlockedBy("has_jam", has(Canning.JAMS_TAG))
+                .save(output);
+
+        Ingredient sweetener = Ingredient.of(Canning.SWEETENERS);
+        Ingredient berries = Ingredient.of(Canning.JAM_BERRIES);
+        // Jam: two fruit and a sugar fill a jar, berries making Berry Jam and every other fruit Fruit Jam. A pumpkin and a sugar
+        // make two jars of Pumpkin Butter.
+        can(output, "berry_jam", berries, 2, sweetener, new ItemStack(Canning.BERRY_JAM.get()));
+        can(output, "fruit_jam", DifferenceIngredient.of(Ingredient.of(Canning.JAM_FRUITS), berries), 2, sweetener,
+                new ItemStack(Canning.FRUIT_JAM.get()));
+        can(output, "pumpkin_butter", Ingredient.of(Items.PUMPKIN), 1, sweetener, new ItemStack(Canning.PUMPKIN_BUTTER.get(), 2));
+        // Canned goods: two vegetables or mushrooms fill a jar, no sugar.
+        can(output, "canned_vegetables", Ingredient.of(Canning.CANNING_VEGETABLES), 2, null, new ItemStack(Canning.CANNED_VEGETABLES.get()));
+        can(output, "canned_mushrooms", Ingredient.of(Canning.CANNING_MUSHROOMS), 2, null, new ItemStack(Canning.CANNED_MUSHROOMS.get()));
+
+        // Jelly: a juice and a sugar set into two jars, HarvestCraft's jellies from its juices when it's there.
+        RecipeOutput foodCore = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE));
+        RecipeOutput foodExtended = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED));
+        RecipeOutput noFoodExtended = output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED)));
+        jelly(noFoodExtended, "grape_jelly", "grape", Canning.GRAPE_JELLY.get());
+        jelly(noFoodExtended, "green_grape_jelly", "greengrape", Canning.GREEN_GRAPE_JELLY.get());
+        for (String fruit : FOOD_CORE_JELLIES) {
+            jelly(foodCore, fruit + "_jelly", fruit, harvestCraftItem(HarvestCraftCompat.FOOD_CORE, fruit + "jellyitem"));
+        }
+        jelly(foodExtended, "grape_jelly_harvestcraft", "grape", harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "grapejellyitem"));
+        jelly(foodExtended, "green_grape_jelly_harvestcraft", "greengrape",
+                harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "greengrapejellyitem"));
+        for (List<String> juice : FOOD_EXTENDED_JUICES) {
+            String fruit = juice.get(0);
+            jelly(foodExtended, fruit + "_jelly", fruit, harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, fruit + "jellyitem"));
+        }
+    }
+
+    /** A Canning Stove recipe, {@code canning/<name>}: {@code count} of {@code ingredient}, and one {@code sweetener} if not null. */
+    private static void can(RecipeOutput output, String name, Ingredient ingredient, int count, @Nullable Ingredient sweetener, ItemStack result) {
+        output.accept(ReikosFarming.id("canning/" + name), new CanningRecipe(ingredient, count, Optional.ofNullable(sweetener), 1, result,
+                CanningRecipe.DEFAULT_TIME), null);
+    }
+
+    /** A jelly, {@code canning/<name>}: a {@code c:juices/<fruit>juice} and a sweetener set into two of {@code jelly}. */
+    private static void jelly(RecipeOutput output, String name, String fruit, ItemLike jelly) {
+        can(output, name, Ingredient.of(commonTag("juices/" + fruit + "juice")), 1, Ingredient.of(Canning.SWEETENERS), new ItemStack(jelly, 2));
+    }
+
+    /** A Pantry Shelf of each wood: slabs above and below, planks either side, and a stick for the rail. */
+    private static void pantryShelves(RecipeOutput output) {
+        for (Pantry.Wood wood : Pantry.Wood.values()) {
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Pantry.SHELF_ITEM_LIST.get(wood.ordinal()).get())
+                    .pattern("SSS")
+                    .pattern("PRP")
+                    .pattern("SSS")
+                    .define('S', BuiltInRegistries.ITEM.get(wood.slab()))
+                    .define('P', BuiltInRegistries.ITEM.get(wood.planks()))
+                    .define('R', Tags.Items.RODS_WOODEN)
+                    .unlockedBy("has_glass_jar", has(Canning.GLASS_JAR.get()))
+                    .unlockedBy("has_planks", has(BuiltInRegistries.ITEM.get(wood.planks())))
+                    .save(output);
+        }
+    }
+
     /** One of HarvestCraft's items. Data generation runs with HarvestCraft loaded, so it must be there. */
     private static Item harvestCraftItem(String modId, String name) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(modId, name);
@@ -1188,51 +1334,8 @@ public final class ModRecipeProvider extends RecipeProvider {
             press(foodCore, juice.get(0) + "_juice", Ingredient.of(ModTags.Items.crop(juice.get(1))),
                     harvestCraftItem(HarvestCraftCompat.FOOD_CORE, juice.get(0) + "juiceitem"));
         }
-        // Food Extended's fruit juices: juice name, then the c:fruits/ tag its juicer takes.
-        for (List<String> juice : List.of(
-                List.of("apricot", "apricot"),
-                List.of("banana", "banana"),
-                List.of("blackberry", "blackberries"),
-                List.of("blueberry", "blueberries"),
-                List.of("breadfruit", "breadfruit"),
-                List.of("cactusfruit", "cactus_fruit"),
-                List.of("candleberry", "candleberry"),
-                List.of("cantaloupe", "cantaloupe"),
-                List.of("cherry", "cherry"),
-                List.of("cranberry", "cranberry"),
-                List.of("date", "date"),
-                List.of("dragonfruit", "dragonfruit"),
-                List.of("durian", "durian"),
-                List.of("elderberry", "elderberry"),
-                List.of("fig", "fig"),
-                List.of("gooseberry", "gooseberry"),
-                List.of("grapefruit", "grapefruit"),
-                List.of("guava", "guava"),
-                List.of("huckleberry", "huckleberry"),
-                List.of("jackfruit", "jackfruit"),
-                List.of("juniperberry", "juniperberry"),
-                List.of("kiwi", "kiwi"),
-                List.of("lemon", "lemon"),
-                List.of("lime", "lime"),
-                List.of("lychee", "lychee"),
-                List.of("mango", "mango"),
-                List.of("mulberry", "mulberry"),
-                List.of("orange", "orange"),
-                List.of("papaya", "papaya"),
-                List.of("passionfruit", "passionfruit"),
-                List.of("pawpaw", "pawpaw"),
-                List.of("peach", "peach"),
-                List.of("pear", "pear"),
-                List.of("persimmon", "persimmon"),
-                List.of("pineapple", "pineapple"),
-                List.of("plum", "plum"),
-                List.of("pomegranate", "pomegranate"),
-                List.of("rambutan", "rambutan"),
-                List.of("raspberry", "raspberries"),
-                List.of("soursop", "soursop"),
-                List.of("starfruit", "starfruit"),
-                List.of("strawberry", "strawberries"),
-                List.of("tamarind", "tamarind"))) {
+        // Food Extended's fruit juices, from the fruit its juicer takes.
+        for (List<String> juice : FOOD_EXTENDED_JUICES) {
             press(foodExtended, juice.get(0) + "_juice", Ingredient.of(ModTags.Items.fruit(juice.get(1))),
                     harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, juice.get(0) + "juiceitem"));
         }

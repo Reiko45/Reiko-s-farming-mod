@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/acacia_pantry_shelf",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/acacia_pantry_shelf"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/acacia_pantry_shelf",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/acacia_pantry_shelf",
+      "y": 270
+    }
+  }
+}

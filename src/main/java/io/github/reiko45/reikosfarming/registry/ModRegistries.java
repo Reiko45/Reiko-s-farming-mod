@@ -136,6 +136,8 @@ import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
+import io.github.reiko45.reikosfarming.canning.Canning;
+import io.github.reiko45.reikosfarming.pantry.Pantry;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
@@ -589,6 +591,12 @@ public final class ModRegistries {
         // the Rabbit Hutch, with the other homes for farm animals.
         items.add(items.indexOf(HARVESTER) + 1, HayBaling.BALER);
         items.addAll(items.indexOf(RabbitHutches.RABBIT_HUTCH_ITEM) + 1, Stables.BLOCK_ITEMS);
+        // The Canning Stove right after the Bakery Oven, the other kitchen block with a firebox, and the Pantry Shelves right
+        // after the Cellar Shelf, the other shelf for keeping what the farm puts by. The jars and preserves at the end with
+        // the other food.
+        items.addAll(items.indexOf(Bakery.BAKERY_OVEN_ITEM) + 1, Canning.BLOCK_ITEMS);
+        items.addAll(items.indexOf(RootCellars.SHELF_ITEM) + 1, Pantry.BLOCK_ITEMS);
+        items.addAll(Canning.GOODS);
         return items;
     }
 
@@ -655,6 +663,8 @@ public final class ModRegistries {
         FarmLedger.register(modEventBus);
         HayBaling.register(modEventBus);
         Stables.register(modEventBus);
+        Canning.register(modEventBus);
+        Pantry.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
