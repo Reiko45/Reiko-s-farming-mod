@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
@@ -38,5 +39,8 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         tag(Composting.MAKES_MANURE).add(
                 EntityType.COW, EntityType.MOOSHROOM, EntityType.PIG, EntityType.SHEEP, EntityType.CHICKEN, EntityType.GOAT,
                 EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.LLAMA, EntityType.CAMEL);
+        // The animals that pull a Farm Wagon: ones a player can ride and steer.
+        tag(FarmWagons.PULLERS).add(
+                EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.CAMEL, EntityType.SKELETON_HORSE, EntityType.ZOMBIE_HORSE);
     }
 }

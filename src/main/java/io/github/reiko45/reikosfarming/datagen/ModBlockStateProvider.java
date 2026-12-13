@@ -53,6 +53,8 @@ import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
 import io.github.reiko45.reikosfarming.ferment.FermentationCrockBlock;
 import io.github.reiko45.reikosfarming.mill.Milling;
+import io.github.reiko45.reikosfarming.mill.MillShaftBlock;
+import io.github.reiko45.reikosfarming.mill.WaterWheelBlock;
 import io.github.reiko45.reikosfarming.mill.WindmillBlock;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.block.AutoHarvesterBlock;
@@ -1233,7 +1235,37 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .end();
         box(shaft, 4.5F, 3, 4.5F, 11.5F, 4, 11.5F, "#band");
         box(shaft, 4.5F, 12, 4.5F, 11.5F, 13, 11.5F, "#band");
-        simpleBlockWithItem(Milling.MILL_SHAFT.get(), shaft);
+        // Laid on its side, like a log, to carry a Water Wheel's turning along to a mill.
+        getVariantBuilder(Milling.MILL_SHAFT.get()).forAllStates(state -> {
+            Direction.Axis axis = state.getValue(MillShaftBlock.AXIS);
+            return ConfiguredModel.builder()
+                    .modelFile(shaft)
+                    .rotationX(axis == Direction.Axis.Y ? 0 : 90)
+                    .rotationY(axis == Direction.Axis.X ? 90 : 0)
+                    .build();
+        });
+        simpleBlockItem(Milling.MILL_SHAFT.get(), shaft);
+
+        // Water Wheel: the axle through the hub block, from the side the machine is on to the other; the wheel itself is
+        // drawn turning by WaterWheelRenderer, and in the inventory it shows as a flat picture of a wheel.
+        var wheel = models().getBuilder("water_wheel")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/dark_oak_planks"))
+                .texture("axle", mcLoc("block/stripped_spruce_log"))
+                .texture("axle_end", mcLoc("block/stripped_spruce_log_top"));
+        wheel.element().from(6, 6, 0).to(10, 10, 16)
+                .allFaces((side, face) -> {
+                    face.texture(side.getAxis() == Direction.Axis.Z ? "#axle_end" : "#axle");
+                    if (side == Direction.NORTH) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+        getVariantBuilder(Milling.WATER_WHEEL.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(wheel)
+                .rotationY(yRotation(state.getValue(WaterWheelBlock.FACING)))
+                .build());
+        itemModels().withExistingParent("water_wheel", mcLoc("item/generated")).texture("layer0", modLoc("item/water_wheel"));
     }
 
     /**

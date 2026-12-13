@@ -1,0 +1,133 @@
+package io.github.reiko45.reikosfarming.mill;
+
+import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.cane.CanePressBlockEntity;
+import io.github.reiko45.reikosfarming.compost.TurningBinBlockEntity;
+import io.github.reiko45.reikosfarming.oil.OilPressBlockEntity;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+/**
+ * What turns the farm's mills and presses (the Grain Mill, the Oil Press, the Cane Press and the Turning Bin): a Windmill
+ * on top of them, up a column of Mill Shafts, or a Water Wheel beside them, along a line of Mill Shafts laid on their side
+ * from its axle. When both turn one, the faster does.
+ */
+public final class MillPower {
+    /** What's turning a machine. */
+    public enum Source {
+        NONE,
+        WINDMILL,
+        WATER_WHEEL
+    }
+
+    /** What turns a machine, and how fast: 1 is full speed. */
+    public record Power(Source source, float speed) {
+        public static final Power NONE = new Power(Source.NONE, 0.0F);
+
+        public boolean turning() {
+            return source != Source.NONE && speed > 0.0F;
+        }
+
+        /**
+         * The word for it in the machines' messages, as in {@code block.reikosfarming.grain_mill.wind} and
+         * {@code block.reikosfarming.grain_mill.water}.
+         */
+        public String messageKey() {
+            return source == Source.WATER_WHEEL ? "water" : "wind";
+        }
+    }
+
+    private MillPower() {
+    }
+
+    /**
+     * What turns the machine at {@code pos}: the Windmill up the shafts on top of it, or a Water Wheel whose axle reaches
+     * it from one of its sides, whichever turns faster. {@link Power#NONE} if neither is turning.
+     */
+    public static Power at(Level level, BlockPos pos) {
+        Power best = Power.NONE;
+        WindmillBlockEntity windmill = GrainMillBlockEntity.windmillAbove(level, pos);
+        if (windmill != null && windmill.getSpeed() > 0.0F) {
+            best = new Power(Source.WINDMILL, windmill.getSpeed());
+        }
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            WaterWheelBlockEntity wheel = wheelAt(level, pos, side);
+            if (wheel != null && wheel.getSpeed() > best.speed()) {
+                best = new Power(Source.WATER_WHEEL, wheel.getSpeed());
+            }
+        }
+        return best;
+    }
+
+    /**
+     * Where a straight run of Mill Shafts from {@code pos} going {@code direction} ends: the first block past {@code pos}
+     * that isn't a shaft lying that way, after at most {@code millShaftLength} of them. Null if it runs into a chunk that
+     * isn't loaded.
+     */
+    @Nullable
+    public static BlockPos endOfShafts(Level level, BlockPos pos, Direction direction) {
+        BlockPos.MutableBlockPos cursor = pos.mutable();
+        int shafts = 0;
+        int most = Config.MILL_SHAFT_LENGTH.get();
+        while (true) {
+            cursor.move(direction);
+            if (!level.isLoaded(cursor)) {
+                return null;
+            }
+            if (shafts < most && MillShaftBlock.isShaft(level.getBlockState(cursor), direction.getAxis())) {
+                shafts++;
+                continue;
+            }
+            return cursor.immutable();
+        }
+    }
+
+    /** The block entity at the end of the shafts from {@code pos} going {@code direction} (see {@link #endOfShafts}), or null. */
+    @Nullable
+    public static BlockEntity atEndOfShafts(Level level, BlockPos pos, Direction direction) {
+        BlockPos end = endOfShafts(level, pos, direction);
+        return end == null ? null : level.getBlockEntity(end);
+    }
+
+    /**
+     * The Water Wheel whose axle reaches the machine at {@code pos} from the side {@code side}: right beside it, or at the
+     * end of Mill Shafts laid out that way, its axle pointing back at the machine. Null if there's none.
+     */
+    @Nullable
+    public static WaterWheelBlockEntity wheelAt(Level level, BlockPos pos, Direction side) {
+        return atEndOfShafts(level, pos, side) instanceof WaterWheelBlockEntity wheel && wheel.getFacing() == side.getOpposite() ? wheel : null;
+    }
+
+    /** The machine a Water Wheel at {@code pos} with its axle pointing {@code facing} turns, along its shafts, or null. */
+    @Nullable
+    public static BlockEntity machineTurnedBy(Level level, BlockPos pos, Direction facing) {
+        BlockEntity machine = atEndOfShafts(level, pos, facing);
+        return isMachine(machine) ? machine : null;
+    }
+
+    /** Whether a windmill or water wheel turns {@code blockEntity}. */
+    public static boolean isMachine(@Nullable BlockEntity blockEntity) {
+        return blockEntity instanceof GrainMillBlockEntity || blockEntity instanceof OilPressBlockEntity
+                || blockEntity instanceof CanePressBlockEntity || blockEntity instanceof TurningBinBlockEntity;
+    }
+
+    /**
+     * The word for {@code machine} in the windmill's and water wheel's messages, as in
+     * {@code block.reikosfarming.windmill.turning_mill}: mill, press, cane_press or bin. Empty for none.
+     */
+    public static String machineKey(@Nullable BlockEntity machine) {
+        if (machine instanceof GrainMillBlockEntity) {
+            return "mill";
+        } else if (machine instanceof OilPressBlockEntity) {
+            return "press";
+        } else if (machine instanceof CanePressBlockEntity) {
+            return "cane_press";
+        } else if (machine instanceof TurningBinBlockEntity) {
+            return "bin";
+        }
+        return "";
+    }
+}

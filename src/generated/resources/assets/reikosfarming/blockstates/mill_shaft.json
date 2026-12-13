@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
+    "axis=x": {
+      "model": "reikosfarming:block/mill_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
       "model": "reikosfarming:block/mill_shaft"
+    },
+    "axis=z": {
+      "model": "reikosfarming:block/mill_shaft",
+      "x": 90
     }
   }
 }

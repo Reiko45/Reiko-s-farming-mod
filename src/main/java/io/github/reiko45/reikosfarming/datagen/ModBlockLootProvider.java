@@ -127,10 +127,11 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(Vineyard.GRAPE_TRELLIS.get());
         // The press drops itself; the fruit and juice in it spill out (see WinePressBlock.onRemove).
         dropSelf(Vineyard.WINE_PRESS.get());
-        // The windmill and its shafts drop themselves. So do the mill and the crock; what's in them spills out
+        // The windmill, the water wheel and their shafts drop themselves. So do the mill and the crock; what's in them spills out
         // (see GrainMillBlock.onRemove and FermentationCrockBlock.onRemove), and the crock's brine is lost.
         dropSelf(Milling.WINDMILL.get());
         dropSelf(Milling.MILL_SHAFT.get());
+        dropSelf(Milling.WATER_WHEEL.get());
         dropSelf(Milling.GRAIN_MILL.get());
         dropSelf(Fermentation.CROCK.get());
         // Ripe flax and cotton give 1 to 3 fiber and some seeds, like wheat; unripe, just the seed. The loom drops itself,

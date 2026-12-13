@@ -55,6 +55,7 @@ import io.github.reiko45.reikosfarming.disease.CropHealth;
 import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
+import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -532,6 +533,8 @@ public final class ModRegistries {
         // after the Farm Dog: it sends the golems and dogs out to work and calls them home.
         items.addAll(items.indexOf(COMPOST_BIN_ITEM) + 1, Composting.ITEMS);
         items.add(items.indexOf(FarmDogs.SPAWN_EGG) + 1, FarmBells.FARM_BELL_ITEM);
+        // The Farm Wagon right after the Farm Trailer: the horse-drawn way to haul crates before there's a tractor.
+        items.add(items.indexOf(FarmTrailers.ITEM) + 1, FarmWagons.ITEM);
         return items;
     }
 
@@ -555,6 +558,7 @@ public final class ModRegistries {
         Grocer.register(modEventBus);
         TractorUpgrades.register(modEventBus);
         FarmTrailers.register(modEventBus);
+        FarmWagons.register(modEventBus);
         FarmGolems.register(modEventBus);
         FarmDogs.register(modEventBus);
         FarmSigns.bootstrap();
