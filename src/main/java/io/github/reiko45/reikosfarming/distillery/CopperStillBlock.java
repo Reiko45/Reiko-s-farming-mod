@@ -49,10 +49,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *   <li>Set it right on top of a lit campfire (or fire, magma or lava).</li>
  *   <li>Put in up to {@value CopperStillBlockEntity#MAX_WASH} of one wash: right-click with it, or let hoppers drop it in.
  *       Three Red or White Wine run off a bottle of Brandy, four Fruit Mash a bottle of Schnapps, four Grain Mash a bottle
- *       of Moonshine.</li>
+ *       of Moonshine, four Molasses Wash a White Rum, four Agave Wash a Tequila Blanco.</li>
+ *   <li>Put a botanical in the basket in its neck (right-click with it, or let hoppers drop it in) and the same wash runs
+ *       into something else: Charcoal filters Potato or Grain Mash into Vodka, Gin Botanicals flavour two Vodka into two
+ *       Gin, and cinnamon or vanilla spice Molasses Wash into Spiced Rum. Each run uses up one.</li>
  *   <li>Each bottle takes {@code stillTime} ticks. Draw it off with a glass bottle, or stand a Spirit Cask beside the still
  *       (best in front of its spout) and the spirit runs into it by itself.</li>
- *   <li>Sneak and right-click with an empty hand to take the wash back out.</li>
+ *   <li>Sneak and right-click with an empty hand to take the wash back out, then the botanicals.</li>
  * </ul>
  */
 public class CopperStillBlock extends BaseEntityBlock {
@@ -150,6 +153,19 @@ public class CopperStillBlock extends BaseEntityBlock {
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
+        if (still.isBotanical(stack)) {
+            if (!level.isClientSide()) {
+                int taken = still.addBotanical(stack, false);
+                if (taken > 0) {
+                    stack.consume(taken, player);
+                    level.playSound(null, pos, SoundEvents.CHISELED_BOOKSHELF_INSERT, SoundSource.BLOCKS, 0.8F, 1.2F);
+                } else {
+                    player.displayClientMessage(Component.translatable("block.reikosfarming.copper_still.basket_full",
+                            CopperStillBlockEntity.MAX_BOTANICALS, still.getBotanicals().getHoverName()), true);
+                }
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
         return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
     }
 
@@ -161,8 +177,8 @@ public class CopperStillBlock extends BaseEntityBlock {
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }
-        if (player.isSecondaryUseActive() && !still.getWash().isEmpty()) {
-            player.getInventory().placeItemBackInInventory(still.takeWash());
+        if (player.isSecondaryUseActive() && (!still.getWash().isEmpty() || !still.getBotanicals().isEmpty())) {
+            player.getInventory().placeItemBackInInventory(still.getWash().isEmpty() ? still.takeBotanicals() : still.takeWash());
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.8F, 1.0F);
             return InteractionResult.CONSUME;
         }
@@ -177,12 +193,19 @@ public class CopperStillBlock extends BaseEntityBlock {
         Component status = switch (still.missing()) {
             case EMPTY -> Component.translatable(key + "empty");
             case NEEDS_MORE -> Component.translatable(key + "needs_more", still.getWash().getCount(), wash,
-                    still.recipeFor(still.getWash()).map(DistillingRecipe::count).orElse(1));
+                    still.currentRecipe().map(DistillingRecipe::count).orElse(1));
+            case NEEDS_BOTANICAL -> Component.translatable(key + "needs_botanical", wash, still.neededBotanical()
+                    .map(botanical -> botanical.getItems().length > 0 ? botanical.getItems()[0].getHoverName() : Component.empty())
+                    .orElse(Component.empty()));
             case SPIRIT_WAITING -> Component.translatable(key + "spirit_waiting");
             default -> CopperStillBlockEntity.isHeated(level, pos)
                     ? Component.translatable(key + "distilling", wash, Math.round(still.progressFraction() * 100))
                     : Component.translatable(key + "cold");
         };
+        if (!still.getBotanicals().isEmpty()) {
+            status = status.copy().append(" ").append(Component.translatable(key + "basket", still.getBotanicals().getCount(),
+                    still.getBotanicals().getHoverName()));
+        }
         if (still.getSpiritBottles() > 0) {
             status = status.copy().append(" ").append(Component.translatable(key + "spirit", still.getSpiritBottles(),
                     new ItemStack(still.getSpirit()).getHoverName()));
@@ -216,6 +239,7 @@ public class CopperStillBlock extends BaseEntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof CopperStillBlockEntity still) {
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), still.getWash().copy());
+            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), still.getBotanicals().copy());
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }

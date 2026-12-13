@@ -554,10 +554,21 @@ public final class Config {
             .defineInRange("spiritCaskCapacity", 16, 1, 256);
 
     public static final ModConfigSpec.IntValue SPIRIT_AGING_TIME = BUILDER
-            .comment("Ticks a young spirit takes to age in a Spirit Cask: Brandy into Aged Brandy, Schnapps into Aged Schnapps and",
-                    "Moonshine into Whiskey (12000 is ten minutes). Twice as fast in the dark (caskCellarMaxLight), and faster",
-                    "again in a root cellar (rootCellarAgingSpeed).")
+            .comment("Ticks a young spirit takes to age in a Spirit Cask: Brandy into Aged Brandy, Schnapps into Aged Schnapps,",
+                    "Moonshine into Whiskey, White Rum into Dark Rum, and Tequila Blanco into Reposado (and the same again into Anejo)",
+                    "(12000 is ten minutes). Twice as fast in the dark (caskCellarMaxLight), and faster again in a root cellar",
+                    "(rootCellarAgingSpeed).")
             .defineInRange("spiritAgingTime", 12000, 1, 480000);
+
+    public static final ModConfigSpec.DoubleValue JUNIPER_BUSH_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each time a Juniper Bush gets a random tick (about once a minute), that it grows a stage.",
+                    "A picked bush grows one stage to ripen again. 0.2 is a sweet berry bush's pace.")
+            .defineInRange("juniperBushGrowthChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue AGAVE_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each time an Agave gets a random tick (about once a minute), that it grows a stage. Once its heart is",
+                    "cut out, the pup left in its place grows all four stages again. 0.1 is half a sweet berry bush's pace.")
+            .defineInRange("agaveGrowthChance", 0.1, 0.0, 1.0);
 
     public static final ModConfigSpec.DoubleValue MANURE_CHANCE = BUILDER
             .comment("Chance, once a minute, that each grown farm animal within reach of a Feeding Trough leaves a Manure behind it.",

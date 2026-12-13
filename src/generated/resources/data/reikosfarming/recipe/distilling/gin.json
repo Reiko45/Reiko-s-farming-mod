@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:distilling",
+  "botanical": {
+    "item": "reikosfarming:gin_botanicals"
+  },
+  "count": 2,
+  "ingredient": {
+    "item": "reikosfarming:vodka"
+  },
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:gin"
+  }
+}

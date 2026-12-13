@@ -5,6 +5,9 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.silk.MulberryBushBlock;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.spirits.AgaveBlock;
+import io.github.reiko45.reikosfarming.spirits.JuniperBushBlock;
+import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.tea.BeverageBushBlock;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
@@ -22,6 +25,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.MobSpawnSettings;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.GenerationStep;
@@ -76,6 +80,22 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Wild Mulberry Bushes in {@code #reikosfarming:has_wild_mulberry_bushes}. */
     public static final ResourceKey<BiomeModifier> WILD_MULBERRY_BUSHES_MODIFIER =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_mulberry_bushes"));
+    /** A patch of ripe wild Juniper Bushes on grass, podzol or coarse dirt. */
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_JUNIPER =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("wild_juniper"));
+    public static final ResourceKey<PlacedFeature> WILD_JUNIPER_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, ReikosFarming.id("wild_juniper"));
+    /** Wild Juniper Bushes in {@code #reikosfarming:has_wild_juniper}. */
+    public static final ResourceKey<BiomeModifier> WILD_JUNIPER_MODIFIER =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_juniper"));
+    /** A patch of ripe wild Agaves on sand, red sand or terracotta. */
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_AGAVE =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("wild_agave"));
+    public static final ResourceKey<PlacedFeature> WILD_AGAVE_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, ReikosFarming.id("wild_agave"));
+    /** Wild Agaves in {@code #reikosfarming:has_wild_agave}. */
+    public static final ResourceKey<BiomeModifier> WILD_AGAVE_MODIFIER =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_agave"));
     /** A patch of a spice plant growing wild, ripe: {@code wild_pepper}, {@code wild_cinnamon} or {@code wild_vanilla}. */
     public static ResourceKey<ConfiguredFeature<?, ?>> wildSpice(SpiceKind kind) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("wild_" + kind.getSerializedName()));
@@ -102,6 +122,10 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 }
                 context.register(WILD_MULBERRY_BUSHES, ripePatch(Sericulture.MULBERRY_BUSH.get().defaultBlockState()
                         .setValue(MulberryBushBlock.AGE, MulberryBushBlock.MAX_AGE)));
+                context.register(WILD_JUNIPER, ripePatch(Spirits.JUNIPER_BUSH.get().defaultBlockState()
+                        .setValue(JuniperBushBlock.AGE, JuniperBushBlock.MAX_AGE), Blocks.GRASS_BLOCK, Blocks.PODZOL, Blocks.COARSE_DIRT));
+                context.register(WILD_AGAVE, ripePatch(Spirits.AGAVE.get().defaultBlockState().setValue(AgaveBlock.AGE, AgaveBlock.MAX_AGE),
+                        Blocks.SAND, Blocks.RED_SAND, Blocks.TERRACOTTA));
             })
             .add(Registries.PLACED_FEATURE, context -> {
                 var configured = context.lookup(Registries.CONFIGURED_FEATURE);
@@ -111,6 +135,8 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                     context.register(wildSpicePlaced(kind), wildPatch(configured.getOrThrow(wildSpice(kind))));
                 }
                 context.register(WILD_MULBERRY_BUSHES_PLACED, wildPatch(configured.getOrThrow(WILD_MULBERRY_BUSHES)));
+                context.register(WILD_JUNIPER_PLACED, wildPatch(configured.getOrThrow(WILD_JUNIPER)));
+                context.register(WILD_AGAVE_PLACED, wildPatch(configured.getOrThrow(WILD_AGAVE)));
             })
             .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, context -> {
                 var biomes = context.lookup(Registries.BIOME);
@@ -133,6 +159,10 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(WILD_MULBERRY_BUSHES_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(
                         biomes.getOrThrow(Sericulture.HAS_WILD_MULBERRY_BUSHES),
                         HolderSet.direct(placed.getOrThrow(WILD_MULBERRY_BUSHES_PLACED)), GenerationStep.Decoration.VEGETAL_DECORATION));
+                context.register(WILD_JUNIPER_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(Spirits.HAS_WILD_JUNIPER),
+                        HolderSet.direct(placed.getOrThrow(WILD_JUNIPER_PLACED)), GenerationStep.Decoration.VEGETAL_DECORATION));
+                context.register(WILD_AGAVE_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(Spirits.HAS_WILD_AGAVE),
+                        HolderSet.direct(placed.getOrThrow(WILD_AGAVE_PLACED)), GenerationStep.Decoration.VEGETAL_DECORATION));
             });
 
     public ModBiomeModifierProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
@@ -151,11 +181,16 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
 
     /** Two dozen tries at {@code ripe} within five blocks, each on grass or podzol with air above, like a wild tea bush. */
     private static ConfiguredFeature<?, ?> ripePatch(BlockState ripe) {
+        return ripePatch(ripe, Blocks.GRASS_BLOCK, Blocks.PODZOL);
+    }
+
+    /** Two dozen tries at {@code ripe} within five blocks, each on one of {@code ground} with air above. */
+    private static ConfiguredFeature<?, ?> ripePatch(BlockState ripe, Block... ground) {
         return new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(24, 5, 2, PlacementUtils.filtered(
                 Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(BlockStateProvider.simple(ripe)),
                 BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE,
-                        BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), List.of(Blocks.GRASS_BLOCK, Blocks.PODZOL))))));
+                        BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), List.of(ground))))));
     }
 
     /** Two dozen tries at a ripe spice plant within five blocks, each on grass or podzol with air above, like a wild bush. */

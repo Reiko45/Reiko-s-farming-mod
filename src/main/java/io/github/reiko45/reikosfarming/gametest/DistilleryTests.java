@@ -381,8 +381,10 @@ public final class DistilleryTests {
             helper.assertTrue(recipes.stream().filter(recipe -> recipe.result().is(young)).count() == 1,
                     "there should be exactly one still recipe for " + young);
         }
-        helper.assertTrue(recipes.stream().allMatch(recipe -> Distilling.ages(recipe.result())),
-                "everything the still makes should age in a cask");
+        helper.assertTrue(recipes.stream().allMatch(recipe -> recipe.result().is(Distilling.SPIRITS)),
+                "everything the still makes should be a spirit");
+        helper.assertTrue(recipes.stream().filter(recipe -> recipe.botanical().isEmpty()).allMatch(recipe -> Distilling.ages(recipe.result())),
+                "every spirit run without a botanical should age in a cask");
         helper.assertTrue(level.getRecipeManager().byKey(ReikosFarming.id("copper_still")).isPresent()
                 && level.getRecipeManager().byKey(ReikosFarming.id("spirit_cask")).isPresent(), "the still and the cask should be craftable");
         helper.succeed();

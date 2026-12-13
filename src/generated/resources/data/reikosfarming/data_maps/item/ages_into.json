@@ -8,6 +8,15 @@
     },
     "reikosfarming:schnapps": {
       "item": "reikosfarming:aged_schnapps"
+    },
+    "reikosfarming:tequila_blanco": {
+      "item": "reikosfarming:tequila_reposado"
+    },
+    "reikosfarming:tequila_reposado": {
+      "item": "reikosfarming:tequila_anejo"
+    },
+    "reikosfarming:white_rum": {
+      "item": "reikosfarming:dark_rum"
     }
   }
 }

@@ -187,7 +187,7 @@ public final class Distilling {
      * A bottle of spirit: barely filling, always drinkable, leaving the glass bottle behind, with {@code effect} for
      * {@code ticks} and, if given, {@code extra} for {@code extraTicks}.
      */
-    private static DeferredItem<DrinkItem> spirit(String name, Holder<MobEffect> effect, int ticks, @Nullable Holder<MobEffect> extra,
+    public static DeferredItem<DrinkItem> spirit(String name, Holder<MobEffect> effect, int ticks, @Nullable Holder<MobEffect> extra,
             int extraTicks) {
         return ModRegistries.ITEMS.register(name, () -> {
             FoodProperties.Builder food = new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).alwaysEdible()

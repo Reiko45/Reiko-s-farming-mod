@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:distilling",
+  "count": 4,
+  "ingredient": {
+    "item": "reikosfarming:agave_wash"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:tequila_blanco"
+  }
+}
