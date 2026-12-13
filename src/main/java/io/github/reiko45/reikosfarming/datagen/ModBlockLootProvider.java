@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.brewing.Brewing;
+import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
@@ -178,6 +179,14 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                 .add(LootItem.lootTableItem(cask)
                         .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
                                 .include(Brewing.CASK_CONTENTS.get()))))));
+        // The Copper Still drops itself (its spirit spills, its wash drops); a Spirit Cask keeps its spirit.
+        dropSelf(Distilling.COPPER_STILL.get());
+        Block spiritCask = Distilling.SPIRIT_CASK.get();
+        add(spiritCask, LootTable.lootTable().withPool(applyExplosionCondition(spiritCask, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(spiritCask)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(Distilling.SPIRIT_CONTENTS.get()))))));
         dropSelf(Composting.TURNING_BIN.get());
         dropSelf(FarmBells.FARM_BELL.get());
         // A broken silo block keeps its crops and feed.

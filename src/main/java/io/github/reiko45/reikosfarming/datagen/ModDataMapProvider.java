@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
+import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.compost.Composting;
@@ -67,6 +68,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(Brewing.SPROUTED_GRAIN, new Compostable(0.3F), false);
         compostables.add(Brewing.MALT, new Compostable(0.3F), false);
         compostables.add(Brewing.SPENT_GRAIN, new Compostable(0.5F), false);
+        compostables.add(Distilling.FRUIT_MASH, new Compostable(0.5F), false);
+        compostables.add(Distilling.GRAIN_MASH, new Compostable(0.5F), false);
         // Manure always composts, like a cake. In a Turning Bin it heats the batch too.
         compostables.add(Composting.MANURE, new Compostable(1.0F), false);
 
@@ -83,5 +86,11 @@ public final class ModDataMapProvider extends DataMapProvider {
 
         // A hen's egg hatches into a chick in an Incubator.
         builder(ChickenCoop.HATCHES_INTO).add(Items.EGG.builtInRegistryHolder(), new ChickenCoop.Hatching(EntityType.CHICKEN), false);
+
+        // Young spirits age in a Spirit Cask: Brandy and Schnapps into their aged kinds, Moonshine into Whiskey.
+        var agesInto = builder(Distilling.AGES_INTO);
+        agesInto.add(Distilling.BRANDY, new Distilling.AgesInto(Distilling.AGED_BRANDY.get()), false);
+        agesInto.add(Distilling.SCHNAPPS, new Distilling.AgesInto(Distilling.AGED_SCHNAPPS.get()), false);
+        agesInto.add(Distilling.MOONSHINE, new Distilling.AgesInto(Distilling.WHISKEY.get()), false);
     }
 }

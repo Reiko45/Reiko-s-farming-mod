@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#reikosfarming:malting_grains",
+    {
+      "id": "#c:crops/corn",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:fermenting",
+  "brine": true,
+  "ingredient": {
+    "tag": "reikosfarming:mash_fruits"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:fruit_mash"
+  },
+  "seasoning": {
+    "tag": "reikosfarming:mash_sweeteners"
+  }
+}

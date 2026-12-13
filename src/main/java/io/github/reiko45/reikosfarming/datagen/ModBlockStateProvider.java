@@ -16,6 +16,9 @@ import io.github.reiko45.reikosfarming.cellar.CellarThermometerBlock;
 import io.github.reiko45.reikosfarming.brewing.AleCaskBlock;
 import io.github.reiko45.reikosfarming.brewing.BrewKettleBlock;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
+import io.github.reiko45.reikosfarming.distillery.CopperStillBlock;
+import io.github.reiko45.reikosfarming.distillery.Distilling;
+import io.github.reiko45.reikosfarming.distillery.SpiritCaskBlock;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.dyeing.DyeCropBlock;
 import io.github.reiko45.reikosfarming.dyeing.DyeVatBlock;
@@ -96,6 +99,7 @@ import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.CandleBlock;
@@ -323,6 +327,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         beverageBushes();
         brewKettle();
         aleCask();
+        copperStill();
+        spiritCask();
         turningBin();
         farmBell();
 
@@ -1475,47 +1481,109 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     private void aleCask() {
         Map<AleCaskBlock.Stage, ModelFile> stages = new HashMap<>();
         for (AleCaskBlock.Stage stage : AleCaskBlock.Stage.values()) {
-            var cask = models().getBuilder(stage == AleCaskBlock.Stage.EMPTY ? "ale_cask" : "ale_cask_" + stage.getSerializedName())
-                    .parent(models().getExistingFile(mcLoc("block/block")))
-                    .texture("particle", mcLoc("block/barrel_side"))
-                    .texture("staves", mcLoc("block/barrel_side"))
-                    .texture("head", mcLoc("block/barrel_top"))
-                    .texture("cradle", mcLoc("block/spruce_planks"))
-                    .texture("tap", mcLoc("block/gold_block"))
-                    .renderType("cutout");
-            // The barrel, along the north-south axis: staves (hoops across them) on the long sides, a head at each end.
-            cask.element().from(2, 2.5F, 1).to(14, 14.5F, 15)
-                    .face(Direction.NORTH).texture("#head").uvs(0, 0, 16, 16).end()
-                    .face(Direction.SOUTH).texture("#head").uvs(0, 0, 16, 16).end()
-                    .face(Direction.UP).texture("#staves").uvs(0, 0, 16, 16).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).end()
-                    .face(Direction.DOWN).texture("#staves").uvs(0, 0, 16, 16).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).end()
-                    .face(Direction.EAST).texture("#staves").uvs(0, 0, 16, 16).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).end()
-                    .face(Direction.WEST).texture("#staves").uvs(0, 0, 16, 16).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).end()
-                    .end();
-            // Two cradle trestles under it.
-            for (float z : new float[] {2.5F, 11.5F}) {
-                box(cask, 1, 0, z, 15, 2.5F, z + 2, "#cradle");
-                box(cask, 1, 2.5F, z, 2.5F, 5, z + 2, "#cradle");
-                box(cask, 13.5F, 2.5F, z, 15, 5, z + 2, "#cradle");
-            }
-            // The tap, low on the front head.
-            box(cask, 7, 4.5F, 0, 9, 6, 1, "#tap");
-            box(cask, 7.5F, 3, 0.25F, 8.5F, 4.5F, 0.75F, "#tap");
-            box(cask, 7.5F, 6, 0.25F, 8.5F, 7.5F, 0.75F, "#tap");
-            // The chalk mark, just in front of the head.
-            if (stage != AleCaskBlock.Stage.EMPTY) {
-                cask.texture("chalk", modLoc("block/ale_cask_chalk_" + stage.getSerializedName()));
-                cask.element().from(3, 6.5F, 0.9F).to(13, 14, 0.9F)
-                        .face(Direction.NORTH).texture("#chalk").uvs(3, 2, 13, 9.5F).end()
-                        .end();
-            }
-            stages.put(stage, cask);
+            String chalk = stage == AleCaskBlock.Stage.EMPTY ? null : "block/ale_cask_chalk_" + stage.getSerializedName();
+            stages.put(stage, cask(stage == AleCaskBlock.Stage.EMPTY ? "ale_cask" : "ale_cask_" + stage.getSerializedName(),
+                    mcLoc("block/barrel_side"), mcLoc("block/barrel_top"), mcLoc("block/spruce_planks"), mcLoc("block/gold_block"), chalk));
         }
         getVariantBuilder(Brewing.ALE_CASK.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(stages.get(state.getValue(AleCaskBlock.STAGE)))
                 .rotationY(yRotation(state.getValue(AleCaskBlock.FACING)))
                 .build());
         simpleBlockItem(Brewing.ALE_CASK.get(), stages.get(AleCaskBlock.Stage.ALE));
+    }
+
+    /**
+     * Spirit Cask: the Ale Cask's barrel and cradle, in charred oak bound with iron hoops on a dark oak cradle, with a copper
+     * tap. The distiller's chalk stars on the head show how far along it is: none when it's empty, one while a young spirit
+     * ages, and two once it's aged.
+     */
+    private void spiritCask() {
+        Map<SpiritCaskBlock.Stage, ModelFile> stages = new HashMap<>();
+        for (SpiritCaskBlock.Stage stage : SpiritCaskBlock.Stage.values()) {
+            String chalk = stage == SpiritCaskBlock.Stage.EMPTY ? null : "block/spirit_cask_chalk_" + stage.getSerializedName();
+            stages.put(stage, cask(stage == SpiritCaskBlock.Stage.EMPTY ? "spirit_cask" : "spirit_cask_" + stage.getSerializedName(),
+                    modLoc("block/spirit_cask_staves"), modLoc("block/spirit_cask_head"), mcLoc("block/dark_oak_planks"),
+                    mcLoc("block/copper_block"), chalk));
+        }
+        getVariantBuilder(Distilling.SPIRIT_CASK.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(stages.get(state.getValue(SpiritCaskBlock.STAGE)))
+                .rotationY(yRotation(state.getValue(SpiritCaskBlock.FACING)))
+                .build());
+        simpleBlockItem(Distilling.SPIRIT_CASK.get(), stages.get(SpiritCaskBlock.Stage.AGEING));
+    }
+
+    /**
+     * A cask model: a barrel lying on its side on a cradle, its head facing out with a tap near the bottom. The staves texture
+     * is turned to run along the cask, like vanilla's barrel side. {@code chalk}, if given, is a mark drawn on the head.
+     */
+    private ModelFile cask(String name, ResourceLocation staves, ResourceLocation head, ResourceLocation cradle, ResourceLocation tap,
+            @Nullable String chalk) {
+        var cask = models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", staves)
+                .texture("staves", staves)
+                .texture("head", head)
+                .texture("cradle", cradle)
+                .texture("tap", tap)
+                .renderType("cutout");
+        // The barrel, along the north-south axis: staves (hoops across them) on the long sides, a head at each end.
+        cask.element().from(2, 2.5F, 1).to(14, 14.5F, 15)
+                .face(Direction.NORTH).texture("#head").uvs(0, 0, 16, 16).end()
+                .face(Direction.SOUTH).texture("#head").uvs(0, 0, 16, 16).end()
+                .face(Direction.UP).texture("#staves").uvs(0, 0, 16, 16).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).end()
+                .face(Direction.DOWN).texture("#staves").uvs(0, 0, 16, 16).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).end()
+                .face(Direction.EAST).texture("#staves").uvs(0, 0, 16, 16).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).end()
+                .face(Direction.WEST).texture("#staves").uvs(0, 0, 16, 16).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).end()
+                .end();
+        // Two cradle trestles under it.
+        for (float z : new float[] {2.5F, 11.5F}) {
+            box(cask, 1, 0, z, 15, 2.5F, z + 2, "#cradle");
+            box(cask, 1, 2.5F, z, 2.5F, 5, z + 2, "#cradle");
+            box(cask, 13.5F, 2.5F, z, 15, 5, z + 2, "#cradle");
+        }
+        // The tap, low on the front head.
+        box(cask, 7, 4.5F, 0, 9, 6, 1, "#tap");
+        box(cask, 7.5F, 3, 0.25F, 8.5F, 4.5F, 0.75F, "#tap");
+        box(cask, 7.5F, 6, 0.25F, 8.5F, 7.5F, 0.75F, "#tap");
+        // The chalk mark, just in front of the head.
+        if (chalk != null) {
+            cask.texture("chalk", modLoc(chalk));
+            cask.element().from(3, 6.5F, 0.9F).to(13, 14, 0.9F)
+                    .face(Direction.NORTH).texture("#chalk").uvs(3, 2, 13, 9.5F).end()
+                    .end();
+        }
+        return cask;
+    }
+
+    /**
+     * Copper Still: a round-shouldered copper pot with an iron band, a domed head and a short neck, and the lyne arm running
+     * forward from the top of the neck and down into a spout at the front edge, where the spirit drips into a cask.
+     */
+    private void copperStill() {
+        var still = models().getBuilder("copper_still")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/copper_block"))
+                .texture("copper", mcLoc("block/copper_block"))
+                .texture("rim", mcLoc("block/cut_copper"))
+                .texture("dark", mcLoc("block/exposed_copper"))
+                .texture("iron", mcLoc("block/anvil"));
+        // The pot, its iron band and its shoulder.
+        box(still, 3, 0, 3, 13, 1, 13, "#dark");
+        box(still, 2, 1, 2, 14, 8, 14, "#copper");
+        box(still, 1.75F, 3, 1.75F, 14.25F, 4.5F, 14.25F, "#iron");
+        box(still, 3, 8, 3, 13, 10, 13, "#copper");
+        // The domed head and the neck on top of it.
+        box(still, 4.5F, 10, 4.5F, 11.5F, 13, 11.5F, "#rim");
+        box(still, 6.5F, 13, 6.5F, 9.5F, 14, 9.5F, "#copper");
+        // The lyne arm, forward from the neck to the front edge, down to the spout.
+        box(still, 7, 14, 0, 9, 16, 9, "#rim");
+        box(still, 7, 7, 0, 9, 14, 2, "#rim");
+        box(still, 7.5F, 6, 0.5F, 8.5F, 7, 1.5F, "#dark");
+        getVariantBuilder(Distilling.COPPER_STILL.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(still)
+                .rotationY(yRotation(state.getValue(CopperStillBlock.FACING)))
+                .build(), CopperStillBlock.DISTILLING);
+        simpleBlockItem(Distilling.COPPER_STILL.get(), still);
     }
 
     /**

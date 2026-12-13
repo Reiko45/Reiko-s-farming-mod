@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.brewing.Brewing;
+import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
@@ -106,6 +107,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         MapleTapping.GOODS.forEach(item -> basicItem(item.get()));
         OilPressing.GOODS.forEach(item -> basicItem(item.get()));
         Brewing.GOODS.forEach(item -> basicItem(item.get()));
+        Distilling.GOODS.forEach(item -> basicItem(item.get()));
         basicItem(Composting.MANURE.get());
         // The sack's cloth (layer 0) takes the colour it's dyed in a Dye Vat; its outline, cord and the crops peeking out
         // of it (layer 1) don't.

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:barrel"
+    },
+    "I": {
+      "tag": "c:nuggets/iron"
+    },
+    "K": {
+      "item": "minecraft:charcoal"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "IKI",
+    "SBS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:spirit_cask"
+  }
+}

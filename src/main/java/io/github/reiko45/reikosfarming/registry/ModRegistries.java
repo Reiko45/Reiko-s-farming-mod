@@ -11,6 +11,7 @@ import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
+import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.MapCodec;
@@ -524,6 +525,9 @@ public final class ModRegistries {
         // malt and ale at the end.
         items.addAll(items.indexOf(Fermentation.CROCK_ITEM) + 1, Brewing.BLOCK_ITEMS);
         items.addAll(Brewing.GOODS);
+        // The Copper Still and Spirit Cask right after the Ale Cask, and the mash and spirits right after the ale.
+        items.addAll(items.indexOf(Brewing.ALE_CASK_ITEM) + 1, Distilling.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Brewing.AGED_ALE) + 1, Distilling.GOODS);
         // The Turning Bin and the Manure that heats it right after the Compost Bin it upgrades, and the Farm Bell right
         // after the Farm Dog: it sends the golems and dogs out to work and calls them home.
         items.addAll(items.indexOf(COMPOST_BIN_ITEM) + 1, Composting.ITEMS);
@@ -576,6 +580,7 @@ public final class ModRegistries {
         TeaAndCoffee.register(modEventBus);
         CanePressing.register(modEventBus);
         Brewing.register(modEventBus);
+        Distilling.register(modEventBus);
         Composting.register(modEventBus);
         FarmBells.bootstrap();
         BLOCKS.register(modEventBus);

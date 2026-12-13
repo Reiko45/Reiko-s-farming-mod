@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.brewing.Brewing;
+import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
@@ -238,5 +239,9 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(Brewing.ALE_CASK.get());
         tag(Brewing.KETTLE_HEAT_SOURCES).addTag(MapleTapping.BOILER_HEAT_SOURCES);
         tag(Brewing.WILD_HOPS).add(Blocks.FERN, Blocks.LARGE_FERN);
+        // The Copper Still is copper, the Spirit Cask wood; whatever heats a Brew Kettle heats a still.
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(Distilling.COPPER_STILL.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Distilling.SPIRIT_CASK.get());
+        tag(Distilling.STILL_HEAT_SOURCES).addTag(Brewing.KETTLE_HEAT_SOURCES);
     }
 }

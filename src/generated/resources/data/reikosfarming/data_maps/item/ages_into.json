@@ -1,0 +1,13 @@
+{
+  "values": {
+    "reikosfarming:brandy": {
+      "item": "reikosfarming:aged_brandy"
+    },
+    "reikosfarming:moonshine": {
+      "item": "reikosfarming:whiskey"
+    },
+    "reikosfarming:schnapps": {
+      "item": "reikosfarming:aged_schnapps"
+    }
+  }
+}

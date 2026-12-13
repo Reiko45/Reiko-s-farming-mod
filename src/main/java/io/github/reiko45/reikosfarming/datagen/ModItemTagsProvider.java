@@ -17,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.tags.TagKey;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
+import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
 import io.github.reiko45.reikosfarming.mill.Milling;
@@ -299,6 +300,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         mapleAndOil();
         teaCoffeeAndCane();
         brewing();
+        distilling();
     }
 
     /** Tea leaves and coffee cherries, the drinks they make, and what a Cane Press squeezes and makes. */
@@ -351,6 +353,25 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(common("drinks/ale")).addTag(Brewing.ALES);
         tag(Tags.Items.DRINKS).addTag(Brewing.ALES);
         tag(ModTags.Items.CRATE_STORABLE).add(Brewing.SPROUTED_GRAIN.get(), Brewing.MALT.get(), Brewing.SPENT_GRAIN.get());
+    }
+
+    /** The mash the crock ferments for the still, and the spirits. */
+    private void distilling() {
+        // Fruit for mash: no golden apples, so not all of c:foods/fruit. HarvestCraft's fruit and berries are in c:fruits and
+        // c:berries, like the grapes.
+        tag(Distilling.MASH_FRUITS).add(Items.APPLE, Items.SWEET_BERRIES, Items.GLOW_BERRIES, Items.MELON_SLICE)
+                .addTag(ModTags.Items.FRUITS)
+                .addTag(ModTags.Items.BERRIES);
+        tag(Distilling.MASH_SWEETENERS).add(Items.SUGAR).addTag(ModTags.Items.SUGAR);
+        // Whatever sprouts for malt, and HarvestCraft's corn for a corn moonshine.
+        tag(Distilling.MASH_GRAINS).addTag(Brewing.MALTING_GRAINS).addOptionalTag(ModTags.Items.crop("corn").location());
+        tag(Distilling.SPIRITS).add(Distilling.BRANDY.get(), Distilling.AGED_BRANDY.get(), Distilling.SCHNAPPS.get(),
+                Distilling.AGED_SCHNAPPS.get(), Distilling.MOONSHINE.get(), Distilling.WHISKEY.get());
+        tag(common("drinks/brandy")).add(Distilling.BRANDY.get(), Distilling.AGED_BRANDY.get());
+        tag(common("drinks/schnapps")).add(Distilling.SCHNAPPS.get(), Distilling.AGED_SCHNAPPS.get());
+        tag(common("drinks/whiskey")).add(Distilling.MOONSHINE.get(), Distilling.WHISKEY.get());
+        tag(Tags.Items.DRINKS).addTag(Distilling.SPIRITS);
+        tag(ModTags.Items.CRATE_STORABLE).add(Distilling.FRUIT_MASH.get(), Distilling.GRAIN_MASH.get());
     }
 
     /** Maple syrup and sugar, cooking oil and what presses into it. */
