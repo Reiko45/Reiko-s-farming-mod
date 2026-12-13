@@ -1,0 +1,20 @@
+{
+  "type": "reikosfarming:knitting",
+  "category": "equipment",
+  "key": {
+    "N": {
+      "item": "reikosfarming:knitting_needles"
+    },
+    "Y": {
+      "tag": "reikosfarming:yarn"
+    }
+  },
+  "pattern": [
+    "YYY",
+    " N "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:scarf"
+  }
+}

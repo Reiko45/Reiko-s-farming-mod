@@ -48,6 +48,8 @@ import io.github.reiko45.reikosfarming.dyeing.DyeCropBlock;
 import io.github.reiko45.reikosfarming.dyeing.DyeVatBlock;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import io.github.reiko45.reikosfarming.textiles.WeavingLoomBlock;
+import io.github.reiko45.reikosfarming.knitting.Knitting;
+import io.github.reiko45.reikosfarming.knitting.SpinningWheelBlock;
 import java.util.EnumMap;
 import javax.annotation.Nullable;
 import net.minecraft.world.level.block.CropBlock;
@@ -441,6 +443,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         keg();
         kegTap();
         drinkware();
+        spinningWheel();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -457,6 +460,133 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(MushroomFarm.BLACK_TRUFFLE_CROP.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(models().getExistingFile(modLoc("block/black_truffle_crop_stage" + state.getValue(MushroomCropBlock.AGE))))
                 .build());
+    }
+
+    /**
+     * Spinning Wheel: a spruce bench on three legs with a treadle underneath, the wheel standing on two posts at one end, the
+     * flyer's bobbin between two small posts at the other, and a distaff behind it. The bench, posts and treadle are the block
+     * model; the wheel turns, so {@code SpinningWheelRenderer} draws it from {@code spinning_wheel_wheel}, along with the yarn on
+     * the bobbin ({@code spinning_wheel_yarn_1} to {@code _3}) and the fiber on the distaff ({@code spinning_wheel_fiber}), both
+     * tinted. The item shows the wheel, some white yarn and fiber too.
+     */
+    private void spinningWheel() {
+        var frame = models().getBuilder("spinning_wheel")
+                .parent(models().getExistingFile(mcLoc("block/block")));
+        spinningWheelFrame(frame);
+        var wheel = models().getBuilder("spinning_wheel_wheel")
+                .parent(models().getExistingFile(mcLoc("block/block")));
+        spinningWheelWheel(wheel);
+        for (int fill = 1; fill <= 3; fill++) {
+            var yarn = models().getBuilder("spinning_wheel_yarn_" + fill)
+                    .parent(models().getExistingFile(mcLoc("block/block")));
+            spinningWheelYarn(yarn, fill);
+        }
+        var fiber = models().getBuilder("spinning_wheel_fiber")
+                .parent(models().getExistingFile(mcLoc("block/block")));
+        spinningWheelFiber(fiber);
+        var item = itemModels().getBuilder("spinning_wheel")
+                .parent(models().getExistingFile(mcLoc("block/block")));
+        spinningWheelFrame(item);
+        spinningWheelWheel(item);
+        spinningWheelYarn(item, 2);
+        spinningWheelFiber(item);
+        getVariantBuilder(Knitting.SPINNING_WHEEL.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(frame)
+                .rotationY(yRotation(state.getValue(SpinningWheelBlock.FACING)))
+                .build(), SpinningWheelBlock.POWERED);
+    }
+
+    /** The bench, its legs, the treadle, the wheel's posts, the flyer's posts and the distaff, facing north. */
+    private <T extends ModelBuilder<T>> void spinningWheelFrame(T model) {
+        model.texture("particle", mcLoc("block/spruce_planks"))
+                .texture("bench", mcLoc("block/spruce_planks"))
+                .texture("post", mcLoc("block/stripped_spruce_log"))
+                .texture("treadle", mcLoc("block/dark_oak_planks"));
+        float[][] benchParts = {
+                {2, 0, 6, 3, 3.5F, 7}, {2, 0, 9, 3, 3.5F, 10}, {13, 0, 7.5F, 14, 3.5F, 8.5F}, // three legs
+                {1, 3.5F, 5.5F, 15, 5, 10.5F}, // the bench
+        };
+        for (float[] part : benchParts) {
+            spinningWheelBox(model, part, "#bench");
+        }
+        float[][] posts = {
+                {5.5F, 5, 6.5F, 6.5F, 11.5F, 7.5F}, {5.5F, 5, 9.5F, 6.5F, 11.5F, 10.5F}, // the wheel's posts
+                {11.5F, 5, 8, 12, 10, 9}, {15, 5, 8, 15.5F, 10, 9}, // the flyer's posts
+                {12, 8.5F, 8, 15, 9.5F, 9}, // the bobbin's core
+                {14.5F, 5, 10.5F, 15.25F, 12.5F, 11.25F}, // the distaff
+        };
+        for (float[] part : posts) {
+            spinningWheelBox(model, part, "#post");
+        }
+        // The flyer's pulley, between the wheel and the bobbin.
+        spinningWheelBox(model, new float[] {10.75F, 8, 7.75F, 11.5F, 10, 9.25F}, "#treadle");
+        // The treadle under the front of the bench, on a bar between the front legs.
+        spinningWheelBox(model, new float[] {3.5F, 0.25F, 1.5F, 8.5F, 1, 5.5F}, "#treadle");
+        spinningWheelBox(model, new float[] {2.5F, 0, 5, 9.5F, 0.75F, 6}, "#treadle");
+    }
+
+    /**
+     * The wheel about its axle (at x 6, y 10.5, z 8.5): a rim of eight felloes, eight spokes, the hub, the axle and the crank
+     * that the treadle works.
+     */
+    private <T extends ModelBuilder<T>> void spinningWheelWheel(T model) {
+        model.texture("particle", mcLoc("block/stripped_spruce_log"))
+                .texture("wheel", mcLoc("block/stripped_spruce_log"))
+                .texture("hub", mcLoc("block/dark_oak_planks"));
+        float half = 2.1F; // half a felloe of an eight-sided rim five pixels out
+        // Felloes: the top and bottom ones, each also turned 45 degrees either way, and the two upright ones.
+        float[][] flats = {{6 - half, 14.5F, 8, 6 + half, 15.5F, 9}, {6 - half, 5.5F, 8, 6 + half, 6.5F, 9}};
+        for (float[] flat : flats) {
+            for (float angle : new float[] {0, 45, -45}) {
+                spinningWheelBox(model, flat, "#wheel", angle);
+            }
+        }
+        spinningWheelBox(model, new float[] {1, 10.5F - half, 8, 2, 10.5F + half, 9}, "#wheel");
+        spinningWheelBox(model, new float[] {10, 10.5F - half, 8, 11, 10.5F + half, 9}, "#wheel");
+        // Spokes: an upright bar and a level one, and the upright one turned 45 degrees either way.
+        float[] upright = {5.6F, 6.25F, 8.2F, 6.4F, 14.75F, 8.8F};
+        for (float angle : new float[] {0, 45, -45}) {
+            spinningWheelBox(model, upright, "#wheel", angle);
+        }
+        spinningWheelBox(model, new float[] {1.75F, 10.1F, 8.2F, 10.25F, 10.9F, 8.8F}, "#wheel");
+        // The hub, the axle through the posts, and the crank on its front end.
+        spinningWheelBox(model, new float[] {5, 9.5F, 7.5F, 7, 11.5F, 9.5F}, "#hub");
+        spinningWheelBox(model, new float[] {5.6F, 10.1F, 5.75F, 6.4F, 10.9F, 11}, "#hub");
+        spinningWheelBox(model, new float[] {5.6F, 10.1F, 5, 6.4F, 12.75F, 5.75F}, "#hub");
+    }
+
+    /** The yarn wound on the bobbin, thicker the fuller it is (1 to 3), tinted the yarn's colour. */
+    private <T extends ModelBuilder<T>> void spinningWheelYarn(T model, int fill) {
+        model.texture("particle", modLoc("block/spinning_wheel_yarn")).texture("yarn", modLoc("block/spinning_wheel_yarn"));
+        float radius = 0.25F + fill * 0.5F;
+        model.element().from(12.5F, 9 - radius, 8.5F - radius).to(14.5F, 9 + radius, 8.5F + radius)
+                .allFaces((side, face) -> face.texture("#yarn").tintindex(0))
+                .end();
+    }
+
+    /** The tuft of fiber tied to the top of the distaff, tinted the colour it spins into. */
+    private <T extends ModelBuilder<T>> void spinningWheelFiber(T model) {
+        model.texture("particle", modLoc("block/spinning_wheel_fiber")).texture("fiber", modLoc("block/spinning_wheel_fiber"));
+        model.element().from(13, 11.5F, 9.5F).to(16, 15.5F, 12.5F)
+                .allFaces((side, face) -> face.texture("#fiber").tintindex(0))
+                .end();
+        model.element().from(13.5F, 15.5F, 10).to(15.5F, 16, 12)
+                .allFaces((side, face) -> face.texture("#fiber").tintindex(0))
+                .end();
+    }
+
+    private static <T extends ModelBuilder<T>> void spinningWheelBox(T model, float[] box, String texture) {
+        spinningWheelBox(model, box, texture, 0);
+    }
+
+    /** A box of {@code texture}, turned {@code angle} degrees about the wheel's axle if it isn't 0. */
+    private static <T extends ModelBuilder<T>> void spinningWheelBox(T model, float[] box, String texture, float angle) {
+        var element = model.element().from(box[0], box[1], box[2]).to(box[3], box[4], box[5])
+                .allFaces((side, face) -> face.texture(texture));
+        if (angle != 0) {
+            element.rotation().angle(angle).axis(Direction.Axis.Z).origin(6, 10.5F, 8.5F).end();
+        }
+        element.end();
     }
 
     /** A vanilla mushroom growing on a Mushroom Bed: the stage templates with {@code minecraft:block/<mushroom>}. */

@@ -951,6 +951,24 @@ public final class Config {
                     "(HarvestCraft's sorghum seed, with HarvestCraft 2 Crops). 0 turns it off.")
             .defineInRange("wildSorghumChance", 0.05, 0.0, 1.0);
 
+    public static final ModConfigSpec.BooleanValue COLD_WEATHER_CHILL = BUILDER
+            .comment("The cold, for players, where it's cold enough to snow: out under the sky (more at night, in falling snow and in",
+                    "biomes colder than freezing) or in the water, the frost creeps in like powder snow's (an icy view, slower steps)",
+                    "unless you're dressed for it. Knitted clothes and leather keep it out (reikosfarming:warmth data map), and so do",
+                    "a hot drink, soup or a fire nearby. Off: no frost but powder snow's.")
+            .define("coldWeatherChill", true);
+
+    public static final ModConfigSpec.DoubleValue COLD_WEATHER_MAX_CHILL = BUILDER
+            .comment("How far towards frozen the cold can take a player, as a share: each point of cold past their warmth takes them",
+                    "a quarter of the way. Below 1 it never hurts; 1 lets the bitterest cold freeze you through and hurt like powder",
+                    "snow (unless you wear something knitted or leather).")
+            .defineInRange("coldWeatherMaxChill", 0.75, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue WARMTH_TIME = BUILDER
+            .comment("Ticks a hot drink (hot cocoa, tea, coffee, herbal tea) or a bowl of soup keeps you warm against the cold, as",
+                    "the Warmth effect. 3600 is three minutes.")
+            .defineInRange("warmthTime", 3600, 1, 72000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {
