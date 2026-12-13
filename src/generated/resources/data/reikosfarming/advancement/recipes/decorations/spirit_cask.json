@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_copper_still": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:copper_still"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spirit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:spirits"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:spirit_cask"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_copper_still",
+      "has_spirit"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:spirit_cask"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:fermenting",
+  "brine": true,
+  "ingredient": {
+    "tag": "reikosfarming:mash_grains"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:grain_mash"
+  },
+  "seasoning": {
+    "tag": "reikosfarming:brewing_malts"
+  }
+}

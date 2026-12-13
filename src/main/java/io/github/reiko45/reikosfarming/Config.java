@@ -512,9 +512,23 @@ public final class Config {
             .defineInRange("aleAgingTime", 7200, 1, 240000);
 
     public static final ModConfigSpec.IntValue CASK_CELLAR_MAX_LIGHT = BUILDER
-            .comment("Ale Casks ferment and age twice as fast at this light level or darker, like in a cellar. Open sky counts",
-                    "as light 15 by day and by night, so a cellar needs a roof.")
+            .comment("Ale Casks and Spirit Casks ferment and age twice as fast at this light level or darker, like in a cellar.",
+                    "Open sky counts as light 15 by day and by night, so a cellar needs a roof.")
             .defineInRange("caskCellarMaxLight", 7, 0, 15);
+
+    public static final ModConfigSpec.IntValue STILL_TIME = BUILDER
+            .comment("Ticks a Copper Still takes to boil wine or mash down into one bottle of spirit (400 is twenty seconds).")
+            .defineInRange("stillTime", 400, 1, 72000);
+
+    public static final ModConfigSpec.IntValue SPIRIT_CASK_CAPACITY = BUILDER
+            .comment("How many bottles of spirit a Spirit Cask holds.")
+            .defineInRange("spiritCaskCapacity", 16, 1, 256);
+
+    public static final ModConfigSpec.IntValue SPIRIT_AGING_TIME = BUILDER
+            .comment("Ticks a young spirit takes to age in a Spirit Cask: Brandy into Aged Brandy, Schnapps into Aged Schnapps and",
+                    "Moonshine into Whiskey (12000 is ten minutes). Twice as fast in the dark (caskCellarMaxLight), and faster",
+                    "again in a root cellar (rootCellarAgingSpeed).")
+            .defineInRange("spiritAgingTime", 12000, 1, 480000);
 
     public static final ModConfigSpec.DoubleValue MANURE_CHANCE = BUILDER
             .comment("Chance, once a minute, that each grown farm animal within reach of a Feeding Trough leaves a Manure behind it.",

@@ -51,11 +51,17 @@
     "reikosfarming:flax_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:fruit_mash": {
+      "chance": 0.5
+    },
     "reikosfarming:glowroot": {
       "chance": 0.65
     },
     "reikosfarming:glowroot_seeds": {
       "chance": 0.3
+    },
+    "reikosfarming:grain_mash": {
+      "chance": 0.5
     },
     "reikosfarming:hops": {
       "chance": 0.3
