@@ -1556,8 +1556,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /**
-     * Copper Still: a round-shouldered copper pot with an iron band, a domed head and a short neck, and the lyne arm running
-     * forward from the top of the neck and down into a spout at the front edge, where the spirit drips into a cask.
+     * Copper Still: an onion-shaped copper pot on an iron ring, a helmet and a tall swan neck, and the lyne arm sloping
+     * forward and down from the top of the neck into a spout at the front edge, where the spirit drips into a cask.
      */
     private void copperStill() {
         var still = models().getBuilder("copper_still")
@@ -1567,18 +1567,23 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .texture("rim", mcLoc("block/cut_copper"))
                 .texture("dark", mcLoc("block/exposed_copper"))
                 .texture("iron", mcLoc("block/anvil"));
-        // The pot, its iron band and its shoulder.
-        box(still, 3, 0, 3, 13, 1, 13, "#dark");
-        box(still, 2, 1, 2, 14, 8, 14, "#copper");
-        box(still, 1.75F, 3, 1.75F, 14.25F, 4.5F, 14.25F, "#iron");
-        box(still, 3, 8, 3, 13, 10, 13, "#copper");
-        // The domed head and the neck on top of it.
-        box(still, 4.5F, 10, 4.5F, 11.5F, 13, 11.5F, "#rim");
-        box(still, 6.5F, 13, 6.5F, 9.5F, 14, 9.5F, "#copper");
-        // The lyne arm, forward from the neck to the front edge, down to the spout.
-        box(still, 7, 14, 0, 9, 16, 9, "#rim");
-        box(still, 7, 7, 0, 9, 14, 2, "#rim");
-        box(still, 7.5F, 6, 0.5F, 8.5F, 7, 1.5F, "#dark");
+        // The onion-shaped pot on an iron ring, stepping in to its shoulder.
+        box(still, 3, 0, 3, 13, 1, 13, "#iron");
+        box(still, 2.5F, 1, 2.5F, 13.5F, 3, 13.5F, "#copper");
+        box(still, 2, 3, 2, 14, 7, 14, "#copper");
+        box(still, 2.5F, 7, 2.5F, 13.5F, 9, 13.5F, "#copper");
+        box(still, 3.5F, 9, 3.5F, 12.5F, 10.5F, 12.5F, "#rim");
+        // The helmet, and the tall swan neck rising from it, a little above the block.
+        box(still, 5, 10.5F, 5, 11, 12, 11, "#copper");
+        box(still, 6.5F, 12, 6.5F, 9.5F, 14, 9.5F, "#copper");
+        box(still, 7, 14, 7, 9, 19.5F, 9, "#copper");
+        // The lyne arm, sloping forward and down from the top of the neck, then down to the spout at the front edge.
+        still.element().from(7.25F, 18, 0.75F).to(8.75F, 19.5F, 8.5F)
+                .rotation().angle(-22.5F).axis(Direction.Axis.X).origin(8, 18.75F, 8.5F).end()
+                .allFaces((side, face) -> face.texture("#rim"))
+                .end();
+        box(still, 7.25F, 6, 0.5F, 8.75F, 16.5F, 2, "#rim");
+        box(still, 7.5F, 5, 0.75F, 8.5F, 6, 1.75F, "#dark");
         getVariantBuilder(Distilling.COPPER_STILL.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
                 .modelFile(still)
                 .rotationY(yRotation(state.getValue(CopperStillBlock.FACING)))

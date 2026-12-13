@@ -62,7 +62,7 @@ public class CopperStillBlock extends BaseEntityBlock {
     /** Whether it's running, for the steam and the drips at the spout. */
     public static final BooleanProperty DISTILLING = BooleanProperty.create("distilling");
 
-    private static final VoxelShape SHAPE = Shapes.or(box(2, 0, 2, 14, 10, 14), box(4.5, 10, 4.5, 11.5, 16, 11.5));
+    private static final VoxelShape SHAPE = Shapes.or(box(2, 0, 2, 14, 10.5, 14), box(5, 10.5, 5, 11, 16, 11));
 
     public CopperStillBlock(Properties properties) {
         super(properties);
@@ -202,8 +202,8 @@ public class CopperStillBlock extends BaseEntityBlock {
         }
         if (random.nextInt(4) == 0) {
             Direction facing = state.getValue(FACING);
-            double reach = 7.0 / 16;
-            level.addParticle(ParticleTypes.DRIPPING_HONEY, pos.getX() + 0.5 + facing.getStepX() * reach, pos.getY() + 5.9 / 16,
+            double reach = 6.75 / 16;
+            level.addParticle(ParticleTypes.DRIPPING_HONEY, pos.getX() + 0.5 + facing.getStepX() * reach, pos.getY() + 4.9 / 16,
                     pos.getZ() + 0.5 + facing.getStepZ() * reach, 0.0, 0.0, 0.0);
         }
         if (random.nextInt(30) == 0) {
