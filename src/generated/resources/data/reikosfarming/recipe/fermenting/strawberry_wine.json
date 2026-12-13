@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/strawberryjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:strawberry_wine"
+  },
+  "time": 4800
+}

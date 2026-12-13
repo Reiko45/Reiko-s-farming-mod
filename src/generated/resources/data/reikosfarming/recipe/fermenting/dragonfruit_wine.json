@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/dragonfruitjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:dragonfruit_wine"
+  },
+  "time": 4800
+}

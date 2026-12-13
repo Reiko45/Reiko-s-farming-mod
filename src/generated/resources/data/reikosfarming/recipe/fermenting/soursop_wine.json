@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/soursopjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:soursop_wine"
+  },
+  "time": 4800
+}

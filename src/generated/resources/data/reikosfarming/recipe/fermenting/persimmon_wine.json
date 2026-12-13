@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/persimmonjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:persimmon_wine"
+  },
+  "time": 4800
+}

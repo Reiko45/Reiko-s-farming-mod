@@ -1,6 +1,11 @@
 {
   "values": [
     "reikosfarming:grape_juice",
-    "reikosfarming:green_grape_juice"
+    "reikosfarming:green_grape_juice",
+    "reikosfarming:apple_juice",
+    "reikosfarming:pear_juice",
+    "reikosfarming:sweet_berry_juice",
+    "reikosfarming:glow_berry_juice",
+    "reikosfarming:melon_juice"
   ]
 }

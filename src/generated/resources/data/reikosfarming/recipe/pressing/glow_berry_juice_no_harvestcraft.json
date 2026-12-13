@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "pamhc2foodcore"
+      }
+    }
+  ],
+  "type": "reikosfarming:pressing",
+  "count": 3,
+  "ingredient": {
+    "item": "minecraft:glow_berries"
+  },
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:glow_berry_juice"
+  }
+}

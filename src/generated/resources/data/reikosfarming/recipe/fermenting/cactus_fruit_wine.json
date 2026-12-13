@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/cactusfruitjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:cactus_fruit_wine"
+  },
+  "time": 4800
+}

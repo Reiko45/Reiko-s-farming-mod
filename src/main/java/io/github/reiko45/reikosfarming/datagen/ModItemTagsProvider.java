@@ -59,6 +59,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import io.github.reiko45.reikosfarming.stable.Stables;
 import io.github.reiko45.reikosfarming.tractor.HayBaling;
+import io.github.reiko45.reikosfarming.winery.Winery;
 import net.minecraft.tags.ItemTags;
 import java.util.List;
 import net.minecraft.world.item.Items;
@@ -326,6 +327,36 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         distilling();
         spirits();
         silkAndSoy();
+        winery();
+    }
+
+    /** The winery's wines, cider and perry, and the juices the Wine Press makes when HarvestCraft 2 doesn't. */
+    private void winery() {
+        // Every wine is a wine: it distils into Brandy and sours into vinegar. Sparkling ones also have a tag of their own.
+        var wines = tag(Fermentation.WINES);
+        Winery.WINES.forEach(item -> wines.add(item.get()));
+        var fruitWines = tag(Winery.FRUIT_WINE_TAG);
+        Winery.FRUIT_WINES.forEach(wine -> fruitWines.add(wine.item().get()));
+        tag(common("drinks/sparkling_wine")).add(Winery.SPARKLING_WINE.get(), Winery.SPARKLING_ROSE.get());
+        tag(Winery.SPARKLING_SWEETENERS).add(Items.SUGAR).addTag(ModTags.Items.SUGAR);
+        // Cider and perry aren't wine: they sour into vinegar too, but don't distil into Brandy.
+        tag(Winery.CIDERS).add(Winery.CIDER.get(), Winery.PERRY.get());
+        tag(common("drinks/cider")).add(Winery.CIDER.get());
+        tag(common("drinks/perry")).add(Winery.PERRY.get());
+        tag(Tags.Items.DRINKS).addTag(Winery.CIDERS);
+        // Apple juice ferments into Hard Cider, and so does HarvestCraft's sweet Apple Cider, which is only apples and sugar.
+        tag(Winery.CIDER_BASES).addTag(common("juices/applejuice"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_EXTENDED, "applecideritem"));
+        // The juices join HarvestCraft's juice tags, like the grape juices, so its recipes take them and the crock ferments them.
+        tag(common("juices/applejuice")).add(Winery.APPLE_JUICE.get());
+        tag(common("juices/pearjuice")).add(Winery.PEAR_JUICE.get());
+        tag(common("juices/sweetberryjuice")).add(Winery.SWEET_BERRY_JUICE.get());
+        tag(common("juices/glowberryjuice")).add(Winery.GLOW_BERRY_JUICE.get());
+        tag(common("juices/melonjuice")).add(Winery.MELON_JUICE.get());
+        Winery.JUICES.forEach(item -> {
+            tag(common("juices")).add(item.get());
+            tag(Tags.Items.DRINKS_JUICE).add(item.get());
+        });
     }
 
     /** Mulberries, silkworm food and silk, and soybeans and what the Tofu Press and the crock make of them. */
@@ -681,7 +712,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         chillable.addTag(Tags.Items.DRINKS_JUICE).addTag(Tags.Items.DRINKS_MILK).addTag(Tags.Items.DRINKS_HONEY)
                 .addTag(common("drinks/wine")).addTag(common("drinks/ale")).addTag(common("drinks/mead")).addTag(common("drinks/brandy"))
                 .addTag(common("drinks/schnapps")).addTag(common("drinks/whiskey"))
-                .addTag(common("drinks/beer")).addTag(common("drinks/rice_wine")).addTag(common("drinks/sake"))
+                .addTag(common("drinks/beer")).addTag(common("drinks/rice_wine")).addTag(common("drinks/sake")).addTag(Winery.CIDERS)
                 .addTag(TeaAndCoffee.TEA_DRINKS).addTag(TeaAndCoffee.COFFEE_DRINKS)
                 .add(Drying.HERBAL_TEA.get(), HerbDrying.CHAMOMILE_TEA.get())
                 .addOptionalTag(common("juices").location()).addOptionalTag(common("sodas").location());

@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/limejuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:lime_wine"
+  },
+  "time": 4800
+}
