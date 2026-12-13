@@ -25,6 +25,9 @@ import io.github.reiko45.reikosfarming.cellar.CellarThermometerBlock;
 import io.github.reiko45.reikosfarming.brewing.AleCaskBlock;
 import io.github.reiko45.reikosfarming.brewing.BrewKettleBlock;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
+import io.github.reiko45.reikosfarming.chocolate.ChocolateGrinderBlock;
+import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
+import io.github.reiko45.reikosfarming.chocolate.GrinderTray;
 import io.github.reiko45.reikosfarming.distillery.CopperStillBlock;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.distillery.SpiritCaskBlock;
@@ -391,6 +394,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         silkwormTray();
         soybeanCrop();
         tofuPress();
+        chocolateGrinder();
         canningStove();
         pantryShelves();
 
@@ -1795,8 +1799,15 @@ public final class ModBlockStateProvider extends BlockStateProvider {
             stages.put(stage, cask(stage == AleCaskBlock.Stage.EMPTY ? "ale_cask" : "ale_cask_" + stage.getSerializedName(),
                     mcLoc("block/barrel_side"), mcLoc("block/barrel_top"), mcLoc("block/spruce_planks"), mcLoc("block/gold_block"), chalk));
         }
+        // Mead gets a honeycomb cell in chalk while it ages, and two once it's aged. Mead never ferments in the cask, so the
+        // other stages look as they do with ale.
+        Map<AleCaskBlock.Stage, ModelFile> meadStages = new HashMap<>(stages);
+        meadStages.put(AleCaskBlock.Stage.ALE, cask("ale_cask_mead", mcLoc("block/barrel_side"), mcLoc("block/barrel_top"),
+                mcLoc("block/spruce_planks"), mcLoc("block/gold_block"), "block/ale_cask_chalk_mead"));
+        meadStages.put(AleCaskBlock.Stage.AGED, cask("ale_cask_mead_aged", mcLoc("block/barrel_side"), mcLoc("block/barrel_top"),
+                mcLoc("block/spruce_planks"), mcLoc("block/gold_block"), "block/ale_cask_chalk_mead_aged"));
         getVariantBuilder(Brewing.ALE_CASK.get()).forAllStates(state -> ConfiguredModel.builder()
-                .modelFile(stages.get(state.getValue(AleCaskBlock.STAGE)))
+                .modelFile((state.getValue(AleCaskBlock.MEAD) ? meadStages : stages).get(state.getValue(AleCaskBlock.STAGE)))
                 .rotationY(yRotation(state.getValue(AleCaskBlock.FACING)))
                 .build());
         simpleBlockItem(Brewing.ALE_CASK.get(), stages.get(AleCaskBlock.Stage.ALE));
@@ -2951,6 +2962,136 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         box(press, 7, 5.5F, 7, 9, 6.5F, 9, "#box");
         box(press, 10.5F, 9, 10.5F, 11.5F, 13, 11.5F, "#handle");
         return press;
+    }
+
+    /**
+     * Chocolate Grinder: a stone basin on a plinth with two granite wheels rolling on an iron axle, a post up through a timber
+     * frame to a gearbox (with a stub for a Mill Shaft above, and a crank on the side), a spout at the front and, under it,
+     * the tray: the cocoa sieve (heaped with cocoa when there's some waiting) or the tin bar mold (filled with bars). What's
+     * between the wheels shows in the basin: dark ground cocoa, or pale melted cocoa butter.
+     */
+    private void chocolateGrinder() {
+        int masses = ChocolateGrinderBlock.Mass.values().length;
+        int fills = ChocolateGrinderBlock.Fill.values().length;
+        ModelFile[][][] models = new ModelFile[GrinderTray.values().length][masses][fills];
+        for (GrinderTray tray : GrinderTray.values()) {
+            for (ChocolateGrinderBlock.Mass mass : ChocolateGrinderBlock.Mass.values()) {
+                for (ChocolateGrinderBlock.Fill fill : ChocolateGrinderBlock.Fill.values()) {
+                    // The sieve shows anything in it as a pile of cocoa, so it needs only empty and full.
+                    ChocolateGrinderBlock.Fill shown = tray == GrinderTray.COCOA && fill != ChocolateGrinderBlock.Fill.NONE
+                            ? ChocolateGrinderBlock.Fill.DARK : fill;
+                    String name = "chocolate_grinder_" + tray.getSerializedName()
+                            + (mass == ChocolateGrinderBlock.Mass.NONE ? "" : "_" + mass.getSerializedName())
+                            + (shown == ChocolateGrinderBlock.Fill.NONE ? ""
+                                    : tray == GrinderTray.COCOA ? "_filled" : "_" + shown.getSerializedName() + "_bars");
+                    models[tray.ordinal()][mass.ordinal()][fill.ordinal()] = shown == fill
+                            ? chocolateGrinderModel(name, tray, mass, fill)
+                            : models[tray.ordinal()][mass.ordinal()][shown.ordinal()];
+                }
+            }
+        }
+        getVariantBuilder(ChocolateMaking.CHOCOLATE_GRINDER.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(models[state.getValue(ChocolateGrinderBlock.TRAY).ordinal()][state.getValue(ChocolateGrinderBlock.MASS).ordinal()]
+                        [state.getValue(ChocolateGrinderBlock.FILL).ordinal()])
+                .rotationY(yRotation(state.getValue(ChocolateGrinderBlock.FACING)))
+                .build(), ChocolateGrinderBlock.GRINDING);
+        simpleBlockItem(ChocolateMaking.CHOCOLATE_GRINDER.get(),
+                models[GrinderTray.BARS.ordinal()][ChocolateGrinderBlock.Mass.DARK.ordinal()][ChocolateGrinderBlock.Fill.DARK.ordinal()]);
+    }
+
+    private ModelFile chocolateGrinderModel(String name, GrinderTray tray, ChocolateGrinderBlock.Mass mass, ChocolateGrinderBlock.Fill fill) {
+        var grinder = models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/smooth_stone"))
+                .texture("base", mcLoc("block/smooth_stone"))
+                .texture("basin", mcLoc("block/polished_andesite"))
+                .texture("granite", mcLoc("block/polished_granite"))
+                .texture("wheel", modLoc("block/chocolate_grinder_wheel"))
+                .texture("iron", mcLoc("block/anvil"))
+                .texture("frame", mcLoc("block/dark_oak_planks"))
+                .texture("handle", mcLoc("block/stripped_oak_log"))
+                .renderType("cutout");
+        box(grinder, 1, 0, 1, 15, 2, 15, "#base");
+        // The basin: a wall at the back and each side, and a lower lip at the front where the spout comes out.
+        box(grinder, 2, 2, 13.5F, 14, 7, 15, "#basin");
+        box(grinder, 2, 2, 5, 3.5F, 7, 13.5F, "#basin");
+        box(grinder, 12.5F, 2, 5, 14, 7, 13.5F, "#basin");
+        box(grinder, 3.5F, 2, 5, 12.5F, 5.5F, 6.5F, "#basin");
+        if (mass != ChocolateGrinderBlock.Mass.NONE) {
+            grinder.texture("mass", modLoc(mass == ChocolateGrinderBlock.Mass.DARK ? "block/chocolate_mass" : "block/white_chocolate_mass"));
+            box(grinder, 3.5F, 2, 6.5F, 12.5F, 5, 13.5F, "#mass");
+        }
+        // Two granite wheels on their edges, on an iron axle, and the post that turns them.
+        for (float x : new float[] {5, 9}) {
+            grinder.element().from(x, 3.5F, 6.5F).to(x + 2, 10.5F, 13.5F)
+                    .allFaces((side, face) -> {
+                        if (side.getAxis() == Direction.Axis.X) {
+                            face.texture("#wheel").uvs(0, 0, 16, 16);
+                        } else {
+                            face.texture("#granite");
+                        }
+                    })
+                    .end();
+        }
+        box(grinder, 3.5F, 6.5F, 9.5F, 12.5F, 7.5F, 10.5F, "#iron");
+        box(grinder, 7.25F, 2, 9.25F, 8.75F, 13.5F, 10.75F, "#iron");
+        // The frame: an upright on each side wall and a beam across, with the gearbox on top and a stub up into a Mill Shaft.
+        box(grinder, 2, 7, 9.25F, 3.5F, 12, 10.75F, "#frame");
+        box(grinder, 12.5F, 7, 9.25F, 14, 12, 10.75F, "#frame");
+        box(grinder, 2, 12, 9.25F, 14, 13.5F, 10.75F, "#frame");
+        box(grinder, 6, 13.5F, 7, 10, 15, 11, "#frame");
+        grinder.element().from(7, 15, 7).to(9, 16, 9)
+                .allFaces((side, face) -> {
+                    face.texture("#iron");
+                    if (side == Direction.UP) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+        // The crank: an arm out of the gearbox and a handle.
+        box(grinder, 10, 13.75F, 8.5F, 13.5F, 14.75F, 9.5F, "#iron");
+        box(grinder, 12.5F, 14.75F, 8.5F, 13.5F, 16, 9.5F, "#handle");
+        // The spout through the front lip.
+        box(grinder, 7, 4, 3.5F, 9, 5, 5, "#iron");
+        if (tray == GrinderTray.COCOA) {
+            grinder.texture("rim", mcLoc("block/spruce_planks")).texture("sieve", modLoc("block/cocoa_sieve"));
+            grinder.element().from(4, 2, 1.5F).to(12, 3.5F, 4.5F)
+                    .allFaces((side, face) -> {
+                        if (side == Direction.UP) {
+                            face.texture("#sieve").uvs(0, 0, 16, 16);
+                        } else {
+                            face.texture("#rim");
+                        }
+                    })
+                    .end();
+            if (fill != ChocolateGrinderBlock.Fill.NONE) {
+                grinder.texture("powder", modLoc("block/cocoa_powder_pile"));
+                box(grinder, 5, 3.5F, 2, 11, 4.5F, 4, "#powder");
+                box(grinder, 6.5F, 4.5F, 2.5F, 9.5F, 5.25F, 3.5F, "#powder");
+            }
+        } else {
+            grinder.texture("tin", mcLoc("block/iron_block")).texture("mold", modLoc("block/chocolate_bar_mold"));
+            grinder.element().from(3.5F, 2, 1.5F).to(12.5F, 3, 4.5F)
+                    .allFaces((side, face) -> {
+                        if (side == Direction.UP) {
+                            face.texture("#mold").uvs(0, 0, 16, 16);
+                        } else {
+                            face.texture("#tin");
+                        }
+                    })
+                    .end();
+            if (fill != ChocolateGrinderBlock.Fill.NONE) {
+                grinder.texture("bars", modLoc(switch (fill) {
+                    case MILK -> "block/milk_chocolate_bars";
+                    case WHITE -> "block/white_chocolate_bars";
+                    default -> "block/chocolate_bars";
+                }));
+                for (float x : new float[] {4.5F, 7, 9.5F}) {
+                    box(grinder, x, 3, 2, x + 2, 3.75F, 4, "#bars");
+                }
+            }
+        }
+        return grinder;
     }
 
     private static int yRotation(Direction side) {

@@ -780,6 +780,15 @@ public final class Config {
                     "from a Feeding Trough or by hand), grows it back at once. 12000 is ten minutes.")
             .defineInRange("llamaFleeceRegrowTime", 12000, 1, 240000);
 
+    public static final ModConfigSpec.IntValue CHOCOLATE_GRINDER_TIME = BUILDER
+            .comment("Ticks a Chocolate Grinder takes to grind one batch (two roasted cocoa beans or cocoa butter) with a Windmill or",
+                    "Water Wheel turning it at full speed, like a Tofu Press.")
+            .defineInRange("chocolateGrinderTime", 200, 1, 6000);
+
+    public static final ModConfigSpec.IntValue CHOCOLATE_GRINDER_HAND_TURNS = BUILDER
+            .comment("Right-clicks on its crank it takes to grind one batch in a Chocolate Grinder by hand.")
+            .defineInRange("chocolateGrinderHandTurns", 8, 1, 64);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

@@ -1,0 +1,16 @@
+{
+  "type": "reikosfarming:chocolate_grinding",
+  "count": 2,
+  "ingredient": {
+    "item": "reikosfarming:cocoa_butter"
+  },
+  "milk": 250,
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:white_chocolate"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:chocolate_sweeteners"
+  },
+  "tray": "bars"
+}

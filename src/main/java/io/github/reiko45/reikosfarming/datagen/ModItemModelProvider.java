@@ -13,6 +13,7 @@ import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.llama.LlamaFleece;
 import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
+import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -170,6 +171,9 @@ public final class ModItemModelProvider extends ItemModelProvider {
         FishTraps.GOODS.forEach(item -> basicItem(item.get()));
         // The Glass Jar, the jams, jellies and canned goods in it, and the Jam Sandwich.
         Canning.GOODS.forEach(item -> basicItem(item.get()));
+        // Roasted cocoa beans, cocoa powder and butter, the three chocolate bars and Hot Cocoa; Mead and Aged Mead.
+        ChocolateMaking.GOODS.forEach(item -> basicItem(item.get()));
+        Brewing.MEAD_GOODS.forEach(item -> basicItem(item.get()));
     }
 
     /** An item drawn from two textures: {@code item/<name>} under {@code item/<name>_overlay}. */

@@ -10,6 +10,10 @@ import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.smokehouse.SmokehouseRecipe;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
+import io.github.reiko45.reikosfarming.chocolate.ChocolateGrinderBlockEntity;
+import io.github.reiko45.reikosfarming.chocolate.ChocolateGrindingRecipe;
+import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
+import io.github.reiko45.reikosfarming.chocolate.GrinderTray;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.distillery.DistillingRecipe;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
@@ -599,6 +603,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         baking(output);
         silk(output);
         soy(output);
+        chocolate(output);
         canning(output);
         pantryShelves(output);
         milkingParlor(output);
@@ -772,6 +777,90 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(SoyFoods.OKARA.get())
                 .unlockedBy("has_okara", has(SoyFoods.OKARA.get()))
                 .save(output, ReikosFarming.id("animal_feed_from_okara"));
+    }
+
+    /**
+     * The chocolate workshop: cocoa beans roasted over a fire, the Chocolate Grinder and what it grinds (Cocoa Powder with Cocoa
+     * Butter through the sieve; Dark, Milk and White Chocolate in the bar mold), and Hot Cocoa. With HarvestCraft 2 Food Core,
+     * the grinder makes its Cocoa Powder and Chocolate Bar (for milk chocolate) and the cocoa recipe its Hot Chocolate, so they
+     * go into its desserts.
+     */
+    private static void chocolate(RecipeOutput output) {
+        var foodCoreLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        RecipeOutput foodCore = output.withConditions(foodCoreLoaded);
+        RecipeOutput noFoodCore = output.withConditions(new NotCondition(foodCoreLoaded));
+        var hasRoastedCocoa = has(ChocolateMaking.ROASTED_COCOA);
+
+        // Two granite millstones on an iron axle over a stone basin, with a crank on top.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ChocolateMaking.CHOCOLATE_GRINDER_ITEM.get())
+                .pattern(" S ")
+                .pattern("GIG")
+                .pattern("CCC")
+                .define('S', Tags.Items.RODS_WOODEN)
+                .define('G', Items.POLISHED_GRANITE)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('C', Items.SMOOTH_STONE)
+                .unlockedBy("has_cocoa_beans", has(ChocolateMaking.ROASTABLE_COCOA))
+                .unlockedBy("has_roasted_cocoa", hasRoastedCocoa)
+                .save(output);
+
+        // Cocoa beans roast in a furnace, a smoker or over a campfire.
+        Ingredient cocoaBeans = Ingredient.of(ChocolateMaking.ROASTABLE_COCOA);
+        Item roasted = ChocolateMaking.ROASTED_COCOA_BEANS.get();
+        var hasCocoaBeans = has(ChocolateMaking.ROASTABLE_COCOA);
+        SimpleCookingRecipeBuilder.smelting(cocoaBeans, RecipeCategory.FOOD, roasted, 0.35F, 200)
+                .unlockedBy("has_cocoa_beans", hasCocoaBeans)
+                .save(output, ReikosFarming.id("roasted_cocoa_beans"));
+        SimpleCookingRecipeBuilder.smoking(cocoaBeans, RecipeCategory.FOOD, roasted, 0.35F, 100)
+                .unlockedBy("has_cocoa_beans", hasCocoaBeans)
+                .save(output, ReikosFarming.id("roasted_cocoa_beans_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(cocoaBeans, RecipeCategory.FOOD, roasted, 0.35F, 600)
+                .unlockedBy("has_cocoa_beans", hasCocoaBeans)
+                .save(output, ReikosFarming.id("roasted_cocoa_beans_from_campfire_cooking"));
+
+        Ingredient roastedBeans = Ingredient.of(ChocolateMaking.ROASTED_COCOA);
+        Ingredient sweetener = Ingredient.of(ChocolateMaking.CHOCOLATE_SWEETENERS);
+        Ingredient cocoaButter = Ingredient.of(ChocolateMaking.COCOA_BUTTER.get());
+        ItemStack butterRunsOff = new ItemStack(ChocolateMaking.COCOA_BUTTER.get());
+        // Through the sieve, two roasted beans make two Cocoa Powder, and a Cocoa Butter runs off.
+        grindChocolate(noFoodCore, "cocoa_powder", roastedBeans, null, 0, GrinderTray.COCOA,
+                new ItemStack(ChocolateMaking.COCOA_POWDER.get(), 2), butterRunsOff);
+        grindChocolate(foodCore, "cocoa_powder_harvestcraft", roastedBeans, null, 0, GrinderTray.COCOA,
+                new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "cocoapowderitem"), 2), butterRunsOff);
+        // In the bar mold, two roasted beans and a sugar set into two Dark Chocolate; with a bottle's worth of milk, three Milk
+        // Chocolate. Two Cocoa Butter, a sugar and milk set into two White Chocolate.
+        int milk = ChocolateGrinderBlockEntity.MILK_BOTTLE;
+        grindChocolate(output, "dark_chocolate", roastedBeans, sweetener, 0, GrinderTray.BARS,
+                new ItemStack(ChocolateMaking.DARK_CHOCOLATE.get(), 2), ItemStack.EMPTY);
+        grindChocolate(noFoodCore, "milk_chocolate", roastedBeans, sweetener, milk, GrinderTray.BARS,
+                new ItemStack(ChocolateMaking.MILK_CHOCOLATE.get(), 3), ItemStack.EMPTY);
+        grindChocolate(foodCore, "milk_chocolate_harvestcraft", roastedBeans, sweetener, milk, GrinderTray.BARS,
+                new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "chocolatebaritem"), 3), ItemStack.EMPTY);
+        grindChocolate(output, "white_chocolate", cocoaButter, sweetener, milk, GrinderTray.BARS,
+                new ItemStack(ChocolateMaking.WHITE_CHOCOLATE.get(), 2), ItemStack.EMPTY);
+
+        // Cocoa and sugar stirred into a bucket of warm milk: three bottles of Hot Cocoa (HarvestCraft's Hot Chocolate, with
+        // Food Core). Either mod's cocoa; the bucket comes back.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ChocolateMaking.HOT_COCOA.get(), 3)
+                .requires(Dairy.DAIRY_MILK)
+                .requires(ChocolateMaking.C_COCOA_POWDER)
+                .requires(ChocolateMaking.CHOCOLATE_SWEETENERS)
+                .requires(Items.GLASS_BOTTLE, 3)
+                .unlockedBy("has_cocoa_powder", has(ChocolateMaking.C_COCOA_POWDER))
+                .save(noFoodCore);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "hotchocolateitem"), 3)
+                .requires(Dairy.DAIRY_MILK)
+                .requires(ChocolateMaking.C_COCOA_POWDER)
+                .requires(ChocolateMaking.CHOCOLATE_SWEETENERS)
+                .unlockedBy("has_cocoa_powder", has(ChocolateMaking.C_COCOA_POWDER))
+                .save(foodCore, ReikosFarming.id("hot_cocoa_harvestcraft"));
+    }
+
+    /** A Chocolate Grinder recipe, {@code chocolate_grinding/<name>}: two of {@code ingredient}, ground in the {@code tray}. */
+    private static void grindChocolate(RecipeOutput output, String name, Ingredient ingredient, @Nullable Ingredient sweetener, int milk,
+            GrinderTray tray, ItemStack result, ItemStack byproduct) {
+        output.accept(ReikosFarming.id("chocolate_grinding/" + name),
+                new ChocolateGrindingRecipe(ingredient, 2, Optional.ofNullable(sweetener), milk, tray, result, byproduct), null);
     }
 
     /**
@@ -1784,6 +1873,8 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(Brewing.SPENT_GRAIN.get())
                 .unlockedBy("has_spent_grain", has(Brewing.SPENT_GRAIN.get()))
                 .save(output, ReikosFarming.id("animal_feed_from_spent_grain"));
+        // Honey bottles in brine ferment slowly, like wine, into a bottle of Mead each; it ages in an Ale Cask.
+        ferment(output, "mead", Ingredient.of(Brewing.MEAD_HONEYS), null, true, WINE_TIME, Brewing.MEAD.get());
     }
 
     /**

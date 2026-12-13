@@ -194,6 +194,10 @@ public final class AlmanacBook {
         // fiber right after it: the station shears llamas too.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.shearing_station")) + 1,
                 List.of(Component.translatable(KEY + "tools.milking_machine"), Component.translatable(KEY + "tools.llama_fiber")));
+        // The Chocolate Grinder right after the Tofu Press, which a windmill turns the same way, and mead right after the
+        // brewery: it ferments in the crock and ages in the Ale Cask.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.tofu_press")) + 1, Component.translatable(KEY + "tools.chocolate_grinder"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.brewery")) + 1, Component.translatable(KEY + "tools.mead"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
