@@ -22,6 +22,8 @@ import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
+import io.github.reiko45.reikosfarming.bees.BeeQueens;
+import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.block.AutoHarvesterBlock;
 import io.github.reiko45.reikosfarming.block.AutoHarvesterBlockEntity;
@@ -551,6 +553,12 @@ public final class ModRegistries {
         items.addAll(Ducks.GOODS);
         // The Farm Wagon right after the Farm Trailer: the horse-drawn way to haul crates before there's a tractor.
         items.add(items.indexOf(FarmTrailers.ITEM) + 1, FarmWagons.ITEM);
+        // Hive Frames, Honey Frames, Royal Jelly and the Bee Queen right after the Beeswax Candle, with the other things
+        // from the Apiary. The Rabbit Hutch right after the Duck House, with the other homes for farm animals, and its
+        // fur at the end with the other goods.
+        items.addAll(items.indexOf(BeeProducts.BEESWAX_CANDLE_ITEM) + 1, BeeQueens.ITEMS);
+        items.addAll(items.indexOf(Ducks.DUCK_HOUSE_ITEM) + 1, RabbitHutches.BLOCK_ITEMS);
+        items.addAll(RabbitHutches.GOODS);
         return items;
     }
 
@@ -607,6 +615,8 @@ public final class ModRegistries {
         HerbDrying.register(modEventBus);
         Ducks.register(modEventBus);
         AnimalCare.register(modEventBus);
+        BeeQueens.register(modEventBus);
+        RabbitHutches.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

@@ -6,6 +6,9 @@ import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.coop.IncubatorBlock;
 import io.github.reiko45.reikosfarming.coop.IncubatorBlockEntity;
 import io.github.reiko45.reikosfarming.coop.NestingBoxBlock;
+import io.github.reiko45.reikosfarming.bees.ApiaryBlock;
+import io.github.reiko45.reikosfarming.hutch.RabbitHutchBlock;
+import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.smokehouse.SmokehouseBlock;
 import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
@@ -281,13 +284,23 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         }
 
         // Apiary: a wooden hive box with a landing board under the entrance. Honey shows around the
-        // entrance when it is full, like a vanilla beehive.
+        // entrance when it is full, like a vanilla beehive, and a little gold crown above it while a
+        // Bee Queen lives there.
         var apiary = models().orientableWithBottom("apiary", modLoc("block/apiary_side"),
                 modLoc("block/apiary_front"), modLoc("block/apiary_bottom"), modLoc("block/apiary_top"));
         var apiaryHoney = models().orientableWithBottom("apiary_honey", modLoc("block/apiary_side"),
                 modLoc("block/apiary_front_honey"), modLoc("block/apiary_bottom"), modLoc("block/apiary_top"));
-        horizontalBlock(Bees.APIARY.get(),
-                state -> state.getValue(BeehiveBlock.HONEY_LEVEL) == BeehiveBlock.MAX_HONEY_LEVELS ? apiaryHoney : apiary);
+        var apiaryQueen = models().orientableWithBottom("apiary_queen", modLoc("block/apiary_side"),
+                modLoc("block/apiary_front_queen"), modLoc("block/apiary_bottom"), modLoc("block/apiary_top"));
+        var apiaryQueenHoney = models().orientableWithBottom("apiary_queen_honey", modLoc("block/apiary_side"),
+                modLoc("block/apiary_front_queen_honey"), modLoc("block/apiary_bottom"), modLoc("block/apiary_top"));
+        horizontalBlock(Bees.APIARY.get(), state -> {
+            boolean full = state.getValue(BeehiveBlock.HONEY_LEVEL) == BeehiveBlock.MAX_HONEY_LEVELS;
+            if (state.getValue(ApiaryBlock.QUEEN)) {
+                return full ? apiaryQueenHoney : apiaryQueen;
+            }
+            return full ? apiaryHoney : apiary;
+        });
         simpleBlockItem(Bees.APIARY.get(), apiary);
 
         // Fertilized farmland: vanilla farmland (dry or wet) with coloured specks of fertilizer on
@@ -322,6 +335,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         nestingBox();
         incubator();
         duckHouse();
+        rabbitHutch();
         windmill();
         grainMill();
         fermentationCrock();
@@ -910,6 +924,37 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .rotationY(yRotation(state.getValue(NestingBoxBlock.FACING)))
                 .build());
         simpleBlockItem(ChickenCoop.NESTING_BOX.get(), models[2]);
+    }
+
+    /**
+     * Rabbit Hutch: a spruce box on four short legs under a dark oak roof. Its front has a nesting box behind a door on
+     * the left and a wire-fronted run on the right, with straw in it (and tufts of fur, once there's fur to collect).
+     */
+    private void rabbitHutch() {
+        ModelFile[] models = new ModelFile[2];
+        for (int fur = 0; fur < models.length; fur++) {
+            var hutch = models().getBuilder(fur == 0 ? "rabbit_hutch" : "rabbit_hutch_fur")
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", mcLoc("block/spruce_planks"))
+                    .texture("wood", mcLoc("block/spruce_planks"))
+                    .texture("leg", mcLoc("block/spruce_log"))
+                    .texture("roof", mcLoc("block/dark_oak_planks"))
+                    .texture("front", modLoc(fur == 0 ? "block/rabbit_hutch_front" : "block/rabbit_hutch_front_fur"));
+            box(hutch, 1, 0, 1, 3, 3, 3, "#leg");
+            box(hutch, 13, 0, 1, 15, 3, 3, "#leg");
+            box(hutch, 1, 0, 13, 3, 3, 15, "#leg");
+            box(hutch, 13, 0, 13, 15, 3, 15, "#leg");
+            hutch.element().from(1, 3, 1).to(15, 13, 15)
+                    .allFaces((side, face) -> face.texture(side == Direction.NORTH ? "#front" : "#wood"))
+                    .end();
+            box(hutch, 0, 13, 0, 16, 15, 16, "#roof");
+            models[fur] = hutch;
+        }
+        getVariantBuilder(RabbitHutches.RABBIT_HUTCH.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models[state.getValue(RabbitHutchBlock.FUR) ? 1 : 0])
+                .rotationY(yRotation(state.getValue(RabbitHutchBlock.FACING)))
+                .build());
+        simpleBlockItem(RabbitHutches.RABBIT_HUTCH.get(), models[1]);
     }
 
     /**

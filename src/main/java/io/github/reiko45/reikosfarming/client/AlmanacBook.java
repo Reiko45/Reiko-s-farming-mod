@@ -163,6 +163,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_trailer")) + 1, Component.translatable(KEY + "tools.farm_wagon"));
         // The Water Wheel right after the Windmill: the other way to turn a mill or a press.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.windmill")) + 1, Component.translatable(KEY + "tools.water_wheel"));
+        // Hive Frames and Bee Queens right after the Beeswax from the same Apiary, and the Rabbit Hutch right after animal care.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.beeswax")) + 1, Component.translatable(KEY + "tools.bee_queens"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.animal_care")) + 1, Component.translatable(KEY + "tools.rabbit_hutch"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

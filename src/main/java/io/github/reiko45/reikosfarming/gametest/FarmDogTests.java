@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.gametest;
 
+import io.github.reiko45.reikosfarming.hutch.RabbitHutchBlockEntity;
+import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.disease.Affliction;
 import io.github.reiko45.reikosfarming.disease.CropDiseases;
@@ -192,6 +194,20 @@ public final class FarmDogTests {
         List<PathfinderMob> pests = dog.pests(dog.pens());
         helper.assertTrue(pests.contains(wild), "a wild rabbit is a pest");
         helper.assertFalse(pests.contains(kept), "a rabbit kept in a pen is livestock");
+        helper.succeed();
+    }
+
+    @GameTest(template = YARD, batch = BATCH)
+    public static void rabbitsLivingAtAHutchAreNotPests(GameTestHelper helper) {
+        ground(helper);
+        helper.setBlock(new BlockPos(4, 1, 4), RabbitHutches.RABBIT_HUTCH.get());
+        Rabbit kept = helper.spawnWithNoFreeWill(EntityType.RABBIT, new BlockPos(6, 1, 4));
+        Rabbit wild = helper.spawnWithNoFreeWill(EntityType.RABBIT, new BlockPos(16, 1, 16));
+        ((RabbitHutchBlockEntity) helper.getBlockEntity(new BlockPos(4, 1, 4))).keepRabbits(helper.getLevel());
+        FarmDogEntity dog = workingDog(helper, new BlockPos(20, 1, 20));
+        List<PathfinderMob> pests = dog.pests(dog.pens());
+        helper.assertTrue(pests.contains(wild), "a wild rabbit is a pest");
+        helper.assertFalse(pests.contains(kept), "a rabbit that lives at a Rabbit Hutch is livestock");
         helper.succeed();
     }
 

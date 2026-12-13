@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T03:33:29.109213876	Loot Tables
+// 1.21.1	2026-12-13T04:33:03.213629891	Loot Tables
 a955164c002dbb2a350de88ccdcc266f70751247 data/reikosfarming/loot_table/blocks/aged_cheese_wheel.json
 ba5544e8f682cab4f3db6b692fe82cc4c52a32a7 data/reikosfarming/loot_table/blocks/aged_goat_cheese_wheel.json
 e99793164e806a6d4cfb77874587fd62dcc1833d data/reikosfarming/loot_table/blocks/ale_cask.json
@@ -53,6 +53,7 @@ a795a9b80686c270df481db954e5bdd5996debb8 data/reikosfarming/loot_table/blocks/mi
 27a93d561d1f5fa1fb9edb2f36893c48087dc881 data/reikosfarming/loot_table/blocks/oil_press.json
 e565bab68d746f9738a60e2ef8261e523cd6e701 data/reikosfarming/loot_table/blocks/pepper_vine.json
 e5f0414aeb91ddffaf8c73e794ba7b64891a5edc data/reikosfarming/loot_table/blocks/produce_crate.json
+9264b2fe6033af0d6e606a56105877f5c7ba785f data/reikosfarming/loot_table/blocks/rabbit_hutch.json
 aced0c9ee980932d07977527ace7462995f53efa data/reikosfarming/loot_table/blocks/rain_collector.json
 93d8067a89f02abbb4bd8c0cff5e12828dbfad0f data/reikosfarming/loot_table/blocks/red_mushroom_crop.json
 c69ada9d2850f91b0da560d416ee3a8373e2a45b data/reikosfarming/loot_table/blocks/rope.json

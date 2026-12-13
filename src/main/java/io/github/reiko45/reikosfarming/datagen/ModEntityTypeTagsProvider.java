@@ -45,7 +45,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         // Farm animals that get hungry, have moods and fall sick, and give more when they're happy.
         tag(AnimalCare.CARED_FOR).add(
                 EntityType.COW, EntityType.MOOSHROOM, EntityType.SHEEP, EntityType.GOAT, EntityType.CHICKEN, EntityType.PIG,
-                Ducks.ENTITY.get());
+                Ducks.ENTITY.get(), EntityType.RABBIT);
         // The animals that pull a Farm Wagon: ones a player can ride and steer.
         tag(FarmWagons.PULLERS).add(
                 EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.CAMEL, EntityType.SKELETON_HORSE, EntityType.ZOMBIE_HORSE);

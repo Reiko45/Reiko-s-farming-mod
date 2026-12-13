@@ -1,93 +1,183 @@
 {
   "variants": {
-    "facing=east,honey_level=0": {
+    "facing=east,honey_level=0,queen=false": {
       "model": "reikosfarming:block/apiary",
       "y": 90
     },
-    "facing=east,honey_level=1": {
+    "facing=east,honey_level=0,queen=true": {
+      "model": "reikosfarming:block/apiary_queen",
+      "y": 90
+    },
+    "facing=east,honey_level=1,queen=false": {
       "model": "reikosfarming:block/apiary",
       "y": 90
     },
-    "facing=east,honey_level=2": {
+    "facing=east,honey_level=1,queen=true": {
+      "model": "reikosfarming:block/apiary_queen",
+      "y": 90
+    },
+    "facing=east,honey_level=2,queen=false": {
       "model": "reikosfarming:block/apiary",
       "y": 90
     },
-    "facing=east,honey_level=3": {
+    "facing=east,honey_level=2,queen=true": {
+      "model": "reikosfarming:block/apiary_queen",
+      "y": 90
+    },
+    "facing=east,honey_level=3,queen=false": {
       "model": "reikosfarming:block/apiary",
       "y": 90
     },
-    "facing=east,honey_level=4": {
+    "facing=east,honey_level=3,queen=true": {
+      "model": "reikosfarming:block/apiary_queen",
+      "y": 90
+    },
+    "facing=east,honey_level=4,queen=false": {
       "model": "reikosfarming:block/apiary",
       "y": 90
     },
-    "facing=east,honey_level=5": {
+    "facing=east,honey_level=4,queen=true": {
+      "model": "reikosfarming:block/apiary_queen",
+      "y": 90
+    },
+    "facing=east,honey_level=5,queen=false": {
       "model": "reikosfarming:block/apiary_honey",
       "y": 90
     },
-    "facing=north,honey_level=0": {
+    "facing=east,honey_level=5,queen=true": {
+      "model": "reikosfarming:block/apiary_queen_honey",
+      "y": 90
+    },
+    "facing=north,honey_level=0,queen=false": {
       "model": "reikosfarming:block/apiary"
     },
-    "facing=north,honey_level=1": {
+    "facing=north,honey_level=0,queen=true": {
+      "model": "reikosfarming:block/apiary_queen"
+    },
+    "facing=north,honey_level=1,queen=false": {
       "model": "reikosfarming:block/apiary"
     },
-    "facing=north,honey_level=2": {
+    "facing=north,honey_level=1,queen=true": {
+      "model": "reikosfarming:block/apiary_queen"
+    },
+    "facing=north,honey_level=2,queen=false": {
       "model": "reikosfarming:block/apiary"
     },
-    "facing=north,honey_level=3": {
+    "facing=north,honey_level=2,queen=true": {
+      "model": "reikosfarming:block/apiary_queen"
+    },
+    "facing=north,honey_level=3,queen=false": {
       "model": "reikosfarming:block/apiary"
     },
-    "facing=north,honey_level=4": {
+    "facing=north,honey_level=3,queen=true": {
+      "model": "reikosfarming:block/apiary_queen"
+    },
+    "facing=north,honey_level=4,queen=false": {
       "model": "reikosfarming:block/apiary"
     },
-    "facing=north,honey_level=5": {
+    "facing=north,honey_level=4,queen=true": {
+      "model": "reikosfarming:block/apiary_queen"
+    },
+    "facing=north,honey_level=5,queen=false": {
       "model": "reikosfarming:block/apiary_honey"
     },
-    "facing=south,honey_level=0": {
+    "facing=north,honey_level=5,queen=true": {
+      "model": "reikosfarming:block/apiary_queen_honey"
+    },
+    "facing=south,honey_level=0,queen=false": {
       "model": "reikosfarming:block/apiary",
       "y": 180
     },
-    "facing=south,honey_level=1": {
+    "facing=south,honey_level=0,queen=true": {
+      "model": "reikosfarming:block/apiary_queen",
+      "y": 180
+    },
+    "facing=south,honey_level=1,queen=false": {
       "model": "reikosfarming:block/apiary",
       "y": 180
     },
-    "facing=south,honey_level=2": {
+    "facing=south,honey_level=1,queen=true": {
+      "model": "reikosfarming:block/apiary_queen",
+      "y": 180
+    },
+    "facing=south,honey_level=2,queen=false": {
       "model": "reikosfarming:block/apiary",
       "y": 180
     },
-    "facing=south,honey_level=3": {
+    "facing=south,honey_level=2,queen=true": {
+      "model": "reikosfarming:block/apiary_queen",
+      "y": 180
+    },
+    "facing=south,honey_level=3,queen=false": {
       "model": "reikosfarming:block/apiary",
       "y": 180
     },
-    "facing=south,honey_level=4": {
+    "facing=south,honey_level=3,queen=true": {
+      "model": "reikosfarming:block/apiary_queen",
+      "y": 180
+    },
+    "facing=south,honey_level=4,queen=false": {
       "model": "reikosfarming:block/apiary",
       "y": 180
     },
-    "facing=south,honey_level=5": {
+    "facing=south,honey_level=4,queen=true": {
+      "model": "reikosfarming:block/apiary_queen",
+      "y": 180
+    },
+    "facing=south,honey_level=5,queen=false": {
       "model": "reikosfarming:block/apiary_honey",
       "y": 180
     },
-    "facing=west,honey_level=0": {
+    "facing=south,honey_level=5,queen=true": {
+      "model": "reikosfarming:block/apiary_queen_honey",
+      "y": 180
+    },
+    "facing=west,honey_level=0,queen=false": {
       "model": "reikosfarming:block/apiary",
       "y": 270
     },
-    "facing=west,honey_level=1": {
+    "facing=west,honey_level=0,queen=true": {
+      "model": "reikosfarming:block/apiary_queen",
+      "y": 270
+    },
+    "facing=west,honey_level=1,queen=false": {
       "model": "reikosfarming:block/apiary",
       "y": 270
     },
-    "facing=west,honey_level=2": {
+    "facing=west,honey_level=1,queen=true": {
+      "model": "reikosfarming:block/apiary_queen",
+      "y": 270
+    },
+    "facing=west,honey_level=2,queen=false": {
       "model": "reikosfarming:block/apiary",
       "y": 270
     },
-    "facing=west,honey_level=3": {
+    "facing=west,honey_level=2,queen=true": {
+      "model": "reikosfarming:block/apiary_queen",
+      "y": 270
+    },
+    "facing=west,honey_level=3,queen=false": {
       "model": "reikosfarming:block/apiary",
       "y": 270
     },
-    "facing=west,honey_level=4": {
+    "facing=west,honey_level=3,queen=true": {
+      "model": "reikosfarming:block/apiary_queen",
+      "y": 270
+    },
+    "facing=west,honey_level=4,queen=false": {
       "model": "reikosfarming:block/apiary",
       "y": 270
     },
-    "facing=west,honey_level=5": {
+    "facing=west,honey_level=4,queen=true": {
+      "model": "reikosfarming:block/apiary_queen",
+      "y": 270
+    },
+    "facing=west,honey_level=5,queen=false": {
       "model": "reikosfarming:block/apiary_honey",
+      "y": 270
+    },
+    "facing=west,honey_level=5,queen=true": {
+      "model": "reikosfarming:block/apiary_queen_honey",
       "y": 270
     }
   }

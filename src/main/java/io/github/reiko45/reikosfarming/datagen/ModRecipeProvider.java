@@ -49,6 +49,8 @@ import java.util.List;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
+import io.github.reiko45.reikosfarming.bees.BeeQueens;
+import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.dairy.ChurningRecipe;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.shearing.Shearing;
@@ -519,6 +521,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         chickenCoop(output);
         ducks(output);
         animalCare(output);
+        beeQueens(output);
+        rabbitHutches(output);
         milling(output);
         fermentation(output);
         textiles(output);
@@ -883,6 +887,55 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('W', Items.WHEAT)
                 .unlockedBy("has_duck_egg", has(Ducks.DUCK_EGG.get()))
                 .save(output, ReikosFarming.id("cake_from_duck_egg"));
+    }
+
+    /** Hive Frames, and what a full one gives: honey with glass bottles, honeycomb on its own (the frame comes back). */
+    private static void beeQueens(RecipeOutput output) {
+        // A frame of sticks around a sheet of beeswax foundation.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BeeQueens.HIVE_FRAME.get(), 4)
+                .pattern("SSS")
+                .pattern("SWS")
+                .pattern("SSS")
+                .define('S', Tags.Items.RODS_WOODEN)
+                .define('W', BeeProducts.BEESWAX.get())
+                .unlockedBy("has_beeswax", has(BeeProducts.BEESWAX.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.HONEY_BOTTLE, 2)
+                .requires(BeeQueens.HONEY_FRAME.get())
+                .requires(Items.GLASS_BOTTLE, 2)
+                .unlockedBy("has_honey_frame", has(BeeQueens.HONEY_FRAME.get()))
+                .save(output, ReikosFarming.id("honey_bottles_from_honey_frame"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.HONEYCOMB, 3)
+                .requires(BeeQueens.HONEY_FRAME.get())
+                .unlockedBy("has_honey_frame", has(BeeQueens.HONEY_FRAME.get()))
+                .save(output, ReikosFarming.id("honeycomb_from_honey_frame"));
+    }
+
+    /** The Rabbit Hutch, and what its fur makes: white wool, and Woolen Cloth on the Weaving Loom. */
+    private static void rabbitHutches(RecipeOutput output) {
+        // A slab roof over a plank box with a wire front, bedded with hay.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RabbitHutches.RABBIT_HUTCH_ITEM.get())
+                .pattern("SSS")
+                .pattern("PBP")
+                .pattern("PHP")
+                .define('S', ItemTags.WOODEN_SLABS)
+                .define('P', ItemTags.PLANKS)
+                .define('B', Items.IRON_BARS)
+                .define('H', Items.HAY_BLOCK)
+                .unlockedBy("has_rabbit_hide", has(Items.RABBIT_HIDE))
+                .unlockedBy("has_carrot", has(Items.CARROT))
+                .save(output);
+        // Felted, like string: four fur make a white wool.
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Items.WHITE_WOOL)
+                .pattern("FF")
+                .pattern("FF")
+                .define('F', RabbitHutches.RABBIT_FUR.get())
+                .unlockedBy("has_rabbit_fur", has(RabbitHutches.RABBIT_FUR.get()))
+                .save(output, ReikosFarming.id("white_wool_from_rabbit_fur"));
+        // Two fur weave into a soft Woolen Cloth.
+        output.accept(ReikosFarming.id("weaving/woolen_cloth_from_rabbit_fur"),
+                new WeavingRecipe(Ingredient.of(RabbitHutches.RABBIT_FUR.get()), 2, WeavingRecipe.DEFAULT_PASSES,
+                        new ItemStack(Textiles.WOOLEN_CLOTH.get())), null);
     }
 
     /** The Grooming Brush and the Animal Tonic. */

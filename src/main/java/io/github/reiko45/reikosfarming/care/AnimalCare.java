@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.care;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.duck.DuckEntity;
+import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
@@ -33,6 +34,7 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.MushroomCow;
+import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.player.Player;
@@ -61,7 +63,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       mycelium or moss) it grazes and fills up again; ducks also forage while they swim. Animal Feed by hand or from a
  *       Feeding Trough is a meal, and its own food by hand a snack. A trough feeds any animal that isn't well fed.</li>
  *   <li><b>Mood</b> drifts towards how its life is going: up for being well fed, brushed with a Grooming Brush today
- *       and fed a treat today (a meal or snack from someone, or bugs for a duck), and for ducks a swim today; down for
+ *       and fed a treat today (a meal or snack from someone, or bugs for a duck), for ducks a swim today, and for
+ *       rabbits a Rabbit Hutch to live at; down for
  *       hunger, crowding ({@code animalCrowdLimit} or more animals pressed round it), being hurt, and sickness.</li>
  *   <li><b>Sickness.</b> An unhappy animal may fall sick ({@code animalSicknessChance} each check). A sick animal
  *       sneezes, moves slowly, and gives nothing: no eggs, no milk, and its wool doesn't grow back. It gets better on its
@@ -70,8 +73,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * </ul>
  *
  * <p>A happy animal that isn't hungry gives more: hens and ducks sometimes lay two eggs (always, when very happy),
- * sheep grow one more wool (two when very happy), and cows, mooshrooms and goats give silver quality milk (gold when
- * very happy), which churns into more butter and presses into cheese faster. A content animal gives what it would in
+ * sheep grow one more wool (two when very happy), cows, mooshrooms and goats give silver quality milk (gold when
+ * very happy), which churns into more butter and presses into cheese faster, and rabbits shed more fur and give more
+ * meat and hide ({@link RabbitHutches}). A content animal gives what it would in
  * vanilla. Sneak and right-click one with an empty hand to see how it's doing.
  *
  * <p>All of it can be turned off ({@code animalCare}), and sickness on its own ({@code animalSickness}).
@@ -117,6 +121,7 @@ public final class AnimalCare {
     static final float MOOD_TREAT = 10.0F;
     static final float MOOD_SWIM = 10.0F;
     static final float MOOD_NO_SWIM = -10.0F;
+    static final float MOOD_HUTCH = 10.0F;
     static final float MOOD_CROWDED = -20.0F;
     static final float MOOD_HURT = -20.0F;
     static final float MOOD_SICK = -25.0F;
@@ -386,6 +391,9 @@ public final class AnimalCare {
         if (animal instanceof DuckEntity duck) {
             target += duck.hadASwimToday() ? MOOD_SWIM : MOOD_NO_SWIM;
         }
+        if (RabbitHutches.isKept(animal)) {
+            target += MOOD_HUTCH;
+        }
         if (isCrowded(level, animal)) {
             target += MOOD_CROWDED;
         }
@@ -463,7 +471,9 @@ public final class AnimalCare {
     /** Being hurt upsets an animal for a while. */
     public static void onLivingDamage(LivingDamageEvent.Post event) {
         LivingEntity entity = event.getEntity();
-        if (entity.level().isClientSide() || !(entity instanceof Animal animal) || !isCaredFor(animal) || !enabled()) {
+        // A killing blow doesn't sour its mood: what it drops goes by how it felt before.
+        if (entity.level().isClientSide() || !(entity instanceof Animal animal) || !isCaredFor(animal) || !enabled()
+                || animal.isDeadOrDying()) {
             return;
         }
         CareState state = state(animal);
@@ -548,6 +558,8 @@ public final class AnimalCare {
         puff(level, animal, ParticleTypes.HAPPY_VILLAGER, 5);
         animal.gameEvent(GameEvent.ENTITY_INTERACT, player);
         changed(animal, state);
+        // A rabbit gives up its loose fur to the brush.
+        RabbitHutches.brushFur(level, animal);
         player.displayClientMessage(status(animal), true);
     }
 
@@ -643,6 +655,9 @@ public final class AnimalCare {
         if (animal instanceof DuckEntity duck) {
             reasons.add(Component.translatable(duck.hadASwimToday() ? "care.reikosfarming.reason.swam" : "care.reikosfarming.reason.no_swim"));
         }
+        if (RabbitHutches.isKept(animal)) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.hutch"));
+        }
         if (isCrowded(level, animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.crowded"));
         }
@@ -658,6 +673,8 @@ public final class AnimalCare {
                 reasons.add(Component.translatable("care.reikosfarming.reason.wool" + best));
             } else if (animal instanceof Cow || animal instanceof Goat) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.milk" + best));
+            } else if (animal instanceof Rabbit) {
+                reasons.add(Component.translatable("care.reikosfarming.reason.fur" + best));
             }
         } else if (produce == Produce.NONE) {
             reasons.add(Component.translatable("care.reikosfarming.reason.gives_nothing"));

@@ -6,7 +6,9 @@ import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -26,11 +28,15 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BeehiveBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.Containers;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -48,7 +54,9 @@ import net.neoforged.neoforge.common.ItemAbilities;
  *       so no campfire is needed underneath.</li>
  * </ul>
  *
- * <p>Right-click it with an empty hand to see how many bees live in it and how full it is.
+ * <p>Right-click it with an empty hand to see how many bees live in it and how full it is. A beekeeper can also put
+ * Hive Frames, a Bee Queen and Royal Jelly in it, and sneak and right-click with an empty hand to take things out
+ * again: see {@link BeeQueens}. Its front shows a little gold crown while a queen lives there.
  */
 public class ApiaryBlock extends BeehiveBlock {
     public static final MapCodec<ApiaryBlock> CODEC = simpleCodec(ApiaryBlock::new);
@@ -58,9 +66,18 @@ public class ApiaryBlock extends BeehiveBlock {
     public static final int FLOWER_RADIUS = 5;
     /** How far from its hive a bee that lives there can be and still count. Bees fly home from 22 blocks. */
     public static final int BEE_RANGE = 32;
+    /** Whether a Bee Queen lives in the Apiary. */
+    public static final BooleanProperty QUEEN = BooleanProperty.create("queen");
 
     public ApiaryBlock(Properties properties) {
         super(properties);
+        registerDefaultState(defaultBlockState().setValue(QUEEN, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(QUEEN);
     }
 
     @Override
@@ -74,6 +91,9 @@ public class ApiaryBlock extends BeehiveBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
+        if (stack.is(BeeQueens.HIVE_FRAME.get()) || stack.is(BeeQueens.BEE_QUEEN.get()) || stack.is(BeeQueens.ROYAL_JELLY.get())) {
+            return useBeekeepingItem(stack, level, pos, player, hand);
+        }
         boolean shears = stack.canPerformAction(ItemAbilities.SHEARS_HARVEST);
         boolean bottle = stack.is(Items.GLASS_BOTTLE);
         if (state.getValue(HONEY_LEVEL) < MAX_HONEY_LEVELS || !shears && !bottle) {
@@ -100,22 +120,109 @@ public class ApiaryBlock extends BeehiveBlock {
         return ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
 
+    /** A Hive Frame, a Bee Queen or Royal Jelly, given to the Apiary. */
+    private static ItemInteractionResult useBeekeepingItem(ItemStack stack, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        if (!(level instanceof ServerLevel serverLevel) || !(level.getBlockEntity(pos) instanceof BeehiveBlockEntity hive)) {
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
+        String key = "block.reikosfarming.apiary.";
+        if (stack.is(BeeQueens.HIVE_FRAME.get())) {
+            if (!BeeQueens.addFrame(hive)) {
+                player.displayClientMessage(Component.translatable(key + "frames_full", BeeQueens.MAX_FRAMES), true);
+                return ItemInteractionResult.CONSUME;
+            }
+            stack.consume(1, player);
+            level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.8F, 1.3F);
+            player.displayClientMessage(Component.translatable(key + "frame_added", BeeQueens.colony(hive).frames(), BeeQueens.MAX_FRAMES), true);
+        } else if (stack.is(BeeQueens.BEE_QUEEN.get())) {
+            QueenGenes old = BeeQueens.setQueen(hive, BeeQueens.genes(stack));
+            ItemStack placed = stack.copyWithCount(1);
+            stack.consume(1, player);
+            if (old != null) {
+                ItemStack back = BeeQueens.queenItem(old);
+                if (stack.isEmpty()) {
+                    player.setItemInHand(hand, back);
+                } else if (!player.getInventory().add(back)) {
+                    player.drop(back, false);
+                }
+            }
+            level.playSound(null, pos, SoundEvents.BEEHIVE_ENTER, SoundSource.BLOCKS, 1.0F, 1.2F);
+            serverLevel.sendParticles(ParticleTypes.WAX_ON, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 6, 0.3, 0.1, 0.3, 0.0);
+            player.displayClientMessage(Component.translatable(old != null ? key + "queen_swapped" : key + "queen_added",
+                    placed.getHoverName()), true);
+        } else {
+            BeeQueens.Rearing rearing = BeeQueens.startRearing(serverLevel, pos, hive);
+            if (rearing == BeeQueens.Rearing.STARTED) {
+                stack.consume(1, player);
+            }
+            player.displayClientMessage(Component.translatable(key + "rearing." + rearing.name().toLowerCase(java.util.Locale.ROOT)), true);
+            if (rearing != BeeQueens.Rearing.STARTED) {
+                return ItemInteractionResult.CONSUME;
+            }
+        }
+        return ItemInteractionResult.SUCCESS;
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof BeehiveBlockEntity hive) {
-            int bees = hive.getOccupantCount() + beesOut(serverLevel, pos);
-            Component message;
-            if (bees > 0) {
-                message = Component.translatable("block.reikosfarming.apiary.status", bees,
-                        state.getValue(HONEY_LEVEL), MAX_HONEY_LEVELS);
-            } else if (hasFlowersNearby(serverLevel, pos)) {
-                message = Component.translatable("block.reikosfarming.apiary.waiting");
+            if (player.isSecondaryUseActive()) {
+                takeOut(serverLevel, pos, hive, player);
             } else {
-                message = Component.translatable("block.reikosfarming.apiary.no_flowers", FLOWER_RADIUS);
+                player.displayClientMessage(status(serverLevel, pos, state, hive), true);
             }
-            player.displayClientMessage(message, true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    /** Sneaking with an empty hand: takes one thing out (see {@link BeeQueens#takeOne}) and hands it over. */
+    private static void takeOut(ServerLevel level, BlockPos pos, BeehiveBlockEntity hive, Player player) {
+        ItemStack taken = BeeQueens.takeOne(hive);
+        if (taken.isEmpty()) {
+            player.displayClientMessage(Component.translatable("block.reikosfarming.apiary.nothing_to_take"), true);
+            return;
+        }
+        level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6F, 1.0F);
+        player.displayClientMessage(Component.translatable("block.reikosfarming.apiary.took", taken.getCount(), taken.getHoverName()), true);
+        if (!player.getInventory().add(taken)) {
+            player.drop(taken, false);
+        }
+    }
+
+    /**
+     * What an empty hand shows: how many bees live here and how full it is, and then the queen, the frames and a young
+     * queen being raised, if there are any.
+     */
+    public static Component status(ServerLevel level, BlockPos pos, BlockState state, BeehiveBlockEntity hive) {
+        String key = "block.reikosfarming.apiary.";
+        int bees = hive.getOccupantCount() + beesOut(level, pos);
+        MutableComponent message;
+        if (bees > 0) {
+            message = Component.translatable(key + "status", bees, state.getValue(HONEY_LEVEL), MAX_HONEY_LEVELS);
+        } else if (hasFlowersNearby(level, pos)) {
+            message = Component.translatable(key + "waiting");
+        } else {
+            message = Component.translatable(key + "no_flowers", FLOWER_RADIUS);
+        }
+        ApiaryColony colony = BeeQueens.existingColony(hive);
+        if (colony == null) {
+            return message;
+        }
+        if (colony.queen() != null) {
+            message.append(Component.translatable(key + "status.queen", colony.queen().pollination(), colony.queen().honey()));
+        }
+        if (colony.frames() > 0) {
+            message.append(Component.translatable(key + "status.frames", colony.frames(), colony.filledFrames()));
+        }
+        if (colony.jelly() > 0) {
+            message.append(Component.translatable(key + "status.jelly", colony.jelly()));
+        }
+        if (colony.raised() != null) {
+            message.append(Component.translatable(key + "status.raised"));
+        } else if (colony.isRearing()) {
+            message.append(Component.translatable(key + "status.rearing", BeeQueens.rearingPercent(colony)));
+        }
+        return message;
     }
 
     // --- Wild bees moving in
@@ -126,24 +233,42 @@ public class ApiaryBlock extends BeehiveBlock {
         return level.isClientSide() ? null : createTickerHelper(type, BlockEntityType.BEEHIVE, ApiaryBlock::serverTick);
     }
 
-    private static void serverTick(Level level, BlockPos pos, BlockState state, BeehiveBlockEntity hive) {
+    /** The vanilla beehive's tick, then the Apiary's own: frames, young queens and wild bees moving in. */
+    public static void serverTick(Level level, BlockPos pos, BlockState state, BeehiveBlockEntity hive) {
         BeehiveBlockEntity.serverTick(level, pos, state, hive);
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        // Bees that came home with nectar just now fill the frames, once vanilla has added its honey.
+        BeeQueens.useDeliveries(serverLevel, pos, hive);
+        long time = level.getGameTime() + Mth.getSeed(pos);
+        // A young queen being raised grows a little every second.
+        if (Math.floorMod(time, BeeQueens.REARING_STEP) == 0) {
+            BeeQueens.raise(serverLevel, pos, hive, BeeQueens.REARING_STEP);
+        }
         // Each Apiary checks once a minute, spread out so they don't all check on the same tick.
-        if (Math.floorMod(level.getGameTime() + Mth.getSeed(pos), CHECK_INTERVAL) == 0 && level instanceof ServerLevel serverLevel) {
+        if (Math.floorMod(time, CHECK_INTERVAL) == 0) {
             tryAttractBee(serverLevel, pos, hive, Config.APIARY_BEE_CHANCE.get());
         }
     }
 
     /**
      * With {@code chance}, a wild bee moves into the Apiary at {@code pos}, if no bees live there
-     * yet and flowers grow nearby. The bee comes out when it is day and not raining. Returns
-     * whether one moved in.
+     * yet and flowers grow nearby. An Apiary with a queen draws bees until her colony is full
+     * ({@value BeehiveBlockEntity#MAX_OCCUPANTS} bees). The bee comes out when it is day and not
+     * raining. Returns whether one moved in.
      */
     public static boolean tryAttractBee(ServerLevel level, BlockPos pos, BeehiveBlockEntity hive, double chance) {
-        if (!hive.isEmpty() || chance <= 0 || level.getRandom().nextDouble() >= chance) {
+        ApiaryColony colony = BeeQueens.existingColony(hive);
+        boolean queen = colony != null && colony.queen() != null;
+        if (hive.isFull() || !queen && !hive.isEmpty() || chance <= 0 || level.getRandom().nextDouble() >= chance) {
             return false;
         }
-        if (!hasFlowersNearby(level, pos) || beesOut(level, pos) > 0) {
+        if (!hasFlowersNearby(level, pos)) {
+            return false;
+        }
+        int out = beesOut(level, pos);
+        if (queen ? hive.getOccupantCount() + out >= BeehiveBlockEntity.MAX_OCCUPANTS : out > 0) {
             return false;
         }
         hive.storeBee(BeehiveBlockEntity.Occupant.create(0));
@@ -168,6 +293,20 @@ public class ApiaryBlock extends BeehiveBlock {
     public static int beesOut(ServerLevel level, BlockPos pos) {
         return level.getEntitiesOfClass(Bee.class, new AABB(pos).inflate(BEE_RANGE),
                 bee -> bee.isAlive() && pos.equals(bee.getHivePos())).size();
+    }
+
+    /** A broken Apiary spills its frames, queen and Royal Jelly; the bees go as they do from any beehive. */
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && !level.isClientSide() && level.getBlockEntity(pos) instanceof BeehiveBlockEntity hive) {
+            ApiaryColony colony = BeeQueens.existingColony(hive);
+            if (colony != null) {
+                for (ItemStack stack : BeeQueens.contents(colony)) {
+                    Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack);
+                }
+            }
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Override
