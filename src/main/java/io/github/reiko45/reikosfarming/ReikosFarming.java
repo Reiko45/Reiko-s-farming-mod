@@ -33,6 +33,7 @@ import io.github.reiko45.reikosfarming.tractor.AttachmentControls;
 import io.github.reiko45.reikosfarming.tractor.AttachmentHitching;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
+import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import io.github.reiko45.reikosfarming.villager.Grocer;
 import net.minecraft.resources.ResourceLocation;
@@ -101,6 +102,9 @@ public final class ReikosFarming {
         NeoForge.EVENT_BUS.addListener(FarmTrailers::onEntityInteract);
         NeoForge.EVENT_BUS.addListener(FarmWagons::onEntityInteract);
         NeoForge.EVENT_BUS.addListener(FarmTrailers::onEntityMount);
+        // Tipping a Wheelbarrow's load into a store or a cart while holding its handles.
+        NeoForge.EVENT_BUS.addListener(Wheelbarrows::onRightClickBlock);
+        NeoForge.EVENT_BUS.addListener(Wheelbarrows::onEntityInteract);
         // The Grocer villager's offers.
         NeoForge.EVENT_BUS.addListener(Grocer::onVillagerTrades);
         // Fishing in a pond with a Fish Feeder catches the pond's own fish.

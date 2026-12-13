@@ -58,6 +58,7 @@ import net.minecraft.data.PackOutput;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.stable.Stables;
 import io.github.reiko45.reikosfarming.tractor.HayBaling;
+import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
@@ -310,5 +311,13 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
             balerCrops.addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, "pam" + grain + "crop"));
         }
         tag(BlockTags.MINEABLE_WITH_AXE).add(Stables.HORSE_STALL.get());
+
+        // The Front Loader scoops up loose ground and hay bales; grass, paths and farmland come up as plain dirt.
+        tag(FrontLoaders.SCOOPS)
+                .add(Blocks.DIRT, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT, Blocks.GRASS_BLOCK, Blocks.PODZOL, Blocks.MYCELIUM,
+                        Blocks.DIRT_PATH, Blocks.FARMLAND, Blocks.MUD, Blocks.CLAY, Blocks.GRAVEL, Blocks.SAND, Blocks.RED_SAND,
+                        Blocks.SOUL_SAND, Blocks.SOUL_SOIL, Blocks.SNOW_BLOCK, Blocks.MOSS_BLOCK, Blocks.HAY_BLOCK)
+                .addTags(Tags.Blocks.GRAVELS, Tags.Blocks.SANDS);
+        tag(FrontLoaders.SCOOPS_AS_DIRT).add(Blocks.GRASS_BLOCK, Blocks.PODZOL, Blocks.MYCELIUM, Blocks.DIRT_PATH, Blocks.FARMLAND);
     }
 }

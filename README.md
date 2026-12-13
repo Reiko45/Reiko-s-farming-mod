@@ -114,10 +114,12 @@ src/main/java/io/github/reiko45/reikosfarming/
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester): hitching,
                               working the ground, the seeder's and harvester's stores, the driver's key; and its
-                              upgrades (Front Tank, Tractor Toolbox, Wing Kit, Work Lights, Tractor Cab), and the
-                              Farm Trailer it tows
+                              upgrades (Front Tank, Tractor Toolbox, Wing Kit, Work Lights, Tractor Cab, Front
+                              Loader), and the Farm Trailer it tows
   wagon/                      the horse-drawn Farm Wagon (client/FarmWagonModel.java, FarmWagonRenderer.java)
   drill/                      the hand-pushed Seed Drill (client/SeedDrillModel.java, SeedDrillRenderer.java)
+  cart/                       hand-pushed carts (PushCartEntity.java, shared with the Seed Drill), the Wheelbarrow,
+                              and tipping loads into stores and carts (Tipping.java)
   mixin/                      the mod's two mixins: a driver in a Tractor Cab isn't rained on, and rain is drawn
                               down to the cab's roof (client/CabWeather.java)
   client/AttachmentClient.java, AttachmentRenderer.java, *Model.java  the attachments' models, screens and key
@@ -1391,6 +1393,27 @@ farmland at a time as you walk it forward, the same way the tractor's Seeder doe
 - Recipe: a stick at each top corner, planks either side of a barrel, and an iron ingot at each
   bottom corner (`S S` / `PBP` / `I I`), unlocked by a Seed Bag or wheat seeds.
 
+### Wheelbarrow
+
+A hand-pushed cart for hauling crops, sacks and bags about the farm before you have a wagon. Its
+tub holds **18 stacks** (two rows).
+
+- **Right-click the ground** with it to stand it there, facing the way you look. **Right-click it**
+  to take hold of the handles: it rolls along in front of you and turns with you, as the Seed Drill
+  does, and **gathers up loose items** it passes over, so it can follow the sickle down a row.
+  Right-click it again to let go. Taking hold of it lets go of a Seed Drill, and the other way round.
+- While holding it, **right-click with an empty hand** a chest, barrel, Produce Crate, Feeding
+  Trough, Silo or anything else that holds items to **tip the load in**: as much as fits goes in,
+  the rest stays in the tub. Right-click a Farm Trailer, Farm Wagon or chest minecart (entity tag
+  `reikosfarming:takes_loads`) to tip it into that. With something in hand, or not holding the
+  handles, chests open as usual.
+- **Sneak and right-click** it to open the tub. It takes anything that may go inside other
+  containers (not shulker boxes or another wheelbarrow). You can see the load in it from outside.
+- **Hit it** to pick it up; it keeps its load, listed in its tooltip. A hopper under a parked
+  wheelbarrow empties it, and a hopper pointing into it fills it.
+- Recipe: planks at the top corners, three planks across, and a stick, an iron ingot and a stick
+  (`P P` / `PPP` / `SIS`), unlocked by an iron ingot or wheat.
+
 ### Farm Tractor attachments: plow, seeder and harvester
 
 Three attachments for the tow ball of the **Farm Tractor** from Reiko's Car Mod. Each works a
@@ -1503,6 +1526,28 @@ Recipe: three of the car mod's Car Lights over an iron ingot, redstone and an ir
 side and a back window. **Rain and snow stop at the roof**, and the driver **stays dry**: the
 game doesn't count them as out in the rain. Inside, the rain sounds muffled. Recipe: four of the car mod's
 Car Windows between four iron ingots (`IWI` / `W W` / `IWI`).
+
+### Farm Tractor Front Loader
+
+A pair of loader arms on posts beside the seat, with a steel bucket three blocks wide reaching
+past the tractor's nose (and past a Front Tank, so the two fit together). It moves dirt, gravel,
+sand, clay, mud, snow and hay bales about the farm. Fit it like the other upgrades: right-click a
+Farm Tractor with it; sneak-right-click the bucket or hit it to take it off. It keeps its load.
+
+- From the seat, **B** (or the key you choose under Controls) works it. With the bucket **down**,
+  drive forward into a pile and it **scoops it up**, three blocks wide and two high from the
+  wheels up, until it holds **27 blocks**. Grass, paths and farmland come up as plain dirt. It
+  never digs below the wheels, only scoops going forward, and only with someone driving.
+  What it scoops is the block tag `reikosfarming:loader_scoops` (`loader_scoops_as_dirt` for the
+  ones that come up as dirt).
+- **B** raises the bucket. With a load in a raised bucket, **B tips it out** in front: into a cart
+  that takes loads (a Farm Trailer, Farm Wagon, Wheelbarrow or chest minecart), or a block that
+  holds items (a chest, a Feeding Trough, which takes the hay bales as feed, a Silo, a stall's
+  manger), or else **onto the ground**, three blocks wide and three deep, filling holes and the
+  lowest spots first and heaping up to three blocks high. Pressed again, the empty bucket goes down.
+- **Right-click the bucket** to see what's in it and take things out by hand.
+- Recipe: iron ingots at the top corners, pistons below them, and an iron ingot, a cauldron and an
+  iron ingot (`I I` / `P P` / `ICI`), unlocked by a plow or a Front Tank.
 
 ### Farm Trailer
 
