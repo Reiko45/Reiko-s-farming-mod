@@ -207,6 +207,8 @@ public final class AlmanacBook {
         // brewery: it ferments in the crock and ages in the Ale Cask.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.tofu_press")) + 1, Component.translatable(KEY + "tools.chocolate_grinder"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.brewery")) + 1, Component.translatable(KEY + "tools.mead"));
+        // Sake right after mead: its rice wine ferments in the crock and settles in the Ale Cask.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.mead")) + 1, Component.translatable(KEY + "tools.sake"));
         // The winery right after the Fermentation Crock, where its wines, cider and perry ferment.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fermentation_crock")) + 1, Component.translatable(KEY + "tools.winery"));
         front.addAll(paginate(font, tools, true));

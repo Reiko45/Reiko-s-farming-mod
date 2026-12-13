@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.gametest;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.brewing.AleCaskBlock;
 import io.github.reiko45.reikosfarming.brewing.AleCaskBlockEntity;
+import io.github.reiko45.reikosfarming.brewing.Brew;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.brewing.CaskContents;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
@@ -70,7 +71,7 @@ public final class MeadTests {
         helper.assertTrue(player.getMainHandItem().is(Items.GLASS_BOTTLE), "pouring the mead should give the bottle back");
         helper.assertTrue(cask.isMead() && cask.getStage() == AleCaskBlock.Stage.ALE && cask.getBottles() == 1,
                 "the cask should hold a bottle of mead, ageing");
-        helper.assertBlockProperty(CASK, AleCaskBlock.MEAD, true);
+        helper.assertBlockProperty(CASK, AleCaskBlock.BREW, Brew.MEAD);
         helper.assertBlockProperty(CASK, AleCaskBlock.STAGE, AleCaskBlock.Stage.ALE);
         for (int i = 0; i < 3; i++) {
             helper.assertTrue(cask.addMead(), "more mead goes in while it's young");
@@ -86,7 +87,7 @@ public final class MeadTests {
             helper.assertTrue(cask.drawOff().is(Brewing.AGED_MEAD.get()), "the rest should be Aged Mead too");
         }
         helper.assertTrue(cask.getStage() == AleCaskBlock.Stage.EMPTY && !cask.isMead(), "the last bottle empties the cask");
-        helper.assertBlockProperty(CASK, AleCaskBlock.MEAD, false);
+        helper.assertBlockProperty(CASK, AleCaskBlock.BREW, Brew.ALE);
         helper.assertTrue(cask.addWort(), "an emptied mead cask takes wort again");
         helper.succeed();
     }
@@ -142,7 +143,7 @@ public final class MeadTests {
         carried.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
                 new BlockHitResult(Vec3.atCenterOf(groundAbs).add(0, 0.5, 0), Direction.UP, groundAbs, false)));
         BlockPos placed = ground.above();
-        helper.assertBlockProperty(placed, AleCaskBlock.MEAD, true);
+        helper.assertBlockProperty(placed, AleCaskBlock.BREW, Brew.MEAD);
         AleCaskBlockEntity moved = helper.getBlockEntity(placed);
         helper.assertTrue(moved.isMead() && moved.getBottles() == 5 && moved.drawOff().is(Brewing.MEAD.get()),
                 "the placed cask should still hold mead");

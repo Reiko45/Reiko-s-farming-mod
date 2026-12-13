@@ -26,6 +26,7 @@ import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
+import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import com.google.common.collect.ImmutableSet;
@@ -637,6 +638,15 @@ public final class ModRegistries {
         items.addAll(items.indexOf(SoyFoods.TOFU_PRESS_ITEM) + 1, ChocolateMaking.BLOCK_ITEMS);
         items.addAll(items.indexOf(Brewing.AGED_ALE) + 1, Brewing.MEAD_GOODS);
         items.addAll(ChocolateMaking.GOODS);
+        // The other malts after the Malt, the yeasts after the Spent Grain, the other worts after the Bucket of Wort and the other
+        // beers right after the Aged Ale. The Koji Tray right after the Ale Cask, where its rice wine settles into sake, and the
+        // rice, koji and sake right after the Aged Mead.
+        items.addAll(items.indexOf(Brewing.MALT) + 1, Brewing.MALTS);
+        items.addAll(items.indexOf(Brewing.SPENT_GRAIN) + 1, Brewing.YEASTS);
+        items.addAll(items.indexOf(Brewing.WORT_BUCKET) + 1, Brewing.WORT_BUCKETS);
+        items.addAll(items.indexOf(Brewing.AGED_ALE) + 1, Brewing.BEERS);
+        items.addAll(items.indexOf(Brewing.ALE_CASK_ITEM) + 1, SakeBrewing.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Brewing.AGED_MEAD) + 1, SakeBrewing.GOODS);
         // The winery's juices right after the Green Grape Juice, and its wines, cider and perry right after the White Wine.
         // Fruit wines of HarvestCraft 2 fruit stay out without that module, and perry without its pears.
         items.addAll(items.indexOf(Vineyard.GREEN_GRAPE_JUICE) + 1, Winery.JUICES);
@@ -720,6 +730,7 @@ public final class ModRegistries {
         ColdFrames.register(modEventBus);
         MilkingParlor.register(modEventBus);
         LlamaFleece.register(modEventBus);
+        SakeBrewing.register(modEventBus);
         Winery.bootstrap();
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
