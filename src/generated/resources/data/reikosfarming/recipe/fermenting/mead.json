@@ -1,0 +1,12 @@
+{
+  "type": "reikosfarming:fermenting",
+  "brine": true,
+  "ingredient": {
+    "tag": "reikosfarming:mead_honeys"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:mead"
+  },
+  "time": 4800
+}
