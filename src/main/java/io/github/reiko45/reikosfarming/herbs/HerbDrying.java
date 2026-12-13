@@ -85,11 +85,6 @@ public final class HerbDrying {
 
     /** Herbs and flowers that dry into Dried Herbs on a Drying Hook: everything that does on a rack, and a few more flowers. */
     public static final TagKey<Item> HANGING_HERBS = ItemTags.create(ReikosFarming.id("hanging_herbs"));
-    /**
-     * Medicine that cures a sick farm animal when it's given one. Animal care looks for this tag; the Herbal Remedy is in it,
-     * and a data pack can add more.
-     */
-    public static final TagKey<Item> ANIMAL_MEDICINE = ItemTags.create(ReikosFarming.id("animal_medicine"));
 
     private HerbDrying() {
     }

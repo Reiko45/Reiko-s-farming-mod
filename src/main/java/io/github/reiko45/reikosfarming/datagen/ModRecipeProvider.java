@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.smokehouse.SmokehouseRecipe;
@@ -513,6 +515,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         vineyard(output);
         smokehouse(output);
         chickenCoop(output);
+        ducks(output);
+        animalCare(output);
         milling(output);
         fermentation(output);
         textiles(output);
@@ -838,6 +842,65 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('G', Tags.Items.GLASS_PANES)
                 .define('W', Items.WHEAT)
                 .unlockedBy("has_egg", has(Items.EGG))
+                .save(output);
+    }
+
+    /** The Duck House, roast duck, and a cake baked with a Duck Egg. */
+    private static void ducks(RecipeOutput output) {
+        // A little plank house with a slab roof, on a raft, with wheat straw inside.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Ducks.DUCK_HOUSE_ITEM.get())
+                .pattern(" S ")
+                .pattern("PWP")
+                .pattern("SSS")
+                .define('S', ItemTags.WOODEN_SLABS)
+                .define('P', ItemTags.PLANKS)
+                .define('W', Items.WHEAT)
+                .unlockedBy("has_duck_egg", has(Ducks.DUCK_EGG.get()))
+                .unlockedBy("has_feather", has(Items.FEATHER))
+                .save(output);
+        Ingredient rawDuck = Ingredient.of(Ducks.RAW_DUCK.get());
+        var hasRawDuck = has(Ducks.RAW_DUCK.get());
+        SimpleCookingRecipeBuilder.smelting(rawDuck, RecipeCategory.FOOD, Ducks.ROAST_DUCK.get(), 0.35F, 200)
+                .unlockedBy("has_raw_duck", hasRawDuck)
+                .save(output, ReikosFarming.id("cooking/roast_duck"));
+        SimpleCookingRecipeBuilder.smoking(rawDuck, RecipeCategory.FOOD, Ducks.ROAST_DUCK.get(), 0.35F, 100)
+                .unlockedBy("has_raw_duck", hasRawDuck)
+                .save(output, ReikosFarming.id("cooking/roast_duck_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(rawDuck, RecipeCategory.FOOD, Ducks.ROAST_DUCK.get(), 0.35F, 600)
+                .unlockedBy("has_raw_duck", hasRawDuck)
+                .save(output, ReikosFarming.id("cooking/roast_duck_campfire_cooking"));
+        // Vanilla's cake asks for a hen's egg by name, so a Duck Egg gets a cake of its own.
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, Items.CAKE)
+                .pattern("MMM")
+                .pattern("SES")
+                .pattern("WWW")
+                .define('M', Items.MILK_BUCKET)
+                .define('S', Items.SUGAR)
+                .define('E', Ducks.DUCK_EGG.get())
+                .define('W', Items.WHEAT)
+                .unlockedBy("has_duck_egg", has(Ducks.DUCK_EGG.get()))
+                .save(output, ReikosFarming.id("cake_from_duck_egg"));
+    }
+
+    /** The Grooming Brush and the Animal Tonic. */
+    private static void animalCare(RecipeOutput output) {
+        // Wheat-straw bristles in a plank back, on a stick handle.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, AnimalCare.GROOMING_BRUSH.get())
+                .pattern("W")
+                .pattern("P")
+                .pattern("S")
+                .define('W', Items.WHEAT)
+                .define('P', ItemTags.PLANKS)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_wheat", has(Items.WHEAT))
+                .save(output);
+        // Two soothing bottles of honeycomb, sweet berries and kelp.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AnimalCare.ANIMAL_TONIC.get(), 2)
+                .requires(Items.GLASS_BOTTLE, 2)
+                .requires(Items.HONEYCOMB)
+                .requires(Items.SWEET_BERRIES)
+                .requires(Items.DRIED_KELP)
+                .unlockedBy("has_honeycomb", has(Items.HONEYCOMB))
                 .save(output);
     }
 

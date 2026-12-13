@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.feature;
 
+import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.livestock.Grazing;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
@@ -24,8 +25,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * so four feeds grow up a newborn),</li>
  * <li>cuts an adult's wait before it can breed again ({@code animalFeedCooldownCut}, also a quarter),</li>
  * <li>puts a ready adult in love mode, so feed breeds any of them, whatever they normally eat,</li>
- * <li>and lets a grown animal graze ({@link Grazing}): a sheared sheep grows its wool back and a
- * milked goat has milk again.</li>
+ * <li>lets a grown animal graze ({@link Grazing}): a sheared sheep grows its wool back and a
+ * milked goat has milk again,</li>
+ * <li>and is a meal for a farm animal ({@link AnimalCare}), which fills it up and cheers it up.</li>
  * </ul>
  * Wild horses, donkeys, llamas and camels must be tamed before feed puts them in love mode, the
  * same as with their own food. If none of these applies, the feed is not used.
@@ -74,6 +76,7 @@ public final class AnimalFeeding {
             int skip = (int) Math.ceil(GROWING_TIME * Config.ANIMAL_FEED_GROWTH.get());
             animal.setAge(Math.min(0, age + skip));
             celebrate(animal, false);
+            mealIfNotGrazed(animal, grazed);
             return true;
         }
         if (age > 0) {
@@ -81,6 +84,7 @@ public final class AnimalFeeding {
             int cut = (int) Math.ceil(BREEDING_WAIT * Config.ANIMAL_FEED_COOLDOWN_CUT.get());
             animal.setAge(Math.max(0, age - cut));
             celebrate(animal, false);
+            mealIfNotGrazed(animal, grazed);
             return true;
         }
         if (!animal.canFallInLove() || !isTameEnough(animal)) {
@@ -91,7 +95,15 @@ public final class AnimalFeeding {
         }
         animal.setInLove(player);
         celebrate(animal, true);
+        mealIfNotGrazed(animal, grazed);
         return true;
+    }
+
+    /** Feed is a meal for a farm animal (see {@link AnimalCare}), unless grazing already gave it one. */
+    private static void mealIfNotGrazed(Animal animal, boolean grazed) {
+        if (!grazed) {
+            AnimalCare.feed(animal, AnimalCare.MEAL);
+        }
     }
 
     /**

@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.dairy;
 
+import io.github.reiko45.reikosfarming.care.AnimalCare;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>Each plunge of the dasher (a click, or a redstone pulse) churns the milk poured in first. After
  * its recipe's number of plunges ({@link ChurningRecipe#churns()}), it turns into butter, which
  * waits in the churn until someone takes it. The churn stops while the butter waiting is a full stack.
+ * Creamy milk (silver or gold quality, from happy animals) churns into one or two more butter.
  */
 public class ButterChurnBlockEntity extends MilkMachineBlockEntity {
     private final RecipeManager.CachedCheck<SingleRecipeInput, ChurningRecipe> recipes = RecipeManager.createCheck(Dairy.CHURNING_TYPE.get());
@@ -62,8 +64,7 @@ public class ButterChurnBlockEntity extends MilkMachineBlockEntity {
         if (milk.isEmpty() || level == null) {
             return false;
         }
-        return recipeFor(milk).map(recipe -> !outputFits(recipe.value().assemble(new SingleRecipeInput(milk), level.registryAccess())))
-                .orElse(false);
+        return recipeFor(milk).map(recipe -> !outputFits(butterFrom(recipe.value(), milk))).orElse(false);
     }
 
     /**
@@ -85,7 +86,7 @@ public class ButterChurnBlockEntity extends MilkMachineBlockEntity {
             changed();
             return Result.NO_MILK;
         }
-        ItemStack butter = recipe.get().value().assemble(new SingleRecipeInput(milk), level.registryAccess());
+        ItemStack butter = butterFrom(recipe.get().value(), milk);
         if (!outputFits(butter)) {
             return Result.FULL;
         }
@@ -99,6 +100,16 @@ public class ButterChurnBlockEntity extends MilkMachineBlockEntity {
         addOutput(butter);
         changed();
         return Result.CHURNED;
+    }
+
+    /**
+     * What {@code milk} churns into: the recipe's butter, and one more for each step of creaminess (silver quality milk
+     * from a happy cow or goat gives one more, gold two more).
+     */
+    private ItemStack butterFrom(ChurningRecipe recipe, ItemStack milk) {
+        ItemStack butter = recipe.assemble(new SingleRecipeInput(milk), level.registryAccess());
+        butter.grow(AnimalCare.creaminess(milk));
+        return butter;
     }
 
     /** Puts something back in the empties slot, or drops it if it won't fit. */

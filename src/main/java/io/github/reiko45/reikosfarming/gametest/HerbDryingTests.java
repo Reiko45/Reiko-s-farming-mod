@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.gametest;
 
+import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.drying.DryingRackBlockEntity;
@@ -197,12 +199,30 @@ public final class HerbDryingTests {
     }
 
     @GameTest(template = "empty")
-    public static void herbalRemedyIsAnimalMedicine(GameTestHelper helper) {
-        helper.assertTrue(HerbDrying.ANIMAL_MEDICINE.location().equals(ReikosFarming.id("animal_medicine")),
-                "animal care looks for reikosfarming:animal_medicine");
-        helper.assertTrue(new ItemStack(HerbDrying.HERBAL_REMEDY.get()).is(HerbDrying.ANIMAL_MEDICINE), "the Herbal Remedy is animal medicine");
-        helper.assertTrue(new ItemStack(HerbDrying.HERBAL_REMEDY.get()).getCraftingRemainingItem().is(Items.GLASS_BOTTLE),
-                "the remedy hands its bottle back");
+    public static void herbalRemedyCuresSickFarmAnimals(GameTestHelper helper) {
+        helper.assertTrue(new ItemStack(HerbDrying.HERBAL_REMEDY.get()).is(AnimalCare.MEDICINE), "the Herbal Remedy is animal medicine");
+        helper.assertTrue(new ItemStack(AnimalCare.ANIMAL_TONIC.get()).is(AnimalCare.MEDICINE), "alongside the Animal Tonic");
+        if (!Config.ANIMAL_CARE.get() || !Config.ANIMAL_SICKNESS.get()) {
+            helper.succeed(); // sickness is turned off in this world's config
+            return;
+        }
+        Cow cow = helper.spawn(EntityType.COW, new BlockPos(1, 1, 1));
+        AnimalCare.setSick(cow, true);
+        cow.setHealth(cow.getMaxHealth() / 2);
+        helper.assertTrue(AnimalCare.isSick(cow), "the cow should be sick");
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(HerbDrying.HERBAL_REMEDY.get(), 2));
+        helper.assertTrue(player.interactOn(cow, InteractionHand.MAIN_HAND).consumesAction(), "a sick cow should take the remedy");
+        helper.assertFalse(AnimalCare.isSick(cow), "the remedy should cure the cow");
+        helper.assertTrue(player.getMainHandItem().is(HerbDrying.HERBAL_REMEDY.get()) && player.getMainHandItem().getCount() == 1,
+                "one remedy should be used, " + player.getMainHandItem());
+        helper.assertTrue(player.getInventory().countItem(Items.GLASS_BOTTLE) == 1, "and its bottle should come back");
+        // Curing comes first: the cure takes the dose, so the cow isn't healed by the same one.
+        helper.assertFalse(cow.hasEffect(MobEffects.REGENERATION), "one dose cures; a second one heals");
+        helper.assertTrue(player.interactOn(cow, InteractionHand.MAIN_HAND).consumesAction(), "the cured cow is still hurt, so it takes another");
+        helper.assertTrue(cow.hasEffect(MobEffects.REGENERATION), "the second dose should start healing it");
+        helper.assertTrue(player.getMainHandItem().is(Items.GLASS_BOTTLE), "the last bottle should come back in hand");
+        cow.discard();
         helper.succeed();
     }
 

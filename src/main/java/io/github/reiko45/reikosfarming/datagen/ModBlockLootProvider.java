@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
@@ -208,6 +209,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(Smokehouse.SMOKEHOUSE.get());
         dropSelf(ChickenCoop.NESTING_BOX.get());
         dropSelf(ChickenCoop.INCUBATOR.get());
+        // The eggs in a Duck House spill out too.
+        dropSelf(Ducks.DUCK_HOUSE.get());
         cheeseWheels();
 
         // A broken crate keeps what was in it, like a shulker box.

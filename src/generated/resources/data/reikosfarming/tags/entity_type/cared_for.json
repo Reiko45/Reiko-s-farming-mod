@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:cow",
+    "minecraft:mooshroom",
+    "minecraft:sheep",
+    "minecraft:goat",
+    "minecraft:chicken",
+    "minecraft:pig",
+    "reikosfarming:duck"
+  ]
+}

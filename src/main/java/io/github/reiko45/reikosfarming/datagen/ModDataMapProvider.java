@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
@@ -90,6 +91,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         }
 
         // A hen's egg hatches into a chick in an Incubator.
-        builder(ChickenCoop.HATCHES_INTO).add(Items.EGG.builtInRegistryHolder(), new ChickenCoop.Hatching(EntityType.CHICKEN), false);
+        builder(ChickenCoop.HATCHES_INTO)
+                .add(Items.EGG.builtInRegistryHolder(), new ChickenCoop.Hatching(EntityType.CHICKEN), false)
+                .add(Ducks.DUCK_EGG.getId(), new ChickenCoop.Hatching(Ducks.ENTITY.get()), false);
     }
 }

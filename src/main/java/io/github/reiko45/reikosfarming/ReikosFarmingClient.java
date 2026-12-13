@@ -21,6 +21,8 @@ import io.github.reiko45.reikosfarming.client.SmokehouseRenderer;
 import io.github.reiko45.reikosfarming.client.WaterWheelRenderer;
 import io.github.reiko45.reikosfarming.client.WindmillRenderer;
 import io.github.reiko45.reikosfarming.mill.Milling;
+import io.github.reiko45.reikosfarming.client.DuckModel;
+import io.github.reiko45.reikosfarming.client.DuckRenderer;
 import io.github.reiko45.reikosfarming.client.FarmDogModel;
 import io.github.reiko45.reikosfarming.client.FarmDogRenderer;
 import io.github.reiko45.reikosfarming.client.FarmGolemModel;
@@ -37,6 +39,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
+import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
@@ -110,6 +113,11 @@ public final class ReikosFarmingClient {
                 event.registerLayerDefinition(FarmDogModel.LAYER, FarmDogModel::createBodyLayer));
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerEntityRenderer(FarmDogs.ENTITY.get(), FarmDogRenderer::new));
+        // Ducks, in their plumage, and fluffy yellow ducklings.
+        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
+                event.registerLayerDefinition(DuckModel.LAYER, DuckModel::createBodyLayer));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerEntityRenderer(Ducks.ENTITY.get(), DuckRenderer::new));
         // The parts of the Turning Bin and the Farm Bell that move, drawn by their renderers.
         modEventBus.addListener((ModelEvent.RegisterAdditional event) -> {
             event.register(TurningBinRenderer.DRUM);

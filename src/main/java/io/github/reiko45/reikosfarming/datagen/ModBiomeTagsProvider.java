@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
@@ -23,6 +24,8 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
     protected void addTags(HolderLookup.Provider provider) {
         // Farm Dogs live wild in open grassland, where farms are.
         tag(FarmDogs.SPAWNS_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW);
+        // Ducks live by rivers and in swamps, and in the plains and woods round about.
+        tag(Ducks.SPAWNS_IN).addTag(BiomeTags.IS_RIVER).add(Biomes.SWAMP, Biomes.PLAINS, Biomes.FOREST, Biomes.BIRCH_FOREST);
         // Tea grows wild on the misty slopes of cherry groves and meadows, and in bamboo jungles; coffee in every jungle.
         tag(TeaAndCoffee.HAS_WILD_TEA_BUSHES).add(Biomes.CHERRY_GROVE, Biomes.MEADOW, Biomes.BAMBOO_JUNGLE);
         tag(TeaAndCoffee.HAS_WILD_COFFEE_BUSHES).addTag(BiomeTags.IS_JUNGLE);

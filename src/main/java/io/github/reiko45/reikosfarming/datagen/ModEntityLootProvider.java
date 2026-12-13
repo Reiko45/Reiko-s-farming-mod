@@ -1,5 +1,8 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import net.minecraft.world.level.storage.loot.functions.SmeltItemFunction;
+import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFunction;
+import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import java.util.stream.Stream;
@@ -32,11 +35,21 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F))))));
         // A Farm Dog drops nothing, as wolves don't.
         add(FarmDogs.ENTITY.get(), LootTable.lootTable());
+        // A duck drops a feather or two, and its meat (roasted, if it died on fire).
+        add(Ducks.ENTITY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.FEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Ducks.RAW_DUCK.get())
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
     }
 
     @Override
     protected Stream<EntityType<?>> getKnownEntityTypes() {
-        return Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get());
+        return Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), Ducks.ENTITY.get());
     }
 
     /** Golems are "misc" mobs, which vanilla expects to have no loot table unless it knows them. */

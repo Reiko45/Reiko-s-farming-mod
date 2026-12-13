@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.tea.BeverageBushBlock;
@@ -43,6 +44,10 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Farm Dogs in the plains and meadows, rarer than cows: a weight of 3, alone or in pairs. */
     public static final ResourceKey<BiomeModifier> FARM_DOG_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("farm_dog_spawns"));
+
+    /** Ducks by rivers, in swamps, plains and woods: a weight of 6, in twos to fours. */
+    public static final ResourceKey<BiomeModifier> DUCK_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("duck_spawns"));
 
     /** A patch of ripe wild Tea Bushes on grass. */
     public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_TEA_BUSHES =
@@ -98,6 +103,8 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 var placed = context.lookup(Registries.PLACED_FEATURE);
                 context.register(FARM_DOG_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(FarmDogs.SPAWNS_IN), new MobSpawnSettings.SpawnerData(FarmDogs.ENTITY.get(), 3, 1, 2)));
+                context.register(DUCK_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(Ducks.SPAWNS_IN), new MobSpawnSettings.SpawnerData(Ducks.ENTITY.get(), 6, 2, 4)));
                 context.register(WILD_TEA_BUSHES_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(
                         biomes.getOrThrow(TeaAndCoffee.HAS_WILD_TEA_BUSHES), HolderSet.direct(placed.getOrThrow(WILD_TEA_BUSHES_PLACED)),
                         GenerationStep.Decoration.VEGETAL_DECORATION));

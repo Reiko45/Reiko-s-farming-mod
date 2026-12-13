@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.herbs;
 
+import io.github.reiko45.reikosfarming.care.AnimalCare;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,7 +24,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 /**
  * A Herbal Remedy: a bottle of chamomile and herbs steeped in water, given to farm animals.
  *
- * <p>It's in {@code reikosfarming:animal_medicine}, so it cures a sick animal (animal care listens for that tag and goes first).
+ * <p>It's in {@link AnimalCare#MEDICINE}, so it cures a sick animal (animal care listens for that tag and goes first).
  * Given to an animal that's hurt, it heals it over ten seconds (see {@link #onEntityInteract}). Either way the bottle comes back.
  */
 public class HerbalRemedyItem extends Item {
@@ -36,7 +37,7 @@ public class HerbalRemedyItem extends Item {
 
     /**
      * Gives the remedy in a player's hand to a hurt farm animal they right-click. Listens at low priority and skips a cancelled
-     * interaction, so animal care's cure for a sick animal (which takes any {@code reikosfarming:animal_medicine}) goes first.
+     * interaction, so animal care's cure for a sick animal (which takes anything in {@link AnimalCare#MEDICINE}) goes first.
      * It runs before the animal's own interaction, which also lets the bottle go back in the hand: given through
      * {@code interactLivingEntity}, vanilla would empty the hand after the last remedy was used.
      */
