@@ -555,6 +555,35 @@ A wooden press with an iron screw that makes whole wheels of cheese to age.
 - Broken, a wheel keeps its stage and wax, and a cut wheel drops its slices.
 - Recipe: sticks and an iron ingot over planks (`RIR` / `R R` / `PPP`), unlocked by a milk bucket.
 
+### Milking Machine
+
+A steel milk pail with a pulsator, a hose and four teat cups, that milks a pen of cows and goats by
+itself.
+
+- Right-click with empty buckets or glass bottles to load it (up to 16 of each). Every 3 seconds
+  (`milkingMachineInterval`) it milks the nearest grown cow, mooshroom or goat within 4 blocks
+  (`milkingMachineRadius`) on its own level or one up or down: a bucket of milk into a bucket, or four
+  Milk Bottles (Goat Milk Bottles from a goat) into four glass bottles. Buckets go first. You see the
+  hose reach out to the animal, which stands still while it's milked.
+- The milk goes into whatever is under it (a chest, hopper, Butter Churn or Cheese Press), or waits
+  in the machine (9 stacks); the cans beside the pail fill up as it does. When it runs out of empties
+  it takes them from what's under it, so on top of a Cheese Press it keeps pressing cheese.
+- A cow it milked rests for five minutes (`cowMilkRestTime`, 0 to turn it off) before it milks her
+  again, and a goat waits for its milk to come back, as after hand milking. Animal Feed from a
+  [Feeding Trough](#feeding-trough) or by hand ends both at once. Milking by hand is as it always was.
+- With animal care on, sick animals give nothing, and happy ones silver or gold quality milk, as by
+  hand. Milk it makes goes in the nearest farmer's [Farm Ledger](#farm-ledger).
+- Right-click with an empty hand to take the milk out, or to see how many empties are left and how
+  many animals are ready. Sneak-right-click takes the empties back. Hoppers and pipes put empties in
+  and take milk out; comparators read how full it is. Broken, it drops what's in it. The entity type
+  tag `reikosfarming:milking_machine_milks` says which animals it milks.
+- A Milk Bottle drinks like milk (it clears effects) and gives the bottle back. A bucket of milk and
+  four glass bottles make four bottles, and four bottles fill a bucket. They're in `c:milk` and
+  `c:drinks/milk`, so HarvestCraft 2's milk recipes take them, and with Food Core a bottle crafts into
+  two Fresh Milk.
+- Recipe: dried kelp, a piston and dried kelp over an iron ingot, a bucket and an iron ingot
+  (`KPK` / `IBI`), unlocked by a milk bucket.
+
 ### Windmill and Grain Mill
 
 A windmill on a tower whose sails turn a pair of millstones at its foot, grinding wheat into flour.
@@ -717,6 +746,25 @@ An upright wooden loom with a white warp, for weaving fibre into cloth.
   drops what's on it.
 - Linen and Cotton Cloth are in `reikosfarming:cloth`. Eight sticks around a cloth make a Painting.
 - Recipe: planks around a stick and a string (`PRP` / `PSP` / `P P`), unlocked by fibre.
+
+### Llama fiber
+
+Llamas grow a soft fleece to shear.
+
+- Shear a grown llama (or trader llama) for 2 to 4 Llama Fiber in its own color: cream and white
+  llamas give natural fiber, brown and gray ones brown and gray fiber. A
+  Shearing Station shears llamas too. Shearing doesn't anger an untamed llama.
+- A shorn llama looks trim until its fleece grows back: by itself in ten minutes
+  (`llamaFleeceRegrowTime`), or at once with a hay bale from your hand or a feed from a
+  [Feeding Trough](#feeding-trough). Babies have no fleece yet.
+- Llamas are farm animals now (animal care): they get hungry and eat wheat and hay bales from your
+  hand, a sick llama grows no fleece, and a happy one gives one more fiber (very happy, two).
+  Fiber goes in the shearer's [Farm Ledger](#farm-ledger).
+- The [Weaving Loom](#weaving-loom) weaves two fiber into a Llama Cloth of the same color. Llama
+  Cloth is in `reikosfarming:cloth`, so it makes paintings, Harvest Sacks, banners and beds.
+- The [Dye Vat](#dye-crops-and-the-dye-vat) dyes fiber and cloth, and four fiber of one color craft
+  into a block of wool of that color (natural fiber makes white wool).
+- The entity type tag `reikosfarming:fleecy_llamas` says which animals grow fleece.
 
 ### Rope
 

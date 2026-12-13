@@ -3,6 +3,7 @@
     "#reikosfarming:cloth",
     "reikosfarming:harvest_sack",
     "#minecraft:wool",
-    "#minecraft:wool_carpets"
+    "#minecraft:wool_carpets",
+    "reikosfarming:llama_fiber"
   ]
 }

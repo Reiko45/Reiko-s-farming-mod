@@ -12,6 +12,8 @@ import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.llama.LlamaFleece;
+import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
@@ -153,6 +155,9 @@ public final class ModItemModelProvider extends ItemModelProvider {
         Sericulture.CROPS.forEach(item -> basicItem(item.get()));
         Sericulture.GOODS.forEach(item -> basicItem(item.get()));
         SoyFoods.GOODS.forEach(item -> basicItem(item.get()));
+        // Milk and goat milk in bottles, and Llama Fiber and Llama Cloth (both take their colour on layer 0, like Linen).
+        MilkingParlor.GOODS.forEach(item -> basicItem(item.get()));
+        LlamaFleece.GOODS.forEach(item -> basicItem(item.get()));
         // Tea and coffee cuttings, leaves, cherries, beans and cups; molasses and its cookies.
         TeaAndCoffee.CROPS.forEach(item -> basicItem(item.get()));
         TeaAndCoffee.GOODS.forEach(item -> basicItem(item.get()));

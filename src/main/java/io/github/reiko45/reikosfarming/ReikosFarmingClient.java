@@ -20,6 +20,9 @@ import io.github.reiko45.reikosfarming.compost.Composting;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import io.github.reiko45.reikosfarming.textiles.HarvestSackItem;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.llama.LlamaFleece;
+import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
+import io.github.reiko45.reikosfarming.client.MilkingMachineRenderer;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.client.CellarShelfRenderer;
@@ -158,6 +161,9 @@ public final class ReikosFarmingClient {
         modEventBus.addListener((RegisterMenuScreensEvent event) -> event.register(Canning.CANNING_STOVE_MENU.get(), CanningStoveScreen::new));
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerBlockEntityRenderer(Pantry.PANTRY_SHELF_BLOCK_ENTITY.get(), PantryShelfRenderer::new));
+        // A Milking Machine's hose, out to the animal it's milking.
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerBlockEntityRenderer(MilkingParlor.MILKING_MACHINE_BLOCK_ENTITY.get(), MilkingMachineRenderer::new));
         // The Spore Jar shows which spores it holds.
         modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(ReikosFarmingClient::registerItemProperties));
         // Compost Tea is see-through like water.
@@ -200,7 +206,7 @@ public final class ReikosFarmingClient {
             DyeColor color = Dyeing.colorOf(stack);
             return tintIndex == 0 && color != null ? FastColor.ARGB32.opaque(color.getTextureDiffuseColor()) : -1;
         }, Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get(), Textiles.WOOLEN_CLOTH.get(), Sericulture.SILK_CLOTH.get(),
-                Textiles.HARVEST_SACK.get());
+                Textiles.HARVEST_SACK.get(), LlamaFleece.LLAMA_FIBER.get(), LlamaFleece.LLAMA_CLOTH.get());
         event.getBlockColors().register((state, level, pos, tintIndex) -> {
             if (state.getValue(DyeVatBlock.DYED)) {
                 return state.getValue(DyeVatBlock.COLOR).getTextureDiffuseColor();

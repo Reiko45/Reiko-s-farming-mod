@@ -1,6 +1,8 @@
 {
   "values": [
     "reikosfarming:goat_milk_bucket",
+    "reikosfarming:milk_bottle",
+    "reikosfarming:goat_milk_bottle",
     "reikosfarming:soy_milk"
   ]
 }

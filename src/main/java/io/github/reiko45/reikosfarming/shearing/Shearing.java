@@ -21,9 +21,9 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
- * The Shearing Station: a wool bin with a pair of shears on a hook, which shears the grown sheep
- * around it by itself and drops their wool into whatever is under it (a chest, a hopper, a Weaving
- * Loom or a Dye Vat), or keeps it in its bin.
+ * The Shearing Station: a wool bin with a pair of shears on a hook, which shears the grown sheep (and
+ * llamas) around it by itself and drops their wool (and fiber) into whatever is under it (a chest, a
+ * hopper, a Weaving Loom or a Dye Vat), or keeps it in its bin.
  *
  * <p>Sheared sheep grow their wool back by eating grass, or right away by grazing at a Feeding
  * Trough, so a pen with a trough and a station keeps giving wool with no grass in it.
@@ -44,7 +44,7 @@ public final class Shearing {
             ModRegistries.BLOCK_ENTITY_TYPES.register("shearing_station",
                     () -> BlockEntityType.Builder.of(ShearingStationBlockEntity::new, SHEARING_STATION.get()).build(null));
 
-    /** Animals a Shearing Station shears: sheep. Packs can add other mods' woolly animals. */
+    /** Animals a Shearing Station shears: sheep and llamas. Packs can add other mods' woolly animals. */
     public static final TagKey<EntityType<?>> SHEARS = TagKey.create(Registries.ENTITY_TYPE, ReikosFarming.id("shearing_station_shears"));
 
     private Shearing() {

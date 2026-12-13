@@ -36,6 +36,7 @@ import io.github.reiko45.reikosfarming.dairy.AgedCheeseWheelBlock;
 import io.github.reiko45.reikosfarming.dairy.CheeseWheelBlock;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.shearing.Shearing;
+import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
@@ -238,6 +239,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(Dairy.CHEESE_PRESS.get());
         // The Shearing Station drops itself; its shears and wool spill out (see ShearingStationBlock.onRemove).
         dropSelf(Shearing.SHEARING_STATION.get());
+        // The Milking Machine drops itself; its empties and milk spill out (see MilkingMachineBlock.onRemove).
+        dropSelf(MilkingParlor.MILKING_MACHINE.get());
         // What hangs in a Smokehouse, the eggs in a Nesting Box and the eggs in an Incubator spill out.
         dropSelf(Smokehouse.SMOKEHOUSE.get());
         dropSelf(ChickenCoop.NESTING_BOX.get());

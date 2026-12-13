@@ -108,6 +108,8 @@ import io.github.reiko45.reikosfarming.dairy.CheesePressBlock;
 import io.github.reiko45.reikosfarming.dairy.CheeseWheelBlock;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.shearing.Shearing;
+import io.github.reiko45.reikosfarming.parlor.MilkingMachineBlock;
+import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.shearing.ShearingStationBlock;
 import net.minecraft.world.level.block.Block;
 import io.github.reiko45.reikosfarming.drying.Drying;
@@ -356,6 +358,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         cheesePress();
         cheeseWheels();
         shearingStation();
+        milkingMachine();
         fishFeeder();
         indoorFarming();
         compostTea();
@@ -846,6 +849,60 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .rotationY(yRotation(state.getValue(ShearingStationBlock.FACING)))
                 .build());
         simpleBlockItem(Shearing.SHEARING_STATION.get(), models[1][1]);
+    }
+
+    /**
+     * Milking Machine: a steel bucket milker. A pail with a rim and a lid, a pulsator on the lid, and a black hose from the
+     * pulsator down the front to the claw, with its four teat cups hanging under it. Milk cans stand beside the pail when milk
+     * is waiting: one, and a second on the other side when the machine is full. Built facing north (the cups at the front)
+     * and turned to face the player who placed it.
+     */
+    private void milkingMachine() {
+        ModelFile[] models = new ModelFile[3];
+        for (int milk = 0; milk < 3; milk++) {
+            var machine = models().getBuilder("milking_machine" + (milk > 0 ? "_milk" + milk : ""))
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", modLoc("block/milking_machine_steel"))
+                    .texture("steel", modLoc("block/milking_machine_steel"))
+                    .texture("pulsator", modLoc("block/milking_machine_pulsator"))
+                    .texture("rubber", modLoc("block/milking_machine_rubber"))
+                    .texture("can", modLoc("block/milk_can"));
+            // The pail, its rolled rim and its lid, with the pulsator on top.
+            box(machine, 4, 0, 6, 12, 10, 14, "#steel");
+            box(machine, 3.5F, 9, 5.5F, 12.5F, 10.5F, 14.5F, "#steel");
+            box(machine, 4.5F, 10.5F, 6.5F, 11.5F, 11.5F, 13.5F, "#steel");
+            box(machine, 6, 11.5F, 8, 10, 14, 11, "#pulsator");
+            // The hose: out of the pulsator's front, then down in front of the pail to the claw.
+            box(machine, 7.5F, 12, 5.5F, 8.5F, 13, 8, "#rubber");
+            box(machine, 7.5F, 6, 4.5F, 8.5F, 13, 5.5F, "#rubber");
+            // The claw, and the four teat cups hanging from it.
+            box(machine, 6.5F, 4.5F, 3, 9.5F, 6, 6, "#steel");
+            for (float x : new float[] {6.5F, 8.5F}) {
+                for (float z : new float[] {3, 5}) {
+                    box(machine, x, 1, z, x + 1, 4.5F, z + 1, "#steel");
+                }
+            }
+            if (milk >= 1) {
+                milkCan(machine, 0.25F);
+            }
+            if (milk >= 2) {
+                milkCan(machine, 12.25F);
+            }
+            models[milk] = machine;
+        }
+        getVariantBuilder(MilkingParlor.MILKING_MACHINE.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models[state.getValue(MilkingMachineBlock.MILK)])
+                .rotationY(yRotation(state.getValue(MilkingMachineBlock.FACING)))
+                .build());
+        simpleBlockItem(MilkingParlor.MILKING_MACHINE.get(), models[1]);
+    }
+
+    /** A milk can beside the Milking Machine's pail, its body 3.5 pixels wide from {@code x}: body, shoulder, neck and lid. */
+    private static void milkCan(BlockModelBuilder model, float x) {
+        box(model, x, 0, 9.75F, x + 3.5F, 6, 13.25F, "#can");
+        box(model, x + 0.5F, 6, 10.25F, x + 3, 7, 12.75F, "#can");
+        box(model, x + 1, 7, 10.75F, x + 2.5F, 7.5F, 12.25F, "#can");
+        box(model, x + 0.75F, 7.5F, 10.5F, x + 2.75F, 8.5F, 12.5F, "#steel");
     }
 
     /**

@@ -1,5 +1,7 @@
 {
   "values": [
-    "minecraft:sheep"
+    "minecraft:sheep",
+    "minecraft:llama",
+    "minecraft:trader_llama"
   ]
 }

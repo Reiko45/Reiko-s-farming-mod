@@ -12,7 +12,8 @@
         "reikosfarming:linen",
         "reikosfarming:cotton_cloth",
         "reikosfarming:woolen_cloth",
-        "reikosfarming:silk_cloth"
+        "reikosfarming:silk_cloth",
+        "reikosfarming:llama_cloth"
       ]
     },
     "P": {

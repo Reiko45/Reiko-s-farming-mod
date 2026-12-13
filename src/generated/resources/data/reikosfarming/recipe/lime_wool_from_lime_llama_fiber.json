@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "wool_from_llama_fiber",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "lime"
+      },
+      "items": "reikosfarming:llama_fiber"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "lime"
+      },
+      "items": "reikosfarming:llama_fiber"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "lime"
+      },
+      "items": "reikosfarming:llama_fiber"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "lime"
+      },
+      "items": "reikosfarming:llama_fiber"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:lime_wool"
+  }
+}

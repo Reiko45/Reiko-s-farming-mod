@@ -8,10 +8,12 @@
     "BeehiveBlockEntityMixin",
     "ChickenMixin",
     "EntityMixin",
+    "LlamaMixin",
     "SheepMixin"
   ],
   "client": [
-    "client.LevelRendererMixin"
+    "client.LevelRendererMixin",
+    "client.LlamaModelMixin"
   ],
   "injectors": {
     "defaultRequire": 1
