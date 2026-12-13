@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
@@ -227,6 +228,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ChickenCoop.INCUBATOR.get());
         // The eggs in a Duck House spill out too.
         dropSelf(Ducks.DUCK_HOUSE.get());
+        // The fur in a Rabbit Hutch spills out as well.
+        dropSelf(RabbitHutches.RABBIT_HUTCH.get());
         // The drinks and the ice in an Ice Box, what's in an Ice Cream Maker and the catch and bait in a Fish Trap spill out.
         dropSelf(IceHouse.ICE_BOX.get());
         dropSelf(IceHouse.ICE_CREAM_MAKER.get());

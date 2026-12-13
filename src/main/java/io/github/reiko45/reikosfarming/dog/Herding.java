@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.dog;
 
+import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import java.util.EnumSet;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -48,7 +49,7 @@ public final class Herding {
         if (mob.getType().is(FarmDogs.CHASES) && !SCARED.containsKey(mob)) {
             boolean rabbit = mob instanceof Rabbit; // rabbits hop, and run at their own speeds
             mob.goalSelector.addGoal(3, new AvoidEntityGoal<>(mob, FarmDogEntity.class, 10.0F, rabbit ? 2.2 : 1.3, rabbit ? 2.2 : 1.6,
-                    dog -> dog instanceof FarmDogEntity farmDog && farmDog.isWorking()));
+                    dog -> dog instanceof FarmDogEntity farmDog && farmDog.isWorking() && !RabbitHutches.isKept(mob)));
             SCARED.put(mob, Long.MIN_VALUE);
         }
     }

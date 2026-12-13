@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.dog;
 
+import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.disease.Affliction;
 import io.github.reiko45.reikosfarming.disease.CropDiseases;
 import io.github.reiko45.reikosfarming.disease.CropHealth;
@@ -343,12 +344,13 @@ public class FarmDogEntity extends TamableAnimal {
         return strays;
     }
 
-    /** Rabbits and foxes in its field that aren't kept in a pen, nearest it first. */
+    /** Rabbits and foxes in its field that aren't kept in a pen or at a Rabbit Hutch, nearest it first. */
     public List<PathfinderMob> pests(List<Pens.Pen> pens) {
         List<PathfinderMob> pests = new ArrayList<>(level().getEntitiesOfClass(PathfinderMob.class, field(),
                 mob -> mob.isAlive() && mob.getType().is(FarmDogs.CHASES) && !mob.isLeashed() && !mob.isPassenger() && !isIgnored(mob)
                         && !(mob instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null)));
-        pests.removeIf(mob -> isPenned(mob, pens));
+        // Rabbits penned, or living at a Rabbit Hutch, are kept on purpose: only wild ones are chased off.
+        pests.removeIf(mob -> isPenned(mob, pens) || RabbitHutches.isKept(mob));
         pests.sort(Comparator.comparingDouble(this::distanceToSqr));
         return pests;
     }

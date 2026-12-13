@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,fur=false": {
+      "model": "reikosfarming:block/rabbit_hutch",
+      "y": 90
+    },
+    "facing=east,fur=true": {
+      "model": "reikosfarming:block/rabbit_hutch_fur",
+      "y": 90
+    },
+    "facing=north,fur=false": {
+      "model": "reikosfarming:block/rabbit_hutch"
+    },
+    "facing=north,fur=true": {
+      "model": "reikosfarming:block/rabbit_hutch_fur"
+    },
+    "facing=south,fur=false": {
+      "model": "reikosfarming:block/rabbit_hutch",
+      "y": 180
+    },
+    "facing=south,fur=true": {
+      "model": "reikosfarming:block/rabbit_hutch_fur",
+      "y": 180
+    },
+    "facing=west,fur=false": {
+      "model": "reikosfarming:block/rabbit_hutch",
+      "y": 270
+    },
+    "facing=west,fur=true": {
+      "model": "reikosfarming:block/rabbit_hutch_fur",
+      "y": 270
+    }
+  }
+}

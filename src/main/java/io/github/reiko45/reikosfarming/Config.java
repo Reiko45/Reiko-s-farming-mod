@@ -101,6 +101,25 @@ public final class Config {
                     "0.1 means one usually moves in within ten minutes. 0 turns it off.")
             .defineInRange("apiaryBeeChance", 0.1, 0.0, 1.0);
 
+    public static final ModConfigSpec.DoubleValue ROYAL_JELLY_CHANCE = BUILDER
+            .comment("Chance that a Hive Frame in an Apiary has Royal Jelly on it when it fills with honey.",
+                    "Royal Jelly makes a bee into a Bee Queen, and an Apiary with a queen raises young queens on it.")
+            .defineInRange("royalJellyChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue QUEEN_REARING_TIME = BUILDER
+            .comment("Ticks an Apiary's bees take to raise a young queen on Royal Jelly. 6000 is five minutes.")
+            .defineInRange("queenRearingTime", 6000, 20, 240000);
+
+    public static final ModConfigSpec.DoubleValue QUEEN_MUTATION_CHANCE = BUILDER
+            .comment("Chance, for each of a young queen's traits (pollination and honey), that she comes out one better than the",
+                    "better of her mother and the drones' queen. Otherwise she takes the trait from one of them.")
+            .defineInRange("queenMutationChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue QUEEN_DRONE_RADIUS = BUILDER
+            .comment("How far, in blocks, the drones of another Apiary's queen fly to father a young queen being raised.",
+                    "With no queen this close, wild drones father her.")
+            .defineInRange("queenDroneRadius", 16, 1, 64);
+
     public static final ModConfigSpec.IntValue MUSHROOM_MAX_LIGHT = BUILDER
             .comment("Mushrooms on a Mushroom Bed grow only at this light level or darker. Open sky counts as light 15 by day",
                     "and by night, so a bed needs a roof over it, like a cellar. Torches give 14 next to them, 1 less each block away.")
@@ -588,6 +607,19 @@ public final class Config {
     public static final ModConfigSpec.IntValue DUCK_PEST_RADIUS = BUILDER
             .comment("How far a duck looks for crops with bugs on them to eat the bugs off, in blocks.")
             .defineInRange("duckPestRadius", 8, 2, 16);
+
+    public static final ModConfigSpec.IntValue HUTCH_RADIUS = BUILDER
+            .comment("How far from a Rabbit Hutch rabbits live at it, in blocks. Rabbits that live at a hutch stay this close to it,",
+                    "and the Farm Dog leaves them alone.")
+            .defineInRange("hutchRadius", 6, 2, 16);
+
+    public static final ModConfigSpec.IntValue HUTCH_FUR_TIME = BUILDER
+            .comment("Ticks between the times the rabbits that live at a Rabbit Hutch shed their fur in it. 6000 is five minutes.")
+            .defineInRange("hutchFurTime", 6000, 100, 240000);
+
+    public static final ModConfigSpec.IntValue HUTCH_RABBITS = BUILDER
+            .comment("How many grown rabbits a Rabbit Hutch has room for: only this many of the rabbits that live there leave fur in it.")
+            .defineInRange("hutchRabbits", 4, 1, 16);
 
     public static final ModConfigSpec.IntValue ICE_BOX_CAPACITY = BUILDER
             .comment("How many blocks of ice an Ice Box holds. Packed ice counts as 9 blocks, blue ice as 81.")

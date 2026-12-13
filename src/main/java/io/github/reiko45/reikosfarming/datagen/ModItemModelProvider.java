@@ -17,6 +17,8 @@ import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.BeeProducts;
+import io.github.reiko45.reikosfarming.bees.BeeQueens;
+import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.catalog.SeedCatalog;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
@@ -107,6 +109,8 @@ public final class ModItemModelProvider extends ItemModelProvider {
         ScarecrowOutfits.ALL.forEach(outfit -> basicItem(outfit.get()));
         basicItem(BeeProducts.BEESWAX.get());
         basicItem(BeeProducts.BEESWAX_CANDLE_ITEM.get());
+        BeeQueens.ITEMS.forEach(item -> basicItem(item.get()));
+        RabbitHutches.GOODS.forEach(item -> basicItem(item.get()));
         basicItem(Dairy.BUTTER.get());
         basicItem(Dairy.AGED_CHEESE.get());
         basicItem(Dairy.GOAT_CHEESE.get());
