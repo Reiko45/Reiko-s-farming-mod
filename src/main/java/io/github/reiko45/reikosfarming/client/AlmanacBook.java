@@ -211,6 +211,8 @@ public final class AlmanacBook {
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.distillery")) + 1,
                 List.of(Component.translatable(KEY + "tools.drink_quality"), Component.translatable(KEY + "tools.liqueurs"),
                         Component.translatable(KEY + "tools.cocktails")));
+        // Sake right after mead: its rice wine ferments in the crock and settles in the Ale Cask.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.mead")) + 1, Component.translatable(KEY + "tools.sake"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

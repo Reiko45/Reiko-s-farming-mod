@@ -1,5 +1,13 @@
 {
   "variants": {
+    "facing=east,look=black_wort": {
+      "model": "reikosfarming:block/brew_kettle_black_wort",
+      "y": 90
+    },
+    "facing=east,look=dark_wort": {
+      "model": "reikosfarming:block/brew_kettle_dark_wort",
+      "y": 90
+    },
     "facing=east,look=empty": {
       "model": "reikosfarming:block/brew_kettle",
       "y": 90
@@ -12,9 +20,19 @@
       "model": "reikosfarming:block/brew_kettle_water",
       "y": 90
     },
+    "facing=east,look=wheat_wort": {
+      "model": "reikosfarming:block/brew_kettle_wheat_wort",
+      "y": 90
+    },
     "facing=east,look=wort": {
       "model": "reikosfarming:block/brew_kettle_wort",
       "y": 90
+    },
+    "facing=north,look=black_wort": {
+      "model": "reikosfarming:block/brew_kettle_black_wort"
+    },
+    "facing=north,look=dark_wort": {
+      "model": "reikosfarming:block/brew_kettle_dark_wort"
     },
     "facing=north,look=empty": {
       "model": "reikosfarming:block/brew_kettle"
@@ -25,8 +43,19 @@
     "facing=north,look=water": {
       "model": "reikosfarming:block/brew_kettle_water"
     },
+    "facing=north,look=wheat_wort": {
+      "model": "reikosfarming:block/brew_kettle_wheat_wort"
+    },
     "facing=north,look=wort": {
       "model": "reikosfarming:block/brew_kettle_wort"
+    },
+    "facing=south,look=black_wort": {
+      "model": "reikosfarming:block/brew_kettle_black_wort",
+      "y": 180
+    },
+    "facing=south,look=dark_wort": {
+      "model": "reikosfarming:block/brew_kettle_dark_wort",
+      "y": 180
     },
     "facing=south,look=empty": {
       "model": "reikosfarming:block/brew_kettle",
@@ -40,9 +69,21 @@
       "model": "reikosfarming:block/brew_kettle_water",
       "y": 180
     },
+    "facing=south,look=wheat_wort": {
+      "model": "reikosfarming:block/brew_kettle_wheat_wort",
+      "y": 180
+    },
     "facing=south,look=wort": {
       "model": "reikosfarming:block/brew_kettle_wort",
       "y": 180
+    },
+    "facing=west,look=black_wort": {
+      "model": "reikosfarming:block/brew_kettle_black_wort",
+      "y": 270
+    },
+    "facing=west,look=dark_wort": {
+      "model": "reikosfarming:block/brew_kettle_dark_wort",
+      "y": 270
     },
     "facing=west,look=empty": {
       "model": "reikosfarming:block/brew_kettle",
@@ -54,6 +95,10 @@
     },
     "facing=west,look=water": {
       "model": "reikosfarming:block/brew_kettle_water",
+      "y": 270
+    },
+    "facing=west,look=wheat_wort": {
+      "model": "reikosfarming:block/brew_kettle_wheat_wort",
       "y": 270
     },
     "facing=west,look=wort": {

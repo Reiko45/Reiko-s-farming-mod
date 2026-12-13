@@ -420,13 +420,16 @@
     }
   ],
   "textures": {
+    "black_wort": "reikosfarming:block/brew_kettle_black_wort",
     "copper": "minecraft:block/copper_block",
+    "dark_wort": "reikosfarming:block/brew_kettle_dark_wort",
     "inside": "minecraft:block/exposed_copper",
     "iron": "minecraft:block/anvil",
     "mash": "reikosfarming:block/brew_kettle_mash",
     "particle": "minecraft:block/copper_block",
     "rim": "minecraft:block/cut_copper",
     "water": "reikosfarming:block/brew_kettle_water",
+    "wheat_wort": "reikosfarming:block/brew_kettle_wheat_wort",
     "wort": "reikosfarming:block/brew_kettle_wort"
   }
 }

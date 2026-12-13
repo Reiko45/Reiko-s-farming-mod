@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,look=covered": {
+      "model": "reikosfarming:block/koji_tray_covered",
+      "y": 90
+    },
+    "facing=east,look=empty": {
+      "model": "reikosfarming:block/koji_tray",
+      "y": 90
+    },
+    "facing=east,look=koji": {
+      "model": "reikosfarming:block/koji_tray_koji",
+      "y": 90
+    },
+    "facing=east,look=rice": {
+      "model": "reikosfarming:block/koji_tray_rice",
+      "y": 90
+    },
+    "facing=north,look=covered": {
+      "model": "reikosfarming:block/koji_tray_covered"
+    },
+    "facing=north,look=empty": {
+      "model": "reikosfarming:block/koji_tray"
+    },
+    "facing=north,look=koji": {
+      "model": "reikosfarming:block/koji_tray_koji"
+    },
+    "facing=north,look=rice": {
+      "model": "reikosfarming:block/koji_tray_rice"
+    },
+    "facing=south,look=covered": {
+      "model": "reikosfarming:block/koji_tray_covered",
+      "y": 180
+    },
+    "facing=south,look=empty": {
+      "model": "reikosfarming:block/koji_tray",
+      "y": 180
+    },
+    "facing=south,look=koji": {
+      "model": "reikosfarming:block/koji_tray_koji",
+      "y": 180
+    },
+    "facing=south,look=rice": {
+      "model": "reikosfarming:block/koji_tray_rice",
+      "y": 180
+    },
+    "facing=west,look=covered": {
+      "model": "reikosfarming:block/koji_tray_covered",
+      "y": 270
+    },
+    "facing=west,look=empty": {
+      "model": "reikosfarming:block/koji_tray",
+      "y": 270
+    },
+    "facing=west,look=koji": {
+      "model": "reikosfarming:block/koji_tray_koji",
+      "y": 270
+    },
+    "facing=west,look=rice": {
+      "model": "reikosfarming:block/koji_tray_rice",
+      "y": 270
+    }
+  }
+}

@@ -62,6 +62,7 @@ import io.github.reiko45.reikosfarming.icehouse.IceHouse;
 import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.pantry.Pantry;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.coldframe.ColdFrames;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
 import net.minecraft.core.HolderLookup;
@@ -265,6 +266,9 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // Corn gives corn back, like carrots. The Corn Crib drops itself and spills its corn (see its onRemove); the Cold Frame
         // drops itself, and its crop pops off.
         beanCrop(CornDrying.CORN_CROP.get(), CornDrying.CORN.get());
+        // Rice gives rice back, like wheat gives seeds and wheat in one. The Koji Tray drops itself and spills what's on it.
+        beanCrop(SakeBrewing.RICE_CROP.get(), SakeBrewing.RICE.get());
+        dropSelf(SakeBrewing.KOJI_TRAY.get());
         dropSelf(CornDrying.CORN_CRIB.get());
         dropSelf(ColdFrames.COLD_FRAME.get());
         dropSelf(FishTraps.FISH_TRAP.get());

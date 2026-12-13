@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_koji_starter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:koji_starters"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_steamed_rice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:steamed_rice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:koji_tray"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_steamed_rice",
+      "has_koji_starter"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:koji_tray"
+    ]
+  }
+}
