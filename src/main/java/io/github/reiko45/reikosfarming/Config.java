@@ -436,8 +436,8 @@ public final class Config {
             .defineInRange("rootCellarMinEarth", 0.5, 0.0, 1.0);
 
     public static final ModConfigSpec.DoubleValue ROOT_CELLAR_AGING_SPEED = BUILDER
-            .comment("How many times as fast Cheese Wheels age and Fermentation Crocks ferment in a root cellar, on top of",
-                    "the boost any dark place gives them.")
+            .comment("How many times as fast Cheese Wheels age, Fermentation Crocks ferment and Ale Casks ferment and age in a",
+                    "root cellar, on top of the boost any dark place gives them.")
             .defineInRange("rootCellarAgingSpeed", 2.0, 1.0, 16.0);
 
     public static final ModConfigSpec.IntValue ROOT_CELLAR_CURE_TIME = BUILDER
@@ -470,6 +470,51 @@ public final class Config {
     public static final ModConfigSpec.IntValue OIL_PRESS_HAND_TURNS = BUILDER
             .comment("Right-clicks it takes to press one batch in an Oil Press by hand, with no Windmill turning it.")
             .defineInRange("oilPressHandTurns", 8, 1, 64);
+
+    public static final ModConfigSpec.DoubleValue BEVERAGE_BUSH_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each time a Tea Bush or Coffee Bush gets a random tick (about once a minute), that it grows a stage.",
+                    "A picked bush grows one stage to ripen again. 0.2 is a sweet berry bush's pace.")
+            .defineInRange("beverageBushGrowthChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue CAFFEINE_EFFECTS = BUILDER
+            .comment("Whether a cup of tea gives Haste for a minute, and a cup of coffee Haste and Speed for a minute and a half.",
+                    "Counts every drink in the item tags reikosfarming:tea_drinks and reikosfarming:coffee_drinks, HarvestCraft's too.")
+            .define("caffeineEffects", true);
+
+    public static final ModConfigSpec.IntValue CANE_PRESS_TIME = BUILDER
+            .comment("Ticks a Cane Press takes to press one batch (two sugar cane into three Sugar and a Molasses) with a Windmill",
+                    "turning it at full speed, like a Grain Mill.")
+            .defineInRange("canePressTime", 200, 1, 6000);
+
+    public static final ModConfigSpec.IntValue CANE_PRESS_HAND_TURNS = BUILDER
+            .comment("Right-clicks it takes to press one batch in a Cane Press by hand, with no Windmill turning it.")
+            .defineInRange("canePressHandTurns", 8, 1, 64);
+    public static final ModConfigSpec.DoubleValue WILD_HOP_CHANCE = BUILDER
+            .comment("Chance that breaking a fern (without shears) drops some hops to plant on a Trellis. 0 turns it off.")
+            .defineInRange("wildHopChance", 0.08, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue BREW_KETTLE_TIME = BUILDER
+            .comment("Ticks a Brew Kettle over a fire takes to boil a bucket of water, Malt and Hops into a bucket of wort.")
+            .defineInRange("brewKettleTime", 600, 1, 72000);
+
+    public static final ModConfigSpec.IntValue ALE_CASK_CAPACITY = BUILDER
+            .comment("How many buckets of wort an Ale Cask holds. Each bucket fills four bottles of ale.")
+            .defineInRange("aleCaskCapacity", 4, 1, 16);
+
+    public static final ModConfigSpec.IntValue ALE_FERMENT_TIME = BUILDER
+            .comment("Ticks wort takes to ferment into Ale in an Ale Cask (2400 is two minutes). Twice as fast in the dark,",
+                    "and faster again in a root cellar (rootCellarAgingSpeed).")
+            .defineInRange("aleFermentTime", 2400, 1, 240000);
+
+    public static final ModConfigSpec.IntValue ALE_AGING_TIME = BUILDER
+            .comment("Ticks Ale then takes to age into Aged Ale in its cask (7200 is six minutes). Twice as fast in the dark,",
+                    "and faster again in a root cellar (rootCellarAgingSpeed).")
+            .defineInRange("aleAgingTime", 7200, 1, 240000);
+
+    public static final ModConfigSpec.IntValue CASK_CELLAR_MAX_LIGHT = BUILDER
+            .comment("Ale Casks ferment and age twice as fast at this light level or darker, like in a cellar. Open sky counts",
+                    "as light 15 by day and by night, so a cellar needs a roof.")
+            .defineInRange("caskCellarMaxLight", 7, 0, 15);
 
     public static final ModConfigSpec.DoubleValue MANURE_CHANCE = BUILDER
             .comment("Chance, once a minute, that each grown farm animal within reach of a Feeding Trough leaves a Manure behind it.",

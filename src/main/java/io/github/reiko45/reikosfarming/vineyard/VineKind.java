@@ -1,8 +1,10 @@
 package io.github.reiko45.reikosfarming.vineyard;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import java.util.function.Supplier;
+import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringRepresentable;
@@ -10,21 +12,24 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/** What grows on a Grape Trellis: nothing yet, a red grape vine, or a green one. */
+/** What grows on a Trellis: nothing yet, a red grape vine, a green one, or a hop bine. */
 public enum VineKind implements StringRepresentable {
     NONE("none", null, null),
     RED("red", "grapeitem", () -> Vineyard.GRAPES.get()),
-    GREEN("green", "greengrapeitem", () -> Vineyard.GREEN_GRAPES.get());
+    GREEN("green", "greengrapeitem", () -> Vineyard.GREEN_GRAPES.get()),
+    /** Hops for the brewery. HarvestCraft 2 has no hops, so they're always this mod's. */
+    HOPS("hops", null, () -> Brewing.HOPS.get());
 
     private final String name;
-    /** HarvestCraft 2 Crops' grape item, by path. */
-    private final String harvestCraftGrapes;
-    private final Supplier<Item> ownGrapes;
+    /** HarvestCraft 2 Crops' item for the same produce, by path; null if it has none. */
+    @Nullable
+    private final String harvestCraftProduce;
+    private final Supplier<Item> ownProduce;
 
-    VineKind(String name, String harvestCraftGrapes, Supplier<Item> ownGrapes) {
+    VineKind(String name, @Nullable String harvestCraftProduce, Supplier<Item> ownProduce) {
         this.name = name;
-        this.harvestCraftGrapes = harvestCraftGrapes;
-        this.ownGrapes = ownGrapes;
+        this.harvestCraftProduce = harvestCraftProduce;
+        this.ownProduce = ownProduce;
     }
 
     @Override
@@ -32,21 +37,27 @@ public enum VineKind implements StringRepresentable {
         return name;
     }
 
+    /** Whether this is a grape vine (red or green), rather than hops or nothing. */
+    public boolean isGrape() {
+        return this == RED || this == GREEN;
+    }
+
     /**
-     * The grapes this vine gives: HarvestCraft 2's own grapes when HarvestCraft 2 Crops is installed
-     * (so there's only one kind of red and one kind of green grape in the game), otherwise this mod's.
+     * What this vine gives when it's picked: grapes or hops. For grapes, HarvestCraft 2's own grapes
+     * when HarvestCraft 2 Crops is installed (so there's only one kind of red and one kind of green
+     * grape in the game), otherwise this mod's.
      */
-    public Item grapes() {
+    public Item produce() {
         if (this == NONE) {
             return Items.AIR;
         }
-        if (HarvestCraftCompat.isLoaded(HarvestCraftCompat.CROPS) && Config.HARVESTCRAFT_INTEGRATION.get()) {
-            Item item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, harvestCraftGrapes));
+        if (harvestCraftProduce != null && HarvestCraftCompat.isLoaded(HarvestCraftCompat.CROPS) && Config.HARVESTCRAFT_INTEGRATION.get()) {
+            Item item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, harvestCraftProduce));
             if (item != Items.AIR) {
                 return item;
             }
         }
-        return ownGrapes.get();
+        return ownProduce.get();
     }
 
     /** The vine that {@code stack} plants, or {@link #NONE}. */
@@ -54,6 +65,9 @@ public enum VineKind implements StringRepresentable {
         if (stack.is(Vineyard.PLANTS_RED_GRAPES)) {
             return RED;
         }
-        return stack.is(Vineyard.PLANTS_GREEN_GRAPES) ? GREEN : NONE;
+        if (stack.is(Vineyard.PLANTS_GREEN_GRAPES)) {
+            return GREEN;
+        }
+        return stack.is(Vineyard.PLANTS_HOPS) ? HOPS : NONE;
     }
 }

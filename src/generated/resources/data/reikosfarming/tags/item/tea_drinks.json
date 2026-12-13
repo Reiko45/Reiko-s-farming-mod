@@ -1,0 +1,25 @@
+{
+  "values": [
+    "reikosfarming:tea",
+    {
+      "id": "pamhc2crops:hotteaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:greenteaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:earlgreyteaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:chaiteaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:sweetteaitem",
+      "required": false
+    }
+  ]
+}

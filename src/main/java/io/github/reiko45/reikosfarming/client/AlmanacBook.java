@@ -141,6 +141,11 @@ public final class AlmanacBook {
         // Goats and the Shearing Station after the Feeding Trough they graze at.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.feeding_trough")) + 1,
                 List.of(Component.translatable(KEY + "tools.goats"), Component.translatable(KEY + "tools.shearing_station")));
+        // The Cane Press after the Oil Press it works like, and tea and coffee after the Drying Rack that dries them.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.oil_press")) + 1, Component.translatable(KEY + "tools.cane_press"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.drying_rack")) + 1, Component.translatable(KEY + "tools.tea_and_coffee"));
+        // The brewery right after the Fermentation Crock, the other place things ferment.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.fermentation_crock")) + 1, Component.translatable(KEY + "tools.brewery"));
         // The Turning Bin right after the Compost Bin it upgrades, and the Farm Bell right after the Farm Dog: it calls the
         // golems and dogs home and sends them back to work.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.compost_bin")) + 1, Component.translatable(KEY + "tools.turning_bin"));

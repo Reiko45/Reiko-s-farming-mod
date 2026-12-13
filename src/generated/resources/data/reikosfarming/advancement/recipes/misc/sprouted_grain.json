@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_malting_grain": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:malting_grains"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:sprouted_grain"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_malting_grain"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:sprouted_grain"
+    ]
+  }
+}

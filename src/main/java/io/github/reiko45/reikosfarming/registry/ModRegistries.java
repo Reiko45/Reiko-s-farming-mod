@@ -2,12 +2,15 @@ package io.github.reiko45.reikosfarming.registry;
 
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.cane.CanePressing;
+import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
+import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.MapCodec;
@@ -511,6 +514,16 @@ public final class ModRegistries {
         items.addAll(OilPressing.GOODS);
         // The Shearing Station right after the Feeding Trough: both look after the animals in a pen by themselves.
         items.add(items.indexOf(Livestock.FEEDING_TROUGH_ITEM) + 1, Shearing.SHEARING_STATION_ITEM);
+        // The Cane Press after the Oil Press, which a windmill turns the same way, and its molasses at the end. The tea and
+        // coffee cuttings and what they make at the end with the other crops and drinks.
+        items.addAll(items.indexOf(OilPressing.OIL_PRESS_ITEM) + 1, CanePressing.BLOCK_ITEMS);
+        items.addAll(CanePressing.GOODS);
+        items.addAll(TeaAndCoffee.CROPS);
+        items.addAll(TeaAndCoffee.GOODS);
+        // The Brew Kettle and Ale Cask right after the Fermentation Crock, the other block that ferments, and the hops,
+        // malt and ale at the end.
+        items.addAll(items.indexOf(Fermentation.CROCK_ITEM) + 1, Brewing.BLOCK_ITEMS);
+        items.addAll(Brewing.GOODS);
         // The Turning Bin and the Manure that heats it right after the Compost Bin it upgrades, and the Farm Bell right
         // after the Farm Dog: it sends the golems and dogs out to work and calls them home.
         items.addAll(items.indexOf(COMPOST_BIN_ITEM) + 1, Composting.ITEMS);
@@ -560,6 +573,9 @@ public final class ModRegistries {
         MapleTapping.register(modEventBus);
         OilPressing.register(modEventBus);
         Shearing.register(modEventBus);
+        TeaAndCoffee.register(modEventBus);
+        CanePressing.register(modEventBus);
+        Brewing.register(modEventBus);
         Composting.register(modEventBus);
         FarmBells.bootstrap();
         BLOCKS.register(modEventBus);

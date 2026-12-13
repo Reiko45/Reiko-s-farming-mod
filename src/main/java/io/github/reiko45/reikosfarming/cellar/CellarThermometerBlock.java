@@ -171,7 +171,7 @@ public class CellarThermometerBlock extends BaseEntityBlock {
         });
         if (scan.status() != CellarStatus.OPEN) {
             lines.add(Component.translatable(KEY + "space", scan.volume(), percent(scan.earthShare())));
-            lines.add(Component.translatable(KEY + "stored", scan.cheese(), scan.crocks(), scan.shelves()));
+            lines.add(Component.translatable(KEY + "stored", scan.cheese(), scan.crocks(), scan.casks(), scan.shelves()));
         }
         lines.add(Component.translatable(scan.working() ? KEY + "bonus" : KEY + "bonus_off", speed()).withStyle(ChatFormatting.GRAY));
         return lines;

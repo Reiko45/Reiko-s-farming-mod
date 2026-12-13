@@ -13,6 +13,9 @@ import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.cellar.CellarShelfBlock;
 import io.github.reiko45.reikosfarming.cellar.CellarStatus;
 import io.github.reiko45.reikosfarming.cellar.CellarThermometerBlock;
+import io.github.reiko45.reikosfarming.brewing.AleCaskBlock;
+import io.github.reiko45.reikosfarming.brewing.BrewKettleBlock;
+import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.dyeing.DyeCropBlock;
 import io.github.reiko45.reikosfarming.dyeing.DyeVatBlock;
@@ -34,12 +37,16 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.maple.SapBoilerBlock;
 import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
+import io.github.reiko45.reikosfarming.cane.CanePressBlock;
+import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.oil.OilPressBlock;
 import io.github.reiko45.reikosfarming.bell.FarmBellBlock;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.compost.TurningBinBlock;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.tea.BeverageBushBlock;
+import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
 import io.github.reiko45.reikosfarming.ferment.FermentationCrockBlock;
 import io.github.reiko45.reikosfarming.mill.Milling;
@@ -312,6 +319,10 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         treeTap();
         sapBoiler();
         oilPress();
+        canePress();
+        beverageBushes();
+        brewKettle();
+        aleCask();
         turningBin();
         farmBell();
 
@@ -1076,8 +1087,9 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /**
-     * Grape Trellis: a lattice panel down the middle of the block, with the vine drawn as a leafy sheet on each side of
-     * it: young shoots, leaves, flowers with small green bunches, then ripe red or green bunches. The models run east to
+     * Trellis: a lattice panel down the middle of the block, with the vine drawn as a leafy sheet on each side of
+     * it: young shoots, leaves, flowers with small green bunches, then ripe red or green bunches. A hop bine has its own
+     * sheets: twining shoots, broad lobed leaves, small burrs, then hanging pale-green cones. The models run east to
      * west and turn for a trellis that runs north to south. Its item is a flat picture of the lattice.
      */
     private void grapeTrellis() {
@@ -1097,9 +1109,11 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         for (Direction.Axis axis : List.of(Direction.Axis.X, Direction.Axis.Z)) {
             int turn = axis == Direction.Axis.X ? 0 : 90;
             parts.part().modelFile(frame).rotationY(turn).addModel().condition(GrapeTrellisBlock.AXIS, axis).end();
-            for (VineKind kind : List.of(VineKind.RED, VineKind.GREEN)) {
+            for (VineKind kind : List.of(VineKind.RED, VineKind.GREEN, VineKind.HOPS)) {
                 for (int age = 0; age <= GrapeTrellisBlock.MAX_AGE; age++) {
-                    String texture = age < GrapeTrellisBlock.MAX_AGE ? "grape_vine_stage" + age : "grape_vine_" + kind.getSerializedName() + "_ripe";
+                    String texture = kind == VineKind.HOPS
+                            ? (age < GrapeTrellisBlock.MAX_AGE ? "hop_bine_stage" + age : "hop_bine_ripe")
+                            : age < GrapeTrellisBlock.MAX_AGE ? "grape_vine_stage" + age : "grape_vine_" + kind.getSerializedName() + "_ripe";
                     parts.part().modelFile(vine(texture)).rotationY(turn).addModel()
                             .condition(GrapeTrellisBlock.AXIS, axis)
                             .condition(GrapeTrellisBlock.VINE, kind)
@@ -1396,6 +1410,115 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /**
+     * Brew Kettle: a deep copper pot with a rolled rim, a spout at the front and a lug on each side, to sit on a campfire.
+     * What's in it shows: clear water, the cloudy mash while it boils, or dark amber wort.
+     */
+    private void brewKettle() {
+        Map<BrewKettleBlock.Look, ModelFile> looks = new HashMap<>();
+        for (BrewKettleBlock.Look look : BrewKettleBlock.Look.values()) {
+            var kettle = models().getBuilder(look == BrewKettleBlock.Look.EMPTY ? "brew_kettle" : "brew_kettle_" + look.getSerializedName())
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", mcLoc("block/copper_block"))
+                    .texture("copper", mcLoc("block/copper_block"))
+                    .texture("rim", mcLoc("block/cut_copper"))
+                    .texture("inside", mcLoc("block/exposed_copper"))
+                    .texture("iron", mcLoc("block/anvil"))
+                    .texture("water", modLoc("block/brew_kettle_water"))
+                    .texture("mash", modLoc("block/brew_kettle_mash"))
+                    .texture("wort", modLoc("block/brew_kettle_wort"));
+            kettle.element().from(3, 0, 3).to(13, 1, 13)
+                    .allFaces((side, face) -> {
+                        face.texture(side == Direction.UP ? "#inside" : "#copper");
+                        if (side == Direction.DOWN) {
+                            face.cullface(side);
+                        }
+                    })
+                    .end();
+            // Walls, a little wider than the base, and the rolled rim round the top.
+            box(kettle, 2, 1, 2, 14, 10, 3, "#copper");
+            box(kettle, 2, 1, 13, 14, 10, 14, "#copper");
+            box(kettle, 2, 1, 3, 3, 10, 13, "#copper");
+            box(kettle, 13, 1, 3, 14, 10, 13, "#copper");
+            box(kettle, 1.5F, 10, 1.5F, 14.5F, 11, 2.5F, "#rim");
+            box(kettle, 1.5F, 10, 13.5F, 14.5F, 11, 14.5F, "#rim");
+            box(kettle, 1.5F, 10, 2.5F, 2.5F, 11, 13.5F, "#rim");
+            box(kettle, 13.5F, 10, 2.5F, 14.5F, 11, 13.5F, "#rim");
+            // The spout at the front, and an iron lug on each side.
+            box(kettle, 7, 6, 0.5F, 9, 8, 2, "#rim");
+            box(kettle, 7.25F, 8, 0.5F, 8.75F, 9, 1.25F, "#rim");
+            box(kettle, 0.5F, 7, 7, 2, 9, 9, "#iron");
+            box(kettle, 14, 7, 7, 15.5F, 9, 9, "#iron");
+            String surface = switch (look) {
+                case WATER -> "#water";
+                case MASH -> "#mash";
+                case WORT -> "#wort";
+                default -> null;
+            };
+            if (surface != null) {
+                kettle.element().from(3, 8.5F, 3).to(13, 8.5F, 13).face(Direction.UP).texture(surface).end().end();
+            }
+            looks.put(look, kettle);
+        }
+        getVariantBuilder(Brewing.BREW_KETTLE.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(looks.get(state.getValue(BrewKettleBlock.LOOK)))
+                .rotationY(yRotation(state.getValue(BrewKettleBlock.FACING)))
+                .build(), BrewKettleBlock.BOILING);
+        simpleBlockItem(Brewing.BREW_KETTLE.get(), looks.get(BrewKettleBlock.Look.WORT));
+    }
+
+    /**
+     * Ale Cask: a barrel lying on its side on a spruce cradle, its head facing out with a brass tap near the bottom. The
+     * staves are vanilla's barrel side turned to run along the cask, the head vanilla's barrel top. A brewer's chalk mark
+     * on the head shows how far along the ale is: none when it's empty, a wavy line while it ferments, one cross for ale
+     * and two for aged ale.
+     */
+    private void aleCask() {
+        Map<AleCaskBlock.Stage, ModelFile> stages = new HashMap<>();
+        for (AleCaskBlock.Stage stage : AleCaskBlock.Stage.values()) {
+            var cask = models().getBuilder(stage == AleCaskBlock.Stage.EMPTY ? "ale_cask" : "ale_cask_" + stage.getSerializedName())
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", mcLoc("block/barrel_side"))
+                    .texture("staves", mcLoc("block/barrel_side"))
+                    .texture("head", mcLoc("block/barrel_top"))
+                    .texture("cradle", mcLoc("block/spruce_planks"))
+                    .texture("tap", mcLoc("block/gold_block"))
+                    .renderType("cutout");
+            // The barrel, along the north-south axis: staves (hoops across them) on the long sides, a head at each end.
+            cask.element().from(2, 2.5F, 1).to(14, 14.5F, 15)
+                    .face(Direction.NORTH).texture("#head").uvs(0, 0, 16, 16).end()
+                    .face(Direction.SOUTH).texture("#head").uvs(0, 0, 16, 16).end()
+                    .face(Direction.UP).texture("#staves").uvs(0, 0, 16, 16).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).end()
+                    .face(Direction.DOWN).texture("#staves").uvs(0, 0, 16, 16).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).end()
+                    .face(Direction.EAST).texture("#staves").uvs(0, 0, 16, 16).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).end()
+                    .face(Direction.WEST).texture("#staves").uvs(0, 0, 16, 16).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).end()
+                    .end();
+            // Two cradle trestles under it.
+            for (float z : new float[] {2.5F, 11.5F}) {
+                box(cask, 1, 0, z, 15, 2.5F, z + 2, "#cradle");
+                box(cask, 1, 2.5F, z, 2.5F, 5, z + 2, "#cradle");
+                box(cask, 13.5F, 2.5F, z, 15, 5, z + 2, "#cradle");
+            }
+            // The tap, low on the front head.
+            box(cask, 7, 4.5F, 0, 9, 6, 1, "#tap");
+            box(cask, 7.5F, 3, 0.25F, 8.5F, 4.5F, 0.75F, "#tap");
+            box(cask, 7.5F, 6, 0.25F, 8.5F, 7.5F, 0.75F, "#tap");
+            // The chalk mark, just in front of the head.
+            if (stage != AleCaskBlock.Stage.EMPTY) {
+                cask.texture("chalk", modLoc("block/ale_cask_chalk_" + stage.getSerializedName()));
+                cask.element().from(3, 6.5F, 0.9F).to(13, 14, 0.9F)
+                        .face(Direction.NORTH).texture("#chalk").uvs(3, 2, 13, 9.5F).end()
+                        .end();
+            }
+            stages.put(stage, cask);
+        }
+        getVariantBuilder(Brewing.ALE_CASK.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(stages.get(state.getValue(AleCaskBlock.STAGE)))
+                .rotationY(yRotation(state.getValue(AleCaskBlock.FACING)))
+                .build());
+        simpleBlockItem(Brewing.ALE_CASK.get(), stages.get(AleCaskBlock.Stage.ALE));
+    }
+
+    /**
      * Oil Press: a plank base with an iron drip tray and spout, a cage of dark staves bound by two iron hoops around the
      * seed mash, and the plate on top with the screw rising from it (up into a Mill Shaft, if there is one) and a wooden
      * bar through it to turn it by hand.
@@ -1446,6 +1569,76 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .rotationY(yRotation(state.getValue(OilPressBlock.FACING)))
                 .build(), OilPressBlock.PRESSING);
         simpleBlockItem(OilPressing.OIL_PRESS.get(), press);
+    }
+
+    /**
+     * Cane Press: a plank base with an iron molasses trough and spout at the front, two upright oak rollers banded with
+     * iron, held in a dark oak frame whose top beam carries the shaft (up into a Mill Shaft, if there is one) and the crank
+     * bar. While there's cane in it, a stalk stands squeezed between the rollers and more lie in the feed tray behind.
+     */
+    private void canePress() {
+        ModelFile empty = canePressModel("cane_press", false);
+        ModelFile withCane = canePressModel("cane_press_cane", true);
+        getVariantBuilder(CanePressing.CANE_PRESS.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(CanePressBlock.CANE) ? withCane : empty)
+                .rotationY(yRotation(state.getValue(CanePressBlock.FACING)))
+                .build(), CanePressBlock.PRESSING);
+        simpleBlockItem(CanePressing.CANE_PRESS.get(), withCane);
+    }
+
+    private ModelFile canePressModel(String name, boolean cane) {
+        var press = models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/spruce_planks"))
+                .texture("base", mcLoc("block/spruce_planks"))
+                .texture("iron", mcLoc("block/anvil"))
+                .texture("roller", mcLoc("block/stripped_oak_log"))
+                .texture("frame", mcLoc("block/dark_oak_planks"))
+                .texture("bar", mcLoc("block/stripped_spruce_log"))
+                .texture("cane", mcLoc("block/bamboo_block"));
+        box(press, 0, 0, 1, 16, 3, 15, "#base");
+        // The molasses trough under the front of the rollers, and its spout.
+        box(press, 3, 3, 2, 13, 4, 5, "#iron");
+        box(press, 7, 1.5F, 0, 9, 3, 1, "#iron");
+        // The two rollers, each with two iron bands.
+        for (float x : new float[] {2.5F, 8.5F}) {
+            box(press, x, 3, 5.5F, x + 5, 12.5F, 10.5F, "#roller");
+            for (float y : new float[] {4.5F, 10}) {
+                box(press, x - 0.25F, y, 5.25F, x + 5.25F, y + 1, 10.75F, "#iron");
+            }
+        }
+        // The frame: a post each side, and the beam across the top.
+        box(press, 0.5F, 3, 6.5F, 2, 12.5F, 9.5F, "#frame");
+        box(press, 14, 3, 6.5F, 15.5F, 12.5F, 9.5F, "#frame");
+        box(press, 0.5F, 12.5F, 6.5F, 15.5F, 14.5F, 9.5F, "#frame");
+        press.element().from(7, 14.5F, 7).to(9, 16, 9)
+                .allFaces((side, face) -> {
+                    face.texture("#iron");
+                    if (side == Direction.UP) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+        box(press, 2.5F, 14.75F, 7.5F, 13.5F, 15.75F, 8.5F, "#bar");
+        if (cane) {
+            box(press, 7.25F, 3, 4.5F, 8.75F, 11, 11.5F, "#cane");
+            box(press, 4, 3, 11.5F, 12, 4.5F, 13, "#cane");
+            box(press, 5, 3, 13, 11, 4.5F, 14.5F, "#cane");
+        }
+        return press;
+    }
+
+    /** Tea and Coffee Bushes: a cross of leaves in four stages, the last with fresh tips (tea) or red cherries (coffee). */
+    private void beverageBushes() {
+        for (BeverageBushBlock bush : TeaAndCoffee.bushes()) {
+            String name = bush.kind().getSerializedName() + "_bush";
+            getVariantBuilder(bush).forAllStates(state -> {
+                String stage = name + "_stage" + state.getValue(BeverageBushBlock.AGE);
+                return ConfiguredModel.builder()
+                        .modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout"))
+                        .build();
+            });
+        }
     }
 
     /**
