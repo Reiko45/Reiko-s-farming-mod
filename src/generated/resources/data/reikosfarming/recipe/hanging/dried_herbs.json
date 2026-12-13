@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:hanging",
+  "category": "food",
+  "cookingtime": 1800,
+  "experience": 0.0,
+  "ingredient": {
+    "tag": "reikosfarming:hanging_herbs"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:dried_herbs"
+  }
+}

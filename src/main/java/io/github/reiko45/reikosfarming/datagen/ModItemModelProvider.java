@@ -5,6 +5,8 @@ import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
+import io.github.reiko45.reikosfarming.spice.SpiceGarden;
+import io.github.reiko45.reikosfarming.herbs.HerbDrying;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
@@ -117,6 +119,12 @@ public final class ModItemModelProvider extends ItemModelProvider {
         TeaAndCoffee.CROPS.forEach(item -> basicItem(item.get()));
         TeaAndCoffee.GOODS.forEach(item -> basicItem(item.get()));
         CanePressing.GOODS.forEach(item -> basicItem(item.get()));
+        // Spice cuttings, what they give and the ground spices and dishes; the Drying Hook (a flat picture, like a lantern),
+        // dried chamomile, its tea and the Herbal Remedy.
+        SpiceGarden.CROPS.forEach(item -> basicItem(item.get()));
+        SpiceGarden.GOODS.forEach(item -> basicItem(item.get()));
+        basicItem(HerbDrying.DRYING_HOOK_ITEM.get());
+        HerbDrying.GOODS.forEach(item -> basicItem(item.get()));
     }
 
     /** An item drawn from two textures: {@code item/<name>} under {@code item/<name>_overlay}. */

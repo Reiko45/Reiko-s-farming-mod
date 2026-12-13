@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:water"
+        }
+      },
+      "items": "minecraft:potion"
+    },
+    {
+      "item": "reikosfarming:dried_chamomile"
+    },
+    {
+      "item": "reikosfarming:dried_herbs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:herbal_remedy"
+  }
+}

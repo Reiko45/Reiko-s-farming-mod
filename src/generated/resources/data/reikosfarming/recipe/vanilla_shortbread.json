@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:flour"
+    },
+    {
+      "tag": "c:butter"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "tag": "c:spices/vanilla"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:vanilla_shortbread"
+  }
+}

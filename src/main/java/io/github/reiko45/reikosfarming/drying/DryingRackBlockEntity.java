@@ -14,11 +14,13 @@ import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -44,12 +46,22 @@ public class DryingRackBlockEntity extends BlockEntity {
     /** How long each spot's item takes to dry, in ticks; 0 when the spot is empty or already dried. */
     private final int[] dryingTime = new int[SLOTS];
     private final int[] progress = new int[SLOTS];
-    private final RecipeManager.CachedCheck<SingleRecipeInput, DryingRecipe> recipes = RecipeManager.createCheck(Drying.DRYING_TYPE.get());
+    private final RecipeManager.CachedCheck<SingleRecipeInput, DryingRecipe> recipes;
     private final IItemHandler itemHandler = new RackItemHandler();
     private int clock;
 
     public DryingRackBlockEntity(BlockPos pos, BlockState state) {
-        super(Drying.DRYING_RACK_BLOCK_ENTITY.get(), pos, state);
+        this(Drying.DRYING_RACK_BLOCK_ENTITY.get(), Drying.DRYING_TYPE.get(), pos, state);
+    }
+
+    /**
+     * For another block that dries things on four spots by its own recipes, such as the Drying Hook. Its recipes must be
+     * {@link DryingRecipe}s.
+     */
+    @SuppressWarnings("unchecked") // Every recipe of the type is a DryingRecipe, so a holder of one is a holder of the other.
+    protected DryingRackBlockEntity(BlockEntityType<?> type, RecipeType<? extends DryingRecipe> recipeType, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+        this.recipes = (RecipeManager.CachedCheck<SingleRecipeInput, DryingRecipe>) (Object) RecipeManager.createCheck(recipeType);
     }
 
     /** What lies on each spot, dried or not. Don't change the stacks. */
@@ -191,7 +203,7 @@ public class DryingRackBlockEntity extends BlockEntity {
         if (level == null || dryingCount() == 0) {
             return;
         }
-        int speed = speed(level, worldPosition);
+        int speed = currentSpeed();
         if (speed == 0) {
             return;
         }
@@ -217,6 +229,11 @@ public class DryingRackBlockEntity extends BlockEntity {
         } else {
             setChanged();
         }
+    }
+
+    /** How fast this block dries what's on it right now: see {@link #speed}. */
+    public int currentSpeed() {
+        return level == null ? 0 : speed(level, worldPosition);
     }
 
     /**

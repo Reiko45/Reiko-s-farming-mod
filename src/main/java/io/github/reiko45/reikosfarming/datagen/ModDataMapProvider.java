@@ -5,6 +5,8 @@ import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
+import io.github.reiko45.reikosfarming.spice.SpiceGarden;
+import io.github.reiko45.reikosfarming.herbs.HerbDrying;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.textiles.FiberKind;
 import io.github.reiko45.reikosfarming.dyeing.DyePlant;
@@ -63,6 +65,12 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(TeaAndCoffee.COFFEE_BEANS, new Compostable(0.3F), false);
         compostables.add(TeaAndCoffee.ROASTED_COFFEE_BEANS, new Compostable(0.3F), false);
         compostables.add(CanePressing.MOLASSES_COOKIE, new Compostable(0.85F), false);
+        // Spice cuttings like saplings, what's picked like sweet berries, the dishes like baked food. Dried chamomile like
+        // dried kelp.
+        SpiceGarden.CROPS.forEach(item -> compostables.add(item, new Compostable(0.3F), false));
+        compostables.add(SpiceGarden.CINNAMON_APPLE, new Compostable(0.65F), false);
+        compostables.add(SpiceGarden.VANILLA_SHORTBREAD, new Compostable(0.85F), false);
+        compostables.add(HerbDrying.DRIED_CHAMOMILE, new Compostable(0.3F), false);
         compostables.add(Brewing.HOPS, new Compostable(0.3F), false);
         compostables.add(Brewing.SPROUTED_GRAIN, new Compostable(0.3F), false);
         compostables.add(Brewing.MALT, new Compostable(0.3F), false);

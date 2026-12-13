@@ -5,6 +5,7 @@ import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 
 /**
  * What a Drying Rack turns an item into, and how long it takes. Written like a furnace recipe,
@@ -30,7 +31,13 @@ public class DryingRecipe extends AbstractCookingRecipe {
 
     public DryingRecipe(String group, CookingBookCategory category, Ingredient ingredient, ItemStack result, float experience,
             int dryingTime) {
-        super(Drying.DRYING_TYPE.get(), group, category, ingredient, result, experience, dryingTime);
+        this(Drying.DRYING_TYPE.get(), group, category, ingredient, result, experience, dryingTime);
+    }
+
+    /** For another kind of drying, with its own recipe type (such as herbs hung on a Drying Hook). */
+    protected DryingRecipe(RecipeType<?> type, String group, CookingBookCategory category, Ingredient ingredient, ItemStack result,
+            float experience, int dryingTime) {
+        super(type, group, category, ingredient, result, experience, dryingTime);
     }
 
     @Override

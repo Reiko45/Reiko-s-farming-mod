@@ -49,6 +49,10 @@
     "reikosfarming:molasses",
     "reikosfarming:sprouted_grain",
     "reikosfarming:malt",
-    "reikosfarming:spent_grain"
+    "reikosfarming:spent_grain",
+    "reikosfarming:black_pepper",
+    "reikosfarming:ground_cinnamon",
+    "reikosfarming:ground_vanilla",
+    "reikosfarming:dried_chamomile"
   ]
 }

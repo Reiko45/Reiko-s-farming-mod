@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "tag": "c:rods/wooden"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    " S ",
+    "RRR",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:drying_hook"
+  }
+}

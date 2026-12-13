@@ -15,6 +15,9 @@
     "#c:crops/weld",
     "#c:crops/tealeaf",
     "#c:crops/coffeebean",
-    "#c:crops/hops"
+    "#c:crops/hops",
+    "#c:crops/peppercorn",
+    "#c:crops/cinnamon",
+    "#c:crops/vanillabean"
   ]
 }
