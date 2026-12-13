@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.duck;
 
+import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -199,6 +200,7 @@ public class DuckEntity extends Animal {
         playSound(SoundEvents.CHICKEN_EGG, 1.0F, (random.nextFloat() - random.nextFloat()) * 0.2F + 0.9F);
         for (int i = 0; i < eggs; i++) {
             ItemStack egg = new ItemStack(Ducks.DUCK_EGG.get());
+            FarmLedger.recordGoods(this, null, egg);
             if (!Ducks.layInHouse(this, egg)) {
                 spawnAtLocation(egg);
             }
