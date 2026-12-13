@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.pond.FishPonds;
@@ -33,5 +34,9 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         tag(FarmDogs.CHASES).add(EntityType.RABBIT, EntityType.FOX);
         // Animals a Shearing Station shears. Not mooshrooms, which shearing turns into cows.
         tag(Shearing.SHEARS).add(EntityType.SHEEP);
+        // Grown farm animals that leave Manure round a Feeding Trough.
+        tag(Composting.MAKES_MANURE).add(
+                EntityType.COW, EntityType.MOOSHROOM, EntityType.PIG, EntityType.SHEEP, EntityType.CHICKEN, EntityType.GOAT,
+                EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.LLAMA, EntityType.CAMEL);
     }
 }

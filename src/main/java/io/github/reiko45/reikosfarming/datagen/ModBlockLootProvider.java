@@ -3,6 +3,8 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.bell.FarmBells;
+import io.github.reiko45.reikosfarming.compost.Composting;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
 import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
@@ -161,6 +163,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // OilPressBlock.onRemove), and the boiler's sap is lost.
         dropSelf(MapleTapping.SAP_BOILER.get());
         dropSelf(OilPressing.OIL_PRESS.get());
+        dropSelf(Composting.TURNING_BIN.get());
+        dropSelf(FarmBells.FARM_BELL.get());
         // A broken silo block keeps its crops and feed.
         Block silo = Livestock.SILO.get();
         add(silo, LootTable.lootTable().withPool(applyExplosionCondition(silo, LootPool.lootPool()

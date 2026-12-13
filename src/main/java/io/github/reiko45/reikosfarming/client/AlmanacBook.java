@@ -141,6 +141,10 @@ public final class AlmanacBook {
         // Goats and the Shearing Station after the Feeding Trough they graze at.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.feeding_trough")) + 1,
                 List.of(Component.translatable(KEY + "tools.goats"), Component.translatable(KEY + "tools.shearing_station")));
+        // The Turning Bin right after the Compost Bin it upgrades, and the Farm Bell right after the Farm Dog: it calls the
+        // golems and dogs home and sends them back to work.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.compost_bin")) + 1, Component.translatable(KEY + "tools.turning_bin"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_dog")) + 1, Component.translatable(KEY + "tools.farm_bell"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.registry;
 
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.bell.FarmBells;
+import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
@@ -509,6 +511,10 @@ public final class ModRegistries {
         items.addAll(OilPressing.GOODS);
         // The Shearing Station right after the Feeding Trough: both look after the animals in a pen by themselves.
         items.add(items.indexOf(Livestock.FEEDING_TROUGH_ITEM) + 1, Shearing.SHEARING_STATION_ITEM);
+        // The Turning Bin and the Manure that heats it right after the Compost Bin it upgrades, and the Farm Bell right
+        // after the Farm Dog: it sends the golems and dogs out to work and calls them home.
+        items.addAll(items.indexOf(COMPOST_BIN_ITEM) + 1, Composting.ITEMS);
+        items.add(items.indexOf(FarmDogs.SPAWN_EGG) + 1, FarmBells.FARM_BELL_ITEM);
         return items;
     }
 
@@ -554,6 +560,8 @@ public final class ModRegistries {
         MapleTapping.register(modEventBus);
         OilPressing.register(modEventBus);
         Shearing.register(modEventBus);
+        Composting.register(modEventBus);
+        FarmBells.bootstrap();
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

@@ -45,6 +45,9 @@
     "reikosfarming:madder_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:manure": {
+      "chance": 1.0
+    },
     "reikosfarming:moonberry": {
       "chance": 0.65
     },
