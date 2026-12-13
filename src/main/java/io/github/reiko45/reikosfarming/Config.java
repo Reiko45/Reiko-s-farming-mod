@@ -484,6 +484,20 @@ public final class Config {
                     "as light 15 by day and by night, so a cellar needs a roof.")
             .defineInRange("caskCellarMaxLight", 7, 0, 15);
 
+    public static final ModConfigSpec.DoubleValue MANURE_CHANCE = BUILDER
+            .comment("Chance, once a minute, that each grown farm animal within reach of a Feeding Trough leaves a Manure behind it.",
+                    "No more is left while 8 lie about the trough. 0 turns Manure off.")
+            .defineInRange("manureChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue TURNING_BIN_TIME = BUILDER
+            .comment("Ticks a Turning Bin takes to rot one batch into two Fertilizer while it's freshly turned (600 is half a minute).",
+                    "Left unturned for a minute it rots four times slower; Manure in the batch makes it three times faster.")
+            .defineInRange("turningBinTime", 600, 1, 72000);
+
+    public static final ModConfigSpec.IntValue FARM_BELL_RADIUS = BUILDER
+            .comment("How far a Farm Bell is heard, in blocks: Farm Golems and tame Farm Dogs this close go to work or home when it rings.")
+            .defineInRange("farmBellRadius", 32, 4, 128);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

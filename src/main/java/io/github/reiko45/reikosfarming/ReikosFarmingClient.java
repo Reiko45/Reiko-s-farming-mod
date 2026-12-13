@@ -1,5 +1,10 @@
 package io.github.reiko45.reikosfarming;
 
+import io.github.reiko45.reikosfarming.bell.FarmBells;
+import io.github.reiko45.reikosfarming.client.FarmBellRenderer;
+import io.github.reiko45.reikosfarming.client.TurningBinRenderer;
+import io.github.reiko45.reikosfarming.compost.Composting;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import io.github.reiko45.reikosfarming.textiles.HarvestSackItem;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
@@ -102,6 +107,11 @@ public final class ReikosFarmingClient {
                 event.registerLayerDefinition(FarmDogModel.LAYER, FarmDogModel::createBodyLayer));
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerEntityRenderer(FarmDogs.ENTITY.get(), FarmDogRenderer::new));
+        // The parts of the Turning Bin and the Farm Bell that move, drawn by their renderers.
+        modEventBus.addListener((ModelEvent.RegisterAdditional event) -> {
+            event.register(TurningBinRenderer.DRUM);
+            event.register(FarmBellRenderer.BELL);
+        });
         // The Windmill's sails.
         modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
                 event.registerLayerDefinition(WindmillRenderer.LAYER, WindmillRenderer::createLayer));
@@ -216,5 +226,8 @@ public final class ReikosFarmingClient {
         event.registerBlockEntityRenderer(FarmSigns.BLOCK_ENTITY.get(), FarmSignRenderer::new);
         // Turns a Windmill's sails in the wind.
         event.registerBlockEntityRenderer(Milling.WINDMILL_BLOCK_ENTITY.get(), WindmillRenderer::new);
+        // Turns a Turning Bin's drum, and swings a Farm Bell after it's rung.
+        event.registerBlockEntityRenderer(Composting.TURNING_BIN_BLOCK_ENTITY.get(), TurningBinRenderer::new);
+        event.registerBlockEntityRenderer(FarmBells.FARM_BELL_BLOCK_ENTITY.get(), FarmBellRenderer::new);
     }
 }
