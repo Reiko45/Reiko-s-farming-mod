@@ -4058,9 +4058,16 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 cross(model, -1, "#bottom");
                 cross(model, 15, "#top");
                 if (stage == 2) {
-                    // A tight green bud on the top of the stalk.
-                    model.element().from(6.5F, 26, 6.5F).to(9.5F, 29, 9.5F).shade(false)
-                            .allFaces((side, face) -> face.texture("#back").uvs(5, 5, 11, 11))
+                    // A closed bud on the top of the stalk: a small green disc, petal tips just showing, already facing east.
+                    model.element().from(8.5F, 24.5F, 5.5F).to(9.5F, 29.5F, 10.5F).shade(false)
+                            .rotation().origin(9, 27, 8).axis(Direction.Axis.Z).angle(-22.5F).end()
+                            .allFaces((side, face) -> {
+                                switch (side) {
+                                    case EAST -> face.texture("#back").uvs(13, 3, 3, 13);
+                                    case WEST -> face.texture("#back").uvs(3, 3, 13, 13);
+                                    default -> face.texture("#back").uvs(7, 3, 8, 13);
+                                }
+                            })
                             .end();
                 } else {
                     // The open head, a pixel thick: petals and seeds to the east, green behind, tipped down a little.
