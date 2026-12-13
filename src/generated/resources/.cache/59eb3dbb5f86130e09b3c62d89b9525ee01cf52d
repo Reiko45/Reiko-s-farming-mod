@@ -1,5 +1,6 @@
-// 1.21.1	2026-12-13T18:56:56.484488762	Loot Tables
+// 1.21.1	2026-12-13T19:02:11.084359247	Loot Tables
 14277aeecb51cb56738c0190383bf947b48df81b data/reikosfarming/loot_table/blocks/acacia_pantry_shelf.json
+77e0310f7ee9b101b762bebcb6181b329e00f389 data/reikosfarming/loot_table/blocks/agave.json
 a955164c002dbb2a350de88ccdcc266f70751247 data/reikosfarming/loot_table/blocks/aged_cheese_wheel.json
 ba5544e8f682cab4f3db6b692fe82cc4c52a32a7 data/reikosfarming/loot_table/blocks/aged_goat_cheese_wheel.json
 e99793164e806a6d4cfb77874587fd62dcc1833d data/reikosfarming/loot_table/blocks/ale_cask.json
@@ -65,6 +66,7 @@ d2ee79d6d75f2f81df747bda7fb351bd333cb8e1 data/reikosfarming/loot_table/blocks/in
 48379941feb5b2a136148dbbcc3949a6cfac02f4 data/reikosfarming/loot_table/blocks/infusion_jar.json
 055bfe3667f852b3ee6399b4d6210c575e73675e data/reikosfarming/loot_table/blocks/irrigation_pipe.json
 1ebb8604dcf5f540b170f71bff1dfbd9e795ce47 data/reikosfarming/loot_table/blocks/jungle_pantry_shelf.json
+3e4f852f43a21e2768a862ac542fd675625be8f5 data/reikosfarming/loot_table/blocks/juniper_bush.json
 a139a9cc3e23489e0f7c19d86d3b9ff4c8f00717 data/reikosfarming/loot_table/blocks/koji_tray.json
 875bb1badeea36e34d52e96b2c44fb9cf8033856 data/reikosfarming/loot_table/blocks/madder_crop.json
 e58da7e0e958a21ddfda0bbeb85c54440e0612e8 data/reikosfarming/loot_table/blocks/mangrove_pantry_shelf.json

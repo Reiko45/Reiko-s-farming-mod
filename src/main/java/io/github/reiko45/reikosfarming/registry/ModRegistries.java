@@ -31,6 +31,7 @@ import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.MapCodec;
@@ -558,6 +559,10 @@ public final class ModRegistries {
         // The Copper Still and Spirit Cask right after the Ale Cask, and the mash and spirits right after the ale.
         items.addAll(items.indexOf(Brewing.ALE_CASK_ITEM) + 1, Distilling.BLOCK_ITEMS);
         items.addAll(items.indexOf(Brewing.AGED_ALE) + 1, Distilling.GOODS);
+        // The rum, vodka, gin and tequila and their washes right after the Whiskey, and the juniper, agave and gin botanicals
+        // at the end with the other crops.
+        items.addAll(items.indexOf(Distilling.WHISKEY) + 1, Spirits.GOODS);
+        items.addAll(Spirits.CROPS);
         // The Turning Bin and the Manure that heats it right after the Compost Bin it upgrades, and the Farm Bell right
         // after the Farm Dog: it sends the golems and dogs out to work and calls them home.
         items.addAll(items.indexOf(COMPOST_BIN_ITEM) + 1, Composting.ITEMS);
@@ -706,6 +711,7 @@ public final class ModRegistries {
         CanePressing.register(modEventBus);
         Brewing.register(modEventBus);
         Distilling.register(modEventBus);
+        Spirits.register(modEventBus);
         Composting.register(modEventBus);
         FarmBells.bootstrap();
         SpiceGarden.register(modEventBus);

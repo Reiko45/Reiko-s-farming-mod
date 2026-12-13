@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.quality.Quality;
+import io.github.reiko45.reikosfarming.spirits.Spirits;
 import java.util.Collection;
 import javax.annotation.Nullable;
 import net.minecraft.core.component.DataComponents;
@@ -39,9 +40,13 @@ public final class DrinkQuality {
     private DrinkQuality() {
     }
 
-    /** Whether {@code item} isn't food but can carry quality on its way to a drink: Fruit Mash and Grain Mash. */
+    /**
+     * Whether {@code item} isn't food but can carry quality on its way to a drink: the mashes and washes the crock ferments for
+     * the still.
+     */
     public static boolean carriesQuality(Item item) {
-        return item == Distilling.FRUIT_MASH.get() || item == Distilling.GRAIN_MASH.get();
+        return item == Distilling.FRUIT_MASH.get() || item == Distilling.GRAIN_MASH.get() || item == Spirits.POTATO_MASH.get()
+                || item == Spirits.MOLASSES_WASH.get() || item == Spirits.AGAVE_WASH.get();
     }
 
     /** 0 for plain, 1 for silver, 2 for gold. */

@@ -207,10 +207,14 @@ public final class AlmanacBook {
         // brewery: it ferments in the crock and ages in the Ale Cask.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.tofu_press")) + 1, Component.translatable(KEY + "tools.chocolate_grinder"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.brewery")) + 1, Component.translatable(KEY + "tools.mead"));
-        // Drink quality, liqueurs and cocktails right after the distillery, whose spirits they start from.
+        // Drink quality, liqueurs and cocktails after the distillery, with its rum, vodka, gin and tequila (added below) in between:
+        // they start from its spirits.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.distillery")) + 1,
                 List.of(Component.translatable(KEY + "tools.drink_quality"), Component.translatable(KEY + "tools.liqueurs"),
                         Component.translatable(KEY + "tools.cocktails")));
+        // Rum, vodka and gin, and tequila right after the distillery whose still and casks make them.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.distillery")) + 1, List.of(Component.translatable(KEY + "tools.rum"),
+                Component.translatable(KEY + "tools.vodka_gin"), Component.translatable(KEY + "tools.tequila")));
         // Sake right after mead: its rice wine ferments in the crock and settles in the Ale Cask.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.mead")) + 1, Component.translatable(KEY + "tools.sake"));
         front.addAll(paginate(font, tools, true));

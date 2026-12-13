@@ -7,6 +7,7 @@ import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
+import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.pasta.PastaMaking;
@@ -284,6 +285,14 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(Distilling.COPPER_STILL.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(Distilling.SPIRIT_CASK.get());
         tag(Distilling.STILL_HEAT_SOURCES).addTag(Brewing.KETTLE_HEAT_SOURCES);
+        // A juniper bush is picked like a mulberry bush, and an agave has its heart cut out the same ways: right-click, sickles,
+        // the Auto-Harvester, the Farm Golem and the tractor's harvester. Sprinklers, greenhouses and bees speed the juniper up;
+        // an agave needs no water. Both stay out of #minecraft:crops, and a sword cuts through them.
+        Block juniper = Spirits.JUNIPER_BUSH.get();
+        harvestable.add(juniper, Spirits.AGAVE.get());
+        waterable.add(juniper);
+        tag(BlockTags.BEE_GROWABLES).add(juniper);
+        tag(BlockTags.SWORD_EFFICIENT).add(juniper, Spirits.AGAVE.get());
         // The Duck House is wood. Farm animals standing on pasture graze and stay fed.
         tag(BlockTags.MINEABLE_WITH_AXE).add(Ducks.DUCK_HOUSE.get());
         tag(AnimalCare.PASTURE).add(Blocks.GRASS_BLOCK, Blocks.PODZOL, Blocks.MYCELIUM, Blocks.MOSS_BLOCK);

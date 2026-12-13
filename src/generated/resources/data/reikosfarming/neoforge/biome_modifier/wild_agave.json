@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#reikosfarming:has_wild_agave",
+  "features": "reikosfarming:wild_agave",
+  "step": "vegetal_decoration"
+}
