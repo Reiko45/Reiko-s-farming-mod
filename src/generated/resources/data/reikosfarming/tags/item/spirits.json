@@ -5,6 +5,14 @@
     "reikosfarming:schnapps",
     "reikosfarming:aged_schnapps",
     "reikosfarming:moonshine",
-    "reikosfarming:whiskey"
+    "reikosfarming:whiskey",
+    "reikosfarming:white_rum",
+    "reikosfarming:dark_rum",
+    "reikosfarming:spiced_rum",
+    "reikosfarming:vodka",
+    "reikosfarming:gin",
+    "reikosfarming:tequila_blanco",
+    "reikosfarming:tequila_reposado",
+    "reikosfarming:tequila_anejo"
   ]
 }

@@ -1,5 +1,14 @@
 {
   "values": {
+    "reikosfarming:agave_heart": {
+      "chance": 0.65
+    },
+    "reikosfarming:agave_pup": {
+      "chance": 0.3
+    },
+    "reikosfarming:agave_wash": {
+      "chance": 0.5
+    },
     "reikosfarming:black_malt": {
       "chance": 0.3
     },
@@ -102,6 +111,12 @@
     "reikosfarming:indigo_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:juniper_berries": {
+      "chance": 0.3
+    },
+    "reikosfarming:juniper_cutting": {
+      "chance": 0.3
+    },
     "reikosfarming:koji_rice": {
       "chance": 0.85
     },
@@ -125,6 +140,9 @@
     },
     "reikosfarming:molasses_cookie": {
       "chance": 0.85
+    },
+    "reikosfarming:molasses_wash": {
+      "chance": 0.5
     },
     "reikosfarming:moonberry": {
       "chance": 0.65
@@ -156,8 +174,14 @@
     "reikosfarming:popcorn": {
       "chance": 0.85
     },
+    "reikosfarming:potato_mash": {
+      "chance": 0.5
+    },
     "reikosfarming:rice": {
       "chance": 0.3
+    },
+    "reikosfarming:roasted_agave": {
+      "chance": 0.85
     },
     "reikosfarming:roasted_coffee_beans": {
       "chance": 0.3

@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:distilling",
+  "count": 4,
+  "ingredient": {
+    "item": "reikosfarming:molasses_wash"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:white_rum"
+  }
+}

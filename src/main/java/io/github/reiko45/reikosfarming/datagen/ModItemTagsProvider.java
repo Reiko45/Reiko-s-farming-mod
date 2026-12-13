@@ -18,6 +18,7 @@ import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.spice.SpiceKind;
+import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
@@ -324,6 +325,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         chocolate();
         spicesAndHerbs();
         distilling();
+        spirits();
         silkAndSoy();
         winery();
     }
@@ -557,6 +559,43 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(common("drinks/whiskey")).add(Distilling.MOONSHINE.get(), Distilling.WHISKEY.get());
         tag(Tags.Items.DRINKS).addTag(Distilling.SPIRITS);
         tag(ModTags.Items.CRATE_STORABLE).add(Distilling.FRUIT_MASH.get(), Distilling.GRAIN_MASH.get());
+    }
+
+    /** Rum, vodka, gin and tequila: the juniper and agave, what the crock and the still's basket take, and the spirits. */
+    private void spirits() {
+        // Juniper Berries join HarvestCraft's juniper tags, and the Agave Heart its agave tag (it roasts either), and both the
+        // shared crops tag.
+        tag(Spirits.CROPS_JUNIPER_BERRY).add(Spirits.JUNIPER_BERRIES.get());
+        tag(ModTags.Items.fruit("juniperberry")).add(Spirits.JUNIPER_BERRIES.get());
+        tag(Spirits.CROPS_AGAVE).add(Spirits.AGAVE_HEART.get());
+        tag(Tags.Items.CROPS).addTag(Spirits.CROPS_JUNIPER_BERRY).addTag(Spirits.CROPS_AGAVE);
+        tag(Spirits.ROASTABLE_AGAVE).addTag(Spirits.CROPS_AGAVE);
+        tag(Tags.Items.FOODS).add(Spirits.ROASTED_AGAVE.get());
+        // What the crock ferments for the still: Molasses for rum, potatoes (with a Malt) for vodka.
+        tag(Spirits.RUM_SUGARS).add(CanePressing.MOLASSES.get());
+        tag(Spirits.MASH_POTATOES).addTag(Tags.Items.CROPS_POTATO);
+        // What goes in the still's basket: Charcoal filters vodka, cinnamon or vanilla (either mod's, whole or ground) spice
+        // rum. Gin Botanicals are juniper tied up with a dried herb, a spice, or HarvestCraft's citrus peel.
+        tag(Spirits.VODKA_FILTERS).add(Items.CHARCOAL);
+        tag(Spirits.RUM_SPICES).addTag(ModTags.Items.crop(SpiceKind.CINNAMON.cropTagName()))
+                .addTag(ModTags.Items.crop(SpiceKind.VANILLA.cropTagName()))
+                .addTag(SpiceGarden.SPICES_GROUND_CINNAMON).addTag(SpiceGarden.SPICES_VANILLA);
+        tag(Spirits.GIN_HERBS).add(Drying.DRIED_HERBS.get(), HerbDrying.DRIED_CHAMOMILE.get())
+                .addTag(ModTags.Items.crop(SpiceKind.PEPPER.cropTagName()))
+                .addTag(ModTags.Items.crop(SpiceKind.CINNAMON.cropTagName()))
+                .addTag(SpiceGarden.SPICES_BLACK_PEPPER).addTag(SpiceGarden.SPICES_GROUND_CINNAMON)
+                .addOptionalTag(ModTags.Items.fruit("lemon").location())
+                .addOptionalTag(ModTags.Items.fruit("lime").location())
+                .addOptionalTag(ModTags.Items.fruit("orange").location());
+        // The spirits, each in its own c:drinks tag, aged ones too.
+        tag(Distilling.SPIRITS).add(Spirits.WHITE_RUM.get(), Spirits.DARK_RUM.get(), Spirits.SPICED_RUM.get(), Spirits.VODKA.get(),
+                Spirits.GIN.get(), Spirits.TEQUILA_BLANCO.get(), Spirits.TEQUILA_REPOSADO.get(), Spirits.TEQUILA_ANEJO.get());
+        tag(common("drinks/rum")).add(Spirits.WHITE_RUM.get(), Spirits.DARK_RUM.get(), Spirits.SPICED_RUM.get());
+        tag(common("drinks/vodka")).add(Spirits.VODKA.get());
+        tag(common("drinks/gin")).add(Spirits.GIN.get());
+        tag(common("drinks/tequila")).add(Spirits.TEQUILA_BLANCO.get(), Spirits.TEQUILA_REPOSADO.get(), Spirits.TEQUILA_ANEJO.get());
+        tag(ModTags.Items.CRATE_STORABLE).add(Spirits.MOLASSES_WASH.get(), Spirits.POTATO_MASH.get(), Spirits.AGAVE_WASH.get(),
+                Spirits.ROASTED_AGAVE.get(), Spirits.GIN_BOTANICALS.get());
     }
 
     /** Maple syrup and sugar, cooking oil and what presses into it. */

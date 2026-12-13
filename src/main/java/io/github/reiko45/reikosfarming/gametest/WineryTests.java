@@ -200,7 +200,7 @@ public final class WineryTests {
         helper.setBlock(STILL, Distilling.COPPER_STILL.get());
         CopperStillBlockEntity still = helper.getBlockEntity(STILL);
         for (Item wine : List.of(Winery.ROSE_WINE.get(), Winery.SPARKLING_WINE.get(), Winery.FRUIT_WINES.get(0).item().get())) {
-            helper.assertTrue(still.recipeFor(new ItemStack(wine)).map(recipe -> recipe.result().is(Distilling.BRANDY.get())).orElse(false),
+            helper.assertTrue(still.recipeFor(new ItemStack(wine), ItemStack.EMPTY).map(recipe -> recipe.result().is(Distilling.BRANDY.get())).orElse(false),
                     wine + " should distil into Brandy");
         }
         helper.assertFalse(still.distils(new ItemStack(Winery.CIDER.get())), "cider isn't wine, so it doesn't make Brandy");

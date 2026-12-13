@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
+import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
@@ -84,6 +85,15 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(Brewing.SPENT_GRAIN, new Compostable(0.5F), false);
         compostables.add(Distilling.FRUIT_MASH, new Compostable(0.5F), false);
         compostables.add(Distilling.GRAIN_MASH, new Compostable(0.5F), false);
+        // Juniper cuttings and agave pups like saplings, the berries like sweet berries, the washes like the other mash.
+        compostables.add(Spirits.JUNIPER_CUTTING, new Compostable(0.3F), false);
+        compostables.add(Spirits.JUNIPER_BERRIES, new Compostable(0.3F), false);
+        compostables.add(Spirits.AGAVE_PUP, new Compostable(0.3F), false);
+        compostables.add(Spirits.AGAVE_HEART, new Compostable(0.65F), false);
+        compostables.add(Spirits.ROASTED_AGAVE, new Compostable(0.85F), false);
+        compostables.add(Spirits.MOLASSES_WASH, new Compostable(0.5F), false);
+        compostables.add(Spirits.POTATO_MASH, new Compostable(0.5F), false);
+        compostables.add(Spirits.AGAVE_WASH, new Compostable(0.5F), false);
         // A mulberry cutting like a sapling, its leaves like any leaves, mulberries like sweet berries. Soybeans like
         // carrots, okara like a baked potato (it's the rich pulp left in the press), fried tofu like bread.
         compostables.add(Sericulture.MULBERRY_CUTTING, new Compostable(0.3F), false);
@@ -138,6 +148,10 @@ public final class ModDataMapProvider extends DataMapProvider {
         agesInto.add(Distilling.BRANDY, new Distilling.AgesInto(Distilling.AGED_BRANDY.get()), false);
         agesInto.add(Distilling.SCHNAPPS, new Distilling.AgesInto(Distilling.AGED_SCHNAPPS.get()), false);
         agesInto.add(Distilling.MOONSHINE, new Distilling.AgesInto(Distilling.WHISKEY.get()), false);
+        agesInto.add(Spirits.WHITE_RUM, new Distilling.AgesInto(Spirits.DARK_RUM.get()), false);
+        // Tequila rests into Reposado, and left longer in the cask, ages on into Anejo.
+        agesInto.add(Spirits.TEQUILA_BLANCO, new Distilling.AgesInto(Spirits.TEQUILA_REPOSADO.get()), false);
+        agesInto.add(Spirits.TEQUILA_REPOSADO, new Distilling.AgesInto(Spirits.TEQUILA_ANEJO.get()), false);
 
         // Ice packs into an Ice Box by the block: packed ice is nine blocks of ice and blue ice nine of those, as they craft.
         builder(IceHouse.ICE_VALUES)

@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "brine": true,
+  "ingredient": {
+    "item": "reikosfarming:roasted_agave"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:agave_wash"
+  }
+}
