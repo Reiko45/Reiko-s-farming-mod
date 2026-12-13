@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodcore"
+    }
+  ],
+  "type": "reikosfarming:canning",
+  "ingredient": {
+    "tag": "c:juices/sweetberryjuice"
+  },
+  "result": {
+    "count": 2,
+    "id": "pamhc2foodcore:sweetberryjellyitem"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:canning_sweeteners"
+  }
+}

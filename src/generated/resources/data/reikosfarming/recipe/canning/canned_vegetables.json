@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:canning",
+  "count": 2,
+  "ingredient": {
+    "tag": "reikosfarming:canning_vegetables"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:canned_vegetables"
+  }
+}

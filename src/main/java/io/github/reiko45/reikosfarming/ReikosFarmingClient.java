@@ -18,6 +18,10 @@ import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.client.CellarShelfRenderer;
+import io.github.reiko45.reikosfarming.client.CanningStoveScreen;
+import io.github.reiko45.reikosfarming.client.PantryShelfRenderer;
+import io.github.reiko45.reikosfarming.canning.Canning;
+import io.github.reiko45.reikosfarming.pantry.Pantry;
 import io.github.reiko45.reikosfarming.client.IceHouseClient;
 import io.github.reiko45.reikosfarming.client.DyeVatRenderer;
 import io.github.reiko45.reikosfarming.dyeing.DyeVatBlock;
@@ -145,6 +149,10 @@ public final class ReikosFarmingClient {
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerBlockEntityRenderer(Bakery.BAKERY_OVEN_BLOCK_ENTITY.get(), BakeryOvenRenderer::new));
         NeoForge.EVENT_BUS.addListener((RecipesUpdatedEvent event) -> OvenRecipes.forget());
+        // The Canning Stove's screen, and what's kept on a Pantry Shelf.
+        modEventBus.addListener((RegisterMenuScreensEvent event) -> event.register(Canning.CANNING_STOVE_MENU.get(), CanningStoveScreen::new));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerBlockEntityRenderer(Pantry.PANTRY_SHELF_BLOCK_ENTITY.get(), PantryShelfRenderer::new));
         // The Spore Jar shows which spores it holds.
         modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(ReikosFarmingClient::registerItemProperties));
         // Compost Tea is see-through like water.
