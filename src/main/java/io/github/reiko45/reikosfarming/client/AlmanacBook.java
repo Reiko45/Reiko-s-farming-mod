@@ -150,6 +150,10 @@ public final class AlmanacBook {
         // golems and dogs home and sends them back to work.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.compost_bin")) + 1, Component.translatable(KEY + "tools.turning_bin"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_dog")) + 1, Component.translatable(KEY + "tools.farm_bell"));
+        // The Farm Wagon right after the Farm Trailer: the horse-drawn way to haul crates before there's a tractor.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_trailer")) + 1, Component.translatable(KEY + "tools.farm_wagon"));
+        // The Water Wheel right after the Windmill: the other way to turn a mill or a press.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.windmill")) + 1, Component.translatable(KEY + "tools.water_wheel"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

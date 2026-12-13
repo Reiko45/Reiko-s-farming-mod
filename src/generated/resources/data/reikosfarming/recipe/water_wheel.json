@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "PSP",
+    "SIS",
+    "PSP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:water_wheel"
+  }
+}

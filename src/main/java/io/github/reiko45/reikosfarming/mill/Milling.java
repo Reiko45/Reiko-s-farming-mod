@@ -27,6 +27,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * <p>With HarvestCraft 2 Food Core the mill grinds HarvestCraft's own Flour, from everything its
  * grinder takes ({@code c:flour_plants}), and with Food Extended corn into its Cornmeal, so the
  * flour goes straight into HarvestCraft's dough and baking. Without it, Flour bakes into bread.
+ *
+ * <p>Down by a stream, a Water Wheel turns the mill instead, on its axle or along Mill Shafts laid on their side; it
+ * turns the Oil Press, the Cane Press and the Turning Bin the same way (see {@link MillPower}).
  */
 public final class Milling {
     public static final DeferredBlock<WindmillBlock> WINDMILL = ModRegistries.BLOCKS.register("windmill",
@@ -38,6 +41,16 @@ public final class Milling {
                     .noOcclusion()
                     .ignitedByLava()));
     public static final DeferredItem<BlockItem> WINDMILL_ITEM = ModRegistries.ITEMS.registerSimpleBlockItem(WINDMILL);
+
+    public static final DeferredBlock<WaterWheelBlock> WATER_WHEEL = ModRegistries.BLOCKS.register("water_wheel",
+            () -> new WaterWheelBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()
+                    .ignitedByLava()));
+    public static final DeferredItem<BlockItem> WATER_WHEEL_ITEM = ModRegistries.ITEMS.registerSimpleBlockItem(WATER_WHEEL);
 
     public static final DeferredBlock<MillShaftBlock> MILL_SHAFT = ModRegistries.BLOCKS.register("mill_shaft",
             () -> new MillShaftBlock(BlockBehaviour.Properties.of()
@@ -64,6 +77,10 @@ public final class Milling {
             ModRegistries.BLOCK_ENTITY_TYPES.register("windmill",
                     () -> BlockEntityType.Builder.of(WindmillBlockEntity::new, WINDMILL.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterWheelBlockEntity>> WATER_WHEEL_BLOCK_ENTITY =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("water_wheel",
+                    () -> BlockEntityType.Builder.of(WaterWheelBlockEntity::new, WATER_WHEEL.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GrainMillBlockEntity>> GRAIN_MILL_BLOCK_ENTITY =
             ModRegistries.BLOCK_ENTITY_TYPES.register("grain_mill",
                     () -> BlockEntityType.Builder.of(GrainMillBlockEntity::new, GRAIN_MILL.get()).build(null));
@@ -76,8 +93,8 @@ public final class Milling {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MillingRecipe>> MILLING_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("milling", MillingRecipe.Serializer::new);
 
-    /** The windmill, its shaft and the mill, in the order they go in the creative tab. */
-    public static final List<DeferredItem<? extends Item>> BLOCK_ITEMS = List.of(WINDMILL_ITEM, MILL_SHAFT_ITEM, GRAIN_MILL_ITEM);
+    /** The windmill, the water wheel, their shaft and the mill, in the order they go in the creative tab. */
+    public static final List<DeferredItem<? extends Item>> BLOCK_ITEMS = List.of(WINDMILL_ITEM, WATER_WHEEL_ITEM, MILL_SHAFT_ITEM, GRAIN_MILL_ITEM);
 
     private Milling() {
     }

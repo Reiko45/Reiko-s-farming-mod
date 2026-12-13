@@ -48,8 +48,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * <ul>
  *   <li>Right-click with crops, scraps or Manure to put them in; hoppers and pipes fill it from any side too.</li>
  *   <li>Right-click with an empty hand to turn the drum: it airs the pile for a minute, so it rots at full speed, and
- *       hands over any Fertilizer that's ready. A redstone pulse turns it too, and a Windmill on Mill Shafts above keeps
- *       it turning by itself. A hopper underneath takes the Fertilizer out.</li>
+ *       hands over any Fertilizer that's ready. A redstone pulse turns it too, and a Windmill on Mill Shafts above or a
+ *       Water Wheel beside it keeps it turning by itself. A hopper underneath takes the Fertilizer out.</li>
  * </ul>
  */
 public class TurningBinBlock extends BaseEntityBlock {
@@ -58,7 +58,7 @@ public class TurningBinBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     /** A batch with Manure in it is rotting: it steams. */
     public static final BooleanProperty HOT = BooleanProperty.create("hot");
-    /** A windmill above is turning the drum. */
+    /** A windmill above or a water wheel beside is turning the drum. */
     public static final BooleanProperty WIND = BooleanProperty.create("wind");
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     private static final VoxelShape SHAPE = Shapes.or(box(1, 0, 1, 15, 3, 15), box(2, 3, 2, 14, 14.5, 14));
