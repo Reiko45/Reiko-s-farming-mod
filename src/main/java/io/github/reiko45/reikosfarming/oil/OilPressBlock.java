@@ -46,7 +46,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *
  * <ul>
  *   <li>Right-click with sunflowers, seeds, nuts or olives to fill the cage; hoppers fill it too.</li>
- *   <li>A Windmill on top, or on a column of Mill Shafts on top, turns the screw by itself. Without one,
+ *   <li>A Windmill on top, or on a column of Mill Shafts on top, turns the screw by itself, and so does a Water
+ *       Wheel beside it, or at the end of Mill Shafts laid from its axle. Without one,
  *       right-click with an empty hand to turn it: {@code oilPressHandTurns} turns press a batch.</li>
  *   <li>Right-click with an empty hand to take the oil, then the oil cake, or let a hopper underneath
  *       take them. Sneak to take everything out.</li>
@@ -160,7 +161,7 @@ public class OilPressBlock extends BaseEntityBlock {
             return InteractionResult.CONSUME;
         }
         if (press.getPower() > 0.0F && !press.getSeeds().isEmpty()) {
-            player.displayClientMessage(Component.translatable("block.reikosfarming.oil_press.wind",
+            player.displayClientMessage(Component.translatable("block.reikosfarming.oil_press." + press.getDrive().messageKey(),
                     Math.round(press.getPower() * 100.0F)), true);
             return InteractionResult.CONSUME;
         }

@@ -36,6 +36,7 @@ import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
+import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import java.util.List;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
@@ -424,6 +425,19 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('T', com.reiko.cars.registry.ModItems.TIRE.get())
                 .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
                 .unlockedBy("has_tire", has(com.reiko.cars.registry.ModItems.TIRE.get()))
+                .save(output);
+
+        // A Farm Wagon: a chest for the bed on a body of planks, stick wheels and a lead for the harness.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, FarmWagons.ITEM.get())
+                .pattern("PCP")
+                .pattern("PPP")
+                .pattern("SLS")
+                .define('P', ItemTags.PLANKS)
+                .define('C', Tags.Items.CHESTS_WOODEN)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .define('L', Items.LEAD)
+                .unlockedBy("has_lead", has(Items.LEAD))
+                .unlockedBy("has_saddle", has(Items.SADDLE))
                 .save(output);
 
         // A Farm Sign: any sign, and any seeds to show it's for a crop.
@@ -1089,7 +1103,7 @@ public final class ModRecipeProvider extends RecipeProvider {
     }
 
     /**
-     * The Windmill, Mill Shaft and Grain Mill, and what the mill grinds. Wheat grinds into Flour, which bakes into bread;
+     * The Windmill, Water Wheel, Mill Shaft and Grain Mill, and what the mill grinds. Wheat grinds into Flour, which bakes into bread;
      * with HarvestCraft 2 Food Core it's HarvestCraft's Flour, from everything its grinder takes (c:flour_plants), and with
      * Food Extended corn grinds into its Cornmeal. Bones and sugar cane give more than crafting does.
      */
@@ -1105,12 +1119,23 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('I', Tags.Items.INGOTS_IRON)
                 .unlockedBy("has_wheat", hasWheat)
                 .save(output);
+        // Eight paddles of planks on stick spokes, round an iron hub: the windmill's recipe with planks for its sails.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Milling.WATER_WHEEL_ITEM.get())
+                .pattern("PSP")
+                .pattern("SIS")
+                .pattern("PSP")
+                .define('P', ItemTags.PLANKS)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_wheat", hasWheat)
+                .save(output);
         // Two stripped logs end to end make four lengths of shaft.
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Milling.MILL_SHAFT_ITEM.get(), 4)
                 .pattern("L")
                 .pattern("L")
                 .define('L', Tags.Items.STRIPPED_LOGS)
                 .unlockedBy("has_windmill", has(Milling.WINDMILL_ITEM.get()))
+                .unlockedBy("has_water_wheel", has(Milling.WATER_WHEEL_ITEM.get()))
                 .save(output);
         // A spindle through two stones on a stone-brick base.
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Milling.GRAIN_MILL_ITEM.get())

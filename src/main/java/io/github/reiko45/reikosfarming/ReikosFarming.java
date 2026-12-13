@@ -32,6 +32,7 @@ import io.github.reiko45.reikosfarming.soil.VermicompostItem;
 import io.github.reiko45.reikosfarming.tractor.AttachmentControls;
 import io.github.reiko45.reikosfarming.tractor.AttachmentHitching;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
+import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import io.github.reiko45.reikosfarming.villager.Grocer;
 import net.minecraft.resources.ResourceLocation;
@@ -98,6 +99,7 @@ public final class ReikosFarming {
         NeoForge.EVENT_BUS.addListener(TractorUpgrades::onEntityInteract);
         // The Farm Trailer the tractor tows.
         NeoForge.EVENT_BUS.addListener(FarmTrailers::onEntityInteract);
+        NeoForge.EVENT_BUS.addListener(FarmWagons::onEntityInteract);
         NeoForge.EVENT_BUS.addListener(FarmTrailers::onEntityMount);
         // The Grocer villager's offers.
         NeoForge.EVENT_BUS.addListener(Grocer::onVillagerTrades);

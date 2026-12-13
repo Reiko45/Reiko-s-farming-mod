@@ -90,8 +90,9 @@ src/main/java/io/github/reiko45/reikosfarming/
   vineyard/                   the Grape Trellis and its vines, the grapes, wild grapes from vines, the Wine Press and
                               its pressing recipe type, the juices
   dairy/                      the Butter Churn, its churning recipe type, the Cheese Press and the cheese wheels
-  mill/                       the Windmill, Mill Shafts and the Grain Mill, its milling recipe type and Flour
-                              (client/WindmillRenderer.java turns the sails)
+  mill/                       the Windmill, the Water Wheel, Mill Shafts and the Grain Mill, its milling recipe
+                              type and Flour; MillPower.java finds what turns a mill or press
+                              (client/WindmillRenderer.java and WaterWheelRenderer.java turn the sails and wheel)
   ferment/                    the Fermentation Crock, its fermenting recipe type, the pickles, vinegar and wine
   maple/                      the Tree Tap and the Sap Boiler, maple syrup, maple sugar and taffy
   oil/                        the Oil Press, its oil_pressing recipe type, the oils and Oil Cake
@@ -113,6 +114,7 @@ src/main/java/io/github/reiko45/reikosfarming/
                               working the ground, the seeder's and harvester's stores, the driver's key; and its
                               upgrades (Front Tank, Tractor Toolbox, Wing Kit, Work Lights, Tractor Cab), and the
                               Farm Trailer it tows
+  wagon/                      the horse-drawn Farm Wagon (client/FarmWagonModel.java, FarmWagonRenderer.java)
   mixin/                      the mod's two mixins: a driver in a Tractor Cab isn't rained on, and rain is drawn
                               down to the cab's roof (client/CabWeather.java)
   client/AttachmentClient.java, AttachmentRenderer.java, *Model.java  the attachments' models, screens and key
@@ -574,6 +576,24 @@ A windmill on a tower whose sails turn a pair of millstones at its foot, grindin
   Shaft, two stripped logs end to end make 4; Grain Mill, a stick over smooth stone slabs over
   stone bricks (` R ` / `SSS` / `BBB`).
 
+### Water Wheel
+
+A wooden wheel that turns in a stream and drives a Grain Mill, Oil Press, Cane Press or Turning Bin
+beside it, the way a windmill drives one under it.
+
+- Place it on the bank of a stream, facing the machine: its axle points at the block you clicked.
+  The wheel is 3 blocks across, standing across the axle, so its bottom row dips into the water.
+- It needs **flowing** water running across under the wheel (still source water does nothing), or
+  a waterfall down one side of it. The faster the flow, the faster it turns, up to one and a half
+  times a windmill's full speed. Water running along the axle slips past it, and anything solid in
+  the wheel's way stops it.
+- Put the machine right against the axle, or run **Mill Shafts** on their side between them (up to
+  16, `millShaftLength`): a Mill Shaft lies along whichever face you place it on, like a log.
+- A machine with both a windmill above and a water wheel beside it takes the faster of the two.
+- Right-click the wheel with an empty hand to see how fast it turns and what it drives, or why it
+  isn't turning.
+- Recipe: planks and sticks around an iron ingot (`PSP` / `SIS` / `PSP`).
+
 ### Oil Press
 
 A wooden screw press that squeezes sunflowers, nuts and seeds into cooking oil, by hand or by the wind.
@@ -581,8 +601,9 @@ A wooden screw press that squeezes sunflowers, nuts and seeds into cooking oil, 
 - Right-click with sunflowers (or other oily crops, or seeds) to fill its cage, up to a stack of one
   kind; hoppers fill it too. Turn the screw by hand, right-clicking with an empty hand, 8 turns a
   batch (`oilPressHandTurns`). Or stand it at the foot of a [Windmill](#windmill-and-grain-mill)
-  tower instead of a Grain Mill: the sails turn the screw by themselves, a batch every 10 seconds at
-  full speed (`oilPressTime`), with oil dripping from the spout while it works.
+  tower instead of a Grain Mill, or beside a [Water Wheel](#water-wheel): the screw turns by itself,
+  a batch every 10 seconds at full speed (`oilPressTime`), with oil dripping from the spout while it
+  works.
 - Right-click with an empty hand to take the oil, then the Oil Cake, or let a hopper under it;
   sneak to take everything out.
 - What it presses (`reikosfarming:oil_pressing` recipes: an ingredient, how many a batch, the oil
@@ -1440,6 +1461,26 @@ It holds **54 stacks**, as much as a double chest.
   fill it from any side, so it can unload into a chest or a row of Produce Crates.
 - Recipe: planks, a chest and planks over three iron ingots, with a car mod Tire at each back
   corner (`PCP` / `III` / `T T`), unlocked by a Tire or a plow.
+
+### Farm Wagon
+
+A horse-drawn wagon for hauling crops and crates before you have a tractor. It holds **27 stacks**,
+as much as a chest.
+
+- **Hitch it** by riding a horse up to it and right-clicking it, or by leading a horse on a lead up
+  to it. Or right-click a horse with the wagon in hand to put it straight into the shafts. Horses,
+  donkeys, mules, camels, and skeleton and zombie horses can pull it (`reikosfarming:wagon_pullers`).
+- It **follows** the horse on four wheels: the front axle and shafts turn with the horse and the
+  bed swings round behind, so it takes bends the way a real wagon does. A horse in the shafts that
+  nobody rides or leads stands still and waits.
+- **Right-click** it to open its bed; the load shows heaped in it from outside.
+- **Unhitch it** by sneaking and right-clicking it. It stays parked where it is; it also comes
+  loose if the horse is led away too far or is gone.
+- **Pick it up** by sneaking and right-clicking it while it's parked, or by hitting it. It keeps
+  its load, listed in its tooltip. Right-click the ground with it to park it there.
+- A **hopper** under a parked wagon empties it, and hoppers and pipes can fill it from any side.
+- Recipe: planks, a chest and planks over planks, with a stick at each bottom corner around a lead
+  (`PCP` / `PPP` / `SLS`), unlocked by a lead or a saddle.
 
 ## Working with Pam's HarvestCraft 2
 

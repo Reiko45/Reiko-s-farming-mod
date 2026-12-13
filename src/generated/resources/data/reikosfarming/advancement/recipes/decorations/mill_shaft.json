@@ -7,6 +7,16 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
+    "has_water_wheel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:water_wheel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "has_windmill": {
       "conditions": {
         "items": [
@@ -21,7 +31,8 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_windmill"
+      "has_windmill",
+      "has_water_wheel"
     ]
   ],
   "rewards": {
