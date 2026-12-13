@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.dairy;
 
+import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.Config;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -19,7 +20,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * milked, a goat needs to graze before it has milk again: one Animal Feed, from a Feeding Trough
  * nearby or by hand, fills it up at once. Left alone it fills up again by itself after
  * {@code goatMilkRefillTime} ticks (five minutes by default; 0 lets goats be milked any time, like
- * cows).
+ * cows). A sick goat gives none, and a happy one silver or gold quality milk (see {@link AnimalCare}).
  */
 public final class GoatMilking {
     private GoatMilking() {
@@ -38,6 +39,11 @@ public final class GoatMilking {
             event.setCancellationResult(InteractionResult.SUCCESS);
             return;
         }
+        if (AnimalCare.refusesMilk(goat)) {
+            player.displayClientMessage(Component.translatable("care.reikosfarming.no_milk", goat.getDisplayName()), true);
+            event.setCancellationResult(InteractionResult.CONSUME);
+            return;
+        }
         if (!hasMilk(goat)) {
             String wait = StringUtil.formatTickDuration((int) Math.min(Integer.MAX_VALUE, ticksUntilMilk(goat)),
                     goat.level().tickRateManager().tickrate());
@@ -48,7 +54,8 @@ public final class GoatMilking {
         // Played for everyone, the player too: the client left the interaction to the server.
         goat.level().playSound(null, goat, goat.isScreamingGoat() ? SoundEvents.GOAT_SCREAMING_MILK : SoundEvents.GOAT_MILK,
                 SoundSource.PLAYERS, 1.0F, 1.0F);
-        player.setItemInHand(event.getHand(), ItemUtils.createFilledResult(stack, player, new ItemStack(Dairy.GOAT_MILK_BUCKET.get())));
+        player.setItemInHand(event.getHand(), ItemUtils.createFilledResult(stack, player,
+                AnimalCare.milkFrom(goat, new ItemStack(Dairy.GOAT_MILK_BUCKET.get()))));
         goat.gameEvent(GameEvent.ENTITY_INTERACT, player);
         milk(goat);
         event.setCancellationResult(InteractionResult.SUCCESS);

@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.registry;
 
+import io.github.reiko45.reikosfarming.care.AnimalCare;
+import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
@@ -533,6 +535,12 @@ public final class ModRegistries {
         // after the Farm Dog: it sends the golems and dogs out to work and calls them home.
         items.addAll(items.indexOf(COMPOST_BIN_ITEM) + 1, Composting.ITEMS);
         items.add(items.indexOf(FarmDogs.SPAWN_EGG) + 1, FarmBells.FARM_BELL_ITEM);
+        // The Duck House right after the Incubator, with the other blocks for farm animals, and the duck's spawn egg after the
+        // Farm Bell. The Grooming Brush and Animal Tonic right after the Animal Feed, and the duck's eggs and meat at the end.
+        items.add(items.indexOf(ChickenCoop.INCUBATOR_ITEM) + 1, Ducks.DUCK_HOUSE_ITEM);
+        items.add(items.indexOf(FarmBells.FARM_BELL_ITEM) + 1, Ducks.SPAWN_EGG);
+        items.addAll(items.indexOf(ANIMAL_FEED) + 1, AnimalCare.ITEMS);
+        items.addAll(Ducks.GOODS);
         // The Farm Wagon right after the Farm Trailer: the horse-drawn way to haul crates before there's a tractor.
         items.add(items.indexOf(FarmTrailers.ITEM) + 1, FarmWagons.ITEM);
         return items;
@@ -587,6 +595,8 @@ public final class ModRegistries {
         Distilling.register(modEventBus);
         Composting.register(modEventBus);
         FarmBells.bootstrap();
+        Ducks.register(modEventBus);
+        AnimalCare.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

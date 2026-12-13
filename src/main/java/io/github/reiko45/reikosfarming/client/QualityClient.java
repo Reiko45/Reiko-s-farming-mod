@@ -9,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.MilkBucketItem;
 import net.neoforged.neoforge.client.IItemDecorator;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -22,10 +23,13 @@ public final class QualityClient {
     private QualityClient() {
     }
 
-    /** Every food can come out of a crop with quality, so every food gets the star decorator. */
+    /**
+     * Every food can come out of a crop with quality, so every food gets the star decorator, and so does every milk
+     * bucket: happy animals give silver or gold quality milk.
+     */
     public static void registerDecorations(RegisterItemDecorationsEvent event) {
         for (Item item : BuiltInRegistries.ITEM) {
-            if (item.components().has(DataComponents.FOOD)) {
+            if (item.components().has(DataComponents.FOOD) || item instanceof MilkBucketItem) {
                 event.register(item, STAR);
             }
         }

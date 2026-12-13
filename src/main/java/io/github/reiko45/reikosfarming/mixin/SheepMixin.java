@@ -1,0 +1,29 @@
+package io.github.reiko45.reikosfarming.mixin;
+
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import io.github.reiko45.reikosfarming.care.AnimalCare;
+import net.minecraft.world.entity.animal.Sheep;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/**
+ * Animal care for sheep: a happy sheep gives one more wool when it's sheared (two when very happy), by hand or by a
+ * Shearing Station, and a sick sheep's wool doesn't grow back when it grazes until it's better.
+ */
+@Mixin(Sheep.class)
+public abstract class SheepMixin {
+    @ModifyExpressionValue(method = "shear", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/RandomSource;nextInt(I)I"))
+    private int reikosfarming$moreWool(int original) {
+        return original + AnimalCare.extraWool((Sheep) (Object) this);
+    }
+
+    @Inject(method = "ate", at = @At("HEAD"), cancellable = true)
+    private void reikosfarming$noWoolWhenSick(CallbackInfo ci) {
+        Sheep sheep = (Sheep) (Object) this;
+        if (!sheep.isBaby() && AnimalCare.isSick(sheep)) {
+            ci.cancel();
+        }
+    }
+}

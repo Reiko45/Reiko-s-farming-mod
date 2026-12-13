@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
@@ -395,6 +397,16 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 .addTag(ModTags.Items.seed("flax")).addTag(ModTags.Items.seed("cotton"));
         // Syrup, sugar and oil cake keep in Produce Crates.
         tag(ModTags.Items.CRATE_STORABLE).add(MapleTapping.MAPLE_SYRUP.get(), MapleTapping.MAPLE_SUGAR.get(), OilPressing.OIL_CAKE.get());
+        // Ducks eat seeds. Duck Eggs are eggs to every recipe that asks for eggs by tag (HarvestCraft's included), and its
+        // meat is meat: Farm Dogs and wolves eat it, and other mods see raw and cooked meat.
+        tag(Ducks.FOOD).addTag(ModTags.Items.SEEDS);
+        tag(Tags.Items.EGGS).add(Ducks.DUCK_EGG.get());
+        tag(ItemTags.MEAT).add(Ducks.RAW_DUCK.get(), Ducks.ROAST_DUCK.get());
+        tag(Tags.Items.FOODS_RAW_MEAT).add(Ducks.RAW_DUCK.get());
+        tag(Tags.Items.FOODS_COOKED_MEAT).add(Ducks.ROAST_DUCK.get());
+        // Animal care: the Animal Tonic cures sick animals (other medicine can join the tag), and the Grooming Brush grooms them.
+        tag(AnimalCare.MEDICINE).add(AnimalCare.ANIMAL_TONIC.get());
+        tag(AnimalCare.BRUSHES).add(AnimalCare.GROOMING_BRUSH.get());
     }
 
     private static TagKey<Item> common(String path) {

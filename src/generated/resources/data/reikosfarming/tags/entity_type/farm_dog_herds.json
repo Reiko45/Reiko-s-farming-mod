@@ -4,6 +4,7 @@
     "minecraft:mooshroom",
     "minecraft:sheep",
     "minecraft:pig",
-    "minecraft:chicken"
+    "minecraft:chicken",
+    "reikosfarming:duck"
   ]
 }

@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
@@ -69,6 +71,10 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(FarmWagons.ITEM.get());
         basicItem(FarmGolems.ITEM.get());
         spawnEggItem(FarmDogs.SPAWN_EGG.get());
+        spawnEggItem(Ducks.SPAWN_EGG.get());
+        // Duck eggs and meat, and the Grooming Brush and Animal Tonic that look after the animals.
+        Ducks.GOODS.forEach(item -> basicItem(item.get()));
+        AnimalCare.ITEMS.forEach(item -> basicItem(item.get()));
         basicItem(ModRegistries.CROP_STICKS_ITEM.get());
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             basicItem(hybrid.seeds().get());

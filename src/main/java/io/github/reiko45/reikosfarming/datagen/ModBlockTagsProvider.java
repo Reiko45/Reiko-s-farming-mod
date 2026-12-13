@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
@@ -243,5 +245,8 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(Distilling.COPPER_STILL.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(Distilling.SPIRIT_CASK.get());
         tag(Distilling.STILL_HEAT_SOURCES).addTag(Brewing.KETTLE_HEAT_SOURCES);
+        // The Duck House is wood. Farm animals standing on pasture graze and stay fed.
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Ducks.DUCK_HOUSE.get());
+        tag(AnimalCare.PASTURE).add(Blocks.GRASS_BLOCK, Blocks.PODZOL, Blocks.MYCELIUM, Blocks.MOSS_BLOCK);
     }
 }
