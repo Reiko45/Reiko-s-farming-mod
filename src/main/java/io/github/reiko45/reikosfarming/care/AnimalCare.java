@@ -40,6 +40,7 @@ import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.animal.horse.Llama;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -78,7 +79,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * <p>A happy animal that isn't hungry gives more: hens and ducks sometimes lay two eggs (always, when very happy),
  * sheep grow one more wool (two when very happy), cows, mooshrooms and goats give silver quality milk (gold when
  * very happy), which churns into more butter and presses into cheese faster, and rabbits shed more fur and give more
- * meat and hide ({@link RabbitHutches}), and horses, donkeys and mules run faster ({@link Stables}). A content animal
+ * meat and hide ({@link RabbitHutches}), llamas grow one more fiber (two when very happy), and horses, donkeys and mules
+ * run faster ({@link Stables}). A content animal
  * gives what it would in vanilla. Sneak and right-click one with an empty hand to see how it's doing (a horse: right-click
  * its Horse Stall, or brush it).
  *
@@ -337,7 +339,7 @@ public final class AnimalCare {
         };
     }
 
-    /** How many more wool a sheep gives when it's sheared. */
+    /** How many more wool a sheep (or fiber a llama) gives when it's sheared. */
     public static int extraWool(Animal sheep) {
         return switch (produce(sheep)) {
             case GOOD -> 1;
@@ -752,6 +754,8 @@ public final class AnimalCare {
                 reasons.add(Component.translatable("care.reikosfarming.reason.milk" + best));
             } else if (animal instanceof Rabbit) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.fur" + best));
+            } else if (animal instanceof Llama) {
+                reasons.add(Component.translatable("care.reikosfarming.reason.fiber" + best));
             } else if (animal instanceof AbstractHorse) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.stride" + best));
             }

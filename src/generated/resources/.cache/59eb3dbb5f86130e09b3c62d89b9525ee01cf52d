@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T15:40:21.800738749	Loot Tables
+// 1.21.1	2026-12-13T16:39:52.035248885	Loot Tables
 14277aeecb51cb56738c0190383bf947b48df81b data/reikosfarming/loot_table/blocks/acacia_pantry_shelf.json
 a955164c002dbb2a350de88ccdcc266f70751247 data/reikosfarming/loot_table/blocks/aged_cheese_wheel.json
 ba5544e8f682cab4f3db6b692fe82cc4c52a32a7 data/reikosfarming/loot_table/blocks/aged_goat_cheese_wheel.json
@@ -60,6 +60,7 @@ d2ee79d6d75f2f81df747bda7fb351bd333cb8e1 data/reikosfarming/loot_table/blocks/in
 1ebb8604dcf5f540b170f71bff1dfbd9e795ce47 data/reikosfarming/loot_table/blocks/jungle_pantry_shelf.json
 875bb1badeea36e34d52e96b2c44fb9cf8033856 data/reikosfarming/loot_table/blocks/madder_crop.json
 e58da7e0e958a21ddfda0bbeb85c54440e0612e8 data/reikosfarming/loot_table/blocks/mangrove_pantry_shelf.json
+98612d1ac2b5eb44d340c03f0d5a56799c54ce9f data/reikosfarming/loot_table/blocks/milking_machine.json
 a795a9b80686c270df481db954e5bdd5996debb8 data/reikosfarming/loot_table/blocks/mill_shaft.json
 9adbd0c821a5b031a21e1c25a042684226fd6b15 data/reikosfarming/loot_table/blocks/moonberry_crop.json
 ead80a77ee6ead0e2feba4619b1bb25fe09944fe data/reikosfarming/loot_table/blocks/mulberry_bush.json

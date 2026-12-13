@@ -2,22 +2,26 @@ package io.github.reiko45.reikosfarming.livestock;
 
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.dairy.GoatMilking;
+import io.github.reiko45.reikosfarming.llama.LlamaFleece;
+import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.goat.Goat;
+import net.minecraft.world.entity.animal.horse.Llama;
 
 /**
  * Grazing: what a feed does for a grown animal besides breeding. A sheared sheep grows its wool back
- * (as it does when it eats grass), a milked goat has milk again, and a farm animal that isn't well fed
+ * (as it does when it eats grass), a milked goat has milk again, a shorn llama grows its fleece back, a
+ * cow resting after a Milking Machine milked her is ready again, and a farm animal that isn't well fed
  * gets a meal (see {@link AnimalCare}). Feed from a Feeding Trough or by hand counts, so a pen with a
- * trough keeps its sheep woolly, its goats in milk and every animal fed without any grass. A sick
- * animal still eats, but its wool and milk wait until it's better.
+ * trough keeps its sheep woolly, its goats and cows in milk and every animal fed without any grass. A sick
+ * animal still eats, but its wool, fleece and milk wait until it's better.
  */
 public final class Grazing {
     private Grazing() {
     }
 
-    /** Whether a feed would give {@code animal} back its wool or milk, or fill it up. */
+    /** Whether a feed would give {@code animal} back its wool, fleece or milk, or fill it up. */
     public static boolean needsGrazing(Animal animal) {
         if (!animal.isAlive() || animal.isBaby()) {
             return false;
@@ -25,7 +29,7 @@ public final class Grazing {
         return regrows(animal) || AnimalCare.wantsFeeding(animal);
     }
 
-    /** Whether a feed would give {@code animal} back its wool or milk. */
+    /** Whether a feed would give {@code animal} back its wool, fleece or milk. */
     private static boolean regrows(Animal animal) {
         if (AnimalCare.isSick(animal)) {
             return false;
@@ -36,11 +40,14 @@ public final class Grazing {
         if (animal instanceof Goat goat) {
             return !GoatMilking.hasMilk(goat);
         }
-        return false;
+        if (animal instanceof Llama llama && LlamaFleece.isFleecy(llama)) {
+            return !LlamaFleece.hasFleece(llama);
+        }
+        return MilkingParlor.isResting(animal);
     }
 
     /**
-     * Lets {@code animal} graze: gives it back its wool or milk, and a meal if it wasn't well fed. Returns false,
+     * Lets {@code animal} graze: gives it back its wool, fleece or milk, and a meal if it wasn't well fed. Returns false,
      * changing nothing, if it needed none of that.
      */
     public static boolean graze(Animal animal) {
@@ -52,6 +59,10 @@ public final class Grazing {
                 sheep.ate(); // what eating grass does: the wool grows back
             } else if (animal instanceof Goat goat) {
                 GoatMilking.refill(goat);
+            } else if (animal instanceof Llama llama && LlamaFleece.isFleecy(llama)) {
+                LlamaFleece.regrow(llama);
+            } else {
+                MilkingParlor.refill(animal);
             }
         }
         AnimalCare.feed(animal, AnimalCare.MEAL);

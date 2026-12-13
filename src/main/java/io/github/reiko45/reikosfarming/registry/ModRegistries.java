@@ -10,6 +10,8 @@ import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.pasta.PastaMaking;
 import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.llama.LlamaFleece;
+import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
@@ -609,6 +611,11 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Bakery.BAKERY_OVEN_ITEM) + 1, Canning.BLOCK_ITEMS);
         items.addAll(items.indexOf(RootCellars.SHELF_ITEM) + 1, Pantry.BLOCK_ITEMS);
         items.addAll(Canning.GOODS);
+        // The Milking Machine right after the Shearing Station: both look after a pen of animals by themselves. The milk
+        // bottles right after the Goat Milk Bucket, and the Llama Fiber and Llama Cloth right after the Silk Cloth.
+        items.addAll(items.indexOf(Shearing.SHEARING_STATION_ITEM) + 1, MilkingParlor.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Dairy.GOAT_MILK_BUCKET) + 1, MilkingParlor.GOODS);
+        items.addAll(items.indexOf(Sericulture.SILK_CLOTH) + 1, LlamaFleece.GOODS);
         return items;
     }
 
@@ -679,6 +686,8 @@ public final class ModRegistries {
         SoyFoods.register(modEventBus);
         Canning.register(modEventBus);
         Pantry.register(modEventBus);
+        MilkingParlor.register(modEventBus);
+        LlamaFleece.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

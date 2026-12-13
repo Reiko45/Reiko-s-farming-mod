@@ -10,6 +10,8 @@ import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.BushKind;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.llama.LlamaFleece;
+import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
@@ -509,6 +511,23 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         hay();
         canning();
         pantry();
+        parlorAndLlamas();
+    }
+
+    /**
+     * Milk Bottles are milk to HarvestCraft's dishes (they take {@code c:milk}): cow's in {@code c:milk/milk} with the milk
+     * bucket, goat's in {@code c:milk/goatmilk} with the Goat Milk Bucket. Llama Cloth is cloth (so it dyes, and makes banners
+     * and beds once dyed), and Llama Fiber dyes too and keeps in a Produce Crate.
+     */
+    private void parlorAndLlamas() {
+        tag(common("milk/milk")).add(MilkingParlor.MILK_BOTTLE.get());
+        tag(common("milk/goatmilk")).add(MilkingParlor.GOAT_MILK_BOTTLE.get());
+        tag(ModTags.Items.MILK).addTag(common("milk/milk"));
+        tag(Tags.Items.DRINKS).add(MilkingParlor.MILK_BOTTLE.get(), MilkingParlor.GOAT_MILK_BOTTLE.get());
+        tag(Tags.Items.DRINKS_MILK).add(MilkingParlor.MILK_BOTTLE.get(), MilkingParlor.GOAT_MILK_BOTTLE.get());
+        tag(Textiles.CLOTH_TAG).add(LlamaFleece.LLAMA_CLOTH.get());
+        tag(Dyeing.VAT_DYEABLE).add(LlamaFleece.LLAMA_FIBER.get());
+        tag(ModTags.Items.CRATE_STORABLE).add(LlamaFleece.LLAMA_FIBER.get());
     }
 
     /**

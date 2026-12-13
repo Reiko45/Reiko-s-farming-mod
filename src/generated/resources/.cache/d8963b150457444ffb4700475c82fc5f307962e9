@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T15:40:21.793573028	Item Models: reikosfarming
+// 1.21.1	2026-12-13T16:39:52.031663173	Item Models: reikosfarming
 e526109eb9d01a09866e6ffef5be462bc167729a assets/reikosfarming/models/item/aged_ale.json
 26848a36b4b307792edaef0466260730257e7293 assets/reikosfarming/models/item/aged_brandy.json
 f58e66a242acdf898778f6387ef85394dfbda083 assets/reikosfarming/models/item/aged_cheese.json
@@ -79,6 +79,7 @@ c6767ee820b2d86119a1b55c5fe16c2903884bea assets/reikosfarming/models/item/glowro
 eafa798e938bd4eec34f001251e4416bf28a93e5 assets/reikosfarming/models/item/glowroot_seeds.json
 809b18d93ee16a1820c8a47287103c41b8ba2697 assets/reikosfarming/models/item/glowroot_tea.json
 f8098c359fc25eb0ece0f2a3933a045877f17bf0 assets/reikosfarming/models/item/goat_cheese.json
+b9b860a84b2139449e88ecc952f0077de49c1286 assets/reikosfarming/models/item/goat_milk_bottle.json
 a4ee595eb6dc66200595cd4d70ab4971eecd12f6 assets/reikosfarming/models/item/goat_milk_bucket.json
 136963297762b834f8164a45dcd9986f1422a3a1 assets/reikosfarming/models/item/golden_sickle.json
 2037bdd5f83f80f5d17afc7ddef70cc38ee465c0 assets/reikosfarming/models/item/grain_mash.json
@@ -112,6 +113,8 @@ e19e48db33647f5f67f5a32747522af8f3f9983f assets/reikosfarming/models/item/jam_sa
 f385b6b3d0d64ecb951a2a802a5af2e7a6c3a4c7 assets/reikosfarming/models/item/kimchi.json
 37334f8e9fe6ffa3a84f093492051978d90f5834 assets/reikosfarming/models/item/lantern_hat.json
 c6f3f55e1848a4fbf9d59262928f19ec52d07ee9 assets/reikosfarming/models/item/linen.json
+6fce89c94910f276b6b20952919e10a5c99800d7 assets/reikosfarming/models/item/llama_cloth.json
+0372c6c062c1a188c33af2b31145e25f2b8fb568 assets/reikosfarming/models/item/llama_fiber.json
 9797a2d22425be6fb86a6910d6789a9b7acc6fdf assets/reikosfarming/models/item/madder_root.json
 fba91ba9159ca8d94a42c84093ad1787d46927f1 assets/reikosfarming/models/item/madder_seeds.json
 afc17b066e14d806c84224c9504dc1b19c6ad6ba assets/reikosfarming/models/item/malt.json
@@ -121,6 +124,7 @@ a8280c39020c59ee6f9aa2c8ab08baed13e47f0b assets/reikosfarming/models/item/maple_
 9fb63a3942838275ec3a01b97f1ba4bc4381acd7 assets/reikosfarming/models/item/maple_syrup.json
 0b4dcb461996dd187d548cbaa648da92e0609e12 assets/reikosfarming/models/item/maple_taffy.json
 ee76c1bb305901d7df7d04774b9f77fe46bd32ed assets/reikosfarming/models/item/mapo_tofu.json
+c3262829391ba5296c47be8e245b99a53685bc11 assets/reikosfarming/models/item/milk_bottle.json
 87284c4dc24dd56a844f6f9fb71369a002f30e69 assets/reikosfarming/models/item/molasses.json
 186524fc9005719737643d3cf4e2e11f382475c0 assets/reikosfarming/models/item/molasses_cookie.json
 957deebd0674a02cf61a47bfacbe8feb92ca7e99 assets/reikosfarming/models/item/moonberry.json
