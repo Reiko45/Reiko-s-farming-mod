@@ -152,6 +152,10 @@ public final class AlmanacBook {
         // golems and dogs home and sends them back to work.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.compost_bin")) + 1, Component.translatable(KEY + "tools.turning_bin"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_dog")) + 1, Component.translatable(KEY + "tools.farm_bell"));
+        // The spice garden after tea and coffee, the other bushes grown from cuttings, and the Drying Hook right after the Drying
+        // Rack: the other way to dry herbs.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.tea_and_coffee")) + 1, Component.translatable(KEY + "tools.spice_garden"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.drying_rack")) + 1, Component.translatable(KEY + "tools.drying_hook"));
         // Ducks and their Duck House right after the Incubator their eggs hatch in, and animal care after them.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.incubator")) + 1,
                 List.of(Component.translatable(KEY + "tools.ducks"), Component.translatable(KEY + "tools.animal_care")));

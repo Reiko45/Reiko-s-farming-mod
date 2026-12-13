@@ -15,6 +15,8 @@ import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.item.DyeColor;
 import io.github.reiko45.reikosfarming.client.DryingRackRenderer;
+import io.github.reiko45.reikosfarming.client.DryingHookRenderer;
+import io.github.reiko45.reikosfarming.herbs.HerbDrying;
 import io.github.reiko45.reikosfarming.client.SmokehouseRenderer;
 import io.github.reiko45.reikosfarming.client.WaterWheelRenderer;
 import io.github.reiko45.reikosfarming.client.WindmillRenderer;
@@ -241,5 +243,7 @@ public final class ReikosFarmingClient {
         // Turns a Turning Bin's drum, and swings a Farm Bell after it's rung.
         event.registerBlockEntityRenderer(Composting.TURNING_BIN_BLOCK_ENTITY.get(), TurningBinRenderer::new);
         event.registerBlockEntityRenderer(FarmBells.FARM_BELL_BLOCK_ENTITY.get(), FarmBellRenderer::new);
+        // Shows the bunches of herbs hanging from a Drying Hook.
+        event.registerBlockEntityRenderer(HerbDrying.DRYING_HOOK_BLOCK_ENTITY.get(), DryingHookRenderer::new);
     }
 }

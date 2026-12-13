@@ -544,6 +544,15 @@ public final class Config {
             .comment("How far a Farm Bell is heard, in blocks: Farm Golems and tame Farm Dogs this close go to work or home when it rings.")
             .defineInRange("farmBellRadius", 32, 4, 128);
 
+    public static final ModConfigSpec.DoubleValue SPICE_PLANT_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each time a Pepper Vine, Cinnamon Shrub or Vanilla Orchid gets a random tick (about once a minute), that it",
+                    "grows a stage. A picked plant grows one stage to ripen again. 0.2 is a sweet berry bush's pace.")
+            .defineInRange("spicePlantGrowthChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue SPICE_NEEDS_WARMTH = BUILDER
+            .comment("Whether spice plants, which come from the tropics, stop growing where it's cold enough to snow (snowy biomes and",
+                    "high mountains) unless they're under Greenhouse Glass.")
+            .define("spiceNeedsWarmth", true);
     public static final ModConfigSpec.BooleanValue ANIMAL_CARE = BUILDER
             .comment("Farm animals get hungry, have moods and can fall sick. Happy, well-fed ones lay extra eggs, grow extra wool and",
                     "give silver or gold quality milk; sick ones give none until they're better. Off: animals work as in vanilla.")

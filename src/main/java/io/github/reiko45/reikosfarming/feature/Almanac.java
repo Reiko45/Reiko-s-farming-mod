@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.feature;
 
 import io.github.reiko45.reikosfarming.tea.BushKind;
+import io.github.reiko45.reikosfarming.spice.SpiceKind;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.ReikosFarming;
@@ -140,6 +141,13 @@ public final class Almanac {
             String key = bush.getSerializedName() + "_bush";
             entries.add(new Entry(Component.translatable("block." + ReikosFarming.MOD_ID + "." + key), Kind.SPECIAL, ReikosFarming.MOD_ID,
                     bush.cutting(), bush.produce(), 0, null, key));
+        }
+        // The spice garden's plants are bushes planted from cuttings too, named by the plant: with HarvestCraft their spices are
+        // HarvestCraft Trees', whose own peppercorn, cinnamon and vanilla trees have pages of their own.
+        for (SpiceKind spice : SpiceKind.values()) {
+            String key = spice.blockName();
+            entries.add(new Entry(Component.translatable("block." + ReikosFarming.MOD_ID + "." + key), Kind.SPECIAL, ReikosFarming.MOD_ID,
+                    spice.cutting(), spice.produce(), 0, null, key));
         }
         Item hops = Brewing.HOPS.get();
         entries.add(new Entry(new ItemStack(hops).getHoverName(), Kind.SPECIAL, ReikosFarming.MOD_ID, hops, hops, 0, null, "hops"));

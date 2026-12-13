@@ -21,6 +21,10 @@ import io.github.reiko45.reikosfarming.ferment.Fermentation;
 import io.github.reiko45.reikosfarming.ferment.FermentingRecipe;
 import io.github.reiko45.reikosfarming.mill.MillingRecipe;
 import io.github.reiko45.reikosfarming.mill.Milling;
+import io.github.reiko45.reikosfarming.spice.SpiceGarden;
+import io.github.reiko45.reikosfarming.spice.SpiceKind;
+import io.github.reiko45.reikosfarming.herbs.HangingRecipe;
+import io.github.reiko45.reikosfarming.herbs.HerbDrying;
 import java.util.Optional;
 import net.neoforged.neoforge.common.conditions.AndCondition;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
@@ -525,6 +529,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         teaAndCoffee(output);
         canePressing(output);
         brewing(output);
+        spiceGarden(output);
+        herbDrying(output);
         distilling(output);
 
         // A leather bag tied with string.
@@ -1283,6 +1289,100 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(Brewing.SPENT_GRAIN.get())
                 .unlockedBy("has_spent_grain", has(Brewing.SPENT_GRAIN.get()))
                 .save(output, ReikosFarming.id("animal_feed_from_spent_grain"));
+    }
+
+    /**
+     * The spice garden: the Grain Mill grinds Peppercorns, Cinnamon Bark and Vanilla Pods (or HarvestCraft Trees' own) into two of
+     * their spice each, HarvestCraft Food Extended's Black Pepper, Ground Cinnamon and Vanilla when it's there, so they go straight
+     * into its cooking. The spices season three dishes of this mod's own, which HarvestCraft doesn't have.
+     */
+    private static void spiceGarden(RecipeOutput output) {
+        var foodExtended = new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED);
+        RecipeOutput withFoodExtended = output.withConditions(foodExtended);
+        RecipeOutput withoutFoodExtended = output.withConditions(new NotCondition(foodExtended));
+        Item[] ownSpices = {SpiceGarden.BLACK_PEPPER.get(), SpiceGarden.GROUND_CINNAMON.get(), SpiceGarden.GROUND_VANILLA.get()};
+        String[] harvestCraftSpices = {"blackpepperitem", "groundcinnamonitem", "vanillaitem"};
+        for (SpiceKind kind : SpiceKind.values()) {
+            Ingredient picked = Ingredient.of(ModTags.Items.crop(kind.cropTagName()));
+            Item own = ownSpices[kind.ordinal()];
+            String name = BuiltInRegistries.ITEM.getKey(own).getPath();
+            mill(withoutFoodExtended, name, picked, own, 2);
+            mill(withFoodExtended, name + "_harvestcraft", picked,
+                    harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, harvestCraftSpices[kind.ordinal()]), 2);
+        }
+
+        // A steak with a peppercorn crust.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, SpiceGarden.PEPPERED_STEAK.get())
+                .requires(Items.COOKED_BEEF)
+                .requires(SpiceGarden.SPICES_BLACK_PEPPER)
+                .unlockedBy("has_black_pepper", has(SpiceGarden.SPICES_BLACK_PEPPER))
+                .save(output);
+        // An apple with cinnamon and sugar.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, SpiceGarden.CINNAMON_APPLE.get())
+                .requires(Items.APPLE)
+                .requires(SpiceGarden.SPICES_GROUND_CINNAMON)
+                .requires(Items.SUGAR)
+                .unlockedBy("has_ground_cinnamon", has(SpiceGarden.SPICES_GROUND_CINNAMON))
+                .save(output);
+        // Flour, butter and sugar, with vanilla: four biscuits. Either mod's flour and butter.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, SpiceGarden.VANILLA_SHORTBREAD.get(), 4)
+                .requires(commonTag("flour"))
+                .requires(ModTags.Items.BUTTER)
+                .requires(Items.SUGAR)
+                .requires(SpiceGarden.SPICES_VANILLA)
+                .unlockedBy("has_vanilla", has(SpiceGarden.SPICES_VANILLA))
+                .save(output);
+    }
+
+    /**
+     * Herb drying: the Drying Hook, what hangs on it, and what the dried herbs make. Oxeye Daisies dry into Dried Chamomile, other
+     * herbs and flowers into Dried Herbs, tea leaves into Dried Tea Leaves, all in a minute and a half. Chamomile brews with honey
+     * into Chamomile Tea, and goes with Dried Herbs into a Herbal Remedy for sick animals.
+     */
+    private static void herbDrying(RecipeOutput output) {
+        // A cross of sticks hung on a loop of string.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, HerbDrying.DRYING_HOOK_ITEM.get())
+                .pattern(" S ")
+                .pattern("RRR")
+                .pattern(" R ")
+                .define('S', Tags.Items.STRINGS)
+                .define('R', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_oxeye_daisy", has(Items.OXEYE_DAISY))
+                .unlockedBy("has_hanging_herb", has(HerbDrying.HANGING_HERBS))
+                .save(output);
+
+        hang(output, "dried_chamomile", Ingredient.of(Items.OXEYE_DAISY), HerbDrying.DRIED_CHAMOMILE.get());
+        hang(output, "dried_herbs", Ingredient.of(HerbDrying.HANGING_HERBS), Drying.DRIED_HERBS.get());
+        hang(output, "dried_tea_leaves", Ingredient.of(ModTags.Items.crop("tealeaf")), TeaAndCoffee.DRIED_TEA_LEAVES.get());
+
+        // Chamomile Tea: two dried chamomile and a honey bottle, brewed with water into two cups, in HarvestCraft's pot with its
+        // water when Food Core is there. The honey's bottle comes back.
+        var foodCore = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        Ingredient chamomile = Ingredient.of(HerbDrying.DRIED_CHAMOMILE.get());
+        var hasChamomile = has(HerbDrying.DRIED_CHAMOMILE.get());
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, HerbDrying.CHAMOMILE_TEA.get(), 2)
+                .requires(chamomile).requires(chamomile).requires(Items.HONEY_BOTTLE).requires(Items.WATER_BUCKET)
+                .unlockedBy("has_dried_chamomile", hasChamomile)
+                .save(output.withConditions(new NotCondition(foodCore)), ReikosFarming.id("cooking/chamomile_tea"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, HerbDrying.CHAMOMILE_TEA.get(), 2)
+                .requires(Ingredient.of(ModTags.Items.TOOL_POT)).requires(chamomile).requires(chamomile).requires(Items.HONEY_BOTTLE)
+                .requires(Ingredient.of(ModTags.Items.WATER))
+                .unlockedBy("has_dried_chamomile", hasChamomile)
+                .save(output.withConditions(foodCore), ReikosFarming.id("cooking/chamomile_tea_harvestcraft"));
+
+        // The Herbal Remedy: chamomile and dried herbs steeped in a water bottle.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, HerbDrying.HERBAL_REMEDY.get())
+                .requires(DataComponentIngredient.of(false, DataComponents.POTION_CONTENTS, new PotionContents(Potions.WATER), Items.POTION))
+                .requires(chamomile)
+                .requires(Drying.DRIED_HERBS.get())
+                .unlockedBy("has_dried_chamomile", hasChamomile)
+                .save(output);
+    }
+
+    /** A Drying Hook recipe, {@code hanging/<name>}: one of {@code herb} dries into {@code result} in a minute and a half. */
+    private static void hang(RecipeOutput output, String name, Ingredient herb, ItemLike result) {
+        output.accept(ReikosFarming.id("hanging/" + name),
+                new HangingRecipe("", CookingBookCategory.FOOD, herb, new ItemStack(result), 0.0F, HangingRecipe.DEFAULT_TIME), null);
     }
 
     /**

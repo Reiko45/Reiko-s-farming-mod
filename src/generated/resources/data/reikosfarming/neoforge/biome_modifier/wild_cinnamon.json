@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#reikosfarming:has_wild_cinnamon",
+  "features": "reikosfarming:wild_cinnamon",
+  "step": "vegetal_decoration"
+}

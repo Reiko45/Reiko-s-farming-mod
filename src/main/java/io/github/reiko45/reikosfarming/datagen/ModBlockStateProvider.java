@@ -52,6 +52,9 @@ import io.github.reiko45.reikosfarming.compost.TurningBinBlock;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.BeverageBushBlock;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
+import io.github.reiko45.reikosfarming.spice.SpiceGarden;
+import io.github.reiko45.reikosfarming.spice.SpicePlantBlock;
+import io.github.reiko45.reikosfarming.herbs.HerbDrying;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
 import io.github.reiko45.reikosfarming.ferment.FermentationCrockBlock;
 import io.github.reiko45.reikosfarming.mill.Milling;
@@ -330,6 +333,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         oilPress();
         canePress();
         beverageBushes();
+        spicePlants();
+        dryingHook();
         brewKettle();
         aleCask();
         copperStill();
@@ -1813,6 +1818,45 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                         .build();
             });
         }
+    }
+
+    /**
+     * The spice plants: a cross of leaves in four stages, the last with peppercorns, peeling bark or green pods. A Vanilla Orchid's
+     * third stage is in flower, pollinated or not.
+     */
+    private void spicePlants() {
+        for (SpicePlantBlock plant : SpiceGarden.plants()) {
+            String name = plant.kind().blockName();
+            getVariantBuilder(plant).forAllStates(state -> {
+                String stage = name + "_stage" + state.getValue(SpicePlantBlock.AGE);
+                return ConfiguredModel.builder()
+                        .modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout"))
+                        .build();
+            });
+        }
+    }
+
+    /**
+     * Drying Hook: a peg under the ceiling, a cross of two sticks hanging from it on twine, and a short loop of twine at each
+     * end of the cross, where the bunches hang ({@code DryingHookRenderer} draws them). The item is a flat picture.
+     */
+    private void dryingHook() {
+        var hook = models().getBuilder("drying_hook")
+                .texture("particle", mcLoc("block/stripped_spruce_log"))
+                .texture("wood", mcLoc("block/stripped_spruce_log"))
+                .texture("twine", mcLoc("block/white_wool"))
+                .renderType("cutout");
+        box(hook, 6.5F, 15, 6.5F, 9.5F, 16, 9.5F, "#wood");
+        box(hook, 7.75F, 13, 7.75F, 8.25F, 15, 8.25F, "#twine");
+        box(hook, 2, 12, 7.5F, 14, 13, 8.5F, "#wood");
+        box(hook, 7.5F, 12.01F, 2, 8.5F, 12.99F, 7.5F, "#wood");
+        box(hook, 7.5F, 12.01F, 8.5F, 8.5F, 12.99F, 14, "#wood");
+        // The twine loops at the four ends of the cross: east, south, west, north.
+        float[][] ends = {{13.5F, 8}, {8, 13.5F}, {2.5F, 8}, {8, 2.5F}};
+        for (float[] end : ends) {
+            box(hook, end[0] - 0.25F, 11, end[1] - 0.25F, end[0] + 0.25F, 12, end[1] + 0.25F, "#twine");
+        }
+        simpleBlock(HerbDrying.DRYING_HOOK.get(), hook);
     }
 
     /**

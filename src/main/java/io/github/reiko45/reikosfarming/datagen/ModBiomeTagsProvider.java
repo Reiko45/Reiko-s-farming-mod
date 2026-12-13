@@ -4,6 +4,8 @@ import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
+import io.github.reiko45.reikosfarming.spice.SpiceGarden;
+import io.github.reiko45.reikosfarming.spice.SpiceKind;
 import net.minecraft.tags.BiomeTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -27,5 +29,9 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // Tea grows wild on the misty slopes of cherry groves and meadows, and in bamboo jungles; coffee in every jungle.
         tag(TeaAndCoffee.HAS_WILD_TEA_BUSHES).add(Biomes.CHERRY_GROVE, Biomes.MEADOW, Biomes.BAMBOO_JUNGLE);
         tag(TeaAndCoffee.HAS_WILD_COFFEE_BUSHES).addTag(BiomeTags.IS_JUNGLE);
+        // Pepper vines climb in every jungle, cinnamon grows in savannas and sparse jungles, vanilla orchids in the wettest jungles.
+        tag(SpiceGarden.wildBiomes(SpiceKind.PEPPER)).addTag(BiomeTags.IS_JUNGLE);
+        tag(SpiceGarden.wildBiomes(SpiceKind.CINNAMON)).addTag(BiomeTags.IS_SAVANNA).add(Biomes.SPARSE_JUNGLE);
+        tag(SpiceGarden.wildBiomes(SpiceKind.VANILLA)).add(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE);
     }
 }

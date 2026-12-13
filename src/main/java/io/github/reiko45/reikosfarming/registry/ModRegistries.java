@@ -6,6 +6,8 @@ import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
+import io.github.reiko45.reikosfarming.spice.SpiceGarden;
+import io.github.reiko45.reikosfarming.herbs.HerbDrying;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
@@ -535,6 +537,12 @@ public final class ModRegistries {
         // after the Farm Dog: it sends the golems and dogs out to work and calls them home.
         items.addAll(items.indexOf(COMPOST_BIN_ITEM) + 1, Composting.ITEMS);
         items.add(items.indexOf(FarmDogs.SPAWN_EGG) + 1, FarmBells.FARM_BELL_ITEM);
+        // The spice cuttings, what they give and the spices ground from it at the end with the other crops and food. The
+        // Drying Hook right after the Drying Rack, and what hung herbs make right after the rack's Herbal Tea.
+        items.addAll(SpiceGarden.CROPS);
+        items.addAll(SpiceGarden.GOODS);
+        items.addAll(items.indexOf(Drying.DRYING_RACK_ITEM) + 1, HerbDrying.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Drying.HERBAL_TEA) + 1, HerbDrying.GOODS);
         // The Duck House right after the Incubator, with the other blocks for farm animals, and the duck's spawn egg after the
         // Farm Bell. The Grooming Brush and Animal Tonic right after the Animal Feed, and the duck's eggs and meat at the end.
         items.add(items.indexOf(ChickenCoop.INCUBATOR_ITEM) + 1, Ducks.DUCK_HOUSE_ITEM);
@@ -595,6 +603,8 @@ public final class ModRegistries {
         Distilling.register(modEventBus);
         Composting.register(modEventBus);
         FarmBells.bootstrap();
+        SpiceGarden.register(modEventBus);
+        HerbDrying.register(modEventBus);
         Ducks.register(modEventBus);
         AnimalCare.register(modEventBus);
         BLOCKS.register(modEventBus);

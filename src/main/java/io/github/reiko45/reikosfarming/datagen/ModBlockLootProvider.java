@@ -8,6 +8,8 @@ import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
+import io.github.reiko45.reikosfarming.spice.SpiceGarden;
+import io.github.reiko45.reikosfarming.herbs.HerbDrying;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import net.minecraft.world.item.Items;
@@ -191,6 +193,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                                 .include(Distilling.SPIRIT_CONTENTS.get()))))));
         dropSelf(Composting.TURNING_BIN.get());
         dropSelf(FarmBells.FARM_BELL.get());
+        // A spice plant gives its cutting back, and a ripe one what was on it too (see SpicePlantBlock.spawnAfterBreak). The
+        // Drying Hook drops itself, and the bunches tied to it (see DryingHookBlock.onRemove).
+        SpiceGarden.plants().forEach(plant -> dropOther(plant, plant.kind().cutting()));
+        dropSelf(HerbDrying.DRYING_HOOK.get());
         // A broken silo block keeps its crops and feed.
         Block silo = Livestock.SILO.get();
         add(silo, LootTable.lootTable().withPool(applyExplosionCondition(silo, LootPool.lootPool()

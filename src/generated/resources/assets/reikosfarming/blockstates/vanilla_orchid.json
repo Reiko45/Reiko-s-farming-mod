@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0,pollinated=false": {
+      "model": "reikosfarming:block/vanilla_orchid_stage0"
+    },
+    "age=0,pollinated=true": {
+      "model": "reikosfarming:block/vanilla_orchid_stage0"
+    },
+    "age=1,pollinated=false": {
+      "model": "reikosfarming:block/vanilla_orchid_stage1"
+    },
+    "age=1,pollinated=true": {
+      "model": "reikosfarming:block/vanilla_orchid_stage1"
+    },
+    "age=2,pollinated=false": {
+      "model": "reikosfarming:block/vanilla_orchid_stage2"
+    },
+    "age=2,pollinated=true": {
+      "model": "reikosfarming:block/vanilla_orchid_stage2"
+    },
+    "age=3,pollinated=false": {
+      "model": "reikosfarming:block/vanilla_orchid_stage3"
+    },
+    "age=3,pollinated=true": {
+      "model": "reikosfarming:block/vanilla_orchid_stage3"
+    }
+  }
+}

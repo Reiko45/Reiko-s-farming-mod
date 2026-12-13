@@ -5,6 +5,9 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.tea.BeverageBushBlock;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
+import io.github.reiko45.reikosfarming.spice.SpiceGarden;
+import io.github.reiko45.reikosfarming.spice.SpiceKind;
+import io.github.reiko45.reikosfarming.spice.SpicePlantBlock;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -62,6 +65,20 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Wild Coffee Bushes in {@code #reikosfarming:has_wild_coffee_bushes}. */
     public static final ResourceKey<BiomeModifier> WILD_COFFEE_BUSHES_MODIFIER =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_coffee_bushes"));
+    /** A patch of a spice plant growing wild, ripe: {@code wild_pepper}, {@code wild_cinnamon} or {@code wild_vanilla}. */
+    public static ResourceKey<ConfiguredFeature<?, ?>> wildSpice(SpiceKind kind) {
+        return ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("wild_" + kind.getSerializedName()));
+    }
+
+    public static ResourceKey<PlacedFeature> wildSpicePlaced(SpiceKind kind) {
+        return ResourceKey.create(Registries.PLACED_FEATURE, ReikosFarming.id("wild_" + kind.getSerializedName()));
+    }
+
+    /** Wild spice plants of {@code kind} in {@code #reikosfarming:has_wild_<kind>}. */
+    public static ResourceKey<BiomeModifier> wildSpiceModifier(SpiceKind kind) {
+        return ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_" + kind.getSerializedName()));
+    }
+
     /** A patch of wild bushes turns up in about one chunk in this many where they grow. */
     public static final int WILD_BUSH_RARITY = 8;
 
@@ -69,11 +86,17 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
             .add(Registries.CONFIGURED_FEATURE, context -> {
                 context.register(WILD_TEA_BUSHES, bushPatch(TeaAndCoffee.TEA_BUSH.get()));
                 context.register(WILD_COFFEE_BUSHES, bushPatch(TeaAndCoffee.COFFEE_BUSH.get()));
+                for (SpiceKind kind : SpiceKind.values()) {
+                    context.register(wildSpice(kind), spicePatch(SpiceGarden.plant(kind)));
+                }
             })
             .add(Registries.PLACED_FEATURE, context -> {
                 var configured = context.lookup(Registries.CONFIGURED_FEATURE);
                 context.register(WILD_TEA_BUSHES_PLACED, wildPatch(configured.getOrThrow(WILD_TEA_BUSHES)));
                 context.register(WILD_COFFEE_BUSHES_PLACED, wildPatch(configured.getOrThrow(WILD_COFFEE_BUSHES)));
+                for (SpiceKind kind : SpiceKind.values()) {
+                    context.register(wildSpicePlaced(kind), wildPatch(configured.getOrThrow(wildSpice(kind))));
+                }
             })
             .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, context -> {
                 var biomes = context.lookup(Registries.BIOME);
@@ -88,6 +111,11 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(WILD_COFFEE_BUSHES_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(
                         biomes.getOrThrow(TeaAndCoffee.HAS_WILD_COFFEE_BUSHES), HolderSet.direct(placed.getOrThrow(WILD_COFFEE_BUSHES_PLACED)),
                         GenerationStep.Decoration.VEGETAL_DECORATION));
+                for (SpiceKind kind : SpiceKind.values()) {
+                    context.register(wildSpiceModifier(kind), new BiomeModifiers.AddFeaturesBiomeModifier(
+                            biomes.getOrThrow(SpiceGarden.wildBiomes(kind)), HolderSet.direct(placed.getOrThrow(wildSpicePlaced(kind))),
+                            GenerationStep.Decoration.VEGETAL_DECORATION));
+                }
             });
 
     public ModBiomeModifierProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
@@ -100,6 +128,16 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(BlockStateProvider.simple(bush.defaultBlockState().setValue(BeverageBushBlock.AGE,
                         BeverageBushBlock.MAX_AGE))),
+                BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                        BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), List.of(Blocks.GRASS_BLOCK, Blocks.PODZOL))))));
+    }
+
+    /** Two dozen tries at a ripe spice plant within five blocks, each on grass or podzol with air above, like a wild bush. */
+    private static ConfiguredFeature<?, ?> spicePatch(SpicePlantBlock plant) {
+        return new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(24, 5, 2, PlacementUtils.filtered(
+                Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(BlockStateProvider.simple(plant.defaultBlockState().setValue(SpicePlantBlock.AGE,
+                        SpicePlantBlock.MAX_AGE))),
                 BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE,
                         BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), List.of(Blocks.GRASS_BLOCK, Blocks.PODZOL))))));
     }

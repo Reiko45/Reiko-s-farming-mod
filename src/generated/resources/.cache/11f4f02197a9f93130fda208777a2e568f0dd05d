@@ -1,5 +1,8 @@
-// 1.21.1	2026-12-13T02:24:26.263484523	Tags for minecraft:worldgen/biome mod id reikosfarming
+// 1.21.1	2026-12-13T03:29:10.680905071	Tags for minecraft:worldgen/biome mod id reikosfarming
+604dc10fbf362a610f432e7ece957f8b4ce1f63a data/reikosfarming/tags/worldgen/biome/has_wild_cinnamon.json
 c3d4e55bd4ed5d178abb10df76626eccdab7c209 data/reikosfarming/tags/worldgen/biome/has_wild_coffee_bushes.json
+c3d4e55bd4ed5d178abb10df76626eccdab7c209 data/reikosfarming/tags/worldgen/biome/has_wild_pepper.json
 6c10e8e5c2d3303dfe4688ffd146f47c0810a093 data/reikosfarming/tags/worldgen/biome/has_wild_tea_bushes.json
+4061d506cc579dd34e2cdedc939e851eca1bded2 data/reikosfarming/tags/worldgen/biome/has_wild_vanilla.json
 ffc28d20587312cc9d128740ef6efcfbd2c0e109 data/reikosfarming/tags/worldgen/biome/spawns_ducks.json
 5a09cf2aa6c6672efce9d3d01d5a19686b168583 data/reikosfarming/tags/worldgen/biome/spawns_farm_dogs.json

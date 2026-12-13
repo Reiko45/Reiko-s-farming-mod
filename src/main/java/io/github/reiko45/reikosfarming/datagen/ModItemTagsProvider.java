@@ -8,6 +8,9 @@ import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.BushKind;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
+import io.github.reiko45.reikosfarming.spice.SpiceGarden;
+import io.github.reiko45.reikosfarming.spice.SpiceKind;
+import io.github.reiko45.reikosfarming.herbs.HerbDrying;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.textiles.FiberKind;
@@ -302,6 +305,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         mapleAndOil();
         teaCoffeeAndCane();
         brewing();
+        spicesAndHerbs();
         distilling();
     }
 
@@ -335,6 +339,33 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         // The dried leaves, the beans and molasses keep in Produce Crates.
         tag(ModTags.Items.CRATE_STORABLE).add(TeaAndCoffee.DRIED_TEA_LEAVES.get(), TeaAndCoffee.COFFEE_BEANS.get(),
                 TeaAndCoffee.ROASTED_COFFEE_BEANS.get(), CanePressing.MOLASSES.get());
+    }
+
+    /** What the spice garden grows and grinds, and the herbs hung on a Drying Hook and the medicine they make. */
+    private void spicesAndHerbs() {
+        // Peppercorns, Cinnamon Bark and Vanilla Pods join HarvestCraft Trees' peppercorn, cinnamon and vanillabean tags (so
+        // its recipes, and its grinder, take them), and the shared crops tag. The mill grinds either mod's.
+        for (SpiceKind kind : SpiceKind.values()) {
+            var crop = ModTags.Items.crop(kind.cropTagName());
+            tag(crop).add(kind.ownProduce());
+            tag(Tags.Items.CROPS).addTag(crop);
+        }
+        // The ground spices join Food Extended's spice tags, which some sixty of its recipes ask for.
+        tag(SpiceGarden.SPICES_BLACK_PEPPER).add(SpiceGarden.BLACK_PEPPER.get());
+        tag(SpiceGarden.SPICES_GROUND_CINNAMON).add(SpiceGarden.GROUND_CINNAMON.get());
+        tag(SpiceGarden.SPICES_VANILLA).add(SpiceGarden.GROUND_VANILLA.get());
+        tag(SpiceGarden.SPICES).addTag(SpiceGarden.SPICES_BLACK_PEPPER).addTag(SpiceGarden.SPICES_GROUND_CINNAMON)
+                .addTag(SpiceGarden.SPICES_VANILLA);
+        tag(Tags.Items.FOODS_COOKED_MEAT).add(SpiceGarden.PEPPERED_STEAK.get());
+        tag(Tags.Items.FOODS_COOKIE).add(SpiceGarden.VANILLA_SHORTBREAD.get());
+        tag(Tags.Items.FOODS).add(SpiceGarden.CINNAMON_APPLE.get());
+        // What dries into Dried Herbs on a Drying Hook: everything that does on a rack, and a few more wild flowers. Oxeye
+        // Daisies are left out: they dry into chamomile.
+        tag(HerbDrying.HANGING_HERBS).addTag(Drying.DRYABLE_HERBS).add(Items.CORNFLOWER, Items.AZURE_BLUET);
+        tag(Tags.Items.DRINKS).add(HerbDrying.CHAMOMILE_TEA.get());
+        // The ground spices and dried chamomile keep in Produce Crates (what's picked does already, being crops).
+        tag(ModTags.Items.CRATE_STORABLE).add(SpiceGarden.BLACK_PEPPER.get(), SpiceGarden.GROUND_CINNAMON.get(),
+                SpiceGarden.GROUND_VANILLA.get(), HerbDrying.DRIED_CHAMOMILE.get());
     }
 
     /** Hops, malt and ale. */
@@ -404,8 +435,9 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.MEAT).add(Ducks.RAW_DUCK.get(), Ducks.ROAST_DUCK.get());
         tag(Tags.Items.FOODS_RAW_MEAT).add(Ducks.RAW_DUCK.get());
         tag(Tags.Items.FOODS_COOKED_MEAT).add(Ducks.ROAST_DUCK.get());
-        // Animal care: the Animal Tonic cures sick animals (other medicine can join the tag), and the Grooming Brush grooms them.
-        tag(AnimalCare.MEDICINE).add(AnimalCare.ANIMAL_TONIC.get());
+        // Animal care: the Animal Tonic and the Herbal Remedy (from herbs dried on a Drying Hook) cure sick animals (other medicine
+        // can join the tag), and the Grooming Brush grooms them.
+        tag(AnimalCare.MEDICINE).add(AnimalCare.ANIMAL_TONIC.get(), HerbDrying.HERBAL_REMEDY.get());
         tag(AnimalCare.BRUSHES).add(AnimalCare.GROOMING_BRUSH.get());
     }
 

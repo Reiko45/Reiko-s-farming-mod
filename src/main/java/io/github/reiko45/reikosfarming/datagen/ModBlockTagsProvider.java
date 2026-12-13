@@ -8,6 +8,8 @@ import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
+import io.github.reiko45.reikosfarming.spice.SpiceGarden;
+import io.github.reiko45.reikosfarming.herbs.HerbDrying;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
@@ -241,6 +243,15 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(Brewing.ALE_CASK.get());
         tag(Brewing.KETTLE_HEAT_SOURCES).addTag(MapleTapping.BOILER_HEAT_SOURCES);
         tag(Brewing.WILD_HOPS).add(Blocks.FERN, Blocks.LARGE_FERN);
+        // Spice plants are picked like tea bushes, and like them sprinklers, greenhouses and bees speed them up; they stay out of
+        // #minecraft:crops (no blight) and a sword cuts through them. The Drying Hook is wood.
+        for (Block plant : SpiceGarden.plants()) {
+            harvestable.add(plant);
+            waterable.add(plant);
+            tag(BlockTags.BEE_GROWABLES).add(plant);
+            tag(BlockTags.SWORD_EFFICIENT).add(plant);
+        }
+        tag(BlockTags.MINEABLE_WITH_AXE).add(HerbDrying.DRYING_HOOK.get());
         // The Copper Still is copper, the Spirit Cask wood; whatever heats a Brew Kettle heats a still.
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(Distilling.COPPER_STILL.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(Distilling.SPIRIT_CASK.get());
