@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": [
+      {
+        "item": "minecraft:bamboo"
+      },
+      {
+        "item": "minecraft:stick"
+      }
+    ],
+    "W": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "S S",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:silkworm_tray"
+  }
+}

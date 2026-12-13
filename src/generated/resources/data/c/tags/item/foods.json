@@ -28,6 +28,10 @@
     "reikosfarming:canned_vegetables",
     "reikosfarming:canned_mushrooms",
     "reikosfarming:jam_sandwich",
-    "reikosfarming:cinnamon_apple"
+    "reikosfarming:cinnamon_apple",
+    "reikosfarming:silken_tofu",
+    "reikosfarming:firm_tofu",
+    "reikosfarming:fried_tofu",
+    "reikosfarming:mapo_tofu"
   ]
 }

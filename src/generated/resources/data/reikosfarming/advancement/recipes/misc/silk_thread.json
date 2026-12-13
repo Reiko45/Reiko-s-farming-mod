@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_silk_cocoon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:silk_cocoon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:silk_thread"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_silk_cocoon"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:silk_thread"
+    ]
+  }
+}

@@ -156,14 +156,12 @@ public final class FarmWagonTests {
         Horse horse = horse(helper, 12.5);
         FarmWagonEntity wagon = hitch(helper, horse);
         horse.discard();
-        helper.startSequence()
-                .thenExecuteFor(FarmWagonEntity.LOST_TICKS + 5, () -> {
-                })
-                .thenExecute(() -> {
-                    helper.assertFalse(wagon.isHitched(), "with its horse gone it should be left parked");
-                    helper.assertFalse(wagon.isRemoved(), "and stay where it is");
-                })
-                .thenSucceed();
+        // It waits LOST_TICKS once the chunks round it have their entities loaded, which in a fresh test area can take a few
+        // ticks more: so wait for it to park rather than look at a fixed tick.
+        helper.succeedWhen(() -> {
+            helper.assertFalse(wagon.isRemoved(), "it should stay where it is");
+            helper.assertFalse(wagon.isHitched(), "with its horse gone it should be left parked");
+        });
     }
 
     @GameTest(template = FIELD)

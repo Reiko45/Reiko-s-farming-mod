@@ -1,0 +1,139 @@
+{
+  "variants": {
+    "content=milk,facing=east,mold=firm": {
+      "model": "reikosfarming:block/tofu_press_firm_milk",
+      "y": 90
+    },
+    "content=milk,facing=east,mold=none": {
+      "model": "reikosfarming:block/tofu_press_none_milk",
+      "y": 90
+    },
+    "content=milk,facing=east,mold=silken": {
+      "model": "reikosfarming:block/tofu_press_silken_milk",
+      "y": 90
+    },
+    "content=milk,facing=north,mold=firm": {
+      "model": "reikosfarming:block/tofu_press_firm_milk"
+    },
+    "content=milk,facing=north,mold=none": {
+      "model": "reikosfarming:block/tofu_press_none_milk"
+    },
+    "content=milk,facing=north,mold=silken": {
+      "model": "reikosfarming:block/tofu_press_silken_milk"
+    },
+    "content=milk,facing=south,mold=firm": {
+      "model": "reikosfarming:block/tofu_press_firm_milk",
+      "y": 180
+    },
+    "content=milk,facing=south,mold=none": {
+      "model": "reikosfarming:block/tofu_press_none_milk",
+      "y": 180
+    },
+    "content=milk,facing=south,mold=silken": {
+      "model": "reikosfarming:block/tofu_press_silken_milk",
+      "y": 180
+    },
+    "content=milk,facing=west,mold=firm": {
+      "model": "reikosfarming:block/tofu_press_firm_milk",
+      "y": 270
+    },
+    "content=milk,facing=west,mold=none": {
+      "model": "reikosfarming:block/tofu_press_none_milk",
+      "y": 270
+    },
+    "content=milk,facing=west,mold=silken": {
+      "model": "reikosfarming:block/tofu_press_silken_milk",
+      "y": 270
+    },
+    "content=none,facing=east,mold=firm": {
+      "model": "reikosfarming:block/tofu_press_firm",
+      "y": 90
+    },
+    "content=none,facing=east,mold=none": {
+      "model": "reikosfarming:block/tofu_press_none",
+      "y": 90
+    },
+    "content=none,facing=east,mold=silken": {
+      "model": "reikosfarming:block/tofu_press_silken",
+      "y": 90
+    },
+    "content=none,facing=north,mold=firm": {
+      "model": "reikosfarming:block/tofu_press_firm"
+    },
+    "content=none,facing=north,mold=none": {
+      "model": "reikosfarming:block/tofu_press_none"
+    },
+    "content=none,facing=north,mold=silken": {
+      "model": "reikosfarming:block/tofu_press_silken"
+    },
+    "content=none,facing=south,mold=firm": {
+      "model": "reikosfarming:block/tofu_press_firm",
+      "y": 180
+    },
+    "content=none,facing=south,mold=none": {
+      "model": "reikosfarming:block/tofu_press_none",
+      "y": 180
+    },
+    "content=none,facing=south,mold=silken": {
+      "model": "reikosfarming:block/tofu_press_silken",
+      "y": 180
+    },
+    "content=none,facing=west,mold=firm": {
+      "model": "reikosfarming:block/tofu_press_firm",
+      "y": 270
+    },
+    "content=none,facing=west,mold=none": {
+      "model": "reikosfarming:block/tofu_press_none",
+      "y": 270
+    },
+    "content=none,facing=west,mold=silken": {
+      "model": "reikosfarming:block/tofu_press_silken",
+      "y": 270
+    },
+    "content=tofu,facing=east,mold=firm": {
+      "model": "reikosfarming:block/tofu_press_firm_tofu",
+      "y": 90
+    },
+    "content=tofu,facing=east,mold=none": {
+      "model": "reikosfarming:block/tofu_press_none_tofu",
+      "y": 90
+    },
+    "content=tofu,facing=east,mold=silken": {
+      "model": "reikosfarming:block/tofu_press_silken_tofu",
+      "y": 90
+    },
+    "content=tofu,facing=north,mold=firm": {
+      "model": "reikosfarming:block/tofu_press_firm_tofu"
+    },
+    "content=tofu,facing=north,mold=none": {
+      "model": "reikosfarming:block/tofu_press_none_tofu"
+    },
+    "content=tofu,facing=north,mold=silken": {
+      "model": "reikosfarming:block/tofu_press_silken_tofu"
+    },
+    "content=tofu,facing=south,mold=firm": {
+      "model": "reikosfarming:block/tofu_press_firm_tofu",
+      "y": 180
+    },
+    "content=tofu,facing=south,mold=none": {
+      "model": "reikosfarming:block/tofu_press_none_tofu",
+      "y": 180
+    },
+    "content=tofu,facing=south,mold=silken": {
+      "model": "reikosfarming:block/tofu_press_silken_tofu",
+      "y": 180
+    },
+    "content=tofu,facing=west,mold=firm": {
+      "model": "reikosfarming:block/tofu_press_firm_tofu",
+      "y": 270
+    },
+    "content=tofu,facing=west,mold=none": {
+      "model": "reikosfarming:block/tofu_press_none_tofu",
+      "y": 270
+    },
+    "content=tofu,facing=west,mold=silken": {
+      "model": "reikosfarming:block/tofu_press_silken_tofu",
+      "y": 270
+    }
+  }
+}

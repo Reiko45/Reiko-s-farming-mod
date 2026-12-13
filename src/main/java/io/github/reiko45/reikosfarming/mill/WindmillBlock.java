@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.cane.CanePressBlockEntity;
 import io.github.reiko45.reikosfarming.oil.OilPressBlockEntity;
 import io.github.reiko45.reikosfarming.pasta.PastaMakerBlockEntity;
+import io.github.reiko45.reikosfarming.soy.TofuPressBlockEntity;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
@@ -124,6 +125,7 @@ public class WindmillBlock extends BaseEntityBlock {
                     : CanePressBlockEntity.pressBelow(level, pos) != null ? "block.reikosfarming.windmill.turning_cane_press"
                     : MillPower.atEndOfShafts(level, pos, Direction.DOWN) instanceof PastaMakerBlockEntity
                             ? "block.reikosfarming.windmill.turning_pasta_maker"
+                    : TofuPressBlockEntity.pressBelow(level, pos) != null ? "block.reikosfarming.windmill.turning_tofu_press"
                     : TurningBinBlockEntity.binBelow(level, pos) != null
                             ? "block.reikosfarming.windmill.turning_bin" : "block.reikosfarming.windmill.turning", percent(wind.speed()));
             case BLOCKED -> Component.translatable("block.reikosfarming.windmill.blocked");

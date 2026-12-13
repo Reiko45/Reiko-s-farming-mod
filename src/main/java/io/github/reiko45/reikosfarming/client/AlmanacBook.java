@@ -186,6 +186,10 @@ public final class AlmanacBook {
         // right after the Rabbit Hutch, the other home for farm animals.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_wagon")) + 1, Component.translatable(KEY + "tools.hay_baler"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.rabbit_hutch")) + 1, Component.translatable(KEY + "tools.horse_stall"));
+        // Silkworms right after the Dye Vat (their silk weaves on the loom and takes the dye), and the Tofu Press right after
+        // the Pasta Maker, which a windmill turns the same way.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.dye_vat")) + 1, Component.translatable(KEY + "tools.silkworms"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.pasta_maker")) + 1, Component.translatable(KEY + "tools.tofu_press"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

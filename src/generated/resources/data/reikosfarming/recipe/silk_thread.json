@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:silk_cocoon"
+    },
+    {
+      "item": "reikosfarming:silk_cocoon"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:silk_thread"
+  }
+}

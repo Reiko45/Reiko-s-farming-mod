@@ -9,6 +9,8 @@ import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.pasta.PastaMaking;
 import io.github.reiko45.reikosfarming.bakery.Bakery;
+import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -591,6 +593,16 @@ public final class ModRegistries {
         // the Rabbit Hutch, with the other homes for farm animals.
         items.add(items.indexOf(HARVESTER) + 1, HayBaling.BALER);
         items.addAll(items.indexOf(RabbitHutches.RABBIT_HUTCH_ITEM) + 1, Stables.BLOCK_ITEMS);
+        // The Silkworm Tray right after the Rabbit Hutch, with the other homes for farm animals. The mulberry cutting and what
+        // it gives at the end with the other crops, and the silkworm eggs, cocoons, thread and Silk Cloth right after the
+        // cloth the loom weaves.
+        items.addAll(items.indexOf(RabbitHutches.RABBIT_HUTCH_ITEM) + 1, Sericulture.BLOCK_ITEMS);
+        items.addAll(Sericulture.CROPS);
+        items.addAll(items.indexOf(Textiles.WOOLEN_CLOTH) + 1, Sericulture.GOODS);
+        // The Tofu Press right after the Pasta Maker (a windmill turns it the same way), and the soybeans and what they make
+        // at the end with the other food.
+        items.addAll(items.indexOf(PastaMaking.PASTA_MAKER_ITEM) + 1, SoyFoods.BLOCK_ITEMS);
+        items.addAll(SoyFoods.GOODS);
         // The Canning Stove right after the Bakery Oven, the other kitchen block with a firebox, and the Pantry Shelves right
         // after the Cellar Shelf, the other shelf for keeping what the farm puts by. The jars and preserves at the end with
         // the other food.
@@ -663,6 +675,8 @@ public final class ModRegistries {
         FarmLedger.register(modEventBus);
         HayBaling.register(modEventBus);
         Stables.register(modEventBus);
+        Sericulture.register(modEventBus);
+        SoyFoods.register(modEventBus);
         Canning.register(modEventBus);
         Pantry.register(modEventBus);
         BLOCKS.register(modEventBus);

@@ -9,6 +9,9 @@ import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
 import io.github.reiko45.reikosfarming.textiles.FiberKind;
+import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.soy.SoyFoods;
+import io.github.reiko45.reikosfarming.soy.SoybeanCropBlock;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -97,6 +100,9 @@ public final class Almanac {
             if (block instanceof FiberCropBlock && FiberKind.harvestCraftReplaces()) {
                 continue; // HarvestCraft's own flax and cotton have the pages, so there's one of each to find
             }
+            if (block instanceof SoybeanCropBlock && SoyFoods.harvestCraftReplaces()) {
+                continue; // and its own soybean
+            }
             ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
             int stages = crop.getMaxAge() + 1;
             if (id.getNamespace().equals(HarvestCraftCompat.TREES)) {
@@ -149,6 +155,10 @@ public final class Almanac {
             entries.add(new Entry(Component.translatable("block." + ReikosFarming.MOD_ID + "." + key), Kind.SPECIAL, ReikosFarming.MOD_ID,
                     spice.cutting(), spice.produce(), 0, null, key));
         }
+        // The mulberry bush too, named by the bush: with HarvestCraft its berries are HarvestCraft's, whose own mulberry crop has
+        // a page of its own. The bush is grown for the leaves silkworms eat.
+        entries.add(new Entry(Component.translatable("block." + ReikosFarming.MOD_ID + ".mulberry_bush"), Kind.SPECIAL,
+                ReikosFarming.MOD_ID, Sericulture.MULBERRY_CUTTING.get(), Sericulture.MULBERRY_LEAVES.get(), 0, null, "mulberry_bush"));
         Item hops = Brewing.HOPS.get();
         entries.add(new Entry(new ItemStack(hops).getHoverName(), Kind.SPECIAL, ReikosFarming.MOD_ID, hops, hops, 0, null, "hops"));
         entries.sort(Comparator.comparing(Entry::sortKey));

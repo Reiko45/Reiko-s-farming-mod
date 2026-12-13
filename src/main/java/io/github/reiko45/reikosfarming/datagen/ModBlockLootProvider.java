@@ -10,6 +10,8 @@ import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.pasta.PastaMaking;
 import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -186,6 +188,13 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(PastaMaking.PASTA_MAKER.get());
         dropSelf(Bakery.BAKERY_OVEN.get());
         TeaAndCoffee.bushes().forEach(bush -> dropOther(bush, bush.kind().cutting()));
+        // A mulberry bush gives its cutting back, and a ripe one some of what was on it too (see MulberryBushBlock). The
+        // Silkworm Tray and the Tofu Press drop themselves and spill what's on and in them (see their onRemove). Soybeans
+        // give soybeans back, like carrots.
+        dropOther(Sericulture.MULBERRY_BUSH.get(), Sericulture.MULBERRY_CUTTING.get());
+        dropSelf(Sericulture.SILKWORM_TRAY.get());
+        dropSelf(SoyFoods.TOFU_PRESS.get());
+        beanCrop(SoyFoods.SOYBEAN_CROP.get(), SoyFoods.SOYBEANS.get());
         // The Brew Kettle drops itself (its water and wort spill); an Ale Cask keeps its ale, so it can be carried.
         dropSelf(Brewing.BREW_KETTLE.get());
         Block cask = Brewing.ALE_CASK.get();
@@ -300,6 +309,20 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                         .when(ripe)
                         .otherwise(LootItem.lootTableItem(seeds))))
                 .withPool(LootPool.lootPool().when(ripe).add(LootItem.lootTableItem(seeds)
+                        .apply(ApplyBonusCount.addBonusBinomialDistributionCount(fortune, 0.5714286F, 3))))));
+    }
+
+    /**
+     * A crop planted from what it gives, like carrots: one of {@code beans} always, and when it's ripe, a few more (more with
+     * Fortune).
+     */
+    private void beanCrop(CropBlock crop, Item beans) {
+        var fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+        LootItemCondition.Builder ripe = LootItemBlockStatePropertyCondition.hasBlockStateProperties(crop)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE));
+        add(crop, applyExplosionDecay(crop, LootTable.lootTable()
+                .withPool(LootPool.lootPool().add(LootItem.lootTableItem(beans)))
+                .withPool(LootPool.lootPool().when(ripe).add(LootItem.lootTableItem(beans)
                         .apply(ApplyBonusCount.addBonusBinomialDistributionCount(fortune, 0.5714286F, 3))))));
     }
 

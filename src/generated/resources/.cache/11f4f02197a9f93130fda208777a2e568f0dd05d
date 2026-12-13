@@ -1,10 +1,11 @@
-// 1.21.1	2026-12-13T04:39:11.200065763	Tags for minecraft:worldgen/biome mod id reikosfarming
+// 1.21.1	2026-12-13T06:05:55.366215056	Tags for minecraft:worldgen/biome mod id reikosfarming
 669ce1a8139951d008adb9bdfe7d79dc050475f2 data/reikosfarming/tags/worldgen/biome/fish_trap/ocean.json
 92d2cbd84ddef8c77972b539dd8c7cffaa131aed data/reikosfarming/tags/worldgen/biome/fish_trap/river.json
 9e2b7b8df3fb20d96903d0086722adf15e71fb38 data/reikosfarming/tags/worldgen/biome/fish_trap/swamp.json
 6da7190ccb8f6b1e65242c7ea5834a1a69fd5db2 data/reikosfarming/tags/worldgen/biome/fish_trap/warm_ocean.json
 604dc10fbf362a610f432e7ece957f8b4ce1f63a data/reikosfarming/tags/worldgen/biome/has_wild_cinnamon.json
 c3d4e55bd4ed5d178abb10df76626eccdab7c209 data/reikosfarming/tags/worldgen/biome/has_wild_coffee_bushes.json
+f332840ffbfb332209ec30664aa2a64b23e3bfc0 data/reikosfarming/tags/worldgen/biome/has_wild_mulberry_bushes.json
 c3d4e55bd4ed5d178abb10df76626eccdab7c209 data/reikosfarming/tags/worldgen/biome/has_wild_pepper.json
 6c10e8e5c2d3303dfe4688ffd146f47c0810a093 data/reikosfarming/tags/worldgen/biome/has_wild_tea_bushes.json
 4061d506cc579dd34e2cdedc939e851eca1bded2 data/reikosfarming/tags/worldgen/biome/has_wild_vanilla.json

@@ -1,14 +1,19 @@
 package io.github.reiko45.reikosfarming.textiles;
 
+import io.github.reiko45.reikosfarming.silk.Sericulture;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 
-/** What a Weaving Loom shows woven on its warp: nothing, linen (pale flax), cotton (white) or wool (thick and soft). */
+/**
+ * What a Weaving Loom shows woven on its warp: nothing, linen (pale flax), cotton (white), wool (thick and soft) or silk
+ * (smooth and shiny).
+ */
 public enum LoomCloth implements StringRepresentable {
     NONE("none"),
     LINEN("linen"),
     COTTON("cotton"),
-    WOOL("wool");
+    WOOL("wool"),
+    SILK("silk");
 
     private final String name;
 
@@ -28,6 +33,9 @@ public enum LoomCloth implements StringRepresentable {
         }
         if (result.is(Textiles.WOOLEN_CLOTH.get())) {
             return WOOL;
+        }
+        if (result.is(Sericulture.SILK_CLOTH.get())) {
+            return SILK;
         }
         return result.is(Textiles.COTTON_CLOTH.get()) ? COTTON : LINEN;
     }

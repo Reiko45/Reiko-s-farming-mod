@@ -712,6 +712,54 @@ public final class Config {
                     "the Farm Ledger of the nearest player within this many blocks. 0: only what players do themselves is written down.")
             .defineInRange("farmLedgerRange", 64, 0, 256);
 
+    public static final ModConfigSpec.DoubleValue MULBERRY_BUSH_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each time a Mulberry Bush gets a random tick (about once a minute), that it grows a stage.",
+                    "A picked bush grows one stage to ripen again. 0.2 is a sweet berry bush's pace.")
+            .defineInRange("mulberryBushGrowthChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SILKWORM_EGG_CHANCE = BUILDER
+            .comment("Chance that picking a ripe Mulberry Bush finds Silkworm Eggs on its leaves too, laid there by wild silk moths.")
+            .defineInRange("silkwormEggChance", 0.05, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SILKWORM_HATCH_TIME = BUILDER
+            .comment("Ticks Silkworm Eggs on a Silkworm Tray take to hatch.")
+            .defineInRange("silkwormHatchTime", 1200, 1, 72000);
+
+    public static final ModConfigSpec.IntValue SILKWORM_EAT_TIME = BUILDER
+            .comment("Ticks the silkworms on a tray take to eat one Mulberry Leaves. With no leaves on the tray they wait.")
+            .defineInRange("silkwormEatTime", 300, 1, 12000);
+
+    public static final ModConfigSpec.IntValue SILKWORM_LEAVES_TO_SPIN = BUILDER
+            .comment("Mulberry Leaves a batch of silkworms eats before they spin their cocoons.")
+            .defineInRange("silkwormLeavesToSpin", 8, 1, 64);
+
+    public static final ModConfigSpec.IntValue SILKWORM_SPIN_TIME = BUILDER
+            .comment("Ticks silkworms take to spin their cocoons once they've eaten their fill.")
+            .defineInRange("silkwormSpinTime", 600, 1, 72000);
+
+    public static final ModConfigSpec.IntValue SILKWORM_COCOONS = BUILDER
+            .comment("Silk Cocoons a batch of silkworms spins.")
+            .defineInRange("silkwormCocoons", 4, 1, 64);
+
+    public static final ModConfigSpec.DoubleValue SILKWORM_EXTRA_EGGS_CHANCE = BUILDER
+            .comment("Every batch leaves eggs for the next one (its moths lay them). This is the chance it leaves a second lot too,",
+                    "to start another tray with.")
+            .defineInRange("silkwormExtraEggsChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WILD_SOYBEAN_CHANCE = BUILDER
+            .comment("Chance that breaking grass or a fern drops a Soybean (HarvestCraft's soybean seed, with HarvestCraft 2 Crops),",
+                    "the way it drops wheat seeds. 0 turns it off.")
+            .defineInRange("wildSoybeanChance", 0.04, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue TOFU_PRESS_TIME = BUILDER
+            .comment("Ticks a Tofu Press takes to grind and press one batch (two soybeans) with a Windmill or Water Wheel turning it",
+                    "at full speed, like a Cane Press.")
+            .defineInRange("tofuPressTime", 160, 1, 6000);
+
+    public static final ModConfigSpec.IntValue TOFU_PRESS_HAND_TURNS = BUILDER
+            .comment("Right-clicks on its crank it takes to grind and press one batch in a Tofu Press by hand.")
+            .defineInRange("tofuPressHandTurns", 6, 1, 64);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

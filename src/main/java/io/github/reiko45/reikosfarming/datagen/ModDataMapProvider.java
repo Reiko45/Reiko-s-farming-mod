@@ -6,6 +6,8 @@ import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -80,6 +82,14 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(Brewing.SPENT_GRAIN, new Compostable(0.5F), false);
         compostables.add(Distilling.FRUIT_MASH, new Compostable(0.5F), false);
         compostables.add(Distilling.GRAIN_MASH, new Compostable(0.5F), false);
+        // A mulberry cutting like a sapling, its leaves like any leaves, mulberries like sweet berries. Soybeans like
+        // carrots, okara like a baked potato (it's the rich pulp left in the press), fried tofu like bread.
+        compostables.add(Sericulture.MULBERRY_CUTTING, new Compostable(0.3F), false);
+        compostables.add(Sericulture.MULBERRY_LEAVES, new Compostable(0.3F), false);
+        compostables.add(Sericulture.MULBERRIES, new Compostable(0.3F), false);
+        compostables.add(SoyFoods.SOYBEANS, new Compostable(0.65F), false);
+        compostables.add(SoyFoods.OKARA, new Compostable(0.85F), false);
+        compostables.add(SoyFoods.FRIED_TOFU, new Compostable(0.85F), false);
         // Manure always composts, like a cake. In a Turning Bin it heats the batch too.
         compostables.add(Composting.MANURE, new Compostable(1.0F), false);
 

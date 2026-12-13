@@ -1,0 +1,418 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#weave"
+        },
+        "east": {
+          "texture": "#weave"
+        },
+        "north": {
+          "texture": "#weave"
+        },
+        "south": {
+          "texture": "#weave"
+        },
+        "up": {
+          "texture": "#weave"
+        },
+        "west": {
+          "texture": "#weave"
+        }
+      },
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        1,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#rim"
+        },
+        "north": {
+          "texture": "#rim"
+        },
+        "south": {
+          "texture": "#rim"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        }
+      },
+      "from": [
+        1,
+        1,
+        1
+      ],
+      "to": [
+        15,
+        3,
+        2
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#rim"
+        },
+        "north": {
+          "texture": "#rim"
+        },
+        "south": {
+          "texture": "#rim"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        }
+      },
+      "from": [
+        1,
+        1,
+        14
+      ],
+      "to": [
+        15,
+        3,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#rim"
+        },
+        "north": {
+          "texture": "#rim"
+        },
+        "south": {
+          "texture": "#rim"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        }
+      },
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        2,
+        3,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#rim"
+        },
+        "north": {
+          "texture": "#rim"
+        },
+        "south": {
+          "texture": "#rim"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        }
+      },
+      "from": [
+        14,
+        1,
+        2
+      ],
+      "to": [
+        15,
+        3,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "texture": "#leaves"
+        }
+      },
+      "from": [
+        2,
+        1,
+        2
+      ],
+      "to": [
+        14,
+        1.25,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cocoon"
+        },
+        "east": {
+          "texture": "#cocoon"
+        },
+        "north": {
+          "texture": "#cocoon"
+        },
+        "south": {
+          "texture": "#cocoon"
+        },
+        "up": {
+          "texture": "#cocoon"
+        },
+        "west": {
+          "texture": "#cocoon"
+        }
+      },
+      "from": [
+        3.5,
+        1,
+        3.5
+      ],
+      "to": [
+        5.5,
+        3,
+        6.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cocoon"
+        },
+        "east": {
+          "texture": "#cocoon"
+        },
+        "north": {
+          "texture": "#cocoon"
+        },
+        "south": {
+          "texture": "#cocoon"
+        },
+        "up": {
+          "texture": "#cocoon"
+        },
+        "west": {
+          "texture": "#cocoon"
+        }
+      },
+      "from": [
+        8.5,
+        1,
+        3
+      ],
+      "to": [
+        11.5,
+        3,
+        5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cocoon"
+        },
+        "east": {
+          "texture": "#cocoon"
+        },
+        "north": {
+          "texture": "#cocoon"
+        },
+        "south": {
+          "texture": "#cocoon"
+        },
+        "up": {
+          "texture": "#cocoon"
+        },
+        "west": {
+          "texture": "#cocoon"
+        }
+      },
+      "from": [
+        10.5,
+        1,
+        7.5
+      ],
+      "to": [
+        12.5,
+        3,
+        10.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cocoon"
+        },
+        "east": {
+          "texture": "#cocoon"
+        },
+        "north": {
+          "texture": "#cocoon"
+        },
+        "south": {
+          "texture": "#cocoon"
+        },
+        "up": {
+          "texture": "#cocoon"
+        },
+        "west": {
+          "texture": "#cocoon"
+        }
+      },
+      "from": [
+        4,
+        1,
+        8
+      ],
+      "to": [
+        7,
+        3,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cocoon"
+        },
+        "east": {
+          "texture": "#cocoon"
+        },
+        "north": {
+          "texture": "#cocoon"
+        },
+        "south": {
+          "texture": "#cocoon"
+        },
+        "up": {
+          "texture": "#cocoon"
+        },
+        "west": {
+          "texture": "#cocoon"
+        }
+      },
+      "from": [
+        7.5,
+        1,
+        10.5
+      ],
+      "to": [
+        9.5,
+        3,
+        13.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cocoon"
+        },
+        "east": {
+          "texture": "#cocoon"
+        },
+        "north": {
+          "texture": "#cocoon"
+        },
+        "south": {
+          "texture": "#cocoon"
+        },
+        "up": {
+          "texture": "#cocoon"
+        },
+        "west": {
+          "texture": "#cocoon"
+        }
+      },
+      "from": [
+        6,
+        1,
+        6
+      ],
+      "to": [
+        9,
+        3,
+        8
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cocoon"
+        },
+        "east": {
+          "texture": "#cocoon"
+        },
+        "north": {
+          "texture": "#cocoon"
+        },
+        "south": {
+          "texture": "#cocoon"
+        },
+        "up": {
+          "texture": "#cocoon"
+        },
+        "west": {
+          "texture": "#cocoon"
+        }
+      },
+      "from": [
+        11,
+        1,
+        11.5
+      ],
+      "to": [
+        14,
+        3,
+        13.5
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cocoon": "reikosfarming:block/silk_cocoon",
+    "eggs": "reikosfarming:block/silkworm_tray_eggs",
+    "leaves": "reikosfarming:block/silkworm_tray_leaves",
+    "particle": "reikosfarming:block/silkworm_tray_weave",
+    "rim": "minecraft:block/stripped_bamboo_block",
+    "weave": "reikosfarming:block/silkworm_tray_weave",
+    "worm": "reikosfarming:block/silkworm",
+    "wrapped": "reikosfarming:block/silkworm_spinning"
+  }
+}
