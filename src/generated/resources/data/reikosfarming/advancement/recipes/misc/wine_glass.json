@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:wine_glass"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:wines"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wine"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:wine_glass"
+    ]
+  }
+}

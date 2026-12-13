@@ -32,6 +32,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.tags.TagKey;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.drinkware.Drinkware;
+import io.github.reiko45.reikosfarming.keg.Kegs;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
@@ -651,6 +653,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         pantry();
         parlorAndLlamas();
         drinks();
+        kegsAndDrinkware();
     }
 
     /**
@@ -698,6 +701,21 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Cocktails.GARNISHES).add(Items.APPLE, Items.SWEET_BERRIES, Items.GLOW_BERRIES, Items.MELON_SLICE, Vineyard.GRAPES.get(),
                 Vineyard.GREEN_GRAPES.get()).addTag(ModTags.Items.FRUITS).addTag(ModTags.Items.BERRIES).addTag(Cocktails.CITRUS);
         tag(ModTags.Items.CRATE_STORABLE).add(Cocktails.COCKTAIL_GLASS.get());
+    }
+
+    /**
+     * What goes in a Keg (beer, cider, mead, wine, sake), what's poured into each glass, and the glasses. Full glasses chill in an
+     * Ice Box like the drinks in them. The cider, beer and sake tags are optional, so their drinks join in once they're there.
+     */
+    private void kegsAndDrinkware() {
+        tag(Drinkware.MUG_DRINKS).addTag(Brewing.ALES).addTag(Brewing.MEADS)
+                .addOptionalTag(Drinks.BEERS.location()).addOptionalTag(Drinks.CIDERS.location());
+        tag(Drinkware.WINE_GLASS_DRINKS).addTag(Fermentation.WINES);
+        tag(Drinkware.SHOT_GLASS_DRINKS).addTag(Distilling.SPIRITS).addTag(Liqueurs.LIQUEURS).addOptionalTag(Drinks.SAKES.location());
+        tag(Kegs.KEG_DRINKS).addTag(Drinkware.MUG_DRINKS).addTag(Fermentation.WINES).addOptionalTag(Drinks.SAKES.location());
+        tag(Drinkware.DRINKWARE_TAG).add(Drinkware.MUG.get(), Drinkware.WINE_GLASS.get(), Drinkware.SHOT_GLASS.get(),
+                Cocktails.COCKTAIL_GLASS.get(), Drinkware.FILLED_MUG.get(), Drinkware.FILLED_WINE_GLASS.get(), Drinkware.FILLED_SHOT_GLASS.get());
+        tag(IceHouse.CHILLABLE_DRINKS).add(Drinkware.FILLED_MUG.get(), Drinkware.FILLED_WINE_GLASS.get(), Drinkware.FILLED_SHOT_GLASS.get());
     }
 
     /**

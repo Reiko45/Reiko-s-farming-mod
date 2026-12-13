@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.cocktail;
 
 import com.mojang.serialization.MapCodec;
+import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -120,7 +121,9 @@ public class BarCounterBlock extends BaseEntityBlock {
         BarCounterBlockEntity.Added added = counter.add(stack, true);
         if (added == BarCounterBlockEntity.Added.NOT_USED) {
             // Anything else does what it normally does (a block is placed against the counter, say).
-            if (!level.isClientSide() && hand == InteractionHand.MAIN_HAND && !(stack.getItem() instanceof BlockItem)) {
+            // A glass is set down on the counter top instead.
+            if (!level.isClientSide() && hand == InteractionHand.MAIN_HAND && !(stack.getItem() instanceof BlockItem)
+                    && Drinkware.kindOf(stack) == null) {
                 player.displayClientMessage(Component.translatable(KEY + "not_used", stack.getHoverName()), true);
             }
             return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;

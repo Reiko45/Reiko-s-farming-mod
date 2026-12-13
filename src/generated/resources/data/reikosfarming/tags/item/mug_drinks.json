@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#reikosfarming:ales",
+    "#reikosfarming:meads",
+    {
+      "id": "#reikosfarming:beers",
+      "required": false
+    },
+    {
+      "id": "#reikosfarming:ciders",
+      "required": false
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T19:08:29.804429655	Item Models: reikosfarming
+// 1.21.1	2026-12-13T19:42:20.838807429	Item Models: reikosfarming
 02a26cb92be457a9f711240dc44eec3624f98413 assets/reikosfarming/models/item/agave_heart.json
 9a76dff917bb41b8b9be7b393f26c91831ed2d77 assets/reikosfarming/models/item/agave_pup.json
 0b1faff18e07504371f86c735443e6451c95903e assets/reikosfarming/models/item/agave_wash.json
@@ -123,6 +123,9 @@ ab565efcc9b6dcb3f41a40e93e07e025018385f1 assets/reikosfarming/models/item/farm_w
 50d1a14f45e6d23d4ec79977e487d58f865aea69 assets/reikosfarming/models/item/farmers_almanac.json
 34940e6c884f9ece10d7f4eb28b09e3147c8a057 assets/reikosfarming/models/item/fertilizer.json
 80189b2a58d817608a2cdd3e6e01969349f8b6a3 assets/reikosfarming/models/item/fig_wine.json
+c7b59de42e93ee777dc9196b191042b85affcc60 assets/reikosfarming/models/item/filled_mug.json
+e4347c5d62e47d97ae8d287b6d105123ace1f206 assets/reikosfarming/models/item/filled_shot_glass.json
+020afd910d5ec912427ee11d6aff926ef7ee975e assets/reikosfarming/models/item/filled_wine_glass.json
 94fec8f8feee11a47c1fffddda871d390483d1f9 assets/reikosfarming/models/item/firm_tofu.json
 5f7c52516f5a4ccb2242fdc94e0afdbd5195faae assets/reikosfarming/models/item/flax.json
 8a6a3f8a703f0b15f15067a00cdc8cd075dcaea7 assets/reikosfarming/models/item/flax_seeds.json
@@ -187,6 +190,7 @@ e19e48db33647f5f67f5a32747522af8f3f9983f assets/reikosfarming/models/item/jam_sa
 90820efffff6fb04294d83d69e446f292eddefbf assets/reikosfarming/models/item/juniper_berries.json
 6ef0258400763caa0a655879853de1f6c66eeab3 assets/reikosfarming/models/item/juniper_berry_wine.json
 42d695c48e8374ac4284295476d507a6c8b9f1a1 assets/reikosfarming/models/item/juniper_cutting.json
+072357c1e5739c22e5d9682d72fc420aba5f7e9d assets/reikosfarming/models/item/keg_tap.json
 f385b6b3d0d64ecb951a2a802a5af2e7a6c3a4c7 assets/reikosfarming/models/item/kimchi.json
 a0177358df7b0a55d28ecb0993b9f4dee2e49d49 assets/reikosfarming/models/item/kir.json
 1248fb92e11f7111a84e6f2fec61895014db9973 assets/reikosfarming/models/item/kiwi_wine.json
@@ -229,6 +233,7 @@ fc1368750a52643d1a490947031f03a3f77f395c assets/reikosfarming/models/item/moonbe
 e99095e112d3e53cf4b4bd924f28f5a0fb360165 assets/reikosfarming/models/item/moonshine.json
 3c69197b95550664d94a7626e105bd829c5311b1 assets/reikosfarming/models/item/moonshine_espresso.json
 d948a25fbc9afb47aa9d3221b7a9a6f5318072af assets/reikosfarming/models/item/mudslide.json
+7da20c8c98836aaf60056f2d91dc6d84beacee37 assets/reikosfarming/models/item/mug.json
 d651d5bc2d97b52778da47593c135d188e610537 assets/reikosfarming/models/item/mulberries.json
 11ac895aa55491a7e9572905d4ad6563bccea1bf assets/reikosfarming/models/item/mulberry_cutting.json
 05a69b266ca390a25c6c8a3838153d134eca2b0f assets/reikosfarming/models/item/mulberry_leaves.json
@@ -299,6 +304,7 @@ ebbcae11021912de8e4b209e72c5e97a33b96df9 assets/reikosfarming/models/item/shiny_
 600be1af333b480258b7f7213610d79982b77ae7 assets/reikosfarming/models/item/shiny_moonberry_seeds.json
 1abe62ea767d4ed2c0a8cad898fa3d960c9ad3bf assets/reikosfarming/models/item/shiny_rosy_spud_seeds.json
 3e60be98f42b0f62ea95d29aa73ccae1cd45312e assets/reikosfarming/models/item/shiny_sunroot_seeds.json
+937c8db6cb760b0ddc806a403220dffccd7b50f2 assets/reikosfarming/models/item/shot_glass.json
 28b4fe68ff97129482f6badb25b2b4e25a2d632a assets/reikosfarming/models/item/silk_cloth.json
 b2e7b5ae659775822c02a60169ea34b586bae371 assets/reikosfarming/models/item/silk_cocoon.json
 80c95e6efcdfb568ed9bb7b01838f44004115472 assets/reikosfarming/models/item/silk_thread.json
@@ -374,6 +380,7 @@ caebaf83ff08f55e72d5dca9bc489adb9266e86d assets/reikosfarming/models/item/whiske
 494f53cfc742d0892090a2f2ca3f6b98ee6f244d assets/reikosfarming/models/item/white_rum.json
 96d9c8b0a03adc1997a10b2e3234472dfb9e7ffe assets/reikosfarming/models/item/white_russian.json
 95147d8640bb29151103214c95c7291fa28a1db0 assets/reikosfarming/models/item/white_wine.json
+7f46b11f8ce7feb0a31b2d202d46811cc4e4d45a assets/reikosfarming/models/item/wine_glass.json
 4a78a0c2b7de665091e5dcd4fddeefee98260d2c assets/reikosfarming/models/item/wing_kit.json
 c5d8bc8b321bd4e260b7c4ea499a604d8237b35e assets/reikosfarming/models/item/woolen_cloth.json
 1795d932936bfba0da358fe8ebcf6407ea9bbe76 assets/reikosfarming/models/item/work_lights.json

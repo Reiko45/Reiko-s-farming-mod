@@ -1,6 +1,9 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.drinkware.Drinkware;
+import io.github.reiko45.reikosfarming.drinkware.DrinkwareKind;
+import io.github.reiko45.reikosfarming.keg.Kegs;
 import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
@@ -200,6 +203,16 @@ public final class ModItemModelProvider extends ItemModelProvider {
         Brewing.WORT_BUCKETS.forEach(item -> basicItem(item.get()));
         Brewing.BEERS.forEach(item -> basicItem(item.get()));
         SakeBrewing.GOODS.forEach(item -> basicItem(item.get()));
+        // The Keg Tap (a flat picture), the empty glasses, and the full ones: the drink (layer 0, tinted its colour by
+        // DrinkwareClient) seen through the glass (layer 1).
+        basicItem(Kegs.KEG_TAP_ITEM.get());
+        Drinkware.GLASSES.forEach(item -> basicItem(item.get()));
+        for (DrinkwareKind kind : new DrinkwareKind[] {DrinkwareKind.MUG, DrinkwareKind.WINE_GLASS, DrinkwareKind.SHOT_GLASS}) {
+            getBuilder("filled_" + kind.getSerializedName())
+                    .parent(new ModelFile.UncheckedModelFile("item/generated"))
+                    .texture("layer0", modLoc("item/" + kind.getSerializedName() + "_liquid"))
+                    .texture("layer1", modLoc("item/" + kind.getSerializedName() + "_overlay"));
+        }
     }
 
     /** An item drawn from two textures: {@code item/<name>} under {@code item/<name>_overlay}. */
