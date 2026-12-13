@@ -19,10 +19,14 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The ale in an Ale Cask. Wort poured in ferments into Ale in {@code aleFermentTime} ticks, and the Ale then ages into
- * Aged Ale in {@code aleAgingTime} more. Both go twice as fast in the dark ({@code caskCellarMaxLight}) and faster again
- * in a root cellar ({@code rootCellarAgingSpeed}). Each bucket of wort fills {@value #BOTTLES_PER_BUCKET} bottles; wort
- * can be topped up while it's still fermenting, but not once it has turned to ale.
+ * The ale (or mead) in an Ale Cask. Wort poured in ferments into Ale in {@code aleFermentTime} ticks, and the Ale then ages
+ * into Aged Ale in {@code aleAgingTime} more. Both go twice as fast in the dark ({@code caskCellarMaxLight}) and faster
+ * again in a root cellar ({@code rootCellarAgingSpeed}). Each bucket of wort fills {@value #BOTTLES_PER_BUCKET} bottles;
+ * wort can be topped up while it's still fermenting, but not once it has turned to ale.
+ *
+ * <p>Mead from the Fermentation Crock goes in by the bottle, already fermented, and ages into Aged Mead in
+ * {@code aleAgingTime} ticks, sped up the same way. More mead can go in while it ages, but it waters the age down: the
+ * cask's age is shared out over all its bottles.
  */
 public class AleCaskBlockEntity extends BlockEntity {
     public static final int BOTTLES_PER_BUCKET = 4;
@@ -33,6 +37,8 @@ public class AleCaskBlockEntity extends BlockEntity {
     private int bottles;
     /** Ticks it has fermented (or, once it's ale, aged), sped up in the dark and in a root cellar. */
     private float progress;
+    /** Whether it's mead rather than ale (mead is never {@link AleCaskBlock.Stage#FERMENTING}: it comes fermented). */
+    private boolean mead;
     private int clock;
 
     public AleCaskBlockEntity(BlockPos pos, BlockState state) {
@@ -51,6 +57,11 @@ public class AleCaskBlockEntity extends BlockEntity {
         return progress;
     }
 
+    /** Whether the cask holds mead rather than ale. */
+    public boolean isMead() {
+        return mead;
+    }
+
     /** Most bottles a cask holds: {@code aleCaskCapacity} buckets' worth. */
     public static int capacity() {
         return Math.max(1, Config.ALE_CASK_CAPACITY.get()) * BOTTLES_PER_BUCKET;
@@ -66,7 +77,29 @@ public class AleCaskBlockEntity extends BlockEntity {
 
     /** Whether a bucket of wort can go in: the cask is empty, or still fermenting, and has room. */
     public boolean canTakeWort() {
-        return (stage == AleCaskBlock.Stage.EMPTY || stage == AleCaskBlock.Stage.FERMENTING) && bottles + BOTTLES_PER_BUCKET <= capacity();
+        return (stage == AleCaskBlock.Stage.EMPTY || stage == AleCaskBlock.Stage.FERMENTING && !mead)
+                && bottles + BOTTLES_PER_BUCKET <= capacity();
+    }
+
+    /** Whether a bottle of young mead can go in: the cask is empty, or holds mead that's still ageing, and has room. */
+    public boolean canTakeMead() {
+        return (stage == AleCaskBlock.Stage.EMPTY || stage == AleCaskBlock.Stage.ALE && mead) && bottles + 1 <= capacity();
+    }
+
+    /**
+     * Pours in a bottle of young mead, if it can: true if it did. The cask's age is shared out over the new bottle too, so
+     * topping a cask up keeps it from being older than its mead is.
+     */
+    public boolean addMead() {
+        if (!canTakeMead()) {
+            return false;
+        }
+        progress = stage == AleCaskBlock.Stage.EMPTY ? 0 : progress * bottles / (bottles + 1);
+        stage = AleCaskBlock.Stage.ALE;
+        mead = true;
+        bottles++;
+        changed();
+        return true;
     }
 
     /** Pours in a bucket of wort, if it can: true if it did. */
@@ -77,6 +110,7 @@ public class AleCaskBlockEntity extends BlockEntity {
         if (stage == AleCaskBlock.Stage.EMPTY) {
             progress = 0;
         }
+        mead = false;
         stage = AleCaskBlock.Stage.FERMENTING;
         bottles += BOTTLES_PER_BUCKET;
         changed();
@@ -84,21 +118,24 @@ public class AleCaskBlockEntity extends BlockEntity {
     }
 
     /**
-     * Draws off a bottle of Ale (or Aged Ale), if it's ready: the bottle, or empty if there's none to draw yet. The caller
-     * supplies the glass bottle.
+     * Draws off a bottle of Ale (or Aged Ale, Mead or Aged Mead), if it's ready: the bottle, or empty if there's none to draw
+     * yet. The caller supplies the glass bottle.
      */
     public ItemStack drawOff() {
         if (bottles <= 0 || (stage != AleCaskBlock.Stage.ALE && stage != AleCaskBlock.Stage.AGED)) {
             return ItemStack.EMPTY;
         }
-        ItemStack ale = new ItemStack(stage == AleCaskBlock.Stage.AGED ? Brewing.AGED_ALE.get() : Brewing.ALE.get());
+        boolean aged = stage == AleCaskBlock.Stage.AGED;
+        ItemStack drawn = new ItemStack(mead ? (aged ? Brewing.AGED_MEAD.get() : Brewing.MEAD.get())
+                : aged ? Brewing.AGED_ALE.get() : Brewing.ALE.get());
         if (--bottles <= 0) {
             bottles = 0;
             stage = AleCaskBlock.Stage.EMPTY;
             progress = 0;
+            mead = false;
         }
         changed();
-        return ale;
+        return drawn;
     }
 
     // --- Fermenting and ageing
@@ -125,7 +162,7 @@ public class AleCaskBlockEntity extends BlockEntity {
         }
     }
 
-    /** Lets {@code ticks} pass: wort ferments into ale, and ale ages, that long times {@link #speed}. */
+    /** Lets {@code ticks} pass: wort ferments into ale, and ale (or mead) ages, that long times {@link #speed}. */
     public void ferment(int ticks) {
         if (stage != AleCaskBlock.Stage.FERMENTING && stage != AleCaskBlock.Stage.ALE) {
             return;
@@ -155,13 +192,14 @@ public class AleCaskBlockEntity extends BlockEntity {
     }
 
     public CaskContents contents() {
-        return stage == AleCaskBlock.Stage.EMPTY ? CaskContents.EMPTY : new CaskContents(stage, bottles, progress);
+        return stage == AleCaskBlock.Stage.EMPTY ? CaskContents.EMPTY : new CaskContents(stage, bottles, progress, mead);
     }
 
     private void load(CaskContents contents) {
         stage = contents.isEmpty() ? AleCaskBlock.Stage.EMPTY : contents.stage();
         bottles = contents.isEmpty() ? 0 : Math.min(contents.bottles(), capacity());
         progress = contents.isEmpty() ? 0 : contents.progress();
+        mead = !contents.isEmpty() && contents.mead() && stage != AleCaskBlock.Stage.FERMENTING;
     }
 
     private void changed() {
@@ -170,8 +208,8 @@ public class AleCaskBlockEntity extends BlockEntity {
             return;
         }
         BlockState state = getBlockState();
-        if (state.hasProperty(AleCaskBlock.STAGE) && state.getValue(AleCaskBlock.STAGE) != stage) {
-            level.setBlock(worldPosition, state.setValue(AleCaskBlock.STAGE, stage), Block.UPDATE_CLIENTS);
+        if (state.hasProperty(AleCaskBlock.STAGE) && (state.getValue(AleCaskBlock.STAGE) != stage || state.getValue(AleCaskBlock.MEAD) != mead)) {
+            level.setBlock(worldPosition, state.setValue(AleCaskBlock.STAGE, stage).setValue(AleCaskBlock.MEAD, mead), Block.UPDATE_CLIENTS);
         }
         level.updateNeighbourForOutputSignal(worldPosition, state.getBlock());
     }
@@ -182,6 +220,7 @@ public class AleCaskBlockEntity extends BlockEntity {
         tag.putString("Stage", stage.getSerializedName());
         tag.putInt("Bottles", bottles);
         tag.putFloat("Progress", progress);
+        tag.putBoolean("Mead", mead);
     }
 
     @Override
@@ -193,10 +232,10 @@ public class AleCaskBlockEntity extends BlockEntity {
                 loaded = candidate;
             }
         }
-        load(new CaskContents(loaded, tag.getInt("Bottles"), tag.getFloat("Progress")));
+        load(new CaskContents(loaded, tag.getInt("Bottles"), tag.getFloat("Progress"), tag.getBoolean("Mead")));
     }
 
-    // --- Keeping the ale in the cask's item when it's broken and placed again
+    // --- Keeping the ale (or mead) in the cask's item when it's broken and placed again
 
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
@@ -219,5 +258,6 @@ public class AleCaskBlockEntity extends BlockEntity {
         tag.remove("Stage");
         tag.remove("Bottles");
         tag.remove("Progress");
+        tag.remove("Mead");
     }
 }

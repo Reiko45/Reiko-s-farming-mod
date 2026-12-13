@@ -7,6 +7,7 @@ import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
+import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
 import io.github.reiko45.reikosfarming.pasta.PastaMaking;
 import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
@@ -617,6 +618,11 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Livestock.SILO_ITEM) + 1, CornDrying.BLOCK_ITEMS);
         items.addAll(CornDrying.GOODS);
         items.addAll(items.indexOf(GREENHOUSE_GLASS_ITEM) + 1, ColdFrames.ITEMS);
+        // The Chocolate Grinder right after the Tofu Press (a windmill turns it the same way), and the mead right after the Aged
+        // Ale it ages beside. The cocoa and chocolate at the end with the other food.
+        items.addAll(items.indexOf(SoyFoods.TOFU_PRESS_ITEM) + 1, ChocolateMaking.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Brewing.AGED_ALE) + 1, Brewing.MEAD_GOODS);
+        items.addAll(ChocolateMaking.GOODS);
         return items;
     }
 
@@ -686,6 +692,7 @@ public final class ModRegistries {
         Sericulture.register(modEventBus);
         SoyFoods.register(modEventBus);
         Canning.register(modEventBus);
+        ChocolateMaking.register(modEventBus);
         Pantry.register(modEventBus);
         CornDrying.register(modEventBus);
         ColdFrames.register(modEventBus);
