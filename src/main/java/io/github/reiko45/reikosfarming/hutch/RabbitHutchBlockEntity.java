@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.hutch;
 
+import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -128,6 +130,10 @@ public class RabbitHutchBlockEntity extends BlockEntity {
             ItemStack left = ItemHandlerHelper.insertItemStacked(fur, new ItemStack(RabbitHutches.RABBIT_FUR.get(), count), false);
             added += count - left.getCount();
             level.sendParticles(ParticleTypes.WHITE_ASH, rabbit.getX(), rabbit.getY() + 0.3, rabbit.getZ(), 6, 0.2, 0.15, 0.2, 0.0);
+        }
+        if (added > 0) {
+            // Shed by itself, so it goes in the nearest farmer's Farm Ledger, like a sheared sheep's wool.
+            FarmLedger.recordGoods(level, Vec3.atCenterOf(worldPosition), null, new ItemStack(RabbitHutches.RABBIT_FUR.get(), added));
         }
         return added;
     }

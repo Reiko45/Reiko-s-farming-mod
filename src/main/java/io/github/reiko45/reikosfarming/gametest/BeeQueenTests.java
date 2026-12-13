@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.gametest;
 
+import com.mojang.authlib.GameProfile;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bees.ApiaryBlock;
@@ -8,10 +9,15 @@ import io.github.reiko45.reikosfarming.bees.BeeQueens;
 import io.github.reiko45.reikosfarming.bees.Bees;
 import io.github.reiko45.reikosfarming.bees.QueenGenes;
 import io.github.reiko45.reikosfarming.bees.RoyalJellyItem;
+import io.github.reiko45.reikosfarming.ledger.FarmLedger;
+import io.github.reiko45.reikosfarming.ledger.LedgerData.Kind;
+import io.github.reiko45.reikosfarming.ledger.LedgerData;
 import java.util.List;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -41,6 +47,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -78,6 +86,38 @@ public final class BeeQueenTests {
         ApiaryColony colony = BeeQueens.colony(hive(helper, HIVE));
         helper.assertTrue(colony.frames() == BeeQueens.MAX_FRAMES, "three frames should fit, got " + colony.frames());
         helper.assertTrue(frames.getCount() == 2, "the fourth frame should stay in hand, " + frames.getCount() + " left");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void filledFramesGoInTheNearestFarmersLedger(GameTestHelper helper) {
+        if (!FarmLedger.enabled() || Config.FARM_LEDGER_RANGE.get() < 4) {
+            helper.succeed();
+            return;
+        }
+        helper.setBlock(HIVE, Bees.APIARY.get());
+        BeehiveBlockEntity hive = hive(helper, HIVE);
+        BeeQueens.addFrame(hive);
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(HIVE);
+        FakePlayer farmer = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "apiary-farmer"));
+        Vec3 at = helper.absoluteVec(new Vec3(3.5, 1.0, 3.5));
+        farmer.moveTo(at.x, at.y, at.z);
+        FarmLedger.of(farmer).clear();
+        level.players().add(farmer);
+        try {
+            for (int i = 0; i < BeeQueens.FRAME_TRIPS; i++) {
+                BeeQueens.deliver(level, pos, hive, level.getRandom());
+            }
+        } finally {
+            level.players().remove(farmer); // out again before anything's checked, so it's never left there
+        }
+        ApiaryColony colony = BeeQueens.colony(hive);
+        LedgerData ledger = FarmLedger.of(farmer);
+        helper.assertValueEqual(ledger.total(Kind.GOODS, BuiltInRegistries.ITEM.getKey(BeeQueens.HONEY_FRAME.get())), 1L,
+                "the filled frame should go in the nearest farmer's Farm Ledger");
+        helper.assertValueEqual(ledger.total(Kind.GOODS, BuiltInRegistries.ITEM.getKey(BeeQueens.ROYAL_JELLY.get())), (long) colony.jelly(),
+                "and any Royal Jelly in it");
         helper.succeed();
     }
 

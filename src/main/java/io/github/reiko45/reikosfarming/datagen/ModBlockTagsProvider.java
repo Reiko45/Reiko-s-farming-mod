@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
@@ -259,5 +260,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         // The Duck House is wood. Farm animals standing on pasture graze and stay fed.
         tag(BlockTags.MINEABLE_WITH_AXE).add(Ducks.DUCK_HOUSE.get());
         tag(AnimalCare.PASTURE).add(Blocks.GRASS_BLOCK, Blocks.PODZOL, Blocks.MYCELIUM, Blocks.MOSS_BLOCK);
+        // Besides ripe crops, these go in the Farm Ledger as a harvest when they're broken grown.
+        tag(FarmLedger.LEDGER_CROPS).add(Blocks.MELON, Blocks.PUMPKIN, Blocks.COCOA, Blocks.NETHER_WART);
     }
 }

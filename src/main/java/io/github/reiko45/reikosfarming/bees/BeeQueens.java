@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.bees;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -238,8 +240,19 @@ public final class BeeQueens {
             }
             level.sendParticles(ParticleTypes.DRIPPING_HONEY, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 3, 0.3, 0.1, 0.3, 0.0);
         }
+        int filled = 0;
+        int jelly = colony.jelly;
         for (int i = 0; i < trips; i++) {
-            fillFrame(colony, random, royalJellyChance());
+            if (fillFrame(colony, random, royalJellyChance())) {
+                filled++;
+            }
+        }
+        // What the hive makes by itself goes in the nearest farmer's Farm Ledger, like a hen's eggs.
+        if (filled > 0) {
+            FarmLedger.recordGoods(level, Vec3.atCenterOf(pos), null, new ItemStack(HONEY_FRAME.get(), filled));
+        }
+        if (colony.jelly > jelly) {
+            FarmLedger.recordGoods(level, Vec3.atCenterOf(pos), null, new ItemStack(ROYAL_JELLY.get(), colony.jelly - jelly));
         }
         changed(hive);
         return trips;

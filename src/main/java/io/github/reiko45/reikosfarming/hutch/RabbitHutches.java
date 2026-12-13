@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.hutch;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
+import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.List;
 import java.util.Map;
@@ -195,7 +196,7 @@ public final class RabbitHutches {
     }
 
     /** A rabbit brushed with a Grooming Brush gives up its loose fur. Returns the fur dropped (empty if none). */
-    public static ItemStack brushFur(ServerLevel level, Animal animal) {
+    public static ItemStack brushFur(ServerLevel level, Animal animal, @Nullable Entity brusher) {
         if (!(animal instanceof Rabbit rabbit) || rabbit.isBaby()) {
             return ItemStack.EMPTY;
         }
@@ -205,6 +206,7 @@ public final class RabbitHutches {
         }
         ItemStack fur = new ItemStack(RABBIT_FUR.get(), count);
         rabbit.spawnAtLocation(fur.copy(), 0.3F);
+        FarmLedger.recordGoods(rabbit, brusher, fur);
         level.sendParticles(ParticleTypes.WHITE_ASH, rabbit.getX(), rabbit.getY() + 0.3, rabbit.getZ(), 8, 0.2, 0.15, 0.2, 0.0);
         return fur;
     }
@@ -261,6 +263,7 @@ public final class RabbitHutches {
             twin.moveTo(mother.getX(), mother.getY(), mother.getZ(), 0.0F, 0.0F);
             twin.setData(HOME, home);
             level.addFreshEntityWithPassengers(twin);
+            FarmLedger.recordRaised(level, mother.position(), event.getCausedByPlayer(), twin.getType());
         }
     }
 

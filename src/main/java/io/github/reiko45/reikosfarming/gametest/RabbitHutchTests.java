@@ -1,19 +1,25 @@
 package io.github.reiko45.reikosfarming.gametest;
 
+import com.mojang.authlib.GameProfile;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutchBlock;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutchBlockEntity;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
+import io.github.reiko45.reikosfarming.ledger.FarmLedger;
+import io.github.reiko45.reikosfarming.ledger.LedgerData.Kind;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
@@ -23,14 +29,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -48,6 +56,8 @@ public final class RabbitHutchTests {
     private static final String YARD = FarmDogTests.YARD;
     private static final String BATCH = "rabbit_hutch";
     private static final BlockPos HUTCH = new BlockPos(12, 1, 12);
+    private static final java.util.function.Supplier<ResourceLocation> FUR_ID =
+            () -> BuiltInRegistries.ITEM.getKey(RabbitHutches.RABBIT_FUR.get());
 
     private RabbitHutchTests() {
     }
@@ -194,6 +204,37 @@ public final class RabbitHutchTests {
         player.interactOn(rabbit, InteractionHand.MAIN_HAND);
         helper.assertTrue(AnimalCare.brushedToday(rabbit), "the rabbit should be brushed");
         helper.assertItemEntityPresent(RabbitHutches.RABBIT_FUR.get(), HUTCH, 2.0);
+        if (FarmLedger.enabled()) {
+            helper.assertValueEqual(FarmLedger.of(player).total(Kind.GOODS, FUR_ID.get()), 1L, "the brushed fur should go in the player's Farm Ledger");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = YARD, batch = BATCH)
+    public static void shedFurGoesInTheNearestFarmersLedger(GameTestHelper helper) {
+        if (!FarmLedger.enabled() || Config.FARM_LEDGER_RANGE.get() < 4) {
+            helper.succeed();
+            return;
+        }
+        ServerLevel level = helper.getLevel();
+        RabbitHutchBlockEntity hutch = hutch(helper);
+        Rabbit rabbit = rabbit(helper, HUTCH.east(2));
+        careFor(rabbit, 80.0F, 60.0F);
+        hutch.keepRabbits(level);
+        FakePlayer farmer = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "hutch-farmer"));
+        Vec3 at = helper.absoluteVec(Vec3.atCenterOf(HUTCH.south(2)));
+        farmer.moveTo(at.x, at.y, at.z);
+        FarmLedger.of(farmer).clear();
+        level.players().add(farmer);
+        int added;
+        try {
+            added = hutch.shed(level, hutch.residents(level));
+        } finally {
+            level.players().remove(farmer); // out again before anything's checked, so it's never left there
+        }
+        helper.assertTrue(added > 0, "the rabbit should shed some fur");
+        helper.assertValueEqual(FarmLedger.of(farmer).total(Kind.GOODS, FUR_ID.get()), (long) added,
+                "fur shed by itself should go in the nearest farmer's Farm Ledger");
         helper.succeed();
     }
 
