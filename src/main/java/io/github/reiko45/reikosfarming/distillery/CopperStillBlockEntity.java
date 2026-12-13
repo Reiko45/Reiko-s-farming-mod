@@ -1,7 +1,9 @@
 package io.github.reiko45.reikosfarming.distillery;
 
 import io.github.reiko45.reikosfarming.Config;
+import java.util.Comparator;
 import java.util.Optional;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -14,8 +16,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -25,14 +27,17 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * What's in a Copper Still: up to {@value #MAX_WASH} of one wash (wine or mash) waiting in the pot, and the young spirit it
- * has run off, up to {@value #SPIRIT_CAPACITY} bottles of one kind. Over a fire, each {@link DistillingRecipe}'s count of
- * wash boils down into its bottle of spirit in {@code stillTime} ticks. The spirit waits in the still until it's drawn off
- * with a glass bottle, or runs into a Spirit Cask standing beside the still.
+ * What's in a Copper Still: up to {@value #MAX_WASH} of one wash (wine, mash or a spirit to run again) waiting in the pot, up
+ * to {@value #MAX_BOTANICALS} of one botanical in the basket in its neck (Charcoal, Gin Botanicals, spices), and the young
+ * spirit it has run off, up to {@value #SPIRIT_CAPACITY} bottles of one kind. Over a fire, each {@link DistillingRecipe}'s
+ * count of wash (and one botanical, if it takes one) boils down into its spirit in {@code stillTime} ticks. The spirit waits in
+ * the still until it's drawn off with a glass bottle, or runs into a Spirit Cask standing beside the still.
  */
 public class CopperStillBlockEntity extends BlockEntity {
     /** Most wash the pot holds. */
     public static final int MAX_WASH = 16;
+    /** Most of one botanical the basket holds. */
+    public static final int MAX_BOTANICALS = 16;
     /** Most bottles of spirit it keeps waiting. */
     public static final int SPIRIT_CAPACITY = 8;
     private static final int INTERVAL = 20;
@@ -46,6 +51,22 @@ public class CopperStillBlockEntity extends BlockEntity {
         @Override
         public int getSlotLimit(int slot) {
             return MAX_WASH;
+        }
+
+        @Override
+        protected void onContentsChanged(int slot) {
+            setChanged();
+        }
+    };
+    private final ItemStackHandler basket = new ItemStackHandler(1) {
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return isBotanical(stack);
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return MAX_BOTANICALS;
         }
 
         @Override
@@ -73,6 +94,11 @@ public class CopperStillBlockEntity extends BlockEntity {
         return wash.getStackInSlot(0);
     }
 
+    /** What's in the basket: Charcoal, Gin Botanicals, spices, or nothing. */
+    public ItemStack getBotanicals() {
+        return basket.getStackInSlot(0);
+    }
+
     public Item getSpirit() {
         return spirit;
     }
@@ -87,18 +113,47 @@ public class CopperStillBlockEntity extends BlockEntity {
 
     // --- Recipes
 
-    /** The recipe that distils {@code stack}, if any. */
-    public Optional<DistillingRecipe> recipeFor(ItemStack stack) {
-        if (level == null || stack.isEmpty()) {
-            return Optional.empty();
-        }
-        return level.getRecipeManager().getRecipeFor(Distilling.DISTILLING_TYPE.get(), new SingleRecipeInput(stack), level)
-                .map(RecipeHolder::value);
+    private Stream<DistillingRecipe> recipes() {
+        return level == null ? Stream.empty()
+                : level.getRecipeManager().getAllRecipesFor(Distilling.DISTILLING_TYPE.get()).stream().map(RecipeHolder::value);
     }
 
-    /** Whether {@code stack} distils into anything. */
+    /**
+     * The recipe that distils {@code wash} with {@code botanical} in the basket, if any: one that uses the botanical if there is
+     * one, otherwise one that needs none.
+     */
+    public Optional<DistillingRecipe> recipeFor(ItemStack wash, ItemStack botanical) {
+        if (level == null || wash.isEmpty()) {
+            return Optional.empty();
+        }
+        DistillingRecipe.Input input = new DistillingRecipe.Input(wash, botanical);
+        return recipes().filter(recipe -> recipe.matches(input, level))
+                .max(Comparator.comparing(recipe -> recipe.botanical().isPresent()));
+    }
+
+    /** The recipe that distils what's in the pot with what's in the basket, if any. */
+    public Optional<DistillingRecipe> currentRecipe() {
+        return recipeFor(getWash(), getBotanicals());
+    }
+
+    /** Whether {@code stack} distils into anything, with the right botanical in the basket. */
     public boolean distils(ItemStack stack) {
-        return recipeFor(stack).isPresent();
+        return !stack.isEmpty() && recipes().anyMatch(recipe -> recipe.takesWash(stack));
+    }
+
+    /** Whether {@code stack} goes in the basket: some recipe takes it as its botanical (and it isn't itself a wash). */
+    public boolean isBotanical(ItemStack stack) {
+        return !stack.isEmpty() && !distils(stack) && recipes().anyMatch(recipe -> recipe.takesBotanical(stack));
+    }
+
+    /**
+     * What the wash in the pot needs in the basket when nothing distils it as it is: the botanical of the first recipe that takes
+     * it, or empty.
+     */
+    public Optional<Ingredient> neededBotanical() {
+        ItemStack inPot = getWash();
+        return recipes().filter(recipe -> recipe.takesWash(inPot) && recipe.botanical().isPresent()).findFirst()
+                .flatMap(DistillingRecipe::botanical);
     }
 
     // --- Filling and emptying
@@ -116,6 +171,29 @@ public class CopperStillBlockEntity extends BlockEntity {
         if (taken > 0 && !simulate) {
             changed(false);
         }
+        return taken;
+    }
+
+    /**
+     * Puts as much of {@code stack}, a botanical, in the basket as fits, the same kind as what's there. Doesn't change
+     * {@code stack}: returns how many were (or, simulating, would be) taken.
+     */
+    public int addBotanical(ItemStack stack, boolean simulate) {
+        if (!isBotanical(stack)) {
+            return 0;
+        }
+        ItemStack left = basket.insertItem(0, stack.copy(), simulate);
+        int taken = stack.getCount() - left.getCount();
+        if (taken > 0 && !simulate) {
+            changed(false);
+        }
+        return taken;
+    }
+
+    /** Takes the botanicals back out of the basket. */
+    public ItemStack takeBotanicals() {
+        ItemStack taken = basket.extractItem(0, getBotanicals().getCount(), false);
+        changed(false);
         return taken;
     }
 
@@ -149,6 +227,8 @@ public class CopperStillBlockEntity extends BlockEntity {
         EMPTY,
         /** Not enough wash in the pot for a bottle. */
         NEEDS_MORE,
+        /** The wash only distils with a botanical in the basket ({@link #neededBotanical}), and it isn't there. */
+        NEEDS_BOTANICAL,
         /** Spirit of another kind is waiting, or the still is full of it: draw it off, or stand a Spirit Cask beside it. */
         SPIRIT_WAITING,
         /** No fire under it. */
@@ -180,9 +260,12 @@ public class CopperStillBlockEntity extends BlockEntity {
     /** What's stopping the next bottle, if anything, before the fire and the time it takes. */
     public Distil missing() {
         ItemStack inPot = getWash();
-        Optional<DistillingRecipe> recipe = recipeFor(inPot);
-        if (inPot.isEmpty() || recipe.isEmpty()) {
+        if (!distils(inPot)) {
             return Distil.EMPTY;
+        }
+        Optional<DistillingRecipe> recipe = currentRecipe();
+        if (recipe.isEmpty()) {
+            return Distil.NEEDS_BOTANICAL;
         }
         if (inPot.getCount() < recipe.get().count()) {
             return Distil.NEEDS_MORE;
@@ -211,9 +294,12 @@ public class CopperStillBlockEntity extends BlockEntity {
         if (progress < distilTime()) {
             return Distil.DISTILLING;
         }
-        DistillingRecipe recipe = recipeFor(getWash()).orElseThrow();
+        DistillingRecipe recipe = currentRecipe().orElseThrow();
         progress = 0;
         wash.extractItem(0, recipe.count(), false);
+        if (recipe.botanical().isPresent()) {
+            basket.extractItem(0, 1, false);
+        }
         spirit = recipe.result().getItem();
         spiritBottles += recipe.result().getCount();
         return Distil.DISTILLED;
@@ -274,6 +360,7 @@ public class CopperStillBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("Wash", wash.serializeNBT(registries));
+        tag.put("Botanicals", basket.serializeNBT(registries));
         if (spirit != Items.AIR && spiritBottles > 0) {
             tag.putString("Spirit", BuiltInRegistries.ITEM.getKey(spirit).toString());
             tag.putInt("SpiritBottles", spiritBottles);
@@ -285,22 +372,28 @@ public class CopperStillBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         wash.deserializeNBT(registries, tag.getCompound("Wash"));
+        if (tag.contains("Botanicals")) {
+            basket.deserializeNBT(registries, tag.getCompound("Botanicals"));
+        }
         ResourceLocation id = ResourceLocation.tryParse(tag.getString("Spirit"));
         spirit = id == null ? Items.AIR : BuiltInRegistries.ITEM.get(id);
         spiritBottles = spirit == Items.AIR ? 0 : Math.min(tag.getInt("SpiritBottles"), SPIRIT_CAPACITY);
         progress = tag.getInt("Progress");
     }
 
-    /** Hoppers put wine or mash in; nothing comes out, as the spirit needs a bottle. */
+    /**
+     * Hoppers put wine or mash in the pot (slot 0) and botanicals in the basket (slot 1); nothing comes out, as the spirit needs
+     * a bottle.
+     */
     private final class AutomationHandler implements IItemHandler {
         @Override
         public int getSlots() {
-            return 1;
+            return 2;
         }
 
         @Override
         public ItemStack getStackInSlot(int slot) {
-            return wash.getStackInSlot(slot);
+            return slot == 0 ? getWash() : getBotanicals();
         }
 
         @Override
@@ -308,7 +401,7 @@ public class CopperStillBlockEntity extends BlockEntity {
             if (stack.isEmpty()) {
                 return stack;
             }
-            int taken = addWash(stack, simulate);
+            int taken = slot == 0 ? addWash(stack, simulate) : addBotanical(stack, simulate);
             return taken == 0 ? stack : stack.copyWithCount(stack.getCount() - taken);
         }
 
@@ -319,12 +412,12 @@ public class CopperStillBlockEntity extends BlockEntity {
 
         @Override
         public int getSlotLimit(int slot) {
-            return MAX_WASH;
+            return slot == 0 ? MAX_WASH : MAX_BOTANICALS;
         }
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return distils(stack);
+            return slot == 0 ? distils(stack) : isBotanical(stack);
         }
     }
 }

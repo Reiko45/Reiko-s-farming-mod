@@ -71,6 +71,9 @@ import io.github.reiko45.reikosfarming.compost.TurningBinBlock;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.silk.MulberryBushBlock;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.spirits.AgaveBlock;
+import io.github.reiko45.reikosfarming.spirits.JuniperBushBlock;
+import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.silk.SilkwormTrayBlock;
 import io.github.reiko45.reikosfarming.silk.TrayStage;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
@@ -396,6 +399,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         iceCreamMaker();
         fishTrap();
         mulberryBush();
+        juniperBush();
+        agave();
         silkwormTray();
         soybeanCrop();
         tofuPress();
@@ -2803,6 +2808,26 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** Blockstate turn for a model that faces north to face {@code side} instead. */
+    /** Juniper Bush: a cross of evergreen needles in four stages, the last with dusty blue berries among them. */
+    private void juniperBush() {
+        getVariantBuilder(Spirits.JUNIPER_BUSH.get()).forAllStates(state -> {
+            String stage = "juniper_bush_stage" + state.getValue(JuniperBushBlock.AGE);
+            return ConfiguredModel.builder()
+                    .modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout"))
+                    .build();
+        });
+    }
+
+    /** Agave: a cross of thick blue-green leaves in four stages, the last with a flower stalk rising from its heart. */
+    private void agave() {
+        getVariantBuilder(Spirits.AGAVE.get()).forAllStates(state -> {
+            String stage = "agave_stage" + state.getValue(AgaveBlock.AGE);
+            return ConfiguredModel.builder()
+                    .modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout"))
+                    .build();
+        });
+    }
+
     /** Mulberry Bush: a cross of broad leaves in four stages, the last with dark berries among them. */
     private void mulberryBush() {
         getVariantBuilder(Sericulture.MULBERRY_BUSH.get()).forAllStates(state -> {

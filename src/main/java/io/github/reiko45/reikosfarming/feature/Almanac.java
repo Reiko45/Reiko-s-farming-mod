@@ -10,6 +10,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.HybridCropBlock;
 import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
 import io.github.reiko45.reikosfarming.textiles.FiberKind;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.soy.SoybeanCropBlock;
 import io.github.reiko45.reikosfarming.corn.CornCropBlock;
@@ -164,6 +165,12 @@ public final class Almanac {
         // a page of its own. The bush is grown for the leaves silkworms eat.
         entries.add(new Entry(Component.translatable("block." + ReikosFarming.MOD_ID + ".mulberry_bush"), Kind.SPECIAL,
                 ReikosFarming.MOD_ID, Sericulture.MULBERRY_CUTTING.get(), Sericulture.MULBERRY_LEAVES.get(), 0, null, "mulberry_bush"));
+        // The juniper bush and the agave are planted from cuttings and pups too, named by the plant: with HarvestCraft its juniper
+        // berries are HarvestCraft's, whose own juniper and agave crops have pages of their own.
+        entries.add(new Entry(Component.translatable("block." + ReikosFarming.MOD_ID + ".juniper_bush"), Kind.SPECIAL,
+                ReikosFarming.MOD_ID, Spirits.JUNIPER_CUTTING.get(), Spirits.juniperBerries(), 0, null, "juniper_bush"));
+        entries.add(new Entry(Component.translatable("block." + ReikosFarming.MOD_ID + ".agave"), Kind.SPECIAL,
+                ReikosFarming.MOD_ID, Spirits.AGAVE_PUP.get(), Spirits.AGAVE_HEART.get(), 0, null, "agave"));
         Item hops = Brewing.HOPS.get();
         entries.add(new Entry(new ItemStack(hops).getHoverName(), Kind.SPECIAL, ReikosFarming.MOD_ID, hops, hops, 0, null, "hops"));
         entries.sort(Comparator.comparing(Entry::sortKey));

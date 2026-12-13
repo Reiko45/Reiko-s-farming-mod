@@ -207,6 +207,9 @@ public final class AlmanacBook {
         // brewery: it ferments in the crock and ages in the Ale Cask.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.tofu_press")) + 1, Component.translatable(KEY + "tools.chocolate_grinder"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.brewery")) + 1, Component.translatable(KEY + "tools.mead"));
+        // Rum, vodka and gin, and tequila right after the distillery whose still and casks make them.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.distillery")) + 1, List.of(Component.translatable(KEY + "tools.rum"),
+                Component.translatable(KEY + "tools.vodka_gin"), Component.translatable(KEY + "tools.tequila")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

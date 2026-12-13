@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:distilling",
+  "botanical": {
+    "tag": "reikosfarming:vodka_filters"
+  },
+  "count": 4,
+  "ingredient": {
+    "item": "reikosfarming:potato_mash"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:vodka"
+  }
+}

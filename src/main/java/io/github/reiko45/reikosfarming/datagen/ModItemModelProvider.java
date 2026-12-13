@@ -10,6 +10,7 @@ import io.github.reiko45.reikosfarming.pasta.PastaMaking;
 import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
 import io.github.reiko45.reikosfarming.llama.LlamaFleece;
@@ -143,6 +144,8 @@ public final class ModItemModelProvider extends ItemModelProvider {
         OilPressing.GOODS.forEach(item -> basicItem(item.get()));
         Brewing.GOODS.forEach(item -> basicItem(item.get()));
         Distilling.GOODS.forEach(item -> basicItem(item.get()));
+        Spirits.GOODS.forEach(item -> basicItem(item.get()));
+        Spirits.CROPS.forEach(item -> basicItem(item.get()));
         basicItem(Composting.MANURE.get());
         // The sack's cloth (layer 0) takes the colour it's dyed in a Dye Vat; its outline, cord and the crops peeking out
         // of it (layer 1) don't.

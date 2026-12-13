@@ -1,0 +1,22 @@
+{
+  "values": [
+    "reikosfarming:dried_herbs",
+    "reikosfarming:dried_chamomile",
+    "#c:crops/peppercorn",
+    "#c:crops/cinnamon",
+    "#c:spices/blackpepper",
+    "#c:spices/groundcinnamon",
+    {
+      "id": "#c:fruits/lemon",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/lime",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/orange",
+      "required": false
+    }
+  ]
+}

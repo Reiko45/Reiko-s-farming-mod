@@ -15,6 +15,7 @@ import io.github.reiko45.reikosfarming.chocolate.ChocolateGrindingRecipe;
 import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
 import io.github.reiko45.reikosfarming.chocolate.GrinderTray;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
+import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.distillery.DistillingRecipe;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.dyeing.DyePlant;
@@ -626,6 +627,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         spiceGarden(output);
         herbDrying(output);
         distilling(output);
+        spirits(output);
         iceHouse(output);
         fishTraps(output);
         pastaMaking(output);
@@ -2137,6 +2139,51 @@ public final class ModRecipeProvider extends RecipeProvider {
     /** A Copper Still recipe, {@code distilling/<name>}: {@code count} of {@code wash} distil into a bottle of {@code spirit}. */
     private static void distil(RecipeOutput output, String name, Ingredient wash, int count, ItemLike spirit) {
         output.accept(ReikosFarming.id("distilling/" + name), new DistillingRecipe(wash, count, new ItemStack(spirit)), null);
+    }
+
+    /**
+     * A Copper Still recipe with a botanical, {@code distilling/<name>}: {@code count} of {@code wash}, with one of
+     * {@code botanical} in the basket, distil into {@code bottles} of {@code spirit}.
+     */
+    private static void distil(RecipeOutput output, String name, Ingredient wash, int count, Ingredient botanical, ItemLike spirit,
+            int bottles) {
+        output.accept(ReikosFarming.id("distilling/" + name),
+                new DistillingRecipe(wash, count, Optional.of(botanical), new ItemStack(spirit, bottles)), null);
+    }
+
+    /**
+     * Rum, vodka, gin and tequila: the washes the crock ferments for them, what the still runs them into (with Charcoal, Gin
+     * Botanicals or spices in its basket for some), Gin Botanicals, and roasting the agave. HarvestCraft 2 has no spirits; its
+     * potatoes, juniper and agave go in through the tags.
+     */
+    private static void spirits(RecipeOutput output) {
+        // Molasses ferments in water into Molasses Wash, potatoes with a Malt into Potato Mash, roasted agave into Agave Wash.
+        ferment(output, "molasses_wash", Ingredient.of(Spirits.RUM_SUGARS), null, true, VEGETABLE_TIME, Spirits.MOLASSES_WASH.get());
+        ferment(output, "potato_mash", Ingredient.of(Spirits.MASH_POTATOES), Ingredient.of(Brewing.BREWING_MALTS), true, VEGETABLE_TIME,
+                Spirits.POTATO_MASH.get());
+        ferment(output, "agave_wash", Ingredient.of(Spirits.ROASTED_AGAVE.get()), null, true, VEGETABLE_TIME, Spirits.AGAVE_WASH.get());
+        // Four Molasses Wash run off a White Rum, or a Spiced Rum over cinnamon or vanilla in the basket.
+        Ingredient molassesWash = Ingredient.of(Spirits.MOLASSES_WASH.get());
+        distil(output, "white_rum", molassesWash, 4, Spirits.WHITE_RUM.get());
+        distil(output, "spiced_rum", molassesWash, 4, Ingredient.of(Spirits.RUM_SPICES), Spirits.SPICED_RUM.get(), 1);
+        // Charcoal in the basket filters four Potato Mash, or four Grain Mash (Moonshine without it), into Vodka.
+        Ingredient filter = Ingredient.of(Spirits.VODKA_FILTERS);
+        distil(output, "vodka", Ingredient.of(Spirits.POTATO_MASH.get()), 4, filter, Spirits.VODKA.get(), 1);
+        distil(output, "vodka_from_grain_mash", Ingredient.of(Distilling.GRAIN_MASH.get()), 4, filter, Spirits.VODKA.get(), 1);
+        // Two Vodka run again over Gin Botanicals make two Gin.
+        distil(output, "gin", Ingredient.of(Spirits.VODKA.get()), 2, Ingredient.of(Spirits.GIN_BOTANICALS.get()), Spirits.GIN.get(), 2);
+        // Four Agave Wash run off a Tequila Blanco.
+        distil(output, "tequila_blanco", Ingredient.of(Spirits.AGAVE_WASH.get()), 4, Spirits.TEQUILA_BLANCO.get());
+
+        // Three juniper berries tied up with a dried herb or spice make three Gin Botanicals.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Spirits.GIN_BOTANICALS.get(), 3)
+                .requires(Ingredient.of(Spirits.CROPS_JUNIPER_BERRY), 3)
+                .requires(Spirits.GIN_HERBS)
+                .unlockedBy("has_juniper_berries", has(Spirits.CROPS_JUNIPER_BERRY))
+                .save(output);
+        // An agave heart (or HarvestCraft's agave) roasts in a furnace, a smoker or over a campfire.
+        cook(output, "roasted_agave", Ingredient.of(Spirits.ROASTABLE_AGAVE), Spirits.ROASTED_AGAVE.get(), 0.35F,
+                has(Spirits.ROASTABLE_AGAVE));
     }
 
     private static TagKey<Item> commonTag(String path) {
