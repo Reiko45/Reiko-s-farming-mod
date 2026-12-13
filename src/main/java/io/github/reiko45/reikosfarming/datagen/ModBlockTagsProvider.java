@@ -7,6 +7,7 @@ import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import io.github.reiko45.reikosfarming.keg.Kegs;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.mice.BarnCats;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
@@ -314,6 +315,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.SWORD_EFFICIENT).add(wormwood);
         // The Duck House is wood. Farm animals standing on pasture graze and stay fed.
         tag(BlockTags.MINEABLE_WITH_AXE).add(Ducks.DUCK_HOUSE.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(BarnCats.CAT_BASKET.get());
         tag(AnimalCare.PASTURE).add(Blocks.GRASS_BLOCK, Blocks.PODZOL, Blocks.MYCELIUM, Blocks.MOSS_BLOCK);
         // The Ice Box, the Ice Cream Maker and the Fish Trap are wood. An Ice Saw cuts ice, packed ice and blue ice out whole,
         // and hay, wool, snow, ice and dried kelp packed round an Ice Box keep its ice longer.

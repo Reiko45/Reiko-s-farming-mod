@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_turkey": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:raw_turkey"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:cooking/roast_turkey_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_turkey"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:cooking/roast_turkey_smoking"
+    ]
+  }
+}

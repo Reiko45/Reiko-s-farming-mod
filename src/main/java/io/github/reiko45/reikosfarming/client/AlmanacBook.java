@@ -233,6 +233,10 @@ public final class AlmanacBook {
         // drinks the crock starts.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.tequila")) + 1, Component.translatable(KEY + "tools.soju_baijiu"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.sake")) + 1, Component.translatable(KEY + "tools.kombucha_kvass"));
+        // Turkeys right after ducks, the other birds whose eggs go in the Incubator, and barn cats right after the Farm Dog and
+        // its Farm Bell: the other animal that works the farm.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.ducks")) + 1, Component.translatable(KEY + "tools.turkeys"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_bell")) + 1, Component.translatable(KEY + "tools.barn_cats"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

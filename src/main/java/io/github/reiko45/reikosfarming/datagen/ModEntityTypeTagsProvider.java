@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.mice.Mice;
+import io.github.reiko45.reikosfarming.turkey.Turkeys;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.cart.Tipping;
@@ -34,14 +36,14 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         tag(ModTags.EntityTypes.EATS_ANIMAL_FEED).add(
                 EntityType.COW, EntityType.MOOSHROOM, EntityType.PIG, EntityType.SHEEP, EntityType.CHICKEN,
                 EntityType.RABBIT, EntityType.GOAT, EntityType.HORSE, EntityType.DONKEY, EntityType.LLAMA,
-                EntityType.CAMEL, Ducks.ENTITY.get());
+                EntityType.CAMEL, Ducks.ENTITY.get(), Turkeys.ENTITY.get());
         // Fish that breed in a pond with a Fish Feeder.
         tag(FishPonds.POND_FISH).add(EntityType.COD, EntityType.SALMON, EntityType.TROPICAL_FISH, EntityType.PUFFERFISH);
         // Farm animals a working Farm Dog herds into pens. Goats are left out: they think with a brain, which a dog can't drive.
         tag(FarmDogs.HERDS).add(EntityType.COW, EntityType.MOOSHROOM, EntityType.SHEEP, EntityType.PIG, EntityType.CHICKEN,
-                Ducks.ENTITY.get());
-        // Animals that raid the crops, which a working Farm Dog chases out of its field.
-        tag(FarmDogs.CHASES).add(EntityType.RABBIT, EntityType.FOX);
+                Ducks.ENTITY.get(), Turkeys.ENTITY.get());
+        // Animals that raid the crops (and mice, that raid the stores), which a working Farm Dog chases off.
+        tag(FarmDogs.CHASES).add(EntityType.RABBIT, EntityType.FOX, Mice.ENTITY.get());
         // Animals a Shearing Station shears. Not mooshrooms, which shearing turns into cows.
         tag(Shearing.SHEARS).add(EntityType.SHEEP, EntityType.LLAMA, EntityType.TRADER_LLAMA);
         // Llamas whose fleece shears off into Llama Fiber.
@@ -51,11 +53,12 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         // Grown farm animals that leave Manure round a Feeding Trough.
         tag(Composting.MAKES_MANURE).add(
                 EntityType.COW, EntityType.MOOSHROOM, EntityType.PIG, EntityType.SHEEP, EntityType.CHICKEN, EntityType.GOAT,
-                EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.LLAMA, EntityType.CAMEL);
+                EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.LLAMA, EntityType.CAMEL, Turkeys.ENTITY.get());
         // Farm animals that get hungry, have moods and fall sick, and give more when they're happy.
         tag(AnimalCare.CARED_FOR).add(
                 EntityType.COW, EntityType.MOOSHROOM, EntityType.SHEEP, EntityType.GOAT, EntityType.CHICKEN, EntityType.PIG,
-                Ducks.ENTITY.get(), EntityType.RABBIT, EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.LLAMA);
+                Ducks.ENTITY.get(), EntityType.RABBIT, EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.LLAMA,
+                Turkeys.ENTITY.get());
         // The animals that live at a Horse Stall.
         tag(Stables.STABLED).add(EntityType.HORSE, EntityType.DONKEY, EntityType.MULE);
         // The animals that pull a Farm Wagon: ones a player can ride and steer.

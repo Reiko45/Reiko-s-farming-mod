@@ -1,12 +1,14 @@
 package io.github.reiko45.reikosfarming.livestock;
 
 import com.mojang.serialization.MapCodec;
+import io.github.reiko45.reikosfarming.mice.Mice;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -205,7 +207,7 @@ public class SiloBlock extends BaseEntityBlock {
                 if (silo.insertAllFrom(player, again) > 0) {
                     playSound(level, pos, SoundEvents.COMPOSTER_FILL);
                 }
-                showStatus(player, SiloColumn.at(level, pos), false);
+                showStatus(player, SiloColumn.at(level, pos), false, Mice.statusNote(level, pos));
             }
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
@@ -216,19 +218,27 @@ public class SiloBlock extends BaseEntityBlock {
                 player.getInventory().placeItemBackInInventory(feed);
                 playSound(level, pos, SoundEvents.ITEM_PICKUP);
             }
-            showStatus(player, column, false);
+            showStatus(player, column, false, Mice.statusNote(level, pos));
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
     /** Shows "Silo, 3 blocks: 120 / 768 crops, 40 Animal Feed ready" above the hotbar. */
     private static void showStatus(Player player, SiloColumn column, boolean full) {
-        Component message;
+        showStatus(player, column, full, null);
+    }
+
+    /** The silo's status, and after it {@code note} (mice at the silo, or the cat that keeps them off), if there is one. */
+    private static void showStatus(Player player, SiloColumn column, boolean full, @Nullable Component note) {
+        MutableComponent message;
         if (column.crops() == 0 && column.feed() == 0) {
             message = Component.translatable("block.reikosfarming.silo.empty");
         } else {
             message = Component.translatable(full ? "block.reikosfarming.silo.full" : "block.reikosfarming.silo.status",
                     column.height(), column.crops(), column.capacity(), column.feed());
+        }
+        if (note != null) {
+            message.append(" ").append(note);
         }
         player.displayClientMessage(message, true);
     }

@@ -47,6 +47,10 @@ import io.github.reiko45.reikosfarming.client.WindmillRenderer;
 import io.github.reiko45.reikosfarming.mill.Milling;
 import io.github.reiko45.reikosfarming.client.DuckModel;
 import io.github.reiko45.reikosfarming.client.DuckRenderer;
+import io.github.reiko45.reikosfarming.client.MouseModel;
+import io.github.reiko45.reikosfarming.client.MouseRenderer;
+import io.github.reiko45.reikosfarming.client.TurkeyModel;
+import io.github.reiko45.reikosfarming.client.TurkeyRenderer;
 import io.github.reiko45.reikosfarming.client.FarmDogModel;
 import io.github.reiko45.reikosfarming.client.FarmDogRenderer;
 import io.github.reiko45.reikosfarming.client.FarmGolemModel;
@@ -64,6 +68,8 @@ import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.mice.Mice;
+import io.github.reiko45.reikosfarming.turkey.Turkeys;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
@@ -142,6 +148,15 @@ public final class ReikosFarmingClient {
                 event.registerLayerDefinition(DuckModel.LAYER, DuckModel::createBodyLayer));
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerEntityRenderer(Ducks.ENTITY.get(), DuckRenderer::new));
+        // Turkeys, in their plumage, fanning their tails, and mice.
+        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> {
+            event.registerLayerDefinition(TurkeyModel.LAYER, TurkeyModel::createBodyLayer);
+            event.registerLayerDefinition(MouseModel.LAYER, MouseModel::createBodyLayer);
+        });
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
+            event.registerEntityRenderer(Turkeys.ENTITY.get(), TurkeyRenderer::new);
+            event.registerEntityRenderer(Mice.ENTITY.get(), MouseRenderer::new);
+        });
         // The parts of the Turning Bin and the Farm Bell that move, drawn by their renderers.
         modEventBus.addListener((ModelEvent.RegisterAdditional event) -> {
             event.register(TurningBinRenderer.DRUM);

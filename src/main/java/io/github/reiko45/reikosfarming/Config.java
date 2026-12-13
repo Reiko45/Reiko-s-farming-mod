@@ -658,6 +658,36 @@ public final class Config {
                     "stays this close to it, eats from its manger and is groomed by its brush.")
             .defineInRange("stallRadius", 3, 1, 8);
 
+    public static final ModConfigSpec.BooleanValue MICE = BUILDER
+            .comment("Mice turn up now and then at food stores (Silos, Cellar Shelves, Pantry Shelves and Produce Crates) with no cat",
+                    "nearby, and nibble what's kept there, a bite every few minutes. A cat within catGuardRadius keeps them away and",
+                    "hunts the ones it sees. Off: no mice.")
+            .define("mice", true);
+
+    public static final ModConfigSpec.DoubleValue MICE_CHANCE = BUILDER
+            .comment("Chance, once a minute, that a mouse moves in at a food store near a player with no cat nearby. At 0.01 one store",
+                    "on its own gets a mouse about every hour and a half; a cellar full of stores gets them sooner.")
+            .defineInRange("miceChance", 0.01, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue MICE_LIMIT = BUILDER
+            .comment("How many mice can be about at once within 16 blocks of a store. No more move in until some leave.")
+            .defineInRange("miceLimit", 2, 1, 16);
+
+    public static final ModConfigSpec.IntValue MOUSE_NIBBLE_TIME = BUILDER
+            .comment("Ticks between a mouse's bites: each bite eats one crop, one Animal Feed or one piece of food from its store.",
+                    "6000 is five minutes. A mouse leaves after a day (24000 ticks), or sooner when the food runs out or a cat comes.")
+            .defineInRange("mouseNibbleTime", 6000, 20, 240000);
+
+    public static final ModConfigSpec.IntValue CAT_GUARD_RADIUS = BUILDER
+            .comment("How far from a store a cat keeps mice away, in blocks: no mouse moves in with a cat this close (a pet, a stray,",
+                    "or a barn cat in its Cat Basket), and mice already there run off.")
+            .defineInRange("catGuardRadius", 16, 2, 48);
+
+    public static final ModConfigSpec.IntValue CAT_BASKET_RADIUS = BUILDER
+            .comment("How far from its Cat Basket a barn cat roams, in blocks. A cat that lives in a basket stays this close to it",
+                    "instead of following its owner about, naps in it, and hunts the mice round it.")
+            .defineInRange("catBasketRadius", 12, 2, 32);
+
     public static final ModConfigSpec.IntValue ICE_BOX_CAPACITY = BUILDER
             .comment("How many blocks of ice an Ice Box holds. Packed ice counts as 9 blocks, blue ice as 81.")
             .defineInRange("iceBoxCapacity", 256, 1, 4096);

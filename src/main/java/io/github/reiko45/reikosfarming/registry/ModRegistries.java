@@ -5,6 +5,9 @@ import io.github.reiko45.reikosfarming.caskwood.CaskWoods;
 import io.github.reiko45.reikosfarming.icehouse.IceHouse;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.mice.BarnCats;
+import io.github.reiko45.reikosfarming.mice.Mice;
+import io.github.reiko45.reikosfarming.turkey.Turkeys;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
@@ -587,6 +590,11 @@ public final class ModRegistries {
         items.add(items.indexOf(FarmBells.FARM_BELL_ITEM) + 1, Ducks.SPAWN_EGG);
         items.addAll(items.indexOf(ANIMAL_FEED) + 1, AnimalCare.ITEMS);
         items.addAll(Ducks.GOODS);
+        // The Cat Basket right after the Duck House, with the other homes for farm animals, the turkey's and the mouse's spawn
+        // eggs right after the duck's, and the turkey's eggs and meat right after the duck's.
+        items.addAll(items.indexOf(Ducks.DUCK_HOUSE_ITEM) + 1, BarnCats.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Ducks.SPAWN_EGG) + 1, List.of(Turkeys.SPAWN_EGG, Mice.SPAWN_EGG));
+        items.addAll(items.indexOf(Ducks.ROAST_DUCK) + 1, Turkeys.GOODS);
         // The Farm Wagon right after the Farm Trailer: the horse-drawn way to haul crates before there's a tractor.
         items.add(items.indexOf(FarmTrailers.ITEM) + 1, FarmWagons.ITEM);
         // Hive Frames, Honey Frames, Royal Jelly and the Bee Queen right after the Beeswax Candle, with the other things
@@ -750,6 +758,8 @@ public final class ModRegistries {
         SpiceGarden.register(modEventBus);
         HerbDrying.register(modEventBus);
         Ducks.register(modEventBus);
+        Turkeys.register(modEventBus);
+        Mice.register(modEventBus);
         AnimalCare.register(modEventBus);
         BeeQueens.register(modEventBus);
         RabbitHutches.register(modEventBus);

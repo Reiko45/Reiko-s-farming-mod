@@ -7,6 +7,7 @@ import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import io.github.reiko45.reikosfarming.keg.Kegs;
 import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.mice.BarnCats;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
@@ -276,6 +277,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ChickenCoop.INCUBATOR.get());
         // The eggs in a Duck House spill out too.
         dropSelf(Ducks.DUCK_HOUSE.get());
+        dropSelf(BarnCats.CAT_BASKET.get());
         // The fur in a Rabbit Hutch spills out as well.
         dropSelf(RabbitHutches.RABBIT_HUTCH.get());
         dropSelf(Stables.HORSE_STALL.get());

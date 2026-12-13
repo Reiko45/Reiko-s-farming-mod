@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.cellar;
 
 import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.mice.Mice;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -140,6 +141,10 @@ public class CellarThermometerBlock extends BaseEntityBlock {
         if (level instanceof ServerLevel serverLevel) {
             CellarScan scan = thermometer.rescan();
             report(scan).forEach(player::sendSystemMessage);
+            Component mice = Mice.statusNote(level, pos);
+            if (mice != null) {
+                player.sendSystemMessage(mice);
+            }
             BlockPos at = scan.at();
             if (at != null && scan.problem() == CellarScan.Problem.LEAK) {
                 serverLevel.sendParticles(ParticleTypes.CLOUD, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 16, 0.25, 0.25, 0.25, 0.02);

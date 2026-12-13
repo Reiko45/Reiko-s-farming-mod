@@ -1,6 +1,8 @@
 {
   "values": [
     "reikosfarming:raw_duck",
-    "reikosfarming:roast_duck"
+    "reikosfarming:roast_duck",
+    "reikosfarming:raw_turkey",
+    "reikosfarming:roast_turkey"
   ]
 }

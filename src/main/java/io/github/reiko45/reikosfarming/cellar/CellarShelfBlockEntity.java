@@ -125,6 +125,20 @@ public class CellarShelfBlockEntity extends BlockEntity {
         return taken;
     }
 
+    /** Takes one off {@code slot} (a mouse's bite). The rest of the stack keeps its curing. */
+    public ItemStack takeOne(int slot) {
+        ItemStack there = items.get(slot);
+        if (there.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        if (there.getCount() == 1) {
+            return take(slot);
+        }
+        items.set(slot, there.copyWithCount(there.getCount() - 1));
+        changed();
+        return there.copyWithCount(1);
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, CellarShelfBlockEntity shelf) {
         if (++shelf.clock >= STEP) {
             shelf.clock = 0;
