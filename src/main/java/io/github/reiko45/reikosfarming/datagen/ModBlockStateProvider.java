@@ -901,54 +901,68 @@ public final class ModBlockStateProvider extends BlockStateProvider {
 
     /**
      * Duck House: a little spruce hut with a stepped dark-oak roof on a plank raft, a door in the front with straw
-     * inside, a ramp from the door down to the raft's edge, and up to three eggs in the straw by the door.
+     * inside, a ramp from the door down to the raft's edge, and up to three eggs in the straw by the door. In water it
+     * uses the same models lifted so it floats.
      */
     private void duckHouse() {
-        float[][] eggs = {{6.2F, 6.6F}, {8.2F, 7.6F}, {6.9F, 9.1F}};
-        ModelFile[] models = new ModelFile[DuckHouseBlock.EGGS.getPossibleValues().size()];
-        for (int count = 0; count < models.length; count++) {
-            var house = models().getBuilder(count == 0 ? "duck_house" : "duck_house_eggs" + count)
-                    .parent(models().getExistingFile(mcLoc("block/block")))
-                    .texture("particle", mcLoc("block/spruce_planks"))
-                    .texture("raft", mcLoc("block/oak_planks"))
-                    .texture("wood", mcLoc("block/spruce_planks"))
-                    .texture("roof", mcLoc("block/dark_oak_planks"))
-                    .texture("straw_top", mcLoc("block/hay_block_top"))
-                    .texture("straw_side", mcLoc("block/hay_block_side"))
-                    .texture("egg", modLoc("block/duck_house_egg"));
-            // The raft.
-            box(house, 1, 0, 1, 15, 2, 15, "#raft");
-            // The hut: back and side walls, and the front wall round the door.
-            box(house, 3, 2, 12, 13, 9, 14, "#wood");
-            box(house, 3, 2, 5, 5, 9, 12, "#wood");
-            box(house, 11, 2, 5, 13, 9, 12, "#wood");
-            box(house, 5, 2, 5, 6, 9, 6.5F, "#wood");
-            box(house, 10, 2, 5, 11, 9, 6.5F, "#wood");
-            box(house, 6, 7, 5, 10, 9, 6.5F, "#wood");
-            // Straw on the floor.
-            house.element().from(5, 2, 6.5F).to(11, 3, 12)
-                    .allFaces((side, face) -> face.texture(side == Direction.UP ? "#straw_top" : "#straw_side"))
-                    .end();
-            // The roof, in steps up to a ridge running front to back.
-            box(house, 2, 9, 4, 14, 10.5F, 15, "#roof");
-            box(house, 3.5F, 10.5F, 4, 12.5F, 12, 15, "#roof");
-            box(house, 5, 12, 4, 11, 13.5F, 15, "#roof");
-            box(house, 6.5F, 13.5F, 4, 9.5F, 15, 15, "#roof");
-            // The ramp, from the doorstep down to the front of the raft.
-            house.element().from(6, 1.5F, 1.2F).to(10, 2.5F, 6)
-                    .rotation().angle(22.5F).axis(Direction.Axis.X).origin(8, 2.5F, 6).end()
-                    .allFaces((side, face) -> face.texture("#raft"))
-                    .end();
-            for (int egg = 0; egg < count; egg++) {
-                box(house, eggs[egg][0], 3, eggs[egg][1], eggs[egg][0] + 2.2F, 5.6F, eggs[egg][1] + 2.2F, "#egg");
-            }
-            models[count] = house;
+        ModelFile[] onLand = new ModelFile[DuckHouseBlock.EGGS.getPossibleValues().size()];
+        ModelFile[] afloat = new ModelFile[onLand.length];
+        for (int count = 0; count < onLand.length; count++) {
+            String name = count == 0 ? "duck_house" : "duck_house_eggs" + count;
+            onLand[count] = duckHouseModel(name, count, 0.0F);
+            afloat[count] = duckHouseModel(name + "_floating", count, DuckHouseBlock.FLOAT_HEIGHT);
         }
         getVariantBuilder(Ducks.DUCK_HOUSE.get()).forAllStates(state -> ConfiguredModel.builder()
-                .modelFile(models[state.getValue(DuckHouseBlock.EGGS)])
+                .modelFile((state.getValue(DuckHouseBlock.WATERLOGGED) ? afloat : onLand)[state.getValue(DuckHouseBlock.EGGS)])
                 .rotationY(yRotation(state.getValue(DuckHouseBlock.FACING)))
                 .build());
-        simpleBlockItem(Ducks.DUCK_HOUSE.get(), models[2]);
+        simpleBlockItem(Ducks.DUCK_HOUSE.get(), onLand[2]);
+    }
+
+    /**
+     * One Duck House model with {@code count} eggs in the doorway: a little spruce hut with a stepped dark oak roof on an
+     * oak raft, and a ramp down to the water. Lifted by {@code lift} pixels so that, in water, the raft floats at the
+     * surface and the hut stands above it.
+     */
+    private ModelFile duckHouseModel(String name, int count, float lift) {
+        float[][] eggs = {{6.2F, 6.6F}, {8.2F, 7.6F}, {6.9F, 9.1F}};
+        float y = lift;
+        var house = models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/spruce_planks"))
+                .texture("raft", mcLoc("block/oak_planks"))
+                .texture("wood", mcLoc("block/spruce_planks"))
+                .texture("roof", mcLoc("block/dark_oak_planks"))
+                .texture("straw_top", mcLoc("block/hay_block_top"))
+                .texture("straw_side", mcLoc("block/hay_block_side"))
+                .texture("egg", modLoc("block/duck_house_egg"));
+        // The raft.
+        box(house, 1, y, 1, 15, y + 2, 15, "#raft");
+        // The hut: back and side walls, and the front wall round the door.
+        box(house, 3, y + 2, 12, 13, y + 9, 14, "#wood");
+        box(house, 3, y + 2, 5, 5, y + 9, 12, "#wood");
+        box(house, 11, y + 2, 5, 13, y + 9, 12, "#wood");
+        box(house, 5, y + 2, 5, 6, y + 9, 6.5F, "#wood");
+        box(house, 10, y + 2, 5, 11, y + 9, 6.5F, "#wood");
+        box(house, 6, y + 7, 5, 10, y + 9, 6.5F, "#wood");
+        // Straw on the floor.
+        house.element().from(5, y + 2, 6.5F).to(11, y + 3, 12)
+                .allFaces((side, face) -> face.texture(side == Direction.UP ? "#straw_top" : "#straw_side"))
+                .end();
+        // The roof, in steps up to a ridge running front to back.
+        box(house, 2, y + 9, 4, 14, y + 10.5F, 15, "#roof");
+        box(house, 3.5F, y + 10.5F, 4, 12.5F, y + 12, 15, "#roof");
+        box(house, 5, y + 12, 4, 11, y + 13.5F, 15, "#roof");
+        box(house, 6.5F, y + 13.5F, 4, 9.5F, y + 15, 15, "#roof");
+        // The ramp, from the doorstep down to the front of the raft.
+        house.element().from(6, y + 1.5F, 1.2F).to(10, y + 2.5F, 6)
+                .rotation().angle(22.5F).axis(Direction.Axis.X).origin(8, y + 2.5F, 6).end()
+                .allFaces((side, face) -> face.texture("#raft"))
+                .end();
+        for (int egg = 0; egg < count; egg++) {
+            box(house, eggs[egg][0], y + 3, eggs[egg][1], eggs[egg][0] + 2.2F, y + 5.6F, eggs[egg][1] + 2.2F, "#egg");
+        }
+        return house;
     }
 
     /**

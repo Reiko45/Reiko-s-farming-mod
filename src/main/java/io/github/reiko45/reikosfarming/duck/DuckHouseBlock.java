@@ -40,8 +40,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A little wooden house on a raft, with straw inside and a ramp up to its door. Set it by the pond, or in it (it can
- * stand in water): ducks nearby lay their eggs in it instead of on the ground.
+ * A little wooden house on a raft, with straw inside and a ramp up to its door. Set it by the pond, or in it: placed in
+ * water it floats, its raft at the surface. Ducks nearby lay their eggs in it instead of on the ground.
  *
  * <ul>
  *   <li>Right-click with an empty hand to collect the eggs, or to see how many it holds.</li>
@@ -57,10 +57,14 @@ public class DuckHouseBlock extends BaseEntityBlock implements SimpleWaterlogged
     public static final IntegerProperty EGGS = IntegerProperty.create("eggs", 0, 3);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
+    /** How far up, in pixels, a Duck House placed in water floats: its raft sits at the water's surface. */
+    public static final float FLOAT_HEIGHT = 13.0F;
+
     private static final VoxelShape SHAPE = Shapes.or(
             Block.box(1.0, 0.0, 1.0, 15.0, 2.0, 15.0),
             Block.box(3.0, 2.0, 4.0, 13.0, 10.0, 14.0),
             Block.box(2.0, 10.0, 3.0, 14.0, 14.0, 15.0));
+    private static final VoxelShape FLOATING_SHAPE = SHAPE.move(0.0, FLOAT_HEIGHT / 16.0, 0.0);
 
     public DuckHouseBlock(Properties properties) {
         super(properties);
@@ -114,7 +118,7 @@ public class DuckHouseBlock extends BaseEntityBlock implements SimpleWaterlogged
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return state.getValue(WATERLOGGED) ? FLOATING_SHAPE : SHAPE;
     }
 
     @Override

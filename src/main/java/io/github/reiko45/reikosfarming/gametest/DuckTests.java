@@ -152,6 +152,20 @@ public final class DuckTests {
     }
 
     @GameTest(template = "empty")
+    public static void aDuckHouseInWaterFloats(GameTestHelper helper) {
+        BlockState onLand = Ducks.DUCK_HOUSE.get().defaultBlockState();
+        BlockState inWater = onLand.setValue(DuckHouseBlock.WATERLOGGED, true);
+        helper.setBlock(HOUSE, inWater);
+        helper.assertTrue(helper.getLevel().getFluidState(helper.absolutePos(HOUSE)).isSource(), "the house should stand in water");
+        double landBottom = onLand.getShape(helper.getLevel(), helper.absolutePos(HOUSE)).min(Direction.Axis.Y);
+        double waterBottom = helper.getBlockState(HOUSE).getShape(helper.getLevel(), helper.absolutePos(HOUSE)).min(Direction.Axis.Y);
+        helper.assertTrue(landBottom == 0.0, "on land the raft sits on the ground");
+        helper.assertTrue(waterBottom > 0.75 && waterBottom < 1.0, "in water the raft should float at the surface, not " + waterBottom);
+        helper.setBlock(HOUSE, Blocks.AIR);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void aDuckFarFromTheHouseLaysOnTheGround(GameTestHelper helper) {
         placeHouse(helper);
         DuckEntity duck = helper.spawn(Ducks.ENTITY.get(), DUCK);
