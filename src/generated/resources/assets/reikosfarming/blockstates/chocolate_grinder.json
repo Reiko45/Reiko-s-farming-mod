@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "facing=east,filled=false,mass=dark,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_dark",
+      "y": 90
+    },
+    "facing=east,filled=false,mass=dark,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_dark",
+      "y": 90
+    },
+    "facing=east,filled=false,mass=none,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars",
+      "y": 90
+    },
+    "facing=east,filled=false,mass=none,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa",
+      "y": 90
+    },
+    "facing=east,filled=false,mass=white,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_white",
+      "y": 90
+    },
+    "facing=east,filled=false,mass=white,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_white",
+      "y": 90
+    },
+    "facing=east,filled=true,mass=dark,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_dark_filled",
+      "y": 90
+    },
+    "facing=east,filled=true,mass=dark,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_dark_filled",
+      "y": 90
+    },
+    "facing=east,filled=true,mass=none,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_filled",
+      "y": 90
+    },
+    "facing=east,filled=true,mass=none,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_filled",
+      "y": 90
+    },
+    "facing=east,filled=true,mass=white,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_white_filled",
+      "y": 90
+    },
+    "facing=east,filled=true,mass=white,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_white_filled",
+      "y": 90
+    },
+    "facing=north,filled=false,mass=dark,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_dark"
+    },
+    "facing=north,filled=false,mass=dark,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_dark"
+    },
+    "facing=north,filled=false,mass=none,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars"
+    },
+    "facing=north,filled=false,mass=none,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa"
+    },
+    "facing=north,filled=false,mass=white,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_white"
+    },
+    "facing=north,filled=false,mass=white,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_white"
+    },
+    "facing=north,filled=true,mass=dark,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_dark_filled"
+    },
+    "facing=north,filled=true,mass=dark,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_dark_filled"
+    },
+    "facing=north,filled=true,mass=none,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_filled"
+    },
+    "facing=north,filled=true,mass=none,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_filled"
+    },
+    "facing=north,filled=true,mass=white,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_white_filled"
+    },
+    "facing=north,filled=true,mass=white,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_white_filled"
+    },
+    "facing=south,filled=false,mass=dark,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_dark",
+      "y": 180
+    },
+    "facing=south,filled=false,mass=dark,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_dark",
+      "y": 180
+    },
+    "facing=south,filled=false,mass=none,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars",
+      "y": 180
+    },
+    "facing=south,filled=false,mass=none,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa",
+      "y": 180
+    },
+    "facing=south,filled=false,mass=white,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_white",
+      "y": 180
+    },
+    "facing=south,filled=false,mass=white,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_white",
+      "y": 180
+    },
+    "facing=south,filled=true,mass=dark,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_dark_filled",
+      "y": 180
+    },
+    "facing=south,filled=true,mass=dark,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_dark_filled",
+      "y": 180
+    },
+    "facing=south,filled=true,mass=none,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_filled",
+      "y": 180
+    },
+    "facing=south,filled=true,mass=none,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_filled",
+      "y": 180
+    },
+    "facing=south,filled=true,mass=white,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_white_filled",
+      "y": 180
+    },
+    "facing=south,filled=true,mass=white,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_white_filled",
+      "y": 180
+    },
+    "facing=west,filled=false,mass=dark,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_dark",
+      "y": 270
+    },
+    "facing=west,filled=false,mass=dark,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_dark",
+      "y": 270
+    },
+    "facing=west,filled=false,mass=none,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars",
+      "y": 270
+    },
+    "facing=west,filled=false,mass=none,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa",
+      "y": 270
+    },
+    "facing=west,filled=false,mass=white,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_white",
+      "y": 270
+    },
+    "facing=west,filled=false,mass=white,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_white",
+      "y": 270
+    },
+    "facing=west,filled=true,mass=dark,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_dark_filled",
+      "y": 270
+    },
+    "facing=west,filled=true,mass=dark,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_dark_filled",
+      "y": 270
+    },
+    "facing=west,filled=true,mass=none,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_filled",
+      "y": 270
+    },
+    "facing=west,filled=true,mass=none,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_filled",
+      "y": 270
+    },
+    "facing=west,filled=true,mass=white,tray=bars": {
+      "model": "reikosfarming:block/chocolate_grinder_bars_white_filled",
+      "y": 270
+    },
+    "facing=west,filled=true,mass=white,tray=cocoa": {
+      "model": "reikosfarming:block/chocolate_grinder_cocoa_white_filled",
+      "y": 270
+    }
+  }
+}

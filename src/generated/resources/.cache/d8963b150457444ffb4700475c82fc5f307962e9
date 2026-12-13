@@ -1,7 +1,8 @@
-// 1.21.1	2026-12-13T15:40:21.793573028	Item Models: reikosfarming
+// 1.21.1	2026-12-13T16:39:54.317062145	Item Models: reikosfarming
 e526109eb9d01a09866e6ffef5be462bc167729a assets/reikosfarming/models/item/aged_ale.json
 26848a36b4b307792edaef0466260730257e7293 assets/reikosfarming/models/item/aged_brandy.json
 f58e66a242acdf898778f6387ef85394dfbda083 assets/reikosfarming/models/item/aged_cheese.json
+ac466bea02737b2203c3fd7e39283f5ade2593cf assets/reikosfarming/models/item/aged_mead.json
 4294d613cf82a79e5f7d9d3d6089ab607b78e738 assets/reikosfarming/models/item/aged_schnapps.json
 455a424fafe34812622dada4625a7108bafb4564 assets/reikosfarming/models/item/ale.json
 4d80cee53a9bcd1bcd23182b780f7e0f5dcd7227 assets/reikosfarming/models/item/animal_feed.json
@@ -31,6 +32,8 @@ f757bf09964597855b1778e200dc03f63194179c assets/reikosfarming/models/item/chocol
 7e305b6b5f7e79baba1891b1a9128d89af9d6d90 assets/reikosfarming/models/item/cinnamon_apple.json
 dc878f6506c9b9c42a1cf09e17277504cea56eb3 assets/reikosfarming/models/item/cinnamon_bark.json
 d6b567772a211ceafa258801d12f6694189a9fc1 assets/reikosfarming/models/item/cinnamon_cutting.json
+89703dfc2be5a68d02cc5e04f42d80365beb00ba assets/reikosfarming/models/item/cocoa_butter.json
+418cced5e42315efdddd89880be221b2a3cd5015 assets/reikosfarming/models/item/cocoa_powder.json
 6dd9ceb8a4c68621e11694c43da33dba110f0100 assets/reikosfarming/models/item/coffee.json
 59c60802499658f172cf599ac1974f745c9b3b00 assets/reikosfarming/models/item/coffee_beans.json
 a2133986123bc3dadfbffde377b2d4e873c934c6 assets/reikosfarming/models/item/coffee_cherries.json
@@ -45,6 +48,7 @@ f97baea78e951f466de3d25d030a64a7b04ed3bf assets/reikosfarming/models/item/cotton
 fe6505268b4c06417012660a22645a5faf418b7a assets/reikosfarming/models/item/crayfish_boil.json
 c0aeefeb64baa8bfe978312466fd4c5aee54cdf8 assets/reikosfarming/models/item/crop_spray.json
 0904e084062fdf4f1fa5d0a75e949d8e4a5634a5 assets/reikosfarming/models/item/crop_sticks.json
+37b68e5baf6e1e59c3a49d1d0cc14f03e5f31f18 assets/reikosfarming/models/item/dark_chocolate.json
 4e625e98b7d32c49fd1ecd1bd7f9791b96e075c2 assets/reikosfarming/models/item/diamond_sickle.json
 534821f7e57c8299ba404d2cad419e92530b8e13 assets/reikosfarming/models/item/dough.json
 dd48cd77120cae0a24a2f5312b584a54c8c99fef assets/reikosfarming/models/item/dried_chamomile.json
@@ -102,6 +106,7 @@ cdb4b71a3b3b3804d049f57960f889bddb91fbbc assets/reikosfarming/models/item/harves
 cd6a0760e3d0a4658b02c63c5ff4f7c2a3602347 assets/reikosfarming/models/item/honey_frame.json
 83eb3c6b3a861610e1031329ff42d11a64f61b35 assets/reikosfarming/models/item/honey_ice_cream.json
 7f8c2d1684ecd52876be94968971bb7e89481b18 assets/reikosfarming/models/item/hops.json
+1e6f8e7cd7197ee095b4112ec98826684d9cc44f assets/reikosfarming/models/item/hot_cocoa.json
 97625c720e2d0bc3458c5d8f2b5857de34b7dffe assets/reikosfarming/models/item/hybrid_harvest_stew.json
 886f7459cf56ee206b0f4219e33161e42f1136b1 assets/reikosfarming/models/item/ice_cream.json
 6611f546991207b532286d3f077a6be458a95ce5 assets/reikosfarming/models/item/ice_saw.json
@@ -121,6 +126,8 @@ a8280c39020c59ee6f9aa2c8ab08baed13e47f0b assets/reikosfarming/models/item/maple_
 9fb63a3942838275ec3a01b97f1ba4bc4381acd7 assets/reikosfarming/models/item/maple_syrup.json
 0b4dcb461996dd187d548cbaa648da92e0609e12 assets/reikosfarming/models/item/maple_taffy.json
 ee76c1bb305901d7df7d04774b9f77fe46bd32ed assets/reikosfarming/models/item/mapo_tofu.json
+5e793793f415a31b6156b12352bdabb3001c1cea assets/reikosfarming/models/item/mead.json
+ffc32abec657d6cee41ab89d3ba315416d145231 assets/reikosfarming/models/item/milk_chocolate.json
 87284c4dc24dd56a844f6f9fb71369a002f30e69 assets/reikosfarming/models/item/molasses.json
 186524fc9005719737643d3cf4e2e11f382475c0 assets/reikosfarming/models/item/molasses_cookie.json
 957deebd0674a02cf61a47bfacbe8feb92ca7e99 assets/reikosfarming/models/item/moonberry.json
@@ -150,6 +157,7 @@ cfc6e587e4cf8cf1c3d5555ece2a7b8cca6403f3 assets/reikosfarming/models/item/pickle
 6e7f23bc985ddd32df30f7f9c48ba8366813d598 assets/reikosfarming/models/item/raw_duck.json
 b317e92f93646be5dbec3224f31ce715bb688aa8 assets/reikosfarming/models/item/red_wine.json
 5d86c16894d51ef4c8a1aa4722d7cd79a0c145ba assets/reikosfarming/models/item/roast_duck.json
+5ddfb2003a0804207c88e412fb37cdc0fb60d7ff assets/reikosfarming/models/item/roasted_cocoa_beans.json
 273d0a9eee8e4059ae3aa6b1a39d695de8879ce2 assets/reikosfarming/models/item/roasted_coffee_beans.json
 28005ad7e5dfe3363c7a35db371313f8249b6920 assets/reikosfarming/models/item/rosy_hash_browns.json
 17f81fc164f9ecf22a10b42b2b5aa6479ae44718 assets/reikosfarming/models/item/rosy_spud.json
@@ -212,6 +220,7 @@ d2e45b89b0157a336e6c192b4cb576da140cceef assets/reikosfarming/models/item/wateri
 b24be77b07a55c92517b7c12d07bac01650ef0c2 assets/reikosfarming/models/item/weld_flowers.json
 c2c157221d70bc28af4db016c269a7500180a7a0 assets/reikosfarming/models/item/weld_seeds.json
 235d7d87fa8f06afba1db6d0e31d7a77767c20a5 assets/reikosfarming/models/item/whiskey.json
+6ca37f00d5b982489be334c4ece6bb1be5689992 assets/reikosfarming/models/item/white_chocolate.json
 95147d8640bb29151103214c95c7291fa28a1db0 assets/reikosfarming/models/item/white_wine.json
 4a78a0c2b7de665091e5dcd4fddeefee98260d2c assets/reikosfarming/models/item/wing_kit.json
 c5d8bc8b321bd4e260b7c4ea499a604d8237b35e assets/reikosfarming/models/item/woolen_cloth.json

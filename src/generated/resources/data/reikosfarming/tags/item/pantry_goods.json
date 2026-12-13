@@ -24,6 +24,10 @@
     "#c:cheese",
     "#c:dough",
     "#c:pasta",
+    "reikosfarming:cocoa_butter",
+    "#c:cocoapowder",
+    "#reikosfarming:chocolates",
+    "#c:chocolatebar",
     {
       "id": "#c:salt",
       "required": false

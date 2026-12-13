@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T15:40:21.818310347	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-13T16:39:54.334433831	Tags for minecraft:block mod id reikosfarming
 fa90145488f1d555b82acf38f5fb9175b5058538 data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
@@ -8,7 +8,7 @@ a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.
 99083122522174cd8eb5dcba9713fa3fffc6a728 data/minecraft/tags/block/impermeable.json
 864330a55d68a9efcf3430dad9e8a7112aa923fc data/minecraft/tags/block/maintains_farmland.json
 06a7e7fa44f1ee494dfb2e429356412c91ce5520 data/minecraft/tags/block/mineable/axe.json
-005cfa131263fd142b07b130bb4d6c90eaee501c data/minecraft/tags/block/mineable/pickaxe.json
+7a7ccb44698e722c4f6e671257d1b4cd0a22b84e data/minecraft/tags/block/mineable/pickaxe.json
 e4cc7384562842e67b4f718daab617776e5ed7b3 data/minecraft/tags/block/mineable/shovel.json
 55e901ccae8d0420b02f27cc4806555616119b09 data/minecraft/tags/block/sword_efficient.json
 e4cc7384562842e67b4f718daab617776e5ed7b3 data/neoforge/tags/block/villager_farmlands.json
