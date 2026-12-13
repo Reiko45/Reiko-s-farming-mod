@@ -72,6 +72,8 @@ import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.drill.SeedDrills;
+import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
+import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -601,6 +603,10 @@ public final class ModRegistries {
         // cloth the loom weaves.
         items.addAll(items.indexOf(RabbitHutches.RABBIT_HUTCH_ITEM) + 1, Sericulture.BLOCK_ITEMS);
         items.addAll(Sericulture.CROPS);
+        // The Wheelbarrow right before the Seed Drill: the first thing to haul a harvest in, long before a wagon or a
+        // trailer. The Front Loader right after the tractor's Cab, with its other upgrades.
+        items.add(items.indexOf(SeedDrills.ITEM), Wheelbarrows.ITEM);
+        items.add(items.indexOf(TractorUpgrades.CAB) + 1, FrontLoaders.ITEM);
         items.addAll(items.indexOf(Textiles.WOOLEN_CLOTH) + 1, Sericulture.GOODS);
         // The Tofu Press right after the Pasta Maker (a windmill turns it the same way), and the soybeans and what they make
         // at the end with the other food.
@@ -685,6 +691,8 @@ public final class ModRegistries {
         PastaMaking.register(modEventBus);
         Bakery.register(modEventBus);
         SeedDrills.register(modEventBus);
+        Wheelbarrows.register(modEventBus);
+        FrontLoaders.register(modEventBus);
         FarmLedger.register(modEventBus);
         HayBaling.register(modEventBus);
         Stables.register(modEventBus);

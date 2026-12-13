@@ -66,6 +66,8 @@ import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.drill.SeedDrills;
+import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
+import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import java.util.List;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
@@ -462,6 +464,18 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_car_window", has(com.reiko.cars.registry.ModItems.CAR_WINDOW.get()))
                 .save(output);
 
+        // A Front Loader: iron for the arms and posts, a piston for each hydraulic ram, and a cauldron for the bucket.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, FrontLoaders.ITEM.get())
+                .pattern("I I")
+                .pattern("P P")
+                .pattern("ICI")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('P', Items.PISTON)
+                .define('C', Items.CAULDRON)
+                .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
+                .unlockedBy("has_front_tank", has(TractorUpgrades.FRONT_TANK.get()))
+                .save(output);
+
         // A Farm Trailer: a chest for the bed, wooden sides, an iron frame, and a tyre from the car mod each side.
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, FarmTrailers.ITEM.get())
                 .pattern("PCP")
@@ -486,6 +500,18 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('L', Items.LEAD)
                 .unlockedBy("has_lead", has(Items.LEAD))
                 .unlockedBy("has_saddle", has(Items.SADDLE))
+                .save(output);
+
+        // A Wheelbarrow: a plank tub, sticks for the handles and legs, and an iron rim for its wheel.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, Wheelbarrows.ITEM.get())
+                .pattern("P P")
+                .pattern("PPP")
+                .pattern("SIS")
+                .define('P', ItemTags.PLANKS)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_iron_ingot", has(Tags.Items.INGOTS_IRON))
+                .unlockedBy("has_wheat", has(Items.WHEAT))
                 .save(output);
 
         // A Seed Drill: a barrel for the seed box on a plank frame, sticks for the handles and iron for the furrow openers.
