@@ -184,7 +184,7 @@
     "dirt": "minecraft:block/dirt",
     "glass": "reikosfarming:block/cold_frame_glass",
     "particle": "minecraft:block/spruce_planks",
-    "side": "reikosfarming:block/cold_frame_side",
+    "side": "minecraft:block/spruce_planks",
     "soil": "minecraft:block/farmland_moist",
     "wood": "minecraft:block/stripped_spruce_log"
   }

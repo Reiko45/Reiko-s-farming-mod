@@ -2964,8 +2964,20 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                         float[][] steps = {{-1, 17}, {2, 14}, {5, 11}, {7, 9}};
                         for (int i = 0; i < steps.length; i++) {
                             float y = 16 + i;
-                            crib.element().from(-1, y, steps[i][0]).to(17, y + 1, steps[i][1])
-                                    .allFaces((side, face) -> face.texture("#roof"))
+                            float z0 = steps[i][0];
+                            float z1 = steps[i][1];
+                            float v = i * 4;
+                            // UVs kept on the texture: the overhang reaches past the block, where the automatic ones would
+                            // read the next texture over.
+                            crib.element().from(-1, y, z0).to(17, y + 1, z1)
+                                    .allFaces((side, face) -> {
+                                        face.texture("#roof");
+                                        switch (side) {
+                                            case UP, DOWN -> face.uvs(0, Math.max(0, z0), 16, Math.min(16, z1));
+                                            case NORTH, SOUTH -> face.uvs(0, v, 16, v + 1);
+                                            default -> face.uvs(Math.max(0, z0), v, Math.min(16, z1), v + 1);
+                                        }
+                                    })
                                     .end();
                         }
                     }
@@ -3000,7 +3012,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         var frame = models().getBuilder(name)
                 .parent(models().getExistingFile(mcLoc("block/block")))
                 .texture("particle", mcLoc("block/spruce_planks"))
-                .texture("side", modLoc("block/cold_frame_side"))
+                .texture("side", mcLoc("block/spruce_planks"))
                 .texture("soil", mcLoc("block/farmland_moist"))
                 .texture("dirt", mcLoc("block/dirt"))
                 .texture("wood", mcLoc("block/stripped_spruce_log"))
@@ -3026,7 +3038,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         // Corner posts, and glass walls between them, seen from both sides so the far wall shows through the near one.
         for (float x : new float[] {0, 14.5F}) {
             for (float z : new float[] {0, 14.5F}) {
-                frame.element().from(x, 16, z).to(x + 1.5F, 30, z + 1.5F).allFaces((side, face) -> face.texture("#wood")).end();
+                lifted(frame, x, 16, z, x + 1.5F, 30, z + 1.5F, "#wood");
             }
         }
         glass(frame, 1.5F, 16, 0.5F, 14.5F, 30, 1, Direction.NORTH, Direction.SOUTH);
@@ -3036,7 +3048,11 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         // The lid: a frame with a pane of glass in it, flat when shut, and propped up at the front when open.
         float[][] lid = {{0, 0, 16, 1.5F}, {0, 14.5F, 16, 16}, {0, 1.5F, 1.5F, 14.5F}, {14.5F, 1.5F, 16, 14.5F}};
         for (float[] rail : lid) {
-            var element = frame.element().from(rail[0], 30, rail[1]).to(rail[2], 31, rail[3]).allFaces((side, face) -> face.texture("#wood"));
+            var element = frame.element().from(rail[0], 30, rail[1]).to(rail[2], 31, rail[3])
+                    .allFaces((side, face) -> {
+                        float[] uv = liftedUvs(side, rail[0], 30, rail[1], rail[2], 31, rail[3]);
+                        face.texture("#wood").uvs(uv[0], uv[1], uv[2], uv[3]);
+                    });
             if (open) {
                 element.rotation().angle(45).axis(Direction.Axis.X).origin(8, 31, 16).end();
             }
@@ -3055,10 +3071,39 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     /** One of the Cold Frame's glass walls, with glass on its two broad faces only. */
     private static void glass(BlockModelBuilder model, float x1, float y1, float z1, float x2, float y2, float z2, Direction face1,
             Direction face2) {
+        float[] uv1 = liftedUvs(face1, x1, y1, z1, x2, y2, z2);
+        float[] uv2 = liftedUvs(face2, x1, y1, z1, x2, y2, z2);
         model.element().from(x1, y1, z1).to(x2, y2, z2)
-                .face(face1).texture("#glass").end()
-                .face(face2).texture("#glass").end()
+                .face(face1).texture("#glass").uvs(uv1[0], uv1[1], uv1[2], uv1[3]).end()
+                .face(face2).texture("#glass").uvs(uv2[0], uv2[1], uv2[2], uv2[3]).end()
                 .end();
+    }
+
+    /** A box standing in the block above (y from 16 up), textured as if it stood in its own block. */
+    private static void lifted(BlockModelBuilder model, float x1, float y1, float z1, float x2, float y2, float z2, String texture) {
+        model.element().from(x1, y1, z1).to(x2, y2, z2)
+                .allFaces((side, face) -> {
+                    float[] uv = liftedUvs(side, x1, y1, z1, x2, y2, z2);
+                    face.texture(texture).uvs(uv[0], uv[1], uv[2], uv[3]);
+                })
+                .end();
+    }
+
+    /**
+     * The game's own texture coordinates for a face of a box, worked out a block lower, so a part above the block reads its
+     * texture and not the next one over in the atlas.
+     */
+    private static float[] liftedUvs(Direction side, float x1, float y1, float z1, float x2, float y2, float z2) {
+        float lo = Math.max(0, y1 - 16);
+        float hi = Math.min(16, y2 - 16);
+        return switch (side) {
+            case DOWN -> new float[] {x1, 16 - z2, x2, 16 - z1};
+            case UP -> new float[] {x1, z1, x2, z2};
+            case NORTH -> new float[] {16 - x2, 16 - hi, 16 - x1, 16 - lo};
+            case SOUTH -> new float[] {x1, 16 - hi, x2, 16 - lo};
+            case WEST -> new float[] {z1, 16 - hi, z2, 16 - lo};
+            case EAST -> new float[] {16 - z2, 16 - hi, 16 - z1, 16 - lo};
+        };
     }
 
     private static int yRotation(Direction side) {
