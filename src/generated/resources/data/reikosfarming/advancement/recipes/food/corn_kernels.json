@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_dried_corn": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:dried_corn"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:corn_kernels"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_dried_corn"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:corn_kernels"
+    ]
+  }
+}

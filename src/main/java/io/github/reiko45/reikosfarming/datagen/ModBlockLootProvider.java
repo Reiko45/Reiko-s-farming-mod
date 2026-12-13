@@ -58,6 +58,8 @@ import net.minecraft.core.Holder;
 import io.github.reiko45.reikosfarming.icehouse.IceHouse;
 import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.pantry.Pantry;
+import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.coldframe.ColdFrames;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
@@ -254,6 +256,11 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // The Canning Stove and the Pantry Shelves drop themselves and spill what's in them (see their onRemove).
         dropSelf(Canning.CANNING_STOVE.get());
         Pantry.SHELVES.forEach(shelf -> dropSelf(shelf.get()));
+        // Corn gives corn back, like carrots. The Corn Crib drops itself and spills its corn (see its onRemove); the Cold Frame
+        // drops itself, and its crop pops off.
+        beanCrop(CornDrying.CORN_CROP.get(), CornDrying.CORN.get());
+        dropSelf(CornDrying.CORN_CRIB.get());
+        dropSelf(ColdFrames.COLD_FRAME.get());
         dropSelf(FishTraps.FISH_TRAP.get());
         cheeseWheels();
 

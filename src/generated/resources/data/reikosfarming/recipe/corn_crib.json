@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "W": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "SWS",
+    "S S",
+    "SWS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:corn_crib"
+  }
+}

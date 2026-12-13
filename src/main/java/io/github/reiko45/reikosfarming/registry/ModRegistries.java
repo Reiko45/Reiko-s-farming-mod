@@ -14,6 +14,8 @@ import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.llama.LlamaFleece;
 import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
+import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.coldframe.ColdFrames;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -618,6 +620,12 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Bakery.BAKERY_OVEN_ITEM) + 1, Canning.BLOCK_ITEMS);
         items.addAll(items.indexOf(RootCellars.SHELF_ITEM) + 1, Pantry.BLOCK_ITEMS);
         items.addAll(Canning.GOODS);
+        // The Corn Crib right after the Silo, the other block that keeps a harvest for the animals, and the corn and what it
+        // makes at the end with the other crops and food. The Cold Frame right after the Greenhouse Glass, the other glass that
+        // shelters crops.
+        items.addAll(items.indexOf(Livestock.SILO_ITEM) + 1, CornDrying.BLOCK_ITEMS);
+        items.addAll(CornDrying.GOODS);
+        items.addAll(items.indexOf(GREENHOUSE_GLASS_ITEM) + 1, ColdFrames.ITEMS);
         // The Milking Machine right after the Shearing Station: both look after a pen of animals by themselves. The milk
         // bottles right after the Goat Milk Bucket, and the Llama Fiber and Llama Cloth right after the Silk Cloth.
         items.addAll(items.indexOf(Shearing.SHEARING_STATION_ITEM) + 1, MilkingParlor.BLOCK_ITEMS);
@@ -701,6 +709,8 @@ public final class ModRegistries {
         Canning.register(modEventBus);
         ChocolateMaking.register(modEventBus);
         Pantry.register(modEventBus);
+        CornDrying.register(modEventBus);
+        ColdFrames.register(modEventBus);
         MilkingParlor.register(modEventBus);
         LlamaFleece.register(modEventBus);
         BLOCKS.register(modEventBus);

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "reikosfarming:popcorn"
+    },
+    {
+      "tag": "reikosfarming:popcorn"
+    },
+    {
+      "tag": "reikosfarming:popcorn"
+    },
+    [
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "tag": "c:sugar"
+      }
+    ]
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:caramel_corn"
+  }
+}

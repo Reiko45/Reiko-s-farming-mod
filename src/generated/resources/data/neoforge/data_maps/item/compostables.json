@@ -9,6 +9,9 @@
     "reikosfarming:butterspud_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:caramel_corn": {
+      "chance": 0.85
+    },
     "reikosfarming:cinnamon_apple": {
       "chance": 0.65
     },
@@ -27,6 +30,21 @@
     "reikosfarming:coffee_cutting": {
       "chance": 0.3
     },
+    "reikosfarming:corn": {
+      "chance": 0.65
+    },
+    "reikosfarming:corn_kernels": {
+      "chance": 0.3
+    },
+    "reikosfarming:cornbread": {
+      "chance": 0.85
+    },
+    "reikosfarming:corncob": {
+      "chance": 0.5
+    },
+    "reikosfarming:cornmeal": {
+      "chance": 0.65
+    },
     "reikosfarming:cotton": {
       "chance": 0.65
     },
@@ -35,6 +53,9 @@
     },
     "reikosfarming:dried_chamomile": {
       "chance": 0.3
+    },
+    "reikosfarming:dried_corn": {
+      "chance": 0.65
     },
     "reikosfarming:dried_tea_leaves": {
       "chance": 0.3
@@ -116,6 +137,9 @@
     },
     "reikosfarming:peppercorns": {
       "chance": 0.3
+    },
+    "reikosfarming:popcorn": {
+      "chance": 0.85
     },
     "reikosfarming:roasted_coffee_beans": {
       "chance": 0.3

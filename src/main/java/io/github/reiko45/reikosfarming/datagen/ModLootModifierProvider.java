@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.brewing.WildHopsModifier;
 import io.github.reiko45.reikosfarming.dyeing.WildDyeSeedsModifier;
 import io.github.reiko45.reikosfarming.soy.WildSoybeansModifier;
+import io.github.reiko45.reikosfarming.corn.WildCornModifier;
 import io.github.reiko45.reikosfarming.textiles.WildFiberSeedsModifier;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
@@ -46,6 +47,14 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
                 InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
         // Soybeans now and then from grass and ferns too, the same way.
         add("wild_soybeans", new WildSoybeansModifier(new LootItemCondition[] {
+                AnyOfCondition.anyOf(
+                        LootTableIdCondition.builder(Blocks.SHORT_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.TALL_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.FERN.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.LARGE_FERN.getLootTable().location())).build(),
+                InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
+        // And corn, the same way.
+        add("wild_corn", new WildCornModifier(new LootItemCondition[] {
                 AnyOfCondition.anyOf(
                         LootTableIdCondition.builder(Blocks.SHORT_GRASS.getLootTable().location()),
                         LootTableIdCondition.builder(Blocks.TALL_GRASS.getLootTable().location()),

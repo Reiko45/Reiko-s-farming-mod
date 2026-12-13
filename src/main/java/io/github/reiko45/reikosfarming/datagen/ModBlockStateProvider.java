@@ -74,6 +74,11 @@ import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.silk.SilkwormTrayBlock;
 import io.github.reiko45.reikosfarming.silk.TrayStage;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
+import io.github.reiko45.reikosfarming.corn.CornCribBlock;
+import io.github.reiko45.reikosfarming.corn.CornCropBlock;
+import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.coldframe.ColdFrameBlock;
+import io.github.reiko45.reikosfarming.coldframe.ColdFrames;
 import io.github.reiko45.reikosfarming.soy.SoybeanCropBlock;
 import io.github.reiko45.reikosfarming.soy.TofuMold;
 import io.github.reiko45.reikosfarming.soy.TofuPressBlock;
@@ -397,6 +402,9 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         chocolateGrinder();
         canningStove();
         pantryShelves();
+        cornCrop();
+        cornCrib();
+        coldFrame();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -3092,6 +3100,208 @@ public final class ModBlockStateProvider extends BlockStateProvider {
             }
         }
         return grinder;
+    }
+
+    /** Corn in the field: eight ages drawn in four stages (a sprout, leafy stalks, tall stalks with tassels, stalks with ears). */
+    private void cornCrop() {
+        getVariantBuilder(CornDrying.CORN_CROP.get()).forAllStates(state -> {
+            String stage = "corn_stage" + CornCropBlock.stage(state.getValue(CropBlock.AGE));
+            return ConfiguredModel.builder()
+                    .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
+                    .build();
+        });
+    }
+
+    /**
+     * Corn Crib: four stripped-log corner posts and slatted spruce sides, two pixels of slat and two of gap, over a plank floor.
+     * Through the gaps shows the corn piled inside, in quarters, yellow and green while it dries and gold and tan once it has.
+     * The top crib of a stack has a stepped gable roof that overhangs the sides.
+     */
+    private void cornCrib() {
+        ModelFile[][][] models = new ModelFile[2][CornCribBlock.MAX_FILL + 1][2];
+        float[] pileTops = {0, 4.5F, 8, 11.5F, 15};
+        for (int roof = 0; roof < 2; roof++) {
+            for (int fill = 0; fill <= CornCribBlock.MAX_FILL; fill++) {
+                for (int dried = 0; dried < 2; dried++) {
+                    if (fill == 0 && dried == 1) {
+                        models[roof][fill][dried] = models[roof][fill][0];
+                        continue;
+                    }
+                    String name = "corn_crib" + (roof == 1 ? "_roof" : "") + (fill > 0 ? "_fill" + fill : "") + (dried == 1 ? "_dried" : "");
+                    String corn = dried == 1 ? "corn_crib_dried" : "corn_crib_fresh";
+                    var crib = models().getBuilder(name)
+                            .parent(models().getExistingFile(mcLoc("block/block")))
+                            .texture("particle", mcLoc("block/spruce_planks"))
+                            .texture("post", mcLoc("block/stripped_spruce_log"))
+                            .texture("slat", mcLoc("block/spruce_planks"))
+                            .texture("roof", mcLoc("block/dark_oak_planks"))
+                            .texture("corn", modLoc("block/" + corn))
+                            .texture("corn_top", modLoc("block/" + corn + "_top"));
+                    // Corner posts and the floor between them.
+                    for (float x : new float[] {0, 14}) {
+                        for (float z : new float[] {0, 14}) {
+                            box(crib, x, 0, z, x + 2, 16, z + 2, "#post");
+                        }
+                    }
+                    box(crib, 2, 0, 2, 14, 1, 14, "#slat");
+                    // The slats: a rail at the foot and the top, and three between, on all four sides.
+                    float[][] slats = {{0, 1}, {3, 5}, {7, 9}, {11, 13}, {15, 16}};
+                    for (float[] slat : slats) {
+                        box(crib, 2, slat[0], 0, 14, slat[1], 1, "#slat");
+                        box(crib, 2, slat[0], 15, 14, slat[1], 16, "#slat");
+                        box(crib, 0, slat[0], 2, 1, slat[1], 14, "#slat");
+                        box(crib, 15, slat[0], 2, 16, slat[1], 14, "#slat");
+                    }
+                    if (fill > 0) {
+                        crib.element().from(1, 1, 1).to(15, pileTops[fill], 15)
+                                .allFaces((side, face) -> face.texture(side == Direction.UP ? "#corn_top" : "#corn"))
+                                .end();
+                    }
+                    if (roof == 1) {
+                        // Four steps of roof, each a pixel up and narrower, with the ridge running east to west.
+                        float[][] steps = {{-1, 17}, {2, 14}, {5, 11}, {7, 9}};
+                        for (int i = 0; i < steps.length; i++) {
+                            float y = 16 + i;
+                            float z0 = steps[i][0];
+                            float z1 = steps[i][1];
+                            float v = i * 4;
+                            // UVs kept on the texture: the overhang reaches past the block, where the automatic ones would
+                            // read the next texture over.
+                            crib.element().from(-1, y, z0).to(17, y + 1, z1)
+                                    .allFaces((side, face) -> {
+                                        face.texture("#roof");
+                                        switch (side) {
+                                            case UP, DOWN -> face.uvs(0, Math.max(0, z0), 16, Math.min(16, z1));
+                                            case NORTH, SOUTH -> face.uvs(0, v, 16, v + 1);
+                                            default -> face.uvs(Math.max(0, z0), v, Math.min(16, z1), v + 1);
+                                        }
+                                    })
+                                    .end();
+                        }
+                    }
+                    models[roof][fill][dried] = crib;
+                }
+            }
+        }
+        getVariantBuilder(CornDrying.CORN_CRIB.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models[state.getValue(CornCribBlock.ROOF) ? 1 : 0][state.getValue(CornCribBlock.FILL)]
+                        [state.getValue(CornCribBlock.DRIED) ? 1 : 0])
+                .build());
+        simpleBlockItem(CornDrying.CORN_CRIB.get(), models[1][3][0]);
+    }
+
+    /**
+     * Cold Frame: a raised bed of damp soil in a spruce box, with a rim round the top, and above it, in the crop's space, a glass
+     * box on four posts with a glass lid in a frame. The lid can be propped open, hinged at the back. With a block on top
+     * there's only the bed. The item is a flat picture, as the frame is two blocks tall.
+     */
+    private void coldFrame() {
+        ModelFile bed = coldFrameModel("cold_frame_bed", false, false);
+        ModelFile shut = coldFrameModel("cold_frame", true, false);
+        ModelFile open = coldFrameModel("cold_frame_open", true, true);
+        getVariantBuilder(ColdFrames.COLD_FRAME.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(!state.getValue(ColdFrameBlock.BOXED) ? bed : state.getValue(ColdFrameBlock.OPEN) ? open : shut)
+                .rotationY(yRotation(state.getValue(ColdFrameBlock.FACING)))
+                .build(), ColdFrameBlock.POWERED);
+        itemModels().withExistingParent("cold_frame", mcLoc("item/generated")).texture("layer0", modLoc("item/cold_frame"));
+    }
+
+    private ModelFile coldFrameModel(String name, boolean boxed, boolean open) {
+        var frame = models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/spruce_planks"))
+                .texture("side", mcLoc("block/spruce_planks"))
+                .texture("soil", mcLoc("block/farmland_moist"))
+                .texture("dirt", mcLoc("block/dirt"))
+                .texture("wood", mcLoc("block/stripped_spruce_log"))
+                .texture("glass", modLoc("block/cold_frame_glass"))
+                .renderType("translucent");
+        int soil = ColdFrameBlock.SOIL_TOP;
+        frame.element().from(0, 0, 0).to(16, soil, 16)
+                .allFaces((side, face) -> {
+                    face.texture(side == Direction.UP ? "#soil" : side == Direction.DOWN ? "#dirt" : "#side");
+                    if (side != Direction.UP) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+        // The rim round the soil.
+        box(frame, 0, soil, 0, 16, 16, 1, "#wood");
+        box(frame, 0, soil, 15, 16, 16, 16, "#wood");
+        box(frame, 0, soil, 1, 1, 16, 15, "#wood");
+        box(frame, 15, soil, 1, 16, 16, 15, "#wood");
+        if (!boxed) {
+            return frame;
+        }
+        // Corner posts, and glass walls between them, seen from both sides so the far wall shows through the near one.
+        for (float x : new float[] {0, 14.5F}) {
+            for (float z : new float[] {0, 14.5F}) {
+                lifted(frame, x, 16, z, x + 1.5F, 30, z + 1.5F, "#wood");
+            }
+        }
+        glass(frame, 1.5F, 16, 0.5F, 14.5F, 30, 1, Direction.NORTH, Direction.SOUTH);
+        glass(frame, 1.5F, 16, 15, 14.5F, 30, 15.5F, Direction.NORTH, Direction.SOUTH);
+        glass(frame, 0.5F, 16, 1.5F, 1, 30, 14.5F, Direction.WEST, Direction.EAST);
+        glass(frame, 15, 16, 1.5F, 15.5F, 30, 14.5F, Direction.WEST, Direction.EAST);
+        // The lid: a frame with a pane of glass in it, flat when shut, and propped up at the front when open.
+        float[][] lid = {{0, 0, 16, 1.5F}, {0, 14.5F, 16, 16}, {0, 1.5F, 1.5F, 14.5F}, {14.5F, 1.5F, 16, 14.5F}};
+        for (float[] rail : lid) {
+            var element = frame.element().from(rail[0], 30, rail[1]).to(rail[2], 31, rail[3])
+                    .allFaces((side, face) -> {
+                        float[] uv = liftedUvs(side, rail[0], 30, rail[1], rail[2], 31, rail[3]);
+                        face.texture("#wood").uvs(uv[0], uv[1], uv[2], uv[3]);
+                    });
+            if (open) {
+                element.rotation().angle(45).axis(Direction.Axis.X).origin(8, 31, 16).end();
+            }
+            element.end();
+        }
+        var pane = frame.element().from(1.5F, 30.25F, 1.5F).to(14.5F, 30.75F, 14.5F)
+                .face(Direction.UP).texture("#glass").end()
+                .face(Direction.DOWN).texture("#glass").end();
+        if (open) {
+            pane.rotation().angle(45).axis(Direction.Axis.X).origin(8, 31, 16).end();
+        }
+        pane.end();
+        return frame;
+    }
+
+    /** One of the Cold Frame's glass walls, with glass on its two broad faces only. */
+    private static void glass(BlockModelBuilder model, float x1, float y1, float z1, float x2, float y2, float z2, Direction face1,
+            Direction face2) {
+        float[] uv1 = liftedUvs(face1, x1, y1, z1, x2, y2, z2);
+        float[] uv2 = liftedUvs(face2, x1, y1, z1, x2, y2, z2);
+        model.element().from(x1, y1, z1).to(x2, y2, z2)
+                .face(face1).texture("#glass").uvs(uv1[0], uv1[1], uv1[2], uv1[3]).end()
+                .face(face2).texture("#glass").uvs(uv2[0], uv2[1], uv2[2], uv2[3]).end()
+                .end();
+    }
+
+    /** A box standing in the block above (y from 16 up), textured as if it stood in its own block. */
+    private static void lifted(BlockModelBuilder model, float x1, float y1, float z1, float x2, float y2, float z2, String texture) {
+        model.element().from(x1, y1, z1).to(x2, y2, z2)
+                .allFaces((side, face) -> {
+                    float[] uv = liftedUvs(side, x1, y1, z1, x2, y2, z2);
+                    face.texture(texture).uvs(uv[0], uv[1], uv[2], uv[3]);
+                })
+                .end();
+    }
+
+    /**
+     * The game's own texture coordinates for a face of a box, worked out a block lower, so a part above the block reads its
+     * texture and not the next one over in the atlas.
+     */
+    private static float[] liftedUvs(Direction side, float x1, float y1, float z1, float x2, float y2, float z2) {
+        float lo = Math.max(0, y1 - 16);
+        float hi = Math.min(16, y2 - 16);
+        return switch (side) {
+            case DOWN -> new float[] {x1, 16 - z2, x2, 16 - z1};
+            case UP -> new float[] {x1, z1, x2, z2};
+            case NORTH -> new float[] {16 - x2, 16 - hi, 16 - x1, 16 - lo};
+            case SOUTH -> new float[] {x1, 16 - hi, x2, 16 - lo};
+            case WEST -> new float[] {z1, 16 - hi, z2, 16 - lo};
+            case EAST -> new float[] {16 - z2, 16 - hi, 16 - z1, 16 - lo};
+        };
     }
 
     private static int yRotation(Direction side) {
