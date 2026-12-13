@@ -47,11 +47,13 @@ public class DuckHouseBlockEntity extends BlockEntity {
         return count;
     }
 
-    /** The eggs in each slot. Don't change the stacks. */
+    /** The stacks of eggs in the house, leaving out empty slots. Don't change the stacks. */
     public List<ItemStack> contents() {
         List<ItemStack> contents = new ArrayList<>();
         for (int slot = 0; slot < SLOTS; slot++) {
-            contents.add(eggs.getStackInSlot(slot));
+            if (!eggs.getStackInSlot(slot).isEmpty()) {
+                contents.add(eggs.getStackInSlot(slot));
+            }
         }
         return contents;
     }

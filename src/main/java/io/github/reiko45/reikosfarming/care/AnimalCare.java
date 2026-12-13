@@ -216,6 +216,30 @@ public final class AnimalCare {
         return true;
     }
 
+    /** Sets how full {@code animal} is, from 0 (starving) to {@value CareState#MAX}. */
+    public static void setFullness(Animal animal, float fullness) {
+        CareState state = state(animal);
+        state.setFullness(fullness);
+        changed(animal, state);
+    }
+
+    /** Sets {@code animal}'s mood, from 0 (miserable) to {@value CareState#MAX}. */
+    public static void setMood(Animal animal, float mood) {
+        CareState state = state(animal);
+        state.setMood(mood);
+        changed(animal, state);
+    }
+
+    /** Whether {@code animal} was brushed within the last day. */
+    public static boolean brushedToday(Animal animal) {
+        return animal.level().getGameTime() - state(animal).lastBrushed < DAY;
+    }
+
+    /** Whether {@code animal} was fed a meal or snack by someone (or found bugs, for a duck) within the last day. */
+    public static boolean hadATreatToday(Animal animal) {
+        return animal.level().getGameTime() - state(animal).lastTreat < DAY;
+    }
+
     /** Whether a Feeding Trough would feed {@code animal}: it isn't well fed. */
     public static boolean wantsFeeding(Animal animal) {
         return enabled() && isCaredFor(animal) && !animal.isBaby() && state(animal).fullness < WELL_FED;
@@ -353,10 +377,10 @@ public final class AnimalCare {
         } else if (state.fullness < HUNGRY) {
             target += MOOD_HUNGRY;
         }
-        if (now - state.lastBrushed < DAY) {
+        if (brushedToday(animal)) {
             target += MOOD_BRUSHED;
         }
-        if (now - state.lastTreat < DAY) {
+        if (hadATreatToday(animal)) {
             target += MOOD_TREAT;
         }
         if (animal instanceof DuckEntity duck) {
@@ -565,7 +589,7 @@ public final class AnimalCare {
             return;
         }
         CareState state = state(animal);
-        if (state.fullness > CareState.MAX - SNACK / 2.0F && level.getGameTime() - state.lastTreat < DAY) {
+        if (state.fullness > CareState.MAX - SNACK / 2.0F && hadATreatToday(animal)) {
             return; // full up, and had a treat already
         }
         event.setCanceled(true);
@@ -607,10 +631,10 @@ public final class AnimalCare {
         }
         CareState state = state(animal);
         long now = level.getGameTime();
-        if (now - state.lastBrushed < DAY) {
+        if (brushedToday(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.brushed"));
         }
-        if (now - state.lastTreat < DAY) {
+        if (hadATreatToday(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.treat"));
         }
         if (isGrazing(animal)) {

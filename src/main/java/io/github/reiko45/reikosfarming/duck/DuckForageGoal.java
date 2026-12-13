@@ -33,8 +33,11 @@ public class DuckForageGoal extends Goal {
     private static final int GIVE_UP_TIME = 200;
     /** How long it leaves a crop it couldn't reach, in ticks. */
     private static final int IGNORE_TIME = 600;
-    /** How close it has to be to peck. */
-    private static final double REACH = 1.1;
+    /**
+     * How close it has to be to peck, across. Its path ends next to the crop, and it stops up to half a block short of
+     * the path's end, so this is a little over one and a half blocks.
+     */
+    private static final double REACH = 1.6;
 
     private final DuckEntity duck;
     private final Map<Long, Long> ignored = new HashMap<>();
