@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T15:40:21.800738749	Loot Tables
+// 1.21.1	2026-12-13T16:42:16.473990384	Loot Tables
 14277aeecb51cb56738c0190383bf947b48df81b data/reikosfarming/loot_table/blocks/acacia_pantry_shelf.json
 a955164c002dbb2a350de88ccdcc266f70751247 data/reikosfarming/loot_table/blocks/aged_cheese_wheel.json
 ba5544e8f682cab4f3db6b692fe82cc4c52a32a7 data/reikosfarming/loot_table/blocks/aged_goat_cheese_wheel.json
@@ -24,9 +24,12 @@ de675dde228f5b10ae9b5217341c6fbade383a5a data/reikosfarming/loot_table/blocks/ce
 2b96d917274e896bae35edd8de686d0bd9a03d0f data/reikosfarming/loot_table/blocks/cherry_pantry_shelf.json
 8cf382abd1b2e4051950a437e9203d0e4d10a613 data/reikosfarming/loot_table/blocks/cinnamon_shrub.json
 6973365be7dfc046d36851bf41b9f54de0871e69 data/reikosfarming/loot_table/blocks/coffee_bush.json
+87db45ae9852c66d444bb17ebe62524b68e3e050 data/reikosfarming/loot_table/blocks/cold_frame.json
 05cb358dc853e643b9541b32387b52bc4ed31e8d data/reikosfarming/loot_table/blocks/compost_bin.json
 d4d2e8bb96dfd9a4ec4bcc8f8a056b6205388682 data/reikosfarming/loot_table/blocks/compost_tea_brewer.json
 a4e3d0959c229ceeacd33431f2463470a4625e78 data/reikosfarming/loot_table/blocks/copper_still.json
+6ac3e5f3a736e029d1df68b89f8e8b6db9ee9666 data/reikosfarming/loot_table/blocks/corn_crib.json
+b74bcfba6356bdb8ff58e8bd54a336aaad649d7e data/reikosfarming/loot_table/blocks/corn_crop.json
 5ff77ef1a23477b39f1464156d46009b01f8d4ad data/reikosfarming/loot_table/blocks/cotton_crop.json
 06f368a0f813f145e724e22ce6058e75d02f2745 data/reikosfarming/loot_table/blocks/crimson_pantry_shelf.json
 56040df7ce4ee3c45f48371166b80ad362bbe30c data/reikosfarming/loot_table/blocks/crop_sticks.json

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:popcorn",
+    {
+      "id": "pamhc2foodextended:popcornitem",
+      "required": false
+    }
+  ]
+}

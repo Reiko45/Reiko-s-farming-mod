@@ -78,6 +78,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   block/GreenhouseGlassBlock.java, feature/Greenhouse.java  greenhouse glass and its growth boost
   greenhouse/                 indoor farming: the Hydroponic Tray and its water, the Greenhouse Controller and
                               its check of the greenhouse (GreenhouseScan.java)
+  coldframe/                  the Cold Frame, and frost on crops in snowy biomes (Frost.java)
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
   golem/                      the Farm Golem: the mob, its work (FarmGolemWorkGoal.java) and its item
                               (client/FarmGolemModel.java, FarmGolemRenderer.java draw it and its basket)
@@ -89,6 +90,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   livestock/                  the livestock barn: the Feeding Trough and the stackable Silo
   drying/                     the Drying Rack, its drying recipe type and the dried goods
                               (client/DryingRackRenderer.java draws what lies on a rack)
+  corn/                       corn, the Corn Crib that dries it, and the kernels, cornmeal, cornbread, popcorn and
+                              caramel corn made from it
   vineyard/                   the Grape Trellis and its vines, the grapes, wild grapes from vines, the Wine Press and
                               its pressing recipe type, the juices
   dairy/                      the Butter Churn, its churning recipe type, the Cheese Press and the cheese wheels
@@ -994,6 +997,29 @@ Put it inside the greenhouse, or set it into a wall with the screen facing in.
   under glass, on wet farmland, in Hydroponic Trays, dry or too dark, and the growth bonus.
 - Recipe: iron around Greenhouse Glass over copper and redstone (`III` / `IGI` / `CRC`).
 
+### Cold Frame
+
+A low wooden box of soil under a glass lid, for starting seedlings early and growing crops where it
+snows.
+
+- Plant seeds on it like on farmland: every crop that grows in a Hydroponic Tray grows here
+  (`reikosfarming:cold_frame_plants`). The soil never dries out. The glass box stands round the
+  crop, fence high, so animals can't trample or eat it; right-click harvesting and sickles reach
+  the crop as usual.
+- With the lid **shut**, a seedling (a crop in the first half of its growing) gets another 50%
+  chance each time it tries to grow and fails (`coldFrameSeedlingChance`).
+- Right-click with an empty hand to prop the lid open or shut it; a redstone signal opens it, like
+  a trapdoor. A solid block on top leaves no room for the glass, so the frame stays open.
+- In **hot biomes** (temperature 1 or more, `coldFrameOverheatTemperature`: deserts, savannas,
+  badlands), a shut frame in the sun overheats by day and nothing in it grows until the lid is
+  opened, night falls or it rains.
+- **Frost**: in biomes cold enough to snow, crops out in the open grow at half speed
+  (`coldBiomeGrowth`), don't grow at all while it snows, and each try during snowfall has a 10%
+  chance (`frostBiteChance`) to nip an unripe crop back a stage. A shut Cold Frame, Greenhouse
+  Glass or any roof shelters them. Turn it off with `frostInColdBiomes`; tag
+  `reikosfarming:frost_tender` says which crops feel it.
+- Recipe: three glass panes over planks, dirt and planks (`GGG` / `PDP`).
+
 ### Mushroom Bed and Black Truffles
 
 A wooden box of compost for a mushroom cellar. Right-click it with a brown or red mushroom or a
@@ -1223,6 +1249,36 @@ A round metal tower that slowly turns spare crops into Animal Feed.
   how much feed is ready.
 - Broken, a block keeps its crops and feed, like a shulker box.
 - Recipe: six iron ingots around a barrel (`I I` / `IBI` / `I I`) make two, unlocked by Animal Feed.
+
+### Corn Crib
+
+A slatted wooden box on posts that dries fresh corn in the wind, for feed, cornmeal and popcorn.
+
+- **Corn** grows like wheat on farmland (eight ages, four looks), and the first cobs turn up when
+  you break grass or ferns (3%, `wildCornChance`; not with shears). Corn is food, and in
+  `c:crops/corn`. With HarvestCraft 2 Crops loaded, its corn takes over: grass drops its corn
+  seeds, and the mod's own crop leaves the Almanac.
+- Right-click the crib with corn (anything in `reikosfarming:crib_corn`, which is `c:crops/corn`)
+  to put the stack in. A crib holds 32 (`cornCribCapacity`); stack cribs into a tower for more
+  room, and only the top one keeps its roof.
+- All the corn in a crib dries together, in 4 minutes (`cornCribDryTime`, 4,800 ticks) with all
+  four sides in the wind. Each side with a full block against it (another crib too) takes a
+  quarter off; with every side shut it doesn't dry at all. Rain or snow halves the speed, and hot,
+  dry biomes (deserts, savannas, badlands) double it. Corn put in part way through shares the
+  drying done so far, so it adds to the wait.
+- The crib fills up and turns from yellow to gold as the corn dries. Right-click with an empty
+  hand to take out the Dried Corn, or to see how long is left and how many sides are open; sneak
+  to empty it, fresh corn and all. Broken, it spills what's in it.
+- Hoppers put corn in and take the Dried Corn out from underneath. Comparators read the Dried Corn.
+- **Dried Corn** shells into **4 Corn Kernels** in a crafting grid, leaving the **Corncob** in the
+  grid. A corncob burns as long as a plank and composts.
+- **Kernels** feed chickens and pigs, and 2 make 3 Animal Feed. The Grain Mill grinds each one
+  into **Cornmeal** (`c:cornmeal`), which bakes into **Cornbread** in a furnace, smoker or over a
+  campfire. Kernels pop into **Popcorn** the same way, and 3 popcorn with sugar, maple sugar or
+  molasses make 3 **Caramel Corn**. Without HarvestCraft, corn on the cob grinds into Cornmeal too.
+- With HarvestCraft 2 Food Extended, the mill grinds kernels into its Cornmeal and the fire makes
+  its Cornbread and Popcorn, so they go straight into its recipes. Cornmeal of either mod bakes.
+- Recipe: sticks and wooden slabs (`SWS` / `S S` / `SWS`), unlocked by corn.
 
 ### Fish Feeder
 

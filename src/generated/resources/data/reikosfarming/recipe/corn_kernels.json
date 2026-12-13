@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:dried_corn"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:corn_kernels"
+  }
+}

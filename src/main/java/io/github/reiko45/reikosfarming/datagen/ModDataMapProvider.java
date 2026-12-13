@@ -8,6 +8,7 @@ import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
+import io.github.reiko45.reikosfarming.corn.CornDrying;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -90,6 +91,16 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(SoyFoods.SOYBEANS, new Compostable(0.65F), false);
         compostables.add(SoyFoods.OKARA, new Compostable(0.85F), false);
         compostables.add(SoyFoods.FRIED_TOFU, new Compostable(0.85F), false);
+        // Corn and dried corn like carrots, kernels and cornmeal like seeds and wheat, a bare cob like a stick of sugar cane,
+        // the breads like bread, popcorn like a cookie.
+        compostables.add(CornDrying.CORN, new Compostable(0.65F), false);
+        compostables.add(CornDrying.DRIED_CORN, new Compostable(0.65F), false);
+        compostables.add(CornDrying.CORN_KERNELS, new Compostable(0.3F), false);
+        compostables.add(CornDrying.CORNCOB, new Compostable(0.5F), false);
+        compostables.add(CornDrying.CORNMEAL, new Compostable(0.65F), false);
+        compostables.add(CornDrying.CORNBREAD, new Compostable(0.85F), false);
+        compostables.add(CornDrying.POPCORN, new Compostable(0.85F), false);
+        compostables.add(CornDrying.CARAMEL_CORN, new Compostable(0.85F), false);
         // Manure always composts, like a cake. In a Turning Bin it heats the batch too.
         compostables.add(Composting.MANURE, new Compostable(1.0F), false);
 
@@ -97,6 +108,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         var fuels = builder(NeoForgeDataMaps.FURNACE_FUELS);
         fuels.add(OilPressing.COOKING_OIL, new FurnaceFuel(800), false);
         fuels.add(OilPressing.OLIVE_OIL, new FurnaceFuel(800), false);
+        // A dry corncob burns as long as a plank.
+        fuels.add(CornDrying.CORNCOB, new FurnaceFuel(300), false);
 
         // Indigo Leaves, Madder Root and Weld Flowers go straight into a Dye Vat, each worth the two dyes it crafts into.
         var vatDyes = builder(Dyeing.VAT_DYES);

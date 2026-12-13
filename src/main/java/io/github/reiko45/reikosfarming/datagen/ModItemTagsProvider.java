@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.corn.CornDrying;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
@@ -508,6 +509,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         fishTraps();
         hay();
         canning();
+        corn();
         pantry();
     }
 
@@ -620,6 +622,31 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 .addOptionalTag(ModTags.Items.crop("rye").location());
         // What a Horse Stall's manger takes, besides hay bales: Animal Feed and wheat, a meal each.
         tag(Stables.MANGER_FOOD).add(ModRegistries.ANIMAL_FEED.get()).addTag(Tags.Items.CROPS_WHEAT).addTag(HayBaling.HAY_BALES);
+    }
+
+    /**
+     * Corn and what the Corn Crib's corn makes. Corn joins HarvestCraft's corn tags (its cornmeal, corn chips, popcorn and the
+     * crib take c:crops/corn), Cornmeal HarvestCraft's c:cornmeal (its tortillas, grits and cornbread take it), and Popcorn a tag
+     * of this mod's with HarvestCraft's in it. Kernels feed chickens and pigs by hand.
+     */
+    private void corn() {
+        var corn = ModTags.Items.crop("corn");
+        tag(corn).add(CornDrying.CORN.get());
+        tag(Tags.Items.CROPS).addTag(corn);
+        tag(common("grain/corn")).add(CornDrying.CORN.get());
+        tag(ModTags.Items.GRAIN).addTag(common("grain/corn"));
+        tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(CornDrying.CORN.get());
+        tag(CornDrying.CRIB_CORN).addTag(corn);
+        tag(ItemTags.CHICKEN_FOOD).add(CornDrying.CORN_KERNELS.get());
+        tag(ItemTags.PIG_FOOD).add(CornDrying.CORN_KERNELS.get());
+        tag(CornDrying.CORNMEAL_TAG).add(CornDrying.CORNMEAL.get());
+        tag(CornDrying.POPCORN_TAG).add(CornDrying.POPCORN.get())
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_EXTENDED, "popcornitem"));
+        tag(Tags.Items.FOODS_VEGETABLE).add(CornDrying.CORN.get());
+        tag(Tags.Items.FOODS_BREAD).add(CornDrying.CORNBREAD.get());
+        tag(Tags.Items.FOODS).add(CornDrying.CORN.get(), CornDrying.CORNBREAD.get(), CornDrying.POPCORN.get(), CornDrying.CARAMEL_CORN.get());
+        tag(ModTags.Items.CRATE_STORABLE).add(CornDrying.DRIED_CORN.get(), CornDrying.CORN_KERNELS.get(), CornDrying.CORNCOB.get(),
+                CornDrying.CORNMEAL.get(), CornDrying.POPCORN.get());
     }
 
     private static TagKey<Item> common(String path) {

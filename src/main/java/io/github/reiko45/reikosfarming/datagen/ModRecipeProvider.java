@@ -15,6 +15,7 @@ import io.github.reiko45.reikosfarming.distillery.DistillingRecipe;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.dyeing.DyePlant;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
+import net.minecraft.advancements.Criterion;
 import net.minecraft.world.item.DyeColor;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import io.github.reiko45.reikosfarming.textiles.WeavingRecipe;
@@ -39,6 +40,8 @@ import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.pasta.PastaCutter;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
+import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.coldframe.ColdFrames;
 import io.github.reiko45.reikosfarming.soy.TofuMold;
 import io.github.reiko45.reikosfarming.soy.TofuPressingRecipe;
 import io.github.reiko45.reikosfarming.pasta.PastaMaking;
@@ -598,6 +601,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         soy(output);
         canning(output);
         pantryShelves(output);
+        corn(output);
+        coldFrames(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -705,6 +710,101 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(SoyFoods.OKARA.get())
                 .unlockedBy("has_okara", has(SoyFoods.OKARA.get()))
                 .save(output, ReikosFarming.id("animal_feed_from_okara"));
+    }
+
+    /**
+     * The Corn Crib, and what its Dried Corn makes: Corn Kernels shelled off the cob (the Corncob stays behind), Animal Feed,
+     * Cornmeal from the Grain Mill and Cornbread baked from it, and Popcorn popped from the kernels, which caramelizes in sugar.
+     * With HarvestCraft 2 Food Extended the mill grinds its Cornmeal and the fire bakes its Cornbread and pops its Popcorn, so
+     * they go into its dishes.
+     */
+    private static void corn(RecipeOutput output) {
+        var foodCoreLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        var foodExtendedLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED);
+        RecipeOutput foodExtended = output.withConditions(foodExtendedLoaded);
+        RecipeOutput noFoodExtended = output.withConditions(new NotCondition(foodExtendedLoaded));
+        var hasCorn = has(CornDrying.CRIB_CORN);
+        var hasKernels = has(CornDrying.CORN_KERNELS.get());
+
+        // A slatted box of sticks between a slab floor and a slab roof.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, CornDrying.CORN_CRIB_ITEM.get())
+                .pattern("SWS")
+                .pattern("S S")
+                .pattern("SWS")
+                .define('S', Tags.Items.RODS_WOODEN)
+                .define('W', ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_corn", hasCorn)
+                .save(output);
+
+        // Shelling a dried ear: four kernels, and the bare Corncob is left in the grid.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CornDrying.CORN_KERNELS.get(), 4)
+                .requires(CornDrying.DRIED_CORN.get())
+                .unlockedBy("has_dried_corn", has(CornDrying.DRIED_CORN.get()))
+                .save(output);
+        // Cracked corn is the best of feed.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModRegistries.ANIMAL_FEED.get(), 3)
+                .requires(CornDrying.CORN_KERNELS.get(), 2)
+                .unlockedBy("has_corn_kernels", hasKernels)
+                .save(output, ReikosFarming.id("animal_feed_from_corn_kernels"));
+
+        // The Grain Mill grinds each kernel into Cornmeal (HarvestCraft's, with Food Extended). Corn on the cob grinds into one
+        // Cornmeal too where HarvestCraft has no use for it (with Food Core it grinds into its Flour, see milling).
+        Ingredient kernels = Ingredient.of(CornDrying.CORN_KERNELS.get());
+        Item harvestCraftCornmeal = harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "cornmealitem");
+        mill(noFoodExtended, "cornmeal_from_kernels", kernels, CornDrying.CORNMEAL.get(), 1);
+        mill(foodExtended, "cornmeal_from_kernels_harvestcraft", kernels, harvestCraftCornmeal, 1);
+        mill(output.withConditions(new NotCondition(foodCoreLoaded), new NotCondition(foodExtendedLoaded)), "cornmeal",
+                Ingredient.of(ModTags.Items.crop("corn")), CornDrying.CORNMEAL.get(), 1);
+
+        // Kernels pop in any fire, and cornmeal (either mod's) bakes into cornbread, as flour bakes into bread.
+        cook(noFoodExtended, "popcorn", kernels, CornDrying.POPCORN.get(), 0.1F, hasKernels);
+        cook(foodExtended, "popcorn_harvestcraft", kernels, harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "popcornitem"), 0.1F,
+                hasKernels);
+        Ingredient cornmeal = Ingredient.of(CornDrying.CORNMEAL_TAG);
+        cook(noFoodExtended, "cornbread", cornmeal, CornDrying.CORNBREAD.get(), 0.35F, has(CornDrying.CORNMEAL_TAG));
+        cook(foodExtended, "cornbread_harvestcraft", cornmeal, harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "cornbreaditem"),
+                0.35F, has(CornDrying.CORNMEAL_TAG));
+
+        // Three popcorn (either mod's) tossed in sugar, maple sugar or molasses.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CornDrying.CARAMEL_CORN.get(), 3)
+                .requires(CornDrying.POPCORN_TAG)
+                .requires(CornDrying.POPCORN_TAG)
+                .requires(CornDrying.POPCORN_TAG)
+                .requires(Ingredient.fromValues(Stream.of(new Ingredient.ItemValue(new ItemStack(Items.SUGAR)),
+                        new Ingredient.TagValue(ModTags.Items.SUGAR))))
+                .unlockedBy("has_popcorn", has(CornDrying.POPCORN_TAG))
+                .save(output);
+    }
+
+    /**
+     * {@code ingredient} cooked into {@code result} in a furnace ({@code cooking/<name>}), a smoker ({@code <name>_smoking})
+     * and over a campfire ({@code <name>_campfire_cooking}), at bread's times.
+     */
+    private static void cook(RecipeOutput output, String name, Ingredient ingredient, ItemLike result, float experience,
+            Criterion<?> unlock) {
+        SimpleCookingRecipeBuilder.smelting(ingredient, RecipeCategory.FOOD, result, experience, 200)
+                .unlockedBy("has_ingredient", unlock)
+                .save(output, ReikosFarming.id("cooking/" + name));
+        SimpleCookingRecipeBuilder.smoking(ingredient, RecipeCategory.FOOD, result, experience, 100)
+                .unlockedBy("has_ingredient", unlock)
+                .save(output, ReikosFarming.id("cooking/" + name + "_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(ingredient, RecipeCategory.FOOD, result, experience, 600)
+                .unlockedBy("has_ingredient", unlock)
+                .save(output, ReikosFarming.id("cooking/" + name + "_campfire_cooking"));
+    }
+
+    /** The Cold Frame: a box of soil with a glass lid. */
+    private static void coldFrames(RecipeOutput output) {
+        // Glass panes over a plank box of dirt.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ColdFrames.COLD_FRAME_ITEM.get())
+                .pattern("GGG")
+                .pattern("PDP")
+                .define('G', Tags.Items.GLASS_PANES_COLORLESS)
+                .define('P', ItemTags.PLANKS)
+                .define('D', ItemTags.DIRT)
+                .unlockedBy("has_seeds", has(Tags.Items.SEEDS))
+                .unlockedBy("has_glass_pane", has(Tags.Items.GLASS_PANES_COLORLESS))
+                .save(output);
     }
 
     /**

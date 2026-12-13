@@ -14,6 +14,8 @@ import io.github.reiko45.reikosfarming.pantry.Pantry;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
+import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.coldframe.ColdFrames;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -307,5 +309,15 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
             balerCrops.addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, "pam" + grain + "crop"));
         }
         tag(BlockTags.MINEABLE_WITH_AXE).add(Stables.HORSE_STALL.get());
+
+        // Corn is an ordinary crop, like soybeans: everything that works on #minecraft:crops works on it. The Corn Crib is wood.
+        crops.add(CornDrying.CORN_CROP.get());
+        maintainsFarmland.add(CornDrying.CORN_CROP.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(CornDrying.CORN_CRIB.get());
+        // A Cold Frame grows what a Hydroponic Tray grows, and frost bites the same crops (HarvestCraft's too, but not its tree
+        // fruit). The frame is a wooden box of soil, dug out with a shovel.
+        tag(ColdFrames.COLD_FRAME_PLANTS).addTag(IndoorFarming.HYDROPONIC_PLANTS);
+        tag(ColdFrames.FROST_TENDER).addTag(IndoorFarming.HYDROPONIC_PLANTS);
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ColdFrames.COLD_FRAME.get());
     }
 }

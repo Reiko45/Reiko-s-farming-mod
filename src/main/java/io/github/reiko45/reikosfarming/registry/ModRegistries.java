@@ -11,6 +11,8 @@ import io.github.reiko45.reikosfarming.pasta.PastaMaking;
 import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
+import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.coldframe.ColdFrames;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -609,6 +611,12 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Bakery.BAKERY_OVEN_ITEM) + 1, Canning.BLOCK_ITEMS);
         items.addAll(items.indexOf(RootCellars.SHELF_ITEM) + 1, Pantry.BLOCK_ITEMS);
         items.addAll(Canning.GOODS);
+        // The Corn Crib right after the Silo, the other block that keeps a harvest for the animals, and the corn and what it
+        // makes at the end with the other crops and food. The Cold Frame right after the Greenhouse Glass, the other glass that
+        // shelters crops.
+        items.addAll(items.indexOf(Livestock.SILO_ITEM) + 1, CornDrying.BLOCK_ITEMS);
+        items.addAll(CornDrying.GOODS);
+        items.addAll(items.indexOf(GREENHOUSE_GLASS_ITEM) + 1, ColdFrames.ITEMS);
         return items;
     }
 
@@ -679,6 +687,8 @@ public final class ModRegistries {
         SoyFoods.register(modEventBus);
         Canning.register(modEventBus);
         Pantry.register(modEventBus);
+        CornDrying.register(modEventBus);
+        ColdFrames.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

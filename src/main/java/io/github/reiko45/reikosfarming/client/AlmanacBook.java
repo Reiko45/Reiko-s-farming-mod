@@ -190,6 +190,10 @@ public final class AlmanacBook {
         // the Pasta Maker, which a windmill turns the same way.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.dye_vat")) + 1, Component.translatable(KEY + "tools.silkworms"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.pasta_maker")) + 1, Component.translatable(KEY + "tools.tofu_press"));
+        // The Corn Crib right after the Silo, the other block that keeps a harvest for the animals, and the Cold Frame right after
+        // the Greenhouse Controller, with the other ways of sheltering crops.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.silo")) + 1, Component.translatable(KEY + "tools.corn_crib"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.greenhouse_controller")) + 1, Component.translatable(KEY + "tools.cold_frame"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

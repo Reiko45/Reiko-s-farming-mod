@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "dried=false,fill=0,roof=false": {
+      "model": "reikosfarming:block/corn_crib"
+    },
+    "dried=false,fill=0,roof=true": {
+      "model": "reikosfarming:block/corn_crib_roof"
+    },
+    "dried=false,fill=1,roof=false": {
+      "model": "reikosfarming:block/corn_crib_fill1"
+    },
+    "dried=false,fill=1,roof=true": {
+      "model": "reikosfarming:block/corn_crib_roof_fill1"
+    },
+    "dried=false,fill=2,roof=false": {
+      "model": "reikosfarming:block/corn_crib_fill2"
+    },
+    "dried=false,fill=2,roof=true": {
+      "model": "reikosfarming:block/corn_crib_roof_fill2"
+    },
+    "dried=false,fill=3,roof=false": {
+      "model": "reikosfarming:block/corn_crib_fill3"
+    },
+    "dried=false,fill=3,roof=true": {
+      "model": "reikosfarming:block/corn_crib_roof_fill3"
+    },
+    "dried=false,fill=4,roof=false": {
+      "model": "reikosfarming:block/corn_crib_fill4"
+    },
+    "dried=false,fill=4,roof=true": {
+      "model": "reikosfarming:block/corn_crib_roof_fill4"
+    },
+    "dried=true,fill=0,roof=false": {
+      "model": "reikosfarming:block/corn_crib"
+    },
+    "dried=true,fill=0,roof=true": {
+      "model": "reikosfarming:block/corn_crib_roof"
+    },
+    "dried=true,fill=1,roof=false": {
+      "model": "reikosfarming:block/corn_crib_fill1_dried"
+    },
+    "dried=true,fill=1,roof=true": {
+      "model": "reikosfarming:block/corn_crib_roof_fill1_dried"
+    },
+    "dried=true,fill=2,roof=false": {
+      "model": "reikosfarming:block/corn_crib_fill2_dried"
+    },
+    "dried=true,fill=2,roof=true": {
+      "model": "reikosfarming:block/corn_crib_roof_fill2_dried"
+    },
+    "dried=true,fill=3,roof=false": {
+      "model": "reikosfarming:block/corn_crib_fill3_dried"
+    },
+    "dried=true,fill=3,roof=true": {
+      "model": "reikosfarming:block/corn_crib_roof_fill3_dried"
+    },
+    "dried=true,fill=4,roof=false": {
+      "model": "reikosfarming:block/corn_crib_fill4_dried"
+    },
+    "dried=true,fill=4,roof=true": {
+      "model": "reikosfarming:block/corn_crib_roof_fill4_dried"
+    }
+  }
+}

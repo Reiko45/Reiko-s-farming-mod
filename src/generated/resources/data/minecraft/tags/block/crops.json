@@ -17,6 +17,7 @@
     "reikosfarming:indigo_crop",
     "reikosfarming:madder_crop",
     "reikosfarming:weld_crop",
-    "reikosfarming:soybean_crop"
+    "reikosfarming:soybean_crop",
+    "reikosfarming:corn_crop"
   ]
 }

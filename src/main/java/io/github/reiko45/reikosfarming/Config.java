@@ -760,6 +760,45 @@ public final class Config {
             .comment("Right-clicks on its crank it takes to grind and press one batch in a Tofu Press by hand.")
             .defineInRange("tofuPressHandTurns", 6, 1, 64);
 
+    public static final ModConfigSpec.DoubleValue WILD_CORN_CHANCE = BUILDER
+            .comment("Chance that breaking grass or a fern drops an ear of Corn (HarvestCraft's corn seed, with HarvestCraft 2 Crops),",
+                    "the way it drops wheat seeds. 0 turns it off.")
+            .defineInRange("wildCornChance", 0.03, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue CORN_CRIB_CAPACITY = BUILDER
+            .comment("Ears of corn one Corn Crib block holds, dried or not.")
+            .defineInRange("cornCribCapacity", 32, 1, 1024);
+
+    public static final ModConfigSpec.IntValue CORN_CRIB_DRY_TIME = BUILDER
+            .comment("Ticks the corn in a Corn Crib takes to dry with open air on all four sides. With fewer open sides it takes",
+                    "longer (two sides: twice as long), damp weather doubles it, and a hot, dry biome halves it.")
+            .defineInRange("cornCribDryTime", 4800, 1, 720000);
+
+    public static final ModConfigSpec.DoubleValue COLD_FRAME_SEEDLING_CHANCE = BUILDER
+            .comment("Chance of an extra growth roll, each time a young crop (in the first half of its growing) in a shut Cold Frame",
+                    "tries to grow and doesn't: how much earlier seedlings sprout in one.")
+            .defineInRange("coldFrameSeedlingChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue COLD_FRAME_OVERHEAT_TEMPERATURE = BUILDER
+            .comment("In biomes at least this warm, a shut Cold Frame in the sun on a clear day gets too hot and its crop stops growing",
+                    "until the lid is propped open. Deserts, savannas and badlands are 2.0, jungles 0.95, plains 0.8. Above 2.0: never.")
+            .defineInRange("coldFrameOverheatTemperature", 1.0, 0.0, 10.0);
+
+    public static final ModConfigSpec.BooleanValue FROST_IN_COLD_BIOMES = BUILDER
+            .comment("Frost in snowy biomes: crops out in the open there grow slower (coldBiomeGrowth), stop growing while snow falls on",
+                    "them, and frost can set them back a stage (frostBiteChance). A shut Cold Frame, Greenhouse Glass overhead or a roof",
+                    "keeps them safe. Off: crops grow in snowy biomes as anywhere else.")
+            .define("frostInColdBiomes", true);
+
+    public static final ModConfigSpec.DoubleValue COLD_BIOME_GROWTH = BUILDER
+            .comment("How fast crops out in the open grow in snowy biomes, as a share of their usual pace. 1 is no slower.")
+            .defineInRange("coldBiomeGrowth", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue FROST_BITE_CHANCE = BUILDER
+            .comment("While snow falls on a crop out in the open, the chance, each time it would have tried to grow, that frost sets it",
+                    "back a stage. Ripe crops and new sprouts are left alone. 0 turns it off.")
+            .defineInRange("frostBiteChance", 0.1, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {
