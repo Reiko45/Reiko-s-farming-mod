@@ -12,6 +12,7 @@ import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.llama.LlamaFleece;
 import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
@@ -181,6 +182,12 @@ public final class ModItemModelProvider extends ItemModelProvider {
         // Roasted cocoa beans, cocoa powder and butter, the three chocolate bars and Hot Cocoa; Mead and Aged Mead.
         ChocolateMaking.GOODS.forEach(item -> basicItem(item.get()));
         Brewing.MEAD_GOODS.forEach(item -> basicItem(item.get()));
+        // The other malts, the yeasts, the other buckets of wort and the other beers; rice, koji, rice wine and sake.
+        Brewing.MALTS.forEach(item -> basicItem(item.get()));
+        Brewing.YEASTS.forEach(item -> basicItem(item.get()));
+        Brewing.WORT_BUCKETS.forEach(item -> basicItem(item.get()));
+        Brewing.BEERS.forEach(item -> basicItem(item.get()));
+        SakeBrewing.GOODS.forEach(item -> basicItem(item.get()));
     }
 
     /** An item drawn from two textures: {@code item/<name>} under {@code item/<name>_overlay}. */

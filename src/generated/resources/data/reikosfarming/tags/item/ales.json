@@ -1,6 +1,18 @@
 {
   "values": [
     "reikosfarming:ale",
-    "reikosfarming:aged_ale"
+    "reikosfarming:aged_ale",
+    "reikosfarming:lager",
+    "reikosfarming:aged_lager",
+    "reikosfarming:wheat_beer",
+    "reikosfarming:aged_wheat_beer",
+    "reikosfarming:porter",
+    "reikosfarming:aged_porter",
+    "reikosfarming:stout",
+    "reikosfarming:aged_stout",
+    "reikosfarming:dark_lager",
+    "reikosfarming:aged_dark_lager",
+    "reikosfarming:black_lager",
+    "reikosfarming:aged_black_lager"
   ]
 }

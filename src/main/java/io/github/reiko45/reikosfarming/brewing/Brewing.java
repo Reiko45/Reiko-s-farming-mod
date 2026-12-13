@@ -5,6 +5,9 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.cooking.DrinkItem;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.List;
+import java.util.function.Supplier;
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
@@ -47,9 +50,13 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       Ale and then ages it into Aged Ale. Glass bottles draw it off.</li>
  *   <li>Mead: honey bottles in brine ferment in a Fermentation Crock into Mead, which ages in an Ale Cask (poured in by the
  *       bottle) into Aged Mead.</li>
+ *   <li>Beer styles: Malt roasted in a furnace turns into Roasted Malt, and roasted again into Black Malt; Malt and wheat make
+ *       Wheat Malt. Each boils into its own wort, which ferments into its own beer ({@link Brew}): an ale with wild yeast or
+ *       Brewer's Yeast, a lager with Lager Yeast. Finished batches leave yeast to skim off for the next; Lager Yeast first
+ *       comes from Brewer's Yeast chilled with snow or ice.</li>
  * </ul>
  *
- * <p>HarvestCraft 2 has no hops, malt, ale or mead, so these are always this mod's.
+ * <p>HarvestCraft 2 has no hops, malt, beer or mead, so these are always this mod's.
  */
 public final class Brewing {
     // --- Hops, malt and what's left over
@@ -63,8 +70,26 @@ public final class Brewing {
     /** What's left of the malt after brewing: animal feed and compost. */
     public static final DeferredItem<Item> SPENT_GRAIN = ModRegistries.ITEMS.register("spent_grain", () -> new Item(new Item.Properties()));
     /** A bucket of wort from a Brew Kettle, to pour into an Ale Cask. */
-    public static final DeferredItem<Item> WORT_BUCKET = ModRegistries.ITEMS.register("wort_bucket",
-            () -> new Item(new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
+    public static final DeferredItem<Item> WORT_BUCKET = wortBucket("wort_bucket");
+
+    // --- Malts, yeasts and worts for the other beers
+
+    /** Malt roasted brown in a furnace: it boils into dark wort, for Porter and Dark Lager. */
+    public static final DeferredItem<Item> ROASTED_MALT = ModRegistries.ITEMS.registerSimpleItem("roasted_malt");
+    /** Roasted Malt roasted again until it's black: it boils into black wort, for Stout and Black Lager. */
+    public static final DeferredItem<Item> BLACK_MALT = ModRegistries.ITEMS.registerSimpleItem("black_malt");
+    /** Malt mixed with wheat: it boils into cloudy wheat wort, for Wheat Beer. */
+    public static final DeferredItem<Item> WHEAT_MALT = ModRegistries.ITEMS.registerSimpleItem("wheat_malt");
+    /** Skimmed off a finished batch of ale. Pitched into wort, it ferments twice as fast. */
+    public static final DeferredItem<Item> BREWERS_YEAST = ModRegistries.ITEMS.registerSimpleItem("brewers_yeast");
+    /** Brewer's Yeast that's taken to the cold, or skimmed off a lager. Pitched into wort, it makes a lager. */
+    public static final DeferredItem<Item> LAGER_YEAST = ModRegistries.ITEMS.registerSimpleItem("lager_yeast");
+    /** A bucket of cloudy wheat wort, boiled from Wheat Malt. */
+    public static final DeferredItem<Item> WHEAT_WORT_BUCKET = wortBucket("wheat_wort_bucket");
+    /** A bucket of dark wort, boiled from Roasted Malt. */
+    public static final DeferredItem<Item> DARK_WORT_BUCKET = wortBucket("dark_wort_bucket");
+    /** A bucket of black wort, boiled from Black Malt. */
+    public static final DeferredItem<Item> BLACK_WORT_BUCKET = wortBucket("black_wort_bucket");
 
     // --- The kettle and the cask
 
@@ -113,6 +138,39 @@ public final class Brewing {
                     .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 1200, 0), 1.0F)
                     .build())));
 
+    // --- The other beers: each has its own effect, which lasts three times as long once it has aged, with a second one added.
+
+    /** Crisp and pale, fermented cold with Lager Yeast: a minute of Speed. */
+    public static final DeferredItem<DrinkItem> LAGER = beer("lager", 3, 0.3F, effect(MobEffects.MOVEMENT_SPEED, 1200));
+    /** Lager left to age in the cold: three minutes of Speed and a minute of Fire Resistance. */
+    public static final DeferredItem<DrinkItem> AGED_LAGER = beer("aged_lager", 4, 0.5F, effect(MobEffects.MOVEMENT_SPEED, 3600),
+            effect(MobEffects.FIRE_RESISTANCE, 1200));
+    /** Cloudy and bready, from Wheat Malt: filling, with a minute of Jump Boost. */
+    public static final DeferredItem<DrinkItem> WHEAT_BEER = beer("wheat_beer", 5, 0.5F, effect(MobEffects.JUMP, 1200));
+    /** Wheat Beer left to age: three minutes of Jump Boost and a little Regeneration. */
+    public static final DeferredItem<DrinkItem> AGED_WHEAT_BEER = beer("aged_wheat_beer", 6, 0.6F, effect(MobEffects.JUMP, 3600),
+            effect(MobEffects.REGENERATION, 200));
+    /** Dark and malty, from Roasted Malt, the drink of the porters who carried the loads: a minute of Strength. */
+    public static final DeferredItem<DrinkItem> PORTER = beer("porter", 3, 0.4F, effect(MobEffects.DAMAGE_BOOST, 1200));
+    /** Porter left to age: three minutes of Strength and a minute of Haste. */
+    public static final DeferredItem<DrinkItem> AGED_PORTER = beer("aged_porter", 4, 0.6F, effect(MobEffects.DAMAGE_BOOST, 3600),
+            effect(MobEffects.DIG_SPEED, 1200));
+    /** Black and strong, from Black Malt: filling, with a minute of Resistance. */
+    public static final DeferredItem<DrinkItem> STOUT = beer("stout", 5, 0.5F, effect(MobEffects.DAMAGE_RESISTANCE, 1200));
+    /** Stout left to age: three minutes of Resistance and a minute of Absorption. */
+    public static final DeferredItem<DrinkItem> AGED_STOUT = beer("aged_stout", 6, 0.7F, effect(MobEffects.DAMAGE_RESISTANCE, 3600),
+            effect(MobEffects.ABSORPTION, 1200));
+    /** Roasted Malt fermented cold with Lager Yeast, smooth and dark: a minute of Night Vision. */
+    public static final DeferredItem<DrinkItem> DARK_LAGER = beer("dark_lager", 3, 0.4F, effect(MobEffects.NIGHT_VISION, 1200));
+    /** Dark Lager left to age in the cold: three minutes of Night Vision and a minute of Speed. */
+    public static final DeferredItem<DrinkItem> AGED_DARK_LAGER = beer("aged_dark_lager", 4, 0.6F, effect(MobEffects.NIGHT_VISION, 3600),
+            effect(MobEffects.MOVEMENT_SPEED, 1200));
+    /** Black Malt fermented cold with Lager Yeast, dark as deep water but light to drink: a minute of Water Breathing. */
+    public static final DeferredItem<DrinkItem> BLACK_LAGER = beer("black_lager", 3, 0.4F, effect(MobEffects.WATER_BREATHING, 1200));
+    /** Black Lager left to age in the cold: three minutes of Water Breathing and a minute of Night Vision. */
+    public static final DeferredItem<DrinkItem> AGED_BLACK_LAGER = beer("aged_black_lager", 4, 0.6F,
+            effect(MobEffects.WATER_BREATHING, 3600), effect(MobEffects.NIGHT_VISION, 1200));
+
     /**
      * Honey and water fermented in a Fermentation Crock: sweet and strong, with a minute of Health Boost. It ages in an Ale
      * Cask into Aged Mead.
@@ -149,6 +207,16 @@ public final class Brewing {
     /** Mead and Aged Mead, right after the Aged Ale in the creative tab. */
     public static final List<DeferredItem<? extends Item>> MEAD_GOODS = List.of(MEAD, AGED_MEAD);
 
+    /** The other malts, right after the Malt in the creative tab. */
+    public static final List<DeferredItem<? extends Item>> MALTS = List.of(ROASTED_MALT, BLACK_MALT, WHEAT_MALT);
+    /** The yeasts, right after the Spent Grain. */
+    public static final List<DeferredItem<? extends Item>> YEASTS = List.of(BREWERS_YEAST, LAGER_YEAST);
+    /** The other buckets of wort, right after the Bucket of Wort. */
+    public static final List<DeferredItem<? extends Item>> WORT_BUCKETS = List.of(WHEAT_WORT_BUCKET, DARK_WORT_BUCKET, BLACK_WORT_BUCKET);
+    /** The other beers, young and aged, right after the Aged Ale. */
+    public static final List<DeferredItem<? extends Item>> BEERS = List.of(LAGER, AGED_LAGER, WHEAT_BEER, AGED_WHEAT_BEER, PORTER,
+            AGED_PORTER, STOUT, AGED_STOUT, DARK_LAGER, AGED_DARK_LAGER, BLACK_LAGER, AGED_BLACK_LAGER);
+
     // --- Tags
 
     /** Grain that sprouts for malting: wheat, and HarvestCraft 2's barley, oats and rye. */
@@ -157,8 +225,20 @@ public final class Brewing {
     public static final TagKey<Item> BREWING_MALTS = ItemTags.create(ReikosFarming.id("brewing_malts"));
     /** What a Brew Kettle takes as hops: {@code c:crops/hops}, of any mod. */
     public static final TagKey<Item> BREWING_HOPS = ItemTags.create(ReikosFarming.id("brewing_hops"));
-    /** Ale and Aged Ale, in {@code c:drinks/ale}. */
+    /** Every beer, young and aged: Ale, Lager, Wheat Beer, Porter, Stout, Dark Lager and Black Lager. */
     public static final TagKey<Item> ALES = ItemTags.create(ReikosFarming.id("ales"));
+    /** Every beer too, under a name for other mods: the same as {@link #ALES}. */
+    public static final TagKey<Item> BEERS_TAG = ItemTags.create(ReikosFarming.id("beers"));
+    /** Malt that boils into dark wort: Roasted Malt. */
+    public static final TagKey<Item> ROASTED_MALTS = ItemTags.create(ReikosFarming.id("roasted_malts"));
+    /** Malt that boils into black wort: Black Malt. */
+    public static final TagKey<Item> BLACK_MALTS = ItemTags.create(ReikosFarming.id("black_malts"));
+    /** Malt that boils into wheat wort: Wheat Malt. */
+    public static final TagKey<Item> WHEAT_MALTS = ItemTags.create(ReikosFarming.id("wheat_malts"));
+    /** Brewer's Yeast and Lager Yeast. */
+    public static final TagKey<Item> YEASTS_TAG = ItemTags.create(ReikosFarming.id("yeasts"));
+    /** Blocks that keep an Ale Cask beside them cold enough for lager: ice, snow and the Ice Box. */
+    public static final TagKey<Block> LAGER_CHILLERS = BlockTags.create(ReikosFarming.id("lager_chillers"));
     /** Mead and Aged Mead, in {@code c:drinks/mead}. */
     public static final TagKey<Item> MEADS = ItemTags.create(ReikosFarming.id("meads"));
     /** What ferments into mead in a Fermentation Crock with brine: honey bottles, and anything in {@code c:honey}. */
@@ -169,6 +249,27 @@ public final class Brewing {
     public static final TagKey<Block> WILD_HOPS = BlockTags.create(ReikosFarming.id("wild_hops"));
 
     private Brewing() {
+    }
+
+    private static DeferredItem<Item> wortBucket(String name) {
+        return ModRegistries.ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
+    }
+
+    private static Supplier<MobEffectInstance> effect(Holder<MobEffect> effect, int ticks) {
+        return () -> new MobEffectInstance(effect, ticks, 0);
+    }
+
+    /** A beer: drunk from a glass bottle, which is left over. */
+    @SafeVarargs
+    private static DeferredItem<DrinkItem> beer(String name, int nutrition, float saturation, Supplier<MobEffectInstance>... effects) {
+        return ModRegistries.ITEMS.register(name, () -> {
+            FoodProperties.Builder food = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).alwaysEdible()
+                    .usingConvertsTo(Items.GLASS_BOTTLE);
+            for (Supplier<MobEffectInstance> effect : effects) {
+                food.effect(effect, 1.0F);
+            }
+            return new DrinkItem(new Item.Properties().food(food.build()));
+        });
     }
 
     /** Called from {@link ModRegistries#register}, so the entries above are added in time. */

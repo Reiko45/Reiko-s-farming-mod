@@ -49,7 +49,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A copper kettle that sits over a fire and boils water, Malt and Hops into wort for an Ale Cask.
+ * A copper kettle that sits over a fire and boils water, Malt and Hops into wort for an Ale Cask. Plain Malt boils pale
+ * wort, Wheat Malt wheat wort, Roasted Malt dark wort and Black Malt black wort, each fermenting into its own beer.
  *
  * <ul>
  *   <li>Set it right on top of a lit campfire (or fire, magma or lava).</li>
@@ -78,8 +79,29 @@ public class BrewKettleBlock extends BaseEntityBlock {
         WATER,
         /** Water with the malt and hops boiling in it. */
         MASH,
-        /** A batch of wort, waiting to be scooped out. */
-        WORT;
+        /** A batch of pale wort, waiting to be scooped out. */
+        WORT,
+        /** A batch of cloudy wheat wort. */
+        WHEAT_WORT,
+        /** A batch of dark wort, from Roasted Malt. */
+        DARK_WORT,
+        /** A batch of black wort, from Black Malt. */
+        BLACK_WORT;
+
+        /** How a batch of {@code wort} looks in the kettle. */
+        public static Look of(Wort wort) {
+            return switch (wort) {
+                case PALE -> WORT;
+                case WHEAT -> WHEAT_WORT;
+                case DARK -> DARK_WORT;
+                case BLACK -> BLACK_WORT;
+            };
+        }
+
+        /** Whether a batch of wort is waiting. */
+        public boolean isWort() {
+            return this == WORT || this == WHEAT_WORT || this == DARK_WORT || this == BLACK_WORT;
+        }
 
         @Override
         public String getSerializedName() {
@@ -148,8 +170,9 @@ public class BrewKettleBlock extends BaseEntityBlock {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION; // see useWithoutItem
         }
         if (stack.is(Items.BUCKET) && kettle.hasWort()) {
+            Wort wort = kettle.getWortKind();
             if (!level.isClientSide() && kettle.takeWort()) {
-                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Brewing.WORT_BUCKET.get())));
+                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(wort.bucket())));
                 level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
@@ -174,6 +197,9 @@ public class BrewKettleBlock extends BaseEntityBlock {
                 if (taken > 0) {
                     stack.consume(taken, player);
                     level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4F, 1.2F);
+                } else if (BrewKettleBlockEntity.isMalt(stack) && !kettle.getMalt().isEmpty() && !kettle.getMalt().is(stack.getItem())) {
+                    player.displayClientMessage(Component.translatable("block.reikosfarming.brew_kettle.other_malt", kettle.getMalt().getHoverName()),
+                            true);
                 } else {
                     player.displayClientMessage(Component.translatable("block.reikosfarming.brew_kettle.ingredients_full",
                             BrewKettleBlockEntity.MAX_INPUT, BrewKettleBlockEntity.MAX_INPUT), true);
@@ -265,7 +291,7 @@ public class BrewKettleBlock extends BaseEntityBlock {
 
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
-        return state.getValue(LOOK) == Look.WORT ? 15 : 0;
+        return state.getValue(LOOK).isWort() ? 15 : 0;
     }
 
     @Override

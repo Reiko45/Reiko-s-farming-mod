@@ -1,5 +1,8 @@
 {
   "values": [
-    "reikosfarming:malt"
+    "reikosfarming:malt",
+    "#reikosfarming:roasted_malts",
+    "#reikosfarming:black_malts",
+    "#reikosfarming:wheat_malts"
   ]
 }

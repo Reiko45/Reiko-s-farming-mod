@@ -15,6 +15,7 @@ import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.coldframe.ColdFrames;
 import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
@@ -265,6 +266,8 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(Brewing.ALE_CASK.get());
         tag(Brewing.KETTLE_HEAT_SOURCES).addTag(MapleTapping.BOILER_HEAT_SOURCES);
         tag(Brewing.WILD_HOPS).add(Blocks.FERN, Blocks.LARGE_FERN);
+        // Ice, snow and the Ice Box keep a cask of lager beside them cold.
+        tag(Brewing.LAGER_CHILLERS).addTag(BlockTags.ICE).add(Blocks.SNOW_BLOCK, Blocks.POWDER_SNOW, IceHouse.ICE_BOX.get());
         // Spice plants are picked like tea bushes, and like them sprinklers, greenhouses and bees speed them up; they stay out of
         // #minecraft:crops (no blight) and a sword cuts through them. The Drying Hook is wood.
         for (Block plant : SpiceGarden.plants()) {
@@ -320,6 +323,10 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         // Corn is an ordinary crop, like soybeans: everything that works on #minecraft:crops works on it. The Corn Crib is wood.
         crops.add(CornDrying.CORN_CROP.get());
         maintainsFarmland.add(CornDrying.CORN_CROP.get());
+        // Rice is an ordinary crop too. The Koji Tray is wood.
+        crops.add(SakeBrewing.RICE_CROP.get());
+        maintainsFarmland.add(SakeBrewing.RICE_CROP.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(SakeBrewing.KOJI_TRAY.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(CornDrying.CORN_CRIB.get());
         // A Cold Frame grows what a Hydroponic Tray grows, and frost bites the same crops (HarvestCraft's too, but not its tree
         // fruit). The frame is a wooden box of soil, dug out with a shovel.
