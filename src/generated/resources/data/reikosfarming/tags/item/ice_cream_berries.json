@@ -1,0 +1,21 @@
+{
+  "values": [
+    "minecraft:sweet_berries",
+    {
+      "id": "#c:crops/strawberry",
+      "required": false
+    },
+    {
+      "id": "#c:crops/raspberry",
+      "required": false
+    },
+    {
+      "id": "#c:crops/blueberry",
+      "required": false
+    },
+    {
+      "id": "#c:crops/blackberry",
+      "required": false
+    }
+  ]
+}

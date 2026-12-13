@@ -39,6 +39,8 @@ import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
 import io.github.reiko45.reikosfarming.mill.Milling;
+import io.github.reiko45.reikosfarming.icehouse.IceHouse;
+import io.github.reiko45.reikosfarming.traps.FishTraps;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
@@ -143,6 +145,10 @@ public final class ModItemModelProvider extends ItemModelProvider {
         SpiceGarden.GOODS.forEach(item -> basicItem(item.get()));
         basicItem(HerbDrying.DRYING_HOOK_ITEM.get());
         HerbDrying.GOODS.forEach(item -> basicItem(item.get()));
+        // The Ice Saw, held like a tool, and the ice creams; the crayfish from a Fish Trap.
+        handheldItem(IceHouse.ICE_SAW.get());
+        IceHouse.GOODS.forEach(item -> basicItem(item.get()));
+        FishTraps.GOODS.forEach(item -> basicItem(item.get()));
     }
 
     /** An item drawn from two textures: {@code item/<name>} under {@code item/<name>_overlay}. */

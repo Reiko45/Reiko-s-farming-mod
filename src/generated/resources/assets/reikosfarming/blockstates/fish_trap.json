@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "reikosfarming:block/fish_trap"
+    },
+    "waterlogged=true": {
+      "model": "reikosfarming:block/fish_trap"
+    }
+  }
+}

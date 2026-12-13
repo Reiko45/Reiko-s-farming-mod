@@ -1,6 +1,9 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.icehouse.IceCreamRecipe;
+import io.github.reiko45.reikosfarming.icehouse.IceHouse;
+import io.github.reiko45.reikosfarming.traps.FishTraps;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
@@ -561,6 +564,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         spiceGarden(output);
         herbDrying(output);
         distilling(output);
+        iceHouse(output);
+        fishTraps(output);
         pastaMaking(output);
         baking(output);
 
@@ -935,6 +940,99 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.SWEET_BERRIES)
                 .requires(Items.DRIED_KELP)
                 .unlockedBy("has_honeycomb", has(Items.HONEYCOMB))
+                .save(output);
+    }
+
+    /** The Ice Saw, the Ice Box, the Ice Cream Maker, what the maker churns, and the flavoured ice creams. */
+    private static void iceHouse(RecipeOutput output) {
+        var hasIce = has(Items.ICE);
+        // A long iron blade with a stick for the handle.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, IceHouse.ICE_SAW.get())
+                .pattern("III")
+                .pattern("  S")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_iron_ingot", has(Tags.Items.INGOTS_IRON))
+                .save(output);
+        // A plank crate lined with a hay bale.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, IceHouse.ICE_BOX_ITEM.get())
+                .pattern("P P")
+                .pattern("PHP")
+                .pattern("PPP")
+                .define('P', ItemTags.PLANKS)
+                .define('H', Items.HAY_BLOCK)
+                .unlockedBy("has_ice", hasIce)
+                .save(output);
+        // A plank tub around a bucket for the can, with an iron crank.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, IceHouse.ICE_CREAM_MAKER_ITEM.get())
+                .pattern(" I ")
+                .pattern("PBP")
+                .pattern("PPP")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('B', Items.BUCKET)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_ice", hasIce)
+                .unlockedBy("has_milk", has(Dairy.DAIRY_MILK))
+                .save(output);
+
+        // The maker churns a bucket of milk, a sugar and a block of ice into three Ice Cream, in eight turns. With HarvestCraft 2
+        // Food Core it's HarvestCraft's own Ice Cream, which all its flavoured ice creams are made from.
+        RecipeOutput foodCore = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE));
+        RecipeOutput noFoodCore = output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE)));
+        RecipeOutput noFoodExtended = output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED)));
+        Ingredient milk = Ingredient.of(Dairy.DAIRY_MILK);
+        Ingredient sweetener = Ingredient.of(IceHouse.ICE_CREAM_SWEETENERS);
+        noFoodCore.accept(ReikosFarming.id("ice_cream/ice_cream"),
+                new IceCreamRecipe(milk, sweetener, new ItemStack(IceHouse.ICE_CREAM.get(), 3), IceCreamRecipe.DEFAULT_TURNS), null);
+        foodCore.accept(ReikosFarming.id("ice_cream/ice_cream_harvestcraft"),
+                new IceCreamRecipe(milk, sweetener, new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "icecreamitem"), 3),
+                        IceCreamRecipe.DEFAULT_TURNS), null);
+
+        // Flavours: plain ice cream (ours or HarvestCraft's) stirred with honey, maple syrup or berries. Chocolate and vanilla
+        // only without the HarvestCraft module that has its own.
+        flavour(output, IceHouse.HONEY_ICE_CREAM.get(), Ingredient.of(Items.HONEY_BOTTLE));
+        flavour(output, IceHouse.MAPLE_ICE_CREAM.get(), Ingredient.of(MapleTapping.MAPLE_SYRUPS));
+        flavour(output, IceHouse.BERRY_ICE_CREAM.get(), Ingredient.of(IceHouse.ICE_CREAM_BERRIES));
+        flavour(noFoodCore, IceHouse.CHOCOLATE_ICE_CREAM.get(), Ingredient.of(Items.COCOA_BEANS));
+        flavour(noFoodExtended, IceHouse.VANILLA_ICE_CREAM.get(), Ingredient.of(SpiceGarden.SPICES_VANILLA));
+    }
+
+    private static void flavour(RecipeOutput output, ItemLike flavoured, Ingredient flavour) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, flavoured)
+                .requires(Ingredient.of(IceHouse.C_ICECREAM))
+                .requires(flavour)
+                .unlockedBy("has_ice_cream", has(IceHouse.C_ICECREAM))
+                .save(output);
+    }
+
+    /** The Fish Trap, cooking crayfish, and the Crayfish Boil. */
+    private static void fishTraps(RecipeOutput output) {
+        // A stick cage strung with twine.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, FishTraps.FISH_TRAP_ITEM.get())
+                .pattern("STS")
+                .pattern("T T")
+                .pattern("STS")
+                .define('S', Tags.Items.RODS_WOODEN)
+                .define('T', Tags.Items.STRINGS)
+                .unlockedBy("has_string", has(Tags.Items.STRINGS))
+                .unlockedBy("has_fish", has(ItemTags.FISHES))
+                .save(output);
+        Ingredient raw = Ingredient.of(FishTraps.RAW_CRAYFISH.get());
+        var hasRaw = has(FishTraps.RAW_CRAYFISH.get());
+        SimpleCookingRecipeBuilder.smelting(raw, RecipeCategory.FOOD, FishTraps.COOKED_CRAYFISH.get(), 0.35F, 200)
+                .unlockedBy("has_raw_crayfish", hasRaw)
+                .save(output, ReikosFarming.id("cooking/cooked_crayfish"));
+        SimpleCookingRecipeBuilder.smoking(raw, RecipeCategory.FOOD, FishTraps.COOKED_CRAYFISH.get(), 0.35F, 100)
+                .unlockedBy("has_raw_crayfish", hasRaw)
+                .save(output, ReikosFarming.id("cooking/cooked_crayfish_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(raw, RecipeCategory.FOOD, FishTraps.COOKED_CRAYFISH.get(), 0.35F, 600)
+                .unlockedBy("has_raw_crayfish", hasRaw)
+                .save(output, ReikosFarming.id("cooking/cooked_crayfish_campfire_cooking"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, FishTraps.CRAYFISH_BOIL.get())
+                .requires(Items.BOWL)
+                .requires(FishTraps.COOKED_CRAYFISH.get(), 2)
+                .requires(Items.BAKED_POTATO)
+                .unlockedBy("has_cooked_crayfish", has(FishTraps.COOKED_CRAYFISH.get()))
                 .save(output);
     }
 

@@ -17,6 +17,7 @@ import io.github.reiko45.reikosfarming.dyeing.VatDye;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import java.util.concurrent.CompletableFuture;
+import io.github.reiko45.reikosfarming.icehouse.IceHouse;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.entity.EntityType;
@@ -103,5 +104,11 @@ public final class ModDataMapProvider extends DataMapProvider {
         agesInto.add(Distilling.BRANDY, new Distilling.AgesInto(Distilling.AGED_BRANDY.get()), false);
         agesInto.add(Distilling.SCHNAPPS, new Distilling.AgesInto(Distilling.AGED_SCHNAPPS.get()), false);
         agesInto.add(Distilling.MOONSHINE, new Distilling.AgesInto(Distilling.WHISKEY.get()), false);
+
+        // Ice packs into an Ice Box by the block: packed ice is nine blocks of ice and blue ice nine of those, as they craft.
+        builder(IceHouse.ICE_VALUES)
+                .add(Items.ICE.builtInRegistryHolder(), new IceHouse.IceValue(1), false)
+                .add(Items.PACKED_ICE.builtInRegistryHolder(), new IceHouse.IceValue(9), false)
+                .add(Items.BLUE_ICE.builtInRegistryHolder(), new IceHouse.IceValue(81), false);
     }
 }
