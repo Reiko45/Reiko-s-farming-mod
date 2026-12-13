@@ -2915,26 +2915,34 @@ public final class ModBlockStateProvider extends BlockStateProvider {
      */
     private void chocolateGrinder() {
         int masses = ChocolateGrinderBlock.Mass.values().length;
-        ModelFile[][][] models = new ModelFile[GrinderTray.values().length][masses][2];
+        int fills = ChocolateGrinderBlock.Fill.values().length;
+        ModelFile[][][] models = new ModelFile[GrinderTray.values().length][masses][fills];
         for (GrinderTray tray : GrinderTray.values()) {
             for (ChocolateGrinderBlock.Mass mass : ChocolateGrinderBlock.Mass.values()) {
-                for (int filled = 0; filled < 2; filled++) {
+                for (ChocolateGrinderBlock.Fill fill : ChocolateGrinderBlock.Fill.values()) {
+                    // The sieve shows anything in it as a pile of cocoa, so it needs only empty and full.
+                    ChocolateGrinderBlock.Fill shown = tray == GrinderTray.COCOA && fill != ChocolateGrinderBlock.Fill.NONE
+                            ? ChocolateGrinderBlock.Fill.DARK : fill;
                     String name = "chocolate_grinder_" + tray.getSerializedName()
-                            + (mass == ChocolateGrinderBlock.Mass.NONE ? "" : "_" + mass.getSerializedName()) + (filled == 1 ? "_filled" : "");
-                    models[tray.ordinal()][mass.ordinal()][filled] = chocolateGrinderModel(name, tray, mass, filled == 1);
+                            + (mass == ChocolateGrinderBlock.Mass.NONE ? "" : "_" + mass.getSerializedName())
+                            + (shown == ChocolateGrinderBlock.Fill.NONE ? ""
+                                    : tray == GrinderTray.COCOA ? "_filled" : "_" + shown.getSerializedName() + "_bars");
+                    models[tray.ordinal()][mass.ordinal()][fill.ordinal()] = shown == fill
+                            ? chocolateGrinderModel(name, tray, mass, fill)
+                            : models[tray.ordinal()][mass.ordinal()][shown.ordinal()];
                 }
             }
         }
         getVariantBuilder(ChocolateMaking.CHOCOLATE_GRINDER.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
                 .modelFile(models[state.getValue(ChocolateGrinderBlock.TRAY).ordinal()][state.getValue(ChocolateGrinderBlock.MASS).ordinal()]
-                        [state.getValue(ChocolateGrinderBlock.FILLED) ? 1 : 0])
+                        [state.getValue(ChocolateGrinderBlock.FILL).ordinal()])
                 .rotationY(yRotation(state.getValue(ChocolateGrinderBlock.FACING)))
                 .build(), ChocolateGrinderBlock.GRINDING);
         simpleBlockItem(ChocolateMaking.CHOCOLATE_GRINDER.get(),
-                models[GrinderTray.BARS.ordinal()][ChocolateGrinderBlock.Mass.DARK.ordinal()][1]);
+                models[GrinderTray.BARS.ordinal()][ChocolateGrinderBlock.Mass.DARK.ordinal()][ChocolateGrinderBlock.Fill.DARK.ordinal()]);
     }
 
-    private ModelFile chocolateGrinderModel(String name, GrinderTray tray, ChocolateGrinderBlock.Mass mass, boolean filled) {
+    private ModelFile chocolateGrinderModel(String name, GrinderTray tray, ChocolateGrinderBlock.Mass mass, ChocolateGrinderBlock.Fill fill) {
         var grinder = models().getBuilder(name)
                 .parent(models().getExistingFile(mcLoc("block/block")))
                 .texture("particle", mcLoc("block/smooth_stone"))
@@ -2954,7 +2962,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         box(grinder, 3.5F, 2, 5, 12.5F, 5.5F, 6.5F, "#basin");
         if (mass != ChocolateGrinderBlock.Mass.NONE) {
             grinder.texture("mass", modLoc(mass == ChocolateGrinderBlock.Mass.DARK ? "block/chocolate_mass" : "block/white_chocolate_mass"));
-            box(grinder, 3.5F, 2, 6.5F, 12.5F, 4, 13.5F, "#mass");
+            box(grinder, 3.5F, 2, 6.5F, 12.5F, 5, 13.5F, "#mass");
         }
         // Two granite wheels on their edges, on an iron axle, and the post that turns them.
         for (float x : new float[] {5, 9}) {
@@ -2999,7 +3007,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                         }
                     })
                     .end();
-            if (filled) {
+            if (fill != ChocolateGrinderBlock.Fill.NONE) {
                 grinder.texture("powder", modLoc("block/cocoa_powder_pile"));
                 box(grinder, 5, 3.5F, 2, 11, 4.5F, 4, "#powder");
                 box(grinder, 6.5F, 4.5F, 2.5F, 9.5F, 5.25F, 3.5F, "#powder");
@@ -3015,8 +3023,12 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                         }
                     })
                     .end();
-            if (filled) {
-                grinder.texture("bars", modLoc("block/chocolate_bars"));
+            if (fill != ChocolateGrinderBlock.Fill.NONE) {
+                grinder.texture("bars", modLoc(switch (fill) {
+                    case MILK -> "block/milk_chocolate_bars";
+                    case WHITE -> "block/white_chocolate_bars";
+                    default -> "block/chocolate_bars";
+                }));
                 for (float x : new float[] {4.5F, 7, 9.5F}) {
                     box(grinder, x, 3, 2, x + 2, 3.75F, 4, "#bars");
                 }

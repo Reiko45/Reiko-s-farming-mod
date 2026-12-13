@@ -69,12 +69,45 @@ public class ChocolateGrinderBlock extends BaseEntityBlock {
     public static final EnumProperty<GrinderTray> TRAY = EnumProperty.create("tray", GrinderTray.class);
     /** What's between the wheels: nothing, ground cocoa or melted cocoa butter. */
     public static final EnumProperty<Mass> MASS = EnumProperty.create("mass", Mass.class);
-    /** Whether something is waiting in the tray. */
-    public static final BooleanProperty FILLED = BooleanProperty.create("filled");
+    /** What's waiting in the tray: nothing, cocoa or dark chocolate, milk chocolate or white chocolate. */
+    public static final EnumProperty<Fill> FILL = EnumProperty.create("fill", Fill.class);
     /** Whether a windmill or water wheel is turning it, for the cocoa dust. */
     public static final BooleanProperty GRINDING = BooleanProperty.create("grinding");
     private static final VoxelShape SHAPE = box(1, 0, 1, 15, 12, 15);
     private static final DustParticleOptions COCOA_DUST = new DustParticleOptions(new Vector3f(0.36F, 0.22F, 0.13F), 0.8F);
+
+    /** What's waiting in the tray, for the colour of the bars in the mold (the sieve shows any of them as a pile of cocoa). */
+    public enum Fill implements StringRepresentable {
+        NONE("none"),
+        DARK("dark"),
+        MILK("milk"),
+        WHITE("white");
+
+        private final String name;
+
+        Fill(String name) {
+            this.name = name;
+        }
+
+        /** How {@code output} looks in the tray. */
+        public static Fill of(ItemStack output) {
+            if (output.isEmpty()) {
+                return NONE;
+            }
+            if (output.is(ChocolateMaking.WHITE_CHOCOLATE.get())) {
+                return WHITE;
+            }
+            if (output.is(ChocolateMaking.DARK_CHOCOLATE.get())) {
+                return DARK;
+            }
+            return output.is(ChocolateMaking.MILK_CHOCOLATE.get()) || output.is(ChocolateMaking.C_CHOCOLATE_BAR) ? MILK : DARK;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return name;
+        }
+    }
 
     /** What's between the wheels. */
     public enum Mass implements StringRepresentable {
@@ -97,7 +130,7 @@ public class ChocolateGrinderBlock extends BaseEntityBlock {
     public ChocolateGrinderBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(TRAY, GrinderTray.COCOA)
-                .setValue(MASS, Mass.NONE).setValue(FILLED, false).setValue(GRINDING, false));
+                .setValue(MASS, Mass.NONE).setValue(FILL, Fill.NONE).setValue(GRINDING, false));
     }
 
     @Override
@@ -107,7 +140,7 @@ public class ChocolateGrinderBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, TRAY, MASS, FILLED, GRINDING);
+        builder.add(FACING, TRAY, MASS, FILL, GRINDING);
     }
 
     @Override

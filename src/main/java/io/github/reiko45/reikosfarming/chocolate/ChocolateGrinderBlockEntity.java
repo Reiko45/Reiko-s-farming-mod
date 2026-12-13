@@ -361,7 +361,7 @@ public class ChocolateGrinderBlockEntity extends BlockEntity {
         }
     }
 
-    /** Shows what's between the wheels (dark cocoa or pale butter) and whether something is waiting in the tray. */
+    /** Shows what's between the wheels (dark cocoa or pale butter) and what's waiting in the tray. */
     private void showContents() {
         BlockState state = getBlockState();
         if (level == null || level.isClientSide() || !state.hasProperty(ChocolateGrinderBlock.MASS)) {
@@ -370,9 +370,9 @@ public class ChocolateGrinderBlockEntity extends BlockEntity {
         ItemStack beans = getBeans();
         ChocolateGrinderBlock.Mass mass = beans.isEmpty() ? ChocolateGrinderBlock.Mass.NONE
                 : beans.is(ChocolateMaking.ROASTED_COCOA) ? ChocolateGrinderBlock.Mass.DARK : ChocolateGrinderBlock.Mass.WHITE;
-        boolean filled = !getOutput().isEmpty();
-        if (state.getValue(ChocolateGrinderBlock.MASS) != mass || state.getValue(ChocolateGrinderBlock.FILLED) != filled) {
-            level.setBlock(worldPosition, state.setValue(ChocolateGrinderBlock.MASS, mass).setValue(ChocolateGrinderBlock.FILLED, filled),
+        ChocolateGrinderBlock.Fill fill = ChocolateGrinderBlock.Fill.of(getOutput());
+        if (state.getValue(ChocolateGrinderBlock.MASS) != mass || state.getValue(ChocolateGrinderBlock.FILL) != fill) {
+            level.setBlock(worldPosition, state.setValue(ChocolateGrinderBlock.MASS, mass).setValue(ChocolateGrinderBlock.FILL, fill),
                     Block.UPDATE_CLIENTS);
         }
     }

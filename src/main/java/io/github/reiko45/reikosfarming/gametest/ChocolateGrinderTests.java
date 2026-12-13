@@ -72,13 +72,13 @@ public final class ChocolateGrinderTests {
         helper.assertTrue(grinder.getButter().is(ChocolateMaking.COCOA_BUTTER.get()) && grinder.getButter().getCount() == 1,
                 "with a cocoa butter running off");
         helper.assertTrue(grinder.getBeans().getCount() == 1, "one bean should be left");
-        helper.assertBlockProperty(GRINDER, ChocolateGrinderBlock.FILLED, true);
+        helper.assertBlockProperty(GRINDER, ChocolateGrinderBlock.FILL, ChocolateGrinderBlock.Fill.DARK);
         helper.assertTrue(grinder.turnByHand() == ChocolateGrinderBlockEntity.Grind.NOT_ENOUGH, "one bean isn't a batch");
 
         // An empty hand takes the cocoa, then the butter.
         helper.useBlock(GRINDER, player);
         helper.assertTrue(player.getInventory().countItem(cocoaPowder()) == 2 && grinder.getOutput().isEmpty(), "the cocoa comes out first");
-        helper.assertBlockProperty(GRINDER, ChocolateGrinderBlock.FILLED, false);
+        helper.assertBlockProperty(GRINDER, ChocolateGrinderBlock.FILL, ChocolateGrinderBlock.Fill.NONE);
         helper.useBlock(GRINDER, player);
         helper.assertTrue(player.getInventory().countItem(ChocolateMaking.COCOA_BUTTER.get()) == 1 && grinder.getButter().isEmpty(),
                 "then the cocoa butter");
@@ -104,6 +104,7 @@ public final class ChocolateGrinderTests {
         helper.assertTrue(grind(grinder) == ChocolateGrinderBlockEntity.Grind.GROUND, "beans and sugar should grind");
         helper.assertTrue(grinder.getOutput().is(ChocolateMaking.DARK_CHOCOLATE.get()) && grinder.getOutput().getCount() == 2,
                 "with no milk, two Dark Chocolate, got " + grinder.getOutput());
+        helper.assertBlockProperty(GRINDER, ChocolateGrinderBlock.FILL, ChocolateGrinderBlock.Fill.DARK);
         helper.assertTrue(grinder.getSweetener().getCount() == 15 && grinder.getButter().isEmpty(), "a sugar used, and no butter in the mold");
         grinder.takeOutput();
 
@@ -115,6 +116,7 @@ public final class ChocolateGrinderTests {
         helper.assertTrue(grind(grinder) == ChocolateGrinderBlockEntity.Grind.GROUND, "milk chocolate should grind");
         helper.assertTrue(grinder.getOutput().is(milkChocolate()) && grinder.getOutput().getCount() == 3,
                 "with milk, three milk chocolate bars, got " + grinder.getOutput());
+        helper.assertBlockProperty(GRINDER, ChocolateGrinderBlock.FILL, ChocolateGrinderBlock.Fill.MILK);
         helper.assertTrue(grinder.getMilk() == ChocolateGrinderBlockEntity.MILK_CAPACITY - ChocolateGrinderBlockEntity.MILK_BOTTLE,
                 "a bottle's worth of milk used, " + grinder.getMilk());
         helper.succeed();
@@ -138,6 +140,7 @@ public final class ChocolateGrinderTests {
         helper.assertTrue(grind(grinder) == ChocolateGrinderBlockEntity.Grind.GROUND, "it should grind");
         helper.assertTrue(grinder.getOutput().is(ChocolateMaking.WHITE_CHOCOLATE.get()) && grinder.getOutput().getCount() == 2,
                 "two White Chocolate, got " + grinder.getOutput());
+        helper.assertBlockProperty(GRINDER, ChocolateGrinderBlock.FILL, ChocolateGrinderBlock.Fill.WHITE);
         helper.assertTrue(grinder.getMilk() == 0 && grinder.getSweetener().isEmpty(), "the milk and sugar used up");
 
         // The tray won't take another kind on top of what's waiting.
