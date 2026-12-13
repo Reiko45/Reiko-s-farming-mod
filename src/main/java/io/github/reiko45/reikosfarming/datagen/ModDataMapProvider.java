@@ -10,6 +10,7 @@ import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -111,6 +112,16 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(CornDrying.CORNBREAD, new Compostable(0.85F), false);
         compostables.add(CornDrying.POPCORN, new Compostable(0.85F), false);
         compostables.add(CornDrying.CARAMEL_CORN, new Compostable(0.85F), false);
+        // The other malts like Malt, yeast like a seed; rice like wheat seeds, steamed rice and koji like bread.
+        compostables.add(Brewing.ROASTED_MALT, new Compostable(0.3F), false);
+        compostables.add(Brewing.BLACK_MALT, new Compostable(0.3F), false);
+        compostables.add(Brewing.WHEAT_MALT, new Compostable(0.3F), false);
+        compostables.add(Brewing.BREWERS_YEAST, new Compostable(0.3F), false);
+        compostables.add(Brewing.LAGER_YEAST, new Compostable(0.3F), false);
+        compostables.add(SakeBrewing.RICE, new Compostable(0.3F), false);
+        compostables.add(SakeBrewing.STEAMED_RICE, new Compostable(0.85F), false);
+        compostables.add(SakeBrewing.KOJI_STARTER, new Compostable(0.85F), false);
+        compostables.add(SakeBrewing.KOJI_RICE, new Compostable(0.85F), false);
         // Manure always composts, like a cake. In a Turning Bin it heats the batch too.
         compostables.add(Composting.MANURE, new Compostable(1.0F), false);
 

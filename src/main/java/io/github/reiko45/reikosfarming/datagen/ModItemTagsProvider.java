@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
@@ -438,21 +439,59 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.CROPS).addTag(hops);
         tag(Vineyard.PLANTS_HOPS).addTag(hops);
         tag(Brewing.BREWING_HOPS).addTag(hops);
-        tag(Brewing.BREWING_MALTS).add(Brewing.MALT.get());
+        tag(Brewing.BREWING_MALTS).add(Brewing.MALT.get()).addTag(Brewing.ROASTED_MALTS).addTag(Brewing.BLACK_MALTS)
+                .addTag(Brewing.WHEAT_MALTS);
+        tag(Brewing.ROASTED_MALTS).add(Brewing.ROASTED_MALT.get());
+        tag(Brewing.BLACK_MALTS).add(Brewing.BLACK_MALT.get());
+        tag(Brewing.WHEAT_MALTS).add(Brewing.WHEAT_MALT.get());
+        tag(Brewing.YEASTS_TAG).add(Brewing.BREWERS_YEAST.get(), Brewing.LAGER_YEAST.get());
         // Wheat sprouts for malt, and so do HarvestCraft's barley, oats and rye.
         tag(Brewing.MALTING_GRAINS).addTag(Tags.Items.CROPS_WHEAT)
                 .addOptionalTag(ModTags.Items.crop("barley").location())
                 .addOptionalTag(ModTags.Items.crop("oats").location())
                 .addOptionalTag(ModTags.Items.crop("rye").location());
-        tag(Brewing.ALES).add(Brewing.ALE.get(), Brewing.AGED_ALE.get());
-        tag(common("drinks/ale")).addTag(Brewing.ALES);
+        // Every beer is in this mod's ales and beers, and in a shared drink tag of its own style; c:drinks/beer holds them all.
+        var ales = tag(Brewing.ALES).add(Brewing.ALE.get(), Brewing.AGED_ALE.get());
+        Brewing.BEERS.forEach(beer -> ales.add(beer.get()));
+        tag(Brewing.BEERS_TAG).addTag(Brewing.ALES);
+        tag(common("drinks/beer")).addTag(Brewing.BEERS_TAG);
+        tag(common("drinks/ale")).add(Brewing.ALE.get(), Brewing.AGED_ALE.get());
+        tag(common("drinks/lager")).add(Brewing.LAGER.get(), Brewing.AGED_LAGER.get(), Brewing.DARK_LAGER.get(), Brewing.AGED_DARK_LAGER.get(),
+                Brewing.BLACK_LAGER.get(), Brewing.AGED_BLACK_LAGER.get());
+        tag(common("drinks/wheat_beer")).add(Brewing.WHEAT_BEER.get(), Brewing.AGED_WHEAT_BEER.get());
+        tag(common("drinks/porter")).add(Brewing.PORTER.get(), Brewing.AGED_PORTER.get());
+        tag(common("drinks/stout")).add(Brewing.STOUT.get(), Brewing.AGED_STOUT.get());
         tag(Tags.Items.DRINKS).addTag(Brewing.ALES);
-        tag(ModTags.Items.CRATE_STORABLE).add(Brewing.SPROUTED_GRAIN.get(), Brewing.MALT.get(), Brewing.SPENT_GRAIN.get());
+        tag(ModTags.Items.CRATE_STORABLE).add(Brewing.SPROUTED_GRAIN.get(), Brewing.MALT.get(), Brewing.SPENT_GRAIN.get(),
+                Brewing.ROASTED_MALT.get(), Brewing.BLACK_MALT.get(), Brewing.WHEAT_MALT.get(), Brewing.BREWERS_YEAST.get(),
+                Brewing.LAGER_YEAST.get());
         // Mead ferments from honey bottles (and any other mod's honey) and joins the shared drink tags.
         tag(Brewing.MEAD_HONEYS).add(Items.HONEY_BOTTLE).addOptionalTag(common("honey").location());
         tag(Brewing.MEADS).add(Brewing.MEAD.get(), Brewing.AGED_MEAD.get());
         tag(common("drinks/mead")).addTag(Brewing.MEADS);
         tag(Tags.Items.DRINKS).addTag(Brewing.MEADS);
+        sake();
+    }
+
+    /**
+     * Rice, koji, rice wine and sake. Rice joins HarvestCraft's rice tags (its rice and ours steam alike), is its own seed like
+     * corn, and the drinks get shared tags of their own. Rice wine and sake stay out of this mod's wines, which distil into brandy.
+     */
+    private void sake() {
+        var rice = ModTags.Items.crop("rice");
+        tag(rice).add(SakeBrewing.RICE.get());
+        tag(Tags.Items.CROPS).addTag(rice);
+        tag(common("grain/rice")).add(SakeBrewing.RICE.get());
+        tag(ModTags.Items.GRAIN).addTag(common("grain/rice"));
+        tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(SakeBrewing.RICE.get());
+        tag(SakeBrewing.STEAMING_RICE).addTag(rice);
+        tag(SakeBrewing.KOJI_STARTERS).add(SakeBrewing.KOJI_STARTER.get(), SakeBrewing.KOJI_RICE.get());
+        tag(SakeBrewing.SAKES).add(SakeBrewing.RICE_WINE.get(), SakeBrewing.SAKE.get(), SakeBrewing.AGED_SAKE.get());
+        tag(common("drinks/rice_wine")).add(SakeBrewing.RICE_WINE.get());
+        tag(common("drinks/sake")).add(SakeBrewing.SAKE.get(), SakeBrewing.AGED_SAKE.get());
+        tag(Tags.Items.DRINKS).addTag(SakeBrewing.SAKES);
+        tag(Tags.Items.FOODS).add(SakeBrewing.STEAMED_RICE.get());
+        tag(ModTags.Items.CRATE_STORABLE).add(SakeBrewing.STEAMED_RICE.get(), SakeBrewing.KOJI_STARTER.get(), SakeBrewing.KOJI_RICE.get());
     }
 
     /** What roasts and grinds into cocoa and chocolate, and HarvestCraft's tags its desserts ask for. */
@@ -642,6 +681,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         chillable.addTag(Tags.Items.DRINKS_JUICE).addTag(Tags.Items.DRINKS_MILK).addTag(Tags.Items.DRINKS_HONEY)
                 .addTag(common("drinks/wine")).addTag(common("drinks/ale")).addTag(common("drinks/mead")).addTag(common("drinks/brandy"))
                 .addTag(common("drinks/schnapps")).addTag(common("drinks/whiskey"))
+                .addTag(common("drinks/beer")).addTag(common("drinks/rice_wine")).addTag(common("drinks/sake"))
                 .addTag(TeaAndCoffee.TEA_DRINKS).addTag(TeaAndCoffee.COFFEE_DRINKS)
                 .add(Drying.HERBAL_TEA.get(), HerbDrying.CHAMOMILE_TEA.get())
                 .addOptionalTag(common("juices").location()).addOptionalTag(common("sodas").location());

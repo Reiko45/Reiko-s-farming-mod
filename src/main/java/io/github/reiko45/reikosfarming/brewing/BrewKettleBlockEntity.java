@@ -26,8 +26,9 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 /**
  * What's in a Brew Kettle: up to a bucket of water, Malt and Hops waiting to go in, the Spent Grain it left, and, once
  * a batch has boiled, a bucket of wort. Over a fire, a bucket of water, {@value #MALT_PER_BATCH} Malt and
- * {@value #HOPS_PER_BATCH} Hops boil into a bucket of wort in {@code brewKettleTime} ticks. The wort waits in the kettle
- * until it's scooped out with a bucket, or runs into an Ale Cask standing beside the kettle.
+ * {@value #HOPS_PER_BATCH} Hops boil into a bucket of wort in {@code brewKettleTime} ticks. The malt picks the wort
+ * ({@link Wort#ofMalt}): plain Malt boils pale wort, Wheat Malt wheat wort, Roasted Malt dark wort and Black Malt black wort.
+ * The wort waits in the kettle until it's scooped out with a bucket, or runs into an Ale Cask standing beside the kettle.
  */
 public class BrewKettleBlockEntity extends BlockEntity {
     public static final int MALT = 0;
@@ -70,6 +71,8 @@ public class BrewKettleBlockEntity extends BlockEntity {
     private int water;
     /** Whether a bucket of wort is waiting in the kettle. */
     private boolean wort;
+    /** What kind of wort is waiting, or boiled last. */
+    private Wort wortKind = Wort.PALE;
     /** How long the batch has boiled, in ticks. */
     private int progress;
     private int clock;
@@ -92,6 +95,11 @@ public class BrewKettleBlockEntity extends BlockEntity {
 
     public boolean hasWort() {
         return wort;
+    }
+
+    /** The kind of wort waiting in the kettle (or boiled last). */
+    public Wort getWortKind() {
+        return wortKind;
     }
 
     public ItemStack getMalt() {
@@ -263,6 +271,7 @@ public class BrewKettleBlockEntity extends BlockEntity {
         }
         progress = 0;
         water -= WATER_PER_BATCH;
+        wortKind = Wort.ofMalt(getMalt());
         items.extractItem(MALT, MALT_PER_BATCH, false);
         items.extractItem(HOPS, HOPS_PER_BATCH, false);
         items.insertItem(SPENT, new ItemStack(Brewing.SPENT_GRAIN.get()), false);
@@ -289,7 +298,7 @@ public class BrewKettleBlockEntity extends BlockEntity {
         }
         for (Direction side : Direction.Plane.HORIZONTAL) {
             BlockPos next = worldPosition.relative(side);
-            if (level.isLoaded(next) && level.getBlockEntity(next) instanceof AleCaskBlockEntity cask && cask.addWort()) {
+            if (level.isLoaded(next) && level.getBlockEntity(next) instanceof AleCaskBlockEntity cask && cask.addWort(wortKind)) {
                 wort = false;
                 changed(false);
                 level.playSound(null, next, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8F, 0.9F);
@@ -333,7 +342,7 @@ public class BrewKettleBlockEntity extends BlockEntity {
         if (!state.hasProperty(BrewKettleBlock.LOOK)) {
             return;
         }
-        BrewKettleBlock.Look look = wort ? BrewKettleBlock.Look.WORT
+        BrewKettleBlock.Look look = wort ? BrewKettleBlock.Look.of(wortKind)
                 : water == 0 ? BrewKettleBlock.Look.EMPTY
                 : boiling ? BrewKettleBlock.Look.MASH : BrewKettleBlock.Look.WATER;
         BlockState updated = state.setValue(BrewKettleBlock.LOOK, look).setValue(BrewKettleBlock.BOILING, boiling);
@@ -353,6 +362,7 @@ public class BrewKettleBlockEntity extends BlockEntity {
         tag.put("Items", items.serializeNBT(registries));
         tag.putInt("Water", water);
         tag.putBoolean("Wort", wort);
+        tag.putString("WortKind", wortKind.getSerializedName());
         tag.putInt("Progress", progress);
     }
 
@@ -362,6 +372,7 @@ public class BrewKettleBlockEntity extends BlockEntity {
         items.deserializeNBT(registries, tag.getCompound("Items"));
         water = tag.getInt("Water");
         wort = tag.getBoolean("Wort");
+        wortKind = Wort.byName(tag.getString("WortKind"));
         progress = tag.getInt("Progress");
     }
 

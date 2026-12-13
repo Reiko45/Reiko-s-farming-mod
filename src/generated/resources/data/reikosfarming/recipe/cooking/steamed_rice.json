@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": {
+    "tag": "reikosfarming:steaming_rice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:steamed_rice"
+  }
+}

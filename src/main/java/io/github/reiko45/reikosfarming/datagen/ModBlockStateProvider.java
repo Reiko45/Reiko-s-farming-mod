@@ -80,6 +80,10 @@ import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.corn.CornCribBlock;
 import io.github.reiko45.reikosfarming.corn.CornCropBlock;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.brewing.Brew;
+import io.github.reiko45.reikosfarming.sake.KojiTrayBlock;
+import io.github.reiko45.reikosfarming.sake.RiceCropBlock;
+import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.coldframe.ColdFrameBlock;
 import io.github.reiko45.reikosfarming.coldframe.ColdFrames;
 import io.github.reiko45.reikosfarming.soy.SoybeanCropBlock;
@@ -410,6 +414,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         cornCrop();
         cornCrib();
         coldFrame();
+        riceCrop();
+        kojiTray();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -1744,7 +1750,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
 
     /**
      * Brew Kettle: a deep copper pot with a rolled rim, a spout at the front and a lug on each side, to sit on a campfire.
-     * What's in it shows: clear water, the cloudy mash while it boils, or dark amber wort.
+     * What's in it shows: clear water, the cloudy mash while it boils, or the wort: amber, cloudy gold from wheat, deep brown
+     * from roasted malt or near black from black malt.
      */
     private void brewKettle() {
         Map<BrewKettleBlock.Look, ModelFile> looks = new HashMap<>();
@@ -1758,7 +1765,10 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                     .texture("iron", mcLoc("block/anvil"))
                     .texture("water", modLoc("block/brew_kettle_water"))
                     .texture("mash", modLoc("block/brew_kettle_mash"))
-                    .texture("wort", modLoc("block/brew_kettle_wort"));
+                    .texture("wort", modLoc("block/brew_kettle_wort"))
+                    .texture("wheat_wort", modLoc("block/brew_kettle_wheat_wort"))
+                    .texture("dark_wort", modLoc("block/brew_kettle_dark_wort"))
+                    .texture("black_wort", modLoc("block/brew_kettle_black_wort"));
             kettle.element().from(3, 0, 3).to(13, 1, 13)
                     .allFaces((side, face) -> {
                         face.texture(side == Direction.UP ? "#inside" : "#copper");
@@ -1785,6 +1795,9 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 case WATER -> "#water";
                 case MASH -> "#mash";
                 case WORT -> "#wort";
+                case WHEAT_WORT -> "#wheat_wort";
+                case DARK_WORT -> "#dark_wort";
+                case BLACK_WORT -> "#black_wort";
                 default -> null;
             };
             if (surface != null) {
@@ -1802,28 +1815,41 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     /**
      * Ale Cask: a barrel lying on its side on a spruce cradle, its head facing out with a brass tap near the bottom. The
      * staves are vanilla's barrel side turned to run along the cask, the head vanilla's barrel top. A brewer's chalk mark
-     * on the head shows how far along the ale is: none when it's empty, a wavy line while it ferments, one cross for ale
-     * and two for aged ale.
+     * on the head shows how far along it is: none when it's empty, a wavy line while it ferments (or rice wine settles), then
+     * the brew's own mark once it's ready, and two of them once it has aged: a cross for ale, a honeycomb cell for mead, a
+     * snowflake for lager, an ear of wheat for wheat beer, a triangle for porter, a diamond for stout, a square for dark lager,
+     * a full circle for black lager and a gate for sake.
      */
     private void aleCask() {
-        Map<AleCaskBlock.Stage, ModelFile> stages = new HashMap<>();
-        for (AleCaskBlock.Stage stage : AleCaskBlock.Stage.values()) {
-            String chalk = stage == AleCaskBlock.Stage.EMPTY ? null : "block/ale_cask_chalk_" + stage.getSerializedName();
-            stages.put(stage, cask(stage == AleCaskBlock.Stage.EMPTY ? "ale_cask" : "ale_cask_" + stage.getSerializedName(),
-                    mcLoc("block/barrel_side"), mcLoc("block/barrel_top"), mcLoc("block/spruce_planks"), mcLoc("block/gold_block"), chalk));
+        ModelFile empty = aleCaskModel("ale_cask", null);
+        ModelFile fermenting = aleCaskModel("ale_cask_fermenting", "block/ale_cask_chalk_fermenting");
+        Map<Brew, ModelFile> ready = new HashMap<>();
+        Map<Brew, ModelFile> aged = new HashMap<>();
+        for (Brew brew : Brew.values()) {
+            // Ale keeps the names it always had (ale_cask_ale, ale_cask_aged); the others are named for the brew.
+            String readyName = brew == Brew.ALE ? "ale" : brew.getSerializedName();
+            String agedName = brew == Brew.ALE ? "aged" : brew.getSerializedName() + "_aged";
+            ready.put(brew, aleCaskModel("ale_cask_" + readyName, "block/ale_cask_chalk_" + readyName));
+            aged.put(brew, aleCaskModel("ale_cask_" + agedName, "block/ale_cask_chalk_" + agedName));
         }
-        // Mead gets a honeycomb cell in chalk while it ages, and two once it's aged. Mead never ferments in the cask, so the
-        // other stages look as they do with ale.
-        Map<AleCaskBlock.Stage, ModelFile> meadStages = new HashMap<>(stages);
-        meadStages.put(AleCaskBlock.Stage.ALE, cask("ale_cask_mead", mcLoc("block/barrel_side"), mcLoc("block/barrel_top"),
-                mcLoc("block/spruce_planks"), mcLoc("block/gold_block"), "block/ale_cask_chalk_mead"));
-        meadStages.put(AleCaskBlock.Stage.AGED, cask("ale_cask_mead_aged", mcLoc("block/barrel_side"), mcLoc("block/barrel_top"),
-                mcLoc("block/spruce_planks"), mcLoc("block/gold_block"), "block/ale_cask_chalk_mead_aged"));
-        getVariantBuilder(Brewing.ALE_CASK.get()).forAllStates(state -> ConfiguredModel.builder()
-                .modelFile((state.getValue(AleCaskBlock.MEAD) ? meadStages : stages).get(state.getValue(AleCaskBlock.STAGE)))
-                .rotationY(yRotation(state.getValue(AleCaskBlock.FACING)))
-                .build());
-        simpleBlockItem(Brewing.ALE_CASK.get(), stages.get(AleCaskBlock.Stage.ALE));
+        getVariantBuilder(Brewing.ALE_CASK.get()).forAllStates(state -> {
+            Brew brew = state.getValue(AleCaskBlock.BREW);
+            ModelFile model = switch (state.getValue(AleCaskBlock.STAGE)) {
+                case EMPTY -> empty;
+                case FERMENTING -> fermenting;
+                case ALE -> ready.get(brew);
+                case AGED -> aged.get(brew);
+            };
+            return ConfiguredModel.builder()
+                    .modelFile(model)
+                    .rotationY(yRotation(state.getValue(AleCaskBlock.FACING)))
+                    .build();
+        });
+        simpleBlockItem(Brewing.ALE_CASK.get(), ready.get(Brew.ALE));
+    }
+
+    private ModelFile aleCaskModel(String name, @Nullable String chalk) {
+        return cask(name, mcLoc("block/barrel_side"), mcLoc("block/barrel_top"), mcLoc("block/spruce_planks"), mcLoc("block/gold_block"), chalk);
     }
 
     /**
@@ -3327,6 +3353,69 @@ public final class ModBlockStateProvider extends BlockStateProvider {
             case WEST -> new float[] {z1, 16 - hi, z2, 16 - lo};
             case EAST -> new float[] {16 - z2, 16 - hi, 16 - z1, 16 - lo};
         };
+    }
+
+    /** Rice in the field: eight ages drawn in four stages (a sprout, a green tuft, tall leaves heading out, golden drooping heads). */
+    private void riceCrop() {
+        getVariantBuilder(SakeBrewing.RICE_CROP.get()).forAllStates(state -> {
+            String stage = "rice_stage" + RiceCropBlock.stage(state.getValue(CropBlock.AGE));
+            return ConfiguredModel.builder()
+                    .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
+                    .build();
+        });
+    }
+
+    /**
+     * Koji Tray: a shallow tray of stripped spruce boards with a raised rim and a batten under each end. On it lies a layer of
+     * steamed rice, the rice under a draped cotton cloth (folded over at the front) while the mold grows, or the fluffy white
+     * koji once it has.
+     */
+    private void kojiTray() {
+        Map<KojiTrayBlock.Look, ModelFile> looks = new HashMap<>();
+        for (KojiTrayBlock.Look look : KojiTrayBlock.Look.values()) {
+            var tray = models().getBuilder(look == KojiTrayBlock.Look.EMPTY ? "koji_tray" : "koji_tray_" + look.getSerializedName())
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", mcLoc("block/stripped_spruce_log"))
+                    .texture("wood", mcLoc("block/stripped_spruce_log"))
+                    .texture("rim", mcLoc("block/spruce_planks"))
+                    .texture("rice", modLoc("block/koji_tray_rice"))
+                    .texture("koji", modLoc("block/koji_tray_koji"))
+                    .texture("cloth", modLoc("block/koji_tray_cloth"));
+            // Two battens under the ends, the floor boards, and a rim round the edge.
+            box(tray, 1, 0, 2, 15, 0.5F, 4, "#rim");
+            box(tray, 1, 0, 12, 15, 0.5F, 14, "#rim");
+            box(tray, 1, 0.5F, 1, 15, 1.5F, 15, "#wood");
+            box(tray, 1, 1.5F, 1, 15, 3, 2, "#rim");
+            box(tray, 1, 1.5F, 14, 15, 3, 15, "#rim");
+            box(tray, 1, 1.5F, 2, 2, 3, 14, "#rim");
+            box(tray, 14, 1.5F, 2, 15, 3, 14, "#rim");
+            switch (look) {
+                case RICE -> tray.element().from(2, 1.5F, 2).to(14, 2.5F, 14)
+                        .face(Direction.UP).texture("#rice").end()
+                        .end();
+                case KOJI -> tray.element().from(2, 1.5F, 2).to(14, 3, 14)
+                        .face(Direction.UP).texture("#koji").end()
+                        .end();
+                case COVERED -> {
+                    // The rice, a cloth over it, hanging down over the rim at the sides and folded back at the front.
+                    tray.element().from(2, 1.5F, 2).to(14, 2.5F, 14).face(Direction.UP).texture("#rice").end().end();
+                    tray.element().from(1, 3, 1).to(15, 3.5F, 15)
+                            .allFaces((side, face) -> face.texture("#cloth"))
+                            .end();
+                    box(tray, 0.75F, 1.75F, 2, 1, 3.5F, 14, "#cloth");
+                    box(tray, 15, 1.75F, 2, 15.25F, 3.5F, 14, "#cloth");
+                    box(tray, 2, 3.5F, 1, 14, 4, 3.5F, "#cloth");
+                }
+                default -> {
+                }
+            }
+            looks.put(look, tray);
+        }
+        getVariantBuilder(SakeBrewing.KOJI_TRAY.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(looks.get(state.getValue(KojiTrayBlock.LOOK)))
+                .rotationY(yRotation(state.getValue(KojiTrayBlock.FACING)))
+                .build());
+        simpleBlockItem(SakeBrewing.KOJI_TRAY.get(), looks.get(KojiTrayBlock.Look.KOJI));
     }
 
     private static int yRotation(Direction side) {

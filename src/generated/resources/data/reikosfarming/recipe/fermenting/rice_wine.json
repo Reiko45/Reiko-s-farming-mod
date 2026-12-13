@@ -1,0 +1,15 @@
+{
+  "type": "reikosfarming:fermenting",
+  "brine": true,
+  "ingredient": {
+    "item": "reikosfarming:steamed_rice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:rice_wine"
+  },
+  "seasoning": {
+    "item": "reikosfarming:koji_rice"
+  },
+  "time": 4800
+}

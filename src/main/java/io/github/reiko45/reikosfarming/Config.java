@@ -535,6 +535,16 @@ public final class Config {
                     "Open sky counts as light 15 by day and by night, so a cellar needs a roof.")
             .defineInRange("caskCellarMaxLight", 7, 0, 15);
 
+    public static final ModConfigSpec.DoubleValue BREWERS_YEAST_SPEED = BUILDER
+            .comment("How many times as fast wort ferments in an Ale Cask with Brewer's Yeast pitched into it, rather than wild yeast.",
+                    "1 makes the yeast only for keeping.")
+            .defineInRange("brewersYeastSpeed", 2.0, 1.0, 16.0);
+
+    public static final ModConfigSpec.BooleanValue LAGER_NEEDS_COLD = BUILDER
+            .comment("Lagers (wort with Lager Yeast pitched into it) ferment and age in an Ale Cask only somewhere cold: in a root",
+                    "cellar, in a snowy biome, or with ice, snow or an Ice Box right beside the cask. Off: anywhere, like ale.")
+            .define("lagerNeedsCold", true);
+
     public static final ModConfigSpec.IntValue STILL_TIME = BUILDER
             .comment("Ticks a Copper Still takes to boil wine or mash down into one bottle of spirit (400 is twenty seconds).")
             .defineInRange("stillTime", 400, 1, 72000);
@@ -838,6 +848,16 @@ public final class Config {
     public static final ModConfigSpec.IntValue CHOCOLATE_GRINDER_HAND_TURNS = BUILDER
             .comment("Right-clicks on its crank it takes to grind one batch in a Chocolate Grinder by hand.")
             .defineInRange("chocolateGrinderHandTurns", 8, 1, 64);
+
+    public static final ModConfigSpec.DoubleValue WILD_RICE_CHANCE = BUILDER
+            .comment("Chance that breaking grass or a fern in a swamp, jungle or river biome (biome tag reikosfarming:wild_rice_biomes)",
+                    "drops some Rice to plant (HarvestCraft's rice seed, with HarvestCraft 2 Crops). 0 turns it off.")
+            .defineInRange("wildRiceChance", 0.05, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue KOJI_TRAY_TIME = BUILDER
+            .comment("Ticks the koji mold takes to grow through the Steamed Rice in a Koji Tray (2400 is two minutes). It grows only in",
+                    "the dark, at mushroomMaxLight or darker.")
+            .defineInRange("kojiTrayTime", 2400, 1, 240000);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

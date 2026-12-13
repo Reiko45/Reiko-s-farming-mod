@@ -49,6 +49,7 @@ import io.github.reiko45.reikosfarming.pasta.PastaCutter;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.coldframe.ColdFrames;
 import io.github.reiko45.reikosfarming.soy.TofuMold;
 import io.github.reiko45.reikosfarming.soy.TofuPressingRecipe;
@@ -624,6 +625,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         teaAndCoffee(output);
         canePressing(output);
         brewing(output);
+        beerStyles(output);
+        sake(output);
         spiceGarden(output);
         herbDrying(output);
         distilling(output);
@@ -2003,6 +2006,64 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .save(output, ReikosFarming.id("animal_feed_from_spent_grain"));
         // Honey bottles in brine ferment slowly, like wine, into a bottle of Mead each; it ages in an Ale Cask.
         ferment(output, "mead", Ingredient.of(Brewing.MEAD_HONEYS), null, true, WINE_TIME, Brewing.MEAD.get());
+    }
+
+    /**
+     * The other beers: Malt roasted once into Roasted Malt and again into Black Malt, Malt and wheat mixed into Wheat Malt,
+     * and Lager Yeast from Brewer's Yeast taken to the cold. Brewer's Yeast itself is skimmed off a cask of ale.
+     */
+    private static void beerStyles(RecipeOutput output) {
+        // Malt roasts brown in a furnace, a smoker or over a campfire, and black if it's roasted again.
+        cook(output, "roasted_malt", Ingredient.of(Brewing.MALT.get()), Brewing.ROASTED_MALT.get(), 0.1F, has(Brewing.MALT.get()));
+        cook(output, "black_malt", Ingredient.of(Brewing.ROASTED_MALT.get()), Brewing.BLACK_MALT.get(), 0.1F, has(Brewing.ROASTED_MALT.get()));
+        // Half malt, half wheat, as a wheat beer's mash is.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Brewing.WHEAT_MALT.get(), 2)
+                .requires(Brewing.MALT.get())
+                .requires(Tags.Items.CROPS_WHEAT)
+                .unlockedBy("has_malt", has(Brewing.MALT.get()))
+                .save(output);
+        // Brewer's Yeast kept cold turns into Lager Yeast.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Brewing.LAGER_YEAST.get())
+                .requires(Brewing.BREWERS_YEAST.get())
+                .requires(Ingredient.of(Items.SNOWBALL, Items.ICE, Items.PACKED_ICE, Items.BLUE_ICE))
+                .unlockedBy("has_brewers_yeast", has(Brewing.BREWERS_YEAST.get()))
+                .save(output);
+    }
+
+    /**
+     * Rice, koji and sake: rice steamed in a furnace, a smoker or over a campfire, the Koji Starter, the Koji Tray, Rice Wine in
+     * the Fermentation Crock (it settles into Sake in an Ale Cask, see AleCaskBlockEntity), and rice wine soured into vinegar,
+     * HarvestCraft's with Food Core.
+     */
+    private static void sake(RecipeOutput output) {
+        var hasRice = has(SakeBrewing.STEAMING_RICE);
+        var hasSteamedRice = has(SakeBrewing.STEAMED_RICE.get());
+        cook(output, "steamed_rice", Ingredient.of(SakeBrewing.STEAMING_RICE), SakeBrewing.STEAMED_RICE.get(), 0.35F, hasRice);
+        // A brown mushroom's spores on a little steamed rice start the koji.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, SakeBrewing.KOJI_STARTER.get())
+                .requires(SakeBrewing.STEAMED_RICE.get())
+                .requires(Items.BROWN_MUSHROOM)
+                .unlockedBy("has_steamed_rice", hasSteamedRice)
+                .save(output);
+        // A shallow tray of wooden slabs, with a cloth to lay over the rice.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, SakeBrewing.KOJI_TRAY_ITEM.get())
+                .pattern(" C ")
+                .pattern("SSS")
+                .define('C', ItemTags.WOOL_CARPETS)
+                .define('S', ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_steamed_rice", hasSteamedRice)
+                .unlockedBy("has_koji_starter", has(SakeBrewing.KOJI_STARTERS))
+                .save(output);
+        // Steamed rice and a Koji Rice in brine ferment slowly, like wine, into a bottle of Rice Wine for each rice.
+        ferment(output, "rice_wine", Ingredient.of(SakeBrewing.STEAMED_RICE.get()), Ingredient.of(SakeBrewing.KOJI_RICE.get()), true,
+                WINE_TIME, SakeBrewing.RICE_WINE.get());
+        // Rice wine left in the crock sours into rice vinegar, as wine does.
+        var foodCoreLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        Ingredient riceWine = Ingredient.of(SakeBrewing.RICE_WINE.get());
+        ferment(output.withConditions(new NotCondition(foodCoreLoaded)), "vinegar_from_rice_wine", riceWine, null, false, VEGETABLE_TIME,
+                Fermentation.VINEGAR.get());
+        ferment(output.withConditions(foodCoreLoaded), "vinegar_from_rice_wine_harvestcraft", riceWine, null, false, VEGETABLE_TIME,
+                harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "vinegaritem"));
     }
 
     /**

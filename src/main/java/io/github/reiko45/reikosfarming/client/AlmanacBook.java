@@ -210,6 +210,8 @@ public final class AlmanacBook {
         // Rum, vodka and gin, and tequila right after the distillery whose still and casks make them.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.distillery")) + 1, List.of(Component.translatable(KEY + "tools.rum"),
                 Component.translatable(KEY + "tools.vodka_gin"), Component.translatable(KEY + "tools.tequila")));
+        // Sake right after mead: its rice wine ferments in the crock and settles in the Ale Cask.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.mead")) + 1, Component.translatable(KEY + "tools.sake"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

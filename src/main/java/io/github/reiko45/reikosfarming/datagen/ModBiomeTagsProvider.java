@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
@@ -49,5 +50,7 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(FishTraps.WaterKind.OCEAN.biomes()).addTag(BiomeTags.IS_OCEAN).addTag(BiomeTags.IS_BEACH);
         tag(FishTraps.WaterKind.RIVER.biomes()).addTag(BiomeTags.IS_RIVER);
         tag(FishTraps.WaterKind.SWAMP.biomes()).addTag(Tags.Biomes.IS_SWAMP);
+        // Wild rice in the grass of swamps, jungles and riversides.
+        tag(SakeBrewing.WILD_RICE_BIOMES).addTag(Tags.Biomes.IS_SWAMP).addTag(BiomeTags.IS_JUNGLE).addTag(BiomeTags.IS_RIVER);
     }
 }

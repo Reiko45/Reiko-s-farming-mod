@@ -216,7 +216,7 @@ public final class ColdFrameTests {
      * Turns the test area into {@code biome}, runs {@code body}, and turns it back, all within this tick so no other test sees it.
      * The area is widened a cell each way because the game blends biomes at their edges.
      */
-    private static void withBiome(GameTestHelper helper, ResourceKey<Biome> biome, Runnable body) {
+    static void withBiome(GameTestHelper helper, ResourceKey<Biome> biome, Runnable body) {
         ServerLevel level = helper.getLevel();
         BlockPos from = helper.absolutePos(BlockPos.ZERO).offset(-4, -4, -4);
         BlockPos to = helper.absolutePos(new BlockPos(4, 4, 4)).offset(4, 4, 4);
