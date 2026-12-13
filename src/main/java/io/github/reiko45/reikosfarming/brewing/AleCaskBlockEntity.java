@@ -2,7 +2,9 @@ package io.github.reiko45.reikosfarming.brewing;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
+import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
+import io.github.reiko45.reikosfarming.tavern.RareYeast;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -33,6 +35,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * Yeast into it makes it ferment {@code brewersYeastSpeed} times as fast; pitching Lager Yeast instead makes a lager (Lager,
  * Dark Lager or Black Lager), which ferments and ages only somewhere cold ({@link #isCold}). Each bucket of wort that finishes
  * fermenting leaves a yeast behind to skim off for the next batch: Lager Yeast from a lager, Brewer's Yeast from an ale.
+ * Abbey or Heirloom Yeast from the Barkeep ({@link RareYeast}) goes into fermenting wort beside those, and every bottle drawn
+ * off that batch, young or aged, is a quality step (or two) better.
  *
  * <p>Mead from the Fermentation Crock goes in by the bottle, already fermented, and ages into Aged Mead in
  * {@code aleAgingTime} ticks, sped up the same way. More mead can go in while it ages, but it waters the age down: the
@@ -56,6 +60,8 @@ public class AleCaskBlockEntity extends BlockEntity {
     private boolean pitched;
     private int brewersYeast;
     private int lagerYeast;
+    /** Quality steps the rare yeast pitched into the wort adds to each bottle drawn off: 0 for none. */
+    private int yeastSteps;
     private int clock;
 
     public AleCaskBlockEntity(BlockPos pos, BlockState state) {
@@ -95,6 +101,11 @@ public class AleCaskBlockEntity extends BlockEntity {
 
     public int getLagerYeast() {
         return lagerYeast;
+    }
+
+    /** Quality steps the rare yeast pitched into this batch adds to each bottle drawn off: 0 for none. */
+    public int getYeastSteps() {
+        return yeastSteps;
     }
 
     /** Most bottles a cask holds: {@code aleCaskCapacity} buckets' worth. */
@@ -137,6 +148,7 @@ public class AleCaskBlockEntity extends BlockEntity {
             progress = 0;
             brew = Brew.ale(wort);
             pitched = false;
+            yeastSteps = 0;
         }
         stage = AleCaskBlock.Stage.FERMENTING;
         bottles += BOTTLES_PER_BUCKET;
@@ -161,6 +173,7 @@ public class AleCaskBlockEntity extends BlockEntity {
         stage = AleCaskBlock.Stage.ALE;
         brew = Brew.MEAD;
         pitched = false;
+        yeastSteps = 0;
         bottles++;
         changed();
         return true;
@@ -183,6 +196,7 @@ public class AleCaskBlockEntity extends BlockEntity {
         stage = AleCaskBlock.Stage.FERMENTING;
         brew = Brew.SAKE;
         pitched = false;
+        yeastSteps = 0;
         bottles++;
         changed();
         return true;
@@ -230,6 +244,25 @@ public class AleCaskBlockEntity extends BlockEntity {
         return Pitch.PITCHED;
     }
 
+    /**
+     * Pitches a rare yeast into the wort, beside any Brewer's or Lager Yeast: every bottle drawn off this batch will be
+     * {@link RareYeast#steps} better. The caller takes the yeast from the player when it {@link RareYeast.Pitch#PITCHED went in}.
+     */
+    public RareYeast.Pitch pitchRareYeast(RareYeast yeast) {
+        if (stage != AleCaskBlock.Stage.FERMENTING || bottles <= 0 || !brew.isBeer()) {
+            return RareYeast.Pitch.NOTHING_FERMENTING;
+        }
+        if (!yeast.suitsWort()) {
+            return RareYeast.Pitch.WRONG_BATCH;
+        }
+        if (yeastSteps > 0) {
+            return RareYeast.Pitch.ALREADY;
+        }
+        yeastSteps = yeast.steps();
+        changed();
+        return RareYeast.Pitch.PITCHED;
+    }
+
     /** Skims off the yeast waiting in the cask: Brewer's Yeast, then Lager Yeast. Empty if there's none. */
     public List<ItemStack> skimYeast() {
         List<ItemStack> skimmed = new ArrayList<>();
@@ -258,12 +291,14 @@ public class AleCaskBlockEntity extends BlockEntity {
             return ItemStack.EMPTY;
         }
         ItemStack drawn = new ItemStack(stage == AleCaskBlock.Stage.AGED ? brew.aged() : brew.young());
+        drawn = DrinkQuality.withQuality(drawn, DrinkQuality.ofLevel(yeastSteps));
         if (--bottles <= 0) {
             bottles = 0;
             stage = AleCaskBlock.Stage.EMPTY;
             progress = 0;
             brew = Brew.ALE;
             pitched = false;
+            yeastSteps = 0;
         }
         changed();
         return drawn;
@@ -375,7 +410,7 @@ public class AleCaskBlockEntity extends BlockEntity {
     }
 
     public CaskContents contents() {
-        CaskContents contents = new CaskContents(stage, bottles, progress, brew, pitched, brewersYeast, lagerYeast);
+        CaskContents contents = new CaskContents(stage, bottles, progress, brew, pitched, brewersYeast, lagerYeast, yeastSteps);
         return contents.isEmpty() ? CaskContents.EMPTY : contents;
     }
 
@@ -391,6 +426,7 @@ public class AleCaskBlockEntity extends BlockEntity {
         pitched = !dry && contents.pitched();
         brewersYeast = Mth.clamp(contents.brewersYeast(), 0, MAX_YEAST);
         lagerYeast = Mth.clamp(contents.lagerYeast(), 0, MAX_YEAST);
+        yeastSteps = dry ? 0 : Mth.clamp(contents.yeastSteps(), 0, 2);
     }
 
     private void changed() {
@@ -424,6 +460,7 @@ public class AleCaskBlockEntity extends BlockEntity {
         tag.putBoolean("Pitched", pitched);
         tag.putInt("BrewersYeast", brewersYeast);
         tag.putInt("LagerYeast", lagerYeast);
+        tag.putInt("RareYeastSteps", yeastSteps);
     }
 
     @Override
@@ -443,7 +480,7 @@ public class AleCaskBlockEntity extends BlockEntity {
             }
         }
         load(new CaskContents(loaded, tag.getInt("Bottles"), tag.getFloat("Progress"), loadedBrew, tag.getBoolean("Pitched"),
-                tag.getInt("BrewersYeast"), tag.getInt("LagerYeast")));
+                tag.getInt("BrewersYeast"), tag.getInt("LagerYeast"), tag.getInt("RareYeastSteps")));
     }
 
     // --- Keeping the brew in the cask's item when it's broken and placed again
@@ -474,5 +511,6 @@ public class AleCaskBlockEntity extends BlockEntity {
         tag.remove("Pitched");
         tag.remove("BrewersYeast");
         tag.remove("LagerYeast");
+        tag.remove("RareYeastSteps");
     }
 }

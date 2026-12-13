@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -37,6 +38,8 @@ import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
  *       {@link BottleRackBlock Bottle Rack} to age. Their effects last longer, and gold ones are stronger.</li>
  *   <li>Strength ({@link #ALCOHOL}): how many units of alcohol a drink is. They add up as you drink and wear off over time;
  *       past six you're {@link Tipsiness tipsy}, and your view and your steps start to wobble.</li>
+ *   <li>The morning after ({@link Hangovers}): ten units or more at once and you're Hungover once it wears off, or when you
+ *       wake up after sleeping it off, until coffee or a hearty meal puts you right.</li>
  * </ul>
  *
  * <p>It goes by tags, so new drinks join in by being in them: wine, ale, mead, spirits, liqueurs and cocktails, and the
@@ -47,10 +50,16 @@ public final class Drinks {
 
     /** Too much to drink: the view sways and your steps wander, more at each level, with Nausea at the third. */
     public static final DeferredHolder<MobEffect, TipsyEffect> TIPSY = MOB_EFFECTS.register("tipsy", TipsyEffect::new);
+    /** The morning after too much: slower to walk, work and swing until coffee or a hearty meal cures it. */
+    public static final DeferredHolder<MobEffect, HangoverEffect> HANGOVER = MOB_EFFECTS.register("hangover", HangoverEffect::new);
 
     /** How many units of alcohol a player has had that haven't worn off yet. Saved on the player; gone when they die. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Float>> TIPSINESS =
             ModRegistries.ATTACHMENT_TYPES.register("tipsiness",
+                    () -> AttachmentType.builder(() -> 0.0F).serialize(Codec.FLOAT, units -> units > 0.0F).build());
+    /** The most units of alcohol a player has had at once since they were last sober, for {@link Hangovers}. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Float>> HANGOVER_PEAK =
+            ModRegistries.ATTACHMENT_TYPES.register("hangover_peak",
                     () -> AttachmentType.builder(() -> 0.0F).serialize(Codec.FLOAT, units -> units > 0.0F).build());
 
     /** How strong a drink is: {@code {"units": 3}}. A negative number sobers you up (coffee, milk). */
@@ -107,6 +116,8 @@ public final class Drinks {
     public static final TagKey<Item> BEERS = ItemTags.create(ReikosFarming.id("beers"));
     /** Rice wine and sake; in {@link #ALCOHOLIC_DRINKS} and {@link #RACK_DRINKS} when it exists. */
     public static final TagKey<Item> SAKES = ItemTags.create(ReikosFarming.id("sakes"));
+    /** What cures a hangover whatever it fills: coffee. Hearty meals cure it too ({@code heartyMealNutrition}). */
+    public static final TagKey<Item> HANGOVER_CURES = ItemTags.create(ReikosFarming.id("hangover_cures"));
 
     private Drinks() {
     }
@@ -119,6 +130,10 @@ public final class Drinks {
         NeoForge.EVENT_BUS.addListener(DrinkQuality::onFinishUsing);
         NeoForge.EVENT_BUS.addListener(Tipsiness::onFinishUsing);
         NeoForge.EVENT_BUS.addListener(Tipsiness::onPlayerTick);
+        // After Tipsiness has counted what was drunk.
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOW, Hangovers::onFinishUsing);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOW, Hangovers::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(Hangovers::onWakeUp);
     }
 
     /** Hoppers lay bottles down in a Bottle Rack and take out the gold ones. */

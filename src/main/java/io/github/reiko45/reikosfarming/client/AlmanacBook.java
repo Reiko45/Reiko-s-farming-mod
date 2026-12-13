@@ -219,6 +219,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.mead")) + 1, Component.translatable(KEY + "tools.sake"));
         // The winery right after the Fermentation Crock, where its wines, cider and perry ferment.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fermentation_crock")) + 1, Component.translatable(KEY + "tools.winery"));
+        // The Barkeep and the rare yeasts they sell, and hangovers, right after cocktails: the tavern end of the drinks.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.cocktails")) + 1,
+                List.of(Component.translatable(KEY + "tools.barkeep"), Component.translatable(KEY + "tools.hangovers")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

@@ -138,6 +138,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   sign/                       the Farm Sign: block, block entity and reading the rows (CropReading.java)
   client/FarmSignRenderer.java  the produce, counts and growth bar on a Farm Sign's faces
   villager/                   the Grocer villager: job site, profession and offers
+  tavern/                     the Barkeep villager and the rare yeasts they sell
   datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
 src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
@@ -871,6 +872,22 @@ anything else in the tag counts 2). The dots under a drink's name show its stren
 - A unit wears off every 30 seconds (`tipsySoberingTime`). Tea takes 2 units off, coffee 4, a milk
   bottle 3 and a bucket of milk (or goat milk) all of them.
 - `tipsiness` turns it all off; `tipsyWobble` keeps the effect but drops the sway and the Nausea.
+- A night's sleep sobers you right up.
+
+### Hangovers
+
+The morning after too much to drink.
+
+- Have 10 units or more at once (`hangoverUnits`, Tipsy II) and you're Hungover once they've all
+  worn off, or when you wake up after sleeping it off. 18 units or more makes it Hungover II.
+- Hungover, you walk 15% slower, break blocks 20% slower and swing 10% slower (twice that at
+  level II), for 5 minutes (`hangoverTime`).
+- Coffee (anything in `reikosfarming:hangover_cures`) or a hearty meal cures it: food that fills
+  8 hunger or more (`heartyMealNutrition`), such as a steak, a cooked porkchop, rabbit stew, a
+  gold baked potato or most HarvestCraft meals. Milk cures it too, as it cures every effect.
+  Drinks with alcohol in them never count.
+- Sober up early with coffee, tea or milk and you're spared it.
+- `hangovers` turns it off, and there are none with `tipsiness` off.
 
 ### Infusion Jar and liqueurs
 
@@ -908,6 +925,36 @@ A dark oak counter for mixing cocktails.
   how many servings).
 - Recipes: Bar Counter, wooden slabs over planks around a barrel (`SSS` / `PBP` / `PPP`); four
   Cocktail Glasses from four glass (`G G` / ` G ` / ` G `).
+
+### Barkeep villager and rare yeasts
+
+A villager who buys your gold drinks. A villager without a job who finds a **Bar Counter** becomes
+a Barkeep, in a red waistcoat and a long white apron, with a handlebar moustache.
+
+| Level | Buys | Sells |
+| --- | --- | --- |
+| Novice | 1 gold beer or cider for 2 emeralds | 2 Brewer's Yeast for 1 emerald |
+| Apprentice | 1 gold wine, mead or sake for 3 emeralds | Champagne Yeast for 4 emeralds |
+| Journeyman | 1 gold spirit for 4 emeralds | Distiller's Yeast for 4 emeralds |
+| Expert | 1 gold liqueur for 4 emeralds | Abbey Yeast for 6 emeralds |
+| Master | 1 gold cocktail for 5 emeralds | Heirloom Yeast for 16 emeralds |
+
+- Each offer picks its drink at random, so every Barkeep wants different things. Only drinks that
+  can be made in your game come up: no fruit wine of a HarvestCraft fruit without that module, no
+  cocktail whose recipe didn't load. `reikosfarming:barkeep_buys` (every alcoholic drink) narrows
+  it for data packs. Plain and silver drinks don't fill a gold offer.
+- The rare yeasts (`reikosfarming:rare_yeasts`) are only sold by the Barkeep. Right-click a batch
+  with one while it ferments. Each batch takes one, and uses it up.
+  - **Champagne Yeast**: a Fermentation Crock of anything that ferments into a drink with alcohol:
+    wine, sparkling wine, cider, perry, mead, rice wine.
+  - **Distiller's Yeast**: a Fermentation Crock of mash or wash for the Copper Still, so the
+    spirit comes out better too.
+  - **Abbey Yeast**: wort fermenting in an Ale Cask, beside any Brewer's or Lager Yeast. Every
+    bottle drawn off that batch, young or aged, is better. It stays with the cask if it's broken.
+  - **Heirloom Yeast**: any of those batches, two quality stars better.
+- In a crock the batch ferments twice as fast (`rareYeastSpeed`) and comes out a quality star
+  better: plain to silver, silver to gold. A crock emptied early (sneak-click) or broken gives the
+  yeast back.
 
 ### Farmer's Almanac
 

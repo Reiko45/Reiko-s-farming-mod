@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.tavern.Tavern;
 import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
@@ -197,6 +198,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         // The other malts, the yeasts, the other buckets of wort and the other beers; rice, koji, rice wine and sake.
         Brewing.MALTS.forEach(item -> basicItem(item.get()));
         Brewing.YEASTS.forEach(item -> basicItem(item.get()));
+        Tavern.RARE_YEASTS.forEach(item -> basicItem(item.get()));
         Brewing.WORT_BUCKETS.forEach(item -> basicItem(item.get()));
         Brewing.BEERS.forEach(item -> basicItem(item.get()));
         SakeBrewing.GOODS.forEach(item -> basicItem(item.get()));
