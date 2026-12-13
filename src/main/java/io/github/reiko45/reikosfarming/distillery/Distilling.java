@@ -3,6 +3,8 @@ package io.github.reiko45.reikosfarming.distillery;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.caskwood.CaskWood;
+import io.github.reiko45.reikosfarming.caskwood.CaskWoods;
 import io.github.reiko45.reikosfarming.cooking.DrinkItem;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.List;
@@ -75,7 +77,7 @@ public final class Distilling {
     public static final DeferredItem<BlockItem> COPPER_STILL_ITEM = ModRegistries.ITEMS.registerSimpleBlockItem(COPPER_STILL);
 
     public static final DeferredBlock<SpiritCaskBlock> SPIRIT_CASK = ModRegistries.BLOCKS.register("spirit_cask",
-            () -> new SpiritCaskBlock(BlockBehaviour.Properties.of()
+            () -> new SpiritCaskBlock(CaskWood.OAK, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_BROWN)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(2.0F)
@@ -91,7 +93,7 @@ public final class Distilling {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SpiritCaskBlockEntity>> SPIRIT_CASK_BLOCK_ENTITY =
             ModRegistries.BLOCK_ENTITY_TYPES.register("spirit_cask",
-                    () -> BlockEntityType.Builder.of(SpiritCaskBlockEntity::new, SPIRIT_CASK.get()).build(null));
+                    () -> BlockEntityType.Builder.of(SpiritCaskBlockEntity::new, CaskWoods.allCaskBlocks()).build(null));
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<DistillingRecipe>> DISTILLING_TYPE =
             ModRegistries.RECIPE_TYPES.register("distilling", () -> RecipeType.simple(ReikosFarming.id("distilling")));

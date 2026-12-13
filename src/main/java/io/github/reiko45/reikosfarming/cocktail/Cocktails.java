@@ -35,9 +35,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * sugar, honey, eggs, spices and fruit ({@link CocktailRecipe}), shaken with ice from an Ice Box or served warm, garnished
  * with fruit if you like, and poured into Cocktail Glasses.
  *
- * <p>Sixteen are made from what the farm already brews. Thirteen more need rum, vodka, gin, tequila, stout, lager, sparkling
- * wine, cider or sake ({@code c:drinks/rum} and so on), or with HarvestCraft 2 Trees lemons or limes; their recipes only load
- * once those tags have something in them.
+ * <p>Twenty-seven are made from what the farm already brews, eleven of them from its vermouth, sherry, port and absinthe.
+ * Thirteen more need rum, vodka, gin, tequila, stout, lager, sparkling wine, cider or sake ({@code c:drinks/rum} and so on), or
+ * with HarvestCraft 2 Trees lemons or limes; their recipes only load once those tags have something in them.
  *
  * <p>Every cocktail is 3 units of alcohol and has two effects, longer for silver and gold ones.
  */
@@ -108,6 +108,32 @@ public final class Cocktails {
     public static final DeferredItem<DrinkItem> MEAD_PUNCH = farm("mead_punch", MobEffects.HEALTH_BOOST, 2400, MobEffects.REGENERATION, 160);
     /** Maple Liqueur, warm milk and cinnamon. */
     public static final DeferredItem<DrinkItem> MAPLE_NIGHTCAP = farm("maple_nightcap", MobEffects.REGENERATION, 200, MobEffects.DAMAGE_RESISTANCE, 1200);
+
+    // --- From the farm's vermouth, sherry, port and absinthe
+
+    /** Whiskey, Sweet Vermouth and bitters, stirred on ice. */
+    public static final DeferredItem<DrinkItem> MANHATTAN = farm("manhattan", MobEffects.DAMAGE_BOOST, 2400, MobEffects.ABSORPTION, 1200);
+    /** Gin and Dry Vermouth, stirred on ice. */
+    public static final DeferredItem<DrinkItem> MARTINI = farm("martini", MobEffects.NIGHT_VISION, 3600, MobEffects.DAMAGE_RESISTANCE, 1200);
+    /** Gin, Sweet Vermouth and Herb Liqueur, on ice. */
+    public static final DeferredItem<DrinkItem> NEGRONI = farm("negroni", MobEffects.DIG_SPEED, 2400, MobEffects.NIGHT_VISION, 1200);
+    /** Whiskey, Sweet Vermouth and Herb Liqueur, on ice. */
+    public static final DeferredItem<DrinkItem> BOULEVARDIER = farm("boulevardier", MobEffects.DAMAGE_BOOST, 2400, MobEffects.FIRE_RESISTANCE, 2400);
+    /** Sherry and Sweet Vermouth, stirred on ice. */
+    public static final DeferredItem<DrinkItem> ADONIS = farm("adonis", MobEffects.DIG_SPEED, 2400, MobEffects.REGENERATION, 160);
+    /** Sherry, Dry Vermouth and bitters, stirred on ice. */
+    public static final DeferredItem<DrinkItem> BAMBOO = farm("bamboo", MobEffects.DIG_SPEED, 2400, MobEffects.MOVEMENT_SPEED, 1200);
+    /** Sherry, sugar and berries, on crushed ice. */
+    public static final DeferredItem<DrinkItem> SHERRY_COBBLER = farm("sherry_cobbler", MobEffects.MOVEMENT_SPEED, 2400, MobEffects.JUMP, 1200);
+    /** Port, an egg and sugar, shaken with ice. */
+    public static final DeferredItem<DrinkItem> PORT_FLIP = farm("port_flip", MobEffects.HEALTH_BOOST, 2400, MobEffects.REGENERATION, 200);
+    /** Whiskey, a rinse of Absinthe, sugar and bitters, stirred on ice. */
+    public static final DeferredItem<DrinkItem> SAZERAC = farm("sazerac", MobEffects.DAMAGE_BOOST, 2400, MobEffects.NIGHT_VISION, 2400);
+    /** Absinthe topped with sparkling wine. */
+    public static final DeferredItem<DrinkItem> DEATH_IN_THE_AFTERNOON = farm("death_in_the_afternoon", MobEffects.NIGHT_VISION, 3600,
+            MobEffects.MOVEMENT_SPEED, 1200);
+    /** Absinthe with iced water dripped through a sugar cube: it clouds pale green. */
+    public static final DeferredItem<DrinkItem> ABSINTHE_DRIP = farm("absinthe_drip", MobEffects.NIGHT_VISION, 3200, MobEffects.INVISIBILITY, 400);
 
     // --- With rum, vodka, gin, tequila, stout, lager, sparkling wine, cider, sake or lemons
 

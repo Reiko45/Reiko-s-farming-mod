@@ -93,13 +93,17 @@ public class InfusionJarBlockEntity extends BlockEntity {
         return level == null ? List.of() : level.getRecipeManager().getAllRecipesFor(Liqueurs.INFUSING_TYPE.get());
     }
 
-    /** The recipe for what's in the jar now, if there is one. Liqueur that's done steeps no further. */
+    /**
+     * The recipe for what's in the jar now, if there is one. Liqueur that's done steeps no further. With a sweetener in, a recipe
+     * that takes one beats one that doesn't (Sweet Vermouth over Dry).
+     */
     public Optional<InfusingRecipe> currentRecipe() {
         if (finished || getSpirit().isEmpty() || level == null) {
             return Optional.empty();
         }
         InfusingRecipe.Input input = new InfusingRecipe.Input(getSpirit(), getFlavor(), getSweetener());
-        return allRecipes().stream().map(RecipeHolder::value).filter(recipe -> recipe.matches(input, level)).findFirst();
+        List<InfusingRecipe> matching = allRecipes().stream().map(RecipeHolder::value).filter(recipe -> recipe.matches(input, level)).toList();
+        return matching.stream().filter(recipe -> recipe.sweetener().isPresent()).findFirst().or(() -> matching.stream().findFirst());
     }
 
     /** Whether {@code stack} is a spirit that some liqueur is steeped from. */

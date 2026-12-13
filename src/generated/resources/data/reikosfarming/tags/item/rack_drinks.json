@@ -5,6 +5,8 @@
     "#reikosfarming:meads",
     "#reikosfarming:spirits",
     "#reikosfarming:liqueurs",
+    "#reikosfarming:fortified_wines",
+    "#reikosfarming:vermouths",
     {
       "id": "#reikosfarming:ciders",
       "required": false

@@ -1,0 +1,17 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "red",
+  "flavor": {
+    "tag": "reikosfarming:vermouth_herbs"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:sweet_vermouth"
+  },
+  "spirit": {
+    "tag": "reikosfarming:vermouth_bases"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:liqueur_sweeteners"
+  }
+}

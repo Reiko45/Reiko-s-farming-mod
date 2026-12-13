@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "item": "reikosfarming:white_wine"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:fino_sherry"
+  },
+  "seasoning": {
+    "tag": "reikosfarming:fortifying_spirits"
+  },
+  "time": 4800
+}

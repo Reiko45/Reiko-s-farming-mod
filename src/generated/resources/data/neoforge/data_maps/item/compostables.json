@@ -75,6 +75,9 @@
     "reikosfarming:dried_tea_leaves": {
       "chance": 0.3
     },
+    "reikosfarming:dried_wormwood": {
+      "chance": 0.3
+    },
     "reikosfarming:emberroot": {
       "chance": 0.65
     },
@@ -253,6 +256,12 @@
       "chance": 0.3
     },
     "reikosfarming:wheat_malt": {
+      "chance": 0.3
+    },
+    "reikosfarming:wormwood": {
+      "chance": 0.3
+    },
+    "reikosfarming:wormwood_cutting": {
       "chance": 0.3
     }
   }

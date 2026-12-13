@@ -1,0 +1,19 @@
+{
+  "type": "reikosfarming:cocktail",
+  "ice": true,
+  "ingredients": [
+    {
+      "tag": "c:drinks/whiskey"
+    },
+    {
+      "item": "reikosfarming:sweet_vermouth"
+    },
+    {
+      "item": "reikosfarming:herb_liqueur"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:boulevardier"
+  }
+}

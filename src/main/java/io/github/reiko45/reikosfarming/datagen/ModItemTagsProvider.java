@@ -19,6 +19,8 @@ import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.spice.SpiceKind;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
+import io.github.reiko45.reikosfarming.fortified.FortifiedWines;
+import io.github.reiko45.reikosfarming.caskwood.CaskWoods;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
@@ -331,6 +333,38 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         spirits();
         silkAndSoy();
         winery();
+        fortifiedWines();
+    }
+
+    /**
+     * Wormwood, absinthe, the fortified wines and vermouth: what goes into them, and the shared drink tags they're in. Not in
+     * {@code reikosfarming:wines}, so they don't distil into Brandy or sour into vinegar.
+     */
+    private void fortifiedWines() {
+        // Brandy fortifies the wines in the crock; Brandy or Vodka runs over Dried Wormwood into Absinthe; sherry steeps with it
+        // into vermouth. Dried Wormwood is bitters for cocktails, and a gin herb, too.
+        tag(FortifiedWines.FORTIFYING_SPIRITS).addTag(common("drinks/brandy"));
+        tag(FortifiedWines.ABSINTHE_BASES).addTag(common("drinks/brandy")).addTag(common("drinks/vodka"));
+        tag(FortifiedWines.ABSINTHE_HERBS).add(FortifiedWines.DRIED_WORMWOOD.get());
+        tag(FortifiedWines.VERMOUTH_BASES).addTag(FortifiedWines.C_SHERRY);
+        tag(FortifiedWines.VERMOUTH_HERBS).add(FortifiedWines.DRIED_WORMWOOD.get());
+        tag(Spirits.GIN_HERBS).add(FortifiedWines.DRIED_WORMWOOD.get());
+        // The drinks, each in the shared c:drinks tags.
+        tag(FortifiedWines.FORTIFIED_WINES).add(FortifiedWines.RUBY_PORT.get(), FortifiedWines.TAWNY_PORT.get(),
+                FortifiedWines.FINO_SHERRY.get(), FortifiedWines.AMONTILLADO.get(), FortifiedWines.MADEIRA.get(),
+                FortifiedWines.VINTAGE_MADEIRA.get());
+        tag(FortifiedWines.C_PORT).add(FortifiedWines.RUBY_PORT.get(), FortifiedWines.TAWNY_PORT.get());
+        tag(FortifiedWines.C_SHERRY).add(FortifiedWines.FINO_SHERRY.get(), FortifiedWines.AMONTILLADO.get());
+        tag(FortifiedWines.C_MADEIRA).add(FortifiedWines.MADEIRA.get(), FortifiedWines.VINTAGE_MADEIRA.get());
+        tag(FortifiedWines.C_FORTIFIED_WINE).addTag(FortifiedWines.FORTIFIED_WINES);
+        tag(FortifiedWines.VERMOUTHS).add(FortifiedWines.DRY_VERMOUTH.get(), FortifiedWines.SWEET_VERMOUTH.get());
+        tag(FortifiedWines.C_VERMOUTH).addTag(FortifiedWines.VERMOUTHS);
+        tag(Distilling.SPIRITS).add(FortifiedWines.ABSINTHE.get());
+        tag(FortifiedWines.C_ABSINTHE).add(FortifiedWines.ABSINTHE.get());
+        tag(Tags.Items.DRINKS).addTag(FortifiedWines.FORTIFIED_WINES).addTag(FortifiedWines.VERMOUTHS);
+        // Madeira is baked as it ages: only somewhere warm.
+        tag(CaskWoods.AGES_WARM).add(FortifiedWines.MADEIRA.get());
+        tag(ModTags.Items.CRATE_STORABLE).add(FortifiedWines.WORMWOOD.get(), FortifiedWines.DRIED_WORMWOOD.get());
     }
 
     /** The winery's wines, cider and perry, and the juices the Wine Press makes when HarvestCraft 2 doesn't. */
@@ -660,10 +694,10 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
      */
     private void drinks() {
         tag(Drinks.ALCOHOLIC_DRINKS).addTag(Fermentation.WINES).addTag(Brewing.ALES).addTag(Brewing.MEADS).addTag(Distilling.SPIRITS)
-                .addTag(Liqueurs.LIQUEURS).addTag(Cocktails.COCKTAILS)
+                .addTag(Liqueurs.LIQUEURS).addTag(Cocktails.COCKTAILS).addTag(FortifiedWines.FORTIFIED_WINES).addTag(FortifiedWines.VERMOUTHS)
                 .addOptionalTag(Drinks.CIDERS.location()).addOptionalTag(Drinks.BEERS.location()).addOptionalTag(Drinks.SAKES.location());
         tag(Drinks.RACK_DRINKS).addTag(Fermentation.WINES).addTag(Brewing.ALES).addTag(Brewing.MEADS).addTag(Distilling.SPIRITS)
-                .addTag(Liqueurs.LIQUEURS)
+                .addTag(Liqueurs.LIQUEURS).addTag(FortifiedWines.FORTIFIED_WINES).addTag(FortifiedWines.VERMOUTHS)
                 .addOptionalTag(Drinks.CIDERS.location()).addOptionalTag(Drinks.BEERS.location()).addOptionalTag(Drinks.SAKES.location());
 
         // Liqueurs: any spirit, a flavour, and sugar (or Maple Sugar, Molasses) for those that need sweetening.
@@ -693,7 +727,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Cocktails.JUICES).add(Vineyard.GRAPE_JUICE.get(), Vineyard.GREEN_GRAPE_JUICE.get()).addTag(Tags.Items.DRINKS_JUICE)
                 .addOptionalTag(common("juices").location());
         tag(Cocktails.MILK).add(MilkingParlor.MILK_BOTTLE.get(), MilkingParlor.GOAT_MILK_BOTTLE.get()).addTag(Tags.Items.DRINKS_MILK);
-        tag(Cocktails.BITTERS).addTag(Liqueurs.HERB_FLAVORS);
+        tag(Cocktails.BITTERS).addTag(Liqueurs.HERB_FLAVORS).add(FortifiedWines.DRIED_WORMWOOD.get());
         tag(Cocktails.CITRUS).addOptionalTag(ModTags.Items.crop("lemon").location()).addOptionalTag(ModTags.Items.crop("lime").location());
         tag(Cocktails.GARNISHES).add(Items.APPLE, Items.SWEET_BERRIES, Items.GLOW_BERRIES, Items.MELON_SLICE, Vineyard.GRAPES.get(),
                 Vineyard.GREEN_GRAPES.get()).addTag(ModTags.Items.FRUITS).addTag(ModTags.Items.BERRIES).addTag(Cocktails.CITRUS);
@@ -766,6 +800,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 .addTag(common("drinks/beer")).addTag(common("drinks/rice_wine")).addTag(common("drinks/sake")).addTag(Winery.CIDERS)
                 .addTag(TeaAndCoffee.TEA_DRINKS).addTag(TeaAndCoffee.COFFEE_DRINKS)
                 .add(Drying.HERBAL_TEA.get(), HerbDrying.CHAMOMILE_TEA.get())
+                .addTag(FortifiedWines.C_FORTIFIED_WINE).addTag(FortifiedWines.C_VERMOUTH).addTag(FortifiedWines.C_ABSINTHE)
                 .addOptionalTag(common("juices").location()).addOptionalTag(common("sodas").location());
         for (HybridDishes.Dish dish : HybridDishes.ALL) {
             if (dish.kind() == HybridDishes.Kind.DRINK) {

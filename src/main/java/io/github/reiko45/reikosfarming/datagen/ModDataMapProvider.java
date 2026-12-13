@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
+import io.github.reiko45.reikosfarming.fortified.FortifiedWines;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
@@ -93,6 +94,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(Distilling.GRAIN_MASH, new Compostable(0.5F), false);
         // Juniper cuttings and agave pups like saplings, the berries like sweet berries, the washes like the other mash.
         compostables.add(Spirits.JUNIPER_CUTTING, new Compostable(0.3F), false);
+        // Wormwood cuttings like saplings, the sprigs and the dried herb like the other herbs.
+        FortifiedWines.CROPS.forEach(item -> compostables.add(item, new Compostable(0.3F), false));
         compostables.add(Spirits.JUNIPER_BERRIES, new Compostable(0.3F), false);
         compostables.add(Spirits.AGAVE_PUP, new Compostable(0.3F), false);
         compostables.add(Spirits.AGAVE_HEART, new Compostable(0.65F), false);
@@ -158,6 +161,11 @@ public final class ModDataMapProvider extends DataMapProvider {
         // Tequila rests into Reposado, and left longer in the cask, ages on into Anejo.
         agesInto.add(Spirits.TEQUILA_BLANCO, new Distilling.AgesInto(Spirits.TEQUILA_REPOSADO.get()), false);
         agesInto.add(Spirits.TEQUILA_REPOSADO, new Distilling.AgesInto(Spirits.TEQUILA_ANEJO.get()), false);
+        // The fortified wines age in a Spirit Cask too: Ruby Port into Tawny, Fino Sherry into Amontillado, and Madeira (somewhere
+        // warm) into Vintage Madeira.
+        agesInto.add(FortifiedWines.RUBY_PORT, new Distilling.AgesInto(FortifiedWines.TAWNY_PORT.get()), false);
+        agesInto.add(FortifiedWines.FINO_SHERRY, new Distilling.AgesInto(FortifiedWines.AMONTILLADO.get()), false);
+        agesInto.add(FortifiedWines.MADEIRA, new Distilling.AgesInto(FortifiedWines.VINTAGE_MADEIRA.get()), false);
 
         // Ice packs into an Ice Box by the block: packed ice is nine blocks of ice and blue ice nine of those, as they craft.
         builder(IceHouse.ICE_VALUES)
@@ -177,6 +185,10 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(Liqueurs.LIQUEURS, new Drinks.Alcohol(2), false)
                 .add(Distilling.SPIRITS, new Drinks.Alcohol(3), false)
                 .add(Cocktails.COCKTAILS, new Drinks.Alcohol(3), false)
+                .add(FortifiedWines.FORTIFIED_WINES, new Drinks.Alcohol(3), false)
+                .add(FortifiedWines.VERMOUTHS, new Drinks.Alcohol(2), false)
+                // Absinthe is a spirit, but the strongest of them; this entry comes after the spirits' so it wins.
+                .add(FortifiedWines.ABSINTHE.getId(), new Drinks.Alcohol(4), false)
                 .add(TeaAndCoffee.TEA_DRINKS, new Drinks.Alcohol(-2), false)
                 .add(TeaAndCoffee.COFFEE_DRINKS, new Drinks.Alcohol(-4), false)
                 .add(Tags.Items.DRINKS_MILK, new Drinks.Alcohol(-3), false)

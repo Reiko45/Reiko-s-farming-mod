@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.client;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.caskwood.CaskWood;
+import io.github.reiko45.reikosfarming.caskwood.CaskWoods;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.drinks.Tipsiness;
@@ -27,7 +29,8 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
  * The drinks' client side: bottles in a Bottle Rack, what's on a Bar Counter, the colour of the liqueur in an Infusion Jar, the
- * tipsy wobble, and tooltips saying how strong a drink is, what its quality does and what it was garnished with.
+ * tipsy wobble, and tooltips saying how strong a drink is, what its quality does, what it was garnished with and the wood it
+ * aged in.
  */
 public final class DrinksClient {
     /** The most dots a strength line shows. */
@@ -55,7 +58,7 @@ public final class DrinksClient {
 
     /**
      * Under the name (and the quality line): how many units of alcohol a drink is, or that it sobers you up; what a silver or
-     * gold drink's quality does to its effects; and the fruit a cocktail was garnished with.
+     * gold drink's quality does to its effects; the fruit a cocktail was garnished with; and the cask wood a spirit aged in.
      */
     private static void onTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
@@ -74,6 +77,11 @@ public final class DrinksClient {
         if (garnish != null) {
             tooltip.add(at++, Component.translatable("tooltip.reikosfarming.garnished", new ItemStack(garnish).getHoverName())
                     .withStyle(ChatFormatting.GREEN));
+        }
+        CaskWood finish = CaskWoods.finishOf(stack);
+        if (finish != null) {
+            tooltip.add(at++, Component.translatable("tooltip.reikosfarming.cask_finish." + finish.getSerializedName())
+                    .withStyle(finish.color()));
         }
         if (!Config.TIPSINESS.get()) {
             return;

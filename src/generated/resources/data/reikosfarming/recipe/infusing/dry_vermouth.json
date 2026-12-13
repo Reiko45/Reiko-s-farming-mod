@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "gold",
+  "flavor": {
+    "tag": "reikosfarming:vermouth_herbs"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:dry_vermouth"
+  },
+  "spirit": {
+    "tag": "reikosfarming:vermouth_bases"
+  }
+}

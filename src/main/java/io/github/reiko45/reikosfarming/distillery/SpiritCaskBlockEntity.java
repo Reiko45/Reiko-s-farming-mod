@@ -1,10 +1,14 @@
 package io.github.reiko45.reikosfarming.distillery;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.caskwood.CaskWood;
+import io.github.reiko45.reikosfarming.caskwood.CaskWoods;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import io.github.reiko45.reikosfarming.quality.Quality;
+import java.util.Objects;
+import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -28,8 +32,12 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * The spirit in a Spirit Cask: one kind at a time, up to {@code spiritCaskCapacity} bottles. A young spirit (one in data
  * map {@link Distilling#AGES_INTO}) ages into what that map says in {@code spiritAgingTime} ticks, twice as fast in the
- * dark ({@code caskCellarMaxLight}) and faster again in a root cellar ({@code rootCellarAgingSpeed}). More of the same
- * young spirit can go in while it ages, but it waters the age down: the cask's age is shared out over all its bottles.
+ * dark ({@code caskCellarMaxLight}) and faster again in a root cellar ({@code rootCellarAgingSpeed}), and faster or slower
+ * for the cask's {@link CaskWood wood}. More of the same young spirit can go in while it ages, but it waters the age down:
+ * the cask's age is shared out over all its bottles.
+ *
+ * <p>Once it has aged, the spirit carries the cask's wood as its finish, and every bottle drawn off has it. Madeira (and
+ * anything else in {@link CaskWoods#AGES_WARM}) only ages while the cask is {@link CaskWoods#isWarm warm}.
  */
 public class SpiritCaskBlockEntity extends BlockEntity {
     private static final int INTERVAL = 20;
@@ -44,6 +52,9 @@ public class SpiritCaskBlockEntity extends BlockEntity {
      * the average (rounded down), so a cask keeps what went in.
      */
     private int qualityPoints;
+    /** The wood the spirit took its finish from: this cask's once it has aged here, or what was poured in. Null for none. */
+    @Nullable
+    private CaskWood finish;
     private int clock;
 
     public SpiritCaskBlockEntity(BlockPos pos, BlockState state) {
@@ -66,6 +77,17 @@ public class SpiritCaskBlockEntity extends BlockEntity {
     @Nullable
     public Quality getQuality() {
         return bottles <= 0 ? null : DrinkQuality.ofLevel(qualityPoints / bottles);
+    }
+
+    /** The finish the next bottle drawn off has: the wood it aged in. Null if it hasn't aged (or was mixed). */
+    @Nullable
+    public CaskWood getFinish() {
+        return bottles <= 0 ? null : finish;
+    }
+
+    /** The wood this cask is coopered from. */
+    public CaskWood wood() {
+        return getBlockState().getBlock() instanceof SpiritCaskBlock cask ? cask.wood() : CaskWood.OAK;
     }
 
     /** Most bottles a cask holds. */
@@ -117,6 +139,9 @@ public class SpiritCaskBlockEntity extends BlockEntity {
         }
         progress = bottles <= 0 ? 0 : progress * bottles / (bottles + 1);
         qualityPoints = (bottles <= 0 ? 0 : qualityPoints) + DrinkQuality.level(bottle);
+        // A bottle keeps its finish in an empty cask; bottles of different finishes mix into none.
+        CaskWood poured = CaskWoods.finishOf(bottle);
+        finish = bottles <= 0 || Objects.equals(finish, poured) ? poured : null;
         spirit = bottle.getItem();
         bottles++;
         changed();
@@ -129,7 +154,7 @@ public class SpiritCaskBlockEntity extends BlockEntity {
             return ItemStack.EMPTY;
         }
         Quality quality = getQuality();
-        ItemStack drawn = DrinkQuality.withQuality(new ItemStack(spirit), quality);
+        ItemStack drawn = CaskWoods.withFinish(DrinkQuality.withQuality(new ItemStack(spirit), quality), finish);
         qualityPoints = Math.max(0, qualityPoints - DrinkQuality.level(quality));
         if (--bottles <= 0) {
             empty();
@@ -143,6 +168,7 @@ public class SpiritCaskBlockEntity extends BlockEntity {
         spirit = Items.AIR;
         progress = 0;
         qualityPoints = 0;
+        finish = null;
     }
 
     // --- Ageing
@@ -157,9 +183,14 @@ public class SpiritCaskBlockEntity extends BlockEntity {
         return level != null && RootCellars.isInCellar(level, worldPosition);
     }
 
-    /** How many times as fast it ages here: twice in the dark, and faster again in a root cellar. */
+    /** How many times as fast it ages here: twice in the dark, faster again in a root cellar, and as fast as its wood ages. */
     public double speed() {
-        return level == null ? 1.0 : (inCellar() ? 2 : 1) * RootCellars.agingSpeed(level, worldPosition);
+        return level == null ? 1.0 : (inCellar() ? 2 : 1) * RootCellars.agingSpeed(level, worldPosition) * wood().speed();
+    }
+
+    /** Whether what's in it only ages somewhere warm (Madeira), and the cask isn't. */
+    public boolean tooCool() {
+        return level != null && bottles > 0 && CaskWoods.agesWarm(new ItemStack(spirit)) && !CaskWoods.isWarm(level, worldPosition);
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, SpiritCaskBlockEntity cask) {
@@ -172,13 +203,14 @@ public class SpiritCaskBlockEntity extends BlockEntity {
     /** Lets {@code ticks} pass: a young spirit ages that long times {@link #speed}, and turns once it has had its time. */
     public void age(int ticks) {
         Item next = getStage() == SpiritCaskBlock.Stage.AGEING ? Distilling.agesInto(spirit) : null;
-        if (next == null) {
+        if (next == null || tooCool()) {
             return;
         }
         progress += (float) (ticks * speed());
         if (progress >= agingTime()) {
             spirit = next;
             progress = 0;
+            finish = wood();
             if (level instanceof ServerLevel serverLevel) {
                 serverLevel.playSound(null, worldPosition, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.5F, 0.5F);
                 serverLevel.sendParticles(ParticleTypes.WAX_ON, worldPosition.getX() + 0.5, worldPosition.getY() + 0.9,
@@ -198,7 +230,8 @@ public class SpiritCaskBlockEntity extends BlockEntity {
     }
 
     public SpiritContents contents() {
-        return getStage() == SpiritCaskBlock.Stage.EMPTY ? SpiritContents.EMPTY : new SpiritContents(spirit, bottles, progress, qualityPoints);
+        return getStage() == SpiritCaskBlock.Stage.EMPTY ? SpiritContents.EMPTY : new SpiritContents(spirit, bottles, progress, qualityPoints,
+                Optional.ofNullable(finish));
     }
 
     private void load(SpiritContents contents) {
@@ -210,6 +243,7 @@ public class SpiritCaskBlockEntity extends BlockEntity {
         bottles = Math.min(contents.bottles(), capacity());
         progress = contents.progress();
         qualityPoints = Math.min(contents.quality(), bottles * DrinkQuality.level(Quality.GOLD));
+        finish = contents.finish().orElse(null);
     }
 
     private void changed() {
@@ -233,6 +267,9 @@ public class SpiritCaskBlockEntity extends BlockEntity {
             tag.putInt("Bottles", bottles);
             tag.putFloat("Progress", progress);
             tag.putInt("Quality", qualityPoints);
+            if (finish != null) {
+                tag.putString("Finish", finish.getSerializedName());
+            }
         }
     }
 
@@ -241,7 +278,8 @@ public class SpiritCaskBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         ResourceLocation id = ResourceLocation.tryParse(tag.getString("Spirit"));
         Item loaded = id == null ? Items.AIR : BuiltInRegistries.ITEM.get(id);
-        load(new SpiritContents(loaded, tag.getInt("Bottles"), tag.getFloat("Progress"), tag.getInt("Quality")));
+        load(new SpiritContents(loaded, tag.getInt("Bottles"), tag.getFloat("Progress"), tag.getInt("Quality"),
+                Optional.ofNullable(CaskWood.CODEC.byName(tag.getString("Finish")))));
     }
 
     // --- Keeping the spirit in the cask's item when it's broken and placed again
@@ -268,5 +306,6 @@ public class SpiritCaskBlockEntity extends BlockEntity {
         tag.remove("Bottles");
         tag.remove("Progress");
         tag.remove("Quality");
+        tag.remove("Finish");
     }
 }

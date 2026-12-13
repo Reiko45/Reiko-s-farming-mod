@@ -16,6 +16,9 @@ import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
 import io.github.reiko45.reikosfarming.chocolate.GrinderTray;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
+import io.github.reiko45.reikosfarming.fortified.FortifiedWines;
+import io.github.reiko45.reikosfarming.caskwood.CaskWoods;
+import io.github.reiko45.reikosfarming.caskwood.CaskWood;
 import io.github.reiko45.reikosfarming.distillery.DistillingRecipe;
 import io.github.reiko45.reikosfarming.cocktail.CocktailRecipe;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
@@ -641,6 +644,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         herbDrying(output);
         distilling(output);
         spirits(output);
+        caskWoods(output);
+        fortifiedWines(output);
         iceHouse(output);
         fishTraps(output);
         pastaMaking(output);
@@ -2328,6 +2333,25 @@ public final class ModRecipeProvider extends RecipeProvider {
         mix(output, Cocktails.MEAD_PUNCH, true, 4, Ingredient.of(Brewing.MEADS), Ingredient.of(Liqueurs.HONEY_LIQUEUR.get()), juice);
         mix(output, Cocktails.MAPLE_NIGHTCAP, false, 2, Ingredient.of(Liqueurs.MAPLE_LIQUEUR.get()), milk, cinnamon);
 
+        // From the farm's vermouth, sherry, port and absinthe.
+        Ingredient anyGin = Ingredient.of(commonTag("drinks/gin"));
+        Ingredient sweetVermouth = Ingredient.of(FortifiedWines.SWEET_VERMOUTH.get());
+        Ingredient dryVermouth = Ingredient.of(FortifiedWines.DRY_VERMOUTH.get());
+        Ingredient sherry = Ingredient.of(FortifiedWines.C_SHERRY);
+        Ingredient absinthe = Ingredient.of(FortifiedWines.C_ABSINTHE);
+        Ingredient bitters = Ingredient.of(Cocktails.BITTERS);
+        mix(output, Cocktails.MANHATTAN, true, 2, whiskey, sweetVermouth, bitters);
+        mix(output, Cocktails.MARTINI, true, 2, anyGin, dryVermouth);
+        mix(output, Cocktails.NEGRONI, true, 3, anyGin, sweetVermouth, herbLiqueur);
+        mix(output, Cocktails.BOULEVARDIER, true, 3, whiskey, sweetVermouth, herbLiqueur);
+        mix(output, Cocktails.ADONIS, true, 2, sherry, sweetVermouth);
+        mix(output, Cocktails.BAMBOO, true, 2, sherry, dryVermouth, bitters);
+        mix(output, Cocktails.SHERRY_COBBLER, true, 2, sherry, sweetener, berries);
+        mix(output, Cocktails.PORT_FLIP, true, 2, Ingredient.of(FortifiedWines.C_PORT), eggs, sweetener);
+        mix(output, Cocktails.SAZERAC, true, 2, whiskey, absinthe, sweetener, bitters);
+        mix(output, Cocktails.DEATH_IN_THE_AFTERNOON, false, 2, absinthe, Ingredient.of(commonTag("drinks/sparkling_wine")));
+        mix(output, Cocktails.ABSINTHE_DRIP, true, 2, absinthe, sweetener);
+
         // From drinks other mods (or other parts of this one) bring: each only loads once its tag has something in it.
         TagKey<Item> rum = commonTag("drinks/rum");
         TagKey<Item> vodka = commonTag("drinks/vodka");
@@ -2413,6 +2437,54 @@ public final class ModRecipeProvider extends RecipeProvider {
         // An agave heart (or HarvestCraft's agave) roasts in a furnace, a smoker or over a campfire.
         cook(output, "roasted_agave", Ingredient.of(Spirits.ROASTABLE_AGAVE), Spirits.ROASTED_AGAVE.get(), 0.35F,
                 has(Spirits.ROASTABLE_AGAVE));
+    }
+
+    /**
+     * The Spirit Casks of the other woods: the oak cask's iron and charcoal round a barrel, with staves from two logs of the wood
+     * instead of slabs.
+     */
+    private static void caskWoods(RecipeOutput output) {
+        for (CaskWood wood : CaskWood.values()) {
+            if (wood == CaskWood.OAK) {
+                continue;
+            }
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, CaskWoods.cask(wood).get())
+                    .pattern("IKI")
+                    .pattern("LBL")
+                    .define('I', Tags.Items.NUGGETS_IRON)
+                    .define('K', Items.CHARCOAL)
+                    .define('B', Items.BARREL)
+                    .define('L', wood.logs())
+                    .unlockedBy("has_spirit_cask", has(Distilling.SPIRIT_CASK_ITEM.get()))
+                    .unlockedBy("has_spirit", has(Distilling.SPIRITS))
+                    .save(output);
+        }
+    }
+
+    /**
+     * Wormwood and what it makes, and the fortified wines: Dried Wormwood on a Drying Hook, Absinthe from the still, port, sherry
+     * and Madeira from the crock with Brandy as the seasoning, and vermouth from the Infusion Jar.
+     */
+    private static void fortifiedWines(RecipeOutput output) {
+        // Wormwood dries on a Drying Hook.
+        hang(output, "dried_wormwood", Ingredient.of(FortifiedWines.WORMWOOD.get()), FortifiedWines.DRIED_WORMWOOD.get());
+        // Two Brandy (or Vodka) run again over Dried Wormwood in the basket make two Absinthe.
+        distil(output, "absinthe", Ingredient.of(FortifiedWines.ABSINTHE_BASES), 2, Ingredient.of(FortifiedWines.ABSINTHE_HERBS),
+                FortifiedWines.ABSINTHE.get(), 2);
+        // A Brandy in the crock fortifies a batch: red grape juice into Ruby Port as it ferments, White Wine into Fino Sherry,
+        // green grape juice into Madeira. Without it they'd make wine, or sparkling wine.
+        Ingredient brandy = Ingredient.of(FortifiedWines.FORTIFYING_SPIRITS);
+        ferment(output, "ruby_port", Ingredient.of(commonTag("juices/grapejuice")), brandy, false, WINE_TIME,
+                FortifiedWines.RUBY_PORT.get());
+        ferment(output, "fino_sherry", Ingredient.of(Fermentation.WHITE_WINE.get()), brandy, false, WINE_TIME,
+                FortifiedWines.FINO_SHERRY.get());
+        ferment(output, "madeira", Ingredient.of(commonTag("juices/greengrapejuice")), brandy, false, WINE_TIME,
+                FortifiedWines.MADEIRA.get());
+        // Sherry steeped with Dried Wormwood makes Dry Vermouth, and with a sugar each, Sweet Vermouth.
+        Ingredient sherry = Ingredient.of(FortifiedWines.VERMOUTH_BASES);
+        infuse(output, "dry_vermouth", sherry, FortifiedWines.VERMOUTH_HERBS, null, LiqueurColor.GOLD, FortifiedWines.DRY_VERMOUTH.get());
+        infuse(output, "sweet_vermouth", sherry, FortifiedWines.VERMOUTH_HERBS, Ingredient.of(Liqueurs.LIQUEUR_SWEETENERS), LiqueurColor.RED,
+                FortifiedWines.SWEET_VERMOUTH.get());
     }
 
     private static TagKey<Item> commonTag(String path) {

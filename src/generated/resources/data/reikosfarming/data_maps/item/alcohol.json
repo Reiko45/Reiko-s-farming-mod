@@ -18,6 +18,9 @@
     "#reikosfarming:coffee_drinks": {
       "units": -4
     },
+    "#reikosfarming:fortified_wines": {
+      "units": 3
+    },
     "#reikosfarming:liqueurs": {
       "units": 2
     },
@@ -33,11 +36,17 @@
     "#reikosfarming:tea_drinks": {
       "units": -2
     },
+    "#reikosfarming:vermouths": {
+      "units": 2
+    },
     "#reikosfarming:wines": {
       "units": 2
     },
     "minecraft:milk_bucket": {
       "units": -24
+    },
+    "reikosfarming:absinthe": {
+      "units": 4
     },
     "reikosfarming:goat_milk_bucket": {
       "units": -24

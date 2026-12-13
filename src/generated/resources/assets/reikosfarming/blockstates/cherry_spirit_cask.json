@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,stage=aged": {
+      "model": "reikosfarming:block/cherry_spirit_cask_aged",
+      "y": 90
+    },
+    "facing=east,stage=ageing": {
+      "model": "reikosfarming:block/cherry_spirit_cask_ageing",
+      "y": 90
+    },
+    "facing=east,stage=empty": {
+      "model": "reikosfarming:block/cherry_spirit_cask",
+      "y": 90
+    },
+    "facing=north,stage=aged": {
+      "model": "reikosfarming:block/cherry_spirit_cask_aged"
+    },
+    "facing=north,stage=ageing": {
+      "model": "reikosfarming:block/cherry_spirit_cask_ageing"
+    },
+    "facing=north,stage=empty": {
+      "model": "reikosfarming:block/cherry_spirit_cask"
+    },
+    "facing=south,stage=aged": {
+      "model": "reikosfarming:block/cherry_spirit_cask_aged",
+      "y": 180
+    },
+    "facing=south,stage=ageing": {
+      "model": "reikosfarming:block/cherry_spirit_cask_ageing",
+      "y": 180
+    },
+    "facing=south,stage=empty": {
+      "model": "reikosfarming:block/cherry_spirit_cask",
+      "y": 180
+    },
+    "facing=west,stage=aged": {
+      "model": "reikosfarming:block/cherry_spirit_cask_aged",
+      "y": 270
+    },
+    "facing=west,stage=ageing": {
+      "model": "reikosfarming:block/cherry_spirit_cask_ageing",
+      "y": 270
+    },
+    "facing=west,stage=empty": {
+      "model": "reikosfarming:block/cherry_spirit_cask",
+      "y": 270
+    }
+  }
+}

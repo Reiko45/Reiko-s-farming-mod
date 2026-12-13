@@ -570,6 +570,17 @@ public final class Config {
                     "cut out, the pup left in its place grows all four stages again. 0.1 is half a sweet berry bush's pace.")
             .defineInRange("agaveGrowthChance", 0.1, 0.0, 1.0);
 
+    public static final ModConfigSpec.BooleanValue MADEIRA_NEEDS_WARMTH = BUILDER
+            .comment("Madeira (and anything in item tag reikosfarming:ages_warm) ages in a Spirit Cask only somewhere warm: in a desert,",
+                    "savanna or badlands, in the Nether, or with a lit campfire, fire, magma, lava or lit furnace right beside the cask.",
+                    "Off: anywhere, like the other spirits.")
+            .define("madeiraNeedsWarmth", true);
+
+    public static final ModConfigSpec.DoubleValue WORMWOOD_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each time a Wormwood plant gets a random tick (about once a minute), that it grows a stage. A cut plant",
+                    "grows one stage to flower again. 0.2 is a sweet berry bush's pace.")
+            .defineInRange("wormwoodGrowthChance", 0.2, 0.0, 1.0);
+
     public static final ModConfigSpec.DoubleValue MANURE_CHANCE = BUILDER
             .comment("Chance, once a minute, that each grown farm animal within reach of a Feeding Trough leaves a Manure behind it.",
                     "No more is left while 8 lie about the trough. 0 turns Manure off.")

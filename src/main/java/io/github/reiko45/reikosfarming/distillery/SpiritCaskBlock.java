@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.distillery;
 
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.reiko45.reikosfarming.caskwood.CaskWood;
 import java.util.List;
 import java.util.Locale;
 import javax.annotation.Nullable;
@@ -41,19 +43,24 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A charred oak cask bound in iron, lying on a dark cradle with a copper tap, where young spirits age.
+ * A cask bound in iron, lying on a cradle with a copper tap, where young spirits age: charred oak, or one of the other
+ * {@link CaskWood woods}, each giving what ages in it a finish of its own.
  *
  * <ul>
  *   <li>Pour in bottles of Brandy, Schnapps or Moonshine (it holds {@code spiritCaskCapacity} bottles of one kind), or
  *       stand it beside a Copper Still and the spirit runs in by itself.</li>
  *   <li>It ages into Aged Brandy, Aged Schnapps or Whiskey in {@code spiritAgingTime} ticks: twice as fast in the dark, and
- *       faster again in a root cellar. Topping it up with young spirit waters its age down.</li>
+ *       faster again in a root cellar. Topping it up with young spirit waters its age down. What it ages into takes on the
+ *       cask's wood.</li>
  *   <li>Right-click with a glass bottle to draw off a bottle, young or aged.</li>
  *   <li>Break it and it keeps its spirit, so a full cask can be carried into the cellar.</li>
  * </ul>
  */
 public class SpiritCaskBlock extends BaseEntityBlock {
-    public static final MapCodec<SpiritCaskBlock> CODEC = simpleCodec(SpiritCaskBlock::new);
+    public static final MapCodec<SpiritCaskBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            CaskWood.CODEC.fieldOf("wood").forGetter(SpiritCaskBlock::wood),
+            propertiesCodec()
+    ).apply(instance, SpiritCaskBlock::new));
     /** Which way the tap faces. */
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<Stage> STAGE = EnumProperty.create("stage", Stage.class);
@@ -74,9 +81,17 @@ public class SpiritCaskBlock extends BaseEntityBlock {
         }
     }
 
-    public SpiritCaskBlock(Properties properties) {
+    private final CaskWood wood;
+
+    public SpiritCaskBlock(CaskWood wood, Properties properties) {
         super(properties);
+        this.wood = wood;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(STAGE, Stage.EMPTY));
+    }
+
+    /** The wood the cask is coopered from, and so the finish it gives what ages in it. */
+    public CaskWood wood() {
+        return wood;
     }
 
     @Override
@@ -180,10 +195,19 @@ public class SpiritCaskBlock extends BaseEntityBlock {
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
-    /** What the cask tells a player: what's in it, how many bottles, how far it has aged and whether the cellar helps. */
+    /**
+     * What the cask tells a player: what's in it, how many bottles, the finish it took on, how far it has aged and whether the
+     * cellar helps (or, for Madeira, that it's too cool to age).
+     */
     public static Component status(SpiritCaskBlockEntity cask) {
         String key = "block.reikosfarming.spirit_cask.";
         Component name = new ItemStack(cask.getSpirit()).getHoverName();
+        if (cask.getStage() != Stage.EMPTY && cask.getFinish() != null) {
+            name = Component.translatable(key + "finished", name, Component.translatable(finishKey(cask.getFinish())));
+        }
+        if (cask.getStage() == Stage.AGEING && cask.tooCool()) {
+            return Component.translatable(key + "too_cool", name, cask.getBottles());
+        }
         return switch (cask.getStage()) {
             case EMPTY -> Component.translatable(key + "empty");
             case AGED -> Component.translatable(key + "aged", name, cask.getBottles());
@@ -213,6 +237,11 @@ public class SpiritCaskBlock extends BaseEntityBlock {
         return Math.max(1, cask.getBottles() * 15 / SpiritCaskBlockEntity.capacity());
     }
 
+    /** The name of {@code wood}'s finish, e.g. "cherry finish". */
+    public static String finishKey(CaskWood wood) {
+        return "block.reikosfarming.spirit_cask.finish." + wood.getSerializedName();
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         SpiritContents contents = stack.get(Distilling.SPIRIT_CONTENTS.get());
@@ -220,6 +249,7 @@ public class SpiritCaskBlock extends BaseEntityBlock {
             tooltip.add(Component.translatable("block.reikosfarming.spirit_cask.holds", new ItemStack(contents.spirit()).getHoverName(),
                     contents.bottles()).withStyle(ChatFormatting.GOLD));
         }
+        tooltip.add(Component.translatable("block.reikosfarming.spirit_cask.wood." + wood.getSerializedName()).withStyle(wood.color()));
         tooltip.add(Component.translatable("block.reikosfarming.spirit_cask.hint").withStyle(ChatFormatting.GRAY));
     }
 }

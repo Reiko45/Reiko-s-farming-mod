@@ -1,5 +1,6 @@
 {
   "values": [
-    "#reikosfarming:liqueur_flavors/herb"
+    "#reikosfarming:liqueur_flavors/herb",
+    "reikosfarming:dried_wormwood"
   ]
 }

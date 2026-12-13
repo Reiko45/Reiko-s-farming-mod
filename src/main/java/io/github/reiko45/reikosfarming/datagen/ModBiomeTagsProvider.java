@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
+import io.github.reiko45.reikosfarming.fortified.FortifiedWines;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.spice.SpiceKind;
@@ -40,6 +41,8 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(Spirits.HAS_WILD_JUNIPER).addTag(BiomeTags.IS_TAIGA).add(Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_FOREST,
                 Biomes.WINDSWEPT_GRAVELLY_HILLS);
         tag(Spirits.HAS_WILD_AGAVE).add(Biomes.DESERT, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS);
+        // Wormwood on the dry, sunny ground of plains, meadows and savannas.
+        tag(FortifiedWines.HAS_WILD_WORMWOOD).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW, Biomes.SAVANNA);
         // Pepper vines climb in every jungle, cinnamon grows in savannas and sparse jungles, vanilla orchids in the wettest jungles.
         tag(SpiceGarden.wildBiomes(SpiceKind.PEPPER)).addTag(BiomeTags.IS_JUNGLE);
         tag(SpiceGarden.wildBiomes(SpiceKind.CINNAMON)).addTag(BiomeTags.IS_SAVANNA).add(Biomes.SPARSE_JUNGLE);

@@ -7,6 +7,8 @@ import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
+import io.github.reiko45.reikosfarming.caskwood.CaskWoods;
+import io.github.reiko45.reikosfarming.fortified.FortifiedWines;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
@@ -220,12 +222,16 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(Drinks.BOTTLE_RACK.get());
         dropSelf(Liqueurs.INFUSION_JAR.get());
         dropSelf(Cocktails.BAR_COUNTER.get());
-        Block spiritCask = Distilling.SPIRIT_CASK.get();
-        add(spiritCask, LootTable.lootTable().withPool(applyExplosionCondition(spiritCask, LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1.0F))
-                .add(LootItem.lootTableItem(spiritCask)
-                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
-                                .include(Distilling.SPIRIT_CONTENTS.get()))))));
+        // Every wood of Spirit Cask keeps its spirit. A Wormwood plant gives its cutting back, like a juniper bush.
+        for (var woodCask : CaskWoods.allCasks()) {
+            Block spiritCask = woodCask.get();
+            add(spiritCask, LootTable.lootTable().withPool(applyExplosionCondition(spiritCask, LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1.0F))
+                    .add(LootItem.lootTableItem(spiritCask)
+                            .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                    .include(Distilling.SPIRIT_CONTENTS.get()))))));
+        }
+        dropOther(FortifiedWines.WORMWOOD_PLANT.get(), FortifiedWines.WORMWOOD_CUTTING.get());
         dropSelf(Composting.TURNING_BIN.get());
         dropSelf(FarmBells.FARM_BELL.get());
         // A spice plant gives its cutting back, and a ripe one what was on it too (see SpicePlantBlock.spawnAfterBreak). The

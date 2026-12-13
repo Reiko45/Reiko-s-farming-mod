@@ -17,6 +17,7 @@
     {
       "id": "#c:fruits/orange",
       "required": false
-    }
+    },
+    "reikosfarming:dried_wormwood"
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/greengrapejuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:madeira"
+  },
+  "seasoning": {
+    "tag": "reikosfarming:fortifying_spirits"
+  },
+  "time": 4800
+}

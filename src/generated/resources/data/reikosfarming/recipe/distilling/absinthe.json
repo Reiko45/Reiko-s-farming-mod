@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:distilling",
+  "botanical": {
+    "tag": "reikosfarming:absinthe_herbs"
+  },
+  "count": 2,
+  "ingredient": {
+    "tag": "reikosfarming:absinthe_bases"
+  },
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:absinthe"
+  }
+}

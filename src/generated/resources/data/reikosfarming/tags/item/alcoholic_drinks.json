@@ -6,6 +6,8 @@
     "#reikosfarming:spirits",
     "#reikosfarming:liqueurs",
     "#reikosfarming:cocktails",
+    "#reikosfarming:fortified_wines",
+    "#reikosfarming:vermouths",
     {
       "id": "#reikosfarming:ciders",
       "required": false
