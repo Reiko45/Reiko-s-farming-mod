@@ -1,9 +1,10 @@
-// 1.21.1	2026-12-13T04:33:03.213629891	Loot Tables
+// 1.21.1	2026-12-13T05:14:41.553391261	Loot Tables
 a955164c002dbb2a350de88ccdcc266f70751247 data/reikosfarming/loot_table/blocks/aged_cheese_wheel.json
 ba5544e8f682cab4f3db6b692fe82cc4c52a32a7 data/reikosfarming/loot_table/blocks/aged_goat_cheese_wheel.json
 e99793164e806a6d4cfb77874587fd62dcc1833d data/reikosfarming/loot_table/blocks/ale_cask.json
 24efa62552f8e3dc963d835d3df00331e1414a8c data/reikosfarming/loot_table/blocks/apiary.json
 43354c5e883bc1f3ed0eb8936c3faf08e5808db0 data/reikosfarming/loot_table/blocks/auto_harvester.json
+89b2fea5d774eb472074e24ef2a76322496262f4 data/reikosfarming/loot_table/blocks/bakery_oven.json
 bff3674d95696d0e5c592a40d9495e414a950173 data/reikosfarming/loot_table/blocks/beeswax_candle.json
 74faa576ad8e2fde308585dd74599baf8381af84 data/reikosfarming/loot_table/blocks/beeswax_candle_cake.json
 67ed777e87892cd56b638982b64ee84861bf1c3b data/reikosfarming/loot_table/blocks/black_truffle_crop.json
@@ -51,6 +52,7 @@ a795a9b80686c270df481db954e5bdd5996debb8 data/reikosfarming/loot_table/blocks/mi
 9d53fa94f0de36dbd3100cec7e717da676cf2dcc data/reikosfarming/loot_table/blocks/mushroom_bed.json
 5d68423382f06b09fa9b1388301a3651838f4700 data/reikosfarming/loot_table/blocks/nesting_box.json
 27a93d561d1f5fa1fb9edb2f36893c48087dc881 data/reikosfarming/loot_table/blocks/oil_press.json
+105c991a0e7c80952d86a4e20b47927d9fe179bd data/reikosfarming/loot_table/blocks/pasta_maker.json
 e565bab68d746f9738a60e2ef8261e523cd6e701 data/reikosfarming/loot_table/blocks/pepper_vine.json
 e5f0414aeb91ddffaf8c73e794ba7b64891a5edc data/reikosfarming/loot_table/blocks/produce_crate.json
 9264b2fe6033af0d6e606a56105877f5c7ba785f data/reikosfarming/loot_table/blocks/rabbit_hutch.json

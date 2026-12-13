@@ -7,6 +7,8 @@ import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
+import io.github.reiko45.reikosfarming.pasta.PastaMaking;
+import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
@@ -175,6 +177,9 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // The Cane Press drops itself and spills its cane, sugar and molasses (see CanePressBlock.onRemove). A tea or coffee
         // bush gives its cutting back, and a ripe one what was on it too (see BeverageBushBlock.spawnAfterBreak).
         dropSelf(CanePressing.CANE_PRESS.get());
+        // The Pasta Maker and the Bakery Oven drop themselves and spill what's in them (see their onRemove).
+        dropSelf(PastaMaking.PASTA_MAKER.get());
+        dropSelf(Bakery.BAKERY_OVEN.get());
         TeaAndCoffee.bushes().forEach(bush -> dropOther(bush, bush.kind().cutting()));
         // The Brew Kettle drops itself (its water and wort spill); an Ale Cask keeps its ale, so it can be carried.
         dropSelf(Brewing.BREW_KETTLE.get());

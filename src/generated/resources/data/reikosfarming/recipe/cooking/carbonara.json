@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:pasta"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    [
+      {
+        "item": "minecraft:cooked_porkchop"
+      },
+      {
+        "item": "reikosfarming:smoked_ham"
+      }
+    ],
+    {
+      "tag": "c:cheese"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:carbonara"
+  }
+}

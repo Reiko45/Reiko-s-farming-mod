@@ -166,6 +166,10 @@ public final class AlmanacBook {
         // Hive Frames and Bee Queens right after the Beeswax from the same Apiary, and the Rabbit Hutch right after animal care.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.beeswax")) + 1, Component.translatable(KEY + "tools.bee_queens"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.animal_care")) + 1, Component.translatable(KEY + "tools.rabbit_hutch"));
+        // The Pasta Maker right after the Cane Press, which a windmill turns the same way, and the Bakery Oven right after the
+        // Smokehouse, the other block that cooks over a fire.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.cane_press")) + 1, Component.translatable(KEY + "tools.pasta_maker"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.smokehouse")) + 1, Component.translatable(KEY + "tools.bakery_oven"));
         // The Seed Drill right before the tractor's Plow: the hand-pushed way to sow rows before there's a tractor. The Farm
         // Ledger last: it keeps account of all of it.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.plow")), Component.translatable(KEY + "tools.seed_drill"));
