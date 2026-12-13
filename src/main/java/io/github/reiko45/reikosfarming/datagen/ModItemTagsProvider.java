@@ -5,6 +5,8 @@ import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
+import io.github.reiko45.reikosfarming.pasta.PastaMaking;
+import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.BushKind;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
@@ -441,6 +443,16 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         // can join the tag), and the Grooming Brush grooms them.
         tag(AnimalCare.MEDICINE).add(AnimalCare.ANIMAL_TONIC.get(), HerbDrying.HERBAL_REMEDY.get());
         tag(AnimalCare.BRUSHES).add(AnimalCare.GROOMING_BRUSH.get());
+        // Pasta and Noodles go in the tag HarvestCraft's pasta and noodle dishes ask for, Dough and Batter in its dough and batter
+        // tags, so its baking takes them; the dishes and pies join NeoForge's food tags. What sweetens the Bakery Oven's pies and
+        // cakes: sugar, and anything HarvestCraft's baking takes as sugar (Molasses and Maple Sugar among them).
+        PastaMaking.PASTAS.forEach(item -> tag(common("pasta")).add(item.get()));
+        tag(ModTags.Items.DOUGH).add(Bakery.DOUGH.get());
+        tag(common("batter")).add(Bakery.BATTER.get());
+        tag(Tags.Items.FOODS).add(PastaMaking.CARBONARA.get(), PastaMaking.BUTTERED_NOODLES.get());
+        tag(Tags.Items.FOODS_PIE).add(Bakery.APPLE_PIE.get(), Bakery.SWEET_BERRY_PIE.get());
+        tag(Bakery.SWEETENERS).add(Items.SUGAR).addTag(ModTags.Items.SUGAR);
+        tag(ModTags.Items.CRATE_STORABLE).add(PastaMaking.PASTA.get(), PastaMaking.NOODLES.get(), Bakery.DOUGH.get());
         iceHouse();
         fishTraps();
     }

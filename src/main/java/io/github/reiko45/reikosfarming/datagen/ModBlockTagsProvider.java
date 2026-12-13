@@ -7,6 +7,8 @@ import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
+import io.github.reiko45.reikosfarming.pasta.PastaMaking;
+import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
@@ -241,6 +243,8 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
             tag(BlockTags.SWORD_EFFICIENT).add(bush);
         }
         tag(BlockTags.MINEABLE_WITH_AXE).add(CanePressing.CANE_PRESS.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(PastaMaking.PASTA_MAKER.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(Bakery.BAKERY_OVEN.get());
         // The Brew Kettle is copper, the Ale Cask wood. Whatever heats a Sap Boiler heats a kettle; ferns hide wild hops.
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(Brewing.BREW_KETTLE.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(Brewing.ALE_CASK.get());

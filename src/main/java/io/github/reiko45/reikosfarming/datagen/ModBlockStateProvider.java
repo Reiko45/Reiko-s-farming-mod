@@ -48,6 +48,11 @@ import io.github.reiko45.reikosfarming.maple.SapBoilerBlock;
 import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
 import io.github.reiko45.reikosfarming.cane.CanePressBlock;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
+import io.github.reiko45.reikosfarming.pasta.PastaCutter;
+import io.github.reiko45.reikosfarming.pasta.PastaMakerBlock;
+import io.github.reiko45.reikosfarming.pasta.PastaMaking;
+import io.github.reiko45.reikosfarming.bakery.Bakery;
+import io.github.reiko45.reikosfarming.bakery.BakeryOvenBlock;
 import io.github.reiko45.reikosfarming.oil.OilPressBlock;
 import io.github.reiko45.reikosfarming.bell.FarmBellBlock;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
@@ -336,6 +341,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         sapBoiler();
         oilPress();
         canePress();
+        pastaMaker();
+        bakeryOven();
         beverageBushes();
         spicePlants();
         dryingHook();
@@ -1812,6 +1819,131 @@ public final class ModBlockStateProvider extends BlockStateProvider {
             box(press, 5, 3, 13, 11, 4.5F, 14.5F, "#cane");
         }
         return press;
+    }
+
+    /**
+     * Pasta Maker: a birch pastry board with a steel pasta machine clamped to it: two side plates holding a pair of rollers, a
+     * flour hopper on top, a crank on the side, and the cutter roller at the front (wide grooves for pasta, fine ones for
+     * noodles). While pasta waits in the tray, ribbons or strands of it hang from the cutter onto the board.
+     */
+    private void pastaMaker() {
+        ModelFile[][] models = new ModelFile[PastaCutter.values().length][2];
+        for (PastaCutter cutter : PastaCutter.values()) {
+            for (int filled = 0; filled < 2; filled++) {
+                String name = "pasta_maker_" + cutter.getSerializedName() + (filled == 1 ? "_filled" : "");
+                models[cutter.ordinal()][filled] = pastaMakerModel(name, cutter, filled == 1);
+            }
+        }
+        getVariantBuilder(PastaMaking.PASTA_MAKER.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models[state.getValue(PastaMakerBlock.CUTTER).ordinal()][state.getValue(PastaMakerBlock.FILLED) ? 1 : 0])
+                .rotationY(yRotation(state.getValue(PastaMakerBlock.FACING)))
+                .build());
+        simpleBlockItem(PastaMaking.PASTA_MAKER.get(), models[PastaCutter.PASTA.ordinal()][1]);
+    }
+
+    private ModelFile pastaMakerModel(String name, PastaCutter cutter, boolean filled) {
+        var maker = models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/iron_block"))
+                .texture("board", mcLoc("block/birch_planks"))
+                .texture("frame", mcLoc("block/anvil"))
+                .texture("steel", mcLoc("block/iron_block"))
+                .texture("cutter", modLoc(cutter == PastaCutter.PASTA ? "block/pasta_cutter_wide" : "block/pasta_cutter_thin"))
+                .texture("handle", mcLoc("block/stripped_dark_oak_log"))
+                .texture("pasta", modLoc("block/pasta_strand"));
+        box(maker, 1, 0, 2, 15, 1.5F, 14, "#board");
+        // The side plates, reaching forward at the bottom to hold the cutter.
+        box(maker, 3, 1.5F, 6, 4, 11, 11, "#frame");
+        box(maker, 12, 1.5F, 6, 13, 11, 11, "#frame");
+        box(maker, 3, 3.5F, 3.5F, 4, 7, 6, "#frame");
+        box(maker, 12, 3.5F, 3.5F, 13, 7, 6, "#frame");
+        // The two rollers, and the cutter in front of and below them.
+        box(maker, 4, 7, 6.25F, 12, 9, 8.25F, "#steel");
+        box(maker, 4, 7, 8.75F, 12, 9, 10.75F, "#steel");
+        box(maker, 4, 4.5F, 4, 12, 6.5F, 6, "#cutter");
+        // The flour hopper on top.
+        box(maker, 4, 11, 6, 12, 13, 6.5F, "#steel");
+        box(maker, 4, 11, 10.5F, 12, 13, 11, "#steel");
+        box(maker, 4, 11, 6.5F, 4.5F, 13, 10.5F, "#steel");
+        box(maker, 11.5F, 11, 6.5F, 12, 13, 10.5F, "#steel");
+        // The crank: an axle through the plate, an arm, and a wooden handle.
+        box(maker, 13, 7.5F, 8, 14.5F, 8.5F, 9, "#steel");
+        box(maker, 14.5F, 7, 7.75F, 15.5F, 12.5F, 9.25F, "#frame");
+        box(maker, 14, 11.5F, 9.25F, 16, 13, 10.75F, "#handle");
+        if (filled) {
+            if (cutter == PastaCutter.PASTA) {
+                for (float x : new float[] {5, 7.25F, 9.5F}) {
+                    box(maker, x, 1.5F, 4.25F, x + 1.75F, 5, 4.75F, "#pasta");
+                    box(maker, x, 1.5F, 2.25F, x + 1.75F, 2, 4.25F, "#pasta");
+                }
+            } else {
+                for (int i = 0; i < 7; i++) {
+                    float x = 4.75F + i * 1.05F;
+                    box(maker, x, 1.5F, 4.4F, x + 0.5F, 5, 4.9F, "#pasta");
+                    box(maker, x, 1.5F, 2.25F + (i % 2) * 0.5F, x + 0.5F, 1.9F, 4.4F, "#pasta");
+                }
+            }
+        }
+        return maker;
+    }
+
+    /**
+     * Bakery Oven: a domed brick oven on a stone brick plinth, with an arched mouth at the front, a brick chimney at the back,
+     * and logs on the hearth that glow and burn while it's lit. BakeryOvenRenderer draws what's baking on the hearth.
+     */
+    private void bakeryOven() {
+        ModelFile cold = bakeryOvenModel("bakery_oven", false);
+        ModelFile lit = bakeryOvenModel("bakery_oven_lit", true);
+        getVariantBuilder(Bakery.BAKERY_OVEN.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(BakeryOvenBlock.LIT) ? lit : cold)
+                .rotationY(yRotation(state.getValue(BakeryOvenBlock.FACING)))
+                .build());
+        simpleBlockItem(Bakery.BAKERY_OVEN.get(), cold);
+    }
+
+    private ModelFile bakeryOvenModel(String name, boolean lit) {
+        var oven = models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/bricks"))
+                .texture("brick", mcLoc("block/bricks"))
+                .texture("plinth", mcLoc("block/stone_bricks"))
+                .texture("log", mcLoc(lit ? "block/campfire_log_lit" : "block/campfire_log"))
+                .texture("fire", mcLoc("block/fire_0"))
+                .renderType("cutout");
+        box(oven, 0, 0, 0, 16, 4, 16, "#plinth");
+        // The walls round the hearth: back, sides, and the front round the arched mouth.
+        box(oven, 1, 4, 12, 15, 13, 15, "#brick");
+        box(oven, 1, 4, 1, 4, 13, 12, "#brick");
+        box(oven, 12, 4, 1, 15, 13, 12, "#brick");
+        box(oven, 4, 4, 1, 5, 13, 3, "#brick");
+        box(oven, 11, 4, 1, 12, 13, 3, "#brick");
+        box(oven, 5, 10, 1, 11, 13, 3, "#brick");
+        box(oven, 5, 9, 1, 6, 10, 3, "#brick");
+        box(oven, 10, 9, 1, 11, 10, 3, "#brick");
+        // The domed roof.
+        box(oven, 1, 13, 1, 15, 14, 15, "#brick");
+        box(oven, 3, 14, 3, 13, 15, 13, "#brick");
+        // The chimney rises above the block, so its faces are given their part of the texture by hand.
+        oven.element().from(2.5F, 14, 10.5F).to(5.5F, 19, 13.5F)
+                .allFaces((side, face) -> face.texture("#brick").uvs(5, side.getAxis().isVertical() ? 5 : 3, 8, 8))
+                .end();
+        // Logs at the back of the hearth.
+        box(oven, 4.5F, 4, 10, 11.5F, 5.5F, 11.5F, "#log");
+        box(oven, 6, 4, 8, 7.5F, 5.25F, 11.5F, "#log");
+        if (lit) {
+            // Flames: two crossed planes over the logs.
+            oven.element().from(5.5F, 5, 9.75F).to(10.5F, 10, 9.75F)
+                    .rotation().angle(45).axis(Direction.Axis.Y).origin(8, 5, 9.75F).end()
+                    .face(Direction.NORTH).texture("#fire").end()
+                    .face(Direction.SOUTH).texture("#fire").end()
+                    .end();
+            oven.element().from(8, 5, 7.25F).to(8, 10, 12.25F)
+                    .rotation().angle(45).axis(Direction.Axis.Y).origin(8, 5, 9.75F).end()
+                    .face(Direction.WEST).texture("#fire").end()
+                    .face(Direction.EAST).texture("#fire").end()
+                    .end();
+        }
+        return oven;
     }
 
     /** Tea and Coffee Bushes: a cross of leaves in four stages, the last with fresh tips (tea) or red cherries (coffee). */

@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "pamhc2foodcore"
+      }
+    }
+  ],
+  "type": "reikosfarming:pasta_making",
+  "cutter": "pasta",
+  "egg": {
+    "tag": "c:eggs"
+  },
+  "flour": {
+    "tag": "c:flour"
+  },
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:pasta"
+  }
+}

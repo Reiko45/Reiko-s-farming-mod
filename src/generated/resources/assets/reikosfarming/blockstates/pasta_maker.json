@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "cutter=noodles,facing=east,filled=false": {
+      "model": "reikosfarming:block/pasta_maker_noodles",
+      "y": 90
+    },
+    "cutter=noodles,facing=east,filled=true": {
+      "model": "reikosfarming:block/pasta_maker_noodles_filled",
+      "y": 90
+    },
+    "cutter=noodles,facing=north,filled=false": {
+      "model": "reikosfarming:block/pasta_maker_noodles"
+    },
+    "cutter=noodles,facing=north,filled=true": {
+      "model": "reikosfarming:block/pasta_maker_noodles_filled"
+    },
+    "cutter=noodles,facing=south,filled=false": {
+      "model": "reikosfarming:block/pasta_maker_noodles",
+      "y": 180
+    },
+    "cutter=noodles,facing=south,filled=true": {
+      "model": "reikosfarming:block/pasta_maker_noodles_filled",
+      "y": 180
+    },
+    "cutter=noodles,facing=west,filled=false": {
+      "model": "reikosfarming:block/pasta_maker_noodles",
+      "y": 270
+    },
+    "cutter=noodles,facing=west,filled=true": {
+      "model": "reikosfarming:block/pasta_maker_noodles_filled",
+      "y": 270
+    },
+    "cutter=pasta,facing=east,filled=false": {
+      "model": "reikosfarming:block/pasta_maker_pasta",
+      "y": 90
+    },
+    "cutter=pasta,facing=east,filled=true": {
+      "model": "reikosfarming:block/pasta_maker_pasta_filled",
+      "y": 90
+    },
+    "cutter=pasta,facing=north,filled=false": {
+      "model": "reikosfarming:block/pasta_maker_pasta"
+    },
+    "cutter=pasta,facing=north,filled=true": {
+      "model": "reikosfarming:block/pasta_maker_pasta_filled"
+    },
+    "cutter=pasta,facing=south,filled=false": {
+      "model": "reikosfarming:block/pasta_maker_pasta",
+      "y": 180
+    },
+    "cutter=pasta,facing=south,filled=true": {
+      "model": "reikosfarming:block/pasta_maker_pasta_filled",
+      "y": 180
+    },
+    "cutter=pasta,facing=west,filled=false": {
+      "model": "reikosfarming:block/pasta_maker_pasta",
+      "y": 270
+    },
+    "cutter=pasta,facing=west,filled=true": {
+      "model": "reikosfarming:block/pasta_maker_pasta_filled",
+      "y": 270
+    }
+  }
+}

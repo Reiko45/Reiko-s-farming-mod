@@ -7,6 +7,8 @@ import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
+import io.github.reiko45.reikosfarming.pasta.PastaMaking;
+import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -563,7 +565,12 @@ public final class ModRegistries {
         // The Fish Trap right after the Fish Feeder, the other block for fish, and the crayfish at the end.
         items.addAll(items.indexOf(FishPonds.FISH_FEEDER_ITEM) + 1, FishTraps.BLOCK_ITEMS);
         items.addAll(FishTraps.GOODS);
-
+        // The Pasta Maker right after the Cane Press (a windmill turns it the same way), and the Bakery Oven right after the
+        // Smokehouse. The pasta, dough and batter and what they cook and bake into at the end with the other food.
+        items.addAll(items.indexOf(CanePressing.CANE_PRESS_ITEM) + 1, PastaMaking.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Smokehouse.SMOKEHOUSE_ITEM) + 1, Bakery.BLOCK_ITEMS);
+        items.addAll(PastaMaking.GOODS);
+        items.addAll(Bakery.GOODS);
         // The Seed Drill right before the tractor's Plow and Seeder: the hand-pushed way to sow rows before there's a
         // tractor. The Farm Ledger right after the Farmer's Almanac and its Cornucopia, the other books.
         items.add(items.indexOf(PLOW), SeedDrills.ITEM);
@@ -626,6 +633,8 @@ public final class ModRegistries {
         AnimalCare.register(modEventBus);
         IceHouse.register(modEventBus);
         FishTraps.register(modEventBus);
+        PastaMaking.register(modEventBus);
+        Bakery.register(modEventBus);
         SeedDrills.register(modEventBus);
         FarmLedger.register(modEventBus);
         BLOCKS.register(modEventBus);

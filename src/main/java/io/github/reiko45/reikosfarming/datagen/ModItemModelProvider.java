@@ -6,6 +6,8 @@ import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
+import io.github.reiko45.reikosfarming.pasta.PastaMaking;
+import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
@@ -135,6 +137,8 @@ public final class ModItemModelProvider extends ItemModelProvider {
         TeaAndCoffee.CROPS.forEach(item -> basicItem(item.get()));
         TeaAndCoffee.GOODS.forEach(item -> basicItem(item.get()));
         CanePressing.GOODS.forEach(item -> basicItem(item.get()));
+        PastaMaking.GOODS.forEach(item -> basicItem(item.get()));
+        Bakery.GOODS.forEach(item -> basicItem(item.get()));
         // Spice cuttings, what they give and the ground spices and dishes; the Drying Hook (a flat picture, like a lantern),
         // dried chamomile, its tea and the Herbal Remedy.
         SpiceGarden.CROPS.forEach(item -> basicItem(item.get()));
