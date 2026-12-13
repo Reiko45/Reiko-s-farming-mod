@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
 import io.github.reiko45.reikosfarming.drinkware.Drinkware;
@@ -289,6 +290,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         beanCrop(CornDrying.CORN_CROP.get(), CornDrying.CORN.get());
         // Rice gives rice back, like wheat gives seeds and wheat in one. The Koji Tray drops itself and spills what's on it.
         beanCrop(SakeBrewing.RICE_CROP.get(), SakeBrewing.RICE.get());
+        // Sorghum gives sorghum back the same way.
+        beanCrop(GrainSpirits.SORGHUM_CROP.get(), GrainSpirits.SORGHUM.get());
         dropSelf(SakeBrewing.KOJI_TRAY.get());
         dropSelf(CornDrying.CORN_CRIB.get());
         dropSelf(ColdFrames.COLD_FRAME.get());

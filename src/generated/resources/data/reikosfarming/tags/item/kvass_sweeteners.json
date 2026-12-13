@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:sugar",
+    "#c:sugar",
+    {
+      "id": "pamhc2foodextended:raisinsitem",
+      "required": false
+    }
+  ]
+}

@@ -19,6 +19,7 @@
     "reikosfarming:weld_crop",
     "reikosfarming:soybean_crop",
     "reikosfarming:corn_crop",
-    "reikosfarming:rice_crop"
+    "reikosfarming:rice_crop",
+    "reikosfarming:sorghum_crop"
   ]
 }

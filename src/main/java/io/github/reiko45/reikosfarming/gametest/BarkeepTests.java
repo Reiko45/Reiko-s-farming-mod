@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.cocktail.Cocktails;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
+import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.quality.Quality;
@@ -101,8 +102,9 @@ public final class BarkeepTests {
         helper.assertTrue(cocktails.contains(Cocktails.WHISKEY_SOUR.get()) == sourLoaded,
                 "a Whiskey Sour should be asked for only when its recipe loaded (" + sourLoaded + ")");
         helper.assertTrue(cocktails.contains(Cocktails.OLD_FASHIONED.get()), "an Old Fashioned can always be made");
-        helper.assertTrue(BarkeepTrades.wantedDrinks(helper.getLevel(), List.of(Liqueurs.LIQUEURS)).size() == Liqueurs.ALL.size(),
-                "every liqueur can be made");
+        helper.assertTrue(BarkeepTrades.wantedDrinks(helper.getLevel(), List.of(Liqueurs.LIQUEURS)).size()
+                        == Liqueurs.ALL.size() + GrainSpirits.FRUIT_SOJUS.size(),
+                "every liqueur can be made, the fruit sojus too");
         helper.assertTrue(BarkeepTrades.wantedDrinks(helper.getLevel(), List.of(Brewing.BEERS_TAG)).contains(Brewing.AGED_STOUT.get()),
                 "aged beers are wanted too");
         helper.succeed();

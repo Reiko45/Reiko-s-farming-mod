@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
+import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.icehouse.IceCreamRecipe;
 import io.github.reiko45.reikosfarming.icehouse.IceHouse;
@@ -668,6 +670,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         cocktails(output);
         kegsAndDrinkware(output);
         winery(output);
+        grainSpirits(output);
+        kombuchaAndKvass(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -2431,6 +2435,65 @@ public final class ModRecipeProvider extends RecipeProvider {
         mix(withAll(output, cider), Cocktails.SPICED_CIDER, false, 3, Ingredient.of(cider), cinnamon, honey);
         mix(withAll(output, sake), Cocktails.SAKE_TODDY, false, 2, Ingredient.of(sake), honey, tea);
         mix(withAll(output, Cocktails.CITRUS), Cocktails.WHISKEY_SOUR, true, 2, whiskey, Ingredient.of(Cocktails.CITRUS), sweetener);
+    }
+
+    /**
+     * Soju and baijiu: Qu Cakes from koji and wheat, Sorghum Mash fermented dry in the crock, the still running rice wine into Soju
+     * and Sorghum Mash into Baijiu, the fruit sojus steeped in the Infusion Jar, and Somaek at the Bar Counter. The two spirits age
+     * in a Spirit Cask (data map ages_into).
+     */
+    private static void grainSpirits(RecipeOutput output) {
+        // A Koji Rice crumbled into cracked wheat and pressed into cakes, for the mold to grow through.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, GrainSpirits.QU_CAKE.get(), 3)
+                .requires(SakeBrewing.KOJI_RICE.get())
+                .requires(Tags.Items.CROPS_WHEAT)
+                .requires(Tags.Items.CROPS_WHEAT)
+                .requires(Tags.Items.CROPS_WHEAT)
+                .unlockedBy("has_koji_rice", has(SakeBrewing.KOJI_RICE.get()))
+                .unlockedBy("has_sorghum", has(GrainSpirits.CROPS_SORGHUM))
+                .save(output);
+        // Sorghum and a Qu Cake ferment without water, as baijiu always has, into Sorghum Mash.
+        ferment(output, "sorghum_mash", Ingredient.of(GrainSpirits.BAIJIU_GRAINS), Ingredient.of(GrainSpirits.QU), false, VEGETABLE_TIME,
+                GrainSpirits.SORGHUM_MASH.get());
+        // Three rice wine run off a bottle of Soju, as three wine do Brandy; four Sorghum Mash a Baijiu, as four mash do Moonshine.
+        distil(output, "soju", Ingredient.of(GrainSpirits.SOJU_BASES), 3, GrainSpirits.SOJU.get());
+        distil(output, "baijiu", Ingredient.of(GrainSpirits.SORGHUM_MASH.get()), 4, GrainSpirits.BAIJIU.get());
+        // Soju steeped sweet with fruit.
+        Ingredient soju = Ingredient.of(GrainSpirits.C_SOJU);
+        Ingredient sugar = Ingredient.of(Liqueurs.LIQUEUR_SWEETENERS);
+        infuse(output, "green_grape_soju", soju, GrainSpirits.GREEN_GRAPE_FLAVORS, sugar, LiqueurColor.PALE_GREEN,
+                GrainSpirits.GREEN_GRAPE_SOJU.get());
+        infuse(output, "apple_soju", soju, GrainSpirits.APPLE_FLAVORS, sugar, LiqueurColor.PALE_GOLD, GrainSpirits.APPLE_SOJU.get());
+        infuse(output, "melon_soju", soju, GrainSpirits.MELON_FLAVORS, sugar, LiqueurColor.MINT, GrainSpirits.MELON_SOJU.get());
+        // A shot of soju dropped into a glass of beer.
+        mix(output, Cocktails.SOMAEK, false, 2, soju, Ingredient.of(commonTag("drinks/beer")));
+    }
+
+    /**
+     * Kombucha and kvass, from the Fermentation Crock: the Kombucha Mother (tea, sugar and vinegar), kombucha from tea with the
+     * mother (a culture: it isn't used up, and grows another), Berry and Honey Kombucha from kombucha fermented again, and kvass
+     * from bread and a little sugar in water.
+     */
+    private static void kombuchaAndKvass(RecipeOutput output) {
+        // Sweet tea left with a splash of vinegar grows a mother.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, KombuchaAndKvass.KOMBUCHA_MOTHER.get())
+                .requires(KombuchaAndKvass.KOMBUCHA_TEAS)
+                .requires(Items.SUGAR)
+                .requires(commonTag("vinegar"))
+                .unlockedBy("has_tea", has(KombuchaAndKvass.KOMBUCHA_TEAS))
+                .save(output);
+        output.accept(ReikosFarming.id("fermenting/kombucha"), new FermentingRecipe(Ingredient.of(KombuchaAndKvass.KOMBUCHA_TEAS),
+                Optional.of(Ingredient.of(KombuchaAndKvass.KOMBUCHA_MOTHER.get())), false, VEGETABLE_TIME,
+                new ItemStack(KombuchaAndKvass.KOMBUCHA.get()), true), null);
+        // Fermented again for a minute with fruit or honey.
+        Ingredient kombucha = Ingredient.of(KombuchaAndKvass.KOMBUCHA.get());
+        ferment(output, "berry_kombucha", kombucha, Ingredient.of(KombuchaAndKvass.KOMBUCHA_BERRIES), false, VEGETABLE_TIME / 2,
+                KombuchaAndKvass.BERRY_KOMBUCHA.get());
+        ferment(output, "honey_kombucha", kombucha, Ingredient.of(Brewing.MEAD_HONEYS), false, VEGETABLE_TIME / 2,
+                KombuchaAndKvass.HONEY_KOMBUCHA.get());
+        // Bread soaked in a bucket of water with a little sugar.
+        ferment(output, "kvass", Ingredient.of(KombuchaAndKvass.KVASS_BREADS), Ingredient.of(KombuchaAndKvass.KVASS_SWEETENERS), true,
+                VEGETABLE_TIME, KombuchaAndKvass.KVASS.get());
     }
 
     /** {@code output} for recipes that only load when each of {@code tags} has something in it. */

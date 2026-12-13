@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:fermenting",
+  "brine": true,
+  "ingredient": {
+    "tag": "reikosfarming:kvass_breads"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:kvass"
+  },
+  "seasoning": {
+    "tag": "reikosfarming:kvass_sweeteners"
+  }
+}

@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.feature;
 
+import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
+import io.github.reiko45.reikosfarming.grainspirits.SorghumCropBlock;
 import io.github.reiko45.reikosfarming.tea.BushKind;
 import io.github.reiko45.reikosfarming.spice.SpiceKind;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
@@ -114,6 +116,9 @@ public final class Almanac {
             }
             if (block instanceof RiceCropBlock && SakeBrewing.harvestCraftReplaces()) {
                 continue; // and its own rice
+            }
+            if (block instanceof SorghumCropBlock && GrainSpirits.harvestCraftReplaces()) {
+                continue; // and its own sorghum
             }
             ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
             int stages = crop.getMaxAge() + 1;

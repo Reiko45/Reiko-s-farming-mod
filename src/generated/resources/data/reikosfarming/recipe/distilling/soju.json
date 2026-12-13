@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:distilling",
+  "count": 3,
+  "ingredient": {
+    "tag": "reikosfarming:soju_bases"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:soju"
+  }
+}

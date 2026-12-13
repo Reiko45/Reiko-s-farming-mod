@@ -1,0 +1,17 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "pale_green",
+  "flavor": {
+    "tag": "reikosfarming:soju_flavors/green_grape"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:green_grape_soju"
+  },
+  "spirit": {
+    "tag": "c:drinks/soju"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:liqueur_sweeteners"
+  }
+}

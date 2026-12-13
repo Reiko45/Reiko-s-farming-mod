@@ -36,6 +36,7 @@ import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
 import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import io.github.reiko45.reikosfarming.keg.Kegs;
+import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import com.google.common.collect.ImmutableSet;
@@ -71,6 +72,7 @@ import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
+import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.irrigation.IrrigationNetwork;
 import io.github.reiko45.reikosfarming.irrigation.IrrigationPipeBlock;
@@ -684,6 +686,11 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Cocktails.COCKTAIL_GLASS) + 1, Drinkware.GLASSES);
         // The Barkeep's rare yeasts right after the Lager Yeast.
         items.addAll(items.indexOf(Brewing.LAGER_YEAST) + 1, Tavern.RARE_YEASTS);
+        // The Qu Cake, Sorghum Mash, soju, baijiu and fruit sojus right after the Tequila Añejo, and sorghum at the end with the
+        // other crops. The Kombucha Mother, the kombuchas and kvass right after the Aged Sake, the other drinks the crock starts.
+        items.addAll(items.indexOf(Spirits.TEQUILA_ANEJO) + 1, GrainSpirits.GOODS);
+        items.addAll(GrainSpirits.CROPS);
+        items.addAll(items.indexOf(SakeBrewing.AGED_SAKE) + 1, KombuchaAndKvass.GOODS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -773,6 +780,8 @@ public final class ModRegistries {
         Kegs.register(modEventBus);
         Drinkware.register(modEventBus);
         Tavern.register(modEventBus);
+        GrainSpirits.register(modEventBus);
+        KombuchaAndKvass.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

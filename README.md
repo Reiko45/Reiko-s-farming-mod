@@ -956,6 +956,45 @@ a Barkeep, in a red waistcoat and a long white apron, with a handlebar moustache
   better: plain to silver, silver to gold. A crock emptied early (sneak-click) or broken gives the
   yeast back.
 
+### Soju and baijiu
+
+Two clear grain spirits from the Copper Still, and sorghum to make one of them.
+
+- **Sorghum** grows on farmland like wheat, four stages to tall red seed heads. Grass in savannas
+  sometimes drops it (`wildSorghumChance`, 5%). With HarvestCraft 2 Crops, its sorghum takes over:
+  savanna grass drops HarvestCraft's seeds and everything below takes either (`c:crops/sorghum`).
+- **Qu Cake**: Koji Rice (from the Koji Tray) and three wheat make three. Eight sorghum with a Qu
+  Cake ferment dry in a Fermentation Crock (no water) into **Sorghum Mash**, one cake a batch. The
+  mash keeps the sorghum's quality.
+- **Soju**: three Rice Wine run through the Copper Still into a bottle (Health Boost). **Baijiu**:
+  four Sorghum Mash into a bottle (Fire Resistance). Both age in a Spirit Cask into **Aged Soju**
+  (Health Boost and Regeneration) and **Aged Baijiu** (Fire Resistance and Resistance), take a cask
+  wood finish, and are `reikosfarming:spirits` (`c:drinks/soju`, `c:drinks/baijiu`), so they rack,
+  pour into a Shot Glass and the Barkeep buys gold ones.
+- **Fruit soju**: a Soju steeps in the Infusion Jar with green grapes, an apple or a melon slice and
+  a sugar into Green Grape, Apple or Melon Soju (Health Boost and Speed, Absorption or
+  Regeneration). They are liqueurs (`reikosfarming:fruit_sojus`).
+- **Somaek**: Soju and any beer on the Bar Counter make two glasses, no ice.
+
+### Kombucha and kvass
+
+Light ferments from the crock with little or no alcohol, for the mug and the keg.
+
+- **Kombucha Mother**: start one from tea, a sugar and a Vinegar (shapeless). Up to eight teas
+  (`reikosfarming:kombucha_teas`, any of `reikosfarming:tea_drinks`) with a mother in the
+  seasoning slot ferment into **Kombucha** (Haste). The mother isn't used up: a culture grows
+  another beside it each batch, up to 16, to keep or give away. Fermenting recipes can now say
+  `"culture": true` for a seasoning like that.
+- Kombucha with berries ferments again into **Berry Kombucha** (Haste and Speed), with a honey
+  bottle into **Honey Kombucha** (Haste and Regeneration). Kombucha also settles the stomach:
+  drinking it takes away Hunger and Poison.
+- **Kvass**: bread with a sugar (or HarvestCraft raisins) in a crock of water (Speed, one alcohol
+  unit).
+- They come in no bottle, like wine: serve them from a Keg into Mugs. They chill in an Ice Box and
+  cure a hangover (`reikosfarming:low_alcohol_drinks`, in `mug_drinks` and `hangover_cures`;
+  `c:drinks/kombucha`, `c:drinks/kvass`). They don't age on a Bottle Rack and the Barkeep doesn't
+  buy them.
+
 ### Farmer's Almanac
 
 An in-game book with a page for every crop in the world: what to plant, how many growth stages,
@@ -986,6 +1025,24 @@ it to go to its page.
   `reikosfarming:seed_catalog_ignored` (their seed or their produce).
 - Turn it off with `seedCatalog = false` in `config/reikosfarming-common.toml`;
   `cornucopiaRadius` (2, so 5x5) and `cornucopiaCooldown` (100 ticks) are there too.
+
+#### Brewing
+
+The Almanac's **Brewing** chapter lists every drink you can make and how: beer and ale, mead, wine,
+cider and perry, rice wine and sake, spirits, fortified wines and vermouth, liqueurs, cocktails,
+kombucha and kvass, then tea, coffee, juice and the other soft drinks. The title page shows how
+many there are ("Brewing: 158 drinks" with HarvestCraft); click it to jump to the chapter, then
+click a kind in its contents.
+
+- Each drink has a line for every way it's made: which machine, what goes in, how many, and
+  whether it needs water, ice, the cold or the warm. A Spirit Cask's ageing and the Ale Cask's
+  brews are there too.
+- Nothing is written out by hand: the chapter is read from the recipes loaded in the world, so it
+  shows only what can be made in your game (no cocktail whose citrus isn't there), the
+  HarvestCraft versions where they take over, and any drink a data pack adds to the crock, still,
+  Infusion Jar, Bar Counter, Wine Press or Tofu Press.
+- An ingredient that can be several things is named by its tag: "Fruit", "Sugar or Raisins". A
+  data pack names its own tags with a `tag.item.<namespace>.<path>` key in a language file.
 
 #### Farm Ledger
 

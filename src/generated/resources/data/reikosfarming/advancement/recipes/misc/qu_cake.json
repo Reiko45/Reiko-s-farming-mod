@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_koji_rice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:koji_rice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_sorghum": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:crops/sorghum"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:qu_cake"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_koji_rice",
+      "has_sorghum"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:qu_cake"
+    ]
+  }
+}

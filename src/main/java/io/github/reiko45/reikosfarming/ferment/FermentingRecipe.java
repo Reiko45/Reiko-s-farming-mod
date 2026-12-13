@@ -34,17 +34,21 @@ import net.minecraft.world.level.Level;
  * }
  * }</pre>
  *
+ * <p>With {@code "culture": true} the seasoning is a living culture, like a Kombucha Mother: it isn't used up, and
+ * each batch grows another one beside it (up to the crock's 16).
+ *
  * <p>When two recipes take the same ingredient, the one with a seasoning wins if the crock has it.
  * They stay out of the recipe book.
  */
-public record FermentingRecipe(Ingredient ingredient, Optional<Ingredient> seasoning, boolean brine, int time, ItemStack result)
-        implements Recipe<FermentingRecipe.Input> {
+public record FermentingRecipe(Ingredient ingredient, Optional<Ingredient> seasoning, boolean brine, int time, ItemStack result,
+        boolean culture) implements Recipe<FermentingRecipe.Input> {
     public static final MapCodec<FermentingRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(FermentingRecipe::ingredient),
             Ingredient.CODEC_NONEMPTY.optionalFieldOf("seasoning").forGetter(FermentingRecipe::seasoning),
             Codec.BOOL.optionalFieldOf("brine", false).forGetter(FermentingRecipe::brine),
             Codec.intRange(1, 1_000_000).optionalFieldOf("time", 2400).forGetter(FermentingRecipe::time),
-            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(FermentingRecipe::result)
+            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(FermentingRecipe::result),
+            Codec.BOOL.optionalFieldOf("culture", false).forGetter(FermentingRecipe::culture)
     ).apply(instance, FermentingRecipe::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, FermentingRecipe> STREAM_CODEC = StreamCodec.composite(
             Ingredient.CONTENTS_STREAM_CODEC, FermentingRecipe::ingredient,
@@ -52,7 +56,13 @@ public record FermentingRecipe(Ingredient ingredient, Optional<Ingredient> seaso
             ByteBufCodecs.BOOL, FermentingRecipe::brine,
             ByteBufCodecs.VAR_INT, FermentingRecipe::time,
             ItemStack.STREAM_CODEC, FermentingRecipe::result,
+            ByteBufCodecs.BOOL, FermentingRecipe::culture,
             FermentingRecipe::new);
+
+    /** A recipe whose seasoning (if it has one) is used up by the batch, as most are. */
+    public FermentingRecipe(Ingredient ingredient, Optional<Ingredient> seasoning, boolean brine, int time, ItemStack result) {
+        this(ingredient, seasoning, brine, time, result, false);
+    }
 
     /** What's in a crock: the main ingredient and the seasoning (either may be empty). */
     public record Input(ItemStack ingredient, ItemStack seasoning) implements RecipeInput {

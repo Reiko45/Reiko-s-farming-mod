@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
+import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
 import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import io.github.reiko45.reikosfarming.drinkware.DrinkwareKind;
@@ -208,6 +210,10 @@ public final class ModItemModelProvider extends ItemModelProvider {
         Brewing.WORT_BUCKETS.forEach(item -> basicItem(item.get()));
         Brewing.BEERS.forEach(item -> basicItem(item.get()));
         SakeBrewing.GOODS.forEach(item -> basicItem(item.get()));
+        // Sorghum, the Qu Cake, Sorghum Mash, soju, baijiu and the fruit sojus; the Kombucha Mother, the kombuchas and kvass.
+        GrainSpirits.CROPS.forEach(item -> basicItem(item.get()));
+        GrainSpirits.GOODS.forEach(item -> basicItem(item.get()));
+        KombuchaAndKvass.GOODS.forEach(item -> basicItem(item.get()));
         // The Keg Tap (a flat picture), the empty glasses, and the full ones: the drink (layer 0, tinted its colour by
         // DrinkwareClient) seen through the glass (layer 1).
         basicItem(Kegs.KEG_TAP_ITEM.get());

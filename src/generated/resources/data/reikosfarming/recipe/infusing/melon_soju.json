@@ -1,0 +1,17 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "mint",
+  "flavor": {
+    "tag": "reikosfarming:soju_flavors/melon"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:melon_soju"
+  },
+  "spirit": {
+    "tag": "c:drinks/soju"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:liqueur_sweeteners"
+  }
+}

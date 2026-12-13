@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
+import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
 import io.github.reiko45.reikosfarming.sake.SakeBrewing;
@@ -690,6 +692,59 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         drinks();
         kegsAndDrinkware();
         tavern();
+        grainSpirits();
+        kombuchaAndKvass();
+    }
+
+    /**
+     * Sorghum, soju and baijiu. Sorghum joins HarvestCraft's sorghum tags (its sorghum and ours ferment alike) and is its own seed
+     * like rice. The spirits join this mod's spirits, so the cask, glasses, quality, tipsiness, the Bottle Rack and the Barkeep
+     * take them, and the fruit sojus its liqueurs.
+     */
+    private void grainSpirits() {
+        tag(GrainSpirits.CROPS_SORGHUM).add(GrainSpirits.SORGHUM.get());
+        tag(Tags.Items.CROPS).addTag(GrainSpirits.CROPS_SORGHUM);
+        tag(common("grain/sorghum")).add(GrainSpirits.SORGHUM.get());
+        tag(ModTags.Items.GRAIN).addTag(common("grain/sorghum"));
+        tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(GrainSpirits.SORGHUM.get());
+        tag(GrainSpirits.BAIJIU_GRAINS).addTag(GrainSpirits.CROPS_SORGHUM);
+        tag(GrainSpirits.QU).add(GrainSpirits.QU_CAKE.get());
+        tag(GrainSpirits.SOJU_BASES).addTag(common("drinks/rice_wine"));
+        tag(Distilling.SPIRITS).add(GrainSpirits.SOJU.get(), GrainSpirits.AGED_SOJU.get(), GrainSpirits.BAIJIU.get(),
+                GrainSpirits.AGED_BAIJIU.get());
+        tag(GrainSpirits.C_SOJU).add(GrainSpirits.SOJU.get(), GrainSpirits.AGED_SOJU.get());
+        tag(GrainSpirits.C_BAIJIU).add(GrainSpirits.BAIJIU.get(), GrainSpirits.AGED_BAIJIU.get());
+        var fruitSojus = tag(GrainSpirits.FRUIT_SOJUS_TAG);
+        GrainSpirits.FRUIT_SOJUS.forEach(item -> fruitSojus.add(item.get()));
+        tag(Liqueurs.LIQUEURS).addTag(GrainSpirits.FRUIT_SOJUS_TAG);
+        tag(GrainSpirits.GREEN_GRAPE_FLAVORS).addTag(ModTags.Items.crop("greengrape"));
+        tag(GrainSpirits.APPLE_FLAVORS).add(Items.APPLE).addOptionalTag(ModTags.Items.fruit("apple").location());
+        tag(GrainSpirits.MELON_FLAVORS).add(Items.MELON_SLICE);
+        // Soju is drunk cold.
+        tag(IceHouse.CHILLABLE_DRINKS).addTag(GrainSpirits.C_SOJU);
+        tag(ModTags.Items.CRATE_STORABLE).add(GrainSpirits.SORGHUM.get(), GrainSpirits.QU_CAKE.get(), GrainSpirits.SORGHUM_MASH.get());
+    }
+
+    /**
+     * Kombucha and kvass: what they ferment from, and the tags that pour them from a Keg into a Mug, chill them in an Ice Box and
+     * let them cure a hangover. They stay out of the alcoholic drinks (the Bottle Rack and the Barkeep), being so light.
+     */
+    private void kombuchaAndKvass() {
+        tag(KombuchaAndKvass.KOMBUCHA_TEAS).addTag(TeaAndCoffee.TEA_DRINKS);
+        tag(KombuchaAndKvass.KOMBUCHA_BERRIES).add(Items.SWEET_BERRIES, Items.GLOW_BERRIES).addTag(ModTags.Items.BERRIES);
+        tag(KombuchaAndKvass.KVASS_BREADS).addTag(Tags.Items.FOODS_BREAD);
+        tag(KombuchaAndKvass.KVASS_SWEETENERS).add(Items.SUGAR).addTag(ModTags.Items.SUGAR)
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_EXTENDED, "raisinsitem"));
+        var kombuchas = tag(KombuchaAndKvass.KOMBUCHAS_TAG);
+        KombuchaAndKvass.KOMBUCHAS.forEach(item -> kombuchas.add(item.get()));
+        tag(KombuchaAndKvass.C_KOMBUCHA).addTag(KombuchaAndKvass.KOMBUCHAS_TAG);
+        tag(KombuchaAndKvass.C_KVASS).add(KombuchaAndKvass.KVASS.get());
+        tag(KombuchaAndKvass.LOW_ALCOHOL_DRINKS).addTag(KombuchaAndKvass.KOMBUCHAS_TAG).add(KombuchaAndKvass.KVASS.get());
+        tag(Tags.Items.DRINKS).addTag(KombuchaAndKvass.LOW_ALCOHOL_DRINKS);
+        tag(Drinkware.MUG_DRINKS).addTag(KombuchaAndKvass.LOW_ALCOHOL_DRINKS);
+        tag(IceHouse.CHILLABLE_DRINKS).addTag(KombuchaAndKvass.LOW_ALCOHOL_DRINKS);
+        tag(Drinks.HANGOVER_CURES).addTag(KombuchaAndKvass.LOW_ALCOHOL_DRINKS);
+        tag(ModTags.Items.CRATE_STORABLE).add(KombuchaAndKvass.KOMBUCHA_MOTHER.get());
     }
 
     /**

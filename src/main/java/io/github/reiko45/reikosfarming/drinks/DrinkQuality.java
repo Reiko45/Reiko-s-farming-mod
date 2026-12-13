@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.drinks;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
+import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
@@ -46,7 +47,7 @@ public final class DrinkQuality {
      */
     public static boolean carriesQuality(Item item) {
         return item == Distilling.FRUIT_MASH.get() || item == Distilling.GRAIN_MASH.get() || item == Spirits.POTATO_MASH.get()
-                || item == Spirits.MOLASSES_WASH.get() || item == Spirits.AGAVE_WASH.get();
+                || item == Spirits.MOLASSES_WASH.get() || item == Spirits.AGAVE_WASH.get() || item == GrainSpirits.SORGHUM_MASH.get();
     }
 
     /** 0 for plain, 1 for silver, 2 for gold. */

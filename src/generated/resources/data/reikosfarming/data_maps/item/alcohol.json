@@ -50,6 +50,9 @@
     },
     "reikosfarming:goat_milk_bucket": {
       "units": -24
+    },
+    "reikosfarming:kvass": {
+      "units": 1
     }
   }
 }

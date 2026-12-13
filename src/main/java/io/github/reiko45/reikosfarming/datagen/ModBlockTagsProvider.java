@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
 import io.github.reiko45.reikosfarming.drinkware.Drinkware;
@@ -356,6 +357,9 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         // Rice is an ordinary crop too. The Koji Tray is wood.
         crops.add(SakeBrewing.RICE_CROP.get());
         maintainsFarmland.add(SakeBrewing.RICE_CROP.get());
+        // And sorghum.
+        crops.add(GrainSpirits.SORGHUM_CROP.get());
+        maintainsFarmland.add(GrainSpirits.SORGHUM_CROP.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(SakeBrewing.KOJI_TRAY.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(CornDrying.CORN_CRIB.get());
         // A Cold Frame grows what a Hydroponic Tray grows, and frost bites the same crops (HarvestCraft's too, but not its tree

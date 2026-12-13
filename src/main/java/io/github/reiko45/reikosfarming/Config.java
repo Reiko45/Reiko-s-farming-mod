@@ -946,6 +946,11 @@ public final class Config {
                     "fills. 0 means no food cures it by itself.")
             .defineInRange("heartyMealNutrition", 8, 0, 40);
 
+    public static final ModConfigSpec.DoubleValue WILD_SORGHUM_CHANCE = BUILDER
+            .comment("Chance that breaking grass in a savanna (biome tag reikosfarming:wild_sorghum_biomes) drops some Sorghum to plant",
+                    "(HarvestCraft's sorghum seed, with HarvestCraft 2 Crops). 0 turns it off.")
+            .defineInRange("wildSorghumChance", 0.05, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

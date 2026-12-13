@@ -126,6 +126,9 @@
     "reikosfarming:koji_starter": {
       "chance": 0.85
     },
+    "reikosfarming:kombucha_mother": {
+      "chance": 0.65
+    },
     "reikosfarming:lager_yeast": {
       "chance": 0.3
     },
@@ -180,6 +183,9 @@
     "reikosfarming:potato_mash": {
       "chance": 0.5
     },
+    "reikosfarming:qu_cake": {
+      "chance": 0.85
+    },
     "reikosfarming:rice": {
       "chance": 0.3
     },
@@ -214,6 +220,9 @@
       "chance": 0.3
     },
     "reikosfarming:shiny_sunroot_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:sorghum": {
       "chance": 0.3
     },
     "reikosfarming:soybeans": {

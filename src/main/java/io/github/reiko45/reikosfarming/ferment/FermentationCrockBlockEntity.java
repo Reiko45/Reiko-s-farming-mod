@@ -37,6 +37,9 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * once the {@link FermentingRecipe}'s time has passed (half that in a dark cellar) the whole batch
  * has turned, and stays in the crock until it's taken out.
  *
+ * <p>Most seasonings are used up by the batch; a living culture (a {@link FermentingRecipe#culture()} recipe's, like a
+ * Kombucha Mother) stays, and grows another.
+ *
  * <p>A {@link RareYeast rare yeast} from the Barkeep can be pitched into a batch it suits: the batch
  * ferments faster, and turns into something a quality step or two better. The yeast is used up when
  * the batch is done, and comes back out if the batch is taken out before then.
@@ -373,7 +376,15 @@ public class FermentationCrockBlockEntity extends BlockEntity {
             water = Math.max(0, water - BRINE);
         }
         if (recipe.seasoning().isPresent()) {
-            items.extractItem(SEASONING, 1, false);
+            if (recipe.culture()) {
+                // A living culture isn't used up: it grows another beside it, for the next batch or to share.
+                ItemStack culture = getSeasoning();
+                if (!culture.isEmpty() && culture.getCount() < Math.min(MAX_SEASONING, culture.getMaxStackSize())) {
+                    items.setStackInSlot(SEASONING, culture.copyWithCount(culture.getCount() + 1));
+                }
+            } else {
+                items.extractItem(SEASONING, 1, false);
+            }
         }
         finished = true;
         progress = 0;
