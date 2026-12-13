@@ -20,10 +20,10 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 public class BakeryOvenMenu extends AbstractContainerMenu {
     public static final int GRID_X = 17;
     public static final int GRID_Y = 17;
-    public static final int FUEL_X = 80;
-    public static final int FUEL_Y = 53;
+    public static final int FUEL_X = 35;
+    public static final int FUEL_Y = 76;
     public static final int SHELVES_X = 107;
-    public static final int INVENTORY_Y = 94;
+    public static final int INVENTORY_Y = 104;
 
     @Nullable
     private final BakeryOvenBlockEntity oven;

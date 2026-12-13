@@ -35,7 +35,7 @@ public class BakeryOvenScreen extends AbstractContainerScreen<BakeryOvenMenu> {
         super(menu, inventory, title);
         imageWidth = 176;
         imageHeight = 186;
-        inventoryLabelY = BakeryOvenMenu.INVENTORY_Y - 11;
+        inventoryLabelY = BakeryOvenMenu.INVENTORY_Y - 10;
     }
 
     @Override
