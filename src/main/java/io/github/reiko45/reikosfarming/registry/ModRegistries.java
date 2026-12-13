@@ -64,6 +64,7 @@ import io.github.reiko45.reikosfarming.item.SickleItem;
 import io.github.reiko45.reikosfarming.item.WateringCanItem;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
+import io.github.reiko45.reikosfarming.shearing.Shearing;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.pond.FishPonds;
@@ -511,6 +512,8 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Fermentation.CROCK_ITEM) + 1, MapleTapping.BLOCK_ITEMS);
         items.addAll(MapleTapping.GOODS);
         items.addAll(OilPressing.GOODS);
+        // The Shearing Station right after the Feeding Trough: both look after the animals in a pen by themselves.
+        items.add(items.indexOf(Livestock.FEEDING_TROUGH_ITEM) + 1, Shearing.SHEARING_STATION_ITEM);
         // The Cane Press after the Oil Press, which a windmill turns the same way, and its molasses at the end. The tea and
         // coffee cuttings and what they make at the end with the other crops and drinks.
         items.addAll(items.indexOf(OilPressing.OIL_PRESS_ITEM) + 1, CanePressing.BLOCK_ITEMS);
@@ -569,6 +572,7 @@ public final class ModRegistries {
         Soils.register(modEventBus);
         MapleTapping.register(modEventBus);
         OilPressing.register(modEventBus);
+        Shearing.register(modEventBus);
         TeaAndCoffee.register(modEventBus);
         CanePressing.register(modEventBus);
         Brewing.register(modEventBus);

@@ -1,6 +1,8 @@
 {
   "values": [
     "#reikosfarming:cloth",
-    "reikosfarming:harvest_sack"
+    "reikosfarming:harvest_sack",
+    "#minecraft:wool",
+    "#minecraft:wool_carpets"
   ]
 }

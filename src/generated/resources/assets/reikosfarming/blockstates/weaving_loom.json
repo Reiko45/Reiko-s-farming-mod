@@ -179,6 +179,66 @@
     "cloth=none,facing=west,progress=3": {
       "model": "reikosfarming:block/weaving_loom",
       "y": 270
+    },
+    "cloth=wool,facing=east,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 90
+    },
+    "cloth=wool,facing=east,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_wool1",
+      "y": 90
+    },
+    "cloth=wool,facing=east,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_wool2",
+      "y": 90
+    },
+    "cloth=wool,facing=east,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_wool3",
+      "y": 90
+    },
+    "cloth=wool,facing=north,progress=0": {
+      "model": "reikosfarming:block/weaving_loom"
+    },
+    "cloth=wool,facing=north,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_wool1"
+    },
+    "cloth=wool,facing=north,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_wool2"
+    },
+    "cloth=wool,facing=north,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_wool3"
+    },
+    "cloth=wool,facing=south,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 180
+    },
+    "cloth=wool,facing=south,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_wool1",
+      "y": 180
+    },
+    "cloth=wool,facing=south,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_wool2",
+      "y": 180
+    },
+    "cloth=wool,facing=south,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_wool3",
+      "y": 180
+    },
+    "cloth=wool,facing=west,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 270
+    },
+    "cloth=wool,facing=west,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_wool1",
+      "y": 270
+    },
+    "cloth=wool,facing=west,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_wool2",
+      "y": 270
+    },
+    "cloth=wool,facing=west,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_wool3",
+      "y": 270
     }
   }
 }

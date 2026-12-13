@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=east,shears=false,wool=0": {
+      "model": "reikosfarming:block/shearing_station",
+      "y": 90
+    },
+    "facing=east,shears=false,wool=1": {
+      "model": "reikosfarming:block/shearing_station_wool1",
+      "y": 90
+    },
+    "facing=east,shears=false,wool=2": {
+      "model": "reikosfarming:block/shearing_station_wool2",
+      "y": 90
+    },
+    "facing=east,shears=true,wool=0": {
+      "model": "reikosfarming:block/shearing_station_shears",
+      "y": 90
+    },
+    "facing=east,shears=true,wool=1": {
+      "model": "reikosfarming:block/shearing_station_shears_wool1",
+      "y": 90
+    },
+    "facing=east,shears=true,wool=2": {
+      "model": "reikosfarming:block/shearing_station_shears_wool2",
+      "y": 90
+    },
+    "facing=north,shears=false,wool=0": {
+      "model": "reikosfarming:block/shearing_station"
+    },
+    "facing=north,shears=false,wool=1": {
+      "model": "reikosfarming:block/shearing_station_wool1"
+    },
+    "facing=north,shears=false,wool=2": {
+      "model": "reikosfarming:block/shearing_station_wool2"
+    },
+    "facing=north,shears=true,wool=0": {
+      "model": "reikosfarming:block/shearing_station_shears"
+    },
+    "facing=north,shears=true,wool=1": {
+      "model": "reikosfarming:block/shearing_station_shears_wool1"
+    },
+    "facing=north,shears=true,wool=2": {
+      "model": "reikosfarming:block/shearing_station_shears_wool2"
+    },
+    "facing=south,shears=false,wool=0": {
+      "model": "reikosfarming:block/shearing_station",
+      "y": 180
+    },
+    "facing=south,shears=false,wool=1": {
+      "model": "reikosfarming:block/shearing_station_wool1",
+      "y": 180
+    },
+    "facing=south,shears=false,wool=2": {
+      "model": "reikosfarming:block/shearing_station_wool2",
+      "y": 180
+    },
+    "facing=south,shears=true,wool=0": {
+      "model": "reikosfarming:block/shearing_station_shears",
+      "y": 180
+    },
+    "facing=south,shears=true,wool=1": {
+      "model": "reikosfarming:block/shearing_station_shears_wool1",
+      "y": 180
+    },
+    "facing=south,shears=true,wool=2": {
+      "model": "reikosfarming:block/shearing_station_shears_wool2",
+      "y": 180
+    },
+    "facing=west,shears=false,wool=0": {
+      "model": "reikosfarming:block/shearing_station",
+      "y": 270
+    },
+    "facing=west,shears=false,wool=1": {
+      "model": "reikosfarming:block/shearing_station_wool1",
+      "y": 270
+    },
+    "facing=west,shears=false,wool=2": {
+      "model": "reikosfarming:block/shearing_station_wool2",
+      "y": 270
+    },
+    "facing=west,shears=true,wool=0": {
+      "model": "reikosfarming:block/shearing_station_shears",
+      "y": 270
+    },
+    "facing=west,shears=true,wool=1": {
+      "model": "reikosfarming:block/shearing_station_shears_wool1",
+      "y": 270
+    },
+    "facing=west,shears=true,wool=2": {
+      "model": "reikosfarming:block/shearing_station_shears_wool2",
+      "y": 270
+    }
+  }
+}

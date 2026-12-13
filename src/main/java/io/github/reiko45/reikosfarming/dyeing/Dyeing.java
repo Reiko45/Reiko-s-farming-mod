@@ -95,7 +95,7 @@ public final class Dyeing {
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<WildDyeSeedsModifier>> WILD_DYE_SEEDS_MODIFIER =
             ModRegistries.LOOT_MODIFIERS.register("wild_dye_seeds", () -> WildDyeSeedsModifier.CODEC);
 
-    /** What a Dye Vat colours: cloth from the loom and Harvest Sacks. Packs can add more. */
+    /** What a Dye Vat colours: cloth from the loom, Harvest Sacks, wool and carpets. Packs can add more. */
     public static final TagKey<Item> VAT_DYEABLE = ItemTags.create(ReikosFarming.id("vat_dyeable"));
 
     /** The seeds and produce, in the order they go in the creative tab. */
@@ -116,10 +116,18 @@ public final class Dyeing {
 
     // --- Dyed things
 
-    /** The colour {@code stack} was dyed in a Dye Vat, or null if it wasn't. */
+    /**
+     * The colour {@code stack} was dyed in a Dye Vat, or null if it wasn't. Wool and carpets other than white count as
+     * dyed in their colour.
+     */
     @Nullable
     public static DyeColor colorOf(ItemStack stack) {
-        return stack.get(DYE_COLOR.get());
+        DyeColor dyed = stack.get(DYE_COLOR.get());
+        if (dyed != null) {
+            return dyed;
+        }
+        DyeColor wool = WoolColors.colorOf(stack.getItem());
+        return wool == DyeColor.WHITE ? null : wool;
     }
 
     /** Whether a Dye Vat can colour {@code stack}. */
@@ -127,8 +135,12 @@ public final class Dyeing {
         return !stack.isEmpty() && stack.is(VAT_DYEABLE);
     }
 
-    /** A copy of {@code stack} dyed {@code color}, its name saying so ("Blue Linen"). */
+    /** A copy of {@code stack} dyed {@code color}, its name saying so ("Blue Linen"). Wool and carpets turn into the block of that colour. */
     public static ItemStack dyed(ItemStack stack, DyeColor color) {
+        Item recolored = WoolColors.recolored(stack.getItem(), color);
+        if (recolored != null) {
+            return stack.transmuteCopy(recolored, stack.getCount());
+        }
         ItemStack copy = stack.copy();
         copy.set(DYE_COLOR.get(), color);
         copy.set(DataComponents.ITEM_NAME, Component.translatable("item.reikosfarming.dyed",
@@ -136,8 +148,12 @@ public final class Dyeing {
         return copy;
     }
 
-    /** A copy of {@code stack} with its dye washed out. */
+    /** A copy of {@code stack} with its dye washed out. Wool and carpets wash white. */
     public static ItemStack washed(ItemStack stack) {
+        Item white = WoolColors.recolored(stack.getItem(), DyeColor.WHITE);
+        if (white != null) {
+            return stack.transmuteCopy(white, stack.getCount());
+        }
         ItemStack copy = stack.copy();
         if (copy.has(DYE_COLOR.get())) {
             copy.remove(DYE_COLOR.get());

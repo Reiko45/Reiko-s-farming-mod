@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.feature;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.livestock.Grazing;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import javax.annotation.Nullable;
@@ -22,7 +23,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * <li>makes a baby skip part of its growing time ({@code animalFeedGrowth}, a quarter by default,
  * so four feeds grow up a newborn),</li>
  * <li>cuts an adult's wait before it can breed again ({@code animalFeedCooldownCut}, also a quarter),</li>
- * <li>puts a ready adult in love mode, so feed breeds any of them, whatever they normally eat.</li>
+ * <li>puts a ready adult in love mode, so feed breeds any of them, whatever they normally eat,</li>
+ * <li>and lets a grown animal graze ({@link Grazing}): a sheared sheep grows its wool back and a
+ * milked goat has milk again.</li>
  * </ul>
  * Wild horses, donkeys, llamas and camels must be tamed before feed puts them in love mode, the
  * same as with their own food. If none of these applies, the feed is not used.
@@ -64,6 +67,7 @@ public final class AnimalFeeding {
 
     /** Feeds one Animal Feed to {@code animal}. Returns false, changing nothing, if it has no effect. */
     public static boolean feed(Animal animal, @Nullable Player player) {
+        boolean grazed = Grazing.graze(animal);
         int age = animal.getAge();
         if (age < 0) {
             // A baby: skip part of the growing time. Reaching 0 grows it up.
@@ -80,10 +84,26 @@ public final class AnimalFeeding {
             return true;
         }
         if (!animal.canFallInLove() || !isTameEnough(animal)) {
-            return false;
+            if (grazed) {
+                celebrate(animal, false);
+            }
+            return grazed;
         }
         animal.setInLove(player);
         celebrate(animal, true);
+        return true;
+    }
+
+    /**
+     * Lets {@code animal} graze on one Animal Feed, without breeding it or shortening its wait: what a
+     * Feeding Trough does for a sheared sheep or a milked goat it doesn't want to breed. Returns false,
+     * changing nothing, if it needed no grazing.
+     */
+    public static boolean graze(Animal animal) {
+        if (!Grazing.graze(animal)) {
+            return false;
+        }
+        celebrate(animal, false);
         return true;
     }
 

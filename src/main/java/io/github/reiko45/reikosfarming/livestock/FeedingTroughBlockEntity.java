@@ -37,6 +37,8 @@ import net.neoforged.neoforge.items.IItemHandler;
  *       feed is never spent on an animal that has nobody to breed with. Kinds that already number
  *       {@code troughAnimalLimit} or more around the trough are skipped.</li>
  *   <li>Otherwise a baby, which grows up faster.</li>
+ *   <li>Otherwise a grown animal that needs to graze ({@link Grazing}): a sheared sheep, to grow its
+ *       wool back, or a milked goat, to have milk again. It only grazes: it isn't bred.</li>
  * </ol>
  * Grown animals still waiting to breed again are left alone, to save feed: the trough breeds them
  * as soon as they are ready.
@@ -125,12 +127,28 @@ public class FeedingTroughBlockEntity extends BlockEntity {
             return null;
         }
         List<Animal> animals = level.getEntitiesOfClass(Animal.class, area, animal -> animal.isAlive() && AnimalFeeding.eatsFeed(animal));
-        Animal choice = choose(animals, Vec3.atCenterOf(worldPosition), Config.TROUGH_ANIMAL_LIMIT.get());
-        if (choice == null || !AnimalFeeding.feed(choice, null)) {
+        Vec3 here = Vec3.atCenterOf(worldPosition);
+        Animal choice = choose(animals, here, Config.TROUGH_ANIMAL_LIMIT.get());
+        boolean fed = choice != null && AnimalFeeding.feed(choice, null);
+        if (!fed) {
+            // Nobody to breed or grow up: let a sheared sheep or a milked goat graze.
+            choice = chooseGrazer(animals, here);
+            fed = choice != null && AnimalFeeding.graze(choice);
+        }
+        if (!fed) {
             return null;
         }
         setFeed(feed - 1);
         return choice;
+    }
+
+    /** Picks which of {@code animals} to let graze, nearest to {@code trough} first, or null if none needs to. */
+    @Nullable
+    static Animal chooseGrazer(List<Animal> animals, Vec3 trough) {
+        return animals.stream()
+                .filter(Grazing::needsGrazing)
+                .min(Comparator.comparingDouble(animal -> animal.distanceToSqr(trough)))
+                .orElse(null);
     }
 
     /** Picks which of {@code animals} to feed, nearest to {@code trough} first. */

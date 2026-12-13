@@ -162,7 +162,7 @@ public class CheesePressBlock extends BaseEntityBlock {
             } else {
                 player.getInventory().placeItemBackInInventory(wheel);
                 level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.6F, 1.4F);
-                player.displayClientMessage(Component.translatable("block.reikosfarming.cheese_press.took"), true);
+                player.displayClientMessage(Component.translatable("block.reikosfarming.cheese_press.took", wheel.getHoverName()), true);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide());

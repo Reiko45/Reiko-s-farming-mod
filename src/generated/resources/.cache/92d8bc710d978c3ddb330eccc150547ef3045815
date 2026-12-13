@@ -1,6 +1,7 @@
-// 1.21.1	2026-12-12T22:25:49.001930544	Tags for minecraft:entity_type mod id reikosfarming
+// 1.21.1	2026-12-13T01:27:13.590265505	Tags for minecraft:entity_type mod id reikosfarming
 e85dc15f6218cf3776674aea3488444a3d18d0c5 data/reikosfarming/tags/entity_type/eats_animal_feed.json
 ec61a7175b8ef4711753b45183391b1be0031b8e data/reikosfarming/tags/entity_type/farm_dog_chases.json
 0e6352ad584f54f519128d61851c7a86cc76f135 data/reikosfarming/tags/entity_type/farm_dog_herds.json
 4f558f53f6050f35a9fd066c02da7798647d977b data/reikosfarming/tags/entity_type/makes_manure.json
 9848e89ff245bbfdc2c682369771182a82878a8b data/reikosfarming/tags/entity_type/pond_fish.json
+1e4517ded3e37d807293db51af74f730d10aab84 data/reikosfarming/tags/entity_type/shearing_station_shears.json

@@ -15,6 +15,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>Once {@value #CAPACITY} buckets of milk are in, the press squeezes the curds for
  * {@code cheesePressTime} ticks into one fresh Cheese Wheel, which waits in the mould until it is
  * taken out. The press doesn't start on the next wheel while one is waiting.
+ *
+ * <p>Four buckets of goat milk make a Goat Cheese Wheel instead; any mix with cow's milk makes a
+ * Cheese Wheel.
  */
 public class CheesePressBlockEntity extends MilkMachineBlockEntity {
     /** Ticks pressed so far. */
@@ -67,12 +70,24 @@ public class CheesePressBlockEntity extends MilkMachineBlockEntity {
         pressed += ticks;
         if (pressed >= pressTime()) {
             pressed = 0;
+            ItemStack wheel = new ItemStack(isAllGoatMilk() ? Dairy.GOAT_CHEESE_WHEEL_ITEM.get() : Dairy.CHEESE_WHEEL_ITEM.get());
             useAllMilk();
-            addOutput(new ItemStack(Dairy.CHEESE_WHEEL_ITEM.get()));
+            addOutput(wheel);
             changed();
         } else {
             setChanged();
         }
+    }
+
+    /** Whether every bucket in the mould is goat milk, so it presses into Goat Cheese. */
+    public boolean isAllGoatMilk() {
+        int count = milkCount();
+        for (int slot = 0; slot < count; slot++) {
+            if (!slots.get(slot).is(Dairy.GOAT_MILK)) {
+                return false;
+            }
+        }
+        return count > 0;
     }
 
     @Override

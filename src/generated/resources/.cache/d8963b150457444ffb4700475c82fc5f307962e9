@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T01:28:25.121621113	Item Models: reikosfarming
+// 1.21.1	2026-12-13T01:51:09.114140253	Item Models: reikosfarming
 e526109eb9d01a09866e6ffef5be462bc167729a assets/reikosfarming/models/item/aged_ale.json
 f58e66a242acdf898778f6387ef85394dfbda083 assets/reikosfarming/models/item/aged_cheese.json
 455a424fafe34812622dada4625a7108bafb4564 assets/reikosfarming/models/item/ale.json
@@ -44,6 +44,8 @@ ba547a8242a3bb36256de223e890b20d278f1199 assets/reikosfarming/models/item/flour.
 c6767ee820b2d86119a1b55c5fe16c2903884bea assets/reikosfarming/models/item/glowroot.json
 eafa798e938bd4eec34f001251e4416bf28a93e5 assets/reikosfarming/models/item/glowroot_seeds.json
 809b18d93ee16a1820c8a47287103c41b8ba2697 assets/reikosfarming/models/item/glowroot_tea.json
+f8098c359fc25eb0ece0f2a3933a045877f17bf0 assets/reikosfarming/models/item/goat_cheese.json
+a4ee595eb6dc66200595cd4d70ab4971eecd12f6 assets/reikosfarming/models/item/goat_milk_bucket.json
 136963297762b834f8164a45dcd9986f1422a3a1 assets/reikosfarming/models/item/golden_sickle.json
 e34ec1312fcaf37bc0946917678475df9a6bed2d assets/reikosfarming/models/item/granola_bar.json
 5d209571241956a51bafc1b36a3ae81d6afa6b0a assets/reikosfarming/models/item/grape_juice.json
@@ -131,6 +133,7 @@ b24be77b07a55c92517b7c12d07bac01650ef0c2 assets/reikosfarming/models/item/weld_f
 c2c157221d70bc28af4db016c269a7500180a7a0 assets/reikosfarming/models/item/weld_seeds.json
 95147d8640bb29151103214c95c7291fa28a1db0 assets/reikosfarming/models/item/white_wine.json
 4a78a0c2b7de665091e5dcd4fddeefee98260d2c assets/reikosfarming/models/item/wing_kit.json
+c5d8bc8b321bd4e260b7c4ea499a604d8237b35e assets/reikosfarming/models/item/woolen_cloth.json
 1795d932936bfba0da358fe8ebcf6407ea9bbe76 assets/reikosfarming/models/item/work_lights.json
 47bb7969e2f8a0ca35a03ec4526beed6d7951780 assets/reikosfarming/models/item/wort_bucket.json
 1d9230d815e4da2ca1e5e85a5596fabcc73a75a4 assets/reikosfarming/models/item/yield_fertilizer.json

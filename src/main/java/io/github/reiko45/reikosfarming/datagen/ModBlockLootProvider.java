@@ -25,6 +25,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.dairy.AgedCheeseWheelBlock;
 import io.github.reiko45.reikosfarming.dairy.CheeseWheelBlock;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
+import io.github.reiko45.reikosfarming.shearing.Shearing;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
@@ -194,6 +195,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // The churn and the press drop themselves; the milk, butter, wheel and buckets inside spill out.
         dropSelf(Dairy.BUTTER_CHURN.get());
         dropSelf(Dairy.CHEESE_PRESS.get());
+        // The Shearing Station drops itself; its shears and wool spill out (see ShearingStationBlock.onRemove).
+        dropSelf(Shearing.SHEARING_STATION.get());
         // What hangs in a Smokehouse, the eggs in a Nesting Box and the eggs in an Incubator spill out.
         dropSelf(Smokehouse.SMOKEHOUSE.get());
         dropSelf(ChickenCoop.NESTING_BOX.get());
@@ -214,19 +217,22 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
      * drops itself while whole, and the slices that are left once it has been cut.
      */
     private void cheeseWheels() {
-        Block fresh = Dairy.CHEESE_WHEEL.get();
+        cheeseWheels(Dairy.CHEESE_WHEEL.get(), Dairy.AGED_CHEESE_WHEEL.get(), Dairy.AGED_CHEESE.get());
+        cheeseWheels(Dairy.GOAT_CHEESE_WHEEL.get(), Dairy.AGED_GOAT_CHEESE_WHEEL.get(), Dairy.GOAT_CHEESE.get());
+    }
+
+    private void cheeseWheels(Block fresh, Block aged, Item slice) {
         add(fresh, LootTable.lootTable().withPool(applyExplosionCondition(fresh, LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1.0F))
                 .add(LootItem.lootTableItem(fresh)
                         .apply(CopyBlockState.copyState(fresh).copy(CheeseWheelBlock.AGE).copy(CheeseWheelBlock.WAXED))))));
 
-        Block aged = Dairy.AGED_CHEESE_WHEEL.get();
         LootPool.Builder pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F));
         for (int cut = 0; cut < AgedCheeseWheelBlock.SLICES; cut++) {
             LootItemCondition.Builder wasCut = LootItemBlockStatePropertyCondition.hasBlockStateProperties(aged)
                     .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(AgedCheeseWheelBlock.CUT, cut));
             pool.add(cut == 0 ? LootItem.lootTableItem(aged).when(wasCut)
-                    : LootItem.lootTableItem(Dairy.AGED_CHEESE.get())
+                    : LootItem.lootTableItem(slice)
                             .apply(SetItemCountFunction.setCount(ConstantValue.exactly(AgedCheeseWheelBlock.SLICES - cut)))
                             .when(wasCut));
         }
