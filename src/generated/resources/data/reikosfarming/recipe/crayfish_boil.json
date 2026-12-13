@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "reikosfarming:cooked_crayfish"
+    },
+    {
+      "item": "reikosfarming:cooked_crayfish"
+    },
+    {
+      "item": "minecraft:baked_potato"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:crayfish_boil"
+  }
+}

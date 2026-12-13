@@ -1,0 +1,13 @@
+{
+  "values": {
+    "minecraft:blue_ice": {
+      "ice": 81
+    },
+    "minecraft:ice": {
+      "ice": 1
+    },
+    "minecraft:packed_ice": {
+      "ice": 9
+    }
+  }
+}

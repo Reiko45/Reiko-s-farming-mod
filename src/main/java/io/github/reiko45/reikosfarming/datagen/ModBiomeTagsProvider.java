@@ -8,7 +8,9 @@ import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.spice.SpiceKind;
 import net.minecraft.tags.BiomeTags;
 import java.util.concurrent.CompletableFuture;
+import io.github.reiko45.reikosfarming.traps.FishTraps;
 import net.minecraft.core.HolderLookup;
+import net.neoforged.neoforge.common.Tags;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BiomeTagsProvider;
 import net.minecraft.world.level.biome.Biomes;
@@ -33,5 +35,11 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(SpiceGarden.wildBiomes(SpiceKind.PEPPER)).addTag(BiomeTags.IS_JUNGLE);
         tag(SpiceGarden.wildBiomes(SpiceKind.CINNAMON)).addTag(BiomeTags.IS_SAVANNA).add(Biomes.SPARSE_JUNGLE);
         tag(SpiceGarden.wildBiomes(SpiceKind.VANILLA)).add(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE);
+        // What a Fish Trap catches depends on the water: warm seas first, then any sea or beach, rivers, swamps; anywhere else
+        // is a pond.
+        tag(FishTraps.WaterKind.WARM_OCEAN.biomes()).add(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN);
+        tag(FishTraps.WaterKind.OCEAN.biomes()).addTag(BiomeTags.IS_OCEAN).addTag(BiomeTags.IS_BEACH);
+        tag(FishTraps.WaterKind.RIVER.biomes()).addTag(BiomeTags.IS_RIVER);
+        tag(FishTraps.WaterKind.SWAMP.biomes()).addTag(Tags.Biomes.IS_SWAMP);
     }
 }

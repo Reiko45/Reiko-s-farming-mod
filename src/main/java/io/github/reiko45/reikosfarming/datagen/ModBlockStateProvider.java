@@ -1,6 +1,10 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.icehouse.IceBoxBlock;
+import io.github.reiko45.reikosfarming.icehouse.IceCreamMakerBlock;
+import io.github.reiko45.reikosfarming.icehouse.IceHouse;
+import io.github.reiko45.reikosfarming.traps.FishTraps;
 import io.github.reiko45.reikosfarming.duck.DuckHouseBlock;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.coop.IncubatorBlock;
@@ -362,6 +366,9 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         spiritCask();
         turningBin();
         farmBell();
+        iceBox();
+        iceCreamMaker();
+        fishTrap();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -2377,6 +2384,144 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .rotationY(yRotation(state.getValue(CellarShelfBlock.FACING)))
                 .build());
         simpleBlockItem(RootCellars.SHELF.get(), shelf);
+    }
+
+    /**
+     * Ice Box: an open crate of thick spruce boards with stripped-log corner posts, lined with straw. Packed ice fills it to one
+     * of four heights as it fills up; the drinks standing in the ice are drawn by IceBoxRenderer.
+     */
+    private void iceBox() {
+        ModelFile[] boxes = new ModelFile[5];
+        float[] heights = {0, 5, 8, 10, 12};
+        for (int fill = 0; fill <= 4; fill++) {
+            var box = models().getBuilder(fill == 0 ? "ice_box" : "ice_box_" + fill)
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", mcLoc("block/spruce_planks"))
+                    .texture("planks", mcLoc("block/spruce_planks"))
+                    .texture("post", mcLoc("block/stripped_spruce_log"))
+                    .texture("straw", mcLoc("block/hay_block_side"))
+                    .texture("ice", mcLoc("block/packed_ice"));
+            box(box, 1, 0, 1, 15, 1, 15, "#planks");
+            box(box, 3, 1, 1, 13, 14, 3, "#planks");
+            box(box, 3, 1, 13, 13, 14, 15, "#planks");
+            box(box, 1, 1, 3, 3, 14, 13, "#planks");
+            box(box, 13, 1, 3, 15, 14, 13, "#planks");
+            for (float[] corner : new float[][] {{0.5F, 0.5F}, {12.5F, 0.5F}, {0.5F, 12.5F}, {12.5F, 12.5F}}) {
+                box(box, corner[0], 0, corner[1], corner[0] + 3, 14.5F, corner[1] + 3, "#post");
+            }
+            box(box, 3, 1, 3, 13, 2, 13, "#straw");
+            if (fill > 0) {
+                box(box, 3, 2, 3, 13, heights[fill], 13, "#ice");
+            }
+            boxes[fill] = box;
+        }
+        getVariantBuilder(IceHouse.ICE_BOX.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(boxes[state.getValue(IceBoxBlock.FILL)])
+                .build());
+        simpleBlockItem(IceHouse.ICE_BOX.get(), boxes[2]);
+    }
+
+    /**
+     * Ice Cream Maker: a stave tub with two iron hoops, packed with ice around a tin can, and a crank on the can's lid whose arm
+     * turns a quarter round with every other turn.
+     */
+    private void iceCreamMaker() {
+        ModelFile[] makers = new ModelFile[2];
+        for (int cranked = 0; cranked < 2; cranked++) {
+            var maker = models().getBuilder(cranked == 1 ? "ice_cream_maker_cranked" : "ice_cream_maker")
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", modLoc("block/butter_churn_side"))
+                    .texture("staves", modLoc("block/butter_churn_side"))
+                    .texture("hoop", mcLoc("block/iron_block"))
+                    .texture("ice", mcLoc("block/packed_ice"))
+                    .texture("can", mcLoc("block/iron_block"))
+                    .texture("knob", mcLoc("block/stripped_oak_log"));
+            box(maker, 3, 0, 3, 13, 1, 13, "#staves");
+            box(maker, 3, 1, 3, 13, 11, 4, "#staves");
+            box(maker, 3, 1, 12, 13, 11, 13, "#staves");
+            box(maker, 3, 1, 4, 4, 11, 12, "#staves");
+            box(maker, 12, 1, 4, 13, 11, 12, "#staves");
+            box(maker, 2.75F, 2, 2.75F, 13.25F, 3, 3);
+            box(maker, 2.75F, 2, 13, 13.25F, 3, 13.25F);
+            box(maker, 2.75F, 2, 3, 3, 3, 13);
+            box(maker, 13, 2, 3, 13.25F, 3, 13);
+            box(maker, 2.75F, 8, 2.75F, 13.25F, 9, 3);
+            box(maker, 2.75F, 8, 13, 13.25F, 9, 13.25F);
+            box(maker, 2.75F, 8, 3, 3, 9, 13);
+            box(maker, 13, 8, 3, 13.25F, 9, 13);
+            box(maker, 4, 1, 4, 12, 10, 6, "#ice");
+            box(maker, 4, 1, 10, 12, 10, 12, "#ice");
+            box(maker, 4, 1, 6, 6, 10, 10, "#ice");
+            box(maker, 10, 1, 6, 12, 10, 10, "#ice");
+            box(maker, 6, 1, 6, 10, 13, 10, "#can");
+            box(maker, 5.5F, 13, 5.5F, 10.5F, 13.5F, 10.5F, "#can");
+            box(maker, 7.5F, 13.5F, 7.5F, 8.5F, 15, 8.5F, "#can");
+            if (cranked == 1) {
+                box(maker, 7.5F, 15, 4, 8.5F, 16, 8.5F, "#can");
+                box(maker, 7.5F, 16, 4, 8.5F, 18, 5, "#knob");
+            } else {
+                box(maker, 7.5F, 15, 7.5F, 12, 16, 8.5F, "#can");
+                box(maker, 11, 16, 7.5F, 12, 18, 8.5F, "#knob");
+            }
+            makers[cranked] = maker;
+        }
+        getVariantBuilder(IceHouse.ICE_CREAM_MAKER.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(makers[state.getValue(IceCreamMakerBlock.CRANKED) ? 1 : 0])
+                .rotationY(yRotation(state.getValue(IceCreamMakerBlock.FACING)))
+                .build());
+        simpleBlockItem(IceHouse.ICE_CREAM_MAKER.get(), makers[0]);
+    }
+
+    /** A hoop band piece around the Ice Cream Maker's tub. */
+    private static void box(BlockModelBuilder model, float x1, float y1, float z1, float x2, float y2, float z2) {
+        box(model, x1, y1, z1, x2, y2, z2, "#hoop");
+    }
+
+    /**
+     * Fish Trap: a spruce cage on a plank floor, with stripped-log posts and rim, and twine netting on every side, drawn on
+     * both faces so the far side shows through the near one. The two ends have a funnel mouth woven into the net. In water the
+     * game draws the water around it; the catch inside is drawn by FishTrapRenderer.
+     */
+    private void fishTrap() {
+        var trap = models().getBuilder("fish_trap")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/stripped_spruce_log"))
+                .texture("floor", mcLoc("block/spruce_planks"))
+                .texture("post", mcLoc("block/stripped_spruce_log"))
+                .texture("net", modLoc("block/fish_trap_net"))
+                .texture("mouth", modLoc("block/fish_trap_mouth"))
+                .renderType("cutout");
+        box(trap, 2, 0, 2, 14, 1, 14, "#floor");
+        for (float[] corner : new float[][] {{2, 2}, {13, 2}, {2, 13}, {13, 13}}) {
+            box(trap, corner[0], 1, corner[1], corner[0] + 1, 10, corner[1] + 1, "#post");
+        }
+        box(trap, 3, 9, 2, 13, 10, 3, "#post");
+        box(trap, 3, 9, 13, 13, 10, 14, "#post");
+        box(trap, 2, 9, 3, 3, 10, 13, "#post");
+        box(trap, 13, 9, 3, 14, 10, 13, "#post");
+        // The netting: flat panels with both faces drawn.
+        trap.element().from(3, 1, 2.5F).to(13, 9, 2.5F)
+                .face(Direction.NORTH).uvs(3, 7, 13, 15).texture("#mouth").end()
+                .face(Direction.SOUTH).uvs(3, 7, 13, 15).texture("#mouth").end()
+                .end();
+        trap.element().from(3, 1, 13.5F).to(13, 9, 13.5F)
+                .face(Direction.NORTH).uvs(3, 7, 13, 15).texture("#mouth").end()
+                .face(Direction.SOUTH).uvs(3, 7, 13, 15).texture("#mouth").end()
+                .end();
+        trap.element().from(2.5F, 1, 3).to(2.5F, 9, 13)
+                .face(Direction.WEST).uvs(3, 7, 13, 15).texture("#net").end()
+                .face(Direction.EAST).uvs(3, 7, 13, 15).texture("#net").end()
+                .end();
+        trap.element().from(13.5F, 1, 3).to(13.5F, 9, 13)
+                .face(Direction.WEST).uvs(3, 7, 13, 15).texture("#net").end()
+                .face(Direction.EAST).uvs(3, 7, 13, 15).texture("#net").end()
+                .end();
+        trap.element().from(3, 9.5F, 3).to(13, 9.5F, 13)
+                .face(Direction.UP).uvs(3, 3, 13, 13).texture("#net").end()
+                .face(Direction.DOWN).uvs(3, 3, 13, 13).texture("#net").end()
+                .end();
+        getVariantBuilder(FishTraps.FISH_TRAP.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(trap).build());
+        simpleBlockItem(FishTraps.FISH_TRAP.get(), trap);
     }
 
     /** A 3-pixel square strand of rope, the full height of the block, drawn from the texture's left three columns. */

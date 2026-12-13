@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "cranked=false,facing=east,powered=false": {
+      "model": "reikosfarming:block/ice_cream_maker",
+      "y": 90
+    },
+    "cranked=false,facing=east,powered=true": {
+      "model": "reikosfarming:block/ice_cream_maker",
+      "y": 90
+    },
+    "cranked=false,facing=north,powered=false": {
+      "model": "reikosfarming:block/ice_cream_maker"
+    },
+    "cranked=false,facing=north,powered=true": {
+      "model": "reikosfarming:block/ice_cream_maker"
+    },
+    "cranked=false,facing=south,powered=false": {
+      "model": "reikosfarming:block/ice_cream_maker",
+      "y": 180
+    },
+    "cranked=false,facing=south,powered=true": {
+      "model": "reikosfarming:block/ice_cream_maker",
+      "y": 180
+    },
+    "cranked=false,facing=west,powered=false": {
+      "model": "reikosfarming:block/ice_cream_maker",
+      "y": 270
+    },
+    "cranked=false,facing=west,powered=true": {
+      "model": "reikosfarming:block/ice_cream_maker",
+      "y": 270
+    },
+    "cranked=true,facing=east,powered=false": {
+      "model": "reikosfarming:block/ice_cream_maker_cranked",
+      "y": 90
+    },
+    "cranked=true,facing=east,powered=true": {
+      "model": "reikosfarming:block/ice_cream_maker_cranked",
+      "y": 90
+    },
+    "cranked=true,facing=north,powered=false": {
+      "model": "reikosfarming:block/ice_cream_maker_cranked"
+    },
+    "cranked=true,facing=north,powered=true": {
+      "model": "reikosfarming:block/ice_cream_maker_cranked"
+    },
+    "cranked=true,facing=south,powered=false": {
+      "model": "reikosfarming:block/ice_cream_maker_cranked",
+      "y": 180
+    },
+    "cranked=true,facing=south,powered=true": {
+      "model": "reikosfarming:block/ice_cream_maker_cranked",
+      "y": 180
+    },
+    "cranked=true,facing=west,powered=false": {
+      "model": "reikosfarming:block/ice_cream_maker_cranked",
+      "y": 270
+    },
+    "cranked=true,facing=west,powered=true": {
+      "model": "reikosfarming:block/ice_cream_maker_cranked",
+      "y": 270
+    }
+  }
+}

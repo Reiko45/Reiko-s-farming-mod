@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.registry;
 
 import io.github.reiko45.reikosfarming.care.AnimalCare;
+import io.github.reiko45.reikosfarming.icehouse.IceHouse;
+import io.github.reiko45.reikosfarming.traps.FishTraps;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
@@ -563,6 +565,14 @@ public final class ModRegistries {
         items.addAll(items.indexOf(BeeProducts.BEESWAX_CANDLE_ITEM) + 1, BeeQueens.ITEMS);
         items.addAll(items.indexOf(Ducks.DUCK_HOUSE_ITEM) + 1, RabbitHutches.BLOCK_ITEMS);
         items.addAll(RabbitHutches.GOODS);
+        // The Ice Saw with the other hand tools, after the Spore Jar. The Ice Box and Ice Cream Maker right after the Cheese
+        // Press, with the other dairy machines, and the ice creams at the end with the other food.
+        items.addAll(items.indexOf(MushroomFarm.SPORE_JAR) + 1, IceHouse.TOOLS);
+        items.addAll(items.indexOf(Dairy.CHEESE_PRESS_ITEM) + 1, IceHouse.BLOCK_ITEMS);
+        items.addAll(IceHouse.GOODS);
+        // The Fish Trap right after the Fish Feeder, the other block for fish, and the crayfish at the end.
+        items.addAll(items.indexOf(FishPonds.FISH_FEEDER_ITEM) + 1, FishTraps.BLOCK_ITEMS);
+        items.addAll(FishTraps.GOODS);
         // The Pasta Maker right after the Cane Press (a windmill turns it the same way), and the Bakery Oven right after the
         // Smokehouse. The pasta, dough and batter and what they cook and bake into at the end with the other food.
         items.addAll(items.indexOf(CanePressing.CANE_PRESS_ITEM) + 1, PastaMaking.BLOCK_ITEMS);
@@ -631,6 +641,8 @@ public final class ModRegistries {
         AnimalCare.register(modEventBus);
         BeeQueens.register(modEventBus);
         RabbitHutches.register(modEventBus);
+        IceHouse.register(modEventBus);
+        FishTraps.register(modEventBus);
         PastaMaking.register(modEventBus);
         Bakery.register(modEventBus);
         SeedDrills.register(modEventBus);

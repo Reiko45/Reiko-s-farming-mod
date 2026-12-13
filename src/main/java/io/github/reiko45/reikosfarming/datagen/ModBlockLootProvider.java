@@ -51,6 +51,8 @@ import io.github.reiko45.reikosfarming.ferment.Fermentation;
 import io.github.reiko45.reikosfarming.mill.Milling;
 import java.util.Set;
 import net.minecraft.core.Holder;
+import io.github.reiko45.reikosfarming.icehouse.IceHouse;
+import io.github.reiko45.reikosfarming.traps.FishTraps;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.registries.Registries;
@@ -228,6 +230,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(Ducks.DUCK_HOUSE.get());
         // The fur in a Rabbit Hutch spills out as well.
         dropSelf(RabbitHutches.RABBIT_HUTCH.get());
+        // The drinks and the ice in an Ice Box, what's in an Ice Cream Maker and the catch and bait in a Fish Trap spill out.
+        dropSelf(IceHouse.ICE_BOX.get());
+        dropSelf(IceHouse.ICE_CREAM_MAKER.get());
+        dropSelf(FishTraps.FISH_TRAP.get());
         cheeseWheels();
 
         // A broken crate keeps what was in it, like a shulker box.

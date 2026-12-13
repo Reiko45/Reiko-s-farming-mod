@@ -166,6 +166,10 @@ public final class AlmanacBook {
         // Hive Frames and Bee Queens right after the Beeswax from the same Apiary, and the Rabbit Hutch right after animal care.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.beeswax")) + 1, Component.translatable(KEY + "tools.bee_queens"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.animal_care")) + 1, Component.translatable(KEY + "tools.rabbit_hutch"));
+        // The ice house right after the Cheese Press, with the other dairy (its Ice Cream Maker churns milk), and the Fish Trap
+        // right after the Fish Feeder, the other block for fish.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.cheese_press")) + 1, Component.translatable(KEY + "tools.ice_house"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_feeder")) + 1, Component.translatable(KEY + "tools.fish_trap"));
         // The Pasta Maker right after the Cane Press, which a windmill turns the same way, and the Bakery Oven right after the
         // Smokehouse, the other block that cooks over a fire.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.cane_press")) + 1, Component.translatable(KEY + "tools.pasta_maker"));
