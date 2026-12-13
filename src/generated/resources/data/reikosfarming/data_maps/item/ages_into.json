@@ -3,8 +3,17 @@
     "reikosfarming:brandy": {
       "item": "reikosfarming:aged_brandy"
     },
+    "reikosfarming:fino_sherry": {
+      "item": "reikosfarming:amontillado"
+    },
+    "reikosfarming:madeira": {
+      "item": "reikosfarming:vintage_madeira"
+    },
     "reikosfarming:moonshine": {
       "item": "reikosfarming:whiskey"
+    },
+    "reikosfarming:ruby_port": {
+      "item": "reikosfarming:tawny_port"
     },
     "reikosfarming:schnapps": {
       "item": "reikosfarming:aged_schnapps"

@@ -17,6 +17,9 @@
     "#reikosfarming:coffee_drinks",
     "reikosfarming:herbal_tea",
     "reikosfarming:chamomile_tea",
+    "#c:drinks/fortified_wine",
+    "#c:drinks/vermouth",
+    "#c:drinks/absinthe",
     {
       "id": "#c:juices",
       "required": false

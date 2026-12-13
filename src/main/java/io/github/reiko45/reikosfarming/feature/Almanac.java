@@ -11,6 +11,7 @@ import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
 import io.github.reiko45.reikosfarming.textiles.FiberKind;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
+import io.github.reiko45.reikosfarming.fortified.FortifiedWines;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.soy.SoybeanCropBlock;
 import io.github.reiko45.reikosfarming.corn.CornCropBlock;
@@ -176,6 +177,9 @@ public final class Almanac {
                 ReikosFarming.MOD_ID, Spirits.JUNIPER_CUTTING.get(), Spirits.juniperBerries(), 0, null, "juniper_bush"));
         entries.add(new Entry(Component.translatable("block." + ReikosFarming.MOD_ID + ".agave"), Kind.SPECIAL,
                 ReikosFarming.MOD_ID, Spirits.AGAVE_PUP.get(), Spirits.AGAVE_HEART.get(), 0, null, "agave"));
+        // Wormwood is planted from cuttings too, and cut like a juniper bush is picked.
+        entries.add(new Entry(Component.translatable("block." + ReikosFarming.MOD_ID + ".wormwood_plant"), Kind.SPECIAL,
+                ReikosFarming.MOD_ID, FortifiedWines.WORMWOOD_CUTTING.get(), FortifiedWines.WORMWOOD.get(), 0, null, "wormwood_plant"));
         Item hops = Brewing.HOPS.get();
         entries.add(new Entry(new ItemStack(hops).getHoverName(), Kind.SPECIAL, ReikosFarming.MOD_ID, hops, hops, 0, null, "hops"));
         entries.sort(Comparator.comparing(Entry::sortKey));

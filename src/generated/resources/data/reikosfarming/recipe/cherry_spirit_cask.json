@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:barrel"
+    },
+    "I": {
+      "tag": "c:nuggets/iron"
+    },
+    "K": {
+      "item": "minecraft:charcoal"
+    },
+    "L": {
+      "tag": "minecraft:cherry_logs"
+    }
+  },
+  "pattern": [
+    "IKI",
+    "LBL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:cherry_spirit_cask"
+  }
+}

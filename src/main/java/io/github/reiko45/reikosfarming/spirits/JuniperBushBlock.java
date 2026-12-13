@@ -6,6 +6,7 @@ import java.util.function.Consumer;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -15,6 +16,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
@@ -48,6 +50,9 @@ import net.neoforged.neoforge.common.Tags;
  * </ul>
  *
  * <p>The berries are {@link Spirits#juniperBerries()}: HarvestCraft 2 Crops' Juniper Berry when that's installed.
+ *
+ * <p>Other shrubs picked the same way (Wormwood) extend it and say what they're planted from, what they give and how fast they
+ * grow; everything that picks a ripe juniper bush picks them too.
  */
 public class JuniperBushBlock extends BushBlock implements BonemealableBlock {
     public static final MapCodec<JuniperBushBlock> CODEC = simpleCodec(JuniperBushBlock::new);
@@ -81,9 +86,35 @@ public class JuniperBushBlock extends BushBlock implements BonemealableBlock {
         return state.getBlock() instanceof JuniperBushBlock && state.getValue(AGE) >= MAX_AGE;
     }
 
+    // --- What it is: overridden by shrubs picked the same way
+
+    /** What the bush is planted from, and what shears snip off it. */
+    public Item cutting() {
+        return Spirits.JUNIPER_CUTTING.get();
+    }
+
+    /** What picking a ripe bush gives: two or three Juniper Berries. */
+    protected ItemStack picked(RandomSource random) {
+        return new ItemStack(Spirits.juniperBerries(), 2 + random.nextInt(2));
+    }
+
+    /** What a ripe bush gives as well as its cutting when it's broken: a berry or two. */
+    protected ItemStack brokenWhenRipe(RandomSource random) {
+        return new ItemStack(Spirits.juniperBerries(), 1 + random.nextInt(2));
+    }
+
+    /** Chance, each random tick, that it grows a stage. */
+    protected double growthChance() {
+        return Config.JUNIPER_BUSH_GROWTH_CHANCE.get();
+    }
+
+    protected SoundEvent pickSound() {
+        return SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES;
+    }
+
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
-        return new ItemStack(Spirits.JUNIPER_CUTTING.get());
+        return new ItemStack(cutting());
     }
 
     @Override
@@ -106,7 +137,7 @@ public class JuniperBushBlock extends BushBlock implements BonemealableBlock {
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int age = state.getValue(AGE);
         if (age < MAX_AGE && level.getRawBrightness(pos.above(), 0) >= 9
-                && CommonHooks.canCropGrow(level, pos, state, random.nextDouble() < Config.JUNIPER_BUSH_GROWTH_CHANCE.get())) {
+                && CommonHooks.canCropGrow(level, pos, state, random.nextDouble() < growthChance())) {
             BlockState grown = state.setValue(AGE, age + 1);
             level.setBlock(pos, grown, Block.UPDATE_CLIENTS);
             CommonHooks.fireCropGrowPost(level, pos, state);
@@ -161,16 +192,17 @@ public class JuniperBushBlock extends BushBlock implements BonemealableBlock {
     }
 
     /**
-     * Picks a ripe bush: two or three Juniper Berries go to {@code dropSink}, and the bush goes back to {@link #PICKED_AGE} to
-     * grow more. Returns false, changing nothing, if it isn't a ripe bush.
+     * Picks a ripe bush: two or three Juniper Berries (or what else the shrub gives) go to {@code dropSink}, and the bush goes
+     * back to {@link #PICKED_AGE} to grow more. Returns false, changing nothing, if it isn't a ripe bush.
      */
     public static boolean pick(ServerLevel level, BlockPos pos, BlockState state, @Nullable Player player, Consumer<ItemStack> dropSink) {
         if (!isRipe(state)) {
             return false;
         }
+        JuniperBushBlock bush = (JuniperBushBlock) state.getBlock();
         RandomSource random = level.getRandom();
-        dropSink.accept(new ItemStack(Spirits.juniperBerries(), 2 + random.nextInt(2)));
-        level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + random.nextFloat() * 0.4F);
+        dropSink.accept(bush.picked(random));
+        level.playSound(null, pos, bush.pickSound(), SoundSource.BLOCKS, 1.0F, 0.8F + random.nextFloat() * 0.4F);
         BlockState picked = state.setValue(AGE, PICKED_AGE);
         level.setBlock(pos, picked, Block.UPDATE_CLIENTS);
         level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, picked));
@@ -182,7 +214,7 @@ public class JuniperBushBlock extends BushBlock implements BonemealableBlock {
 
     /** Snips a cutting off a grown bush, which is cut back to a young one. */
     public static void snip(ServerLevel level, BlockPos pos, BlockState state, @Nullable Player player) {
-        popResource(level, pos, new ItemStack(Spirits.JUNIPER_CUTTING.get()));
+        popResource(level, pos, new ItemStack(((JuniperBushBlock) state.getBlock()).cutting()));
         level.playSound(null, pos, SoundEvents.GROWING_PLANT_CROP, SoundSource.BLOCKS, 1.0F, 1.0F);
         BlockState snipped = state.setValue(AGE, SNIPPED_AGE);
         level.setBlock(pos, snipped, Block.UPDATE_CLIENTS);
@@ -194,7 +226,7 @@ public class JuniperBushBlock extends BushBlock implements BonemealableBlock {
     protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience) {
         super.spawnAfterBreak(state, level, pos, tool, dropExperience);
         if (isRipe(state)) {
-            popResource(level, pos, new ItemStack(Spirits.juniperBerries(), 1 + level.getRandom().nextInt(2)));
+            popResource(level, pos, brokenWhenRipe(level.getRandom()));
         }
     }
 }

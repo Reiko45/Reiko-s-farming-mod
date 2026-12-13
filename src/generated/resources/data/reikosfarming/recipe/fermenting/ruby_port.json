@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/grapejuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:ruby_port"
+  },
+  "seasoning": {
+    "tag": "reikosfarming:fortifying_spirits"
+  },
+  "time": 4800
+}

@@ -219,6 +219,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.mead")) + 1, Component.translatable(KEY + "tools.sake"));
         // The winery right after the Fermentation Crock, where its wines, cider and perry ferment.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fermentation_crock")) + 1, Component.translatable(KEY + "tools.winery"));
+        // Barrel woods, absinthe and the fortified wines right after tequila: more from the still and the casks.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.tequila")) + 1, List.of(Component.translatable(KEY + "tools.barrel_woods"),
+                Component.translatable(KEY + "tools.absinthe"), Component.translatable(KEY + "tools.fortified_wines")));
         // Kegs and taps, and the glasses to serve drinks in, right after cocktails: where every drink the farm makes ends up.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.cocktails")) + 1,
                 List.of(Component.translatable(KEY + "tools.kegs"), Component.translatable(KEY + "tools.drinkware")));

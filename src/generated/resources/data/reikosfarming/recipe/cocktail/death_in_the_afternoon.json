@@ -1,0 +1,15 @@
+{
+  "type": "reikosfarming:cocktail",
+  "ingredients": [
+    {
+      "tag": "c:drinks/absinthe"
+    },
+    {
+      "tag": "c:drinks/sparkling_wine"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:death_in_the_afternoon"
+  }
+}

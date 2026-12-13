@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.registry;
 
 import io.github.reiko45.reikosfarming.care.AnimalCare;
+import io.github.reiko45.reikosfarming.caskwood.CaskWoods;
 import io.github.reiko45.reikosfarming.icehouse.IceHouse;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
 import io.github.reiko45.reikosfarming.duck.Ducks;
@@ -15,6 +16,7 @@ import io.github.reiko45.reikosfarming.llama.LlamaFleece;
 import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
+import io.github.reiko45.reikosfarming.fortified.FortifiedWines;
 import io.github.reiko45.reikosfarming.coldframe.ColdFrames;
 import io.github.reiko45.reikosfarming.tavern.Tavern;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
@@ -656,6 +658,11 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Distilling.SPIRIT_CASK_ITEM) + 1, Drinks.BLOCK_ITEMS);
         items.addAll(items.indexOf(Distilling.WHISKEY) + 1, Cocktails.GOODS);
         items.addAll(items.indexOf(Distilling.WHISKEY) + 1, Liqueurs.GOODS);
+        // The Spirit Casks of the other woods right after the oak one, absinthe, the fortified wines and vermouth right after the
+        // tequila, and the wormwood at the end with the crops.
+        items.addAll(items.indexOf(Distilling.SPIRIT_CASK_ITEM) + 1, CaskWoods.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Spirits.TEQUILA_ANEJO) + 1, FortifiedWines.GOODS);
+        items.addAll(FortifiedWines.CROPS);
         // The other malts after the Malt, the yeasts after the Spent Grain, the other worts after the Bucket of Wort and the other
         // beers right after the Aged Ale. The Koji Tray right after the Ale Cask, where its rice wine settles into sake, and the
         // rice, koji and sake right after the Aged Mead.
@@ -729,6 +736,8 @@ public final class ModRegistries {
         Brewing.register(modEventBus);
         Distilling.register(modEventBus);
         Spirits.register(modEventBus);
+        CaskWoods.register(modEventBus);
+        FortifiedWines.register(modEventBus);
         Composting.register(modEventBus);
         FarmBells.bootstrap();
         SpiceGarden.register(modEventBus);

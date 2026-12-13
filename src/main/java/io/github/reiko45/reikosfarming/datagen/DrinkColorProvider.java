@@ -109,6 +109,16 @@ public final class DrinkColorProvider extends DataMapProvider {
         color("tequila_blanco", 0xF0F2EC);
         color("tequila_reposado", 0xE0B860);
         color("tequila_anejo", 0xC08030);
+        color("absinthe", 0x6AB84A);
+        // Fortified wines and vermouths.
+        color("ruby_port", 0x701228);
+        color("tawny_port", 0x964824);
+        color("fino_sherry", 0xE8D480);
+        color("amontillado", 0xC48232);
+        color("madeira", 0xC07A2A);
+        color("vintage_madeira", 0x702E14);
+        color("dry_vermouth", 0xE2E2A8);
+        color("sweet_vermouth", 0x8E1E1E);
         // Liqueurs, as they look steeping in the Infusion Jar.
         color("coffee_liqueur", 0x3A2016);
         color("chocolate_liqueur", 0x7A4522);
@@ -148,6 +158,17 @@ public final class DrinkColorProvider extends DataMapProvider {
         color("spiced_cider", 0xC07828);
         color("sake_toddy", 0xE8D8A0);
         color("whiskey_sour", 0xF0D070);
+        color("manhattan", 0xB03A22);
+        color("martini", 0xE2E6CE);
+        color("negroni", 0xD62E22);
+        color("boulevardier", 0x962C1A);
+        color("adonis", 0xB8562C);
+        color("bamboo", 0xE4BE62);
+        color("sherry_cobbler", 0xDCA046);
+        color("port_flip", 0xB46C5C);
+        color("sazerac", 0xB04228);
+        color("death_in_the_afternoon", 0xC4E29C);
+        color("absinthe_drip", 0xC6E2AA);
     }
 
     public DrinkColorProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {

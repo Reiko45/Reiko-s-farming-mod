@@ -1,5 +1,14 @@
 {
   "values": {
+    "reikosfarming:absinthe": {
+      "color": "#6AB84A"
+    },
+    "reikosfarming:absinthe_drip": {
+      "color": "#C6E2AA"
+    },
+    "reikosfarming:adonis": {
+      "color": "#B8562C"
+    },
     "reikosfarming:aged_ale": {
       "color": "#A8601E"
     },
@@ -39,8 +48,14 @@
     "reikosfarming:alexander": {
       "color": "#D8C0A0"
     },
+    "reikosfarming:amontillado": {
+      "color": "#C48232"
+    },
     "reikosfarming:apricot_wine": {
       "color": "#F0A040"
+    },
+    "reikosfarming:bamboo": {
+      "color": "#E4BE62"
     },
     "reikosfarming:banana_wine": {
       "color": "#F0E080"
@@ -62,6 +77,9 @@
     },
     "reikosfarming:blueberry_wine": {
       "color": "#3A3A90"
+    },
+    "reikosfarming:boulevardier": {
+      "color": "#962C1A"
     },
     "reikosfarming:bramble": {
       "color": "#902040"
@@ -114,8 +132,14 @@
     "reikosfarming:date_wine": {
       "color": "#8A4A20"
     },
+    "reikosfarming:death_in_the_afternoon": {
+      "color": "#C4E29C"
+    },
     "reikosfarming:dragonfruit_wine": {
       "color": "#E0307A"
+    },
+    "reikosfarming:dry_vermouth": {
+      "color": "#E2E2A8"
     },
     "reikosfarming:durian_wine": {
       "color": "#E8D880"
@@ -128,6 +152,9 @@
     },
     "reikosfarming:fig_wine": {
       "color": "#7A3A50"
+    },
+    "reikosfarming:fino_sherry": {
+      "color": "#E8D480"
     },
     "reikosfarming:garden_cooler": {
       "color": "#A0D080"
@@ -189,14 +216,23 @@
     "reikosfarming:lychee_wine": {
       "color": "#F4E8E0"
     },
+    "reikosfarming:madeira": {
+      "color": "#C07A2A"
+    },
     "reikosfarming:mango_wine": {
       "color": "#F0A020"
+    },
+    "reikosfarming:manhattan": {
+      "color": "#B03A22"
     },
     "reikosfarming:maple_liqueur": {
       "color": "#B8682A"
     },
     "reikosfarming:maple_nightcap": {
       "color": "#E0C8A0"
+    },
+    "reikosfarming:martini": {
+      "color": "#E2E6CE"
     },
     "reikosfarming:mead": {
       "color": "#E8B040"
@@ -224,6 +260,9 @@
     },
     "reikosfarming:mulled_wine": {
       "color": "#6A1020"
+    },
+    "reikosfarming:negroni": {
+      "color": "#D62E22"
     },
     "reikosfarming:old_fashioned": {
       "color": "#B8682A"
@@ -258,6 +297,9 @@
     "reikosfarming:pomegranate_wine": {
       "color": "#B01830"
     },
+    "reikosfarming:port_flip": {
+      "color": "#B46C5C"
+    },
     "reikosfarming:porter": {
       "color": "#5A2E14"
     },
@@ -276,6 +318,9 @@
     "reikosfarming:rose_wine": {
       "color": "#F08A98"
     },
+    "reikosfarming:ruby_port": {
+      "color": "#701228"
+    },
     "reikosfarming:rum_punch": {
       "color": "#F07030"
     },
@@ -288,11 +333,17 @@
     "reikosfarming:sangria": {
       "color": "#A02030"
     },
+    "reikosfarming:sazerac": {
+      "color": "#B04228"
+    },
     "reikosfarming:schnapps": {
       "color": "#E8EEF0"
     },
     "reikosfarming:shandy": {
       "color": "#F0D060"
+    },
+    "reikosfarming:sherry_cobbler": {
+      "color": "#DCA046"
     },
     "reikosfarming:snakebite": {
       "color": "#E0B840"
@@ -324,8 +375,14 @@
     "reikosfarming:sweet_berry_wine": {
       "color": "#B0203A"
     },
+    "reikosfarming:sweet_vermouth": {
+      "color": "#8E1E1E"
+    },
     "reikosfarming:tamarind_wine": {
       "color": "#8A5A30"
+    },
+    "reikosfarming:tawny_port": {
+      "color": "#964824"
     },
     "reikosfarming:tequila_anejo": {
       "color": "#C08030"
@@ -344,6 +401,9 @@
     },
     "reikosfarming:vanilla_liqueur": {
       "color": "#B8682A"
+    },
+    "reikosfarming:vintage_madeira": {
+      "color": "#702E14"
     },
     "reikosfarming:vodka": {
       "color": "#F0F4F6"

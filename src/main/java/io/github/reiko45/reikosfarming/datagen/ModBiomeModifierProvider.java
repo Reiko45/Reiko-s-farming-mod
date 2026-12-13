@@ -8,6 +8,8 @@ import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.spirits.AgaveBlock;
 import io.github.reiko45.reikosfarming.spirits.JuniperBushBlock;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
+import io.github.reiko45.reikosfarming.fortified.FortifiedWines;
+import io.github.reiko45.reikosfarming.fortified.WormwoodBlock;
 import io.github.reiko45.reikosfarming.tea.BeverageBushBlock;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
@@ -88,6 +90,14 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Wild Juniper Bushes in {@code #reikosfarming:has_wild_juniper}. */
     public static final ResourceKey<BiomeModifier> WILD_JUNIPER_MODIFIER =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_juniper"));
+    /** A patch of wild Wormwood in flower on grass or coarse dirt. */
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_WORMWOOD =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("wild_wormwood"));
+    public static final ResourceKey<PlacedFeature> WILD_WORMWOOD_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, ReikosFarming.id("wild_wormwood"));
+    /** Wild Wormwood in {@code #reikosfarming:has_wild_wormwood}. */
+    public static final ResourceKey<BiomeModifier> WILD_WORMWOOD_MODIFIER =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_wormwood"));
     /** A patch of ripe wild Agaves on sand, red sand or terracotta. */
     public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_AGAVE =
             ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("wild_agave"));
@@ -124,6 +134,8 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                         .setValue(MulberryBushBlock.AGE, MulberryBushBlock.MAX_AGE)));
                 context.register(WILD_JUNIPER, ripePatch(Spirits.JUNIPER_BUSH.get().defaultBlockState()
                         .setValue(JuniperBushBlock.AGE, JuniperBushBlock.MAX_AGE), Blocks.GRASS_BLOCK, Blocks.PODZOL, Blocks.COARSE_DIRT));
+                context.register(WILD_WORMWOOD, ripePatch(FortifiedWines.WORMWOOD_PLANT.get().defaultBlockState()
+                        .setValue(WormwoodBlock.AGE, WormwoodBlock.MAX_AGE), Blocks.GRASS_BLOCK, Blocks.COARSE_DIRT));
                 context.register(WILD_AGAVE, ripePatch(Spirits.AGAVE.get().defaultBlockState().setValue(AgaveBlock.AGE, AgaveBlock.MAX_AGE),
                         Blocks.SAND, Blocks.RED_SAND, Blocks.TERRACOTTA));
             })
@@ -137,6 +149,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(WILD_MULBERRY_BUSHES_PLACED, wildPatch(configured.getOrThrow(WILD_MULBERRY_BUSHES)));
                 context.register(WILD_JUNIPER_PLACED, wildPatch(configured.getOrThrow(WILD_JUNIPER)));
                 context.register(WILD_AGAVE_PLACED, wildPatch(configured.getOrThrow(WILD_AGAVE)));
+                context.register(WILD_WORMWOOD_PLACED, wildPatch(configured.getOrThrow(WILD_WORMWOOD)));
             })
             .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, context -> {
                 var biomes = context.lookup(Registries.BIOME);
@@ -163,6 +176,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                         HolderSet.direct(placed.getOrThrow(WILD_JUNIPER_PLACED)), GenerationStep.Decoration.VEGETAL_DECORATION));
                 context.register(WILD_AGAVE_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(Spirits.HAS_WILD_AGAVE),
                         HolderSet.direct(placed.getOrThrow(WILD_AGAVE_PLACED)), GenerationStep.Decoration.VEGETAL_DECORATION));
+                context.register(WILD_WORMWOOD_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(
+                        biomes.getOrThrow(FortifiedWines.HAS_WILD_WORMWOOD), HolderSet.direct(placed.getOrThrow(WILD_WORMWOOD_PLACED)),
+                        GenerationStep.Decoration.VEGETAL_DECORATION));
             });
 
     public ModBiomeModifierProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {

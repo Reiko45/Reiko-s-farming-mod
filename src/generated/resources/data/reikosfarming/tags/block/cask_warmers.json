@@ -1,0 +1,8 @@
+{
+  "values": [
+    "#reikosfarming:still_heat_sources",
+    "minecraft:furnace",
+    "minecraft:smoker",
+    "minecraft:blast_furnace"
+  ]
+}

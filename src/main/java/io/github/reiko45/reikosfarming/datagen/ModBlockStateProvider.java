@@ -83,6 +83,10 @@ import io.github.reiko45.reikosfarming.silk.MulberryBushBlock;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.spirits.AgaveBlock;
 import io.github.reiko45.reikosfarming.spirits.JuniperBushBlock;
+import io.github.reiko45.reikosfarming.caskwood.CaskWood;
+import io.github.reiko45.reikosfarming.caskwood.CaskWoods;
+import io.github.reiko45.reikosfarming.fortified.FortifiedWines;
+import io.github.reiko45.reikosfarming.fortified.WormwoodBlock;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.silk.SilkwormTrayBlock;
 import io.github.reiko45.reikosfarming.silk.TrayStage;
@@ -407,6 +411,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         aleCask();
         copperStill();
         spiritCask();
+        woodSpiritCasks();
         turningBin();
         farmBell();
         iceBox();
@@ -414,6 +419,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         fishTrap();
         mulberryBush();
         juniperBush();
+        wormwood();
         agave();
         silkwormTray();
         soybeanCrop();
@@ -1889,6 +1895,32 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /**
+     * The Spirit Casks of the other woods: the oak cask's barrel and cradle with staves and heads of their own wood, bound in
+     * iron on a cradle of the same wood's planks, with the same copper tap and chalk stars.
+     */
+    private void woodSpiritCasks() {
+        for (CaskWood wood : CaskWood.values()) {
+            if (wood == CaskWood.OAK) {
+                continue;
+            }
+            String name = wood.getSerializedName() + "_spirit_cask";
+            Map<SpiritCaskBlock.Stage, ModelFile> stages = new HashMap<>();
+            for (SpiritCaskBlock.Stage stage : SpiritCaskBlock.Stage.values()) {
+                String chalk = stage == SpiritCaskBlock.Stage.EMPTY ? null : "block/spirit_cask_chalk_" + stage.getSerializedName();
+                stages.put(stage, cask(stage == SpiritCaskBlock.Stage.EMPTY ? name : name + "_" + stage.getSerializedName(),
+                        modLoc("block/" + name + "_staves"), modLoc("block/" + name + "_head"),
+                        mcLoc("block/" + wood.getSerializedName() + "_planks"), mcLoc("block/copper_block"), chalk));
+            }
+            SpiritCaskBlock block = CaskWoods.cask(wood).get();
+            getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder()
+                    .modelFile(stages.get(state.getValue(SpiritCaskBlock.STAGE)))
+                    .rotationY(yRotation(state.getValue(SpiritCaskBlock.FACING)))
+                    .build());
+            simpleBlockItem(block, stages.get(SpiritCaskBlock.Stage.AGEING));
+        }
+    }
+
+    /**
      * A cask model: a barrel lying on its side on a cradle, its head facing out with a tap near the bottom. The staves texture
      * is turned to run along the cask, like vanilla's barrel side. {@code chalk}, if given, is a mark drawn on the head.
      */
@@ -2854,6 +2886,16 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     private void juniperBush() {
         getVariantBuilder(Spirits.JUNIPER_BUSH.get()).forAllStates(state -> {
             String stage = "juniper_bush_stage" + state.getValue(JuniperBushBlock.AGE);
+            return ConfiguredModel.builder()
+                    .modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout"))
+                    .build();
+        });
+    }
+
+    /** Wormwood: a cross of feathery silver-grey leaves in four stages, the last with little yellow flower heads. */
+    private void wormwood() {
+        getVariantBuilder(FortifiedWines.WORMWOOD_PLANT.get()).forAllStates(state -> {
+            String stage = "wormwood_plant_stage" + state.getValue(WormwoodBlock.AGE);
             return ConfiguredModel.builder()
                     .modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout"))
                     .build();
