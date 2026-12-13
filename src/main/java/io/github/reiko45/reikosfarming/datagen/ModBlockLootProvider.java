@@ -12,6 +12,7 @@ import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
+import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -194,6 +195,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropOther(Sericulture.MULBERRY_BUSH.get(), Sericulture.MULBERRY_CUTTING.get());
         dropSelf(Sericulture.SILKWORM_TRAY.get());
         dropSelf(SoyFoods.TOFU_PRESS.get());
+        dropSelf(ChocolateMaking.CHOCOLATE_GRINDER.get());
         beanCrop(SoyFoods.SOYBEAN_CROP.get(), SoyFoods.SOYBEANS.get());
         // The Brew Kettle drops itself (its water and wort spill); an Ale Cask keeps its ale, so it can be carried.
         dropSelf(Brewing.BREW_KETTLE.get());

@@ -195,6 +195,10 @@ public final class AlmanacBook {
         // the Hay Baler, whose bales it moves about.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seed_drill")), Component.translatable(KEY + "tools.wheelbarrow"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hay_baler")) + 1, Component.translatable(KEY + "tools.front_loader"));
+        // The Chocolate Grinder right after the Tofu Press, which a windmill turns the same way, and mead right after the
+        // brewery: it ferments in the crock and ages in the Ale Cask.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.tofu_press")) + 1, Component.translatable(KEY + "tools.chocolate_grinder"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.brewery")) + 1, Component.translatable(KEY + "tools.mead"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

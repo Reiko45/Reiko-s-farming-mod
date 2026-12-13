@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:honey_bottle",
+    {
+      "id": "#c:honey",
+      "required": false
+    }
+  ]
+}

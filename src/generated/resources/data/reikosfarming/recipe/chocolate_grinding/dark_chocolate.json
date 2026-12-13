@@ -1,0 +1,15 @@
+{
+  "type": "reikosfarming:chocolate_grinding",
+  "count": 2,
+  "ingredient": {
+    "tag": "reikosfarming:roasted_cocoa"
+  },
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:dark_chocolate"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:chocolate_sweeteners"
+  },
+  "tray": "bars"
+}

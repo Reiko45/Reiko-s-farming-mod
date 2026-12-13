@@ -26,6 +26,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.tags.TagKey;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
+import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
@@ -315,6 +316,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         mapleAndOil();
         teaCoffeeAndCane();
         brewing();
+        chocolate();
         spicesAndHerbs();
         distilling();
         silkAndSoy();
@@ -441,6 +443,28 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(common("drinks/ale")).addTag(Brewing.ALES);
         tag(Tags.Items.DRINKS).addTag(Brewing.ALES);
         tag(ModTags.Items.CRATE_STORABLE).add(Brewing.SPROUTED_GRAIN.get(), Brewing.MALT.get(), Brewing.SPENT_GRAIN.get());
+        // Mead ferments from honey bottles (and any other mod's honey) and joins the shared drink tags.
+        tag(Brewing.MEAD_HONEYS).add(Items.HONEY_BOTTLE).addOptionalTag(common("honey").location());
+        tag(Brewing.MEADS).add(Brewing.MEAD.get(), Brewing.AGED_MEAD.get());
+        tag(common("drinks/mead")).addTag(Brewing.MEADS);
+        tag(Tags.Items.DRINKS).addTag(Brewing.MEADS);
+    }
+
+    /** What roasts and grinds into cocoa and chocolate, and HarvestCraft's tags its desserts ask for. */
+    private void chocolate() {
+        tag(ChocolateMaking.ROASTABLE_COCOA).add(Items.COCOA_BEANS).addOptionalTag(ModTags.Items.crop("cocoabeans").location());
+        tag(ChocolateMaking.ROASTED_COCOA).add(ChocolateMaking.ROASTED_COCOA_BEANS.get());
+        tag(ChocolateMaking.CHOCOLATE_SWEETENERS).add(Items.SUGAR).addTag(ModTags.Items.SUGAR);
+        tag(ChocolateMaking.CHOCOLATES).add(ChocolateMaking.DARK_CHOCOLATE.get(), ChocolateMaking.MILK_CHOCOLATE.get(),
+                ChocolateMaking.WHITE_CHOCOLATE.get());
+        // Cocoa and the dark and milk bars join HarvestCraft's tags, so its chocolate milk, hot chocolate, cakes and other
+        // desserts take them. White chocolate has no cocoa in it, so it stays out.
+        tag(ChocolateMaking.C_COCOA_POWDER).add(ChocolateMaking.COCOA_POWDER.get());
+        tag(ChocolateMaking.C_CHOCOLATE_BAR).add(ChocolateMaking.DARK_CHOCOLATE.get(), ChocolateMaking.MILK_CHOCOLATE.get());
+        tag(Tags.Items.FOODS).addTag(ChocolateMaking.CHOCOLATES).add(ChocolateMaking.HOT_COCOA.get());
+        tag(Tags.Items.DRINKS).add(ChocolateMaking.HOT_COCOA.get());
+        tag(ModTags.Items.CRATE_STORABLE).add(ChocolateMaking.ROASTED_COCOA_BEANS.get(), ChocolateMaking.COCOA_POWDER.get(),
+                ChocolateMaking.COCOA_BUTTER.get()).addTag(ChocolateMaking.CHOCOLATES);
     }
 
     /** The mash the crock ferments for the still, and the spirits. */
@@ -545,6 +569,8 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 .addTag(Canning.PRESERVES).addTag(Tags.Items.DRINKS).addTag(Tags.Items.EGGS).addTag(ModTags.Items.SUGAR)
                 .addTag(common("flour")).addTag(common("spices")).addTag(common("vinegar")).addTag(ModTags.Items.COOKING_OIL)
                 .addTag(ModTags.Items.BUTTER).addTag(ModTags.Items.CHEESE).addTag(ModTags.Items.DOUGH).addTag(common("pasta"))
+                .add(ChocolateMaking.COCOA_BUTTER.get()).addTag(ChocolateMaking.C_COCOA_POWDER).addTag(ChocolateMaking.CHOCOLATES)
+                .addTag(ChocolateMaking.C_CHOCOLATE_BAR)
                 .addOptionalTag(common("salt").location()).addOptionalTag(common("honey").location());
     }
 
@@ -554,7 +580,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         // and other cold drinks (its teas and coffees are in the tea and coffee tags already). Not potions.
         var chillable = tag(IceHouse.CHILLABLE_DRINKS);
         chillable.addTag(Tags.Items.DRINKS_JUICE).addTag(Tags.Items.DRINKS_MILK).addTag(Tags.Items.DRINKS_HONEY)
-                .addTag(common("drinks/wine")).addTag(common("drinks/ale")).addTag(common("drinks/brandy"))
+                .addTag(common("drinks/wine")).addTag(common("drinks/ale")).addTag(common("drinks/mead")).addTag(common("drinks/brandy"))
                 .addTag(common("drinks/schnapps")).addTag(common("drinks/whiskey"))
                 .addTag(TeaAndCoffee.TEA_DRINKS).addTag(TeaAndCoffee.COFFEE_DRINKS)
                 .add(Drying.HERBAL_TEA.get(), HerbDrying.CHAMOMILE_TEA.get())

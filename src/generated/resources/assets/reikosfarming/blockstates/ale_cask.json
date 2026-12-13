@@ -1,62 +1,122 @@
 {
   "variants": {
-    "facing=east,stage=aged": {
+    "facing=east,mead=false,stage=aged": {
       "model": "reikosfarming:block/ale_cask_aged",
       "y": 90
     },
-    "facing=east,stage=ale": {
+    "facing=east,mead=false,stage=ale": {
       "model": "reikosfarming:block/ale_cask_ale",
       "y": 90
     },
-    "facing=east,stage=empty": {
+    "facing=east,mead=false,stage=empty": {
       "model": "reikosfarming:block/ale_cask",
       "y": 90
     },
-    "facing=east,stage=fermenting": {
+    "facing=east,mead=false,stage=fermenting": {
       "model": "reikosfarming:block/ale_cask_fermenting",
       "y": 90
     },
-    "facing=north,stage=aged": {
+    "facing=east,mead=true,stage=aged": {
+      "model": "reikosfarming:block/ale_cask_mead_aged",
+      "y": 90
+    },
+    "facing=east,mead=true,stage=ale": {
+      "model": "reikosfarming:block/ale_cask_mead",
+      "y": 90
+    },
+    "facing=east,mead=true,stage=empty": {
+      "model": "reikosfarming:block/ale_cask",
+      "y": 90
+    },
+    "facing=east,mead=true,stage=fermenting": {
+      "model": "reikosfarming:block/ale_cask_fermenting",
+      "y": 90
+    },
+    "facing=north,mead=false,stage=aged": {
       "model": "reikosfarming:block/ale_cask_aged"
     },
-    "facing=north,stage=ale": {
+    "facing=north,mead=false,stage=ale": {
       "model": "reikosfarming:block/ale_cask_ale"
     },
-    "facing=north,stage=empty": {
+    "facing=north,mead=false,stage=empty": {
       "model": "reikosfarming:block/ale_cask"
     },
-    "facing=north,stage=fermenting": {
+    "facing=north,mead=false,stage=fermenting": {
       "model": "reikosfarming:block/ale_cask_fermenting"
     },
-    "facing=south,stage=aged": {
+    "facing=north,mead=true,stage=aged": {
+      "model": "reikosfarming:block/ale_cask_mead_aged"
+    },
+    "facing=north,mead=true,stage=ale": {
+      "model": "reikosfarming:block/ale_cask_mead"
+    },
+    "facing=north,mead=true,stage=empty": {
+      "model": "reikosfarming:block/ale_cask"
+    },
+    "facing=north,mead=true,stage=fermenting": {
+      "model": "reikosfarming:block/ale_cask_fermenting"
+    },
+    "facing=south,mead=false,stage=aged": {
       "model": "reikosfarming:block/ale_cask_aged",
       "y": 180
     },
-    "facing=south,stage=ale": {
+    "facing=south,mead=false,stage=ale": {
       "model": "reikosfarming:block/ale_cask_ale",
       "y": 180
     },
-    "facing=south,stage=empty": {
+    "facing=south,mead=false,stage=empty": {
       "model": "reikosfarming:block/ale_cask",
       "y": 180
     },
-    "facing=south,stage=fermenting": {
+    "facing=south,mead=false,stage=fermenting": {
       "model": "reikosfarming:block/ale_cask_fermenting",
       "y": 180
     },
-    "facing=west,stage=aged": {
+    "facing=south,mead=true,stage=aged": {
+      "model": "reikosfarming:block/ale_cask_mead_aged",
+      "y": 180
+    },
+    "facing=south,mead=true,stage=ale": {
+      "model": "reikosfarming:block/ale_cask_mead",
+      "y": 180
+    },
+    "facing=south,mead=true,stage=empty": {
+      "model": "reikosfarming:block/ale_cask",
+      "y": 180
+    },
+    "facing=south,mead=true,stage=fermenting": {
+      "model": "reikosfarming:block/ale_cask_fermenting",
+      "y": 180
+    },
+    "facing=west,mead=false,stage=aged": {
       "model": "reikosfarming:block/ale_cask_aged",
       "y": 270
     },
-    "facing=west,stage=ale": {
+    "facing=west,mead=false,stage=ale": {
       "model": "reikosfarming:block/ale_cask_ale",
       "y": 270
     },
-    "facing=west,stage=empty": {
+    "facing=west,mead=false,stage=empty": {
       "model": "reikosfarming:block/ale_cask",
       "y": 270
     },
-    "facing=west,stage=fermenting": {
+    "facing=west,mead=false,stage=fermenting": {
+      "model": "reikosfarming:block/ale_cask_fermenting",
+      "y": 270
+    },
+    "facing=west,mead=true,stage=aged": {
+      "model": "reikosfarming:block/ale_cask_mead_aged",
+      "y": 270
+    },
+    "facing=west,mead=true,stage=ale": {
+      "model": "reikosfarming:block/ale_cask_mead",
+      "y": 270
+    },
+    "facing=west,mead=true,stage=empty": {
+      "model": "reikosfarming:block/ale_cask",
+      "y": 270
+    },
+    "facing=west,mead=true,stage=fermenting": {
       "model": "reikosfarming:block/ale_cask_fermenting",
       "y": 270
     }

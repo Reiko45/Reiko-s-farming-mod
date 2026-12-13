@@ -45,9 +45,11 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       animals.</li>
  *   <li>Ale: an {@link AleCaskBlock} takes the wort (by bucket, or straight from a kettle beside it), ferments it into
  *       Ale and then ages it into Aged Ale. Glass bottles draw it off.</li>
+ *   <li>Mead: honey bottles in brine ferment in a Fermentation Crock into Mead, which ages in an Ale Cask (poured in by the
+ *       bottle) into Aged Mead.</li>
  * </ul>
  *
- * <p>HarvestCraft 2 has no hops, malt or ale, so these are always this mod's.
+ * <p>HarvestCraft 2 has no hops, malt, ale or mead, so these are always this mod's.
  */
 public final class Brewing {
     // --- Hops, malt and what's left over
@@ -111,6 +113,25 @@ public final class Brewing {
                     .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 1200, 0), 1.0F)
                     .build())));
 
+    /**
+     * Honey and water fermented in a Fermentation Crock: sweet and strong, with a minute of Health Boost. It ages in an Ale
+     * Cask into Aged Mead.
+     */
+    public static final DeferredItem<DrinkItem> MEAD = ModRegistries.ITEMS.register("mead", () -> new DrinkItem(new Item.Properties()
+            .stacksTo(16)
+            .food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4F).alwaysEdible()
+                    .usingConvertsTo(Items.GLASS_BOTTLE)
+                    .effect(() -> new MobEffectInstance(MobEffects.HEALTH_BOOST, 1200, 0), 1.0F)
+                    .build())));
+    /** Mead left to age in a cask: golden and smooth, with three minutes of Health Boost and a little Regeneration. */
+    public static final DeferredItem<DrinkItem> AGED_MEAD = ModRegistries.ITEMS.register("aged_mead", () -> new DrinkItem(new Item.Properties()
+            .stacksTo(16)
+            .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F).alwaysEdible()
+                    .usingConvertsTo(Items.GLASS_BOTTLE)
+                    .effect(() -> new MobEffectInstance(MobEffects.HEALTH_BOOST, 3600, 0), 1.0F)
+                    .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 200, 0), 1.0F)
+                    .build())));
+
     /** What's in an Ale Cask, kept on its item when it's broken. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<CaskContents>> CASK_CONTENTS =
             ModRegistries.DATA_COMPONENTS.registerComponentType("cask_contents",
@@ -125,6 +146,9 @@ public final class Brewing {
     public static final List<DeferredItem<? extends Item>> GOODS = List.of(HOPS, SPROUTED_GRAIN, MALT, SPENT_GRAIN, WORT_BUCKET,
             ALE, AGED_ALE);
 
+    /** Mead and Aged Mead, right after the Aged Ale in the creative tab. */
+    public static final List<DeferredItem<? extends Item>> MEAD_GOODS = List.of(MEAD, AGED_MEAD);
+
     // --- Tags
 
     /** Grain that sprouts for malting: wheat, and HarvestCraft 2's barley, oats and rye. */
@@ -135,6 +159,10 @@ public final class Brewing {
     public static final TagKey<Item> BREWING_HOPS = ItemTags.create(ReikosFarming.id("brewing_hops"));
     /** Ale and Aged Ale, in {@code c:drinks/ale}. */
     public static final TagKey<Item> ALES = ItemTags.create(ReikosFarming.id("ales"));
+    /** Mead and Aged Mead, in {@code c:drinks/mead}. */
+    public static final TagKey<Item> MEADS = ItemTags.create(ReikosFarming.id("meads"));
+    /** What ferments into mead in a Fermentation Crock with brine: honey bottles, and anything in {@code c:honey}. */
+    public static final TagKey<Item> MEAD_HONEYS = ItemTags.create(ReikosFarming.id("mead_honeys"));
     /** What heats a Brew Kettle from right below it: whatever heats a Sap Boiler (a lit campfire, fire, magma or lava). */
     public static final TagKey<Block> KETTLE_HEAT_SOURCES = BlockTags.create(ReikosFarming.id("brew_kettle_heat_sources"));
     /** Blocks that drop hops now and then when broken without shears: ferns and large ferns. */

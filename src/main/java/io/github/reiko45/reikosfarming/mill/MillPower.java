@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.mill;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.cane.CanePressBlockEntity;
+import io.github.reiko45.reikosfarming.chocolate.ChocolateGrinderBlockEntity;
 import io.github.reiko45.reikosfarming.compost.TurningBinBlockEntity;
 import io.github.reiko45.reikosfarming.oil.OilPressBlockEntity;
 import io.github.reiko45.reikosfarming.pasta.PastaMakerBlockEntity;
@@ -13,7 +14,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**
- * What turns the farm's mills and presses (the Grain Mill, the Oil Press, the Cane Press, the Pasta Maker, the Tofu Press and the Turning Bin): a Windmill
+ * What turns the farm's mills and presses (the Grain Mill, the Oil Press, the Cane Press, the Pasta Maker, the Tofu Press, the Chocolate
+ * Grinder and the Turning Bin): a Windmill
  * on top of them, up a column of Mill Shafts, or a Water Wheel beside them, along a line of Mill Shafts laid on their side
  * from its axle. When both turn one, the faster does.
  */
@@ -114,12 +116,14 @@ public final class MillPower {
     public static boolean isMachine(@Nullable BlockEntity blockEntity) {
         return blockEntity instanceof GrainMillBlockEntity || blockEntity instanceof OilPressBlockEntity
                 || blockEntity instanceof CanePressBlockEntity || blockEntity instanceof TurningBinBlockEntity
-                || blockEntity instanceof PastaMakerBlockEntity || blockEntity instanceof TofuPressBlockEntity;
+                || blockEntity instanceof PastaMakerBlockEntity || blockEntity instanceof TofuPressBlockEntity
+                || blockEntity instanceof ChocolateGrinderBlockEntity;
     }
 
     /**
      * The word for {@code machine} in the windmill's and water wheel's messages, as in
-     * {@code block.reikosfarming.windmill.turning_mill}: mill, press, cane_press, bin, pasta_maker or tofu_press. Empty
+     * {@code block.reikosfarming.windmill.turning_mill}: mill, press, cane_press, bin, pasta_maker, tofu_press or
+     * chocolate_grinder. Empty
      * for none.
      */
     public static String machineKey(@Nullable BlockEntity machine) {
@@ -135,6 +139,8 @@ public final class MillPower {
             return "pasta_maker";
         } else if (machine instanceof TofuPressBlockEntity) {
             return "tofu_press";
+        } else if (machine instanceof ChocolateGrinderBlockEntity) {
+            return "chocolate_grinder";
         }
         return "";
     }
