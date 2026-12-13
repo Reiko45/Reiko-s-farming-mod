@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.ferment;
 
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import java.util.ArrayList;
 import java.util.List;
@@ -303,7 +304,9 @@ public class FermentationCrockBlockEntity extends BlockEntity {
     private void finish(FermentingRecipe recipe) {
         ItemStack contents = getContents();
         int total = recipe.result().getCount() * contents.getCount();
-        ItemStack result = recipe.result().copyWithCount(Math.min(total, recipe.result().getMaxStackSize()));
+        // What it makes keeps the quality of what went in: silver juice ferments into silver wine.
+        ItemStack made = DrinkQuality.carry(contents, recipe.result());
+        ItemStack result = made.copyWithCount(Math.min(total, recipe.result().getMaxStackSize()));
         if (recipe.brine()) {
             water = Math.max(0, water - BRINE);
         }
@@ -316,7 +319,7 @@ public class FermentationCrockBlockEntity extends BlockEntity {
         if (level instanceof ServerLevel serverLevel) {
             // A batch bigger than a stack spills the rest out of the top.
             for (int left = total - result.getCount(); left > 0; left -= result.getMaxStackSize()) {
-                Block.popResource(serverLevel, worldPosition.above(), recipe.result().copyWithCount(Math.min(left, result.getMaxStackSize())));
+                Block.popResource(serverLevel, worldPosition.above(), made.copyWithCount(Math.min(left, result.getMaxStackSize())));
             }
             serverLevel.playSound(null, worldPosition, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.5F, 0.7F);
             serverLevel.sendParticles(ParticleTypes.BUBBLE_POP, worldPosition.getX() + 0.5, worldPosition.getY() + 0.95,

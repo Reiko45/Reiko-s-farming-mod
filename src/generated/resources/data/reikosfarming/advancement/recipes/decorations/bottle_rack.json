@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ale": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:ales"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spirit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:spirits"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:bottle_rack"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:wines"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wine",
+      "has_ale",
+      "has_spirit"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:bottle_rack"
+    ]
+  }
+}

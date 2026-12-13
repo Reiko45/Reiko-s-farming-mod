@@ -1,0 +1,16 @@
+{
+  "type": "reikosfarming:infusing",
+  "flavor": {
+    "tag": "reikosfarming:liqueur_flavors/vanilla"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:vanilla_liqueur"
+  },
+  "spirit": {
+    "tag": "reikosfarming:liqueur_spirits"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:liqueur_sweeteners"
+  }
+}

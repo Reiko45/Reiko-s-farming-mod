@@ -1,0 +1,21 @@
+{
+  "type": "reikosfarming:cocktail",
+  "ingredients": [
+    {
+      "item": "reikosfarming:red_wine"
+    },
+    {
+      "tag": "reikosfarming:cocktail_sweeteners"
+    },
+    {
+      "tag": "c:spices/groundcinnamon"
+    },
+    {
+      "item": "minecraft:apple"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:mulled_wine"
+  }
+}

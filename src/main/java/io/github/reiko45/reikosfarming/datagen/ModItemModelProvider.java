@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
@@ -150,6 +152,8 @@ public final class ModItemModelProvider extends ItemModelProvider {
         OilPressing.GOODS.forEach(item -> basicItem(item.get()));
         Brewing.GOODS.forEach(item -> basicItem(item.get()));
         Distilling.GOODS.forEach(item -> basicItem(item.get()));
+        Liqueurs.GOODS.forEach(item -> basicItem(item.get()));
+        Cocktails.GOODS.forEach(item -> basicItem(item.get()));
         Spirits.GOODS.forEach(item -> basicItem(item.get()));
         Spirits.CROPS.forEach(item -> basicItem(item.get()));
         basicItem(Composting.MANURE.get());

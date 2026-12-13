@@ -1,0 +1,19 @@
+{
+  "type": "reikosfarming:cocktail",
+  "ice": true,
+  "ingredients": [
+    {
+      "tag": "reikosfarming:meads"
+    },
+    {
+      "item": "reikosfarming:honey_liqueur"
+    },
+    {
+      "tag": "reikosfarming:cocktail_juices"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:mead_punch"
+  }
+}

@@ -1,9 +1,13 @@
 package io.github.reiko45.reikosfarming.distillery;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
+import io.github.reiko45.reikosfarming.quality.CropQuality;
+import io.github.reiko45.reikosfarming.quality.Quality;
 import java.util.Comparator;
 import java.util.Optional;
 import java.util.stream.Stream;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -78,6 +82,9 @@ public class CopperStillBlockEntity extends BlockEntity {
     /** The spirit waiting in the still, air when there's none. */
     private Item spirit = Items.AIR;
     private int spiritBottles;
+    /** The waiting spirit's quality: the wash's, so silver wine gives silver Brandy. Null for plain. */
+    @Nullable
+    private Quality spiritQuality;
     /** How long the batch has boiled, in ticks. */
     private int progress;
     private int clock;
@@ -105,6 +112,17 @@ public class CopperStillBlockEntity extends BlockEntity {
 
     public int getSpiritBottles() {
         return spiritBottles;
+    }
+
+    /** The waiting spirit's quality, or null for plain (or none). */
+    @Nullable
+    public Quality getSpiritQuality() {
+        return spiritQuality;
+    }
+
+    /** A bottle of the waiting spirit, with its quality. */
+    private ItemStack spiritBottle() {
+        return DrinkQuality.withQuality(new ItemStack(spirit), spiritQuality);
     }
 
     public static int distilTime() {
@@ -210,10 +228,11 @@ public class CopperStillBlockEntity extends BlockEntity {
         if (spiritBottles <= 0 || spirit == Items.AIR) {
             return ItemStack.EMPTY;
         }
-        ItemStack drawn = new ItemStack(spirit);
+        ItemStack drawn = spiritBottle();
         if (--spiritBottles <= 0) {
             spiritBottles = 0;
             spirit = Items.AIR;
+            spiritQuality = null;
         }
         changed(false);
         return drawn;
@@ -271,7 +290,8 @@ public class CopperStillBlockEntity extends BlockEntity {
             return Distil.NEEDS_MORE;
         }
         ItemStack result = recipe.get().result();
-        if (spiritBottles > 0 && (result.getItem() != spirit || spiritBottles + result.getCount() > SPIRIT_CAPACITY)) {
+        if (spiritBottles > 0 && (result.getItem() != spirit || CropQuality.get(inPot) != spiritQuality
+                || spiritBottles + result.getCount() > SPIRIT_CAPACITY)) {
             return Distil.SPIRIT_WAITING;
         }
         return Distil.DISTILLING;
@@ -296,6 +316,7 @@ public class CopperStillBlockEntity extends BlockEntity {
         }
         DistillingRecipe recipe = currentRecipe().orElseThrow();
         progress = 0;
+        spiritQuality = CropQuality.get(getWash());
         wash.extractItem(0, recipe.count(), false);
         if (recipe.botanical().isPresent()) {
             basket.extractItem(0, 1, false);
@@ -330,10 +351,11 @@ public class CopperStillBlockEntity extends BlockEntity {
         for (int turn = 0; turn < 4; turn++) {
             BlockPos next = worldPosition.relative(spout);
             spout = spout.getClockWise();
-            if (level.isLoaded(next) && level.getBlockEntity(next) instanceof SpiritCaskBlockEntity cask && cask.addSpirit(new ItemStack(spirit))) {
+            if (level.isLoaded(next) && level.getBlockEntity(next) instanceof SpiritCaskBlockEntity cask && cask.addSpirit(spiritBottle())) {
                 if (--spiritBottles <= 0) {
                     spiritBottles = 0;
                     spirit = Items.AIR;
+                    spiritQuality = null;
                 }
                 changed(false);
                 level.playSound(null, next, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.6F, 0.8F);
@@ -364,6 +386,9 @@ public class CopperStillBlockEntity extends BlockEntity {
         if (spirit != Items.AIR && spiritBottles > 0) {
             tag.putString("Spirit", BuiltInRegistries.ITEM.getKey(spirit).toString());
             tag.putInt("SpiritBottles", spiritBottles);
+            if (spiritQuality != null) {
+                tag.putString("SpiritQuality", spiritQuality.getSerializedName());
+            }
         }
         tag.putInt("Progress", progress);
     }
@@ -378,6 +403,7 @@ public class CopperStillBlockEntity extends BlockEntity {
         ResourceLocation id = ResourceLocation.tryParse(tag.getString("Spirit"));
         spirit = id == null ? Items.AIR : BuiltInRegistries.ITEM.get(id);
         spiritBottles = spirit == Items.AIR ? 0 : Math.min(tag.getInt("SpiritBottles"), SPIRIT_CAPACITY);
+        spiritQuality = spiritBottles > 0 ? DrinkQuality.byName(tag.getString("SpiritQuality")) : null;
         progress = tag.getInt("Progress");
     }
 

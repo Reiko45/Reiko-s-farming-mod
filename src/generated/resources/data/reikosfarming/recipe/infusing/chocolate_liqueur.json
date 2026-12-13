@@ -1,0 +1,17 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "brown",
+  "flavor": {
+    "tag": "reikosfarming:liqueur_flavors/chocolate"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:chocolate_liqueur"
+  },
+  "spirit": {
+    "tag": "reikosfarming:liqueur_spirits"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:liqueur_sweeteners"
+  }
+}

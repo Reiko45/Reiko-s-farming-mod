@@ -1,0 +1,17 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "red",
+  "flavor": {
+    "tag": "reikosfarming:liqueur_flavors/berry"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:berry_liqueur"
+  },
+  "spirit": {
+    "tag": "reikosfarming:liqueur_spirits"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:liqueur_sweeteners"
+  }
+}

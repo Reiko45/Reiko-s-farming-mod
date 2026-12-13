@@ -849,6 +849,42 @@ public final class Config {
             .comment("Right-clicks on its crank it takes to grind one batch in a Chocolate Grinder by hand.")
             .defineInRange("chocolateGrinderHandTurns", 8, 1, 64);
 
+    public static final ModConfigSpec.BooleanValue QUALITY_DRINK_BOOST = BUILDER
+            .comment("Silver and gold drinks (from silver and gold ingredients, or aged in a Bottle Rack) give stronger effects:",
+                    "silver ones last half as long again, gold ones twice as long and a level higher. Turn off to make them only",
+                    "fill more, like quality food.")
+            .define("qualityDrinkBoost", true);
+
+    public static final ModConfigSpec.IntValue BOTTLE_RACK_AGING_TIME = BUILDER
+            .comment("Ticks a bottle lies in a Bottle Rack before it gets one step better: plain to silver, then silver to gold.",
+                    "Twice as fast in the dark (caskCellarMaxLight) and faster again in a root cellar. 24000 is a Minecraft day.")
+            .defineInRange("bottleRackAgingTime", 24000, 1, 2_400_000);
+
+    public static final ModConfigSpec.BooleanValue TIPSINESS = BUILDER
+            .comment("Alcoholic drinks add up: each is a number of units (data map reikosfarming:alcohol: ale 1, wine and mead 2,",
+                    "spirits and cocktails 3), which wear off over time. From 6 units you're Tipsy, more at 10 and 14. Coffee, tea",
+                    "and milk sober you up. Turn off for no tipsiness at all.")
+            .define("tipsiness", true);
+
+    public static final ModConfigSpec.BooleanValue TIPSY_WOBBLE = BUILDER
+            .comment("Being Tipsy sways your view and makes your steps wander, and Tipsy III brings on Nausea. Turn off to keep",
+                    "the Tipsy effect (and its icon) without the wobble.")
+            .define("tipsyWobble", true);
+
+    public static final ModConfigSpec.IntValue TIPSY_SOBERING_TIME = BUILDER
+            .comment("Ticks for one unit of alcohol to wear off. 600 is half a minute, so a bottle of spirits (3 units) wears off",
+                    "in a minute and a half.")
+            .defineInRange("tipsySoberingTime", 600, 1, 24000);
+
+    public static final ModConfigSpec.IntValue INFUSION_TIME = BUILDER
+            .comment("Ticks an Infusion Jar takes to steep spirit, flavour and sugar into liqueur, for recipes that don't set their",
+                    "own time. Twice as fast in the dark (caskCellarMaxLight). 2400 is two minutes.")
+            .defineInRange("infusionTime", 2400, 1, 240000);
+
+    public static final ModConfigSpec.IntValue BAR_COUNTER_ICE = BUILDER
+            .comment("How many cocktails one block of ice from an Ice Box (or by hand) cools on a Bar Counter. Packed ice counts",
+                    "as 9 blocks and blue ice as 81, as in an Ice Box.")
+            .defineInRange("barCounterIce", 8, 1, 64);
     public static final ModConfigSpec.DoubleValue WILD_RICE_CHANCE = BUILDER
             .comment("Chance that breaking grass or a fern in a swamp, jungle or river biome (biome tag reikosfarming:wild_rice_biomes)",
                     "drops some Rice to plant (HarvestCraft's rice seed, with HarvestCraft 2 Crops). 0 turns it off.")

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T18:56:11.371057326	Loot Tables
+// 1.21.1	2026-12-13T19:02:11.084359247	Loot Tables
 14277aeecb51cb56738c0190383bf947b48df81b data/reikosfarming/loot_table/blocks/acacia_pantry_shelf.json
 77e0310f7ee9b101b762bebcb6181b329e00f389 data/reikosfarming/loot_table/blocks/agave.json
 a955164c002dbb2a350de88ccdcc266f70751247 data/reikosfarming/loot_table/blocks/aged_cheese_wheel.json
@@ -8,10 +8,12 @@ e99793164e806a6d4cfb77874587fd62dcc1833d data/reikosfarming/loot_table/blocks/al
 43354c5e883bc1f3ed0eb8936c3faf08e5808db0 data/reikosfarming/loot_table/blocks/auto_harvester.json
 89b2fea5d774eb472074e24ef2a76322496262f4 data/reikosfarming/loot_table/blocks/bakery_oven.json
 d934762989ad023323cc9d4919274b1c93ae450c data/reikosfarming/loot_table/blocks/bamboo_pantry_shelf.json
+0f49a20eb474b232432ca35c4fb97bbccbffeb53 data/reikosfarming/loot_table/blocks/bar_counter.json
 bff3674d95696d0e5c592a40d9495e414a950173 data/reikosfarming/loot_table/blocks/beeswax_candle.json
 74faa576ad8e2fde308585dd74599baf8381af84 data/reikosfarming/loot_table/blocks/beeswax_candle_cake.json
 7c1a41c64b2f015c1d61932aa5188d85cb8c1296 data/reikosfarming/loot_table/blocks/birch_pantry_shelf.json
 67ed777e87892cd56b638982b64ee84861bf1c3b data/reikosfarming/loot_table/blocks/black_truffle_crop.json
+b5fc73f52734d6dd101c5d89d524c1326030c7c3 data/reikosfarming/loot_table/blocks/bottle_rack.json
 b7440e2a80a202a8af64f844cb0ee75f32ec52f5 data/reikosfarming/loot_table/blocks/brew_kettle.json
 f293bec0e999f5cd0394abc67cc5a09516a183ed data/reikosfarming/loot_table/blocks/brown_mushroom_crop.json
 fb777ba03601f43511d9c2e0427ee1417d5414bf data/reikosfarming/loot_table/blocks/butter_churn.json
@@ -61,6 +63,7 @@ e87dcc06d5b3c1908900581c2f92bd848867fb12 data/reikosfarming/loot_table/blocks/gl
 d374cdfeb8ce6362ac7e4138ca062b3a030c2f2b data/reikosfarming/loot_table/blocks/ice_cream_maker.json
 d2ee79d6d75f2f81df747bda7fb351bd333cb8e1 data/reikosfarming/loot_table/blocks/incubator.json
 15ecf1cccdd1c06ae556c34ea7a2cbaea67fa988 data/reikosfarming/loot_table/blocks/indigo_crop.json
+48379941feb5b2a136148dbbcc3949a6cfac02f4 data/reikosfarming/loot_table/blocks/infusion_jar.json
 055bfe3667f852b3ee6399b4d6210c575e73675e data/reikosfarming/loot_table/blocks/irrigation_pipe.json
 1ebb8604dcf5f540b170f71bff1dfbd9e795ce47 data/reikosfarming/loot_table/blocks/jungle_pantry_shelf.json
 3e4f852f43a21e2768a862ac542fd675625be8f5 data/reikosfarming/loot_table/blocks/juniper_bush.json

@@ -1,0 +1,173 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#liquid",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#liquid",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#liquid",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#liquid",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#liquid",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#liquid",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        4.5,
+        0.5,
+        4.5
+      ],
+      "to": [
+        11.5,
+        3.5,
+        11.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#glass_top"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass_top"
+        },
+        "west": {
+          "texture": "#glass"
+        }
+      },
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        13,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#glass_top"
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            5.5,
+            3.0,
+            10.5,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            5.5,
+            3.0,
+            10.5,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            5.5,
+            3.0,
+            10.5,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#glass_top"
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            5.5,
+            3.0,
+            10.5,
+            4.0
+          ]
+        }
+      },
+      "from": [
+        5.5,
+        13,
+        5.5
+      ],
+      "to": [
+        10.5,
+        14,
+        10.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cork_top"
+        },
+        "east": {
+          "texture": "#cork"
+        },
+        "north": {
+          "texture": "#cork"
+        },
+        "south": {
+          "texture": "#cork"
+        },
+        "up": {
+          "texture": "#cork_top"
+        },
+        "west": {
+          "texture": "#cork"
+        }
+      },
+      "from": [
+        6,
+        13.5,
+        6
+      ],
+      "to": [
+        10,
+        15,
+        10
+      ]
+    }
+  ],
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "cork": "minecraft:block/stripped_birch_log",
+    "cork_top": "minecraft:block/stripped_birch_log_top",
+    "glass": "reikosfarming:block/infusion_jar_glass",
+    "glass_top": "reikosfarming:block/infusion_jar_glass_top",
+    "liquid": "reikosfarming:block/infusion_liquid",
+    "particle": "reikosfarming:block/infusion_jar_glass"
+  }
+}

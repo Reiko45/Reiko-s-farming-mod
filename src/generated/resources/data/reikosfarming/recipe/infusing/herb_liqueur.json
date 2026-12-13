@@ -1,0 +1,17 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "green",
+  "flavor": {
+    "tag": "reikosfarming:liqueur_flavors/herb"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:herb_liqueur"
+  },
+  "spirit": {
+    "tag": "reikosfarming:liqueur_spirits"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:liqueur_sweeteners"
+  }
+}

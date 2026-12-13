@@ -2,7 +2,10 @@ package io.github.reiko45.reikosfarming.distillery;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
+import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
+import io.github.reiko45.reikosfarming.quality.Quality;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
@@ -36,6 +39,11 @@ public class SpiritCaskBlockEntity extends BlockEntity {
     private int bottles;
     /** Ticks it has aged, sped up in the dark and in a root cellar. */
     private float progress;
+    /**
+     * The quality of the bottles in it, added up: 1 for each silver bottle and 2 for each gold one. Each bottle drawn off gets
+     * the average (rounded down), so a cask keeps what went in.
+     */
+    private int qualityPoints;
     private int clock;
 
     public SpiritCaskBlockEntity(BlockPos pos, BlockState state) {
@@ -52,6 +60,12 @@ public class SpiritCaskBlockEntity extends BlockEntity {
 
     public float getProgress() {
         return progress;
+    }
+
+    /** The quality of the next bottle drawn off: the average of what went in, rounded down. Null for plain. */
+    @Nullable
+    public Quality getQuality() {
+        return bottles <= 0 ? null : DrinkQuality.ofLevel(qualityPoints / bottles);
     }
 
     /** Most bottles a cask holds. */
@@ -102,6 +116,7 @@ public class SpiritCaskBlockEntity extends BlockEntity {
             return false;
         }
         progress = bottles <= 0 ? 0 : progress * bottles / (bottles + 1);
+        qualityPoints = (bottles <= 0 ? 0 : qualityPoints) + DrinkQuality.level(bottle);
         spirit = bottle.getItem();
         bottles++;
         changed();
@@ -113,7 +128,9 @@ public class SpiritCaskBlockEntity extends BlockEntity {
         if (bottles <= 0 || spirit == Items.AIR) {
             return ItemStack.EMPTY;
         }
-        ItemStack drawn = new ItemStack(spirit);
+        Quality quality = getQuality();
+        ItemStack drawn = DrinkQuality.withQuality(new ItemStack(spirit), quality);
+        qualityPoints = Math.max(0, qualityPoints - DrinkQuality.level(quality));
         if (--bottles <= 0) {
             empty();
         }
@@ -125,6 +142,7 @@ public class SpiritCaskBlockEntity extends BlockEntity {
         bottles = 0;
         spirit = Items.AIR;
         progress = 0;
+        qualityPoints = 0;
     }
 
     // --- Ageing
@@ -180,7 +198,7 @@ public class SpiritCaskBlockEntity extends BlockEntity {
     }
 
     public SpiritContents contents() {
-        return getStage() == SpiritCaskBlock.Stage.EMPTY ? SpiritContents.EMPTY : new SpiritContents(spirit, bottles, progress);
+        return getStage() == SpiritCaskBlock.Stage.EMPTY ? SpiritContents.EMPTY : new SpiritContents(spirit, bottles, progress, qualityPoints);
     }
 
     private void load(SpiritContents contents) {
@@ -191,6 +209,7 @@ public class SpiritCaskBlockEntity extends BlockEntity {
         spirit = contents.spirit();
         bottles = Math.min(contents.bottles(), capacity());
         progress = contents.progress();
+        qualityPoints = Math.min(contents.quality(), bottles * DrinkQuality.level(Quality.GOLD));
     }
 
     private void changed() {
@@ -213,6 +232,7 @@ public class SpiritCaskBlockEntity extends BlockEntity {
             tag.putString("Spirit", BuiltInRegistries.ITEM.getKey(spirit).toString());
             tag.putInt("Bottles", bottles);
             tag.putFloat("Progress", progress);
+            tag.putInt("Quality", qualityPoints);
         }
     }
 
@@ -221,7 +241,7 @@ public class SpiritCaskBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         ResourceLocation id = ResourceLocation.tryParse(tag.getString("Spirit"));
         Item loaded = id == null ? Items.AIR : BuiltInRegistries.ITEM.get(id);
-        load(new SpiritContents(loaded, tag.getInt("Bottles"), tag.getFloat("Progress")));
+        load(new SpiritContents(loaded, tag.getInt("Bottles"), tag.getFloat("Progress"), tag.getInt("Quality")));
     }
 
     // --- Keeping the spirit in the cask's item when it's broken and placed again
@@ -247,5 +267,6 @@ public class SpiritCaskBlockEntity extends BlockEntity {
         tag.remove("Spirit");
         tag.remove("Bottles");
         tag.remove("Progress");
+        tag.remove("Quality");
     }
 }

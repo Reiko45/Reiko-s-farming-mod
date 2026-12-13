@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:drinks/tequila"
+      }
+    }
+  ],
+  "type": "reikosfarming:cocktail",
+  "ice": true,
+  "ingredients": [
+    {
+      "tag": "c:drinks/tequila"
+    },
+    {
+      "tag": "reikosfarming:cocktail_juices"
+    },
+    {
+      "item": "reikosfarming:berry_liqueur"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:tequila_sunrise"
+  }
+}

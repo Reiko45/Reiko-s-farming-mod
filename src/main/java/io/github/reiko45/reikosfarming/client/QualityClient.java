@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.client;
 
+import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.quality.Quality;
 import net.minecraft.client.gui.Font;
@@ -25,11 +26,11 @@ public final class QualityClient {
 
     /**
      * Every food can come out of a crop with quality, so every food gets the star decorator, and so does every milk
-     * bucket: happy animals give silver or gold quality milk.
+     * bucket (happy animals give silver or gold quality milk) and the mash that silver and gold fruit ferments into.
      */
     public static void registerDecorations(RegisterItemDecorationsEvent event) {
         for (Item item : BuiltInRegistries.ITEM) {
-            if (item.components().has(DataComponents.FOOD) || item instanceof MilkBucketItem) {
+            if (item.components().has(DataComponents.FOOD) || item instanceof MilkBucketItem || DrinkQuality.carriesQuality(item)) {
                 event.register(item, STAR);
             }
         }

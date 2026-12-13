@@ -1,0 +1,139 @@
+{
+  "variants": {
+    "color=amber,fill=0": {
+      "model": "reikosfarming:block/infusion_jar"
+    },
+    "color=amber,fill=1": {
+      "model": "reikosfarming:block/infusion_jar_fill1"
+    },
+    "color=amber,fill=2": {
+      "model": "reikosfarming:block/infusion_jar_fill2"
+    },
+    "color=amber,fill=3": {
+      "model": "reikosfarming:block/infusion_jar_fill3"
+    },
+    "color=amber,fill=4": {
+      "model": "reikosfarming:block/infusion_jar_fill4"
+    },
+    "color=brown,fill=0": {
+      "model": "reikosfarming:block/infusion_jar"
+    },
+    "color=brown,fill=1": {
+      "model": "reikosfarming:block/infusion_jar_fill1"
+    },
+    "color=brown,fill=2": {
+      "model": "reikosfarming:block/infusion_jar_fill2"
+    },
+    "color=brown,fill=3": {
+      "model": "reikosfarming:block/infusion_jar_fill3"
+    },
+    "color=brown,fill=4": {
+      "model": "reikosfarming:block/infusion_jar_fill4"
+    },
+    "color=clear,fill=0": {
+      "model": "reikosfarming:block/infusion_jar"
+    },
+    "color=clear,fill=1": {
+      "model": "reikosfarming:block/infusion_jar_fill1"
+    },
+    "color=clear,fill=2": {
+      "model": "reikosfarming:block/infusion_jar_fill2"
+    },
+    "color=clear,fill=3": {
+      "model": "reikosfarming:block/infusion_jar_fill3"
+    },
+    "color=clear,fill=4": {
+      "model": "reikosfarming:block/infusion_jar_fill4"
+    },
+    "color=cream,fill=0": {
+      "model": "reikosfarming:block/infusion_jar"
+    },
+    "color=cream,fill=1": {
+      "model": "reikosfarming:block/infusion_jar_fill1"
+    },
+    "color=cream,fill=2": {
+      "model": "reikosfarming:block/infusion_jar_fill2"
+    },
+    "color=cream,fill=3": {
+      "model": "reikosfarming:block/infusion_jar_fill3"
+    },
+    "color=cream,fill=4": {
+      "model": "reikosfarming:block/infusion_jar_fill4"
+    },
+    "color=dark,fill=0": {
+      "model": "reikosfarming:block/infusion_jar"
+    },
+    "color=dark,fill=1": {
+      "model": "reikosfarming:block/infusion_jar_fill1"
+    },
+    "color=dark,fill=2": {
+      "model": "reikosfarming:block/infusion_jar_fill2"
+    },
+    "color=dark,fill=3": {
+      "model": "reikosfarming:block/infusion_jar_fill3"
+    },
+    "color=dark,fill=4": {
+      "model": "reikosfarming:block/infusion_jar_fill4"
+    },
+    "color=gold,fill=0": {
+      "model": "reikosfarming:block/infusion_jar"
+    },
+    "color=gold,fill=1": {
+      "model": "reikosfarming:block/infusion_jar_fill1"
+    },
+    "color=gold,fill=2": {
+      "model": "reikosfarming:block/infusion_jar_fill2"
+    },
+    "color=gold,fill=3": {
+      "model": "reikosfarming:block/infusion_jar_fill3"
+    },
+    "color=gold,fill=4": {
+      "model": "reikosfarming:block/infusion_jar_fill4"
+    },
+    "color=green,fill=0": {
+      "model": "reikosfarming:block/infusion_jar"
+    },
+    "color=green,fill=1": {
+      "model": "reikosfarming:block/infusion_jar_fill1"
+    },
+    "color=green,fill=2": {
+      "model": "reikosfarming:block/infusion_jar_fill2"
+    },
+    "color=green,fill=3": {
+      "model": "reikosfarming:block/infusion_jar_fill3"
+    },
+    "color=green,fill=4": {
+      "model": "reikosfarming:block/infusion_jar_fill4"
+    },
+    "color=none,fill=0": {
+      "model": "reikosfarming:block/infusion_jar"
+    },
+    "color=none,fill=1": {
+      "model": "reikosfarming:block/infusion_jar_fill1"
+    },
+    "color=none,fill=2": {
+      "model": "reikosfarming:block/infusion_jar_fill2"
+    },
+    "color=none,fill=3": {
+      "model": "reikosfarming:block/infusion_jar_fill3"
+    },
+    "color=none,fill=4": {
+      "model": "reikosfarming:block/infusion_jar_fill4"
+    },
+    "color=red,fill=0": {
+      "model": "reikosfarming:block/infusion_jar"
+    },
+    "color=red,fill=1": {
+      "model": "reikosfarming:block/infusion_jar_fill1"
+    },
+    "color=red,fill=2": {
+      "model": "reikosfarming:block/infusion_jar_fill2"
+    },
+    "color=red,fill=3": {
+      "model": "reikosfarming:block/infusion_jar_fill3"
+    },
+    "color=red,fill=4": {
+      "model": "reikosfarming:block/infusion_jar_fill4"
+    }
+  }
+}

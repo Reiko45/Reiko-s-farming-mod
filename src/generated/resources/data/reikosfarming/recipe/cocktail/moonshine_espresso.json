@@ -1,0 +1,19 @@
+{
+  "type": "reikosfarming:cocktail",
+  "ice": true,
+  "ingredients": [
+    {
+      "item": "reikosfarming:moonshine"
+    },
+    {
+      "item": "reikosfarming:coffee_liqueur"
+    },
+    {
+      "tag": "reikosfarming:coffee_drinks"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:moonshine_espresso"
+  }
+}

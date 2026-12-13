@@ -1,0 +1,17 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "cream",
+  "flavor": {
+    "tag": "reikosfarming:liqueur_flavors/cream"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:cream_liqueur"
+  },
+  "spirit": {
+    "tag": "c:drinks/whiskey"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:liqueur_sweeteners"
+  }
+}

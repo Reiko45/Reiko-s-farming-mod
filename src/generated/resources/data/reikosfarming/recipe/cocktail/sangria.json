@@ -1,0 +1,22 @@
+{
+  "type": "reikosfarming:cocktail",
+  "ice": true,
+  "ingredients": [
+    {
+      "item": "reikosfarming:red_wine"
+    },
+    {
+      "tag": "c:drinks/brandy"
+    },
+    {
+      "tag": "reikosfarming:cocktail_juices"
+    },
+    {
+      "item": "minecraft:apple"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:sangria"
+  }
+}
