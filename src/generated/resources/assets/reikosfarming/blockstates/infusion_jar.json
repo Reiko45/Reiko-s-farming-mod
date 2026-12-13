@@ -105,6 +105,21 @@
     "color=green,fill=4": {
       "model": "reikosfarming:block/infusion_jar_fill4"
     },
+    "color=mint,fill=0": {
+      "model": "reikosfarming:block/infusion_jar"
+    },
+    "color=mint,fill=1": {
+      "model": "reikosfarming:block/infusion_jar_fill1"
+    },
+    "color=mint,fill=2": {
+      "model": "reikosfarming:block/infusion_jar_fill2"
+    },
+    "color=mint,fill=3": {
+      "model": "reikosfarming:block/infusion_jar_fill3"
+    },
+    "color=mint,fill=4": {
+      "model": "reikosfarming:block/infusion_jar_fill4"
+    },
     "color=none,fill=0": {
       "model": "reikosfarming:block/infusion_jar"
     },
@@ -118,6 +133,36 @@
       "model": "reikosfarming:block/infusion_jar_fill3"
     },
     "color=none,fill=4": {
+      "model": "reikosfarming:block/infusion_jar_fill4"
+    },
+    "color=pale_gold,fill=0": {
+      "model": "reikosfarming:block/infusion_jar"
+    },
+    "color=pale_gold,fill=1": {
+      "model": "reikosfarming:block/infusion_jar_fill1"
+    },
+    "color=pale_gold,fill=2": {
+      "model": "reikosfarming:block/infusion_jar_fill2"
+    },
+    "color=pale_gold,fill=3": {
+      "model": "reikosfarming:block/infusion_jar_fill3"
+    },
+    "color=pale_gold,fill=4": {
+      "model": "reikosfarming:block/infusion_jar_fill4"
+    },
+    "color=pale_green,fill=0": {
+      "model": "reikosfarming:block/infusion_jar"
+    },
+    "color=pale_green,fill=1": {
+      "model": "reikosfarming:block/infusion_jar_fill1"
+    },
+    "color=pale_green,fill=2": {
+      "model": "reikosfarming:block/infusion_jar_fill2"
+    },
+    "color=pale_green,fill=3": {
+      "model": "reikosfarming:block/infusion_jar_fill3"
+    },
+    "color=pale_green,fill=4": {
       "model": "reikosfarming:block/infusion_jar_fill4"
     },
     "color=red,fill=0": {

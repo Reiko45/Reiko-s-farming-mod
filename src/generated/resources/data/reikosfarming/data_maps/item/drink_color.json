@@ -12,6 +12,9 @@
     "reikosfarming:aged_ale": {
       "color": "#A8601E"
     },
+    "reikosfarming:aged_baijiu": {
+      "color": "#E6D08A"
+    },
     "reikosfarming:aged_black_lager": {
       "color": "#26140A"
     },
@@ -36,6 +39,9 @@
     "reikosfarming:aged_schnapps": {
       "color": "#E0C070"
     },
+    "reikosfarming:aged_soju": {
+      "color": "#EEDDA8"
+    },
     "reikosfarming:aged_stout": {
       "color": "#221006"
     },
@@ -51,8 +57,14 @@
     "reikosfarming:amontillado": {
       "color": "#C48232"
     },
+    "reikosfarming:apple_soju": {
+      "color": "#F2E2A4"
+    },
     "reikosfarming:apricot_wine": {
       "color": "#F0A040"
+    },
+    "reikosfarming:baijiu": {
+      "color": "#F4F2EA"
     },
     "reikosfarming:bamboo": {
       "color": "#E4BE62"
@@ -62,6 +74,9 @@
     },
     "reikosfarming:berry_cobbler": {
       "color": "#B82040"
+    },
+    "reikosfarming:berry_kombucha": {
+      "color": "#C0405A"
     },
     "reikosfarming:berry_liqueur": {
       "color": "#A3203A"
@@ -174,11 +189,17 @@
     "reikosfarming:grapefruit_wine": {
       "color": "#F08070"
     },
+    "reikosfarming:green_grape_soju": {
+      "color": "#D6EE9E"
+    },
     "reikosfarming:guava_wine": {
       "color": "#F08890"
     },
     "reikosfarming:herb_liqueur": {
       "color": "#5E8F33"
+    },
+    "reikosfarming:honey_kombucha": {
+      "color": "#E0AA3A"
     },
     "reikosfarming:honey_liqueur": {
       "color": "#E0A526"
@@ -203,6 +224,12 @@
     },
     "reikosfarming:kiwi_wine": {
       "color": "#90B040"
+    },
+    "reikosfarming:kombucha": {
+      "color": "#C8902E"
+    },
+    "reikosfarming:kvass": {
+      "color": "#5A2E16"
     },
     "reikosfarming:lager": {
       "color": "#E8C04A"
@@ -239,6 +266,9 @@
     },
     "reikosfarming:mead_punch": {
       "color": "#E8A040"
+    },
+    "reikosfarming:melon_soju": {
+      "color": "#B6E8A6"
     },
     "reikosfarming:melon_wine": {
       "color": "#E86050"
@@ -347,6 +377,12 @@
     },
     "reikosfarming:snakebite": {
       "color": "#E0B840"
+    },
+    "reikosfarming:soju": {
+      "color": "#F2F6F6"
+    },
+    "reikosfarming:somaek": {
+      "color": "#F0D47A"
     },
     "reikosfarming:soursop_wine": {
       "color": "#F0F0E0"

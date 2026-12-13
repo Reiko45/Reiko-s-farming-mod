@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T20:55:48.663546087	Item Models: reikosfarming
+// 1.21.1	2026-12-13T22:23:49.932619833	Item Models: reikosfarming
 77b0d952b9e37523ab2c17a1009c01ad9a702051 assets/reikosfarming/models/item/abbey_yeast.json
 2c0e070912a7d1dc9b93a7010684f13d27601c3a assets/reikosfarming/models/item/absinthe.json
 d91b605b02723cdc58893d8a5541ba3a4482b38c assets/reikosfarming/models/item/absinthe_drip.json
@@ -7,6 +7,7 @@ d91b605b02723cdc58893d8a5541ba3a4482b38c assets/reikosfarming/models/item/absint
 9a76dff917bb41b8b9be7b393f26c91831ed2d77 assets/reikosfarming/models/item/agave_pup.json
 0b1faff18e07504371f86c735443e6451c95903e assets/reikosfarming/models/item/agave_wash.json
 e526109eb9d01a09866e6ffef5be462bc167729a assets/reikosfarming/models/item/aged_ale.json
+210596f307931656f791d580056ee1470f785b98 assets/reikosfarming/models/item/aged_baijiu.json
 ab7bd6e4f144d7daedb4e00485e34e0a112d35fe assets/reikosfarming/models/item/aged_black_lager.json
 26848a36b4b307792edaef0466260730257e7293 assets/reikosfarming/models/item/aged_brandy.json
 f58e66a242acdf898778f6387ef85394dfbda083 assets/reikosfarming/models/item/aged_cheese.json
@@ -16,6 +17,7 @@ ac466bea02737b2203c3fd7e39283f5ade2593cf assets/reikosfarming/models/item/aged_m
 4dd21a5f3f564918a6bc4e16362040ca088f1075 assets/reikosfarming/models/item/aged_porter.json
 6727465648cd0c4e286d9797a93b4ef935d3c128 assets/reikosfarming/models/item/aged_sake.json
 4294d613cf82a79e5f7d9d3d6089ab607b78e738 assets/reikosfarming/models/item/aged_schnapps.json
+52333e06a12ed80c6a7b4130b23e48709d25684b assets/reikosfarming/models/item/aged_soju.json
 872b16a81b0953ef8fc5c363aebdab354e5a7433 assets/reikosfarming/models/item/aged_stout.json
 ead4ca2e74d92e52afce2a06b5e11e347cc84cd2 assets/reikosfarming/models/item/aged_wheat_beer.json
 455a424fafe34812622dada4625a7108bafb4564 assets/reikosfarming/models/item/ale.json
@@ -25,7 +27,9 @@ a7d24a22c2bb8ba6dfca650727a36a3df69f7545 assets/reikosfarming/models/item/amonti
 af74b704581578f8177e059f904c69db9b9ccfed assets/reikosfarming/models/item/animal_tonic.json
 ab737067ec56dfb0458ff596ee308c79bef3f8f1 assets/reikosfarming/models/item/apple_juice.json
 346895ef8a224f990e7c550c7e5f8d1b4e795287 assets/reikosfarming/models/item/apple_pie.json
+45ccce52e98a0f6af994d65b61e446ca6db35b7d assets/reikosfarming/models/item/apple_soju.json
 7c1cef78774f55c36fdb102cfd183c8b91bc4fcd assets/reikosfarming/models/item/apricot_wine.json
+bea451fa4844127412c9fd49aa924132804b8b41 assets/reikosfarming/models/item/baijiu.json
 a680e797167263055d000f2df477f6ba2e7e6e01 assets/reikosfarming/models/item/baked_butterspud.json
 fa71e7776cc6a40dc3b75e0a981c24a5c4176a08 assets/reikosfarming/models/item/baler.json
 addf7585898469f75fe2746f477745746480f1c9 assets/reikosfarming/models/item/bamboo.json
@@ -37,6 +41,7 @@ e710107d9f126b1afe376f95551ffac6ac70050d assets/reikosfarming/models/item/beeswa
 7649acf16858400374d9ee64f4a149e8d0ebe880 assets/reikosfarming/models/item/berry_cobbler.json
 8f1e5e376fa642a34375eca6cf635bf21789e71c assets/reikosfarming/models/item/berry_ice_cream.json
 518e8d1a8c4920de9ab6019736cf99391ce49fa9 assets/reikosfarming/models/item/berry_jam.json
+7c16397fa1b1b6b62f98ffa9e081c7aa06895e8c assets/reikosfarming/models/item/berry_kombucha.json
 ad8edaec5571de13906e829602e414bb9d590b09 assets/reikosfarming/models/item/berry_liqueur.json
 d711c376f5f5ed8fb4520b072a17caf9cbfebbe1 assets/reikosfarming/models/item/black_lager.json
 88432587a1f8f0760ab920cab83fb23ba3246f7d assets/reikosfarming/models/item/black_malt.json
@@ -171,6 +176,7 @@ efadff665fa85dc859e2a13445d948d79e20f475 assets/reikosfarming/models/item/grapef
 6e12c1c788619b0b14785b987e1cc4b1355ebb30 assets/reikosfarming/models/item/grapes.json
 b07a17ef97a12ff855bf95db683fc04b98595365 assets/reikosfarming/models/item/green_grape_jelly.json
 f643b693963f561884d362a046f5100d72223ecf assets/reikosfarming/models/item/green_grape_juice.json
+b457cf4bb719b1b0520378fe3aedec64764c255d assets/reikosfarming/models/item/green_grape_soju.json
 70d1677558996833421acb42b5914566b6521a41 assets/reikosfarming/models/item/green_grapes.json
 2e8b43137565a6901399ca2958e7808c33f4e131 assets/reikosfarming/models/item/grooming_brush.json
 56a3e48f039263e4ba8e5dac59402e79e652fd78 assets/reikosfarming/models/item/ground_cinnamon.json
@@ -187,6 +193,7 @@ cdb4b71a3b3b3804d049f57960f889bddb91fbbc assets/reikosfarming/models/item/harves
 567211111f4ec2b4c60c41b09e650c2a18020158 assets/reikosfarming/models/item/hive_frame.json
 cd6a0760e3d0a4658b02c63c5ff4f7c2a3602347 assets/reikosfarming/models/item/honey_frame.json
 83eb3c6b3a861610e1031329ff42d11a64f61b35 assets/reikosfarming/models/item/honey_ice_cream.json
+32930e35b12387063ec62c6712f4ba62b6cb9951 assets/reikosfarming/models/item/honey_kombucha.json
 a79e2edeb9057e9c7313a79bfe134e4aa3411119 assets/reikosfarming/models/item/honey_liqueur.json
 7f8c2d1684ecd52876be94968971bb7e89481b18 assets/reikosfarming/models/item/hops.json
 1e5030813dfa03487703bee56b291c707b754782 assets/reikosfarming/models/item/hot_buttered_rum.json
@@ -210,6 +217,9 @@ a0177358df7b0a55d28ecb0993b9f4dee2e49d49 assets/reikosfarming/models/item/kir.js
 1248fb92e11f7111a84e6f2fec61895014db9973 assets/reikosfarming/models/item/kiwi_wine.json
 abf0dbb1187952583f1c183c4ae5064126834736 assets/reikosfarming/models/item/koji_rice.json
 d76d1aa3dc9c3e9a6c881c23c3f90f3b7c05e036 assets/reikosfarming/models/item/koji_starter.json
+0beec07041bd19fcf3f09195a0e43e1e1112ebaa assets/reikosfarming/models/item/kombucha.json
+c980c434938806dd81d40fb52474946cf7d82236 assets/reikosfarming/models/item/kombucha_mother.json
+bb3386571d5264c14cb36e9c5ac4bb6e93bf4138 assets/reikosfarming/models/item/kvass.json
 4c61e3c97da82339daa02a26380aaabcebaf0f2e assets/reikosfarming/models/item/lager.json
 c7f306c7f31d5c8234010f882d1efb42a997277e assets/reikosfarming/models/item/lager_yeast.json
 37334f8e9fe6ffa3a84f093492051978d90f5834 assets/reikosfarming/models/item/lantern_hat.json
@@ -237,6 +247,7 @@ a9f8764633ba2afcf67f8e1f8f699373093a2841 assets/reikosfarming/models/item/martin
 5e793793f415a31b6156b12352bdabb3001c1cea assets/reikosfarming/models/item/mead.json
 ec34ed722d075bf0922df95ef04189a983ddb509 assets/reikosfarming/models/item/mead_punch.json
 3a1e79c8a11b8543e16f0e5d96e4a68d420df776 assets/reikosfarming/models/item/melon_juice.json
+140a0e8d47a3af7c56e7d353788993c1523e009a assets/reikosfarming/models/item/melon_soju.json
 c94434f22ccaad0ca49619a2da6deb976fcf9799 assets/reikosfarming/models/item/melon_wine.json
 c3262829391ba5296c47be8e245b99a53685bc11 assets/reikosfarming/models/item/milk_bottle.json
 ffc32abec657d6cee41ab89d3ba315416d145231 assets/reikosfarming/models/item/milk_chocolate.json
@@ -287,6 +298,7 @@ f3823ee7545415d355975324004e5eaeb0970603 assets/reikosfarming/models/item/pineap
 aa404db1c0a225bba139ccdf00c94cf788388ba4 assets/reikosfarming/models/item/porter.json
 434642cf704c7f492a18d05303d7564630db561d assets/reikosfarming/models/item/potato_mash.json
 72206dc0694365e82aef20d4bc1099be7899ad10 assets/reikosfarming/models/item/pumpkin_butter.json
+3f9e27fd10b4bff9527a5c2082599c277f4f6397 assets/reikosfarming/models/item/qu_cake.json
 20156363154b25848c6e50f1d723a55ecaf900ed assets/reikosfarming/models/item/quality_fertilizer.json
 5fd0a55722507ee36652d339fc2fc7b58e3ac877 assets/reikosfarming/models/item/rabbit_fur.json
 f5b1919d0ea823fa4032026af42a75e3321020a3 assets/reikosfarming/models/item/rambutan_wine.json
@@ -341,6 +353,10 @@ c3383770063b461d914c84e6014187374cc38449 assets/reikosfarming/models/item/smoked
 793fba982c062c4c36cc8ff713e43029799e2c52 assets/reikosfarming/models/item/smoked_rabbit.json
 0de25164c102b0e60559f60662a83a6ef6e6c461 assets/reikosfarming/models/item/smoked_salmon.json
 ca3dcc9e162a672c2c8b4ef9e5b554dd3bb8e087 assets/reikosfarming/models/item/snakebite.json
+1fb56fe8a6796bec02a5654c2ced8b6d8ef93b4a assets/reikosfarming/models/item/soju.json
+b408803773827aaa64a26211c986482b950c1fb8 assets/reikosfarming/models/item/somaek.json
+115f5b20ee154c56b3656d197c43efd52ab4ec5c assets/reikosfarming/models/item/sorghum.json
+d93ca3ae545a0c9f3eee5254c064314bed26fd88 assets/reikosfarming/models/item/sorghum_mash.json
 2a299dae66e170c1a2bfa561b25af4e420ef2eb8 assets/reikosfarming/models/item/soursop_wine.json
 13d5b86ca412237a3f3103e36aedca0c63731879 assets/reikosfarming/models/item/soy_milk.json
 34f078d257ef9e20cba5ce8d40f9103ecd5f6704 assets/reikosfarming/models/item/soy_sauce.json

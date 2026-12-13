@@ -16,7 +16,13 @@ public enum LiqueurColor implements StringRepresentable {
     DARK(0x3A2016),
     RED(0xA3203A),
     GREEN(0x5E8F33),
-    CREAM(0xE6D2AA);
+    CREAM(0xE6D2AA),
+    /** Green Grape Soju. */
+    PALE_GREEN(0xD6EE9E),
+    /** Apple Soju. */
+    PALE_GOLD(0xF2E2A4),
+    /** Melon Soju. */
+    MINT(0xB6E8A6);
 
     public static final Codec<LiqueurColor> CODEC = StringRepresentable.fromEnum(LiqueurColor::values);
 

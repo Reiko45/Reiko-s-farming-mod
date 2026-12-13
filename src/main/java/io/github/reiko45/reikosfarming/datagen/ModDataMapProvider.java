@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
+import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
@@ -131,6 +133,10 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(SakeBrewing.STEAMED_RICE, new Compostable(0.85F), false);
         compostables.add(SakeBrewing.KOJI_STARTER, new Compostable(0.85F), false);
         compostables.add(SakeBrewing.KOJI_RICE, new Compostable(0.85F), false);
+        // Sorghum like rice, the Qu Cake like bread, and a spare Kombucha Mother like a mushroom.
+        compostables.add(GrainSpirits.SORGHUM, new Compostable(0.3F), false);
+        compostables.add(GrainSpirits.QU_CAKE, new Compostable(0.85F), false);
+        compostables.add(KombuchaAndKvass.KOMBUCHA_MOTHER, new Compostable(0.65F), false);
         // Manure always composts, like a cake. In a Turning Bin it heats the batch too.
         compostables.add(Composting.MANURE, new Compostable(1.0F), false);
 
@@ -166,6 +172,9 @@ public final class ModDataMapProvider extends DataMapProvider {
         agesInto.add(FortifiedWines.RUBY_PORT, new Distilling.AgesInto(FortifiedWines.TAWNY_PORT.get()), false);
         agesInto.add(FortifiedWines.FINO_SHERRY, new Distilling.AgesInto(FortifiedWines.AMONTILLADO.get()), false);
         agesInto.add(FortifiedWines.MADEIRA, new Distilling.AgesInto(FortifiedWines.VINTAGE_MADEIRA.get()), false);
+        // Soju rests mellow, and baijiu ages, as they do in their clay jars.
+        agesInto.add(GrainSpirits.SOJU, new Distilling.AgesInto(GrainSpirits.AGED_SOJU.get()), false);
+        agesInto.add(GrainSpirits.BAIJIU, new Distilling.AgesInto(GrainSpirits.AGED_BAIJIU.get()), false);
 
         // Ice packs into an Ice Box by the block: packed ice is nine blocks of ice and blue ice nine of those, as they craft.
         builder(IceHouse.ICE_VALUES)
@@ -189,6 +198,8 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(FortifiedWines.VERMOUTHS, new Drinks.Alcohol(2), false)
                 // Absinthe is a spirit, but the strongest of them; this entry comes after the spirits' so it wins.
                 .add(FortifiedWines.ABSINTHE.getId(), new Drinks.Alcohol(4), false)
+                // Kvass is about as strong as ale. Kombucha has next to none, so it isn't listed.
+                .add(KombuchaAndKvass.KVASS.getId(), new Drinks.Alcohol(1), false)
                 .add(TeaAndCoffee.TEA_DRINKS, new Drinks.Alcohol(-2), false)
                 .add(TeaAndCoffee.COFFEE_DRINKS, new Drinks.Alcohol(-4), false)
                 .add(Tags.Items.DRINKS_MILK, new Drinks.Alcohol(-3), false)

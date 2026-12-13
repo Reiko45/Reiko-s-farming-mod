@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.grainspirits.WildSorghumModifier;
 import io.github.reiko45.reikosfarming.brewing.WildHopsModifier;
 import io.github.reiko45.reikosfarming.dyeing.WildDyeSeedsModifier;
 import io.github.reiko45.reikosfarming.soy.WildSoybeansModifier;
@@ -69,6 +70,12 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
                         LootTableIdCondition.builder(Blocks.TALL_GRASS.getLootTable().location()),
                         LootTableIdCondition.builder(Blocks.FERN.getLootTable().location()),
                         LootTableIdCondition.builder(Blocks.LARGE_FERN.getLootTable().location())).build(),
+                InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
+        // And sorghum from grass in savannas (the modifier checks the biome). Savannas have no ferns.
+        add("wild_sorghum", new WildSorghumModifier(new LootItemCondition[] {
+                AnyOfCondition.anyOf(
+                        LootTableIdCondition.builder(Blocks.SHORT_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.TALL_GRASS.getLootTable().location())).build(),
                 InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
         // Indigo, madder and weld seeds now and then from picking flowers of their colour (the modifier checks the flower).
         add("wild_dye_seeds", new WildDyeSeedsModifier(new LootItemCondition[0]));

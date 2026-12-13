@@ -1,5 +1,9 @@
 {
   "values": [
+    "reikosfarming:soju",
+    "reikosfarming:aged_soju",
+    "reikosfarming:baijiu",
+    "reikosfarming:aged_baijiu",
     "reikosfarming:brandy",
     "reikosfarming:aged_brandy",
     "reikosfarming:schnapps",

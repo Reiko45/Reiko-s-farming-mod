@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "reikosfarming:baijiu_grains"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:sorghum_mash"
+  },
+  "seasoning": {
+    "tag": "reikosfarming:qu"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "reikosfarming:kombucha_teas"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "tag": "c:vinegar"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:kombucha_mother"
+  }
+}

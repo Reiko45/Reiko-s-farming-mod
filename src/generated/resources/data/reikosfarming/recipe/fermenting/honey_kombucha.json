@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "item": "reikosfarming:kombucha"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:honey_kombucha"
+  },
+  "seasoning": {
+    "tag": "reikosfarming:mead_honeys"
+  },
+  "time": 1200
+}

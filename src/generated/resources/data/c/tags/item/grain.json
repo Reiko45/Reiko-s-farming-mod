@@ -1,6 +1,7 @@
 {
   "values": [
     "#c:grain/corn",
+    "#c:grain/sorghum",
     "#c:grain/rice"
   ]
 }

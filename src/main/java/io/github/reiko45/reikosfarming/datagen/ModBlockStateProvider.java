@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.grainspirits.SorghumCropBlock;
+import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.cocktail.BarCounterBlock;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
@@ -435,6 +437,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         barCounter();
         riceCrop();
         kojiTray();
+        sorghumCrop();
         keg();
         kegTap();
         drinkware();
@@ -3587,6 +3590,16 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     private void riceCrop() {
         getVariantBuilder(SakeBrewing.RICE_CROP.get()).forAllStates(state -> {
             String stage = "rice_stage" + RiceCropBlock.stage(state.getValue(CropBlock.AGE));
+            return ConfiguredModel.builder()
+                    .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
+                    .build();
+        });
+    }
+
+    /** Sorghum in the field: eight ages drawn in four stages (a sprout, a leafy clump, tall stalks heading out, red-brown heads). */
+    private void sorghumCrop() {
+        getVariantBuilder(GrainSpirits.SORGHUM_CROP.get()).forAllStates(state -> {
+            String stage = "sorghum_stage" + SorghumCropBlock.stage(state.getValue(CropBlock.AGE));
             return ConfiguredModel.builder()
                     .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
                     .build();

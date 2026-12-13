@@ -306,7 +306,7 @@ public final class SakeTests {
     }
 
     /** How many of {@code wanted} {@code tries} of {@code block} drop, broken with {@code tool} (or by hand). */
-    private static int countDrops(ServerLevel level, BlockPos pos, Block block, Item wanted, ItemStack tool, int tries) {
+    static int countDrops(ServerLevel level, BlockPos pos, Block block, Item wanted, ItemStack tool, int tries) {
         int found = 0;
         for (int i = 0; i < tries; i++) {
             List<ItemStack> drops = tool == null ? Block.getDrops(block.defaultBlockState(), level, pos, null)

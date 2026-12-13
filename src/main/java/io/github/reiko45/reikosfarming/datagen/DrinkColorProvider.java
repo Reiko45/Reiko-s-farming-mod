@@ -110,6 +110,10 @@ public final class DrinkColorProvider extends DataMapProvider {
         color("tequila_reposado", 0xE0B860);
         color("tequila_anejo", 0xC08030);
         color("absinthe", 0x6AB84A);
+        color("soju", 0xF2F6F6);
+        color("aged_soju", 0xEEDDA8);
+        color("baijiu", 0xF4F2EA);
+        color("aged_baijiu", 0xE6D08A);
         // Fortified wines and vermouths.
         color("ruby_port", 0x701228);
         color("tawny_port", 0x964824);
@@ -128,6 +132,15 @@ public final class DrinkColorProvider extends DataMapProvider {
         color("vanilla_liqueur", 0xB8682A);
         color("maple_liqueur", 0xB8682A);
         color("cream_liqueur", 0xE6D2AA);
+        // The fruit sojus, pale with their fruit.
+        color("green_grape_soju", 0xD6EE9E);
+        color("apple_soju", 0xF2E2A4);
+        color("melon_soju", 0xB6E8A6);
+        // Kombucha and kvass.
+        color("kombucha", 0xC8902E);
+        color("berry_kombucha", 0xC0405A);
+        color("honey_kombucha", 0xE0AA3A);
+        color("kvass", 0x5A2E16);
         // Cocktails.
         color("old_fashioned", 0xB8682A);
         color("hot_toddy", 0xD09040);
@@ -169,6 +182,7 @@ public final class DrinkColorProvider extends DataMapProvider {
         color("sazerac", 0xB04228);
         color("death_in_the_afternoon", 0xC4E29C);
         color("absinthe_drip", 0xC6E2AA);
+        color("somaek", 0xF0D47A);
     }
 
     public DrinkColorProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {

@@ -138,6 +138,11 @@ public final class Cocktails {
     /** Absinthe with iced water dripped through a sugar cube: it clouds pale green. */
     public static final DeferredItem<DrinkItem> ABSINTHE_DRIP = farm("absinthe_drip", MobEffects.NIGHT_VISION, 3200, MobEffects.INVISIBILITY, 400);
 
+    // --- From the farm's soju
+
+    /** Soju poured into beer, as it's drunk with friends in Korea. */
+    public static final DeferredItem<DrinkItem> SOMAEK = farm("somaek", MobEffects.HEALTH_BOOST, 2400, MobEffects.DIG_SPEED, 1200);
+
     // --- With rum, vodka, gin, tequila, stout, lager, sparkling wine, cider, sake or lemons
 
     /** Rum, two fruit juices and sugar, on ice: a bowl's worth. */

@@ -1,5 +1,8 @@
 {
   "values": {
+    "reikosfarming:baijiu": {
+      "item": "reikosfarming:aged_baijiu"
+    },
     "reikosfarming:brandy": {
       "item": "reikosfarming:aged_brandy"
     },
@@ -17,6 +20,9 @@
     },
     "reikosfarming:schnapps": {
       "item": "reikosfarming:aged_schnapps"
+    },
+    "reikosfarming:soju": {
+      "item": "reikosfarming:aged_soju"
     },
     "reikosfarming:tequila_blanco": {
       "item": "reikosfarming:tequila_reposado"

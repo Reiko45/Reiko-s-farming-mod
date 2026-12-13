@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:distilling",
+  "count": 4,
+  "ingredient": {
+    "item": "reikosfarming:sorghum_mash"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:baijiu"
+  }
+}

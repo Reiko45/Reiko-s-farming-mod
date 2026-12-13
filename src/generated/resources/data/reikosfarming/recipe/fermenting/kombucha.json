@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:fermenting",
+  "culture": true,
+  "ingredient": {
+    "tag": "reikosfarming:kombucha_teas"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:kombucha"
+  },
+  "seasoning": {
+    "item": "reikosfarming:kombucha_mother"
+  }
+}

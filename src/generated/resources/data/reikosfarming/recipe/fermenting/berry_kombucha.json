@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "item": "reikosfarming:kombucha"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:berry_kombucha"
+  },
+  "seasoning": {
+    "tag": "reikosfarming:kombucha_berries"
+  },
+  "time": 1200
+}

@@ -264,6 +264,8 @@
     "#reikosfarming:liqueurs",
     "reikosfarming:filled_mug",
     "reikosfarming:filled_wine_glass",
-    "reikosfarming:filled_shot_glass"
+    "reikosfarming:filled_shot_glass",
+    "#c:drinks/soju",
+    "#reikosfarming:low_alcohol_drinks"
   ]
 }

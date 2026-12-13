@@ -9,6 +9,7 @@
     {
       "id": "#reikosfarming:ciders",
       "required": false
-    }
+    },
+    "#reikosfarming:low_alcohol_drinks"
   ]
 }

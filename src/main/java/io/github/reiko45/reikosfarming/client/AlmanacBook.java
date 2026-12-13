@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.client;
 
+import io.github.reiko45.reikosfarming.brewbook.BrewingBook;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.catalog.ClientCatalog;
@@ -43,9 +44,9 @@ import net.minecraft.world.level.block.Block;
  * Builds the Farmer's Almanac pages and opens them in the vanilla book screen. Client only.
  *
  * <p>Pages: a title page, the basics, this mod's tools, crossbreeding and the crosses this player
- * has found, shiny mutations and the shiny hybrids this player has seen, the Seed Catalog of the
- * crops this player has found, a clickable index, then one page for each crop (more if the text
- * runs long).
+ * has found, shiny mutations and the shiny hybrids this player has seen, the brewing chapter (every
+ * drink and how it's made, see {@link BrewingBook}), the Seed Catalog of the crops this player has
+ * found, a clickable index, then one page for each crop (more if the text runs long).
  */
 public final class AlmanacBook {
     /** The book screen's text area: 114 pixels wide, 14 lines tall. */
@@ -228,6 +229,10 @@ public final class AlmanacBook {
         // The Barkeep and the rare yeasts they sell, and hangovers, after cocktails, kegs and drinkware: the tavern end of the drinks.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.drinkware")) + 1,
                 List.of(Component.translatable(KEY + "tools.barkeep"), Component.translatable(KEY + "tools.hangovers")));
+        // Soju and baijiu right after tequila, the other spirits from the still, and kombucha and kvass right after sake, the other
+        // drinks the crock starts.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.tequila")) + 1, Component.translatable(KEY + "tools.soju_baijiu"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.sake")) + 1, Component.translatable(KEY + "tools.kombucha_kvass"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
@@ -235,6 +240,10 @@ public final class AlmanacBook {
         front.addAll(paginate(font, foundCrossLines(crosses), false));
         front.addAll(paginate(font, mutationParagraphs(), true));
         front.addAll(paginate(font, seenShinyLines(), false));
+        // The brewing chapter: every drink and how it's made, its contents linking to each kind of drink.
+        List<BrewingBook.Section> brewing = BrewingBook.sections(level);
+        int brewingStart = front.size() + 2; // after the title page; page numbers start at 1
+        front.addAll(brewingPages(font, brewing, brewingStart));
         Map<Block, List<RecipeHolder<CrossbreedingRecipe>>> crossesByHybrid = new HashMap<>();
         for (RecipeHolder<CrossbreedingRecipe> cross : crosses) {
             crossesByHybrid.computeIfAbsent(cross.value().result(), block -> new ArrayList<>()).add(cross);
@@ -262,13 +271,21 @@ public final class AlmanacBook {
 
         List<Component> title = new ArrayList<>(List.of(
                 Component.translatable(KEY + "title").withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.BOLD),
-                Component.translatable(KEY + "subtitle", entries.size()),
-                Component.translatable(KEY + "how_to_use").withStyle(ChatFormatting.DARK_GRAY)));
+                Component.translatable(KEY + "subtitle", entries.size())));
+        // How to use it and the links share the last paragraph, a line each, so the title page still fits on one page.
+        List<Component> links = new ArrayList<>();
+        links.add(Component.translatable(KEY + "how_to_use").withStyle(ChatFormatting.DARK_GRAY));
         if (catalogOn) {
-            title.add(Component.translatable(KEY + "catalog.link", catalog.found(found), catalog.size()).withStyle(Style.EMPTY
+            links.add(Component.translatable(KEY + "catalog.link", catalog.found(found), catalog.size()).withStyle(Style.EMPTY
                     .withColor(ChatFormatting.DARK_BLUE)
                     .withClickEvent(new ClickEvent(ClickEvent.Action.CHANGE_PAGE, String.valueOf(catalogStart)))));
         }
+        if (!brewing.isEmpty()) {
+            links.add(Component.translatable(KEY + "brewing.link", BrewingBook.count(brewing)).withStyle(Style.EMPTY
+                    .withColor(ChatFormatting.DARK_BLUE)
+                    .withClickEvent(new ClickEvent(ClickEvent.Action.CHANGE_PAGE, String.valueOf(brewingStart)))));
+        }
+        title.add(joinLines(links));
         List<Component> pages = new ArrayList<>();
         pages.add(join(title));
         pages.addAll(front);
@@ -335,6 +352,69 @@ public final class AlmanacBook {
         List<Component> pages = new ArrayList<>(paginate(font, intro, true));
         pages.addAll(paginate(font, lines, false));
         return pages;
+    }
+
+    /**
+     * The brewing chapter, starting on page {@code start}: how it works, its contents (each kind of drink linking to its first
+     * page), then each kind of drink with how each is made. The contents' links don't change how the text fits, so its pages are
+     * counted before the links are known.
+     */
+    private static List<Component> brewingPages(Font font, List<BrewingBook.Section> sections, int start) {
+        if (sections.isEmpty()) {
+            return List.of();
+        }
+        List<Component> pages = new ArrayList<>(paginate(font, List.of(
+                heading("brewing"),
+                Component.translatable(KEY + "brewing.1"),
+                Component.translatable(KEY + "brewing.2"),
+                Component.translatable(KEY + "brewing.3")), true));
+        List<List<Component>> sectionPages = new ArrayList<>();
+        for (BrewingBook.Section section : sections) {
+            sectionPages.add(paginate(font, brewingParagraphs(section), true));
+        }
+        int page = start + pages.size() + paginate(font, brewingContents(sections, null), false).size();
+        List<Integer> starts = new ArrayList<>();
+        for (List<Component> section : sectionPages) {
+            starts.add(page);
+            page += section.size();
+        }
+        pages.addAll(paginate(font, brewingContents(sections, starts), false));
+        sectionPages.forEach(pages::addAll);
+        return pages;
+    }
+
+    /** The brewing chapter's contents: how many drinks, then each kind of drink, linking to its first page if known. */
+    private static List<Component> brewingContents(List<BrewingBook.Section> sections, @Nullable List<Integer> starts) {
+        List<Component> lines = new ArrayList<>();
+        lines.add(heading("brewing.contents"));
+        lines.add(Component.translatable(KEY + "brewing.count", BrewingBook.count(sections)).withStyle(ChatFormatting.DARK_GRAY));
+        lines.add(Component.literal(" ")); // a blank line: an empty one would count as no lines when paginating
+        for (int i = 0; i < sections.size(); i++) {
+            BrewingBook.Section section = sections.get(i);
+            Style style = Style.EMPTY.withColor(ChatFormatting.DARK_BLUE);
+            if (starts != null) {
+                style = style.withClickEvent(new ClickEvent(ClickEvent.Action.CHANGE_PAGE, String.valueOf(starts.get(i))));
+            }
+            lines.add(Component.literal("• ").append(Component.translatable(KEY + "brewing.section_line", section.title(),
+                    section.drinks().size())).withStyle(style));
+        }
+        return lines;
+    }
+
+    /** One kind of drink: its heading and a word on it, then each drink, its name over the ways it's made. */
+    private static List<Component> brewingParagraphs(BrewingBook.Section section) {
+        List<Component> paragraphs = new ArrayList<>();
+        paragraphs.add(section.title().copy().withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.BOLD));
+        paragraphs.add(section.intro().copy().withStyle(ChatFormatting.DARK_GRAY));
+        for (BrewingBook.Drink drink : section.drinks()) {
+            List<Component> lines = new ArrayList<>();
+            lines.add(drink.name().copy().withStyle(ChatFormatting.BOLD));
+            for (Component way : drink.ways()) {
+                lines.add(Component.literal("• ").append(way));
+            }
+            paragraphs.add(joinLines(lines));
+        }
+        return paragraphs;
     }
 
     /** How crossbreeding works. */
