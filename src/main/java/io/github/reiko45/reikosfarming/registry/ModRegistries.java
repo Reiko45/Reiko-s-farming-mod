@@ -16,6 +16,7 @@ import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
 import io.github.reiko45.reikosfarming.coldframe.ColdFrames;
+import io.github.reiko45.reikosfarming.tavern.Tavern;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -674,6 +675,8 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Cocktails.BAR_COUNTER_ITEM) + 1, Kegs.BLOCK_ITEMS);
         items.addAll(items.indexOf(Cocktails.COCKTAIL_GLASS) + 1, Drinkware.FILLED);
         items.addAll(items.indexOf(Cocktails.COCKTAIL_GLASS) + 1, Drinkware.GLASSES);
+        // The Barkeep's rare yeasts right after the Lager Yeast.
+        items.addAll(items.indexOf(Brewing.LAGER_YEAST) + 1, Tavern.RARE_YEASTS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -760,6 +763,7 @@ public final class ModRegistries {
         Winery.bootstrap();
         Kegs.register(modEventBus);
         Drinkware.register(modEventBus);
+        Tavern.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

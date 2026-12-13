@@ -15,6 +15,7 @@ import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.llama.LlamaFleece;
 import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
+import io.github.reiko45.reikosfarming.tavern.Tavern;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.spice.SpiceKind;
@@ -654,6 +655,18 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         parlorAndLlamas();
         drinks();
         kegsAndDrinkware();
+        tavern();
+    }
+
+    /**
+     * The tavern: what a Barkeep may buy (every alcoholic drink), the rare yeasts they sell, and what cures a hangover (coffee).
+     */
+    private void tavern() {
+        tag(Tavern.BARKEEP_BUYS).addTag(Drinks.ALCOHOLIC_DRINKS);
+        var rareYeasts = tag(Tavern.RARE_YEASTS_TAG);
+        Tavern.RARE_YEASTS.forEach(item -> rareYeasts.add(item.get()));
+        tag(Brewing.YEASTS_TAG).addTag(Tavern.RARE_YEASTS_TAG);
+        tag(Drinks.HANGOVER_CURES).addTag(TeaAndCoffee.COFFEE_DRINKS);
     }
 
     /**

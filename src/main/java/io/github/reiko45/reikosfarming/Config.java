@@ -908,6 +908,32 @@ public final class Config {
             .comment("Whether a Keg kept cold (in a root cellar, a snowy biome, or with ice, snow or an Ice Box beside it) pours its",
                     "drinks chilled, as if from an Ice Box.")
             .define("kegChills", true);
+    public static final ModConfigSpec.DoubleValue RARE_YEAST_SPEED = BUILDER
+            .comment("How many times as fast a Fermentation Crock batch ferments with a rare yeast from the Barkeep (Champagne,",
+                    "Distiller's or Heirloom Yeast) pitched into it. The yeast makes what it turns into better either way.")
+            .defineInRange("rareYeastSpeed", 2.0, 1.0, 16.0);
+
+    public static final ModConfigSpec.BooleanValue HANGOVERS = BUILDER
+            .comment("Having too much to drink (hangoverUnits or more at once) leaves you Hungover once it has worn off, or when",
+                    "you wake up after sleeping it off: slower on your feet, with your work and your swing slowed too. Coffee or a",
+                    "hearty meal cures it. Sobering up with coffee, tea or milk before it wears off spares you. Needs tipsiness on.",
+                    "Turn off for no hangovers.")
+            .define("hangovers", true);
+
+    public static final ModConfigSpec.IntValue HANGOVER_UNITS = BUILDER
+            .comment("Units of alcohol at once (see tipsiness) that leave you Hungover the morning after. 10 is Tipsy II; 8 more",
+                    "than this makes it Hungover II.")
+            .defineInRange("hangoverUnits", 10, 1, 24);
+
+    public static final ModConfigSpec.IntValue HANGOVER_TIME = BUILDER
+            .comment("Ticks a hangover lasts if nothing cures it. 6000 is five minutes.")
+            .defineInRange("hangoverTime", 6000, 20, 72000);
+
+    public static final ModConfigSpec.IntValue HEARTY_MEAL_NUTRITION = BUILDER
+            .comment("Hunger points a food must fill to cure a hangover as a hearty meal: 8 is a steak or a cooked porkchop, and",
+                    "most of HarvestCraft 2's meals. Coffee (and anything in reikosfarming:hangover_cures) cures it whatever it",
+                    "fills. 0 means no food cures it by itself.")
+            .defineInRange("heartyMealNutrition", 8, 0, 40);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

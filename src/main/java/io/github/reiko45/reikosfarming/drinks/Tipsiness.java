@@ -17,6 +17,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * minute). From {@value #TIPSY_AT} units on they're {@link Drinks#TIPSY Tipsy}: level I, then II at 10 units and III at 14,
  * which brings on Nausea too. Coffee, tea and milk bring the units down ({@link Drinks#ALCOHOL}).
  *
+ * <p>Too much at once and you're Hungover afterwards ({@link Hangovers}). A night's sleep sobers you right up.
+ *
  * <p>{@code tipsiness} in the common config turns it all off; {@code tipsyWobble} keeps the units and the Tipsy icon but
  * stops the swaying view, wandering steps and Nausea.
  */
@@ -68,7 +70,9 @@ public final class Tipsiness {
 
     /** Sets {@code player}'s units (kept between 0 and {@value #MAX_UNITS}) and their Tipsy effect to match. */
     public static void set(Player player, float units) {
-        player.setData(Drinks.TIPSINESS, Mth.clamp(units, 0.0F, MAX_UNITS));
+        float clamped = Mth.clamp(units, 0.0F, MAX_UNITS);
+        player.setData(Drinks.TIPSINESS, clamped);
+        Hangovers.noteUnits(player, clamped);
         update(player);
     }
 
