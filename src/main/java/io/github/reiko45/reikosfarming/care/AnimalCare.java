@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.care;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.duck.DuckEntity;
+import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
@@ -569,8 +570,9 @@ public final class AnimalCare {
             return;
         }
         cow.level().playSound(null, cow, SoundEvents.COW_MILK, SoundSource.PLAYERS, 1.0F, 1.0F);
-        player.setItemInHand(event.getHand(),
-                ItemUtils.createFilledResult(stack, player, CropQuality.withQuality(new ItemStack(Items.MILK_BUCKET), quality)));
+        ItemStack milk = CropQuality.withQuality(new ItemStack(Items.MILK_BUCKET), quality);
+        FarmLedger.recordGoods(cow, player, milk);
+        player.setItemInHand(event.getHand(), ItemUtils.createFilledResult(stack, player, milk));
         cow.gameEvent(GameEvent.ENTITY_INTERACT, player);
         event.setCancellationResult(InteractionResult.SUCCESS);
     }

@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.dairy;
 
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -54,8 +55,9 @@ public final class GoatMilking {
         // Played for everyone, the player too: the client left the interaction to the server.
         goat.level().playSound(null, goat, goat.isScreamingGoat() ? SoundEvents.GOAT_SCREAMING_MILK : SoundEvents.GOAT_MILK,
                 SoundSource.PLAYERS, 1.0F, 1.0F);
-        player.setItemInHand(event.getHand(), ItemUtils.createFilledResult(stack, player,
-                AnimalCare.milkFrom(goat, new ItemStack(Dairy.GOAT_MILK_BUCKET.get()))));
+        ItemStack milk = AnimalCare.milkFrom(goat, new ItemStack(Dairy.GOAT_MILK_BUCKET.get()));
+        FarmLedger.recordGoods(goat, player, milk);
+        player.setItemInHand(event.getHand(), ItemUtils.createFilledResult(stack, player, milk));
         goat.gameEvent(GameEvent.ENTITY_INTERACT, player);
         milk(goat);
         event.setCancellationResult(InteractionResult.SUCCESS);

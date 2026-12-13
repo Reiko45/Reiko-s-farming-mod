@@ -589,6 +589,20 @@ public final class Config {
             .comment("How far a duck looks for crops with bugs on them to eat the bugs off, in blocks.")
             .defineInRange("duckPestRadius", 8, 2, 16);
 
+    public static final ModConfigSpec.BooleanValue FARM_LEDGER = BUILDER
+            .comment("Keep a Farm Ledger for each player: the crops they harvest, the eggs, milk, wool and honey their animals give, and",
+                    "the animals they raise, day by day. Off: nothing new is written down (what's written already stays).")
+            .define("farmLedger", true);
+
+    public static final ModConfigSpec.IntValue FARM_LEDGER_DAYS = BUILDER
+            .comment("How many days the Farm Ledger keeps day by day, for its week pages and daily log. Its totals keep everything.")
+            .defineInRange("farmLedgerDays", 28, 14, 365);
+
+    public static final ModConfigSpec.IntValue FARM_LEDGER_RANGE = BUILDER
+            .comment("What happens by itself (a hen laying, a Shearing Station, an Auto-Harvester or Farm Golem picking crops) goes in",
+                    "the Farm Ledger of the nearest player within this many blocks. 0: only what players do themselves is written down.")
+            .defineInRange("farmLedgerRange", 64, 0, 256);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {
