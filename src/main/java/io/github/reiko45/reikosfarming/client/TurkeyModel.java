@@ -32,8 +32,8 @@ public class TurkeyModel extends HierarchicalModel<TurkeyEntity> {
     private static final float WING_Y = 12.5F;
     private static final float LEG_Y = 19.0F;
     private static final float LEG_Z = 1.0F;
-    /** How far the tail tips back when it's folded, and when it's fanned. */
-    private static final float TAIL_FOLDED = -1.25F;
+    /** How far the tail tips back when it's folded (back and drooping over the rump), and when it's fanned. */
+    private static final float TAIL_FOLDED = -1.95F;
     private static final float TAIL_FANNED = -0.2F;
 
     private final ModelPart root;
@@ -123,10 +123,10 @@ public class TurkeyModel extends HierarchicalModel<TurkeyEntity> {
         rightWing.y += fan * 1.0F;
         leftWing.y += fan * 1.0F;
 
-        // The tail: folded back as it walks, fanned out upright when it struts.
+        // The tail: folded and drooping as it walks, fanned out upright (and broader than its body) when it struts.
         tail.xRot = Mth.lerp(fan, TAIL_FOLDED, TAIL_FANNED);
-        tail.xScale = Mth.lerp(fan, 0.4F, 1.0F);
-        tail.yScale = Mth.lerp(fan, 0.75F, 1.0F);
+        tail.xScale = Mth.lerp(fan, 0.45F, 1.3F);
+        tail.yScale = Mth.lerp(fan, 0.7F, 1.2F);
         tail.y += fan * 0.5F;
 
         // Puffed up, with the head drawn back into its shoulders.
