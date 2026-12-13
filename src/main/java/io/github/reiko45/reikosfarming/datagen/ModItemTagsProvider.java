@@ -9,6 +9,8 @@ import io.github.reiko45.reikosfarming.pasta.PastaMaking;
 import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.BushKind;
+import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.spice.SpiceKind;
@@ -311,6 +313,51 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         brewing();
         spicesAndHerbs();
         distilling();
+        silkAndSoy();
+    }
+
+    /** Mulberries, silkworm food and silk, and soybeans and what the Tofu Press and the crock make of them. */
+    private void silkAndSoy() {
+        // Mulberries join HarvestCraft's mulberry tags (its jellies, juices, pies and smoothies ask for c:fruits/mulberry),
+        // and the shared crop, fruit and berry tags. Silkworms eat the leaves.
+        var mulberry = ModTags.Items.crop("mulberry");
+        tag(mulberry).add(Sericulture.MULBERRIES.get());
+        tag(Tags.Items.CROPS).addTag(mulberry);
+        tag(ModTags.Items.fruit("mulberry")).add(Sericulture.MULBERRIES.get());
+        tag(common("berries/mulberry")).add(Sericulture.MULBERRIES.get());
+        tag(ModTags.Items.FRUITS).add(Sericulture.MULBERRIES.get());
+        tag(ModTags.Items.BERRIES).add(Sericulture.MULBERRIES.get());
+        tag(Tags.Items.FOODS_BERRY).add(Sericulture.MULBERRIES.get());
+        tag(Sericulture.SILKWORM_FOOD).add(Sericulture.MULBERRY_LEAVES.get());
+        // Silk Thread is string to every recipe that asks for string by tag (rope among them), and Silk Cloth is cloth: a
+        // Harvest Sack, a painting's canvas and the Dye Vat take it.
+        tag(Tags.Items.STRINGS).add(Sericulture.SILK_THREAD.get());
+        tag(Textiles.CLOTH_TAG).add(Sericulture.SILK_CLOTH.get());
+        tag(ModTags.Items.CRATE_STORABLE).add(Sericulture.MULBERRY_LEAVES.get(), Sericulture.SILK_COCOON.get(), Sericulture.SILK_THREAD.get());
+
+        // Soybeans join HarvestCraft's soybean tag, which the press, the crock, the Oil Press and its recipes take. They're
+        // planted like carrots, so villagers plant them too, and Seed Bags and Seed Vaults hold them.
+        var soybean = ModTags.Items.crop("soybean");
+        tag(soybean).add(SoyFoods.SOYBEANS.get());
+        tag(Tags.Items.CROPS).addTag(soybean);
+        tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(SoyFoods.SOYBEANS.get());
+        // What sets soy milk into tofu: vinegar always, and HarvestCraft's salt and lemons when they're there.
+        tag(SoyFoods.TOFU_COAGULANTS).addTag(common("vinegar"))
+                .addOptionalTag(common("salt").location())
+                .addOptionalTag(ModTags.Items.crop("lemon").location());
+        // What the press and the crock make join HarvestCraft's tags for its own, so its dishes take them: soy milk is milk,
+        // firm tofu is c:firmtofu, soy sauce is a condiment. Silken tofu has a tag of this mod's, with HarvestCraft's in it.
+        tag(SoyFoods.SOY_MILK_TAG).add(SoyFoods.SOY_MILK.get());
+        tag(ModTags.Items.MILK).addTag(SoyFoods.SOY_MILK_TAG);
+        tag(Tags.Items.DRINKS).add(SoyFoods.SOY_MILK.get());
+        tag(Tags.Items.DRINKS_MILK).add(SoyFoods.SOY_MILK.get());
+        tag(SoyFoods.SILKEN_TOFU_TAG).add(SoyFoods.SILKEN_TOFU.get())
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_EXTENDED, "silkentofuitem"));
+        tag(SoyFoods.FIRM_TOFU_TAG).add(SoyFoods.FIRM_TOFU.get());
+        tag(SoyFoods.SOY_SAUCE_TAG).add(SoyFoods.SOY_SAUCE.get());
+        tag(common("condiments/soysauce")).add(SoyFoods.SOY_SAUCE.get());
+        tag(Tags.Items.FOODS).add(SoyFoods.SILKEN_TOFU.get(), SoyFoods.FIRM_TOFU.get(), SoyFoods.FRIED_TOFU.get(), SoyFoods.MAPO_TOFU.get());
+        tag(ModTags.Items.CRATE_STORABLE).add(SoyFoods.OKARA.get(), SoyFoods.SOY_SAUCE.get());
     }
 
     /** Tea leaves and coffee cherries, the drinks they make, and what a Cane Press squeezes and makes. */

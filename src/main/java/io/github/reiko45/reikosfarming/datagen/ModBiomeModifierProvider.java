@@ -3,6 +3,8 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
+import io.github.reiko45.reikosfarming.silk.MulberryBushBlock;
+import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.tea.BeverageBushBlock;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
@@ -21,6 +23,7 @@ import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
@@ -65,6 +68,14 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Wild Coffee Bushes in {@code #reikosfarming:has_wild_coffee_bushes}. */
     public static final ResourceKey<BiomeModifier> WILD_COFFEE_BUSHES_MODIFIER =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_coffee_bushes"));
+    /** A patch of ripe wild Mulberry Bushes on grass or podzol. */
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_MULBERRY_BUSHES =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("wild_mulberry_bushes"));
+    public static final ResourceKey<PlacedFeature> WILD_MULBERRY_BUSHES_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, ReikosFarming.id("wild_mulberry_bushes"));
+    /** Wild Mulberry Bushes in {@code #reikosfarming:has_wild_mulberry_bushes}. */
+    public static final ResourceKey<BiomeModifier> WILD_MULBERRY_BUSHES_MODIFIER =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_mulberry_bushes"));
     /** A patch of a spice plant growing wild, ripe: {@code wild_pepper}, {@code wild_cinnamon} or {@code wild_vanilla}. */
     public static ResourceKey<ConfiguredFeature<?, ?>> wildSpice(SpiceKind kind) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("wild_" + kind.getSerializedName()));
@@ -89,6 +100,8 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 for (SpiceKind kind : SpiceKind.values()) {
                     context.register(wildSpice(kind), spicePatch(SpiceGarden.plant(kind)));
                 }
+                context.register(WILD_MULBERRY_BUSHES, ripePatch(Sericulture.MULBERRY_BUSH.get().defaultBlockState()
+                        .setValue(MulberryBushBlock.AGE, MulberryBushBlock.MAX_AGE)));
             })
             .add(Registries.PLACED_FEATURE, context -> {
                 var configured = context.lookup(Registries.CONFIGURED_FEATURE);
@@ -97,6 +110,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 for (SpiceKind kind : SpiceKind.values()) {
                     context.register(wildSpicePlaced(kind), wildPatch(configured.getOrThrow(wildSpice(kind))));
                 }
+                context.register(WILD_MULBERRY_BUSHES_PLACED, wildPatch(configured.getOrThrow(WILD_MULBERRY_BUSHES)));
             })
             .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, context -> {
                 var biomes = context.lookup(Registries.BIOME);
@@ -116,6 +130,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                             biomes.getOrThrow(SpiceGarden.wildBiomes(kind)), HolderSet.direct(placed.getOrThrow(wildSpicePlaced(kind))),
                             GenerationStep.Decoration.VEGETAL_DECORATION));
                 }
+                context.register(WILD_MULBERRY_BUSHES_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(
+                        biomes.getOrThrow(Sericulture.HAS_WILD_MULBERRY_BUSHES),
+                        HolderSet.direct(placed.getOrThrow(WILD_MULBERRY_BUSHES_PLACED)), GenerationStep.Decoration.VEGETAL_DECORATION));
             });
 
     public ModBiomeModifierProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
@@ -128,6 +145,15 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(BlockStateProvider.simple(bush.defaultBlockState().setValue(BeverageBushBlock.AGE,
                         BeverageBushBlock.MAX_AGE))),
+                BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                        BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), List.of(Blocks.GRASS_BLOCK, Blocks.PODZOL))))));
+    }
+
+    /** Two dozen tries at {@code ripe} within five blocks, each on grass or podzol with air above, like a wild tea bush. */
+    private static ConfiguredFeature<?, ?> ripePatch(BlockState ripe) {
+        return new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(24, 5, 2, PlacementUtils.filtered(
+                Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(BlockStateProvider.simple(ripe)),
                 BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE,
                         BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), List.of(Blocks.GRASS_BLOCK, Blocks.PODZOL))))));
     }

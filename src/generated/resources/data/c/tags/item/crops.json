@@ -18,6 +18,8 @@
     "#c:crops/hops",
     "#c:crops/peppercorn",
     "#c:crops/cinnamon",
-    "#c:crops/vanillabean"
+    "#c:crops/vanillabean",
+    "#c:crops/mulberry",
+    "#c:crops/soybean"
   ]
 }

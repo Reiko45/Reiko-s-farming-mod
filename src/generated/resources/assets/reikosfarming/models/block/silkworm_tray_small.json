@@ -1,0 +1,208 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#worm"
+        },
+        "east": {
+          "texture": "#worm"
+        },
+        "north": {
+          "texture": "#worm"
+        },
+        "south": {
+          "texture": "#worm"
+        },
+        "up": {
+          "texture": "#worm"
+        },
+        "west": {
+          "texture": "#worm"
+        }
+      },
+      "from": [
+        4,
+        1,
+        4
+      ],
+      "to": [
+        4.75,
+        1.6,
+        6.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#worm"
+        },
+        "east": {
+          "texture": "#worm"
+        },
+        "north": {
+          "texture": "#worm"
+        },
+        "south": {
+          "texture": "#worm"
+        },
+        "up": {
+          "texture": "#worm"
+        },
+        "west": {
+          "texture": "#worm"
+        }
+      },
+      "from": [
+        9,
+        1,
+        3.5
+      ],
+      "to": [
+        11.5,
+        1.6,
+        4.25
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#worm"
+        },
+        "east": {
+          "texture": "#worm"
+        },
+        "north": {
+          "texture": "#worm"
+        },
+        "south": {
+          "texture": "#worm"
+        },
+        "up": {
+          "texture": "#worm"
+        },
+        "west": {
+          "texture": "#worm"
+        }
+      },
+      "from": [
+        11,
+        1,
+        8
+      ],
+      "to": [
+        11.75,
+        1.6,
+        10.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#worm"
+        },
+        "east": {
+          "texture": "#worm"
+        },
+        "north": {
+          "texture": "#worm"
+        },
+        "south": {
+          "texture": "#worm"
+        },
+        "up": {
+          "texture": "#worm"
+        },
+        "west": {
+          "texture": "#worm"
+        }
+      },
+      "from": [
+        5,
+        1,
+        9
+      ],
+      "to": [
+        7.5,
+        1.6,
+        9.75
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#worm"
+        },
+        "east": {
+          "texture": "#worm"
+        },
+        "north": {
+          "texture": "#worm"
+        },
+        "south": {
+          "texture": "#worm"
+        },
+        "up": {
+          "texture": "#worm"
+        },
+        "west": {
+          "texture": "#worm"
+        }
+      },
+      "from": [
+        8,
+        1,
+        11.5
+      ],
+      "to": [
+        8.75,
+        1.6,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#worm"
+        },
+        "east": {
+          "texture": "#worm"
+        },
+        "north": {
+          "texture": "#worm"
+        },
+        "south": {
+          "texture": "#worm"
+        },
+        "up": {
+          "texture": "#worm"
+        },
+        "west": {
+          "texture": "#worm"
+        }
+      },
+      "from": [
+        7,
+        1,
+        6.5
+      ],
+      "to": [
+        9.5,
+        1.6,
+        7.25
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cocoon": "reikosfarming:block/silk_cocoon",
+    "eggs": "reikosfarming:block/silkworm_tray_eggs",
+    "leaves": "reikosfarming:block/silkworm_tray_leaves",
+    "particle": "reikosfarming:block/silkworm_tray_weave",
+    "rim": "minecraft:block/stripped_bamboo_block",
+    "weave": "reikosfarming:block/silkworm_tray_weave",
+    "worm": "reikosfarming:block/silkworm",
+    "wrapped": "reikosfarming:block/silkworm_spinning"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:silken_tofu",
+    {
+      "id": "pamhc2foodextended:silkentofuitem",
+      "required": false
+    }
+  ]
+}

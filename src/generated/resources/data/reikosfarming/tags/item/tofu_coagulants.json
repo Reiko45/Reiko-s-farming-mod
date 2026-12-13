@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:vinegar",
+    {
+      "id": "#c:salt",
+      "required": false
+    },
+    {
+      "id": "#c:crops/lemon",
+      "required": false
+    }
+  ]
+}

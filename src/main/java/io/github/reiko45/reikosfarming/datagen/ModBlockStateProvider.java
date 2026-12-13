@@ -62,6 +62,14 @@ import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.compost.TurningBinBlock;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.silk.MulberryBushBlock;
+import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.silk.SilkwormTrayBlock;
+import io.github.reiko45.reikosfarming.silk.TrayStage;
+import io.github.reiko45.reikosfarming.soy.SoyFoods;
+import io.github.reiko45.reikosfarming.soy.SoybeanCropBlock;
+import io.github.reiko45.reikosfarming.soy.TofuMold;
+import io.github.reiko45.reikosfarming.soy.TofuPressBlock;
 import io.github.reiko45.reikosfarming.tea.BeverageBushBlock;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
@@ -369,6 +377,10 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         iceBox();
         iceCreamMaker();
         fishTrap();
+        mulberryBush();
+        silkwormTray();
+        soybeanCrop();
+        tofuPress();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -2537,6 +2549,175 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** Blockstate turn for a model that faces north to face {@code side} instead. */
+    /** Mulberry Bush: a cross of broad leaves in four stages, the last with dark berries among them. */
+    private void mulberryBush() {
+        getVariantBuilder(Sericulture.MULBERRY_BUSH.get()).forAllStates(state -> {
+            String stage = "mulberry_bush_stage" + state.getValue(MulberryBushBlock.AGE);
+            return ConfiguredModel.builder()
+                    .modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout"))
+                    .build();
+        });
+    }
+
+    /**
+     * Silkworm Tray: a shallow tray of woven bamboo with a rim of stripped bamboo. Laid on it, as parts: a mat of mulberry
+     * leaves; then by stage, a scatter of tiny eggs, small pale silkworms, big ones, silkworms half wrapped in silk, and
+     * white cocoons. In the hand, a tray of leaves with cocoons on it.
+     */
+    private void silkwormTray() {
+        ModelFile base = trayPart("silkworm_tray", true, false, null);
+        ModelFile leaves = trayPart("silkworm_tray_leaves", false, true, null);
+        var parts = getMultipartBuilder(Sericulture.SILKWORM_TRAY.get()).part().modelFile(base).addModel().end();
+        parts.part().modelFile(leaves).addModel().condition(SilkwormTrayBlock.LEAVES, true).end();
+        for (TrayStage stage : TrayStage.values()) {
+            if (stage != TrayStage.EMPTY) {
+                ModelFile model = trayPart("silkworm_tray_" + stage.getSerializedName(), false, false, stage);
+                parts.part().modelFile(model).addModel().condition(SilkwormTrayBlock.STAGE, stage).end();
+            }
+        }
+        simpleBlockItem(Sericulture.SILKWORM_TRAY.get(), trayPart("silkworm_tray_full", true, true, TrayStage.COCOONS));
+    }
+
+    /** A Silkworm Tray model: the tray itself, the leaf mat, and what a stage shows on it, as asked. */
+    private ModelFile trayPart(String name, boolean tray, boolean leaves, @Nullable TrayStage stage) {
+        var model = models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/silkworm_tray_weave"))
+                .texture("weave", modLoc("block/silkworm_tray_weave"))
+                .texture("rim", mcLoc("block/stripped_bamboo_block"))
+                .texture("leaves", modLoc("block/silkworm_tray_leaves"))
+                .texture("eggs", modLoc("block/silkworm_tray_eggs"))
+                .texture("worm", modLoc("block/silkworm"))
+                .texture("wrapped", modLoc("block/silkworm_spinning"))
+                .texture("cocoon", modLoc("block/silk_cocoon"))
+                .renderType("cutout");
+        if (tray) {
+            box(model, 1, 0, 1, 15, 1, 15, "#weave");
+            box(model, 1, 1, 1, 15, 3, 2, "#rim");
+            box(model, 1, 1, 14, 15, 3, 15, "#rim");
+            box(model, 1, 1, 2, 2, 3, 14, "#rim");
+            box(model, 14, 1, 2, 15, 3, 14, "#rim");
+        }
+        if (leaves) {
+            model.element().from(2, 1, 2).to(14, 1.25F, 14)
+                    .face(Direction.UP).uvs(2, 2, 14, 14).texture("#leaves").end()
+                    .end();
+        }
+        if (stage == TrayStage.EGGS) {
+            model.element().from(3, 1.5F, 3).to(13, 1.5F, 13)
+                    .face(Direction.UP).uvs(3, 3, 13, 13).texture("#eggs").end()
+                    .end();
+        } else if (stage == TrayStage.SMALL) {
+            // Small silkworms, lying every which way.
+            float[][] worms = {{4, 4, 0}, {9, 3.5F, 1}, {11, 8, 0}, {5, 9, 1}, {8, 11.5F, 0}, {7, 6.5F, 1}};
+            for (float[] worm : worms) {
+                worm(model, worm[0], worm[1], worm[2] == 1, 0.75F, 2.5F, 0.6F);
+            }
+        } else if (stage == TrayStage.LARGE) {
+            float[][] worms = {{3.5F, 3.5F, 0}, {9, 3, 1}, {10.5F, 8, 0}, {4, 8.5F, 1}, {7.5F, 11, 0}, {6.5F, 5.5F, 1}};
+            for (float[] worm : worms) {
+                worm(model, worm[0], worm[1], worm[2] == 1, 1.25F, 4, 1);
+            }
+        } else if (stage == TrayStage.SPINNING || stage == TrayStage.COCOONS) {
+            // Cocoons, or silkworms half wrapped in silk where the cocoons will be.
+            String texture = stage == TrayStage.COCOONS ? "#cocoon" : "#wrapped";
+            float[][] cocoons = {{3.5F, 3.5F, 0}, {8.5F, 3, 1}, {10.5F, 7.5F, 0}, {4, 8, 1}, {7.5F, 10.5F, 0}, {6, 6, 1}, {11, 11.5F, 1}};
+            for (float[] cocoon : cocoons) {
+                boolean alongX = cocoon[2] == 1;
+                float x2 = cocoon[0] + (alongX ? 3 : 2);
+                float z2 = cocoon[1] + (alongX ? 2 : 3);
+                model.element().from(cocoon[0], 1, cocoon[1]).to(x2, 3, z2).allFaces((side, face) -> face.texture(texture)).end();
+            }
+        }
+        return model;
+    }
+
+    /** One silkworm on the tray: a pale, segmented little body {@code width} wide and {@code length} long. */
+    private static void worm(BlockModelBuilder model, float x, float z, boolean alongX, float width, float length, float height) {
+        float x2 = x + (alongX ? length : width);
+        float z2 = z + (alongX ? width : length);
+        model.element().from(x, 1, z).to(x2, 1 + height, z2).allFaces((side, face) -> face.texture("#worm")).end();
+    }
+
+    /** Soybeans in the field: eight ages drawn in four stages (sprout, leaves, purple flowers, fuzzy pods). */
+    private void soybeanCrop() {
+        getVariantBuilder(SoyFoods.SOYBEAN_CROP.get()).forAllStates(state -> {
+            String stage = "soybean_stage" + SoybeanCropBlock.stage(state.getValue(CropBlock.AGE));
+            return ConfiguredModel.builder()
+                    .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
+                    .build();
+        });
+    }
+
+    /**
+     * Tofu Press: a dark oak base with a slatted spruce box at the front and a stone quern on a stand at the back, its spout
+     * over the box and a crank handle on the upper stone. In the box: soy milk, or a block of tofu. The silken mold lines the
+     * box with cloth; the firm mold puts a press board and a stone weight on it.
+     */
+    private void tofuPress() {
+        ModelFile[][] models = new ModelFile[TofuMold.values().length][TofuPressBlock.Content.values().length];
+        for (TofuMold mold : TofuMold.values()) {
+            for (TofuPressBlock.Content content : TofuPressBlock.Content.values()) {
+                String name = "tofu_press_" + mold.getSerializedName() + (content == TofuPressBlock.Content.NONE ? "" : "_" + content.getSerializedName());
+                models[mold.ordinal()][content.ordinal()] = tofuPressModel(name, mold, content);
+            }
+        }
+        getVariantBuilder(SoyFoods.TOFU_PRESS.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(models[state.getValue(TofuPressBlock.MOLD).ordinal()][state.getValue(TofuPressBlock.CONTENT).ordinal()])
+                .rotationY(yRotation(state.getValue(TofuPressBlock.FACING)))
+                .build(), TofuPressBlock.PRESSING);
+        simpleBlockItem(SoyFoods.TOFU_PRESS.get(), models[TofuMold.SILKEN.ordinal()][TofuPressBlock.Content.TOFU.ordinal()]);
+    }
+
+    private ModelFile tofuPressModel(String name, TofuMold mold, TofuPressBlock.Content content) {
+        var press = models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/spruce_planks"))
+                .texture("base", mcLoc("block/dark_oak_planks"))
+                .texture("box", modLoc("block/tofu_press_box"))
+                .texture("stone", mcLoc("block/smooth_stone"))
+                .texture("stone_side", mcLoc("block/smooth_stone_slab_side"))
+                .texture("handle", mcLoc("block/stripped_oak_log"))
+                .texture("milk", modLoc("block/soy_milk"))
+                .texture("tofu", modLoc("block/tofu"))
+                .texture("cloth", mcLoc("block/white_wool"))
+                .texture("board", mcLoc("block/stripped_spruce_log"));
+        box(press, 1, 0, 1, 15, 1, 15, "#base");
+        // The box: four slatted walls round the space where the milk runs and sets.
+        box(press, 3, 1, 1.5F, 13, 6, 2.5F, "#box");
+        box(press, 3, 1, 7.5F, 13, 6, 8.5F, "#box");
+        box(press, 3, 1, 2.5F, 4, 6, 7.5F, "#box");
+        box(press, 12, 1, 2.5F, 13, 6, 7.5F, "#box");
+        if (content == TofuPressBlock.Content.MILK) {
+            box(press, 4, 1, 2.5F, 12, 4.5F, 7.5F, "#milk");
+        } else if (content == TofuPressBlock.Content.TOFU) {
+            box(press, 4, 1, 2.5F, 12, mold == TofuMold.FIRM ? 3.5F : 5, 7.5F, "#tofu");
+        }
+        if (mold == TofuMold.SILKEN) {
+            // A cloth laid over the rim of the box.
+            box(press, 3, 6, 1.5F, 13, 6.25F, 2.5F, "#cloth");
+            box(press, 3, 6, 7.5F, 13, 6.25F, 8.5F, "#cloth");
+            box(press, 3, 6, 2.5F, 4, 6.25F, 7.5F, "#cloth");
+            box(press, 12, 6, 2.5F, 13, 6.25F, 7.5F, "#cloth");
+            box(press, 2.75F, 3.5F, 1.25F, 13.25F, 6.25F, 1.5F, "#cloth");
+        } else if (mold == TofuMold.FIRM) {
+            // The press board on the box, with a stone weight on top.
+            box(press, 3.5F, 6, 2, 12.5F, 7, 8, "#board");
+            box(press, 5.5F, 7, 3, 10.5F, 9, 7, "#stone");
+        }
+        // The quern: a stand, the lower and upper stones, the spout over the box and the crank handle.
+        box(press, 4, 1, 9.5F, 12, 5, 14.5F, "#base");
+        press.element().from(3.5F, 5, 9).to(12.5F, 7, 15)
+                .allFaces((side, face) -> face.texture(side.getAxis() == Direction.Axis.Y ? "#stone" : "#stone_side"))
+                .end();
+        press.element().from(4, 7, 9.5F).to(12, 9, 14.5F)
+                .allFaces((side, face) -> face.texture(side.getAxis() == Direction.Axis.Y ? "#stone" : "#stone_side"))
+                .end();
+        box(press, 7, 5.5F, 7, 9, 6.5F, 9, "#box");
+        box(press, 10.5F, 9, 10.5F, 11.5F, 13, 11.5F, "#handle");
+        return press;
+    }
+
     private static int yRotation(Direction side) {
         return ((int) side.toYRot() + 180) % 360;
     }

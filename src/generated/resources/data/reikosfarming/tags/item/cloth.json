@@ -2,6 +2,7 @@
   "values": [
     "reikosfarming:linen",
     "reikosfarming:cotton_cloth",
-    "reikosfarming:woolen_cloth"
+    "reikosfarming:woolen_cloth",
+    "reikosfarming:silk_cloth"
   ]
 }

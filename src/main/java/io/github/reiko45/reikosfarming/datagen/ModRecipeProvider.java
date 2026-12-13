@@ -36,6 +36,10 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.pasta.PastaCutter;
+import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.soy.SoyFoods;
+import io.github.reiko45.reikosfarming.soy.TofuMold;
+import io.github.reiko45.reikosfarming.soy.TofuPressingRecipe;
 import io.github.reiko45.reikosfarming.pasta.PastaMaking;
 import io.github.reiko45.reikosfarming.pasta.PastaMakingRecipe;
 import io.github.reiko45.reikosfarming.bakery.Bakery;
@@ -572,6 +576,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         fishTraps(output);
         pastaMaking(output);
         baking(output);
+        silk(output);
+        soy(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -582,6 +588,114 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('L', Tags.Items.LEATHERS)
                 .unlockedBy("has_leather", has(Tags.Items.LEATHERS))
                 .save(output);
+    }
+
+    /**
+     * The Silkworm Tray, and what's made from its cocoons: soaked in water they reel off into Silk Thread, which is string, and
+     * which the Weaving Loom weaves into Silk Cloth. Mulberry bushes grow from cuttings, so nothing crafts them.
+     */
+    private static void silk(RecipeOutput output) {
+        // A shallow woven tray on two sticks (or canes of bamboo).
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Sericulture.SILKWORM_TRAY_ITEM.get())
+                .pattern("S S")
+                .pattern("WWW")
+                .define('S', Ingredient.of(Items.BAMBOO, Items.STICK))
+                .define('W', ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_silkworm_eggs", has(Sericulture.SILKWORM_EGGS.get()))
+                .unlockedBy("has_mulberry_leaves", has(Sericulture.MULBERRY_LEAVES.get()))
+                .save(output);
+        // Cocoons soaked in a bucket of water loosen, and reel off into thread. The bucket comes back.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Sericulture.SILK_THREAD.get(), 4)
+                .requires(Sericulture.SILK_COCOON.get(), 2)
+                .requires(Items.WATER_BUCKET)
+                .unlockedBy("has_silk_cocoon", has(Sericulture.SILK_COCOON.get()))
+                .save(output);
+        // A thread of silk does what string does.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.STRING)
+                .requires(Sericulture.SILK_THREAD.get())
+                .unlockedBy("has_silk_thread", has(Sericulture.SILK_THREAD.get()))
+                .save(output, ReikosFarming.id("string_from_silk_thread"));
+        // Silk is fine: three thread weave into one Silk Cloth, in six throws of the shuttle.
+        output.accept(ReikosFarming.id("weaving/silk_cloth"),
+                new WeavingRecipe(Ingredient.of(Sericulture.SILK_THREAD.get()), 3, 6, new ItemStack(Sericulture.SILK_CLOTH.get())), null);
+    }
+
+    /**
+     * The Tofu Press and its recipes (soy milk with no mold, silken or firm tofu with a coagulant, okara left over each time),
+     * soy sauce brewed in the Fermentation Crock, and the dishes. With HarvestCraft 2 Food Extended, the press and the crock
+     * make its soy milk, tofu and soy sauce instead, so they go into its dishes.
+     */
+    private static void soy(RecipeOutput output) {
+        var foodExtendedLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED);
+        RecipeOutput foodExtended = output.withConditions(foodExtendedLoaded);
+        RecipeOutput noFoodExtended = output.withConditions(new NotCondition(foodExtendedLoaded));
+        Ingredient soybeans = Ingredient.of(ModTags.Items.crop("soybean"));
+
+        // A wooden box on a stone slab, with an iron screw to press it, and a bucket to catch the milk.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, SoyFoods.TOFU_PRESS_ITEM.get())
+                .pattern(" I ")
+                .pattern("PBP")
+                .pattern("SSS")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('P', ItemTags.PLANKS)
+                .define('B', Items.BUCKET)
+                .define('S', Items.SMOOTH_STONE_SLAB)
+                .unlockedBy("has_soybeans", has(ModTags.Items.crop("soybean")))
+                .save(output);
+
+        // Two soybeans and a bottle's worth of water press into three of each, with okara left over.
+        pressSoy(noFoodExtended, "soy_milk", soybeans, false, TofuMold.NONE, SoyFoods.SOY_MILK.get());
+        pressSoy(noFoodExtended, "silken_tofu", soybeans, true, TofuMold.SILKEN, SoyFoods.SILKEN_TOFU.get());
+        pressSoy(noFoodExtended, "firm_tofu", soybeans, true, TofuMold.FIRM, SoyFoods.FIRM_TOFU.get());
+        pressSoy(foodExtended, "soy_milk_harvestcraft", soybeans, false, TofuMold.NONE,
+                harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "soymilkitem"));
+        pressSoy(foodExtended, "silken_tofu_harvestcraft", soybeans, true, TofuMold.SILKEN,
+                harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "silkentofuitem"));
+        pressSoy(foodExtended, "firm_tofu_harvestcraft", soybeans, true, TofuMold.FIRM,
+                harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "firmtofuitem"));
+
+        // Soybeans and wheat brewed in brine turn into soy sauce, slowly, like wine.
+        ferment(noFoodExtended, "soy_sauce", soybeans, Ingredient.of(Tags.Items.CROPS_WHEAT), true, WINE_TIME, SoyFoods.SOY_SAUCE.get());
+        ferment(foodExtended, "soy_sauce_harvestcraft", soybeans, Ingredient.of(Tags.Items.CROPS_WHEAT), true, WINE_TIME,
+                harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "soysauceitem"));
+
+        // Firm tofu (ours or HarvestCraft's) fries golden.
+        Ingredient firmTofu = Ingredient.of(SoyFoods.FIRM_TOFU_TAG);
+        Item friedTofu = SoyFoods.FRIED_TOFU.get();
+        SimpleCookingRecipeBuilder.smelting(firmTofu, RecipeCategory.FOOD, friedTofu, 0.35F, 200)
+                .unlockedBy("has_firm_tofu", has(SoyFoods.FIRM_TOFU_TAG))
+                .save(output, ReikosFarming.id("fried_tofu"));
+        SimpleCookingRecipeBuilder.smoking(firmTofu, RecipeCategory.FOOD, friedTofu, 0.35F, 100)
+                .unlockedBy("has_firm_tofu", has(SoyFoods.FIRM_TOFU_TAG))
+                .save(output, ReikosFarming.id("fried_tofu_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(firmTofu, RecipeCategory.FOOD, friedTofu, 0.35F, 600)
+                .unlockedBy("has_firm_tofu", has(SoyFoods.FIRM_TOFU_TAG))
+                .save(output, ReikosFarming.id("fried_tofu_from_campfire_cooking"));
+        // Soft tofu in a peppery meat sauce.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, SoyFoods.MAPO_TOFU.get())
+                .requires(Items.BOWL)
+                .requires(SoyFoods.SILKEN_TOFU_TAG)
+                .requires(SoyFoods.SOY_SAUCE_TAG)
+                .requires(Tags.Items.FOODS_COOKED_MEAT)
+                .requires(SpiceGarden.SPICES_BLACK_PEPPER)
+                .unlockedBy("has_silken_tofu", has(SoyFoods.SILKEN_TOFU_TAG))
+                .save(output);
+        // The pulp left in the press is good feed.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModRegistries.ANIMAL_FEED.get(), 2)
+                .requires(SoyFoods.OKARA.get())
+                .unlockedBy("has_okara", has(SoyFoods.OKARA.get()))
+                .save(output, ReikosFarming.id("animal_feed_from_okara"));
+    }
+
+    /**
+     * A Tofu Press recipe, {@code tofu_pressing/<name>}: two of {@code beans} and 250 mB of water, with the {@code mold} fitted
+     * (and a coagulant if {@code curdled}), press into three {@code result} and one Okara.
+     */
+    private static void pressSoy(RecipeOutput output, String name, Ingredient beans, boolean curdled, TofuMold mold, ItemLike result) {
+        output.accept(ReikosFarming.id("tofu_pressing/" + name),
+                new TofuPressingRecipe(beans, 2, TofuPressingRecipe.DEFAULT_WATER,
+                        curdled ? Optional.of(Ingredient.of(SoyFoods.TOFU_COAGULANTS)) : Optional.empty(), mold,
+                        new ItemStack(result, 3), new ItemStack(SoyFoods.OKARA.get())), null);
     }
 
     /** Hats and coats for the scarecrow. Both coats are cut the same way, from wool, around what gives them their power. */
@@ -1298,7 +1412,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         // Dyed cloth stands in for wool of its colour: six and a stick make a banner, three on three planks a bed.
         for (DyeColor color : DyeColor.values()) {
             Ingredient cloth = DataComponentIngredient.of(false, Dyeing.DYE_COLOR.get(), color, Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get(),
-                    Textiles.WOOLEN_CLOTH.get());
+                    Textiles.WOOLEN_CLOTH.get(), Sericulture.SILK_CLOTH.get());
             Item banner = BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(color.getName() + "_banner"));
             Item bed = BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(color.getName() + "_bed"));
             ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, banner)

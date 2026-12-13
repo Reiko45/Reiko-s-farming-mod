@@ -9,6 +9,8 @@ import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.pasta.PastaMaking;
 import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -137,6 +139,11 @@ public final class ModItemModelProvider extends ItemModelProvider {
         sack.override().predicate(ReikosFarming.id("tied"), 1).model(layered("harvest_sack_tied")).end();
         // The dye plants' seeds and what they give.
         Dyeing.CROPS.forEach(item -> basicItem(item.get()));
+        // The mulberry cutting, leaves and berries; silkworm eggs, cocoons, thread and Silk Cloth (which takes the Dye Vat's
+        // colour on layer 0, like Linen). Soybeans and what the Tofu Press and the crock make of them.
+        Sericulture.CROPS.forEach(item -> basicItem(item.get()));
+        Sericulture.GOODS.forEach(item -> basicItem(item.get()));
+        SoyFoods.GOODS.forEach(item -> basicItem(item.get()));
         // Tea and coffee cuttings, leaves, cherries, beans and cups; molasses and its cookies.
         TeaAndCoffee.CROPS.forEach(item -> basicItem(item.get()));
         TeaAndCoffee.GOODS.forEach(item -> basicItem(item.get()));

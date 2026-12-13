@@ -9,6 +9,8 @@ import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.pasta.PastaMaking;
 import io.github.reiko45.reikosfarming.bakery.Bakery;
+import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -583,6 +585,16 @@ public final class ModRegistries {
         // tractor. The Farm Ledger right after the Farmer's Almanac and its Cornucopia, the other books.
         items.add(items.indexOf(PLOW), SeedDrills.ITEM);
         items.add(items.indexOf(SeedCatalog.CORNUCOPIA) + 1, FarmLedger.ITEM);
+        // The Silkworm Tray right after the Rabbit Hutch, with the other homes for farm animals. The mulberry cutting and what
+        // it gives at the end with the other crops, and the silkworm eggs, cocoons, thread and Silk Cloth right after the
+        // cloth the loom weaves.
+        items.addAll(items.indexOf(RabbitHutches.RABBIT_HUTCH_ITEM) + 1, Sericulture.BLOCK_ITEMS);
+        items.addAll(Sericulture.CROPS);
+        items.addAll(items.indexOf(Textiles.WOOLEN_CLOTH) + 1, Sericulture.GOODS);
+        // The Tofu Press right after the Pasta Maker (a windmill turns it the same way), and the soybeans and what they make
+        // at the end with the other food.
+        items.addAll(items.indexOf(PastaMaking.PASTA_MAKER_ITEM) + 1, SoyFoods.BLOCK_ITEMS);
+        items.addAll(SoyFoods.GOODS);
         return items;
     }
 
@@ -647,6 +659,8 @@ public final class ModRegistries {
         Bakery.register(modEventBus);
         SeedDrills.register(modEventBus);
         FarmLedger.register(modEventBus);
+        Sericulture.register(modEventBus);
+        SoyFoods.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

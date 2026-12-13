@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_soybeans": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:crops/soybean"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:tofu_press"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_soybeans"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:tofu_press"
+    ]
+  }
+}

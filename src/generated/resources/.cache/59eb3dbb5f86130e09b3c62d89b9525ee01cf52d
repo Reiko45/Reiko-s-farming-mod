@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T05:18:46.135602245	Loot Tables
+// 1.21.1	2026-12-13T06:05:55.361536344	Loot Tables
 a955164c002dbb2a350de88ccdcc266f70751247 data/reikosfarming/loot_table/blocks/aged_cheese_wheel.json
 ba5544e8f682cab4f3db6b692fe82cc4c52a32a7 data/reikosfarming/loot_table/blocks/aged_goat_cheese_wheel.json
 e99793164e806a6d4cfb77874587fd62dcc1833d data/reikosfarming/loot_table/blocks/ale_cask.json
@@ -52,6 +52,7 @@ d2ee79d6d75f2f81df747bda7fb351bd333cb8e1 data/reikosfarming/loot_table/blocks/in
 875bb1badeea36e34d52e96b2c44fb9cf8033856 data/reikosfarming/loot_table/blocks/madder_crop.json
 a795a9b80686c270df481db954e5bdd5996debb8 data/reikosfarming/loot_table/blocks/mill_shaft.json
 9adbd0c821a5b031a21e1c25a042684226fd6b15 data/reikosfarming/loot_table/blocks/moonberry_crop.json
+ead80a77ee6ead0e2feba4619b1bb25fe09944fe data/reikosfarming/loot_table/blocks/mulberry_bush.json
 9d53fa94f0de36dbd3100cec7e717da676cf2dcc data/reikosfarming/loot_table/blocks/mushroom_bed.json
 5d68423382f06b09fa9b1388301a3651838f4700 data/reikosfarming/loot_table/blocks/nesting_box.json
 27a93d561d1f5fa1fb9edb2f36893c48087dc881 data/reikosfarming/loot_table/blocks/oil_press.json
@@ -74,12 +75,15 @@ f6231b05bdaa494dd62998e556157108d4bdce5b data/reikosfarming/loot_table/blocks/sh
 cc1665d01a9ee7b813b9a035ab7d40320f896079 data/reikosfarming/loot_table/blocks/shiny_moonberry_crop.json
 939b16e866e09399022bac1b8e9db990027e9d6e data/reikosfarming/loot_table/blocks/shiny_rosy_spud_crop.json
 4b4fd26dd828489c60331ca67ae3f75471d32191 data/reikosfarming/loot_table/blocks/shiny_sunroot_crop.json
+c12686932ef7feb12dea8d7e34b9e6a8d499f489 data/reikosfarming/loot_table/blocks/silkworm_tray.json
 35a194b2fc513cdd1a8f6228b34b66d626998497 data/reikosfarming/loot_table/blocks/silo.json
 23218eb16168bbd518fdee509d1232f89f7bafef data/reikosfarming/loot_table/blocks/smokehouse.json
+8cac576269d95b3d30d00c4d6e6b81320772558e data/reikosfarming/loot_table/blocks/soybean_crop.json
 bf9d7387ea64942d688a931872f9d57d5ff28d86 data/reikosfarming/loot_table/blocks/spirit_cask.json
 f13660ec3d484eaf795c08bf9eeae09d801ea350 data/reikosfarming/loot_table/blocks/sprinkler.json
 55db5ca8a2a0ed44093c097b8bb81652a5e3cd89 data/reikosfarming/loot_table/blocks/sunroot_crop.json
 3cf03efb4242dda1ec7531a1fd5eac22f4697b09 data/reikosfarming/loot_table/blocks/tea_bush.json
+a9608b1afa8149eb7429c87784633e8eb95debc5 data/reikosfarming/loot_table/blocks/tofu_press.json
 66d6dda308938e081819ad6b3746e1730745b44e data/reikosfarming/loot_table/blocks/tree_tap.json
 87b39afac0d9d77373c84782311ac96edfc3c603 data/reikosfarming/loot_table/blocks/turning_bin.json
 2c15edc3afa6c66da1d5f37d06906e155c4b9e00 data/reikosfarming/loot_table/blocks/vanilla_orchid.json
