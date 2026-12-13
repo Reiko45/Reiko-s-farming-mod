@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T17:26:28.409660501	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-13T17:30:28.162216379	Tags for minecraft:block mod id reikosfarming
 fa90145488f1d555b82acf38f5fb9175b5058538 data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
@@ -27,6 +27,8 @@ b48ac09ccfa946bb95260b963ed71ccc6b0be140 data/reikosfarming/tags/block/frost_ten
 d283d468988a408652d3df6e3dbab82518f6b175 data/reikosfarming/tags/block/ice_insulation.json
 c4dbca2c449b81a6b16ded3fcf367dae63654b8f data/reikosfarming/tags/block/ledger_crops.json
 36ff72e5fdf99eb930dd0aa91a08b1e7c3be75d7 data/reikosfarming/tags/block/legumes.json
+2acafe4ca867471c7b240c1bb0f2b17aefa2d8bc data/reikosfarming/tags/block/loader_scoops.json
+16585808f3f4347054cbe97dfd3950730c8128bc data/reikosfarming/tags/block/loader_scoops_as_dirt.json
 2029fca82138a49da8ed2450dd16469f8ec73e3d data/reikosfarming/tags/block/maple_leaves.json
 39abcb51f5699b0fc2f287acbe89a5eec04d7bed data/reikosfarming/tags/block/maple_trunks.json
 a5e04c9cdbf876a0f2f2d71ab1948f55a7e8bd5d data/reikosfarming/tags/block/pasture.json
