@@ -32,6 +32,11 @@ import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
+import io.github.reiko45.reikosfarming.pasta.PastaCutter;
+import io.github.reiko45.reikosfarming.pasta.PastaMaking;
+import io.github.reiko45.reikosfarming.pasta.PastaMakingRecipe;
+import io.github.reiko45.reikosfarming.bakery.Bakery;
+import io.github.reiko45.reikosfarming.bakery.BakingRecipe;
 import io.github.reiko45.reikosfarming.cane.CanePressingRecipe;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
@@ -556,6 +561,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         spiceGarden(output);
         herbDrying(output);
         distilling(output);
+        pastaMaking(output);
+        baking(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -1700,6 +1707,98 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('M', CanePressing.MOLASSES.get())
                 .unlockedBy("has_molasses", has(CanePressing.MOLASSES.get()))
                 .save(output);
+    }
+
+    /**
+     * The Pasta Maker: a flour and an egg roll into two Pasta (HarvestCraft's own, with its Food Core) with the wide cutter, or
+     * two Noodles with the thin one. Pasta cooks into Carbonara, Noodles into Buttered Noodles.
+     */
+    private static void pastaMaking(RecipeOutput output) {
+        var foodCore = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        TagKey<Item> flourTag = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "flour"));
+        TagKey<Item> pastaTag = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "pasta"));
+        // Two steel rollers with a crank between them, on a board of slabs.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, PastaMaking.PASTA_MAKER_ITEM.get())
+                .pattern("IRI")
+                .pattern("SSS")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('R', Tags.Items.RODS_WOODEN)
+                .define('S', ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_flour", has(flourTag))
+                .save(output);
+        Ingredient flour = Ingredient.of(flourTag);
+        Ingredient eggs = Ingredient.of(Tags.Items.EGGS);
+        output.withConditions(new NotCondition(foodCore)).accept(ReikosFarming.id("pasta_making/pasta"),
+                new PastaMakingRecipe(flour, 1, eggs, 1, PastaCutter.PASTA, new ItemStack(PastaMaking.PASTA.get(), 2)), null);
+        output.withConditions(foodCore).accept(ReikosFarming.id("pasta_making/pasta_harvestcraft"),
+                new PastaMakingRecipe(flour, 1, eggs, 1, PastaCutter.PASTA,
+                        new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "pastaitem"), 2)), null);
+        // HarvestCraft has no noodles, so these are always ours (and in c:pasta for its noodle dishes).
+        output.accept(ReikosFarming.id("pasta_making/noodles"),
+                new PastaMakingRecipe(flour, 1, eggs, 1, PastaCutter.NOODLES, new ItemStack(PastaMaking.NOODLES.get(), 2)), null);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, PastaMaking.CARBONARA.get())
+                .requires(Ingredient.of(pastaTag))
+                .requires(Ingredient.of(Tags.Items.EGGS))
+                .requires(Ingredient.of(Items.COOKED_PORKCHOP, Smokehouse.SMOKED_HAM.get()))
+                .requires(Ingredient.of(ModTags.Items.CHEESE))
+                .unlockedBy("has_pasta", has(pastaTag))
+                .save(output, ReikosFarming.id("cooking/carbonara"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, PastaMaking.BUTTERED_NOODLES.get())
+                .requires(PastaMaking.NOODLES.get())
+                .requires(Ingredient.of(ModTags.Items.BUTTER))
+                .unlockedBy("has_noodles", has(PastaMaking.NOODLES.get()))
+                .save(output, ReikosFarming.id("cooking/buttered_noodles"));
+    }
+
+    /**
+     * The Bakery Oven, the Dough and Batter that go into it (without HarvestCraft's Food Core, which has its own), and its own
+     * bakes: bread, pumpkin pie and cake always, and Apple Pie and Sweet Berry Pie without Food Core (with it, the oven bakes
+     * Food Core's own pies from its bakeware recipes).
+     */
+    private static void baking(RecipeOutput output) {
+        var foodCore = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        RecipeOutput noFoodCore = output.withConditions(new NotCondition(foodCore));
+        TagKey<Item> flourTag = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "flour"));
+        TagKey<Item> batterTag = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "batter"));
+        // A brick dome over a furnace, on a stone brick plinth.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Bakery.BAKERY_OVEN_ITEM.get())
+                .pattern(" B ")
+                .pattern("BFB")
+                .pattern("SSS")
+                .define('B', Items.BRICKS)
+                .define('F', Items.FURNACE)
+                .define('S', Items.STONE_BRICKS)
+                .unlockedBy("has_flour", has(flourTag))
+                .unlockedBy("has_bread", has(Items.BREAD))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Bakery.DOUGH.get(), 3)
+                .requires(Ingredient.of(flourTag), 3)
+                .requires(Items.WATER_BUCKET)
+                .unlockedBy("has_flour", has(flourTag))
+                .save(noFoodCore, ReikosFarming.id("dough"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Bakery.BATTER.get(), 2)
+                .requires(Ingredient.of(flourTag))
+                .requires(Ingredient.of(Tags.Items.EGGS))
+                .requires(Ingredient.of(Tags.Items.BUCKETS_MILK))
+                .unlockedBy("has_flour", has(flourTag))
+                .save(noFoodCore, ReikosFarming.id("batter"));
+
+        Ingredient dough = Ingredient.of(ModTags.Items.DOUGH);
+        Ingredient batter = Ingredient.of(batterTag);
+        Ingredient sweetener = Ingredient.of(Bakery.SWEETENERS);
+        bake(output, "bread", List.of(dough), new ItemStack(Items.BREAD), 600);
+        bake(output, "pumpkin_pie", List.of(dough, Ingredient.of(Items.PUMPKIN), sweetener, Ingredient.of(Tags.Items.EGGS)),
+                new ItemStack(Items.PUMPKIN_PIE, 2), 800);
+        bake(output, "cake", List.of(batter, batter, sweetener), new ItemStack(Items.CAKE), 1200);
+        bake(noFoodCore, "apple_pie", List.of(dough, Ingredient.of(Items.APPLE), sweetener), new ItemStack(Bakery.APPLE_PIE.get()), 800);
+        bake(noFoodCore, "sweet_berry_pie", List.of(dough, Ingredient.of(Items.SWEET_BERRIES), sweetener),
+                new ItemStack(Bakery.SWEET_BERRY_PIE.get()), 800);
+    }
+
+    /** A Bakery Oven recipe, {@code baking/<name>}. */
+    private static void bake(RecipeOutput output, String name, List<Ingredient> ingredients, ItemStack result, int time) {
+        output.accept(ReikosFarming.id("baking/" + name), new BakingRecipe(ingredients, result, time), null);
     }
 
     /** An Oil Press recipe, {@code oil_pressing/<name>}: {@code count} of {@code ingredient} press into oil and an Oil Cake. */

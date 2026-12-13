@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.cane.CanePressBlockEntity;
 import io.github.reiko45.reikosfarming.compost.TurningBinBlockEntity;
 import io.github.reiko45.reikosfarming.oil.OilPressBlockEntity;
+import io.github.reiko45.reikosfarming.pasta.PastaMakerBlockEntity;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,7 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**
- * What turns the farm's mills and presses (the Grain Mill, the Oil Press, the Cane Press and the Turning Bin): a Windmill
+ * What turns the farm's mills and presses (the Grain Mill, the Oil Press, the Cane Press, the Pasta Maker and the Turning Bin): a Windmill
  * on top of them, up a column of Mill Shafts, or a Water Wheel beside them, along a line of Mill Shafts laid on their side
  * from its axle. When both turn one, the faster does.
  */
@@ -111,12 +112,13 @@ public final class MillPower {
     /** Whether a windmill or water wheel turns {@code blockEntity}. */
     public static boolean isMachine(@Nullable BlockEntity blockEntity) {
         return blockEntity instanceof GrainMillBlockEntity || blockEntity instanceof OilPressBlockEntity
-                || blockEntity instanceof CanePressBlockEntity || blockEntity instanceof TurningBinBlockEntity;
+                || blockEntity instanceof CanePressBlockEntity || blockEntity instanceof TurningBinBlockEntity
+                || blockEntity instanceof PastaMakerBlockEntity;
     }
 
     /**
      * The word for {@code machine} in the windmill's and water wheel's messages, as in
-     * {@code block.reikosfarming.windmill.turning_mill}: mill, press, cane_press or bin. Empty for none.
+     * {@code block.reikosfarming.windmill.turning_mill}: mill, press, cane_press, bin or pasta_maker. Empty for none.
      */
     public static String machineKey(@Nullable BlockEntity machine) {
         if (machine instanceof GrainMillBlockEntity) {
@@ -127,6 +129,8 @@ public final class MillPower {
             return "cane_press";
         } else if (machine instanceof TurningBinBlockEntity) {
             return "bin";
+        } else if (machine instanceof PastaMakerBlockEntity) {
+            return "pasta_maker";
         }
         return "";
     }

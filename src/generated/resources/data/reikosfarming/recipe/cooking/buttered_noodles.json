@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:noodles"
+    },
+    {
+      "tag": "c:butter"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:buttered_noodles"
+  }
+}

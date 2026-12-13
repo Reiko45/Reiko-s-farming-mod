@@ -163,6 +163,10 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_trailer")) + 1, Component.translatable(KEY + "tools.farm_wagon"));
         // The Water Wheel right after the Windmill: the other way to turn a mill or a press.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.windmill")) + 1, Component.translatable(KEY + "tools.water_wheel"));
+        // The Pasta Maker right after the Cane Press, which a windmill turns the same way, and the Bakery Oven right after the
+        // Smokehouse, the other block that cooks over a fire.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.cane_press")) + 1, Component.translatable(KEY + "tools.pasta_maker"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.smokehouse")) + 1, Component.translatable(KEY + "tools.bakery_oven"));
         // The Seed Drill right before the tractor's Plow: the hand-pushed way to sow rows before there's a tractor. The Farm
         // Ledger last: it keeps account of all of it.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.plow")), Component.translatable(KEY + "tools.seed_drill"));
