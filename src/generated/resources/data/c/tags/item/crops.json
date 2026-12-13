@@ -12,6 +12,7 @@
     "#c:crops/cotton",
     "#c:crops/indigo",
     "#c:crops/madder",
-    "#c:crops/weld"
+    "#c:crops/weld",
+    "#c:crops/hops"
   ]
 }

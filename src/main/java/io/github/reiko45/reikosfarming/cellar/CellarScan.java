@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.cellar;
 
+import io.github.reiko45.reikosfarming.brewing.AleCaskBlock;
 import io.github.reiko45.reikosfarming.dairy.AgedCheeseWheelBlock;
 import io.github.reiko45.reikosfarming.dairy.CheeseWheelBlock;
 import io.github.reiko45.reikosfarming.ferment.FermentationCrockBlock;
@@ -35,10 +36,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * @param walls       how many solid blocks around it count at all (whole blocks with no block entity)
  * @param cheese      Cheese Wheels in the room, aged ones too
  * @param crocks      Fermentation Crocks in the room
+ * @param casks       Ale Casks in the room
  * @param shelves     Cellar Shelves in the room
  */
 public record CellarScan(CellarStatus status, Problem problem, @Nullable BlockPos at, LongSet inside, LongSet around,
-        int earth, int walls, int cheese, int crocks, int shelves) {
+        int earth, int walls, int cheese, int crocks, int casks, int shelves) {
     /** Why a room isn't a root cellar, for the report. */
     public enum Problem {
         NONE,
@@ -133,6 +135,7 @@ public record CellarScan(CellarStatus status, Problem problem, @Nullable BlockPo
         int walls = 0;
         int cheese = 0;
         int crocks = 0;
+        int casks = 0;
         int shelves = 0;
         var iterator = around.iterator();
         while (iterator.hasNext()) {
@@ -142,6 +145,8 @@ public record CellarScan(CellarStatus status, Problem problem, @Nullable BlockPo
                 cheese++;
             } else if (state.getBlock() instanceof FermentationCrockBlock) {
                 crocks++;
+            } else if (state.getBlock() instanceof AleCaskBlock) {
+                casks++;
             } else if (state.getBlock() instanceof CellarShelfBlock) {
                 shelves++;
             }
@@ -167,7 +172,7 @@ public record CellarScan(CellarStatus status, Problem problem, @Nullable BlockPo
             problem = Problem.NONE;
         }
         return new CellarScan(problem == Problem.NONE ? CellarStatus.COOL : CellarStatus.WARM, problem, at, inside, around,
-                earth, walls, cheese, crocks, shelves);
+                earth, walls, cheese, crocks, casks, shelves);
     }
 
     /** Whether a block warms a room: fires and lava always, campfires and furnaces while they're lit. */
@@ -180,7 +185,7 @@ public record CellarScan(CellarStatus status, Problem problem, @Nullable BlockPo
 
     /** A scan that found no sealed room. */
     private static CellarScan failed(CellarStatus status, Problem problem, @Nullable BlockPos at) {
-        return new CellarScan(status, problem, at, LongSets.EMPTY_SET, LongSets.EMPTY_SET, 0, 0, 0, 0, 0);
+        return new CellarScan(status, problem, at, LongSets.EMPTY_SET, LongSets.EMPTY_SET, 0, 0, 0, 0, 0, 0);
     }
 
     /** What a thermometer knows before its first check: nothing, so no root cellar. */

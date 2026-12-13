@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
@@ -218,5 +219,10 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(MapleTapping.BOILER_HEAT_SOURCES).addTag(BlockTags.CAMPFIRES).add(Blocks.FIRE, Blocks.SOUL_FIRE, Blocks.MAGMA_BLOCK, Blocks.LAVA);
         // What a vine grows from: dirt, grass and the like, and farmland with or without fertilizer.
         tag(Vineyard.VINE_SOIL).addTag(BlockTags.DIRT).add(Blocks.FARMLAND, Fertilizers.FERTILIZED_FARMLAND.get());
+        // The Brew Kettle is copper, the Ale Cask wood. Whatever heats a Sap Boiler heats a kettle; ferns hide wild hops.
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(Brewing.BREW_KETTLE.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Brewing.ALE_CASK.get());
+        tag(Brewing.KETTLE_HEAT_SOURCES).addTag(MapleTapping.BOILER_HEAT_SOURCES);
+        tag(Brewing.WILD_HOPS).add(Blocks.FERN, Blocks.LARGE_FERN);
     }
 }

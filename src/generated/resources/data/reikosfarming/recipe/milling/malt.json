@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:milling",
+  "ingredient": {
+    "item": "reikosfarming:sprouted_grain"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:malt"
+  }
+}

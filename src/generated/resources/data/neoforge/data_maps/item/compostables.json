@@ -33,6 +33,9 @@
     "reikosfarming:glowroot_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:hops": {
+      "chance": 0.3
+    },
     "reikosfarming:indigo_leaves": {
       "chance": 0.65
     },
@@ -43,6 +46,9 @@
       "chance": 0.65
     },
     "reikosfarming:madder_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:malt": {
       "chance": 0.3
     },
     "reikosfarming:manure": {
@@ -79,6 +85,12 @@
       "chance": 0.3
     },
     "reikosfarming:shiny_sunroot_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:spent_grain": {
+      "chance": 0.5
+    },
+    "reikosfarming:sprouted_grain": {
       "chance": 0.3
     },
     "reikosfarming:sunroot": {
