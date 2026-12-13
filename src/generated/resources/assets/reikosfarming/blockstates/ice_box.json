@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "fill=0": {
+      "model": "reikosfarming:block/ice_box"
+    },
+    "fill=1": {
+      "model": "reikosfarming:block/ice_box_1"
+    },
+    "fill=2": {
+      "model": "reikosfarming:block/ice_box_2"
+    },
+    "fill=3": {
+      "model": "reikosfarming:block/ice_box_3"
+    },
+    "fill=4": {
+      "model": "reikosfarming:block/ice_box_4"
+    }
+  }
+}

@@ -9,6 +9,7 @@ import io.github.reiko45.reikosfarming.textiles.HarvestSackItem;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.client.CellarShelfRenderer;
+import io.github.reiko45.reikosfarming.client.IceHouseClient;
 import io.github.reiko45.reikosfarming.client.DyeVatRenderer;
 import io.github.reiko45.reikosfarming.dyeing.DyeVatBlock;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
@@ -147,6 +148,8 @@ public final class ReikosFarmingClient {
             event.registerBlockEntityRenderer(Dyeing.DYE_VAT_BLOCK_ENTITY.get(), DyeVatRenderer::new);
             event.registerBlockEntityRenderer(RootCellars.SHELF_BLOCK_ENTITY.get(), CellarShelfRenderer::new);
         });
+        // Drinks standing in an Ice Box, the catch in a Fish Trap, and what a chilled drink does.
+        IceHouseClient.register(modEventBus);
     }
 
     /** A dyed piece's colour on its cloth (layer 0), and a Dye Vat's dye in its water, or the biome's water colour. */

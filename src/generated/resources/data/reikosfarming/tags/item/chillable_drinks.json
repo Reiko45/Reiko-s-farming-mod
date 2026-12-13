@@ -1,0 +1,257 @@
+{
+  "values": [
+    "#c:drinks/juice",
+    "#c:drinks/milk",
+    "#c:drinks/honey",
+    "#c:drinks/wine",
+    "#c:drinks/ale",
+    "#c:drinks/brandy",
+    "#c:drinks/schnapps",
+    "#c:drinks/whiskey",
+    "#reikosfarming:tea_drinks",
+    "#reikosfarming:coffee_drinks",
+    "reikosfarming:herbal_tea",
+    "reikosfarming:chamomile_tea",
+    {
+      "id": "#c:juices",
+      "required": false
+    },
+    {
+      "id": "#c:sodas",
+      "required": false
+    },
+    "reikosfarming:glowroot_tea",
+    {
+      "id": "pamhc2foodcore:applesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:chorussmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:melonsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:sweetberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:glowberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:carrotjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:p8juiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:fruitpunchitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:hotchocolateitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:apricotsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:bananasmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:blackberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:blueberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:breadfruitsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cactusfruitsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:candleberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cantaloupesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cherrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cranberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:datesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:dragonfruitsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:duriansmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:elderberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:figsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:gooseberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:grapefruitsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:grapesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:greengrapesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:guavasmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:huckleberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:jackfruitsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:juniperberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:kiwismoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:lemonsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:limesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:lycheesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:mangosmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:mulberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:orangesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:papayasmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:passionfruitsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pawpawsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:peachsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pearsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:persimmonsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pineapplesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:plumsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pomegranatesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:rambutansmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:raspberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:soursopsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:starfruitsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:strawberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:tamarindsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:applecideritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:chocolatemilkshakeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:eggnogitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:carrotjuiceitem",
+      "required": false
+    }
+  ]
+}

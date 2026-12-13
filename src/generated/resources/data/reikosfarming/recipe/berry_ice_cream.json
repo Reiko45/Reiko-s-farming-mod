@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:icecream"
+    },
+    {
+      "tag": "reikosfarming:ice_cream_berries"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:berry_ice_cream"
+  }
+}

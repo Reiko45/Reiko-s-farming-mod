@@ -12,6 +12,12 @@
     "reikosfarming:sauerkraut",
     "reikosfarming:kimchi",
     "reikosfarming:maple_syrup",
+    "reikosfarming:ice_cream",
+    "reikosfarming:honey_ice_cream",
+    "reikosfarming:maple_ice_cream",
+    "reikosfarming:berry_ice_cream",
+    "reikosfarming:chocolate_ice_cream",
+    "reikosfarming:vanilla_ice_cream",
     "reikosfarming:cinnamon_apple"
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:icecream"
+    },
+    {
+      "tag": "reikosfarming:maple_syrups"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:maple_ice_cream"
+  }
+}

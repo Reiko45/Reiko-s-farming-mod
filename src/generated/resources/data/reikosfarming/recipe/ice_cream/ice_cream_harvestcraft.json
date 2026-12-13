@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodcore"
+    }
+  ],
+  "type": "reikosfarming:ice_cream",
+  "base": {
+    "tag": "reikosfarming:dairy_milk"
+  },
+  "result": {
+    "count": 3,
+    "id": "pamhc2foodcore:icecreamitem"
+  },
+  "sweetener": {
+    "tag": "reikosfarming:ice_cream_sweeteners"
+  }
+}

@@ -40,6 +40,8 @@ import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.concurrent.CompletableFuture;
+import io.github.reiko45.reikosfarming.icehouse.IceHouse;
+import io.github.reiko45.reikosfarming.traps.FishTraps;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
@@ -439,6 +441,68 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         // can join the tag), and the Grooming Brush grooms them.
         tag(AnimalCare.MEDICINE).add(AnimalCare.ANIMAL_TONIC.get(), HerbDrying.HERBAL_REMEDY.get());
         tag(AnimalCare.BRUSHES).add(AnimalCare.GROOMING_BRUSH.get());
+        iceHouse();
+        fishTraps();
+    }
+
+    /** The drinks an Ice Box chills, what sweetens and flavours ice cream, and the ice creams in HarvestCraft's tags. */
+    private void iceHouse() {
+        // Milk, honey, juices, wine, ale, spirits, tea and coffee, the hybrid drinks, and HarvestCraft's juices, smoothies, sodas
+        // and other cold drinks (its teas and coffees are in the tea and coffee tags already). Not potions.
+        var chillable = tag(IceHouse.CHILLABLE_DRINKS);
+        chillable.addTag(Tags.Items.DRINKS_JUICE).addTag(Tags.Items.DRINKS_MILK).addTag(Tags.Items.DRINKS_HONEY)
+                .addTag(common("drinks/wine")).addTag(common("drinks/ale")).addTag(common("drinks/brandy"))
+                .addTag(common("drinks/schnapps")).addTag(common("drinks/whiskey"))
+                .addTag(TeaAndCoffee.TEA_DRINKS).addTag(TeaAndCoffee.COFFEE_DRINKS)
+                .add(Drying.HERBAL_TEA.get(), HerbDrying.CHAMOMILE_TEA.get())
+                .addOptionalTag(common("juices").location()).addOptionalTag(common("sodas").location());
+        for (HybridDishes.Dish dish : HybridDishes.ALL) {
+            if (dish.kind() == HybridDishes.Kind.DRINK) {
+                chillable.add(dish.item().get());
+            }
+        }
+        for (String drink : List.of("applesmoothieitem", "chorussmoothieitem", "melonsmoothieitem", "sweetberrysmoothieitem",
+                "glowberrysmoothieitem", "carrotjuiceitem", "p8juiceitem", "fruitpunchitem", "hotchocolateitem")) {
+            chillable.addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_CORE, drink));
+        }
+        for (String fruit : List.of("apricot", "banana", "blackberry", "blueberry", "breadfruit", "cactusfruit", "candleberry",
+                "cantaloupe", "cherry", "cranberry", "date", "dragonfruit", "durian", "elderberry", "fig", "gooseberry", "grapefruit",
+                "grape", "greengrape", "guava", "huckleberry", "jackfruit", "juniperberry", "kiwi", "lemon", "lime", "lychee", "mango",
+                "mulberry", "orange", "papaya", "passionfruit", "pawpaw", "peach", "pear", "persimmon", "pineapple", "plum",
+                "pomegranate", "rambutan", "raspberry", "soursop", "starfruit", "strawberry", "tamarind")) {
+            chillable.addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_EXTENDED, fruit + "smoothieitem"));
+        }
+        for (String drink : List.of("applecideritem", "chocolatemilkshakeitem", "eggnogitem", "carrotjuiceitem")) {
+            chillable.addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_EXTENDED, drink));
+        }
+
+        tag(IceHouse.ICE_CREAM_SWEETENERS).add(Items.SUGAR).addTag(ModTags.Items.SUGAR);
+        tag(IceHouse.ICE_CREAM_BERRIES).add(Items.SWEET_BERRIES)
+                .addOptionalTag(ModTags.Items.crop("strawberry").location())
+                .addOptionalTag(ModTags.Items.crop("raspberry").location())
+                .addOptionalTag(ModTags.Items.crop("blueberry").location())
+                .addOptionalTag(ModTags.Items.crop("blackberry").location());
+        // Plain Ice Cream is the ice cream HarvestCraft's flavoured ice creams are made from; the flavoured ones join its tag of
+        // every ice cream, and chocolate and vanilla its tags for those, which its other desserts ask for.
+        tag(IceHouse.C_ICECREAM).add(IceHouse.ICE_CREAM.get());
+        tag(common("icecream/icecream")).add(IceHouse.ICE_CREAM.get());
+        tag(common("icecreams/icecream")).add(IceHouse.ICE_CREAM.get());
+        tag(common("icecreams/chocolateicecream")).add(IceHouse.CHOCOLATE_ICE_CREAM.get());
+        tag(common("icecreams/vanillaicecream")).add(IceHouse.VANILLA_ICE_CREAM.get());
+        var iceCreams = tag(IceHouse.C_ICECREAMS);
+        IceHouse.GOODS.forEach(item -> iceCreams.add(item.get()));
+        var allIceCreams = tag(IceHouse.ICE_CREAMS);
+        allIceCreams.addOptionalTag(IceHouse.C_ICECREAMS.location());
+        IceHouse.GOODS.forEach(item -> allIceCreams.add(item.get()));
+        IceHouse.GOODS.forEach(item -> tag(Tags.Items.FOODS).add(item.get()));
+    }
+
+    /** What baits a Fish Trap, and the crayfish in NeoForge's fish and soup tags. */
+    private void fishTraps() {
+        tag(FishTraps.BAIT).add(Soils.EARTHWORM.get(), Items.ROTTEN_FLESH, Items.BREAD).addTag(Tags.Items.FOODS_RAW_MEAT);
+        tag(Tags.Items.FOODS_RAW_FISH).add(FishTraps.RAW_CRAYFISH.get());
+        tag(Tags.Items.FOODS_COOKED_FISH).add(FishTraps.COOKED_CRAYFISH.get());
+        tag(Tags.Items.FOODS_SOUP).add(FishTraps.CRAYFISH_BOIL.get());
     }
 
     private static TagKey<Item> common(String path) {

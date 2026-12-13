@@ -589,6 +589,41 @@ public final class Config {
             .comment("How far a duck looks for crops with bugs on them to eat the bugs off, in blocks.")
             .defineInRange("duckPestRadius", 8, 2, 16);
 
+    public static final ModConfigSpec.IntValue ICE_BOX_CAPACITY = BUILDER
+            .comment("How many blocks of ice an Ice Box holds. Packed ice counts as 9 blocks, blue ice as 81.")
+            .defineInRange("iceBoxCapacity", 256, 1, 4096);
+
+    public static final ModConfigSpec.IntValue ICE_BOX_MELT_TIME = BUILDER
+            .comment("Ticks a block of ice lasts in an Ice Box standing in the open in a temperate biome. It never melts where it's cold",
+                    "enough to snow, lasts twice as long in a cool biome like a taiga, half as long in a hot one like a desert, and four",
+                    "times as long in a root cellar (an ice house). Hay, wool or snow packed against a side adds 15% more for each side.",
+                    "0: ice never melts.")
+            .defineInRange("iceBoxMeltTime", 3000, 0, 2400000);
+
+    public static final ModConfigSpec.IntValue ICE_BOX_CHILL_TIME = BUILDER
+            .comment("Ticks a drink takes to chill in an Ice Box with ice in it.")
+            .defineInRange("iceBoxChillTime", 600, 1, 72000);
+
+    public static final ModConfigSpec.IntValue ICE_BOX_DRINKS_PER_ICE = BUILDER
+            .comment("How many drinks one block of ice chills in an Ice Box.")
+            .defineInRange("iceBoxDrinksPerIce", 8, 1, 64);
+
+    public static final ModConfigSpec.IntValue CHILLED_DRINK_FIRE_RESISTANCE = BUILDER
+            .comment("Ticks of Fire Resistance a chilled drink cools you down for. 0: none (it still fills you up a little more).")
+            .defineInRange("chilledDrinkFireResistance", 600, 0, 12000);
+
+    public static final ModConfigSpec.IntValue FISH_TRAP_TIME = BUILDER
+            .comment("Ticks a Fish Trap takes, on average, to catch something. Bait halves it; other traps within 3 blocks slow it down.")
+            .defineInRange("fishTrapTime", 2400, 20, 72000);
+
+    public static final ModConfigSpec.IntValue FISH_TRAP_MIN_WATER = BUILDER
+            .comment("How many blocks of water a Fish Trap needs around it (in the 5x3x5 space it sits in the middle of) to catch anything.")
+            .defineInRange("fishTrapMinWater", 16, 0, 74);
+
+    public static final ModConfigSpec.IntValue FISH_TRAP_CAPACITY = BUILDER
+            .comment("How many catches a Fish Trap holds before it stops catching until it's emptied.")
+            .defineInRange("fishTrapCapacity", 8, 1, 256);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

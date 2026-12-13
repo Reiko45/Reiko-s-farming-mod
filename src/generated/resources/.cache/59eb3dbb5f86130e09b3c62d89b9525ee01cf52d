@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T03:33:29.109213876	Loot Tables
+// 1.21.1	2026-12-13T04:39:11.195461196	Loot Tables
 a955164c002dbb2a350de88ccdcc266f70751247 data/reikosfarming/loot_table/blocks/aged_cheese_wheel.json
 ba5544e8f682cab4f3db6b692fe82cc4c52a32a7 data/reikosfarming/loot_table/blocks/aged_goat_cheese_wheel.json
 e99793164e806a6d4cfb77874587fd62dcc1833d data/reikosfarming/loot_table/blocks/ale_cask.json
@@ -34,6 +34,7 @@ d863a3d28dfcf024472a230afb98e1c5b0d743af data/reikosfarming/loot_table/blocks/fe
 b235fd262b5e9df5552b40c95c89c903626b38cc data/reikosfarming/loot_table/blocks/fermentation_crock.json
 bfc114b3a7af9470df10e94d9ea4b15c73fcc566 data/reikosfarming/loot_table/blocks/fertilized_farmland.json
 d73b47a0e689388b97c644416e88842bfb39c11a data/reikosfarming/loot_table/blocks/fish_feeder.json
+4473003835f29d5005c4af795c79a0fa3d67035b data/reikosfarming/loot_table/blocks/fish_trap.json
 fbbdad574abfd81025c62b2e8a1f893cd71dade3 data/reikosfarming/loot_table/blocks/flax_crop.json
 e87dcc06d5b3c1908900581c2f92bd848867fb12 data/reikosfarming/loot_table/blocks/glowroot_crop.json
 3385d02da7eebaf525d60416e8b4e512ec83fd4b data/reikosfarming/loot_table/blocks/goat_cheese_wheel.json
@@ -42,6 +43,8 @@ e87dcc06d5b3c1908900581c2f92bd848867fb12 data/reikosfarming/loot_table/blocks/gl
 6f92b21bfb91d0357cfd9841c9f8f379da6e42b9 data/reikosfarming/loot_table/blocks/greenhouse_controller.json
 97a38a747505f6f2583bbccbc1b1386015d83326 data/reikosfarming/loot_table/blocks/greenhouse_glass.json
 582830a8bc75f9c90d534661459efd4a505b3cfe data/reikosfarming/loot_table/blocks/hydroponic_tray.json
+1b84ada3cfcc9322fcd4c9bf2d1fef1eff9394ad data/reikosfarming/loot_table/blocks/ice_box.json
+d374cdfeb8ce6362ac7e4138ca062b3a030c2f2b data/reikosfarming/loot_table/blocks/ice_cream_maker.json
 d2ee79d6d75f2f81df747bda7fb351bd333cb8e1 data/reikosfarming/loot_table/blocks/incubator.json
 15ecf1cccdd1c06ae556c34ea7a2cbaea67fa988 data/reikosfarming/loot_table/blocks/indigo_crop.json
 055bfe3667f852b3ee6399b4d6210c575e73675e data/reikosfarming/loot_table/blocks/irrigation_pipe.json
@@ -86,5 +89,10 @@ fbcd8daa9fdd569655f1d43df223e8aa77041fa8 data/reikosfarming/loot_table/blocks/wo
 2006e641d1e6bf4ed9718f8bdeb279b390b66114 data/reikosfarming/loot_table/entities/duck.json
 d9892f698125141c9a63c13dff3c232a80b95e6e data/reikosfarming/loot_table/entities/farm_dog.json
 d64d52e944d3db0480a4d0a8e51ed060db0cc2cb data/reikosfarming/loot_table/entities/farm_golem.json
+d6ea026cb84f2b87ee533f308d45a6c978559e35 data/reikosfarming/loot_table/gameplay/fish_trap/ocean.json
+0a112699a206e62ff5628aed21ec931a13627b05 data/reikosfarming/loot_table/gameplay/fish_trap/pond.json
+ae3971e2c8e63dfcddad1a02e4662d70db35be18 data/reikosfarming/loot_table/gameplay/fish_trap/river.json
+22a1b6784276400240152c6fd633819ae8dee1de data/reikosfarming/loot_table/gameplay/fish_trap/swamp.json
+e4d08c5af6994a69c8b00497a2cca6a0a9f8f356 data/reikosfarming/loot_table/gameplay/fish_trap/warm_ocean.json
 904fe912401aafda7d0c879003efe22a22c6cba3 data/reikosfarming/loot_table/gameplay/seed_catalog/complete.json
 d97c5213d00238ccff027471d9ac91c225017a16 data/reikosfarming/loot_table/gameplay/seed_catalog/section.json

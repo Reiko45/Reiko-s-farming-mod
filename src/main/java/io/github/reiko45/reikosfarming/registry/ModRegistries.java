@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.registry;
 
 import io.github.reiko45.reikosfarming.care.AnimalCare;
+import io.github.reiko45.reikosfarming.icehouse.IceHouse;
+import io.github.reiko45.reikosfarming.traps.FishTraps;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
@@ -551,6 +553,14 @@ public final class ModRegistries {
         items.addAll(Ducks.GOODS);
         // The Farm Wagon right after the Farm Trailer: the horse-drawn way to haul crates before there's a tractor.
         items.add(items.indexOf(FarmTrailers.ITEM) + 1, FarmWagons.ITEM);
+        // The Ice Saw with the other hand tools, after the Spore Jar. The Ice Box and Ice Cream Maker right after the Cheese
+        // Press, with the other dairy machines, and the ice creams at the end with the other food.
+        items.addAll(items.indexOf(MushroomFarm.SPORE_JAR) + 1, IceHouse.TOOLS);
+        items.addAll(items.indexOf(Dairy.CHEESE_PRESS_ITEM) + 1, IceHouse.BLOCK_ITEMS);
+        items.addAll(IceHouse.GOODS);
+        // The Fish Trap right after the Fish Feeder, the other block for fish, and the crayfish at the end.
+        items.addAll(items.indexOf(FishPonds.FISH_FEEDER_ITEM) + 1, FishTraps.BLOCK_ITEMS);
+        items.addAll(FishTraps.GOODS);
         return items;
     }
 
@@ -607,6 +617,8 @@ public final class ModRegistries {
         HerbDrying.register(modEventBus);
         Ducks.register(modEventBus);
         AnimalCare.register(modEventBus);
+        IceHouse.register(modEventBus);
+        FishTraps.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

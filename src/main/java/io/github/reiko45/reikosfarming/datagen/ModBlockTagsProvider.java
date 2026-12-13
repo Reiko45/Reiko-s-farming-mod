@@ -43,6 +43,8 @@ import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.pond.FishPonds;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import java.util.concurrent.CompletableFuture;
+import io.github.reiko45.reikosfarming.icehouse.IceHouse;
+import io.github.reiko45.reikosfarming.traps.FishTraps;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
@@ -259,5 +261,11 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         // The Duck House is wood. Farm animals standing on pasture graze and stay fed.
         tag(BlockTags.MINEABLE_WITH_AXE).add(Ducks.DUCK_HOUSE.get());
         tag(AnimalCare.PASTURE).add(Blocks.GRASS_BLOCK, Blocks.PODZOL, Blocks.MYCELIUM, Blocks.MOSS_BLOCK);
+        // The Ice Box, the Ice Cream Maker and the Fish Trap are wood. An Ice Saw cuts ice, packed ice and blue ice out whole,
+        // and hay, wool, snow, ice and dried kelp packed round an Ice Box keep its ice longer.
+        tag(BlockTags.MINEABLE_WITH_AXE).add(IceHouse.ICE_BOX.get(), IceHouse.ICE_CREAM_MAKER.get(), FishTraps.FISH_TRAP.get());
+        tag(IceHouse.SAWABLE_ICE).add(Blocks.ICE, Blocks.PACKED_ICE, Blocks.BLUE_ICE);
+        tag(IceHouse.ICE_INSULATION).add(Blocks.HAY_BLOCK, Blocks.SNOW_BLOCK, Blocks.DRIED_KELP_BLOCK).addTag(BlockTags.WOOL)
+                .addTag(BlockTags.ICE);
     }
 }
