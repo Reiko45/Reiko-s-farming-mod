@@ -1,0 +1,643 @@
+package io.github.reiko45.reikosfarming.care;
+
+import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.duck.DuckEntity;
+import io.github.reiko45.reikosfarming.quality.CropQuality;
+import io.github.reiko45.reikosfarming.quality.Quality;
+import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import java.util.ArrayList;
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.Chicken;
+import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.animal.MushroomCow;
+import net.minecraft.world.entity.animal.Sheep;
+import net.minecraft.world.entity.animal.goat.Goat;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+
+/**
+ * Animal care: farm animals (those in {@code reikosfarming:cared_for}) get hungry, have moods and can fall sick, and
+ * happy, well-fed ones give more.
+ *
+ * <p>Every {@value #CHECK_INTERVAL} ticks each one is looked in on:
+ * <ul>
+ *   <li><b>Hunger.</b> An animal empties over {@code animalHungerTime} ticks (a day). Standing on pasture (grass, podzol,
+ *       mycelium or moss) it grazes and fills up again; ducks also forage while they swim. Animal Feed by hand or from a
+ *       Feeding Trough is a meal, and its own food by hand a snack. A trough feeds any animal that isn't well fed.</li>
+ *   <li><b>Mood</b> drifts towards how its life is going: up for being well fed, brushed with a Grooming Brush today
+ *       and fed a treat today (a meal or snack from someone, or bugs for a duck), and for ducks a swim today; down for
+ *       hunger, crowding ({@code animalCrowdLimit} or more animals pressed round it), being hurt, and sickness.</li>
+ *   <li><b>Sickness.</b> An unhappy animal may fall sick ({@code animalSicknessChance} each check). A sick animal
+ *       sneezes, moves slowly, and gives nothing: no eggs, no milk, and its wool doesn't grow back. It gets better on its
+ *       own after {@code animalRecoveryTime} ticks if it isn't hungry, or at once with medicine (anything in
+ *       {@code reikosfarming:animal_medicine}, like the Animal Tonic). Nothing ever dies of it.</li>
+ * </ul>
+ *
+ * <p>A happy animal that isn't hungry gives more: hens and ducks sometimes lay two eggs (always, when very happy),
+ * sheep grow one more wool (two when very happy), and cows, mooshrooms and goats give silver quality milk (gold when
+ * very happy), which churns into more butter and presses into cheese faster. A content animal gives what it would in
+ * vanilla. Sneak and right-click one with an empty hand to see how it's doing.
+ *
+ * <p>All of it can be turned off ({@code animalCare}), and sickness on its own ({@code animalSickness}).
+ */
+public final class AnimalCare {
+    // ---- tuning
+
+    /** How often each animal is looked in on, in ticks. */
+    public static final int CHECK_INTERVAL = 100;
+    public static final float START_FULLNESS = 75.0F;
+    public static final float START_MOOD = 55.0F;
+    /** Below this an animal is hungry: it's unhappy, and gives nothing extra. */
+    public static final float HUNGRY = 25.0F;
+    /** At this or more it's well fed, which cheers it up. A Feeding Trough feeds animals below it. */
+    public static final float WELL_FED = 60.0F;
+    /** What a meal fills: Animal Feed, by hand or from a trough. */
+    public static final float MEAL = 50.0F;
+    /** What a snack fills: its own food by hand, or bugs for a duck. */
+    public static final float SNACK = 25.0F;
+    /** What grazing on pasture fills each check. */
+    public static final float GRAZE = 4.0F;
+    /** How far mood moves towards how the animal's life is going, each check. */
+    public static final float MOOD_STEP = 2.0F;
+    /** What brushing cheers it up at once, besides the day's good mood. */
+    public static final float BRUSH_CHEER = 5.0F;
+    /** What being hurt sours its mood at once, besides the while it stays upset. */
+    public static final float HURT_SOUR = 10.0F;
+    /** A day, in ticks: how long brushing and treats keep an animal cheerful. */
+    public static final long DAY = 24000L;
+    /** How long an animal stays upset after being hurt, in ticks. */
+    public static final long HURT_MEMORY = 1200L;
+    /** How long after brushing it can be brushed again, in ticks. */
+    public static final long BRUSH_AGAIN = 6000L;
+    /** How close other animals have to be to crowd it. */
+    public static final double CROWD_REACH = 1.5;
+
+    // How each thing moves the mood an animal drifts towards (from a middling 50).
+    static final float MOOD_BASE = 50.0F;
+    static final float MOOD_WELL_FED = 15.0F;
+    static final float MOOD_HUNGRY = -25.0F;
+    static final float MOOD_STARVING = -40.0F;
+    static final float MOOD_BRUSHED = 20.0F;
+    static final float MOOD_TREAT = 10.0F;
+    static final float MOOD_SWIM = 10.0F;
+    static final float MOOD_NO_SWIM = -10.0F;
+    static final float MOOD_CROWDED = -20.0F;
+    static final float MOOD_HURT = -20.0F;
+    static final float MOOD_SICK = -25.0F;
+
+    /** How much slower a sick animal moves. */
+    private static final ResourceLocation SICK_SLOWNESS = ReikosFarming.id("sick");
+
+    // ---- registry entries
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<CareState>> CARE =
+            ModRegistries.ATTACHMENT_TYPES.register("animal_care",
+                    () -> AttachmentType.builder(CareState::new).serialize(CareState.CODEC).sync(CareState.SYNC).build());
+
+    public static final DeferredItem<Item> GROOMING_BRUSH = ModRegistries.ITEMS.register("grooming_brush",
+            () -> new CareItem(new Item.Properties().durability(128), "grooming_brush"));
+    public static final DeferredItem<Item> ANIMAL_TONIC = ModRegistries.ITEMS.register("animal_tonic",
+            () -> new CareItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), "animal_tonic"));
+    /** The brush and the tonic, in the order they go in the creative tab. */
+    public static final List<DeferredItem<? extends Item>> ITEMS = List.of(GROOMING_BRUSH, ANIMAL_TONIC);
+
+    /** The animals that get hungry, have moods and can fall sick. */
+    public static final TagKey<EntityType<?>> CARED_FOR = TagKey.create(Registries.ENTITY_TYPE, ReikosFarming.id("cared_for"));
+    /** Medicine that cures a sick animal when it's used on it. The Animal Tonic is in it; other medicine can join. */
+    public static final TagKey<Item> MEDICINE = ItemTags.create(ReikosFarming.id("animal_medicine"));
+    /** Brushes that groom an animal. */
+    public static final TagKey<Item> BRUSHES = ItemTags.create(ReikosFarming.id("animal_brushes"));
+    /** What animals graze on when they stand on it. */
+    public static final TagKey<Block> PASTURE = BlockTags.create(ReikosFarming.id("pasture"));
+
+    /** What a content, happy or very happy animal gives, or a sick one doesn't. */
+    public enum Produce {
+        /** Sick: nothing. */
+        NONE,
+        /** What it would give in vanilla. */
+        NORMAL,
+        /** Happy: a bit more. */
+        GOOD,
+        /** Very happy: the most. */
+        BEST
+    }
+
+    private AnimalCare() {
+    }
+
+    /** Called from {@link ModRegistries#register}, so the entries above are added in time. */
+    public static void register(IEventBus modEventBus) {
+        NeoForge.EVENT_BUS.addListener(AnimalCare::onEntityTick);
+        NeoForge.EVENT_BUS.addListener(AnimalCare::onEntityInteract);
+        NeoForge.EVENT_BUS.addListener(AnimalCare::onLivingDamage);
+    }
+
+    // ---- reading and changing an animal's state
+
+    public static boolean enabled() {
+        return Config.SPEC.isLoaded() ? Config.ANIMAL_CARE.get() : Config.ANIMAL_CARE.getDefault();
+    }
+
+    private static boolean sicknessEnabled() {
+        return enabled() && (Config.SPEC.isLoaded() ? Config.ANIMAL_SICKNESS.get() : Config.ANIMAL_SICKNESS.getDefault());
+    }
+
+    /** Whether {@code entity} is a farm animal that animal care looks after. */
+    public static boolean isCaredFor(Entity entity) {
+        return entity instanceof Animal && entity.getType().is(CARED_FOR);
+    }
+
+    /** How {@code animal} is doing. Changing it doesn't tell the client: use the methods here. */
+    public static CareState state(Animal animal) {
+        return animal.getData(CARE);
+    }
+
+    /** Whether {@code animal} is sick right now. False whenever animal care or sickness is turned off. */
+    public static boolean isSick(Animal animal) {
+        return sicknessEnabled() && isCaredFor(animal) && state(animal).isSick();
+    }
+
+    /** Makes {@code animal} sick, or well again. */
+    public static void setSick(Animal animal, boolean sick) {
+        CareState state = state(animal);
+        if (state.sick != sick) {
+            state.sick = sick;
+            state.sickSince = sick ? animal.level().getGameTime() : CareState.NEVER;
+            updateSlowness(animal, state);
+            changed(animal, state);
+        }
+    }
+
+    /** Cures {@code animal} of sickness and cheers it up a little. Returns whether it was sick. */
+    public static boolean cure(Animal animal) {
+        if (!isSick(animal)) {
+            return false;
+        }
+        setSick(animal, false);
+        CareState state = state(animal);
+        state.setMood(state.mood + BRUSH_CHEER);
+        changed(animal, state);
+        return true;
+    }
+
+    /** Whether a Feeding Trough would feed {@code animal}: it isn't well fed. */
+    public static boolean wantsFeeding(Animal animal) {
+        return enabled() && isCaredFor(animal) && !animal.isBaby() && state(animal).fullness < WELL_FED;
+    }
+
+    /** Feeds {@code animal} a meal or snack from someone: it fills up by {@code amount}, and it counts as a treat. */
+    public static void feed(Animal animal, float amount) {
+        if (!enabled() || !isCaredFor(animal)) {
+            return;
+        }
+        CareState state = state(animal);
+        state.setFullness(state.fullness + amount);
+        state.lastTreat = animal.level().getGameTime();
+        changed(animal, state);
+    }
+
+    /** A snack, like a duck's bugs. */
+    public static void snack(Animal animal) {
+        feed(animal, SNACK);
+    }
+
+    /** What {@code animal} gives right now (see the class notes). Animals animal care doesn't look after give the usual. */
+    public static Produce produce(Animal animal) {
+        if (!enabled() || !isCaredFor(animal)) {
+            return Produce.NORMAL;
+        }
+        CareState state = state(animal);
+        if (isSick(animal)) {
+            return Produce.NONE;
+        }
+        if (state.fullness < HUNGRY || animal.isBaby()) {
+            return Produce.NORMAL;
+        }
+        return switch (state.moodLevel()) {
+            case VERY_HAPPY -> Produce.BEST;
+            case HAPPY -> Produce.GOOD;
+            default -> Produce.NORMAL;
+        };
+    }
+
+    /** How many eggs a hen or duck lays this time: none when sick, sometimes two when happy, two when very happy. */
+    public static int eggsToLay(Animal layer) {
+        return switch (produce(layer)) {
+            case NONE -> 0;
+            case NORMAL -> 1;
+            case GOOD -> layer.getRandom().nextBoolean() ? 2 : 1;
+            case BEST -> 2;
+        };
+    }
+
+    /** How many more wool a sheep gives when it's sheared. */
+    public static int extraWool(Animal sheep) {
+        return switch (produce(sheep)) {
+            case GOOD -> 1;
+            case BEST -> 2;
+            default -> 0;
+        };
+    }
+
+    /** The quality of the milk {@code animal} gives, or null for plain milk. */
+    @Nullable
+    public static Quality milkQuality(Animal animal) {
+        return switch (produce(animal)) {
+            case GOOD -> Quality.SILVER;
+            case BEST -> Quality.GOLD;
+            default -> null;
+        };
+    }
+
+    /** {@code milk}, as {@code animal} gives it: plain, or silver or gold quality when it's happy. */
+    public static ItemStack milkFrom(Animal animal, ItemStack milk) {
+        Quality quality = milkQuality(animal);
+        return quality == null ? milk : CropQuality.withQuality(milk, quality);
+    }
+
+    /** Whether {@code animal} is too poorly to be milked. */
+    public static boolean refusesMilk(Animal animal) {
+        return isSick(animal);
+    }
+
+    /** How much richer a bucket of milk is: 0 for plain, 1 for silver quality, 2 for gold. */
+    public static int creaminess(ItemStack milk) {
+        Quality quality = CropQuality.get(milk);
+        return quality == Quality.GOLD ? 2 : quality == Quality.SILVER ? 1 : 0;
+    }
+
+    // ---- looking in on each animal
+
+    /** Looks in on every farm animal every {@value #CHECK_INTERVAL} ticks, each at its own moment. */
+    public static void onEntityTick(EntityTickEvent.Post event) {
+        Entity entity = event.getEntity();
+        if ((entity.tickCount + entity.getId()) % CHECK_INTERVAL != 0 || !(entity.level() instanceof ServerLevel level)
+                || !(entity instanceof Animal animal) || !animal.isAlive() || !isCaredFor(animal) || !enabled()) {
+            return;
+        }
+        checkOn(level, animal);
+    }
+
+    /** One look in on {@code animal}: it gets hungrier or grazes, may fall sick or get better, and its mood drifts. */
+    public static void checkOn(ServerLevel level, Animal animal) {
+        CareState state = state(animal);
+        long now = level.getGameTime();
+
+        float drain = CareState.MAX * CHECK_INTERVAL / Math.max(1, Config.ANIMAL_HUNGER_TIME.get());
+        state.setFullness(state.fullness - drain + (isGrazing(animal) ? GRAZE : 0.0F));
+
+        if (state.sick) {
+            if (!sicknessEnabled()
+                    || now - state.sickSince >= Config.ANIMAL_RECOVERY_TIME.get() && state.fullness >= HUNGRY) {
+                setSick(animal, false);
+            }
+        } else if (sicknessEnabled() && state.moodLevel() == CareState.Mood.UNHAPPY
+                && animal.getRandom().nextDouble() < Config.ANIMAL_SICKNESS_CHANCE.get()) {
+            setSick(animal, true);
+        }
+        updateSlowness(animal, state);
+
+        float target = moodTarget(level, animal);
+        float gap = target - state.mood;
+        state.setMood(state.mood + Math.signum(gap) * Math.min(Math.abs(gap), MOOD_STEP));
+
+        showMood(level, animal, state);
+        changed(animal, state);
+    }
+
+    /** The mood {@code animal} drifts towards, from how its life is going (see the class notes). */
+    public static float moodTarget(ServerLevel level, Animal animal) {
+        CareState state = state(animal);
+        long now = level.getGameTime();
+        float target = MOOD_BASE;
+        if (state.fullness >= WELL_FED) {
+            target += MOOD_WELL_FED;
+        } else if (state.fullness < 1.0F) {
+            target += MOOD_STARVING;
+        } else if (state.fullness < HUNGRY) {
+            target += MOOD_HUNGRY;
+        }
+        if (now - state.lastBrushed < DAY) {
+            target += MOOD_BRUSHED;
+        }
+        if (now - state.lastTreat < DAY) {
+            target += MOOD_TREAT;
+        }
+        if (animal instanceof DuckEntity duck) {
+            target += duck.hadASwimToday() ? MOOD_SWIM : MOOD_NO_SWIM;
+        }
+        if (isCrowded(level, animal)) {
+            target += MOOD_CROWDED;
+        }
+        if (now - state.lastHurt < HURT_MEMORY) {
+            target += MOOD_HURT;
+        }
+        if (isSick(animal)) {
+            target += MOOD_SICK;
+        }
+        return CareState.clamp(target);
+    }
+
+    /** Whether {@code animal} stands on pasture, or is a duck out on the water. */
+    public static boolean isGrazing(Animal animal) {
+        if (animal instanceof DuckEntity && animal.isInWater()) {
+            return true;
+        }
+        return animal.getBlockStateOn().is(PASTURE);
+    }
+
+    /** Whether {@code animalCrowdLimit} or more other farm animals are pressed round {@code animal}. */
+    public static boolean isCrowded(ServerLevel level, Animal animal) {
+        int limit = Config.ANIMAL_CROWD_LIMIT.get();
+        return level.getEntitiesOfClass(Animal.class, animal.getBoundingBox().inflate(CROWD_REACH, 0.5, CROWD_REACH),
+                other -> other != animal && other.isAlive() && isCaredFor(other)).size() >= limit;
+    }
+
+    /** Slows a sick animal down, and lets it move freely again once it's well. */
+    private static void updateSlowness(Animal animal, CareState state) {
+        AttributeInstance speed = animal.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed == null) {
+            return;
+        }
+        if (state.sick && sicknessEnabled()) {
+            speed.addOrUpdateTransientModifier(new AttributeModifier(SICK_SLOWNESS, -0.25, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        } else if (speed.hasModifier(SICK_SLOWNESS)) {
+            speed.removeModifier(SICK_SLOWNESS);
+        }
+    }
+
+    /** Now and then shows how it feels: a sneeze when sick, a sparkle when very happy, a grumpy cloud when unhappy. */
+    private static void showMood(ServerLevel level, Animal animal, CareState state) {
+        int roll = animal.getRandom().nextInt(12);
+        if (isSick(animal)) {
+            if (roll < 4) {
+                puff(level, animal, ParticleTypes.SNEEZE, 3);
+                level.playSound(null, animal.getX(), animal.getY(), animal.getZ(), SoundEvents.PANDA_SNEEZE, SoundSource.NEUTRAL,
+                        0.4F, animal.isBaby() ? 1.8F : 1.3F);
+            }
+        } else if (state.moodLevel() == CareState.Mood.VERY_HAPPY) {
+            if (roll < 3) {
+                puff(level, animal, ParticleTypes.HAPPY_VILLAGER, 3);
+            }
+        } else if (state.moodLevel() == CareState.Mood.UNHAPPY && roll < 2) {
+            puff(level, animal, ParticleTypes.ANGRY_VILLAGER, 1);
+        }
+    }
+
+    private static void puff(ServerLevel level, Animal animal, ParticleOptions particle, int count) {
+        level.sendParticles(particle, animal.getX(), animal.getY() + animal.getBbHeight() * 0.9, animal.getZ(), count,
+                animal.getBbWidth() * 0.3, 0.15, animal.getBbWidth() * 0.3, 0.02);
+    }
+
+    /** Tells the client, if what it sees (sick, mood level, hunger level) changed. */
+    private static void changed(Animal animal, CareState state) {
+        int view = state.view();
+        if (view != state.syncedView && !animal.level().isClientSide()) {
+            state.syncedView = view;
+            animal.syncData(CARE);
+        }
+    }
+
+    // ---- players
+
+    /** Being hurt upsets an animal for a while. */
+    public static void onLivingDamage(LivingDamageEvent.Post event) {
+        LivingEntity entity = event.getEntity();
+        if (entity.level().isClientSide() || !(entity instanceof Animal animal) || !isCaredFor(animal) || !enabled()) {
+            return;
+        }
+        CareState state = state(animal);
+        state.lastHurt = animal.level().getGameTime();
+        state.setMood(state.mood - HURT_SOUR);
+        changed(animal, state);
+    }
+
+    /**
+     * Runs before the animal's own interaction: medicine cures a sick animal, a brush grooms it, sneaking with an empty
+     * hand asks how it's doing, a bucket on a sick cow gets nothing (and on a happy one, quality milk), and its own food
+     * feeds an animal that wouldn't otherwise eat it.
+     */
+    public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        if (!enabled() || !(event.getTarget() instanceof Animal animal) || !isCaredFor(animal)) {
+            return;
+        }
+        Player player = event.getEntity();
+        ItemStack stack = event.getItemStack();
+        if (stack.is(MEDICINE)) {
+            giveMedicine(event, animal, player, stack);
+        } else if (stack.is(BRUSHES)) {
+            brush(event, animal, player, stack);
+        } else if (stack.isEmpty() && player.isSecondaryUseActive() && event.getHand() == InteractionHand.MAIN_HAND) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            if (!event.getLevel().isClientSide()) {
+                player.displayClientMessage(status(animal), true);
+            }
+        } else if (animal instanceof Cow && !animal.isBaby() && (stack.is(Items.BUCKET) || stack.is(Items.BOWL) && animal instanceof MushroomCow)) {
+            milkCow(event, animal, player, stack);
+        } else if (animal.isFood(stack)) {
+            handFeed(event, animal, player, stack);
+        }
+    }
+
+    private static void giveMedicine(PlayerInteractEvent.EntityInteract event, Animal animal, Player player, ItemStack stack) {
+        if (!isSick(animal)) {
+            if (stack.is(ANIMAL_TONIC.get())) {
+                // Leave other mods' medicine alone (it may do something else for a healthy animal); ours just says so.
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.CONSUME);
+                if (!event.getLevel().isClientSide()) {
+                    player.displayClientMessage(Component.translatable("care.reikosfarming.not_sick", animal.getDisplayName()), true);
+                }
+            }
+            return;
+        }
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+        if (event.getLevel().isClientSide() || !(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        cure(animal);
+        ItemStack left = stack.getCraftingRemainingItem();
+        if (left.isEmpty()) {
+            stack.consume(1, player);
+        } else {
+            player.setItemInHand(event.getHand(), ItemUtils.createFilledResult(stack, player, left));
+        }
+        animal.playSound(SoundEvents.GENERIC_DRINK, 0.8F, 1.2F);
+        puff(level, animal, ParticleTypes.HEART, 4);
+        player.displayClientMessage(Component.translatable("care.reikosfarming.cured", animal.getDisplayName()), true);
+    }
+
+    private static void brush(PlayerInteractEvent.EntityInteract event, Animal animal, Player player, ItemStack stack) {
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+        if (event.getLevel().isClientSide() || !(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        CareState state = state(animal);
+        long now = level.getGameTime();
+        if (now - state.lastBrushed < BRUSH_AGAIN) {
+            player.displayClientMessage(Component.translatable("care.reikosfarming.already_brushed", animal.getDisplayName()), true);
+            return;
+        }
+        state.lastBrushed = now;
+        state.setMood(state.mood + BRUSH_CHEER);
+        stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(event.getHand()));
+        level.playSound(null, animal.getX(), animal.getY(), animal.getZ(), SoundEvents.BRUSH_GENERIC, SoundSource.PLAYERS, 1.0F, 1.2F);
+        puff(level, animal, ParticleTypes.HAPPY_VILLAGER, 5);
+        animal.gameEvent(GameEvent.ENTITY_INTERACT, player);
+        changed(animal, state);
+        player.displayClientMessage(status(animal), true);
+    }
+
+    /** Cows and mooshrooms (goats are milked in {@code GoatMilking}): none when sick, and quality milk when happy. */
+    private static void milkCow(PlayerInteractEvent.EntityInteract event, Animal cow, Player player, ItemStack stack) {
+        boolean sick = isSick(cow);
+        Quality quality = stack.is(Items.BUCKET) ? milkQuality(cow) : null;
+        if (!sick && quality == null) {
+            return; // the usual milking
+        }
+        event.setCanceled(true);
+        if (event.getLevel().isClientSide()) {
+            event.setCancellationResult(sick ? InteractionResult.CONSUME : InteractionResult.SUCCESS);
+            return;
+        }
+        if (sick) {
+            event.setCancellationResult(InteractionResult.CONSUME);
+            player.displayClientMessage(Component.translatable("care.reikosfarming.no_milk", cow.getDisplayName()), true);
+            return;
+        }
+        cow.level().playSound(null, cow, SoundEvents.COW_MILK, SoundSource.PLAYERS, 1.0F, 1.0F);
+        player.setItemInHand(event.getHand(),
+                ItemUtils.createFilledResult(stack, player, CropQuality.withQuality(new ItemStack(Items.MILK_BUCKET), quality)));
+        cow.gameEvent(GameEvent.ENTITY_INTERACT, player);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+    }
+
+    /**
+     * Its own food by hand. When the animal would eat it anyway (to breed, or to grow up) it also counts as a snack. A
+     * grown animal waiting to breed again would leave it, so it's fed here instead, if it has room for it.
+     */
+    private static void handFeed(PlayerInteractEvent.EntityInteract event, Animal animal, Player player, ItemStack stack) {
+        if (event.getLevel().isClientSide() || !(event.getLevel() instanceof ServerLevel level)) {
+            return; // the animal's own interaction answers on the client
+        }
+        boolean eatsAnyway = animal.isBaby() || animal.getAge() == 0 && animal.canFallInLove();
+        if (eatsAnyway) {
+            feed(animal, SNACK);
+            return;
+        }
+        CareState state = state(animal);
+        if (state.fullness > CareState.MAX - SNACK / 2.0F && level.getGameTime() - state.lastTreat < DAY) {
+            return; // full up, and had a treat already
+        }
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+        stack.consume(1, player);
+        feed(animal, SNACK);
+        animal.playSound(SoundEvents.GENERIC_EAT, 1.0F, 0.8F + animal.getRandom().nextFloat() * 0.4F);
+        animal.gameEvent(GameEvent.EAT);
+        puff(level, animal, ParticleTypes.HAPPY_VILLAGER, 3);
+    }
+
+    // ---- telling players how an animal is doing
+
+    /** E.g. "Cow is happy, well fed and healthy (brushed today, had a treat, gives silver quality milk)". */
+    public static Component status(Animal animal) {
+        CareState state = state(animal);
+        Component health = Component.translatable(isSick(animal) ? "care.reikosfarming.health.sick" : "care.reikosfarming.health.healthy");
+        MutableComponent line = Component.translatable("care.reikosfarming.status", animal.getDisplayName(),
+                Component.translatable(state.moodLevel().key()), Component.translatable(state.hungerLevel().key()), health);
+        List<Component> reasons = reasons(animal);
+        if (!reasons.isEmpty()) {
+            MutableComponent joined = Component.empty();
+            for (int i = 0; i < reasons.size(); i++) {
+                if (i > 0) {
+                    joined.append(", ");
+                }
+                joined.append(reasons.get(i));
+            }
+            line.append(Component.translatable("care.reikosfarming.reasons", joined));
+        }
+        return line;
+    }
+
+    /** What's making {@code animal} feel the way it does, and what it gives for it. */
+    public static List<Component> reasons(Animal animal) {
+        List<Component> reasons = new ArrayList<>();
+        if (!(animal.level() instanceof ServerLevel level)) {
+            return reasons;
+        }
+        CareState state = state(animal);
+        long now = level.getGameTime();
+        if (now - state.lastBrushed < DAY) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.brushed"));
+        }
+        if (now - state.lastTreat < DAY) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.treat"));
+        }
+        if (isGrazing(animal)) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.grazing"));
+        }
+        if (animal instanceof DuckEntity duck) {
+            reasons.add(Component.translatable(duck.hadASwimToday() ? "care.reikosfarming.reason.swam" : "care.reikosfarming.reason.no_swim"));
+        }
+        if (isCrowded(level, animal)) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.crowded"));
+        }
+        if (now - state.lastHurt < HURT_MEMORY) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.hurt"));
+        }
+        Produce produce = produce(animal);
+        if (produce == Produce.GOOD || produce == Produce.BEST) {
+            String best = produce == Produce.BEST ? ".best" : ".good";
+            if (animal instanceof Chicken || animal instanceof DuckEntity) {
+                reasons.add(Component.translatable("care.reikosfarming.reason.eggs" + best));
+            } else if (animal instanceof Sheep) {
+                reasons.add(Component.translatable("care.reikosfarming.reason.wool" + best));
+            } else if (animal instanceof Cow || animal instanceof Goat) {
+                reasons.add(Component.translatable("care.reikosfarming.reason.milk" + best));
+            }
+        } else if (produce == Produce.NONE) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.gives_nothing"));
+        }
+        return reasons;
+    }
+}

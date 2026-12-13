@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T01:51:09.146455726	Block States: reikosfarming
+// 1.21.1	2026-12-13T02:24:26.268086862	Block States: reikosfarming
 4c5726cb62a84ff64dd54e16e610bcf0e68e5e6e assets/reikosfarming/blockstates/aged_cheese_wheel.json
 8d7dcc237e0c4e898cae2d85d8a2e7360839d2b3 assets/reikosfarming/blockstates/aged_goat_cheese_wheel.json
 f2053fd9593bdf0ec0230c8b732dc9c7ae1b03fc assets/reikosfarming/blockstates/ale_cask.json
@@ -23,6 +23,7 @@ e4d5d8533aac734e467de5cf212c5069a0a0a972 assets/reikosfarming/blockstates/compos
 6c22a51fe035356566afd4e61ee9a52eacfd97ee assets/reikosfarming/blockstates/cotton_crop.json
 9f8e98d06965435aa3abbd7e665524d8e145c989 assets/reikosfarming/blockstates/crop_sticks.json
 63242156a03143602c50e60db3257e32d8710621 assets/reikosfarming/blockstates/drying_rack.json
+5ed9223558d2c5563d370f693037063c14dced3d assets/reikosfarming/blockstates/duck_house.json
 31c915984d49c7e80d665c9d7da0e510a63183d9 assets/reikosfarming/blockstates/dye_vat.json
 6f8d38c0a534dc6a4eb441bd563fb18fc451c57d assets/reikosfarming/blockstates/emberroot_crop.json
 9ebb6a3a66716ac611ff323f3bbbd077d27ebbb1 assets/reikosfarming/blockstates/farm_bell.json
@@ -154,6 +155,10 @@ a4e26bbe0ef363c85f40cd2a60b6fdc0cabb068e assets/reikosfarming/models/block/compo
 6fc7a2c3023ec3cc3d55f87ed77437fed2349626 assets/reikosfarming/models/block/cotton_stage2.json
 499ee0464fd3f3eff3918ba25829b1046d04cbb3 assets/reikosfarming/models/block/cotton_stage3.json
 6c3c37897867f8ba9c1c984550e082fd44391801 assets/reikosfarming/models/block/drying_rack.json
+71a61c8993453d21e594da3cb18798aeb2da5a8d assets/reikosfarming/models/block/duck_house.json
+a949c6cfcd6aabe3ef2bf2aa15cbf1c4a247796b assets/reikosfarming/models/block/duck_house_eggs1.json
+cc966b865d61491c6c6e78b11e9a358c7833bd6e assets/reikosfarming/models/block/duck_house_eggs2.json
+3ab44e9edc2ce2199ad5062bad83bfc2c52595f0 assets/reikosfarming/models/block/duck_house_eggs3.json
 afd9051af8feb2691bb3b58ca96aa2a0227d80bd assets/reikosfarming/models/block/dye_vat.json
 c3d65a2e3390ef18f0821314bd38d9898c49b85e assets/reikosfarming/models/block/dye_vat_water1.json
 05d37f7d62e221a5ea80fc9f4707417261fc845b assets/reikosfarming/models/block/dye_vat_water2.json
@@ -360,6 +365,7 @@ c3b0ec662a6e01dc57dc3ff9884789d3f9ad1165 assets/reikosfarming/models/item/cheese
 a0654381c230094f18e174fb1d10661f23158a1c assets/reikosfarming/models/item/compost_bin.json
 2df97475b2337d209ce2583501501d3bc854297e assets/reikosfarming/models/item/compost_tea_brewer.json
 3aa4d245b6bf6000c6776817c0a902cf15a7fccd assets/reikosfarming/models/item/drying_rack.json
+2244e496c4864afc81f133fa05e247ea5a02c61e assets/reikosfarming/models/item/duck_house.json
 5be2fc00d995731e5bb988cb59b6b6ec102af745 assets/reikosfarming/models/item/dye_vat.json
 c0e4b8e1efecb9fc62c878c2a2f6085f5f476aea assets/reikosfarming/models/item/farm_bell.json
 debab614f6ef25524cc9b766c31d8a296e8d8640 assets/reikosfarming/models/item/farm_sign.json

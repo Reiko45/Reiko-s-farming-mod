@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "eggs=0,facing=east,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house",
+      "y": 90
+    },
+    "eggs=0,facing=east,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house",
+      "y": 90
+    },
+    "eggs=0,facing=north,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house"
+    },
+    "eggs=0,facing=north,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house"
+    },
+    "eggs=0,facing=south,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house",
+      "y": 180
+    },
+    "eggs=0,facing=south,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house",
+      "y": 180
+    },
+    "eggs=0,facing=west,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house",
+      "y": 270
+    },
+    "eggs=0,facing=west,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house",
+      "y": 270
+    },
+    "eggs=1,facing=east,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house_eggs1",
+      "y": 90
+    },
+    "eggs=1,facing=east,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house_eggs1",
+      "y": 90
+    },
+    "eggs=1,facing=north,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house_eggs1"
+    },
+    "eggs=1,facing=north,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house_eggs1"
+    },
+    "eggs=1,facing=south,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house_eggs1",
+      "y": 180
+    },
+    "eggs=1,facing=south,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house_eggs1",
+      "y": 180
+    },
+    "eggs=1,facing=west,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house_eggs1",
+      "y": 270
+    },
+    "eggs=1,facing=west,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house_eggs1",
+      "y": 270
+    },
+    "eggs=2,facing=east,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house_eggs2",
+      "y": 90
+    },
+    "eggs=2,facing=east,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house_eggs2",
+      "y": 90
+    },
+    "eggs=2,facing=north,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house_eggs2"
+    },
+    "eggs=2,facing=north,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house_eggs2"
+    },
+    "eggs=2,facing=south,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house_eggs2",
+      "y": 180
+    },
+    "eggs=2,facing=south,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house_eggs2",
+      "y": 180
+    },
+    "eggs=2,facing=west,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house_eggs2",
+      "y": 270
+    },
+    "eggs=2,facing=west,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house_eggs2",
+      "y": 270
+    },
+    "eggs=3,facing=east,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house_eggs3",
+      "y": 90
+    },
+    "eggs=3,facing=east,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house_eggs3",
+      "y": 90
+    },
+    "eggs=3,facing=north,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house_eggs3"
+    },
+    "eggs=3,facing=north,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house_eggs3"
+    },
+    "eggs=3,facing=south,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house_eggs3",
+      "y": 180
+    },
+    "eggs=3,facing=south,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house_eggs3",
+      "y": 180
+    },
+    "eggs=3,facing=west,waterlogged=false": {
+      "model": "reikosfarming:block/duck_house_eggs3",
+      "y": 270
+    },
+    "eggs=3,facing=west,waterlogged=true": {
+      "model": "reikosfarming:block/duck_house_eggs3",
+      "y": 270
+    }
+  }
+}

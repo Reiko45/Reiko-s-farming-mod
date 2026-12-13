@@ -150,6 +150,9 @@ public final class AlmanacBook {
         // golems and dogs home and sends them back to work.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.compost_bin")) + 1, Component.translatable(KEY + "tools.turning_bin"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_dog")) + 1, Component.translatable(KEY + "tools.farm_bell"));
+        // Ducks and their Duck House right after the Incubator their eggs hatch in, and animal care after them.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.incubator")) + 1,
+                List.of(Component.translatable(KEY + "tools.ducks"), Component.translatable(KEY + "tools.animal_care")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

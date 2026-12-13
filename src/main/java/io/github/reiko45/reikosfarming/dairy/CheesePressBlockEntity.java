@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.dairy;
 
+import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.Config;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -17,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * taken out. The press doesn't start on the next wheel while one is waiting.
  *
  * <p>Four buckets of goat milk make a Goat Cheese Wheel instead; any mix with cow's milk makes a
- * Cheese Wheel.
+ * Cheese Wheel. Creamy milk from happy animals presses faster (see {@link #pressTimeHere}).
  */
 public class CheesePressBlockEntity extends MilkMachineBlockEntity {
     /** Ticks pressed so far. */
@@ -49,12 +50,25 @@ public class CheesePressBlockEntity extends MilkMachineBlockEntity {
 
     /** Ticks of pressing left on the curds in the mould. */
     public int timeLeft() {
-        return Math.max(0, pressTime() - pressed);
+        return Math.max(0, pressTimeHere() - pressed);
     }
 
-    /** How long a wheel takes to press, in ticks. */
+    /** How long a wheel takes to press, in ticks, from plain milk. */
     public static int pressTime() {
         return Config.CHEESE_PRESS_TIME.get();
+    }
+
+    /**
+     * How long the milk in the mould takes to press: creamy milk (silver or gold quality, from happy animals) sets
+     * faster. Each silver bucket takes an eighth off, each gold bucket a quarter, down to half the time.
+     */
+    public int pressTimeHere() {
+        int creaminess = 0;
+        for (int slot = 0; slot < milkCount(); slot++) {
+            creaminess += AnimalCare.creaminess(slots.get(slot));
+        }
+        double share = Math.max(0.5, 1.0 - creaminess / 8.0);
+        return Math.max(1, (int) Math.round(pressTime() * share));
     }
 
     /** Called every tick on the server. */
@@ -68,7 +82,7 @@ public class CheesePressBlockEntity extends MilkMachineBlockEntity {
             return;
         }
         pressed += ticks;
-        if (pressed >= pressTime()) {
+        if (pressed >= pressTimeHere()) {
             pressed = 0;
             ItemStack wheel = new ItemStack(isAllGoatMilk() ? Dairy.GOAT_CHEESE_WHEEL_ITEM.get() : Dairy.CHEESE_WHEEL_ITEM.get());
             useAllMilk();
