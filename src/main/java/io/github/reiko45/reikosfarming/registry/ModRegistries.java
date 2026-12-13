@@ -62,6 +62,8 @@ import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
+import io.github.reiko45.reikosfarming.drill.SeedDrills;
+import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -559,6 +561,10 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Smokehouse.SMOKEHOUSE_ITEM) + 1, Bakery.BLOCK_ITEMS);
         items.addAll(PastaMaking.GOODS);
         items.addAll(Bakery.GOODS);
+        // The Seed Drill right before the tractor's Plow and Seeder: the hand-pushed way to sow rows before there's a
+        // tractor. The Farm Ledger right after the Farmer's Almanac and its Cornucopia, the other books.
+        items.add(items.indexOf(PLOW), SeedDrills.ITEM);
+        items.add(items.indexOf(SeedCatalog.CORNUCOPIA) + 1, FarmLedger.ITEM);
         return items;
     }
 
@@ -617,6 +623,8 @@ public final class ModRegistries {
         AnimalCare.register(modEventBus);
         PastaMaking.register(modEventBus);
         Bakery.register(modEventBus);
+        SeedDrills.register(modEventBus);
+        FarmLedger.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
