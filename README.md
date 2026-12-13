@@ -69,6 +69,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   feature/Almanac.java        the almanac's list of crops, built from the registries
   client/AlmanacBook.java     lays the almanac out as book pages, with the Seed Catalog's pages
   catalog/                    the Seed Catalog: which crops a player has found, its gifts, the Cornucopia
+  ledger/                     the Farm Ledger: what each player harvested, gathered and bred, day by day
+                              (client/LedgerBook.java lays out its pages)
   block/CompostBinBlock.java  the compost bin
   item/FertilizerItem.java    fertilizer (3x3 bone meal for crops)
   block/ScarecrowBlock.java, feature/Scarecrows.java  the scarecrow and what it guards
@@ -115,6 +117,7 @@ src/main/java/io/github/reiko45/reikosfarming/
                               upgrades (Front Tank, Tractor Toolbox, Wing Kit, Work Lights, Tractor Cab), and the
                               Farm Trailer it tows
   wagon/                      the horse-drawn Farm Wagon (client/FarmWagonModel.java, FarmWagonRenderer.java)
+  drill/                      the hand-pushed Seed Drill (client/SeedDrillModel.java, SeedDrillRenderer.java)
   mixin/                      the mod's two mixins: a driver in a Tractor Cab isn't rained on, and rain is drawn
                               down to the cab's roof (client/CabWeather.java)
   client/AttachmentClient.java, AttachmentRenderer.java, *Model.java  the attachments' models, screens and key
@@ -818,6 +821,34 @@ it to go to its page.
 - Turn it off with `seedCatalog = false` in `config/reikosfarming-common.toml`;
   `cornucopiaRadius` (2, so 5x5) and `cornucopiaCooldown` (100 ticks) are there too.
 
+#### Farm Ledger
+
+A book that keeps itself: every crop you pick, every egg, bucket of milk, tuft of wool and bottle
+of honey you collect, and every animal you breed is written down, so you can see how the farm is
+doing over time. Right-click to open it.
+
+- The **title page** has your totals (crops picked, animal goods, animals raised), your best day,
+  and clickable contents.
+- **This week**: a tally bar for each of the last seven days, for crops and for animal goods, with
+  the week's total, how it compares with the week before (up or down, in %) and what you picked or
+  gathered most.
+- **Best crops**: every crop you have picked since the ledger began, most first, with how many came
+  out gold (★) and silver (✦) quality.
+- **Animal goods** and **animals raised**: totals for each.
+- **Daily log**: a table of the last days (28 by default): crops, goods and animals bred each day.
+- What counts: ripe crops picked any way (by hand, right-click, sickle, the tractor's Harvester,
+  a broken melon, pumpkin, cocoa pod or nether wart); seeds don't. Milking cows and goats, eggs
+  from hens and ducks, wool from shearing, honey and honeycomb from hives, and babies from breeding.
+  Things that happen by themselves (a hen laying, a Shearing Station, an Auto-Harvester or Farm
+  Golem picking) go in the ledger of the nearest player within 64 blocks.
+- Each player has their own ledger, kept through death. Extra blocks can count as harvestable crops
+  through the block tag `reikosfarming:ledger_crops`.
+- Recipe: a book and quill, wheat and an egg (shapeless), unlocked by a book and quill or the
+  Almanac.
+- Config in `config/reikosfarming-common.toml`: `farmLedger` (on/off), `farmLedgerDays` (28, how
+  many days the daily log keeps, 14 to 365) and `farmLedgerRange` (64 blocks; 0 means things that
+  happen by themselves are never written down).
+
 ### Compost Bin and Fertilizer
 
 A wooden bin that works like the composter, but it rots crops and plant scraps into
@@ -1342,6 +1373,23 @@ Buckets come back empty. The hybrids are matched by their `c:crops/<name>` tags,
 HarvestCraft pantry items by HarvestCraft's own tags (`c:butter`, `c:stock`, `c:cookingoil`,
 `c:cookedbeef`, `c:sugar`, `c:dough`, `c:water`). The soups, stew and chili are in
 `c:foods/soup`, the pie in `c:foods/pie`, the tea in `c:drinks`, and the rest in `c:foods`.
+
+### Seed Drill
+
+A hand-pushed planter for sowing big fields before you have a tractor. It sows **three rows** of
+farmland at a time as you walk it forward, the same way the tractor's Seeder does.
+
+- **Right-click the ground** with it to stand it there, facing the way you look.
+- **Right-click it** to take hold of the handles: it stays in front of you and turns with you, and
+  sows the empty farmland it rolls over from the seeds in its box. It only sows going forward, and
+  skips spots where something is already growing. Right-click it again to let go; it also lets go
+  if you ride, fly, teleport or leave.
+- **Sneak and right-click** it to open its seed box (9 slots). It takes the same seeds as a Seed
+  Bag, in any mix, and uses the first that grow on the spot. You can see the seeds in the box from
+  outside. A hopper pointing into it fills it.
+- **Hit it** to pick it up. It keeps its seeds, listed in its tooltip.
+- Recipe: a stick at each top corner, planks either side of a barrel, and an iron ingot at each
+  bottom corner (`S S` / `PBP` / `I I`), unlocked by a Seed Bag or wheat seeds.
 
 ### Farm Tractor attachments: plow, seeder and harvester
 

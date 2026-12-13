@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.spice.SpicePlantBlock;
 import io.github.reiko45.reikosfarming.vineyard.GrapeTrellisBlock;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.item.SickleItem;
+import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.mushroom.SporeJarItem;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.tags.ModTags;
@@ -96,14 +97,20 @@ public final class RightClickHarvest {
 
     /**
      * Like {@link #harvest(ServerLevel, BlockPos, BlockState, Player, ItemStack)}, but hands each
-     * drop to {@code drops} instead of dropping it on the ground. The Auto-Harvester uses this to
+     * drop to {@code sink} instead of dropping it on the ground. The Auto-Harvester uses this to
      * keep what it harvests.
      */
     public static boolean harvest(ServerLevel level, BlockPos pos, BlockState state, @Nullable Player player, ItemStack tool,
-            Consumer<ItemStack> dropSink) {
+            Consumer<ItemStack> sink) {
         if (!isRipeHarvestableCrop(state)) {
             return false;
         }
+        // Everything picked goes in the Farm Ledger: the player's, or the nearest farmer's for a machine or a golem.
+        // Written down before it's put away anywhere, while its count still holds.
+        Consumer<ItemStack> dropSink = stack -> {
+            FarmLedger.recordHarvest(level, pos, player, stack);
+            sink.accept(stack);
+        };
         if (state.getBlock() instanceof GrapeTrellisBlock) {
             // A grape vine stays on its trellis: only its grapes come off.
             return GrapeTrellisBlock.harvest(level, pos, state, player, dropSink);

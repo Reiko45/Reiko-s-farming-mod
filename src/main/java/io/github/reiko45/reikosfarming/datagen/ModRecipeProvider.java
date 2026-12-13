@@ -48,6 +48,8 @@ import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
+import io.github.reiko45.reikosfarming.drill.SeedDrills;
+import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import java.util.List;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
@@ -449,6 +451,28 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('L', Items.LEAD)
                 .unlockedBy("has_lead", has(Items.LEAD))
                 .unlockedBy("has_saddle", has(Items.SADDLE))
+                .save(output);
+
+        // A Seed Drill: a barrel for the seed box on a plank frame, sticks for the handles and iron for the furrow openers.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, SeedDrills.ITEM.get())
+                .pattern("S S")
+                .pattern("PBP")
+                .pattern("I I")
+                .define('S', Tags.Items.RODS_WOODEN)
+                .define('P', ItemTags.PLANKS)
+                .define('B', Tags.Items.BARRELS_WOODEN)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_seed_bag", has(ModRegistries.SEED_BAG.get()))
+                .unlockedBy("has_wheat_seeds", has(Items.WHEAT_SEEDS))
+                .save(output);
+
+        // A Farm Ledger: a book and quill to write in, with wheat and an egg for the crops and animals it keeps account of.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, FarmLedger.ITEM.get())
+                .requires(Items.WRITABLE_BOOK)
+                .requires(Tags.Items.CROPS_WHEAT)
+                .requires(Tags.Items.EGGS)
+                .unlockedBy("has_writable_book", has(Items.WRITABLE_BOOK))
+                .unlockedBy("has_almanac", has(ModRegistries.FARMERS_ALMANAC.get()))
                 .save(output);
 
         // A Farm Sign: any sign, and any seeds to show it's for a crop.

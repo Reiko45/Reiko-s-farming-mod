@@ -48,8 +48,8 @@ import net.minecraft.world.level.block.Block;
  */
 public final class AlmanacBook {
     /** The book screen's text area: 114 pixels wide, 14 lines tall. */
-    private static final int PAGE_WIDTH = 114;
-    private static final int PAGE_LINES = 14;
+    static final int PAGE_WIDTH = 114;
+    static final int PAGE_LINES = 14;
     private static final int INDEX_LINES_PER_PAGE = 12;
     private static final String KEY = "almanac.reikosfarming.";
 
@@ -167,6 +167,11 @@ public final class AlmanacBook {
         // right after the Fish Feeder, the other block for fish.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.cheese_press")) + 1, Component.translatable(KEY + "tools.ice_house"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_feeder")) + 1, Component.translatable(KEY + "tools.fish_trap"));
+
+        // The Seed Drill right before the tractor's Plow: the hand-pushed way to sow rows before there's a tractor. The Farm
+        // Ledger last: it keeps account of all of it.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.plow")), Component.translatable(KEY + "tools.seed_drill"));
+        tools.add(Component.translatable(KEY + "tools.farm_ledger"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
@@ -424,7 +429,7 @@ public final class AlmanacBook {
      * by a blank line; without, each starts on the next line (used for the crop pages, so each
      * crop fits on one page).
      */
-    private static List<Component> paginate(Font font, List<Component> paragraphs, boolean gaps) {
+    static List<Component> paginate(Font font, List<Component> paragraphs, boolean gaps) {
         List<Component> pages = new ArrayList<>();
         List<Component> current = new ArrayList<>();
         int lines = 0;
@@ -447,7 +452,7 @@ public final class AlmanacBook {
     }
 
     /** Paragraphs separated by a blank line. */
-    private static Component join(List<Component> paragraphs) {
+    static Component join(List<Component> paragraphs) {
         MutableComponent page = Component.empty();
         for (int i = 0; i < paragraphs.size(); i++) {
             if (i > 0) {
@@ -459,7 +464,7 @@ public final class AlmanacBook {
     }
 
     /** Lines with no gap between them. */
-    private static Component joinLines(List<Component> lines) {
+    static Component joinLines(List<Component> lines) {
         MutableComponent page = Component.empty();
         for (int i = 0; i < lines.size(); i++) {
             if (i > 0) {

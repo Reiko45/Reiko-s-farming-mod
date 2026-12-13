@@ -2,6 +2,9 @@ package io.github.reiko45.reikosfarming;
 
 import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.client.FarmBellRenderer;
+import io.github.reiko45.reikosfarming.client.SeedDrillModel;
+import io.github.reiko45.reikosfarming.client.SeedDrillRenderer;
+import io.github.reiko45.reikosfarming.drill.SeedDrills;
 import io.github.reiko45.reikosfarming.client.TurningBinRenderer;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import net.neoforged.neoforge.client.event.ModelEvent;
@@ -150,6 +153,12 @@ public final class ReikosFarmingClient {
         });
         // Drinks standing in an Ice Box, the catch in a Fish Trap, and what a chilled drink does.
         IceHouseClient.register(modEventBus);
+
+        // The Seed Drill's model, with the seeds in its box.
+        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
+                event.registerLayerDefinition(SeedDrillModel.LAYER, SeedDrillModel::createBodyLayer));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerEntityRenderer(SeedDrills.ENTITY.get(), SeedDrillRenderer::new));
     }
 
     /** A dyed piece's colour on its cloth (layer 0), and a Dye Vat's dye in its water, or the biome's water colour. */

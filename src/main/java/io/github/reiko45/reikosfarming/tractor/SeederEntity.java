@@ -128,11 +128,12 @@ public class SeederEntity extends StorageAttachmentEntity {
     }
 
     /**
-     * Sows {@code spot} with the first seeds in {@code container} that grow there. Returns true if it did, false if the
-     * driver may not plant there, or null if none of the seeds will grow there.
+     * Sows {@code spot} with the first seeds in {@code container} that grow there, as {@code driver}. Returns true if it
+     * did, false if the driver may not plant there, or null if none of the seeds will grow there. The hand-pushed
+     * {@link io.github.reiko45.reikosfarming.drill.SeedDrillEntity Seed Drill} sows the same way.
      */
     @Nullable
-    private static Boolean sowFrom(Container container, ServerLevel level, BlockPos spot, Player driver) {
+    public static Boolean sowFrom(Container container, ServerLevel level, BlockPos spot, Player driver) {
         for (int slot = 0; slot < container.getContainerSize(); slot++) {
             ItemStack seeds = container.getItem(slot);
             if (!canSow(seeds) || !(seeds.getItem() instanceof BlockItem seed)) {
