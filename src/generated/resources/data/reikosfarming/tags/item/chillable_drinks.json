@@ -261,6 +261,9 @@
       "id": "pamhc2foodextended:carrotjuiceitem",
       "required": false
     },
-    "#reikosfarming:liqueurs"
+    "#reikosfarming:liqueurs",
+    "reikosfarming:filled_mug",
+    "reikosfarming:filled_wine_glass",
+    "reikosfarming:filled_shot_glass"
   ]
 }

@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "north_east=false,north_west=false,south_east=false,south_west=false": {
+      "model": "reikosfarming:block/drinkware"
+    },
+    "north_east=false,north_west=false,south_east=false,south_west=true": {
+      "model": "reikosfarming:block/drinkware"
+    },
+    "north_east=false,north_west=false,south_east=true,south_west=false": {
+      "model": "reikosfarming:block/drinkware"
+    },
+    "north_east=false,north_west=false,south_east=true,south_west=true": {
+      "model": "reikosfarming:block/drinkware"
+    },
+    "north_east=false,north_west=true,south_east=false,south_west=false": {
+      "model": "reikosfarming:block/drinkware"
+    },
+    "north_east=false,north_west=true,south_east=false,south_west=true": {
+      "model": "reikosfarming:block/drinkware"
+    },
+    "north_east=false,north_west=true,south_east=true,south_west=false": {
+      "model": "reikosfarming:block/drinkware"
+    },
+    "north_east=false,north_west=true,south_east=true,south_west=true": {
+      "model": "reikosfarming:block/drinkware"
+    },
+    "north_east=true,north_west=false,south_east=false,south_west=false": {
+      "model": "reikosfarming:block/drinkware"
+    },
+    "north_east=true,north_west=false,south_east=false,south_west=true": {
+      "model": "reikosfarming:block/drinkware"
+    },
+    "north_east=true,north_west=false,south_east=true,south_west=false": {
+      "model": "reikosfarming:block/drinkware"
+    },
+    "north_east=true,north_west=false,south_east=true,south_west=true": {
+      "model": "reikosfarming:block/drinkware"
+    },
+    "north_east=true,north_west=true,south_east=false,south_west=false": {
+      "model": "reikosfarming:block/drinkware"
+    },
+    "north_east=true,north_west=true,south_east=false,south_west=true": {
+      "model": "reikosfarming:block/drinkware"
+    },
+    "north_east=true,north_west=true,south_east=true,south_west=false": {
+      "model": "reikosfarming:block/drinkware"
+    },
+    "north_east=true,north_west=true,south_east=true,south_west=true": {
+      "model": "reikosfarming:block/drinkware"
+    }
+  }
+}

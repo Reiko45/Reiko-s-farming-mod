@@ -12,6 +12,7 @@ import io.github.reiko45.reikosfarming.distillery.CopperStillBlock;
 import io.github.reiko45.reikosfarming.distillery.CopperStillBlockEntity;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
+import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import io.github.reiko45.reikosfarming.drinks.Tipsiness;
 import io.github.reiko45.reikosfarming.feature.Almanac;
 import io.github.reiko45.reikosfarming.feature.RightClickHarvest;
@@ -290,6 +291,15 @@ public final class FortifiedWineTests {
                     item.getId() + " should be a vermouth that racks");
             helper.assertTrue(Tipsiness.units(stack) == 2, item.getId() + " should be two units, got " + Tipsiness.units(stack));
         }
+
+        // They pour into glasses in their own colours: wine glasses for port, sherry, Madeira and vermouth, a shot glass for Absinthe.
+        for (var item : List.of(FortifiedWines.RUBY_PORT, FortifiedWines.AMONTILLADO, FortifiedWines.MADEIRA, FortifiedWines.SWEET_VERMOUTH)) {
+            helper.assertTrue(new ItemStack(item.get()).is(Drinkware.WINE_GLASS_DRINKS), item.getId() + " should pour into a Wine Glass");
+        }
+        helper.assertTrue(new ItemStack(FortifiedWines.ABSINTHE.get()).is(Drinkware.SHOT_GLASS_DRINKS), "Absinthe goes in a Shot Glass");
+        helper.assertTrue(Drinkware.colorOf(FortifiedWines.ABSINTHE.get()) == 0x6AB84A, "Absinthe is green in a glass");
+        helper.assertTrue(Drinkware.colorOf(FortifiedWines.FINO_SHERRY.get()) != Drinkware.colorOf(FortifiedWines.RUBY_PORT.get()),
+                "sherry and port have colours of their own");
         helper.succeed();
     }
 

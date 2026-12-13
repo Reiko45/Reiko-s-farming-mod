@@ -22,6 +22,10 @@ import io.github.reiko45.reikosfarming.caskwood.CaskWood;
 import io.github.reiko45.reikosfarming.distillery.DistillingRecipe;
 import io.github.reiko45.reikosfarming.cocktail.CocktailRecipe;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.drinkware.Drinkware;
+import io.github.reiko45.reikosfarming.drinkware.PourDrinkRecipe;
+import io.github.reiko45.reikosfarming.keg.Kegs;
+import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.liqueur.InfusingRecipe;
 import io.github.reiko45.reikosfarming.liqueur.LiqueurColor;
@@ -662,6 +666,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         drinks(output);
         liqueurs(output);
         cocktails(output);
+        kegsAndDrinkware(output);
         winery(output);
 
         // A leather bag tied with string.
@@ -2270,6 +2275,56 @@ public final class ModRecipeProvider extends RecipeProvider {
             LiqueurColor color, ItemLike liqueur) {
         output.accept(ReikosFarming.id("infusing/" + name), new InfusingRecipe(spirit, Ingredient.of(flavor), Optional.ofNullable(sweetener),
                 color, 0, new ItemStack(liqueur)), null);
+    }
+
+    /**
+     * The Keg, the Keg Tap, the Mug, Wine Glass and Shot Glass, and pouring a drink into its glass on a crafting grid
+     * ({@code reikosfarming:pour_drink}).
+     */
+    private static void kegsAndDrinkware(RecipeOutput output) {
+        // A steel keg: iron all round, with a copper coupler on top.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Kegs.KEG_ITEM.get())
+                .pattern("ICI")
+                .pattern("I I")
+                .pattern("III")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('C', Tags.Items.INGOTS_COPPER)
+                .unlockedBy("has_ale", has(Brewing.ALES))
+                .unlockedBy("has_wine", has(Fermentation.WINES))
+                .save(output);
+        // A copper tower with brass trim and a wooden handle.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Kegs.KEG_TAP_ITEM.get())
+                .pattern(" S ")
+                .pattern(" C ")
+                .pattern("NCN")
+                .define('S', Tags.Items.RODS_WOODEN)
+                .define('C', Tags.Items.INGOTS_COPPER)
+                .define('N', Tags.Items.NUGGETS_GOLD)
+                .unlockedBy("has_keg", has(Kegs.KEG_ITEM.get()))
+                .save(output);
+        // Mugs from glass blocks, the stemmed and little glasses from panes.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Drinkware.MUG.get(), 4)
+                .pattern("G G")
+                .pattern("GGG")
+                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .unlockedBy("has_ale", has(Brewing.ALES))
+                .unlockedBy("has_keg", has(Kegs.KEG_ITEM.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Drinkware.WINE_GLASS.get(), 4)
+                .pattern("P P")
+                .pattern(" P ")
+                .pattern(" P ")
+                .define('P', Tags.Items.GLASS_PANES_COLORLESS)
+                .unlockedBy("has_wine", has(Fermentation.WINES))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Drinkware.SHOT_GLASS.get(), 4)
+                .pattern("P P")
+                .pattern("PPP")
+                .define('P', Tags.Items.GLASS_PANES_COLORLESS)
+                .unlockedBy("has_spirit", has(Distilling.SPIRITS))
+                .unlockedBy("has_liqueur", has(Liqueurs.LIQUEURS))
+                .save(output);
+        SpecialRecipeBuilder.special(PourDrinkRecipe::new).save(output, ReikosFarming.id("pour_drink"));
     }
 
     /**

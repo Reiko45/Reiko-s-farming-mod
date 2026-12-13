@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#reikosfarming:mug_drinks",
+    "#reikosfarming:wines",
+    {
+      "id": "#reikosfarming:sakes",
+      "required": false
+    }
+  ]
+}

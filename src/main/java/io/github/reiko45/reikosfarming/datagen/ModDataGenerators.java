@@ -55,6 +55,7 @@ public final class ModDataGenerators {
                         new LootTableProvider.SubProviderEntry(ModFishTrapLootProvider::new, LootContextParamSets.CHEST)), lookup));
         generator.addProvider(event.includeServer(), new ModLootModifierProvider(output, lookup));
         generator.addProvider(event.includeServer(), new ModDataMapProvider(output, lookup));
+        generator.addProvider(event.includeServer(), new DrinkColorProvider(output, lookup));
 
         // The HarvestCraft Tag Fixes data pack.
         DataGenerator.PackGenerator tagFixes = generator.getBuiltinDatapack(

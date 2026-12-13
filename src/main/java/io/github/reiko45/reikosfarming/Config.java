@@ -906,6 +906,19 @@ public final class Config {
                     "the dark, at mushroomMaxLight or darker.")
             .defineInRange("kojiTrayTime", 2400, 1, 240000);
 
+    public static final ModConfigSpec.IntValue KEG_CAPACITY = BUILDER
+            .comment("How many servings (bottles' worth) of one beer, cider, mead, wine or sake a Keg holds. An Ale Cask holds 16.")
+            .defineInRange("kegCapacity", 32, 1, 1024);
+
+    public static final ModConfigSpec.IntValue KEG_TAP_REACH = BUILDER
+            .comment("How many blocks straight down a Keg Tap looks for the keg it pours from: 1 is only a keg right under it; 4 reaches",
+                    "through a Bar Counter and a floor into a cellar below.")
+            .defineInRange("kegTapReach", 4, 1, 16);
+
+    public static final ModConfigSpec.BooleanValue KEG_CHILLS = BUILDER
+            .comment("Whether a Keg kept cold (in a root cellar, a snowy biome, or with ice, snow or an Ice Box beside it) pours its",
+                    "drinks chilled, as if from an Ice Box.")
+            .define("kegChills", true);
     public static final ModConfigSpec.DoubleValue RARE_YEAST_SPEED = BUILDER
             .comment("How many times as fast a Fermentation Crock batch ferments with a rare yeast from the Barkeep (Champagne,",
                     "Distiller's or Heirloom Yeast) pitched into it. The yeast makes what it turns into better either way.")

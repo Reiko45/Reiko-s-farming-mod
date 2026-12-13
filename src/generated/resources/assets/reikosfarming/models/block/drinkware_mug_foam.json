@@ -1,0 +1,40 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#foam"
+        },
+        "east": {
+          "texture": "#foam"
+        },
+        "north": {
+          "texture": "#foam"
+        },
+        "south": {
+          "texture": "#foam"
+        },
+        "up": {
+          "texture": "#foam"
+        },
+        "west": {
+          "texture": "#foam"
+        }
+      },
+      "from": [
+        6,
+        5,
+        6
+      ],
+      "to": [
+        10,
+        5.75,
+        10
+      ]
+    }
+  ],
+  "textures": {
+    "foam": "reikosfarming:block/drinkware_foam",
+    "particle": "reikosfarming:block/drinkware_foam"
+  }
+}

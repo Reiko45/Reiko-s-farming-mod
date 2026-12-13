@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#reikosfarming:spirits",
+    "#reikosfarming:liqueurs",
+    {
+      "id": "#reikosfarming:sakes",
+      "required": false
+    }
+  ]
+}

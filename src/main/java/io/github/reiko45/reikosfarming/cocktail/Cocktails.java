@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.cocktail;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.cooking.DrinkItem;
+import io.github.reiko45.reikosfarming.drinkware.DrinkwareItem;
+import io.github.reiko45.reikosfarming.drinkware.DrinkwareKind;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.ArrayList;
 import java.util.List;
@@ -44,8 +46,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
 public final class Cocktails {
     // --- The glass and the counter
 
-    /** What cocktails are poured into, and what's left when one is drunk. */
-    public static final DeferredItem<Item> COCKTAIL_GLASS = ModRegistries.ITEMS.registerSimpleItem("cocktail_glass");
+    /** What cocktails are poured into, and what's left when one is drunk. It stands on a table like the other drinkware. */
+    public static final DeferredItem<DrinkwareItem> COCKTAIL_GLASS = ModRegistries.ITEMS.register("cocktail_glass",
+            () -> new DrinkwareItem(DrinkwareKind.COCKTAIL_GLASS, new Item.Properties()));
 
     public static final DeferredBlock<BarCounterBlock> BAR_COUNTER = ModRegistries.BLOCKS.register("bar_counter",
             () -> new BarCounterBlock(BlockBehaviour.Properties.of()

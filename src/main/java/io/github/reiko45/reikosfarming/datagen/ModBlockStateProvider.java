@@ -3,6 +3,9 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.cocktail.BarCounterBlock;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.drinkware.Drinkware;
+import io.github.reiko45.reikosfarming.keg.KegTapBlock;
+import io.github.reiko45.reikosfarming.keg.Kegs;
 import io.github.reiko45.reikosfarming.drinks.BottleRackBlock;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.liqueur.InfusionJarBlock;
@@ -432,6 +435,9 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         barCounter();
         riceCrop();
         kojiTray();
+        keg();
+        kegTap();
+        drinkware();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -3638,6 +3644,151 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .rotationY(yRotation(state.getValue(KojiTrayBlock.FACING)))
                 .build());
         simpleBlockItem(SakeBrewing.KOJI_TRAY.get(), looks.get(KojiTrayBlock.Look.KOJI));
+    }
+
+    /**
+     * Keg: a squat brushed-steel keg standing on end, with a darker rolling rim at the foot, two ribs around its middle, a
+     * chime around the top with hand holds, and a coupler in the middle of the top for the beer line.
+     */
+    private void keg() {
+        var keg = models().getBuilder("keg")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/keg_side"))
+                .texture("side", modLoc("block/keg_side"))
+                .texture("top", modLoc("block/keg_top"))
+                .texture("rim", modLoc("block/keg_rim"))
+                .texture("coupler", mcLoc("block/copper_block"))
+                .renderType("cutout");
+        keg.element().from(2, 1, 2).to(14, 15, 14)
+                .allFaces((side, face) -> face.texture(side.getAxis().isVertical() ? "#top" : "#side"))
+                .end();
+        box(keg, 1.5F, 0, 1.5F, 14.5F, 1.5F, 14.5F, "#rim");
+        for (float y : new float[] {5, 10}) {
+            box(keg, 1.75F, y, 1.75F, 14.25F, y + 1, 14.25F, "#rim");
+        }
+        // The chime: a ring of steel around the top, open in the middle.
+        box(keg, 1.5F, 14.5F, 1.5F, 14.5F, 16, 3, "#rim");
+        box(keg, 1.5F, 14.5F, 13, 14.5F, 16, 14.5F, "#rim");
+        box(keg, 1.5F, 14.5F, 3, 3, 16, 13, "#rim");
+        box(keg, 13, 14.5F, 3, 14.5F, 16, 13, "#rim");
+        // The coupler the beer line screws onto.
+        box(keg, 6.5F, 15, 6.5F, 9.5F, 15.75F, 9.5F, "#coupler");
+        box(keg, 7.25F, 15.75F, 7.25F, 8.75F, 16, 8.75F, "#coupler");
+        simpleBlockWithItem(Kegs.KEG.get(), keg);
+    }
+
+    /**
+     * Keg Tap: a brass beer tower on a round foot, a spout reaching out toward the bartender, and a tall dark wooden handle on
+     * top that tips forward while it pours. The item is a flat picture.
+     */
+    private void kegTap() {
+        ModelFile closed = kegTapModel("keg_tap", false);
+        ModelFile open = kegTapModel("keg_tap_open", true);
+        getVariantBuilder(Kegs.KEG_TAP.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(KegTapBlock.OPEN) ? open : closed)
+                .rotationY(yRotation(state.getValue(KegTapBlock.FACING)))
+                .build());
+    }
+
+    private ModelFile kegTapModel(String name, boolean open) {
+        var tap = models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/keg_tap_brass"))
+                .texture("brass", modLoc("block/keg_tap_brass"))
+                .texture("handle", mcLoc("block/dark_oak_log"))
+                .texture("handle_top", mcLoc("block/dark_oak_log_top"))
+                .renderType("cutout");
+        box(tap, 5, 0, 5, 11, 1, 11, "#brass");
+        box(tap, 6.5F, 1, 6.5F, 9.5F, 11, 9.5F, "#brass");
+        // The spout, out toward the bartender (north, before turning), and its nozzle pointing down.
+        box(tap, 7, 8, 4, 9, 9.5F, 6.5F, "#brass");
+        box(tap, 7.25F, 6.5F, 4.25F, 8.75F, 8, 5.75F, "#brass");
+        // A brass collar, then the wooden handle, tipped toward the spout while it pours.
+        box(tap, 7, 11, 7, 9, 12, 9, "#brass");
+        tap.element().from(7.25F, 12, 7.25F).to(8.75F, 17.5F, 8.75F)
+                .allFaces((side, face) -> face.texture(side.getAxis().isVertical() ? "#handle_top" : "#handle"))
+                .rotation().origin(8, 12, 8).axis(Direction.Axis.X).angle(open ? 45.0F : 0.0F).end()
+                .end();
+        return tap;
+    }
+
+    /**
+     * Drinkware: the glasses that stand on a table, drawn one at a time by {@code DrinkwareRenderer}. The block's own model is
+     * empty but for its breaking particles. Each glass model is centred on the middle of the block (the renderer moves it into its
+     * corner) and has a liquid model to go inside it, tinted with the drink: a glass Mug with a handle (and a head of foam for
+     * beer), a Wine Glass on a tall stem, a heavy little Shot Glass and a Cocktail Glass.
+     */
+    private void drinkware() {
+        var particles = models().getBuilder("drinkware").texture("particle", modLoc("block/drinkware_glass"));
+        getVariantBuilder(Drinkware.DRINKWARE.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(particles).build());
+
+        // The mug: an open glass body, thick at the bottom, with a handle on its right.
+        var mug = glassModel("drinkware_mug");
+        glassWalls(mug, 5.5F, 0, 5.5F, 10.5F, 6, 10.5F);
+        looseBox(mug, 6, 0, 6, 10, 0.75F, 10, "#glass");
+        looseBox(mug, 10.5F, 1.25F, 7.5F, 12, 2.25F, 8.5F, "#glass");
+        looseBox(mug, 10.5F, 4, 7.5F, 12, 5, 8.5F, "#glass");
+        looseBox(mug, 12, 1.25F, 7.5F, 13, 5, 8.5F, "#glass");
+        liquidModel("drinkware_mug_liquid", 6, 0.75F, 6, 10, 5, 10);
+        models().getBuilder("drinkware_mug_foam")
+                .texture("particle", modLoc("block/drinkware_foam"))
+                .texture("foam", modLoc("block/drinkware_foam"))
+                .element().from(6, 5, 6).to(10, 5.75F, 10)
+                .allFaces((side, face) -> face.texture("#foam"))
+                .end();
+
+        // The wine glass: a foot, a stem and a bowl.
+        var wine = glassModel("drinkware_wine_glass");
+        looseBox(wine, 6, 0, 6, 10, 0.5F, 10, "#glass");
+        looseBox(wine, 7.5F, 0.5F, 7.5F, 8.5F, 4, 8.5F, "#glass");
+        looseBox(wine, 6.5F, 4, 6.5F, 9.5F, 4.5F, 9.5F, "#glass");
+        glassWalls(wine, 6, 4.5F, 6, 10, 8.5F, 10);
+        liquidModel("drinkware_wine_glass_liquid", 6.5F, 4.5F, 6.5F, 9.5F, 6.5F, 9.5F);
+
+        // The shot glass: short, with a thick base.
+        var shot = glassModel("drinkware_shot_glass");
+        looseBox(shot, 6.5F, 0, 6.5F, 9.5F, 1, 9.5F, "#glass");
+        glassWalls(shot, 6.5F, 1, 6.5F, 9.5F, 3, 9.5F);
+        liquidModel("drinkware_shot_glass_liquid", 7, 1, 7, 9, 2.5F, 9);
+
+        // The cocktail glass: a foot, a stem and a wide bowl stepping out to the rim.
+        var cocktail = glassModel("drinkware_cocktail_glass");
+        looseBox(cocktail, 6, 0, 6, 10, 0.5F, 10, "#glass");
+        looseBox(cocktail, 7.5F, 0.5F, 7.5F, 8.5F, 3.5F, 8.5F, "#glass");
+        looseBox(cocktail, 7, 3.5F, 7, 9, 4, 9, "#glass");
+        glassWalls(cocktail, 6.5F, 4, 6.5F, 9.5F, 5, 9.5F);
+        glassWalls(cocktail, 5.5F, 5, 5.5F, 10.5F, 6, 10.5F);
+        var cocktailLiquid = liquidModel("drinkware_cocktail_glass_liquid", 7, 4, 7, 9, 5, 9);
+        cocktailLiquid.element().from(6, 5, 6).to(10, 5.75F, 10)
+                .allFaces((side, face) -> face.texture("#liquid").tintindex(0))
+                .end();
+    }
+
+    private BlockModelBuilder glassModel(String name) {
+        return models().getBuilder(name)
+                .texture("particle", modLoc("block/drinkware_glass"))
+                .texture("glass", modLoc("block/drinkware_glass"))
+                .renderType("translucent");
+    }
+
+    /** The four walls of an open glass, a quarter of a pixel thick, with nothing across the top or the bottom. */
+    private static void glassWalls(BlockModelBuilder model, float x1, float y1, float z1, float x2, float y2, float z2) {
+        float t = 0.25F;
+        looseBox(model, x1, y1, z1, x2, y2, z1 + t, "#glass");
+        looseBox(model, x1, y1, z2 - t, x2, y2, z2, "#glass");
+        looseBox(model, x1, y1, z1 + t, x1 + t, y2, z2 - t, "#glass");
+        looseBox(model, x2 - t, y1, z1 + t, x2, y2, z2 - t, "#glass");
+    }
+
+    /** What's poured in a glass: a box tinted with the drink's colour ({@code tintindex} 0). */
+    private BlockModelBuilder liquidModel(String name, float x1, float y1, float z1, float x2, float y2, float z2) {
+        var liquid = models().getBuilder(name)
+                .texture("particle", modLoc("block/drinkware_liquid"))
+                .texture("liquid", modLoc("block/drinkware_liquid"));
+        liquid.element().from(x1, y1, z1).to(x2, y2, z2)
+                .allFaces((side, face) -> face.texture("#liquid").tintindex(0))
+                .end();
+        return liquid;
     }
 
     private static int yRotation(Direction side) {

@@ -34,6 +34,8 @@ import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.drinkware.Drinkware;
+import io.github.reiko45.reikosfarming.keg.Kegs;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import com.google.common.collect.ImmutableSet;
@@ -675,6 +677,11 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Vineyard.GREEN_GRAPE_JUICE) + 1, Winery.JUICES);
         items.addAll(items.indexOf(Fermentation.WHITE_WINE) + 1, Winery.CIDER_GOODS);
         items.addAll(items.indexOf(Fermentation.WHITE_WINE) + 1, Winery.WINES);
+        // The Keg and Keg Tap right after the Bar Counter, and the Mug, Wine Glass and Shot Glass (empty, then full) right after
+        // the Cocktail Glass.
+        items.addAll(items.indexOf(Cocktails.BAR_COUNTER_ITEM) + 1, Kegs.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Cocktails.COCKTAIL_GLASS) + 1, Drinkware.FILLED);
+        items.addAll(items.indexOf(Cocktails.COCKTAIL_GLASS) + 1, Drinkware.GLASSES);
         // The Barkeep's rare yeasts right after the Lager Yeast.
         items.addAll(items.indexOf(Brewing.LAGER_YEAST) + 1, Tavern.RARE_YEASTS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
@@ -686,7 +693,7 @@ public final class ModRegistries {
                     .title(Component.translatable("itemGroup.reikosfarming"))
                     .icon(() -> new ItemStack(IRON_SICKLE.get()))
                     .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
-                    .displayItems((parameters, output) -> creativeTabItems().forEach(output::accept))
+                    .displayItems((parameters, output) -> creativeTabItems().forEach(item -> output.accept(Drinkware.example(item.get()))))
                     .build());
 
     public static void register(IEventBus modEventBus) {
@@ -763,6 +770,8 @@ public final class ModRegistries {
         Cocktails.register(modEventBus);
         SakeBrewing.register(modEventBus);
         Winery.bootstrap();
+        Kegs.register(modEventBus);
+        Drinkware.register(modEventBus);
         Tavern.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
