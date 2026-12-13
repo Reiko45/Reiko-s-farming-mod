@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/orangejuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:orange_wine"
+  },
+  "time": 4800
+}

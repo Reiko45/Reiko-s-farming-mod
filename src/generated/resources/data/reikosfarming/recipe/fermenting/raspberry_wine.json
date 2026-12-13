@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/raspberryjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:raspberry_wine"
+  },
+  "time": 4800
+}

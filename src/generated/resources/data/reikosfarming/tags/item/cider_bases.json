@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:juices/applejuice",
+    {
+      "id": "pamhc2foodextended:applecideritem",
+      "required": false
+    }
+  ]
+}

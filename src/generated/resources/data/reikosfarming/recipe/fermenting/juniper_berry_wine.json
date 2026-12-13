@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/juniperberryjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:juniper_berry_wine"
+  },
+  "time": 4800
+}

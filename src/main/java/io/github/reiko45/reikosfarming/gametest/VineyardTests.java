@@ -12,6 +12,7 @@ import io.github.reiko45.reikosfarming.vineyard.VineKind;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.vineyard.WinePressBlock;
 import io.github.reiko45.reikosfarming.vineyard.WinePressBlockEntity;
+import io.github.reiko45.reikosfarming.winery.Winery;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -317,13 +318,12 @@ public final class VineyardTests {
         helper.assertTrue(recipes.byKey(ReikosFarming.id("pressing/grape_juice_harvestcraft")).isPresent() == foodExtended,
                 "the HarvestCraft grape juice recipe should only be there with Food Extended");
 
-        if (HarvestCraftCompat.isLoaded(HarvestCraftCompat.FOOD_CORE)) {
-            press.addFruit(new ItemStack(Items.APPLE, FRUIT_PER_BATCH));
-            pressBatch(helper, press);
-            assertJuice(helper, press.getJuice(), harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "applejuiceitem"));
-        } else {
-            helper.assertFalse(press.canPress(new ItemStack(Items.APPLE)), "apples only press with HarvestCraft 2 Food Core");
-        }
+        // Apples press into Food Core's apple juice, or without it into the winery's own (see WineryTests), never both.
+        press.addFruit(new ItemStack(Items.APPLE, FRUIT_PER_BATCH));
+        pressBatch(helper, press);
+        assertJuice(helper, press.getJuice(), HarvestCraftCompat.isLoaded(HarvestCraftCompat.FOOD_CORE)
+                ? harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "applejuiceitem")
+                : Winery.APPLE_JUICE.get());
         if (foodExtended) {
             press.takeAll();
             Item orange = harvestCraftItem(HarvestCraftCompat.TREES, "orangeitem");

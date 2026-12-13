@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/cherryjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:cherry_wine"
+  },
+  "time": 4800
+}

@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/cranberryjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:cranberry_wine"
+  },
+  "time": 4800
+}

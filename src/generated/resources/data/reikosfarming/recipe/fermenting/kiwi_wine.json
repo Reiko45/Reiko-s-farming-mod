@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/kiwijuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:kiwi_wine"
+  },
+  "time": 4800
+}

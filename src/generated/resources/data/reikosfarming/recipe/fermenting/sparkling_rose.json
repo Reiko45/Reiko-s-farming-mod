@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "item": "reikosfarming:rose_wine"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:sparkling_rose"
+  },
+  "seasoning": {
+    "tag": "reikosfarming:sparkling_sweeteners"
+  },
+  "time": 4800
+}

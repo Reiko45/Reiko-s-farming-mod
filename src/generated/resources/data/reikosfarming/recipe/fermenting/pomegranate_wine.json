@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/pomegranatejuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:pomegranate_wine"
+  },
+  "time": 4800
+}

@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/sweetberryjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:sweet_berry_wine"
+  },
+  "time": 4800
+}

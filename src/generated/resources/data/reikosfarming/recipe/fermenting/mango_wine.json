@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/mangojuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:mango_wine"
+  },
+  "time": 4800
+}

@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/durianjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:durian_wine"
+  },
+  "time": 4800
+}

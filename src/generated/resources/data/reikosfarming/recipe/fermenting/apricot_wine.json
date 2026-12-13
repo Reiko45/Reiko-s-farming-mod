@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:juices/apricotjuice"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:apricot_wine"
+  },
+  "time": 4800
+}

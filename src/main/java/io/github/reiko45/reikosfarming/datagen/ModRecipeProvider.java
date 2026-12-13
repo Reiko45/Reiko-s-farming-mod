@@ -128,6 +128,7 @@ import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
 import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.canning.CanningRecipe;
 import io.github.reiko45.reikosfarming.pantry.Pantry;
+import io.github.reiko45.reikosfarming.winery.Winery;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
@@ -656,6 +657,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         drinks(output);
         liqueurs(output);
         cocktails(output);
+        winery(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -2496,6 +2498,45 @@ public final class ModRecipeProvider extends RecipeProvider {
             ItemLike result) {
         output.accept(ReikosFarming.id("fermenting/" + name),
                 new FermentingRecipe(ingredient, Optional.ofNullable(seasoning), brine, time, new ItemStack(result)), null);
+    }
+
+    /**
+     * The winery, all from the Fermentation Crock: Rosé, Sparkling Wine and Sparkling Rosé, a fruit wine from every juice the
+     * Wine Press makes, Hard Cider and Perry. And the juices the press makes from vanilla's fruit (and HarvestCraft 2 Trees'
+     * pears) when HarvestCraft 2 doesn't make its own of them, so there's only one of each.
+     */
+    private static void winery(RecipeOutput output) {
+        var foodCoreLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        RecipeOutput foodCore = output.withConditions(foodCoreLoaded);
+        RecipeOutput noFoodCore = output.withConditions(new NotCondition(foodCoreLoaded));
+        RecipeOutput noFoodExtended = output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED)));
+        // Food Core presses vanilla's fruit into its juices (see vineyard), Food Extended pears into its pear juice.
+        press(noFoodCore, "apple_juice_no_harvestcraft", Ingredient.of(Items.APPLE), Winery.APPLE_JUICE.get());
+        press(noFoodCore, "sweet_berry_juice_no_harvestcraft", Ingredient.of(Items.SWEET_BERRIES), Winery.SWEET_BERRY_JUICE.get());
+        press(noFoodCore, "glow_berry_juice_no_harvestcraft", Ingredient.of(Items.GLOW_BERRIES), Winery.GLOW_BERRY_JUICE.get());
+        press(noFoodCore, "melon_juice_no_harvestcraft", Ingredient.of(Items.MELON_SLICE), Winery.MELON_JUICE.get());
+        press(noFoodExtended, "pear_juice_no_harvestcraft", Ingredient.of(ModTags.Items.fruit("pear")), Winery.PEAR_JUICE.get());
+
+        // Green grape juice steeped with a red grape (the seasoning) blushes into Rosé; without one it makes White Wine.
+        ferment(output, "rose_wine", Ingredient.of(commonTag("juices/greengrapejuice")), Ingredient.of(ModTags.Items.crop("grape")),
+                false, WINE_TIME, Winery.ROSE_WINE.get());
+        // White Wine or Rosé with a sugar ferments again into bubbles; without one it would only sour into vinegar.
+        Ingredient sugar = Ingredient.of(Winery.SPARKLING_SWEETENERS);
+        ferment(output, "sparkling_wine", Ingredient.of(Fermentation.WHITE_WINE.get()), sugar, false, WINE_TIME,
+                Winery.SPARKLING_WINE.get());
+        ferment(output, "sparkling_rose", Ingredient.of(Winery.ROSE_WINE.get()), sugar, false, WINE_TIME, Winery.SPARKLING_ROSE.get());
+        // Apple juice (or HarvestCraft's sweet Apple Cider) ferments into Hard Cider, pear juice into Perry.
+        ferment(output, "cider", Ingredient.of(Winery.CIDER_BASES), null, false, WINE_TIME, Winery.CIDER.get());
+        ferment(output, "perry", Ingredient.of(commonTag("juices/pearjuice")), null, false, WINE_TIME, Winery.PERRY.get());
+        // Every other juice ferments into its fruit wine. The tags are HarvestCraft's, so any mod's juice of that fruit works.
+        for (Winery.FruitWine wine : Winery.FRUIT_WINES) {
+            ferment(output, wine.name() + "_wine", Ingredient.of(wine.juiceTag()), null, false, WINE_TIME, wine.item().get());
+        }
+        // Cider and perry sour into vinegar if they ferment again, like wine: HarvestCraft's vinegar with Food Core.
+        Ingredient ciders = Ingredient.of(Winery.CIDERS);
+        ferment(noFoodCore, "vinegar_from_cider", ciders, null, false, VEGETABLE_TIME, Fermentation.VINEGAR.get());
+        ferment(foodCore, "vinegar_from_cider_harvestcraft", ciders, null, false, VEGETABLE_TIME,
+                harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "vinegaritem"));
     }
 
     /**
