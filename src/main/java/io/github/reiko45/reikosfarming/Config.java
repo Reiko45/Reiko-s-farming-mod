@@ -589,6 +589,30 @@ public final class Config {
             .comment("How far a duck looks for crops with bugs on them to eat the bugs off, in blocks.")
             .defineInRange("duckPestRadius", 8, 2, 16);
 
+    public static final ModConfigSpec.IntValue PASTA_MAKER_TIME = BUILDER
+            .comment("Ticks a Pasta Maker takes to roll and cut one batch (a flour and an egg into two Pasta or two Noodles) with a",
+                    "Windmill or Water Wheel turning it at full speed, like a Cane Press.")
+            .defineInRange("pastaMakerTime", 100, 1, 6000);
+
+    public static final ModConfigSpec.IntValue PASTA_MAKER_HAND_TURNS = BUILDER
+            .comment("Right-clicks on its crank it takes to roll one batch in a Pasta Maker by hand.")
+            .defineInRange("pastaMakerHandTurns", 4, 1, 64);
+
+    public static final ModConfigSpec.IntValue OVEN_BATCH_SIZE = BUILDER
+            .comment("The most a Bakery Oven bakes in one batch: eight loaves from eight Dough, say. Every batch takes the same time,",
+                    "however much is in it.")
+            .defineInRange("ovenBatchSize", 8, 1, 64);
+
+    public static final ModConfigSpec.IntValue OVEN_BAKE_TIME = BUILDER
+            .comment("Ticks a Bakery Oven takes to bake a batch of something HarvestCraft 2 crafts with its bakeware. The oven's own",
+                    "recipes set their own times: bread 30 seconds, pies 40, cakes a minute.")
+            .defineInRange("ovenBakeTime", 800, 20, 32000);
+
+    public static final ModConfigSpec.BooleanValue OVEN_BAKEWARE_RECIPES = BUILDER
+            .comment("Whether a Bakery Oven bakes everything HarvestCraft 2 crafts with its bakeware (pies, cakes, breads, muffins,",
+                    "pizzas and roasts), from the same ingredients without the bakeware.")
+            .define("ovenBakewareRecipes", true);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

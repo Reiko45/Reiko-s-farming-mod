@@ -1,5 +1,10 @@
 package io.github.reiko45.reikosfarming;
 
+import io.github.reiko45.reikosfarming.bakery.Bakery;
+import io.github.reiko45.reikosfarming.bakery.OvenRecipes;
+import io.github.reiko45.reikosfarming.client.BakeryOvenRenderer;
+import io.github.reiko45.reikosfarming.client.BakeryOvenScreen;
+import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.client.FarmBellRenderer;
 import io.github.reiko45.reikosfarming.client.TurningBinRenderer;
@@ -130,6 +135,11 @@ public final class ReikosFarmingClient {
         });
         // The Seed Vault's screen.
         modEventBus.addListener((RegisterMenuScreensEvent event) -> event.register(SeedVaults.MENU.get(), SeedVaultScreen::new));
+        // The Bakery Oven's screen, the batch drawn on its hearth, and what it bakes gathered again when the recipes change.
+        modEventBus.addListener((RegisterMenuScreensEvent event) -> event.register(Bakery.BAKERY_OVEN_MENU.get(), BakeryOvenScreen::new));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerBlockEntityRenderer(Bakery.BAKERY_OVEN_BLOCK_ENTITY.get(), BakeryOvenRenderer::new));
+        NeoForge.EVENT_BUS.addListener((RecipesUpdatedEvent event) -> OvenRecipes.forget());
         // The Spore Jar shows which spores it holds.
         modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(ReikosFarmingClient::registerItemProperties));
         // Compost Tea is see-through like water.

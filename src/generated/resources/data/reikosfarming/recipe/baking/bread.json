@@ -1,0 +1,12 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:dough"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:bread"
+  }
+}

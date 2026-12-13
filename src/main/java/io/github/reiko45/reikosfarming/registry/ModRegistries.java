@@ -5,6 +5,8 @@ import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
+import io.github.reiko45.reikosfarming.pasta.PastaMaking;
+import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
@@ -551,6 +553,12 @@ public final class ModRegistries {
         items.addAll(Ducks.GOODS);
         // The Farm Wagon right after the Farm Trailer: the horse-drawn way to haul crates before there's a tractor.
         items.add(items.indexOf(FarmTrailers.ITEM) + 1, FarmWagons.ITEM);
+        // The Pasta Maker right after the Cane Press (a windmill turns it the same way), and the Bakery Oven right after the
+        // Smokehouse. The pasta, dough and batter and what they cook and bake into at the end with the other food.
+        items.addAll(items.indexOf(CanePressing.CANE_PRESS_ITEM) + 1, PastaMaking.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Smokehouse.SMOKEHOUSE_ITEM) + 1, Bakery.BLOCK_ITEMS);
+        items.addAll(PastaMaking.GOODS);
+        items.addAll(Bakery.GOODS);
         return items;
     }
 
@@ -607,6 +615,8 @@ public final class ModRegistries {
         HerbDrying.register(modEventBus);
         Ducks.register(modEventBus);
         AnimalCare.register(modEventBus);
+        PastaMaking.register(modEventBus);
+        Bakery.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
