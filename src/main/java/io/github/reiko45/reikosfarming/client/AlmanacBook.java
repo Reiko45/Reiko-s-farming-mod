@@ -153,6 +153,10 @@ public final class AlmanacBook {
         // Ducks and their Duck House right after the Incubator their eggs hatch in, and animal care after them.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.incubator")) + 1,
                 List.of(Component.translatable(KEY + "tools.ducks"), Component.translatable(KEY + "tools.animal_care")));
+        // The Farm Wagon right after the Farm Trailer: the horse-drawn way to haul crates before there's a tractor.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_trailer")) + 1, Component.translatable(KEY + "tools.farm_wagon"));
+        // The Water Wheel right after the Windmill: the other way to turn a mill or a press.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.windmill")) + 1, Component.translatable(KEY + "tools.water_wheel"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

@@ -16,6 +16,7 @@ import net.minecraft.util.FastColor;
 import net.minecraft.world.item.DyeColor;
 import io.github.reiko45.reikosfarming.client.DryingRackRenderer;
 import io.github.reiko45.reikosfarming.client.SmokehouseRenderer;
+import io.github.reiko45.reikosfarming.client.WaterWheelRenderer;
 import io.github.reiko45.reikosfarming.client.WindmillRenderer;
 import io.github.reiko45.reikosfarming.mill.Milling;
 import io.github.reiko45.reikosfarming.client.DuckModel;
@@ -120,9 +121,11 @@ public final class ReikosFarmingClient {
             event.register(TurningBinRenderer.DRUM);
             event.register(FarmBellRenderer.BELL);
         });
-        // The Windmill's sails.
-        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
-                event.registerLayerDefinition(WindmillRenderer.LAYER, WindmillRenderer::createLayer));
+        // The Windmill's sails, and the Water Wheel.
+        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> {
+            event.registerLayerDefinition(WindmillRenderer.LAYER, WindmillRenderer::createLayer);
+            event.registerLayerDefinition(WaterWheelRenderer.LAYER, WaterWheelRenderer::createLayer);
+        });
         // The Seed Vault's screen.
         modEventBus.addListener((RegisterMenuScreensEvent event) -> event.register(SeedVaults.MENU.get(), SeedVaultScreen::new));
         // The Spore Jar shows which spores it holds.
@@ -232,8 +235,9 @@ public final class ReikosFarmingClient {
         event.registerBlockEntityRenderer(Smokehouse.SMOKEHOUSE_BLOCK_ENTITY.get(), SmokehouseRenderer::new);
         // Writes what's planted, and how ripe it is, on a Farm Sign's board.
         event.registerBlockEntityRenderer(FarmSigns.BLOCK_ENTITY.get(), FarmSignRenderer::new);
-        // Turns a Windmill's sails in the wind.
+        // Turns a Windmill's sails in the wind, and a Water Wheel in the stream.
         event.registerBlockEntityRenderer(Milling.WINDMILL_BLOCK_ENTITY.get(), WindmillRenderer::new);
+        event.registerBlockEntityRenderer(Milling.WATER_WHEEL_BLOCK_ENTITY.get(), WaterWheelRenderer::new);
         // Turns a Turning Bin's drum, and swings a Farm Bell after it's rung.
         event.registerBlockEntityRenderer(Composting.TURNING_BIN_BLOCK_ENTITY.get(), TurningBinRenderer::new);
         event.registerBlockEntityRenderer(FarmBells.FARM_BELL_BLOCK_ENTITY.get(), FarmBellRenderer::new);

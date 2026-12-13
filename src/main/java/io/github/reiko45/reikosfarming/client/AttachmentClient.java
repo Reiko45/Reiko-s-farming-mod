@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tractor.AttachmentControls;
 import io.github.reiko45.reikosfarming.tractor.AttachmentEntity;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
+import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -40,6 +41,7 @@ public final class AttachmentClient {
         event.registerLayerDefinition(UpgradeModel.FRONT_TANK, UpgradeModel::createFrontTankLayer);
         event.registerLayerDefinition(UpgradeModel.TOOLBOX, UpgradeModel::createToolboxLayer);
         event.registerLayerDefinition(FarmTrailerModel.LAYER, FarmTrailerModel::createBodyLayer);
+        event.registerLayerDefinition(FarmWagonModel.LAYER, FarmWagonModel::createBodyLayer);
         event.registerLayerDefinition(CabModel.LAYER, CabModel::createBodyLayer);
         event.registerLayerDefinition(WorkLightsModel.LAYER, WorkLightsModel::createBodyLayer);
     }
@@ -56,6 +58,7 @@ public final class AttachmentClient {
         event.registerEntityRenderer(TractorUpgrades.TOOLBOX_ENTITY.get(), context -> new UpgradeRenderer<>(context,
                 new UpgradeModel(context.bakeLayer(UpgradeModel.TOOLBOX)), ReikosFarming.id("textures/entity/tractor_toolbox.png")));
         event.registerEntityRenderer(FarmTrailers.ENTITY.get(), FarmTrailerRenderer::new);
+        event.registerEntityRenderer(FarmWagons.ENTITY.get(), FarmWagonRenderer::new);
         event.registerEntityRenderer(TractorUpgrades.CAB_ENTITY.get(), RoofUpgradeRenderers.Cab::new);
         event.registerEntityRenderer(TractorUpgrades.WORK_LIGHTS_ENTITY.get(), RoofUpgradeRenderers.WorkLights::new);
     }
