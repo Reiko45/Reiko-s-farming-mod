@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import java.util.List;
 import java.util.Locale;
 import io.github.reiko45.reikosfarming.sake.SakeBrewing;
+import io.github.reiko45.reikosfarming.tavern.RareYeast;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -211,6 +212,22 @@ public class AleCaskBlock extends BaseEntityBlock {
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
+        RareYeast rareYeast = RareYeast.of(stack);
+        if (rareYeast != null) {
+            if (!level.isClientSide()) {
+                RareYeast.Pitch pitch = cask.pitchRareYeast(rareYeast);
+                Component yeastName = new ItemStack(rareYeast.item()).getHoverName();
+                if (pitch == RareYeast.Pitch.PITCHED) {
+                    stack.consume(1, player);
+                    level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.6F, 1.3F);
+                    player.displayClientMessage(Component.translatable(key + "rare_yeast.pitched", yeastName, name(cask.getBrew().young())), true);
+                } else {
+                    player.displayClientMessage(Component.translatable(key + "rare_yeast." + pitch.name().toLowerCase(Locale.ROOT), yeastName),
+                            true);
+                }
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
         if (stack.is(Items.GLASS_BOTTLE)) {
             if (!level.isClientSide()) {
                 ItemStack drawn = cask.drawOff();
@@ -267,6 +284,9 @@ public class AleCaskBlock extends BaseEntityBlock {
             if (cask.getStage() == Stage.FERMENTING && brew.isBeer() && !cask.isPitched()) {
                 status = status.copy().append(" ").append(Component.translatable(key + "wild_yeast"));
             }
+        }
+        if (cask.getYeastSteps() > 0 && cask.getStage() != Stage.EMPTY) {
+            status = status.copy().append(" ").append(Component.translatable(key + "rare_yeast.better." + cask.getYeastSteps()));
         }
         int yeast = cask.getBrewersYeast() + cask.getLagerYeast();
         if (yeast > 0) {

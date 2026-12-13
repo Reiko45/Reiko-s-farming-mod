@@ -222,6 +222,9 @@ public final class AlmanacBook {
         // Barrel woods, absinthe and the fortified wines right after tequila: more from the still and the casks.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.tequila")) + 1, List.of(Component.translatable(KEY + "tools.barrel_woods"),
                 Component.translatable(KEY + "tools.absinthe"), Component.translatable(KEY + "tools.fortified_wines")));
+        // The Barkeep and the rare yeasts they sell, and hangovers, right after cocktails: the tavern end of the drinks.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.cocktails")) + 1,
+                List.of(Component.translatable(KEY + "tools.barkeep"), Component.translatable(KEY + "tools.hangovers")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

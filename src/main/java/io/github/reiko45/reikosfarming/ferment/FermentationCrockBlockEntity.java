@@ -4,9 +4,11 @@ import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
+import io.github.reiko45.reikosfarming.tavern.RareYeast;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -34,6 +36,10 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * brine. While there's something that ferments (and the brine it needs) the crock wears its lid;
  * once the {@link FermentingRecipe}'s time has passed (half that in a dark cellar) the whole batch
  * has turned, and stays in the crock until it's taken out.
+ *
+ * <p>A {@link RareYeast rare yeast} from the Barkeep can be pitched into a batch it suits: the batch
+ * ferments faster, and turns into something a quality step or two better. The yeast is used up when
+ * the batch is done, and comes back out if the batch is taken out before then.
  */
 public class FermentationCrockBlockEntity extends BlockEntity {
     public static final int CONTENTS = 0;
@@ -69,6 +75,9 @@ public class FermentationCrockBlockEntity extends BlockEntity {
     private float progress;
     /** Whether the contents are what the batch fermented into, waiting to be taken out. */
     private boolean finished;
+    /** The rare yeast pitched into this batch, if any. */
+    @Nullable
+    private RareYeast yeast;
     private int clock;
 
     public FermentationCrockBlockEntity(BlockPos pos, BlockState state) {
@@ -101,6 +110,12 @@ public class FermentationCrockBlockEntity extends BlockEntity {
 
     public boolean isFinished() {
         return finished;
+    }
+
+    /** The rare yeast pitched into the batch, or null for none. */
+    @Nullable
+    public RareYeast getYeast() {
+        return yeast;
     }
 
     public static int capacity() {
@@ -221,10 +236,51 @@ public class FermentationCrockBlockEntity extends BlockEntity {
                 taken.add(stack);
             }
         }
+        ItemStack yeastBack = takeYeast();
+        if (!yeastBack.isEmpty()) {
+            taken.add(yeastBack);
+        }
         progress = 0;
         finished = false;
         changed();
         return taken;
+    }
+
+    // --- Rare yeasts
+
+    /**
+     * Pitches {@code rareYeast} into the batch, if there is one fermenting that it suits and none was pitched yet. The caller
+     * takes the yeast from the player when it {@link RareYeast.Pitch#PITCHED went in}.
+     */
+    public RareYeast.Pitch pitchYeast(RareYeast rareYeast) {
+        Optional<FermentingRecipe> recipe = currentRecipe();
+        if (recipe.isEmpty()) {
+            return RareYeast.Pitch.NOTHING_FERMENTING;
+        }
+        if (yeast != null) {
+            return RareYeast.Pitch.ALREADY;
+        }
+        if (!rareYeast.suitsCrock(recipe.get().result())) {
+            return RareYeast.Pitch.WRONG_BATCH;
+        }
+        yeast = rareYeast;
+        changed();
+        return RareYeast.Pitch.PITCHED;
+    }
+
+    /** Takes back the rare yeast pitched into a batch that hasn't finished: its item, or empty if there's none. */
+    private ItemStack takeYeast() {
+        if (yeast == null) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack back = new ItemStack(yeast.item());
+        yeast = null;
+        return back;
+    }
+
+    /** Whether the rare yeast in the crock (if any) works on what {@code recipe} makes. */
+    private boolean yeastWorks(FermentingRecipe recipe) {
+        return yeast != null && yeast.suitsCrock(recipe.result());
     }
 
     // --- Fermenting
@@ -294,7 +350,8 @@ public class FermentationCrockBlockEntity extends BlockEntity {
             return;
         }
         FermentingRecipe recipe = currentRecipe().orElseThrow();
-        progress += (float) (ticks * Config.FERMENTATION_SPEED.get() * (inCellar() ? 2 : 1) * RootCellars.agingSpeed(level, worldPosition));
+        progress += (float) (ticks * Config.FERMENTATION_SPEED.get() * (inCellar() ? 2 : 1) * RootCellars.agingSpeed(level, worldPosition)
+                * (yeastWorks(recipe) ? RareYeast.crockSpeed() : 1.0));
         if (progress >= recipe.time()) {
             finish(recipe);
         }
@@ -306,6 +363,11 @@ public class FermentationCrockBlockEntity extends BlockEntity {
         int total = recipe.result().getCount() * contents.getCount();
         // What it makes keeps the quality of what went in: silver juice ferments into silver wine.
         ItemStack made = DrinkQuality.carry(contents, recipe.result());
+        // A rare yeast makes it a step or two better again, and is used up.
+        if (yeastWorks(recipe)) {
+            made = yeast.improve(made);
+        }
+        yeast = null;
         ItemStack result = made.copyWithCount(Math.min(total, recipe.result().getMaxStackSize()));
         if (recipe.brine()) {
             water = Math.max(0, water - BRINE);
@@ -373,9 +435,14 @@ public class FermentationCrockBlockEntity extends BlockEntity {
         }
     }
 
-    /** Everything in it, for dropping when it's broken. */
+    /** Everything in it, for dropping when it's broken: the batch, the seasoning, and a rare yeast still waiting on the batch. */
     public List<ItemStack> contents() {
-        return List.of(getContents(), getSeasoning());
+        return List.of(getContents(), getSeasoning(), yeastItem());
+    }
+
+    /** The rare yeast pitched into the batch as an item, or empty. */
+    private ItemStack yeastItem() {
+        return yeast == null ? ItemStack.EMPTY : new ItemStack(yeast.item());
     }
 
     @Override
@@ -385,6 +452,9 @@ public class FermentationCrockBlockEntity extends BlockEntity {
         tag.putInt("Water", water);
         tag.putFloat("Progress", progress);
         tag.putBoolean("Finished", finished);
+        if (yeast != null) {
+            tag.putString("Yeast", yeast.getSerializedName());
+        }
     }
 
     @Override
@@ -394,6 +464,7 @@ public class FermentationCrockBlockEntity extends BlockEntity {
         water = tag.getInt("Water");
         progress = tag.getFloat("Progress");
         finished = tag.getBoolean("Finished");
+        yeast = RareYeast.byName(tag.getString("Yeast"));
     }
 
     /**

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T19:42:32.905920998	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-13T20:50:14.773709473	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 ffbd83a192214e3452b3560bcc159cdd1b54cada data/c/tags/item/berries.json
 8402f9d369441393a730be02e432239bc55928bc data/c/tags/item/berries/mulberry.json
@@ -162,6 +162,7 @@ aef48225647890d830e51698b1fb0e1e62ef8a66 data/reikosfarming/tags/item/ages_warm.
 7b7e8265f3bddf8d84a2d2b3bc8067dfddf930d9 data/reikosfarming/tags/item/animal_medicine.json
 e8db6c0282338a5d3b1f938fd54d71380ff264aa data/reikosfarming/tags/item/baking_sweeteners.json
 cc7a204716ec992b02377779d725492c4d842e90 data/reikosfarming/tags/item/baled_crops.json
+10a526c5258f3ae263eb0ad00893c35fa47d6d09 data/reikosfarming/tags/item/barkeep_buys.json
 b6ed877b67c1d1e61add7e1818b1881b2597fc39 data/reikosfarming/tags/item/beers.json
 af663f1e5e6cb304df8b58613d7df27d07e5d7b1 data/reikosfarming/tags/item/black_malts.json
 21d50dc3c3f6e0e1a9f282ea43a50ce2594539b6 data/reikosfarming/tags/item/brewing_hops.json
@@ -202,6 +203,7 @@ cf880f37b1d97565d8436d0ddd1fe4fb466b3bb6 data/reikosfarming/tags/item/fruit_wine
 1aba681f1c330722a2748cedc5e20693a18fabd4 data/reikosfarming/tags/item/goat_milk.json
 f38bb3187e3bfa7ff2d5f481552a7579f89f48d7 data/reikosfarming/tags/item/grocer_buys.json
 5615443d71f173a98f837f326f5d8a9a61030d57 data/reikosfarming/tags/item/hanging_herbs.json
+1bc19254e20686e96de8c19f17b9b157ab1b1bb2 data/reikosfarming/tags/item/hangover_cures.json
 adb3bc566891401b52dffd88961f70dc455f6141 data/reikosfarming/tags/item/harvest_sack_produce.json
 c355652a37cce0c0ccb94b0aa63ddc5e72a97a60 data/reikosfarming/tags/item/hay_bales.json
 64c2fbfb3371500a99ebf81c24d0582238ada237 data/reikosfarming/tags/item/ice_cream_berries.json
@@ -243,6 +245,7 @@ d1b55a822fb010ebdfeefccaf6339f079baa68aa data/reikosfarming/tags/item/plants_red
 535719defb513eab203bae862cbeeb6078e5dfe4 data/reikosfarming/tags/item/pressable_cane.json
 ba47452e6082467aa5f2cc0b784a8ad83d8a9caf data/reikosfarming/tags/item/rack_drinks.json
 8299f7c30f18306882331b79b43559835e1216b5 data/reikosfarming/tags/item/raisin_grapes.json
+954cb2a7648b2815fa67479b77602c791cade468 data/reikosfarming/tags/item/rare_yeasts.json
 b842dd836b53c45ea2c5ed0120cd7bffac47f8b3 data/reikosfarming/tags/item/roastable_agave.json
 aa729c3f079ed78a31ce3d4c97856488354fa7bb data/reikosfarming/tags/item/roastable_cocoa.json
 a3a11e6cd7b21ab92c87c065611029752625575f data/reikosfarming/tags/item/roasted_cocoa.json
@@ -269,4 +272,4 @@ a5a9cc594372203c1f8d3a493919b7cf2a7fe0dc data/reikosfarming/tags/item/vermouth_h
 f470b0889459fb2d48176e69995c70ce18aa66ea data/reikosfarming/tags/item/vodka_filters.json
 c0002b1821d80dc456d513cfe565d7f9f1c5bbc0 data/reikosfarming/tags/item/wheat_malts.json
 aad168fe5179ed9ae3f11c1c1ef37253b328e8fa data/reikosfarming/tags/item/wines.json
-73043447c737fbec2f5888abbcfb05f282c2e582 data/reikosfarming/tags/item/yeasts.json
+6e235a53b9408b315efaa95f1c923d4056022184 data/reikosfarming/tags/item/yeasts.json
