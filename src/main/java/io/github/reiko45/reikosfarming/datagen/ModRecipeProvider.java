@@ -23,7 +23,10 @@ import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
+import io.github.reiko45.reikosfarming.cane.CanePressing;
+import io.github.reiko45.reikosfarming.cane.CanePressingRecipe;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.oil.OilPressingRecipe;
@@ -497,6 +500,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         rootCellar(output);
         maple(output);
         oilPressing(output);
+        teaAndCoffee(output);
+        canePressing(output);
         brewing(output);
 
         // A leather bag tied with string.
@@ -1318,6 +1323,89 @@ public final class ModRecipeProvider extends RecipeProvider {
                 "cooking_oil_from_sesame_harvestcraft", sesame, 1, harvestCraftOil, 2);
         pressOil(output.withConditions(new AndCondition(List.of(cropsLoaded, new NotCondition(foodCoreLoaded),
                 new NotCondition(foodExtendedLoaded)))), "cooking_oil_from_sesame", sesame, 1, OilPressing.COOKING_OIL.get(), 2);
+    }
+
+    /**
+     * Tea and coffee. Tea leaves dry on a Drying Rack into Dried Tea Leaves; coffee cherries dry into Coffee Beans, which roast
+     * like food cooks. Either brews with water into two cups: in HarvestCraft's pot with its water when Food Core is there,
+     * otherwise with a water bucket. With HarvestCraft 2 Crops the cups are its Hot Tea and Hot Coffee, which its own teas and
+     * coffees are made from. Its tea leaves and coffee beans dry the same as this mod's (they share its c:crops tags).
+     */
+    private static void teaAndCoffee(RecipeOutput output) {
+        dry(output, "dried_tea_leaves", Ingredient.of(ModTags.Items.crop("tealeaf")), TeaAndCoffee.DRIED_TEA_LEAVES.get(), 1200);
+        dry(output, "coffee_beans", Ingredient.of(ModTags.Items.crop("coffeebean")), TeaAndCoffee.COFFEE_BEANS.get(), 2400);
+
+        Ingredient beans = Ingredient.of(TeaAndCoffee.COFFEE_BEANS.get());
+        var roasted = TeaAndCoffee.ROASTED_COFFEE_BEANS.get();
+        var hasBeans = has(TeaAndCoffee.COFFEE_BEANS.get());
+        SimpleCookingRecipeBuilder.smelting(beans, RecipeCategory.FOOD, roasted, 0.1F, 200)
+                .unlockedBy("has_coffee_beans", hasBeans)
+                .save(output, ReikosFarming.id("roasted_coffee_beans"));
+        SimpleCookingRecipeBuilder.smoking(beans, RecipeCategory.FOOD, roasted, 0.1F, 100)
+                .unlockedBy("has_coffee_beans", hasBeans)
+                .save(output, ReikosFarming.id("roasted_coffee_beans_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(beans, RecipeCategory.FOOD, roasted, 0.1F, 600)
+                .unlockedBy("has_coffee_beans", hasBeans)
+                .save(output, ReikosFarming.id("roasted_coffee_beans_from_campfire_cooking"));
+
+        brew(output, "tea", TeaAndCoffee.DRIED_TEA_LEAVES.get(), TeaAndCoffee.TEA.get(), "hotteaitem");
+        brew(output, "coffee", roasted, TeaAndCoffee.COFFEE.get(), "hotcoffeeitem");
+    }
+
+    /**
+     * Brewing {@code brewed} with water into two cups: {@code cooking/<name>} (this mod's cup) or {@code cooking/hot_<name>}
+     * (HarvestCraft 2 Crops' {@code harvestCraftCup}), each with a water bucket, or with {@code _harvestcraft} on the end, in
+     * HarvestCraft's pot with its water when Food Core is there.
+     */
+    private static void brew(RecipeOutput output, String name, ItemLike brewed, ItemLike ownCup, String harvestCraftCup) {
+        var foodCore = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        var crops = new ModLoadedCondition(HarvestCraftCompat.CROPS);
+        Item hot = harvestCraftItem(HarvestCraftCompat.CROPS, harvestCraftCup);
+        String unlock = "has_" + BuiltInRegistries.ITEM.getKey(brewed.asItem()).getPath();
+        var hasBrewed = has(brewed);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ownCup, 2)
+                .requires(brewed).requires(Items.WATER_BUCKET)
+                .unlockedBy(unlock, hasBrewed)
+                .save(output.withConditions(new NotCondition(foodCore), new NotCondition(crops)), ReikosFarming.id("cooking/" + name));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ownCup, 2)
+                .requires(Ingredient.of(ModTags.Items.TOOL_POT)).requires(brewed).requires(Ingredient.of(ModTags.Items.WATER))
+                .unlockedBy(unlock, hasBrewed)
+                .save(output.withConditions(foodCore, new NotCondition(crops)), ReikosFarming.id("cooking/" + name + "_harvestcraft"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, hot, 2)
+                .requires(brewed).requires(Items.WATER_BUCKET)
+                .unlockedBy(unlock, hasBrewed)
+                .save(output.withConditions(new NotCondition(foodCore), crops), ReikosFarming.id("cooking/hot_" + name));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, hot, 2)
+                .requires(Ingredient.of(ModTags.Items.TOOL_POT)).requires(brewed).requires(Ingredient.of(ModTags.Items.WATER))
+                .unlockedBy(unlock, hasBrewed)
+                .save(output.withConditions(foodCore, crops), ReikosFarming.id("cooking/hot_" + name + "_harvestcraft"));
+    }
+
+    /**
+     * The Cane Press: two sugar cane press into three Sugar and a Molasses. Molasses is a sweetener in HarvestCraft's baking (it's
+     * in c:sugar), and bakes into Molasses Cookies.
+     */
+    private static void canePressing(RecipeOutput output) {
+        // Two log rollers on an iron shaft, a crank of sticks on top, on a base of slabs.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, CanePressing.CANE_PRESS_ITEM.get())
+                .pattern("RIR")
+                .pattern("LIL")
+                .pattern("SSS")
+                .define('R', Tags.Items.RODS_WOODEN)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('L', ItemTags.LOGS)
+                .define('S', ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_sugar_cane", has(Items.SUGAR_CANE))
+                .save(output);
+        output.accept(ReikosFarming.id("cane_pressing/sugar"), new CanePressingRecipe(Ingredient.of(CanePressing.PRESSABLE_CANE), 2,
+                new ItemStack(Items.SUGAR, 3), new ItemStack(CanePressing.MOLASSES.get())), null);
+        // Like a vanilla cookie, with molasses for the cocoa.
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, CanePressing.MOLASSES_COOKIE.get(), 8)
+                .pattern("WMW")
+                .define('W', Items.WHEAT)
+                .define('M', CanePressing.MOLASSES.get())
+                .unlockedBy("has_molasses", has(CanePressing.MOLASSES.get()))
+                .save(output);
     }
 
     /** An Oil Press recipe, {@code oil_pressing/<name>}: {@code count} of {@code ingredient} press into oil and an Oil Cake. */

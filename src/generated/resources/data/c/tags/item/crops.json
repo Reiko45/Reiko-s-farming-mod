@@ -13,6 +13,8 @@
     "#c:crops/indigo",
     "#c:crops/madder",
     "#c:crops/weld",
+    "#c:crops/tealeaf",
+    "#c:crops/coffeebean",
     "#c:crops/hops"
   ]
 }

@@ -1,5 +1,5 @@
-// 1.21.1	2026-12-13T01:23:43.744212286	Tags for minecraft:block mod id reikosfarming
-247d05a332ee54887820e6eb82e941117868256a data/minecraft/tags/block/bee_growables.json
+// 1.21.1	2026-12-13T01:28:25.132898889	Tags for minecraft:block mod id reikosfarming
+5018c11082ae94e33ff29f6c6450a329fbd1a167 data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
 3b51aba0f2048d3d9eeb47d551e028401122d65c data/minecraft/tags/block/candles.json
@@ -7,9 +7,10 @@ a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.
 19279b1a7e165b9c3137656c4454a554f063e093 data/minecraft/tags/block/crops.json
 99083122522174cd8eb5dcba9713fa3fffc6a728 data/minecraft/tags/block/impermeable.json
 25530ea6e87ae47265dd70cf2a7a427a70c1adf2 data/minecraft/tags/block/maintains_farmland.json
-1daeba49fa1045b349c39b74926c9ac9af714521 data/minecraft/tags/block/mineable/axe.json
+e10200579238768f7d33b9df7f1fab261a97d97f data/minecraft/tags/block/mineable/axe.json
 08c32e95e3aa92518264b96e6cf337f48d690269 data/minecraft/tags/block/mineable/pickaxe.json
 e4cc7384562842e67b4f718daab617776e5ed7b3 data/minecraft/tags/block/mineable/shovel.json
+0332b684707e5045ae594c9f1db3cf9b5f3a3607 data/minecraft/tags/block/sword_efficient.json
 e4cc7384562842e67b4f718daab617776e5ed7b3 data/neoforge/tags/block/villager_farmlands.json
 339596a787046ed7048fcd3d64ba12874d7d0ded data/reikosfarming/tags/block/brew_kettle_heat_sources.json
 890c221edcbd38baa6cd4a07aa01d1902bcb3685 data/reikosfarming/tags/block/cellar_heat_sources.json
@@ -24,12 +25,12 @@ a800a24634163a0c6335901ec64b0d4d0d88bc99 data/reikosfarming/tags/block/disease_p
 39abcb51f5699b0fc2f287acbe89a5eec04d7bed data/reikosfarming/tags/block/maple_trunks.json
 8a5cd14537a70be930af2dedcc88e38d534b0ce2 data/reikosfarming/tags/block/plowable.json
 80d5488b9b974e16012ac1f6c62a0fa990d9167c data/reikosfarming/tags/block/quality_crops.json
-ed5ae7100e57dd79638cbbb0dd2045dad059f310 data/reikosfarming/tags/block/right_click_harvestable.json
+3d07476b27849c1e97f5dca2838a932bf10fbac6 data/reikosfarming/tags/block/right_click_harvestable.json
 af6d05ae63fca627782e7d94b767f63615ac8595 data/reikosfarming/tags/block/sap_boiler_heat_sources.json
 b8aa17690b27ed9cdef06ded577fc79991acf1c4 data/reikosfarming/tags/block/smokehouse_smoke_sources.json
 6341eda2c776c84b8b68785b54a14e2d89411178 data/reikosfarming/tags/block/tappable_logs.json
 93b082666294536f71c90abe614943d9d788302d data/reikosfarming/tags/block/vine_soil.json
-f8764b7c44598553f05f3de623e82bae1b37e89e data/reikosfarming/tags/block/waterable.json
+c457089f6e6daee06fd644ac5e373c831daee847 data/reikosfarming/tags/block/waterable.json
 296eb652f4e3ebfb535a81a994be38ce0f8d9d60 data/reikosfarming/tags/block/wild_hops.json
 532d5c882e7282f6c1ad339c80066694d9148c3f data/reikosfarming/tags/block/wild_indigo.json
 45db565c6660516ec0f4ffcb93f87a16c3172716 data/reikosfarming/tags/block/wild_madder.json

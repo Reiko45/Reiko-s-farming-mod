@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.feature;
 
+import io.github.reiko45.reikosfarming.tea.BeverageBushBlock;
 import io.github.reiko45.reikosfarming.vineyard.GrapeTrellisBlock;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.item.SickleItem;
@@ -71,7 +72,8 @@ public final class RightClickHarvest {
     }
 
     public static boolean isRipeHarvestableCrop(BlockState state) {
-        return (state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state) || GrapeTrellisBlock.isRipe(state))
+        return (state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state) || GrapeTrellisBlock.isRipe(state)
+                || BeverageBushBlock.isRipe(state))
                 && state.is(ModTags.Blocks.RIGHT_CLICK_HARVESTABLE);
     }
 
@@ -104,6 +106,10 @@ public final class RightClickHarvest {
         if (state.getBlock() instanceof GrapeTrellisBlock) {
             // A grape vine stays on its trellis: only its grapes come off.
             return GrapeTrellisBlock.harvest(level, pos, state, player, dropSink);
+        }
+        if (state.getBlock() instanceof BeverageBushBlock) {
+            // A tea or coffee bush stays too: its leaves or cherries are picked, and it grows more.
+            return BeverageBushBlock.pick(level, pos, state, player, dropSink);
         }
         CropBlock crop = (CropBlock) state.getBlock();
         List<ItemStack> drops = Block.getDrops(state, level, pos, null, player, tool);

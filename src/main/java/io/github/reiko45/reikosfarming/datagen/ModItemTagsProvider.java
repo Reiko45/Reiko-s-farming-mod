@@ -2,7 +2,11 @@ package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
+import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.tea.BushKind;
+import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
+import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.textiles.FiberKind;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
@@ -152,7 +156,6 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Drying.DRYABLE_HERBS)
                 .add(Items.DANDELION)
                 .addOptionalTag(ModTags.Items.crop("spiceleaf").location())
-                .addOptionalTag(ModTags.Items.crop("tealeaf").location())
                 .addOptionalTag(ModTags.Items.crop("nettles").location());
         // Grapes dry into HarvestCraft's Raisins, which its recipes ask for.
         tag(Drying.RAISIN_GRAPES)
@@ -286,7 +289,40 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 .add(Vineyard.GRAPES.get(), Vineyard.GREEN_GRAPES.get())
                 .addOptionalTag(common("vinegar_ingredients").location());
         mapleAndOil();
+        teaCoffeeAndCane();
         brewing();
+    }
+
+    /** Tea leaves and coffee cherries, the drinks they make, and what a Cane Press squeezes and makes. */
+    private void teaCoffeeAndCane() {
+        // Tea Leaves and Coffee Cherries join HarvestCraft's tealeaf and coffeebean tags (so its teas and coffees take them),
+        // and the shared crops tag. Both mods' dry on a Drying Rack (see the drying recipes).
+        for (BushKind kind : BushKind.values()) {
+            var crop = ModTags.Items.crop(kind.cropTagName());
+            tag(crop).add(kind.ownProduce());
+            tag(Tags.Items.CROPS).addTag(crop);
+        }
+        // Every cup that perks you up: this mod's, and HarvestCraft's Hot Tea and Hot Coffee and the teas and coffees made
+        // from them.
+        var teaDrinks = tag(TeaAndCoffee.TEA_DRINKS).add(TeaAndCoffee.TEA.get())
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, "hotteaitem"));
+        for (String tea : List.of("greenteaitem", "earlgreyteaitem", "chaiteaitem", "sweetteaitem")) {
+            teaDrinks.addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_EXTENDED, tea));
+        }
+        var coffeeDrinks = tag(TeaAndCoffee.COFFEE_DRINKS).add(TeaAndCoffee.COFFEE.get())
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, "hotcoffeeitem"));
+        for (String coffee : List.of("espressoitem", "hazelnutcoffeeitem", "coffeeconlecheitem", "pumpkinspicelatteitem")) {
+            coffeeDrinks.addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_EXTENDED, coffee));
+        }
+        tag(Tags.Items.DRINKS).add(TeaAndCoffee.TEA.get(), TeaAndCoffee.COFFEE.get());
+        tag(Tags.Items.FOODS_COOKIE).add(CanePressing.MOLASSES_COOKIE.get());
+        // What the Cane Press squeezes: sugar cane, and another mod's if it has one.
+        tag(CanePressing.PRESSABLE_CANE).add(Items.SUGAR_CANE).addOptionalTag(ModTags.Items.crop("sugarcane").location());
+        // Molasses goes in HarvestCraft's sugar tag, so its baking takes it as a sweetener.
+        tag(ModTags.Items.SUGAR).add(CanePressing.MOLASSES.get());
+        // The dried leaves, the beans and molasses keep in Produce Crates.
+        tag(ModTags.Items.CRATE_STORABLE).add(TeaAndCoffee.DRIED_TEA_LEAVES.get(), TeaAndCoffee.COFFEE_BEANS.get(),
+                TeaAndCoffee.ROASTED_COFFEE_BEANS.get(), CanePressing.MOLASSES.get());
     }
 
     /** Hops, malt and ale. */

@@ -1,8 +1,10 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
+import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.textiles.FiberKind;
 import io.github.reiko45.reikosfarming.dyeing.DyePlant;
@@ -52,6 +54,15 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(MushroomFarm.BLACK_TRUFFLE, new Compostable(0.65F), false);
         // What's left in an Oil Press: rich stuff, like a baked potato.
         compostables.add(OilPressing.OIL_CAKE, new Compostable(0.85F), false);
+        // Tea and coffee cuttings like saplings, fresh leaves and cherries like sweet berries, spent beans and leaves too.
+        compostables.add(TeaAndCoffee.TEA_CUTTING, new Compostable(0.3F), false);
+        compostables.add(TeaAndCoffee.COFFEE_CUTTING, new Compostable(0.3F), false);
+        compostables.add(TeaAndCoffee.TEA_LEAVES, new Compostable(0.3F), false);
+        compostables.add(TeaAndCoffee.COFFEE_CHERRIES, new Compostable(0.3F), false);
+        compostables.add(TeaAndCoffee.DRIED_TEA_LEAVES, new Compostable(0.3F), false);
+        compostables.add(TeaAndCoffee.COFFEE_BEANS, new Compostable(0.3F), false);
+        compostables.add(TeaAndCoffee.ROASTED_COFFEE_BEANS, new Compostable(0.3F), false);
+        compostables.add(CanePressing.MOLASSES_COOKIE, new Compostable(0.85F), false);
         compostables.add(Brewing.HOPS, new Compostable(0.3F), false);
         compostables.add(Brewing.SPROUTED_GRAIN, new Compostable(0.3F), false);
         compostables.add(Brewing.MALT, new Compostable(0.3F), false);

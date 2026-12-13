@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:sugar_cane",
+    {
+      "id": "#c:crops/sugarcane",
+      "required": false
+    }
+  ]
+}

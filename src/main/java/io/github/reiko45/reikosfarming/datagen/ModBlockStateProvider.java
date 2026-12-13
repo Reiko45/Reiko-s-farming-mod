@@ -37,12 +37,16 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.maple.SapBoilerBlock;
 import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
+import io.github.reiko45.reikosfarming.cane.CanePressBlock;
+import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.oil.OilPressBlock;
 import io.github.reiko45.reikosfarming.bell.FarmBellBlock;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.compost.TurningBinBlock;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.tea.BeverageBushBlock;
+import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
 import io.github.reiko45.reikosfarming.ferment.FermentationCrockBlock;
 import io.github.reiko45.reikosfarming.mill.Milling;
@@ -311,6 +315,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         treeTap();
         sapBoiler();
         oilPress();
+        canePress();
+        beverageBushes();
         brewKettle();
         aleCask();
         turningBin();
@@ -1503,6 +1509,76 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .rotationY(yRotation(state.getValue(OilPressBlock.FACING)))
                 .build(), OilPressBlock.PRESSING);
         simpleBlockItem(OilPressing.OIL_PRESS.get(), press);
+    }
+
+    /**
+     * Cane Press: a plank base with an iron molasses trough and spout at the front, two upright oak rollers banded with
+     * iron, held in a dark oak frame whose top beam carries the shaft (up into a Mill Shaft, if there is one) and the crank
+     * bar. While there's cane in it, a stalk stands squeezed between the rollers and more lie in the feed tray behind.
+     */
+    private void canePress() {
+        ModelFile empty = canePressModel("cane_press", false);
+        ModelFile withCane = canePressModel("cane_press_cane", true);
+        getVariantBuilder(CanePressing.CANE_PRESS.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(CanePressBlock.CANE) ? withCane : empty)
+                .rotationY(yRotation(state.getValue(CanePressBlock.FACING)))
+                .build(), CanePressBlock.PRESSING);
+        simpleBlockItem(CanePressing.CANE_PRESS.get(), withCane);
+    }
+
+    private ModelFile canePressModel(String name, boolean cane) {
+        var press = models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/spruce_planks"))
+                .texture("base", mcLoc("block/spruce_planks"))
+                .texture("iron", mcLoc("block/anvil"))
+                .texture("roller", mcLoc("block/stripped_oak_log"))
+                .texture("frame", mcLoc("block/dark_oak_planks"))
+                .texture("bar", mcLoc("block/stripped_spruce_log"))
+                .texture("cane", mcLoc("block/bamboo_block"));
+        box(press, 0, 0, 1, 16, 3, 15, "#base");
+        // The molasses trough under the front of the rollers, and its spout.
+        box(press, 3, 3, 2, 13, 4, 5, "#iron");
+        box(press, 7, 1.5F, 0, 9, 3, 1, "#iron");
+        // The two rollers, each with two iron bands.
+        for (float x : new float[] {2.5F, 8.5F}) {
+            box(press, x, 3, 5.5F, x + 5, 12.5F, 10.5F, "#roller");
+            for (float y : new float[] {4.5F, 10}) {
+                box(press, x - 0.25F, y, 5.25F, x + 5.25F, y + 1, 10.75F, "#iron");
+            }
+        }
+        // The frame: a post each side, and the beam across the top.
+        box(press, 0.5F, 3, 6.5F, 2, 12.5F, 9.5F, "#frame");
+        box(press, 14, 3, 6.5F, 15.5F, 12.5F, 9.5F, "#frame");
+        box(press, 0.5F, 12.5F, 6.5F, 15.5F, 14.5F, 9.5F, "#frame");
+        press.element().from(7, 14.5F, 7).to(9, 16, 9)
+                .allFaces((side, face) -> {
+                    face.texture("#iron");
+                    if (side == Direction.UP) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+        box(press, 2.5F, 14.75F, 7.5F, 13.5F, 15.75F, 8.5F, "#bar");
+        if (cane) {
+            box(press, 7.25F, 3, 4.5F, 8.75F, 11, 11.5F, "#cane");
+            box(press, 4, 3, 11.5F, 12, 4.5F, 13, "#cane");
+            box(press, 5, 3, 13, 11, 4.5F, 14.5F, "#cane");
+        }
+        return press;
+    }
+
+    /** Tea and Coffee Bushes: a cross of leaves in four stages, the last with fresh tips (tea) or red cherries (coffee). */
+    private void beverageBushes() {
+        for (BeverageBushBlock bush : TeaAndCoffee.bushes()) {
+            String name = bush.kind().getSerializedName() + "_bush";
+            getVariantBuilder(bush).forAllStates(state -> {
+                String stage = name + "_stage" + state.getValue(BeverageBushBlock.AGE);
+                return ConfiguredModel.builder()
+                        .modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout"))
+                        .build();
+            });
+        }
     }
 
     /**

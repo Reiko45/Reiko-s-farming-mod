@@ -2,7 +2,9 @@ package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
+import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
@@ -108,6 +110,10 @@ public final class ModItemModelProvider extends ItemModelProvider {
         sack.override().predicate(ReikosFarming.id("tied"), 1).model(layered("harvest_sack_tied")).end();
         // The dye plants' seeds and what they give.
         Dyeing.CROPS.forEach(item -> basicItem(item.get()));
+        // Tea and coffee cuttings, leaves, cherries, beans and cups; molasses and its cookies.
+        TeaAndCoffee.CROPS.forEach(item -> basicItem(item.get()));
+        TeaAndCoffee.GOODS.forEach(item -> basicItem(item.get()));
+        CanePressing.GOODS.forEach(item -> basicItem(item.get()));
     }
 
     /** An item drawn from two textures: {@code item/<name>} under {@code item/<name>_overlay}. */

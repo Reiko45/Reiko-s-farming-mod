@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.feature;
 
+import io.github.reiko45.reikosfarming.tea.BushKind;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.ReikosFarming;
@@ -133,6 +134,13 @@ public final class Almanac {
         // Grapes and hops grow on a Trellis, which isn't a crop block.
         Item grapes = Vineyard.GRAPES.get();
         entries.add(new Entry(new ItemStack(grapes).getHoverName(), Kind.SPECIAL, ReikosFarming.MOD_ID, grapes, grapes, 0, null, "grapes"));
+        // Tea and coffee grow on bushes planted from cuttings, which aren't crop blocks either. They go by the bush's name,
+        // as with HarvestCraft their leaves and beans are HarvestCraft's, which has its own tea and coffee crops too.
+        for (BushKind bush : BushKind.values()) {
+            String key = bush.getSerializedName() + "_bush";
+            entries.add(new Entry(Component.translatable("block." + ReikosFarming.MOD_ID + "." + key), Kind.SPECIAL, ReikosFarming.MOD_ID,
+                    bush.cutting(), bush.produce(), 0, null, key));
+        }
         Item hops = Brewing.HOPS.get();
         entries.add(new Entry(new ItemStack(hops).getHoverName(), Kind.SPECIAL, ReikosFarming.MOD_ID, hops, hops, 0, null, "hops"));
         entries.sort(Comparator.comparing(Entry::sortKey));

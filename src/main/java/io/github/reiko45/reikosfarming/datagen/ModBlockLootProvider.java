@@ -3,7 +3,9 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.maple.TreeTapBlock;
+import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import net.minecraft.world.item.Items;
@@ -163,6 +165,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // OilPressBlock.onRemove), and the boiler's sap is lost.
         dropSelf(MapleTapping.SAP_BOILER.get());
         dropSelf(OilPressing.OIL_PRESS.get());
+        // The Cane Press drops itself and spills its cane, sugar and molasses (see CanePressBlock.onRemove). A tea or coffee
+        // bush gives its cutting back, and a ripe one what was on it too (see BeverageBushBlock.spawnAfterBreak).
+        dropSelf(CanePressing.CANE_PRESS.get());
+        TeaAndCoffee.bushes().forEach(bush -> dropOther(bush, bush.kind().cutting()));
         // The Brew Kettle drops itself (its water and wort spill); an Ale Cask keeps its ale, so it can be carried.
         dropSelf(Brewing.BREW_KETTLE.get());
         Block cask = Brewing.ALE_CASK.get();

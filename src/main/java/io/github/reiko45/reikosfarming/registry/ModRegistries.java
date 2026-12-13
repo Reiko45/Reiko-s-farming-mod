@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.registry;
 
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
+import io.github.reiko45.reikosfarming.cane.CanePressing;
+import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
@@ -509,6 +511,12 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Fermentation.CROCK_ITEM) + 1, MapleTapping.BLOCK_ITEMS);
         items.addAll(MapleTapping.GOODS);
         items.addAll(OilPressing.GOODS);
+        // The Cane Press after the Oil Press, which a windmill turns the same way, and its molasses at the end. The tea and
+        // coffee cuttings and what they make at the end with the other crops and drinks.
+        items.addAll(items.indexOf(OilPressing.OIL_PRESS_ITEM) + 1, CanePressing.BLOCK_ITEMS);
+        items.addAll(CanePressing.GOODS);
+        items.addAll(TeaAndCoffee.CROPS);
+        items.addAll(TeaAndCoffee.GOODS);
         // The Brew Kettle and Ale Cask right after the Fermentation Crock, the other block that ferments, and the hops,
         // malt and ale at the end.
         items.addAll(items.indexOf(Fermentation.CROCK_ITEM) + 1, Brewing.BLOCK_ITEMS);
@@ -561,6 +569,8 @@ public final class ModRegistries {
         Soils.register(modEventBus);
         MapleTapping.register(modEventBus);
         OilPressing.register(modEventBus);
+        TeaAndCoffee.register(modEventBus);
+        CanePressing.register(modEventBus);
         Brewing.register(modEventBus);
         Composting.register(modEventBus);
         FarmBells.bootstrap();

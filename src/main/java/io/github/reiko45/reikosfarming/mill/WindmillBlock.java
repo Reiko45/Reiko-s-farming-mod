@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.mill;
 
 import io.github.reiko45.reikosfarming.compost.TurningBinBlockEntity;
 import com.mojang.serialization.MapCodec;
+import io.github.reiko45.reikosfarming.cane.CanePressBlockEntity;
 import io.github.reiko45.reikosfarming.oil.OilPressBlockEntity;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -105,7 +106,7 @@ public class WindmillBlock extends BaseEntityBlock {
                 : createTickerHelper(type, Milling.WINDMILL_BLOCK_ENTITY.get(), WindmillBlockEntity::serverTick);
     }
 
-    /** Tells the player how the wind is, and whether a Grain Mill (or an Oil Press, or a Turning Bin) is turning below. */
+    /** Tells the player how the wind is, and whether a Grain Mill (or an Oil Press, a Cane Press or a Turning Bin) is turning below. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof WindmillBlockEntity windmill)) {
@@ -119,6 +120,7 @@ public class WindmillBlock extends BaseEntityBlock {
             case TURNING -> Component.translatable(GrainMillBlockEntity.millBelow(level, pos) != null
                     ? "block.reikosfarming.windmill.turning_mill"
                     : OilPressBlockEntity.pressBelow(level, pos) != null ? "block.reikosfarming.windmill.turning_press"
+                    : CanePressBlockEntity.pressBelow(level, pos) != null ? "block.reikosfarming.windmill.turning_cane_press"
                     : TurningBinBlockEntity.binBelow(level, pos) != null
                             ? "block.reikosfarming.windmill.turning_bin" : "block.reikosfarming.windmill.turning", percent(wind.speed()));
             case BLOCKED -> Component.translatable("block.reikosfarming.windmill.blocked");

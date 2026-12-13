@@ -1,0 +1,25 @@
+{
+  "values": [
+    "reikosfarming:coffee",
+    {
+      "id": "pamhc2crops:hotcoffeeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:espressoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:hazelnutcoffeeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:coffeeconlecheitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pumpkinspicelatteitem",
+      "required": false
+    }
+  ]
+}
