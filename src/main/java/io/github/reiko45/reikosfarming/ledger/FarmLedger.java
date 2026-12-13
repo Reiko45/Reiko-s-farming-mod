@@ -148,6 +148,20 @@ public final class FarmLedger {
         }
     }
 
+    /**
+     * Writes preserves down: {@code stack}, jars a Canning Stove at {@code at} put up, for {@code actor} (a player, or null
+     * when it happened by itself: then the nearest farmer).
+     */
+    public static void recordPreserves(ServerLevel level, Vec3 at, @Nullable Entity actor, ItemStack stack) {
+        if (stack.isEmpty() || !enabled()) {
+            return;
+        }
+        Player player = creditFor(level, at, actor);
+        if (player != null) {
+            of(player).add(LedgerData.Kind.PANTRY, itemId(stack), stack.getCount(), today(level), null, Config.FARM_LEDGER_DAYS.get());
+        }
+    }
+
     /** Writes animal goods down that {@code animal} gave, by itself or to {@code actor}. Server only; does nothing on the client. */
     public static void recordGoods(Entity animal, @Nullable Entity actor, ItemStack stack) {
         if (animal.level() instanceof ServerLevel level) {

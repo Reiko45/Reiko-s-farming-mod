@@ -43,6 +43,8 @@ import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.concurrent.CompletableFuture;
 import io.github.reiko45.reikosfarming.icehouse.IceHouse;
+import io.github.reiko45.reikosfarming.canning.Canning;
+import io.github.reiko45.reikosfarming.pantry.Pantry;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -455,6 +457,45 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.CRATE_STORABLE).add(PastaMaking.PASTA.get(), PastaMaking.NOODLES.get(), Bakery.DOUGH.get());
         iceHouse();
         fishTraps();
+        canning();
+        pantry();
+    }
+
+    /**
+     * What a Canning Stove puts up and sweetens with, and where its jams, jellies and canned goods go: this mod's jellies in
+     * HarvestCraft's jelly tags (so its toast takes them), everything in NeoForge's food tags.
+     */
+    private void canning() {
+        tag(Canning.SWEETENERS).add(Items.SUGAR, Items.HONEY_BOTTLE).addTag(ModTags.Items.SUGAR);
+        tag(Canning.JAM_BERRIES).add(Items.SWEET_BERRIES, Items.GLOW_BERRIES).addTag(ModTags.Items.BERRIES).addTag(Tags.Items.FOODS_BERRY);
+        tag(Canning.JAM_FRUITS).add(Items.APPLE, Items.MELON_SLICE).addTag(ModTags.Items.FRUITS);
+        tag(Canning.CANNING_VEGETABLES).add(Items.CARROT, Items.POTATO, Items.BEETROOT).addTag(ModTags.Items.VEGETABLES)
+                .addTag(Tags.Items.FOODS_VEGETABLE);
+        tag(Canning.CANNING_MUSHROOMS).add(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM).addTag(Tags.Items.MUSHROOMS);
+        var jams = tag(Canning.JAMS_TAG);
+        Canning.JAMS.forEach(item -> jams.add(item.get()));
+        tag(common("jellies/grapejelly")).add(Canning.GRAPE_JELLY.get());
+        tag(common("jellies/greengrapejelly")).add(Canning.GREEN_GRAPE_JELLY.get());
+        tag(Canning.C_JELLIES).addTag(common("jellies/grapejelly")).addTag(common("jellies/greengrapejelly"));
+        var preserves = tag(Canning.PRESERVES).addTag(Canning.JAMS_TAG).addTag(Canning.C_JELLIES);
+        Canning.CANNED.forEach(item -> preserves.add(item.get()));
+        Canning.GOODS.stream().filter(item -> item != Canning.GLASS_JAR).forEach(item -> tag(Tags.Items.FOODS).add(item.get()));
+    }
+
+    /**
+     * What goes on a Pantry Shelf besides anything to eat: jars and bottles, drinks, cheese wheels, honey, eggs, flour, sugar,
+     * salt, spices, vinegar, cooking oil, butter, dough and pasta.
+     */
+    private void pantry() {
+        tag(Pantry.PANTRY_GOODS)
+                .add(Canning.GLASS_JAR.get(), Items.GLASS_BOTTLE, Items.HONEY_BOTTLE, Items.HONEYCOMB, Items.EGG, Items.SUGAR,
+                        Items.COCOA_BEANS, Items.MILK_BUCKET)
+                .add(Dairy.CHEESE_WHEEL_ITEM.get(), Dairy.AGED_CHEESE_WHEEL_ITEM.get(), Dairy.GOAT_CHEESE_WHEEL_ITEM.get(),
+                        Dairy.AGED_GOAT_CHEESE_WHEEL_ITEM.get())
+                .addTag(Canning.PRESERVES).addTag(Tags.Items.DRINKS).addTag(Tags.Items.EGGS).addTag(ModTags.Items.SUGAR)
+                .addTag(common("flour")).addTag(common("spices")).addTag(common("vinegar")).addTag(ModTags.Items.COOKING_OIL)
+                .addTag(ModTags.Items.BUTTER).addTag(ModTags.Items.CHEESE).addTag(ModTags.Items.DOUGH).addTag(common("pasta"))
+                .addOptionalTag(common("salt").location()).addOptionalTag(common("honey").location());
     }
 
     /** The drinks an Ice Box chills, what sweetens and flavours ice cream, and the ice creams in HarvestCraft's tags. */

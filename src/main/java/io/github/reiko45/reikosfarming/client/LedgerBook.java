@@ -256,8 +256,8 @@ public final class LedgerBook {
 
     private static List<Component> goodsPages(Font font, LedgerData data) {
         List<Component> lines = new ArrayList<>();
-        for (Kind kind : List.of(Kind.GOODS, Kind.RAISED)) {
-            if (kind == Kind.RAISED) {
+        for (Kind kind : List.of(Kind.GOODS, Kind.PANTRY, Kind.RAISED)) {
+            if (kind != Kind.GOODS) {
                 lines.add(Component.literal(" "));
             }
             lines.add(heading("totals." + kind.key()));
