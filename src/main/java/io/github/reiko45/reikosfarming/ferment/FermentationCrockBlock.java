@@ -222,7 +222,9 @@ public class FermentationCrockBlock extends BaseEntityBlock {
             case WAITING -> Component.translatable(key + "waiting");
             case FERMENTING -> Component.translatable(crock.inRootCellar() ? key + "fermenting_root_cellar"
                             : crock.inCellar() ? key + "fermenting_cellar" : key + "fermenting",
-                    crock.getContents().getHoverName(), Math.round(crock.fraction() * 100.0F));
+                    crock.getContents().getHoverName(), Math.round(crock.fraction() * 100.0F),
+                    // What it's turning into, since a seasoning can change that (green grape juice into rosé, say).
+                    crock.currentRecipe().map(recipe -> recipe.result().getHoverName()).orElse(Component.empty()));
             case READY -> Component.translatable(key + "ready", crock.getContents().getHoverName());
         };
     }

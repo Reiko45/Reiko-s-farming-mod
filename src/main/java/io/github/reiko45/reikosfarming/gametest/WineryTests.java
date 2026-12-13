@@ -7,6 +7,7 @@ import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.distillery.CopperStillBlockEntity;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
+import io.github.reiko45.reikosfarming.ferment.FermentationCrockBlock;
 import io.github.reiko45.reikosfarming.ferment.FermentationCrockBlockEntity;
 import io.github.reiko45.reikosfarming.icehouse.IceHouse;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
@@ -65,6 +66,10 @@ public final class WineryTests {
         helper.assertTrue(crock.getSeasoning().is(VineKind.RED.produce()) && crock.getSeasoning().getCount() == 3,
                 "the red grapes should go in as the seasoning, got " + crock.getSeasoning());
         helper.assertTrue(crock.status() == FermentationCrockBlockEntity.Status.FERMENTING, "juice needs no brine");
+        // Clicking the crock says what it's turning into, since the red grape changes that.
+        String message = FermentationCrockBlock.statusMessage(crock).getString();
+        helper.assertTrue(message.contains(new ItemStack(Winery.ROSE_WINE.get()).getHoverName().getString()),
+                "the crock should say it's making Rosé, said: " + message);
         crock.ferment(LONG_ENOUGH);
         helper.assertTrue(crock.getContents().is(Winery.ROSE_WINE.get()) && crock.getContents().getCount() == 4,
                 "four green grape juices and a red grape should make four Rosé, got " + crock.getContents());
