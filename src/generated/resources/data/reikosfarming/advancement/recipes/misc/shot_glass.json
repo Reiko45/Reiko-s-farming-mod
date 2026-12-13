@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_liqueur": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:liqueurs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spirit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:spirits"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:shot_glass"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spirit",
+      "has_liqueur"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:shot_glass"
+    ]
+  }
+}

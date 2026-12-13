@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.drinkware.Drinkware;
+import io.github.reiko45.reikosfarming.keg.Kegs;
 import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
@@ -220,6 +222,16 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(Drinks.BOTTLE_RACK.get());
         dropSelf(Liqueurs.INFUSION_JAR.get());
         dropSelf(Cocktails.BAR_COUNTER.get());
+        // A Keg keeps its drink, so it can be carried; the tap drops itself; glasses on a table drop themselves as they're
+        // broken (see DrinkwareBlock), so the block has nothing more to give.
+        Block keg = Kegs.KEG.get();
+        add(keg, LootTable.lootTable().withPool(applyExplosionCondition(keg, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(keg)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(Kegs.KEG_CONTENTS.get()))))));
+        dropSelf(Kegs.KEG_TAP.get());
+        add(Drinkware.DRINKWARE.get(), LootTable.lootTable());
         Block spiritCask = Distilling.SPIRIT_CASK.get();
         add(spiritCask, LootTable.lootTable().withPool(applyExplosionCondition(spiritCask, LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1.0F))

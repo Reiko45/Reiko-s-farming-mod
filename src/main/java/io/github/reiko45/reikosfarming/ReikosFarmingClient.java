@@ -32,6 +32,7 @@ import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.pantry.Pantry;
 import io.github.reiko45.reikosfarming.client.IceHouseClient;
 import io.github.reiko45.reikosfarming.client.DrinksClient;
+import io.github.reiko45.reikosfarming.client.DrinkwareClient;
 import io.github.reiko45.reikosfarming.client.DyeVatRenderer;
 import io.github.reiko45.reikosfarming.dyeing.DyeVatBlock;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
@@ -186,6 +187,8 @@ public final class ReikosFarmingClient {
         IceHouseClient.register(modEventBus);
         // The Bottle Rack, Bar Counter and Infusion Jar, the tipsy wobble, and drink tooltips.
         DrinksClient.register(modEventBus);
+        // Glasses standing on tables, and full glasses tinted the colour of their drink.
+        DrinkwareClient.register(modEventBus);
 
         // The name of the horse that lives at a Horse Stall, on its name plate.
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->

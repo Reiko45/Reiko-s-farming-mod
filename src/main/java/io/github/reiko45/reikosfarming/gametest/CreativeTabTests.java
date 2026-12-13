@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.gametest;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.winery.Winery;
 import java.util.Set;
@@ -37,7 +38,8 @@ public final class CreativeTabTests {
         CreativeModeTab tab = ModRegistries.FARMING_TAB.get();
         tab.buildContents(parameters);
         for (Item item : listed) {
-            helper.assertTrue(tab.contains(new ItemStack(item)), BuiltInRegistries.ITEM.getKey(item) + " should show in the tab");
+            // Full glasses show with a drink in them.
+            helper.assertTrue(tab.contains(Drinkware.example(item)), BuiltInRegistries.ITEM.getKey(item) + " should show in the tab");
         }
 
         // And only there: none of the mod's items are in the vanilla tabs.

@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.drinks;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import net.minecraft.core.Holder;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -43,6 +44,10 @@ public final class Tipsiness {
     public static int units(ItemStack stack) {
         if (stack.isEmpty()) {
             return 0;
+        }
+        Item poured = Drinkware.poured(stack);
+        if (poured != null) {
+            return units(new ItemStack(poured)); // a Mug of Ale is as strong as the ale
         }
         @SuppressWarnings("deprecation")
         Holder<Item> holder = stack.getItem().builtInRegistryHolder();

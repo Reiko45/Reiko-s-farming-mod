@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks/colorless"
+    }
+  },
+  "pattern": [
+    "G G",
+    "GGG"
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:mug"
+  }
+}
