@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T17:03:17.062171521	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-14T17:07:47.770280914	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -313,6 +313,11 @@ aef48225647890d830e51698b1fb0e1e62ef8a66 data/reikosfarming/tags/item/ages_warm.
 03347e7767d94d8cb58569de2a40f34b148cb7d8 data/reikosfarming/tags/item/animal_brushes.json
 7b7e8265f3bddf8d84a2d2b3bc8067dfddf930d9 data/reikosfarming/tags/item/animal_medicine.json
 c2932808d3ea06bbcd8733e0cbecbf283a0f94de data/reikosfarming/tags/item/baijiu_grains.json
+32b9a12144700e9f128aa0e34f462978c24fbd46 data/reikosfarming/tags/item/baker_buys.json
+8b144afe3da5820272ef13bdf34fee9acc09a7fd data/reikosfarming/tags/item/baker_buys_hearth.json
+b4cd50e2164c763208f304141a18b6bb41e8d7d9 data/reikosfarming/tags/item/baker_buys_sourdough.json
+1447e745abbd0fac1cc56e152c0c98d49801398b data/reikosfarming/tags/item/baker_flours.json
+1141b582286bd99fb68217628d190bbd22164d69 data/reikosfarming/tags/item/bakery_goods.json
 55a8f75daf4afad2d319c47acba0bc241e113ca8 data/reikosfarming/tags/item/baking_book/breads.json
 38e530552980979c1fa93340311c9258c9a40623 data/reikosfarming/tags/item/baking_book/doughs.json
 5324812e6ed475bd211145d63d1e483dd36eddf5 data/reikosfarming/tags/item/baking_book/loaves.json

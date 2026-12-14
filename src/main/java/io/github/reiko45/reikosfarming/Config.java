@@ -1408,6 +1408,29 @@ public final class Config {
             .comment("Whether taking bread out of a hot Stone Hearth Oven with a bare hand burns (half a heart). A Bread Peel doesn't.")
             .define("hearthBurnsHands", true);
 
+    public static final ModConfigSpec.BooleanValue BAKERY_SALES = BUILDER
+            .comment("Whether villagers come to a Bakery Counter in the daytime and buy the bread, pies and pastries in it and on the",
+                    "Bread Shelves near it, paying emeralds into its till.")
+            .define("bakerySales", true);
+
+    public static final ModConfigSpec.IntValue BAKERY_CUSTOMER_INTERVAL = BUILDER
+            .comment("Ticks between customers at a Bakery Counter. Each villager buys one thing a day. 600 is half a minute.")
+            .defineInRange("bakeryCustomerInterval", 600, 20, 72000);
+
+    public static final ModConfigSpec.IntValue BAKERY_CUSTOMER_RANGE = BUILDER
+            .comment("How far away, in blocks, a Bakery Counter calls villagers over from.")
+            .defineInRange("bakeryCustomerRange", 16, 2, 48);
+
+    public static final ModConfigSpec.IntValue BAKERY_SHELF_RANGE = BUILDER
+            .comment("How far from a Bakery Counter, in blocks, the Bread Shelves it sells from can be. 0 means it sells only what's in it.")
+            .defineInRange("bakeryShelfRange", 4, 0, 8);
+
+    public static final ModConfigSpec.IntValue BAKERY_PRICE_PER_HUNGER = BUILDER
+            .comment("What villagers pay at a Bakery Counter, in hundredths of an emerald, for each hunger point the food fills. Bronze",
+                    "sells for half as much again, silver for twice as much and gold for three times. At 3, a plain loaf of bread",
+                    "fetches 15 hundredths and a gold one 72.")
+            .defineInRange("bakeryPricePerHunger", 3, 1, 100);
+
     public static final ModConfigSpec.IntValue BREAD_STALE_DAYS = BUILDER
             .comment("Minecraft days a loaf keeps before it goes stale (in a player's inventory, or when the chest it's in is opened).",
                     "Bread in a Bread Box never does. 0 means bread never goes stale.")

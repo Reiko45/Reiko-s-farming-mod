@@ -13,7 +13,7 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /**
  * Point of interest tags: the Apiary is a home bees look for, like beehives and bee nests, and the
- * Produce Crate and the Bar Counter are job sites villagers look for.
+ * Produce Crate, the Bar Counter and the Bakery Oven are job sites villagers look for.
  */
 public final class ModPoiTypeTagsProvider extends PoiTypeTagsProvider {
     public ModPoiTypeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup, ExistingFileHelper existingFiles) {
@@ -27,5 +27,7 @@ public final class ModPoiTypeTagsProvider extends PoiTypeTagsProvider {
         tag(PoiTypeTags.ACQUIRABLE_JOB_SITE).add(Grocer.JOB_SITE_KEY);
         // And a Bar Counter, to become a Barkeep.
         tag(PoiTypeTags.ACQUIRABLE_JOB_SITE).add(Tavern.JOB_SITE_KEY);
+        // And a Bakery Oven, to become a Baker.
+        tag(PoiTypeTags.ACQUIRABLE_JOB_SITE).add(io.github.reiko45.reikosfarming.baker.Baker.JOB_SITE_KEY);
     }
 }

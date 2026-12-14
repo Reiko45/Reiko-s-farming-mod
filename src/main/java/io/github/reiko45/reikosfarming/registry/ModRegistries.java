@@ -59,6 +59,8 @@ import io.github.reiko45.reikosfarming.breadstyle.BreadStyles;
 import io.github.reiko45.reikosfarming.proofing.Proofing;
 import io.github.reiko45.reikosfarming.hearth.Hearth;
 import io.github.reiko45.reikosfarming.breadbox.BreadBoxes;
+import io.github.reiko45.reikosfarming.baker.Baker;
+import io.github.reiko45.reikosfarming.bakeshop.BakeShop;
 import io.github.reiko45.reikosfarming.pastry.Pastries;
 import io.github.reiko45.reikosfarming.sandwich.Sandwiches;
 import io.github.reiko45.reikosfarming.toast.Toasting;
@@ -857,6 +859,8 @@ public final class ModRegistries {
         // Chickpeas and garlic at the end with the other crops, and the spreads and what's made with them right after the sandwich.
         items.addAll(Spreads.CROPS);
         items.addAll(items.indexOf(Sandwiches.SANDWICH) + 1, Spreads.GOODS);
+        // The Bread Shelves and Bakery Counters right after the Bread Boxes, the other furniture for bread.
+        items.addAll(items.indexOf(BreadBoxes.BLOCK_ITEMS.get(BreadBoxes.BLOCK_ITEMS.size() - 1)) + 1, BakeShop.BLOCK_ITEMS);
         // The Griddle and the Bamboo Steamer right after the Toaster Rack, the breads from around the world right after the other
         // styles of bread, and the pies and quiches right after the pastries.
         items.addAll(items.indexOf(Toasting.TOASTER_RACK_ITEM) + 1, io.github.reiko45.reikosfarming.worldbread.WorldBreads.BLOCK_ITEMS);
@@ -993,6 +997,8 @@ public final class ModRegistries {
         Toasting.register(modEventBus);
         Sandwiches.bootstrap();
         Spreads.register(modEventBus);
+        Baker.register(modEventBus);
+        BakeShop.register(modEventBus);
         io.github.reiko45.reikosfarming.worldbread.WorldBreads.register(modEventBus);
         io.github.reiko45.reikosfarming.pie.Pies.bootstrap();
         BLOCKS.register(modEventBus);

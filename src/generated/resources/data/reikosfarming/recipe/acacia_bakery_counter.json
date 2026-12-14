@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:glass_panes/colorless"
+    },
+    "P": {
+      "item": "minecraft:acacia_planks"
+    },
+    "S": {
+      "item": "minecraft:acacia_slab"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "G G",
+    "SPS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:acacia_bakery_counter"
+  }
+}
