@@ -47,6 +47,9 @@ import io.github.reiko45.reikosfarming.keg.Kegs;
 import io.github.reiko45.reikosfarming.drinks.BottleRackBlock;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.liqueur.InfusionJarBlock;
+import io.github.reiko45.reikosfarming.sourdough.Sourdough;
+import io.github.reiko45.reikosfarming.sourdough.SourdoughStarterBlock;
+import io.github.reiko45.reikosfarming.sourdough.StarterState;
 import io.github.reiko45.reikosfarming.liqueur.InfusionJarBlockEntity;
 import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.icehouse.IceBoxBlock;
@@ -93,7 +96,9 @@ import javax.annotation.Nullable;
 import net.minecraft.world.level.block.CropBlock;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.ArrayList;
 import java.util.List;
+import io.github.reiko45.reikosfarming.planter.WindowBoxBlock;
 import io.github.reiko45.reikosfarming.vineyard.WinePressBlock;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.vineyard.VineKind;
@@ -497,6 +502,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         coldFrame();
         bottleRack();
         infusionJar();
+        sourdoughStarter();
         barCounter();
         riceCrop();
         kojiTray();
@@ -535,6 +541,10 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         flowerFrame();
         // Coppice stools, Firewood piles, the Charcoal Kiln and the Charcoal Brazier.
         WoodlotModels.generate(this);
+        quailCage();
+        windowBoxes();
+        planters();
+        kitchenHerbs();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -3792,6 +3802,99 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /**
+     * Sourdough Starter: a squat glass jar like the Infusion Jar's, with a square of muslin tied over its mouth with string. The
+     * starter inside shows how it's doing: a flat pale paste while it's new, rising and bubbly once fed, domed near the top when
+     * risen, low and streaky once its levain is taken, sunk under grey hooch when it's hungry, and fuzzy with mold when it's dead.
+     * The item shows a risen one.
+     */
+    private void sourdoughStarter() {
+        Map<StarterState.Look, ModelFile> models = new EnumMap<>(StarterState.Look.class);
+        for (StarterState.Look look : StarterState.Look.values()) {
+            String name = "sourdough_starter_" + look.getSerializedName();
+            float top = switch (look) {
+                case NEW -> 4.0F;
+                case RISING -> 7.0F;
+                case RISEN -> 10.0F;
+                case SPENT -> 5.0F;
+                case HUNGRY, DEAD -> 3.5F;
+            };
+            String side = look == StarterState.Look.NEW || look == StarterState.Look.DEAD ? "block/sourdough_paste_new" : "block/sourdough_paste";
+            String topTexture = switch (look) {
+                case NEW -> "block/sourdough_paste_new_top";
+                case RISEN -> "block/sourdough_paste_risen_top";
+                case DEAD -> "block/sourdough_paste_moldy_top";
+                default -> "block/sourdough_paste_top";
+            };
+            var jar = models().getBuilder(name)
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", modLoc("block/infusion_jar_glass"))
+                    .texture("glass", modLoc("block/infusion_jar_glass"))
+                    .texture("glass_top", modLoc("block/infusion_jar_glass_top"))
+                    .texture("paste", modLoc(side))
+                    .texture("paste_top", modLoc(topTexture))
+                    .texture("hooch", modLoc("block/sourdough_hooch"))
+                    .texture("cloth", modLoc("block/sourdough_cloth"))
+                    .texture("string", mcLoc("block/white_wool"))
+                    .renderType("translucent");
+            final float pasteTop = top;
+            jar.element().from(4.5F, 0.5F, 4.5F).to(11.5F, pasteTop, 11.5F)
+                    .allFaces((dir, face) -> {
+                        face.texture(dir == Direction.UP ? "#paste_top" : "#paste");
+                        if (dir.getAxis().isHorizontal()) {
+                            face.uvs(4.5F, 16.0F - pasteTop, 11.5F, 15.5F);
+                        }
+                    })
+                    .end();
+            if (look == StarterState.Look.HUNGRY) {
+                // A thin layer of grey hooch over the sunk starter.
+                jar.element().from(4.5F, pasteTop, 4.5F).to(11.5F, pasteTop + 1.0F, 11.5F)
+                        .allFaces((dir, face) -> face.texture("#hooch"))
+                        .end();
+            }
+            // The jar's body and shoulder, then its neck.
+            jar.element().from(4, 0, 4).to(12, 13, 12)
+                    .allFaces((dir, face) -> {
+                        face.texture(dir.getAxis().isVertical() ? "#glass_top" : "#glass");
+                        if (dir == Direction.DOWN) {
+                            face.cullface(dir);
+                        }
+                    })
+                    .end();
+            jar.element().from(5.5F, 13, 5.5F).to(10.5F, 14, 10.5F)
+                    .allFaces((dir, face) -> {
+                        face.texture(dir.getAxis().isVertical() ? "#glass_top" : "#glass");
+                        if (dir.getAxis().isHorizontal()) {
+                            face.uvs(5.5F, 3, 10.5F, 4);
+                        }
+                    })
+                    .end();
+            // The muslin over the mouth, hanging a little down the neck, and the string tied round it.
+            jar.element().from(5, 13.5F, 5).to(11, 15, 11)
+                    .allFaces((dir, face) -> face.texture("#cloth"))
+                    .end();
+            jar.element().from(5.25F, 12.25F, 5.25F).to(10.75F, 13.5F, 10.75F)
+                    .allFaces((dir, face) -> {
+                        if (dir.getAxis().isHorizontal()) {
+                            face.texture("#cloth").uvs(5.25F, 13.0F, 10.75F, 14.25F);
+                        }
+                    })
+                    .end();
+            jar.element().from(5.15F, 13.5F, 5.15F).to(10.85F, 14.0F, 10.85F)
+                    .allFaces((dir, face) -> {
+                        if (dir.getAxis().isHorizontal()) {
+                            face.texture("#string");
+                        }
+                    })
+                    .end();
+            models.put(look, jar);
+        }
+        getVariantBuilder(Sourdough.STARTER.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models.get(state.getValue(SourdoughStarterBlock.LOOK)))
+                .build());
+        simpleBlockItem(Sourdough.STARTER.get(), models.get(StarterState.Look.RISEN));
+    }
+
+    /**
      * Bar Counter: a dark oak counter with a smooth top that overhangs the customers' side, a brass foot rail along the bottom
      * there, and an open shelf on the bartender's side. A little ice bucket sits in the bartender's left corner. What's being
      * mixed on it is drawn by {@code BarCounterRenderer}.
@@ -5657,5 +5760,218 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .rotationY(yRotation(state.getValue(FlowerFrameBlock.FACING)))
                 .build());
         simpleBlockItem(Floristry.FLOWER_FRAME.get(), model);
+    }
+
+    /**
+     * The Quail Cage, facing north: a spruce floor strewn with straw, a spruce post at each corner, a plank roof (so cages stack),
+     * wire on all four sides, a feeding trough along the back and a lipped egg tray across the front, outside the wire. Its
+     * renderer draws the quail, the eggs in the tray and the seeds in the trough.
+     */
+    private void quailCage() {
+        var model = models().getBuilder("quail_cage").parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/spruce_planks"))
+                .texture("planks", mcLoc("block/spruce_planks"))
+                .texture("post", mcLoc("block/stripped_spruce_log"))
+                .texture("straw", mcLoc("block/hay_block_top"))
+                .texture("wire", modLoc("block/quail_cage_wire"))
+                .renderType("cutout");
+        // The floor, its top strewn with straw, and the board under the tray.
+        model.element().from(0, 0, 3).to(16, 2, 16)
+                .allFaces((side, face) -> {
+                    face.texture(side == Direction.UP ? "#straw" : "#planks");
+                    if (side != Direction.UP) {
+                        face.cullface(side == Direction.NORTH ? null : side);
+                    }
+                })
+                .end();
+        box(model, 0, 0, 0, 16, 1, 3, "#planks");
+        // The egg tray: a floor sloping out a little, with a lip along its front and ends.
+        box(model, 0.5F, 1, 0.5F, 15.5F, 1.5F, 3, "#planks");
+        box(model, 0.5F, 1.5F, 0.5F, 15.5F, 3, 1, "#planks");
+        box(model, 0.5F, 1.5F, 1, 1, 3, 3, "#planks");
+        box(model, 15, 1.5F, 1, 15.5F, 3, 3, "#planks");
+        // Corner posts and the roof.
+        for (float[] post : new float[][] {{0, 3}, {14.5F, 3}, {0, 14.5F}, {14.5F, 14.5F}}) {
+            box(model, post[0], 2, post[1], post[0] + 1.5F, 14, post[1] + 1.5F, "#post");
+        }
+        box(model, 0, 14, 3, 16, 16, 16, "#planks");
+        // The feeding trough along the back.
+        box(model, 3, 2, 12.5F, 13, 2.5F, 14.5F, "#planks");
+        box(model, 3, 2.5F, 12.5F, 13, 4, 13, "#planks");
+        box(model, 3, 2.5F, 14, 13, 4, 14.5F, "#planks");
+        box(model, 3, 2.5F, 13, 3.5F, 4, 14, "#planks");
+        box(model, 12.5F, 2.5F, 13, 13, 4, 14, "#planks");
+        // Wire all round, seen from both sides.
+        model.element().from(1.5F, 2, 3.75F).to(14.5F, 14, 3.75F)
+                .face(Direction.NORTH).texture("#wire").uvs(1.5F, 2, 14.5F, 14).end()
+                .face(Direction.SOUTH).texture("#wire").uvs(1.5F, 2, 14.5F, 14).end()
+                .end();
+        model.element().from(1.5F, 2, 15.25F).to(14.5F, 14, 15.25F)
+                .face(Direction.NORTH).texture("#wire").uvs(1.5F, 2, 14.5F, 14).end()
+                .face(Direction.SOUTH).texture("#wire").uvs(1.5F, 2, 14.5F, 14).end()
+                .end();
+        for (float x : new float[] {0.75F, 15.25F}) {
+            model.element().from(x, 2, 4.5F).to(x, 14, 14.5F)
+                    .face(Direction.WEST).texture("#wire").uvs(4.5F, 2, 14.5F, 14).end()
+                    .face(Direction.EAST).texture("#wire").uvs(4.5F, 2, 14.5F, 14).end()
+                    .end();
+        }
+        getVariantBuilder(io.github.reiko45.reikosfarming.quail.Quails.QUAIL_CAGE.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(model)
+                .rotationY(yRotation(state.getValue(io.github.reiko45.reikosfarming.quail.QuailCageBlock.FACING)))
+                .build());
+        simpleBlockItem(io.github.reiko45.reikosfarming.quail.Quails.QUAIL_CAGE.get(), model);
+    }
+
+    /**
+     * Window Boxes, one for each wood, drawn facing north in parts put together by the block's state: the box (a plank bottom,
+     * front and back, a stripped-log band along the front, and moist soil a pixel under the rim), its ends (a plank end, or more
+     * soil where it joins the next box; the left end turned round makes the right), and what holds it up: two iron brackets
+     * against the wall, four stripped-log feet, or a deeper skirt hooked over a railing with iron straps.
+     */
+    private void windowBoxes() {
+        for (Pantry.Wood wood : Pantry.Wood.values()) {
+            Block block = io.github.reiko45.reikosfarming.planter.Planters.WINDOW_BOXES.get(wood.ordinal()).get();
+            String name = wood.woodName() + "_window_box";
+            ResourceLocation planks = mcLoc("block/" + wood.woodName() + "_planks");
+            java.util.function.Function<String, BlockModelBuilder> part = suffix -> models().getBuilder(name + suffix)
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", planks)
+                    .texture("planks", planks)
+                    .texture("frame", wood.frameTexture())
+                    .texture("soil", mcLoc("block/farmland_moist"))
+                    .texture("iron", mcLoc("block/anvil"));
+            var body = part.apply("");
+            looseBox(body, 0, 9, 3, 16, 10, 13, "#planks");
+            looseBox(body, 0, 10, 3, 16, 16, 4, "#planks");
+            looseBox(body, 0, 10, 12, 16, 16, 13, "#planks");
+            looseBox(body, 0, 12, 2.5F, 16, 13, 3, "#frame");
+            looseBox(body, 1, 10, 4, 15, 15, 12, "#soil");
+            var end = part.apply("_end");
+            looseBox(end, 0, 10, 4, 1, 16, 12, "#planks");
+            var joined = part.apply("_join");
+            looseBox(joined, 0, 10, 4, 1, 15, 12, "#soil");
+            var brackets = part.apply("_brackets");
+            for (float x : new float[] {2, 12.5F}) {
+                looseBox(brackets, x, 3, 15, x + 1.5F, 9, 16, "#iron");
+                looseBox(brackets, x, 8, 5, x + 1.5F, 9, 15, "#iron");
+                brackets.element().from(x + 0.25F, 5.5F, 9.5F).to(x + 1.25F, 6.5F, 16.5F)
+                        .rotation().origin(x + 0.75F, 6, 13).axis(Direction.Axis.X).angle(-45).end()
+                        .allFaces((side, face) -> face.texture("#iron").uvs(0, 0, 1, 7))
+                        .end();
+            }
+            var feet = part.apply("_feet");
+            for (float[] foot : new float[][] {{1, 4}, {13, 4}, {1, 10}, {13, 10}}) {
+                looseBox(feet, foot[0], 0, foot[1], foot[0] + 2, 9, foot[1] + 2, "#frame");
+            }
+            var skirt = part.apply("_skirt");
+            looseBox(skirt, 0, 1, 3, 16, 9, 4, "#planks");
+            looseBox(skirt, 0, 1, 12, 16, 9, 13, "#planks");
+            looseBox(skirt, 0, 1, 4, 16, 2, 12, "#planks");
+            for (float x : new float[] {2, 13}) {
+                for (float z : new float[] {5, 10}) {
+                    looseBox(skirt, x, -3, z, x + 1, 1, z + 1, "#iron");
+                }
+                looseBox(skirt, x, -3, 6, x + 1, -2, 7, "#iron");
+                looseBox(skirt, x, -3, 9, x + 1, -2, 10, "#iron");
+            }
+            var skirtEnd = part.apply("_skirt_end");
+            looseBox(skirtEnd, 0, 2, 4, 1, 9, 12, "#planks");
+
+            var multipart = getMultipartBuilder(block);
+            for (Direction facing : Direction.Plane.HORIZONTAL) {
+                int y = yRotation(facing);
+                int turned = (y + 180) % 360;
+                multipart.part().modelFile(body).rotationY(y).addModel().condition(WindowBoxBlock.FACING, facing).end();
+                multipart.part().modelFile(end).rotationY(y).addModel()
+                        .condition(WindowBoxBlock.FACING, facing).condition(WindowBoxBlock.LEFT, false).end();
+                multipart.part().modelFile(joined).rotationY(y).addModel()
+                        .condition(WindowBoxBlock.FACING, facing).condition(WindowBoxBlock.LEFT, true).end();
+                multipart.part().modelFile(end).rotationY(turned).addModel()
+                        .condition(WindowBoxBlock.FACING, facing).condition(WindowBoxBlock.RIGHT, false).end();
+                multipart.part().modelFile(joined).rotationY(turned).addModel()
+                        .condition(WindowBoxBlock.FACING, facing).condition(WindowBoxBlock.RIGHT, true).end();
+                multipart.part().modelFile(brackets).rotationY(y).addModel()
+                        .condition(WindowBoxBlock.FACING, facing).condition(WindowBoxBlock.MOUNT, WindowBoxBlock.Mount.WALL).end();
+                multipart.part().modelFile(feet).rotationY(y).addModel()
+                        .condition(WindowBoxBlock.FACING, facing).condition(WindowBoxBlock.MOUNT, WindowBoxBlock.Mount.FLOOR).end();
+                multipart.part().modelFile(skirt).rotationY(y).addModel()
+                        .condition(WindowBoxBlock.FACING, facing).condition(WindowBoxBlock.MOUNT, WindowBoxBlock.Mount.RAILING).end();
+                multipart.part().modelFile(skirtEnd).rotationY(y).addModel().condition(WindowBoxBlock.FACING, facing)
+                        .condition(WindowBoxBlock.MOUNT, WindowBoxBlock.Mount.RAILING).condition(WindowBoxBlock.LEFT, false).end();
+                multipart.part().modelFile(skirtEnd).rotationY(turned).addModel().condition(WindowBoxBlock.FACING, facing)
+                        .condition(WindowBoxBlock.MOUNT, WindowBoxBlock.Mount.RAILING).condition(WindowBoxBlock.RIGHT, false).end();
+            }
+            // The item: a box on its brackets, both ends closed.
+            var item = itemModels().getBuilder(name).parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", planks)
+                    .texture("planks", planks)
+                    .texture("frame", wood.frameTexture())
+                    .texture("soil", mcLoc("block/farmland_moist"))
+                    .texture("iron", mcLoc("block/anvil"));
+            item.element().from(0, 9, 3).to(16, 10, 13).allFaces((side, face) -> face.texture("#planks")).end();
+            item.element().from(0, 10, 3).to(16, 16, 4).allFaces((side, face) -> face.texture("#planks")).end();
+            item.element().from(0, 10, 12).to(16, 16, 13).allFaces((side, face) -> face.texture("#planks")).end();
+            item.element().from(0, 12, 2.5F).to(16, 13, 3).allFaces((side, face) -> face.texture("#frame")).end();
+            item.element().from(1, 10, 4).to(15, 15, 12).allFaces((side, face) -> face.texture("#soil")).end();
+            item.element().from(0, 10, 4).to(1, 16, 12).allFaces((side, face) -> face.texture("#planks")).end();
+            item.element().from(15, 10, 4).to(16, 16, 12).allFaces((side, face) -> face.texture("#planks")).end();
+            for (float x : new float[] {2, 12.5F}) {
+                item.element().from(x, 3, 15).to(x + 1.5F, 9, 16).allFaces((side, face) -> face.texture("#iron")).end();
+                item.element().from(x, 8, 5).to(x + 1.5F, 9, 15).allFaces((side, face) -> face.texture("#iron")).end();
+            }
+        }
+    }
+
+    /**
+     * Planters, one for each wood and one of terracotta: a square box with a stripped-log post at each corner, plank sides set
+     * a little in, a stripped-log rim round the top, and moist soil a pixel under the rim. Terracotta is terracotta all over.
+     */
+    private void planters() {
+        List<Block> blocks = new ArrayList<>();
+        List<ResourceLocation[]> textures = new ArrayList<>();
+        for (Pantry.Wood wood : Pantry.Wood.values()) {
+            blocks.add(io.github.reiko45.reikosfarming.planter.Planters.WOODEN_PLANTERS.get(wood.ordinal()).get());
+            textures.add(new ResourceLocation[] {mcLoc("block/" + wood.woodName() + "_planks"), wood.frameTexture()});
+        }
+        blocks.add(io.github.reiko45.reikosfarming.planter.Planters.TERRACOTTA_PLANTER.get());
+        textures.add(new ResourceLocation[] {mcLoc("block/terracotta"), mcLoc("block/terracotta")});
+        for (int i = 0; i < blocks.size(); i++) {
+            Block block = blocks.get(i);
+            ResourceLocation[] tex = textures.get(i);
+            var model = models().getBuilder(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getPath())
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", tex[0])
+                    .texture("panel", tex[0])
+                    .texture("frame", tex[1])
+                    .texture("soil", mcLoc("block/farmland_moist"));
+            for (float[] post : new float[][] {{0, 0}, {14, 0}, {0, 14}, {14, 14}}) {
+                box(model, post[0], 0, post[1], post[0] + 2, 15, post[1] + 2, "#frame");
+            }
+            box(model, 2, 0, 0.5F, 14, 15, 2, "#panel");
+            box(model, 2, 0, 14, 14, 15, 15.5F, "#panel");
+            box(model, 0.5F, 0, 2, 2, 15, 14, "#panel");
+            box(model, 14, 0, 2, 15.5F, 15, 14, "#panel");
+            box(model, 0, 15, 0, 16, 16, 2, "#frame");
+            box(model, 0, 15, 14, 16, 16, 16, "#frame");
+            box(model, 0, 15, 2, 2, 16, 14, "#frame");
+            box(model, 14, 15, 2, 16, 16, 14, "#frame");
+            model.element().from(2, 14, 2).to(14, 15, 14).face(Direction.UP).texture("#soil").end().end();
+            simpleBlockWithItem(block, model);
+        }
+    }
+
+    /** Kitchen herbs: a seedling and a young plant alike for every herb, then each one leafy, and ripe. */
+    private void kitchenHerbs() {
+        for (var crop : io.github.reiko45.reikosfarming.planter.KitchenHerbs.cropBlocks()) {
+            String name = crop.kind().getSerializedName();
+            getVariantBuilder(crop).forAllStates(state -> {
+                int stage = io.github.reiko45.reikosfarming.planter.HerbCropBlock.stage(state.getValue(CropBlock.AGE));
+                String model = stage < 2 ? "herb_stage" + stage : name + "_stage" + stage;
+                return ConfiguredModel.builder()
+                        .modelFile(models().crop(model, modLoc("block/" + model)).renderType("cutout"))
+                        .build();
+            });
+        }
     }
 }

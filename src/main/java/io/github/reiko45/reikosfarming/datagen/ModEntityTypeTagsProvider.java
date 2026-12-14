@@ -77,6 +77,15 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         // A wheelbarrow of Manure from round the troughs, or a loader bucket, tips straight into the Manure Spreader's box.
         tag(Tipping.TAKES_LOADS).add(ManureSpreaders.ENTITY.get());
         geese();
+        quail();
+    }
+
+    /** Quail are farm animals like the rest: the Feeding Trough feeds them, the Farm Dog herds them, and animal care looks after them. */
+    private void quail() {
+        EntityType<?> quail = io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get();
+        tag(ModTags.EntityTypes.EATS_ANIMAL_FEED).add(quail);
+        tag(FarmDogs.HERDS).add(quail);
+        tag(AnimalCare.CARED_FOR).add(quail);
     }
 
     /**

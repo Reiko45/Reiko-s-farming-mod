@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.ferment;
 
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.caskwood.CaskWoods;
+import io.github.reiko45.reikosfarming.dairy.CulturedDairy;
 import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import io.github.reiko45.reikosfarming.tavern.RareYeast;
@@ -296,6 +298,8 @@ public class FermentationCrockBlockEntity extends BlockEntity {
         BRINE,
         /** Vegetables that need brine, and not enough water. */
         NEEDS_BRINE,
+        /** Something that ferments only somewhere warm (milk into yogurt), somewhere cool. It waits where it got to. */
+        NEEDS_WARMTH,
         /** Something that doesn't ferment as it is (a seasoning without its vegetable, say). */
         WAITING,
         FERMENTING,
@@ -309,7 +313,10 @@ public class FermentationCrockBlockEntity extends BlockEntity {
         }
         Optional<FermentingRecipe> recipe = currentRecipe();
         if (recipe.isPresent()) {
-            return recipe.get().brine() && water < BRINE ? Status.NEEDS_BRINE : Status.FERMENTING;
+            if (recipe.get().brine() && water < BRINE) {
+                return Status.NEEDS_BRINE;
+            }
+            return needsWarmth(recipe.get()) && !isWarm() ? Status.NEEDS_WARMTH : Status.FERMENTING;
         }
         if (!getContents().isEmpty() || !getSeasoning().isEmpty()) {
             return Status.WAITING;
@@ -325,6 +332,22 @@ public class FermentationCrockBlockEntity extends BlockEntity {
     /** Whether it's dark enough here to count as a cellar. Daylight always counts as bright. */
     public boolean inCellar() {
         return level != null && MushroomCropBlock.lightAt(level, worldPosition) <= Config.CROCK_CELLAR_MAX_LIGHT.get();
+    }
+
+    /**
+     * Whether {@code recipe} ferments only somewhere warm: what it makes is in {@code reikosfarming:ferments_warm} (yogurt), and
+     * the config wants it to.
+     */
+    public static boolean needsWarmth(FermentingRecipe recipe) {
+        return Config.YOGURT_NEEDS_WARMTH.get() && recipe.result().is(CulturedDairy.FERMENTS_WARM);
+    }
+
+    /**
+     * Whether the crock is somewhere warm: with something lit that warms a cask (a campfire, a furnace, the Bakery Oven) right
+     * beside it, above or below, in a hot biome, or in the Nether. The same warmth Madeira wants.
+     */
+    public boolean isWarm() {
+        return level != null && CaskWoods.isWarm(level, worldPosition);
     }
 
     /** Whether the crock stands in a working root cellar. */
@@ -345,7 +368,13 @@ public class FermentationCrockBlockEntity extends BlockEntity {
      * and turns once it's had its time.
      */
     public void ferment(int ticks) {
-        if (status() != Status.FERMENTING) {
+        Status status = status();
+        if (status == Status.NEEDS_WARMTH) {
+            // Yogurt gone cold just waits: it carries on where it got to once it's warm again.
+            updateLook();
+            return;
+        }
+        if (status != Status.FERMENTING) {
             if (progress != 0) {
                 progress = 0;
                 changed();
@@ -378,8 +407,10 @@ public class FermentationCrockBlockEntity extends BlockEntity {
         if (recipe.seasoning().isPresent()) {
             if (recipe.culture()) {
                 // A living culture isn't used up: it grows another beside it, for the next batch or to share.
+                // A culture that's what the batch turns into (a spoonful of yogurt kept back) just stays.
                 ItemStack culture = getSeasoning();
-                if (!culture.isEmpty() && culture.getCount() < Math.min(MAX_SEASONING, culture.getMaxStackSize())) {
+                if (!culture.isEmpty() && !culture.is(recipe.result().getItem())
+                        && culture.getCount() < Math.min(MAX_SEASONING, culture.getMaxStackSize())) {
                     items.setStackInSlot(SEASONING, culture.copyWithCount(culture.getCount() + 1));
                 }
             } else {
@@ -429,6 +460,11 @@ public class FermentationCrockBlockEntity extends BlockEntity {
 
     private void changed() {
         setChanged();
+        updateLook();
+    }
+
+    /** Shows what the crock is doing: open and empty, brine, lidded while it ferments, or ready (creamy white for cultured milk). */
+    private void updateLook() {
         if (level == null || level.isClientSide()) {
             return;
         }
@@ -437,7 +473,7 @@ public class FermentationCrockBlockEntity extends BlockEntity {
             return;
         }
         FermentationCrockBlock.Look look = switch (status()) {
-            case READY -> FermentationCrockBlock.Look.READY;
+            case READY -> CulturedDairy.isCreamy(getContents()) ? FermentationCrockBlock.Look.CREAMY : FermentationCrockBlock.Look.READY;
             case FERMENTING -> FermentationCrockBlock.Look.LIDDED;
             default -> water > 0 ? FermentationCrockBlock.Look.BRINE : FermentationCrockBlock.Look.EMPTY;
         };

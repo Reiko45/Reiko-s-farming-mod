@@ -29,6 +29,11 @@
     "reikosfarming:carnation_seeds",
     "reikosfarming:delphinium_seeds",
     "reikosfarming:sweet_pea_seeds",
+    "#c:seeds/basil",
+    "#c:seeds/mint",
+    "#c:seeds/parsley",
+    "#c:seeds/rosemary",
+    "#c:seeds/thyme",
     "#c:seeds/hemp"
   ]
 }

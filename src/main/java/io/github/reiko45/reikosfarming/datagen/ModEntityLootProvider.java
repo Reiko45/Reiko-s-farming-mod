@@ -76,6 +76,16 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
                                 .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
                                 .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        // A quail drops a feather now and then, and a raw quail (roasted, if it died on fire).
+        add(io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.FEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.quail.Quails.RAW_QUAIL.get())
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         // A mouse drops nothing.
         add(Mice.ENTITY.get(), LootTable.lootTable());
         // A grown carp or trout drops its meat (cooked, if it died on fire) and now and then a bit of bone meal, like cod and
@@ -97,7 +107,7 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
     @Override
     protected Stream<EntityType<?>> getKnownEntityTypes() {
         return Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), Ducks.ENTITY.get(), Turkeys.ENTITY.get(), Mice.ENTITY.get(),
-                io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get(),
+                io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get(), io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get(),
                 FishFarming.CARP.get(), FishFarming.TROUT.get());
     }
 

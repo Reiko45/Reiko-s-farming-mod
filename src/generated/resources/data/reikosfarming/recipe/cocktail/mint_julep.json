@@ -1,0 +1,22 @@
+{
+  "type": "reikosfarming:cocktail",
+  "ice": true,
+  "ingredients": [
+    {
+      "tag": "c:drinks/whiskey"
+    },
+    {
+      "tag": "c:crops/mint"
+    },
+    {
+      "tag": "c:crops/mint"
+    },
+    {
+      "tag": "reikosfarming:cocktail_sweeteners"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:mint_julep"
+  }
+}

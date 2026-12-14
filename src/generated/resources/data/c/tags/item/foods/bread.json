@@ -1,5 +1,11 @@
 {
   "values": [
-    "reikosfarming:cornbread"
+    "reikosfarming:cornbread",
+    "reikosfarming:sourdough_loaf",
+    "reikosfarming:seeded_sourdough",
+    "reikosfarming:cheese_sourdough",
+    "reikosfarming:bagel",
+    "reikosfarming:soft_pretzel",
+    "reikosfarming:buttermilk_biscuit"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:rosemary"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:rosemary_seeds"
+  }
+}

@@ -1268,6 +1268,65 @@ public final class Config {
     public static final ModConfigSpec.IntValue WOOD_ASH_PROTECT_TIME = BUILDER
             .comment("Ticks crops dusted with Wood Ash stay free of bugs. 12000 is half a Minecraft day.")
             .defineInRange("woodAshProtectTime", 12000, 0, 240000);
+    public static final ModConfigSpec.IntValue QUAIL_EGG_TIME = BUILDER
+            .comment("Shortest wait, in ticks, between a quail's tiny eggs; each wait is somewhere between this and twice this. 3000",
+                    "is two and a half minutes, so a quail lays about twice as often as a hen. In a Quail Cage each egg takes a seed",
+                    "from its feeder.")
+            .defineInRange("quailEggTime", 3000, 20, 72000);
+
+    public static final ModConfigSpec.IntValue QUAIL_CAGE_CAPACITY = BUILDER
+            .comment("How many quail fit in one Quail Cage.")
+            .defineInRange("quailCageCapacity", 4, 1, 8);
+
+    public static final ModConfigSpec.DoubleValue PLANTER_HERB_BONUS = BUILDER
+            .comment("Chance, each time a kitchen herb (basil, mint, parsley, rosemary or thyme) gets a growth roll, that it gets a",
+                    "second one when it grows in a Window Box or a Planter. 1 grows herbs in pots twice as fast; 0 turns it off.")
+            .defineInRange("planterHerbBonus", 1.0, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue MINT_SPREADS = BUILDER
+            .comment("Whether ripe mint creeps, now and then, into an empty Window Box or Planter right beside its own, as mint does.")
+            .define("mintSpreads", true);
+
+    public static final ModConfigSpec.DoubleValue WILD_HERB_CHANCE = BUILDER
+            .comment("Chance that breaking grass also drops a kitchen herb's seeds where it grows wild: basil in jungles and",
+                    "savannas, mint by rivers, in swamps and woods, parsley on plains and meadows, rosemary in savannas and badlands,",
+                    "thyme on meadows and windswept hills (biome tags reikosfarming:wild_<herb>_biomes). 0 turns it off.")
+            .defineInRange("wildHerbChance", 0.03, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue BUTTERMILK_CAPACITY = BUILDER
+            .comment("Bottles of buttermilk a Butter Churn holds. Churning butter leaves buttermilk behind (two bottles a bucket of",
+                    "milk); once the churn holds this much, the rest runs off. Draw it off with glass bottles, or a hopper.")
+            .defineInRange("buttermilkCapacity", 8, 1, 64);
+
+    public static final ModConfigSpec.BooleanValue YOGURT_NEEDS_WARMTH = BUILDER
+            .comment("Whether milk cultures into yogurt in a Fermentation Crock only somewhere warm: with a lit campfire, furnace, Bakery",
+                    "Oven or the like right beside the crock, in a hot biome, or in the Nether (the same warmth a Madeira cask wants).")
+            .define("yogurtNeedsWarmth", true);
+
+    public static final ModConfigSpec.IntValue SOURDOUGH_RISE_TIME = BUILDER
+            .comment("Ticks a Sourdough Starter takes to rise after it's fed, before a scoop of levain can be taken. 4000 is a little",
+                    "over three minutes. It can't be fed again while it rises.")
+            .defineInRange("sourdoughRiseTime", 4000, 20, 240000);
+
+    public static final ModConfigSpec.IntValue SOURDOUGH_HUNGRY_TIME = BUILDER
+            .comment("Ticks after a feed before a Sourdough Starter turns hungry: it sinks, grows a layer of hooch, and gives no levain",
+                    "until it's fed again. 24000 is a Minecraft day.")
+            .defineInRange("sourdoughHungryTime", 24000, 40, 2400000);
+
+    public static final ModConfigSpec.IntValue SOURDOUGH_NEGLECT_DAYS = BUILDER
+            .comment("Minecraft days a Sourdough Starter can go unfed before it dies and goes moldy. 0 means it never dies.",
+                    "Time runs at a quarter speed for a starter kept in a root cellar or a snowy biome.")
+            .defineInRange("sourdoughNeglectDays", 5, 0, 1000);
+
+    public static final ModConfigSpec.IntValue SOURDOUGH_WAKE_FEEDINGS = BUILDER
+            .comment("Feeds a new Sourdough Starter takes, each after it has risen from the last, before its wild yeast wakes and it",
+                    "gives levain.")
+            .defineInRange("sourdoughWakeFeedings", 3, 1, 64);
+
+    public static final ModConfigSpec.IntValue SOURDOUGH_ESTABLISHED_FEEDINGS = BUILDER
+            .comment("Feeds after which a Sourdough Starter counts as established: it gives two scoops of levain a rise instead of one.",
+                    "0 turns that off.")
+            .defineInRange("sourdoughEstablishedFeedings", 10, 0, 10000);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

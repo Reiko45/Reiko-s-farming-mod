@@ -136,6 +136,8 @@ import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.bees.BeeQueens;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.dairy.ChurningRecipe;
+import io.github.reiko45.reikosfarming.dairy.CulturedDairy;
+import io.github.reiko45.reikosfarming.sourdough.Sourdough;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.shearing.Shearing;
 import io.github.reiko45.reikosfarming.drying.Drying;
@@ -780,6 +782,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         ducks(output);
         turkeysAndBarnCats(output);
         geese(output);
+        quail(output);
+        planters(output);
         beekeeping(output);
         animalCare(output);
         beeQueens(output);
@@ -833,6 +837,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         hotPeppers(output);
         flowerFarming(output);
         woodlot(output);
+        culturedDairy(output);
+        sourdough(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -1593,11 +1599,12 @@ public final class ModRecipeProvider extends RecipeProvider {
         RecipeOutput foodCore = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE));
         RecipeOutput noFoodCore = output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE)));
         Ingredient milk = Ingredient.of(Dairy.DAIRY_MILK);
+        // Each bucket leaves two bottles of buttermilk behind in the churn.
         noFoodCore.accept(ReikosFarming.id("churning/butter"),
-                new ChurningRecipe(milk, new ItemStack(Dairy.BUTTER.get(), 2), ChurningRecipe.DEFAULT_CHURNS), null);
+                new ChurningRecipe(milk, new ItemStack(Dairy.BUTTER.get(), 2), ChurningRecipe.DEFAULT_CHURNS, BUTTERMILK_PER_BUCKET), null);
         foodCore.accept(ReikosFarming.id("churning/butter_harvestcraft"),
                 new ChurningRecipe(milk, new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "butteritem"), 2),
-                        ChurningRecipe.DEFAULT_CHURNS), null);
+                        ChurningRecipe.DEFAULT_CHURNS, BUTTERMILK_PER_BUCKET), null);
 
         // Goat milk makes a cake like milk does (vanilla's cake asks for milk buckets by name), and with HarvestCraft 2
         // Food Core it pours into eight Fresh Milk, like a bucket of milk.
@@ -1875,6 +1882,132 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('W', Items.WHEAT)
                 .unlockedBy("has_goose_egg", has(io.github.reiko45.reikosfarming.goose.Geese.GOOSE_EGG.get()))
                 .save(output, ReikosFarming.id("cake_from_goose_egg"));
+    }
+
+    /**
+     * The Quail Cage, roast quail, boiled, pickled and devilled quail eggs, and Herb-Roasted Quail. A quail egg is too small for a
+     * cake, so it gets no cake of its own.
+     */
+    private static void quail(RecipeOutput output) {
+        Item egg = io.github.reiko45.reikosfarming.quail.Quails.QUAIL_EGG.get();
+        Item raw = io.github.reiko45.reikosfarming.quail.Quails.RAW_QUAIL.get();
+        Item roast = io.github.reiko45.reikosfarming.quail.Quails.ROAST_QUAIL.get();
+        Item boiled = io.github.reiko45.reikosfarming.quail.Quails.BOILED_QUAIL_EGG.get();
+        // A hutch with a slab roof, wire sides, straw on its floor and a plank base.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, io.github.reiko45.reikosfarming.quail.Quails.QUAIL_CAGE_ITEM.get())
+                .pattern("SSS")
+                .pattern("BWB")
+                .pattern("PPP")
+                .define('S', ItemTags.WOODEN_SLABS)
+                .define('B', Items.IRON_BARS)
+                .define('W', Items.WHEAT)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_quail_egg", has(egg))
+                .unlockedBy("has_live_quail", has(io.github.reiko45.reikosfarming.quail.Quails.LIVE_QUAIL.get()))
+                .save(output);
+        cook(output, "roast_quail", Ingredient.of(raw), roast, 0.35F, has(raw));
+        cook(output, "boiled_quail_egg", Ingredient.of(egg), boiled, 0.1F, has(egg));
+        // Boiled eggs keep in brine in the Fermentation Crock.
+        ferment(output, "pickled_quail_eggs", Ingredient.of(boiled), null, true, VEGETABLE_TIME,
+                io.github.reiko45.reikosfarming.quail.Quails.PICKLED_QUAIL_EGGS.get());
+        // Three boiled eggs, halved and filled with their yolks mashed with parsley.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, io.github.reiko45.reikosfarming.quail.Quails.DEVILLED_QUAIL_EGGS.get())
+                .requires(boiled, 3)
+                .requires(io.github.reiko45.reikosfarming.planter.HerbKind.PARSLEY.cropTag())
+                .unlockedBy("has_boiled_quail_egg", has(boiled))
+                .save(output);
+        // A roast quail with rosemary and thyme.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, io.github.reiko45.reikosfarming.quail.Quails.HERB_ROASTED_QUAIL.get())
+                .requires(roast)
+                .requires(io.github.reiko45.reikosfarming.planter.HerbKind.ROSEMARY.cropTag())
+                .requires(io.github.reiko45.reikosfarming.planter.HerbKind.THYME.cropTag())
+                .unlockedBy("has_roast_quail", has(roast))
+                .save(output);
+    }
+
+    /**
+     * Window boxes and planters of each wood, the terracotta planter, each herb's seeds, Mint Tea, pesto, Pesto Pasta and Herb
+     * Butter. (Mint Julep and the Mojito are with the other cocktails.)
+     */
+    private static void planters(RecipeOutput output) {
+        for (Pantry.Wood wood : Pantry.Wood.values()) {
+            Item planks = BuiltInRegistries.ITEM.get(wood.planks());
+            // A long box of planks filled with dirt, on two iron brackets: two of them.
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS,
+                            io.github.reiko45.reikosfarming.planter.Planters.WINDOW_BOXES.get(wood.ordinal()).get(), 2)
+                    .pattern("PDP")
+                    .pattern("N N")
+                    .define('P', planks)
+                    .define('D', Items.DIRT)
+                    .define('N', Tags.Items.NUGGETS_IRON)
+                    .unlockedBy("has_planks", has(planks))
+                    .save(output);
+            // A square box of planks filled with dirt.
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS,
+                            io.github.reiko45.reikosfarming.planter.Planters.WOODEN_PLANTERS.get(wood.ordinal()).get())
+                    .pattern("P P")
+                    .pattern("PDP")
+                    .pattern("PPP")
+                    .define('P', planks)
+                    .define('D', Items.DIRT)
+                    .unlockedBy("has_planks", has(planks))
+                    .save(output);
+        }
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, io.github.reiko45.reikosfarming.planter.Planters.TERRACOTTA_PLANTER.get())
+                .pattern("T T")
+                .pattern("TDT")
+                .pattern("TTT")
+                .define('T', Items.TERRACOTTA)
+                .define('D', Items.DIRT)
+                .unlockedBy("has_terracotta", has(Items.TERRACOTTA))
+                .save(output);
+
+        // A sprig of any herb gives its seeds.
+        for (var herb : io.github.reiko45.reikosfarming.planter.KitchenHerbs.HERBS) {
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, herb.seeds().get())
+                    .requires(herb.herb().get())
+                    .unlockedBy("has_" + herb.kind().getSerializedName(), has(herb.herb().get()))
+                    .save(output);
+        }
+        // Mint Tea: two mint and a sweetener brewed with water into two cups, in HarvestCraft's pot with its water when Food Core
+        // is there.
+        var foodCore = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        Ingredient mint = Ingredient.of(io.github.reiko45.reikosfarming.planter.HerbKind.MINT.cropTag());
+        var hasMint = has(io.github.reiko45.reikosfarming.planter.HerbKind.MINT.cropTag());
+        Item mintTea = io.github.reiko45.reikosfarming.planter.KitchenHerbs.MINT_TEA.get();
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, mintTea, 2)
+                .requires(mint).requires(mint).requires(Bakery.SWEETENERS).requires(Items.WATER_BUCKET)
+                .unlockedBy("has_mint", hasMint)
+                .save(output.withConditions(new NotCondition(foodCore)), ReikosFarming.id("cooking/mint_tea"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, mintTea, 2)
+                .requires(Ingredient.of(ModTags.Items.TOOL_POT)).requires(mint).requires(mint).requires(Bakery.SWEETENERS)
+                .requires(Ingredient.of(ModTags.Items.WATER))
+                .unlockedBy("has_mint", hasMint)
+                .save(output.withConditions(foodCore), ReikosFarming.id("cooking/mint_tea_harvestcraft"));
+        // Pesto: two basil pounded with cooking oil and cheese, two of it.
+        Item pesto = io.github.reiko45.reikosfarming.planter.KitchenHerbs.PESTO.get();
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, pesto, 2)
+                .requires(io.github.reiko45.reikosfarming.planter.HerbKind.BASIL.cropTag())
+                .requires(io.github.reiko45.reikosfarming.planter.HerbKind.BASIL.cropTag())
+                .requires(ModTags.Items.COOKING_OIL)
+                .requires(ModTags.Items.CHEESE)
+                .unlockedBy("has_basil", has(io.github.reiko45.reikosfarming.planter.HerbKind.BASIL.cropTag()))
+                .save(output);
+        // Any pasta tossed in pesto, in a bowl.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, io.github.reiko45.reikosfarming.planter.KitchenHerbs.PESTO_PASTA.get())
+                .requires(pesto)
+                .requires(commonTag("pasta"))
+                .requires(Items.BOWL)
+                .unlockedBy("has_pesto", has(pesto))
+                .save(output);
+        // Butter (any but Herb Butter itself) worked with two fresh herbs.
+        Item herbButter = io.github.reiko45.reikosfarming.planter.KitchenHerbs.HERB_BUTTER.get();
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, herbButter)
+                .requires(DifferenceIngredient.of(Ingredient.of(ModTags.Items.BUTTER), Ingredient.of(herbButter)))
+                .requires(io.github.reiko45.reikosfarming.planter.KitchenHerbs.FRESH_HERBS)
+                .requires(io.github.reiko45.reikosfarming.planter.KitchenHerbs.FRESH_HERBS)
+                .unlockedBy("has_herb", has(io.github.reiko45.reikosfarming.planter.KitchenHerbs.FRESH_HERBS))
+                .save(output);
     }
 
     /** The Bee Smoker: an iron firebox with a spout, coal smouldering in it, and leather bellows between two boards. */
@@ -2952,6 +3085,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         mix(output, Cocktails.VANILLA_FLIP, true, 2, brandy, Ingredient.of(Liqueurs.VANILLA_LIQUEUR.get()), eggs, sweetener);
         mix(output, Cocktails.MEAD_PUNCH, true, 4, Ingredient.of(Brewing.MEADS), Ingredient.of(Liqueurs.HONEY_LIQUEUR.get()), juice);
         mix(output, Cocktails.MAPLE_NIGHTCAP, false, 2, Ingredient.of(Liqueurs.MAPLE_LIQUEUR.get()), milk, cinnamon);
+        Ingredient mint = Ingredient.of(io.github.reiko45.reikosfarming.planter.HerbKind.MINT.cropTag());
+        mix(output, Cocktails.MINT_JULEP, true, 2, whiskey, mint, mint, sweetener);
 
         // From the farm's vermouth, sherry, port and absinthe.
         Ingredient anyGin = Ingredient.of(commonTag("drinks/gin"));
@@ -2996,6 +3131,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         mix(withAll(output, cider), Cocktails.SPICED_CIDER, false, 3, Ingredient.of(cider), cinnamon, honey);
         mix(withAll(output, sake), Cocktails.SAKE_TODDY, false, 2, Ingredient.of(sake), honey, tea);
         mix(withAll(output, Cocktails.CITRUS), Cocktails.WHISKEY_SOUR, true, 2, whiskey, Ingredient.of(Cocktails.CITRUS), sweetener);
+        mix(withAll(output, rum, Cocktails.CITRUS), Cocktails.MOJITO, true, 2, Ingredient.of(rum), mint, Ingredient.of(Cocktails.CITRUS),
+                sweetener);
     }
 
     /**
@@ -3678,6 +3815,95 @@ public final class ModRecipeProvider extends RecipeProvider {
         bake(noFoodCore, "apple_pie", List.of(dough, Ingredient.of(Items.APPLE), sweetener), new ItemStack(Bakery.APPLE_PIE.get()), 800);
         bake(noFoodCore, "sweet_berry_pie", List.of(dough, Ingredient.of(Items.SWEET_BERRIES), sweetener),
                 new ItemStack(Bakery.SWEET_BERRY_PIE.get()), 800);
+    }
+
+    /** Bottles of buttermilk a bucket of milk leaves in the Butter Churn. */
+    private static final int BUTTERMILK_PER_BUCKET = 2;
+    /** Ticks bottles of milk take to culture into yogurt with a spoonful kept back from the last batch, kefir, or sour cream. */
+    private static final int CULTURED_TIME = 1200;
+    /** Ticks warm milk takes to turn into yogurt with nothing to start it. */
+    private static final int WILD_YOGURT_TIME = 4800;
+
+    /**
+     * Cultured dairy, from bottles of milk in the Fermentation Crock: yogurt (only somewhere warm; slowly on its own, four times
+     * as fast with a yogurt kept back, which stays), kefir with Kefir Grains (a culture: they grow), and sour cream with a splash
+     * of buttermilk. With HarvestCraft's Food Core the yogurt is its own. And what they make: Honey Yogurt, Loaded Baked
+     * Potatoes and Buttermilk Biscuits.
+     */
+    private static void culturedDairy(RecipeOutput output) {
+        var foodCoreLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        RecipeOutput foodCore = output.withConditions(foodCoreLoaded);
+        RecipeOutput noFoodCore = output.withConditions(new NotCondition(foodCoreLoaded));
+        Ingredient milk = Ingredient.of(CulturedDairy.CULTURING_MILK);
+        Ingredient keptBack = Ingredient.of(CulturedDairy.C_YOGURT);
+        ItemStack hcYogurt = new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "yogurtitem"));
+        noFoodCore.accept(ReikosFarming.id("fermenting/yogurt"),
+                new FermentingRecipe(milk, Optional.empty(), false, WILD_YOGURT_TIME, new ItemStack(CulturedDairy.YOGURT.get())), null);
+        foodCore.accept(ReikosFarming.id("fermenting/yogurt_harvestcraft"),
+                new FermentingRecipe(milk, Optional.empty(), false, WILD_YOGURT_TIME, hcYogurt), null);
+        noFoodCore.accept(ReikosFarming.id("fermenting/yogurt_from_yogurt"),
+                new FermentingRecipe(milk, Optional.of(keptBack), false, CULTURED_TIME, new ItemStack(CulturedDairy.YOGURT.get()), true), null);
+        foodCore.accept(ReikosFarming.id("fermenting/yogurt_from_yogurt_harvestcraft"),
+                new FermentingRecipe(milk, Optional.of(keptBack), false, CULTURED_TIME, hcYogurt, true), null);
+        output.accept(ReikosFarming.id("fermenting/kefir"), new FermentingRecipe(milk, Optional.of(Ingredient.of(CulturedDairy.KEFIR_CULTURES)),
+                false, CULTURED_TIME, new ItemStack(CulturedDairy.KEFIR.get()), true), null);
+        ferment(output, "sour_cream", milk, Ingredient.of(CulturedDairy.C_BUTTERMILK), false, VEGETABLE_TIME, CulturedDairy.SOUR_CREAM.get());
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CulturedDairy.HONEY_YOGURT.get())
+                .requires(CulturedDairy.C_YOGURT)
+                .requires(Items.HONEY_BOTTLE)
+                .unlockedBy("has_yogurt", has(CulturedDairy.C_YOGURT))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CulturedDairy.LOADED_BAKED_POTATO.get())
+                .requires(Items.BAKED_POTATO)
+                .requires(CulturedDairy.SOUR_CREAM.get())
+                .requires(ModTags.Items.CHEESE)
+                .unlockedBy("has_sour_cream", has(CulturedDairy.SOUR_CREAM.get()))
+                .save(output);
+        bake(output, "buttermilk_biscuits", List.of(Ingredient.of(commonTag("flour")), Ingredient.of(ModTags.Items.BUTTER),
+                Ingredient.of(CulturedDairy.C_BUTTERMILK)), new ItemStack(CulturedDairy.BUTTERMILK_BISCUIT.get(), 4), 600);
+    }
+
+    /** Ticks a sourdough loaf takes in the Bakery Oven, and a batch of bagels or pretzels. */
+    private static final int LOAF_TIME = 1200;
+    private static final int ROLL_TIME = 800;
+
+    /**
+     * Sourdough: the starter (a glass jar of flour and water), and what its levain bakes into in the Bakery Oven: plain, seeded
+     * and cheese loaves, bagels sweetened in their water, and buttery soft pretzels (HarvestCraft's, with its Food Core). A
+     * bagel with smoked salmon and sour cream makes a Smoked Salmon Bagel.
+     */
+    private static void sourdough(RecipeOutput output) {
+        var foodCoreLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        RecipeOutput foodCore = output.withConditions(foodCoreLoaded);
+        RecipeOutput noFoodCore = output.withConditions(new NotCondition(foodCoreLoaded));
+        TagKey<Item> flourTag = commonTag("flour");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, Sourdough.STARTER_ITEM.get())
+                .requires(Canning.GLASS_JAR.get())
+                .requires(flourTag)
+                .requires(commonTag("water"))
+                .unlockedBy("has_flour", has(flourTag))
+                .save(output);
+
+        Ingredient levain = Ingredient.of(Sourdough.LEVAIN.get());
+        Ingredient flour = Ingredient.of(flourTag);
+        bake(output, "sourdough_loaf", List.of(levain, flour, flour), new ItemStack(Sourdough.SOURDOUGH_LOAF.get(), 2), LOAF_TIME);
+        bake(output, "seeded_sourdough", List.of(levain, flour, flour, Ingredient.of(Sourdough.BREAD_SEEDS)),
+                new ItemStack(Sourdough.SEEDED_SOURDOUGH.get(), 2), LOAF_TIME);
+        bake(output, "cheese_sourdough", List.of(levain, flour, flour, Ingredient.of(ModTags.Items.CHEESE)),
+                new ItemStack(Sourdough.CHEESE_SOURDOUGH.get(), 2), LOAF_TIME);
+        bake(output, "bagels", List.of(levain, flour, Ingredient.of(Bakery.SWEETENERS)), new ItemStack(Sourdough.BAGEL.get(), 3), ROLL_TIME);
+        List<Ingredient> pretzel = List.of(levain, flour, Ingredient.of(ModTags.Items.BUTTER));
+        bake(noFoodCore, "soft_pretzels", pretzel, new ItemStack(Sourdough.SOFT_PRETZEL.get(), 3), ROLL_TIME);
+        bake(foodCore, "soft_pretzels_harvestcraft", pretzel,
+                new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "softpretzelitem"), 3), ROLL_TIME);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Sourdough.SMOKED_SALMON_BAGEL.get())
+                .requires(Sourdough.BAGEL.get())
+                .requires(Smokehouse.SMOKED_SALMON.get())
+                .requires(CulturedDairy.SOUR_CREAM.get())
+                .unlockedBy("has_bagel", has(Sourdough.BAGEL.get()))
+                .save(output);
     }
 
     /** A Bakery Oven recipe, {@code baking/<name>}. */

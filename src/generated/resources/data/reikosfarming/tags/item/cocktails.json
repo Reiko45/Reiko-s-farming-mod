@@ -16,6 +16,7 @@
     "reikosfarming:vanilla_flip",
     "reikosfarming:mead_punch",
     "reikosfarming:maple_nightcap",
+    "reikosfarming:mint_julep",
     "reikosfarming:manhattan",
     "reikosfarming:martini",
     "reikosfarming:negroni",
@@ -40,6 +41,7 @@
     "reikosfarming:snakebite",
     "reikosfarming:spiced_cider",
     "reikosfarming:sake_toddy",
-    "reikosfarming:whiskey_sour"
+    "reikosfarming:whiskey_sour",
+    "reikosfarming:mojito"
   ]
 }

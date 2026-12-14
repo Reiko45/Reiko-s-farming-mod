@@ -185,6 +185,8 @@ public final class DrinkColorProvider extends DataMapProvider {
         color("death_in_the_afternoon", 0xC4E29C);
         color("absinthe_drip", 0xC6E2AA);
         color("somaek", 0xF0D47A);
+        color("mint_julep", 0xD8D49A);
+        color("mojito", 0xD6EDC0);
     }
 
     public DrinkColorProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {

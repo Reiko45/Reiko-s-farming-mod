@@ -49,6 +49,19 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // Wild geese graze by rivers and on the plains, meadows and swamps round about.
         tag(io.github.reiko45.reikosfarming.goose.Geese.SPAWNS_IN).addTag(BiomeTags.IS_RIVER)
                 .add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW, Biomes.SWAMP);
+        // Quail hide in the long grass of plains, meadows and savannas.
+        tag(io.github.reiko45.reikosfarming.quail.Quails.SPAWNS_IN).addTag(BiomeTags.IS_SAVANNA)
+                .add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW);
+        // Kitchen herbs grow wild where their seeds turn up in the grass: basil in warm jungles and savannas, mint by water,
+        // parsley on the plains, rosemary on dry sunny ground, thyme on the hills.
+        tag(io.github.reiko45.reikosfarming.planter.HerbKind.BASIL.wildBiomes()).addTag(BiomeTags.IS_JUNGLE).addTag(BiomeTags.IS_SAVANNA);
+        tag(io.github.reiko45.reikosfarming.planter.HerbKind.MINT.wildBiomes()).addTag(BiomeTags.IS_RIVER)
+                .add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.FOREST);
+        tag(io.github.reiko45.reikosfarming.planter.HerbKind.PARSLEY.wildBiomes()).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW);
+        tag(io.github.reiko45.reikosfarming.planter.HerbKind.ROSEMARY.wildBiomes()).addTag(BiomeTags.IS_SAVANNA)
+                .add(Biomes.BADLANDS, Biomes.WOODED_BADLANDS, Biomes.WINDSWEPT_SAVANNA);
+        tag(io.github.reiko45.reikosfarming.planter.HerbKind.THYME.wildBiomes()).add(Biomes.MEADOW, Biomes.WINDSWEPT_HILLS,
+                Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.CHERRY_GROVE);
         // Tea grows wild on the misty slopes of cherry groves and meadows, and in bamboo jungles; coffee in every jungle.
         tag(TeaAndCoffee.HAS_WILD_TEA_BUSHES).add(Biomes.CHERRY_GROVE, Biomes.MEADOW, Biomes.BAMBOO_JUNGLE);
         tag(TeaAndCoffee.HAS_WILD_COFFEE_BUSHES).addTag(BiomeTags.IS_JUNGLE);

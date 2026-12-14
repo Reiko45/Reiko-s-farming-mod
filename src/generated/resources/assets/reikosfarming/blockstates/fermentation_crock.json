@@ -3,6 +3,9 @@
     "look=brine": {
       "model": "reikosfarming:block/fermentation_crock_brine"
     },
+    "look=creamy": {
+      "model": "reikosfarming:block/fermentation_crock_creamy"
+    },
     "look=empty": {
       "model": "reikosfarming:block/fermentation_crock"
     },

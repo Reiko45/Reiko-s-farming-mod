@@ -63,6 +63,8 @@ import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
+import io.github.reiko45.reikosfarming.sourdough.Sourdough;
+import io.github.reiko45.reikosfarming.dairy.CulturedDairy;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
@@ -766,6 +768,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         mushroomLogsSunflowersPeanuts();
         meadowsAndGreenhouseFruit();
         hempAndBamboo();
+        culturedDairyAndSourdough();
         fishFarming();
         butchery();
         sewing();
@@ -1280,6 +1283,60 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 GreenhouseFruits.CANTALOUPE_SEEDS.get());
         hotPeppers();
         floristry();
+        quailAndKitchenHerbs();
+    }
+
+    /**
+     * Quail eat seeds. Quail Eggs are eggs (HarvestCraft's c:egg too), and Raw Quail is raw meat (in HarvestCraft's c:rawmeats
+     * through a c:rawmeats/rawquail tag like its own). Kitchen herbs are crops in HarvestCraft-style tags ({@code c:crops/<herb>},
+     * {@code c:seeds/<herb>} and {@code c:herbs/<herb>}), all of them in {@code reikosfarming:fresh_herbs}, which dry on the
+     * Drying Rack and hang on a Drying Hook. Mint Tea is a tea (it warms you, chills in an Ice Box and settles a hangover), and Herb
+     * Butter is butter.
+     */
+    private void quailAndKitchenHerbs() {
+        Item egg = io.github.reiko45.reikosfarming.quail.Quails.QUAIL_EGG.get();
+        Item raw = io.github.reiko45.reikosfarming.quail.Quails.RAW_QUAIL.get();
+        Item roast = io.github.reiko45.reikosfarming.quail.Quails.ROAST_QUAIL.get();
+        tag(io.github.reiko45.reikosfarming.quail.Quails.FOOD).addTag(ModTags.Items.SEEDS);
+        tag(Tags.Items.EGGS).add(egg);
+        tag(common("egg")).add(egg);
+        tag(ItemTags.MEAT).add(raw, roast);
+        tag(Tags.Items.FOODS_RAW_MEAT).add(raw);
+        tag(Tags.Items.FOODS_COOKED_MEAT).add(roast);
+        tag(common("rawmeats/rawquail")).add(raw);
+        tag(common("rawmeats")).addTag(common("rawmeats/rawquail"));
+        tag(common("rawquail")).add(raw);
+        tag(common("cookedquail")).add(roast);
+        tag(Tags.Items.FOODS).add(io.github.reiko45.reikosfarming.quail.Quails.BOILED_QUAIL_EGG.get(),
+                io.github.reiko45.reikosfarming.quail.Quails.PICKLED_QUAIL_EGGS.get(),
+                io.github.reiko45.reikosfarming.quail.Quails.DEVILLED_QUAIL_EGGS.get(),
+                io.github.reiko45.reikosfarming.quail.Quails.HERB_ROASTED_QUAIL.get());
+        tag(Pantry.PANTRY_GOODS).add(io.github.reiko45.reikosfarming.quail.Quails.PICKLED_QUAIL_EGGS.get(),
+                io.github.reiko45.reikosfarming.planter.KitchenHerbs.PESTO.get());
+
+        var freshHerbs = tag(io.github.reiko45.reikosfarming.planter.KitchenHerbs.FRESH_HERBS);
+        for (var herb : io.github.reiko45.reikosfarming.planter.KitchenHerbs.HERBS) {
+            var kind = herb.kind();
+            Item leaves = herb.herb().get();
+            Item seeds = herb.seeds().get();
+            tag(kind.cropTag()).add(leaves);
+            tag(Tags.Items.CROPS).addTag(kind.cropTag());
+            tag(kind.seedTag()).add(seeds);
+            tag(Tags.Items.SEEDS).addTag(kind.seedTag());
+            tag(kind.herbTag()).add(leaves);
+            tag(common("herbs")).addTag(kind.herbTag());
+            tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(seeds);
+            tag(ModTags.Items.CRATE_STORABLE).add(leaves, seeds);
+            freshHerbs.addTag(kind.cropTag());
+        }
+        tag(Drying.DRYABLE_HERBS).addTag(io.github.reiko45.reikosfarming.planter.KitchenHerbs.FRESH_HERBS);
+        Item mintTea = io.github.reiko45.reikosfarming.planter.KitchenHerbs.MINT_TEA.get();
+        tag(Tags.Items.DRINKS).add(mintTea);
+        tag(Knitting.WARMING_FOODS).add(mintTea);
+        tag(IceHouse.CHILLABLE_DRINKS).add(mintTea);
+        tag(Drinks.HANGOVER_CURES).add(mintTea);
+        tag(ModTags.Items.BUTTER).add(io.github.reiko45.reikosfarming.planter.KitchenHerbs.HERB_BUTTER.get());
+        tag(Tags.Items.FOODS).add(io.github.reiko45.reikosfarming.planter.KitchenHerbs.PESTO_PASTA.get());
     }
 
     /**
@@ -1338,6 +1395,45 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 .add(Items.PINK_PETALS);
         tag(io.github.reiko45.reikosfarming.florist.Floristry.BOUQUET_WRAPS).add(Items.PAPER).addTag(Tags.Items.STRINGS);
         tag(io.github.reiko45.reikosfarming.florist.Floristry.WREATH_BASES).add(Items.VINE).addTag(ItemTags.LEAVES);
+    }
+
+    /**
+     * Cultured dairy and sourdough: the milk a crock cultures, yogurt in HarvestCraft's {@code c:yogurt} and sour cream in its
+     * {@code c:cream}, kefir and buttermilk among the drinks (chilled in an Ice Box; kefir cures a hangover), what feeds a
+     * starter, and the sourdough loaves in {@code c:bread} for HarvestCraft's sandwiches and toast.
+     */
+    private void culturedDairyAndSourdough() {
+        tag(CulturedDairy.CULTURING_MILK).add(MilkingParlor.MILK_BOTTLE.get(), MilkingParlor.GOAT_MILK_BOTTLE.get())
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_CORE, "freshmilkitem"));
+        tag(CulturedDairy.FERMENTS_WARM).add(CulturedDairy.YOGURT.get())
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_CORE, "yogurtitem"));
+        tag(CulturedDairy.KEFIR_CULTURES).add(CulturedDairy.KEFIR_GRAINS.get());
+        tag(CulturedDairy.C_YOGURT).add(CulturedDairy.YOGURT.get());
+        tag(CulturedDairy.C_CREAM).add(CulturedDairy.SOUR_CREAM.get());
+        tag(CulturedDairy.C_BUTTERMILK).add(CulturedDairy.BUTTERMILK.get());
+        tag(CulturedDairy.C_KEFIR).add(CulturedDairy.KEFIR.get());
+        tag(Tags.Items.DRINKS).addTag(CulturedDairy.C_BUTTERMILK).addTag(CulturedDairy.C_KEFIR);
+        tag(IceHouse.CHILLABLE_DRINKS).addTag(CulturedDairy.C_BUTTERMILK).addTag(CulturedDairy.C_KEFIR);
+        tag(Drinks.HANGOVER_CURES).addTag(CulturedDairy.C_KEFIR);
+        tag(Tags.Items.FOODS).add(CulturedDairy.YOGURT.get(), CulturedDairy.HONEY_YOGURT.get(), CulturedDairy.LOADED_BAKED_POTATO.get(),
+                CulturedDairy.BUTTERMILK_BISCUIT.get(), Sourdough.SMOKED_SALMON_BAGEL.get());
+        tag(Pantry.PANTRY_GOODS).add(CulturedDairy.YOGURT.get(), CulturedDairy.HONEY_YOGURT.get(), CulturedDairy.SOUR_CREAM.get(),
+                Sourdough.STARTER_ITEM.get());
+        tag(ModTags.Items.CRATE_STORABLE).add(CulturedDairy.KEFIR_GRAINS.get(), Sourdough.LEVAIN.get());
+
+        tag(Sourdough.STARTER_FOOD).addTag(common("flour"));
+        tag(Sourdough.BREAD_SEEDS).add(Sunflowers.SUNFLOWER_SEEDS.get(), Sunflowers.ROASTED_SUNFLOWER_SEEDS.get(), Items.PUMPKIN_SEEDS,
+                        Textiles.FLAX_SEEDS.get())
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, "sesameseedsitem"));
+        // A starter is mixed with water: a bucket, or HarvestCraft's Fresh Water.
+        tag(common("water")).add(Items.WATER_BUCKET);
+        var bread = tag(Tags.Items.FOODS_BREAD);
+        var hcBread = tag(common("bread"));
+        Sourdough.LOAVES.forEach(loaf -> {
+            bread.add(loaf.get());
+            hcBread.add(loaf.get());
+        });
+        bread.add(Sourdough.BAGEL.get(), Sourdough.SOFT_PRETZEL.get(), CulturedDairy.BUTTERMILK_BISCUIT.get());
     }
 
     /** Hemp, canvas, and bamboo shoots and their dishes. */

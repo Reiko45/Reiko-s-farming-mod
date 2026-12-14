@@ -96,7 +96,10 @@ src/main/java/io/github/reiko45/reikosfarming/
                               caramel corn made from it
   vineyard/                   the Grape Trellis and its vines, the grapes, wild grapes from vines, the Wine Press and
                               its pressing recipe type, the juices
-  dairy/                      the Butter Churn, its churning recipe type, the Cheese Press and the cheese wheels
+  dairy/                      the Butter Churn, its churning recipe type, the Cheese Press and the cheese wheels;
+                              CulturedDairy.java has buttermilk, yogurt, kefir and sour cream
+  sourdough/                  the Sourdough Starter jar (StarterState.java is its feed, rise, hungry and dead
+                              lifecycle), Levain and the sourdough loaves, bagels and pretzels
   mill/                       the Windmill, the Water Wheel, Mill Shafts and the Grain Mill, its milling recipe
                               type and Flour; MillPower.java finds what turns a mill or press
                               (client/WindmillRenderer.java and WaterWheelRenderer.java turn the sails and wheel)
@@ -118,6 +121,7 @@ src/main/java/io/github/reiko45/reikosfarming/
                               (MeadowSurvey.java) and flavoured honey (mixin/BeehiveBlockMixin.java for beehives)
   fruit/                      greenhouse fruit: the Strawberry Plant, the Citrus Pot and its trees, and how they grow
                               indoors and out (GreenhouseFruits.java); melons and cantaloupes are vines in vineyard/
+  planter/                    Window Boxes (how they hang, stand and join) and Planters, and the kitchen herbs
   pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
   fishfarm/                   carp and trout, their fry and fry buckets, and Fish Food
   butchery/                   the Butchery Block, the Cleaver, the butchering recipe type and the cuts of meat
@@ -127,6 +131,8 @@ src/main/java/io/github/reiko45/reikosfarming/
                               the Charcoal Brazier, hotter fires on charcoal (HotFires.java) and Wood Ash
   coop/                       the chicken coop: the Nesting Box hens lay in (mixin/ChickenMixin.java) and the
                               Incubator, with its reikosfarming:hatches_into data map
+  quail/                      quail, Live Quail, Quail Eggs and the Quail Cage (client/QuailCageRenderer.java draws the
+                              birds, eggs and seeds inside)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -735,10 +741,13 @@ A wooden churn with a dasher, for turning milk into butter.
 - Right-click with a milk bucket to pour it in (you get the bucket back); it holds four buckets.
   Then right-click with an empty hand to plunge the dasher. Eight plunges churn one bucket into
   two Butter, which go straight into your hand. A redstone pulse plunges it too.
+- Each churned bucket leaves two bottles of **Buttermilk** behind (`buttermilkCapacity`, 8 in the
+  churn; more runs off). Draw it off with a glass bottle, or let a hopper put empty bottles in:
+  it fills them and hands the full ones back out the bottom.
 - With HarvestCraft 2 Food Core it churns Food Core's own Butter, so HarvestCraft's many butter
   recipes (`c:butter`) take it. Without Food Core it churns this mod's Butter, which is in
   `c:butter` as well. Churning is the `reikosfarming:churning` recipe type, so data packs can add
-  more (each recipe says how many plunges it needs).
+  more (each recipe says how many plunges it needs, and how much buttermilk it leaves).
 - Hoppers and pipes pour milk in and take butter and empty buckets out. Comparators read how
   much butter is waiting. Broken, it spills its milk.
 - Recipe: a stick over a planks bucket (` R ` / `P P` / `PPP`), unlocked by a milk bucket.
@@ -760,6 +769,54 @@ A wooden press with an iron screw that makes whole wheels of cheese to age.
   Cheese and many more) take it.
 - Broken, a wheel keeps its stage and wax, and a cut wheel drops its slices.
 - Recipe: sticks and an iron ingot over planks (`RIR` / `R R` / `PPP`), unlocked by a milk bucket.
+
+### Cultured dairy: yogurt, kefir and sour cream
+
+Milk cultured in a [Fermentation Crock](#fermentation-crock), with no water in it.
+
+- The crock takes **bottles** of milk (`reikosfarming:culturing_milk`: Milk Bottles and Goat Milk
+  Bottles from the [Milking Machine](#milking-machine), or a bucket poured into four bottles;
+  HarvestCraft's Fresh Milk too). Eight at a time, like anything else in the crock.
+- **Yogurt** wants warmth (`reikosfarming:ferments_warm`, `yogurtNeedsWarmth`): a lit campfire,
+  furnace, smoker or Bakery Oven beside the crock, or a hot biome. Cold, it waits and says so,
+  keeping its progress. Plain milk takes four minutes. A Yogurt kept back from the last batch in
+  the seasoning slot cultures the next in one, and isn't used up. With HarvestCraft Food Core the
+  crock makes its Yogurt (`c:yogurt`), for HarvestCraft's yogurt dishes and fruit yogurts.
+- **Kefir Grains** culture milk into **Kefir** anywhere, in a minute. They aren't used up either,
+  and grow by one each batch, up to a stack. Farmers (apprentice) and Wandering Traders sell them.
+- A bottle of Buttermilk sours a crock of milk into **Sour Cream** (`c:cream`) in two minutes.
+- Buttermilk and Kefir are drinks (`c:drinks/buttermilk`, `c:drinks/kefir`) that give their bottle
+  back and chill in an Ice Box. Kefir settles Hunger and Nausea and cures a
+  [hangover](#hangovers); Yogurt settles Hunger. They show in the Almanac's Brewing chapter.
+- Dishes: **Honey Yogurt** (yogurt and a honey bottle), **Loaded Baked Potato** (baked potato,
+  sour cream and cheese), **Smoked Salmon Bagel** (a bagel, smoked salmon and sour cream). The
+  Bakery Oven bakes Buttermilk, flour and butter into four **Buttermilk Biscuits**.
+- Yogurt, sour cream and the bottles sit on Pantry Shelves.
+
+### Sourdough
+
+A starter you feed and keep alive, for loaves, bagels and pretzels.
+
+- **Sourdough Starter**: a glass jar, flour and water (a water bucket, or HarvestCraft's Fresh
+  Water), shapeless. Set it on a counter. Right-click it with flour (`reikosfarming:starter_food`)
+  to feed it once it has risen from the last feed (`sourdoughRiseTime`, 4000 ticks). A new
+  starter wakes after three feeds (`sourdoughWakeFeedings`).
+- Risen and bubbly, it gives a scoop of **Levain** to an empty hand. Fed ten times
+  (`sourdoughEstablishedFeedings`) it's established and gives two scoops a rise.
+- Left a day unfed (`sourdoughHungryTime`) it turns hungry, with grey hooch on top, and gives
+  nothing until it's fed. Left five days (`sourdoughNeglectDays`, 0 = never) it goes moldy and
+  dies; broken then, it gives back the jar. A [root cellar](#root-cellar) or a snowy biome slows
+  it to a quarter, to keep it while you're away.
+- You can see how it's doing: the paste rises and falls in the jar, bubbles when risen, and
+  right-clicking it says how long it has. Comparators read it (15 risen, 0 dead).
+- Name it in an anvil. Picked up, it keeps its name and how it's doing.
+- Hoppers can feed it flour and take its levain.
+- The Bakery Oven bakes Levain and two flour into two **Sourdough Loaves**, with seeds
+  (`reikosfarming:bread_seeds`: sunflower, pumpkin, flax or HarvestCraft sesame) into **Seeded
+  Sourdough**, with cheese into **Cheese Sourdough**. Levain, flour and sugar make three
+  **Bagels**, Levain, flour and butter three **Soft Pretzels** (HarvestCraft Food Core's own Soft
+  Pretzel when it's loaded). The loaves are in `c:bread` and `c:foods/bread`, so HarvestCraft's
+  toast and sandwiches take them, and so does [kvass](#kombucha-and-kvass).
 
 ### Milking Machine
 
@@ -1546,6 +1603,27 @@ biomes. Right-click a growing plant with an empty hand to see how it's getting o
   strawberries, cantaloupes and (with Trees) citrus fruit are picked instead of this mod's; lemons
   and limes of either mod go in cocktails.
 
+### Window boxes, planters and kitchen herbs
+
+**Window Boxes** and **Planters** in all eleven woods, and a **Terracotta Planter**, for growing on
+walls, sills and balconies.
+
+- A window box hangs on the wall it's placed against, stands on the floor on little feet, or sits
+  over a fence, wall or iron bars (block tag `reikosfarming:planter_railings`). Boxes side by side
+  join into one long box. Recipe: planks, dirt and planks over two iron nuggets, for two.
+- Plant herbs, flowers, crops or berry bushes straight into the soil: no hoe and no water needed, it
+  stays moist. Saplings, nether wart, azaleas and bamboo shoots don't take (block tag
+  `reikosfarming:not_for_planters`; `reikosfarming:planter_plants` lets others in).
+- Five **kitchen herbs** grow on farmland like any crop, and twice as fast in a box or planter
+  (`planterHerbBonus`): **Basil**, **Mint**, **Parsley**, **Rosemary** and **Thyme**. Their seeds turn
+  up in wild grass where each likes to grow (`wildHerbChance`, biome tags
+  `reikosfarming:wild_<herb>_biomes`), and wandering traders sell four for an emerald. Ripe mint creeps
+  into an empty box or planter right beside it (`mintSpreads`).
+- In the kitchen: **Mint Tea** (in HarvestCraft's pot when Food Core is there), **Pesto** (basil,
+  cooking oil and cheese) and **Pesto Pasta**, **Herb Butter** (butter and any two herbs), and the
+  **Mint Julep** and **Mojito** at the Bar Counter. Herbs dry on a Drying Rack and are in
+  `c:herbs/<herb>`, `c:crops/<herb>` and `reikosfarming:fresh_herbs`.
+
 ### Bamboo grove
 
 Vanilla bamboo, grown into a grove for shoots, poles and garden gear.
@@ -1926,6 +2004,30 @@ Geese are farm animals that guard their patch and give down for pillows and warm
   Right-click a bed with a pillow to put it at the head (sneak with an empty hand to take it back),
   under or over a quilt. Waking up on one in the morning gives **Well Rested** (a little faster
   digging and walking) for `pillowRestTime`. Put down on the floor, a pillow is a cushion.
+
+### Quail
+
+Quail are small game birds kept in cages for lots of tiny eggs.
+
+- Coveys live in plains, meadows and savannas (biome tag `reikosfarming:spawns_quail`), in speckled
+  brown and now and then golden, tuxedo or white. They breed on seeds (`reikosfarming:quail_food`),
+  and chicks take after a parent.
+- A wild quail is shy and scurries off from anyone without seeds in hand. Feed it and it's tame for
+  good (hatched, bred and spawn-egg quail are tame already). Right-click a tame quail with an empty
+  hand to pick it up as a **Live Quail**, and right-click the ground to set it down again.
+- A quail lays a **Quail Egg** every 2.5 to 5 minutes (`quailEggTime`), about twice as often as a hen,
+  into a Nesting Box nearby or on the ground. Animal care applies (happy quail lay two, sick ones
+  none), and Farm Dogs herd them.
+- **Quail Cage** (wooden slabs, iron bars, wheat and planks): right-click with a Live Quail to put it
+  in (four fit, `quailCageCapacity`) and with seeds to fill its feeder (64). Each grown quail eats a
+  seed per egg and lays onto the tray (32 eggs). Right-click with an empty hand to collect them, or
+  sneak to take a quail back out. Hoppers above or beside fill the feeder with seeds, hoppers below
+  take the eggs, and comparators read the tray. Chicks grow up inside. Cages stack, and a broken one
+  lets its quail out.
+- Quail Eggs count as eggs (`c:eggs`, `c:egg`) and hatch into chicks in an Incubator. Boil them,
+  pickle the boiled ones in brine in a Fermentation Crock, or devil three with parsley. Raw Quail
+  roasts into Roast Quail, and roast quail with rosemary and thyme makes Herb-Roasted Quail.
+  HarvestCraft 2 has no quail, so raw quail is in `c:rawmeats` for its recipes.
 
 ### Crossbreeding and hybrid crops
 
