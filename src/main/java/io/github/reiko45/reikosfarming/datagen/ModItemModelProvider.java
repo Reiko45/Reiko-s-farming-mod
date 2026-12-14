@@ -73,6 +73,7 @@ import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
 import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import io.github.reiko45.reikosfarming.tractor.SnowPlows;
 import io.github.reiko45.reikosfarming.tractor.SprayerBooms;
+import io.github.reiko45.reikosfarming.tractor.RotaryTillers;
 import io.github.reiko45.reikosfarming.scythe.Scythes;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
@@ -127,6 +128,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(FrontLoaders.ITEM.get());
         basicItem(SnowPlows.ITEM.get());
         basicItem(SprayerBooms.ITEM.get());
+        basicItem(RotaryTillers.ITEM.get());
         basicItem(FarmLedger.ITEM.get());
         basicItem(FarmGolems.ITEM.get());
         spawnEggItem(FarmDogs.SPAWN_EGG.get());

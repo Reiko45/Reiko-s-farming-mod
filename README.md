@@ -127,7 +127,8 @@ src/main/java/io/github/reiko45/reikosfarming/
                               Incubator, with its reikosfarming:hatches_into data map
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
-  tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester): hitching,
+  tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
+                              Sprayer Boom, Rotary Tiller): hitching,
                               working the ground, the seeder's and harvester's stores, the driver's key; and its
                               upgrades (Front Tank, Tractor Toolbox, Wing Kit, Work Lights, Tractor Cab, Front
                               Loader), and the Farm Trailer it tows
@@ -2110,6 +2111,34 @@ when it's raised, for the road, and sight gauges down the tank's sides show what
 - Recipe: Irrigation Pipe, Sprayer, Irrigation Pipe over iron, a cauldron and iron (`PSP` / `ICI`),
   unlocked by the plow or the Sprayer.
 
+### Rotary Tiller
+
+A Farm Tractor attachment with a rotor of L-shaped steel tines under a wide red hood, spun by the
+tractor's power take-off. It's hitched, lowered and taken off like the others, and works a
+**five-row strip** behind the tractor (**seven** with a Wing Kit), wider than the plow's.
+
+- Lowered, it **tills** grass, dirt and the rest of the plow's ground (`reikosfarming:plowable`) into
+  farmland, chewing short and tall grass, ferns and small flowers under. Bare farmland it passes over
+  is **worked over again**. It never touches crops, saplings or the farmland under them.
+- Now and then the rotor turns up an **Earthworm**, as tilling with a hoe does (twice as often in the
+  rain). Worms go into a Farm Trailer behind it, then the Tractor Toolbox, else they drop behind.
+- **Compost hopper**: right-click the tiller to open its nine slots, or right-click it with compost
+  to tip it straight in. As it tills, it **mixes the compost into every block of farmland** it works
+  that wants it, new and old:
+  - **Vermicompost** makes the soil **rich**, as it does spread by hand;
+  - the Compost Bin's **Fertilizer** and barn **Manure** feed hungry farmland **Growth Fertilizer**,
+    as Compost Tea does (farmland with Quality or Yield Fertilizer is left as it is);
+  - **Growth, Quality or Yield Fertilizer** goes in as it does by hand, in place of any other.
+  Vermicompost and a fertilizer stack, so with both in the hopper each block gets one of each. Each
+  item covers **nine blocks**, the 3×3 a handful covers by hand; Manure, not yet rotted down, three.
+  With several fertilizers in the hopper it uses the first that the soil wants.
+- When the hopper runs dry it takes compost from the Tractor Toolbox, then the Farm Trailer, and
+  says so once it has none left (it keeps tilling). Players nearby see the compost heaped in its
+  hopper, the rotor spinning while it's down and soil flying off the back of the hood.
+- Taken off, it keeps its hopper, and any compost already in its rotor, on the item.
+- Recipe: an iron ingot, a hopper and an iron ingot over an iron hoe, a piston and an iron hoe
+  (`IHI` / `OPO`), unlocked by the plow or Vermicompost.
+
 ### Farm Tractor upgrades: Front Tank, Tractor Toolbox and Wing Kit
 
 Upgrades for the **Farm Tractor** itself. Fit one by right-clicking the tractor with it (a tractor
@@ -2136,7 +2165,8 @@ toolbox. Recipe: three iron ingots over an iron ingot, a chest and an iron ingot
 **Wing Kit.** A pair of folding wings for an attachment, each a block more of toolbar with one
 more row of blades, openers or cutter. Right-click a hitched plow, seeder or harvester with it (or
 the tractor it's on) to bolt them on, and it works a strip **five blocks wide** instead of three.
-On a [Sprayer Boom](#sprayer-boom) they reach out to **thirteen rows**. The wings fold up when the attachment is raised, for the road. They stay on the attachment when
+On a [Sprayer Boom](#sprayer-boom) they reach out to **thirteen rows**, and on a [Rotary
+Tiller](#rotary-tiller) to **seven**. The wings fold up when the attachment is raised, for the road. They stay on the attachment when
 it comes off, shown in its tooltip. Recipe: three iron ingots over two iron hoes (`III` / `H H`).
 
 ### Farm Tractor roof upgrades: Work Lights and Tractor Cab

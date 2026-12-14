@@ -123,6 +123,7 @@ import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
 import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import io.github.reiko45.reikosfarming.tractor.SnowPlows;
 import io.github.reiko45.reikosfarming.tractor.SprayerBooms;
+import io.github.reiko45.reikosfarming.tractor.RotaryTillers;
 import io.github.reiko45.reikosfarming.irrigation.WaterTowers;
 import io.github.reiko45.reikosfarming.scythe.Scythes;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
@@ -562,6 +563,18 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('C', Items.CAULDRON)
                 .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
                 .unlockedBy("has_sprayer", has(ModRegistries.SPRAYER.get()))
+                .save(output);
+
+        // A Rotary Tiller: a hopper for its compost and the gearbox's piston between iron, over iron hoes for its tines.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, RotaryTillers.ITEM.get())
+                .pattern("IHI")
+                .pattern("OPO")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('H', Items.HOPPER)
+                .define('P', Items.PISTON)
+                .define('O', Items.IRON_HOE)
+                .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
+                .unlockedBy("has_vermicompost", has(Soils.VERMICOMPOST.get()))
                 .save(output);
 
         // A Water Tower Tank: planks for its staves, bound with two iron hoops.

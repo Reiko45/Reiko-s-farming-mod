@@ -103,6 +103,7 @@ import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
 import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import io.github.reiko45.reikosfarming.tractor.SnowPlows;
 import io.github.reiko45.reikosfarming.tractor.SprayerBooms;
+import io.github.reiko45.reikosfarming.tractor.RotaryTillers;
 import io.github.reiko45.reikosfarming.irrigation.WaterTowers;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import net.minecraft.core.particles.ParticleType;
@@ -770,6 +771,8 @@ public final class ModRegistries {
         items.addAll(Hedgerows.blockItems());
         items.addAll(Hedgerows.GOODS.subList(0, Hedgerows.GOODS.size() - 1));
         items.add(items.indexOf(Liqueurs.CREAM_LIQUEUR) + 1, Hedgerows.SLOE_GIN);
+        // The tractor's Rotary Tiller right after the Plow, the other attachment that tills.
+        items.add(items.indexOf(PLOW) + 1, RotaryTillers.ITEM);
         // The Paper Press right after the Chocolate Grinder, the last machine a windmill turns; the Seed Packet right after the
         // Seed Bag, the other way to carry seeds; Labels right after the Produce Crate and Farm Sign, the other ways to mark what's
         // stored; Canvas right after the Llama Cloth, the last of the cloth; and Hemp Seeds and hemp at the end with the crops.
@@ -900,6 +903,7 @@ public final class ModRegistries {
         SprayerBooms.register(modEventBus);
         Sewing.register(modEventBus);
         Hedgerows.register(modEventBus);
+        RotaryTillers.register(modEventBus);
         Papermaking.register(modEventBus);
         BambooGrove.register(modEventBus);
         HotPeppers.register(modEventBus);

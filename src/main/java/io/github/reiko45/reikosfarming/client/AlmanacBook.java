@@ -263,6 +263,8 @@ public final class AlmanacBook {
         // outfits, since the birds in a hedge keep the bugs off crops as a scarecrow does.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.knitting")) + 1, Component.translatable(KEY + "tools.sewing_table"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.scarecrow_outfits")) + 1, Component.translatable(KEY + "tools.hedgerows"));
+        // The tractor's Rotary Tiller right after the Plow, the other attachment that tills.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.plow")) + 1, Component.translatable(KEY + "tools.rotary_tiller"));
         // Geese right after turkeys, the other big farm birds; the beekeeper's smoker and suit right after the bee queens, with the
         // rest of the Apiary's work.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.turkeys")) + 1, Component.translatable(KEY + "tools.geese"));
