@@ -79,30 +79,58 @@ public final class SoilFertilizers {
      * the fertilizer should be used up).
      */
     public static boolean fertilize(ServerLevel level, BlockPos center, FertilizerType type, @Nullable Player player) {
-        int harvests = Mth.clamp(Config.FERTILIZER_HARVESTS.get(), 1, FertilizedFarmlandBlock.MAX_HARVESTS);
         boolean any = false;
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-RADIUS, 0, -RADIUS), center.offset(RADIUS, 0, RADIUS))) {
             BlockPos soil = pos.immutable();
-            BlockState state = level.getBlockState(soil);
-            if (!canFertilize(state) || player != null && !level.mayInteract(player, soil)) {
+            if (player != null && !level.mayInteract(player, soil)) {
                 continue;
             }
-            BlockState fertilized = Fertilizers.FERTILIZED_FARMLAND.get().defaultBlockState()
-                    .setValue(FarmBlock.MOISTURE, state.getValue(FarmBlock.MOISTURE))
-                    .setValue(FertilizedFarmlandBlock.FERTILIZER, type)
-                    .setValue(FertilizedFarmlandBlock.HARVESTS, harvests);
-            if (state == fertilized) {
-                continue;
-            }
-            level.setBlock(soil, fertilized, Block.UPDATE_ALL);
-            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, soil.getX() + 0.5, soil.getY() + 1.0, soil.getZ() + 0.5,
-                    4, 0.3, 0.05, 0.3, 0.0);
-            any = true;
+            any |= fertilizeSoil(level, soil, type, false, 4);
         }
         if (any) {
             level.playSound(null, center, SoundEvents.BONE_MEAL_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return any;
+    }
+
+    /**
+     * Works {@code type} into the one block of farmland at {@code soil} for a full {@code fertilizerHarvests} harvests, as
+     * {@link #fertilize} does for each block it covers, and wets it too if {@code wet} (a fertilizer sprayed on, by the
+     * tractor's Sprayer Boom). Shows {@code particles} happy-villager sparkles over it. Returns whether the farmland changed:
+     * false for anything that isn't farmland, or farmland that already has the same, fully topped up.
+     */
+    public static boolean fertilizeSoil(ServerLevel level, BlockPos soil, FertilizerType type, boolean wet, int particles) {
+        BlockState state = level.getBlockState(soil);
+        if (!canFertilize(state)) {
+            return false;
+        }
+        BlockState fertilized = Fertilizers.FERTILIZED_FARMLAND.get().defaultBlockState()
+                .setValue(FarmBlock.MOISTURE, wet ? FarmBlock.MAX_MOISTURE : state.getValue(FarmBlock.MOISTURE))
+                .setValue(FertilizedFarmlandBlock.FERTILIZER, type)
+                .setValue(FertilizedFarmlandBlock.HARVESTS, fullHarvests());
+        if (isFullyFertilized(state, type)) {
+            if (wet && state != fertilized) {
+                level.setBlock(soil, fertilized, Block.UPDATE_CLIENTS); // only wetter
+            }
+            return false;
+        }
+        level.setBlock(soil, fertilized, Block.UPDATE_ALL);
+        if (particles > 0) {
+            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, soil.getX() + 0.5, soil.getY() + 1.0, soil.getZ() + 0.5,
+                    particles, 0.3, 0.05, 0.3, 0.0);
+        }
+        return true;
+    }
+
+    /** Whether the farmland {@code state} already has {@code type} in it with every harvest left. */
+    public static boolean isFullyFertilized(BlockState state, FertilizerType type) {
+        return state.is(Fertilizers.FERTILIZED_FARMLAND.get()) && state.getValue(FertilizedFarmlandBlock.FERTILIZER) == type
+                && state.getValue(FertilizedFarmlandBlock.HARVESTS) >= fullHarvests();
+    }
+
+    /** How many harvests a fertilizer lasts, as set by {@code fertilizerHarvests}. */
+    public static int fullHarvests() {
+        return Mth.clamp(Config.FERTILIZER_HARVESTS.get(), 1, FertilizedFarmlandBlock.MAX_HARVESTS);
     }
 
     /**

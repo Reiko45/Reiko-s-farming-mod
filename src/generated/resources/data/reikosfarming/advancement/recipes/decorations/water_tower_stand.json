@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:water_tower_stand"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_water_tower_tank": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:water_tower_tank"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_water_tower_tank"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:water_tower_stand"
+    ]
+  }
+}

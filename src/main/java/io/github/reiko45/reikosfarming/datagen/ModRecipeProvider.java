@@ -111,6 +111,8 @@ import io.github.reiko45.reikosfarming.drill.SeedDrills;
 import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
 import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import io.github.reiko45.reikosfarming.tractor.SnowPlows;
+import io.github.reiko45.reikosfarming.tractor.SprayerBooms;
+import io.github.reiko45.reikosfarming.irrigation.WaterTowers;
 import io.github.reiko45.reikosfarming.scythe.Scythes;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import java.util.List;
@@ -536,6 +538,40 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('C', Items.CAULDRON)
                 .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
                 .unlockedBy("has_front_tank", has(TractorUpgrades.FRONT_TANK.get()))
+                .save(output);
+
+        // A Sprayer Boom: Irrigation Pipes for the boom either side of a hand Sprayer for its nozzles, over a cauldron for its
+        // tank in an iron frame.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, SprayerBooms.ITEM.get())
+                .pattern("PSP")
+                .pattern("ICI")
+                .define('P', ModRegistries.IRRIGATION_PIPE_ITEM.get())
+                .define('S', ModRegistries.SPRAYER.get())
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('C', Items.CAULDRON)
+                .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
+                .unlockedBy("has_sprayer", has(ModRegistries.SPRAYER.get()))
+                .save(output);
+
+        // A Water Tower Tank: planks for its staves, bound with two iron hoops.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, WaterTowers.TANK_ITEM.get())
+                .pattern("PIP")
+                .pattern("P P")
+                .pattern("PIP")
+                .define('P', ItemTags.PLANKS)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_rain_collector", has(ModRegistries.RAIN_COLLECTOR_ITEM.get()))
+                .unlockedBy("has_irrigation_pipe", has(ModRegistries.IRRIGATION_PIPE_ITEM.get()))
+                .save(output);
+
+        // Four Water Tower Stands: logs for the posts, with sticks across for the braces.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, WaterTowers.STAND_ITEM.get(), 4)
+                .pattern("L L")
+                .pattern("SSS")
+                .pattern("L L")
+                .define('L', ItemTags.LOGS)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_water_tower_tank", has(WaterTowers.TANK_ITEM.get()))
                 .save(output);
 
         // A Snow Plow: a piston to lift it between orange paint, over a curved blade of iron.

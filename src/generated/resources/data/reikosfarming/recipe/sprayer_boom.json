@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "minecraft:cauldron"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "item": "reikosfarming:irrigation_pipe"
+    },
+    "S": {
+      "item": "reikosfarming:sprayer"
+    }
+  },
+  "pattern": [
+    "PSP",
+    "ICI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:sprayer_boom"
+  }
+}

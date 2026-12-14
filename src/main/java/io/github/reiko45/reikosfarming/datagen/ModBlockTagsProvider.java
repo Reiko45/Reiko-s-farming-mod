@@ -42,6 +42,7 @@ import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.dyeing.DyePlant;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
+import io.github.reiko45.reikosfarming.irrigation.WaterTowers;
 import net.minecraft.world.level.block.Block;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
@@ -151,6 +152,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         // The Apiary is a beehive: bees fly home to it and fill it with honey.
         tag(BlockTags.BEEHIVES).add(Bees.APIARY.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(Bees.APIARY.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(WaterTowers.TANK.get(), WaterTowers.STAND.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(Drinks.BOTTLE_RACK.get(), Cocktails.BAR_COUNTER.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(Kegs.KEG.get(), Kegs.KEG_TAP.get());
         // Glasses stand on these even without a flat top of their own: the Keg's and the Bar Counter's tops are flat already.
