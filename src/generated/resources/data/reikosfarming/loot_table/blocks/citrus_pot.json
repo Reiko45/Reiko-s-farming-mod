@@ -1,0 +1,84 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:citrus_pot"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "reikosfarming:citrus_pot",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "tree": "lemon"
+              }
+            }
+          ],
+          "name": "reikosfarming:lemon_seedling"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "reikosfarming:citrus_pot",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "tree": "lime"
+              }
+            }
+          ],
+          "name": "reikosfarming:lime_seedling"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "reikosfarming:citrus_pot",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "tree": "orange"
+              }
+            }
+          ],
+          "name": "reikosfarming:orange_seedling"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "reikosfarming:citrus_pot",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "tree": "grapefruit"
+              }
+            }
+          ],
+          "name": "reikosfarming:grapefruit_seedling"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "reikosfarming:blocks/citrus_pot"
+}

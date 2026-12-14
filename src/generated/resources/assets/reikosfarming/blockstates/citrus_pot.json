@@ -1,0 +1,81 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/citrus_pot"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/citrus_tree_seedling"
+      },
+      "when": {
+        "age": "0",
+        "tree": "lemon|lime|orange|grapefruit"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/citrus_tree_young"
+      },
+      "when": {
+        "age": "1",
+        "tree": "lemon|lime|orange|grapefruit"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/citrus_tree_grown"
+      },
+      "when": {
+        "age": "2|3|4",
+        "tree": "lemon|lime|orange|grapefruit"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/citrus_tree_blossom"
+      },
+      "when": {
+        "age": "3",
+        "tree": "lemon|lime|orange|grapefruit"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/citrus_tree_lemon"
+      },
+      "when": {
+        "age": "4",
+        "tree": "lemon"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/citrus_tree_lime"
+      },
+      "when": {
+        "age": "4",
+        "tree": "lime"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/citrus_tree_orange"
+      },
+      "when": {
+        "age": "4",
+        "tree": "orange"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/citrus_tree_grapefruit"
+      },
+      "when": {
+        "age": "4",
+        "tree": "grapefruit"
+      }
+    }
+  ]
+}

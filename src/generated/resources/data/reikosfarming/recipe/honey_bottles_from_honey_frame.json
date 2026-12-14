@@ -3,7 +3,10 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "reikosfarming:honey_frame"
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:honey_frame",
+      "strict": true
     },
     {
       "item": "minecraft:glass_bottle"

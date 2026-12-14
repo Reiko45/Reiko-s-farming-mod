@@ -89,6 +89,12 @@ import java.util.List;
 import io.github.reiko45.reikosfarming.vineyard.WinePressBlock;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.vineyard.VineKind;
+import io.github.reiko45.reikosfarming.meadow.Meadows;
+import io.github.reiko45.reikosfarming.meadow.WildflowerKind;
+import io.github.reiko45.reikosfarming.fruit.CitrusKind;
+import io.github.reiko45.reikosfarming.fruit.CitrusPotBlock;
+import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
+import io.github.reiko45.reikosfarming.fruit.StrawberryPlantBlock;
 import io.github.reiko45.reikosfarming.vineyard.GrapeTrellisBlock;
 import io.github.reiko45.reikosfarming.compost.CompostTeaBrewerBlock;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
@@ -483,6 +489,9 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         mushroomLogs();
         sunflowerCrop();
         peanutCrop();
+        wildflowers();
+        strawberryPlant();
+        citrusPot();
         waterTowerTank();
         waterTowerStand();
         sewingTable();
@@ -1680,11 +1689,15 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         for (Direction.Axis axis : List.of(Direction.Axis.X, Direction.Axis.Z)) {
             int turn = axis == Direction.Axis.X ? 0 : 90;
             parts.part().modelFile(frame).rotationY(turn).addModel().condition(GrapeTrellisBlock.AXIS, axis).end();
-            for (VineKind kind : List.of(VineKind.RED, VineKind.GREEN, VineKind.HOPS)) {
+            for (VineKind kind : List.of(VineKind.RED, VineKind.GREEN, VineKind.HOPS, VineKind.MELON, VineKind.CANTALOUPE)) {
                 for (int age = 0; age <= GrapeTrellisBlock.MAX_AGE; age++) {
-                    String texture = kind == VineKind.HOPS
-                            ? (age < GrapeTrellisBlock.MAX_AGE ? "hop_bine_stage" + age : "hop_bine_ripe")
-                            : age < GrapeTrellisBlock.MAX_AGE ? "grape_vine_stage" + age : "grape_vine_" + kind.getSerializedName() + "_ripe";
+                    // Melons and cantaloupes share a vine; only their ripe fruit differs.
+                    String texture = switch (kind) {
+                        case HOPS -> age < GrapeTrellisBlock.MAX_AGE ? "hop_bine_stage" + age : "hop_bine_ripe";
+                        case MELON, CANTALOUPE -> age < GrapeTrellisBlock.MAX_AGE ? "melon_vine_stage" + age
+                                : kind.getSerializedName() + "_vine_ripe";
+                        default -> age < GrapeTrellisBlock.MAX_AGE ? "grape_vine_stage" + age : "grape_vine_" + kind.getSerializedName() + "_ripe";
+                    };
                     parts.part().modelFile(vine(texture)).rotationY(turn).addModel()
                             .condition(GrapeTrellisBlock.AXIS, axis)
                             .condition(GrapeTrellisBlock.VINE, kind)
@@ -4327,6 +4340,124 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .rotation().origin(8, 8, 8).axis(Direction.Axis.Y).angle(45).rescale(true).end()
                 .face(Direction.WEST).texture(texture).uvs(0, 0, 16, 16).end()
                 .face(Direction.EAST).texture(texture).uvs(0, 0, 16, 16).end()
+                .end();
+    }
+
+    /**
+     * The five wildflowers as crosses (and potted, like vanilla flowers), and the sprout a seed mix leaves, which looks the same
+     * whatever it will bloom into.
+     */
+    private void wildflowers() {
+        for (WildflowerKind kind : WildflowerKind.values()) {
+            String name = kind.getSerializedName();
+            simpleBlock(Meadows.flower(kind), models().cross(name, modLoc("block/" + name)).renderType("cutout"));
+            simpleBlock(Meadows.POTTED_FLOWERS.get(kind).get(), models().withExistingParent("potted_" + name, mcLoc("block/flower_pot_cross"))
+                    .texture("plant", modLoc("block/" + name)).renderType("cutout"));
+        }
+        simpleBlock(Meadows.WILDFLOWER_SPROUT.get(), models().cross("wildflower_sprout", modLoc("block/wildflower_sprout")).renderType("cutout"));
+    }
+
+    /** A low strawberry plant in four stages: a rooted runner, a leafy clump, white flowers, red berries. */
+    private void strawberryPlant() {
+        getVariantBuilder(GreenhouseFruits.STRAWBERRY_PLANT.get()).forAllStates(state -> {
+            String stage = "strawberry_plant_stage" + state.getValue(StrawberryPlantBlock.AGE);
+            return ConfiguredModel.builder()
+                    .modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout"))
+                    .build();
+        });
+    }
+
+    /**
+     * Citrus Pot: a terracotta pot of earth, and as parts the dwarf tree in it: a seedling, a young tree (crosses standing in the
+     * pot), then a grown tree with a short trunk and a round crown of glossy leaves, dotted with white blossom, then with its
+     * fruit. The crown's dots are a cutout skin just outside the leaves. The item is the empty pot.
+     */
+    private void citrusPot() {
+        var pot = models().getBuilder("citrus_pot")
+                .texture("particle", modLoc("block/citrus_pot_side"))
+                .texture("side", modLoc("block/citrus_pot_side"))
+                .texture("top", modLoc("block/citrus_pot_top"));
+        pot.element().from(3, 0, 3).to(13, 8, 13)
+                .allFaces((side, face) -> {
+                    switch (side) {
+                        case UP -> face.texture("#top").uvs(3, 3, 13, 13);
+                        case DOWN -> face.texture("#side").uvs(3, 6, 13, 16).cullface(Direction.DOWN);
+                        default -> face.texture("#side").uvs(3, 8, 13, 16);
+                    }
+                })
+                .end();
+        var seedling = models().getBuilder("citrus_tree_seedling")
+                .ao(false)
+                .texture("particle", modLoc("block/citrus_tree_seedling"))
+                .texture("plant", modLoc("block/citrus_tree_seedling"))
+                .renderType("cutout");
+        smallCross(seedling, 4, 12, 8, 15, "#plant");
+        var young = models().getBuilder("citrus_tree_young")
+                .ao(false)
+                .texture("particle", modLoc("block/citrus_tree_young"))
+                .texture("plant", modLoc("block/citrus_tree_young"))
+                .renderType("cutout");
+        smallCross(young, 2, 14, 8, 16, "#plant");
+        var grown = models().getBuilder("citrus_tree_grown")
+                .texture("particle", modLoc("block/citrus_tree_leaves"))
+                .texture("trunk", modLoc("block/citrus_tree_trunk"))
+                .texture("leaves", modLoc("block/citrus_tree_leaves"))
+                .renderType("cutout");
+        grown.element().from(7, 8, 7).to(9, 10, 9)
+                .allFaces((side, face) -> face.texture("#trunk").uvs(7, 6, 9, 8))
+                .end();
+        crown(grown, 3, "#leaves");
+        var parts = getMultipartBuilder(GreenhouseFruits.CITRUS_POT.get());
+        parts.part().modelFile(pot).addModel().end();
+        CitrusKind[] trees = CitrusKind.TREES;
+        parts.part().modelFile(seedling).addModel().condition(CitrusPotBlock.TREE, trees).condition(CitrusPotBlock.AGE, 0).end();
+        parts.part().modelFile(young).addModel().condition(CitrusPotBlock.TREE, trees).condition(CitrusPotBlock.AGE, 1).end();
+        parts.part().modelFile(grown).addModel().condition(CitrusPotBlock.TREE, trees).condition(CitrusPotBlock.AGE, 2, 3, 4).end();
+        parts.part().modelFile(crownSkin("citrus_tree_blossom")).addModel()
+                .condition(CitrusPotBlock.TREE, trees).condition(CitrusPotBlock.AGE, CitrusPotBlock.BLOSSOM_AGE).end();
+        for (CitrusKind kind : trees) {
+            parts.part().modelFile(crownSkin("citrus_tree_" + kind.getSerializedName())).addModel()
+                    .condition(CitrusPotBlock.TREE, kind).condition(CitrusPotBlock.AGE, CitrusPotBlock.MAX_AGE).end();
+        }
+        itemModels().withExistingParent("citrus_pot", modLoc("block/citrus_pot"));
+    }
+
+    /** A citrus tree's crown, a box from y 9 to 16 standing {@code inset} pixels in from the block's sides. */
+    private static void crown(BlockModelBuilder model, float inset, String texture) {
+        float lo = inset;
+        float hi = 16 - inset;
+        model.element().from(lo, 9 - (3 - inset), lo).to(hi, 16 + (3 - inset), hi)
+                .allFaces((side, face) -> {
+                    if (side.getAxis() == Direction.Axis.Y) {
+                        face.texture(texture).uvs(3, 3, 13, 13);
+                    } else {
+                        face.texture(texture).uvs(3, 4, 13, 11);
+                    }
+                })
+                .end();
+    }
+
+    /** A cutout skin just outside a grown citrus tree's crown: blossom or fruit. */
+    private ModelFile crownSkin(String name) {
+        var model = models().getBuilder(name)
+                .texture("particle", modLoc("block/" + name))
+                .texture("skin", modLoc("block/" + name))
+                .renderType("cutout");
+        crown(model, 2.9F, "#skin");
+        return model;
+    }
+
+    /** A cross standing from {@code y0} to {@code y1} between {@code x0} and {@code x1}, showing the same part of its texture. */
+    private static void smallCross(BlockModelBuilder model, float x0, float x1, float y0, float y1, String texture) {
+        model.element().from(x0, y0, 8).to(x1, y1, 8).shade(false)
+                .rotation().origin(8, 8, 8).axis(Direction.Axis.Y).angle(45).end()
+                .face(Direction.NORTH).texture(texture).uvs(x0, 16 - (y1 - y0), x1, 16).end()
+                .face(Direction.SOUTH).texture(texture).uvs(x0, 16 - (y1 - y0), x1, 16).end()
+                .end();
+        model.element().from(8, y0, x0).to(8, y1, x1).shade(false)
+                .rotation().origin(8, 8, 8).axis(Direction.Axis.Y).angle(-45).end()
+                .face(Direction.WEST).texture(texture).uvs(x0, 16 - (y1 - y0), x1, 16).end()
+                .face(Direction.EAST).texture(texture).uvs(x0, 16 - (y1 - y0), x1, 16).end()
                 .end();
     }
 

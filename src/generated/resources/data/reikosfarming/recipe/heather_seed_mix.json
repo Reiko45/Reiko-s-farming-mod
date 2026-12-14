@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:heather"
+    },
+    {
+      "item": "reikosfarming:heather"
+    },
+    {
+      "tag": "c:seeds/wheat"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:heather_seed_mix"
+  }
+}

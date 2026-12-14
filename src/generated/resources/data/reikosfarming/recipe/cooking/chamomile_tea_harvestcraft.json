@@ -18,7 +18,7 @@
       "item": "reikosfarming:dried_chamomile"
     },
     {
-      "item": "minecraft:honey_bottle"
+      "tag": "reikosfarming:honey_bottles"
     },
     {
       "tag": "c:water"

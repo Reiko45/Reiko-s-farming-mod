@@ -2,6 +2,9 @@ package io.github.reiko45.reikosfarming.bees;
 
 import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.meadow.HoneyFlavor;
+import io.github.reiko45.reikosfarming.meadow.MeadowSurvey;
+import io.github.reiko45.reikosfarming.meadow.Meadows;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
@@ -53,6 +56,8 @@ import net.neoforged.neoforge.common.ItemAbilities;
  *   <li>Its bees are used to their keeper: taking honey or honeycomb never makes them angry,
  *       so no campfire is needed underneath.</li>
  * </ul>
+ *
+ * <p>Its honey tastes of the flowers round it, and a meadow of them feeds its bees better: see {@link Meadows}.
  *
  * <p>Right-click it with an empty hand to see how many bees live in it and how full it is. A beekeeper can also put
  * Hive Frames, a Bee Queen and Royal Jelly in it, and sneak and right-click with an empty hand to take things out
@@ -109,7 +114,8 @@ public class ApiaryBlock extends BeehiveBlock {
             level.gameEvent(player, GameEvent.SHEAR, pos);
         } else {
             level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
-            player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.HONEY_BOTTLE)));
+            // The honey tastes of the flowers the bees fed on (see MeadowSurvey).
+            player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, Meadows.honeyFrom(level, pos)));
             level.gameEvent(player, GameEvent.FLUID_PICKUP, pos);
         }
         if (!level.isClientSide()) {
@@ -204,6 +210,13 @@ public class ApiaryBlock extends BeehiveBlock {
         } else {
             message = Component.translatable(key + "no_flowers", FLOWER_RADIUS);
         }
+        // The flowers round it, and the honey they make.
+        MeadowSurvey meadow = MeadowSurvey.around(level, pos);
+        if (meadow.flowers() > 0) {
+            HoneyFlavor flavor = meadow.flavor();
+            message.append(Component.translatable(meadow.isMeadow() ? key + "status.meadow" : key + "status.flowers", meadow.flowers(),
+                    flavor == null ? Component.translatable(key + "plain_honey") : flavor.honey().getDescription()));
+        }
         ApiaryColony colony = BeeQueens.existingColony(hive);
         if (colony == null) {
             return message;
@@ -261,10 +274,15 @@ public class ApiaryBlock extends BeehiveBlock {
     public static boolean tryAttractBee(ServerLevel level, BlockPos pos, BeehiveBlockEntity hive, double chance) {
         ApiaryColony colony = BeeQueens.existingColony(hive);
         boolean queen = colony != null && colony.queen() != null;
-        if (hive.isFull() || !queen && !hive.isEmpty() || chance <= 0 || level.getRandom().nextDouble() >= chance) {
+        if (hive.isFull() || !queen && !hive.isEmpty() || chance <= 0) {
             return false;
         }
+        boolean rolledOut = level.getRandom().nextDouble() >= chance;
         if (!hasFlowersNearby(level, pos)) {
+            return false;
+        }
+        // A meadow round it draws wild bees twice as readily: a second roll if the first missed.
+        if (rolledOut && (level.getRandom().nextDouble() >= chance || !MeadowSurvey.around(level, pos).isMeadow())) {
             return false;
         }
         int out = beesOut(level, pos);

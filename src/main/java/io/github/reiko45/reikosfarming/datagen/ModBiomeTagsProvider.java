@@ -17,6 +17,9 @@ import io.github.reiko45.reikosfarming.spice.SpiceKind;
 import net.minecraft.tags.BiomeTags;
 import java.util.concurrent.CompletableFuture;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
+import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
+import io.github.reiko45.reikosfarming.meadow.Meadows;
+import io.github.reiko45.reikosfarming.meadow.WildflowerKind;
 import net.minecraft.core.HolderLookup;
 import net.neoforged.neoforge.common.Tags;
 import net.minecraft.data.PackOutput;
@@ -69,6 +72,18 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(GrainSpirits.WILD_SORGHUM_BIOMES).addTag(BiomeTags.IS_SAVANNA);
         // Wild peanuts in the grass of jungles and savannas, warm lands like the ones they first grew in.
         tag(Peanuts.WILD_PEANUT_BIOMES).addTag(BiomeTags.IS_JUNGLE).addTag(BiomeTags.IS_SAVANNA);
+        // The wildflowers: clover and buckwheat in the plains, lavender on meadows and in cherry groves, heather on the moors of
+        // windswept hills and taigas, fireweed in the cool woods of taigas and windswept forests. Wild strawberries in woods,
+        // flower forests and meadows.
+        tag(Meadows.wildBiomes(WildflowerKind.CLOVER)).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW, Biomes.FOREST);
+        tag(Meadows.wildBiomes(WildflowerKind.LAVENDER)).add(Biomes.MEADOW, Biomes.CHERRY_GROVE, Biomes.FLOWER_FOREST, Biomes.SAVANNA_PLATEAU);
+        tag(Meadows.wildBiomes(WildflowerKind.HEATHER)).add(Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.TAIGA,
+                Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.GROVE);
+        tag(Meadows.wildBiomes(WildflowerKind.BUCKWHEAT)).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.BIRCH_FOREST);
+        tag(Meadows.wildBiomes(WildflowerKind.FIREWEED)).add(Biomes.TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.WINDSWEPT_FOREST,
+                Biomes.SNOWY_TAIGA);
+        tag(GreenhouseFruits.HAS_WILD_STRAWBERRIES).add(Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.MEADOW,
+                Biomes.DARK_FOREST);
         // Hawthorn and blackthorn hedgerows across plains, meadows and the edges of woods; elder in broadleaf woods and by rivers.
         tag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HAS_WILD_THORN_HEDGES).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS,
                 Biomes.MEADOW, Biomes.FOREST, Biomes.FLOWER_FOREST);

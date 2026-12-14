@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.bees;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.reiko45.reikosfarming.meadow.HoneyFlavor;
+import io.github.reiko45.reikosfarming.meadow.MeadowSurvey;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
@@ -32,12 +34,19 @@ public final class ApiaryColony {
     QueenGenes raised;
     /** Nectar trips since the hive last ticked. Not saved: they're counted up and used in the same tick. */
     int deliveries;
+    /** What the honey in the full frames tastes of: the meadow's flavour when the last one filled. Null for plain honey. */
+    @Nullable
+    HoneyFlavor frameFlavor;
+    /** The flowers round the Apiary when they were last counted, and when that was. Not saved: counted again as needed. */
+    @Nullable
+    MeadowSurvey survey;
+    long surveyTime;
 
     public ApiaryColony() {
     }
 
     private ApiaryColony(Optional<QueenGenes> queen, int frames, int filled, int comb, int jelly, Optional<QueenGenes> young, int rearing,
-            Optional<QueenGenes> raised) {
+            Optional<QueenGenes> raised, Optional<HoneyFlavor> frameFlavor) {
         this.queen = queen.orElse(null);
         this.frames = frames;
         this.filled = Math.min(filled, frames);
@@ -46,6 +55,7 @@ public final class ApiaryColony {
         this.young = young.orElse(null);
         this.rearing = rearing;
         this.raised = raised.orElse(null);
+        this.frameFlavor = frameFlavor.orElse(null);
     }
 
     public static final Codec<ApiaryColony> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -56,7 +66,8 @@ public final class ApiaryColony {
             Codec.INT.optionalFieldOf("jelly", 0).forGetter(colony -> colony.jelly),
             QueenGenes.CODEC.optionalFieldOf("young").forGetter(colony -> Optional.ofNullable(colony.young)),
             Codec.INT.optionalFieldOf("rearing", 0).forGetter(colony -> colony.rearing),
-            QueenGenes.CODEC.optionalFieldOf("raised").forGetter(colony -> Optional.ofNullable(colony.raised))
+            QueenGenes.CODEC.optionalFieldOf("raised").forGetter(colony -> Optional.ofNullable(colony.raised)),
+            HoneyFlavor.CODEC.optionalFieldOf("frame_flavor").forGetter(colony -> Optional.ofNullable(colony.frameFlavor))
     ).apply(instance, ApiaryColony::new));
 
     @Nullable
@@ -83,6 +94,12 @@ public final class ApiaryColony {
 
     public int jelly() {
         return jelly;
+    }
+
+    /** What the honey in the full frames tastes of, or null for plain honey. */
+    @Nullable
+    public HoneyFlavor frameFlavor() {
+        return frameFlavor;
     }
 
     @Nullable

@@ -1,7 +1,7 @@
 {
   "values": [
     "minecraft:sugar",
-    "minecraft:honey_bottle",
+    "#reikosfarming:honey_bottles",
     "#c:sugar"
   ]
 }

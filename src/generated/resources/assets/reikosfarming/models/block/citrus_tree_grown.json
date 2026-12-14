@@ -1,0 +1,110 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#trunk",
+          "uv": [
+            7.0,
+            6.0,
+            9.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#trunk"
+        },
+        "north": {
+          "texture": "#trunk"
+        },
+        "south": {
+          "texture": "#trunk"
+        },
+        "up": {
+          "texture": "#trunk",
+          "uv": [
+            7.0,
+            6.0,
+            9.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#trunk"
+        }
+      },
+      "from": [
+        7,
+        8,
+        7
+      ],
+      "to": [
+        9,
+        10,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#leaves"
+        },
+        "east": {
+          "texture": "#leaves",
+          "uv": [
+            3.0,
+            4.0,
+            13.0,
+            11.0
+          ]
+        },
+        "north": {
+          "texture": "#leaves",
+          "uv": [
+            3.0,
+            4.0,
+            13.0,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#leaves",
+          "uv": [
+            3.0,
+            4.0,
+            13.0,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#leaves"
+        },
+        "west": {
+          "texture": "#leaves",
+          "uv": [
+            3.0,
+            4.0,
+            13.0,
+            11.0
+          ]
+        }
+      },
+      "from": [
+        3,
+        9,
+        3
+      ],
+      "to": [
+        13,
+        16,
+        13
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "leaves": "reikosfarming:block/citrus_tree_leaves",
+    "particle": "reikosfarming:block/citrus_tree_leaves",
+    "trunk": "reikosfarming:block/citrus_tree_trunk"
+  }
+}

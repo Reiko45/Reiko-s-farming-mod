@@ -175,6 +175,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.pantry.Pantry;
+import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
+import io.github.reiko45.reikosfarming.meadow.Meadows;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
@@ -727,6 +729,13 @@ public final class ModRegistries {
         // nose.
         items.addAll(items.indexOf(NETHERITE_SICKLE) + 1, Scythes.ALL);
         items.add(items.indexOf(FrontLoaders.ITEM) + 1, SnowPlows.ITEM);
+        // The flavoured honeys, the seed mixes and the wildflowers right after the Bee Queen, with the other things for the
+        // Apiary. The Citrus Pot right after the Cold Frame, with the other ways of growing under glass, and the strawberries,
+        // cantaloupes and citrus at the end with the other crops.
+        items.addAll(items.indexOf(BeeQueens.BEE_QUEEN) + 1, Meadows.ITEMS);
+        items.addAll(items.indexOf(BeeQueens.BEE_QUEEN) + 1, Meadows.HONEY_ITEMS);
+        items.addAll(items.indexOf(ColdFrames.COLD_FRAME_ITEM) + 1, GreenhouseFruits.BLOCK_ITEMS);
+        items.addAll(GreenhouseFruits.CROPS);
         // The buckets of carp and trout fry, the grown fish's buckets and Fish Food right after the Fish Feeder whose pond they
         // stock, the carp's and trout's spawn eggs right after the mouse's, and their meat right after the crayfish. The Butchery
         // Block right before the Smokehouse, where its bacon, ribs and sausages smoke, the Cleaver with the other hand tools
@@ -848,6 +857,8 @@ public final class ModRegistries {
         Peanuts.register(modEventBus);
         Scythes.register(modEventBus);
         SnowPlows.register(modEventBus);
+        Meadows.register(modEventBus);
+        GreenhouseFruits.register(modEventBus);
         FishFarming.register(modEventBus);
         Butchery.register(modEventBus);
         WaterTowers.register(modEventBus);

@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.bees;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
+import io.github.reiko45.reikosfarming.meadow.MeadowSurvey;
+import io.github.reiko45.reikosfarming.meadow.Meadows;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -233,12 +235,12 @@ public final class BeeQueens {
         ApiaryColony colony = colony(hive);
         int trips = 1;
         if (colony.queen != null && random.nextInt(QueenGenes.MAX) < colony.queen.honey()) {
-            trips++;
-            BlockState state = level.getBlockState(pos);
-            if (state.hasProperty(BeehiveBlock.HONEY_LEVEL) && state.getValue(BeehiveBlock.HONEY_LEVEL) < BeehiveBlock.MAX_HONEY_LEVELS) {
-                level.setBlockAndUpdate(pos, state.setValue(BeehiveBlock.HONEY_LEVEL, state.getValue(BeehiveBlock.HONEY_LEVEL) + 1));
-            }
-            level.sendParticles(ParticleTypes.DRIPPING_HONEY, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 3, 0.3, 0.1, 0.3, 0.0);
+            trips += extraTrip(level, pos);
+        }
+        // Bees fed on a meadow sometimes bring home twice the nectar too (see Meadows).
+        double meadowChance = Config.MEADOW_HONEY_CHANCE.get();
+        if (meadowChance > 0 && random.nextDouble() < meadowChance && meadow(level, pos, colony).isMeadow()) {
+            trips += extraTrip(level, pos);
         }
         int filled = 0;
         int jelly = colony.jelly;
@@ -247,15 +249,49 @@ public final class BeeQueens {
                 filled++;
             }
         }
-        // What the hive makes by itself goes in the nearest farmer's Farm Ledger, like a hen's eggs.
+        // The honey in the frames tastes of the meadow they were filled in. What the hive makes by itself goes in the
+        // nearest farmer's Farm Ledger, like a hen's eggs.
         if (filled > 0) {
-            FarmLedger.recordGoods(level, Vec3.atCenterOf(pos), null, new ItemStack(HONEY_FRAME.get(), filled));
+            colony.frameFlavor = meadow(level, pos, colony).flavor();
+            FarmLedger.recordGoods(level, Vec3.atCenterOf(pos), null, honeyFrames(colony, filled));
         }
         if (colony.jelly > jelly) {
             FarmLedger.recordGoods(level, Vec3.atCenterOf(pos), null, new ItemStack(ROYAL_JELLY.get(), colony.jelly - jelly));
         }
         changed(hive);
         return trips;
+    }
+
+    /** A trip counted twice: one more level of honey in the hive (if it isn't full), with a drip of honey. Returns 1. */
+    private static int extraTrip(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (state.hasProperty(BeehiveBlock.HONEY_LEVEL) && state.getValue(BeehiveBlock.HONEY_LEVEL) < BeehiveBlock.MAX_HONEY_LEVELS) {
+            level.setBlockAndUpdate(pos, state.setValue(BeehiveBlock.HONEY_LEVEL, state.getValue(BeehiveBlock.HONEY_LEVEL) + 1));
+        }
+        level.sendParticles(ParticleTypes.DRIPPING_HONEY, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 3, 0.3, 0.1, 0.3, 0.0);
+        return 1;
+    }
+
+    /** How often an Apiary counts the flowers round it again, in ticks. */
+    public static final int SURVEY_INTERVAL = 200;
+
+    /** The flowers round the Apiary at {@code pos}, counted at most once every {@value #SURVEY_INTERVAL} ticks. */
+    public static MeadowSurvey meadow(ServerLevel level, BlockPos pos, ApiaryColony colony) {
+        long now = level.getGameTime();
+        if (colony.survey == null || now - colony.surveyTime >= SURVEY_INTERVAL || now < colony.surveyTime) {
+            colony.survey = MeadowSurvey.around(level, pos);
+            colony.surveyTime = now;
+        }
+        return colony.survey;
+    }
+
+    /** {@code count} Honey Frames, holding the honey of the colony's meadow. */
+    public static ItemStack honeyFrames(ApiaryColony colony, int count) {
+        ItemStack frames = new ItemStack(HONEY_FRAME.get(), count);
+        if (colony.frameFlavor != null) {
+            frames.set(Meadows.HONEY_FLAVOR.get(), colony.frameFlavor);
+        }
+        return frames;
     }
 
     /** One nectar trip's worth of comb in the frame being filled. Returns whether it filled the frame. */
@@ -395,7 +431,7 @@ public final class BeeQueens {
             taken = new ItemStack(ROYAL_JELLY.get(), colony.jelly);
             colony.jelly = 0;
         } else if (colony.filled > 0) {
-            taken = new ItemStack(HONEY_FRAME.get(), colony.filled);
+            taken = honeyFrames(colony, colony.filled);
             colony.frames -= colony.filled;
             colony.filled = 0;
         } else if (colony.frames > 0) {
@@ -426,7 +462,7 @@ public final class BeeQueens {
             items.add(new ItemStack(ROYAL_JELLY.get(), jelly));
         }
         if (colony.filled > 0) {
-            items.add(new ItemStack(HONEY_FRAME.get(), colony.filled));
+            items.add(honeyFrames(colony, colony.filled));
         }
         if (colony.emptyFrames() > 0) {
             items.add(new ItemStack(HIVE_FRAME.get(), colony.emptyFrames()));
@@ -464,7 +500,7 @@ public final class BeeQueens {
                 return ItemStack.EMPTY;
             }
             return switch (slot) {
-                case HONEY_FRAMES -> colony.filled > 0 ? new ItemStack(HONEY_FRAME.get(), colony.filled) : ItemStack.EMPTY;
+                case HONEY_FRAMES -> colony.filled > 0 ? honeyFrames(colony, colony.filled) : ItemStack.EMPTY;
                 case JELLY -> colony.jelly > 0 ? new ItemStack(ROYAL_JELLY.get(), colony.jelly) : ItemStack.EMPTY;
                 case YOUNG_QUEEN -> colony.raised != null ? queenItem(colony.raised) : ItemStack.EMPTY;
                 case EMPTY_FRAMES -> colony.emptyFrames() > 0 ? new ItemStack(HIVE_FRAME.get(), colony.emptyFrames()) : ItemStack.EMPTY;
@@ -500,7 +536,7 @@ public final class BeeQueens {
             switch (slot) {
                 case HONEY_FRAMES -> {
                     int count = Math.min(amount, colony.filled);
-                    taken = count > 0 ? new ItemStack(HONEY_FRAME.get(), count) : ItemStack.EMPTY;
+                    taken = count > 0 ? honeyFrames(colony, count) : ItemStack.EMPTY;
                     if (!simulate && count > 0) {
                         colony.filled -= count;
                         colony.frames -= count;

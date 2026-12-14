@@ -12,7 +12,7 @@
       "item": "reikosfarming:dried_fruit"
     },
     {
-      "item": "minecraft:honey_bottle"
+      "tag": "reikosfarming:honey_bottles"
     }
   ],
   "result": {

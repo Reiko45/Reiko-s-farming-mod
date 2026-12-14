@@ -6,6 +6,7 @@
   "mixins": [
     "AbstractHorseMixin",
     "BeehiveBlockEntityMixin",
+    "BeehiveBlockMixin",
     "ChickenMixin",
     "EntityMixin",
     "LlamaMixin",
