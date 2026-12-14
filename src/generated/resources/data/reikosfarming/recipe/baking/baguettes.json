@@ -1,0 +1,19 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:dough"
+    },
+    {
+      "tag": "c:dough"
+    },
+    {
+      "tag": "c:flour"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:baguette"
+  },
+  "time": 800
+}

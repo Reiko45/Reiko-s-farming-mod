@@ -11,9 +11,14 @@
     "base": {
       "tag": "c:flour_plants"
     },
-    "subtracted": {
-      "tag": "c:crops/corn"
-    }
+    "subtracted": [
+      {
+        "tag": "c:crops/corn"
+      },
+      {
+        "tag": "reikosfarming:own_flour_grains"
+      }
+    ]
   },
   "result": {
     "count": 1,

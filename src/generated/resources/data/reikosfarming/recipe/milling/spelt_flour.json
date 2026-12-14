@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:milling",
+  "ingredient": {
+    "tag": "c:crops/spelt"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:spelt_flour"
+  }
+}

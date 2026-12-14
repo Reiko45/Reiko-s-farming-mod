@@ -12,6 +12,10 @@
     {
       "id": "pamhc2crops:pamryecrop",
       "required": false
-    }
+    },
+    "reikosfarming:rye_crop",
+    "reikosfarming:barley_crop",
+    "reikosfarming:oats_crop",
+    "reikosfarming:spelt_crop"
   ]
 }

@@ -12,6 +12,10 @@
     {
       "id": "#c:crops/rye",
       "required": false
+    },
+    {
+      "id": "#c:crops/spelt",
+      "required": false
     }
   ]
 }

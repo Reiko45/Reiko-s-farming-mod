@@ -850,6 +850,38 @@ Dough rises before baking, and bread comes out bronze, silver or gold.
   (+1 for a hot dome, +2 searing), and its Herb and Boule Dough rise in a basket too. 1 point is
   bronze, 3 silver, 4 gold. Better bread fills more, like quality crops. Cakes and batter bake plain.
 
+### Grain flours and bread styles
+
+Four more grains for the [Grain Mill](#windmill-and-grain-mill), and the breads the Bakery Oven
+bakes from them and from plain dough.
+
+- **Rye**, **Barley**, **Oats** and **Spelt** grow like wheat. Breaking grass or ferns now and then
+  drops a grain (`wildGrainChance`, 0.03): rye in taigas, barley in plains, oats in forests, spelt
+  in meadows and windswept hills (biome tags `reikosfarming:wild_<grain>_biomes`). Wandering
+  Traders sell them too. With HarvestCraft 2 Crops loaded its rye, barley and oats take over: the
+  grass and traders give its seeds, and ours stay out of the Almanac. HarvestCraft has no spelt,
+  so that one is always ours.
+- The Grain Mill grinds each into its own flour: **Rye Flour**, **Barley Flour**, **Oat Flour**
+  and **Spelt Flour** (`c:flour/rye` and so on, all in `reikosfarming:grain_flours`), from ours or
+  HarvestCraft's grain. They aren't in plain `c:flour`, so they don't stand in for wheat flour.
+- All four malt in the Brew Kettle, go into mash for the still, and the Hay Baler and scythes take
+  them like wheat.
+- In the Bakery Oven: rye flour and dough make 3 **Rye Bread**; rye flour, Levain and sugar bake
+  slowly into 2 dark **Pumpernickel**; oat flour, dough and honey make 3 **Oat Loaves**; oat flour
+  and butter make 4 **Oatcakes**; spelt flour and dough make 3 **Spelt Loaves**; barley flour and
+  cooking oil make 4 **Barley Flatbreads**.
+- From plain dough: dough and flour make 3 **Baguettes**; dough, flour and oil 3 **Ciabatta**;
+  dough, eggs, butter and sugar 2 **Brioche**; dough, oil and a herb (rosemary, thyme or basil) 2
+  **Focaccia**; dough and yogurt 3 **Naan**; dough and oil 2 **Pita**; flour and oil 4
+  **Flatbreads**. With HarvestCraft Food Extended loaded the oven bakes its Brioche Buns and Naan
+  instead of ours.
+- The loaves (rye, pumpernickel, oat, spelt, baguette, ciabatta, brioche) are in `c:bread`, so
+  they toast on the [Toaster Rack](#toaster-rack-and-toast), start a sandwich on the [Sandwich
+  Board](#sandwich-board-and-sandwiches), and go in HarvestCraft's toast and sandwiches and
+  [kvass](#kombucha-and-kvass). Every one of these breads is in `c:foods/bread`.
+- They all keep in a Bread Box and go stale outside one, but for the Oatcakes, which keep anywhere
+  (`reikosfarming:never_stale`).
+
 ### Pastries and sweet breads
 
 Baked in the Bakery Oven, two or four to a batch.

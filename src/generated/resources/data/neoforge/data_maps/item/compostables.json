@@ -9,7 +9,19 @@
     "reikosfarming:agave_wash": {
       "chance": 0.5
     },
+    "reikosfarming:baguette": {
+      "chance": 0.85
+    },
     "reikosfarming:bamboo_shoot": {
+      "chance": 0.65
+    },
+    "reikosfarming:barley": {
+      "chance": 0.3
+    },
+    "reikosfarming:barley_flatbread": {
+      "chance": 0.85
+    },
+    "reikosfarming:barley_flour": {
       "chance": 0.65
     },
     "reikosfarming:basil": {
@@ -32,6 +44,9 @@
     },
     "reikosfarming:brewers_yeast": {
       "chance": 0.3
+    },
+    "reikosfarming:brioche": {
+      "chance": 0.85
     },
     "reikosfarming:buckwheat": {
       "chance": 0.65
@@ -65,6 +80,9 @@
     },
     "reikosfarming:chili_pepper_seeds": {
       "chance": 0.3
+    },
+    "reikosfarming:ciabatta": {
+      "chance": 0.85
     },
     "reikosfarming:cinnamon_apple": {
       "chance": 0.65
@@ -159,11 +177,17 @@
     "reikosfarming:fireweed_seed_mix": {
       "chance": 0.3
     },
+    "reikosfarming:flatbread": {
+      "chance": 0.85
+    },
     "reikosfarming:flax": {
       "chance": 0.65
     },
     "reikosfarming:flax_seeds": {
       "chance": 0.3
+    },
+    "reikosfarming:focaccia": {
+      "chance": 0.85
     },
     "reikosfarming:fried_tofu": {
       "chance": 0.85
@@ -327,6 +351,21 @@
     "reikosfarming:mulberry_leaves": {
       "chance": 0.3
     },
+    "reikosfarming:naan": {
+      "chance": 0.85
+    },
+    "reikosfarming:oat_flour": {
+      "chance": 0.65
+    },
+    "reikosfarming:oat_loaf": {
+      "chance": 0.85
+    },
+    "reikosfarming:oatcake": {
+      "chance": 0.85
+    },
+    "reikosfarming:oats": {
+      "chance": 0.3
+    },
     "reikosfarming:oil_cake": {
       "chance": 0.85
     },
@@ -357,11 +396,17 @@
     "reikosfarming:peppercorns": {
       "chance": 0.3
     },
+    "reikosfarming:pita": {
+      "chance": 0.85
+    },
     "reikosfarming:popcorn": {
       "chance": 0.85
     },
     "reikosfarming:potato_mash": {
       "chance": 0.5
+    },
+    "reikosfarming:pumpernickel": {
+      "chance": 0.85
     },
     "reikosfarming:qu_cake": {
       "chance": 0.85
@@ -399,6 +444,15 @@
     "reikosfarming:rosy_spud_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:rye": {
+      "chance": 0.3
+    },
+    "reikosfarming:rye_bread": {
+      "chance": 0.85
+    },
+    "reikosfarming:rye_flour": {
+      "chance": 0.65
+    },
     "reikosfarming:shiitake": {
       "chance": 0.65
     },
@@ -428,6 +482,15 @@
     },
     "reikosfarming:soybeans": {
       "chance": 0.65
+    },
+    "reikosfarming:spelt": {
+      "chance": 0.3
+    },
+    "reikosfarming:spelt_flour": {
+      "chance": 0.65
+    },
+    "reikosfarming:spelt_loaf": {
+      "chance": 0.85
     },
     "reikosfarming:spent_grain": {
       "chance": 0.5

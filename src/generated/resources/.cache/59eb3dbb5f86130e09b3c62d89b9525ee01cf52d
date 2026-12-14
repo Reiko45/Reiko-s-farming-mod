@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T15:45:08.797868027	Loot Tables
+// 1.21.1	2026-12-14T15:49:30.76101147	Loot Tables
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 bdf03d2be07707ff8eeb8d9ea26f763edea9c8d8 data/reikosfarming/loot_table/blocks/acacia_coppice_stool.json
 14277aeecb51cb56738c0190383bf947b48df81b data/reikosfarming/loot_table/blocks/acacia_pantry_shelf.json
@@ -21,6 +21,7 @@ cbbcac90f37ad72b8c8db8f757b34b94988a6954 data/reikosfarming/loot_table/blocks/ba
 386e07c9d4443d8c338c5362665ca4382f8ca6cf data/reikosfarming/loot_table/blocks/bamboo_trellis.json
 e4bf92608a7726660b127acf75b69f2314ea5959 data/reikosfarming/loot_table/blocks/bamboo_window_box.json
 0f49a20eb474b232432ca35c4fb97bbccbffeb53 data/reikosfarming/loot_table/blocks/bar_counter.json
+2de5a5986740e54300d098c36ddecb6dfefc916d data/reikosfarming/loot_table/blocks/barley_crop.json
 2f9c941be43d57f686692a66bf5f5e41f41707cf data/reikosfarming/loot_table/blocks/basil_crop.json
 bff3674d95696d0e5c592a40d9495e414a950173 data/reikosfarming/loot_table/blocks/beeswax_candle.json
 74faa576ad8e2fde308585dd74599baf8381af84 data/reikosfarming/loot_table/blocks/beeswax_candle_cake.json
@@ -166,6 +167,7 @@ ead80a77ee6ead0e2feba4619b1bb25fe09944fe data/reikosfarming/loot_table/blocks/mu
 9be4d302abf4400b15b8de02644bbe69af5a7fca data/reikosfarming/loot_table/blocks/oak_pantry_shelf.json
 a1034aa658fb07487061a27b68ade6839b986be1 data/reikosfarming/loot_table/blocks/oak_planter.json
 9d414fd4dd235239b41f6681ce1218e67e5f7871 data/reikosfarming/loot_table/blocks/oak_window_box.json
+6ee206621587b3dee39f2122d02d67030f122f96 data/reikosfarming/loot_table/blocks/oats_crop.json
 27a93d561d1f5fa1fb9edb2f36893c48087dc881 data/reikosfarming/loot_table/blocks/oil_press.json
 35658c48073e71ee04e3caea571a16286260c72d data/reikosfarming/loot_table/blocks/oyster_log.json
 b621fc6a422487a465aa3b2a444a6ea85ff78c34 data/reikosfarming/loot_table/blocks/paper_press.json
@@ -189,6 +191,7 @@ e6f9de8f1be0bc8b148169c5730858af376dc6c0 data/reikosfarming/loot_table/blocks/ri
 c69ada9d2850f91b0da560d416ee3a8373e2a45b data/reikosfarming/loot_table/blocks/rope.json
 7d0cd134c185efa2084942dca73d084fe0f23a67 data/reikosfarming/loot_table/blocks/rosemary_crop.json
 f3b971ec209b7cbda7912e448bd51b3871546827 data/reikosfarming/loot_table/blocks/rosy_spud_crop.json
+e3f13403ae00acdfbd47ef08beccd54bf11b8274 data/reikosfarming/loot_table/blocks/rye_crop.json
 bf1da6d728332a661ad209336130df24015f377a data/reikosfarming/loot_table/blocks/sandwich_board.json
 8400d89827538336f8df19379cacb3856d60703a data/reikosfarming/loot_table/blocks/sap_boiler.json
 856717cd89bc39f193ee5914b7050b08514dcc47 data/reikosfarming/loot_table/blocks/sausage_pizza.json
@@ -210,6 +213,7 @@ c12686932ef7feb12dea8d7e34b9e6a8d499f489 data/reikosfarming/loot_table/blocks/si
 4ad079044de6c5c39504990dee5d98a7cd946d11 data/reikosfarming/loot_table/blocks/sorghum_crop.json
 b6f80a4a332b6530b5574f993e474e184bff290c data/reikosfarming/loot_table/blocks/sourdough_starter.json
 8cac576269d95b3d30d00c4d6e6b81320772558e data/reikosfarming/loot_table/blocks/soybean_crop.json
+4101992bec81de2fa20bc526788b88f4a56d3a13 data/reikosfarming/loot_table/blocks/spelt_crop.json
 12d8cba90b0c012d5e24185c991db2b83971092c data/reikosfarming/loot_table/blocks/spinning_wheel.json
 bf9d7387ea64942d688a931872f9d57d5ff28d86 data/reikosfarming/loot_table/blocks/spirit_cask.json
 f13660ec3d484eaf795c08bf9eeae09d801ea350 data/reikosfarming/loot_table/blocks/sprinkler.json

@@ -1,0 +1,19 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:flour/barley"
+    },
+    {
+      "tag": "c:flour/barley"
+    },
+    {
+      "tag": "c:cookingoil"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:barley_flatbread"
+  },
+  "time": 300
+}

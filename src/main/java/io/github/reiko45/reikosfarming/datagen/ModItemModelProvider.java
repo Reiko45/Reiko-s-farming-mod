@@ -256,6 +256,10 @@ public final class ModItemModelProvider extends ItemModelProvider {
         KombuchaAndKvass.GOODS.forEach(item -> basicItem(item.get()));
         CulturedDairy.GOODS.forEach(item -> basicItem(item.get()));
         Sourdough.GOODS.forEach(item -> basicItem(item.get()));
+        // Rye, barley, oats and spelt, their flours, and the breads baked from them and from dough.
+        io.github.reiko45.reikosfarming.grain.Grains.CROPS.forEach(item -> basicItem(item.get()));
+        io.github.reiko45.reikosfarming.grain.Grains.FLOURS.forEach(item -> basicItem(item.get()));
+        io.github.reiko45.reikosfarming.breadstyle.BreadStyles.GOODS.forEach(item -> basicItem(item.get()));
         // Pastries (the Honey Cake a flat picture, like the cake's), toast, and a sandwich: its bread (layer 0) round three stripes
         // of filling (layers 1 to 3) that KitchenClient tints the colours of its fillings, with golden-brown bread once toasted.
         io.github.reiko45.reikosfarming.pastry.Pastries.GOODS.forEach(item -> basicItem(item.get()));

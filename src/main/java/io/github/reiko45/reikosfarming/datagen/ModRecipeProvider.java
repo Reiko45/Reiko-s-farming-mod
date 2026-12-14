@@ -181,6 +181,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
+import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
 import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.canning.CanningRecipe;
@@ -846,6 +847,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         woodlot(output);
         culturedDairy(output);
         sourdough(output);
+        grainsAndBreads(output);
         proofingBasket(output);
         pastries(output);
         toastAndSandwiches(output);
@@ -2686,8 +2688,11 @@ public final class ModRecipeProvider extends RecipeProvider {
         mill(output.withConditions(new NotCondition(foodCore)), "flour", Ingredient.of(Tags.Items.CROPS_WHEAT), Milling.FLOUR.get(), 1);
         // HarvestCraft's Flour from all it grinds, corn aside: Food Extended grinds that into Cornmeal.
         Item harvestCraftFlour = harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "flouritem");
+        // Rye, barley, oats and spelt grind into flours of their own (see grainsAndBreads), not HarvestCraft's.
         mill(output.withConditions(foodCore), "flour_harvestcraft",
-                DifferenceIngredient.of(Ingredient.of(commonTag("flour_plants")), corn), harvestCraftFlour, 1);
+                DifferenceIngredient.of(Ingredient.of(commonTag("flour_plants")),
+                        CompoundIngredient.of(corn, Ingredient.of(io.github.reiko45.reikosfarming.grain.Grains.OWN_FLOUR_GRAINS))),
+                harvestCraftFlour, 1);
         mill(output.withConditions(foodExtended), "cornmeal_harvestcraft", corn,
                 harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "cornmealitem"), 1);
         mill(output.withConditions(new AndCondition(List.of(foodCore, new NotCondition(foodExtended)))), "flour_from_corn_harvestcraft",
@@ -3914,6 +3919,73 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(CulturedDairy.SOUR_CREAM.get())
                 .unlockedBy("has_bagel", has(Sourdough.BAGEL.get()))
                 .save(output);
+    }
+
+    /** Ticks a loaf of grain bread takes in the Bakery Oven; Pumpernickel bakes long and slow; flatbreads bake quick and hot. */
+    private static final int GRAIN_LOAF_TIME = 1000;
+    private static final int PUMPERNICKEL_TIME = 2400;
+    private static final int FLATBREAD_TIME = 300;
+
+    /**
+     * Rye, barley, oats and spelt, and the breads. The Grain Mill grinds each grain into its own flour, which bakes with wheat
+     * dough (or levain, or butter) into its own bread: Rye Bread, Pumpernickel, Oat Loaves, Oatcakes, Spelt Loaves and Barley
+     * Flatbread. Wheat dough bakes into Baguettes, Ciabatta, Brioche, Focaccia, Naan and Pita, and flour and oil into Flatbread.
+     * With Food Extended, the naan and brioche are HarvestCraft's own.
+     *
+     * <p>The oven goes by what's in it, ignoring how many of each: no two of its recipes may take the same set of things, or it
+     * couldn't tell which to bake (see OvenRecipeTests). These are all different from each other and from the oven's other bakes.
+     */
+    private static void grainsAndBreads(RecipeOutput output) {
+        for (var grain : io.github.reiko45.reikosfarming.grain.Grains.GRAINS) {
+            mill(output, grain.kind().flourId(), Ingredient.of(grain.kind().cropTag()), grain.flour().get(), 1);
+        }
+        var foodExtendedLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED);
+        RecipeOutput foodExtended = output.withConditions(foodExtendedLoaded);
+        RecipeOutput noFoodExtended = output.withConditions(new NotCondition(foodExtendedLoaded));
+        Ingredient dough = Ingredient.of(ModTags.Items.DOUGH);
+        Ingredient flour = Ingredient.of(commonTag("flour"));
+        Ingredient oil = Ingredient.of(commonTag("cookingoil"));
+        Ingredient butter = Ingredient.of(ModTags.Items.BUTTER);
+        Ingredient rye = Ingredient.of(io.github.reiko45.reikosfarming.grain.GrainKind.RYE.flourTag());
+        Ingredient barley = Ingredient.of(io.github.reiko45.reikosfarming.grain.GrainKind.BARLEY.flourTag());
+        Ingredient oat = Ingredient.of(io.github.reiko45.reikosfarming.grain.GrainKind.OATS.flourTag());
+        Ingredient spelt = Ingredient.of(io.github.reiko45.reikosfarming.grain.GrainKind.SPELT.flourTag());
+        Ingredient levain = Ingredient.of(Sourdough.LEVAIN.get());
+
+        // Rye, barley, oat and spelt flour have little gluten, so their loaves are worked into wheat dough to rise.
+        bake(output, "rye_bread", List.of(rye, rye, dough), new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.RYE_BREAD.get(), 3),
+                GRAIN_LOAF_TIME);
+        // Pumpernickel rises on levain, sweetened dark (molasses, sugar), and bakes long and slow.
+        bake(output, "pumpernickel", List.of(rye, rye, levain, Ingredient.of(Bakery.SWEETENERS)),
+                new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.PUMPERNICKEL.get(), 2), PUMPERNICKEL_TIME);
+        bake(output, "oat_loaf", List.of(oat, oat, dough, Ingredient.of(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.BAKING_HONEYS)),
+                new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.OAT_LOAF.get(), 3), GRAIN_LOAF_TIME);
+        bake(output, "oatcakes", List.of(oat, oat, butter), new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.OATCAKE.get(), 4),
+                FLATBREAD_TIME * 2);
+        bake(output, "spelt_loaf", List.of(spelt, spelt, dough), new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.SPELT_LOAF.get(), 3),
+                GRAIN_LOAF_TIME);
+        bake(output, "barley_flatbread", List.of(barley, barley, oil),
+                new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.BARLEY_FLATBREAD.get(), 4), FLATBREAD_TIME);
+
+        // Dough rolled long and dusted with flour; a slack, oily dough floured to handle it; dough rich with egg, butter and sugar;
+        // dough dimpled with oil and herbs; dough with yogurt; dough with a little oil, puffed in the heat.
+        bake(output, "baguettes", List.of(dough, dough, flour), new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.BAGUETTE.get(), 3),
+                800);
+        bake(output, "ciabatta", List.of(dough, dough, flour, oil), new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.CIABATTA.get(), 3),
+                800);
+        List<Ingredient> brioche = List.of(dough, Ingredient.of(Tags.Items.EGGS), butter, Ingredient.of(Bakery.SWEETENERS));
+        bake(noFoodExtended, "brioche", brioche, new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.BRIOCHE.get(), 2), 800);
+        bake(foodExtended, "brioche_harvestcraft", brioche,
+                new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "briochebunitem"), 2), 800);
+        bake(output, "focaccia", List.of(dough, dough, oil, Ingredient.of(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.FOCACCIA_HERBS)),
+                new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.FOCACCIA.get(), 2), 800);
+        List<Ingredient> naan = List.of(dough, dough, Ingredient.of(CulturedDairy.C_YOGURT));
+        bake(noFoodExtended, "naan", naan, new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.NAAN.get(), 3), FLATBREAD_TIME);
+        bake(foodExtended, "naan_harvestcraft", naan, new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "naanitem"), 3),
+                FLATBREAD_TIME);
+        bake(output, "pita", List.of(dough, oil), new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.PITA.get(), 2), FLATBREAD_TIME);
+        bake(output, "flatbread", List.of(flour, flour, oil), new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.FLATBREAD.get(), 4),
+                FLATBREAD_TIME);
     }
 
     /** The Proofing Basket: a bowl of coiled cane, sugar cane or bamboo. */

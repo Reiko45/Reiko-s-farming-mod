@@ -54,6 +54,8 @@ import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import io.github.reiko45.reikosfarming.keg.Kegs;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.sourdough.Sourdough;
+import io.github.reiko45.reikosfarming.grain.Grains;
+import io.github.reiko45.reikosfarming.breadstyle.BreadStyles;
 import io.github.reiko45.reikosfarming.proofing.Proofing;
 import io.github.reiko45.reikosfarming.hearth.Hearth;
 import io.github.reiko45.reikosfarming.breadbox.BreadBoxes;
@@ -838,6 +840,11 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Pantry.BLOCK_ITEMS.get(Pantry.BLOCK_ITEMS.size() - 1)) + 1, BreadBoxes.BLOCK_ITEMS);
         items.addAll(items.indexOf(Sourdough.GOODS.get(Sourdough.GOODS.size() - 1)) + 1, Hearth.goods());
         items.addAll(items.indexOf(Hearth.goods().get(Hearth.goods().size() - 1)) + 1, BreadBoxes.GOODS);
+        // Rye, Barley, Oat and Spelt Flour right after the mill's Flour, the grains at the end with the other crops, and the grain
+        // breads and the other styles of bread right after the sourdough goods: all from the Bakery Oven.
+        items.addAll(items.indexOf(Milling.FLOUR) + 1, Grains.FLOURS);
+        items.addAll(Grains.CROPS);
+        items.addAll(items.indexOf(Sourdough.GOODS.get(Sourdough.GOODS.size() - 1)) + 1, BreadStyles.GOODS);
         // The Toaster Rack and Sandwich Board right after the Sourdough Starter, with the other kitchen things by the Bakery Oven, and
         // the pastries, toast and sandwiches right after the hearth breads and Bread Box goods.
         items.addAll(items.indexOf(Sourdough.STARTER_ITEM) + 1, Toasting.BLOCK_ITEMS);
@@ -968,6 +975,8 @@ public final class ModRegistries {
         Planters.register(modEventBus);
         CulturedDairy.register(modEventBus);
         Sourdough.register(modEventBus);
+        Grains.register(modEventBus);
+        BreadStyles.bootstrap();
         Proofing.register(modEventBus);
         Hearth.register(modEventBus);
         BreadBoxes.register(modEventBus);

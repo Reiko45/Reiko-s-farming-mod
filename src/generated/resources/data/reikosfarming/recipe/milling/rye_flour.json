@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:milling",
+  "ingredient": {
+    "tag": "c:crops/rye"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:rye_flour"
+  }
+}
