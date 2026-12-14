@@ -532,8 +532,9 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
     }
 
     /**
-     * The Sewing Table drops itself; quilts, curtains and rugs drop themselves in their colours. A quilt spread over a bed is two
-     * halves, and only the foot half drops it.
+     * The Sewing Table drops itself; quilts, curtains, rugs and pillows drop themselves in their colours (a quilt down-filled, if
+     * it is). A quilt spread over a bed is two halves, and only the foot half drops it; a pillow on its head half drops by itself
+     * (see {@code QuiltBlock#onRemove}).
      */
     private void sewing() {
         dropSelf(Sewing.SEWING_TABLE.get());
@@ -546,9 +547,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                     .when(notHead)
                     .add(LootItem.lootTableItem(block)
                             .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
-                                    .include(Sewing.FABRIC_COLORS.get()))))));
+                                    .include(Sewing.FABRIC_COLORS.get())
+                                    .include(Sewing.DOWN_FILLED.get()))))));
         }
-        for (Block block : new Block[] {Sewing.CURTAIN.get(), Sewing.RUG.get()}) {
+        for (Block block : new Block[] {Sewing.CURTAIN.get(), Sewing.RUG.get(), Sewing.PILLOW.get()}) {
             add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(1.0F))
                     .add(LootItem.lootTableItem(block)

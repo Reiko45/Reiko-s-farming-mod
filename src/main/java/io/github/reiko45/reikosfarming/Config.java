@@ -1102,6 +1102,33 @@ public final class Config {
                     "over it. 6000 is five minutes. 0 turns it off.")
             .defineInRange("quiltWarmthTime", 6000, 0, 72000);
 
+    public static final ModConfigSpec.IntValue PILLOW_REST_TIME = BUILDER
+            .comment("Ticks you stay Well Rested (mining and chopping faster, a little quicker on your feet) after waking up in the",
+                    "morning in a bed with a Down Pillow on it. 6000 is five minutes. 0 turns it off.")
+            .defineInRange("pillowRestTime", 6000, 0, 72000);
+
+    public static final ModConfigSpec.BooleanValue GOOSE_GUARD = BUILDER
+            .comment("Whether grown geese guard the ground they stand on: honking the alarm at monsters, foxes and wild wolves that",
+                    "come near, and charging and pecking them away.")
+            .define("gooseGuard", true);
+
+    public static final ModConfigSpec.IntValue GOOSE_GUARD_RADIUS = BUILDER
+            .comment("How far a goose keeps watch, in blocks: intruders this close (and in sight) set it honking.")
+            .defineInRange("gooseGuardRadius", 8, 1, 32);
+
+    public static final ModConfigSpec.IntValue GOOSE_HONK_GLOW_TIME = BUILDER
+            .comment("Ticks an intruder a goose honks at glows, so it can be seen in the dark and through walls. 0 turns it off.")
+            .defineInRange("gooseHonkGlowTime", 100, 0, 1200);
+
+    public static final ModConfigSpec.IntValue SMOKER_CALM_TIME = BUILDER
+            .comment("Ticks a puff from a Bee Smoker keeps bees calm, and the hives it reaches smoked (so taking their honey or",
+                    "comb, or even breaking them, doesn't anger the bees). 1200 is a minute.")
+            .defineInRange("smokerCalmTime", 1200, 20, 12000);
+
+    public static final ModConfigSpec.IntValue SMOKER_RADIUS = BUILDER
+            .comment("How far a puff from a Bee Smoker spreads round where it's aimed, in blocks.")
+            .defineInRange("smokerRadius", 4, 1, 16);
+
     public static final ModConfigSpec.DoubleValue HEDGE_GROWTH_CHANCE = BUILDER
             .comment("Chance, each random tick in the light, that a hedge whip grows a stage. After three stages it fills out into a",
                     "grown hedge.")

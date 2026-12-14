@@ -108,6 +108,10 @@ public class SewingTableScreen extends AbstractContainerScreen<SewingMenu> {
         if (recipe.threadCount() > 0) {
             lines.add(Component.translatable(key + "thread", recipe.threadCount()).withStyle(ChatFormatting.GRAY));
         }
+        if (recipe.takesFilling()) {
+            lines.add(Component.translatable(key + (recipe.fillingOptional() ? "filling_optional" : "filling"), recipe.fillingCount())
+                    .withStyle(ChatFormatting.GRAY));
+        }
         if (!menu.canSew(index)) {
             lines.add(Component.translatable(key + "not_enough").withStyle(ChatFormatting.RED));
         }

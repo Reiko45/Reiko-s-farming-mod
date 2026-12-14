@@ -1,0 +1,18 @@
+{
+  "type": "reikosfarming:sewing",
+  "cloth": {
+    "tag": "reikosfarming:cloth"
+  },
+  "filling": {
+    "tag": "reikosfarming:down"
+  },
+  "filling_count": 2,
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:down_pillow"
+  },
+  "thread": {
+    "tag": "reikosfarming:sewing_thread"
+  },
+  "trim_count": 1
+}

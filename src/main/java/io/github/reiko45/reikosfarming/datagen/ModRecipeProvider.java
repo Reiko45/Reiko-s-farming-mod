@@ -723,6 +723,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         chickenCoop(output);
         ducks(output);
         turkeysAndBarnCats(output);
+        geese(output);
+        beekeeping(output);
         animalCare(output);
         beeQueens(output);
         rabbitHutches(output);
@@ -801,13 +803,26 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
         Ingredient cloth = Ingredient.of(Textiles.CLOTH_TAG);
         Ingredient thread = Ingredient.of(Sewing.SEWING_THREAD);
-        // A quilt: two cloth for the ground, two for the patches (from the trim slot, or the same cloth), two thread.
+        Ingredient down = Ingredient.of(io.github.reiko45.reikosfarming.goose.Geese.DOWN);
+        // A quilt: two cloth for the ground, two for the patches (from the trim slot, or the same cloth), two thread, and four
+        // Goose Down in the filling slot if you'd like it down-filled.
         for (var quilt : Sewing.QUILT_BLOCKS) {
-            sew(output, quilt.getId().getPath(), cloth, 2, 2, thread, 2, new ItemStack(quilt.get()));
+            output.accept(ReikosFarming.id("sewing/" + quilt.getId().getPath()),
+                    new SewingRecipe(cloth, 2, 2, thread, 2, new ItemStack(quilt.get()), down, 4, true), null);
         }
         sew(output, "curtain", cloth, 2, 0, thread, 1, new ItemStack(Sewing.CURTAIN_ITEM.get(), 2));
         sew(output, "rag_rug", cloth, 1, 1, thread, 1, new ItemStack(Sewing.RUG_ITEM.get(), 4));
         sew(output, "farm_overalls", cloth, 4, 0, thread, 2, new ItemStack(Sewing.FARM_OVERALLS.get()));
+        // A Down Pillow: a cloth case (with piping from the trim slot, or the same cloth), a thread, and two Goose Down.
+        output.accept(ReikosFarming.id("sewing/down_pillow"),
+                new SewingRecipe(cloth, 1, 1, thread, 1, new ItemStack(Sewing.PILLOW_ITEM.get()), down, 2, false), null);
+        // The beekeeper's suit, always white: a hood with a fine net of thread over the face, a jacket and trousers.
+        sew(output, "beekeeper_veil", cloth, 2, 0, thread, 3,
+                new ItemStack(io.github.reiko45.reikosfarming.beekeeping.Beekeeping.BEEKEEPER_VEIL.get()));
+        sew(output, "beekeeper_jacket", cloth, 5, 0, thread, 2,
+                new ItemStack(io.github.reiko45.reikosfarming.beekeeping.Beekeeping.BEEKEEPER_JACKET.get()));
+        sew(output, "beekeeper_trousers", cloth, 4, 0, thread, 2,
+                new ItemStack(io.github.reiko45.reikosfarming.beekeeping.Beekeeping.BEEKEEPER_TROUSERS.get()));
     }
 
     private static void sew(RecipeOutput output, String name, Ingredient cloth, int clothCount, int trimCount, Ingredient thread,
@@ -1678,6 +1693,47 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('W', Items.WHEAT)
                 .unlockedBy("has_duck_egg", has(Ducks.DUCK_EGG.get()))
                 .save(output, ReikosFarming.id("cake_from_duck_egg"));
+    }
+
+    /** Roast goose, and a cake baked with a Goose Egg. */
+    private static void geese(RecipeOutput output) {
+        Ingredient rawGoose = Ingredient.of(io.github.reiko45.reikosfarming.goose.Geese.RAW_GOOSE.get());
+        var hasRawGoose = has(io.github.reiko45.reikosfarming.goose.Geese.RAW_GOOSE.get());
+        var roast = io.github.reiko45.reikosfarming.goose.Geese.ROAST_GOOSE.get();
+        SimpleCookingRecipeBuilder.smelting(rawGoose, RecipeCategory.FOOD, roast, 0.35F, 200)
+                .unlockedBy("has_raw_goose", hasRawGoose)
+                .save(output, ReikosFarming.id("cooking/roast_goose"));
+        SimpleCookingRecipeBuilder.smoking(rawGoose, RecipeCategory.FOOD, roast, 0.35F, 100)
+                .unlockedBy("has_raw_goose", hasRawGoose)
+                .save(output, ReikosFarming.id("cooking/roast_goose_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(rawGoose, RecipeCategory.FOOD, roast, 0.35F, 600)
+                .unlockedBy("has_raw_goose", hasRawGoose)
+                .save(output, ReikosFarming.id("cooking/roast_goose_campfire_cooking"));
+        // Vanilla's cake asks for a hen's egg by name, so a Goose Egg gets a cake of its own, as the Duck and Turkey Eggs do.
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, Items.CAKE)
+                .pattern("MMM")
+                .pattern("SES")
+                .pattern("WWW")
+                .define('M', Items.MILK_BUCKET)
+                .define('S', Items.SUGAR)
+                .define('E', io.github.reiko45.reikosfarming.goose.Geese.GOOSE_EGG.get())
+                .define('W', Items.WHEAT)
+                .unlockedBy("has_goose_egg", has(io.github.reiko45.reikosfarming.goose.Geese.GOOSE_EGG.get()))
+                .save(output, ReikosFarming.id("cake_from_goose_egg"));
+    }
+
+    /** The Bee Smoker: an iron firebox with a spout, coal smouldering in it, and leather bellows between two boards. */
+    private static void beekeeping(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, io.github.reiko45.reikosfarming.beekeeping.Beekeeping.BEE_SMOKER.get())
+                .pattern(" I ")
+                .pattern("ICI")
+                .pattern("PLP")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('C', ItemTags.COALS)
+                .define('P', ItemTags.PLANKS)
+                .define('L', Tags.Items.LEATHERS)
+                .unlockedBy("has_honeycomb", has(Items.HONEYCOMB))
+                .save(output);
     }
 
     /** Roast turkey, a cake baked with a Turkey Egg, the Turkey Dinner, and the barn cat's Cat Basket. */

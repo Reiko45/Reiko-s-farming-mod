@@ -196,7 +196,9 @@ public final class ModDataMapProvider extends DataMapProvider {
         builder(ChickenCoop.HATCHES_INTO)
                 .add(Items.EGG.builtInRegistryHolder(), new ChickenCoop.Hatching(EntityType.CHICKEN), false)
                 .add(Ducks.DUCK_EGG.getId(), new ChickenCoop.Hatching(Ducks.ENTITY.get()), false)
-                .add(Turkeys.TURKEY_EGG.getId(), new ChickenCoop.Hatching(Turkeys.ENTITY.get()), false);
+                .add(Turkeys.TURKEY_EGG.getId(), new ChickenCoop.Hatching(Turkeys.ENTITY.get()), false)
+                .add(io.github.reiko45.reikosfarming.goose.Geese.GOOSE_EGG.getId(),
+                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get()), false);
 
         // Young spirits age in a Spirit Cask: Brandy and Schnapps into their aged kinds, Moonshine into Whiskey.
         var agesInto = builder(Distilling.AGES_INTO);

@@ -766,6 +766,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         fishFarming();
         butchery();
         sewing();
+        geeseAndBeekeeping();
         hedgerows();
     }
 
@@ -841,6 +842,31 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         io.github.reiko45.reikosfarming.sewing.Sewing.QUILT_BLOCKS.forEach(quilt -> quilts.add(quilt.get().asItem()));
         tag(ItemTags.DYEABLE).add(io.github.reiko45.reikosfarming.sewing.Sewing.FARM_OVERALLS.get());
         tag(ItemTags.LEG_ARMOR).add(io.github.reiko45.reikosfarming.sewing.Sewing.FARM_OVERALLS.get());
+    }
+
+    /**
+     * Geese eat wheat, seeds and corn. Goose Eggs are eggs (HarvestCraft's c:egg too), Raw Goose is raw meat (and in
+     * HarvestCraft's c:rawmeats, through a c:rawmeats/rawgoose tag like its own), and Goose Down fills pillows and quilts. The Bee
+     * Smoker burns sticks, paper, wheat straw and dried kelp, and the beekeeper's suit is head, chest and leg armour.
+     */
+    private void geeseAndBeekeeping() {
+        tag(io.github.reiko45.reikosfarming.goose.Geese.FOOD).add(Items.WHEAT).addTag(ModTags.Items.SEEDS)
+                .add(CornDrying.CORN_KERNELS.get());
+        tag(io.github.reiko45.reikosfarming.goose.Geese.DOWN).add(io.github.reiko45.reikosfarming.goose.Geese.GOOSE_DOWN.get());
+        tag(Tags.Items.EGGS).add(io.github.reiko45.reikosfarming.goose.Geese.GOOSE_EGG.get());
+        tag(common("egg")).add(io.github.reiko45.reikosfarming.goose.Geese.GOOSE_EGG.get());
+        tag(ItemTags.MEAT).add(io.github.reiko45.reikosfarming.goose.Geese.RAW_GOOSE.get(), io.github.reiko45.reikosfarming.goose.Geese.ROAST_GOOSE.get());
+        tag(Tags.Items.FOODS_RAW_MEAT).add(io.github.reiko45.reikosfarming.goose.Geese.RAW_GOOSE.get());
+        tag(Tags.Items.FOODS_COOKED_MEAT).add(io.github.reiko45.reikosfarming.goose.Geese.ROAST_GOOSE.get());
+        tag(common("rawmeats/rawgoose")).add(io.github.reiko45.reikosfarming.goose.Geese.RAW_GOOSE.get());
+        tag(common("rawmeats")).addTag(common("rawmeats/rawgoose"));
+        tag(common("rawgoose")).add(io.github.reiko45.reikosfarming.goose.Geese.RAW_GOOSE.get());
+        tag(common("cookedgoose")).add(io.github.reiko45.reikosfarming.goose.Geese.ROAST_GOOSE.get());
+        tag(io.github.reiko45.reikosfarming.beekeeping.Beekeeping.SMOKER_FUEL_ITEMS).addTag(Tags.Items.RODS_WOODEN)
+                .add(Items.PAPER, Items.WHEAT, Items.DRIED_KELP);
+        tag(ItemTags.HEAD_ARMOR).add(io.github.reiko45.reikosfarming.beekeeping.Beekeeping.BEEKEEPER_VEIL.get());
+        tag(ItemTags.CHEST_ARMOR).add(io.github.reiko45.reikosfarming.beekeeping.Beekeeping.BEEKEEPER_JACKET.get());
+        tag(ItemTags.LEG_ARMOR).add(io.github.reiko45.reikosfarming.beekeeping.Beekeeping.BEEKEEPER_TROUSERS.get());
     }
 
     /**

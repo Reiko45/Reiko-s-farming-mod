@@ -645,6 +645,17 @@ Wildflower Seed Mixes sow meadows that feed bees, and the flowers round a hive f
   this mod's recipes that took a honey bottle take any (tag `reikosfarming:honey_bottles`). Each makes
   three sugar, and four make a honey block.
 
+### Beekeeper's smoker and suit
+
+- **Bee Smoker.** Load it with sticks, paper, wheat or dried kelp (`reikosfarming:smoker_fuel`) by
+  clicking them onto it in your inventory; each piece is eight puffs, up to 64. Right-click to puff
+  smoke where you aim: bees within 4 blocks (`smokerRadius`) calm down and won't pick a target for a
+  minute (`smokerCalmTime`), and a smoked Apiary, beehive or bee nest acts as if it were over a
+  campfire, so taking honey or comb, or breaking it, doesn't anger its bees and they stay inside.
+  Recipe: iron, coal and leather over planks (` I ` / `ICI` / `PLP`), unlocked by honeycomb.
+- **Beekeeper's Veil, Jacket and Trousers**, sewn at the Sewing Table from cloth and thread. Each
+  piece stops some stings (40%, 35% and 25%); the whole suit stops every one.
+
 ### Butter Churn
 
 A wooden churn with a dasher, for turning milk into butter.
@@ -1717,6 +1728,31 @@ hatches, unlike a thrown egg's one in eight.
   the coop's eggs by itself.
 - Recipe: a lantern between planks, glass panes at the sides, planks around wheat
   (`PLP` / `G G` / `PWP`), unlocked by an egg.
+
+### Geese
+
+Geese are farm animals that guard their patch and give down for pillows and warmer quilts.
+
+- They live by rivers and in plains, meadows and swamps (biome tag `reikosfarming:spawns_geese`), in
+  grey, white and brown, and breed on wheat, seeds and corn (`reikosfarming:goose_food`). Goslings
+  take after a parent.
+- **Guarding** (`gooseGuard`). A grown goose that sees a monster, fox or wild wolf within 8 blocks
+  (`gooseGuardRadius`) honks the alarm, and the intruder glows through walls for 5 seconds
+  (`gooseHonkGlowTime`). Then it runs at it, hisses and pecks: a little damage and a shove back.
+  It won't go near a creeper, warden, ravager or the like (entity tag
+  `reikosfarming:geese_keep_clear_of`): it keeps its distance and honks. Pets, players and other
+  farm animals are left alone. Foxes and wild wolves learn to give grown geese a wide berth
+  (`reikosfarming:afraid_of_geese`). Tags `reikosfarming:goose_intruders` and
+  `reikosfarming:geese_ignore` change who counts as an intruder.
+- A goose lays a **Goose Egg** every 10 to 20 minutes, into a Nesting Box nearby like a hen, and
+  sheds **Goose Down** every 5 to 10; animal care applies (happy geese lay two and shed more, sick
+  ones nothing). Goose Eggs cook like eggs (`c:eggs`, `c:egg`), bake a cake and hatch in an
+  Incubator. Raw Goose roasts into Roast Goose.
+- The Sewing Table has a **filling slot** for down. Two cloth, a thread and two down sew a
+  **Down Pillow**; quilts sewn with four down are down-filled and give Warmth III instead of II.
+  Right-click a bed with a pillow to put it at the head (sneak with an empty hand to take it back),
+  under or over a quilt. Waking up on one in the morning gives **Well Rested** (a little faster
+  digging and walking) for `pillowRestTime`. Put down on the floor, a pillow is a cushion.
 
 ### Crossbreeding and hybrid crops
 

@@ -498,6 +498,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         quilts();
         curtain();
         ragRug();
+        downPillow();
         hedgerows();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
@@ -4685,13 +4686,20 @@ public final class ModBlockStateProvider extends BlockStateProvider {
             quiltLayers(foot, new float[] {16, -12, 0, 16.5F, -6, 16.5F}, Set.of(Direction.EAST, Direction.WEST, Direction.SOUTH));
             quiltLayers(foot, new float[] {0, -12, 16, 16, -6, 16.5F}, Set.of(Direction.SOUTH, Direction.NORTH));
             var head = quiltModel(name + "_head", pattern);
-            quiltLayers(head, new float[] {0, -7, 8, 16, -6, 16}, Set.of(Direction.UP, Direction.DOWN, Direction.NORTH));
-            quiltLayers(head, new float[] {-0.5F, -12, 8, 0, -6, 16}, Set.of(Direction.WEST, Direction.EAST, Direction.NORTH));
-            quiltLayers(head, new float[] {16, -12, 8, 16.5F, -6, 16}, Set.of(Direction.EAST, Direction.WEST, Direction.NORTH));
+            var headWithPillow = quiltModel(name + "_head_pillow", pattern)
+                    .texture("pillow", modLoc("block/down_pillow"))
+                    .texture("piping", modLoc("block/down_pillow_piping"));
+            for (var model : List.of(head, headWithPillow)) {
+                quiltLayers(model, new float[] {0, -7, 8, 16, -6, 16}, Set.of(Direction.UP, Direction.DOWN, Direction.NORTH));
+                quiltLayers(model, new float[] {-0.5F, -12, 8, 0, -6, 16}, Set.of(Direction.WEST, Direction.EAST, Direction.NORTH));
+                quiltLayers(model, new float[] {16, -12, 8, 16.5F, -6, 16}, Set.of(Direction.EAST, Direction.WEST, Direction.NORTH));
+            }
+            // The pillow at the head of the bed, above the quilt's turned-down edge, in its own colours (tints 2 and 3).
+            pillowElements(headWithPillow, -7, 1.0F, 7.5F, 2, 3);
             getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder()
                     .modelFile(switch (state.getValue(QuiltBlock.PART)) {
                         case FOLDED -> folded;
-                        case HEAD -> head;
+                        case HEAD -> state.getValue(QuiltBlock.PILLOW) ? headWithPillow : head;
                         case FOOT -> foot;
                     })
                     .rotationY(yRotation(state.getValue(QuiltBlock.FACING)))
@@ -4820,6 +4828,54 @@ public final class ModBlockStateProvider extends BlockStateProvider {
             parts.part().modelFile(side.getAxis() == Direction.Axis.Z ? border : borderLow).rotationY(yRotation(side)).addModel()
                     .condition(RugBlock.JOINED.get(side), false).end();
         }
+    }
+
+    /**
+     * Down Pillows: a plump cushion on the floor, or lying at the head of a bed (on the mattress, 7 pixels below its own space,
+     * like a quilt), in the main colour (tint 0) with piping round its middle seam in the trim colour (tint 1). Faces north,
+     * like the bed it lies on, the long way across it.
+     */
+    private void downPillow() {
+        var floor = models().getBuilder("down_pillow_floor").parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/down_pillow"))
+                .texture("pillow", modLoc("block/down_pillow"))
+                .texture("piping", modLoc("block/down_pillow_piping"));
+        pillowElements(floor, 0, 4.0F, 12.0F, 0, 1);
+        var bed = models().getBuilder("down_pillow_bed").parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/down_pillow"))
+                .texture("pillow", modLoc("block/down_pillow"))
+                .texture("piping", modLoc("block/down_pillow_piping"));
+        pillowElements(bed, -7, 1.0F, 7.5F, 0, 1);
+        getVariantBuilder(Sewing.PILLOW.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(io.github.reiko45.reikosfarming.sewing.PillowBlock.PART)
+                        == io.github.reiko45.reikosfarming.sewing.PillowBlock.Part.BED ? bed : floor)
+                .rotationY(yRotation(state.getValue(io.github.reiko45.reikosfarming.sewing.PillowBlock.FACING)))
+                .build());
+    }
+
+    /**
+     * A pillow lying from {@code bottom} up, across x 2-14 and from {@code front} to {@code back} along z: a plump body
+     * (texture {@code #pillow}, tint {@code tint}), a puffed-up top a little smaller, and the piped seam round its middle
+     * ({@code #piping}, tint {@code pipingTint}).
+     */
+    private static void pillowElements(BlockModelBuilder model, float bottom, float front, float back, int tint, int pipingTint) {
+        pillowBox(model, new float[] {2, bottom, front, 14, bottom + 3.5F, back}, "#pillow", tint);
+        pillowBox(model, new float[] {3, bottom + 3.5F, front + 0.75F, 13, bottom + 4.25F, back - 0.75F}, "#pillow", tint);
+        pillowBox(model, new float[] {1.75F, bottom + 1.5F, front - 0.25F, 14.25F, bottom + 2.25F, back + 0.25F}, "#piping", pipingTint);
+    }
+
+    private static void pillowBox(BlockModelBuilder model, float[] box, String texture, int tint) {
+        var element = model.element().from(box[0], box[1], box[2]).to(box[3], box[4], box[5]);
+        float height = box[4] - box[1];
+        for (Direction side : Direction.values()) {
+            float[] uv = switch (side) {
+                case UP, DOWN -> new float[] {box[0], clamp16(box[2]), box[3], clamp16(box[5])};
+                case NORTH, SOUTH -> new float[] {box[0], 8 - height / 2, box[3], 8 + height / 2};
+                default -> new float[] {clamp16(box[2]), 8 - height / 2, clamp16(box[5]), 8 + height / 2};
+            };
+            element.face(side).uvs(uv[0], uv[1], uv[2], uv[3]).texture(texture).tintindex(tint).end();
+        }
+        element.end();
     }
 
     // --- Hedgerows

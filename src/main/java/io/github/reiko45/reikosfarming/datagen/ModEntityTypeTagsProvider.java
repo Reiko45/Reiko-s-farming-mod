@@ -73,5 +73,24 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         // The carts a Wheelbarrow or a tractor's Front Loader tips its load into.
         tag(Tipping.TAKES_LOADS).add(FarmTrailers.ENTITY.get(), FarmWagons.ENTITY.get(), Wheelbarrows.ENTITY.get(),
                 EntityType.CHEST_MINECART, EntityType.HOPPER_MINECART);
+        geese();
+    }
+
+    /**
+     * Geese are farm animals like the rest: the Feeding Trough feeds them, the Farm Dog herds them, they leave manure in a barn,
+     * and animal care looks after them. Besides monsters they see off foxes and wolves, which keep away from them; they only honk
+     * at creepers, and at monsters too big to peck.
+     */
+    private void geese() {
+        EntityType<?> goose = io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get();
+        tag(ModTags.EntityTypes.EATS_ANIMAL_FEED).add(goose);
+        tag(FarmDogs.HERDS).add(goose);
+        tag(Composting.MAKES_MANURE).add(goose);
+        tag(AnimalCare.CARED_FOR).add(goose);
+        tag(io.github.reiko45.reikosfarming.goose.Geese.INTRUDERS).add(EntityType.FOX, EntityType.WOLF);
+        tag(io.github.reiko45.reikosfarming.goose.Geese.AFRAID_OF_GEESE).add(EntityType.FOX, EntityType.WOLF);
+        tag(io.github.reiko45.reikosfarming.goose.Geese.KEEPS_CLEAR_OF).add(EntityType.CREEPER, EntityType.WARDEN, EntityType.RAVAGER,
+                EntityType.WITHER, EntityType.ELDER_GUARDIAN, EntityType.ENDER_DRAGON);
+        tag(io.github.reiko45.reikosfarming.goose.Geese.IGNORES);
     }
 }
