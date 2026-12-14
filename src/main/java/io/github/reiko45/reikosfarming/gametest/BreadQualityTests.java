@@ -6,6 +6,10 @@ import io.github.reiko45.reikosfarming.bakery.BakeryOvenBlock;
 import io.github.reiko45.reikosfarming.bakery.BakeryOvenBlockEntity;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
+import io.github.reiko45.reikosfarming.hearth.Hearth;
+import io.github.reiko45.reikosfarming.hearth.HearthOvenBlock;
+import io.github.reiko45.reikosfarming.hearth.HearthOvenBlockEntity;
+import io.github.reiko45.reikosfarming.hearth.HeatLevel;
 import io.github.reiko45.reikosfarming.proofing.BreadQuality;
 import io.github.reiko45.reikosfarming.proofing.Proof;
 import io.github.reiko45.reikosfarming.proofing.Proofing;
@@ -16,6 +20,7 @@ import io.github.reiko45.reikosfarming.sourdough.SourdoughStarterBlockEntity;
 import io.github.reiko45.reikosfarming.sourdough.StarterState;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -238,6 +243,40 @@ public final class BreadQualityTests {
         MobEffectInstance base = new MobEffectInstance(MobEffects.REGENERATION, 200, 0);
         helper.assertTrue(DrinkQuality.boosted(base, Quality.BRONZE) == base, "a bronze drink is no stronger");
         helper.assertTrue(DrinkQuality.byName("bronze") == Quality.BRONZE, "bronze is saved by name");
+        helper.succeed();
+    }
+
+    // --- Stone Hearth Oven
+
+    @GameTest(template = "empty")
+    public static void hearthLoavesFromProofedDoughHaveQuality(GameTestHelper helper) {
+        helper.setBlock(OVEN, Hearth.HEARTH_OVEN.get().defaultBlockState().setValue(HearthOvenBlock.FACING, Direction.NORTH));
+        HearthOvenBlockEntity hearth = helper.getBlockEntity(OVEN);
+        helper.assertTrue(proofed(Hearth.BOULE_DOUGH.get(), 1, Proof.WARM).is(Proofing.PROOFABLE)
+                && new ItemStack(Hearth.HERB_DOUGH.get()).is(Proofing.PROOFABLE), "the hearth's doughs rise in a basket");
+
+        // Dough proofed in warmth in a searing hearth: 2 + 2 points, gold. Plain dough: only the heat's 2, bronze.
+        hearth.putOnHearth(proofed(Bakery.DOUGH.get(), 1, Proof.WARM), false);
+        hearth.putOnHearth(new ItemStack(Bakery.DOUGH.get()), false);
+        hearth.setHeat(HeatLevel.MAX);
+        for (int i = 0; i < 600 && !hearth.isDone(1); i++) {
+            hearth.tick();
+        }
+        ItemStack gold = hearth.spot(0);
+        ItemStack bronze = hearth.spot(1);
+        helper.assertTrue(gold.is(Hearth.COUNTRY_LOAF.get()) && CropQuality.get(gold) == Quality.GOLD, "a gold country loaf, got " + gold);
+        helper.assertTrue(bronze.is(Hearth.COUNTRY_LOAF.get()) && CropQuality.get(bronze) == Quality.BRONZE,
+                "a bronze one from plain dough, got " + bronze);
+
+        // Just hot, not searing: proofed dough (1) and the heat (1) make bronze.
+        hearth.takeBaked();
+        hearth.putOnHearth(proofed(Bakery.DOUGH.get(), 1, Proof.PROOFED), false);
+        hearth.setHeat(HeatLevel.HOT.min() + 150);
+        for (int i = 0; i < 600 && !hearth.isDone(0); i++) {
+            hearth.tick();
+        }
+        ItemStack hot = hearth.spot(0);
+        helper.assertTrue(hearth.isDone(0) && CropQuality.get(hot) == Quality.BRONZE, "bronze from a hot hearth, got " + hot);
         helper.succeed();
     }
 }

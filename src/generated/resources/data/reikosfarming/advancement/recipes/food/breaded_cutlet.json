@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_breadcrumbs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:breadcrumbs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:breaded_cutlet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_breadcrumbs"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:breaded_cutlet"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "item": "reikosfarming:stale_bread"
+    },
+    {
+      "item": "reikosfarming:stale_bread"
+    },
+    {
+      "tag": "c:buckets/milk"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "tag": "reikosfarming:baking_sweeteners"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:bread_pudding"
+  },
+  "time": 800
+}

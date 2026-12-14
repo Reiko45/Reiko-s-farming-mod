@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.hearth.Hearth;
 import io.github.reiko45.reikosfarming.proofing.Proofing;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
@@ -365,6 +366,8 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         winery();
         fortifiedWines();
         knitting();
+        // The Stone Hearth Oven and the Bread Boxes.
+        BreadTags.items(this::tag);
     }
 
     /**
@@ -1440,7 +1443,8 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
 
     /** What rises in a Proofing Basket and makes a bake bread, for bread quality: dough (ours and HarvestCraft's), and Levain. */
     private void proofing() {
-        tag(Proofing.PROOFABLE).addTag(ModTags.Items.DOUGH).add(Sourdough.LEVAIN.get());
+        // The Stone Hearth Oven's shaped doughs rise in a basket too: a boule is what a banneton is for.
+        tag(Proofing.PROOFABLE).addTag(ModTags.Items.DOUGH).add(Sourdough.LEVAIN.get(), Hearth.HERB_DOUGH.get(), Hearth.BOULE_DOUGH.get());
     }
 
     /** Hemp, canvas, and bamboo shoots and their dishes. */

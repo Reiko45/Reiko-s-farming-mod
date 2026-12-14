@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dough"
+    },
+    {
+      "tag": "c:cheese"
+    },
+    {
+      "tag": "reikosfarming:pizza_meats"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:raw_sausage_pizza"
+  }
+}

@@ -542,6 +542,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         // Coppice stools, Firewood piles, the Charcoal Kiln and the Charcoal Brazier.
         WoodlotModels.generate(this);
         ProofingModels.generate(this);
+        // The Stone Hearth Oven, its pizzas and loaves, and the Bread Boxes.
+        BreadModels.generate(this);
         quailCage();
         windowBoxes();
         planters();

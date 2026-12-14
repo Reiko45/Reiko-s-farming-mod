@@ -1,6 +1,8 @@
 {
   "values": [
     "#c:dough",
-    "reikosfarming:levain"
+    "reikosfarming:levain",
+    "reikosfarming:herb_dough",
+    "reikosfarming:boule_dough"
   ]
 }

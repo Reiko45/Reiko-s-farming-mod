@@ -841,8 +841,9 @@ Dough rises before baking, and bread comes out bronze, silver or gold.
 - **Bread quality** (`breadQuality`): bread baked from Dough or Levain earns points for its proof
   (+1 proofed, +2 proofed in warmth, -1 over-proofed), for the quality of what went in (Levain from a
   healthy starter, silver or gold butter, cheese, seeds and the like; plain flour doesn't count) and
-  for oven heat (+1 hot, +2 roaring). 1 point is bronze, 3 silver, 4 gold. Better bread fills more,
-  like quality crops. Cakes and batter bake plain.
+  for oven heat (+1 hot, +2 roaring). Loaves a Stone Hearth Oven bakes from dough earn the same
+  (+1 for a hot dome, +2 searing), and its Herb and Boule Dough rise in a basket too. 1 point is
+  bronze, 3 silver, 4 gold. Better bread fills more, like quality crops. Cakes and batter bake plain.
 
 ### Milking Machine
 
