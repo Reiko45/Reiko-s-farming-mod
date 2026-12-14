@@ -22,7 +22,9 @@ public enum LiqueurColor implements StringRepresentable {
     /** Apple Soju. */
     PALE_GOLD(0xF2E2A4),
     /** Melon Soju. */
-    MINT(0xB6E8A6);
+    MINT(0xB6E8A6),
+    /** Sloe Gin. */
+    PLUM(0x6A1E48);
 
     public static final Codec<LiqueurColor> CODEC = StringRepresentable.fromEnum(LiqueurColor::values);
 

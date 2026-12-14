@@ -1,0 +1,192 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_post_stage0"
+      },
+      "when": {
+        "age": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage0"
+      },
+      "when": {
+        "age": "0",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage0",
+        "y": 90
+      },
+      "when": {
+        "age": "0",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage0",
+        "y": 180
+      },
+      "when": {
+        "age": "0",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage0",
+        "y": 270
+      },
+      "when": {
+        "age": "0",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_post_stage1"
+      },
+      "when": {
+        "age": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage1"
+      },
+      "when": {
+        "age": "1",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage1",
+        "y": 90
+      },
+      "when": {
+        "age": "1",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage1",
+        "y": 180
+      },
+      "when": {
+        "age": "1",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage1",
+        "y": 270
+      },
+      "when": {
+        "age": "1",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_post_stage2"
+      },
+      "when": {
+        "age": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage2"
+      },
+      "when": {
+        "age": "2",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage2",
+        "y": 90
+      },
+      "when": {
+        "age": "2",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage2",
+        "y": 180
+      },
+      "when": {
+        "age": "2",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage2",
+        "y": 270
+      },
+      "when": {
+        "age": "2",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_post_stage3"
+      },
+      "when": {
+        "age": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage3"
+      },
+      "when": {
+        "age": "3",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage3",
+        "y": 90
+      },
+      "when": {
+        "age": "3",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage3",
+        "y": 180
+      },
+      "when": {
+        "age": "3",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/hawthorn_hedge_side_stage3",
+        "y": 270
+      },
+      "when": {
+        "age": "3",
+        "west": "true"
+      }
+    }
+  ]
+}

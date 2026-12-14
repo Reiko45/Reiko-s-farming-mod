@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:sewing",
+  "cloth": {
+    "tag": "reikosfarming:cloth"
+  },
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:rag_rug"
+  },
+  "thread": {
+    "tag": "reikosfarming:sewing_thread"
+  },
+  "trim_count": 1
+}

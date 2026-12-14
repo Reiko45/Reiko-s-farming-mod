@@ -12,6 +12,9 @@
     "minecraft:leather_leggings": {
       "warmth": 1
     },
+    "reikosfarming:farm_overalls": {
+      "warmth": 1
+    },
     "reikosfarming:knit_cap": {
       "warmth": 1
     },

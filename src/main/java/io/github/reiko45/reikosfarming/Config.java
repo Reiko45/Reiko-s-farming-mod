@@ -1035,6 +1035,35 @@ public final class Config {
                     "plant (HarvestCraft's peanut seed, with HarvestCraft 2 Crops). 0 turns it off.")
             .defineInRange("wildPeanutChance", 0.04, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue QUILT_WARMTH_TIME = BUILDER
+            .comment("Ticks you stay warm against the cold (Warmth II) after waking up in the morning in a bed with a quilt spread",
+                    "over it. 6000 is five minutes. 0 turns it off.")
+            .defineInRange("quiltWarmthTime", 6000, 0, 72000);
+
+    public static final ModConfigSpec.DoubleValue HEDGE_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each random tick in the light, that a hedge whip grows a stage. After three stages it fills out into a",
+                    "grown hedge.")
+            .defineInRange("hedgeGrowthChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue HEDGE_BERRY_CHANCE = BUILDER
+            .comment("Chance, each random tick in the light, that a grown hedge moves on through its year: into blossom, to green",
+                    "berries, to ripe berries ready to pick.")
+            .defineInRange("hedgeBerryChance", 0.08, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue HEDGE_BIRD_RADIUS = BUILDER
+            .comment("How far from a grown hedge the birds nesting in it look after the crops, eating their bugs. 0 turns it off.")
+            .defineInRange("hedgeBirdRadius", 8, 0, 32);
+
+    public static final ModConfigSpec.DoubleValue HEDGE_BIRD_CHANCE = BUILDER
+            .comment("Chance that hedgerow birds eat pests about to settle on a crop near their hedge, and, each time a crop near it",
+                    "with pests on it tries to grow, that they pick the pests off it.")
+            .defineInRange("hedgeBirdChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue HEDGE_THORNS = BUILDER
+            .comment("Whether monsters pushing into a thorny hedge (hawthorn, blackthorn) get scratched. Picking one bare-handed",
+                    "scratches you either way, unless you wear Farm Overalls.")
+            .define("hedgeThorns", true);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

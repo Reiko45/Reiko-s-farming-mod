@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reikosfarming:item/farm_overalls",
+    "layer1": "reikosfarming:item/farm_overalls_overlay"
+  }
+}

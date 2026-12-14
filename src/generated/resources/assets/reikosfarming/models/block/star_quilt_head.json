@@ -1,0 +1,270 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            8.0,
+            16.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#main",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        -7,
+        8
+      ],
+      "to": [
+        16,
+        -6,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            8.0,
+            16.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            8.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        -0.02,
+        -7.02,
+        7.98
+      ],
+      "to": [
+        16.02,
+        -5.98,
+        16.02
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        },
+        "north": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        -0.5,
+        -12,
+        8
+      ],
+      "to": [
+        0,
+        -6,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        },
+        "north": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        -0.52,
+        -12.02,
+        7.98
+      ],
+      "to": [
+        0.02,
+        -5.98,
+        16.02
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        },
+        "north": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            16.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        16,
+        -12,
+        8
+      ],
+      "to": [
+        16.5,
+        -6,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        },
+        "north": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            16.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        15.98,
+        -12.02,
+        7.98
+      ],
+      "to": [
+        16.52,
+        -5.98,
+        16.02
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "main": "reikosfarming:block/quilt_star_main",
+    "particle": "reikosfarming:block/quilt_star_main",
+    "trim": "reikosfarming:block/quilt_star_trim"
+  }
+}

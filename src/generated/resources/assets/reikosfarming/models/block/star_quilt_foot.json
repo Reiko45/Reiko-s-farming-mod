@@ -1,0 +1,312 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#main",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#main",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        -7,
+        0
+      ],
+      "to": [
+        16,
+        -6,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        -0.02,
+        -7.02,
+        -0.02
+      ],
+      "to": [
+        16.02,
+        -5.98,
+        16.02
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        -0.5,
+        -12,
+        0
+      ],
+      "to": [
+        0,
+        -6,
+        16.5
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        -0.52,
+        -12.02,
+        -0.02
+      ],
+      "to": [
+        0.02,
+        -5.98,
+        16.52
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            16.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        16,
+        -12,
+        0
+      ],
+      "to": [
+        16.5,
+        -6,
+        16.5
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            16.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        15.98,
+        -12.02,
+        -0.02
+      ],
+      "to": [
+        16.52,
+        -5.98,
+        16.52
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        0,
+        -12,
+        16
+      ],
+      "to": [
+        16,
+        -6,
+        16.5
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        -0.02,
+        -12.02,
+        15.98
+      ],
+      "to": [
+        16.02,
+        -5.98,
+        16.52
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "main": "reikosfarming:block/quilt_star_main",
+    "particle": "reikosfarming:block/quilt_star_main",
+    "trim": "reikosfarming:block/quilt_star_trim"
+  }
+}
