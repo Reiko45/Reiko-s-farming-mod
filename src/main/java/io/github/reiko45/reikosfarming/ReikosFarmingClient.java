@@ -20,6 +20,7 @@ import io.github.reiko45.reikosfarming.compost.Composting;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import io.github.reiko45.reikosfarming.textiles.HarvestSackItem;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
+import io.github.reiko45.reikosfarming.paper.Papermaking;
 import io.github.reiko45.reikosfarming.llama.LlamaFleece;
 import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.client.MilkingMachineRenderer;
@@ -36,6 +37,7 @@ import io.github.reiko45.reikosfarming.client.DrinksClient;
 import io.github.reiko45.reikosfarming.client.DrinkwareClient;
 import io.github.reiko45.reikosfarming.client.ScytheClient;
 import io.github.reiko45.reikosfarming.client.SewingClient;
+import io.github.reiko45.reikosfarming.client.PapermakingClient;
 import io.github.reiko45.reikosfarming.client.FloristClient;
 import io.github.reiko45.reikosfarming.client.DyeVatRenderer;
 import io.github.reiko45.reikosfarming.dyeing.DyeVatBlock;
@@ -218,6 +220,8 @@ public final class ReikosFarmingClient {
         FishFarmingClient.register(modEventBus);
         // The Sewing Table's screen, and quilts, curtains, rugs and overalls in the colours of their cloth.
         SewingClient.register(modEventBus);
+        // Labels with an item and writing on them, and Seed Packets with their seeds printed on the front.
+        PapermakingClient.register(modEventBus);
         // How hot peppers, sauces and spiced food are; bouquets and wreaths in their flowers' colours, flowers on the Florist's
         // Bench and in vases, and pressed flowers.
         FloristClient.register(modEventBus);
@@ -244,7 +248,7 @@ public final class ReikosFarmingClient {
             DyeColor color = Dyeing.colorOf(stack);
             return tintIndex == 0 && color != null ? FastColor.ARGB32.opaque(color.getTextureDiffuseColor()) : -1;
         }, Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get(), Textiles.WOOLEN_CLOTH.get(), Sericulture.SILK_CLOTH.get(),
-                Textiles.HARVEST_SACK.get(), LlamaFleece.LLAMA_FIBER.get(), LlamaFleece.LLAMA_CLOTH.get());
+                Textiles.HARVEST_SACK.get(), LlamaFleece.LLAMA_FIBER.get(), LlamaFleece.LLAMA_CLOTH.get(), Papermaking.CANVAS.get());
         event.getBlockColors().register((state, level, pos, tintIndex) -> {
             if (state.getValue(DyeVatBlock.DYED)) {
                 return state.getValue(DyeVatBlock.COLOR).getTextureDiffuseColor();

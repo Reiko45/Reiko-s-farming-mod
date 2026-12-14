@@ -60,6 +60,10 @@ import io.github.reiko45.reikosfarming.liqueur.LiqueurColor;
 import io.github.reiko45.reikosfarming.sewing.Sewing;
 import io.github.reiko45.reikosfarming.sewing.SewingRecipe;
 import io.github.reiko45.reikosfarming.hedge.Hedgerows;
+import io.github.reiko45.reikosfarming.paper.PaperFrame;
+import io.github.reiko45.reikosfarming.paper.PaperPressingRecipe;
+import io.github.reiko45.reikosfarming.paper.Papermaking;
+import io.github.reiko45.reikosfarming.bamboo.BambooGrove;
 import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.dyeing.DyePlant;
@@ -787,6 +791,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         meadowsAndGreenhouseFruit(output);
         sewing(output);
         hedgerows(output);
+        papermaking(output);
+        bambooGrove(output);
         hotPeppers(output);
         flowerFarming(output);
 
@@ -848,6 +854,100 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.GLASS_BOTTLE, 3)
                 .unlockedBy("has_elderflowers", has(Hedgerows.ELDERFLOWERS.get()))
                 .save(output);
+    }
+
+    /**
+     * Hemp and papermaking: Canvas woven from hemp, and the Paper Press, which presses pulp into paper, Seed Packets or Labels
+     * depending on its frame. Hemp makes the most; sugar cane and bamboo work too, and HarvestCraft 2's other paper plants
+     * (c:paper_plants) when it's there.
+     */
+    private static void papermaking(RecipeOutput output) {
+        weave(output, "canvas", Ingredient.of(Papermaking.FIBER_HEMP), Papermaking.CANVAS.get());
+        // Two log posts and an iron screw over a wooden vat.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Papermaking.PAPER_PRESS_ITEM.get())
+                .pattern("LIL")
+                .pattern("L L")
+                .pattern("PPP")
+                .define('L', ItemTags.LOGS)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_hemp", has(Papermaking.CROPS_HEMP))
+                .unlockedBy("has_sugar_cane", has(Items.SUGAR_CANE))
+                .unlockedBy("has_bamboo", has(Items.BAMBOO))
+                .save(output);
+        RecipeOutput cropsLoaded = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.CROPS));
+        Ingredient hemp = Ingredient.of(Papermaking.CROPS_HEMP);
+        Ingredient cane = Ingredient.of(Items.SUGAR_CANE);
+        Ingredient bamboo = Ingredient.of(Items.BAMBOO);
+        // HarvestCraft's other paper plants: hemp is in c:paper_plants too, but has its own, better recipes.
+        Ingredient paperPlants = DifferenceIngredient.of(Ingredient.of(Papermaking.PAPER_PLANTS), Ingredient.of(Papermaking.PAPER_PLANTS_HEMP));
+        paperPress(output, PaperFrame.SHEET, "paper_from_hemp", hemp, 1, new ItemStack(Items.PAPER, 3));
+        paperPress(output, PaperFrame.SHEET, "paper_from_sugar_cane", cane, 3, new ItemStack(Items.PAPER, 4));
+        paperPress(output, PaperFrame.SHEET, "paper_from_bamboo", bamboo, 4, new ItemStack(Items.PAPER, 2));
+        paperPress(cropsLoaded, PaperFrame.SHEET, "paper_from_paper_plants", paperPlants, 2, new ItemStack(Items.PAPER, 3));
+        // A packet's pulp; the seeds sealed in it come from the press's seed slot (seedPacketSeeds of them in each).
+        ItemStack packet = new ItemStack(Papermaking.SEED_PACKET.get());
+        paperPress(output, PaperFrame.PACKET, "seed_packet_from_hemp", hemp, 1, packet);
+        paperPress(output, PaperFrame.PACKET, "seed_packet_from_sugar_cane", cane, 1, packet);
+        paperPress(output, PaperFrame.PACKET, "seed_packet_from_bamboo", bamboo, 2, packet);
+        paperPress(cropsLoaded, PaperFrame.PACKET, "seed_packet_from_paper_plants", paperPlants, 1, packet);
+        paperPress(output, PaperFrame.LABEL, "labels_from_hemp", hemp, 1, new ItemStack(Papermaking.LABEL_ITEM.get(), 8));
+        paperPress(output, PaperFrame.LABEL, "labels_from_sugar_cane", cane, 1, new ItemStack(Papermaking.LABEL_ITEM.get(), 4));
+        paperPress(output, PaperFrame.LABEL, "labels_from_bamboo", bamboo, 2, new ItemStack(Papermaking.LABEL_ITEM.get(), 4));
+        paperPress(cropsLoaded, PaperFrame.LABEL, "labels_from_paper_plants", paperPlants, 1, new ItemStack(Papermaking.LABEL_ITEM.get(), 4));
+    }
+
+    /** A Paper Press recipe, {@code paper_pressing/<name>}: {@code count} of {@code pulp} and a bucket's quarter of water. */
+    private static void paperPress(RecipeOutput output, PaperFrame frame, String name, Ingredient pulp, int count, ItemStack result) {
+        output.accept(ReikosFarming.id("paper_pressing/" + name),
+                new PaperPressingRecipe(frame, pulp, count, PaperPressingRecipe.DEFAULT_WATER, result), null);
+    }
+
+    /**
+     * The bamboo grove: Bamboo Poles from canes, and what's made of them (the Bamboo Trellis, the pole fence and gate, Garden
+     * Stakes), and the shoots roasted or pickled.
+     */
+    private static void bambooGrove(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BambooGrove.BAMBOO_POLE.get(), 2)
+                .pattern("B")
+                .pattern("B")
+                .pattern("B")
+                .define('B', Items.BAMBOO)
+                .unlockedBy("has_bamboo", has(Items.BAMBOO))
+                .save(output);
+        Ingredient poles = Ingredient.of(BambooGrove.BAMBOO_POLE.get());
+        Criterion<?> hasPole = has(BambooGrove.BAMBOO_POLE.get());
+        // Poles lashed into a lattice with string.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BambooGrove.BAMBOO_TRELLIS_ITEM.get(), 4)
+                .pattern("P P")
+                .pattern(" S ")
+                .pattern("P P")
+                .define('P', poles)
+                .define('S', Tags.Items.STRINGS)
+                .unlockedBy("has_bamboo_pole", hasPole)
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BambooGrove.BAMBOO_POLE_FENCE_ITEM.get(), 3)
+                .pattern("PSP")
+                .pattern("PSP")
+                .define('P', poles)
+                .define('S', Tags.Items.STRINGS)
+                .unlockedBy("has_bamboo_pole", hasPole)
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BambooGrove.BAMBOO_POLE_FENCE_GATE_ITEM.get())
+                .pattern("SPS")
+                .pattern("SPS")
+                .define('P', poles)
+                .define('S', Tags.Items.STRINGS)
+                .unlockedBy("has_bamboo_pole", hasPole)
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, BambooGrove.GARDEN_STAKE_ITEM.get(), 3)
+                .requires(poles)
+                .requires(Tags.Items.STRINGS)
+                .unlockedBy("has_bamboo_pole", hasPole)
+                .save(output);
+        Ingredient shoot = Ingredient.of(BambooGrove.VEGETABLES_BAMBOO_SHOOT);
+        cook(output, "roasted_bamboo_shoot", shoot, BambooGrove.ROASTED_BAMBOO_SHOOT.get(), 0.35F, has(BambooGrove.VEGETABLES_BAMBOO_SHOOT));
+        ferment(output, "pickled_bamboo_shoots", shoot, null, true, VEGETABLE_TIME, BambooGrove.PICKLED_BAMBOO_SHOOTS.get());
     }
 
     /**

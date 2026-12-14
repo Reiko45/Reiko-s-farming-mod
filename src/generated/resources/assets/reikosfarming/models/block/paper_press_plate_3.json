@@ -1,0 +1,83 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#plate"
+        },
+        "east": {
+          "texture": "#plate"
+        },
+        "north": {
+          "texture": "#plate"
+        },
+        "south": {
+          "texture": "#plate"
+        },
+        "up": {
+          "texture": "#plate"
+        },
+        "west": {
+          "texture": "#plate"
+        }
+      },
+      "from": [
+        3.5,
+        5.75,
+        2.5
+      ],
+      "to": [
+        12.5,
+        7.25,
+        13.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        },
+        "north": {
+          "texture": "#steel"
+        },
+        "south": {
+          "texture": "#steel"
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "west": {
+          "texture": "#steel"
+        }
+      },
+      "from": [
+        7.25,
+        7.25,
+        7.25
+      ],
+      "to": [
+        8.75,
+        13,
+        8.75
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "frame_label": "reikosfarming:block/paper_press_frame_label",
+    "frame_packet": "reikosfarming:block/paper_press_frame_packet",
+    "frame_sheet": "reikosfarming:block/paper_press_frame_sheet",
+    "particle": "minecraft:block/spruce_planks",
+    "plate": "minecraft:block/oak_planks",
+    "post": "minecraft:block/stripped_spruce_log",
+    "pulp": "reikosfarming:block/paper_pulp",
+    "sheet": "reikosfarming:block/paper_press_sheet",
+    "steel": "minecraft:block/iron_block",
+    "vat": "minecraft:block/spruce_planks",
+    "water": "reikosfarming:block/paper_press_water"
+  }
+}

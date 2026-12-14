@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.cane.CanePressBlockEntity;
 import io.github.reiko45.reikosfarming.chocolate.ChocolateGrinderBlockEntity;
 import io.github.reiko45.reikosfarming.compost.TurningBinBlockEntity;
 import io.github.reiko45.reikosfarming.oil.OilPressBlockEntity;
+import io.github.reiko45.reikosfarming.paper.PaperPressBlockEntity;
 import io.github.reiko45.reikosfarming.pasta.PastaMakerBlockEntity;
 import io.github.reiko45.reikosfarming.soy.TofuPressBlockEntity;
 import javax.annotation.Nullable;
@@ -117,13 +118,13 @@ public final class MillPower {
         return blockEntity instanceof GrainMillBlockEntity || blockEntity instanceof OilPressBlockEntity
                 || blockEntity instanceof CanePressBlockEntity || blockEntity instanceof TurningBinBlockEntity
                 || blockEntity instanceof PastaMakerBlockEntity || blockEntity instanceof TofuPressBlockEntity
-                || blockEntity instanceof ChocolateGrinderBlockEntity;
+                || blockEntity instanceof ChocolateGrinderBlockEntity || blockEntity instanceof PaperPressBlockEntity;
     }
 
     /**
      * The word for {@code machine} in the windmill's and water wheel's messages, as in
-     * {@code block.reikosfarming.windmill.turning_mill}: mill, press, cane_press, bin, pasta_maker, tofu_press or
-     * chocolate_grinder. Empty
+     * {@code block.reikosfarming.windmill.turning_mill}: mill, press, cane_press, bin, pasta_maker, tofu_press,
+     * chocolate_grinder or paper_press. Empty
      * for none.
      */
     public static String machineKey(@Nullable BlockEntity machine) {
@@ -141,6 +142,8 @@ public final class MillPower {
             return "tofu_press";
         } else if (machine instanceof ChocolateGrinderBlockEntity) {
             return "chocolate_grinder";
+        } else if (machine instanceof PaperPressBlockEntity) {
+            return "paper_press";
         }
         return "";
     }

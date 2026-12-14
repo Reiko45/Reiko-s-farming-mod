@@ -1,10 +1,22 @@
 {
   "values": {
+    "reikosfarming:bamboo_pole": {
+      "burn_time": 75
+    },
+    "reikosfarming:bamboo_pole_fence": {
+      "burn_time": 300
+    },
+    "reikosfarming:bamboo_pole_fence_gate": {
+      "burn_time": 300
+    },
     "reikosfarming:cooking_oil": {
       "burn_time": 800
     },
     "reikosfarming:corncob": {
       "burn_time": 300
+    },
+    "reikosfarming:garden_stake": {
+      "burn_time": 25
     },
     "reikosfarming:olive_oil": {
       "burn_time": 800

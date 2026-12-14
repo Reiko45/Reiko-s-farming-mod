@@ -104,6 +104,14 @@ import io.github.reiko45.reikosfarming.fruit.CitrusPotBlock;
 import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
 import io.github.reiko45.reikosfarming.fruit.StrawberryPlantBlock;
 import io.github.reiko45.reikosfarming.vineyard.GrapeTrellisBlock;
+import io.github.reiko45.reikosfarming.bamboo.BambooGrove;
+import io.github.reiko45.reikosfarming.bamboo.BambooShootBlock;
+import io.github.reiko45.reikosfarming.paper.HempCropBlock;
+import io.github.reiko45.reikosfarming.paper.LabelBlock;
+import io.github.reiko45.reikosfarming.paper.PaperFrame;
+import io.github.reiko45.reikosfarming.paper.PaperPressBlock;
+import io.github.reiko45.reikosfarming.paper.Papermaking;
+import io.github.reiko45.reikosfarming.paper.PressContents;
 import io.github.reiko45.reikosfarming.compost.CompostTeaBrewerBlock;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.ReikosFarming;
@@ -507,6 +515,11 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         curtain();
         ragRug();
         hedgerows();
+        hempCrop();
+        paperPress();
+        label();
+        bambooShoot();
+        bambooPoles();
         hotPeppers();
         cutFlowers();
         floristBench();
@@ -1688,9 +1701,15 @@ public final class ModBlockStateProvider extends BlockStateProvider {
      * west and turn for a trellis that runs north to south. Its item is a flat picture of the lattice.
      */
     private void grapeTrellis() {
-        var frame = models().getBuilder("grape_trellis")
-                .texture("particle", modLoc("block/grape_trellis"))
-                .texture("lattice", modLoc("block/grape_trellis"))
+        trellis(Vineyard.GRAPE_TRELLIS.get(), "grape_trellis");
+        // The Bamboo Trellis grows the same vines on a lattice of lashed bamboo poles.
+        trellis(BambooGrove.BAMBOO_TRELLIS.get(), "bamboo_trellis");
+    }
+
+    private void trellis(GrapeTrellisBlock trellis, String name) {
+        var frame = models().getBuilder(name)
+                .texture("particle", modLoc("block/" + name))
+                .texture("lattice", modLoc("block/" + name))
                 .renderType("cutout");
         frame.element().from(0, 0, 7.5F).to(16, 16, 8.5F)
                 .face(Direction.NORTH).texture("#lattice").end()
@@ -1700,7 +1719,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .face(Direction.WEST).uvs(0, 0, 1, 16).texture("#lattice").cullface(Direction.WEST).end()
                 .face(Direction.EAST).uvs(15, 0, 16, 16).texture("#lattice").cullface(Direction.EAST).end()
                 .end();
-        var parts = getMultipartBuilder(Vineyard.GRAPE_TRELLIS.get());
+        var parts = getMultipartBuilder(trellis);
         for (Direction.Axis axis : List.of(Direction.Axis.X, Direction.Axis.Z)) {
             int turn = axis == Direction.Axis.X ? 0 : 90;
             parts.part().modelFile(frame).rotationY(turn).addModel().condition(GrapeTrellisBlock.AXIS, axis).end();
@@ -1720,7 +1739,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 }
             }
         }
-        itemModels().withExistingParent("grape_trellis", mcLoc("item/generated")).texture("layer0", modLoc("block/grape_trellis"));
+        itemModels().withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name));
     }
 
     /** A vine sheet on each side of the lattice, seen from both sides. Each texture's model is made once. */
@@ -4892,6 +4911,358 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 return ConfiguredModel.builder().modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout")).build();
             });
         }
+    }
+
+    // --- Hemp, papermaking and bamboo
+
+    /**
+     * Hemp: a seedling and a young plant like vanilla's crops (four planes in a #), then tall stalks reaching into the block
+     * above, the last topped with pale seed heads.
+     */
+    private void hempCrop() {
+        ModelFile[] stages = new ModelFile[4];
+        for (int stage = 0; stage < 4; stage++) {
+            String name = "hemp_stage" + stage;
+            if (stage < 2) {
+                stages[stage] = models().crop(name, modLoc("block/" + name)).renderType("cutout");
+                continue;
+            }
+            var model = models().getBuilder(name)
+                    .ao(false)
+                    .texture("particle", modLoc("block/" + name + "_bottom"))
+                    .texture("bottom", modLoc("block/" + name + "_bottom"))
+                    .texture("top", modLoc("block/" + name + "_top"))
+                    .renderType("cutout");
+            cropPlanes(model, -1, "#bottom");
+            cropPlanes(model, 15, "#top");
+            stages[stage] = model;
+        }
+        getVariantBuilder(Papermaking.HEMP_CROP.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(stages[HempCropBlock.stage(state.getValue(CropBlock.AGE))])
+                .build());
+    }
+
+    /** Four planes in a # from {@code y} up a block, like vanilla's crop model, drawn on both faces. */
+    private static void cropPlanes(BlockModelBuilder model, float y, String texture) {
+        for (float x : new float[] {4, 12}) {
+            model.element().from(x, y, 0).to(x, y + 16, 16).shade(false)
+                    .face(Direction.WEST).texture(texture).uvs(0, 0, 16, 16).end()
+                    .face(Direction.EAST).texture(texture).uvs(0, 0, 16, 16).end()
+                    .end();
+        }
+        for (float z : new float[] {4, 12}) {
+            model.element().from(0, y, z).to(16, y + 16, z).shade(false)
+                    .face(Direction.NORTH).texture(texture).uvs(0, 0, 16, 16).end()
+                    .face(Direction.SOUTH).texture(texture).uvs(0, 0, 16, 16).end()
+                    .end();
+        }
+    }
+
+    /**
+     * Paper Press: a spruce vat between two posts that carry a beam, an iron screw down through the beam with a turning bar on
+     * top, and an oak pressing plate on the screw that comes down a notch each turn ({@link PaperPressBlock#PRESS}). In the
+     * vat: water, or pale pulp. On the vat: the frame that shapes what's pressed (a sheet's plain screen, a packet's folded
+     * outline, or a grid of labels). On the frame: a fresh sheet while there's something made to take. The item shows the
+     * press with its plate up, pulp in the vat and the sheet frame on it.
+     */
+    private void paperPress() {
+        var body = paperPressModel("paper_press");
+        paperPressBody(body);
+        var parts = getMultipartBuilder(Papermaking.PAPER_PRESS.get());
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            int turn = yRotation(facing);
+            parts.part().modelFile(body).rotationY(turn).addModel().condition(PaperPressBlock.FACING, facing).end();
+            for (int press = 0; press <= 3; press++) {
+                parts.part().modelFile(paperPressPlate(press)).rotationY(turn).addModel()
+                        .condition(PaperPressBlock.FACING, facing).condition(PaperPressBlock.PRESS, press).end();
+            }
+            for (PaperFrame frame : PaperFrame.values()) {
+                parts.part().modelFile(paperPressFrame(frame)).rotationY(turn).addModel()
+                        .condition(PaperPressBlock.FACING, facing).condition(PaperPressBlock.FRAME, frame).end();
+            }
+            for (PressContents contents : List.of(PressContents.WATER, PressContents.PULP)) {
+                parts.part().modelFile(paperPressContents(contents)).rotationY(turn).addModel()
+                        .condition(PaperPressBlock.FACING, facing).condition(PaperPressBlock.CONTENTS, contents).end();
+            }
+            parts.part().modelFile(paperPressSheet()).rotationY(turn).addModel()
+                    .condition(PaperPressBlock.FACING, facing).condition(PaperPressBlock.FILLED, true).end();
+        }
+        var item = paperPressModel("paper_press_inventory");
+        paperPressBody(item);
+        paperPressPlate(item, 0);
+        paperPressContents(item, PressContents.PULP);
+        paperPressFrame(item, PaperFrame.SHEET);
+        simpleBlockItem(Papermaking.PAPER_PRESS.get(), item);
+    }
+
+    private final Map<String, ModelFile> paperPressParts = new HashMap<>();
+
+    private BlockModelBuilder paperPressModel(String name) {
+        return models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .renderType("cutout")
+                .texture("particle", mcLoc("block/spruce_planks"))
+                .texture("vat", mcLoc("block/spruce_planks"))
+                .texture("post", mcLoc("block/stripped_spruce_log"))
+                .texture("plate", mcLoc("block/oak_planks"))
+                .texture("steel", mcLoc("block/iron_block"))
+                .texture("water", modLoc("block/paper_press_water"))
+                .texture("pulp", modLoc("block/paper_pulp"))
+                .texture("sheet", modLoc("block/paper_press_sheet"))
+                .texture("frame_sheet", modLoc("block/paper_press_frame_sheet"))
+                .texture("frame_packet", modLoc("block/paper_press_frame_packet"))
+                .texture("frame_label", modLoc("block/paper_press_frame_label"));
+    }
+
+    private static void paperPressBody(BlockModelBuilder model) {
+        // The vat: a floor and four walls.
+        box(model, 3, 0, 2, 13, 1, 14, "#vat");
+        box(model, 2, 0, 1, 14, 5, 2, "#vat");
+        box(model, 2, 0, 14, 14, 5, 15, "#vat");
+        box(model, 2, 0, 2, 3, 5, 14, "#vat");
+        box(model, 13, 0, 2, 14, 5, 14, "#vat");
+        // The posts, the beam between them, and the top of the screw with its turning bar and two knobs.
+        box(model, 0, 0, 6, 2, 16, 10, "#post");
+        box(model, 14, 0, 6, 16, 16, 10, "#post");
+        box(model, 2, 13, 6.5F, 14, 15.5F, 9.5F, "#post");
+        looseBox(model, 7.25F, 15.5F, 7.25F, 8.75F, 16, 8.75F, "#steel");
+        looseBox(model, 7.25F, 16, 7.25F, 8.75F, 16.5F, 8.75F, "#steel");
+        looseBox(model, 4, 16.5F, 7.5F, 12, 17.5F, 8.5F, "#steel");
+        looseBox(model, 3, 16, 7, 4, 18, 9, "#plate");
+        looseBox(model, 12, 16, 7, 13, 18, 9, "#plate");
+    }
+
+    /** The plate's height for each notch of {@link PaperPressBlock#PRESS}: up under the beam, then down onto the frame. */
+    private static float plateY(int press) {
+        return 11.0F - press * 1.75F;
+    }
+
+    private ModelFile paperPressPlate(int press) {
+        return paperPressParts.computeIfAbsent("plate" + press, key -> {
+            var model = paperPressModel("paper_press_plate_" + press);
+            paperPressPlate(model, press);
+            return model;
+        });
+    }
+
+    private static void paperPressPlate(BlockModelBuilder model, int press) {
+        float y = plateY(press);
+        box(model, 3.5F, y, 2.5F, 12.5F, y + 1.5F, 13.5F, "#plate");
+        box(model, 7.25F, y + 1.5F, 7.25F, 8.75F, 13, 8.75F, "#steel");
+    }
+
+    private ModelFile paperPressFrame(PaperFrame frame) {
+        return paperPressParts.computeIfAbsent("frame" + frame.getSerializedName(), key -> {
+            var model = paperPressModel("paper_press_frame_" + frame.getSerializedName());
+            paperPressFrame(model, frame);
+            return model;
+        });
+    }
+
+    /** The frame lying on the vat's rim: a thin board with its pattern cut through it. */
+    private static void paperPressFrame(BlockModelBuilder model, PaperFrame frame) {
+        String texture = "#frame_" + frame.getSerializedName();
+        model.element().from(2, 5, 1).to(14, 5.5F, 15)
+                .allFaces((side, face) -> {
+                    face.texture(texture);
+                    switch (side) {
+                        case UP, DOWN -> face.uvs(2, 1, 14, 15);
+                        case NORTH, SOUTH -> face.uvs(2, 1, 14, 1.5F);
+                        default -> face.uvs(1, 1, 15, 1.5F);
+                    }
+                })
+                .end();
+    }
+
+    private ModelFile paperPressContents(PressContents contents) {
+        return paperPressParts.computeIfAbsent("contents" + contents.getSerializedName(), key -> {
+            var model = paperPressModel("paper_press_" + contents.getSerializedName());
+            paperPressContents(model, contents);
+            return model;
+        });
+    }
+
+    /** Water a little way up the vat, or pulp nearly to the rim; only the top shows. */
+    private static void paperPressContents(BlockModelBuilder model, PressContents contents) {
+        boolean pulp = contents == PressContents.PULP;
+        float top = pulp ? 4.0F : 3.0F;
+        model.element().from(3, 1, 2).to(13, top, 14)
+                .face(Direction.UP).texture(pulp ? "#pulp" : "#water").uvs(3, 2, 13, 14).end()
+                .end();
+    }
+
+    private ModelFile paperPressSheet() {
+        return paperPressParts.computeIfAbsent("sheet", key -> {
+            var model = paperPressModel("paper_press_sheet");
+            model.element().from(3, 5.5F, 2).to(13, 5.75F, 14)
+                    .allFaces((side, face) -> face.texture("#sheet").uvs(3, 2, side.getAxis() == Direction.Axis.Y ? 13 : 3.25F,
+                            side.getAxis() == Direction.Axis.Y ? 14 : 14))
+                    .end();
+            return model;
+        });
+    }
+
+    /**
+     * Label: a slip of paper twelve pixels wide and eight high, half a pixel thick, on a wall, on top of a block or under one.
+     * The label's renderer draws it (set onto the face behind it) with the item and writing on it.
+     */
+    private void label() {
+        var wall = labelModel("label_wall", 2, 4, 15.5F, 14, 12, 16);
+        var floor = labelModel("label_floor", 2, 0, 4, 14, 0.5F, 12);
+        var ceiling = labelModel("label_ceiling", 2, 15.5F, 4, 14, 16, 12);
+        getVariantBuilder(Papermaking.LABEL.get()).forAllStates(state -> {
+            ModelFile model = switch (state.getValue(LabelBlock.FACE)) {
+                case WALL -> wall;
+                case FLOOR -> floor;
+                case CEILING -> ceiling;
+            };
+            return ConfiguredModel.builder().modelFile(model).rotationY(yRotation(state.getValue(LabelBlock.FACING))).build();
+        });
+    }
+
+    private ModelFile labelModel(String name, float x1, float y1, float z1, float x2, float y2, float z2) {
+        var model = models().getBuilder(name)
+                .renderType("cutout")
+                .texture("particle", modLoc("block/label"))
+                .texture("paper", modLoc("block/label"));
+        Direction.Axis thin = y2 - y1 < 1 ? Direction.Axis.Y : z2 - z1 < 1 ? Direction.Axis.Z : Direction.Axis.X;
+        model.element().from(x1, y1, z1).to(x2, y2, z2)
+                .allFaces((side, face) -> face.texture("#paper").uvs(2, 4, side.getAxis() == thin ? 14 : 2.5F, 12))
+                .end();
+        return model;
+    }
+
+    /** Bamboo shoots: a pointed tip just out of the ground, a fatter shoot in its brown sheaths, and a tall one opening at the top. */
+    private void bambooShoot() {
+        getVariantBuilder(BambooGrove.BAMBOO_SHOOT_BLOCK.get()).forAllStates(state -> {
+            String stage = "bamboo_shoot_stage" + state.getValue(BambooShootBlock.AGE);
+            return ConfiguredModel.builder().modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout")).build();
+        });
+    }
+
+    /**
+     * Bamboo poles: dried canes (texture {@code bamboo_pole}, laid out like vanilla's bamboo stalk: the side of a cane down the
+     * left, its cut end top right). The fence is a cane post with two cane rails out to each side it joins; the gate two cane
+     * posts with a pair of light doors between them; the Garden Stake one thin cane with a twist of twine round it.
+     */
+    private void bambooPoles() {
+        var post = caneModel("bamboo_pole_fence_post");
+        caneY(post, 6.5F, 6.5F, 9.5F, 9.5F, 0, 16);
+        var side = caneModel("bamboo_pole_fence_side");
+        caneZ(side, 7, 12, 2, 0, 6.5F);
+        caneZ(side, 7, 5, 2, 0, 6.5F);
+        var fence = getMultipartBuilder(BambooGrove.BAMBOO_POLE_FENCE.get()).part().modelFile(post).addModel().end();
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            fence.part().modelFile(side).rotationY(yRotation(direction)).addModel()
+                    .condition(net.minecraft.world.level.block.PipeBlock.PROPERTY_BY_DIRECTION.get(direction), true).end();
+        }
+        var inventory = caneModel("bamboo_pole_fence_inventory").parent(models().getExistingFile(mcLoc("block/fence_inventory")));
+        caneY(inventory, 6.5F, 0, 9.5F, 3, 0, 16);
+        caneY(inventory, 6.5F, 13, 9.5F, 16, 0, 16);
+        caneZ(inventory, 7, 12, 2, -2, 18);
+        caneZ(inventory, 7, 5, 2, -2, 18);
+        simpleBlockItem(BambooGrove.BAMBOO_POLE_FENCE.get(), inventory);
+
+        ModelFile gate = gateModel("bamboo_pole_fence_gate", 0, false);
+        ModelFile gateOpen = gateModel("bamboo_pole_fence_gate_open", 0, true);
+        ModelFile gateWall = gateModel("bamboo_pole_fence_gate_wall", -3, false);
+        ModelFile gateWallOpen = gateModel("bamboo_pole_fence_gate_wall_open", -3, true);
+        getVariantBuilder(BambooGrove.BAMBOO_POLE_FENCE_GATE.get()).forAllStatesExcept(state -> {
+            boolean open = state.getValue(net.minecraft.world.level.block.FenceGateBlock.OPEN);
+            ModelFile model = state.getValue(net.minecraft.world.level.block.FenceGateBlock.IN_WALL)
+                    ? (open ? gateWallOpen : gateWall) : (open ? gateOpen : gate);
+            return ConfiguredModel.builder().modelFile(model)
+                    .rotationY((int) state.getValue(net.minecraft.world.level.block.FenceGateBlock.FACING).toYRot()).build();
+        }, net.minecraft.world.level.block.FenceGateBlock.POWERED);
+        simpleBlockItem(BambooGrove.BAMBOO_POLE_FENCE_GATE.get(), gate);
+
+        var stake = caneModel("garden_stake").texture("twine", modLoc("block/twine"));
+        caneY(stake, 7, 7, 9, 9, 0, 16);
+        box(stake, 6.75F, 10.5F, 6.75F, 9.25F, 11.5F, 9.25F, "#twine");
+        simpleBlock(BambooGrove.GARDEN_STAKE.get(), stake);
+    }
+
+    private BlockModelBuilder caneModel(String name) {
+        return models().getBuilder(name)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/bamboo_pole"))
+                .texture("cane", modLoc("block/bamboo_pole"));
+    }
+
+    /**
+     * A gate between two cane posts, built facing south as vanilla's are (turned by {@code FACING}'s own angle): shut, two doors
+     * of two rails each, meeting in the middle; open, each door swung back along its post. {@code dy} lowers it into a wall.
+     */
+    private ModelFile gateModel(String name, float dy, boolean open) {
+        var model = caneModel(name).parent(models().getExistingFile(mcLoc("block/template_fence_gate")));
+        caneY(model, 0, 7, 2, 9, 5 + dy, 16 + dy);
+        caneY(model, 14, 7, 16, 9, 5 + dy, 16 + dy);
+        if (!open) {
+            caneX(model, 2, 14, 12 + dy, 7, 2);
+            caneX(model, 2, 14, 6 + dy, 7, 2);
+            caneY(model, 6, 6.9F, 8, 9.1F, 6 + dy, 15 + dy);
+            caneY(model, 8, 6.9F, 10, 9.1F, 6 + dy, 15 + dy);
+        } else {
+            for (float x : new float[] {0, 14}) {
+                caneZ(model, x, 12 + dy, 2, 9, 15);
+                caneZ(model, x, 6 + dy, 2, 9, 15);
+                caneY(model, x - 0.1F, 13, x + 2.1F, 15, 6 + dy, 15 + dy);
+            }
+        }
+        return model;
+    }
+
+    /** A standing cane from {@code y1} to {@code y2}. */
+    private static void caneY(BlockModelBuilder model, float x1, float z1, float x2, float z2, float y1, float y2) {
+        float length = Math.min(16, y2 - y1);
+        model.element().from(x1, y1, z1).to(x2, y2, z2)
+                .allFaces((side, face) -> {
+                    face.texture("#cane");
+                    switch (side) {
+                        case UP, DOWN -> face.uvs(13, 0, 13 + (x2 - x1), z2 - z1);
+                        case NORTH, SOUTH -> face.uvs(0, 0, x2 - x1, length);
+                        default -> face.uvs(0, 0, z2 - z1, length);
+                    }
+                    if (onEdge(side, x1, y1, z1, x2, y2, z2)) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+    }
+
+    /** A cane lying north to south, {@code size} thick. */
+    private static void caneZ(BlockModelBuilder model, float x, float y, float size, float z1, float z2) {
+        float length = Math.min(16, z2 - z1);
+        model.element().from(x, y, z1).to(x + size, y + size, z2)
+                .allFaces((side, face) -> {
+                    face.texture("#cane");
+                    switch (side) {
+                        case NORTH, SOUTH -> face.uvs(13, 0, 13 + size, size);
+                        case UP, DOWN -> face.uvs(0, 0, size, length);
+                        default -> face.uvs(0, 0, size, length).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90);
+                    }
+                    if (onEdge(side, x, y, z1, x + size, y + size, z2)) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
+    }
+
+    /** A cane lying east to west, {@code size} thick. */
+    private static void caneX(BlockModelBuilder model, float x1, float x2, float y, float z, float size) {
+        float length = Math.min(16, x2 - x1);
+        model.element().from(x1, y, z).to(x2, y + size, z + size)
+                .allFaces((side, face) -> {
+                    face.texture("#cane");
+                    switch (side) {
+                        case EAST, WEST -> face.uvs(13, 0, 13 + size, size);
+                        default -> face.uvs(0, 0, size, length).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90);
+                    }
+                    if (onEdge(side, x1, y, z, x2, y + size, z + size)) {
+                        face.cullface(side);
+                    }
+                })
+                .end();
     }
 
     // --- Hot peppers and flower farming
