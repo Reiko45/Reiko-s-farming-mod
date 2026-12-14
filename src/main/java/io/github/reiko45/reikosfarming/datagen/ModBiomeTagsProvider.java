@@ -80,5 +80,10 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.SNOWY_TAIGA);
         tag(GreenhouseFruits.HAS_WILD_STRAWBERRIES).add(Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.MEADOW,
                 Biomes.DARK_FOREST);
+        // Hawthorn and blackthorn hedgerows across plains, meadows and the edges of woods; elder in broadleaf woods and by rivers.
+        tag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HAS_WILD_THORN_HEDGES).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS,
+                Biomes.MEADOW, Biomes.FOREST, Biomes.FLOWER_FOREST);
+        tag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HAS_WILD_ELDER).add(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.FLOWER_FOREST,
+                Biomes.DARK_FOREST, Biomes.RIVER);
     }
 }

@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,part=folded": {
+      "model": "reikosfarming:block/star_quilt_folded",
+      "y": 90
+    },
+    "facing=east,part=foot": {
+      "model": "reikosfarming:block/star_quilt_foot",
+      "y": 90
+    },
+    "facing=east,part=head": {
+      "model": "reikosfarming:block/star_quilt_head",
+      "y": 90
+    },
+    "facing=north,part=folded": {
+      "model": "reikosfarming:block/star_quilt_folded"
+    },
+    "facing=north,part=foot": {
+      "model": "reikosfarming:block/star_quilt_foot"
+    },
+    "facing=north,part=head": {
+      "model": "reikosfarming:block/star_quilt_head"
+    },
+    "facing=south,part=folded": {
+      "model": "reikosfarming:block/star_quilt_folded",
+      "y": 180
+    },
+    "facing=south,part=foot": {
+      "model": "reikosfarming:block/star_quilt_foot",
+      "y": 180
+    },
+    "facing=south,part=head": {
+      "model": "reikosfarming:block/star_quilt_head",
+      "y": 180
+    },
+    "facing=west,part=folded": {
+      "model": "reikosfarming:block/star_quilt_folded",
+      "y": 270
+    },
+    "facing=west,part=foot": {
+      "model": "reikosfarming:block/star_quilt_foot",
+      "y": 270
+    },
+    "facing=west,part=head": {
+      "model": "reikosfarming:block/star_quilt_head",
+      "y": 270
+    }
+  }
+}

@@ -15,6 +15,10 @@
     "reikosfarming:buckwheat",
     "reikosfarming:fireweed",
     "reikosfarming:wildflower_sprout",
-    "reikosfarming:strawberry_plant"
+    "reikosfarming:strawberry_plant",
+    "#reikosfarming:hedges",
+    "reikosfarming:hawthorn_whip",
+    "reikosfarming:blackthorn_whip",
+    "reikosfarming:elder_whip"
   ]
 }

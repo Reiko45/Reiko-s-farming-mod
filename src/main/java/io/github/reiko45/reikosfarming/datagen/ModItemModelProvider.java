@@ -33,6 +33,8 @@ import io.github.reiko45.reikosfarming.corn.CornDrying;
 import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.llama.LlamaFleece;
 import io.github.reiko45.reikosfarming.knitting.Knitting;
+import io.github.reiko45.reikosfarming.hedge.Hedgerows;
+import io.github.reiko45.reikosfarming.sewing.Sewing;
 import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
@@ -267,6 +269,21 @@ public final class ModItemModelProvider extends ItemModelProvider {
             model.override().predicate(ReikosFarming.id("yarn"), 0.5F).model(flat(name + "_llama")).end();
             model.override().predicate(ReikosFarming.id("yarn"), 1.0F).model(flat(name + "_silk")).end();
         }
+        // Quilts, the curtain and the rag rug: the main colour (layer 0) under the trim (layer 1), both tinted by SewingClient; the
+        // Farm Overalls in their dyed denim (layer 0) with brass buttons and stitching that keep their colour (layer 1).
+        for (var quilt : Sewing.QUILT_BLOCKS) {
+            layered(quilt.getId().getPath());
+        }
+        layered("curtain");
+        layered("rag_rug");
+        layered("farm_overalls");
+        // Hedge whips are drawn as the little bush they plant; haws, sloes, elderberries, elderflowers and their drinks are flat.
+        for (var kind : io.github.reiko45.reikosfarming.hedge.HedgeKind.values()) {
+            getBuilder(kind.getSerializedName() + "_whip")
+                    .parent(new ModelFile.UncheckedModelFile("item/generated"))
+                    .texture("layer0", modLoc("block/" + kind.getSerializedName() + "_whip_stage2"));
+        }
+        Hedgerows.GOODS.forEach(item -> basicItem(item.get()));
     }
 
     /** A flat item picture, {@code item/<name>}, for an override. */

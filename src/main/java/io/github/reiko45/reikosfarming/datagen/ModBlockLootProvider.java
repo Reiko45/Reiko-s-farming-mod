@@ -1,5 +1,13 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.hedge.HedgeKind;
+
+import io.github.reiko45.reikosfarming.hedge.HedgeBlock;
+
+import io.github.reiko45.reikosfarming.sewing.QuiltBlock;
+
+import io.github.reiko45.reikosfarming.sewing.Sewing;
+
 import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.mushroomlog.LogWood;
@@ -335,6 +343,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                 .add(LootItem.lootTableItem(crate)
                         .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
                                 .include(ModRegistries.BULK_CONTENTS.get()))))));
+        sewing();
+        hedgerows();
     }
 
     /**
@@ -507,5 +517,56 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                         .apply(ApplyBonusCount.addUniformBonusCount(fortune))
                         .when(ripe)
                         .otherwise(LootItem.lootTableItem(seeds))))));
+    }
+
+    /**
+     * The Sewing Table drops itself; quilts, curtains and rugs drop themselves in their colours. A quilt spread over a bed is two
+     * halves, and only the foot half drops it.
+     */
+    private void sewing() {
+        dropSelf(Sewing.SEWING_TABLE.get());
+        for (var quilt : Sewing.QUILT_BLOCKS) {
+            Block block = quilt.get();
+            LootItemCondition.Builder notHead = InvertedLootItemCondition.invert(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                    .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(QuiltBlock.PART, QuiltBlock.Part.HEAD)));
+            add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1.0F))
+                    .when(notHead)
+                    .add(LootItem.lootTableItem(block)
+                            .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                    .include(Sewing.FABRIC_COLORS.get()))))));
+        }
+        for (Block block : new Block[] {Sewing.CURTAIN.get(), Sewing.RUG.get()}) {
+            add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1.0F))
+                    .add(LootItem.lootTableItem(block)
+                            .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                    .include(Sewing.FABRIC_COLORS.get()))))));
+        }
+    }
+
+    /**
+     * A whip drops itself. A grown hedge drops itself to shears or Silk Touch; otherwise its whip back and a stick or two, and,
+     * if it was ripe, some of its berries.
+     */
+    private void hedgerows() {
+        for (HedgeKind kind : HedgeKind.values()) {
+            HedgeBlock hedge = kind.hedge();
+            dropSelf(kind.whip());
+            LootItemCondition.Builder ripe = LootItemBlockStatePropertyCondition.hasBlockStateProperties(hedge)
+                    .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(HedgeBlock.AGE, HedgeBlock.RIPE));
+            add(hedge, createSilkTouchOrShearsDispatchTable(hedge, applyExplosionDecay(hedge, LootItem.lootTableItem(kind.whip())))
+                    .withPool(LootPool.lootPool().when(doesNotHaveShearsOrSilkTouchCondition())
+                            .add(applyExplosionDecay(hedge, LootItem.lootTableItem(Items.STICK)
+                                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F))))))
+                    .withPool(LootPool.lootPool().when(doesNotHaveShearsOrSilkTouchCondition()).when(ripe)
+                            .add(applyExplosionDecay(hedge, LootItem.lootTableItem(kind.ownBerries())
+                                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))))));
+        }
+    }
+
+    /** Neither shears nor Silk Touch on the tool. */
+    private LootItemCondition.Builder doesNotHaveShearsOrSilkTouchCondition() {
+        return HAS_SHEARS.or(hasSilkTouch()).invert();
     }
 }

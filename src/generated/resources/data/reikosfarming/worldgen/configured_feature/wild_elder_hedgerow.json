@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:hedgerow",
+  "config": {
+    "hedge": "reikosfarming:elder_hedge",
+    "length": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 7,
+      "min_inclusive": 3
+    }
+  }
+}

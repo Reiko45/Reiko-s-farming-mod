@@ -251,6 +251,10 @@ public final class AlmanacBook {
         // the Cold Frame, the other thing that wants glass over it.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bee_queens")) + 1, Component.translatable(KEY + "tools.wildflower_meadows"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.cold_frame")) + 1, Component.translatable(KEY + "tools.greenhouse_fruit"));
+        // The Sewing Table right after knitting, the other way to make things of cloth and yarn; hedgerows right after the scarecrow
+        // outfits, since the birds in a hedge keep the bugs off crops as a scarecrow does.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.knitting")) + 1, Component.translatable(KEY + "tools.sewing_table"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.scarecrow_outfits")) + 1, Component.translatable(KEY + "tools.hedgerows"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

@@ -15,6 +15,12 @@
     "reikosfarming:black_truffle": {
       "chance": 0.65
     },
+    "reikosfarming:blackthorn_hedge": {
+      "chance": 0.3
+    },
+    "reikosfarming:blackthorn_whip": {
+      "chance": 0.3
+    },
     "reikosfarming:brewers_yeast": {
       "chance": 0.3
     },
@@ -96,6 +102,18 @@
     "reikosfarming:dried_wormwood": {
       "chance": 0.3
     },
+    "reikosfarming:elder_hedge": {
+      "chance": 0.3
+    },
+    "reikosfarming:elder_whip": {
+      "chance": 0.3
+    },
+    "reikosfarming:elderberries": {
+      "chance": 0.3
+    },
+    "reikosfarming:elderflowers": {
+      "chance": 0.65
+    },
     "reikosfarming:emberroot": {
       "chance": 0.65
     },
@@ -137,6 +155,15 @@
     },
     "reikosfarming:grilled_mushrooms": {
       "chance": 0.85
+    },
+    "reikosfarming:haws": {
+      "chance": 0.3
+    },
+    "reikosfarming:hawthorn_hedge": {
+      "chance": 0.3
+    },
+    "reikosfarming:hawthorn_whip": {
+      "chance": 0.3
     },
     "reikosfarming:heather": {
       "chance": 0.65
@@ -301,6 +328,9 @@
       "chance": 0.3
     },
     "reikosfarming:shiny_sunroot_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:sloes": {
       "chance": 0.3
     },
     "reikosfarming:sorghum": {

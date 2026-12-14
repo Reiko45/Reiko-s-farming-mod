@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=east,open=false,shape=bottom": {
+      "model": "reikosfarming:block/curtain_closed",
+      "y": 90
+    },
+    "facing=east,open=false,shape=middle": {
+      "model": "reikosfarming:block/curtain_closed",
+      "y": 90
+    },
+    "facing=east,open=false,shape=single": {
+      "model": "reikosfarming:block/curtain_closed_top",
+      "y": 90
+    },
+    "facing=east,open=false,shape=top": {
+      "model": "reikosfarming:block/curtain_closed_top",
+      "y": 90
+    },
+    "facing=east,open=true,shape=bottom": {
+      "model": "reikosfarming:block/curtain_open",
+      "y": 90
+    },
+    "facing=east,open=true,shape=middle": {
+      "model": "reikosfarming:block/curtain_open",
+      "y": 90
+    },
+    "facing=east,open=true,shape=single": {
+      "model": "reikosfarming:block/curtain_open_top",
+      "y": 90
+    },
+    "facing=east,open=true,shape=top": {
+      "model": "reikosfarming:block/curtain_open_top",
+      "y": 90
+    },
+    "facing=north,open=false,shape=bottom": {
+      "model": "reikosfarming:block/curtain_closed"
+    },
+    "facing=north,open=false,shape=middle": {
+      "model": "reikosfarming:block/curtain_closed"
+    },
+    "facing=north,open=false,shape=single": {
+      "model": "reikosfarming:block/curtain_closed_top"
+    },
+    "facing=north,open=false,shape=top": {
+      "model": "reikosfarming:block/curtain_closed_top"
+    },
+    "facing=north,open=true,shape=bottom": {
+      "model": "reikosfarming:block/curtain_open"
+    },
+    "facing=north,open=true,shape=middle": {
+      "model": "reikosfarming:block/curtain_open"
+    },
+    "facing=north,open=true,shape=single": {
+      "model": "reikosfarming:block/curtain_open_top"
+    },
+    "facing=north,open=true,shape=top": {
+      "model": "reikosfarming:block/curtain_open_top"
+    },
+    "facing=south,open=false,shape=bottom": {
+      "model": "reikosfarming:block/curtain_closed",
+      "y": 180
+    },
+    "facing=south,open=false,shape=middle": {
+      "model": "reikosfarming:block/curtain_closed",
+      "y": 180
+    },
+    "facing=south,open=false,shape=single": {
+      "model": "reikosfarming:block/curtain_closed_top",
+      "y": 180
+    },
+    "facing=south,open=false,shape=top": {
+      "model": "reikosfarming:block/curtain_closed_top",
+      "y": 180
+    },
+    "facing=south,open=true,shape=bottom": {
+      "model": "reikosfarming:block/curtain_open",
+      "y": 180
+    },
+    "facing=south,open=true,shape=middle": {
+      "model": "reikosfarming:block/curtain_open",
+      "y": 180
+    },
+    "facing=south,open=true,shape=single": {
+      "model": "reikosfarming:block/curtain_open_top",
+      "y": 180
+    },
+    "facing=south,open=true,shape=top": {
+      "model": "reikosfarming:block/curtain_open_top",
+      "y": 180
+    },
+    "facing=west,open=false,shape=bottom": {
+      "model": "reikosfarming:block/curtain_closed",
+      "y": 270
+    },
+    "facing=west,open=false,shape=middle": {
+      "model": "reikosfarming:block/curtain_closed",
+      "y": 270
+    },
+    "facing=west,open=false,shape=single": {
+      "model": "reikosfarming:block/curtain_closed_top",
+      "y": 270
+    },
+    "facing=west,open=false,shape=top": {
+      "model": "reikosfarming:block/curtain_closed_top",
+      "y": 270
+    },
+    "facing=west,open=true,shape=bottom": {
+      "model": "reikosfarming:block/curtain_open",
+      "y": 270
+    },
+    "facing=west,open=true,shape=middle": {
+      "model": "reikosfarming:block/curtain_open",
+      "y": 270
+    },
+    "facing=west,open=true,shape=single": {
+      "model": "reikosfarming:block/curtain_open_top",
+      "y": 270
+    },
+    "facing=west,open=true,shape=top": {
+      "model": "reikosfarming:block/curtain_open_top",
+      "y": 270
+    }
+  }
+}

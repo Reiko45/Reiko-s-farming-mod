@@ -1,0 +1,148 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#main",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            3.0,
+            0.0,
+            13.0,
+            5.0
+          ]
+        },
+        "north": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            2.0,
+            0.0,
+            14.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            2.0,
+            0.0,
+            14.0,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#main",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#main",
+          "tintindex": 0,
+          "uv": [
+            3.0,
+            0.0,
+            13.0,
+            5.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        14,
+        5,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            2.0,
+            3.0,
+            14.0,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            3.0,
+            0.0,
+            13.0,
+            5.0
+          ]
+        },
+        "north": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            2.0,
+            0.0,
+            14.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            2.0,
+            0.0,
+            14.0,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            2.0,
+            3.0,
+            14.0,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "tintindex": 1,
+          "uv": [
+            3.0,
+            0.0,
+            13.0,
+            5.0
+          ]
+        }
+      },
+      "from": [
+        1.98,
+        -0.02,
+        2.98
+      ],
+      "to": [
+        14.02,
+        5.02,
+        13.02
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "main": "reikosfarming:block/quilt_striped_main",
+    "particle": "reikosfarming:block/quilt_striped_main",
+    "trim": "reikosfarming:block/quilt_striped_trim"
+  }
+}

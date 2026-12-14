@@ -596,6 +596,12 @@
     "reikosfarming:shiitake_log",
     "reikosfarming:oyster_log",
     "reikosfarming:strawberry_plant",
-    "reikosfarming:citrus_pot"
+    "reikosfarming:citrus_pot",
+    "reikosfarming:hawthorn_hedge",
+    "reikosfarming:blackthorn_hedge",
+    "reikosfarming:elder_hedge",
+    "reikosfarming:hawthorn_whip",
+    "reikosfarming:blackthorn_whip",
+    "reikosfarming:elder_whip"
   ]
 }

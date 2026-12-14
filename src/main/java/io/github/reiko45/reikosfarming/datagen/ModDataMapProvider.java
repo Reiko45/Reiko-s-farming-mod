@@ -79,6 +79,15 @@ public final class ModDataMapProvider extends DataMapProvider {
         }
         // Like a vanilla mushroom.
         compostables.add(MushroomFarm.BLACK_TRUFFLE, new Compostable(0.65F), false);
+        // Hedge whips and clipped hedges like saplings and leaves, their berries like sweet berries, elderflowers like a flower.
+        for (var kind : io.github.reiko45.reikosfarming.hedge.HedgeKind.values()) {
+            compostables.add(kind.whip().asItem().builtInRegistryHolder(), new Compostable(0.3F), false);
+            compostables.add(kind.hedge().asItem().builtInRegistryHolder(), new Compostable(0.3F), false);
+        }
+        compostables.add(io.github.reiko45.reikosfarming.hedge.Hedgerows.HAWS, new Compostable(0.3F), false);
+        compostables.add(io.github.reiko45.reikosfarming.hedge.Hedgerows.SLOES, new Compostable(0.3F), false);
+        compostables.add(io.github.reiko45.reikosfarming.hedge.Hedgerows.ELDERBERRIES, new Compostable(0.3F), false);
+        compostables.add(io.github.reiko45.reikosfarming.hedge.Hedgerows.ELDERFLOWERS, new Compostable(0.65F), false);
         // What's left in an Oil Press: rich stuff, like a baked potato.
         compostables.add(OilPressing.OIL_CAKE, new Compostable(0.85F), false);
         // Tea and coffee cuttings like saplings, fresh leaves and cherries like sweet berries, spent beans and leaves too.
@@ -237,12 +246,13 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(Items.MILK_BUCKET.builtInRegistryHolder(), new Drinks.Alcohol(-24), false)
                 .add(Dairy.GOAT_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false);
         // How warm clothes keep you against the cold: a Knit Cap, Scarf or Socks 1, a Sweater 2 (and 1 more for each knitted from
-        // llama yarn), and leather, which keeps out powder snow, 1 a piece.
+        // llama yarn), Farm Overalls 1, and leather, which keeps out powder snow, 1 a piece.
         builder(ColdWeather.WARMTH_MAP)
                 .add(Knitting.KNIT_CAP, new ColdWeather.Warmth(1), false)
                 .add(Knitting.SCARF, new ColdWeather.Warmth(1), false)
                 .add(Knitting.SWEATER, new ColdWeather.Warmth(2), false)
                 .add(Knitting.SOCKS, new ColdWeather.Warmth(1), false)
+                .add(io.github.reiko45.reikosfarming.sewing.Sewing.FARM_OVERALLS, new ColdWeather.Warmth(1), false)
                 .add(Items.LEATHER_HELMET.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
                 .add(Items.LEATHER_CHESTPLATE.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
                 .add(Items.LEATHER_LEGGINGS.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)

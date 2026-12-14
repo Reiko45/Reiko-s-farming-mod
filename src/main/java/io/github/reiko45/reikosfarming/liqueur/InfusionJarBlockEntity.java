@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
 import io.github.reiko45.reikosfarming.mushroom.MushroomCropBlock;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -102,7 +103,10 @@ public class InfusionJarBlockEntity extends BlockEntity {
             return Optional.empty();
         }
         InfusingRecipe.Input input = new InfusingRecipe.Input(getSpirit(), getFlavor(), getSweetener());
-        List<InfusingRecipe> matching = allRecipes().stream().map(RecipeHolder::value).filter(recipe -> recipe.matches(input, level)).toList();
+        // The narrowest match wins, so a liqueur of one spirit and one fruit (Sloe Gin) beats one of any spirit and any berry.
+        List<InfusingRecipe> matching = allRecipes().stream().map(RecipeHolder::value).filter(recipe -> recipe.matches(input, level))
+                .sorted(Comparator.comparingInt(recipe -> recipe.spirit().getItems().length + recipe.flavor().getItems().length))
+                .toList();
         return matching.stream().filter(recipe -> recipe.sweetener().isPresent()).findFirst().or(() -> matching.stream().findFirst());
     }
 
