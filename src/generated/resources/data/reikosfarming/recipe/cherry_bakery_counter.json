@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:glass_panes/colorless"
+    },
+    "P": {
+      "item": "minecraft:cherry_planks"
+    },
+    "S": {
+      "item": "minecraft:cherry_slab"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "G G",
+    "SPS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:cherry_bakery_counter"
+  }
+}

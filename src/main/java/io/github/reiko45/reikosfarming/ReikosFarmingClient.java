@@ -41,6 +41,7 @@ import io.github.reiko45.reikosfarming.client.ScytheClient;
 import io.github.reiko45.reikosfarming.client.SewingClient;
 import io.github.reiko45.reikosfarming.client.PapermakingClient;
 import io.github.reiko45.reikosfarming.client.FloristClient;
+import io.github.reiko45.reikosfarming.client.BakeShopClient;
 import io.github.reiko45.reikosfarming.client.KitchenClient;
 import io.github.reiko45.reikosfarming.client.DyeVatRenderer;
 import io.github.reiko45.reikosfarming.dyeing.DyeVatBlock;
@@ -254,6 +255,8 @@ public final class ReikosFarmingClient {
         FloristClient.register(modEventBus);
         // What leans on a Toaster Rack and what's piled on a Sandwich Board, and sandwiches striped in their fillings' colours.
         KitchenClient.register(modEventBus);
+        // Loaves, pies and pastries on Bread Shelves and in Bakery Counters.
+        BakeShopClient.register(modEventBus);
         // What lies on a Griddle, and pies and quiches in their fillings' colours.
         io.github.reiko45.reikosfarming.client.WorldBreadClient.register(modEventBus);
 

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:glass_panes/colorless"
+    },
+    "P": {
+      "item": "minecraft:crimson_planks"
+    },
+    "S": {
+      "item": "minecraft:crimson_slab"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "G G",
+    "SPS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:crimson_bakery_counter"
+  }
+}

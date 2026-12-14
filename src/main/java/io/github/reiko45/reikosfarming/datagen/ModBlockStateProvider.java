@@ -554,6 +554,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         ProofingModels.generate(this);
         // The Stone Hearth Oven, its pizzas and loaves, and the Bread Boxes.
         BreadModels.generate(this);
+        BakeShopModels.generate(this);
         // The Griddle, the Bamboo Steamer, the breads from around the world, and the pies and quiches.
         WorldBreadModels.generate(this);
         quailCage();

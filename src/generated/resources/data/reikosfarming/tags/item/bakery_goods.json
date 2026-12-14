@@ -1,0 +1,30 @@
+{
+  "values": [
+    "#reikosfarming:bread_box_goods",
+    "#c:toast",
+    "reikosfarming:croissant",
+    "reikosfarming:chocolate_croissant",
+    "reikosfarming:fruit_danish",
+    "reikosfarming:cheese_danish",
+    "reikosfarming:cinnamon_roll",
+    "reikosfarming:banana_bread",
+    "reikosfarming:honey_cake",
+    "reikosfarming:sandwich",
+    {
+      "id": "pamhc2foodextended:croissantitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cheesedanishitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cinnamonrollitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:softpretzelitem",
+      "required": false
+    }
+  ]
+}
