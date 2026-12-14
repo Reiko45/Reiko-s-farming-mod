@@ -1,0 +1,22 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:cornmeal"
+    },
+    {
+      "tag": "c:cornmeal"
+    },
+    {
+      "tag": "c:cheese"
+    },
+    {
+      "tag": "reikosfarming:hot_peppers"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:jalapeno_cornbread"
+  },
+  "time": 800
+}

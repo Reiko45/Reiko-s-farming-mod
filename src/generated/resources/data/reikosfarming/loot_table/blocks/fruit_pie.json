@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "reikosfarming:fruit_pie",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "bites": "0"
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "include": [
+                "reikosfarming:pie_filling"
+              ],
+              "source": "block_entity"
+            }
+          ],
+          "name": "reikosfarming:fruit_pie"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "reikosfarming:blocks/fruit_pie"
+}

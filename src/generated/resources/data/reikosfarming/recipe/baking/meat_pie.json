@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "item": "reikosfarming:raw_meat_pie"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:meat_pie"
+  },
+  "time": 1000
+}

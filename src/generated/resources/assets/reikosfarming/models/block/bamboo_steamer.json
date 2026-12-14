@@ -1,0 +1,275 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#bottom"
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            2.5,
+            0.0,
+            13.5,
+            8.0
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            2.5,
+            0.0,
+            13.5,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            2.5,
+            0.0,
+            13.5,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#bottom"
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            2.5,
+            0.0,
+            13.5,
+            8.0
+          ]
+        }
+      },
+      "from": [
+        2.5,
+        0,
+        2.5
+      ],
+      "to": [
+        13.5,
+        8,
+        13.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bottom"
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            4.5,
+            0.0,
+            11.5,
+            8.0
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#bottom"
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            4.5,
+            0.0,
+            11.5,
+            8.0
+          ]
+        }
+      },
+      "from": [
+        1,
+        0,
+        4.5
+      ],
+      "to": [
+        15,
+        8,
+        11.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bottom"
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            8.0
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            4.5,
+            0.0,
+            11.5,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            4.5,
+            0.0,
+            11.5,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#bottom"
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            8.0
+          ]
+        }
+      },
+      "from": [
+        4.5,
+        0,
+        1
+      ],
+      "to": [
+        11.5,
+        8,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bottom"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#bottom"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        2.5,
+        8,
+        2.5
+      ],
+      "to": [
+        13.5,
+        16,
+        13.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bottom"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#bottom"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        1,
+        8,
+        4.5
+      ],
+      "to": [
+        15,
+        16,
+        11.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bottom"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#bottom"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        4.5,
+        8,
+        1
+      ],
+      "to": [
+        11.5,
+        16,
+        15
+      ]
+    }
+  ],
+  "textures": {
+    "bottom": "reikosfarming:block/bamboo_steamer_bottom",
+    "particle": "reikosfarming:block/bamboo_steamer_side",
+    "side": "reikosfarming:block/bamboo_steamer_side",
+    "top": "reikosfarming:block/bamboo_steamer_top"
+  }
+}

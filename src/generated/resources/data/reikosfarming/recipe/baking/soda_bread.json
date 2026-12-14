@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "item": "reikosfarming:soda_bread_dough"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:soda_bread"
+  },
+  "time": 800
+}

@@ -1,0 +1,25 @@
+{
+  "type": "reikosfarming:filled_pie",
+  "category": "misc",
+  "filling": {
+    "tag": "reikosfarming:quiche_fillings"
+  },
+  "ingredients": [
+    {
+      "tag": "reikosfarming:pie_crusts"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "tag": "c:cheese"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:raw_quiche"
+  }
+}

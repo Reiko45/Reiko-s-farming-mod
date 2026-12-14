@@ -25,6 +25,17 @@
     "reikosfarming:country_loaf",
     "reikosfarming:sourdough_boule",
     "reikosfarming:herb_fougasse",
-    "reikosfarming:garlic_bread"
+    "reikosfarming:garlic_bread",
+    "reikosfarming:corn_tortilla",
+    "reikosfarming:flour_tortilla",
+    "reikosfarming:steamed_bun",
+    "reikosfarming:challah",
+    "reikosfarming:soda_bread",
+    "reikosfarming:soda_farl",
+    "reikosfarming:honey_cornbread",
+    "reikosfarming:jalapeno_cornbread",
+    "reikosfarming:corn_muffin",
+    "reikosfarming:johnnycake",
+    "reikosfarming:crumpet"
   ]
 }

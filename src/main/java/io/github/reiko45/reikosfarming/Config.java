@@ -1401,6 +1401,11 @@ public final class Config {
                     "HarvestCraft 2 Crops. 0 turns it off.")
             .defineInRange("wildChickpeaGarlicChance", 0.03, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue STEAMER_WATER_USE = BUILDER
+            .comment("Things a Bamboo Steamer steams for each level of water boiled away from the cauldron under it. 0 means steaming",
+                    "never uses the water up.")
+            .defineInRange("steamerWaterUse", 16, 0, 10000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

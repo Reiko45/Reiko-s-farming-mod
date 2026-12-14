@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:hearth_baking",
+  "ingredient": {
+    "item": "reikosfarming:raw_fruit_pie"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:fruit_pie"
+  },
+  "time": 700
+}
