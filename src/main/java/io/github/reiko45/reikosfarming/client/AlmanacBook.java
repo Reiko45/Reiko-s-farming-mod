@@ -298,6 +298,10 @@ public final class AlmanacBook {
         // their flours; the other styles of bread right after the Sourdough Starter, the last of the Bakery Oven's pages.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_wheel")) + 1, Component.translatable(KEY + "tools.grain_flours"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.sourdough")) + 1, Component.translatable(KEY + "tools.bread_styles"));
+        // The Stone Hearth Oven right after the Bakery Oven, the other oven, and the Bread Box right after the Pantry Shelves,
+        // the other place to keep food by.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.bakery_oven")) + 1, Component.translatable(KEY + "tools.stone_hearth_oven"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.pantry_shelf")) + 1, Component.translatable(KEY + "tools.bread_box"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

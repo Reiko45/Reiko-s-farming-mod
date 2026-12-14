@@ -1,0 +1,12 @@
+{
+  "type": "reikosfarming:hearth_baking",
+  "heat": "warm",
+  "ingredient": {
+    "item": "minecraft:potato"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:baked_potato"
+  },
+  "time": 400
+}

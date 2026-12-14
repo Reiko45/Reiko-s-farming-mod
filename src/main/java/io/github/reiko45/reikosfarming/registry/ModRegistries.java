@@ -56,6 +56,8 @@ import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.sourdough.Sourdough;
 import io.github.reiko45.reikosfarming.grain.Grains;
 import io.github.reiko45.reikosfarming.breadstyle.BreadStyles;
+import io.github.reiko45.reikosfarming.hearth.Hearth;
+import io.github.reiko45.reikosfarming.breadbox.BreadBoxes;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import com.google.common.collect.ImmutableSet;
@@ -826,6 +828,12 @@ public final class ModRegistries {
         // and Drip Line right after the Water Tower, with the rest of the irrigation.
         items.add(items.indexOf(RotaryTillers.ITEM) + 1, ManureSpreaders.ITEM);
         items.addAll(items.indexOf(WaterTowers.STAND_ITEM) + 1, DripIrrigation.ITEMS);
+        // The Stone Hearth Oven and its Bread Peel right after the Bakery Oven, the Bread Boxes right after the Pantry Shelves, and
+        // the hearth's doughs, loaves and pizzas, then stale bread and what it makes, right after the sourdough goods.
+        items.addAll(items.indexOf(Bakery.BAKERY_OVEN_ITEM) + 1, Hearth.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Pantry.BLOCK_ITEMS.get(Pantry.BLOCK_ITEMS.size() - 1)) + 1, BreadBoxes.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Sourdough.GOODS.get(Sourdough.GOODS.size() - 1)) + 1, Hearth.goods());
+        items.addAll(items.indexOf(Hearth.goods().get(Hearth.goods().size() - 1)) + 1, BreadBoxes.GOODS);
         // Rye, Barley, Oat and Spelt Flour right after the mill's Flour, the grains at the end with the other crops, and the grain
         // breads and the other styles of bread right after the sourdough goods: all from the Bakery Oven.
         items.addAll(items.indexOf(Milling.FLOUR) + 1, Grains.FLOURS);
@@ -954,6 +962,8 @@ public final class ModRegistries {
         Sourdough.register(modEventBus);
         Grains.register(modEventBus);
         BreadStyles.bootstrap();
+        Hearth.register(modEventBus);
+        BreadBoxes.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

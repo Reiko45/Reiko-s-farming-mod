@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:hearth_baking",
+  "ingredient": {
+    "tag": "c:dough"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:country_loaf"
+  }
+}

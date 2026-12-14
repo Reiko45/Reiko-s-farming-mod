@@ -279,6 +279,11 @@ public final class GrainBreadTests {
             boolean loaf = BreadStyles.LOAVES.contains(bread);
             helper.assertTrue(stack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "bread"))) == loaf,
                     bread.getId() + (loaf ? " is a loaf for sandwiches" : " isn't a loaf"));
+            // All of them keep in a Bread Box, and all go stale but the Oatcakes.
+            boolean keeps = bread == BreadStyles.OATCAKE;
+            helper.assertTrue(stack.is(io.github.reiko45.reikosfarming.breadbox.BreadBoxes.BREAD_BOX_GOODS), bread.getId() + " goes in a Bread Box");
+            helper.assertTrue(io.github.reiko45.reikosfarming.breadbox.Staleness.goesStale(stack) != keeps,
+                    bread.getId() + (keeps ? " keeps" : " goes stale"));
         }
         helper.succeed();
     }

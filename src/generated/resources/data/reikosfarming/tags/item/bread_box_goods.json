@@ -1,0 +1,15 @@
+{
+  "values": [
+    "#reikosfarming:goes_stale",
+    "#c:bread",
+    "#c:foods/cookie",
+    "reikosfarming:stale_bread",
+    "reikosfarming:croutons",
+    "reikosfarming:breadcrumbs",
+    "reikosfarming:bread_pudding",
+    "minecraft:pumpkin_pie",
+    "minecraft:cake",
+    "reikosfarming:apple_pie",
+    "reikosfarming:sweet_berry_pie"
+  ]
+}

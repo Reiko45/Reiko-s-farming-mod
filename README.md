@@ -846,6 +846,8 @@ bakes from them and from plain dough.
 - The loaves (rye, pumpernickel, oat, spelt, baguette, ciabatta, brioche) are in `c:bread`, so
   HarvestCraft's toast and sandwiches and [kvass](#kombucha-and-kvass) take them. Every one of
   these breads is in `c:foods/bread`.
+- They all keep in a Bread Box and go stale outside one, but for the Oatcakes, which keep anywhere
+  (`reikosfarming:never_stale`).
 
 ### Milking Machine
 

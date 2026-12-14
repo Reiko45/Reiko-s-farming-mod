@@ -364,6 +364,8 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         winery();
         fortifiedWines();
         knitting();
+        // The Stone Hearth Oven and the Bread Boxes.
+        BreadTags.items(this::tag);
     }
 
     /**
@@ -1475,6 +1477,8 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         io.github.reiko45.reikosfarming.breadstyle.BreadStyles.GOODS.forEach(item -> bread.add(item.get()));
         var hcBread = tag(common("bread"));
         io.github.reiko45.reikosfarming.breadstyle.BreadStyles.LOAVES.forEach(loaf -> hcBread.add(loaf.get()));
+        // Every one goes stale through c:foods/bread but the Oatcakes: dry, hard biscuits that keep, like crackers.
+        tag(io.github.reiko45.reikosfarming.breadbox.BreadBoxes.NEVER_STALE).add(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.OATCAKE.get());
         tag(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.BAKING_HONEYS).add(Items.HONEY_BOTTLE).addOptionalTag(common("honey").location());
         tag(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.FOCACCIA_HERBS).addOptionalTag(common("herbs/rosemary").location())
                 .addOptionalTag(common("herbs/thyme").location()).addOptionalTag(common("herbs/basil").location());

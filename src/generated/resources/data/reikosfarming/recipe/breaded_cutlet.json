@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "minecraft:porkchop"
+      },
+      {
+        "item": "minecraft:chicken"
+      }
+    ],
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "reikosfarming:breadcrumbs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:breaded_cutlet"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "reikosfarming:hearth_baking",
+  "heat": "searing",
+  "ingredient": {
+    "item": "reikosfarming:raw_hot_pepper_pizza"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:hot_pepper_pizza"
+  },
+  "time": 200
+}

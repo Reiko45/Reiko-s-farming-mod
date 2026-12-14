@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "R": {
+      "tag": "c:rods/wooden"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    " SS",
+    " SS",
+    "R  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:bread_peel"
+  }
+}
