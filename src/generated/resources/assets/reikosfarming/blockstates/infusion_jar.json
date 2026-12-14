@@ -165,6 +165,21 @@
     "color=pale_green,fill=4": {
       "model": "reikosfarming:block/infusion_jar_fill4"
     },
+    "color=plum,fill=0": {
+      "model": "reikosfarming:block/infusion_jar"
+    },
+    "color=plum,fill=1": {
+      "model": "reikosfarming:block/infusion_jar_fill1"
+    },
+    "color=plum,fill=2": {
+      "model": "reikosfarming:block/infusion_jar_fill2"
+    },
+    "color=plum,fill=3": {
+      "model": "reikosfarming:block/infusion_jar_fill3"
+    },
+    "color=plum,fill=4": {
+      "model": "reikosfarming:block/infusion_jar_fill4"
+    },
     "color=red,fill=0": {
       "model": "reikosfarming:block/infusion_jar"
     },

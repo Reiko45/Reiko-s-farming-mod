@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.disease;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.feature.Scarecrows;
+import io.github.reiko45.reikosfarming.hedge.HedgeBirds;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.soil.RichSoil;
 import io.github.reiko45.reikosfarming.tags.ModTags;
@@ -126,7 +127,7 @@ public final class CropDiseases {
                 || RichSoil.keepsCropHealthy(level, pos)) {
             return false;
         }
-        if (affliction == Affliction.PESTS && Scarecrows.keepsPestsAway(level, pos)) {
+        if (affliction == Affliction.PESTS && (Scarecrows.keepsPestsAway(level, pos) || HedgeBirds.eatBugs(level, pos, level.getRandom()))) {
             return false;
         }
         LevelChunk chunk = level.getChunkAt(pos);
@@ -208,6 +209,12 @@ public final class CropDiseases {
         }
         if (affliction == Affliction.PESTS && Scarecrows.keepsPestsAway(level, pos)) {
             // A scarecrow in a Pest Poncho was set up nearby since: the bugs leave, and the crop grows on.
+            forget(level, pos);
+            level.sendParticles(ParticleTypes.POOF, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, 3, 0.2, 0.2, 0.2, 0.0);
+            return false;
+        }
+        if (affliction == Affliction.PESTS && HedgeBirds.eatBugs(level, pos, random)) {
+            // Birds from a hedgerow nearby pick the bugs off, and the crop grows on.
             forget(level, pos);
             level.sendParticles(ParticleTypes.POOF, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, 3, 0.2, 0.2, 0.2, 0.0);
             return false;

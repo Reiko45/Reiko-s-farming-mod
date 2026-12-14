@@ -1,0 +1,61 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#cloth",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            14.0,
+            16.0,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#cloth",
+          "tintindex": 0,
+          "uv": [
+            14.0,
+            0.0,
+            15.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#cloth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#cloth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#cloth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#cloth",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        0,
+        14
+      ],
+      "to": [
+        16,
+        16,
+        15
+      ]
+    }
+  ],
+  "textures": {
+    "cloth": "reikosfarming:block/curtain",
+    "gathered": "reikosfarming:block/curtain_gathered",
+    "particle": "reikosfarming:block/curtain",
+    "rod": "reikosfarming:block/curtain_rod"
+  }
+}

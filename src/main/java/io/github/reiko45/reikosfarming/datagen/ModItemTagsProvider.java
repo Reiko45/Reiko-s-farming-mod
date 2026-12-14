@@ -755,6 +755,50 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         grainSpirits();
         kombuchaAndKvass();
         mushroomLogsSunflowersPeanuts();
+        sewing();
+        hedgerows();
+    }
+
+    /**
+     * What the Sewing Table sews with (any string or yarn), the quilts, and the Farm Overalls: leg armour that dyes in the crafting
+     * grid like leather.
+     */
+    private void sewing() {
+        tag(io.github.reiko45.reikosfarming.sewing.Sewing.SEWING_THREAD).addTag(Tags.Items.STRINGS).addTag(Knitting.YARN);
+        var quilts = tag(io.github.reiko45.reikosfarming.sewing.Sewing.QUILTS);
+        io.github.reiko45.reikosfarming.sewing.Sewing.QUILT_BLOCKS.forEach(quilt -> quilts.add(quilt.get().asItem()));
+        tag(ItemTags.DYEABLE).add(io.github.reiko45.reikosfarming.sewing.Sewing.FARM_OVERALLS.get());
+        tag(ItemTags.LEG_ARMOR).add(io.github.reiko45.reikosfarming.sewing.Sewing.FARM_OVERALLS.get());
+    }
+
+    /**
+     * Hedge whips; haws, sloes and elderberries as berries and fruit (elderberries join HarvestCraft's elderberry tags, so its
+     * jellies, juices and smoothies take them); sloes flavour Sloe Gin; and Sloe Gin is a liqueur and the cordial a drink.
+     */
+    private void hedgerows() {
+        var whips = tag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HEDGE_WHIPS);
+        io.github.reiko45.reikosfarming.hedge.Hedgerows.whips().forEach(whip -> whips.add(whip.asItem()));
+        Item haws = io.github.reiko45.reikosfarming.hedge.Hedgerows.HAWS.get();
+        Item sloes = io.github.reiko45.reikosfarming.hedge.Hedgerows.SLOES.get();
+        Item elderberries = io.github.reiko45.reikosfarming.hedge.Hedgerows.ELDERBERRIES.get();
+        tag(common("berries/hawthorn")).add(haws);
+        tag(common("berries/sloe")).add(sloes);
+        var elderberry = ModTags.Items.crop("elderberry");
+        tag(elderberry).add(elderberries);
+        tag(Tags.Items.CROPS).addTag(elderberry);
+        tag(ModTags.Items.fruit("elderberry")).add(elderberries);
+        tag(common("berries/elderberry")).add(elderberries);
+        for (Item berry : new Item[] {haws, sloes, elderberries}) {
+            tag(ModTags.Items.FRUITS).add(berry);
+            tag(ModTags.Items.BERRIES).add(berry);
+            tag(Tags.Items.FOODS_BERRY).add(berry);
+        }
+        tag(io.github.reiko45.reikosfarming.hedge.Hedgerows.SLOE_GIN_FLAVORS).addTag(common("berries/sloe"));
+        tag(Liqueurs.LIQUEURS).add(io.github.reiko45.reikosfarming.hedge.Hedgerows.SLOE_GIN.get());
+        Item cordial = io.github.reiko45.reikosfarming.hedge.Hedgerows.ELDERFLOWER_CORDIAL.get();
+        tag(Tags.Items.DRINKS).add(cordial);
+        tag(IceHouse.CHILLABLE_DRINKS).add(cordial);
+        tag(ModTags.Items.CRATE_STORABLE).add(io.github.reiko45.reikosfarming.hedge.Hedgerows.ELDERFLOWERS.get());
     }
 
     /**

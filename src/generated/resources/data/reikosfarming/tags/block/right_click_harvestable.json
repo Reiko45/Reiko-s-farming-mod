@@ -403,6 +403,9 @@
     "reikosfarming:wormwood_plant",
     "reikosfarming:mulberry_bush",
     "reikosfarming:shiitake_log",
-    "reikosfarming:oyster_log"
+    "reikosfarming:oyster_log",
+    "reikosfarming:hawthorn_hedge",
+    "reikosfarming:blackthorn_hedge",
+    "reikosfarming:elder_hedge"
   ]
 }

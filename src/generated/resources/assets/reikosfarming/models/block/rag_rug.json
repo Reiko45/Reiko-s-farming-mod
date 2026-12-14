@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#rug",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#rug",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "reikosfarming:block/rag_rug",
+    "rug": "reikosfarming:block/rag_rug"
+  }
+}

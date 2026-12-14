@@ -46,6 +46,9 @@ import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.liqueur.InfusingRecipe;
 import io.github.reiko45.reikosfarming.liqueur.LiqueurColor;
+import io.github.reiko45.reikosfarming.sewing.Sewing;
+import io.github.reiko45.reikosfarming.sewing.SewingRecipe;
+import io.github.reiko45.reikosfarming.hedge.Hedgerows;
 import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.dyeing.DyePlant;
@@ -718,6 +721,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         kombuchaAndKvass(output);
         knitting(output);
         mushroomLogsSunflowersPeanuts(output);
+        sewing(output);
+        hedgerows(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -727,6 +732,55 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('S', Tags.Items.STRINGS)
                 .define('L', Tags.Items.LEATHERS)
                 .unlockedBy("has_leather", has(Tags.Items.LEATHERS))
+                .save(output);
+    }
+
+    /**
+     * The Sewing Table, and what it sews from cloth (any of {@code #reikosfarming:cloth}, dyed or plain) and thread (string or
+     * yarn): quilts in two colours of cloth, curtains, rag rugs and Farm Overalls. What's sewn takes the colours of its cloth (see
+     * {@link SewingRecipe#colored}).
+     */
+    private static void sewing(RecipeOutput output) {
+        // A treadle sewing machine: an iron machine threaded with string, on a plank table with stick legs.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Sewing.SEWING_TABLE_ITEM.get())
+                .pattern("ISI")
+                .pattern("PPP")
+                .pattern("R R")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('S', Tags.Items.STRINGS)
+                .define('P', ItemTags.PLANKS)
+                .define('R', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_cloth", has(Textiles.CLOTH_TAG))
+                .save(output);
+        Ingredient cloth = Ingredient.of(Textiles.CLOTH_TAG);
+        Ingredient thread = Ingredient.of(Sewing.SEWING_THREAD);
+        // A quilt: two cloth for the ground, two for the patches (from the trim slot, or the same cloth), two thread.
+        for (var quilt : Sewing.QUILT_BLOCKS) {
+            sew(output, quilt.getId().getPath(), cloth, 2, 2, thread, 2, new ItemStack(quilt.get()));
+        }
+        sew(output, "curtain", cloth, 2, 0, thread, 1, new ItemStack(Sewing.CURTAIN_ITEM.get(), 2));
+        sew(output, "rag_rug", cloth, 1, 1, thread, 1, new ItemStack(Sewing.RUG_ITEM.get(), 4));
+        sew(output, "farm_overalls", cloth, 4, 0, thread, 2, new ItemStack(Sewing.FARM_OVERALLS.get()));
+    }
+
+    private static void sew(RecipeOutput output, String name, Ingredient cloth, int clothCount, int trimCount, Ingredient thread,
+            int threadCount, ItemStack result) {
+        output.accept(ReikosFarming.id("sewing/" + name), new SewingRecipe(cloth, clothCount, trimCount, thread, threadCount, result), null);
+    }
+
+    /**
+     * What hedges give: Sloe Gin (sloes steeped in gin with sugar, in an Infusion Jar) and Elderflower Cordial (elderflowers and
+     * sugar in water, bottled).
+     */
+    private static void hedgerows(RecipeOutput output) {
+        infuse(output, "sloe_gin", Ingredient.of(commonTag("drinks/gin")), Hedgerows.SLOE_GIN_FLAVORS,
+                Ingredient.of(Liqueurs.LIQUEUR_SWEETENERS), LiqueurColor.PLUM, Hedgerows.SLOE_GIN.get());
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Hedgerows.ELDERFLOWER_CORDIAL.get(), 3)
+                .requires(Hedgerows.ELDERFLOWERS.get(), 3)
+                .requires(Items.SUGAR)
+                .requires(Items.WATER_BUCKET)
+                .requires(Items.GLASS_BOTTLE, 3)
+                .unlockedBy("has_elderflowers", has(Hedgerows.ELDERFLOWERS.get()))
                 .save(output);
     }
 

@@ -67,6 +67,8 @@
     "reikosfarming:koji_tray",
     "reikosfarming:corn_crib",
     "reikosfarming:shiitake_log",
-    "reikosfarming:oyster_log"
+    "reikosfarming:oyster_log",
+    "reikosfarming:sewing_table",
+    "#reikosfarming:hedges"
   ]
 }

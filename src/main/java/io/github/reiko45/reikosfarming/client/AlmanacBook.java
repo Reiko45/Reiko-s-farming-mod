@@ -247,6 +247,10 @@ public final class AlmanacBook {
         // The scythes right after the sickles, and the tractor's Snow Plow right after the Front Loader, the other tool for its nose.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.sickles")) + 1, Component.translatable(KEY + "tools.scythes"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.front_loader")) + 1, Component.translatable(KEY + "tools.snow_plow"));
+        // The Sewing Table right after knitting, the other way to make things of cloth and yarn; hedgerows right after the scarecrow
+        // outfits, since the birds in a hedge keep the bugs off crops as a scarecrow does.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.knitting")) + 1, Component.translatable(KEY + "tools.sewing_table"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.scarecrow_outfits")) + 1, Component.translatable(KEY + "tools.hedgerows"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
