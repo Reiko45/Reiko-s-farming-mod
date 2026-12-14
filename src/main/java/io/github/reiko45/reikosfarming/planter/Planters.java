@@ -61,6 +61,7 @@ public final class Planters {
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .strength(1.25F, 4.2F)
                     .sound(SoundType.DECORATED_POT)
+                    .noOcclusion()
                     .requiresCorrectToolForDrops()));
     public static final DeferredItem<BlockItem> TERRACOTTA_PLANTER_ITEM = ModRegistries.ITEMS.registerSimpleBlockItem(TERRACOTTA_PLANTER);
 

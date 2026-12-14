@@ -118,6 +118,7 @@ src/main/java/io/github/reiko45/reikosfarming/
                               (MeadowSurvey.java) and flavoured honey (mixin/BeehiveBlockMixin.java for beehives)
   fruit/                      greenhouse fruit: the Strawberry Plant, the Citrus Pot and its trees, and how they grow
                               indoors and out (GreenhouseFruits.java); melons and cantaloupes are vines in vineyard/
+  planter/                    Window Boxes (how they hang, stand and join) and Planters, and the kitchen herbs
   pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
   fishfarm/                   carp and trout, their fry and fry buckets, and Fish Food
   butchery/                   the Butchery Block, the Cleaver, the butchering recipe type and the cuts of meat
@@ -125,6 +126,8 @@ src/main/java/io/github/reiko45/reikosfarming/
                               (client/SmokehouseRenderer.java draws what hangs inside)
   coop/                       the chicken coop: the Nesting Box hens lay in (mixin/ChickenMixin.java) and the
                               Incubator, with its reikosfarming:hatches_into data map
+  quail/                      quail, Live Quail, Quail Eggs and the Quail Cage (client/QuailCageRenderer.java draws the
+                              birds, eggs and seeds inside)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -1501,6 +1504,27 @@ biomes. Right-click a growing plant with an empty hand to see how it's getting o
   strawberries, cantaloupes and (with Trees) citrus fruit are picked instead of this mod's; lemons
   and limes of either mod go in cocktails.
 
+### Window boxes, planters and kitchen herbs
+
+**Window Boxes** and **Planters** in all eleven woods, and a **Terracotta Planter**, for growing on
+walls, sills and balconies.
+
+- A window box hangs on the wall it's placed against, stands on the floor on little feet, or sits
+  over a fence, wall or iron bars (block tag `reikosfarming:planter_railings`). Boxes side by side
+  join into one long box. Recipe: planks, dirt and planks over two iron nuggets, for two.
+- Plant herbs, flowers, crops or berry bushes straight into the soil: no hoe and no water needed, it
+  stays moist. Saplings, nether wart, azaleas and bamboo shoots don't take (block tag
+  `reikosfarming:not_for_planters`; `reikosfarming:planter_plants` lets others in).
+- Five **kitchen herbs** grow on farmland like any crop, and twice as fast in a box or planter
+  (`planterHerbBonus`): **Basil**, **Mint**, **Parsley**, **Rosemary** and **Thyme**. Their seeds turn
+  up in wild grass where each likes to grow (`wildHerbChance`, biome tags
+  `reikosfarming:wild_<herb>_biomes`), and wandering traders sell four for an emerald. Ripe mint creeps
+  into an empty box or planter right beside it (`mintSpreads`).
+- In the kitchen: **Mint Tea** (in HarvestCraft's pot when Food Core is there), **Pesto** (basil,
+  cooking oil and cheese) and **Pesto Pasta**, **Herb Butter** (butter and any two herbs), and the
+  **Mint Julep** and **Mojito** at the Bar Counter. Herbs dry on a Drying Rack and are in
+  `c:herbs/<herb>`, `c:crops/<herb>` and `reikosfarming:fresh_herbs`.
+
 ### Bamboo grove
 
 Vanilla bamboo, grown into a grove for shoots, poles and garden gear.
@@ -1881,6 +1905,30 @@ Geese are farm animals that guard their patch and give down for pillows and warm
   Right-click a bed with a pillow to put it at the head (sneak with an empty hand to take it back),
   under or over a quilt. Waking up on one in the morning gives **Well Rested** (a little faster
   digging and walking) for `pillowRestTime`. Put down on the floor, a pillow is a cushion.
+
+### Quail
+
+Quail are small game birds kept in cages for lots of tiny eggs.
+
+- Coveys live in plains, meadows and savannas (biome tag `reikosfarming:spawns_quail`), in speckled
+  brown and now and then golden, tuxedo or white. They breed on seeds (`reikosfarming:quail_food`),
+  and chicks take after a parent.
+- A wild quail is shy and scurries off from anyone without seeds in hand. Feed it and it's tame for
+  good (hatched, bred and spawn-egg quail are tame already). Right-click a tame quail with an empty
+  hand to pick it up as a **Live Quail**, and right-click the ground to set it down again.
+- A quail lays a **Quail Egg** every 2.5 to 5 minutes (`quailEggTime`), about twice as often as a hen,
+  into a Nesting Box nearby or on the ground. Animal care applies (happy quail lay two, sick ones
+  none), and Farm Dogs herd them.
+- **Quail Cage** (wooden slabs, iron bars, wheat and planks): right-click with a Live Quail to put it
+  in (four fit, `quailCageCapacity`) and with seeds to fill its feeder (64). Each grown quail eats a
+  seed per egg and lays onto the tray (32 eggs). Right-click with an empty hand to collect them, or
+  sneak to take a quail back out. Hoppers above or beside fill the feeder with seeds, hoppers below
+  take the eggs, and comparators read the tray. Chicks grow up inside. Cages stack, and a broken one
+  lets its quail out.
+- Quail Eggs count as eggs (`c:eggs`, `c:egg`) and hatch into chicks in an Incubator. Boil them,
+  pickle the boiled ones in brine in a Fermentation Crock, or devil three with parsley. Raw Quail
+  roasts into Roast Quail, and roast quail with rosemary and thyme makes Herb-Roasted Quail.
+  HarvestCraft 2 has no quail, so raw quail is in `c:rawmeats` for its recipes.
 
 ### Crossbreeding and hybrid crops
 

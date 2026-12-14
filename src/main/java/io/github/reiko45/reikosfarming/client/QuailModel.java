@@ -56,7 +56,7 @@ public class QuailModel extends HierarchicalModel<QuailEntity> {
                         .texOffs(36, 0).addBox(-0.5F, -1.8F, -3.0F, 1.0F, 1.0F, 1.0F),
                 PartPose.offset(0.0F, HEAD_Y, HEAD_Z));
         root.addOrReplaceChild("body", CubeListBuilder.create()
-                        .texOffs(0, 0).addBox(-2.5F, -2.0F, -3.5F, 5.0F, 4.0F, 7.0F),
+                        .texOffs(0, 0).addBox(-2.5F, -2.5F, -3.0F, 5.0F, 5.0F, 6.0F),
                 PartPose.offset(0.0F, BODY_Y, 0.0F));
         root.addOrReplaceChild("tail", CubeListBuilder.create()
                         .texOffs(24, 8).addBox(-1.5F, -0.5F, 0.0F, 3.0F, 1.0F, 2.0F),

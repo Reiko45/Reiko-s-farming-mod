@@ -34,7 +34,7 @@ public class QuailCageRenderer implements BlockEntityRenderer<QuailCageBlockEnti
     private static final float ADULT_SCALE = 0.55F;
     private static final float CHICK_SCALE = 0.3F;
     /** How many eggs show in the tray at most. */
-    private static final int TRAY_EGGS = 7;
+    private static final int TRAY_EGGS = 5;
     private static final ItemStack EGG = new ItemStack(Quails.QUAIL_EGG.get());
     private static final ItemStack SEEDS = new ItemStack(Items.WHEAT_SEEDS);
 
@@ -69,10 +69,12 @@ public class QuailCageRenderer implements BlockEntityRenderer<QuailCageBlockEnti
         int eggs = Math.min(TRAY_EGGS, cage.eggCount());
         for (int i = 0; i < eggs; i++) {
             pose.pushPose();
-            pose.translate((2.5F + i * 1.85F) / 16.0F, 2.15F / 16.0F, 1.6F / 16.0F);
-            pose.mulPose(Axis.XP.rotationDegrees(90.0F));
-            pose.mulPose(Axis.ZP.rotationDegrees(i * 47.0F % 60.0F - 30.0F));
-            pose.scale(0.2F, 0.2F, 0.2F);
+            // Each egg stands in the tray leaning back a little, so they show over its lip from the front.
+            pose.translate((3.0F + i * 2.5F) / 16.0F, 3.0F / 16.0F, 1.9F / 16.0F);
+            pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+            pose.mulPose(Axis.XP.rotationDegrees(-25.0F));
+            pose.mulPose(Axis.ZP.rotationDegrees(i * 47.0F % 30.0F - 15.0F));
+            pose.scale(0.22F, 0.22F, 0.22F);
             itemRenderer.renderStatic(EGG, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                     cage.getLevel(), seed + i);
             pose.popPose();
