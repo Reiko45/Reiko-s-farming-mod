@@ -564,11 +564,12 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Brewing.BLACK_MALTS).add(Brewing.BLACK_MALT.get());
         tag(Brewing.WHEAT_MALTS).add(Brewing.WHEAT_MALT.get());
         tag(Brewing.YEASTS_TAG).add(Brewing.BREWERS_YEAST.get(), Brewing.LAGER_YEAST.get());
-        // Wheat sprouts for malt, and so do HarvestCraft's barley, oats and rye.
+        // Wheat sprouts for malt, and so do barley, oats, rye and spelt (this mod's and HarvestCraft's).
         tag(Brewing.MALTING_GRAINS).addTag(Tags.Items.CROPS_WHEAT)
                 .addOptionalTag(ModTags.Items.crop("barley").location())
                 .addOptionalTag(ModTags.Items.crop("oats").location())
-                .addOptionalTag(ModTags.Items.crop("rye").location());
+                .addOptionalTag(ModTags.Items.crop("rye").location())
+                .addOptionalTag(ModTags.Items.crop("spelt").location());
         // Every beer is in this mod's ales and beers, and in a shared drink tag of its own style; c:drinks/beer holds them all.
         var ales = tag(Brewing.ALES).add(Brewing.ALE.get(), Brewing.AGED_ALE.get());
         Brewing.BEERS.forEach(beer -> ales.add(beer.get()));
@@ -769,6 +770,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         meadowsAndGreenhouseFruit();
         hempAndBamboo();
         culturedDairyAndSourdough();
+        grainsAndBreads();
         fishFarming();
         butchery();
         sewing();
@@ -1155,7 +1157,8 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(HayBaling.BALED_CROPS).addTag(Tags.Items.CROPS_WHEAT)
                 .addOptionalTag(ModTags.Items.crop("barley").location())
                 .addOptionalTag(ModTags.Items.crop("oats").location())
-                .addOptionalTag(ModTags.Items.crop("rye").location());
+                .addOptionalTag(ModTags.Items.crop("rye").location())
+                .addOptionalTag(ModTags.Items.crop("spelt").location());
         // What a Horse Stall's manger takes, besides hay bales: Animal Feed and wheat, a meal each.
         tag(Stables.MANGER_FOOD).add(ModRegistries.ANIMAL_FEED.get()).addTag(Tags.Items.CROPS_WHEAT).addTag(HayBaling.HAY_BALES);
     }
@@ -1434,6 +1437,47 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
             hcBread.add(loaf.get());
         });
         bread.add(Sourdough.BAGEL.get(), Sourdough.SOFT_PRETZEL.get(), CulturedDairy.BUTTERMILK_BISCUIT.get());
+    }
+
+    /**
+     * Rye, barley, oats and spelt, their flours, and the breads. Each grain joins HarvestCraft's {@code c:crops/<grain>} and
+     * {@code c:grain/<grain>} tags (its rye, barley and oats grind into the same flours) and is its own seed, like rice. Each flour
+     * is in {@code c:flour/<grain>}, but not in {@code c:flour}: they have too little gluten to stand in for wheat flour. The loaves
+     * go in {@code c:bread} for HarvestCraft's sandwiches and toast, and every bread in {@code c:foods/bread}.
+     */
+    private void grainsAndBreads() {
+        var grainFlours = tag(io.github.reiko45.reikosfarming.grain.Grains.GRAIN_FLOURS);
+        var ownFlourGrains = tag(io.github.reiko45.reikosfarming.grain.Grains.OWN_FLOUR_GRAINS);
+        var flourPlants = tag(common("flour_plants"));
+        for (var grain : io.github.reiko45.reikosfarming.grain.Grains.GRAINS) {
+            var kind = grain.kind();
+            Item item = grain.grain().get();
+            tag(kind.cropTag()).add(item);
+            tag(Tags.Items.CROPS).addTag(kind.cropTag());
+            tag(kind.grainTag()).add(item);
+            tag(ModTags.Items.GRAIN).addTag(kind.grainTag());
+            tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(item);
+            ownFlourGrains.addTag(kind.cropTag());
+            // HarvestCraft's grinder grinds them into its Flour, as it does its own.
+            TagKey<Item> plants = common("flour_plants/" + kind.getSerializedName());
+            tag(plants).add(item);
+            flourPlants.addTag(plants);
+            tag(kind.flourTag()).add(grain.flour().get());
+            grainFlours.addTag(kind.flourTag());
+        }
+        // HarvestCraft keeps its oats in c:crops/oat and c:grain/oat as well.
+        Item oats = io.github.reiko45.reikosfarming.grain.Grains.OATS.grain().get();
+        tag(common("crops/oat")).add(oats);
+        tag(common("grain/oat")).add(oats);
+        tag(ModTags.Items.CRATE_STORABLE).addTag(io.github.reiko45.reikosfarming.grain.Grains.GRAIN_FLOURS);
+
+        var bread = tag(Tags.Items.FOODS_BREAD);
+        io.github.reiko45.reikosfarming.breadstyle.BreadStyles.GOODS.forEach(item -> bread.add(item.get()));
+        var hcBread = tag(common("bread"));
+        io.github.reiko45.reikosfarming.breadstyle.BreadStyles.LOAVES.forEach(loaf -> hcBread.add(loaf.get()));
+        tag(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.BAKING_HONEYS).add(Items.HONEY_BOTTLE).addOptionalTag(common("honey").location());
+        tag(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.FOCACCIA_HERBS).addOptionalTag(common("herbs/rosemary").location())
+                .addOptionalTag(common("herbs/thyme").location()).addOptionalTag(common("herbs/basil").location());
     }
 
     /** Hemp, canvas, and bamboo shoots and their dishes. */

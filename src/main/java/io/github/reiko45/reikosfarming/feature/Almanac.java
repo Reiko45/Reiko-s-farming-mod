@@ -6,6 +6,8 @@ import io.github.reiko45.reikosfarming.mushroomlog.LogMushroom;
 import io.github.reiko45.reikosfarming.peanut.PeanutCropBlock;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
 import io.github.reiko45.reikosfarming.grainspirits.SorghumCropBlock;
+import io.github.reiko45.reikosfarming.grain.GrainCropBlock;
+import io.github.reiko45.reikosfarming.grain.Grains;
 import io.github.reiko45.reikosfarming.tea.BushKind;
 import io.github.reiko45.reikosfarming.spice.SpiceKind;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
@@ -126,6 +128,9 @@ public final class Almanac {
             }
             if (block instanceof PeanutCropBlock && Peanuts.harvestCraftReplaces()) {
                 continue; // and its own peanut
+            }
+            if (block instanceof GrainCropBlock grain && Grains.harvestCraftReplaces(grain.kind())) {
+                continue; // and its own rye, barley and oats (it has no spelt)
             }
             ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
             int stages = crop.getMaxAge() + 1;

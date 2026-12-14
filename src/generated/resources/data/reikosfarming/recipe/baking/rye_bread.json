@@ -1,0 +1,19 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:flour/rye"
+    },
+    {
+      "tag": "c:flour/rye"
+    },
+    {
+      "tag": "c:dough"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:rye_bread"
+  },
+  "time": 1000
+}

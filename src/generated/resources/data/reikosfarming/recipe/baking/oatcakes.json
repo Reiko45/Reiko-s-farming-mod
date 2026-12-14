@@ -1,0 +1,18 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:flour/oat"
+    },
+    {
+      "tag": "c:flour/oat"
+    },
+    {
+      "tag": "c:butter"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:oatcake"
+  }
+}

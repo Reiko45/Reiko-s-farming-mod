@@ -1,0 +1,22 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:dough"
+    },
+    {
+      "tag": "c:dough"
+    },
+    {
+      "tag": "c:flour"
+    },
+    {
+      "tag": "c:cookingoil"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:ciabatta"
+  },
+  "time": 800
+}

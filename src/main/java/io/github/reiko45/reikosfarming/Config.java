@@ -1328,6 +1328,12 @@ public final class Config {
                     "0 turns that off.")
             .defineInRange("sourdoughEstablishedFeedings", 10, 0, 10000);
 
+    public static final ModConfigSpec.DoubleValue WILD_GRAIN_CHANCE = BUILDER
+            .comment("Chance that breaking grass also drops a grain to plant where it grows wild: rye in taigas, barley on plains, oats",
+                    "in forests, spelt on meadows and windswept hills (biome tags reikosfarming:wild_<grain>_biomes). HarvestCraft's",
+                    "rye, barley and oat seeds instead, with HarvestCraft 2 Crops. 0 turns it off.")
+            .defineInRange("wildGrainChance", 0.03, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

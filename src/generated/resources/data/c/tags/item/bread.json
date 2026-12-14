@@ -2,6 +2,13 @@
   "values": [
     "reikosfarming:sourdough_loaf",
     "reikosfarming:seeded_sourdough",
-    "reikosfarming:cheese_sourdough"
+    "reikosfarming:cheese_sourdough",
+    "reikosfarming:rye_bread",
+    "reikosfarming:pumpernickel",
+    "reikosfarming:oat_loaf",
+    "reikosfarming:spelt_loaf",
+    "reikosfarming:baguette",
+    "reikosfarming:ciabatta",
+    "reikosfarming:brioche"
   ]
 }

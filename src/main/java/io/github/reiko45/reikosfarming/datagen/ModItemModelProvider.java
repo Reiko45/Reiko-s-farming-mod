@@ -256,6 +256,10 @@ public final class ModItemModelProvider extends ItemModelProvider {
         KombuchaAndKvass.GOODS.forEach(item -> basicItem(item.get()));
         CulturedDairy.GOODS.forEach(item -> basicItem(item.get()));
         Sourdough.GOODS.forEach(item -> basicItem(item.get()));
+        // Rye, barley, oats and spelt, their flours, and the breads baked from them and from dough.
+        io.github.reiko45.reikosfarming.grain.Grains.CROPS.forEach(item -> basicItem(item.get()));
+        io.github.reiko45.reikosfarming.grain.Grains.FLOURS.forEach(item -> basicItem(item.get()));
+        io.github.reiko45.reikosfarming.breadstyle.BreadStyles.GOODS.forEach(item -> basicItem(item.get()));
         // Shiitake, oyster mushrooms and their dishes (the logs' models are with their blocks); sunflower seeds, peanuts and what's
         // made from them.
         LogMushrooms.GOODS.forEach(item -> basicItem(item.get()));

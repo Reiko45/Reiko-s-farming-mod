@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:milling",
+  "ingredient": {
+    "tag": "c:crops/oats"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:oat_flour"
+  }
+}

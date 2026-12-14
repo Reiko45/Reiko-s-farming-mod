@@ -1,0 +1,22 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:flour/oat"
+    },
+    {
+      "tag": "c:flour/oat"
+    },
+    {
+      "tag": "c:dough"
+    },
+    {
+      "tag": "reikosfarming:baking_honeys"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:oat_loaf"
+  },
+  "time": 1000
+}

@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.grain.GrainKind;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
 import io.github.reiko45.reikosfarming.pepper.PepperKind;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
@@ -114,5 +115,11 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(PepperKind.JALAPENO.wildBiomes()).addTag(BiomeTags.IS_SAVANNA).addTag(BiomeTags.IS_BADLANDS);
         tag(PepperKind.CHILI_PEPPER.wildBiomes()).addTag(BiomeTags.IS_SAVANNA).addTag(BiomeTags.IS_JUNGLE);
         tag(PepperKind.HABANERO.wildBiomes()).addTag(BiomeTags.IS_JUNGLE);
+        // The bread grains in the grass where they'd grow: hardy rye in the taiga, barley on the plains, oats in cool, damp
+        // woods, and spelt on meadows and windswept hills.
+        tag(GrainKind.RYE.wildBiomes()).addTag(BiomeTags.IS_TAIGA);
+        tag(GrainKind.BARLEY.wildBiomes()).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+        tag(GrainKind.OATS.wildBiomes()).add(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.FLOWER_FOREST);
+        tag(GrainKind.SPELT.wildBiomes()).add(Biomes.MEADOW, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS);
     }
 }

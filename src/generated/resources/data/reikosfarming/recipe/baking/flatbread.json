@@ -1,0 +1,19 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:flour"
+    },
+    {
+      "tag": "c:flour"
+    },
+    {
+      "tag": "c:cookingoil"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:flatbread"
+  },
+  "time": 300
+}

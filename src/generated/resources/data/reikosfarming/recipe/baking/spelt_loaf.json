@@ -1,0 +1,19 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:flour/spelt"
+    },
+    {
+      "tag": "c:flour/spelt"
+    },
+    {
+      "tag": "c:dough"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:spelt_loaf"
+  },
+  "time": 1000
+}

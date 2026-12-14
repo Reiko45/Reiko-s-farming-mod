@@ -2,6 +2,10 @@
   "values": [
     "#c:grain/corn",
     "#c:grain/sorghum",
+    "#c:grain/rye",
+    "#c:grain/barley",
+    "#c:grain/oats",
+    "#c:grain/spelt",
     "#c:grain/rice"
   ]
 }

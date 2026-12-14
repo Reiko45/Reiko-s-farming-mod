@@ -294,6 +294,10 @@ public final class AlmanacBook {
         // right after the Water Tower, the last of the irrigation tools.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.rotary_tiller")) + 1, Component.translatable(KEY + "tools.manure_spreader"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_tower")) + 1, Component.translatable(KEY + "tools.drip_irrigation"));
+        // Rye, barley, oats and spelt right after the Water Wheel, the last of the mill's machinery, since the mill grinds them into
+        // their flours; the other styles of bread right after the Sourdough Starter, the last of the Bakery Oven's pages.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_wheel")) + 1, Component.translatable(KEY + "tools.grain_flours"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.sourdough")) + 1, Component.translatable(KEY + "tools.bread_styles"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

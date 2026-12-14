@@ -372,7 +372,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         // Besides ripe crops, these go in the Farm Ledger as a harvest when they're broken grown.
         tag(FarmLedger.LEDGER_CROPS).add(Blocks.MELON, Blocks.PUMPKIN, Blocks.COCOA, Blocks.NETHER_WART);
 
-        // The Hay Baler cuts grass and ferns, and harvests ripe wheat and HarvestCraft's barley, oats and rye. The Horse
+        // The Hay Baler cuts grass and ferns, and harvests ripe wheat, rye, barley, oats and spelt (and HarvestCraft's). The Horse
         // Stall is wood.
         tag(HayBaling.BALER_CUTS).add(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN);
         var balerCrops = tag(HayBaling.BALER_CROPS).add(Blocks.WHEAT);
@@ -390,6 +390,12 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         // And sorghum.
         crops.add(GrainSpirits.SORGHUM_CROP.get());
         maintainsFarmland.add(GrainSpirits.SORGHUM_CROP.get());
+        // And rye, barley, oats and spelt, which the Hay Baler and scythes harvest like wheat.
+        for (Block grainCrop : io.github.reiko45.reikosfarming.grain.Grains.cropBlocks()) {
+            crops.add(grainCrop);
+            maintainsFarmland.add(grainCrop);
+            balerCrops.add(grainCrop);
+        }
         tag(BlockTags.MINEABLE_WITH_AXE).add(SakeBrewing.KOJI_TRAY.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(CornDrying.CORN_CRIB.get());
         // Shiitake and Oyster Logs are picked like a juniper bush: right-click, sickles, the Auto-Harvester and the Farm Golem.

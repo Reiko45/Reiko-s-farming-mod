@@ -351,6 +351,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         beanCrop(SakeBrewing.RICE_CROP.get(), SakeBrewing.RICE.get());
         // Sorghum gives sorghum back the same way.
         beanCrop(GrainSpirits.SORGHUM_CROP.get(), GrainSpirits.SORGHUM.get());
+        // Rye, barley, oats and spelt give their grain back the same way.
+        io.github.reiko45.reikosfarming.grain.Grains.GRAINS.forEach(grain -> beanCrop(grain.crop().get(), grain.grain().get()));
         dropSelf(SakeBrewing.KOJI_TRAY.get());
         dropSelf(CornDrying.CORN_CRIB.get());
         dropSelf(ColdFrames.COLD_FRAME.get());

@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:herbs/rosemary",
+      "required": false
+    },
+    {
+      "id": "#c:herbs/thyme",
+      "required": false
+    },
+    {
+      "id": "#c:herbs/basil",
+      "required": false
+    }
+  ]
+}

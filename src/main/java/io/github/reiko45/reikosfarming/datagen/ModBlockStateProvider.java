@@ -507,6 +507,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         riceCrop();
         kojiTray();
         sorghumCrop();
+        grainCrops();
         keg();
         kegTap();
         drinkware();
@@ -3999,6 +4000,22 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                     .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
                     .build();
         });
+    }
+
+    /**
+     * Rye, barley, oats and spelt in the field: eight ages drawn in four stages each (a sprout, a leafy tuft, green heads, ripe gold),
+     * {@code <grain>_stage0} to {@code _stage3}.
+     */
+    private void grainCrops() {
+        for (io.github.reiko45.reikosfarming.grain.GrainCropBlock crop : io.github.reiko45.reikosfarming.grain.Grains.cropBlocks()) {
+            String name = crop.kind().getSerializedName();
+            getVariantBuilder(crop).forAllStates(state -> {
+                String stage = name + "_stage" + io.github.reiko45.reikosfarming.grain.GrainCropBlock.stage(state.getValue(CropBlock.AGE));
+                return ConfiguredModel.builder()
+                        .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
+                        .build();
+            });
+        }
     }
 
     /**

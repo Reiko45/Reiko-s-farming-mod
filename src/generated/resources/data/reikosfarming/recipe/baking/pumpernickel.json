@@ -1,0 +1,22 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:flour/rye"
+    },
+    {
+      "tag": "c:flour/rye"
+    },
+    {
+      "item": "reikosfarming:levain"
+    },
+    {
+      "tag": "reikosfarming:baking_sweeteners"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:pumpernickel"
+  },
+  "time": 2400
+}
