@@ -167,6 +167,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   client/FarmSignRenderer.java  the produce, counts and growth bar on a Farm Sign's faces
   villager/                   the Grocer villager: job site, profession and offers
   tavern/                     the Barkeep villager and the rare yeasts they sell
+  baker/                      the Baker villager: job site, profession and offers
+  bakeshop/                   Bread Shelves, the Bakery Counter and the villagers who buy from it
   datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
 src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
@@ -942,6 +944,58 @@ A wooden board with a handle, to build sandwiches on layer by layer.
   more fillings, one of them meat) or a "Toasted ..." one.
 - Broken, the board drops what's on it.
 - Recipe: a wooden slab and a stick (`#S`).
+
+### Baker villager
+
+A villager who buys your good bread. A villager without a job who finds a **Bakery Oven** becomes a
+Baker, in a white cap and a floury white apron.
+
+| Level | Buys | Sells |
+| --- | --- | --- |
+| Novice | 2 bronze loaves for 1 emerald | 3 rye, barley, oat or spelt flour for 1 emerald |
+| Apprentice | 1 silver loaf for 1 emerald | A Sourdough Starter (bronze levain) for 4 emeralds |
+| Journeyman | 1 gold loaf for 2 emeralds | 3 of another of those flours for 1 emerald |
+| Expert | 1 gold sourdough bake for 3 emeralds | An established starter (silver levain) for 8 emeralds |
+| Master | 1 gold hearth loaf for 4 emeralds | An heirloom starter (gold levain) for 16 emeralds |
+
+- Each offer picks its bread at random, so every Baker wants different things. Only bread that can
+  come out of an oven bronze, silver or gold in your game comes up: what the Bakery Oven or the
+  Stone Hearth Oven bakes from dough or levain. `reikosfarming:baker_buys` (everything that goes on
+  display), `reikosfarming:baker_buys_sourdough` (sourdough loaves, bagels, pretzels, pumpernickel,
+  the boule) and `reikosfarming:baker_buys_hearth` (the hearth loaves) narrow it for data packs.
+- The flours come from `reikosfarming:baker_flours` (rye, barley, oat and spelt flour).
+- The starters are awake, risen and ready for a scoop. Their vigor is just what their levain's
+  quality needs (`sourdoughBronzeVigor`, `sourdoughSilverVigor`, `sourdoughGoldVigor`), and the
+  silver and gold ones are established, with two scoops a rise. Fed on time, they stay that strong.
+- With `breadQuality` off, the Baker buys plain bread instead.
+
+### Bakery shop: Bread Shelves and Bakery Counter
+
+Somewhere to show off and sell what the ovens bake, in every kind of wood.
+
+- A **Bread Shelf** is a baker's rack with two boards sloping up to the back. It holds six stacks,
+  three on each board, with the loaves leaning back so they show from across the room.
+- A **Bakery Counter** is a glass case on a wooden cabinet, with six stacks in two rows: the back
+  row on a raised step, the front row on the floor of the case.
+- Both take anything in `reikosfarming:bakery_goods`: bread, pies, cakes, cookies, pastries, toast
+  and sandwiches (everything a Bread Box keeps, and more). Right-click a spot to put something
+  there, with an empty hand to take it back, and sneaking to take one. Hoppers put goods in and take
+  them out, and comparators read how full they are.
+- **Selling.** In the daytime, every `bakeryCustomerInterval` ticks (600), a counter with
+  something to sell calls over the nearest grown-up villager within `bakeryCustomerRange` blocks
+  (16) who hasn't bought anything today. The villager walks over and buys one thing, picked at
+  random from the counter and the Bread Shelves within `bakeryShelfRange` blocks (4), and carries
+  it home in its inventory, where bread helps a village grow.
+- **Prices** are in hundredths of an emerald: `bakeryPricePerHunger` (3) for every hunger point the
+  food fills, half as much again for bronze, twice as much for silver and three times for gold. A
+  plain loaf of bread fetches 15, a gold one 72; a cake counts as 14 hunger points. A loaf left on
+  display until it went stale sells as Stale Bread, and things that aren't food (breadcrumbs) don't
+  sell. Every hundred makes an emerald in the till.
+- **The till** holds 64 emeralds; a full till stops sales. Right-click the counter with an empty
+  hand to empty it (then again to take goods out), or put a hopper under it.
+- `bakerySales` turns selling off.
+- Recipes: a Bread Shelf from sticks, two slabs and three planks (`RSR`, `RSR`, `PPP`); a Bakery
+  Counter from five glass panes, two slabs and a plank (`GGG`, `G G`, `SPS`), each in one wood.
 
 ### Milking Machine
 

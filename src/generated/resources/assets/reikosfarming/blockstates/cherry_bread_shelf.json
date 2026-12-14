@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/cherry_bread_shelf",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/cherry_bread_shelf"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/cherry_bread_shelf",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/cherry_bread_shelf",
+      "y": 270
+    }
+  }
+}

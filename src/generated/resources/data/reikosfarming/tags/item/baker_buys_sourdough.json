@@ -1,0 +1,15 @@
+{
+  "values": [
+    "reikosfarming:sourdough_loaf",
+    "reikosfarming:seeded_sourdough",
+    "reikosfarming:cheese_sourdough",
+    "reikosfarming:bagel",
+    "reikosfarming:soft_pretzel",
+    "reikosfarming:pumpernickel",
+    "reikosfarming:sourdough_boule",
+    {
+      "id": "pamhc2foodcore:softpretzelitem",
+      "required": false
+    }
+  ]
+}

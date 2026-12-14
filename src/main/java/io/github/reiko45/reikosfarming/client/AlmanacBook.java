@@ -310,6 +310,9 @@ public final class AlmanacBook {
         // with the bread.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.sourdough")) + 1, List.of(Component.translatable(KEY + "tools.pastries"),
                 Component.translatable(KEY + "tools.toaster_rack"), Component.translatable(KEY + "tools.sandwich_board")));
+        // The Baker and the bakery shop right after the Bread Box: who buys the bread, and where to sell it.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.bread_box")) + 1,
+                List.of(Component.translatable(KEY + "tools.baker"), Component.translatable(KEY + "tools.bakery_shop")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

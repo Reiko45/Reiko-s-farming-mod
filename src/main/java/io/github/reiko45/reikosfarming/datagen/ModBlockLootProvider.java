@@ -141,6 +141,9 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         hearthAndBreadBoxes();
+        // The Bread Shelves and Bakery Counters drop themselves and spill what's on them, and the till (see their onRemove).
+        io.github.reiko45.reikosfarming.bakeshop.BakeShop.SHELVES.forEach(shelf -> dropSelf(shelf.get()));
+        io.github.reiko45.reikosfarming.bakeshop.BakeShop.COUNTERS.forEach(counter -> dropSelf(counter.get()));
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
         dropSelf(ModRegistries.AUTO_HARVESTER.get());

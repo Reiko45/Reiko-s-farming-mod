@@ -59,6 +59,8 @@ import io.github.reiko45.reikosfarming.breadstyle.BreadStyles;
 import io.github.reiko45.reikosfarming.proofing.Proofing;
 import io.github.reiko45.reikosfarming.hearth.Hearth;
 import io.github.reiko45.reikosfarming.breadbox.BreadBoxes;
+import io.github.reiko45.reikosfarming.baker.Baker;
+import io.github.reiko45.reikosfarming.bakeshop.BakeShop;
 import io.github.reiko45.reikosfarming.pastry.Pastries;
 import io.github.reiko45.reikosfarming.sandwich.Sandwiches;
 import io.github.reiko45.reikosfarming.toast.Toasting;
@@ -853,6 +855,8 @@ public final class ModRegistries {
         items.addAll(afterSourdough, Pastries.GOODS);
         items.addAll(afterSourdough + Pastries.GOODS.size(), Toasting.GOODS);
         items.add(afterSourdough + Pastries.GOODS.size() + Toasting.GOODS.size(), Sandwiches.SANDWICH);
+        // The Bread Shelves and Bakery Counters right after the Bread Boxes, the other furniture for bread.
+        items.addAll(items.indexOf(BreadBoxes.BLOCK_ITEMS.get(BreadBoxes.BLOCK_ITEMS.size() - 1)) + 1, BakeShop.BLOCK_ITEMS);
         items.removeIf(item -> Pastries.hiddenFromTab(item.get()));
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
@@ -983,6 +987,8 @@ public final class ModRegistries {
         Pastries.bootstrap();
         Toasting.register(modEventBus);
         Sandwiches.bootstrap();
+        Baker.register(modEventBus);
+        BakeShop.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
