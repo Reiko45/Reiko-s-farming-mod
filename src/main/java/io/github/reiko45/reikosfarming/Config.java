@@ -103,6 +103,55 @@ public final class Config {
                     "A crop of wheat takes about 20 tries. 0 means trays never run dry.")
             .defineInRange("hydroponicWaterUse", 5, 0, 1000);
 
+    public static final ModConfigSpec.IntValue GROW_LIGHTS_PER_MILL = BUILDER
+            .comment("Grow Lights one Windmill or Water Wheel keeps lit, turning at full speed (a faster one more, a slower one fewer).",
+                    "Grow Lights that touch share the power of every mill turning any of them.")
+            .defineInRange("growLightsPerMill", 16, 1, 256);
+
+    public static final ModConfigSpec.IntValue GROW_LIGHT_REACH = BUILDER
+            .comment("How far a Grow Light shines, in blocks out in front of it: hung under a ceiling, how far down.")
+            .defineInRange("growLightReach", 6, 1, 16);
+
+    public static final ModConfigSpec.IntValue GROW_LIGHT_RADIUS = BUILDER
+            .comment("How far to each side a Grow Light shines, in blocks: 2 lights a patch 5 blocks across.")
+            .defineInRange("growLightRadius", 2, 0, 8);
+
+    public static final ModConfigSpec.DoubleValue GROW_LIGHT_GROWTH_CHANCE = BUILDER
+            .comment("Extra chance a crop under a lit Grow Light grows each time it tries and fails. Grow Lights also keep the frost",
+                    "off crops in snowy biomes, and let crops shut away from the sky grow at full pace (sunlessCropGrowth).")
+            .defineInRange("growLightGrowthChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SUNLESS_CROP_GROWTH = BUILDER
+            .comment("How fast crops grow where no daylight reaches them at all (underground, or in a room without windows), without",
+                    "a lit Grow Light over them: 0.5 is half their usual pace. Glass lets daylight in. 1 turns it off (block tag",
+                    "reikosfarming:needs_sunlight says which crops it slows).")
+            .defineInRange("sunlessCropGrowth", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue GREYWATER_PER_PLANT = BUILDER
+            .comment("Greywater, in mB, a Mulch Basin gives each plant it helps along. 0 means it never runs dry.")
+            .defineInRange("greywaterPerPlant", 5, 0, 1000);
+
+    public static final ModConfigSpec.DoubleValue GREYWATER_GROWTH_CHANCE = BUILDER
+            .comment("Chance, every 5 seconds, that a Mulch Basin's greywater helps each plant round it that isn't food along, as if",
+                    "it had had a random tick (block tag reikosfarming:non_food_plants: saplings, hedges, flowers, fibre and dye crops).")
+            .defineInRange("greywaterGrowthChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue MULCH_BASIN_RADIUS = BUILDER
+            .comment("How far round a Mulch Basin its greywater reaches, in blocks each way: 3 waters 7x7.")
+            .defineInRange("mulchBasinRadius", 3, 1, 8);
+
+    public static final ModConfigSpec.IntValue COMPOST_TOILET_USES = BUILDER
+            .comment("Uses, each with a scoop of cover, that fill a Compost Toilet's chamber.")
+            .defineInRange("compostToiletUses", 8, 1, 64);
+
+    public static final ModConfigSpec.IntValue COMPOST_TOILET_TIME = BUILDER
+            .comment("Ticks a full Compost Toilet takes to turn into Humus; Earthworms in it halve it. 12000 is half a day.")
+            .defineInRange("compostToiletTime", 12000, 1, 240000);
+
+    public static final ModConfigSpec.IntValue COMPOST_TOILET_YIELD = BUILDER
+            .comment("Humus a full Compost Toilet makes.")
+            .defineInRange("compostToiletYield", 4, 1, 64);
+
     public static final ModConfigSpec.DoubleValue POLLINATION_GROWTH_CHANCE = BUILDER
             .comment("With bees nearby, the chance that a crop which fails its normal growth roll grows anyway.",
                     "Bees count when one is flying near the crop, or when a beehive, bee nest or Apiary nearby has bees living in it.",

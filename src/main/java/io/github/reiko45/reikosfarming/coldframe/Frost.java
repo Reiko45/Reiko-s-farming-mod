@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.coldframe;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.feature.Greenhouse;
+import io.github.reiko45.reikosfarming.growlight.GrowLightNetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -22,7 +23,8 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
  *       stage ({@code frostBiteChance}).</li>
  * </ul>
  *
- * A crop is out of the frost in a shut {@link ColdFrameBlock Cold Frame}, under Greenhouse Glass, or under a roof. Turned off
+ * A crop is out of the frost in a shut {@link ColdFrameBlock Cold Frame}, under Greenhouse Glass, under a roof, or under a lit
+ * Grow Light. Turned off
  * with {@code frostInColdBiomes}.
  */
 public final class Frost {
@@ -78,9 +80,13 @@ public final class Frost {
         return level.getBiome(pos).value().coldEnoughToSnow(pos);
     }
 
-    /** Whether a crop at {@code pos} is out of the frost: in a shut Cold Frame, under Greenhouse Glass, or under a roof. */
+    /**
+     * Whether a crop at {@code pos} is out of the frost: in a shut Cold Frame, under Greenhouse Glass, under a roof, or under a lit
+     * Grow Light.
+     */
     public static boolean isSheltered(Level level, BlockPos pos) {
-        return ColdFrameBlock.isShut(level.getBlockState(pos.below())) || !level.canSeeSky(pos) || Greenhouse.isUnderGlass(level, pos);
+        return ColdFrameBlock.isShut(level.getBlockState(pos.below())) || !level.canSeeSky(pos) || Greenhouse.isUnderGlass(level, pos)
+                || GrowLightNetwork.isLitOver(level, pos);
     }
 
     /** Whether snow is falling at {@code pos}. */
