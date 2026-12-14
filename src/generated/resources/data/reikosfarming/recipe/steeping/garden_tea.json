@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:steeping",
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:garden_tea"
+  },
+  "tea": {
+    "item": "reikosfarming:garden_blend"
+  }
+}

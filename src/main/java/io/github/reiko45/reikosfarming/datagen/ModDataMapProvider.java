@@ -308,6 +308,11 @@ public final class ModDataMapProvider extends DataMapProvider {
             heat.add(pepper.sauce(), pepper.heat(), false);
         }
         heat.add(io.github.reiko45.reikosfarming.pepper.HotPeppers.SWEET_CHILI_SAUCE, io.github.reiko45.reikosfarming.pepper.Heat.MILD, false);
+        // The chili preserves: Chili Oil is Medium, the vinegar, salt and pickled peppers Mild.
+        heat.add(io.github.reiko45.reikosfarming.preserve.HerbPreserves.CHILI_OIL, io.github.reiko45.reikosfarming.pepper.Heat.MEDIUM, false);
+        heat.add(io.github.reiko45.reikosfarming.preserve.HerbPreserves.CHILI_VINEGAR, io.github.reiko45.reikosfarming.pepper.Heat.MILD, false);
+        heat.add(io.github.reiko45.reikosfarming.preserve.HerbPreserves.CHILI_SALT, io.github.reiko45.reikosfarming.pepper.Heat.MILD, false);
+        heat.add(io.github.reiko45.reikosfarming.preserve.HerbPreserves.PICKLED_PEPPERS, io.github.reiko45.reikosfarming.pepper.Heat.MILD, false);
         heat.add(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, "chilipepperitem"),
                 io.github.reiko45.reikosfarming.pepper.Heat.MEDIUM, false, new ModLoadedCondition(HarvestCraftCompat.CROPS));
         heat.add(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_EXTENDED, "hotsauceitem"),

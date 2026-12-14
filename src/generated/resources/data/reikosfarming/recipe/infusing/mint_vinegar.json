@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "mint",
+  "flavor": {
+    "tag": "c:crops/mint"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:mint_vinegar"
+  },
+  "spirit": {
+    "tag": "reikosfarming:infusing_vinegars"
+  }
+}

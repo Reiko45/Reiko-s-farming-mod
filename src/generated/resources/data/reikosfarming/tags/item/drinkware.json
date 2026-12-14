@@ -6,6 +6,8 @@
     "reikosfarming:cocktail_glass",
     "reikosfarming:filled_mug",
     "reikosfarming:filled_wine_glass",
-    "reikosfarming:filled_shot_glass"
+    "reikosfarming:filled_shot_glass",
+    "reikosfarming:teacup",
+    "reikosfarming:filled_teacup"
   ]
 }

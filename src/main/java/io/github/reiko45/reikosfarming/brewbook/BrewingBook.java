@@ -17,6 +17,8 @@ import io.github.reiko45.reikosfarming.ferment.FermentingRecipe;
 import io.github.reiko45.reikosfarming.fortified.FortifiedWines;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.liqueur.InfusingRecipe;
+import io.github.reiko45.reikosfarming.teahouse.SteepingRecipe;
+import io.github.reiko45.reikosfarming.teahouse.TeaHouse;
 import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
@@ -143,6 +145,7 @@ public final class BrewingBook {
     public static List<Item> drinks() {
         Set<Item> filled = new HashSet<>();
         Drinkware.FILLED.forEach(item -> filled.add(item.get()));
+        filled.add(TeaHouse.FILLED_TEACUP.get());
         List<Item> drinks = new ArrayList<>();
         for (DeferredItem<? extends Item> entry : ModRegistries.creativeTabItems()) {
             Item item = entry.get();
@@ -187,6 +190,12 @@ public final class BrewingBook {
             }
             for (TofuPressingRecipe recipe : recipes(SoyFoods.TOFU_PRESSING_TYPE.get(), item, TofuPressingRecipe::result)) {
                 ways.add(Component.translatable(KEY + "tofu_press", recipe.count(), name(recipe.ingredient())));
+            }
+            for (SteepingRecipe recipe : recipes(TeaHouse.STEEPING_TYPE.get(), item, SteepingRecipe::result)) {
+                ways.add(Component.translatable(KEY + "teapot", name(recipe.tea())));
+            }
+            for (SteepingRecipe recipe : recipes(TeaHouse.STEEPING_TYPE.get(), item, recipe -> recipe.stewed().orElse(ItemStack.EMPTY))) {
+                ways.add(Component.translatable(KEY + "teapot.stewed", name(recipe.tea())));
             }
             if (item == MapleTapping.syrup()) {
                 ways.add(Component.translatable(KEY + "sap_boiler", name(MapleTapping.SAP_BUCKET.get())));

@@ -1,5 +1,8 @@
 {
   "values": [
-    "#c:condiments/hotsauce"
+    "#c:condiments/hotsauce",
+    "reikosfarming:chili_oil",
+    "reikosfarming:chili_vinegar",
+    "reikosfarming:chili_salt"
   ]
 }

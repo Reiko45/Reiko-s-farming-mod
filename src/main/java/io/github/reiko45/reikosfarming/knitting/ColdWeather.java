@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.coldframe.Frost;
+import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import io.github.reiko45.reikosfarming.icehouse.ChilledDrinks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -220,9 +221,9 @@ public final class ColdWeather {
 
     // --- Warming up
 
-    /** Whether eating or drinking {@code stack} warms you through: a hot drink or soup that wasn't chilled. */
+    /** Whether eating or drinking {@code stack} warms you through: a hot drink or soup that wasn't chilled, or a cup of one. */
     public static boolean isWarming(ItemStack stack) {
-        return stack.is(Knitting.WARMING_FOODS) && !ChilledDrinks.isChilled(stack);
+        return Drinkware.servedDrink(stack).is(Knitting.WARMING_FOODS) && !ChilledDrinks.isChilled(stack);
     }
 
     /** A hot drink or a bowl of soup thaws the frost and keeps you warm for {@code warmthTime} ticks. */

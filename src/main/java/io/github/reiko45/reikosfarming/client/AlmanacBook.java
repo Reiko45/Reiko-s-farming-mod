@@ -327,6 +327,9 @@ public final class AlmanacBook {
         // The Fryer and the holiday breads right after the pies.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.pies")) + 1, List.of(
                 Component.translatable(KEY + "tools.fryer"), Component.translatable(KEY + "tools.holiday_breads")));
+        // Herb oils, vinegars and salts right after the kitchen herbs; the tea house right after tea and coffee.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.kitchen_herbs")) + 1, Component.translatable(KEY + "tools.herb_preserves"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.tea_and_coffee")) + 1, Component.translatable(KEY + "tools.tea_house"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

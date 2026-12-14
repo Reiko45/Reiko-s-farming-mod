@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:dyes/blue"
+    },
+    "W": {
+      "item": "minecraft:white_terracotta"
+    }
+  },
+  "pattern": [
+    "WBW",
+    " W "
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:teacup"
+  }
+}

@@ -147,6 +147,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         worldBreadsAndPies();
         cakesAndCookies();
         fryerAndHoliday();
+        teaHouse();
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
         dropSelf(ModRegistries.AUTO_HARVESTER.get());
@@ -658,6 +659,21 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                 .add(LootItem.lootTableItem(cake))
                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(cake).setProperties(StatePropertiesPredicate.Builder
                         .properties().hasProperty(io.github.reiko45.reikosfarming.holiday.KingCakeBlock.BITES, 0))))));
+    }
+
+    /** The Salt Pan drops itself; a Tea Kettle keeps its water, and a Teapot its tea. */
+    private void teaHouse() {
+        dropSelf(io.github.reiko45.reikosfarming.preserve.HerbPreserves.SALT_PAN.get());
+        Block kettle = io.github.reiko45.reikosfarming.teahouse.TeaHouse.TEA_KETTLE.get();
+        add(kettle, LootTable.lootTable().withPool(applyExplosionCondition(kettle, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(kettle)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(io.github.reiko45.reikosfarming.teahouse.TeaHouse.KETTLE_WATER.get()))))));
+        Block teapot = io.github.reiko45.reikosfarming.teahouse.TeaHouse.TEAPOT.get();
+        add(teapot, LootTable.lootTable().withPool(applyExplosionCondition(teapot, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(teapot)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(io.github.reiko45.reikosfarming.teahouse.TeaHouse.TEAPOT_CONTENTS.get()))))));
     }
 
     @Override

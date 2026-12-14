@@ -560,6 +560,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         WorldBreadModels.generate(this);
         CakeModels.generate(this);
         FryerHolidayData.models(this);
+        TeaHouseData.models(this);
         quailCage();
         windowBoxes();
         planters();

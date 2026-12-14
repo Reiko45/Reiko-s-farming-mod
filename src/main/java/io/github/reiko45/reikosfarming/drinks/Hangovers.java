@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.drinks;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
@@ -83,7 +84,7 @@ public final class Hangovers {
         if (stack.isEmpty()) {
             return false;
         }
-        if (stack.is(Drinks.HANGOVER_CURES)) {
+        if (Drinkware.servedDrink(stack).is(Drinks.HANGOVER_CURES)) {
             return true;
         }
         int hearty = Config.HEARTY_MEAL_NUTRITION.get();

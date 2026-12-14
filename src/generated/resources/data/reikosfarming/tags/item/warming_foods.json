@@ -10,6 +10,8 @@
     {
       "id": "pamhc2foodcore:hotchocolateitem",
       "required": false
-    }
+    },
+    "reikosfarming:garden_tea",
+    "reikosfarming:bedtime_tea"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:smokehouse",
+  "category": "food",
+  "cookingtime": 1200,
+  "experience": 0.0,
+  "ingredient": {
+    "tag": "c:salt"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:smoked_salt"
+  }
+}

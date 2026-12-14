@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:dried_tea_leaves"
+    },
+    {
+      "item": "reikosfarming:dried_tea_leaves"
+    },
+    [
+      {
+        "tag": "c:crops/orange"
+      },
+      {
+        "tag": "c:crops/lemon"
+      }
+    ]
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:earl_grey_blend"
+  }
+}

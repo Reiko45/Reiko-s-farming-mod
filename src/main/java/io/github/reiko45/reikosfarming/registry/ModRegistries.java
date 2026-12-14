@@ -884,6 +884,12 @@ public final class ModRegistries {
         items.addAll(items.indexOf(pies.get(pies.size() - 1)) + 1, io.github.reiko45.reikosfarming.holiday.HolidayBreads.GOODS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.florist.Floristry.WREATH_ITEM) + 1,
                 io.github.reiko45.reikosfarming.holiday.HolidayBreads.BLOCK_ITEMS);
+        // The Salt Pan right after the Infusion Jar, where the herb oils and vinegars steep, and the salt, oils, vinegars, salts
+        // and pickles right after what the kitchen herbs make. The Tea Kettle, Teapot and Teacups, the herbal blends and the teas
+        // right after the Coffee, the last of the tea and coffee.
+        items.addAll(items.indexOf(Liqueurs.INFUSION_JAR_ITEM) + 1, io.github.reiko45.reikosfarming.preserve.HerbPreserves.BLOCK_ITEMS);
+        items.addAll(items.indexOf(KitchenHerbs.HERB_BUTTER) + 1, io.github.reiko45.reikosfarming.preserve.HerbPreserves.GOODS);
+        items.addAll(items.indexOf(TeaAndCoffee.COFFEE) + 1, io.github.reiko45.reikosfarming.teahouse.TeaHouse.tabItems());
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1038,6 +1044,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.cookie.Cookies.bootstrap();
         io.github.reiko45.reikosfarming.fryer.Frying.register(modEventBus);
         io.github.reiko45.reikosfarming.holiday.HolidayBreads.register(modEventBus);
+        io.github.reiko45.reikosfarming.preserve.HerbPreserves.register(modEventBus);
+        io.github.reiko45.reikosfarming.teahouse.TeaHouse.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

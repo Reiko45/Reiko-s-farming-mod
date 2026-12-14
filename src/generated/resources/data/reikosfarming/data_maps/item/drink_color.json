@@ -72,6 +72,9 @@
     "reikosfarming:banana_wine": {
       "color": "#F0E080"
     },
+    "reikosfarming:bedtime_tea": {
+      "color": "#E8D070"
+    },
     "reikosfarming:berry_cobbler": {
       "color": "#B82040"
     },
@@ -117,6 +120,12 @@
     "reikosfarming:cantaloupe_wine": {
       "color": "#F09850"
     },
+    "reikosfarming:chai": {
+      "color": "#B8845A"
+    },
+    "reikosfarming:chamomile_tea": {
+      "color": "#F0D468"
+    },
     "reikosfarming:cherry_wine": {
       "color": "#9A1020"
     },
@@ -128,6 +137,9 @@
     },
     "reikosfarming:cider": {
       "color": "#E0A030"
+    },
+    "reikosfarming:coffee": {
+      "color": "#4A2814"
     },
     "reikosfarming:coffee_liqueur": {
       "color": "#3A2016"
@@ -159,6 +171,9 @@
     "reikosfarming:durian_wine": {
       "color": "#E8D880"
     },
+    "reikosfarming:earl_grey": {
+      "color": "#8A4A22"
+    },
     "reikosfarming:elderberry_wine": {
       "color": "#40183A"
     },
@@ -173,6 +188,9 @@
     },
     "reikosfarming:garden_cooler": {
       "color": "#A0D080"
+    },
+    "reikosfarming:garden_tea": {
+      "color": "#A8C888"
     },
     "reikosfarming:gin": {
       "color": "#E8F2F0"
@@ -192,11 +210,17 @@
     "reikosfarming:green_grape_soju": {
       "color": "#D6EE9E"
     },
+    "reikosfarming:green_tea": {
+      "color": "#B8C870"
+    },
     "reikosfarming:guava_wine": {
       "color": "#F08890"
     },
     "reikosfarming:herb_liqueur": {
       "color": "#5E8F33"
+    },
+    "reikosfarming:herbal_tea": {
+      "color": "#B0B060"
     },
     "reikosfarming:honey_kombucha": {
       "color": "#E0AA3A"
@@ -206,6 +230,9 @@
     },
     "reikosfarming:hot_buttered_rum": {
       "color": "#C08840"
+    },
+    "reikosfarming:hot_cocoa": {
+      "color": "#6A3A20"
     },
     "reikosfarming:hot_toddy": {
       "color": "#D09040"
@@ -278,6 +305,9 @@
     },
     "reikosfarming:mint_julep": {
       "color": "#D8D49A"
+    },
+    "reikosfarming:mint_tea": {
+      "color": "#9CC86A"
     },
     "reikosfarming:mojito": {
       "color": "#D6EDC0"
@@ -411,6 +441,9 @@
     "reikosfarming:starfruit_wine": {
       "color": "#F0D850"
     },
+    "reikosfarming:stewed_tea": {
+      "color": "#4A2412"
+    },
     "reikosfarming:stout": {
       "color": "#2B1608"
     },
@@ -428,6 +461,9 @@
     },
     "reikosfarming:tawny_port": {
       "color": "#964824"
+    },
+    "reikosfarming:tea": {
+      "color": "#9A5524"
     },
     "reikosfarming:tequila_anejo": {
       "color": "#C08030"

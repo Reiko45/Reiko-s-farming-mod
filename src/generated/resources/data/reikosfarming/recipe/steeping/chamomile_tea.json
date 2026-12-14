@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:steeping",
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:chamomile_tea"
+  },
+  "tea": {
+    "item": "reikosfarming:dried_chamomile"
+  }
+}

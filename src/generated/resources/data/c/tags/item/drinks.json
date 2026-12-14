@@ -24,6 +24,12 @@
     "reikosfarming:soy_milk",
     "#reikosfarming:ciders",
     "#reikosfarming:fortified_wines",
-    "#reikosfarming:vermouths"
+    "#reikosfarming:vermouths",
+    "reikosfarming:green_tea",
+    "reikosfarming:earl_grey",
+    "reikosfarming:chai",
+    "reikosfarming:garden_tea",
+    "reikosfarming:bedtime_tea",
+    "reikosfarming:stewed_tea"
   ]
 }

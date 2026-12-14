@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "pale_gold",
+  "flavor": {
+    "tag": "c:crops/garlic"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:garlic_vinegar"
+  },
+  "spirit": {
+    "tag": "reikosfarming:infusing_vinegars"
+  }
+}

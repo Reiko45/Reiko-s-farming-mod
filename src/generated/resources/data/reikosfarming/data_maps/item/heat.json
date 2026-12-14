@@ -18,6 +18,9 @@
       ],
       "heat": "medium"
     },
+    "reikosfarming:chili_oil": {
+      "heat": "medium"
+    },
     "reikosfarming:chili_pepper": {
       "heat": "medium"
     },
@@ -26,6 +29,12 @@
     },
     "reikosfarming:chili_pepper_sauce": {
       "heat": "medium"
+    },
+    "reikosfarming:chili_salt": {
+      "heat": "mild"
+    },
+    "reikosfarming:chili_vinegar": {
+      "heat": "mild"
     },
     "reikosfarming:ghost_pepper": {
       "heat": "extra_hot"
@@ -52,6 +61,9 @@
       "heat": "mild"
     },
     "reikosfarming:jalapeno_sauce": {
+      "heat": "mild"
+    },
+    "reikosfarming:pickled_peppers": {
       "heat": "mild"
     },
     "reikosfarming:sweet_chili_sauce": {

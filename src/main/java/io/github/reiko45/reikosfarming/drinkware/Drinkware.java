@@ -14,6 +14,8 @@ import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
+import io.github.reiko45.reikosfarming.teahouse.TeaHouse;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
@@ -220,6 +222,15 @@ public final class Drinkware {
         return poured != null ? poured : stack.getItem() instanceof FilledDrinkwareItem ? null : stack.getItem();
     }
 
+    /**
+     * The drink {@code stack} serves: what's poured into a full glass (a Cup of Chai serves Chai), or {@code stack} itself. For
+     * what a drink does that its tags decide (perking you up, warming you, curing a hangover), which a full glass does too.
+     */
+    public static ItemStack servedDrink(ItemStack stack) {
+        Item poured = poured(stack);
+        return poured == null ? stack : new ItemStack(poured);
+    }
+
     /** Whether {@code drink} can be poured into {@code kind} of glass. */
     public static boolean fits(DrinkwareKind kind, ItemStack drink) {
         return kind.isPouredInto() && !drink.isEmpty() && drink.is(kind.drinks()) && drink.has(DataComponents.FOOD);
@@ -273,6 +284,9 @@ public final class Drinkware {
         if (filled == FILLED_SHOT_GLASS.get()) {
             return fill(DrinkwareKind.SHOT_GLASS, new ItemStack(Distilling.WHISKEY.get()));
         }
+        if (filled == TeaHouse.FILLED_TEACUP.get()) {
+            return fill(DrinkwareKind.TEACUP, new ItemStack(TeaHouse.CHAI.get()));
+        }
         return new ItemStack(filled);
     }
 
@@ -306,6 +320,13 @@ public final class Drinkware {
         }
         if (holder.is(Cocktails.COCKTAILS)) {
             return 0xE08850;
+        }
+        // Other mods' coffee and tea, in a teacup.
+        if (holder.is(TeaAndCoffee.COFFEE_DRINKS)) {
+            return 0x4A2814;
+        }
+        if (holder.is(TeaAndCoffee.TEA_DRINKS)) {
+            return 0x9A5524;
         }
         return 0xD8A040;
     }
