@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "up": {
+          "texture": "#coals"
+        }
+      },
+      "from": [
+        3,
+        5,
+        10.75
+      ],
+      "to": [
+        9,
+        5.15,
+        13.4
+      ]
+    }
+  ],
+  "textures": {
+    "coals": "minecraft:block/magma",
+    "particle": "minecraft:block/magma"
+  }
+}

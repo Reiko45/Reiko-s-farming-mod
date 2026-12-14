@@ -1,0 +1,33 @@
+{
+  "values": [
+    "#c:foods/bread",
+    {
+      "id": "pamhc2foodextended:cornbreaditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:garlicbreaditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cinnamonbreaditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:banananutbreaditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:briochebunitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:fairybreaditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:festivalbreaditem",
+      "required": false
+    }
+  ]
+}

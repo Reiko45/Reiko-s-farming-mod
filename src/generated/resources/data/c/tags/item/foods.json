@@ -61,6 +61,11 @@
     "reikosfarming:silken_tofu",
     "reikosfarming:firm_tofu",
     "reikosfarming:fried_tofu",
-    "reikosfarming:mapo_tofu"
+    "reikosfarming:mapo_tofu",
+    "reikosfarming:stale_bread",
+    "reikosfarming:croutons",
+    "reikosfarming:bread_salad",
+    "reikosfarming:bread_pudding",
+    "reikosfarming:schnitzel"
   ]
 }

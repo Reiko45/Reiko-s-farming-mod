@@ -1,0 +1,12 @@
+{
+  "values": [
+    "reikosfarming:cooked_sausage",
+    "reikosfarming:smoked_sausage",
+    "reikosfarming:cooked_bacon",
+    "reikosfarming:smoked_bacon",
+    {
+      "id": "#c:pepperoni",
+      "required": false
+    }
+  ]
+}
