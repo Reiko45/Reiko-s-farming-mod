@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T23:24:58.653286535	Loot Tables
+// 1.21.1	2026-12-14T00:39:24.031623992	Loot Tables
 14277aeecb51cb56738c0190383bf947b48df81b data/reikosfarming/loot_table/blocks/acacia_pantry_shelf.json
 6bf8bb7207aeb3b62a7669b1a034e6f017dcff55 data/reikosfarming/loot_table/blocks/acacia_spirit_cask.json
 77e0310f7ee9b101b762bebcb6181b329e00f389 data/reikosfarming/loot_table/blocks/agave.json
@@ -85,7 +85,9 @@ ead80a77ee6ead0e2feba4619b1bb25fe09944fe data/reikosfarming/loot_table/blocks/mu
 5d68423382f06b09fa9b1388301a3651838f4700 data/reikosfarming/loot_table/blocks/nesting_box.json
 9be4d302abf4400b15b8de02644bbe69af5a7fca data/reikosfarming/loot_table/blocks/oak_pantry_shelf.json
 27a93d561d1f5fa1fb9edb2f36893c48087dc881 data/reikosfarming/loot_table/blocks/oil_press.json
+35658c48073e71ee04e3caea571a16286260c72d data/reikosfarming/loot_table/blocks/oyster_log.json
 105c991a0e7c80952d86a4e20b47927d9fe179bd data/reikosfarming/loot_table/blocks/pasta_maker.json
+7515bcacfe236476396c3be39d17bb666f74429b data/reikosfarming/loot_table/blocks/peanut_crop.json
 e565bab68d746f9738a60e2ef8261e523cd6e701 data/reikosfarming/loot_table/blocks/pepper_vine.json
 e5f0414aeb91ddffaf8c73e794ba7b64891a5edc data/reikosfarming/loot_table/blocks/produce_crate.json
 9264b2fe6033af0d6e606a56105877f5c7ba785f data/reikosfarming/loot_table/blocks/rabbit_hutch.json
@@ -99,6 +101,7 @@ f3b971ec209b7cbda7912e448bd51b3871546827 data/reikosfarming/loot_table/blocks/ro
 b6a773ee8e7d7f875f0412511b189f17238fc8fc data/reikosfarming/loot_table/blocks/seed_maker.json
 94cb6723e77c486f2d8de03a27fc0b336d267a65 data/reikosfarming/loot_table/blocks/seed_vault.json
 25606a0b475d6f978d921eb7ad9a33aa85964d80 data/reikosfarming/loot_table/blocks/shearing_station.json
+a0c69bcafae104cd202548ec82964cc2bd69095b data/reikosfarming/loot_table/blocks/shiitake_log.json
 49c50ffab7e3043853888c2b53b1300390fbecdb data/reikosfarming/loot_table/blocks/shiny_butterspud_crop.json
 708b1509f43b9a4b7a38c76a74907613c2328042 data/reikosfarming/loot_table/blocks/shiny_emberroot_crop.json
 f6231b05bdaa494dd62998e556157108d4bdce5b data/reikosfarming/loot_table/blocks/shiny_glowroot_crop.json
@@ -115,6 +118,7 @@ bf9d7387ea64942d688a931872f9d57d5ff28d86 data/reikosfarming/loot_table/blocks/sp
 f13660ec3d484eaf795c08bf9eeae09d801ea350 data/reikosfarming/loot_table/blocks/sprinkler.json
 406ab826ce5a56c764266931bdc51a3b42a3800e data/reikosfarming/loot_table/blocks/spruce_pantry_shelf.json
 3058ad2e386498cb241c9202574ee242067cbe3d data/reikosfarming/loot_table/blocks/spruce_spirit_cask.json
+2231c1edca0644078e4cec97e9730b75dc4c13f7 data/reikosfarming/loot_table/blocks/sunflower_crop.json
 55db5ca8a2a0ed44093c097b8bb81652a5e3cd89 data/reikosfarming/loot_table/blocks/sunroot_crop.json
 3cf03efb4242dda1ec7531a1fd5eac22f4697b09 data/reikosfarming/loot_table/blocks/tea_bush.json
 a9608b1afa8149eb7429c87784633e8eb95debc5 data/reikosfarming/loot_table/blocks/tofu_press.json

@@ -1,0 +1,15 @@
+{
+  "type": "reikosfarming:oil_pressing",
+  "byproduct": {
+    "count": 1,
+    "id": "reikosfarming:oil_cake"
+  },
+  "count": 2,
+  "ingredient": {
+    "tag": "reikosfarming:sunflower_seeds"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:sunflower_oil"
+  }
+}

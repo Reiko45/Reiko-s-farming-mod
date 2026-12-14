@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:sunflower_seeds",
+    {
+      "id": "#c:nuts/sunflowerseeds",
+      "required": false
+    }
+  ]
+}

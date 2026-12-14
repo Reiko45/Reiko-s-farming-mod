@@ -1,6 +1,11 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.knitting.Knitting;
+import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
+import io.github.reiko45.reikosfarming.mushroomlog.LogWood;
+import io.github.reiko45.reikosfarming.mushroomlog.MushroomLogBlock;
+import io.github.reiko45.reikosfarming.peanut.Peanuts;
+import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
@@ -82,6 +87,7 @@ import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
@@ -300,6 +306,11 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ColdFrames.COLD_FRAME.get());
         dropSelf(FishTraps.FISH_TRAP.get());
         cheeseWheels();
+        // A Shiitake or Oyster Log drops itself, keeping its wood, and its mushrooms when it's ready to pick. Sunflowers give a
+        // seed back, or a headful of seeds when ripe; peanuts give peanuts back, like potatoes.
+        LogMushrooms.LOGS.forEach(log -> mushroomLog(log.get()));
+        sunflowerCrop(Sunflowers.SUNFLOWER_CROP.get(), Sunflowers.SUNFLOWER_SEEDS.get());
+        beanCrop(Peanuts.PEANUT_CROP.get(), Peanuts.PEANUT.get());
 
         // A broken crate keeps what was in it, like a shulker box.
         Block crate = ModRegistries.PRODUCE_CRATE.get();
@@ -437,5 +448,33 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
     @Override
     protected Iterable<Block> getKnownBlocks() {
         return ModRegistries.BLOCKS.getEntries().stream().map(Holder::value).map(Block.class::cast)::iterator;
+    }
+
+    /** A mushroom log: itself, keeping its wood (oak ones plain, so they stack with new ones), and two or three mushrooms when ripe. */
+    private void mushroomLog(MushroomLogBlock log) {
+        LootItemCondition.Builder oak = LootItemBlockStatePropertyCondition.hasBlockStateProperties(log)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(MushroomLogBlock.WOOD, LogWood.OAK));
+        LootItemCondition.Builder ripe = LootItemBlockStatePropertyCondition.hasBlockStateProperties(log)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(MushroomLogBlock.FRUIT, MushroomLogBlock.RIPE));
+        add(log, LootTable.lootTable()
+                .withPool(applyExplosionCondition(log, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(log)
+                                .apply(CopyBlockState.copyState(log).copy(MushroomLogBlock.WOOD).when(InvertedLootItemCondition.invert(oak))))))
+                .withPool(applyExplosionDecay(log, LootPool.lootPool().when(ripe)
+                        .add(LootItem.lootTableItem(log.kind().mushroom())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 3.0F)))))));
+    }
+
+    /** A sunflower: one seed back while it grows, and three to five (more with Fortune) from a ripe head. */
+    private void sunflowerCrop(CropBlock crop, Item seeds) {
+        var fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+        LootItemCondition.Builder ripe = LootItemBlockStatePropertyCondition.hasBlockStateProperties(crop)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE));
+        add(crop, applyExplosionDecay(crop, LootTable.lootTable()
+                .withPool(LootPool.lootPool().add(LootItem.lootTableItem(seeds)
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(3.0F, 5.0F)))
+                        .apply(ApplyBonusCount.addUniformBonusCount(fortune))
+                        .when(ripe)
+                        .otherwise(LootItem.lootTableItem(seeds))))));
     }
 }

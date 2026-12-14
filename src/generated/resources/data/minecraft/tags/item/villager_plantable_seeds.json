@@ -2,6 +2,8 @@
   "values": [
     "reikosfarming:corn",
     "reikosfarming:sorghum",
+    "reikosfarming:sunflower_seeds",
+    "reikosfarming:peanut",
     "reikosfarming:rice",
     "reikosfarming:soybeans"
   ]

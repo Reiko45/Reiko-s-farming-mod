@@ -1,5 +1,7 @@
 {
   "values": [
-    "#c:mushrooms/truffle"
+    "#c:mushrooms/truffle",
+    "#c:mushrooms/shiitake",
+    "#c:mushrooms/oyster"
   ]
 }

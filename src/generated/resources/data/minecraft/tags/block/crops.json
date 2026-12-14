@@ -20,6 +20,8 @@
     "reikosfarming:soybean_crop",
     "reikosfarming:corn_crop",
     "reikosfarming:rice_crop",
-    "reikosfarming:sorghum_crop"
+    "reikosfarming:sorghum_crop",
+    "reikosfarming:sunflower_crop",
+    "reikosfarming:peanut_crop"
   ]
 }

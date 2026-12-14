@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.mushroomlog.WildLogMushroomModifier;
+import io.github.reiko45.reikosfarming.peanut.WildPeanutModifier;
 import io.github.reiko45.reikosfarming.grainspirits.WildSorghumModifier;
 import io.github.reiko45.reikosfarming.brewing.WildHopsModifier;
 import io.github.reiko45.reikosfarming.dyeing.WildDyeSeedsModifier;
@@ -77,6 +79,21 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
                         LootTableIdCondition.builder(Blocks.SHORT_GRASS.getLootTable().location()),
                         LootTableIdCondition.builder(Blocks.TALL_GRASS.getLootTable().location())).build(),
                 InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
+        // And peanuts from grass in jungles and savannas (the modifier checks the biome).
+        add("wild_peanuts", new WildPeanutModifier(new LootItemCondition[] {
+                AnyOfCondition.anyOf(
+                        LootTableIdCondition.builder(Blocks.SHORT_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.TALL_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.FERN.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.LARGE_FERN.getLootTable().location())).build(),
+                InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
+        // Shiitake and oyster mushrooms now and then from the logs of living oak, dark oak and birch trees (the modifier checks
+        // the log and the tree).
+        add("wild_log_mushrooms", new WildLogMushroomModifier(new LootItemCondition[] {
+                AnyOfCondition.anyOf(
+                        LootTableIdCondition.builder(Blocks.OAK_LOG.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.DARK_OAK_LOG.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.BIRCH_LOG.getLootTable().location())).build()}));
         // Indigo, madder and weld seeds now and then from picking flowers of their colour (the modifier checks the flower).
         add("wild_dye_seeds", new WildDyeSeedsModifier(new LootItemCondition[0]));
         // Hops now and then from ferns (the modifier checks the block), but not ferns cut with shears.

@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.feature;
 
+import io.github.reiko45.reikosfarming.mushroomlog.MushroomLogBlock;
 import io.github.reiko45.reikosfarming.silk.MulberryBushBlock;
 import io.github.reiko45.reikosfarming.tea.BeverageBushBlock;
 import io.github.reiko45.reikosfarming.spice.SpicePlantBlock;
@@ -83,7 +84,7 @@ public final class RightClickHarvest {
     public static boolean isRipeHarvestableCrop(BlockState state) {
         return (state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state) || GrapeTrellisBlock.isRipe(state)
                 || BeverageBushBlock.isRipe(state) || SpicePlantBlock.isRipe(state) || MulberryBushBlock.isRipe(state)
-                || JuniperBushBlock.isRipe(state) || AgaveBlock.isRipe(state))
+                || JuniperBushBlock.isRipe(state) || AgaveBlock.isRipe(state) || MushroomLogBlock.isRipe(state))
                 && state.is(ModTags.Blocks.RIGHT_CLICK_HARVESTABLE);
     }
 
@@ -142,6 +143,10 @@ public final class RightClickHarvest {
         if (state.getBlock() instanceof AgaveBlock) {
             // An agave has its heart cut out, and a pup takes its place.
             return AgaveBlock.pick(level, pos, state, player, dropSink);
+        }
+        if (state.getBlock() instanceof MushroomLogBlock) {
+            // A Shiitake or Oyster Log has its mushrooms picked, and rests to fruit again.
+            return MushroomLogBlock.pick(level, pos, state, player, dropSink);
         }
         CropBlock crop = (CropBlock) state.getBlock();
         List<ItemStack> drops = Block.getDrops(state, level, pos, null, player, tool);

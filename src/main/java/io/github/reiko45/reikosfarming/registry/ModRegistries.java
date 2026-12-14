@@ -102,6 +102,9 @@ import io.github.reiko45.reikosfarming.item.SickleItem;
 import io.github.reiko45.reikosfarming.scythe.Scythes;
 import io.github.reiko45.reikosfarming.item.WateringCanItem;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
+import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
+import io.github.reiko45.reikosfarming.peanut.Peanuts;
+import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.shearing.Shearing;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
@@ -698,6 +701,14 @@ public final class ModRegistries {
         // the Llama Cloth, the last of the cloth.
         items.addAll(items.indexOf(Textiles.WEAVING_LOOM_ITEM) + 1, Knitting.BLOCK_ITEMS);
         items.addAll(items.indexOf(LlamaFleece.LLAMA_CLOTH) + 1, Knitting.GOODS);
+        // The Shiitake and Oyster Logs right after the Mushroom Bed, and their mushrooms and dishes right after the Truffle
+        // Mushroom Stew. Sunflower Seeds and Peanuts at the end with the other crops, and what's made of them after.
+        items.addAll(items.indexOf(MushroomFarm.MUSHROOM_BED_ITEM) + 1, LogMushrooms.BLOCK_ITEMS);
+        items.addAll(items.indexOf(MushroomFarm.TRUFFLE_MUSHROOM_STEW) + 1, LogMushrooms.GOODS);
+        items.addAll(Sunflowers.CROPS);
+        items.addAll(Peanuts.CROPS);
+        items.addAll(Sunflowers.GOODS);
+        items.addAll(Peanuts.GOODS);
         // The scythes right after the sickles, and the Snow Plow right after the Front Loader, the other tool for the tractor's
         // nose.
         items.addAll(items.indexOf(NETHERITE_SICKLE) + 1, Scythes.ALL);
@@ -794,6 +805,9 @@ public final class ModRegistries {
         GrainSpirits.register(modEventBus);
         KombuchaAndKvass.register(modEventBus);
         Knitting.register(modEventBus);
+        LogMushrooms.register(modEventBus);
+        Sunflowers.register(modEventBus);
+        Peanuts.register(modEventBus);
         Scythes.register(modEventBus);
         SnowPlows.register(modEventBus);
         BLOCKS.register(modEventBus);
