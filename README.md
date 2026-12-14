@@ -145,6 +145,10 @@ src/main/java/io/github/reiko45/reikosfarming/
                               Plant, and how they grow indoors and out (GreenhouseFruits.java); melons and cantaloupes
                               are vines in vineyard/
   planter/                    Window Boxes (how they hang, stand and join) and Planters, and the kitchen herbs
+  preserve/                   the Salt Pan, herb oils, flavoured vinegars and salts, pickled peppers and garlic, and
+                              seasoning food (SeasoningRecipe.java, the reikosfarming:seasoned component)
+  teahouse/                   the Tea Kettle, the Teapot and its steeping recipe type, Teacups, the blends and teas,
+                              and villagers who come by for tea (TeaGuests.java)
   pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
   fishfarm/                   carp and trout, their fry and fry buckets, and Fish Food
   butchery/                   the Butchery Block, the Cleaver, the butchering recipe type and the cuts of meat
@@ -2140,6 +2144,62 @@ walls, sills and balconies.
   cooking oil and cheese) and **Pesto Pasta**, **Herb Butter** (butter and any two herbs), and the
   **Mint Julep** and **Mojito** at the Bar Counter. Herbs dry on a Drying Rack and are in
   `c:herbs/<herb>`, `c:crops/<herb>` and `reikosfarming:fresh_herbs`.
+
+### Herb preserves: oils, vinegars and salts
+
+Keep the kitchen garden and the hot peppers in bottles and jars.
+
+- **Salt Pan** (`B B` / `BBB` of bricks): set it out under the open sky and fill it with a water
+  bucket. By day, out of the rain, the sun dries it a step each random tick or so
+  (`saltPanDryingChance`, twice that in hot, dry biomes); after three it's a crust of **Salt**. Rake
+  it up with an empty hand: two at a time (`saltPanYield`), three in beach and ocean biomes. With
+  HarvestCraft 2's Food Core, the pan gives its Salt. Salt is in `c:salt`, so HarvestCraft's recipes
+  take this mod's too.
+- **Herb oils and flavoured vinegars** steep in the [Infusion Jar](#infusion-jar-and-liqueurs) like a
+  liqueur: a bottle of cooking oil (`reikosfarming:infusing_oils`, any `c:cookingoil`) or of vinegar
+  (`reikosfarming:infusing_vinegars`, any `c:vinegar`) with one herb each. Basil, rosemary, garlic or a
+  hot pepper make **Basil**, **Rosemary**, **Garlic** or **Chili Oil**; mint, thyme, garlic or a hot
+  pepper make **Mint**, **Thyme**, **Garlic** or **Chili Vinegar**.
+- **Flavoured salts**: two salt with a herb (`reikosfarming:salt_herbs`), garlic or a hot pepper make
+  two **Herb**, **Garlic** or **Chili Salt**; salt in the Smokehouse turns to **Smoked Salt**.
+- **Seasoning**: craft any of the oils, vinegars or salts (`reikosfarming:seasonings`) with up to
+  eight of one food. Each fills `seasonedNutrition` (1) more and a little more saturation, and says
+  what it was seasoned with (component `reikosfarming:seasoned`); the bottle comes back. The chili
+  ones are in `reikosfarming:hot_sauces` and the `reikosfarming:heat` data map instead (Chili Oil is
+  Medium, the vinegar and salt Mild), so they spice food like a hot sauce.
+- **Pickles**: hot peppers or garlic in a Fermentation Crock with a vinegar in the seasoning slot
+  pickle into **Pickled Peppers** (Mild) and **Pickled Garlic**, no brine needed.
+
+### Tea house: kettle, teapot and teacups
+
+Brew tea properly and serve it, to yourself and to the village.
+
+- **Tea Kettle** (copper and an iron nugget): fill it with a water bucket (four teapots' worth) or a
+  water bottle (one) and set it on anything that heats a Toaster Rack
+  (`reikosfarming:kettle_heat_sources`: a lit campfire, fire, magma, a lit furnace, the Bakery Oven,
+  the Canning Stove or a Charcoal Brazier). It boils in `kettleBoilTime` ticks, faster over charcoal,
+  and whistles. Sneak and right-click it empty-handed to lift it off: the water stays hot for
+  `kettleStaysHot` ticks (component `reikosfarming:kettle_water`).
+- **Teapot** (white terracotta and blue dye): put in one helping of loose tea, then pour on hot water
+  from the kettle. It steeps (`teaSteepTime`) into four cups; right-click it with a Teacup to pour one,
+  or empty-handed to take one. Sneak with an empty hand to pick it up, tea and all (component
+  `reikosfarming:teapot_contents`). Comparators read how many cups are left.
+- What steeps (recipe type `reikosfarming:steeping`: `tea`, `result`, optional `stewed`, `time`):
+  Dried Tea Leaves into Tea, fresh tea leaves into **Green Tea**, Dried Chamomile into Chamomile Tea,
+  mint into Mint Tea, Dried Herbs into Herbal Tea, and four **blends**: **Chai** (dried leaves,
+  cinnamon and pepper; Absorption), **Earl Grey** (dried leaves and an orange or lemon; Night
+  Vision), **Garden Tea** (mint, thyme and rosemary; Resistance) and **Bedtime Tea** (dried chamomile
+  and mint: soothes like chamomile and counts as a night's rest, so no phantoms). Black and green tea
+  left sitting `teaStewTime` ticks turn to bitter **Stewed Tea**. With HarvestCraft 2, its Hot Tea,
+  Green Tea, Earl Grey and Chai Tea come out of the pot instead.
+- **Teacups** (white terracotta and blue dye, for four) take any tea, coffee or cocoa
+  (`reikosfarming:teacup_drinks`), poured from the teapot or on a crafting grid, and stand on tables
+  like Mugs and Wine Glasses. A cup of tea works like the tea itself: it perks
+  you up, warms you and soothes.
+- **Guests**: in the afternoon, a teapot of tea with an empty Teacup set on a table beside it calls a
+  villager over from up to `teaGuestRange` blocks away for a cup (`teaGuests`). They like whoever
+  brewed it the better (`teaGuestGossip`, half again for a blend, `reikosfarming:blended_teas`), and
+  sometimes leave an emerald by the cup (`teaGuestTipChance`). Each villager comes once a day.
 
 ### Bamboo grove
 

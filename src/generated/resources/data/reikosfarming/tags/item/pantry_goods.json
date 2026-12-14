@@ -44,6 +44,25 @@
     "reikosfarming:sourdough_starter",
     "reikosfarming:honey_cake",
     "reikosfarming:breadcrumbs",
-    "#reikosfarming:spreads"
+    "#reikosfarming:spreads",
+    "reikosfarming:salt",
+    "reikosfarming:basil_oil",
+    "reikosfarming:rosemary_oil",
+    "reikosfarming:garlic_oil",
+    "reikosfarming:chili_oil",
+    "reikosfarming:mint_vinegar",
+    "reikosfarming:thyme_vinegar",
+    "reikosfarming:garlic_vinegar",
+    "reikosfarming:chili_vinegar",
+    "reikosfarming:herb_salt",
+    "reikosfarming:garlic_salt",
+    "reikosfarming:chili_salt",
+    "reikosfarming:smoked_salt",
+    "reikosfarming:pickled_peppers",
+    "reikosfarming:pickled_garlic",
+    "reikosfarming:chai_blend",
+    "reikosfarming:earl_grey_blend",
+    "reikosfarming:garden_blend",
+    "reikosfarming:bedtime_blend"
   ]
 }

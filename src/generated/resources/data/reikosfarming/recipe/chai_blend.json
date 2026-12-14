@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:dried_tea_leaves"
+    },
+    {
+      "item": "reikosfarming:dried_tea_leaves"
+    },
+    [
+      {
+        "tag": "c:crops/cinnamon"
+      },
+      {
+        "tag": "c:spices/groundcinnamon"
+      }
+    ],
+    [
+      {
+        "tag": "c:crops/peppercorn"
+      },
+      {
+        "tag": "c:spices/blackpepper"
+      }
+    ]
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:chai_blend"
+  }
+}

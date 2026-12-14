@@ -1541,6 +1541,55 @@ public final class Config {
                     "inside the fence behind it, up to this far off. 12 covers a 25x25 pen.")
             .defineInRange("loadingChuteRadius", 12, 2, 32);
 
+    public static final ModConfigSpec.DoubleValue SALT_PAN_DRYING_CHANCE = BUILDER
+            .comment("Chance each random tick that a Salt Pan full of water dries a step, out under the open sky by day when it isn't",
+                    "raining. Three steps and it's salt. Twice this in hot, dry biomes (deserts, savannas, badlands).")
+            .defineInRange("saltPanDryingChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SALT_PAN_YIELD = BUILDER
+            .comment("Salt raked up from a dried Salt Pan. One more in a beach or ocean biome.")
+            .defineInRange("saltPanYield", 2, 1, 64);
+
+    public static final ModConfigSpec.IntValue SEASONED_NUTRITION = BUILDER
+            .comment("Hunger points more that food seasoned with a herb oil, flavored vinegar or flavored salt fills.")
+            .defineInRange("seasonedNutrition", 1, 0, 20);
+
+    public static final ModConfigSpec.IntValue KETTLE_BOIL_TIME = BUILDER
+            .comment("Ticks a Tea Kettle of water takes to come to the boil over a fire. 200 is ten seconds.")
+            .defineInRange("kettleBoilTime", 200, 1, 24000);
+
+    public static final ModConfigSpec.IntValue KETTLE_STAYS_HOT = BUILDER
+            .comment("Ticks boiled water stays hot enough for tea once the kettle is off the boil (lifted off the fire, say).",
+                    "600 is half a minute.")
+            .defineInRange("kettleStaysHot", 600, 0, 72000);
+
+    public static final ModConfigSpec.IntValue TEA_STEEP_TIME = BUILDER
+            .comment("Ticks tea steeps in a Teapot before it's ready to pour, unless its recipe says otherwise. 600 is half a minute.")
+            .defineInRange("teaSteepTime", 600, 1, 72000);
+
+    public static final ModConfigSpec.IntValue TEA_STEW_TIME = BUILDER
+            .comment("Ticks black tea (and Green Tea and Earl Grey) can sit in the pot once it's ready before it stews into Stewed Tea.",
+                    "2400 is two minutes.")
+            .defineInRange("teaStewTime", 2400, 1, 720000);
+
+    public static final ModConfigSpec.BooleanValue TEA_GUESTS = BUILDER
+            .comment("Whether villagers come for tea: in the afternoon, a Teapot of tea with an empty Teacup set out beside it calls a",
+                    "villager over for a cup, once a day each, and they think the better of whoever brewed it.")
+            .define("teaGuests", true);
+
+    public static final ModConfigSpec.IntValue TEA_GUEST_RANGE = BUILDER
+            .comment("How far away, in blocks, a Teapot calls villagers over for tea.")
+            .defineInRange("teaGuestRange", 16, 1, 64);
+
+    public static final ModConfigSpec.IntValue TEA_GUEST_GOSSIP = BUILDER
+            .comment("How much a villager's opinion of the host goes up for a cup of tea (half as much again for a herbal blend).",
+                    "Villagers forget anything under 2.")
+            .defineInRange("teaGuestGossip", 4, 0, 100);
+
+    public static final ModConfigSpec.DoubleValue TEA_GUEST_TIP_CHANCE = BUILDER
+            .comment("Chance a villager leaves an emerald by the cup after their tea.")
+            .defineInRange("teaGuestTipChance", 0.25, 0.0, 1.0);
+
     public static final ModConfigSpec.BooleanValue MARKET_SALES = BUILDER
             .comment("Whether villagers come to Market Stalls on market day and buy the produce and goods on them, paying emeralds into",
                     "their tills.")

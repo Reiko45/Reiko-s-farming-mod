@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:dried_chamomile"
+    },
+    {
+      "item": "reikosfarming:dried_chamomile"
+    },
+    {
+      "tag": "c:crops/mint"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:bedtime_blend"
+  }
+}

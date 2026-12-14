@@ -20,6 +20,10 @@
     {
       "id": "pamhc2foodextended:sweetteaitem",
       "required": false
-    }
+    },
+    "reikosfarming:green_tea",
+    "reikosfarming:earl_grey",
+    "reikosfarming:chai",
+    "reikosfarming:stewed_tea"
   ]
 }

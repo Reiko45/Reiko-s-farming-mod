@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "green",
+  "flavor": {
+    "tag": "c:crops/basil"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:basil_oil"
+  },
+  "spirit": {
+    "tag": "reikosfarming:infusing_oils"
+  }
+}

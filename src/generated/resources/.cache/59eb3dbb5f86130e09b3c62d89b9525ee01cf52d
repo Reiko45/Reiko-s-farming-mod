@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T20:42:22.767071614	Loot Tables
+// 1.21.1	2026-12-14T20:46:24.428451428	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -232,6 +232,7 @@ c69ada9d2850f91b0da560d416ee3a8373e2a45b data/reikosfarming/loot_table/blocks/ro
 7d0cd134c185efa2084942dca73d084fe0f23a67 data/reikosfarming/loot_table/blocks/rosemary_crop.json
 f3b971ec209b7cbda7912e448bd51b3871546827 data/reikosfarming/loot_table/blocks/rosy_spud_crop.json
 e3f13403ae00acdfbd47ef08beccd54bf11b8274 data/reikosfarming/loot_table/blocks/rye_crop.json
+f9e8dc1a1679cb6d138233557d32d4a5ae086357 data/reikosfarming/loot_table/blocks/salt_pan.json
 bf1da6d728332a661ad209336130df24015f377a data/reikosfarming/loot_table/blocks/sandwich_board.json
 8400d89827538336f8df19379cacb3856d60703a data/reikosfarming/loot_table/blocks/sap_boiler.json
 856717cd89bc39f193ee5914b7050b08514dcc47 data/reikosfarming/loot_table/blocks/sausage_pizza.json
@@ -274,6 +275,8 @@ b18101d4ad6425ee268dbc5e811c2f328594d7b5 data/reikosfarming/loot_table/blocks/st
 55db5ca8a2a0ed44093c097b8bb81652a5e3cd89 data/reikosfarming/loot_table/blocks/sunroot_crop.json
 e0179ce4b0e290af1be2cb675210c290d284b7bd data/reikosfarming/loot_table/blocks/sweet_pea_crop.json
 3cf03efb4242dda1ec7531a1fd5eac22f4697b09 data/reikosfarming/loot_table/blocks/tea_bush.json
+b02c4c6b6dbd6c6e3bfb492a8790a948f883772b data/reikosfarming/loot_table/blocks/tea_kettle.json
+fdfa2a14fd555d56c7790e60f3692e61d87e9180 data/reikosfarming/loot_table/blocks/teapot.json
 18442f4897089eaab2ed0767a2700184c130b49e data/reikosfarming/loot_table/blocks/terracotta_planter.json
 bbacf4c3ff53c1db5b860221e621cf08a6f45f44 data/reikosfarming/loot_table/blocks/thyme_crop.json
 61ace6f9d1c3730a07501887b33428d40317cbcb data/reikosfarming/loot_table/blocks/toaster_rack.json

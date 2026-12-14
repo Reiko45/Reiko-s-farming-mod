@@ -560,6 +560,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         WorldBreadModels.generate(this);
         CakeModels.generate(this);
         FryerHolidayData.models(this);
+        TeaHouseData.models(this);
         // The Market Stall's counter and canopy, with bunting up on market day.
         MarketData.models(this);
         GrowLightGreywaterData.models(this);

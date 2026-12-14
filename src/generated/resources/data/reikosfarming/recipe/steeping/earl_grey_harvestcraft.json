@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodextended"
+    }
+  ],
+  "type": "reikosfarming:steeping",
+  "result": {
+    "count": 4,
+    "id": "pamhc2foodextended:earlgreyteaitem"
+  },
+  "stewed": {
+    "count": 1,
+    "id": "reikosfarming:stewed_tea"
+  },
+  "tea": {
+    "item": "reikosfarming:earl_grey_blend"
+  }
+}

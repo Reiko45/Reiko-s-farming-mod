@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "pamhc2crops"
+      }
+    }
+  ],
+  "type": "reikosfarming:steeping",
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:tea"
+  },
+  "stewed": {
+    "count": 1,
+    "id": "reikosfarming:stewed_tea"
+  },
+  "tea": {
+    "item": "reikosfarming:dried_tea_leaves"
+  }
+}

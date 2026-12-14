@@ -262,6 +262,8 @@ public final class ReikosFarmingClient {
         // Cakes in their frosting, sponge and piping colours, what's on a Cake Stand, and cookies and cutters in their shapes.
         io.github.reiko45.reikosfarming.client.CakeClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.FryerHolidayClient.register(modEventBus);
+        // A cup of tea tinted the colour of the tea, and what a food was seasoned with.
+        io.github.reiko45.reikosfarming.client.TeaHouseClient.register(modEventBus);
         // The Market Stall's screen, its canopy in its colour, and the goods and price tags on its counter.
         io.github.reiko45.reikosfarming.client.MarketClient.register(modEventBus);
         // Greywater, and the water in a Wash Tub.

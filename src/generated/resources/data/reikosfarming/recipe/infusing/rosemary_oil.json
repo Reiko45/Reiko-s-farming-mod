@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "pale_green",
+  "flavor": {
+    "tag": "c:crops/rosemary"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:rosemary_oil"
+  },
+  "spirit": {
+    "tag": "reikosfarming:infusing_oils"
+  }
+}

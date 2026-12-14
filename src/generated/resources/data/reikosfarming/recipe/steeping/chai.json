@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "pamhc2foodextended"
+      }
+    }
+  ],
+  "type": "reikosfarming:steeping",
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:chai"
+  },
+  "tea": {
+    "item": "reikosfarming:chai_blend"
+  }
+}

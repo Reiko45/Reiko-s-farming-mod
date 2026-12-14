@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "pale_green",
+  "flavor": {
+    "tag": "c:crops/thyme"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:thyme_vinegar"
+  },
+  "spirit": {
+    "tag": "reikosfarming:infusing_vinegars"
+  }
+}
