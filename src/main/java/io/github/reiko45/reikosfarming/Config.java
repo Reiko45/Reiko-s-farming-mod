@@ -1328,6 +1328,25 @@ public final class Config {
                     "0 turns that off.")
             .defineInRange("sourdoughEstablishedFeedings", 10, 0, 10000);
 
+    public static final ModConfigSpec.DoubleValue HEARTH_HEAT_RATE = BUILDER
+            .comment("Degrees a burning fire heats a Stone Hearth Oven's dome a tick, on its scale of 0 to 1000 (searing from 800).",
+                    "Charcoal heats it half as fast again (brazierHeatBonus). At 1.0, two Firewood take a cold oven to searing.")
+            .defineInRange("hearthHeatRate", 1.0, 0.05, 100.0);
+
+    public static final ModConfigSpec.IntValue HEARTH_COOLING_TICKS = BUILDER
+            .comment("Ticks a Stone Hearth Oven takes to lose a degree once its fire is out. At 5, a searing oven stays hot enough",
+                    "for loaves a minute or two after the fire dies.")
+            .defineInRange("hearthCoolingTicks", 5, 1, 1200);
+
+    public static final ModConfigSpec.BooleanValue HEARTH_BURNS_HANDS = BUILDER
+            .comment("Whether taking bread out of a hot Stone Hearth Oven with a bare hand burns (half a heart). A Bread Peel doesn't.")
+            .define("hearthBurnsHands", true);
+
+    public static final ModConfigSpec.IntValue BREAD_STALE_DAYS = BUILDER
+            .comment("Minecraft days a loaf keeps before it goes stale (in a player's inventory, or when the chest it's in is opened).",
+                    "Bread in a Bread Box never does. 0 means bread never goes stale.")
+            .defineInRange("breadStaleDays", 5, 0, 1000);
+
     public static final ModConfigSpec.IntValue TOAST_BURN_TIME = BUILDER
             .comment("Ticks toast can sit on a Toaster Rack over a fire, once it's done, before it burns into Burnt Toast. 600 is half",
                     "a minute. 0 means toast never burns.")

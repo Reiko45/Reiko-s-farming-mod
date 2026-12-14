@@ -19,6 +19,7 @@ import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.pasta.PastaMaking;
+import io.github.reiko45.reikosfarming.breadbox.BreadBoxes;
 import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.BushKind;
@@ -367,6 +368,8 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         winery();
         fortifiedWines();
         knitting();
+        // The Stone Hearth Oven and the Bread Boxes.
+        BreadTags.items(this::tag);
     }
 
     /**
@@ -1449,9 +1452,11 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
     private void pastriesToastAndSandwiches() {
         tag(Pastries.DANISH_FILLINGS).addTag(Canning.JAMS_TAG).addTag(Canning.C_JELLIES);
         tag(Toasting.TOAST_SPREADS).addTag(Canning.JAMS_TAG).addTag(Canning.C_JELLIES);
-        tag(Toasting.TOASTABLE_BREADS).add(Items.BREAD).addTag(common("bread"));
+        // Stale bread toasts as well as fresh, and toast is dry already: it doesn't go stale.
+        tag(Toasting.TOASTABLE_BREADS).add(Items.BREAD).addTag(common("bread")).add(BreadBoxes.STALE_BREAD.get());
         tag(Toasting.C_TOAST).add(Toasting.TOAST.get());
         tag(Toasting.BURNS_ON_RACK).addTag(Toasting.C_TOAST);
+        tag(BreadBoxes.NEVER_STALE).addTag(Toasting.C_TOAST);
 
         tag(Sandwiches.BREADS).add(Items.BREAD).addTag(common("bread")).addTag(Toasting.C_TOAST)
                 .add(Sourdough.BAGEL.get(), Pastries.CROISSANT.get())

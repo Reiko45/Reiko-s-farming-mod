@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.gametest;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.breadbox.BreadBoxes;
+import io.github.reiko45.reikosfarming.breadbox.Staleness;
 import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
@@ -62,6 +64,8 @@ public final class ToastTests {
         ToasterRackBlockEntity rack = placeRack(helper, true);
         helper.assertTrue(rack.put(new ItemStack(Items.BREAD)), "a loaf should lean on the rack");
         helper.assertFalse(rack.put(new ItemStack(Items.STICK)), "a stick doesn't toast");
+        helper.assertTrue(rack.canToast(new ItemStack(BreadBoxes.STALE_BREAD.get())), "stale bread toasts as well as fresh");
+        helper.assertFalse(Staleness.goesStale(new ItemStack(toastItem())), "toast is dry already: it doesn't go stale");
 
         rack.toast(ToastingRecipe.DEFAULT_TIME - ToasterRackBlockEntity.STEP);
         helper.assertTrue(rack.isToasting(0), "the loaf should still be toasting");

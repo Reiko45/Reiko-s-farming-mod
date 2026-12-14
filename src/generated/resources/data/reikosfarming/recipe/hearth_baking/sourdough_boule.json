@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:hearth_baking",
+  "ingredient": {
+    "item": "reikosfarming:boule_dough"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:sourdough_boule"
+  },
+  "time": 800
+}

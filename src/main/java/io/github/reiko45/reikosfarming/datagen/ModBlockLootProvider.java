@@ -139,6 +139,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
+        hearthAndBreadBoxes();
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
         dropSelf(ModRegistries.AUTO_HARVESTER.get());
@@ -560,6 +561,22 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                     .add(LootItem.lootTableItem(MushroomFarm.BLACK_TRUFFLE.get())));
         }
         add(crop, applyExplosionDecay(crop, table));
+    }
+
+    /**
+     * The Stone Hearth Oven and the Bread Boxes drop themselves and spill what's in them (see their onRemove); a pizza drops
+     * itself only if nobody has had a slice.
+     */
+    private void hearthAndBreadBoxes() {
+        dropSelf(io.github.reiko45.reikosfarming.hearth.Hearth.HEARTH_OVEN.get());
+        io.github.reiko45.reikosfarming.breadbox.BreadBoxes.BOXES.forEach(box -> dropSelf(box.get()));
+        for (var pizza : io.github.reiko45.reikosfarming.hearth.Hearth.Pizza.values()) {
+            Block block = pizza.block().get();
+            add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                    .add(LootItem.lootTableItem(block))
+                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder
+                            .properties().hasProperty(io.github.reiko45.reikosfarming.hearth.PizzaBlock.BITES, 0))))));
+        }
     }
 
     @Override

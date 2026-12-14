@@ -1,0 +1,12 @@
+{
+  "type": "reikosfarming:hearth_baking",
+  "heat": "searing",
+  "ingredient": {
+    "item": "reikosfarming:raw_mushroom_pizza"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:mushroom_pizza"
+  },
+  "time": 200
+}

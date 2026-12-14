@@ -1,5 +1,6 @@
 {
   "values": [
-    "#c:foods/bread"
+    "#c:foods/bread",
+    "reikosfarming:stale_bread"
   ]
 }

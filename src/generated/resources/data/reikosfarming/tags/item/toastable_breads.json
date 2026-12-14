@@ -1,6 +1,7 @@
 {
   "values": [
     "minecraft:bread",
-    "#c:bread"
+    "#c:bread",
+    "reikosfarming:stale_bread"
   ]
 }

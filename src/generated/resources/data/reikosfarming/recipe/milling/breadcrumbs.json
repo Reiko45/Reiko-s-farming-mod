@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:milling",
+  "ingredient": {
+    "item": "reikosfarming:stale_bread"
+  },
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:breadcrumbs"
+  }
+}

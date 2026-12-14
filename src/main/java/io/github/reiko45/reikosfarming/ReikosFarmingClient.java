@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.bakery.OvenRecipes;
 import io.github.reiko45.reikosfarming.client.BakeryOvenRenderer;
 import io.github.reiko45.reikosfarming.client.BakeryOvenScreen;
 import io.github.reiko45.reikosfarming.client.WoodlotClient;
+import io.github.reiko45.reikosfarming.client.BreadClient;
 import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.client.FarmBellRenderer;
@@ -129,6 +130,8 @@ public final class ReikosFarmingClient {
         modEventBus.addListener(ReikosFarmingClient::registerBlockColors);
         // Coppice stools' shoots in the colours of their trees' leaves.
         WoodlotClient.register(modEventBus);
+        // The Stone Hearth Oven's hearth, the Bread Box's screen, and how fresh bread is.
+        BreadClient.register(modEventBus);
         // Compost Tea: water's textures, tinted brown.
         modEventBus.addListener(ReikosFarmingClient::registerClientExtensions);
         // Silver and gold stars on quality produce, and a tooltip line.
