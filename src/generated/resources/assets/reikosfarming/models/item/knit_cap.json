@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "reikosfarming:item/knit_cap_llama",
+      "predicate": {
+        "reikosfarming:yarn": 0.5
+      }
+    },
+    {
+      "model": "reikosfarming:item/knit_cap_silk",
+      "predicate": {
+        "reikosfarming:yarn": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "reikosfarming:item/knit_cap"
+  }
+}

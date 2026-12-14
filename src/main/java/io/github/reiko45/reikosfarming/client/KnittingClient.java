@@ -1,0 +1,57 @@
+package io.github.reiko45.reikosfarming.client;
+
+import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.knitting.Knitting;
+import io.github.reiko45.reikosfarming.knitting.KnitwearItem;
+import io.github.reiko45.reikosfarming.knitting.SpinningWheelBlockEntity;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.util.FastColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.DyedItemColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+
+/**
+ * Spinning and knitting on the client: the Spinning Wheel turning, with its yarn and fiber; yarn in its colour; and knitted
+ * clothes in their colour, looking like the yarn they were knitted from.
+ */
+public final class KnittingClient {
+    private KnittingClient() {
+    }
+
+    public static void register(IEventBus modEventBus) {
+        modEventBus.addListener((ModelEvent.RegisterAdditional event) -> {
+            event.register(SpinningWheelRenderer.WHEEL);
+            SpinningWheelRenderer.YARN.forEach(event::register);
+            event.register(SpinningWheelRenderer.FIBER);
+        });
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerBlockEntityRenderer(Knitting.SPINNING_WHEEL_BLOCK_ENTITY.get(), SpinningWheelRenderer::new));
+        modEventBus.addListener(KnittingClient::registerItemColors);
+        modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(KnittingClient::registerItemProperties));
+    }
+
+    /** Yarn and knitted clothes take their colour on layer 0. */
+    private static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, tintIndex) -> tintIndex == 0 ? FastColor.ARGB32.opaque(SpinningWheelBlockEntity.colorOf(stack)) : -1,
+                Knitting.YARNS.stream().map(yarn -> (Item) yarn.get()).toArray(Item[]::new));
+        event.register((stack, tintIndex) -> tintIndex == 0
+                        ? FastColor.ARGB32.opaque(DyedItemColor.getOrDefault(stack, KnitwearItem.yarnOf(stack).naturalColor()))
+                        : -1,
+                Knitting.CLOTHES.stream().map(piece -> (Item) piece.get()).toArray(Item[]::new));
+    }
+
+    /** {@code reikosfarming:yarn}: 0 for a piece knitted from wool, 0.5 from llama yarn, 1 from silk. */
+    private static void registerItemProperties() {
+        for (var piece : Knitting.CLOTHES) {
+            ItemProperties.register(piece.get(), ReikosFarming.id("yarn"), (stack, level, entity, seed) -> switch (KnitwearItem.yarnOf(stack)) {
+                case WOOL -> 0.0F;
+                case LLAMA -> 0.5F;
+                case SILK -> 1.0F;
+            });
+        }
+    }
+}

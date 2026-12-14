@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
 import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
@@ -253,6 +254,9 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(MapleTapping.TREE_TAP.get(), MapleTapping.SAP_BOILER.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(OilPressing.OIL_PRESS.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(Composting.TURNING_BIN.get(), FarmBells.FARM_BELL.get());
+        // The Spinning Wheel is wood. You can warm yourself at whatever keeps a root cellar warm.
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Knitting.SPINNING_WHEEL.get());
+        tag(Knitting.WARMING_BLOCKS).addTag(RootCellars.CELLAR_HEAT_SOURCES);
         tag(MapleTapping.TAPPABLE_LOGS).addTag(BlockTags.OAK_LOGS).addTag(BlockTags.BIRCH_LOGS).addTag(BlockTags.DARK_OAK_LOGS)
                 .addTag(BlockTags.SPRUCE_LOGS);
         var mapleLeaves = tag(MapleTapping.MAPLE_LEAVES);

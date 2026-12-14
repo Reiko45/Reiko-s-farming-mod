@@ -18,6 +18,7 @@ import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.BushKind;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
 import io.github.reiko45.reikosfarming.llama.LlamaFleece;
+import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.tavern.Tavern;
@@ -349,6 +350,28 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         silkAndSoy();
         winery();
         fortifiedWines();
+        knitting();
+    }
+
+    /**
+     * Yarn and knitted clothes. Yarn dyes in a Dye Vat (so it also keeps the colour of the wool or fiber it was spun from) and
+     * keeps in a Produce Crate. The clothes are armour of their slots (so armour enchantments go on them), dye in the crafting
+     * grid like leather, and stop powder snow freezing you like leather does. Hot drinks and soups warm you through.
+     */
+    private void knitting() {
+        Knitting.YARNS.forEach(yarn -> tag(Knitting.YARN).add(yarn.get()));
+        tag(Dyeing.VAT_DYEABLE).addTag(Knitting.YARN);
+        tag(ModTags.Items.CRATE_STORABLE).addTag(Knitting.YARN);
+        Knitting.CLOTHES.forEach(piece -> tag(Knitting.KNITWEAR).add(piece.get()));
+        tag(ItemTags.DYEABLE).addTag(Knitting.KNITWEAR);
+        tag(ItemTags.FREEZE_IMMUNE_WEARABLES).addTag(Knitting.KNITWEAR);
+        tag(ItemTags.HEAD_ARMOR).add(Knitting.KNIT_CAP.get(), Knitting.SCARF.get());
+        tag(ItemTags.CHEST_ARMOR).add(Knitting.SWEATER.get());
+        tag(ItemTags.FOOT_ARMOR).add(Knitting.SOCKS.get());
+        tag(Knitting.WARMING_FOODS)
+                .add(ChocolateMaking.HOT_COCOA.get(), Drying.HERBAL_TEA.get(), HerbDrying.CHAMOMILE_TEA.get())
+                .addTag(TeaAndCoffee.TEA_DRINKS).addTag(TeaAndCoffee.COFFEE_DRINKS).addTag(Tags.Items.FOODS_SOUP)
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_CORE, "hotchocolateitem"));
     }
 
     /**

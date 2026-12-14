@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "R": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    " R",
+    "R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:knitting_needles"
+  }
+}

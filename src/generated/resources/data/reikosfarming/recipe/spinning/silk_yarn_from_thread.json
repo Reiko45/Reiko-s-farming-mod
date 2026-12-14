@@ -1,0 +1,12 @@
+{
+  "type": "reikosfarming:spinning",
+  "count": 2,
+  "ingredient": {
+    "item": "reikosfarming:silk_thread"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:silk_yarn"
+  },
+  "spins": 2
+}

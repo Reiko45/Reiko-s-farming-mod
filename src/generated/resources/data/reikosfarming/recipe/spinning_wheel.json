@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "R": {
+      "tag": "c:rods/wooden"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "RSR",
+    "R R",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:spinning_wheel"
+  }
+}

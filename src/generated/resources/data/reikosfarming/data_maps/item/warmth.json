@@ -1,0 +1,28 @@
+{
+  "values": {
+    "minecraft:leather_boots": {
+      "warmth": 1
+    },
+    "minecraft:leather_chestplate": {
+      "warmth": 1
+    },
+    "minecraft:leather_helmet": {
+      "warmth": 1
+    },
+    "minecraft:leather_leggings": {
+      "warmth": 1
+    },
+    "reikosfarming:knit_cap": {
+      "warmth": 1
+    },
+    "reikosfarming:scarf": {
+      "warmth": 1
+    },
+    "reikosfarming:socks": {
+      "warmth": 1
+    },
+    "reikosfarming:sweater": {
+      "warmth": 2
+    }
+  }
+}

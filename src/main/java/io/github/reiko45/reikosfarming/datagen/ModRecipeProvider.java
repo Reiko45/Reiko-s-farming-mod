@@ -1,5 +1,15 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import java.util.Map;
+import net.minecraft.world.item.crafting.ShapedRecipePattern;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
+import net.minecraft.advancements.AdvancementRewards;
+import net.minecraft.advancements.AdvancementRequirements;
+import net.minecraft.advancements.Advancement;
+import io.github.reiko45.reikosfarming.knitting.SpinningRecipe;
+import io.github.reiko45.reikosfarming.knitting.KnittingRecipe;
+import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
 import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
@@ -703,6 +713,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         winery(output);
         grainSpirits(output);
         kombuchaAndKvass(output);
+        knitting(output);
         mushroomLogsSunflowersPeanuts(output);
 
         // A leather bag tied with string.
@@ -714,6 +725,62 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('L', Tags.Items.LEATHERS)
                 .unlockedBy("has_leather", has(Tags.Items.LEATHERS))
                 .save(output);
+    }
+
+    /**
+     * The Spinning Wheel and what it spins, the Knitting Needles and what they knit. Yarn keeps the colour of what it's spun
+     * from, and knitted clothes the colour of their yarn (see {@link KnittingRecipe}).
+     */
+    private static void knitting(RecipeOutput output) {
+        // A wheel of sticks with a string drive band, on a bench of planks.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Knitting.SPINNING_WHEEL_ITEM.get())
+                .pattern("RSR")
+                .pattern("R R")
+                .pattern("PPP")
+                .define('R', Tags.Items.RODS_WOODEN)
+                .define('S', Tags.Items.STRINGS)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_wool", has(ItemTags.WOOL))
+                .save(output);
+        // Spinning: one wool into four Wool Yarn, two rabbit fur into two, two Llama Fiber into two Llama Yarn, a Silk Cocoon
+        // reeled into two Silk Yarn, and two Silk Thread twisted into one, quicker.
+        spin(output, "wool_yarn", Ingredient.of(ItemTags.WOOL), 1, SpinningRecipe.DEFAULT_SPINS, Knitting.WOOL_YARN.get(), 4);
+        spin(output, "wool_yarn_from_rabbit_fur", Ingredient.of(RabbitHutches.RABBIT_FUR.get()), 2, SpinningRecipe.DEFAULT_SPINS,
+                Knitting.WOOL_YARN.get(), 2);
+        spin(output, "llama_yarn", Ingredient.of(LlamaFleece.LLAMA_FIBER.get()), 2, SpinningRecipe.DEFAULT_SPINS, Knitting.LLAMA_YARN.get(), 2);
+        spin(output, "silk_yarn", Ingredient.of(Sericulture.SILK_COCOON.get()), 1, SpinningRecipe.DEFAULT_SPINS, Knitting.SILK_YARN.get(), 2);
+        spin(output, "silk_yarn_from_thread", Ingredient.of(Sericulture.SILK_THREAD.get()), 2, 2, Knitting.SILK_YARN.get(), 1);
+        // Two sticks, crossed.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Knitting.KNITTING_NEEDLES.get())
+                .pattern(" R")
+                .pattern("R ")
+                .define('R', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_yarn", has(Knitting.YARN))
+                .save(output);
+        // Knitting, needles (N) and yarn (Y) in the shape of what they knit: a cap like a helmet, a scarf a long strip, a sweater
+        // like a chestplate and socks like boots.
+        knit(output, Knitting.KNIT_CAP.get(), "YYY", "YNY");
+        knit(output, Knitting.SCARF.get(), "YYY", " N ");
+        knit(output, Knitting.SWEATER.get(), "YNY", "YYY", "YYY");
+        knit(output, Knitting.SOCKS.get(), "YNY", "Y Y");
+    }
+
+    private static void spin(RecipeOutput output, String name, Ingredient fiber, int count, int spins, Item yarn, int made) {
+        output.accept(ReikosFarming.id("spinning/" + name), new SpinningRecipe(fiber, count, spins, new ItemStack(yarn, made)), null);
+    }
+
+    /** A {@link KnittingRecipe} for {@code piece}, unlocked in the recipe book by having yarn. */
+    private static void knit(RecipeOutput output, Item piece, String... pattern) {
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(piece);
+        ShapedRecipePattern shape = ShapedRecipePattern.of(Map.of('Y', Ingredient.of(Knitting.YARN),
+                'N', Ingredient.of(Knitting.KNITTING_NEEDLES.get())), pattern);
+        Advancement.Builder advancement = output.advancement()
+                .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(id))
+                .addCriterion("has_yarn", has(Knitting.YARN))
+                .rewards(AdvancementRewards.Builder.recipe(id))
+                .requirements(AdvancementRequirements.Strategy.OR);
+        output.accept(id, new KnittingRecipe("", CraftingBookCategory.EQUIPMENT, shape, new ItemStack(piece)),
+                advancement.build(id.withPrefix("recipes/" + RecipeCategory.COMBAT.getFolderName() + "/")));
     }
 
     /**

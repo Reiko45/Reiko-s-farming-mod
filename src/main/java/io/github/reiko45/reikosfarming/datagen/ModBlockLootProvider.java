@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.mushroomlog.LogWood;
 import io.github.reiko45.reikosfarming.mushroomlog.MushroomLogBlock;
@@ -172,6 +173,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         Textiles.cropBlocks().forEach(this::fiberCrop);
         dropSelf(Textiles.WEAVING_LOOM.get());
         dropSelf(Textiles.ROPE.get());
+        // The Spinning Wheel drops itself; the fiber and yarn on it spill out (see SpinningWheelBlock.onRemove).
+        dropSelf(Knitting.SPINNING_WHEEL.get());
         // Ripe indigo, madder and weld give 1 to 3 leaves, roots or flowers and some seeds, like flax; unripe, the seed.
         // The Dye Vat drops itself and spills what's soaking in it; the thermometer and shelf drop themselves, and the
         // shelf spills what's on it (see the blocks' onRemove).
