@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#reikosfarming:cleavers",
+    "#minecraft:axes",
+    {
+      "id": "#c:tools/knife",
+      "required": false
+    }
+  ]
+}

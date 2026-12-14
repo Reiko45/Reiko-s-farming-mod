@@ -1,5 +1,9 @@
 {
   "values": [
-    "reikosfarming:smoked_ham"
+    "reikosfarming:smoked_ham",
+    "reikosfarming:cooked_bacon",
+    "reikosfarming:smoked_bacon",
+    "reikosfarming:roast_ribs",
+    "reikosfarming:smoked_ribs"
   ]
 }

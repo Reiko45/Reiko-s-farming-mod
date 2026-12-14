@@ -1088,6 +1088,15 @@ public final class Config {
                     "in blossom, in fruit). A picked tree blossoms and fruits again.")
             .defineInRange("citrusGrowthChance", 0.15, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue FRY_MEALS = BUILDER
+            .comment("Meals of Fish Food a carp or trout fry eats before it's grown. A Fish Feeder feeds the fry in its pond one",
+                    "meal every fishBreedTime ticks (one Fish Food for all of them), and a fry fed by hand eats one too.")
+            .defineInRange("fryMeals", 5, 1, 100);
+
+    public static final ModConfigSpec.IntValue BUTCHERY_BLOCK_CAPACITY = BUILDER
+            .comment("How many pieces of meat a Butchery Block holds to cut, all of one kind.")
+            .defineInRange("butcheryBlockCapacity", 16, 1, 64);
+
     public static final ModConfigSpec.IntValue QUILT_WARMTH_TIME = BUILDER
             .comment("Ticks you stay warm against the cold (Warmth II) after waking up in the morning in a bed with a quilt spread",
                     "over it. 6000 is five minutes. 0 turns it off.")

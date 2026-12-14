@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.turkey.Turkeys;
+import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.silk.Sericulture;
@@ -34,6 +35,9 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        // Wild carp live in rivers and swamps; wild trout in rivers (frozen ones too) and the lakes of taigas.
+        tag(FishFarming.SPAWNS_CARP).addTag(BiomeTags.IS_RIVER).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
+        tag(FishFarming.SPAWNS_TROUT).addTag(BiomeTags.IS_RIVER).addTag(BiomeTags.IS_TAIGA);
         // Farm Dogs live wild in open grassland, where farms are.
         tag(FarmDogs.SPAWNS_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW);
         // Ducks live by rivers and in swamps, and in the plains and woods round about.

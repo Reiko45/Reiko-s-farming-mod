@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.turkey.Turkeys;
+import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.silk.MulberryBushBlock;
@@ -69,6 +70,11 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Turkeys in woods and meadows: a weight of 5, in twos to fours. */
     public static final ResourceKey<BiomeModifier> TURKEY_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("turkey_spawns"));
+    /** Shoals of carp in rivers and swamps, and of trout in rivers and taiga lakes. */
+    public static final ResourceKey<BiomeModifier> CARP_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("carp_spawns"));
+    public static final ResourceKey<BiomeModifier> TROUT_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("trout_spawns"));
 
     /** A patch of ripe wild Tea Bushes on grass. */
     public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_TEA_BUSHES =
@@ -229,6 +235,10 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                         biomes.getOrThrow(Ducks.SPAWNS_IN), new MobSpawnSettings.SpawnerData(Ducks.ENTITY.get(), 6, 2, 4)));
                 context.register(TURKEY_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(Turkeys.SPAWNS_IN), new MobSpawnSettings.SpawnerData(Turkeys.ENTITY.get(), 5, 2, 4)));
+                context.register(CARP_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(FishFarming.SPAWNS_CARP), new MobSpawnSettings.SpawnerData(FishFarming.CARP.get(), 4, 1, 3)));
+                context.register(TROUT_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(FishFarming.SPAWNS_TROUT), new MobSpawnSettings.SpawnerData(FishFarming.TROUT.get(), 4, 1, 4)));
                 context.register(WILD_TEA_BUSHES_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(
                         biomes.getOrThrow(TeaAndCoffee.HAS_WILD_TEA_BUSHES), HolderSet.direct(placed.getOrThrow(WILD_TEA_BUSHES_PLACED)),
                         GenerationStep.Decoration.VEGETAL_DECORATION));

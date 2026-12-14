@@ -1,7 +1,9 @@
-// 1.21.1	2026-12-14T02:45:57.473541063	Registries
+// 1.21.1	2026-12-14T02:56:18.772494207	Registries
 0f3e48c6728d4b5210c50a3a5deeaab82b4724fb data/reikosfarming/damage_type/hedge_thorns.json
+c141b156ff4c94a884992de2bacf9a3b9980ae46 data/reikosfarming/neoforge/biome_modifier/carp_spawns.json
 8d90d757ed42cffb6584ca40be3d0add8e4bc4f3 data/reikosfarming/neoforge/biome_modifier/duck_spawns.json
 c6653320d3e1259995ce7a92ff63d2c424337dc3 data/reikosfarming/neoforge/biome_modifier/farm_dog_spawns.json
+364e79431e1b3fbcb96509913fa7b2d95cb66576 data/reikosfarming/neoforge/biome_modifier/trout_spawns.json
 9a5f688b4bfca233f94118ae2eb71d8fcfd64f60 data/reikosfarming/neoforge/biome_modifier/turkey_spawns.json
 54da3fe32d78b9852f8bb107dd5ed8ee14a665e7 data/reikosfarming/neoforge/biome_modifier/wild_agave.json
 02e0207fd84d94500c6cb4fc63d4298955064c8a data/reikosfarming/neoforge/biome_modifier/wild_blackthorn_hedgerow.json

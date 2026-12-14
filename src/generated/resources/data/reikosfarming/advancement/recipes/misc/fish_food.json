@@ -1,0 +1,65 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fry": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:carp_fry_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_oil_cake": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:oil_cake"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_okara": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:okara"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:fish_food"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_trout_fry": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:trout_fry_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_okara",
+      "has_oil_cake",
+      "has_fry",
+      "has_trout_fry"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:fish_food"
+    ]
+  }
+}

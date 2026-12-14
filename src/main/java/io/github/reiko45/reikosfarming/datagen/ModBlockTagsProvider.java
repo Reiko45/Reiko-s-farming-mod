@@ -38,6 +38,7 @@ import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
+import io.github.reiko45.reikosfarming.butchery.Butchery;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.dyeing.DyePlant;
@@ -204,6 +205,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Drying.HEAT_SOURCES).addTag(BlockTags.CAMPFIRES).add(Blocks.FIRE, Blocks.SOUL_FIRE, Blocks.MAGMA_BLOCK);
         // The Smokehouse, Nesting Box and Incubator are wood. A Smokehouse smokes over a lit campfire.
         tag(BlockTags.MINEABLE_WITH_AXE).add(Smokehouse.SMOKEHOUSE.get(), ChickenCoop.NESTING_BOX.get(), ChickenCoop.INCUBATOR.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Butchery.BUTCHERY_BLOCK.get());
         tag(Smokehouse.SMOKE_SOURCES).addTag(BlockTags.CAMPFIRES);
 
         // The Compost Tea Brewer, Grape Trellis and Wine Press are wood.

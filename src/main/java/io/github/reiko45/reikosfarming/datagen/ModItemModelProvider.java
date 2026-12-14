@@ -17,6 +17,8 @@ import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.mice.Mice;
 import io.github.reiko45.reikosfarming.turkey.Turkeys;
+import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
+import io.github.reiko45.reikosfarming.butchery.Butchery;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
@@ -271,6 +273,13 @@ public final class ModItemModelProvider extends ItemModelProvider {
             model.override().predicate(ReikosFarming.id("yarn"), 0.5F).model(flat(name + "_llama")).end();
             model.override().predicate(ReikosFarming.id("yarn"), 1.0F).model(flat(name + "_silk")).end();
         }
+        // Carp and trout: their spawn eggs, the buckets of fish and fry, Fish Food and the fish to eat.
+        FishFarming.SPAWN_EGGS.forEach(item -> spawnEggItem(item.get()));
+        FishFarming.STOCK.forEach(item -> basicItem(item.get()));
+        FishFarming.GOODS.forEach(item -> basicItem(item.get()));
+        // The Cleaver held like a tool, and the cuts of meat.
+        handheldItem(Butchery.CLEAVER.get());
+        Butchery.GOODS.forEach(item -> basicItem(item.get()));
         // Quilts, the curtain and the rag rug: the main colour (layer 0) under the trim (layer 1), both tinted by SewingClient; the
         // Farm Overalls in their dyed denim (layer 0) with brass buttons and stitching that keep their colour (layer 1).
         for (var quilt : Sewing.QUILT_BLOCKS) {

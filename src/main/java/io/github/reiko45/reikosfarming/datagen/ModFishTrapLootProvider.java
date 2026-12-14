@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
 import java.util.function.BiConsumer;
 import net.minecraft.core.HolderLookup;
@@ -14,17 +15,19 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 /**
- * What a Fish Trap catches in each kind of water, one roll at a time: salmon and crayfish in rivers, crayfish in swamps, cod
- * in the sea, tropical fish and pufferfish in warm seas, and a mix of cod, salmon and crayfish in ponds. Packs can change them
- * by overriding these loot tables ({@code reikosfarming:gameplay/fish_trap/<kind>}).
+ * What a Fish Trap catches in each kind of water, one roll at a time: salmon, crayfish and trout in rivers, crayfish and carp
+ * in swamps, cod in the sea, tropical fish and pufferfish in warm seas, and a mix of crayfish, carp, cod and salmon in ponds.
+ * Packs can change them by overriding these loot tables ({@code reikosfarming:gameplay/fish_trap/<kind>}).
  */
 public record ModFishTrapLootProvider(HolderLookup.Provider registries) implements LootTableSubProvider {
     @Override
     public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
         Item crayfish = FishTraps.RAW_CRAYFISH.get();
-        output.accept(FishTraps.WaterKind.POND.lootTable(), catches(crayfish, 45, Items.COD, 30, Items.SALMON, 25));
-        output.accept(FishTraps.WaterKind.RIVER.lootTable(), catches(Items.SALMON, 45, crayfish, 35, Items.COD, 20));
-        output.accept(FishTraps.WaterKind.SWAMP.lootTable(), catches(crayfish, 60, Items.SALMON, 20, Items.COD, 20));
+        Item carp = FishFarming.RAW_CARP.get();
+        Item trout = FishFarming.RAW_TROUT.get();
+        output.accept(FishTraps.WaterKind.POND.lootTable(), catches(crayfish, 40, carp, 20, Items.COD, 20, Items.SALMON, 20));
+        output.accept(FishTraps.WaterKind.RIVER.lootTable(), catches(Items.SALMON, 35, crayfish, 30, trout, 20, Items.COD, 15));
+        output.accept(FishTraps.WaterKind.SWAMP.lootTable(), catches(crayfish, 50, carp, 20, Items.SALMON, 15, Items.COD, 15));
         output.accept(FishTraps.WaterKind.OCEAN.lootTable(), catches(Items.COD, 60, Items.SALMON, 25, Items.PUFFERFISH, 10,
                 Items.TROPICAL_FISH, 5));
         output.accept(FishTraps.WaterKind.WARM_OCEAN.lootTable(), catches(Items.TROPICAL_FISH, 45, Items.PUFFERFISH, 25, Items.COD, 20,

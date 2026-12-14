@@ -79,6 +79,7 @@ import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfitItem;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
+import io.github.reiko45.reikosfarming.butchery.Butchery;
 import io.github.reiko45.reikosfarming.vault.SeedVaults;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
@@ -304,6 +305,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(MilkingParlor.MILKING_MACHINE.get());
         // What hangs in a Smokehouse, the eggs in a Nesting Box and the eggs in an Incubator spill out.
         dropSelf(Smokehouse.SMOKEHOUSE.get());
+        // The meat on a Butchery Block falls off (in the block).
+        dropSelf(Butchery.BUTCHERY_BLOCK.get());
         dropSelf(ChickenCoop.NESTING_BOX.get());
         dropSelf(ChickenCoop.INCUBATOR.get());
         // The eggs in a Duck House spill out too.

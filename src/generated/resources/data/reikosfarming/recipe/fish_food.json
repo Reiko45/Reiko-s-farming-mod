@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "reikosfarming:fish_food_meals"
+    },
+    {
+      "tag": "reikosfarming:fish_food_grains"
+    },
+    {
+      "tag": "reikosfarming:fish_food_grains"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:fish_food"
+  }
+}

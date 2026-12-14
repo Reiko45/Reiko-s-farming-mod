@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.pond;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.fishfarm.FarmFishEntity;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -44,7 +45,7 @@ import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
  * How fish breed in a pond with a Fish Feeder, and how fishing there catches them.
  *
  * <p>Fish only count while they swim in the feeder's reach. A pond always keeps
- * {@link #BREEDING_PAIR} fish of each kind: those can't be caught with a rod, so it can breed back.
+ * {@link #BREEDING_PAIR} grown fish of each kind: those can't be caught with a rod, so it can breed back.
  */
 public final class PondFishing {
     /** Fish of a kind a pond keeps so it can go on breeding. */
@@ -59,9 +60,19 @@ public final class PondFishing {
                 && entity.level().getFluidState(entity.blockPosition()).is(FluidTags.WATER);
     }
 
-    /** The pond fish in {@code area}. */
+    /** The pond fish in {@code area}, fry included. */
     public static List<Mob> fishIn(ServerLevel level, AABB area) {
         return level.getEntitiesOfClass(Mob.class, area, PondFishing::isPondFish);
+    }
+
+    /** Whether {@code fish} is a carp or trout fry, too young to breed or to be caught. */
+    public static boolean isFry(Mob fish) {
+        return fish instanceof FarmFishEntity farmed && farmed.isFry();
+    }
+
+    /** The grown fish among {@code fish}: the ones that breed and can be caught. */
+    static List<Mob> grown(List<Mob> fish) {
+        return fish.stream().filter(mob -> !isFry(mob)).toList();
     }
 
     /** {@code fish} by kind, each kind nearest to {@code from} first, kinds in the order their nearest fish come. */
@@ -76,12 +87,12 @@ public final class PondFishing {
     }
 
     /**
-     * The two fish that breed next: the two nearest to {@code from} of the kind with the fewest fish
-     * that still has two. Empty if no kind has two.
+     * The two fish that breed next: the two nearest to {@code from} of the kind with the fewest grown fish
+     * that still has two. Empty if no kind has two. Fry don't breed.
      */
     public static List<Mob> choosePair(List<Mob> fish, Vec3 from) {
         List<Mob> best = null;
-        for (List<Mob> kind : byKind(fish, from).values()) {
+        for (List<Mob> kind : byKind(grown(fish), from).values()) {
             if (kind.size() >= BREEDING_PAIR && (best == null || kind.size() < best.size())) {
                 best = kind;
             }
@@ -90,14 +101,14 @@ public final class PondFishing {
     }
 
     /**
-     * The fish a rod catches at {@code from}: the nearest fish of the kind the pond has most of,
-     * as long as more than {@link #BREEDING_PAIR} of that kind would be left behind. Null if every
-     * kind is down to its breeding pair.
+     * The fish a rod catches at {@code from}: the nearest grown fish of the kind the pond has most of,
+     * as long as more than {@link #BREEDING_PAIR} grown fish of that kind would be left behind. Null if every
+     * kind is down to its breeding pair. Fry are too small to catch.
      */
     @Nullable
     public static Mob catchable(List<Mob> fish, Vec3 from) {
         List<Mob> best = null;
-        for (List<Mob> kind : byKind(fish, from).values()) {
+        for (List<Mob> kind : byKind(grown(fish), from).values()) {
             if (kind.size() > BREEDING_PAIR && (best == null || kind.size() > best.size())) {
                 best = kind;
             }
@@ -107,8 +118,8 @@ public final class PondFishing {
 
     /**
      * Hatches a new fish of {@code first}'s kind next to it, kept from despawning. A tropical fish
-     * takes its pattern and each of its two colours from one parent or the other. Returns it, or
-     * null if it couldn't be made.
+     * takes its pattern and each of its two colours from one parent or the other, and carp and trout
+     * hatch as fry. Returns it, or null if it couldn't be made.
      */
     @Nullable
     public static Mob breed(ServerLevel level, Mob first, Mob second) {
@@ -123,6 +134,9 @@ public final class PondFishing {
         EventHooks.finalizeMobSpawn(child, level, level.getCurrentDifficultyAt(child.blockPosition()), MobSpawnType.BREEDING, null);
         if (child instanceof TropicalFish baby && first instanceof TropicalFish mother && second instanceof TropicalFish father) {
             mixPattern(baby, mother, father, level.random);
+        }
+        if (child instanceof FarmFishEntity fry) {
+            fry.setFry(true);
         }
         child.setPersistenceRequired();
         level.addFreshEntityWithPassengers(child);
