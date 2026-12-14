@@ -278,6 +278,7 @@ public final class MiceTests {
         live(mouse, MouseEntity.SCARE_TIME);
         helper.assertTrue(mouse.isLeaving(), "the mouse should leave once a cat has kept watch a few seconds");
         helper.assertFalse(mouse.hasRestriction(), "a leaving mouse no longer keeps near its store");
+        mouse.discard(); // it may have run off past the test's edge by now
         cleanUp(helper);
         helper.succeed();
     }
@@ -346,7 +347,8 @@ public final class MiceTests {
     static void cleanUp(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         var bounds = helper.getBounds().inflate(1);
-        level.getEntitiesOfClass(MouseEntity.class, bounds).forEach(MouseEntity::discard);
+        // Mice run, so look for them as far off as they count as crowding a store.
+        level.getEntitiesOfClass(MouseEntity.class, helper.getBounds().inflate(Mice.CROWD_RADIUS)).forEach(MouseEntity::discard);
         level.getEntitiesOfClass(Cat.class, bounds).forEach(Cat::discard);
         BlockPos.betweenClosedStream(bounds).forEach(pos -> {
             if (level.getBlockEntity(pos) != null && Larders.isStore(level.getBlockEntity(pos))) {
