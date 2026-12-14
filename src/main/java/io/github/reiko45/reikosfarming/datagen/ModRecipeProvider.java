@@ -1,5 +1,8 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
+import io.github.reiko45.reikosfarming.peanut.Peanuts;
+import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.duck.Ducks;
@@ -700,6 +703,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         winery(output);
         grainSpirits(output);
         kombuchaAndKvass(output);
+        mushroomLogsSunflowersPeanuts(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -2495,6 +2499,80 @@ public final class ModRecipeProvider extends RecipeProvider {
         infuse(output, "melon_soju", soju, GrainSpirits.MELON_FLAVORS, sugar, LiqueurColor.MINT, GrainSpirits.MELON_SOJU.get());
         // A shot of soju dropped into a glass of beer.
         mix(output, Cocktails.SOMAEK, false, 2, soju, Ingredient.of(commonTag("drinks/beer")));
+    }
+
+    /**
+     * Shiitake and oyster mushrooms, sunflowers and peanuts. Where HarvestCraft 2 has the same food these make HarvestCraft's
+     * (its Roasted Mushroom and Roasted Peanut with Crops, its Roasted Sunflower Seeds with Food Core, its Peanut Butter with
+     * Food Extended), so only one kind of each is in the game. Sunflower Oil is always this mod's.
+     */
+    private static void mushroomLogsSunflowersPeanuts(RecipeOutput output) {
+        var cropsLoaded = new ModLoadedCondition(HarvestCraftCompat.CROPS);
+        var foodCoreLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        var foodExtendedLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED);
+
+        // Shiitake and oyster mushrooms grill in any fire. With HarvestCraft 2 Crops its own recipes roast them (they're
+        // mushrooms) into its Roasted Mushroom, which its burgers ask for.
+        cook(output.withConditions(new NotCondition(cropsLoaded)), "grilled_mushrooms", Ingredient.of(LogMushrooms.LOG_MUSHROOMS),
+                LogMushrooms.GRILLED_MUSHROOMS.get(), 0.35F, has(LogMushrooms.LOG_MUSHROOMS));
+        // Both mushrooms fried in a bottle of cooking oil (any mod's), in a bowl.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, LogMushrooms.MUSHROOM_STIR_FRY.get())
+                .requires(Items.BOWL)
+                .requires(LogMushrooms.SHIITAKE.get())
+                .requires(LogMushrooms.OYSTER_MUSHROOM.get())
+                .requires(ModTags.Items.COOKING_OIL)
+                .unlockedBy("has_shiitake", has(LogMushrooms.SHIITAKE.get()))
+                .unlockedBy("has_oyster_mushroom", has(LogMushrooms.OYSTER_MUSHROOM.get()))
+                .save(output);
+
+        // A vanilla sunflower picked apart for two seeds to start the crop with.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Sunflowers.SUNFLOWER_SEEDS.get(), 2)
+                .requires(Items.SUNFLOWER)
+                .unlockedBy("has_sunflower", has(Items.SUNFLOWER))
+                .save(output);
+        // The seeds roast in any fire (into Food Core's Roasted Sunflower Seeds, with it; its own seeds roast by its recipes).
+        Ingredient seeds = Ingredient.of(Sunflowers.SUNFLOWER_SEEDS.get());
+        Criterion<?> hasSeeds = has(Sunflowers.SUNFLOWER_SEEDS.get());
+        cook(output.withConditions(new NotCondition(foodCoreLoaded)), "roasted_sunflower_seeds", seeds,
+                Sunflowers.ROASTED_SUNFLOWER_SEEDS.get(), 0.1F, hasSeeds);
+        cook(output.withConditions(foodCoreLoaded), "roasted_sunflower_seeds_harvestcraft", seeds,
+                harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "roastedsunflowerseedsitem"), 0.1F, hasSeeds);
+        // The Oil Press squeezes a whole sunflower into two Sunflower Oil, and two seeds (any mod's) into one.
+        pressOil(output, "sunflower_oil", Ingredient.of(Items.SUNFLOWER), 1, Sunflowers.SUNFLOWER_OIL.get(), 2);
+        pressOil(output, "sunflower_oil_from_seeds", Ingredient.of(Sunflowers.SUNFLOWER_SEEDS_TAG), 2, Sunflowers.SUNFLOWER_OIL.get(), 1);
+
+        // Peanuts roast in any fire. With HarvestCraft 2 Crops its own recipes roast every peanut into its Roasted Peanut.
+        Criterion<?> hasPeanuts = has(Peanuts.CROPS_PEANUT);
+        cook(output.withConditions(new NotCondition(cropsLoaded)), "roasted_peanuts", Ingredient.of(Peanuts.CROPS_PEANUT),
+                Peanuts.ROASTED_PEANUTS.get(), 0.35F, hasPeanuts);
+        // Two roasted peanuts (either mod's) grind smooth in the Grain Mill: Food Extended's Peanut Butter, with it.
+        Ingredient roasted = Ingredient.of(Peanuts.ROASTED_PEANUTS_TAG);
+        output.withConditions(new NotCondition(foodExtendedLoaded)).accept(ReikosFarming.id("milling/peanut_butter"),
+                new MillingRecipe(roasted, 2, new ItemStack(Peanuts.PEANUT_BUTTER.get())), null);
+        output.withConditions(foodExtendedLoaded).accept(ReikosFarming.id("milling/peanut_butter_harvestcraft"),
+                new MillingRecipe(roasted, 2, new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "peanutbutteritem"))), null);
+        // Peanut butter (either mod's) and a jam or jelly on bread. A jam's jar comes back.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Peanuts.PEANUT_BUTTER_AND_JELLY_SANDWICH.get())
+                .requires(Items.BREAD)
+                .requires(Peanuts.PEANUT_BUTTERS)
+                .requires(Peanuts.SANDWICH_SPREADS)
+                .unlockedBy("has_peanut_butter", has(Peanuts.PEANUT_BUTTERS))
+                .save(output);
+        // Roasted peanuts set in sugar, maple sugar or molasses.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Peanuts.PEANUT_BRITTLE.get(), 3)
+                .requires(Peanuts.ROASTED_PEANUTS_TAG)
+                .requires(Peanuts.ROASTED_PEANUTS_TAG)
+                .requires(Ingredient.fromValues(Stream.of(new Ingredient.ItemValue(new ItemStack(Items.SUGAR)),
+                        new Ingredient.TagValue(ModTags.Items.SUGAR))))
+                .unlockedBy("has_roasted_peanuts", has(Peanuts.ROASTED_PEANUTS_TAG))
+                .save(output);
+        // Roasted peanuts, roasted sunflower seeds and dried fruit or raisins.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Peanuts.TRAIL_MIX.get(), 2)
+                .requires(Peanuts.ROASTED_PEANUTS_TAG)
+                .requires(Sunflowers.ROASTED_SUNFLOWER_SEEDS_TAG)
+                .requires(Peanuts.TRAIL_MIX_FRUITS)
+                .unlockedBy("has_roasted_peanuts", has(Peanuts.ROASTED_PEANUTS_TAG))
+                .save(output);
     }
 
     /**

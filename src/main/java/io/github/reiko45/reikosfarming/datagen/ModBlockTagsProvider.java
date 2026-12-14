@@ -1,5 +1,8 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
+import io.github.reiko45.reikosfarming.peanut.Peanuts;
+import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
@@ -364,6 +367,19 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         maintainsFarmland.add(GrainSpirits.SORGHUM_CROP.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(SakeBrewing.KOJI_TRAY.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(CornDrying.CORN_CRIB.get());
+        // Shiitake and Oyster Logs are picked like a juniper bush: right-click, sickles, the Auto-Harvester and the Farm Golem.
+        // Sprinklers and watering cans soak them, which hurries them along. They're wood, but not logs: nothing takes them
+        // for a tree. Shiitake turn up on oak and dark oak, oyster mushrooms on birch.
+        for (var log : LogMushrooms.LOGS) {
+            harvestable.add(log.get());
+            waterable.add(log.get());
+            tag(BlockTags.MINEABLE_WITH_AXE).add(log.get());
+        }
+        tag(LogMushrooms.SHIITAKE_TREES).add(Blocks.OAK_LOG, Blocks.DARK_OAK_LOG);
+        tag(LogMushrooms.OYSTER_TREES).add(Blocks.BIRCH_LOG);
+        // Sunflowers and peanuts are ordinary crops: everything that works on #minecraft:crops works on them.
+        crops.add(Sunflowers.SUNFLOWER_CROP.get(), Peanuts.PEANUT_CROP.get());
+        maintainsFarmland.add(Sunflowers.SUNFLOWER_CROP.get(), Peanuts.PEANUT_CROP.get());
         // A Cold Frame grows what a Hydroponic Tray grows, and frost bites the same crops (HarvestCraft's too, but not its tree
         // fruit). The frame is a wooden box of soil, dug out with a shovel.
         tag(ColdFrames.COLD_FRAME_PLANTS).addTag(IndoorFarming.HYDROPONIC_PLANTS);

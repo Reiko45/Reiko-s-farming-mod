@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_oyster_mushroom": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:oyster_mushroom"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_shiitake": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:shiitake"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:mushroom_stir_fry"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_shiitake",
+      "has_oyster_mushroom"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:mushroom_stir_fry"
+    ]
+  }
+}

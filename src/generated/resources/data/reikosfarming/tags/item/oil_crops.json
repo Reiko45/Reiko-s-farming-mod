@@ -1,6 +1,8 @@
 {
+  "remove": [
+    "#reikosfarming:sunflower_seeds"
+  ],
   "values": [
-    "minecraft:sunflower",
     {
       "id": "#c:crops/canola",
       "required": false

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:roasted_sunflower_seeds",
+    {
+      "id": "pamhc2foodcore:roastedsunflowerseedsitem",
+      "required": false
+    }
+  ]
+}

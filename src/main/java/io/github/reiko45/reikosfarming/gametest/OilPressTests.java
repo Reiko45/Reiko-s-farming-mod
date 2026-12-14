@@ -9,6 +9,7 @@ import io.github.reiko45.reikosfarming.oil.OilPressBlock;
 import io.github.reiko45.reikosfarming.oil.OilPressBlockEntity;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -55,15 +56,15 @@ public final class OilPressTests {
             helper.assertTrue(press.getOil().isEmpty(), "turn " + i + " of " + turns + " shouldn't press it yet");
         }
         helper.useBlock(PRESS, player);
-        helper.assertTrue(press.getOil().is(cookingOil()) && press.getOil().getCount() == 2,
-                "the last turn should press two cooking oil out of a sunflower, has " + press.getOil());
+        helper.assertTrue(press.getOil().is(sunflowerOil()) && press.getOil().getCount() == 2,
+                "the last turn should press two Sunflower Oil out of a sunflower, has " + press.getOil());
         helper.assertTrue(press.getCake().is(OilPressing.OIL_CAKE.get()) && press.getCake().getCount() == 1, "an oil cake should be left");
         helper.assertTrue(press.getSeeds().getCount() == 1, "one sunflower should be used");
         helper.assertBlockProperty(PRESS, OilPressBlock.PRESSING, false);
 
         // Empty-handed clicks take the oil, then the cake.
         helper.useBlock(PRESS, player);
-        helper.assertTrue(press.getOil().isEmpty() && player.getInventory().countItem(cookingOil()) == 2, "the oil should be taken");
+        helper.assertTrue(press.getOil().isEmpty() && player.getInventory().countItem(sunflowerOil()) == 2, "the oil should be taken");
         helper.useBlock(PRESS, player);
         helper.assertTrue(press.getCake().isEmpty() && player.getInventory().countItem(OilPressing.OIL_CAKE.get()) == 1,
                 "then the cake");
@@ -116,7 +117,7 @@ public final class OilPressTests {
         helper.assertTrue(press.addSeeds(new ItemStack(Items.SUNFLOWER, 2)) == 2, "sunflowers should go in");
         helper.succeedWhen(() -> {
             helper.assertTrue(press.getPower() > 0, "the windmill should be turning the press");
-            helper.assertTrue(press.getOil().is(cookingOil()) && press.getOil().getCount() == 2,
+            helper.assertTrue(press.getOil().is(sunflowerOil()) && press.getOil().getCount() == 2,
                     "the wind should press a sunflower, has " + press.getOil());
             helper.assertTrue(press.getCake().getCount() == 1, "an oil cake should be left");
         });
@@ -136,7 +137,7 @@ public final class OilPressTests {
 
         helper.assertTrue(press.press(OilPressBlockEntity.pressTime()) == OilPressBlockEntity.Press.PRESSED, "a full turn's worth should press");
         ItemStack oil = handler.extractItem(OilPressBlockEntity.OIL, 64, false);
-        helper.assertTrue(oil.is(cookingOil()) && oil.getCount() == 2, "a hopper should take the oil, took " + oil);
+        helper.assertTrue(oil.is(sunflowerOil()) && oil.getCount() == 2, "a hopper should take the oil, took " + oil);
         ItemStack cake = handler.extractItem(OilPressBlockEntity.CAKE, 64, false);
         helper.assertTrue(cake.is(OilPressing.OIL_CAKE.get()) && cake.getCount() == 1, "and the cake, took " + cake);
         helper.succeed();
@@ -216,6 +217,11 @@ public final class OilPressTests {
                 .flatMap(set -> set.stream().findFirst())
                 .map(holder -> new ItemStack(holder.value()))
                 .orElse(ItemStack.EMPTY);
+    }
+
+    /** What sunflowers press into. */
+    private static Item sunflowerOil() {
+        return Sunflowers.SUNFLOWER_OIL.get();
     }
 
     /** HarvestCraft's Cooking Oil when Food Core is there (its recipes ask for it), otherwise this mod's. */

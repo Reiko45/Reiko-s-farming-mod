@@ -233,6 +233,10 @@ public final class AlmanacBook {
         // drinks the crock starts.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.tequila")) + 1, Component.translatable(KEY + "tools.soju_baijiu"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.sake")) + 1, Component.translatable(KEY + "tools.kombucha_kvass"));
+        // Mushroom logs right after the mushroom spores, the other way to grow mushrooms; sunflowers and peanuts right after the
+        // Oil Press, which presses them both.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.mushroom_spores")) + 1, Component.translatable(KEY + "tools.mushroom_logs"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.oil_press")) + 1, Component.translatable(KEY + "tools.sunflowers_peanuts"));
         // The scythes right after the sickles, and the tractor's Snow Plow right after the Front Loader, the other tool for its nose.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.sickles")) + 1, Component.translatable(KEY + "tools.scythes"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.front_loader")) + 1, Component.translatable(KEY + "tools.snow_plow"));

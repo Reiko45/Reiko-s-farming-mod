@@ -1,6 +1,14 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.grainspirits.SorghumCropBlock;
+import io.github.reiko45.reikosfarming.mushroomlog.LogMushroom;
+import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
+import io.github.reiko45.reikosfarming.mushroomlog.LogWood;
+import io.github.reiko45.reikosfarming.mushroomlog.MushroomLogBlock;
+import io.github.reiko45.reikosfarming.peanut.PeanutCropBlock;
+import io.github.reiko45.reikosfarming.peanut.Peanuts;
+import io.github.reiko45.reikosfarming.sunflower.SunflowerCropBlock;
+import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.cocktail.BarCounterBlock;
@@ -441,6 +449,9 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         keg();
         kegTap();
         drinkware();
+        mushroomLogs();
+        sunflowerCrop();
+        peanutCrop();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -3819,6 +3830,284 @@ public final class ModBlockStateProvider extends BlockStateProvider {
     private void hybridCrop(HybridCropBlock crop, String texturePrefix) {
         getVariantBuilder(crop).forAllStates(state -> {
             String stage = texturePrefix + "_stage" + state.getValue(HybridCropBlock.AGE);
+            return ConfiguredModel.builder()
+                    .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
+                    .build();
+        });
+    }
+
+    // --- Mushroom logs, sunflowers and peanuts
+
+    /** Where the wax plugs sit on each side of a log, across it and up it. */
+    private static final float[][] PLUG_SPOTS = {{4, 3}, {12, 6}, {6, 11}, {11, 14}};
+    /** Where mushrooms come out of the sides of an upright log, side by side (north, south, west, east). */
+    private static final float[][][] UPRIGHT_SPOTS = {
+            {{2.5F, 9.5F}, {9, 3.5F}, {10.5F, 12}},
+            {{2, 4.5F}, {8, 11}, {11.5F, 2.5F}},
+            {{4, 7}, {9.5F, 12.5F}, {10.5F, 2}},
+            {{1.5F, 11.5F}, {6, 2.5F}, {10.5F, 7.5F}}};
+    /** Where mushrooms come out of the two long sides of a log lying down: along it and up it. */
+    private static final float[][][] LYING_SIDE_SPOTS = {{{2, 9}, {8.5F, 10.5F}, {11.5F, 7.5F}}, {{3.5F, 10}, {10, 8}}};
+    /** Where they come up out of the top of a log lying down: along it and across it. */
+    private static final float[][] LYING_TOP_SPOTS = {{2.5F, 5}, {7.5F, 9}, {11.5F, 3.5F}, {12, 10.5F}};
+
+    /**
+     * Shiitake and Oyster Logs. The log itself is vanilla's log of its wood, so it keeps its bark, lying the same ways. Over it
+     * go wax plugs where the spawn was pushed in, and the mushrooms of its stage: pins, then young caps, then a full flush.
+     * Shiitake are round brown caps; oyster mushrooms grow in pale overlapping shelves. They're modelled for each way the log
+     * lies (not turned with it), so the caps always face up: out of the four sides of an upright log, and out of the top and
+     * the two long sides of one lying down.
+     */
+    private void mushroomLogs() {
+        Map<Direction.Axis, ModelFile> plugs = new EnumMap<>(Direction.Axis.class);
+        for (Direction.Axis axis : Direction.Axis.values()) {
+            var model = models().getBuilder("mushroom_log_plugs_" + axis.getSerializedName())
+                    .texture("particle", modLoc("block/mushroom_log_plug"))
+                    .texture("plug", modLoc("block/mushroom_log_plug"));
+            addPlugs(model, axis);
+            plugs.put(axis, model);
+        }
+        for (LogMushroom kind : LogMushroom.values()) {
+            MushroomLogBlock block = kind.log();
+            var parts = getMultipartBuilder(block);
+            for (LogWood wood : LogWood.values()) {
+                for (Direction.Axis axis : Direction.Axis.values()) {
+                    boolean turned = wood.turnsModel() && axis != Direction.Axis.Y;
+                    var part = parts.part()
+                            .modelFile(models().getExistingFile(wood.logModel(axis)))
+                            .rotationX(turned ? 90 : 0)
+                            .rotationY(turned && axis == Direction.Axis.X ? 90 : 0)
+                            .addModel();
+                    part.condition(MushroomLogBlock.WOOD, wood).condition(MushroomLogBlock.AXIS, axis).end();
+                }
+            }
+            for (Direction.Axis axis : Direction.Axis.values()) {
+                parts.part().modelFile(plugs.get(axis)).addModel().condition(MushroomLogBlock.AXIS, axis).end();
+                for (int fruit = 1; fruit <= MushroomLogBlock.RIPE; fruit++) {
+                    var model = models().getBuilder(kind.getSerializedName() + "_log_fruit" + fruit + "_" + axis.getSerializedName())
+                            .texture("particle", modLoc("block/" + kind.getSerializedName() + "_log_mushroom"))
+                            .texture("mushroom", modLoc("block/" + kind.getSerializedName() + "_log_mushroom"))
+                            .renderType("cutout");
+                    addMushrooms(model, kind, fruit, axis);
+                    parts.part().modelFile(model).addModel()
+                            .condition(MushroomLogBlock.AXIS, axis).condition(MushroomLogBlock.FRUIT, fruit).end();
+                }
+            }
+            // In the hand: an upright oak log with a full flush.
+            var item = itemModels().getBuilder(kind.getSerializedName() + "_log")
+                    .parent(new ModelFile.UncheckedModelFile(mcLoc("block/block")))
+                    .texture("particle", LogWood.OAK.sideTexture())
+                    .texture("side", LogWood.OAK.sideTexture())
+                    .texture("end", LogWood.OAK.endTexture())
+                    .texture("plug", modLoc("block/mushroom_log_plug"))
+                    .texture("mushroom", modLoc("block/" + kind.getSerializedName() + "_log_mushroom"))
+                    .renderType("cutout");
+            item.element().from(0, 0, 0).to(16, 16, 16)
+                    .allFaces((side, face) -> face.texture(side.getAxis().isVertical() ? "#end" : "#side"))
+                    .end();
+            addPlugs(item, Direction.Axis.Y);
+            addMushrooms(item, kind, MushroomLogBlock.RIPE, Direction.Axis.Y);
+        }
+    }
+
+    /** The sides of a log lying along {@code axis} that plugs and mushrooms come out of, the top last for one lying down. */
+    private static List<Direction> logSides(Direction.Axis axis) {
+        return switch (axis) {
+            case Y -> List.of(Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST);
+            case Z -> List.of(Direction.WEST, Direction.EAST, Direction.UP);
+            case X -> List.of(Direction.NORTH, Direction.SOUTH, Direction.UP);
+        };
+    }
+
+    /** Wax plugs: small yellow dots, four to a side. */
+    private static <T extends ModelBuilder<T>> void addPlugs(ModelBuilder<T> model, Direction.Axis axis) {
+        for (Direction side : logSides(axis)) {
+            for (float[] spot : PLUG_SPOTS) {
+                logPatch(model, side, axis, spot[0], spot[1], 1.25F, 1.25F, 0.25F, "#plug", 0, 0, 16, 16);
+            }
+        }
+    }
+
+    /**
+     * A box on the side {@code side} of a log, {@code u} across the side and {@code v} up it (on the top of a lying log:
+     * {@code u} along the log and {@code v} across it), {@code w} wide, {@code h} tall and standing {@code d} out of it, every
+     * face showing the same part of {@code texture}.
+     */
+    private static <T extends ModelBuilder<T>> void logPatch(ModelBuilder<T> model, Direction side, Direction.Axis axis, float u, float v,
+            float w, float h, float d, String texture, float u1, float v1, float u2, float v2) {
+        float[] box = logBox(side, axis, u, v, w, h, d);
+        model.element().from(box[0], box[1], box[2]).to(box[3], box[4], box[5])
+                .allFaces((face, builder) -> builder.texture(texture).uvs(u1, v1, u2, v2))
+                .end();
+    }
+
+    /** The corners of a box on a log's side: see {@link #logPatch}. */
+    private static float[] logBox(Direction side, Direction.Axis axis, float u, float v, float w, float h, float d) {
+        return switch (side) {
+            case NORTH -> new float[] {u, v, -d, u + w, v + h, 0.01F};
+            case SOUTH -> new float[] {u, v, 15.99F, u + w, v + h, 16 + d};
+            case WEST -> new float[] {-d, v, u, 0.01F, v + h, u + w};
+            case EAST -> new float[] {15.99F, v, u, 16 + d, v + h, u + w};
+            // On top: u runs along the log, v across it; w along, h across, d up.
+            default -> axis == Direction.Axis.X
+                    ? new float[] {u, 15.99F, v, u + w, 16 + d, v + h}
+                    : new float[] {v, 15.99F, u, v + h, 16 + d, u + w};
+        };
+    }
+
+    /**
+     * One mushroom: a cap {@code w} across, {@code thick} thick and standing {@code d} out from the side (a shelf), or, on the
+     * top of a lying log, on a short stem {@code d} tall. The cap shows its top above, its gills below and its rim round the
+     * edge, from the mushroom texture's cap, gills and rim.
+     */
+    private static <T extends ModelBuilder<T>> void cap(ModelBuilder<T> model, Direction side, Direction.Axis axis, float u, float v,
+            float w, float thick, float d) {
+        float[] box;
+        if (side == Direction.UP) {
+            float stem = Math.max(0.75F, w / 4);
+            float middle = (w - stem) / 2;
+            float[] stalk = logBox(side, axis, u + middle, v + middle, stem, stem, d);
+            model.element().from(stalk[0], stalk[1], stalk[2]).to(stalk[3], stalk[4], stalk[5])
+                    .allFaces((face, builder) -> builder.texture("#mushroom").uvs(8, 8, 10, 12))
+                    .end();
+            float[] base = logBox(side, axis, u, v, w, w, d + thick);
+            box = new float[] {base[0], base[4] - thick, base[2], base[3], base[4], base[5]};
+        } else {
+            box = logBox(side, axis, u, v, w, thick, d);
+        }
+        model.element().from(box[0], box[1], box[2]).to(box[3], box[4], box[5])
+                .allFaces((face, builder) -> {
+                    builder.texture("#mushroom");
+                    switch (face) {
+                        case UP -> builder.uvs(0, 0, 8, 8);
+                        case DOWN -> builder.uvs(8, 0, 16, 8);
+                        default -> builder.uvs(0, 8, 8, 10);
+                    }
+                })
+                .end();
+    }
+
+    /** The mushrooms of stage {@code fruit} on a log lying along {@code axis}. */
+    private static <T extends ModelBuilder<T>> void addMushrooms(ModelBuilder<T> model, LogMushroom kind, int fruit, Direction.Axis axis) {
+        boolean oyster = kind == LogMushroom.OYSTER;
+        List<Direction> sides = logSides(axis);
+        for (int s = 0; s < sides.size(); s++) {
+            Direction side = sides.get(s);
+            float[][] spots = side == Direction.UP ? LYING_TOP_SPOTS
+                    : axis == Direction.Axis.Y ? UPRIGHT_SPOTS[s] : LYING_SIDE_SPOTS[s];
+            for (int i = 0; i < spots.length; i++) {
+                float u = spots[i][0];
+                float v = spots[i][1];
+                if (fruit == 1) {
+                    // Pins: tiny knobs, a pair at each spot.
+                    logPatch(model, side, axis, u, v, 1, 1, 1, "#mushroom", 10, 8, 12, 10);
+                    logPatch(model, side, axis, u + 1.5F, v + (side == Direction.UP ? 1 : -1), 0.75F, 0.75F, 0.75F, "#mushroom", 10, 8, 12, 10);
+                    continue;
+                }
+                boolean young = fruit == 2;
+                if (young && i % 2 == 1) {
+                    continue; // a young flush is a thinner one
+                }
+                if (oyster) {
+                    // Overlapping fans, the lower ones smaller.
+                    float w = young ? 3.5F : 5.5F;
+                    float d = young ? 2 : 3.5F;
+                    if (side == Direction.UP) {
+                        cap(model, side, axis, u, v, w - 1.5F, 0.75F, 0.75F);
+                        continue;
+                    }
+                    cap(model, side, axis, Math.min(u, 16 - w), v, w, 0.75F, d);
+                    cap(model, side, axis, Math.min(u + 0.75F, 16 - w + 1.5F), v - 1.5F, w - 1.5F, 0.75F, d - 1);
+                    if (!young) {
+                        cap(model, side, axis, Math.min(u + 1.5F, 16 - w + 3), v - 3, w - 3, 0.75F, d - 2);
+                    }
+                } else {
+                    // Round domed caps, standing out on short stems.
+                    float w = young ? 2.5F : 4.5F;
+                    if (side == Direction.UP) {
+                        cap(model, side, axis, Math.min(u, 16 - w), Math.min(v, 16 - w), w, young ? 1 : 1.5F, young ? 1 : 1.5F);
+                    } else {
+                        cap(model, side, axis, Math.min(u, 16 - w), v, w, young ? 1.25F : 2, young ? 2 : 3);
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Sunflowers in the field: one stalk (two crossed planes, like vanilla's flowers) sunk a pixel into the farmland like a
+     * crop. A seedling and a leafy stem fit in the block; then the stalk shoots up into the block above, first with a green
+     * bud, and at last with its big yellow head facing east like vanilla's sunflowers, drooping a little under its seeds.
+     */
+    private void sunflowerCrop() {
+        ModelFile[] stages = new ModelFile[4];
+        for (int stage = 0; stage < 4; stage++) {
+            String name = "sunflower_stage" + stage;
+            var model = models().getBuilder(name)
+                    .ao(false)
+                    .texture("particle", modLoc("block/" + name + (stage >= 2 ? "_bottom" : "")))
+                    .renderType("cutout");
+            if (stage < 2) {
+                model.texture("stalk", modLoc("block/" + name));
+                cross(model, -1, "#stalk");
+            } else {
+                model.texture("bottom", modLoc("block/" + name + "_bottom"))
+                        .texture("top", modLoc("block/" + name + "_top"))
+                        .texture("head", modLoc("block/sunflower_head"))
+                        .texture("back", modLoc("block/sunflower_head_back"));
+                cross(model, -1, "#bottom");
+                cross(model, 15, "#top");
+                if (stage == 2) {
+                    // A closed bud on the top of the stalk: a small green disc, petal tips just showing, already facing east.
+                    model.element().from(8.5F, 24.5F, 5.5F).to(9.5F, 29.5F, 10.5F).shade(false)
+                            .rotation().origin(9, 27, 8).axis(Direction.Axis.Z).angle(-22.5F).end()
+                            .allFaces((side, face) -> {
+                                switch (side) {
+                                    case EAST -> face.texture("#back").uvs(13, 3, 3, 13);
+                                    case WEST -> face.texture("#back").uvs(3, 3, 13, 13);
+                                    default -> face.texture("#back").uvs(7, 3, 8, 13);
+                                }
+                            })
+                            .end();
+                } else {
+                    // The open head, a pixel thick: petals and seeds to the east, green behind, tipped down a little.
+                    model.element().from(8.5F, 20, 2).to(9.5F, 32, 14).shade(false)
+                            .rotation().origin(9, 26, 8).axis(Direction.Axis.Z).angle(-22.5F).end()
+                            .allFaces((side, face) -> {
+                                switch (side) {
+                                    case EAST -> face.texture("#head").uvs(16, 0, 0, 16);
+                                    case WEST -> face.texture("#back").uvs(0, 0, 16, 16);
+                                    default -> face.texture("#back").uvs(7, 0, 8, 16);
+                                }
+                            })
+                            .end();
+                }
+            }
+            stages[stage] = model;
+        }
+        getVariantBuilder(Sunflowers.SUNFLOWER_CROP.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(stages[SunflowerCropBlock.stage(state.getValue(CropBlock.AGE))])
+                .build());
+    }
+
+    /** Two crossed planes from {@code y} up a block, like vanilla's cross model, drawn on both faces. */
+    private static void cross(BlockModelBuilder model, float y, String texture) {
+        model.element().from(0.8F, y, 8).to(15.2F, y + 16, 8).shade(false)
+                .rotation().origin(8, 8, 8).axis(Direction.Axis.Y).angle(45).rescale(true).end()
+                .face(Direction.NORTH).texture(texture).uvs(0, 0, 16, 16).end()
+                .face(Direction.SOUTH).texture(texture).uvs(0, 0, 16, 16).end()
+                .end();
+        model.element().from(8, y, 0.8F).to(8, y + 16, 15.2F).shade(false)
+                .rotation().origin(8, 8, 8).axis(Direction.Axis.Y).angle(45).rescale(true).end()
+                .face(Direction.WEST).texture(texture).uvs(0, 0, 16, 16).end()
+                .face(Direction.EAST).texture(texture).uvs(0, 0, 16, 16).end()
+                .end();
+    }
+
+    /** Peanuts in the field: eight ages drawn in four stages (a sprout, a leafy clump, a bush in yellow flower, pods showing). */
+    private void peanutCrop() {
+        getVariantBuilder(Peanuts.PEANUT_CROP.get()).forAllStates(state -> {
+            String stage = "peanut_stage" + PeanutCropBlock.stage(state.getValue(CropBlock.AGE));
             return ConfiguredModel.builder()
                     .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
                     .build();

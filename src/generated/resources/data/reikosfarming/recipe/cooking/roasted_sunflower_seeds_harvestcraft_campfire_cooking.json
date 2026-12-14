@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodcore"
+    }
+  ],
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "reikosfarming:sunflower_seeds"
+  },
+  "result": {
+    "count": 1,
+    "id": "pamhc2foodcore:roastedsunflowerseedsitem"
+  }
+}
