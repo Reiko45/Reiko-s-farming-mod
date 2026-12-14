@@ -321,6 +321,9 @@ public final class AlmanacBook {
         // Bread from around the world (the Griddle and the Bamboo Steamer) and pies right after the other styles of bread.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.bread_styles")) + 1, List.of(
                 Component.translatable(KEY + "tools.world_breads"), Component.translatable(KEY + "tools.pies")));
+        // The Fryer and the holiday breads right after the pies.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.pies")) + 1, List.of(
+                Component.translatable(KEY + "tools.fryer"), Component.translatable(KEY + "tools.holiday_breads")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

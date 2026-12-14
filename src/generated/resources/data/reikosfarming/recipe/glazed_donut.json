@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "reikosfarming:plain_donuts"
+    },
+    {
+      "tag": "reikosfarming:baking_sweeteners"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:glazed_donut"
+  }
+}

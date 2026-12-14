@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/evergreen_garland",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/evergreen_garland"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/evergreen_garland",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/evergreen_garland",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:apple",
+    {
+      "id": "#c:crops/apple",
+      "required": false
+    }
+  ]
+}

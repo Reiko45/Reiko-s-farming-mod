@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.bakery;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.holiday.HolidayBreads;
 import io.github.reiko45.reikosfarming.proofing.BreadQuality;
 import io.github.reiko45.reikosfarming.woodlot.HotFires;
 import java.util.ArrayList;
@@ -77,7 +78,9 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
         /** A batch is baking. */
         BAKING,
         /** A batch is in, waiting for the fire. */
-        WAITING;
+        WAITING,
+        /** What's in it is a holiday bread, and it's neither its season nor festive here (see {@link HolidayBreads}). */
+        OUT_OF_SEASON;
 
         private static final Status[] VALUES = values();
 
@@ -135,6 +138,10 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
     private ItemStack next = ItemStack.EMPTY;
     private Status status = Status.EMPTY;
     private boolean contentsChanged = true;
+    /** Ticks since it last looked whether a holiday bread can bake now; see {@link Status#OUT_OF_SEASON}. */
+    private int seasonCheck;
+    /** How often an oven of holiday dough looks again whether it can bake: once a second. */
+    public static final int SEASON_CHECK_TICKS = 20;
 
     private final ContainerData data = new ContainerData() {
         @Override
@@ -301,6 +308,10 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
             lightFire(); // lit by hand: it keeps its fire going until it's hot right through
         }
         updateHeat();
+        if (!isBaking() && status == Status.OUT_OF_SEASON && ++seasonCheck >= SEASON_CHECK_TICKS) {
+            seasonCheck = 0;
+            contentsChanged = true; // the season may have come, or decorations gone up
+        }
         if (!isBaking() && contentsChanged) {
             startBatch();
         }
@@ -385,6 +396,12 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
             return;
         }
         OvenRecipes.Match match = found.get();
+        // A holiday bread bakes only in its season, or by festive decorations.
+        if (!HolidayBreads.canBake(level, worldPosition, match.bake().result())) {
+            next = match.bake().result().copyWithCount(match.bake().result().getCount() * match.batches());
+            status = Status.OUT_OF_SEASON;
+            return;
+        }
         // A raw pie bakes into a pie of its filling (or the pie that's already of that filling).
         ItemStack result = BreadQuality.bake(io.github.reiko45.reikosfarming.pie.PieFillings.baked(match.bake().result(), slots),
                 judge(match, slots));

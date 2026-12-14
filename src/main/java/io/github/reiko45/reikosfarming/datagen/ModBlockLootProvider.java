@@ -145,6 +145,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         io.github.reiko45.reikosfarming.bakeshop.BakeShop.SHELVES.forEach(shelf -> dropSelf(shelf.get()));
         io.github.reiko45.reikosfarming.bakeshop.BakeShop.COUNTERS.forEach(counter -> dropSelf(counter.get()));
         worldBreadsAndPies();
+        fryerAndHoliday();
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
         dropSelf(ModRegistries.AUTO_HARVESTER.get());
@@ -613,6 +614,17 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                     .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder
                             .properties().hasProperty(io.github.reiko45.reikosfarming.pie.PieBlock.BITES, 0))))));
         }
+    }
+
+    /** The Fryer and the garlands drop themselves; a King Cake drops itself only if nobody has had a slice. */
+    private void fryerAndHoliday() {
+        dropSelf(io.github.reiko45.reikosfarming.fryer.Frying.FRYER.get());
+        io.github.reiko45.reikosfarming.holiday.HolidayBreads.GARLANDS.values().forEach(garland -> dropSelf(garland.get()));
+        Block cake = io.github.reiko45.reikosfarming.holiday.HolidayBreads.KING_CAKE.get();
+        add(cake, LootTable.lootTable().withPool(applyExplosionCondition(cake, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(cake))
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(cake).setProperties(StatePropertiesPredicate.Builder
+                        .properties().hasProperty(io.github.reiko45.reikosfarming.holiday.KingCakeBlock.BITES, 0))))));
     }
 
     @Override

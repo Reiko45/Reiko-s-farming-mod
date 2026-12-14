@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:batter"
+    },
+    {
+      "tag": "reikosfarming:fritter_corn"
+    },
+    {
+      "tag": "reikosfarming:fritter_corn"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:corn_fritter_batter"
+  }
+}

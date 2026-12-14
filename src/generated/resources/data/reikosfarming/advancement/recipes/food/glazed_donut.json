@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_donut": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:plain_donuts"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:glazed_donut"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_donut"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:glazed_donut"
+    ]
+  }
+}

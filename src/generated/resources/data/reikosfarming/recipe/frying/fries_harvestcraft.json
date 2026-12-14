@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodcore"
+    }
+  ],
+  "type": "reikosfarming:frying",
+  "category": "food",
+  "cookingtime": 160,
+  "experience": 0.1,
+  "ingredient": {
+    "tag": "c:crops/potato"
+  },
+  "result": {
+    "count": 1,
+    "id": "pamhc2foodcore:friesitem"
+  }
+}

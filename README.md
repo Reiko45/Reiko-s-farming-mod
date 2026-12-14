@@ -1082,6 +1082,57 @@ Somewhere to show off and sell what the ovens bake, in every kind of wood.
   and quiche). A whole pie broken drops itself, filling and all. Pies are in `c:foods/pie` and keep in
   a Bread Box.
 
+### Fryer: donuts, churros and fritters
+
+A cauldron with a basket of iron bars, set on a fire and filled with oil from the
+[Oil Press](#oil-press).
+
+- Put the **Fryer** right on top of a lit campfire, Charcoal Brazier, furnace, smoker, Bakery Oven or
+  Canning Stove (`reikosfarming:fryer_heat_sources`), like a Griddle. Right-click with Cooking Oil,
+  Olive Oil, Sunflower Oil or HarvestCraft's (`c:cookingoil`) to pour it in: up to four bottles
+  (`fryerOilCapacity`), each frying eight things (`fryerFriesPerOil`, 0 = never runs out). You see
+  the pot fill.
+- Over the fire the oil heats up in five seconds (`fryerHeatUpTime`; a Charcoal Brazier heats it
+  faster) and bubbles; off the fire it cools. Only hot oil fries. Four things fry at once, floating
+  in the oil: right-click with one to drop it in, with an empty hand to lift out what's done.
+  Hoppers drop things and oil in from above and take out what's done.
+- **Raw Donuts** (dough, an egg and a sweetener, three at a time) fry into **Donuts**; with
+  HarvestCraft's Food Core it's its Plain Donut. Top one with a sweetener for a **Glazed Donut**,
+  chocolate for a **Chocolate Donut**, jam or jelly for a **Jelly Donut**, or a sweetener and red,
+  yellow and blue dye for a **Sprinkles Donut** (Food Core has its own chocolate and sprinkles ones).
+- **Churro Dough** (flour, water, butter, a sweetener) fries into **Churros**, **Beignet Dough**
+  (dough, milk, an egg, a sweetener) into **Beignets**, **Apple Fritter Batter** (batter, an apple, a
+  sweetener) into an **Apple Fritter** (HarvestCraft's, with Food Extended), **Corn Fritter Batter**
+  (batter, two corn) into **Corn Fritters**, and potatoes into **Fries** (HarvestCraft's with Food
+  Core).
+- Fried goods are `reikosfarming:fried_goods`, sell from a Bakery Counter, and have their own
+  "From the Fryer" section in the Almanac's Baking chapter.
+
+### Holiday breads
+
+Breads for a time of year, which a Bakery Oven bakes only in their season by the real calendar (the
+server's date), or by festive decorations.
+
+- **Hot Cross Buns** (Easter: Ash Wednesday to Easter Monday), **Stollen** and **Panettone**
+  (Christmas: 1 December to 6 January) and the **King Cake** (Carnival: 6 January to Mardi Gras).
+  Easter is worked out for each year. Out of season the oven says "Out of season for" and waits; it
+  looks again every second.
+- With three of a holiday's decorations within six blocks of the oven (`holidayDecorations`,
+  `holidayDecorationRange`) its breads bake any time. **Evergreen Garlands** and Wreaths are for
+  Christmas, **Spring Garlands** for Easter and **Carnival Garlands** for Carnival
+  (`reikosfarming:festive_decorations/<holiday>`). Garlands hang on a wall and run on in one long
+  swag side by side. `holidayDecorations` 0 bakes them any time; `holidayCalendar` false goes by
+  decorations only.
+- **Hot Cross Bun Dough** (dough, dried fruit, cinnamon, a sweetener) bakes into four buns;
+  **Stollen Dough** (dough, butter, dried fruit, nuts, a sweetener) and **Panettone Dough** (levain,
+  an egg, butter, an orange or lemon, dried fruit) into one each. All three rise in a Proofing Basket,
+  and Stollen and Panettone never go stale in a Bread Box.
+- A **King Cake Ring** (two dough, butter, cinnamon, a sweetener, purple, green and yellow dye) bakes
+  into a **King Cake**. Set it down and eat it a slice at a time, like a cake. One of the four slices
+  hides the baby: whoever eats it gets a **Paper Crown** to wear and Luck for five minutes.
+- The breads are in `reikosfarming:holiday_bakes/<holiday>` and have their own "Holiday Breads"
+  section in the Almanac's Baking chapter.
+
 ### Milking Machine
 
 A steel milk pail with a pulsator, a hose and four teat cups, that milks a pen of cows and goats by

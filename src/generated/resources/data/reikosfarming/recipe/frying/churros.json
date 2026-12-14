@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:frying",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "reikosfarming:churro_dough"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:churros"
+  }
+}
