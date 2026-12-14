@@ -1,0 +1,398 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_end"
+      },
+      "when": {
+        "facing": "north",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_join"
+      },
+      "when": {
+        "facing": "north",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_end",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_join",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_brackets"
+      },
+      "when": {
+        "facing": "north",
+        "mount": "wall"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_feet"
+      },
+      "when": {
+        "facing": "north",
+        "mount": "floor"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_skirt"
+      },
+      "when": {
+        "facing": "north",
+        "mount": "railing"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_skirt_end"
+      },
+      "when": {
+        "facing": "north",
+        "left": "false",
+        "mount": "railing"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_skirt_end",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "mount": "railing",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_end",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_join",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_end",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_join",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_brackets",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "mount": "wall"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_feet",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "mount": "floor"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_skirt",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "mount": "railing"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_skirt_end",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "left": "false",
+        "mount": "railing"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_skirt_end",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "mount": "railing",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_end",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_join",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_end"
+      },
+      "when": {
+        "facing": "south",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_join"
+      },
+      "when": {
+        "facing": "south",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_brackets",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "mount": "wall"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_feet",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "mount": "floor"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_skirt",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "mount": "railing"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_skirt_end",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "left": "false",
+        "mount": "railing"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_skirt_end"
+      },
+      "when": {
+        "facing": "south",
+        "mount": "railing",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_end",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_join",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_end",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_join",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_brackets",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "mount": "wall"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_feet",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "mount": "floor"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_skirt",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "mount": "railing"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_skirt_end",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "left": "false",
+        "mount": "railing"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birch_window_box_skirt_end",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "mount": "railing",
+        "right": "false"
+      }
+    }
+  ]
+}

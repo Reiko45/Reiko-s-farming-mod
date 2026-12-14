@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_parsley": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:parsley"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:parsley_seeds"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_parsley"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:parsley_seeds"
+    ]
+  }
+}

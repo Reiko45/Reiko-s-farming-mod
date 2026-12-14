@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:dirt"
+    },
+    "T": {
+      "item": "minecraft:terracotta"
+    }
+  },
+  "pattern": [
+    "T T",
+    "TDT",
+    "TTT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:terracotta_planter"
+  }
+}

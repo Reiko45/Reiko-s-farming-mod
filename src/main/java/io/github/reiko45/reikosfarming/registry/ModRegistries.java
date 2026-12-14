@@ -9,6 +9,9 @@ import io.github.reiko45.reikosfarming.mice.BarnCats;
 import io.github.reiko45.reikosfarming.mice.Mice;
 import io.github.reiko45.reikosfarming.turkey.Turkeys;
 import io.github.reiko45.reikosfarming.goose.Geese;
+import io.github.reiko45.reikosfarming.quail.Quails;
+import io.github.reiko45.reikosfarming.planter.Planters;
+import io.github.reiko45.reikosfarming.planter.KitchenHerbs;
 import io.github.reiko45.reikosfarming.beekeeping.Beekeeping;
 import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
 import io.github.reiko45.reikosfarming.butchery.Butchery;
@@ -798,6 +801,15 @@ public final class ModRegistries {
         items.addAll(Floristry.CROPS);
         items.addAll(HotPeppers.GOODS);
         items.addAll(Floristry.GOODS);
+        // The Quail Cage right after the Incubator, the quail's spawn egg right after the goose's, and the live quail, its eggs and
+        // its meat right after the goose's. The window boxes and planters right after the Florist's things; the herb seeds and herbs
+        // at the end with the other crops, then what they make. (The Mint Julep and Mojito come with the other cocktails.)
+        items.addAll(items.indexOf(ChickenCoop.INCUBATOR_ITEM) + 1, Quails.BLOCK_ITEMS);
+        items.add(items.indexOf(Geese.SPAWN_EGG) + 1, Quails.SPAWN_EGG);
+        items.addAll(items.indexOf(Geese.GOODS.get(Geese.GOODS.size() - 1)) + 1, Quails.GOODS);
+        items.addAll(items.indexOf(Floristry.BLOCK_ITEMS.get(Floristry.BLOCK_ITEMS.size() - 1)) + 1, Planters.BLOCK_ITEMS);
+        items.addAll(KitchenHerbs.CROPS);
+        items.addAll(KitchenHerbs.GOODS);
         // Buttermilk, kefir, yogurt and sour cream (and what they make) right after the Goat Cheese, the last of the dairy. The
         // Sourdough Starter right after the Bakery Oven, and its levain, loaves, bagels and pretzels right after the oven's pies.
         items.addAll(items.indexOf(Dairy.GOAT_CHEESE) + 1, CulturedDairy.GOODS);
@@ -923,6 +935,8 @@ public final class ModRegistries {
         BambooGrove.register(modEventBus);
         HotPeppers.register(modEventBus);
         Floristry.register(modEventBus);
+        Quails.register(modEventBus);
+        Planters.register(modEventBus);
         CulturedDairy.register(modEventBus);
         Sourdough.register(modEventBus);
         BLOCKS.register(modEventBus);

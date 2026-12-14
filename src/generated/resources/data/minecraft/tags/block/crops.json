@@ -33,6 +33,11 @@
     "reikosfarming:lily_crop",
     "reikosfarming:carnation_crop",
     "reikosfarming:delphinium_crop",
-    "reikosfarming:sweet_pea_crop"
+    "reikosfarming:sweet_pea_crop",
+    "reikosfarming:basil_crop",
+    "reikosfarming:mint_crop",
+    "reikosfarming:parsley_crop",
+    "reikosfarming:rosemary_crop",
+    "reikosfarming:thyme_crop"
   ]
 }

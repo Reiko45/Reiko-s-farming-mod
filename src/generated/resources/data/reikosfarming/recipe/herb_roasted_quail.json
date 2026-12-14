@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:roast_quail"
+    },
+    {
+      "tag": "c:crops/rosemary"
+    },
+    {
+      "tag": "c:crops/thyme"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:herb_roasted_quail"
+  }
+}

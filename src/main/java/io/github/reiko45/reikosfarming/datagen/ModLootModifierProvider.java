@@ -120,5 +120,13 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
                 InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
         // Cut flower seeds, bulbs and tubers now and then from picking wild flowers of their colour (the modifier checks the flower).
         add("wild_cut_flower_seeds", new WildCutFlowerSeedsModifier(new LootItemCondition[0]));
+        // Kitchen herb seeds from grass and ferns in each herb's biomes (the modifier checks the biome), not cut with shears.
+        add("wild_herbs", new io.github.reiko45.reikosfarming.planter.WildHerbModifier(new LootItemCondition[] {
+                AnyOfCondition.anyOf(
+                        LootTableIdCondition.builder(Blocks.SHORT_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.TALL_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.FERN.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.LARGE_FERN.getLootTable().location())).build(),
+                InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
     }
 }

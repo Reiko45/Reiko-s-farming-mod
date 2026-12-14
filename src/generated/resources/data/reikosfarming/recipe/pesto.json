@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:crops/basil"
+    },
+    {
+      "tag": "c:crops/basil"
+    },
+    {
+      "tag": "c:cookingoil"
+    },
+    {
+      "tag": "c:cheese"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:pesto"
+  }
+}

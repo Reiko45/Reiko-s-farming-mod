@@ -392,6 +392,20 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(BambooGrove.GARDEN_STAKE.get());
         bambooShoot();
         peppersAndFlowers();
+        quailAndPlanters();
+    }
+
+    /**
+     * The Quail Cage drops itself (its feed and eggs spill out, and its quail run free, as it breaks). Window boxes and planters
+     * drop themselves. A ripe herb gives one to three sprigs and some seeds, like wheat, and an unripe one its seeds back.
+     */
+    private void quailAndPlanters() {
+        dropSelf(io.github.reiko45.reikosfarming.quail.Quails.QUAIL_CAGE.get());
+        io.github.reiko45.reikosfarming.planter.Planters.WINDOW_BOXES.forEach(block -> dropSelf(block.get()));
+        io.github.reiko45.reikosfarming.planter.Planters.planters().forEach(block -> dropSelf(block.get()));
+        for (var herb : io.github.reiko45.reikosfarming.planter.KitchenHerbs.HERBS) {
+            seededCrop(herb.crop().get(), herb.herb().get(), herb.seeds().get());
+        }
     }
 
     /**

@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#planks"
+        },
+        "east": {
+          "texture": "#planks"
+        },
+        "north": {
+          "texture": "#planks"
+        },
+        "south": {
+          "texture": "#planks"
+        },
+        "up": {
+          "texture": "#planks"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#planks"
+        }
+      },
+      "from": [
+        0,
+        2,
+        4
+      ],
+      "to": [
+        1,
+        9,
+        12
+      ]
+    }
+  ],
+  "textures": {
+    "frame": "minecraft:block/stripped_birch_log",
+    "iron": "minecraft:block/anvil",
+    "particle": "minecraft:block/birch_planks",
+    "planks": "minecraft:block/birch_planks",
+    "soil": "minecraft:block/farmland_moist"
+  }
+}

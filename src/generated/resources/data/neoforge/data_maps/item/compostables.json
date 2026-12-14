@@ -12,6 +12,12 @@
     "reikosfarming:bamboo_shoot": {
       "chance": 0.65
     },
+    "reikosfarming:basil": {
+      "chance": 0.3
+    },
+    "reikosfarming:basil_seeds": {
+      "chance": 0.3
+    },
     "reikosfarming:black_malt": {
       "chance": 0.3
     },
@@ -294,6 +300,12 @@
     "reikosfarming:meadow_seed_mix": {
       "chance": 0.3
     },
+    "reikosfarming:mint": {
+      "chance": 0.3
+    },
+    "reikosfarming:mint_seeds": {
+      "chance": 0.3
+    },
     "reikosfarming:molasses_cookie": {
       "chance": 0.85
     },
@@ -329,6 +341,12 @@
     },
     "reikosfarming:oyster_mushroom": {
       "chance": 0.65
+    },
+    "reikosfarming:parsley": {
+      "chance": 0.3
+    },
+    "reikosfarming:parsley_seeds": {
+      "chance": 0.3
     },
     "reikosfarming:peanut": {
       "chance": 0.65
@@ -367,6 +385,12 @@
       "chance": 0.65
     },
     "reikosfarming:roasted_sunflower_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:rosemary": {
+      "chance": 0.3
+    },
+    "reikosfarming:rosemary_seeds": {
       "chance": 0.3
     },
     "reikosfarming:rosy_spud": {
@@ -439,6 +463,12 @@
       "chance": 0.3
     },
     "reikosfarming:tea_leaves": {
+      "chance": 0.3
+    },
+    "reikosfarming:thyme": {
+      "chance": 0.3
+    },
+    "reikosfarming:thyme_seeds": {
       "chance": 0.3
     },
     "reikosfarming:trail_mix": {

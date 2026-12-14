@@ -1283,6 +1283,60 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 GreenhouseFruits.CANTALOUPE_SEEDS.get());
         hotPeppers();
         floristry();
+        quailAndKitchenHerbs();
+    }
+
+    /**
+     * Quail eat seeds. Quail Eggs are eggs (HarvestCraft's c:egg too), and Raw Quail is raw meat (in HarvestCraft's c:rawmeats
+     * through a c:rawmeats/rawquail tag like its own). Kitchen herbs are crops in HarvestCraft-style tags ({@code c:crops/<herb>},
+     * {@code c:seeds/<herb>} and {@code c:herbs/<herb>}), all of them in {@code reikosfarming:fresh_herbs}, which dry on the
+     * Drying Rack and hang on a Drying Hook. Mint Tea is a tea (it warms you, chills in an Ice Box and settles a hangover), and Herb
+     * Butter is butter.
+     */
+    private void quailAndKitchenHerbs() {
+        Item egg = io.github.reiko45.reikosfarming.quail.Quails.QUAIL_EGG.get();
+        Item raw = io.github.reiko45.reikosfarming.quail.Quails.RAW_QUAIL.get();
+        Item roast = io.github.reiko45.reikosfarming.quail.Quails.ROAST_QUAIL.get();
+        tag(io.github.reiko45.reikosfarming.quail.Quails.FOOD).addTag(ModTags.Items.SEEDS);
+        tag(Tags.Items.EGGS).add(egg);
+        tag(common("egg")).add(egg);
+        tag(ItemTags.MEAT).add(raw, roast);
+        tag(Tags.Items.FOODS_RAW_MEAT).add(raw);
+        tag(Tags.Items.FOODS_COOKED_MEAT).add(roast);
+        tag(common("rawmeats/rawquail")).add(raw);
+        tag(common("rawmeats")).addTag(common("rawmeats/rawquail"));
+        tag(common("rawquail")).add(raw);
+        tag(common("cookedquail")).add(roast);
+        tag(Tags.Items.FOODS).add(io.github.reiko45.reikosfarming.quail.Quails.BOILED_QUAIL_EGG.get(),
+                io.github.reiko45.reikosfarming.quail.Quails.PICKLED_QUAIL_EGGS.get(),
+                io.github.reiko45.reikosfarming.quail.Quails.DEVILLED_QUAIL_EGGS.get(),
+                io.github.reiko45.reikosfarming.quail.Quails.HERB_ROASTED_QUAIL.get());
+        tag(Pantry.PANTRY_GOODS).add(io.github.reiko45.reikosfarming.quail.Quails.PICKLED_QUAIL_EGGS.get(),
+                io.github.reiko45.reikosfarming.planter.KitchenHerbs.PESTO.get());
+
+        var freshHerbs = tag(io.github.reiko45.reikosfarming.planter.KitchenHerbs.FRESH_HERBS);
+        for (var herb : io.github.reiko45.reikosfarming.planter.KitchenHerbs.HERBS) {
+            var kind = herb.kind();
+            Item leaves = herb.herb().get();
+            Item seeds = herb.seeds().get();
+            tag(kind.cropTag()).add(leaves);
+            tag(Tags.Items.CROPS).addTag(kind.cropTag());
+            tag(kind.seedTag()).add(seeds);
+            tag(Tags.Items.SEEDS).addTag(kind.seedTag());
+            tag(kind.herbTag()).add(leaves);
+            tag(common("herbs")).addTag(kind.herbTag());
+            tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(seeds);
+            tag(ModTags.Items.CRATE_STORABLE).add(leaves, seeds);
+            freshHerbs.addTag(kind.cropTag());
+        }
+        tag(Drying.DRYABLE_HERBS).addTag(io.github.reiko45.reikosfarming.planter.KitchenHerbs.FRESH_HERBS);
+        Item mintTea = io.github.reiko45.reikosfarming.planter.KitchenHerbs.MINT_TEA.get();
+        tag(Tags.Items.DRINKS).add(mintTea);
+        tag(Knitting.WARMING_FOODS).add(mintTea);
+        tag(IceHouse.CHILLABLE_DRINKS).add(mintTea);
+        tag(Drinks.HANGOVER_CURES).add(mintTea);
+        tag(ModTags.Items.BUTTER).add(io.github.reiko45.reikosfarming.planter.KitchenHerbs.HERB_BUTTER.get());
+        tag(Tags.Items.FOODS).add(io.github.reiko45.reikosfarming.planter.KitchenHerbs.PESTO_PASTA.get());
     }
 
     /**

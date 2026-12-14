@@ -111,6 +111,8 @@ public final class Cocktails {
     public static final DeferredItem<DrinkItem> MEAD_PUNCH = farm("mead_punch", MobEffects.HEALTH_BOOST, 2400, MobEffects.REGENERATION, 160);
     /** Maple Liqueur, warm milk and cinnamon. */
     public static final DeferredItem<DrinkItem> MAPLE_NIGHTCAP = farm("maple_nightcap", MobEffects.REGENERATION, 200, MobEffects.DAMAGE_RESISTANCE, 1200);
+    /** Whiskey, fresh mint and sugar, over crushed ice. */
+    public static final DeferredItem<DrinkItem> MINT_JULEP = farm("mint_julep", MobEffects.MOVEMENT_SPEED, 2400, MobEffects.FIRE_RESISTANCE, 2400);
 
     // --- From the farm's vermouth, sherry, port and absinthe
 
@@ -171,6 +173,8 @@ public final class Cocktails {
     public static final DeferredItem<DrinkItem> SAKE_TODDY = other("sake_toddy", MobEffects.REGENERATION, 200, MobEffects.DAMAGE_RESISTANCE, 2400);
     /** Whiskey, lemon or lime and sugar, shaken with ice. Needs HarvestCraft 2 Trees' citrus. */
     public static final DeferredItem<DrinkItem> WHISKEY_SOUR = other("whiskey_sour", MobEffects.DAMAGE_BOOST, 2400, MobEffects.MOVEMENT_SPEED, 1200);
+    /** Rum muddled with fresh mint and sugar, on crushed ice. */
+    public static final DeferredItem<DrinkItem> MOJITO = other("mojito", MobEffects.MOVEMENT_SPEED, 2400, MobEffects.WATER_BREATHING, 2400);
 
     /** The cocktails made from what this mod brews (and vanilla's and HarvestCraft's fruit). */
     public static final List<DeferredItem<DrinkItem>> FROM_THE_FARM = List.copyOf(FARM);

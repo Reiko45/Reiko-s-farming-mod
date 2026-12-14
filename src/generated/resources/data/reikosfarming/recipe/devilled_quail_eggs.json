@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:boiled_quail_egg"
+    },
+    {
+      "item": "reikosfarming:boiled_quail_egg"
+    },
+    {
+      "item": "reikosfarming:boiled_quail_egg"
+    },
+    {
+      "tag": "c:crops/parsley"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:devilled_quail_eggs"
+  }
+}

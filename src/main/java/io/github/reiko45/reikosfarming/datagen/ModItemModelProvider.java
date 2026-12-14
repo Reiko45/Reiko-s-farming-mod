@@ -147,6 +147,9 @@ public final class ModItemModelProvider extends ItemModelProvider {
         // The goose's spawn egg, its eggs, down and meat; the Bee Smoker and the beekeeper's veil, jacket and trousers.
         spawnEggItem(io.github.reiko45.reikosfarming.goose.Geese.SPAWN_EGG.get());
         io.github.reiko45.reikosfarming.goose.Geese.GOODS.forEach(item -> basicItem(item.get()));
+        // Quail: a spawn egg, and the Live Quail, eggs and dishes all flat.
+        spawnEggItem(io.github.reiko45.reikosfarming.quail.Quails.SPAWN_EGG.get());
+        io.github.reiko45.reikosfarming.quail.Quails.GOODS.forEach(item -> basicItem(item.get()));
         io.github.reiko45.reikosfarming.beekeeping.Beekeeping.ITEMS.forEach(item -> basicItem(item.get()));
         AnimalCare.ITEMS.forEach(item -> basicItem(item.get()));
         basicItem(ModRegistries.CROP_STICKS_ITEM.get());
@@ -316,6 +319,9 @@ public final class ModItemModelProvider extends ItemModelProvider {
         io.github.reiko45.reikosfarming.pepper.HotPeppers.CROPS.forEach(item -> basicItem(item.get()));
         io.github.reiko45.reikosfarming.pepper.HotPeppers.GOODS.forEach(item -> basicItem(item.get()));
         io.github.reiko45.reikosfarming.florist.Floristry.CROPS.forEach(item -> basicItem(item.get()));
+        // Kitchen herbs, their seeds, and what they make: flat.
+        io.github.reiko45.reikosfarming.planter.KitchenHerbs.CROPS.forEach(item -> basicItem(item.get()));
+        io.github.reiko45.reikosfarming.planter.KitchenHerbs.GOODS.forEach(item -> basicItem(item.get()));
         // A bouquet: the paper and stems (layer 0) under three bunches of flowers (layers 1 to 3), and a wreath: its ring and bow
         // under three sets of flowers, the same pictures as the hung wreath. FloristClient tints the flowers.
         getBuilder("bouquet")

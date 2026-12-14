@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#planks"
+        },
+        "east": {
+          "texture": "#planks"
+        },
+        "north": {
+          "texture": "#planks"
+        },
+        "south": {
+          "texture": "#planks"
+        },
+        "up": {
+          "texture": "#planks"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#planks"
+        }
+      },
+      "from": [
+        0,
+        2,
+        4
+      ],
+      "to": [
+        1,
+        9,
+        12
+      ]
+    }
+  ],
+  "textures": {
+    "frame": "minecraft:block/stripped_dark_oak_log",
+    "iron": "minecraft:block/anvil",
+    "particle": "minecraft:block/dark_oak_planks",
+    "planks": "minecraft:block/dark_oak_planks",
+    "soil": "minecraft:block/farmland_moist"
+  }
+}

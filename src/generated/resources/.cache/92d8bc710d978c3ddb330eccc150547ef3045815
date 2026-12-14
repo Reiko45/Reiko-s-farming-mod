@@ -1,11 +1,11 @@
-// 1.21.1	2026-12-14T05:09:20.667095944	Tags for minecraft:entity_type mod id reikosfarming
+// 1.21.1	2026-12-14T12:10:41.225446264	Tags for minecraft:entity_type mod id reikosfarming
 780737d3d152fe369b8a2d77163152e05ad4703d data/minecraft/tags/entity_type/aquatic.json
 780737d3d152fe369b8a2d77163152e05ad4703d data/minecraft/tags/entity_type/axolotl_hunt_targets.json
 571f2ee447ba05f8dcf8dcac936cc8f2d9a78f4f data/reikosfarming/tags/entity_type/afraid_of_geese.json
-09454fa33f20a7998e3b47ca0a5ecfd2aaebe914 data/reikosfarming/tags/entity_type/cared_for.json
-4ef86d728a4c31457b17ee92b6aad44f07baad8f data/reikosfarming/tags/entity_type/eats_animal_feed.json
+7b21ca4681ee16f8fdaacfdc1bcc63c47cd57af2 data/reikosfarming/tags/entity_type/cared_for.json
+b52ae095b160c524461b10de5edeeca68c7e1041 data/reikosfarming/tags/entity_type/eats_animal_feed.json
 3075ebd9a1597352beb4887c04a5a709ad27cfc6 data/reikosfarming/tags/entity_type/farm_dog_chases.json
-e090947bdaff29b34068d2ffffd88e3807fac7b4 data/reikosfarming/tags/entity_type/farm_dog_herds.json
+5fb7b7a591093427d2282ba59f8147d57d85a2bd data/reikosfarming/tags/entity_type/farm_dog_herds.json
 f4a1a1b7238d9094eed269d1557d8ff7d41935fc data/reikosfarming/tags/entity_type/fleecy_llamas.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/entity_type/geese_ignore.json
 5bedd4614f5a975dc424c09fccd621ab085f149a data/reikosfarming/tags/entity_type/geese_keep_clear_of.json

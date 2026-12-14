@@ -125,5 +125,26 @@
         "volume": 0.6
       }
     ]
+  },
+  "entity.quail.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.quail.ambient",
+    "sounds": [
+      "reikosfarming:entity/quail/call1",
+      "reikosfarming:entity/quail/call2",
+      "reikosfarming:entity/quail/call3"
+    ]
+  },
+  "entity.quail.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.quail.hurt",
+    "sounds": [
+      "reikosfarming:entity/quail/hurt1",
+      "reikosfarming:entity/quail/hurt2"
+    ]
+  },
+  "entity.quail.death": {
+    "subtitle": "subtitles.reikosfarming.entity.quail.death",
+    "sounds": [
+      "reikosfarming:entity/quail/death"
+    ]
   }
 }

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "reikosfarming:raw_quail"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:roast_quail"
+  }
+}
