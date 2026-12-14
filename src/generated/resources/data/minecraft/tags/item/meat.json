@@ -17,6 +17,8 @@
     "reikosfarming:ground_meat",
     "reikosfarming:raw_sausage",
     "reikosfarming:cooked_sausage",
-    "reikosfarming:smoked_sausage"
+    "reikosfarming:smoked_sausage",
+    "reikosfarming:raw_goose",
+    "reikosfarming:roast_goose"
   ]
 }

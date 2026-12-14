@@ -1,0 +1,15 @@
+{
+  "type": "reikosfarming:sewing",
+  "cloth": {
+    "tag": "reikosfarming:cloth"
+  },
+  "cloth_count": 2,
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:beekeeper_veil"
+  },
+  "thread": {
+    "tag": "reikosfarming:sewing_thread"
+  },
+  "thread_count": 3
+}

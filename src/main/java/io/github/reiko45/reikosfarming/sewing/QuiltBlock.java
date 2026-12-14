@@ -26,7 +26,9 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.HitResult;
@@ -42,6 +44,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *   <li>Used on a bed, it's spread over it, hanging down its sides (two halves, {@link Part#HEAD} and {@link Part#FOOT}, in the
  *       spaces over the bed). Sleeping the night under it, you wake up warm (see {@link Quilts}). Breaking the bed brings the quilt
  *       off with it; sneaking and right-clicking the bed with an empty hand folds it up and takes it back.</li>
+ *   <li>A Down Pillow at the head of a bed it's spread over lies on top of its head half ({@link #PILLOW}): folding the quilt
+ *       up leaves the pillow on the bed, and if the bed goes, the pillow drops too.</li>
  * </ul>
  */
 public class QuiltBlock extends HorizontalDirectionalBlock implements EntityBlock {
@@ -50,6 +54,8 @@ public class QuiltBlock extends HorizontalDirectionalBlock implements EntityBloc
             propertiesCodec()
     ).apply(instance, QuiltBlock::new));
     public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
+    /** Spread over a bed, whether there's a Down Pillow on its head half (the pillow's colours are in its block entity). */
+    public static final BooleanProperty PILLOW = BooleanProperty.create("pillow");
     private static final VoxelShape FOLDED_NORTH_SOUTH = box(2, 0, 3, 14, 5, 13);
     private static final VoxelShape FOLDED_EAST_WEST = box(3, 0, 2, 13, 5, 14);
 
@@ -58,7 +64,7 @@ public class QuiltBlock extends HorizontalDirectionalBlock implements EntityBloc
     public QuiltBlock(QuiltPattern pattern, Properties properties) {
         super(properties);
         this.pattern = pattern;
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PART, Part.FOLDED));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PART, Part.FOLDED).setValue(PILLOW, false));
     }
 
     public QuiltPattern pattern() {
@@ -72,7 +78,7 @@ public class QuiltBlock extends HorizontalDirectionalBlock implements EntityBloc
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, PART);
+        builder.add(FACING, PART, PILLOW);
     }
 
     /** How a quilt lies: folded in a pile, or spread over a bed's head or foot. */
@@ -178,8 +184,21 @@ public class QuiltBlock extends HorizontalDirectionalBlock implements EntityBloc
         return new FabricBlockEntity(pos, state);
     }
 
+    /** A pillow on the quilt's head half goes with it: it drops when the quilt goes (unless it's taken off another way first). */
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && state.getValue(PILLOW) && !level.isClientSide()
+                && level.getBlockEntity(pos) instanceof FabricBlockEntity fabric && fabric.getPillow() != null) {
+            popResource(level, pos, PillowBlock.item(fabric.getPillow()));
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        if (stack.has(Sewing.DOWN_FILLED.get())) {
+            tooltip.add(Component.translatable("block.reikosfarming.quilt.down_filled").withStyle(ChatFormatting.AQUA));
+        }
         tooltip.add(Component.translatable("block.reikosfarming.quilt.hint").withStyle(ChatFormatting.GRAY));
     }
 }

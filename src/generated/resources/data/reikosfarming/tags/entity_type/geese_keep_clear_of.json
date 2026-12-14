@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:creeper",
+    "minecraft:warden",
+    "minecraft:ravager",
+    "minecraft:wither",
+    "minecraft:elder_guardian",
+    "minecraft:ender_dragon"
+  ]
+}

@@ -59,6 +59,9 @@ import io.github.reiko45.reikosfarming.client.FishFarmingClient;
 import io.github.reiko45.reikosfarming.client.MouseRenderer;
 import io.github.reiko45.reikosfarming.client.TurkeyModel;
 import io.github.reiko45.reikosfarming.client.TurkeyRenderer;
+import io.github.reiko45.reikosfarming.client.GooseModel;
+import io.github.reiko45.reikosfarming.client.GooseRenderer;
+import io.github.reiko45.reikosfarming.goose.Geese;
 import io.github.reiko45.reikosfarming.client.FarmDogModel;
 import io.github.reiko45.reikosfarming.client.FarmDogRenderer;
 import io.github.reiko45.reikosfarming.client.FarmGolemModel;
@@ -165,6 +168,11 @@ public final class ReikosFarmingClient {
             event.registerEntityRenderer(Turkeys.ENTITY.get(), TurkeyRenderer::new);
             event.registerEntityRenderer(Mice.ENTITY.get(), MouseRenderer::new);
         });
+        // Geese, in their breeds' plumage, honking and pecking.
+        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
+                event.registerLayerDefinition(GooseModel.LAYER, GooseModel::createBodyLayer));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerEntityRenderer(Geese.ENTITY.get(), GooseRenderer::new));
         // The parts of the Turning Bin and the Farm Bell that move, drawn by their renderers.
         modEventBus.addListener((ModelEvent.RegisterAdditional event) -> {
             event.register(TurningBinRenderer.DRUM);

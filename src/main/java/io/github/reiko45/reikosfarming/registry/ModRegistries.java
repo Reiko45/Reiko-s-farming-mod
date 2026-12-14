@@ -8,6 +8,8 @@ import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.mice.BarnCats;
 import io.github.reiko45.reikosfarming.mice.Mice;
 import io.github.reiko45.reikosfarming.turkey.Turkeys;
+import io.github.reiko45.reikosfarming.goose.Geese;
+import io.github.reiko45.reikosfarming.beekeeping.Beekeeping;
 import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
 import io.github.reiko45.reikosfarming.butchery.Butchery;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
@@ -613,6 +615,9 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Ducks.DUCK_HOUSE_ITEM) + 1, BarnCats.BLOCK_ITEMS);
         items.addAll(items.indexOf(Ducks.SPAWN_EGG) + 1, List.of(Turkeys.SPAWN_EGG, Mice.SPAWN_EGG));
         items.addAll(items.indexOf(Ducks.ROAST_DUCK) + 1, Turkeys.GOODS);
+        // The goose's spawn egg right after the turkey's, and its eggs, down and meat right after the turkey's.
+        items.add(items.indexOf(Turkeys.SPAWN_EGG) + 1, Geese.SPAWN_EGG);
+        items.addAll(items.indexOf(Turkeys.TURKEY_DINNER) + 1, Geese.GOODS);
         // The Farm Wagon right after the Farm Trailer: the horse-drawn way to haul crates before there's a tractor.
         items.add(items.indexOf(FarmTrailers.ITEM) + 1, FarmWagons.ITEM);
         // Hive Frames, Honey Frames, Royal Jelly and the Bee Queen right after the Beeswax Candle, with the other things
@@ -738,6 +743,9 @@ public final class ModRegistries {
         // cantaloupes and citrus at the end with the other crops.
         items.addAll(items.indexOf(BeeQueens.BEE_QUEEN) + 1, Meadows.ITEMS);
         items.addAll(items.indexOf(BeeQueens.BEE_QUEEN) + 1, Meadows.HONEY_ITEMS);
+        // The Bee Smoker and the beekeeper's suit right after the Bee Queen, before the honeys and seed mixes: the gear for
+        // working the hives.
+        items.addAll(items.indexOf(BeeQueens.BEE_QUEEN) + 1, Beekeeping.ITEMS);
         items.addAll(items.indexOf(ColdFrames.COLD_FRAME_ITEM) + 1, GreenhouseFruits.BLOCK_ITEMS);
         items.addAll(GreenhouseFruits.CROPS);
         // The buckets of carp and trout fry, the grown fish's buckets and Fish Food right after the Fish Feeder whose pond they
@@ -843,6 +851,8 @@ public final class ModRegistries {
         HerbDrying.register(modEventBus);
         Ducks.register(modEventBus);
         Turkeys.register(modEventBus);
+        Geese.register(modEventBus);
+        Beekeeping.register(modEventBus);
         Mice.register(modEventBus);
         AnimalCare.register(modEventBus);
         BeeQueens.register(modEventBus);

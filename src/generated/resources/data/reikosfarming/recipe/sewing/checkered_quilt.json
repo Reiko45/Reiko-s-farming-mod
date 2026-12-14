@@ -4,6 +4,11 @@
     "tag": "reikosfarming:cloth"
   },
   "cloth_count": 2,
+  "filling": {
+    "tag": "reikosfarming:down"
+  },
+  "filling_count": 4,
+  "filling_optional": true,
   "result": {
     "count": 1,
     "id": "reikosfarming:checkered_quilt"

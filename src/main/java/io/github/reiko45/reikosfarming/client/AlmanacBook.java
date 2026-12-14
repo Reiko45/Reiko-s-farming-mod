@@ -263,6 +263,10 @@ public final class AlmanacBook {
         // outfits, since the birds in a hedge keep the bugs off crops as a scarecrow does.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.knitting")) + 1, Component.translatable(KEY + "tools.sewing_table"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.scarecrow_outfits")) + 1, Component.translatable(KEY + "tools.hedgerows"));
+        // Geese right after turkeys, the other big farm birds; the beekeeper's smoker and suit right after the bee queens, with the
+        // rest of the Apiary's work.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.turkeys")) + 1, Component.translatable(KEY + "tools.geese"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.bee_queens")) + 1, Component.translatable(KEY + "tools.beekeeping"));
         // Hemp and the Paper Press right after the Weaving Loom (hemp weaves into Canvas and twists into rope), and the bamboo
         // grove right after hedgerows, the other living part of the farm's edges.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.weaving_loom")) + 1,

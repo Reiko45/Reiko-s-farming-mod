@@ -136,6 +136,10 @@ public final class ModItemModelProvider extends ItemModelProvider {
         spawnEggItem(Turkeys.SPAWN_EGG.get());
         spawnEggItem(Mice.SPAWN_EGG.get());
         Turkeys.GOODS.forEach(item -> basicItem(item.get()));
+        // The goose's spawn egg, its eggs, down and meat; the Bee Smoker and the beekeeper's veil, jacket and trousers.
+        spawnEggItem(io.github.reiko45.reikosfarming.goose.Geese.SPAWN_EGG.get());
+        io.github.reiko45.reikosfarming.goose.Geese.GOODS.forEach(item -> basicItem(item.get()));
+        io.github.reiko45.reikosfarming.beekeeping.Beekeeping.ITEMS.forEach(item -> basicItem(item.get()));
         AnimalCare.ITEMS.forEach(item -> basicItem(item.get()));
         basicItem(ModRegistries.CROP_STICKS_ITEM.get());
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
@@ -289,6 +293,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         }
         layered("curtain");
         layered("rag_rug");
+        layered("down_pillow");
         layered("farm_overalls");
         // Hedge whips are drawn as the little bush they plant; haws, sloes, elderberries, elderflowers and their drinks are flat.
         for (var kind : io.github.reiko45.reikosfarming.hedge.HedgeKind.values()) {

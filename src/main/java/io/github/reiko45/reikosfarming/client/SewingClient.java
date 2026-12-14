@@ -36,7 +36,7 @@ public final class SewingClient {
 
     private static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tintIndex) -> tint(FabricColors.of(stack), tintIndex), Sewing.CHECKERED_QUILT_ITEM.get(),
-                Sewing.STRIPED_QUILT_ITEM.get(), Sewing.STAR_QUILT_ITEM.get(), Sewing.RUG_ITEM.get());
+                Sewing.STRIPED_QUILT_ITEM.get(), Sewing.STAR_QUILT_ITEM.get(), Sewing.RUG_ITEM.get(), Sewing.PILLOW_ITEM.get());
         // The curtain's rod and rings (layer 1) keep their own colour.
         event.register((stack, tintIndex) -> tintIndex == 0 ? tint(FabricColors.of(stack), 0) : -1, Sewing.CURTAIN_ITEM.get());
         event.register((stack, tintIndex) -> tintIndex == 0
@@ -44,9 +44,12 @@ public final class SewingClient {
     }
 
     private static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
-        event.register((state, level, pos, tintIndex) -> tint(FabricBlockEntity.colorsAt(level, pos), tintIndex),
+        // A quilt's own colours (tints 0 and 1), and those of the pillow at its head (tints 2 and 3).
+        event.register((state, level, pos, tintIndex) -> tintIndex >= 2
+                        ? tint(FabricBlockEntity.pillowColorsAt(level, pos), tintIndex - 2)
+                        : tint(FabricBlockEntity.colorsAt(level, pos), tintIndex),
                 Sewing.QUILT_BLOCKS.stream().map(quilt -> (Block) quilt.get()).toArray(Block[]::new));
         event.register((state, level, pos, tintIndex) -> tint(FabricBlockEntity.colorsAt(level, pos), tintIndex),
-                Sewing.CURTAIN.get(), Sewing.RUG.get());
+                Sewing.CURTAIN.get(), Sewing.RUG.get(), Sewing.PILLOW.get());
     }
 }

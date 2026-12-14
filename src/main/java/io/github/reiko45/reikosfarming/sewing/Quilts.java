@@ -26,15 +26,17 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
 
 /**
- * Quilts on beds: spreading one over a bed, folding it up again, and waking up warm under it.
+ * Quilts on beds: spreading one over a bed, folding it up again, and waking up warm under it. Down Pillows go on beds here too
+ * (see {@link Pillows}): a bed's right-click is handled once, for both.
  */
 public final class Quilts {
     private Quilts() {
     }
 
     /**
-     * Right-clicking a bed with a quilt spreads it over the bed (before the bed gets a chance to put you to sleep). Sneaking and
-     * right-clicking a bed with a quilt on it, with an empty hand, folds it up and hands it to you.
+     * Right-clicking a bed with a quilt spreads it over the bed, and with a Down Pillow puts the pillow at its head (before the bed
+     * gets a chance to put you to sleep). Sneaking and right-clicking a bed with an empty hand folds up its quilt and hands it to
+     * you, or, once it has none, its pillow.
      */
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         Level level = event.getLevel();
@@ -51,14 +53,21 @@ public final class Quilts {
                     : InteractionResult.FAIL);
             return;
         }
+        if (held.getItem() instanceof BlockItem item && item.getBlock() instanceof PillowBlock) {
+            event.setCanceled(true);
+            event.setCancellationResult(Pillows.putOn(level, pos, held, player) ? InteractionResult.sidedSuccess(level.isClientSide)
+                    : InteractionResult.FAIL);
+            return;
+        }
         if (event.getHand() == InteractionHand.MAIN_HAND && player.isSecondaryUseActive() && held.isEmpty()
-                && player.getOffhandItem().isEmpty() && quiltOn(level, pos) != null) {
+                && player.getOffhandItem().isEmpty() && (quiltOn(level, pos) != null || Pillows.hasPillow(level, pos))) {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
             if (!level.isClientSide) {
-                ItemStack quilt = takeOff(level, pos);
-                if (!quilt.isEmpty()) {
-                    player.setItemInHand(InteractionHand.MAIN_HAND, quilt);
+                // The quilt comes off first, then the pillow under it.
+                ItemStack taken = quiltOn(level, pos) != null ? takeOff(level, pos) : Pillows.takeOff(level, pos);
+                if (!taken.isEmpty()) {
+                    player.setItemInHand(InteractionHand.MAIN_HAND, taken);
                 }
             }
         }
@@ -70,9 +79,9 @@ public final class Quilts {
     }
 
     /**
-     * Spreads a quilt (of {@code quilt}'s pattern, in the colours on {@code stack}) over the bed at {@code bedPos}, using one up
-     * unless {@code player} is in creative. Fails if there's no room over the bed or the bed already has one. Returns whether it
-     * spread it.
+     * Spreads a quilt (of {@code quilt}'s pattern, in the colours on {@code stack}, down-filled if it is) over the bed at
+     * {@code bedPos}, using one up unless {@code player} is in creative. Fails if there's no room over the bed or the bed already
+     * has one. A Down Pillow at the head of the bed stays there, on the quilt's head half. Returns whether it spread it.
      */
     public static boolean spread(Level level, BlockPos bedPos, QuiltBlock quilt, ItemStack stack, @Nullable Player player) {
         BlockState bed = level.getBlockState(bedPos);
@@ -86,7 +95,9 @@ public final class Quilts {
         if (!(headBed.getBlock() instanceof BedBlock) || headBed.getValue(BedBlock.PART) != BedPart.HEAD) {
             return false;
         }
-        if (!level.getBlockState(foot.above()).canBeReplaced() || !level.getBlockState(head.above()).canBeReplaced()
+        BlockState overHead = level.getBlockState(head.above());
+        boolean pillowed = PillowBlock.isOnBed(overHead);
+        if (!level.getBlockState(foot.above()).canBeReplaced() || !pillowed && !overHead.canBeReplaced()
                 || player != null && (!player.mayUseItemAt(foot.above(), Direction.UP, stack) || !level.mayInteract(player, bedPos))) {
             return false;
         }
@@ -94,13 +105,20 @@ public final class Quilts {
             return true;
         }
         FabricColors colors = FabricColors.of(stack);
+        boolean down = stack.has(Sewing.DOWN_FILLED.get());
+        FabricColors pillow = pillowed ? FabricBlockEntity.colorsAt(level, head.above()) : null;
         BlockState base = quilt.defaultBlockState().setValue(QuiltBlock.FACING, facing);
         level.setBlock(foot.above(), base.setValue(QuiltBlock.PART, QuiltBlock.Part.FOOT), Block.UPDATE_ALL);
-        level.setBlock(head.above(), base.setValue(QuiltBlock.PART, QuiltBlock.Part.HEAD), Block.UPDATE_ALL);
+        level.setBlock(head.above(), base.setValue(QuiltBlock.PART, QuiltBlock.Part.HEAD).setValue(QuiltBlock.PILLOW, pillowed),
+                Block.UPDATE_ALL);
         for (BlockPos half : new BlockPos[] {foot.above(), head.above()}) {
             if (level.getBlockEntity(half) instanceof FabricBlockEntity fabric) {
+                fabric.setDownFilled(down);
                 fabric.setColors(colors);
             }
+        }
+        if (pillow != null && level.getBlockEntity(head.above()) instanceof FabricBlockEntity fabric) {
+            fabric.setPillow(pillow);
         }
         level.playSound(null, foot, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1.0F, 0.9F);
         level.gameEvent(player, GameEvent.BLOCK_PLACE, foot.above());
@@ -121,7 +139,10 @@ public final class Quilts {
         return QuiltBlock.isSpread(level.getBlockState(foot)) ? foot : null;
     }
 
-    /** Folds up the quilt over the bed at {@code bedPos} and returns it, or nothing if the bed has none. */
+    /**
+     * Folds up the quilt over the bed at {@code bedPos} and returns it, or nothing if the bed has none. A pillow on its head half
+     * stays on the bed.
+     */
     public static ItemStack takeOff(Level level, BlockPos bedPos) {
         BlockPos foot = quiltOn(level, bedPos);
         if (foot == null || !(level.getBlockEntity(foot) instanceof FabricBlockEntity fabric)) {
@@ -130,14 +151,36 @@ public final class Quilts {
         ItemStack quilt = fabric.asItem();
         BlockState state = level.getBlockState(foot);
         BlockPos head = foot.relative(QuiltBlock.pairDirection(state));
+        FabricColors pillow = null;
+        if (level.getBlockEntity(head) instanceof FabricBlockEntity headHalf && headHalf.getPillow() != null) {
+            // Off the quilt first, so the head half doesn't drop it as it goes.
+            pillow = headHalf.getPillow();
+            headHalf.setPillow(null);
+        }
         // Without drops: the quilt goes to whoever folded it. The foot half first, as only the foot drops the quilt: the head
         // half falls away by itself, dropping nothing.
         level.setBlock(foot, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
         if (QuiltBlock.isSpread(level.getBlockState(head))) {
             level.setBlock(head, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
         }
+        if (pillow != null && level.getBlockState(head).canBeReplaced()) {
+            // The pillow lies on at the head of the bed.
+            level.setBlock(head, Sewing.PILLOW.get().defaultBlockState().setValue(PillowBlock.FACING, state.getValue(QuiltBlock.FACING))
+                    .setValue(PillowBlock.PART, PillowBlock.Part.BED), Block.UPDATE_ALL);
+            if (level.getBlockEntity(head) instanceof FabricBlockEntity pillowBlock) {
+                pillowBlock.setColors(pillow);
+            }
+        } else if (pillow != null) {
+            Block.popResource(level, head, PillowBlock.item(pillow));
+        }
         level.playSound(null, foot, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 1.0F, 1.1F);
         return quilt;
+    }
+
+    /** Whether the quilt spread over the bed at {@code bedPos} is filled with down. */
+    public static boolean isDownQuilted(Level level, BlockPos bedPos) {
+        BlockPos foot = quiltOn(level, bedPos);
+        return foot != null && level.getBlockEntity(foot) instanceof FabricBlockEntity fabric && fabric.isDownFilled();
     }
 
     /** Whether the bed at {@code bedPos} has a quilt spread over it. */
@@ -147,7 +190,8 @@ public final class Quilts {
 
     /**
      * Waking up in the morning (not getting up in the night) in a bed with a quilt on it, you're warm all through: Warmth II
-     * for {@code quiltWarmthTime}, against the cold out in the snow.
+     * for {@code quiltWarmthTime}, against the cold out in the snow, or Warmth III under a down-filled quilt. With a Down Pillow
+     * on the bed you wake up well rested as well (see {@link Pillows#rest}).
      */
     public static void onWakeUp(PlayerWakeUpEvent event) {
         Player player = event.getEntity();
@@ -155,17 +199,37 @@ public final class Quilts {
             return;
         }
         Optional<BlockPos> bed = player.getSleepingPos();
-        if (bed.isPresent() && isQuilted(player.level(), bed.get())) {
-            warmUp(player);
+        if (bed.isEmpty()) {
+            return;
+        }
+        Level level = player.level();
+        boolean warm = isQuilted(level, bed.get()) && warmUp(player, isDownQuilted(level, bed.get()), false);
+        boolean rested = Pillows.hasPillow(level, bed.get()) && Pillows.rest(player, false);
+        if (warm || rested) {
+            player.displayClientMessage(Component.translatable(warm && rested ? "block.reikosfarming.down_pillow.rested_and_warm"
+                    : rested ? "block.reikosfarming.down_pillow.rested"
+                    : isDownQuilted(level, bed.get()) ? "block.reikosfarming.quilt.warm_down" : "block.reikosfarming.quilt.warm"), true);
         }
     }
 
     /** Gives {@code player} the warmth of a night under a quilt. */
     public static void warmUp(Player player) {
+        warmUp(player, false, true);
+    }
+
+    /**
+     * Gives {@code player} the warmth of a night under a quilt (a down-filled one if {@code down}: a level warmer), saying so if
+     * {@code say}. Returns whether it did: not if quilts are turned off.
+     */
+    public static boolean warmUp(Player player, boolean down, boolean say) {
         int time = Config.QUILT_WARMTH_TIME.get();
-        if (time > 0) {
-            player.addEffect(new MobEffectInstance(Knitting.WARMTH, time, 1));
-            player.displayClientMessage(Component.translatable("block.reikosfarming.quilt.warm"), true);
+        if (time <= 0) {
+            return false;
         }
+        player.addEffect(new MobEffectInstance(Knitting.WARMTH, time, down ? 2 : 1));
+        if (say) {
+            player.displayClientMessage(Component.translatable(down ? "block.reikosfarming.quilt.warm_down" : "block.reikosfarming.quilt.warm"), true);
+        }
+        return true;
     }
 }
