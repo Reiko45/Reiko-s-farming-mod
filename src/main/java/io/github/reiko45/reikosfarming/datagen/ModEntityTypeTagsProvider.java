@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.turkey.Turkeys;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.cart.Tipping;
+import io.github.reiko45.reikosfarming.tractor.ManureSpreaders;
 import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
 import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.compost.Composting;
@@ -73,6 +74,8 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         // The carts a Wheelbarrow or a tractor's Front Loader tips its load into.
         tag(Tipping.TAKES_LOADS).add(FarmTrailers.ENTITY.get(), FarmWagons.ENTITY.get(), Wheelbarrows.ENTITY.get(),
                 EntityType.CHEST_MINECART, EntityType.HOPPER_MINECART);
+        // A wheelbarrow of Manure from round the troughs, or a loader bucket, tips straight into the Manure Spreader's box.
+        tag(Tipping.TAKES_LOADS).add(ManureSpreaders.ENTITY.get());
         geese();
     }
 

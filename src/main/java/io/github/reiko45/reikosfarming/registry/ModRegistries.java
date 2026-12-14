@@ -105,6 +105,8 @@ import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import io.github.reiko45.reikosfarming.tractor.SnowPlows;
 import io.github.reiko45.reikosfarming.tractor.SprayerBooms;
 import io.github.reiko45.reikosfarming.tractor.RotaryTillers;
+import io.github.reiko45.reikosfarming.tractor.ManureSpreaders;
+import io.github.reiko45.reikosfarming.irrigation.DripIrrigation;
 import io.github.reiko45.reikosfarming.irrigation.WaterTowers;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import net.minecraft.core.particles.ParticleType;
@@ -799,6 +801,10 @@ public final class ModRegistries {
         // Wood Ash at the end with the other things that grow.
         items.addAll(items.indexOf(Smokehouse.SMOKEHOUSE_ITEM) + 1, Woodlot.BLOCK_ITEMS);
         items.addAll(Woodlot.woodlotItems());
+        // The tractor's Manure Spreader right after the Rotary Tiller, the other attachment that feeds the soil, and the Drip Valve
+        // and Drip Line right after the Water Tower, with the rest of the irrigation.
+        items.add(items.indexOf(RotaryTillers.ITEM) + 1, ManureSpreaders.ITEM);
+        items.addAll(items.indexOf(WaterTowers.STAND_ITEM) + 1, DripIrrigation.ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -909,6 +915,8 @@ public final class ModRegistries {
         Sewing.register(modEventBus);
         Hedgerows.register(modEventBus);
         RotaryTillers.register(modEventBus);
+        ManureSpreaders.register(modEventBus);
+        DripIrrigation.register(modEventBus);
         Papermaking.register(modEventBus);
         BambooGrove.register(modEventBus);
         HotPeppers.register(modEventBus);

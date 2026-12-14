@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_manure": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:manure"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_plow": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:plow"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:manure_spreader"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_plow",
+      "has_manure"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:manure_spreader"
+    ]
+  }
+}

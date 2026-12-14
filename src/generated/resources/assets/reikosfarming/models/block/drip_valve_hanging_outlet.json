@@ -1,0 +1,138 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            3.0
+          ]
+        },
+        "east": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            3.0
+          ]
+        },
+        "north": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            3.0
+          ]
+        },
+        "up": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            3.0
+          ]
+        },
+        "west": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            3.0
+          ]
+        }
+      },
+      "from": [
+        7,
+        12,
+        4
+      ],
+      "to": [
+        9,
+        15,
+        6
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#line"
+        },
+        "west": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ]
+        }
+      },
+      "from": [
+        7,
+        13,
+        0
+      ],
+      "to": [
+        9,
+        15,
+        4
+      ]
+    }
+  ],
+  "textures": {
+    "line": "reikosfarming:block/drip_line",
+    "particle": "reikosfarming:block/drip_line"
+  }
+}

@@ -282,6 +282,10 @@ public final class AlmanacBook {
         // Smokehouse the brazier heats.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bamboo_grove")) + 1, Component.translatable(KEY + "tools.coppicing"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.smokehouse")) + 1, Component.translatable(KEY + "tools.charcoal"));
+        // The tractor's Manure Spreader right after the Rotary Tiller, the other attachment that feeds the soil, and drip irrigation
+        // right after the Water Tower, the last of the irrigation tools.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.rotary_tiller")) + 1, Component.translatable(KEY + "tools.manure_spreader"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_tower")) + 1, Component.translatable(KEY + "tools.drip_irrigation"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

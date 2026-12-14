@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T03:37:31.174516008	Tags for minecraft:entity_type mod id reikosfarming
+// 1.21.1	2026-12-14T05:09:20.667095944	Tags for minecraft:entity_type mod id reikosfarming
 780737d3d152fe369b8a2d77163152e05ad4703d data/minecraft/tags/entity_type/aquatic.json
 780737d3d152fe369b8a2d77163152e05ad4703d data/minecraft/tags/entity_type/axolotl_hunt_targets.json
 571f2ee447ba05f8dcf8dcac936cc8f2d9a78f4f data/reikosfarming/tags/entity_type/afraid_of_geese.json
@@ -15,5 +15,5 @@ efd0b9bc39be573af4c8f7f51f0fcb468f80fb88 data/reikosfarming/tags/entity_type/mil
 5f7f23e0d43442d978b418a2997d2f812ceab1fc data/reikosfarming/tags/entity_type/pond_fish.json
 4cac0c0de238dedf906a40e9d8129ea4c188ffbc data/reikosfarming/tags/entity_type/shearing_station_shears.json
 113fcf0aefa526f67eaf6f17722d13ae48d538fa data/reikosfarming/tags/entity_type/stabled.json
-1d49ebf04bdd8e3b81bba2458346236fcf9b888a data/reikosfarming/tags/entity_type/takes_loads.json
+1fdc5dfd46017a8548444840c1979c204876aeb5 data/reikosfarming/tags/entity_type/takes_loads.json
 304da94b4314e97a7a23ef255a7583fc273d727d data/reikosfarming/tags/entity_type/wagon_pullers.json
