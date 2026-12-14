@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#reikosfarming:sap_boiler_heat_sources",
+    "minecraft:furnace",
+    "minecraft:smoker",
+    "minecraft:blast_furnace",
+    "reikosfarming:bakery_oven",
+    "reikosfarming:canning_stove"
+  ]
+}

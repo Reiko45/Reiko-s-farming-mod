@@ -1,0 +1,41 @@
+{
+  "values": [
+    "#c:foods/cooked_meat",
+    {
+      "id": "#c:cookedbeef",
+      "required": false
+    },
+    {
+      "id": "#c:cookedpork",
+      "required": false
+    },
+    {
+      "id": "#c:cookedchicken",
+      "required": false
+    },
+    {
+      "id": "#c:cookedmutton",
+      "required": false
+    },
+    {
+      "id": "#c:cookedrabbit",
+      "required": false
+    },
+    {
+      "id": "#c:cookedturkey",
+      "required": false
+    },
+    {
+      "id": "#c:cookedgoose",
+      "required": false
+    },
+    {
+      "id": "#c:cookedquail",
+      "required": false
+    },
+    {
+      "id": "#c:sausage",
+      "required": false
+    }
+  ]
+}

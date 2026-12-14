@@ -1328,6 +1328,11 @@ public final class Config {
                     "0 turns that off.")
             .defineInRange("sourdoughEstablishedFeedings", 10, 0, 10000);
 
+    public static final ModConfigSpec.IntValue TOAST_BURN_TIME = BUILDER
+            .comment("Ticks toast can sit on a Toaster Rack over a fire, once it's done, before it burns into Burnt Toast. 600 is half",
+                    "a minute. 0 means toast never burns.")
+            .defineInRange("toastBurnTime", 600, 0, 240000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

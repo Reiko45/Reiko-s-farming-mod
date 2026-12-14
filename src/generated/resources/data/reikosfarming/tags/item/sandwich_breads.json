@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:bread",
+    "#c:bread",
+    "#c:toast",
+    "reikosfarming:bagel",
+    "reikosfarming:croissant",
+    {
+      "id": "pamhc2foodextended:croissantitem",
+      "required": false
+    }
+  ]
+}

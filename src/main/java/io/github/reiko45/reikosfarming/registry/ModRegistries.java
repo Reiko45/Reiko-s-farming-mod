@@ -54,6 +54,9 @@ import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import io.github.reiko45.reikosfarming.keg.Kegs;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.sourdough.Sourdough;
+import io.github.reiko45.reikosfarming.pastry.Pastries;
+import io.github.reiko45.reikosfarming.sandwich.Sandwiches;
+import io.github.reiko45.reikosfarming.toast.Toasting;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import com.google.common.collect.ImmutableSet;
@@ -824,6 +827,15 @@ public final class ModRegistries {
         // and Drip Line right after the Water Tower, with the rest of the irrigation.
         items.add(items.indexOf(RotaryTillers.ITEM) + 1, ManureSpreaders.ITEM);
         items.addAll(items.indexOf(WaterTowers.STAND_ITEM) + 1, DripIrrigation.ITEMS);
+        // The Toaster Rack and Sandwich Board right after the Sourdough Starter, with the other kitchen things by the Bakery Oven, and
+        // the pastries, toast and sandwiches right after the sourdough goods.
+        items.addAll(items.indexOf(Sourdough.STARTER_ITEM) + 1, Toasting.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Toasting.TOASTER_RACK_ITEM) + 1, Sandwiches.BLOCK_ITEMS);
+        int afterSourdough = items.indexOf(Sourdough.GOODS.get(Sourdough.GOODS.size() - 1)) + 1;
+        items.addAll(afterSourdough, Pastries.GOODS);
+        items.addAll(afterSourdough + Pastries.GOODS.size(), Toasting.GOODS);
+        items.add(afterSourdough + Pastries.GOODS.size() + Toasting.GOODS.size(), Sandwiches.SANDWICH);
+        items.removeIf(item -> Pastries.hiddenFromTab(item.get()));
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -945,6 +957,9 @@ public final class ModRegistries {
         Planters.register(modEventBus);
         CulturedDairy.register(modEventBus);
         Sourdough.register(modEventBus);
+        Pastries.bootstrap();
+        Toasting.register(modEventBus);
+        Sandwiches.bootstrap();
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

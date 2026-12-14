@@ -294,6 +294,10 @@ public final class AlmanacBook {
         // right after the Water Tower, the last of the irrigation tools.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.rotary_tiller")) + 1, Component.translatable(KEY + "tools.manure_spreader"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_tower")) + 1, Component.translatable(KEY + "tools.drip_irrigation"));
+        // Pastries, the Toaster Rack and the Sandwich Board right after sourdough: more from the Bakery Oven, then what to do
+        // with the bread.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.sourdough")) + 1, List.of(Component.translatable(KEY + "tools.pastries"),
+                Component.translatable(KEY + "tools.toaster_rack"), Component.translatable(KEY + "tools.sandwich_board")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
