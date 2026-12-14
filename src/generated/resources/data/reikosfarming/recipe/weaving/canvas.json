@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:weaving",
+  "count": 3,
+  "ingredient": {
+    "tag": "c:fiber/hemp"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:canvas"
+  }
+}

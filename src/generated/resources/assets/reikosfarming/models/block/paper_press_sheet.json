@@ -1,0 +1,75 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#sheet"
+        },
+        "east": {
+          "texture": "#sheet",
+          "uv": [
+            3.0,
+            2.0,
+            3.25,
+            14.0
+          ]
+        },
+        "north": {
+          "texture": "#sheet",
+          "uv": [
+            3.0,
+            2.0,
+            3.25,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#sheet",
+          "uv": [
+            3.0,
+            2.0,
+            3.25,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#sheet"
+        },
+        "west": {
+          "texture": "#sheet",
+          "uv": [
+            3.0,
+            2.0,
+            3.25,
+            14.0
+          ]
+        }
+      },
+      "from": [
+        3,
+        5.5,
+        2
+      ],
+      "to": [
+        13,
+        5.75,
+        14
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "frame_label": "reikosfarming:block/paper_press_frame_label",
+    "frame_packet": "reikosfarming:block/paper_press_frame_packet",
+    "frame_sheet": "reikosfarming:block/paper_press_frame_sheet",
+    "particle": "minecraft:block/spruce_planks",
+    "plate": "minecraft:block/oak_planks",
+    "post": "minecraft:block/stripped_spruce_log",
+    "pulp": "reikosfarming:block/paper_pulp",
+    "sheet": "reikosfarming:block/paper_press_sheet",
+    "steel": "minecraft:block/iron_block",
+    "vat": "minecraft:block/spruce_planks",
+    "water": "reikosfarming:block/paper_press_water"
+  }
+}

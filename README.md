@@ -105,6 +105,10 @@ src/main/java/io/github/reiko45/reikosfarming/
   oil/                        the Oil Press, its oil_pressing recipe type, the oils and Oil Cake
   textiles/                   flax and cotton, the Weaving Loom and its weaving recipe type, linen and cotton cloth,
                               Rope and the Harvest Sack (HarvestSacks.java picks produce up into an open sack)
+  paper/                      hemp, the Paper Press and its paper_pressing recipe type, Seed Packets and Labels
+                              (client/LabelRenderer.java draws a label's item and writing)
+  bamboo/                     bamboo shoots and how a grove sends them up (mixin/BambooStalkBlockMixin.java), Bamboo
+                              Poles, the Bamboo Trellis, the pole fence and gate, and Garden Stakes
   dyeing/                     indigo, madder and weld, the Dye Vat, the reikosfarming:dye_color component and the
                               reikosfarming:vat_dyes data map (client/DyeVatRenderer.java draws what soaks)
   cellar/                     root cellars: the Cellar Thermometer that checks the room (CellarScan.java) and the
@@ -956,6 +960,64 @@ A cloth sack tied with rope, for carrying the harvest.
 - Recipe: a rope over cloth (` R ` / `C C` / `CCC`), unlocked by cloth.
 - A [Dye Vat](#dye-crops-and-the-dye-vat) dyes it any color, contents and all.
 
+### Hemp
+
+A tall fibre crop for canvas, rope, oil and paper.
+
+- Hemp Seeds turn up now and then when you break grass or ferns without shears in plains, meadows
+  and taigas (1 time in 25, `wildHempChance`; biome tag `reikosfarming:wild_hemp_biomes`), and
+  wandering traders sell a Seed Packet of 8 for 2 emeralds. Plant them on farmland and grow them
+  like wheat; hemp grows taller than you before it goes to seed.
+- A ripe plant drops 1 to 3 Hemp (more with Fortune) and some seeds. Every harvester picks it, and it
+  catches blight and pests like other crops. HarvestCraft 2 has no hemp, so it's always this mod's.
+- Hemp is in `c:crops/hemp`, `c:fiber/hemp` and `c:paper_plants/hemp`, the seeds in `c:seeds/hemp`:
+  three Hemp weave into a **Canvas** on the [Weaving Loom](#weaving-loom), hemp twists into
+  [Rope](#rope), the [Oil Press](#oil-press) presses the seeds for oil, and chickens eat them.
+  Canvas is a cloth (`reikosfarming:cloth`), so the Dye Vat dyes it.
+
+### Paper Press
+
+A wooden vat under a screw press, for pressing pulp into paper, Seed Packets and Labels.
+
+- Right-click with a water bucket to fill the vat (it holds 4 buckets); it also draws water from a
+  pipe, tank or Rain Collector beside or under it. Right-click with hemp, sugar cane or bamboo to
+  load the pulp.
+- **Frames**: sneak and right-click with an empty hand to swap the frame on the vat: **sheet**,
+  **packet** or **label**. Each batch takes a quarter bucket of water.
+  - Sheet: 1 hemp makes 3 paper, 3 sugar cane 4 paper, 4 bamboo 2 paper.
+  - Packet: 1 hemp, 1 sugar cane or 2 bamboo makes a Seed Packet. Load seeds as well (right-click
+    with them): each packet is sealed round 32 of them (`seedPacketSeeds`).
+  - Label: 1 hemp makes 8 Labels; 1 sugar cane or 2 bamboo makes 4.
+  - With HarvestCraft 2 Crops, its other paper plants (`c:paper_plants`, like papyrus) work too.
+- Turn the screw by right-clicking with an empty hand (4 turns a batch, `paperPressHandTurns`), or
+  let a Windmill or Water Wheel turn it (`paperPressTime`). The plate comes down as it presses, and
+  the pressed stack waits on the vat. Right-click with an empty hand to take it.
+- Hoppers put pulp and seeds in and take what's made out. Comparators read how much is waiting to be
+  taken.
+- Pressing is the `reikosfarming:paper_pressing` recipe type (frame, pulp, how many, water and the
+  result), so data packs can add more.
+- Recipe: logs either side of an iron ingot, over planks (`LIL` / `L L` / `PPP`).
+
+### Seed Packets
+
+A paper packet sealed round a handful of seeds of one kind. Packets of the same seeds stack.
+
+- **Sow with it**: right-click farmland to sow a 5 by 5 patch round where you click
+  (`seedPacketRadius`). It sows what it can and keeps the rest for the next patch.
+- **Tear it open**: right-click the air to tip its seeds into your inventory.
+- Its tooltip says what's inside, and the icon shows the seeds through the window.
+
+### Labels
+
+A paper slip to stick on chests, barrels, crates or any block, showing what's inside.
+
+- Right-click a block's side, top or underside to stick one on. Name it in an anvil first, and the
+  name is written on it.
+- Right-click it with an item to show that item on it (the item isn't used up), and with a dye to
+  write in that colour. Sneak and right-click with an empty hand to take the item off.
+- Right-clicking it with an empty hand opens the chest or barrel it's on. It sits flat on a chest's
+  face, and over the latch on its front. Break the block, and the label comes off with it.
+
 ### Dye crops and the Dye Vat
 
 Three old dye plants to grow, and a vat to color cloth with them.
@@ -1426,6 +1488,27 @@ biomes. Right-click a growing plant with an empty hand to see how it's getting o
 - Wandering traders sell runners, cantaloupe seeds and seedlings. With HarvestCraft 2, its
   strawberries, cantaloupes and (with Trees) citrus fruit are picked instead of this mod's; lemons
   and limes of either mod go in cocktails.
+
+### Bamboo grove
+
+Vanilla bamboo, grown into a grove for shoots, poles and garden gear.
+
+- **Bamboo Shoots**: where 4 or more grown canes (4 blocks tall or more) stand within 3 blocks of
+  each other (`bambooGroveCanes`), the canes now and then send up a shoot on the ground nearby
+  (`bambooShootChance`). Break a shoot to pick it (2 from a grown one), or leave it to grow
+  (`bambooShootGrowthChance`, or bone meal) into a new cane. Plant shoots where bamboo grows.
+- Shoots are vegetables (`c:vegetables/bambooshoot`): eat them raw, roast them in a furnace or
+  smoker, or pickle them in the [Fermentation Crock](#fermentation-crock).
+- **Bamboo Poles**: three bamboo in a column make 2 poles. Poles and string make:
+  - the **Bamboo Trellis** (`P P` / ` S ` / `P P`, 4), which grows grapes, hops, melons and
+    cantaloupes just like the Grape Trellis;
+  - the **Bamboo Pole Fence** (`PSP` / `PSP`, 3), which joins other fences, and its **gate**
+    (`SPS` / `SPS`);
+  - **Garden Stakes** (a pole and a string, 3).
+- **Garden Stakes**: stand one on the farmland beside a crop that likes a stake, and the crop gives
+  a quarter more (`gardenStakeBonus`), at least one more, however it's picked. The crops are in
+  `reikosfarming:stakeable_crops`: sunflowers, and HarvestCraft 2's tomatoes, peppers, eggplant,
+  beans, peas, cucumbers, tomatillos, okra, blackberries, raspberries, kiwi and grapes.
 
 ### Mushroom Bed and Black Truffles
 

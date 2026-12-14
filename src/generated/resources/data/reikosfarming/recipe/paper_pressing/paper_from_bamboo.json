@@ -1,0 +1,12 @@
+{
+  "type": "reikosfarming:paper_pressing",
+  "count": 4,
+  "frame": "sheet",
+  "pulp": {
+    "item": "minecraft:bamboo"
+  },
+  "result": {
+    "count": 2,
+    "id": "minecraft:paper"
+  }
+}

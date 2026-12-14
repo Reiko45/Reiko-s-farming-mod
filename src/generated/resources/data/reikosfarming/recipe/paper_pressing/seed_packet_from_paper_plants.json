@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2crops"
+    }
+  ],
+  "type": "reikosfarming:paper_pressing",
+  "frame": "packet",
+  "pulp": {
+    "type": "neoforge:difference",
+    "base": {
+      "tag": "c:paper_plants"
+    },
+    "subtracted": {
+      "tag": "c:paper_plants/hemp"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:seed_packet"
+  }
+}

@@ -1126,6 +1126,49 @@ public final class Config {
                     "scratches you either way, unless you wear Farm Overalls.")
             .define("hedgeThorns", true);
 
+    public static final ModConfigSpec.DoubleValue WILD_HEMP_CHANCE = BUILDER
+            .comment("Chance that breaking grass in plains, meadows and taigas (biome tag reikosfarming:wild_hemp_biomes) drops Hemp",
+                    "Seeds to plant. 0 turns it off.")
+            .defineInRange("wildHempChance", 0.04, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue PAPER_PRESS_TIME = BUILDER
+            .comment("Ticks a Paper Press takes to press one batch (paper, a seed packet or labels) with a Windmill or Water Wheel",
+                    "turning it at full speed, like the Pasta Maker.")
+            .defineInRange("paperPressTime", 100, 1, 6000);
+
+    public static final ModConfigSpec.IntValue PAPER_PRESS_HAND_TURNS = BUILDER
+            .comment("Right-clicks on its screw it takes to press one batch in a Paper Press by hand.")
+            .defineInRange("paperPressHandTurns", 4, 1, 64);
+
+    public static final ModConfigSpec.IntValue SEED_PACKET_SEEDS = BUILDER
+            .comment("How many seeds the Paper Press seals into each Seed Packet. Packets that hold the same seeds stack, so 32 keeps",
+                    "a whole stack of packets to 2048 seeds in one slot.")
+            .defineInRange("seedPacketSeeds", 32, 1, 64);
+
+    public static final ModConfigSpec.IntValue SEED_PACKET_RADIUS = BUILDER
+            .comment("How far a Seed Packet scatters its seeds when it's used on farmland: 2 sows a 5 by 5 patch.")
+            .defineInRange("seedPacketRadius", 2, 0, 4);
+
+    public static final ModConfigSpec.DoubleValue BAMBOO_SHOOT_CHANCE = BUILDER
+            .comment("Chance, each random tick of the foot of a bamboo cane in a grove, that a Bamboo Shoot comes up on the ground",
+                    "near it. Pick shoots to eat, or leave them to grow into new canes. 0 turns it off.")
+            .defineInRange("bambooShootChance", 0.05, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue BAMBOO_GROVE_CANES = BUILDER
+            .comment("How many bamboo canes, four blocks tall or more, must stand within 3 blocks of each other to make a grove",
+                    "that sends up shoots. A lone cane or two in a garden never spreads.")
+            .defineInRange("bambooGroveCanes", 4, 1, 49);
+
+    public static final ModConfigSpec.DoubleValue BAMBOO_SHOOT_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each random tick in the light, that a Bamboo Shoot grows a stage. After its third stage it turns into a",
+                    "young bamboo cane.")
+            .defineInRange("bambooShootGrowthChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue GARDEN_STAKE_BONUS = BUILDER
+            .comment("Extra produce, as a share of the harvest (at least one more), from a ripe crop that grows beside a Garden Stake",
+                    "and is one that gardeners stake (block tag reikosfarming:stakeable_crops: tomatoes, peppers, beans, peas,",
+                    "cucumbers, sunflowers and the like). 0 turns it off.")
+            .defineInRange("gardenStakeBonus", 0.25, 0.0, 4.0);
     public static final ModConfigSpec.DoubleValue WILD_PEPPER_CHANCE = BUILDER
             .comment("Chance that breaking grass in a warm biome also drops a hot pepper's seeds: jalapenos in savannas and badlands,",
                     "chili peppers in savannas and jungles, habaneros in jungles.")

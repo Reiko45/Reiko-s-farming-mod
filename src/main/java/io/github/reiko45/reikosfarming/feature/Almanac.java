@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.feature;
 
+import io.github.reiko45.reikosfarming.bamboo.BambooGrove;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushroom;
 import io.github.reiko45.reikosfarming.peanut.PeanutCropBlock;
@@ -199,6 +200,9 @@ public final class Almanac {
             entries.add(new Entry(Component.translatable("block." + ReikosFarming.MOD_ID + "." + key), Kind.SPECIAL, ReikosFarming.MOD_ID,
                     mushroom.mushroom(), mushroom.mushroom(), 0, null, key));
         }
+        // Bamboo shoots come up round a bamboo grove, and a shoot planted starts one.
+        Item shoot = BambooGrove.BAMBOO_SHOOT.get();
+        entries.add(new Entry(new ItemStack(shoot).getHoverName(), Kind.SPECIAL, ReikosFarming.MOD_ID, shoot, shoot, 0, null, "bamboo_shoot"));
         entries.sort(Comparator.comparing(Entry::sortKey));
         return entries;
     }

@@ -9,6 +9,9 @@
     "reikosfarming:agave_wash": {
       "chance": 0.5
     },
+    "reikosfarming:bamboo_shoot": {
+      "chance": 0.65
+    },
     "reikosfarming:black_malt": {
       "chance": 0.3
     },
@@ -207,6 +210,12 @@
     "reikosfarming:heather_seed_mix": {
       "chance": 0.3
     },
+    "reikosfarming:hemp": {
+      "chance": 0.65
+    },
+    "reikosfarming:hemp_seeds": {
+      "chance": 0.3
+    },
     "reikosfarming:hops": {
       "chance": 0.3
     },
@@ -343,6 +352,9 @@
       "chance": 0.3
     },
     "reikosfarming:roasted_agave": {
+      "chance": 0.85
+    },
+    "reikosfarming:roasted_bamboo_shoot": {
       "chance": 0.85
     },
     "reikosfarming:roasted_coffee_beans": {

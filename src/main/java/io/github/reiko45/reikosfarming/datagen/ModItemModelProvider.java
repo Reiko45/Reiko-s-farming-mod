@@ -36,6 +36,8 @@ import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.llama.LlamaFleece;
 import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.hedge.Hedgerows;
+import io.github.reiko45.reikosfarming.paper.Papermaking;
+import io.github.reiko45.reikosfarming.bamboo.BambooGrove;
 import io.github.reiko45.reikosfarming.sewing.Sewing;
 import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
@@ -315,6 +317,36 @@ public final class ModItemModelProvider extends ItemModelProvider {
                 .texture("layer3", modLoc("block/wreath_flowers_3"));
         // A Pressed Flower is drawn by PressedFlowerRenderer (models/item/pressed_flower.json), on this card.
         basicItem(modLoc("pressed_flower_card"));
+        // Hemp, its seeds and canvas (pale, so the Dye Vat's colours tint it), and the Label as a slip of paper.
+        basicItem(Papermaking.HEMP_SEEDS.get());
+        basicItem(Papermaking.HEMP.get());
+        basicItem(Papermaking.CANVAS.get());
+        basicItem(Papermaking.LABEL_ITEM.get());
+        // The Seed Packet is drawn by PapermakingClient: the paper packet (item/seed_packet_base) with its seeds printed on it.
+        // Its own model only hands drawing over, held and shown like any flat item.
+        getBuilder("seed_packet_base").parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", modLoc("item/seed_packet"));
+        seedPacket();
+        // Bamboo shoots and their dishes, the pole, and the Garden Stake.
+        BambooGrove.CROPS.forEach(item -> basicItem(item.get()));
+        BambooGrove.GOODS.forEach(item -> basicItem(item.get()));
+        basicItem(BambooGrove.BAMBOO_POLE.get());
+        basicItem(BambooGrove.GARDEN_STAKE_ITEM.get());
+    }
+
+    /** The Seed Packet's model: drawn by its item renderer, held and shown like a flat item (left hands mirror the right). */
+    private void seedPacket() {
+        getBuilder("seed_packet")
+                .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
+                .guiLight(net.minecraft.client.renderer.block.model.BlockModel.GuiLight.FRONT)
+                .texture("particle", modLoc("item/seed_packet"))
+                .transforms()
+                .transform(net.minecraft.world.item.ItemDisplayContext.GROUND).translation(0, 2, 0).scale(0.5F).end()
+                .transform(net.minecraft.world.item.ItemDisplayContext.HEAD).rotation(0, 180, 0).translation(0, 13, 7).end()
+                .transform(net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).translation(0, 3, 1).scale(0.55F).end()
+                .transform(net.minecraft.world.item.ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, -90, 25)
+                        .translation(1.13F, 3.2F, 1.13F).scale(0.68F).end()
+                .transform(net.minecraft.world.item.ItemDisplayContext.FIXED).rotation(0, 180, 0).end()
+                .end();
     }
 
     /** A flat item picture, {@code item/<name>}, for an override. */
