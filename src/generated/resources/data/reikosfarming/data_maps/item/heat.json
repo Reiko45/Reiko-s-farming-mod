@@ -1,0 +1,61 @@
+{
+  "values": {
+    "pamhc2crops:chilipepperitem": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "pamhc2crops"
+        }
+      ],
+      "heat": "medium"
+    },
+    "pamhc2foodextended:hotsauceitem": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "pamhc2foodextended"
+        }
+      ],
+      "heat": "medium"
+    },
+    "reikosfarming:chili_pepper": {
+      "heat": "medium"
+    },
+    "reikosfarming:chili_pepper_mash": {
+      "heat": "medium"
+    },
+    "reikosfarming:chili_pepper_sauce": {
+      "heat": "medium"
+    },
+    "reikosfarming:ghost_pepper": {
+      "heat": "extra_hot"
+    },
+    "reikosfarming:ghost_pepper_mash": {
+      "heat": "extra_hot"
+    },
+    "reikosfarming:ghost_pepper_sauce": {
+      "heat": "extra_hot"
+    },
+    "reikosfarming:habanero": {
+      "heat": "hot"
+    },
+    "reikosfarming:habanero_mash": {
+      "heat": "hot"
+    },
+    "reikosfarming:habanero_sauce": {
+      "heat": "hot"
+    },
+    "reikosfarming:jalapeno": {
+      "heat": "mild"
+    },
+    "reikosfarming:jalapeno_mash": {
+      "heat": "mild"
+    },
+    "reikosfarming:jalapeno_sauce": {
+      "heat": "mild"
+    },
+    "reikosfarming:sweet_chili_sauce": {
+      "heat": "mild"
+    }
+  }
+}

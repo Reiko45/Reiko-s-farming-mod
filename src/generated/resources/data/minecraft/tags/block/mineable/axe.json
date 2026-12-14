@@ -72,6 +72,9 @@
     "reikosfarming:shiitake_log",
     "reikosfarming:oyster_log",
     "reikosfarming:sewing_table",
-    "#reikosfarming:hedges"
+    "#reikosfarming:hedges",
+    "reikosfarming:florist_bench",
+    "reikosfarming:flower_press",
+    "reikosfarming:flower_frame"
   ]
 }

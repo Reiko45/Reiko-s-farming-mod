@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_lily": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:lily"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:white_dye_from_lily"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lily"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:white_dye_from_lily"
+    ]
+  }
+}

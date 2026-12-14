@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:chili_pepper_crop",
+    {
+      "id": "pamhc2crops:pamchilipeppercrop",
+      "required": false
+    }
+  ]
+}
