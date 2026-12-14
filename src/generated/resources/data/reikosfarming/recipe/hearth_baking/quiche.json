@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:hearth_baking",
+  "ingredient": {
+    "item": "reikosfarming:raw_quiche"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:quiche"
+  },
+  "time": 700
+}

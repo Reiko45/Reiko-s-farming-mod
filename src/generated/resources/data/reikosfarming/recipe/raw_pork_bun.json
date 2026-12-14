@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dough"
+    },
+    {
+      "tag": "reikosfarming:pork_bun_meats"
+    },
+    {
+      "tag": "reikosfarming:baking_sweeteners"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:raw_pork_bun"
+  }
+}

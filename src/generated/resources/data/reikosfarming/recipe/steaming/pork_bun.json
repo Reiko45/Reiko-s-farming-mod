@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:steaming",
+  "category": "food",
+  "cookingtime": 400,
+  "experience": 0.2,
+  "ingredient": {
+    "item": "reikosfarming:raw_pork_bun"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:pork_bun"
+  }
+}

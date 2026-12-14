@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:steaming",
+  "category": "food",
+  "cookingtime": 300,
+  "experience": 0.2,
+  "ingredient": {
+    "tag": "c:dough"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:steamed_bun"
+  }
+}

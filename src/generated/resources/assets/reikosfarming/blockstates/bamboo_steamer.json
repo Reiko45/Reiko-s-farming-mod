@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "lid=false,steaming=false": {
+      "model": "reikosfarming:block/bamboo_steamer"
+    },
+    "lid=false,steaming=true": {
+      "model": "reikosfarming:block/bamboo_steamer"
+    },
+    "lid=true,steaming=false": {
+      "model": "reikosfarming:block/bamboo_steamer_lid"
+    },
+    "lid=true,steaming=true": {
+      "model": "reikosfarming:block/bamboo_steamer_lid"
+    }
+  }
+}

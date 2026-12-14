@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#c:foods/fruit",
+    "#c:foods/berry",
+    {
+      "id": "#c:fruits",
+      "required": false
+    },
+    {
+      "id": "#c:berries",
+      "required": false
+    }
+  ]
+}

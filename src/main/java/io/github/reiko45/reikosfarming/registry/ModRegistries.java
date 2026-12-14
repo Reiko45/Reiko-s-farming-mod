@@ -853,6 +853,12 @@ public final class ModRegistries {
         items.addAll(afterSourdough, Pastries.GOODS);
         items.addAll(afterSourdough + Pastries.GOODS.size(), Toasting.GOODS);
         items.add(afterSourdough + Pastries.GOODS.size() + Toasting.GOODS.size(), Sandwiches.SANDWICH);
+        // The Griddle and the Bamboo Steamer right after the Toaster Rack, the breads from around the world right after the other
+        // styles of bread, and the pies and quiches right after the pastries.
+        items.addAll(items.indexOf(Toasting.TOASTER_RACK_ITEM) + 1, io.github.reiko45.reikosfarming.worldbread.WorldBreads.BLOCK_ITEMS);
+        items.addAll(items.indexOf(BreadStyles.GOODS.get(BreadStyles.GOODS.size() - 1)) + 1,
+                io.github.reiko45.reikosfarming.worldbread.WorldBreads.GOODS);
+        items.addAll(items.indexOf(Pastries.GOODS.get(Pastries.GOODS.size() - 1)) + 1, io.github.reiko45.reikosfarming.pie.Pies.goods());
         items.removeIf(item -> Pastries.hiddenFromTab(item.get()));
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
@@ -983,6 +989,8 @@ public final class ModRegistries {
         Pastries.bootstrap();
         Toasting.register(modEventBus);
         Sandwiches.bootstrap();
+        io.github.reiko45.reikosfarming.worldbread.WorldBreads.register(modEventBus);
+        io.github.reiko45.reikosfarming.pie.Pies.bootstrap();
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

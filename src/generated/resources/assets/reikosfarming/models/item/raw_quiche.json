@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reikosfarming:item/raw_quiche",
+    "layer1": "reikosfarming:item/raw_quiche_filling"
+  }
+}
