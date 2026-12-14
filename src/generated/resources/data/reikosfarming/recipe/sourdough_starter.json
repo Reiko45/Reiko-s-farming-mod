@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:glass_jar"
+    },
+    {
+      "tag": "c:flour"
+    },
+    {
+      "tag": "c:water"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:sourdough_starter"
+  }
+}

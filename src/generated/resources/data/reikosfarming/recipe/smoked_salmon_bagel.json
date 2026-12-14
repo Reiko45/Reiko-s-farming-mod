@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:bagel"
+    },
+    {
+      "item": "reikosfarming:smoked_salmon"
+    },
+    {
+      "item": "reikosfarming:sour_cream"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:smoked_salmon_bagel"
+  }
+}

@@ -24,29 +24,40 @@ import net.minecraft.world.level.Level;
  *   "type": "reikosfarming:churning",
  *   "ingredient": { "tag": "reikosfarming:dairy_milk" },
  *   "result": { "id": "reikosfarming:butter", "count": 2 },
- *   "churns": 8
+ *   "churns": 8,
+ *   "buttermilk": 2
  * }
  * }</pre>
+ *
+ * <p>{@code buttermilk} is how many bottles of buttermilk each one churned leaves behind in the churn (none if it doesn't say),
+ * drawn off with glass bottles.
  *
  * The mod's own butter recipe carries a {@code neoforge:mod_loaded} condition: with HarvestCraft 2
  * Food Core installed the churn makes HarvestCraft's Butter instead of ours. Each poured item is
  * used up and gives back what crafting would (a milk bucket gives back its bucket).
  */
-public record ChurningRecipe(Ingredient ingredient, ItemStack result, int churns) implements Recipe<SingleRecipeInput> {
+public record ChurningRecipe(Ingredient ingredient, ItemStack result, int churns, int buttermilk) implements Recipe<SingleRecipeInput> {
     /** Plunges a recipe takes when it doesn't say. */
     public static final int DEFAULT_CHURNS = 8;
 
     public static final MapCodec<ChurningRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(ChurningRecipe::ingredient),
             ItemStack.STRICT_CODEC.fieldOf("result").forGetter(ChurningRecipe::result),
-            Codec.intRange(1, 1000).optionalFieldOf("churns", DEFAULT_CHURNS).forGetter(ChurningRecipe::churns)
+            Codec.intRange(1, 1000).optionalFieldOf("churns", DEFAULT_CHURNS).forGetter(ChurningRecipe::churns),
+            Codec.intRange(0, 64).optionalFieldOf("buttermilk", 0).forGetter(ChurningRecipe::buttermilk)
     ).apply(instance, ChurningRecipe::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ChurningRecipe> STREAM_CODEC = StreamCodec.composite(
             Ingredient.CONTENTS_STREAM_CODEC, ChurningRecipe::ingredient,
             ItemStack.STREAM_CODEC, ChurningRecipe::result,
             ByteBufCodecs.VAR_INT, ChurningRecipe::churns,
+            ByteBufCodecs.VAR_INT, ChurningRecipe::buttermilk,
             ChurningRecipe::new);
+
+    /** A recipe that leaves no buttermilk. */
+    public ChurningRecipe(Ingredient ingredient, ItemStack result, int churns) {
+        this(ingredient, result, churns, 0);
+    }
 
     @Override
     public boolean matches(SingleRecipeInput input, Level level) {

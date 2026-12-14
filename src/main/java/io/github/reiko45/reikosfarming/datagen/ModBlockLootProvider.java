@@ -91,6 +91,9 @@ import java.util.Set;
 import net.minecraft.core.Holder;
 import io.github.reiko45.reikosfarming.icehouse.IceHouse;
 import io.github.reiko45.reikosfarming.canning.Canning;
+import io.github.reiko45.reikosfarming.sourdough.Sourdough;
+import io.github.reiko45.reikosfarming.sourdough.SourdoughStarterBlock;
+import io.github.reiko45.reikosfarming.sourdough.StarterState;
 import io.github.reiko45.reikosfarming.pantry.Pantry;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
 import io.github.reiko45.reikosfarming.sake.SakeBrewing;
@@ -98,6 +101,7 @@ import io.github.reiko45.reikosfarming.coldframe.ColdFrames;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -240,6 +244,19 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // The Pasta Maker and the Bakery Oven drop themselves and spill what's in them (see their onRemove).
         dropSelf(PastaMaking.PASTA_MAKER.get());
         dropSelf(Bakery.BAKERY_OVEN.get());
+        // A Sourdough Starter keeps how it's doing and its name; a dead one is cleaned out, leaving its glass jar.
+        Block starter = Sourdough.STARTER.get();
+        add(starter, LootTable.lootTable().withPool(applyExplosionCondition(starter, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(AlternativesEntry.alternatives(
+                        LootItem.lootTableItem(Canning.GLASS_JAR.get())
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(starter)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                .hasProperty(SourdoughStarterBlock.LOOK, StarterState.Look.DEAD))),
+                        LootItem.lootTableItem(starter)
+                                .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                        .include(Sourdough.STARTER_STATE.get())
+                                        .include(DataComponents.CUSTOM_NAME)))))));
         TeaAndCoffee.bushes().forEach(bush -> dropOther(bush, bush.kind().cutting()));
         // A mulberry bush gives its cutting back, and a ripe one some of what was on it too (see MulberryBushBlock). The
         // Silkworm Tray and the Tofu Press drop themselves and spill what's on and in them (see their onRemove). Soybeans

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "look=dead": {
+      "model": "reikosfarming:block/sourdough_starter_dead"
+    },
+    "look=hungry": {
+      "model": "reikosfarming:block/sourdough_starter_hungry"
+    },
+    "look=new": {
+      "model": "reikosfarming:block/sourdough_starter_new"
+    },
+    "look=risen": {
+      "model": "reikosfarming:block/sourdough_starter_risen"
+    },
+    "look=rising": {
+      "model": "reikosfarming:block/sourdough_starter_rising"
+    },
+    "look=spent": {
+      "model": "reikosfarming:block/sourdough_starter_spent"
+    }
+  }
+}

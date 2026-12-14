@@ -1,0 +1,18 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:flour"
+    },
+    {
+      "tag": "c:butter"
+    },
+    {
+      "tag": "c:drinks/buttermilk"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:buttermilk_biscuit"
+  }
+}

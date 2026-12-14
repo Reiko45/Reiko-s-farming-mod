@@ -1,0 +1,19 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "item": "reikosfarming:levain"
+    },
+    {
+      "tag": "c:flour"
+    },
+    {
+      "tag": "reikosfarming:baking_sweeteners"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:bagel"
+  },
+  "time": 800
+}

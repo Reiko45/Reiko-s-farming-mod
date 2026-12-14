@@ -6,7 +6,9 @@ import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.meadow.Meadows;
 import io.github.reiko45.reikosfarming.meadow.WildflowerKind;
 import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
+import io.github.reiko45.reikosfarming.dairy.CulturedDairy;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
+import io.github.reiko45.reikosfarming.sourdough.Sourdough;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
 import io.github.reiko45.reikosfarming.drinkware.Drinkware;
@@ -249,6 +251,8 @@ public final class ModItemModelProvider extends ItemModelProvider {
         GrainSpirits.CROPS.forEach(item -> basicItem(item.get()));
         GrainSpirits.GOODS.forEach(item -> basicItem(item.get()));
         KombuchaAndKvass.GOODS.forEach(item -> basicItem(item.get()));
+        CulturedDairy.GOODS.forEach(item -> basicItem(item.get()));
+        Sourdough.GOODS.forEach(item -> basicItem(item.get()));
         // Shiitake, oyster mushrooms and their dishes (the logs' models are with their blocks); sunflower seeds, peanuts and what's
         // made from them.
         LogMushrooms.GOODS.forEach(item -> basicItem(item.get()));

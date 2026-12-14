@@ -6,6 +6,7 @@
     }
   ],
   "type": "reikosfarming:churning",
+  "buttermilk": 2,
   "ingredient": {
     "tag": "reikosfarming:dairy_milk"
   },

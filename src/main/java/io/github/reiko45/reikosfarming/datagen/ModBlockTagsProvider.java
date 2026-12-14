@@ -325,6 +325,8 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         CaskWoods.allCasks().stream().filter(cask -> cask != Distilling.SPIRIT_CASK)
                 .forEach(cask -> tag(BlockTags.MINEABLE_WITH_AXE).add(cask.get()));
         tag(CaskWoods.CASK_WARMERS).addTag(Distilling.STILL_HEAT_SOURCES).add(Blocks.FURNACE, Blocks.SMOKER, Blocks.BLAST_FURNACE);
+        // A lit Bakery Oven warms a cask beside it too, and a crock of yogurt.
+        tag(CaskWoods.CASK_WARMERS).add(Bakery.BAKERY_OVEN.get());
         // A juniper bush is picked like a mulberry bush, and an agave has its heart cut out the same ways: right-click, sickles,
         // the Auto-Harvester, the Farm Golem and the tractor's harvester. Sprinklers, greenhouses and bees speed the juniper up;
         // an agave needs no water. Both stay out of #minecraft:crops, and a sword cuts through them.
