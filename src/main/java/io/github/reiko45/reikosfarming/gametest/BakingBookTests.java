@@ -9,7 +9,9 @@ import io.github.reiko45.reikosfarming.cake.SpongeFlavor;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.cookie.CookieKind;
 import io.github.reiko45.reikosfarming.cookie.Cookies;
+import io.github.reiko45.reikosfarming.fryer.Frying;
 import io.github.reiko45.reikosfarming.hearth.Hearth;
+import io.github.reiko45.reikosfarming.holiday.HolidayBreads;
 import io.github.reiko45.reikosfarming.pastry.Pastries;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.sandwich.Sandwiches;
@@ -113,6 +115,8 @@ public final class BakingBookTests {
         expect(helper, sectionOf, "doughs", Sourdough.LEVAIN.get(), Pastries.PUFF_PASTRY.get(), Hearth.Pizza.values()[0].raw().get(),
                 CookieKind.OAT.dough().get(), CookieKind.OAT.unbaked().get());
         expect(helper, sectionOf, "other", Items.BAKED_POTATO, BreadBoxes.STALE_BREAD.get());
+        expect(helper, sectionOf, "holiday", HolidayBreads.HOT_CROSS_BUN.get(), HolidayBreads.STOLLEN.get(), HolidayBreads.KING_CAKE_ITEM.get());
+        expect(helper, sectionOf, "fried", FryerTests.donut(), Frying.CHURROS.get(), Frying.GLAZED_DONUT.get());
 
         // How each is made comes from its recipes, and a few things are told about by hand.
         String pizza = ways(sections, Hearth.Pizza.values()[0].item().get().asItem());
@@ -121,6 +125,10 @@ public final class BakingBookTests {
         helper.assertTrue(honeyCake.contains("Bakery Oven") && honeyCake.contains("2 "), "Honey Cake takes two batter in the oven, the book says " + honeyCake);
         String toast = ways(sections, foodCore ? MillTests.harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "toastitem") : Toasting.TOAST.get());
         helper.assertTrue(toast.contains("Toaster Rack") && toast.contains("makes 2"), "a loaf toasts into two slices, the book says " + toast);
+        String stollen = ways(sections, HolidayBreads.STOLLEN.get());
+        helper.assertTrue(stollen.contains("Christmas") && stollen.contains("Evergreen Garland"), "stollen bakes at Christmas, the book says " + stollen);
+        String churros = ways(sections, Frying.CHURROS.get());
+        helper.assertTrue(churros.contains("Fryer"), "churros fry in a Fryer, the book says " + churros);
         String levain = ways(sections, Sourdough.LEVAIN.get());
         helper.assertTrue(levain.contains("Sourdough Starter") && levain.contains("Proofing Basket"), "the book says " + levain);
         String sandwich = ways(sections, Sandwiches.SANDWICH.get());

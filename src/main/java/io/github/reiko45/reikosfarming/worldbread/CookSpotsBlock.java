@@ -100,7 +100,7 @@ public abstract class CookSpotsBlock extends BaseEntityBlock {
     }
 
     /** What it's doing, shown above the hotbar: empty, not cooking (no fire, or no steam), or how long is left. */
-    Component status(Level level, CookSpotsBlockEntity<?> spots) {
+    protected Component status(Level level, CookSpotsBlockEntity<?> spots) {
         if (spots.cookingCount() == 0) {
             return Component.translatable(getDescriptionId() + ".empty");
         }

@@ -108,6 +108,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         SpreadData.blocks(this::tag);
         BakeShopTags.blocks(this::tag);
         WorldBreadTags.blocks(this::tag);
+        FryerHolidayData.blocks(this::tag);
         // The hybrid crops are ordinary crops, so everything that works on #minecraft:crops works on
         // them: right-click harvest, sickles, the Auto-Harvester, watering, quality, diseases, bees.
         var crops = tag(BlockTags.CROPS);

@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "item": "reikosfarming:king_cake_ring"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:king_cake"
+  },
+  "time": 1000
+}

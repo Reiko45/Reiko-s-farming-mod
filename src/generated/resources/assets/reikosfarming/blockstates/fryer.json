@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "hot=false,oil=0": {
+      "model": "reikosfarming:block/fryer"
+    },
+    "hot=false,oil=1": {
+      "model": "reikosfarming:block/fryer_oil1"
+    },
+    "hot=false,oil=2": {
+      "model": "reikosfarming:block/fryer_oil2"
+    },
+    "hot=false,oil=3": {
+      "model": "reikosfarming:block/fryer_oil3"
+    },
+    "hot=false,oil=4": {
+      "model": "reikosfarming:block/fryer_oil4"
+    },
+    "hot=true,oil=0": {
+      "model": "reikosfarming:block/fryer"
+    },
+    "hot=true,oil=1": {
+      "model": "reikosfarming:block/fryer_oil1_hot"
+    },
+    "hot=true,oil=2": {
+      "model": "reikosfarming:block/fryer_oil2_hot"
+    },
+    "hot=true,oil=3": {
+      "model": "reikosfarming:block/fryer_oil3_hot"
+    },
+    "hot=true,oil=4": {
+      "model": "reikosfarming:block/fryer_oil4_hot"
+    }
+  }
+}

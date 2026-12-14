@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:corn_kernels",
+    {
+      "id": "#c:crops/corn",
+      "required": false
+    }
+  ]
+}

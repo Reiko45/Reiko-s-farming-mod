@@ -1,0 +1,29 @@
+{
+  "values": [
+    "reikosfarming:donut",
+    "reikosfarming:glazed_donut",
+    "reikosfarming:chocolate_donut",
+    "reikosfarming:jelly_donut",
+    "reikosfarming:sprinkles_donut",
+    "reikosfarming:churros",
+    "reikosfarming:beignets",
+    "reikosfarming:apple_fritter",
+    "reikosfarming:corn_fritters",
+    {
+      "id": "pamhc2foodcore:plaindonutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:chocolatedonutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:sprinklesdonutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:applefritteritem",
+      "required": false
+    }
+  ]
+}

@@ -29,6 +29,8 @@
     "#reikosfarming:cakes",
     "#c:foods/cookie",
     "reikosfarming:cake_slice",
-    "reikosfarming:gingerbread_house"
+    "reikosfarming:gingerbread_house",
+    "#reikosfarming:fried_goods",
+    "reikosfarming:king_cake"
   ]
 }

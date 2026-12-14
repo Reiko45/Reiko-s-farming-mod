@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "item": "reikosfarming:hot_cross_bun_dough"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:hot_cross_bun"
+  },
+  "time": 700
+}

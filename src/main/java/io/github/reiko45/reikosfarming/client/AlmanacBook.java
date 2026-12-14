@@ -324,6 +324,9 @@ public final class AlmanacBook {
         // Cakes and decorating, then cookies and biscuits, right after the pastries: more sweet things from the Bakery Oven.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.pastries")) + 1, List.of(Component.translatable(KEY + "tools.cakes"),
                 Component.translatable(KEY + "tools.cookies")));
+        // The Fryer and the holiday breads right after the pies.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.pies")) + 1, List.of(
+                Component.translatable(KEY + "tools.fryer"), Component.translatable(KEY + "tools.holiday_breads")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

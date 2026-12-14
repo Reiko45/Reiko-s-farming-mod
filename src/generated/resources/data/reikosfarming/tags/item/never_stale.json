@@ -1,6 +1,8 @@
 {
   "values": [
     "reikosfarming:oatcake",
-    "#c:toast"
+    "#c:toast",
+    "reikosfarming:stollen",
+    "reikosfarming:panettone"
   ]
 }

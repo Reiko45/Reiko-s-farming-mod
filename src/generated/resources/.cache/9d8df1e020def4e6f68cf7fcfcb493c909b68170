@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T17:07:47.790659868	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-14T18:51:04.76542964	Tags for minecraft:block mod id reikosfarming
 73bae42133158f8d9f2238c767eeef34f9fdb39d data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
@@ -14,7 +14,7 @@ c6d531544106c3143238c23a0e9a493287f4fa2e data/minecraft/tags/block/flower_pots.j
 f5d1b9ec20fb5e4bafc0ee35308e617ec6ead6d7 data/minecraft/tags/block/maintains_farmland.json
 6ec343be7e2a5f1d7c47a51577a603d609032de2 data/minecraft/tags/block/mineable/axe.json
 e058d1efcd4c0fab4ba70973620313cbeb9cc36c data/minecraft/tags/block/mineable/hoe.json
-12d6905947ebfd8ad0c78a4a4c35a06f7f33b06a data/minecraft/tags/block/mineable/pickaxe.json
+817010ea9494a97ea9637e19878ce8d1b3cdc506 data/minecraft/tags/block/mineable/pickaxe.json
 1aeb419ad38b937019553b29237e0d1bf4d31dca data/minecraft/tags/block/mineable/shovel.json
 634e6a4856faf5b7da37737d6f4e9e44f13c4e59 data/minecraft/tags/block/small_flowers.json
 3ec91c741544188d7fe575def2b01a77eb01f519 data/minecraft/tags/block/sword_efficient.json
@@ -33,7 +33,11 @@ a800a24634163a0c6335901ec64b0d4d0d88bc99 data/reikosfarming/tags/block/disease_p
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/block/drinkware_tables.json
 79c5d63d38542998c0e9f817ba2b8ffc6da0cd05 data/reikosfarming/tags/block/drying_heat_sources.json
 027624d9092a740aae48cad85e371779bc3d5289 data/reikosfarming/tags/block/farm_golem_storage.json
+f77c20bcbaab979c63b1dab6ec51596460b6671f data/reikosfarming/tags/block/festive_decorations/carnival.json
+7e6ceaa548d150a8228ab0c6d5dfc9c10faa8890 data/reikosfarming/tags/block/festive_decorations/christmas.json
+d2d52615a77aa9f4656f2d713fdeab30676ae3da data/reikosfarming/tags/block/festive_decorations/easter.json
 b48ac09ccfa946bb95260b963ed71ccc6b0be140 data/reikosfarming/tags/block/frost_tender.json
+b58fa4cf053446190444b16c43ae6a5091b5ce33 data/reikosfarming/tags/block/fryer_heat_sources.json
 5eacc4d0b8eda9bf4612c857955e4798dc214f43 data/reikosfarming/tags/block/gives_carnation_seeds.json
 0736abd77190c73c6f6b76383976b65f25a18bcc data/reikosfarming/tags/block/gives_dahlia_seeds.json
 532d5c882e7282f6c1ad339c80066694d9148c3f data/reikosfarming/tags/block/gives_delphinium_seeds.json

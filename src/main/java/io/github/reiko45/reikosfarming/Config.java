@@ -1457,6 +1457,36 @@ public final class Config {
                     "means no wishes come true.")
             .defineInRange("birthdayWishTicks", 3600, 0, 72000);
 
+    public static final ModConfigSpec.IntValue FRYER_FRIES_PER_OIL = BUILDER
+            .comment("Things a Fryer fries on each bottle of oil poured into it (from the Oil Press, or any mod's c:cookingoil).",
+                    "0 means frying never uses the oil up.")
+            .defineInRange("fryerFriesPerOil", 8, 0, 1000);
+
+    public static final ModConfigSpec.IntValue FRYER_OIL_CAPACITY = BUILDER
+            .comment("Bottles of oil a Fryer holds.")
+            .defineInRange("fryerOilCapacity", 4, 1, 64);
+
+    public static final ModConfigSpec.IntValue FRYER_HEAT_UP_TIME = BUILDER
+            .comment("Ticks a Fryer's oil takes to get hot enough to fry in, over a fire. It cools as fast once the fire is out.",
+                    "100 is five seconds.")
+            .defineInRange("fryerHeatUpTime", 100, 0, 24000);
+
+    public static final ModConfigSpec.BooleanValue HOLIDAY_CALENDAR = BUILDER
+            .comment("Whether the holiday breads bake in their season by the real-world calendar (the server's date): Hot Cross Buns",
+                    "from Ash Wednesday to Easter Monday, Stollen and Panettone from 1 December to 6 January, King Cake from",
+                    "6 January to Mardi Gras. Out of season they bake only by festive decorations (holidayDecorations).")
+            .define("holidayCalendar", true);
+
+    public static final ModConfigSpec.IntValue HOLIDAY_DECORATIONS = BUILDER
+            .comment("Festive decorations of a holiday's own (garlands, and wreaths for Christmas; block tags",
+                    "reikosfarming:festive_decorations/<holiday>) a Bakery Oven needs near it to bake that holiday's bread out of season.",
+                    "0 means holiday breads bake any time of year.")
+            .defineInRange("holidayDecorations", 3, 0, 64);
+
+    public static final ModConfigSpec.IntValue HOLIDAY_DECORATION_RANGE = BUILDER
+            .comment("How far from a Bakery Oven, in blocks, festive decorations count.")
+            .defineInRange("holidayDecorationRange", 6, 1, 16);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

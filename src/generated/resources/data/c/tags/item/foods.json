@@ -106,6 +106,20 @@
     "reikosfarming:cake_slice",
     "reikosfarming:layer_cake",
     "reikosfarming:birthday_cake",
-    "reikosfarming:wedding_cake"
+    "reikosfarming:wedding_cake",
+    "reikosfarming:donut",
+    "reikosfarming:glazed_donut",
+    "reikosfarming:chocolate_donut",
+    "reikosfarming:jelly_donut",
+    "reikosfarming:sprinkles_donut",
+    "reikosfarming:churros",
+    "reikosfarming:beignets",
+    "reikosfarming:apple_fritter",
+    "reikosfarming:corn_fritters",
+    "reikosfarming:fries",
+    "reikosfarming:hot_cross_bun",
+    "reikosfarming:stollen",
+    "reikosfarming:panettone",
+    "reikosfarming:king_cake"
   ]
 }

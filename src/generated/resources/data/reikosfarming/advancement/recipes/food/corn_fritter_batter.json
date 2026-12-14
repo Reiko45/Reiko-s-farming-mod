@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_batter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:batter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:corn_fritter_batter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_batter"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:corn_fritter_batter"
+    ]
+  }
+}

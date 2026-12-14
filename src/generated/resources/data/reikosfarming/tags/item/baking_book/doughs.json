@@ -11,6 +11,12 @@
     "reikosfarming:raw_cheese_pizza",
     "reikosfarming:raw_mushroom_pizza",
     "reikosfarming:raw_sausage_pizza",
-    "reikosfarming:raw_hot_pepper_pizza"
+    "reikosfarming:raw_hot_pepper_pizza",
+    "reikosfarming:raw_donut",
+    "reikosfarming:churro_dough",
+    "reikosfarming:beignet_dough",
+    "reikosfarming:apple_fritter_batter",
+    "reikosfarming:corn_fritter_batter",
+    "reikosfarming:king_cake_ring"
   ]
 }
