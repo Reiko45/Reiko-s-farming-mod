@@ -4,6 +4,7 @@
     "reikosfarming:farm_wagon",
     "reikosfarming:wheelbarrow",
     "minecraft:chest_minecart",
-    "minecraft:hopper_minecart"
+    "minecraft:hopper_minecart",
+    "reikosfarming:manure_spreader"
   ]
 }

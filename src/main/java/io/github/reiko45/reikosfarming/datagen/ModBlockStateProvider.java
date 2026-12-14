@@ -194,6 +194,9 @@ import net.minecraft.world.level.block.Block;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.drying.DryingRackBlock;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
+import io.github.reiko45.reikosfarming.irrigation.DripIrrigation;
+import io.github.reiko45.reikosfarming.irrigation.DripLineBlock;
+import io.github.reiko45.reikosfarming.irrigation.DripValveBlock;
 import io.github.reiko45.reikosfarming.irrigation.IrrigationPipeBlock;
 import io.github.reiko45.reikosfarming.irrigation.WaterTowerStandBlock;
 import io.github.reiko45.reikosfarming.irrigation.WaterTowerTankBlock;
@@ -512,6 +515,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         citrusPot();
         waterTowerTank();
         waterTowerStand();
+        dripLine();
+        dripValve();
         sewingTable();
         quilts();
         curtain();
@@ -4510,6 +4515,159 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                     .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
                     .build();
         });
+    }
+
+    /**
+     * Drip Line: a thin black tube, a dot in the middle with a length out to each side it joins. A run with one end, or none,
+     * still reaches right across its block: the side models are drawn for the side opposite a lone join too, and a line joined
+     * to nothing lies north to south. Laid on the ground it sits on the floor of its block, a pixel lower on farmland and paths
+     * (whose tops are a pixel short); hung, it runs along under the ceiling with a clip up to the block it hangs from.
+     */
+    private void dripLine() {
+        ResourceLocation texture = modLoc("block/drip_line");
+        var parts = getMultipartBuilder(DripIrrigation.LINE.get());
+        for (String kind : new String[] {"floor", "low", "hanging"}) {
+            float bottom = switch (kind) {
+                case "floor" -> 0.0F;
+                case "low" -> -1.0F;
+                default -> 13.0F;
+            };
+            var center = models().getBuilder("drip_line_" + kind).texture("particle", texture).texture("line", texture);
+            center.element().from(7, bottom, 7).to(9, bottom + 2, 9)
+                    .allFaces((side, face) -> {
+                        face.texture("#line").uvs(7, 6, 9, 8);
+                        if (side == Direction.DOWN && kind.equals("floor")) {
+                            face.cullface(Direction.DOWN);
+                        }
+                    })
+                    .end();
+            if (kind.equals("hanging")) {
+                center.element().from(7.5F, 15, 7.5F).to(8.5F, 16, 8.5F)
+                        .allFaces((side, face) -> face.texture("#line").uvs(12, 0, 13, 1))
+                        .end();
+            }
+            var arm = models().getBuilder("drip_line_" + kind + "_side").texture("particle", texture).texture("line", texture);
+            arm.element().from(7, bottom, 0).to(9, bottom + 2, 7)
+                    .face(Direction.UP).texture("#line").uvs(7, 0, 9, 7).end()
+                    .face(Direction.DOWN).texture("#line").uvs(7, 0, 9, 7).end()
+                    .face(Direction.EAST).texture("#line").uvs(0, 14, 7, 16).end()
+                    .face(Direction.WEST).texture("#line").uvs(0, 14, 7, 16).end()
+                    .face(Direction.NORTH).texture("#line").uvs(7, 14, 9, 16).end()
+                    .end();
+            if (kind.equals("hanging")) {
+                // A clip every half block, up to the ceiling.
+                arm.element().from(7.5F, 15, 1.5F).to(8.5F, 16, 2.5F)
+                        .allFaces((side, face) -> face.texture("#line").uvs(12, 0, 13, 1))
+                        .end();
+            }
+            boolean hanging = kind.equals("hanging");
+            boolean low = kind.equals("low");
+            parts.part().modelFile(center).addModel()
+                    .condition(DripLineBlock.HANGING, hanging).condition(DripLineBlock.LOW, low).end();
+            Direction[] sides = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+            for (Direction side : sides) {
+                // Drawn where it joins, or where nothing joins across the other way (so a lone join, or none, runs straight on).
+                BooleanProperty join = DripLineBlock.SIDES.get(side);
+                BooleanProperty left = DripLineBlock.SIDES.get(side.getClockWise());
+                BooleanProperty right = DripLineBlock.SIDES.get(side.getCounterClockWise());
+                BooleanProperty opposite = DripLineBlock.SIDES.get(side.getOpposite());
+                var part = parts.part().modelFile(arm).rotationY(yRotation(side)).addModel();
+                part.nestedGroup().condition(DripLineBlock.HANGING, hanging).condition(DripLineBlock.LOW, low).end();
+                var either = part.nestedGroup().useOr();
+                either.nestedGroup().condition(join, true).endNestedGroup();
+                if (side.getAxis() == Direction.Axis.Z) {
+                    either.nestedGroup().condition(left, false).condition(right, false).endNestedGroup();
+                } else {
+                    either.nestedGroup().condition(opposite, true).condition(left, false).condition(right, false).endNestedGroup();
+                }
+                either.end();
+            }
+        }
+    }
+
+    /**
+     * Drip Valve: a filter bowl on a copper base plate, under a copper valve body with a red handle that lies along the valve
+     * open and turns across it shut. A pipe joining it from any side is drawn as a length of Irrigation Pipe in; a Drip Line on
+     * the ground as a black outlet low down, and a hung one as an outlet that rises up to it.
+     */
+    private void dripValve() {
+        ResourceLocation copper = mcLoc("block/cut_copper");
+        ResourceLocation filter = modLoc("block/drip_valve_filter");
+        ResourceLocation handle = mcLoc("block/red_concrete");
+        ResourceLocation line = modLoc("block/drip_line");
+        var body = models().getBuilder("drip_valve").texture("particle", copper).texture("copper", copper).texture("filter", filter);
+        dripValveBody(body);
+        var lever = models().getBuilder("drip_valve_handle").texture("particle", handle).texture("handle", handle).texture("copper", copper);
+        dripValveHandle(lever);
+        var outlet = models().getBuilder("drip_valve_outlet").texture("particle", line).texture("line", line);
+        outlet.element().from(7, 0, 0).to(9, 2, 4)
+                .allFaces((side, face) -> face.texture("#line").uvs(7, 0, 9, 4))
+                .end();
+        outlet.element().from(6.5F, 0, 3.5F).to(9.5F, 2.5F, 4.5F)
+                .allFaces((side, face) -> face.texture("#line").uvs(10, 4, 13, 7))
+                .end();
+        var raisedOutlet = models().getBuilder("drip_valve_hanging_outlet").texture("particle", line).texture("line", line);
+        raisedOutlet.element().from(7, 12, 4).to(9, 15, 6)
+                .allFaces((side, face) -> face.texture("#line").uvs(7, 0, 9, 3))
+                .end();
+        raisedOutlet.element().from(7, 13, 0).to(9, 15, 4)
+                .allFaces((side, face) -> face.texture("#line").uvs(7, 0, 9, 4))
+                .end();
+        var pipeSide = models().getExistingFile(modLoc("block/irrigation_pipe_side"));
+
+        var parts = getMultipartBuilder(DripIrrigation.VALVE.get());
+        parts.part().modelFile(body).addModel().end();
+        parts.part().modelFile(lever).addModel().condition(DripValveBlock.POWERED, false).end();
+        parts.part().modelFile(lever).rotationY(90).addModel().condition(DripValveBlock.POWERED, true).end();
+        for (Direction side : Direction.Plane.HORIZONTAL) { // a fixed order: PORTS is a Map.of, whose order changes from run to run
+            var port = DripValveBlock.PORTS.get(side);
+            int turn = yRotation(side);
+            parts.part().modelFile(pipeSide).rotationY(turn).addModel().condition(port, DripValveBlock.Port.PIPE).end();
+            parts.part().modelFile(outlet).rotationY(turn).addModel().condition(port, DripValveBlock.Port.LINE).end();
+            parts.part().modelFile(raisedOutlet).rotationY(turn).addModel().condition(port, DripValveBlock.Port.HANGING_LINE).end();
+        }
+        parts.part().modelFile(pipeSide).rotationX(270).addModel().condition(DripValveBlock.UP, true).end();
+        parts.part().modelFile(pipeSide).rotationX(90).addModel().condition(DripValveBlock.DOWN, true).end();
+
+        // The item: the valve with its handle open and an outlet each side, as it's usually seen at the head of a row.
+        var item = models().getBuilder("drip_valve_inventory")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", copper).texture("copper", copper).texture("filter", filter).texture("handle", handle)
+                .texture("line", line);
+        dripValveBody(item);
+        dripValveHandle(item);
+        item.element().from(7, 0, 0).to(9, 2, 4).allFaces((side, face) -> face.texture("#line").uvs(7, 0, 9, 4)).end();
+        item.element().from(7, 0, 12).to(9, 2, 16).allFaces((side, face) -> face.texture("#line").uvs(7, 0, 9, 4)).end();
+        simpleBlockItem(DripIrrigation.VALVE.get(), item);
+    }
+
+    /** The Drip Valve's base plate, filter bowl and valve body, textured {@code #copper} and {@code #filter}. */
+    private static void dripValveBody(BlockModelBuilder model) {
+        model.element().from(4, 0, 4).to(12, 1, 12)
+                .allFaces((side, face) -> {
+                    face.texture("#copper");
+                    if (side == Direction.DOWN) {
+                        face.cullface(Direction.DOWN);
+                    }
+                })
+                .end();
+        model.element().from(5, 1, 5).to(11, 8, 11)
+                .allFaces((side, face) -> face.texture("#filter").uvs(side.getAxis().isVertical() ? 0 : 5, side.getAxis().isVertical() ? 0 : 4,
+                        side.getAxis().isVertical() ? 6 : 11, side.getAxis().isVertical() ? 6 : 11))
+                .end();
+        model.element().from(4, 8, 4).to(12, 12, 12)
+                .allFaces((side, face) -> face.texture("#copper"))
+                .end();
+        model.element().from(7.5F, 12, 7.5F).to(8.5F, 13, 8.5F)
+                .allFaces((side, face) -> face.texture("#copper"))
+                .end();
+    }
+
+    /** The Drip Valve's red handle, lying north to south across its top. */
+    private static void dripValveHandle(BlockModelBuilder model) {
+        model.element().from(7, 13, 3).to(9, 14, 13)
+                .allFaces((side, face) -> face.texture("#handle"))
+                .end();
     }
 
     /**

@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_irrigation_pipe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:irrigation_pipe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_sprinkler": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:sprinkler"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:drip_line"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_irrigation_pipe",
+      "has_sprinkler"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:drip_line"
+    ]
+  }
+}

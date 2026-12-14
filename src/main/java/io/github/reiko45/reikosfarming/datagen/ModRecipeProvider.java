@@ -124,6 +124,8 @@ import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import io.github.reiko45.reikosfarming.tractor.SnowPlows;
 import io.github.reiko45.reikosfarming.tractor.SprayerBooms;
 import io.github.reiko45.reikosfarming.tractor.RotaryTillers;
+import io.github.reiko45.reikosfarming.tractor.ManureSpreaders;
+import io.github.reiko45.reikosfarming.irrigation.DripIrrigation;
 import io.github.reiko45.reikosfarming.irrigation.WaterTowers;
 import io.github.reiko45.reikosfarming.scythe.Scythes;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
@@ -575,6 +577,39 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('O', Items.IRON_HOE)
                 .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
                 .unlockedBy("has_vermicompost", has(Soils.VERMICOMPOST.get()))
+                .save(output);
+
+        // A Manure Spreader: a chest for its box over a piston for the beaters' drive, between iron, with iron shovels for the
+        // beaters that throw the load.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ManureSpreaders.ITEM.get())
+                .pattern("ICI")
+                .pattern("SPS")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('C', Tags.Items.CHESTS_WOODEN)
+                .define('P', Items.PISTON)
+                .define('S', Items.IRON_SHOVEL)
+                .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
+                .unlockedBy("has_manure", has(Composting.MANURE.get()))
+                .save(output);
+
+        // Eight lengths of Drip Line: dried kelp, as tough and rubbery as tubing gets, dyed black so it doesn't go green.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, DripIrrigation.LINE_ITEM.get(), 8)
+                .pattern("KDK")
+                .define('K', Items.DRIED_KELP)
+                .define('D', Tags.Items.DYES_BLACK)
+                .unlockedBy("has_irrigation_pipe", has(ModRegistries.IRRIGATION_PIPE_ITEM.get()))
+                .unlockedBy("has_sprinkler", has(ModRegistries.SPRINKLER_ITEM.get()))
+                .save(output);
+
+        // A Drip Valve: a copper body with a lever for its handle, between an Irrigation Pipe coming in and Drip Line going out.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, DripIrrigation.VALVE_ITEM.get())
+                .pattern(" L ")
+                .pattern("PCD")
+                .define('L', Items.LEVER)
+                .define('P', ModRegistries.IRRIGATION_PIPE_ITEM.get())
+                .define('C', Tags.Items.INGOTS_COPPER)
+                .define('D', DripIrrigation.LINE_ITEM.get())
+                .unlockedBy("has_drip_line", has(DripIrrigation.LINE_ITEM.get()))
                 .save(output);
 
         // A Water Tower Tank: planks for its staves, bound with two iron hoops.

@@ -283,6 +283,10 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.geese")) + 1, Component.translatable(KEY + "tools.quail"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hot_peppers")) + 1, Component.translatable(KEY + "tools.kitchen_herbs"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.flower_farming")) + 1, Component.translatable(KEY + "tools.window_boxes"));
+        // The tractor's Manure Spreader right after the Rotary Tiller, the other attachment that feeds the soil, and drip irrigation
+        // right after the Water Tower, the last of the irrigation tools.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.rotary_tiller")) + 1, Component.translatable(KEY + "tools.manure_spreader"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_tower")) + 1, Component.translatable(KEY + "tools.drip_irrigation"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

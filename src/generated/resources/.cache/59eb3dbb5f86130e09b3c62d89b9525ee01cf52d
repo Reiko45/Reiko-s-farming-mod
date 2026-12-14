@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T05:21:05.055294334	Loot Tables
+// 1.21.1	2026-12-14T12:10:41.233437669	Loot Tables
 14277aeecb51cb56738c0190383bf947b48df81b data/reikosfarming/loot_table/blocks/acacia_pantry_shelf.json
 b42bb7559433383e2917de3f17272eb1e9945825 data/reikosfarming/loot_table/blocks/acacia_planter.json
 6bf8bb7207aeb3b62a7669b1a034e6f017dcff55 data/reikosfarming/loot_table/blocks/acacia_spirit_cask.json
@@ -74,6 +74,8 @@ dc4b7717c8d5c36c8e1ee141d4daf03d1852b1f3 data/reikosfarming/loot_table/blocks/da
 9f99b5da4d3b55ec77eca843971e99ec8ee2e924 data/reikosfarming/loot_table/blocks/delphinium_crop.json
 cf83fb7ccf38ca75776a457af1f31f1035f284a1 data/reikosfarming/loot_table/blocks/down_pillow.json
 ba8a7cb27e50561a5085be16e1e28e3dcd7ab103 data/reikosfarming/loot_table/blocks/drinkware.json
+8f831e870ebf98898728277870621633c8a18b4d data/reikosfarming/loot_table/blocks/drip_line.json
+7a7f1d5184571b9e415ed7d41c2b64c962a960ea data/reikosfarming/loot_table/blocks/drip_valve.json
 2016f2a8fde427b1ce5958e43f5b307a23f0be6b data/reikosfarming/loot_table/blocks/drying_hook.json
 efb5e63fb38412056bdbeb8182504f9a1f36bec3 data/reikosfarming/loot_table/blocks/drying_rack.json
 63ff0e92c7a5b64b01ab2807a47339a2a0b11ac3 data/reikosfarming/loot_table/blocks/duck_house.json
