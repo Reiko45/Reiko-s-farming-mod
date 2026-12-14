@@ -327,6 +327,11 @@ public final class AlmanacBook {
         // The Fryer and the holiday breads right after the pies.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.pies")) + 1, List.of(
                 Component.translatable(KEY + "tools.fryer"), Component.translatable(KEY + "tools.holiday_breads")));
+        // Grow lights right after the Cold Frame, with the other ways of growing out of season, and greywater and the compost
+        // toilet right after drip irrigation, the last of the irrigation tools.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.cold_frame")) + 1, Component.translatable(KEY + "tools.grow_lights"));
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.drip_irrigation")) + 1, List.of(
+                Component.translatable(KEY + "tools.greywater"), Component.translatable(KEY + "tools.compost_toilet")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

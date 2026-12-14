@@ -884,6 +884,11 @@ public final class ModRegistries {
         items.addAll(items.indexOf(pies.get(pies.size() - 1)) + 1, io.github.reiko45.reikosfarming.holiday.HolidayBreads.GOODS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.florist.Floristry.WREATH_ITEM) + 1,
                 io.github.reiko45.reikosfarming.holiday.HolidayBreads.BLOCK_ITEMS);
+        // The Grow Light right after the Greenhouse Controller, the other thing that runs a greenhouse; the Kitchen Sink, Wash Tub,
+        // greywater, Mulch Basin, Compost Toilet and Humus right after drip irrigation, the last of the watering.
+        items.addAll(items.indexOf(IndoorFarming.GREENHOUSE_CONTROLLER_ITEM) + 1, io.github.reiko45.reikosfarming.growlight.GrowLights.ITEMS);
+        items.addAll(items.indexOf(DripIrrigation.ITEMS.get(DripIrrigation.ITEMS.size() - 1)) + 1,
+                io.github.reiko45.reikosfarming.greywater.Greywater.ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1038,6 +1043,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.cookie.Cookies.bootstrap();
         io.github.reiko45.reikosfarming.fryer.Frying.register(modEventBus);
         io.github.reiko45.reikosfarming.holiday.HolidayBreads.register(modEventBus);
+        io.github.reiko45.reikosfarming.growlight.GrowLights.register(modEventBus);
+        io.github.reiko45.reikosfarming.greywater.Greywater.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
