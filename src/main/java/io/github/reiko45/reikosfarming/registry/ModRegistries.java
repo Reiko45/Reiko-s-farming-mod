@@ -98,6 +98,8 @@ import io.github.reiko45.reikosfarming.drill.SeedDrills;
 import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
 import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import io.github.reiko45.reikosfarming.tractor.SnowPlows;
+import io.github.reiko45.reikosfarming.tractor.SprayerBooms;
+import io.github.reiko45.reikosfarming.irrigation.WaterTowers;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -735,6 +737,10 @@ public final class ModRegistries {
         items.add(items.indexOf(Smokehouse.SMOKEHOUSE_ITEM), Butchery.BUTCHERY_BLOCK_ITEM);
         items.add(items.indexOf(IceHouse.ICE_SAW) + 1, Butchery.CLEAVER);
         items.addAll(items.indexOf(Smokehouse.SMOKED_FISH) + 1, Butchery.GOODS);
+        // The Water Tower's tank and stand right after the Irrigation Pipe that carries its water, and the tractor's Sprayer
+        // Boom right after the Hay Baler, with the other attachments on its tow ball.
+        items.addAll(items.indexOf(IRRIGATION_PIPE_ITEM) + 1, WaterTowers.ITEMS);
+        items.add(items.indexOf(HayBaling.BALER) + 1, SprayerBooms.ITEM);
         // The Sewing Table right after the Spinning Wheel, and the quilts, curtains, rugs and overalls right after the knitted
         // clothes. The hedge whips and hedges at the end with the other crops, then what hedges give, and Sloe Gin after the
         // other liqueurs.
@@ -844,6 +850,8 @@ public final class ModRegistries {
         SnowPlows.register(modEventBus);
         FishFarming.register(modEventBus);
         Butchery.register(modEventBus);
+        WaterTowers.register(modEventBus);
+        SprayerBooms.register(modEventBus);
         Sewing.register(modEventBus);
         Hedgerows.register(modEventBus);
         BLOCKS.register(modEventBus);

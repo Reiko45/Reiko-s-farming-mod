@@ -39,6 +39,7 @@ import io.github.reiko45.reikosfarming.client.SewingClient;
 import io.github.reiko45.reikosfarming.client.DyeVatRenderer;
 import io.github.reiko45.reikosfarming.dyeing.DyeVatBlock;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
+import io.github.reiko45.reikosfarming.irrigation.WaterTowers;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.item.DyeColor;
 import io.github.reiko45.reikosfarming.client.DryingRackRenderer;
@@ -248,10 +249,11 @@ public final class ReikosFarmingClient {
         }, Dyeing.DYE_VAT.get());
     }
 
-    /** The water in a Rain Collector or a Hydroponic Tray takes the colour of the biome's water, like a cauldron. */
+    /** The water in a Rain Collector, a Hydroponic Tray or a Water Tower takes the colour of the biome's water, like a cauldron. */
     private static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tintIndex) -> level != null && pos != null
-                ? BiomeColors.getAverageWaterColor(level, pos) : 0x3F76E4, ModRegistries.RAIN_COLLECTOR.get(), IndoorFarming.HYDROPONIC_TRAY.get());
+                ? BiomeColors.getAverageWaterColor(level, pos) : 0x3F76E4, ModRegistries.RAIN_COLLECTOR.get(), IndoorFarming.HYDROPONIC_TRAY.get(),
+                WaterTowers.TANK.get());
         // A Compost Tea Brewer shows its tea brown, and plain water like a cauldron does.
         event.register((state, level, pos, tintIndex) -> {
             if (state.getValue(CompostTeaBrewerBlock.TEA)) {

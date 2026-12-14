@@ -161,19 +161,25 @@ public final class CompostTea {
      * {@code radius} to each side, one block up and down.
      */
     public static List<BlockPos> hungryFarmland(Level level, BlockPos center, int radius) {
-        int harvests = fullHarvests();
         List<BlockPos> hungry = new ArrayList<>();
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -1, -radius), center.offset(radius, 1, radius))) {
-            BlockState state = level.getBlockState(pos);
-            if (state.is(Blocks.FARMLAND)
-                    || state.is(Fertilizers.FERTILIZED_FARMLAND.get())
-                    && state.getValue(FertilizedFarmlandBlock.FERTILIZER) == FertilizerType.GROWTH
-                    && state.getValue(FertilizedFarmlandBlock.HARVESTS) < harvests) {
+            if (isHungry(level.getBlockState(pos))) {
                 hungry.add(pos.immutable());
             }
         }
         hungry.sort(Comparator.comparingDouble(pos -> pos.distSqr(center)));
         return hungry;
+    }
+
+    /**
+     * Whether Compost Tea would feed the farmland {@code state}: plain farmland, or farmland with Growth Fertilizer that has
+     * used up some of its harvests. Farmland with Quality or Yield Fertilizer is left as it is.
+     */
+    public static boolean isHungry(BlockState state) {
+        return state.is(Blocks.FARMLAND)
+                || state.is(Fertilizers.FERTILIZED_FARMLAND.get())
+                && state.getValue(FertilizedFarmlandBlock.FERTILIZER) == FertilizerType.GROWTH
+                && state.getValue(FertilizedFarmlandBlock.HARVESTS) < fullHarvests();
     }
 
     /**

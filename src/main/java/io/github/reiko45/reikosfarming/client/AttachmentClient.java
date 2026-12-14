@@ -9,6 +9,7 @@ import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
 import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import io.github.reiko45.reikosfarming.tractor.HayBaling;
 import io.github.reiko45.reikosfarming.tractor.SnowPlows;
+import io.github.reiko45.reikosfarming.tractor.SprayerBooms;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import net.minecraft.client.KeyMapping;
@@ -54,6 +55,7 @@ public final class AttachmentClient {
         event.registerLayerDefinition(WorkLightsModel.LAYER, WorkLightsModel::createBodyLayer);
         event.registerLayerDefinition(FrontLoaderModel.LAYER, FrontLoaderModel::createBodyLayer);
         event.registerLayerDefinition(SnowPlowModel.LAYER, SnowPlowModel::createBodyLayer);
+        event.registerLayerDefinition(SprayerBoomModel.LAYER, SprayerBoomModel::createBodyLayer);
     }
 
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -74,6 +76,7 @@ public final class AttachmentClient {
         event.registerEntityRenderer(TractorUpgrades.WORK_LIGHTS_ENTITY.get(), RoofUpgradeRenderers.WorkLights::new);
         event.registerEntityRenderer(FrontLoaders.ENTITY.get(), FrontLoaderRenderer::new);
         event.registerEntityRenderer(SnowPlows.ENTITY.get(), SnowPlowRenderer::new);
+        event.registerEntityRenderer(SprayerBooms.ENTITY.get(), SprayerBoomRenderer::new);
     }
 
     /** The seeder's seed box, the harvester's bin and the baler's bale chamber open in the vanilla chest screen. */
