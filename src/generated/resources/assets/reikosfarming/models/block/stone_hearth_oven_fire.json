@@ -1,0 +1,133 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#log"
+        },
+        "east": {
+          "texture": "#log"
+        },
+        "north": {
+          "texture": "#log"
+        },
+        "south": {
+          "texture": "#log"
+        },
+        "up": {
+          "texture": "#log"
+        },
+        "west": {
+          "texture": "#log"
+        }
+      },
+      "from": [
+        3.5,
+        5,
+        12
+      ],
+      "to": [
+        8,
+        6.25,
+        13.25
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#log"
+        },
+        "east": {
+          "texture": "#log"
+        },
+        "north": {
+          "texture": "#log"
+        },
+        "south": {
+          "texture": "#log"
+        },
+        "up": {
+          "texture": "#log"
+        },
+        "west": {
+          "texture": "#log"
+        }
+      },
+      "from": [
+        4.5,
+        5,
+        10.25
+      ],
+      "to": [
+        5.75,
+        6.25,
+        13.25
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#fire"
+        },
+        "south": {
+          "texture": "#fire"
+        }
+      },
+      "from": [
+        3.75,
+        5.5,
+        12
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          5.75,
+          5.5,
+          12
+        ]
+      },
+      "to": [
+        7.75,
+        10,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#fire"
+        },
+        "west": {
+          "texture": "#fire"
+        }
+      },
+      "from": [
+        5.75,
+        5.5,
+        10
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          5.75,
+          5.5,
+          12
+        ]
+      },
+      "to": [
+        5.75,
+        10,
+        14
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "fire": "minecraft:block/fire_0",
+    "log": "minecraft:block/campfire_log_lit",
+    "particle": "minecraft:block/campfire_log_lit"
+  }
+}

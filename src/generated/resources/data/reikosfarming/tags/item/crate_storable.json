@@ -163,6 +163,9 @@
     "reikosfarming:soy_sauce",
     "reikosfarming:wormwood",
     "reikosfarming:dried_wormwood",
-    "#reikosfarming:yarn"
+    "#reikosfarming:yarn",
+    "reikosfarming:stale_bread",
+    "reikosfarming:breadcrumbs",
+    "reikosfarming:croutons"
   ]
 }

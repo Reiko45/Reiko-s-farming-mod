@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dough"
+    },
+    {
+      "tag": "reikosfarming:fresh_herbs"
+    },
+    {
+      "tag": "reikosfarming:fresh_herbs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:herb_dough"
+  }
+}

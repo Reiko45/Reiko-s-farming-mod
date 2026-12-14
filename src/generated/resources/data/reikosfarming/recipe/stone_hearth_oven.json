@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:campfire"
+    },
+    "M": {
+      "item": "minecraft:mud_bricks"
+    },
+    "S": {
+      "tag": "c:cobblestones"
+    }
+  },
+  "pattern": [
+    "MMM",
+    "M M",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:stone_hearth_oven"
+  }
+}

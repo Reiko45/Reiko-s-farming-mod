@@ -1,5 +1,16 @@
 {
   "values": [
+    "reikosfarming:oak_bread_box",
+    "reikosfarming:spruce_bread_box",
+    "reikosfarming:birch_bread_box",
+    "reikosfarming:jungle_bread_box",
+    "reikosfarming:acacia_bread_box",
+    "reikosfarming:dark_oak_bread_box",
+    "reikosfarming:mangrove_bread_box",
+    "reikosfarming:cherry_bread_box",
+    "reikosfarming:bamboo_bread_box",
+    "reikosfarming:crimson_bread_box",
+    "reikosfarming:warped_bread_box",
     "reikosfarming:produce_crate",
     "reikosfarming:seed_maker",
     "reikosfarming:compost_bin",

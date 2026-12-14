@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_croutons": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:croutons"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:bread_salad"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_croutons"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:bread_salad"
+    ]
+  }
+}

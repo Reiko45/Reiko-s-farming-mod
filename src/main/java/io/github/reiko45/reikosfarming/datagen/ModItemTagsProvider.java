@@ -364,6 +364,8 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         winery();
         fortifiedWines();
         knitting();
+        // The Stone Hearth Oven and the Bread Boxes.
+        BreadTags.items(this::tag);
     }
 
     /**
