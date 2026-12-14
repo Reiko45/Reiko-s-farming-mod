@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodextended"
+    }
+  ],
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "item": "reikosfarming:puff_pastry"
+    },
+    {
+      "tag": "c:cheese"
+    },
+    {
+      "tag": "reikosfarming:baking_sweeteners"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "pamhc2foodextended:cheesedanishitem"
+  },
+  "time": 800
+}

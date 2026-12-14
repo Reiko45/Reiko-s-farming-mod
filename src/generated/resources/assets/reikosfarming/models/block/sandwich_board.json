@@ -1,0 +1,128 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#board"
+        },
+        "east": {
+          "texture": "#edge",
+          "uv": [
+            2.0,
+            0.0,
+            14.0,
+            1.0
+          ]
+        },
+        "north": {
+          "texture": "#edge",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            1.0
+          ]
+        },
+        "south": {
+          "texture": "#edge",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#board"
+        },
+        "west": {
+          "texture": "#edge",
+          "uv": [
+            2.0,
+            0.0,
+            14.0,
+            1.0
+          ]
+        }
+      },
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        1,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#board",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#edge",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            3.0
+          ]
+        },
+        "north": {
+          "texture": "#edge",
+          "uv": [
+            6.0,
+            2.0,
+            10.0,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#edge",
+          "uv": [
+            6.0,
+            2.0,
+            10.0,
+            3.0
+          ]
+        },
+        "up": {
+          "texture": "#board"
+        },
+        "west": {
+          "texture": "#edge",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            3.0
+          ]
+        }
+      },
+      "from": [
+        6,
+        0,
+        0
+      ],
+      "to": [
+        10,
+        1,
+        2
+      ]
+    }
+  ],
+  "textures": {
+    "board": "reikosfarming:block/sandwich_board",
+    "edge": "reikosfarming:block/sandwich_board_edge",
+    "particle": "reikosfarming:block/sandwich_board"
+  }
+}

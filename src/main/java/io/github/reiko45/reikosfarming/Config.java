@@ -1352,6 +1352,11 @@ public final class Config {
                     "Bread in a Bread Box never does. 0 means bread never goes stale.")
             .defineInRange("breadStaleDays", 5, 0, 1000);
 
+    public static final ModConfigSpec.IntValue TOAST_BURN_TIME = BUILDER
+            .comment("Ticks toast can sit on a Toaster Rack over a fire, once it's done, before it burns into Burnt Toast. 600 is half",
+                    "a minute. 0 means toast never burns.")
+            .defineInRange("toastBurnTime", 600, 0, 240000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

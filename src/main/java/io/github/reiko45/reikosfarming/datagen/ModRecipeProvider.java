@@ -138,6 +138,10 @@ import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.dairy.ChurningRecipe;
 import io.github.reiko45.reikosfarming.dairy.CulturedDairy;
 import io.github.reiko45.reikosfarming.sourdough.Sourdough;
+import io.github.reiko45.reikosfarming.pastry.Pastries;
+import io.github.reiko45.reikosfarming.sandwich.Sandwiches;
+import io.github.reiko45.reikosfarming.toast.Toasting;
+import io.github.reiko45.reikosfarming.toast.ToastingRecipe;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.shearing.Shearing;
 import io.github.reiko45.reikosfarming.drying.Drying;
@@ -843,6 +847,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         culturedDairy(output);
         sourdough(output);
         grainsAndBreads(output);
+        pastries(output);
+        toastAndSandwiches(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -3978,6 +3984,119 @@ public final class ModRecipeProvider extends RecipeProvider {
         bake(output, "pita", List.of(dough, oil), new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.PITA.get(), 2), FLATBREAD_TIME);
         bake(output, "flatbread", List.of(flour, flour, oil), new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.FLATBREAD.get(), 4),
                 FLATBREAD_TIME);
+    }
+
+    /**
+     * Sweet breads and pastries from the Bakery Oven: Puff Pastry folded in the crafting grid, then croissants (and chocolate
+     * ones), fruit and cheese danishes, cinnamon rolls, banana bread and a Honey Cake. With HarvestCraft's Food Extended the
+     * croissants, cheese danishes and cinnamon rolls come out as its own.
+     */
+    private static void pastries(RecipeOutput output) {
+        var foodExtendedLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED);
+        RecipeOutput foodExtended = output.withConditions(foodExtendedLoaded);
+        RecipeOutput noFoodExtended = output.withConditions(new NotCondition(foodExtendedLoaded));
+        // Dough folded round butter, twice over.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Pastries.PUFF_PASTRY.get(), 2)
+                .requires(ModTags.Items.DOUGH)
+                .requires(ModTags.Items.BUTTER)
+                .requires(ModTags.Items.BUTTER)
+                .unlockedBy("has_dough", has(ModTags.Items.DOUGH))
+                .save(output);
+
+        Ingredient pastry = Ingredient.of(Pastries.PUFF_PASTRY.get());
+        Ingredient sweetener = Ingredient.of(Bakery.SWEETENERS);
+        Ingredient eggs = Ingredient.of(Tags.Items.EGGS);
+        Ingredient cheese = Ingredient.of(ModTags.Items.CHEESE);
+        List<Ingredient> croissant = List.of(pastry, eggs);
+        bake(noFoodExtended, "croissants", croissant, new ItemStack(Pastries.CROISSANT.get(), 2), ROLL_TIME);
+        bake(foodExtended, "croissants_harvestcraft", croissant,
+                new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "croissantitem"), 2), ROLL_TIME);
+        bake(output, "chocolate_croissants", List.of(pastry, Ingredient.of(ChocolateMaking.C_CHOCOLATE_BAR)),
+                new ItemStack(Pastries.CHOCOLATE_CROISSANT.get(), 2), ROLL_TIME);
+        bake(output, "fruit_danishes", List.of(pastry, Ingredient.of(Pastries.DANISH_FILLINGS), sweetener),
+                new ItemStack(Pastries.FRUIT_DANISH.get(), 2), ROLL_TIME);
+        List<Ingredient> cheeseDanish = List.of(pastry, cheese, sweetener);
+        bake(noFoodExtended, "cheese_danishes", cheeseDanish, new ItemStack(Pastries.CHEESE_DANISH.get(), 2), ROLL_TIME);
+        bake(foodExtended, "cheese_danishes_harvestcraft", cheeseDanish,
+                new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "cheesedanishitem"), 2), ROLL_TIME);
+        List<Ingredient> cinnamonRolls = List.of(Ingredient.of(ModTags.Items.DOUGH), Ingredient.of(ModTags.Items.BUTTER),
+                Ingredient.of(SpiceGarden.SPICES_GROUND_CINNAMON), sweetener);
+        bake(noFoodExtended, "cinnamon_rolls", cinnamonRolls, new ItemStack(Pastries.CINNAMON_ROLL.get(), 4), ROLL_TIME);
+        bake(foodExtended, "cinnamon_rolls_harvestcraft", cinnamonRolls,
+                new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "cinnamonrollitem"), 4), ROLL_TIME);
+        Ingredient batter = Ingredient.of(commonTag("batter"));
+        Ingredient bananas = Ingredient.of(Pastries.BANANAS);
+        bake(output, "banana_bread", List.of(batter, bananas, bananas, sweetener), new ItemStack(Pastries.BANANA_BREAD.get(), 2), LOAF_TIME);
+        bake(output, "honey_cake", List.of(batter, batter, Ingredient.of(Meadows.HONEY_BOTTLES), eggs),
+                new ItemStack(Pastries.HONEY_CAKE_ITEM.get()), LOAF_TIME);
+    }
+
+    /**
+     * The Toaster Rack and Sandwich Board, toast (HarvestCraft's, with its Food Core) and what goes on it: butter, jam or jelly,
+     * honey, or butter, cinnamon and sugar (HarvestCraft's Cinnamon Toast, with its Food Extended). Sandwiches are built on the
+     * board, not crafted.
+     */
+    private static void toastAndSandwiches(RecipeOutput output) {
+        var foodCoreLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        var foodExtendedLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED);
+        // A perforated iron plate with a wire rack leaning in on each side.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Toasting.TOASTER_RACK_ITEM.get())
+                .pattern("B B")
+                .pattern("NIN")
+                .define('B', Items.IRON_BARS)
+                .define('N', Tags.Items.NUGGETS_IRON)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_bread", has(Items.BREAD))
+                .save(output);
+        // A wooden slab with a stick for a handle.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Sandwiches.SANDWICH_BOARD_ITEM.get())
+                .pattern("#S")
+                .define('#', ItemTags.WOODEN_SLABS)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_bread", has(Items.BREAD))
+                .save(output);
+
+        Ingredient loaves = Ingredient.of(Toasting.TOASTABLE_BREADS);
+        toast(output.withConditions(new NotCondition(foodCoreLoaded)), "toast", loaves, new ItemStack(Toasting.TOAST.get(), 2));
+        toast(output.withConditions(foodCoreLoaded), "toast_harvestcraft", loaves,
+                new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "toastitem"), 2));
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Toasting.BUTTERED_TOAST.get())
+                .requires(Toasting.C_TOAST)
+                .requires(ModTags.Items.BUTTER)
+                .unlockedBy("has_toast", has(Toasting.C_TOAST))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Toasting.JAM_TOAST.get())
+                .requires(Toasting.C_TOAST)
+                .requires(Toasting.TOAST_SPREADS)
+                .unlockedBy("has_toast", has(Toasting.C_TOAST))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Toasting.HONEY_TOAST.get())
+                .requires(Toasting.C_TOAST)
+                .requires(Meadows.HONEY_BOTTLES)
+                .unlockedBy("has_toast", has(Toasting.C_TOAST))
+                .save(output);
+        // Cinnamon toast: HarvestCraft's, with its Food Extended.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Toasting.CINNAMON_TOAST.get())
+                .requires(Toasting.C_TOAST)
+                .requires(ModTags.Items.BUTTER)
+                .requires(SpiceGarden.SPICES_GROUND_CINNAMON)
+                .requires(Bakery.SWEETENERS)
+                .unlockedBy("has_toast", has(Toasting.C_TOAST))
+                .save(output.withConditions(new NotCondition(foodExtendedLoaded)), ReikosFarming.id("cinnamon_toast"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "cinnamontoastitem"))
+                .requires(Toasting.C_TOAST)
+                .requires(ModTags.Items.BUTTER)
+                .requires(SpiceGarden.SPICES_GROUND_CINNAMON)
+                .requires(Bakery.SWEETENERS)
+                .unlockedBy("has_toast", has(Toasting.C_TOAST))
+                .save(output.withConditions(foodExtendedLoaded), ReikosFarming.id("cinnamon_toast_harvestcraft"));
+    }
+
+    /** A Toaster Rack recipe, {@code toasting/<name>}, taking {@value ToastingRecipe#DEFAULT_TIME} ticks. */
+    private static void toast(RecipeOutput output, String name, Ingredient ingredient, ItemStack result) {
+        output.accept(ReikosFarming.id("toasting/" + name),
+                new ToastingRecipe("", CookingBookCategory.FOOD, ingredient, result, 0.0F, ToastingRecipe.DEFAULT_TIME), null);
     }
 
     /** A Bakery Oven recipe, {@code baking/<name>}. */

@@ -260,6 +260,12 @@ public final class ModItemModelProvider extends ItemModelProvider {
         io.github.reiko45.reikosfarming.grain.Grains.CROPS.forEach(item -> basicItem(item.get()));
         io.github.reiko45.reikosfarming.grain.Grains.FLOURS.forEach(item -> basicItem(item.get()));
         io.github.reiko45.reikosfarming.breadstyle.BreadStyles.GOODS.forEach(item -> basicItem(item.get()));
+        // Pastries (the Honey Cake a flat picture, like the cake's), toast, and a sandwich: its bread (layer 0) round three stripes
+        // of filling (layers 1 to 3) that KitchenClient tints the colours of its fillings, with golden-brown bread once toasted.
+        io.github.reiko45.reikosfarming.pastry.Pastries.GOODS.forEach(item -> basicItem(item.get()));
+        io.github.reiko45.reikosfarming.toast.Toasting.GOODS.forEach(item -> basicItem(item.get()));
+        ItemModelBuilder sandwich = sandwichModel("sandwich", "sandwich_bread");
+        sandwich.override().predicate(ReikosFarming.id("toasted"), 1).model(sandwichModel("sandwich_toasted", "sandwich_bread_toasted")).end();
         // Shiitake, oyster mushrooms and their dishes (the logs' models are with their blocks); sunflower seeds, peanuts and what's
         // made from them.
         LogMushrooms.GOODS.forEach(item -> basicItem(item.get()));
@@ -402,6 +408,16 @@ public final class ModItemModelProvider extends ItemModelProvider {
     }
 
     /** An item drawn from two textures: {@code item/<name>} under {@code item/<name>_overlay}. */
+    /** A sandwich's picture: {@code bread} round the three filling stripes. */
+    private ItemModelBuilder sandwichModel(String name, String bread) {
+        return getBuilder(name)
+                .parent(new ModelFile.UncheckedModelFile("item/generated"))
+                .texture("layer0", modLoc("item/" + bread))
+                .texture("layer1", modLoc("item/sandwich_filling_1"))
+                .texture("layer2", modLoc("item/sandwich_filling_2"))
+                .texture("layer3", modLoc("item/sandwich_filling_3"));
+    }
+
     private ItemModelBuilder layered(String name) {
         return getBuilder(name)
                 .parent(new ModelFile.UncheckedModelFile("item/generated"))
