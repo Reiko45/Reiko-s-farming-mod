@@ -1,0 +1,227 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#bottom"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#seat"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        10,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#side",
+          "uv": [
+            1.0,
+            11.0,
+            15.0,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            11.0,
+            0.0,
+            15.0,
+            6.0
+          ]
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#cover"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        1,
+        10,
+        11
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lid",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "east": {
+          "texture": "#lid",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#lid",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#lid",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#lid",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "west": {
+          "texture": "#lid",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            4.0
+          ]
+        }
+      },
+      "from": [
+        11,
+        14,
+        12.5
+      ],
+      "to": [
+        12,
+        18,
+        13.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lid",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            11.5
+          ]
+        },
+        "east": {
+          "texture": "#lid",
+          "uv": [
+            2.0,
+            2.0,
+            11.5,
+            3.0
+          ]
+        },
+        "north": {
+          "texture": "#lid",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#lid",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            3.0
+          ]
+        },
+        "up": {
+          "texture": "#lid",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            11.5
+          ]
+        },
+        "west": {
+          "texture": "#lid",
+          "uv": [
+            2.0,
+            2.0,
+            11.5,
+            3.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        10,
+        1.5
+      ],
+      "to": [
+        14,
+        11,
+        11
+      ]
+    }
+  ],
+  "textures": {
+    "bottom": "minecraft:block/spruce_planks",
+    "cover": "reikosfarming:block/compost_toilet_cover",
+    "front": "reikosfarming:block/compost_toilet_front",
+    "lid": "reikosfarming:block/compost_toilet_lid",
+    "particle": "reikosfarming:block/compost_toilet_side",
+    "seat": "reikosfarming:block/compost_toilet_seat",
+    "side": "reikosfarming:block/compost_toilet_side"
+  }
+}

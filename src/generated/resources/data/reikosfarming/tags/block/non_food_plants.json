@@ -1,0 +1,56 @@
+{
+  "values": [
+    "#minecraft:saplings",
+    "#minecraft:flowers",
+    "#reikosfarming:hedges",
+    "#reikosfarming:coppice_stools",
+    "minecraft:torchflower_crop",
+    "minecraft:pitcher_crop",
+    "minecraft:bamboo",
+    "minecraft:bamboo_sapling",
+    "reikosfarming:flax_crop",
+    "reikosfarming:cotton_crop",
+    "reikosfarming:hemp_crop",
+    "reikosfarming:indigo_crop",
+    "reikosfarming:madder_crop",
+    "reikosfarming:weld_crop",
+    "reikosfarming:wildflower_sprout",
+    "reikosfarming:hawthorn_whip",
+    "reikosfarming:blackthorn_whip",
+    "reikosfarming:elder_whip",
+    "reikosfarming:dahlia_crop",
+    "reikosfarming:marigold_crop",
+    "reikosfarming:lily_crop",
+    "reikosfarming:carnation_crop",
+    "reikosfarming:delphinium_crop",
+    "reikosfarming:sweet_pea_crop",
+    {
+      "id": "pamhc2crops:pamcottoncrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamflaxcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamjutecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamkenafcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamsisalcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pampapyruscrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcandleberrycrop",
+      "required": false
+    }
+  ]
+}

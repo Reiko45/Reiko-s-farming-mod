@@ -82,6 +82,10 @@ src/main/java/io/github/reiko45/reikosfarming/
   greenhouse/                 indoor farming: the Hydroponic Tray and its water, the Greenhouse Controller and
                               its check of the greenhouse (GreenhouseScan.java)
   coldframe/                  the Cold Frame, and frost on crops in snowy biomes (Frost.java)
+  growlight/                  Grow Lights: strings of touching lights sharing a mill's power (GrowLightNetwork.java),
+                              crops growing faster under them, and crops held back where no daylight reaches
+  greywater/                  greywater: the fluid, the Kitchen Sink and Wash Tub that drain it into pipes, the
+                              Mulch Basin that waters non-food plants with it, the Compost Toilet and Humus
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
   golem/                      the Farm Golem: the mob, its work (FarmGolemWorkGoal.java) and its item
                               (client/FarmGolemModel.java, FarmGolemRenderer.java draw it and its basket)
@@ -352,6 +356,8 @@ collector can water several fields.
   Other mods' machines can also take water out of the pipes or pump it in; it goes into the tanks.
 - They carry [Compost Tea](#compost-tea) from a brewer the same way. Water and tea don't mix: a
   sprinkler takes tea from the brewers and water from the water tanks.
+- They carry [greywater](#greywater-kitchen-sink-wash-tub-and-mulch-basin) from sinks and tubs too,
+  apart from the clean water: it only goes to Mulch Basins.
 - Right-click a pipe with an empty hand to see how many tanks it reaches and how much water they hold.
 - Recipe: three copper ingots in a row (`CCC`) make 8 pipes. Unlocked by a Rain Collector or a
   Sprinkler. Breaks with a pickaxe or by hand and drops itself.
@@ -408,6 +414,55 @@ A big wooden tank on a timber trestle that stores rainwater for dry spells, and 
 - Recipes: planks round an empty middle, with an iron ingot top and bottom (`PIP` / `P P` / `PIP`),
   make a tank; logs with sticks across (`L L` / `SSS` / `L L`) make 4 stands. Unlocked by a
   Rain Collector or Irrigation Pipe. Both break with an axe.
+
+### Greywater: Kitchen Sink, Wash Tub and Mulch Basin
+
+Water used once in the kitchen or the bath, piped out to the garden to water the plants that aren't
+eaten.
+
+- **Kitchen Sink**: a cupboard with a basin and a copper tap. It fills itself with clean water (a
+  bucket's worth) from an [Irrigation Pipe](#irrigation-pipes) or a tank under or beside it, once a
+  second. Buckets, bottles and Watering Cans draw clean water from it, and a water bucket pours in.
+  With an empty hand, **wash your hands** (100 mB; it puts out flames). Hold dyed things to **wash the
+  dye out**: dyed wool, cloth, carpets and the other things the Dye Vat colours come out plain,
+  leather armour loses its dye and a banner its top pattern (250 mB).
+- **Wash Tub**: a galvanized tin tub you can see the water in. Fill it from a pipe below or beside it,
+  or with a water bucket; once it's full, right-click with an empty hand to **take a bath**: it washes
+  away a Hangover and flames and gives 5 seconds of Regeneration. Over a fire (a campfire, a brazier,
+  lava; or beside one) it steams and it's a **hot bath**: it thaws the frost and keeps you warm like a
+  hot drink (`warmthTime`).
+- The used water runs out of the drain as **greywater**: into the pipe or tank under the sink or tub
+  first, then beside it. Pipes carry it apart from clean water; with nothing to take it, it's gone
+  down the drain. Sneak and right-click with an empty hand to see how much water it holds and where
+  it drains.
+- **Mulch Basin**: a block of soil topped with wood chips, set in the ground among the plants. Pipes
+  bring it greywater (it holds 2 buckets, and darkens when wet). Every 5 seconds it keeps the
+  farmland within 3 blocks wet (`mulchBasinRadius`), and gives the trees, hedges, flowers and fibre
+  crops round it (the `reikosfarming:non_food_plants` block tag: saplings, flowers, hedges, coppice
+  stools, bamboo, flax, cotton, hemp, the dye crops and HarvestCraft's fibre crops) a 25% chance of
+  an extra growth tick (`greywaterGrowthChance`) for 5 mB each (`greywaterPerPlant`). **Food crops
+  never get greywater**: farmland under them stays as it is. A greywater bucket pours in, and
+  comparators read it.
+- Recipes: copper ingot over smooth stone either side, on three planks (` C ` / `S S` / `PPP`), make
+  a sink; iron ingots round a bucket (`I I` / `IBI`) a tub; two Coarse Dirt and a log make 2 Mulch
+  Basins.
+
+### Compost Toilet
+
+A dry toilet that turns waste into compost for the trees and flowers, with no water at all.
+
+- A wooden box seat with a lid and a bin of cover behind. Right-click with an empty hand to use it;
+  the lid then stands open until you add a **scoop of cover**: Wood Ash, leaves, grass, ferns or moss
+  carpet (the `reikosfarming:toilet_covers` item tag). A hopper or pipe above or beside it can put
+  the cover in.
+- After 8 uses (`compostToiletUses`) the chamber is full and rests for half a day
+  (`compostToiletTime`, 12,000 ticks) to turn into **4 Humus** (`compostToiletYield`). Earthworms
+  put in make it twice as fast. Take the Humus out with an empty hand, or with a hopper below it;
+  then it's ready for the next batch. Comparators read how full it is, and 15 when the Humus is ready.
+- **Humus** works like bone meal on the plants that aren't eaten (`reikosfarming:non_food_plants`):
+  saplings, hedges, flowers and fibre crops. Food crops it leaves alone.
+- Recipe: a wooden trapdoor over a composter between planks, on three planks (` T ` / `PCP` / `PPP`).
+  Breaks with an axe.
 
 ### Produce Crate
 
@@ -2008,6 +2063,33 @@ snows.
   Glass or any roof shelters them. Turn it off with `frostInColdBiomes`; tag
   `reikosfarming:frost_tender` says which crops feel it.
 - Recipe: three glass panes over planks, dirt and planks (`GGG` / `PDP`).
+
+### Grow Lights
+
+Copper lamps with a face of pink and violet lights, for growing crops underground, in a barn, or
+through the winter.
+
+- A Grow Light faces the way it's placed: hang it under a ceiling and it shines down, put it on a
+  wall and it shines out. It shines on the crops in front of it, **1 to 6 blocks away**
+  (`growLightReach`) and **2 to each side** (`growLightRadius`): a 5x5 bed under a hung light.
+- It's lit by a **Windmill** on a column of Mill Shafts above it, or a **Water Wheel** whose shafts
+  reach its side, like a [Grain Mill](#windmill-and-grain-mill). Lights that touch, in any
+  direction, make a **string** that shares the power: each mill feeding it lights **16 lights**
+  at full speed (`growLightsPerMill`; a windmill low down turns slower and lights fewer), the
+  nearest to the power first. A redstone signal switches a light off and leaves its share to the
+  others.
+- Under a lit light, a crop that fails its own roll to grow gets another 20% chance
+  (`growLightGrowthChance`), it's sheltered from frost in snowy biomes, and potted citrus,
+  bananas and other greenhouse fruit count as indoors. It gives light 15, so crops grow even where
+  it's dark.
+- **Crops shut away from the sky** (no daylight reaches them at all: underground, or in a room with
+  no windows) grow at **half pace** without a Grow Light over them (`sunlessCropGrowth`; 1 turns
+  this off). Mushrooms and truffles don't mind. The `reikosfarming:needs_sunlight` block tag says
+  which crops do.
+- Right-click with an empty hand to see how many lights the string has, how many are lit and by
+  what.
+- Recipe: three copper ingots over an amethyst shard, glowstone dust and an amethyst shard
+  (`CCC` / `AGA`) make 2. Breaks with a pickaxe.
 
 ### Greenhouse fruit: strawberries, melons, citrus and bananas
 
