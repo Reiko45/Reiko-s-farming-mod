@@ -1,0 +1,334 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_line_floor"
+      },
+      "when": {
+        "hanging": "false",
+        "low": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_line_floor_side"
+      },
+      "when": {
+        "AND": [
+          {
+            "hanging": "false",
+            "low": "false"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "east": "false",
+                "west": "false"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_line_floor_side",
+        "y": 90
+      },
+      "when": {
+        "AND": [
+          {
+            "hanging": "false",
+            "low": "false"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "north": "false",
+                "south": "false",
+                "west": "true"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_line_floor_side",
+        "y": 180
+      },
+      "when": {
+        "AND": [
+          {
+            "hanging": "false",
+            "low": "false"
+          },
+          {
+            "OR": [
+              {
+                "south": "true"
+              },
+              {
+                "east": "false",
+                "west": "false"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_line_floor_side",
+        "y": 270
+      },
+      "when": {
+        "AND": [
+          {
+            "hanging": "false",
+            "low": "false"
+          },
+          {
+            "OR": [
+              {
+                "west": "true"
+              },
+              {
+                "east": "true",
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_line_low"
+      },
+      "when": {
+        "hanging": "false",
+        "low": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_line_low_side"
+      },
+      "when": {
+        "AND": [
+          {
+            "hanging": "false",
+            "low": "true"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "east": "false",
+                "west": "false"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_line_low_side",
+        "y": 90
+      },
+      "when": {
+        "AND": [
+          {
+            "hanging": "false",
+            "low": "true"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "north": "false",
+                "south": "false",
+                "west": "true"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_line_low_side",
+        "y": 180
+      },
+      "when": {
+        "AND": [
+          {
+            "hanging": "false",
+            "low": "true"
+          },
+          {
+            "OR": [
+              {
+                "south": "true"
+              },
+              {
+                "east": "false",
+                "west": "false"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_line_low_side",
+        "y": 270
+      },
+      "when": {
+        "AND": [
+          {
+            "hanging": "false",
+            "low": "true"
+          },
+          {
+            "OR": [
+              {
+                "west": "true"
+              },
+              {
+                "east": "true",
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_line_hanging"
+      },
+      "when": {
+        "hanging": "true",
+        "low": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_line_hanging_side"
+      },
+      "when": {
+        "AND": [
+          {
+            "hanging": "true",
+            "low": "false"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "east": "false",
+                "west": "false"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_line_hanging_side",
+        "y": 90
+      },
+      "when": {
+        "AND": [
+          {
+            "hanging": "true",
+            "low": "false"
+          },
+          {
+            "OR": [
+              {
+                "east": "true"
+              },
+              {
+                "north": "false",
+                "south": "false",
+                "west": "true"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_line_hanging_side",
+        "y": 180
+      },
+      "when": {
+        "AND": [
+          {
+            "hanging": "true",
+            "low": "false"
+          },
+          {
+            "OR": [
+              {
+                "south": "true"
+              },
+              {
+                "east": "false",
+                "west": "false"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_line_hanging_side",
+        "y": 270
+      },
+      "when": {
+        "AND": [
+          {
+            "hanging": "true",
+            "low": "false"
+          },
+          {
+            "OR": [
+              {
+                "west": "true"
+              },
+              {
+                "east": "true",
+                "north": "false",
+                "south": "false"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

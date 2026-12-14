@@ -134,10 +134,10 @@ public class IrrigationPipeBlock extends Block {
 
     /**
      * Pipes join other pipes, sprinklers they can feed (beside or below them, so not one under the
-     * pipe) and any block that holds fluids, like a Rain Collector or another mod's tank.
+     * pipe), Drip Valves, and any block that holds fluids, like a Rain Collector or another mod's tank.
      */
     public static boolean connectsTo(LevelAccessor level, BlockPos pos, Direction side, BlockState neighbor) {
-        if (neighbor.getBlock() instanceof IrrigationPipeBlock) {
+        if (neighbor.getBlock() instanceof IrrigationPipeBlock || neighbor.getBlock() instanceof DripValveBlock) {
             return true;
         }
         if (neighbor.getBlock() instanceof SprinklerBlock) {

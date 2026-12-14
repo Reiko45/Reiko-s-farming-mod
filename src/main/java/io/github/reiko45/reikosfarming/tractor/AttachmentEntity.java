@@ -120,6 +120,14 @@ public abstract class AttachmentEntity extends TractorPartEntity {
      */
     public abstract double rearHitch();
 
+    /**
+     * How far behind its middle the strip it works lies, in blocks: 0 for an attachment that works the ground under it, more
+     * for one that throws something out behind it, as the Manure Spreader does.
+     */
+    protected double workBehind() {
+        return 0.0;
+    }
+
     /** Fills a new attachment with what its item held, before it's hitched: its wings, if it has them. */
     @Override
     public void loadFromItem(ItemStack stack) {
@@ -261,14 +269,15 @@ public abstract class AttachmentEntity extends TractorPartEntity {
             }
             ServerLevel level = (ServerLevel) level();
             Vec3 side = new Vec3(forward.z, 0.0, -forward.x);
+            Vec3 behind = forward.scale(-workBehind());
             double halfWidth = halfWidth();
             int steps = Math.max(1, Mth.ceil(distance / 0.5));
             LongSet seen = new LongOpenHashSet();
             int worked = 0;
             for (int step = 1; step <= steps; step++) {
                 double t = (double) step / steps;
-                double x = Mth.lerp(t, before.x, now.x);
-                double z = Mth.lerp(t, before.z, now.z);
+                double x = Mth.lerp(t, before.x, now.x) + behind.x;
+                double z = Mth.lerp(t, before.z, now.z) + behind.z;
                 for (double s = -halfWidth; s <= halfWidth + 1.0E-6; s += 0.5) {
                     BlockPos ground = BlockPos.containing(x + side.x * s, getY() - 0.5, z + side.z * s);
                     if (seen.add(ground.asLong()) && level.isLoaded(ground) && work(level, ground, driver)) {

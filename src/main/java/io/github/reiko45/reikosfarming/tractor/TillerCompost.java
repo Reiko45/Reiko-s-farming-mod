@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.tractor;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizerType;
+import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
 import io.github.reiko45.reikosfarming.fertilizer.SoilFertilizerItem;
 import io.github.reiko45.reikosfarming.fertilizer.SoilFertilizers;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
@@ -30,6 +31,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * Vermicompost and a fertilizer stack, as they do by hand, so the tiller mixes in one of each where it has both. An item
  * goes as far as a handful does when spread by hand, a 3×3 of farmland; Manure, which hasn't been rotted down into
  * Fertilizer, a third as far.
+ *
+ * <p>The {@link ManureSpreaderEntity Manure Spreader} spreads the first three (not the bagged fertilizers) the same way over
+ * the top of the soil, and its beaters shred Manure so fine that it goes as far as the rest ({@link #spreadBlocks}).
  */
 public enum TillerCompost implements StringRepresentable {
     VERMICOMPOST("vermicompost", 9, null),
@@ -68,8 +72,45 @@ public enum TillerCompost implements StringRepresentable {
     }
 
     /** Whether it feeds hungry farmland as Compost Tea does (Fertilizer and Manure), rather than going in like a bag of fertilizer. */
-    private boolean feeds() {
+    public boolean feeds() {
         return this == COMPOST || this == MANURE;
+    }
+
+    /** Whether the Manure Spreader spreads it: Vermicompost, Fertilizer and Manure, but not the bagged fertilizers. */
+    public boolean spreads() {
+        return enriches() || feeds();
+    }
+
+    /**
+     * How many blocks one item goes from a Manure Spreader: nine, Manure too, since the spreader's beaters shred it fine and
+     * throw it thin, where the tiller works it in in lumps.
+     */
+    public int spreadBlocks() {
+        return 9;
+    }
+
+    /** What the Manure Spreader spreads from {@code stack}, or null if it doesn't take it. */
+    @Nullable
+    public static TillerCompost spreadOf(ItemStack stack) {
+        TillerCompost compost = of(stack);
+        return compost != null && compost.spreads() ? compost : null;
+    }
+
+    /** Whether the Manure Spreader takes {@code stack} in its box. */
+    public static boolean isSpreadable(ItemStack stack) {
+        return spreadOf(stack) != null;
+    }
+
+    /** The item this is, for showing it: the Manure Spreader throws bits of it out behind. */
+    public ItemStack item() {
+        return switch (this) {
+            case VERMICOMPOST -> new ItemStack(Soils.VERMICOMPOST.get());
+            case COMPOST -> new ItemStack(ModRegistries.FERTILIZER.get());
+            case MANURE -> new ItemStack(Composting.MANURE.get());
+            case GROWTH_FERTILIZER -> new ItemStack(Fertilizers.item(FertilizerType.GROWTH).get());
+            case QUALITY_FERTILIZER -> new ItemStack(Fertilizers.item(FertilizerType.QUALITY).get());
+            case YIELD_FERTILIZER -> new ItemStack(Fertilizers.item(FertilizerType.YIELD).get());
+        };
     }
 
     /** What the tiller mixes in from {@code stack}, or null if it doesn't take it. */

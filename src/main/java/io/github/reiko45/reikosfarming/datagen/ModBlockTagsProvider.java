@@ -46,6 +46,8 @@ import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import io.github.reiko45.reikosfarming.dyeing.DyePlant;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import io.github.reiko45.reikosfarming.irrigation.WaterTowers;
+import io.github.reiko45.reikosfarming.irrigation.DripIrrigation;
+import io.github.reiko45.reikosfarming.tractor.ManureSpreaders;
 import net.minecraft.world.level.block.Block;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
@@ -156,6 +158,11 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.BEEHIVES).add(Bees.APIARY.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(Bees.APIARY.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(WaterTowers.TANK.get(), WaterTowers.STAND.get());
+        // Drip irrigation: the valve is copper; the line needs no tool, and farmland under it stays farmland, as under a crop.
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(DripIrrigation.VALVE.get());
+        tag(BlockTags.MAINTAINS_FARMLAND).add(DripIrrigation.LINE.get());
+        // Where the Manure Spreader's Manure and Fertilizer grow grass: grass itself, and bare dirt that greens over.
+        tag(ManureSpreaders.PASTURE).add(Blocks.GRASS_BLOCK, Blocks.DIRT);
         tag(BlockTags.MINEABLE_WITH_AXE).add(Drinks.BOTTLE_RACK.get(), Cocktails.BAR_COUNTER.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(Kegs.KEG.get(), Kegs.KEG_TAP.get());
         // Glasses stand on these even without a flat top of their own: the Keg's and the Bar Counter's tops are flat already.
