@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.caskwood.CaskWood;
 import io.github.reiko45.reikosfarming.caskwood.CaskWoods;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.drinks.Tipsiness;
 import io.github.reiko45.reikosfarming.liqueur.InfusionJarBlock;
@@ -69,9 +70,9 @@ public final class DrinksClient {
         Quality quality = CropQuality.get(stack);
         int at = lineAfter(tooltip, quality);
         FoodProperties food = stack.get(DataComponents.FOOD);
-        if (quality != null && food != null && !food.effects().isEmpty() && Config.QUALITY_DRINK_BOOST.get()) {
+        if (DrinkQuality.level(quality) > 0 && food != null && !food.effects().isEmpty() && Config.QUALITY_DRINK_BOOST.get()) {
             tooltip.add(at++, Component.translatable("tooltip.reikosfarming.drink_quality." + quality.getSerializedName())
-                    .withStyle(quality.color()));
+                    .withColor(quality.rgb()));
         }
         Item garnish = stack.get(Cocktails.GARNISH.get());
         if (garnish != null) {

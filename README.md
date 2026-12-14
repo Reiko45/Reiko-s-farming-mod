@@ -100,6 +100,8 @@ src/main/java/io/github/reiko45/reikosfarming/
                               CulturedDairy.java has buttermilk, yogurt, kefir and sour cream
   sourdough/                  the Sourdough Starter jar (StarterState.java is its feed, rise, hungry and dead
                               lifecycle), Levain and the sourdough loaves, bagels and pretzels
+  proofing/                   the Proofing Basket and the proof on risen dough; BreadQuality.java judges a
+                              batch's bronze, silver or gold from proofing, ingredients and oven heat
   pastry/                     Puff Pastry, croissants, danishes, cinnamon rolls, banana bread and the Honey Cake
   toast/                      the Toaster Rack, its toasting recipe type, toast and its toppings
                               (client/ToasterRackRenderer.java leans the bread on the rack's wires)
@@ -822,6 +824,31 @@ A starter you feed and keep alive, for loaves, bagels and pretzels.
   **Bagels**, Levain, flour and butter three **Soft Pretzels** (HarvestCraft Food Core's own Soft
   Pretzel when it's loaded). The loaves are in `c:bread` and `c:foods/bread`, so HarvestCraft's
   toast and sandwiches take them, and so does [kvass](#kombucha-and-kvass).
+- A starter keeps count of its health: each feed on time adds to it, and feeding it hungry halves
+  it. Its Levain comes out bronze from 6 (`sourdoughBronzeVigor`), silver from 12 and gold from 24.
+
+### Proofing and bread quality
+
+Dough rises before baking, and bread comes out bronze, silver or gold.
+
+- **Proofing Basket**: a coil of sugar cane or bamboo (`C C` / `CCC`). Put in up to 8 Dough or
+  Levain (`reikosfarming:proofable`) and it rises in 2 minutes (`proofingTime`), twice as fast
+  next to a lit oven, furnace or campfire beside or under it (or in a hot biome), a quarter as fast in a
+  root cellar or a snowy biome. Dough risen in the warm is **proofed in warmth**; left 6 minutes past risen
+  (`proofingOverproofTime`, 0 = never) it **over-proofs** and slumps.
+- An empty hand takes the risen dough; sneak to take it early, unrisen. You can watch it rise in
+  the basket. Hoppers fill it from any side and take out only risen dough; comparators read how far
+  it has risen (15 risen, 4 over-proofed).
+- **Oven heat**: the Bakery Oven now heats up over a minute while it burns (`ovenHeatUpTime`,
+  faster on charcoal) and cools when it goes out. A gauge under the arrow shows it. Flint and steel
+  lights an oven with fuel and keeps it stoked until it's at full heat, so it's hot when the dough
+  goes in.
+- **Bread quality** (`breadQuality`): bread baked from Dough or Levain earns points for its proof
+  (+1 proofed, +2 proofed in warmth, -1 over-proofed), for the quality of what went in (Levain from a
+  healthy starter, silver or gold butter, cheese, seeds and the like; plain flour doesn't count) and
+  for oven heat (+1 hot, +2 roaring). Loaves a Stone Hearth Oven bakes from dough earn the same
+  (+1 for a hot dome, +2 searing), and its Herb and Boule Dough rise in a basket too. 1 point is
+  bronze, 3 silver, 4 gold. Better bread fills more, like quality crops. Cakes and batter bake plain.
 
 ### Grain flours and bread styles
 

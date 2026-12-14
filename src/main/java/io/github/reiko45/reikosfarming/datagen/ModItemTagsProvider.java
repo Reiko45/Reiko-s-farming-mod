@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.hearth.Hearth;
+import io.github.reiko45.reikosfarming.proofing.Proofing;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
 import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
@@ -777,6 +779,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         hempAndBamboo();
         culturedDairyAndSourdough();
         grainsAndBreads();
+        proofing();
         pastriesToastAndSandwiches();
         fishFarming();
         butchery();
@@ -1444,6 +1447,12 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
             hcBread.add(loaf.get());
         });
         bread.add(Sourdough.BAGEL.get(), Sourdough.SOFT_PRETZEL.get(), CulturedDairy.BUTTERMILK_BISCUIT.get());
+    }
+
+    /** What rises in a Proofing Basket and makes a bake bread, for bread quality: dough (ours and HarvestCraft's), and Levain. */
+    private void proofing() {
+        // The Stone Hearth Oven's shaped doughs rise in a basket too: a boule is what a banneton is for.
+        tag(Proofing.PROOFABLE).addTag(ModTags.Items.DOUGH).add(Sourdough.LEVAIN.get(), Hearth.HERB_DOUGH.get(), Hearth.BOULE_DOUGH.get());
     }
 
     /**

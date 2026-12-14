@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "look=empty": {
+      "model": "reikosfarming:block/proofing_basket_empty"
+    },
+    "look=over": {
+      "model": "reikosfarming:block/proofing_basket_over"
+    },
+    "look=risen": {
+      "model": "reikosfarming:block/proofing_basket_risen"
+    },
+    "look=rising": {
+      "model": "reikosfarming:block/proofing_basket_rising"
+    },
+    "look=shaped": {
+      "model": "reikosfarming:block/proofing_basket_shaped"
+    }
+  }
+}

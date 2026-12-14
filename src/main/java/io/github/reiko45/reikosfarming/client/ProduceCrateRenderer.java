@@ -29,6 +29,7 @@ public class ProduceCrateRenderer implements BlockEntityRenderer<ProduceCrateBlo
     /** Width of the item on the front, in blocks. */
     private static final int GOLD_STAR = 0xD89A00;
     private static final int SILVER_STAR = 0x8C949E;
+    private static final int BRONZE_STAR = 0xA8642C;
     private static final float ITEM_SCALE = 0.45F;
     /** How far the item and the text sit in front of the face, so they do not flicker into it. */
     private static final float GAP = 0.01F;
@@ -75,11 +76,15 @@ public class ProduceCrateRenderer implements BlockEntityRenderer<ProduceCrateBlo
         pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot())); // local +Z now points out of the front
         pose.translate(0.0F, LABEL_Y + font.lineHeight * TEXT_SCALE / 2.0F, 0.5F + GAP);
         pose.scale(TEXT_SCALE, -TEXT_SCALE, TEXT_SCALE);
-        // Quality produce gets a silver or gold star before the count.
+        // Quality produce gets a bronze, silver or gold star before the count.
         Quality quality = CropQuality.get(stack);
         MutableComponent text = Component.empty();
         if (quality != null) {
-            text.append(Component.literal("\u2605 ").withColor(quality == Quality.GOLD ? GOLD_STAR : SILVER_STAR));
+            text.append(Component.literal("\u2605 ").withColor(switch (quality) {
+                case GOLD -> GOLD_STAR;
+                case SILVER -> SILVER_STAR;
+                case BRONZE -> BRONZE_STAR;
+            }));
         }
         text.append(Integer.toString(contents.count()));
         font.drawInBatch(text, -font.width(text) / 2.0F, 0.0F, TEXT_COLOR, false, pose.last().pose(), buffers,

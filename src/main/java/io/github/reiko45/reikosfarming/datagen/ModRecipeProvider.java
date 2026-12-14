@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.proofing.Proofing;
 import java.util.Map;
 import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
@@ -847,6 +848,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         culturedDairy(output);
         sourdough(output);
         grainsAndBreads(output);
+        proofingBasket(output);
         pastries(output);
         toastAndSandwiches(output);
 
@@ -3984,6 +3986,16 @@ public final class ModRecipeProvider extends RecipeProvider {
         bake(output, "pita", List.of(dough, oil), new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.PITA.get(), 2), FLATBREAD_TIME);
         bake(output, "flatbread", List.of(flour, flour, oil), new ItemStack(io.github.reiko45.reikosfarming.breadstyle.BreadStyles.FLATBREAD.get(), 4),
                 FLATBREAD_TIME);
+    }
+
+    /** The Proofing Basket: a bowl of coiled cane, sugar cane or bamboo. */
+    private static void proofingBasket(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Proofing.PROOFING_BASKET_ITEM.get())
+                .pattern("C C")
+                .pattern("CCC")
+                .define('C', Ingredient.of(Items.SUGAR_CANE, Items.BAMBOO))
+                .unlockedBy("has_dough", has(ModTags.Items.DOUGH))
+                .save(output);
     }
 
     /**
