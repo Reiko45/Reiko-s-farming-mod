@@ -54,6 +54,7 @@ import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import io.github.reiko45.reikosfarming.keg.Kegs;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.sourdough.Sourdough;
+import io.github.reiko45.reikosfarming.proofing.Proofing;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import com.google.common.collect.ImmutableSet;
@@ -820,6 +821,8 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Dairy.GOAT_CHEESE) + 1, CulturedDairy.GOODS);
         items.addAll(items.indexOf(Bakery.BAKERY_OVEN_ITEM) + 1, Sourdough.BLOCK_ITEMS);
         items.addAll(items.indexOf(Bakery.SWEET_BERRY_PIE) + 1, Sourdough.GOODS);
+        // The Proofing Basket right after the Sourdough Starter: the levain and dough rise in it before they're baked.
+        items.addAll(items.indexOf(Sourdough.STARTER_ITEM) + 1, Proofing.BLOCK_ITEMS);
         // The tractor's Manure Spreader right after the Rotary Tiller, the other attachment that feeds the soil, and the Drip Valve
         // and Drip Line right after the Water Tower, with the rest of the irrigation.
         items.add(items.indexOf(RotaryTillers.ITEM) + 1, ManureSpreaders.ITEM);
@@ -945,6 +948,7 @@ public final class ModRegistries {
         Planters.register(modEventBus);
         CulturedDairy.register(modEventBus);
         Sourdough.register(modEventBus);
+        Proofing.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

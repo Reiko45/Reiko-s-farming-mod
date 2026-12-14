@@ -72,6 +72,7 @@ import io.github.reiko45.reikosfarming.client.ProduceCrateRenderer;
 import io.github.reiko45.reikosfarming.client.DiseaseClient;
 import io.github.reiko45.reikosfarming.client.AttachmentClient;
 import io.github.reiko45.reikosfarming.client.CabWeather;
+import io.github.reiko45.reikosfarming.client.ProofingClient;
 import io.github.reiko45.reikosfarming.client.QualityClient;
 import io.github.reiko45.reikosfarming.client.SeedVaultScreen;
 import io.github.reiko45.reikosfarming.catalog.ClientCatalog;
@@ -130,9 +131,10 @@ public final class ReikosFarmingClient {
         WoodlotClient.register(modEventBus);
         // Compost Tea: water's textures, tinted brown.
         modEventBus.addListener(ReikosFarmingClient::registerClientExtensions);
-        // Silver and gold stars on quality produce, and a tooltip line.
+        // Bronze, silver and gold stars on quality produce, and a tooltip line; and how well dough proofed.
         modEventBus.addListener(QualityClient::registerDecorations);
         NeoForge.EVENT_BUS.addListener(QualityClient::onTooltip);
+        NeoForge.EVENT_BUS.addListener(ProofingClient::onTooltip);
         // Spores and bugs on sick crops.
         modEventBus.addListener(DiseaseClient::registerParticles);
         NeoForge.EVENT_BUS.addListener(DiseaseClient::onClientTick);

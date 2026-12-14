@@ -541,6 +541,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         flowerFrame();
         // Coppice stools, Firewood piles, the Charcoal Kiln and the Charcoal Brazier.
         WoodlotModels.generate(this);
+        ProofingModels.generate(this);
         quailCage();
         windowBoxes();
         planters();

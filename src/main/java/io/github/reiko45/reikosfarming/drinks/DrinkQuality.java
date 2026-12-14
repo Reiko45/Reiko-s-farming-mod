@@ -50,9 +50,19 @@ public final class DrinkQuality {
                 || item == Spirits.MOLASSES_WASH.get() || item == Spirits.AGAVE_WASH.get() || item == GrainSpirits.SORGHUM_MASH.get();
     }
 
-    /** 0 for plain, 1 for silver, 2 for gold. */
+    /**
+     * 0 for plain, 1 for silver, 2 for gold. Bronze, the baker's step below silver, counts as plain for drinks: a bronze loaf
+     * ferments into plain kvass, and a bronze drink is no stronger.
+     */
     public static int level(@Nullable Quality quality) {
-        return quality == null ? 0 : quality.ordinal() + 1;
+        if (quality == null) {
+            return 0;
+        }
+        return switch (quality) {
+            case BRONZE -> 0;
+            case SILVER -> 1;
+            case GOLD -> 2;
+        };
     }
 
     /** {@link #level} of what {@code stack} is. */
@@ -66,7 +76,7 @@ public final class DrinkQuality {
         if (level <= 0) {
             return null;
         }
-        return Quality.values()[Math.min(level, Quality.values().length) - 1];
+        return level == 1 ? Quality.SILVER : Quality.GOLD;
     }
 
     /** The quality saved as {@code name} ("silver", "gold"), or null for anything else (plain). */
@@ -139,7 +149,7 @@ public final class DrinkQuality {
     public static boolean boost(LivingEntity drinker, ItemStack drink) {
         Quality quality = CropQuality.get(drink);
         FoodProperties food = drink.get(DataComponents.FOOD);
-        if (quality == null || food == null || food.effects().isEmpty() || !Config.QUALITY_DRINK_BOOST.get()) {
+        if (level(quality) <= 0 || food == null || food.effects().isEmpty() || !Config.QUALITY_DRINK_BOOST.get()) {
             return false;
         }
         boolean boosted = false;
@@ -156,6 +166,9 @@ public final class DrinkQuality {
 
     /** {@code base} as a {@code quality} drink gives it: half as long again for silver, twice as long and a level up for gold. */
     public static MobEffectInstance boosted(MobEffectInstance base, Quality quality) {
+        if (level(quality) <= 0) {
+            return base; // bronze is no stronger
+        }
         boolean gold = quality == Quality.GOLD;
         int duration = base.isInfiniteDuration() || base.getDuration() <= 1 ? base.getDuration()
                 : Math.round(base.getDuration() * (gold ? GOLD_DURATION : SILVER_DURATION));

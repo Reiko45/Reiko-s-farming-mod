@@ -1328,6 +1328,43 @@ public final class Config {
                     "0 turns that off.")
             .defineInRange("sourdoughEstablishedFeedings", 10, 0, 10000);
 
+    public static final ModConfigSpec.IntValue SOURDOUGH_BRONZE_VIGOR = BUILDER
+            .comment("Vigor at which a Sourdough Starter's levain comes out bronze quality, for better bread. A starter gains one vigor",
+                    "for every feed on time (the first mixing counts) and loses half of it when it's fed after going hungry. 0 turns",
+                    "bronze levain off.")
+            .defineInRange("sourdoughBronzeVigor", 6, 0, 1000);
+
+    public static final ModConfigSpec.IntValue SOURDOUGH_SILVER_VIGOR = BUILDER
+            .comment("Vigor at which a Sourdough Starter's levain comes out silver quality. 0 turns silver levain off.")
+            .defineInRange("sourdoughSilverVigor", 12, 0, 1000);
+
+    public static final ModConfigSpec.IntValue SOURDOUGH_GOLD_VIGOR = BUILDER
+            .comment("Vigor at which a Sourdough Starter's levain comes out gold quality. 0 turns gold levain off.")
+            .defineInRange("sourdoughGoldVigor", 24, 0, 1000);
+
+    public static final ModConfigSpec.IntValue PROOFING_TIME = BUILDER
+            .comment("Ticks dough (or levain) takes to rise in a Proofing Basket. It rises twice as fast somewhere warm (with a lit",
+                    "Bakery Oven, furnace, campfire or the like right beside or under the basket, or in a hot biome), and comes out",
+                    "proofed in warmth, which bakes better bread. In a root cellar or a snowy biome it rises at a quarter speed.")
+            .defineInRange("proofingTime", 2400, 20, 240000);
+
+    public static final ModConfigSpec.IntValue PROOFING_OVERPROOF_TIME = BUILDER
+            .comment("Ticks risen dough can be left in a Proofing Basket before it over-proofs: it sags, and bakes worse bread.",
+                    "Warmth hurries this too. 0 means it never over-proofs.")
+            .defineInRange("proofingOverproofTime", 7200, 0, 2400000);
+
+    public static final ModConfigSpec.BooleanValue BREAD_QUALITY = BUILDER
+            .comment("Whether bread and everything else a Bakery Oven bakes from dough or levain comes out bronze, silver or gold,",
+                    "from how well the dough was proofed, the quality of what went in (levain from a strong starter, eggs, milk,",
+                    "cheese...) and how hot the oven was.")
+            .define("breadQuality", true);
+
+    public static final ModConfigSpec.IntValue OVEN_HEAT_UP_TIME = BUILDER
+            .comment("Ticks of fire a Bakery Oven takes to heat right through, from cold. Charcoal and the other hot fuels heat it twice",
+                    "as fast. A batch that goes into an oven at least half hot bakes better bread, and better again when it's hot",
+                    "right through. Out of fire it cools at a quarter of the speed.")
+            .defineInRange("ovenHeatUpTime", 1200, 20, 32000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

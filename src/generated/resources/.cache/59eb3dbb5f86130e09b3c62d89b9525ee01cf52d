@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T13:02:08.990362459	Loot Tables
+// 1.21.1	2026-12-14T14:59:08.337466295	Loot Tables
 bdf03d2be07707ff8eeb8d9ea26f763edea9c8d8 data/reikosfarming/loot_table/blocks/acacia_coppice_stool.json
 14277aeecb51cb56738c0190383bf947b48df81b data/reikosfarming/loot_table/blocks/acacia_pantry_shelf.json
 b42bb7559433383e2917de3f17272eb1e9945825 data/reikosfarming/loot_table/blocks/acacia_planter.json
@@ -166,6 +166,7 @@ ea75b681f9ad9d7fffb6e564ed72397e6fd94672 data/reikosfarming/loot_table/blocks/po
 c370f017d9fdb34981b1bb2eedc5d5fa9d62437f data/reikosfarming/loot_table/blocks/potted_heather.json
 f49d94c5f9914c850a6669e93c43761512572020 data/reikosfarming/loot_table/blocks/potted_lavender.json
 e5f0414aeb91ddffaf8c73e794ba7b64891a5edc data/reikosfarming/loot_table/blocks/produce_crate.json
+263f82992f6323e2f28310d5499737d3b1938c65 data/reikosfarming/loot_table/blocks/proofing_basket.json
 f813a76c98349bd37e2561549abd2b2bf3c5fd95 data/reikosfarming/loot_table/blocks/quail_cage.json
 9264b2fe6033af0d6e606a56105877f5c7ba785f data/reikosfarming/loot_table/blocks/rabbit_hutch.json
 540953986c494dc160db52e7a53de3a4e94b3316 data/reikosfarming/loot_table/blocks/rag_rug.json

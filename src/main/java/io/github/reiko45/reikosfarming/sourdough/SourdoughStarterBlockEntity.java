@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.sourdough;
 
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
+import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -82,9 +83,15 @@ public class SourdoughStarterBlockEntity extends BlockEntity {
         if (!state.canScoop()) {
             return ItemStack.EMPTY;
         }
+        ItemStack levain = levain(1);
         state = state.scooped();
         changed();
-        return new ItemStack(Sourdough.LEVAIN.get());
+        return levain;
+    }
+
+    /** {@code count} scoops of the levain it gives now: bronze, silver or gold from a strong starter (see {@link StarterState#vigor}). */
+    public ItemStack levain(int count) {
+        return DrinkQuality.withQuality(new ItemStack(Sourdough.LEVAIN.get(), count), state.levainQuality());
     }
 
     /** Lets {@code ticks} pass, at a quarter speed if it's {@code cold}. */
@@ -174,7 +181,7 @@ public class SourdoughStarterBlockEntity extends BlockEntity {
 
         @Override
         public ItemStack getStackInSlot(int slot) {
-            return slot == 1 && state.scoopsLeft() > 0 ? new ItemStack(Sourdough.LEVAIN.get(), state.scoopsLeft()) : ItemStack.EMPTY;
+            return slot == 1 && state.scoopsLeft() > 0 ? levain(state.scoopsLeft()) : ItemStack.EMPTY;
         }
 
         @Override
@@ -193,7 +200,7 @@ public class SourdoughStarterBlockEntity extends BlockEntity {
             if (slot != 1 || amount <= 0 || !state.canScoop()) {
                 return ItemStack.EMPTY;
             }
-            return simulate ? new ItemStack(Sourdough.LEVAIN.get()) : scoop();
+            return simulate ? levain(1) : scoop();
         }
 
         @Override

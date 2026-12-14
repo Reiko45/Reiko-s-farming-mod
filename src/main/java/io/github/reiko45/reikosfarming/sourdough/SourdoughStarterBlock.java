@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.sourdough;
 
 import com.mojang.serialization.MapCodec;
+import io.github.reiko45.reikosfarming.quality.Quality;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -43,6 +44,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *       the last, before it wakes; after that each feed makes it rise and dome up, bubbly.</li>
  *   <li>Risen, right-click with an empty hand to take a scoop of Levain, for sourdough loaves, bagels and pretzels in the Bakery
  *       Oven. An established starter (fed {@code sourdoughEstablishedFeedings} times) gives two scoops a rise.</li>
+ *   <li>Every feed on time makes it stronger, and a strong starter's levain comes out bronze, then silver, then gold (see
+ *       {@link StarterState#levainQuality}). Feeding one that went hungry costs it half its strength.</li>
  *   <li>Left a day it goes hungry, with grey hooch on top: a feed brings it back. Left {@code sourdoughNeglectDays} it goes
  *       moldy and dies; break the jar to get the glass jar back. Kept in a root cellar or a snowy biome, it gets hungry four
  *       times as slowly.</li>
@@ -177,6 +180,11 @@ public class SourdoughStarterBlock extends BaseEntityBlock {
         };
         if (!state.dead()) {
             status.append(Component.translatable(state.established() ? KEY + "status.established" : KEY + "status.fed_times", state.feedings()));
+            Quality levain = state.levainQuality();
+            if (levain != null && state.awake()) {
+                status.append(Component.translatable(KEY + "status.levain_quality", Component.translatable(levain.translationKey())
+                        .withColor(levain.rgb())));
+            }
             if (starter.isCold()) {
                 status.append(Component.translatable(KEY + "status.cold"));
             }

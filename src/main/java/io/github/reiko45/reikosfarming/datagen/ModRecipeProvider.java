@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.proofing.Proofing;
 import java.util.Map;
 import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
@@ -839,6 +840,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         woodlot(output);
         culturedDairy(output);
         sourdough(output);
+        proofingBasket(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -3903,6 +3905,16 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(Smokehouse.SMOKED_SALMON.get())
                 .requires(CulturedDairy.SOUR_CREAM.get())
                 .unlockedBy("has_bagel", has(Sourdough.BAGEL.get()))
+                .save(output);
+    }
+
+    /** The Proofing Basket: a bowl of coiled cane, sugar cane or bamboo. */
+    private static void proofingBasket(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Proofing.PROOFING_BASKET_ITEM.get())
+                .pattern("C C")
+                .pattern("CCC")
+                .define('C', Ingredient.of(Items.SUGAR_CANE, Items.BAMBOO))
+                .unlockedBy("has_dough", has(ModTags.Items.DOUGH))
                 .save(output);
     }
 

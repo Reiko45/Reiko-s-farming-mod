@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.sourdough;
 
+import io.github.reiko45.reikosfarming.quality.Quality;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -23,6 +24,11 @@ public class SourdoughStarterItem extends BlockItem {
         if (!state.dead()) {
             tooltip.add(Component.translatable(state.established() ? KEY + "tooltip.established" : KEY + "tooltip.fed_times", state.feedings())
                     .withStyle(ChatFormatting.GRAY));
+            Quality levain = state.levainQuality();
+            if (levain != null && state.awake()) {
+                tooltip.add(Component.translatable(KEY + "tooltip.levain_quality", Component.translatable(levain.translationKey()))
+                        .withColor(levain.rgb()));
+            }
         }
         tooltip.add(Component.translatable(KEY + "hint").withStyle(ChatFormatting.GRAY));
     }

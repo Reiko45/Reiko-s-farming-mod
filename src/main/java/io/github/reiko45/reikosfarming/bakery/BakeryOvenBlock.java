@@ -13,12 +13,15 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -38,12 +41,16 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.ItemAbility;
 
 /**
  * A wood-fired brick oven: a domed brick hearth on a stone plinth, with an arched mouth at the front and a chimney at the
  * back. Right-click to open it: ingredients go in the grid on the left, fuel in the firebox, and whole batches of bread, pies
  * and cakes come out on the shelves on the right. Sneak and right-click with an empty hand to take everything off the shelves
- * at once. Hoppers put ingredients in from above and fuel from the sides, and take the baked goods out from below.
+ * at once. Hoppers put ingredients in from above and fuel from the sides, and take the baked goods out from below. Light it
+ * with flint and steel (or a fire charge) to heat it up before the first batch goes in: bread baked in a hot oven comes out
+ * better.
  */
 public class BakeryOvenBlock extends BaseEntityBlock {
     public static final MapCodec<BakeryOvenBlock> CODEC = simpleCodec(BakeryOvenBlock::new);
@@ -105,6 +112,41 @@ public class BakeryOvenBlock extends BaseEntityBlock {
         return level.isClientSide() ? null : createTickerHelper(type, Bakery.BAKERY_OVEN_BLOCK_ENTITY.get(), BakeryOvenBlockEntity::serverTick);
     }
 
+    // --- Lighting it by hand to heat it up: flint and steel, fire charges and dispensers all light blocks through this
+
+    @Nullable
+    @Override
+    public BlockState getToolModifiedState(BlockState state, UseOnContext context, ItemAbility itemAbility, boolean simulate) {
+        if (itemAbility == ItemAbilities.FIRESTARTER_LIGHT && context.getItemInHand().canPerformAction(itemAbility)) {
+            if (!(context.getLevel().getBlockEntity(context.getClickedPos()) instanceof BakeryOvenBlockEntity oven) || !oven.canLightByHand()) {
+                return null;
+            }
+            if (!simulate && !context.getLevel().isClientSide()) {
+                oven.lightByHand();
+                if (context.getPlayer() != null) {
+                    context.getPlayer().displayClientMessage(Component.translatable("block.reikosfarming.bakery_oven.preheating"), true);
+                }
+            }
+            return state.setValue(LIT, true);
+        }
+        return super.getToolModifiedState(state, context, itemAbility, simulate);
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+            InteractionHand hand, BlockHitResult hit) {
+        if (!stack.canPerformAction(ItemAbilities.FIRESTARTER_LIGHT) || !(level.getBlockEntity(pos) instanceof BakeryOvenBlockEntity oven)) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION; // see useWithoutItem
+        }
+        if (oven.canLightByHand()) {
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION; // the flint and steel lights it
+        }
+        if (!level.isClientSide()) {
+            player.displayClientMessage(Component.translatable("block.reikosfarming.bakery_oven.no_fuel_to_light"), true);
+        }
+        return ItemInteractionResult.sidedSuccess(level.isClientSide());
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof BakeryOvenBlockEntity oven)) {
@@ -116,7 +158,8 @@ public class BakeryOvenBlock extends BaseEntityBlock {
         if (player.isSecondaryUseActive() && player.getMainHandItem().isEmpty()) {
             List<ItemStack> taken = oven.takeBaked();
             if (taken.isEmpty()) {
-                player.displayClientMessage(oven.describe(), true);
+                player.displayClientMessage(oven.getHeat() > 0 ? oven.describe().copy().append(Component.translatable(
+                        "container.reikosfarming.bakery_oven.heat_line", oven.heatName())) : oven.describe(), true);
             } else {
                 taken.forEach(stack -> player.getInventory().placeItemBackInInventory(stack));
                 level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6F, 1.0F);
