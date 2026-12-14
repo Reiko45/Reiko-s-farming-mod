@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.proofing.Proofing;
 import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
@@ -159,6 +160,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         // The Apiary is a beehive: bees fly home to it and fill it with honey.
         tag(BlockTags.BEEHIVES).add(Bees.APIARY.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(Bees.APIARY.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Proofing.PROOFING_BASKET.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(WaterTowers.TANK.get(), WaterTowers.STAND.get());
         // Drip irrigation: the valve is copper; the line needs no tool, and farmland under it stays farmland, as under a crop.
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(DripIrrigation.VALVE.get());

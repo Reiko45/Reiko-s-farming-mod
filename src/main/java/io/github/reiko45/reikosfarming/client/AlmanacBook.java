@@ -182,6 +182,10 @@ public final class AlmanacBook {
         // Cultured dairy right after the Cheese Press, and the Sourdough Starter right after the Bakery Oven it bakes in.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.cheese_press")) + 1, Component.translatable(KEY + "tools.cultured_dairy"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bakery_oven")) + 1, Component.translatable(KEY + "tools.sourdough"));
+        // The Proofing Basket and bread quality right after the Sourdough Starter: its levain rises in the basket, and a strong
+        // starter's levain bakes better bread.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.sourdough")) + 1,
+                List.of(Component.translatable(KEY + "tools.proofing_basket"), Component.translatable(KEY + "tools.bread_quality")));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.root_cellar")) + 1, Component.translatable(KEY + "tools.pantry_shelf"));
         // The Seed Drill right before the tractor's Plow: the hand-pushed way to sow rows before there's a tractor. The Farm
         // Ledger last: it keeps account of all of it.

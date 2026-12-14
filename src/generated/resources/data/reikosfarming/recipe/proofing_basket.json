@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": [
+      {
+        "item": "minecraft:sugar_cane"
+      },
+      {
+        "item": "minecraft:bamboo"
+      }
+    ]
+  },
+  "pattern": [
+    "C C",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:proofing_basket"
+  }
+}

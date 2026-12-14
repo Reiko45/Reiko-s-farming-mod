@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.bakery;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.proofing.BreadQuality;
 import io.github.reiko45.reikosfarming.woodlot.HotFires;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,8 +41,9 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * <p>When what's in the ingredient slots makes something (see {@link OvenRecipes}) and there's a fire, the oven takes a whole
  * batch at once (as many sets of ingredients as it holds, up to {@code ovenBatchSize}, and as many as its shelves have room
  * for) and bakes it for the recipe's time. The batch goes on the shelves when it's done, and the next one goes in. Wood,
- * charcoal and the other furnace fuels burn in the firebox, only while there's something to bake; with no fire the batch
- * waits, and nothing is lost.
+ * charcoal and the other furnace fuels burn in the firebox, only while there's something to bake (or, lit by hand, until it's
+ * hot right through); with no fire the batch waits, and nothing is lost. The oven heats as its fire burns and cools slowly
+ * when it's out, and bread that goes into a hot oven bakes better (see {@link BreadQuality}).
  */
 public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
     public static final int INGREDIENT_SLOTS = 9;
@@ -58,7 +60,9 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
     public static final int DATA_ITEM = 4;
     public static final int DATA_COUNT = 5;
     public static final int DATA_STATUS = 6;
-    public static final int DATA_SIZE = 7;
+    /** How hot the oven is, in thousandths of its full heat. */
+    public static final int DATA_HEAT = 7;
+    public static final int DATA_SIZE = 8;
 
     /** What the oven is doing, for its screen. */
     public enum Status {
@@ -122,6 +126,11 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
     private int burnDuration;
     /** Whether the fuel burning now is charcoal, which bakes faster (see {@link HotFires}). */
     private boolean hotFire;
+    /** How hot the oven is, from 0 (cold) to {@link #maxHeat}: it heats while the fire burns and cools slowly when it's out. */
+    private int heat;
+    /** Whether it was lit by hand to heat up: it feeds its own fire until it's hot right through. */
+    private boolean preheating;
+    private int coolClock;
     /** What the next batch would be, worked out when the ingredients change. */
     private ItemStack next = ItemStack.EMPTY;
     private Status status = Status.EMPTY;
@@ -141,6 +150,7 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
                 }
                 case DATA_COUNT -> shownItem().getCount();
                 case DATA_STATUS -> status.ordinal();
+                case DATA_HEAT -> Math.round(heatFraction() * 1000.0F);
                 default -> 0;
             };
         }
@@ -203,6 +213,36 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
         return status;
     }
 
+    /** Ticks of fire it takes to heat right through, from cold ({@code ovenHeatUpTime}). */
+    public static int maxHeat() {
+        return Math.max(1, Config.OVEN_HEAT_UP_TIME.get());
+    }
+
+    public int getHeat() {
+        return heat;
+    }
+
+    /** How hot it is, from 0 (cold) to 1 (hot right through). */
+    public float heatFraction() {
+        return Math.min(1.0F, (float) heat / maxHeat());
+    }
+
+    /** Sets how hot it is, as a test might. */
+    public void setHeat(int heat) {
+        this.heat = Math.clamp(heat, 0, maxHeat());
+        setChanged();
+    }
+
+    public boolean isPreheating() {
+        return preheating;
+    }
+
+    /** How hot it is in words, for players: cold, warm, hot or roaring. */
+    public Component heatName() {
+        BreadQuality.Heat heatNow = BreadQuality.Heat.of(heatFraction());
+        return Component.translatable(heatNow.translationKey());
+    }
+
     /** What's baking, with how many; or else what the next batch would be. */
     public ItemStack shownItem() {
         return isBaking() ? bakingResult() : next;
@@ -257,6 +297,10 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
         if (burnTime > 0) {
             burnTime--;
         }
+        if (!isBaking() && preheating && burnTime <= 0 && heat < maxHeat()) {
+            lightFire(); // lit by hand: it keeps its fire going until it's hot right through
+        }
+        updateHeat();
         if (!isBaking() && contentsChanged) {
             startBatch();
         }
@@ -284,9 +328,47 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
         }
     }
 
+    /** The oven heats while its fire burns (twice as fast on a hot fuel like charcoal), and cools at a quarter of that when it's out. */
+    private void updateHeat() {
+        int max = maxHeat();
+        if (isLit()) {
+            heat = Math.min(max, heat + (hotFire ? 2 : 1));
+            coolClock = 0;
+        } else if (heat > 0 && ++coolClock >= 4) {
+            coolClock = 0;
+            heat--;
+        }
+        if (preheating && (heat >= max || !isLit() && !isFuel(items.getStackInSlot(FUEL)))) {
+            preheating = false;
+        }
+    }
+
+    /** Whether it can be lit by hand now: it's lit already, or there's fuel in the firebox. */
+    public boolean canLightByHand() {
+        return isLit() || isFuel(items.getStackInSlot(FUEL));
+    }
+
+    /**
+     * Lit by hand, with flint and steel or a fire charge, to heat it up before the first batch goes in: it burns its fuel until
+     * it's hot right through. Returns whether it's lit.
+     */
+    public boolean lightByHand() {
+        if (!isLit() && !lightFire()) {
+            return false;
+        }
+        preheating = heat < maxHeat();
+        BlockState state = getBlockState();
+        if (level != null && state.hasProperty(BakeryOvenBlock.LIT) && !state.getValue(BakeryOvenBlock.LIT)) {
+            level.setBlock(worldPosition, state.setValue(BakeryOvenBlock.LIT, true), Block.UPDATE_ALL);
+        }
+        setChanged();
+        return true;
+    }
+
     /**
      * Puts the next batch in, if what's in the ingredient slots makes something, there's room on the shelves and there's a fire
-     * or fuel for one. Works out what the next batch would be either way, for the screen.
+     * or fuel for one. Works out what the next batch would be either way, for the screen. Bread comes out bronze, silver or gold
+     * from its proofing, its ingredients and the oven's heat as it goes in (see {@link BreadQuality}).
      */
     void startBatch() {
         contentsChanged = false;
@@ -303,19 +385,20 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
             return;
         }
         OvenRecipes.Match match = found.get();
+        ItemStack result = BreadQuality.bake(match.bake().result(), judge(match, slots));
         // The most batches whose baked goods (and the buckets they leave) fit on the shelves.
         int batches = match.batches();
-        List<ItemStack> goods = goods(match, slots, batches);
+        List<ItemStack> goods = goods(match, result, slots, batches);
         while (batches > 0 && !fitsOnShelves(goods)) {
             batches--;
-            goods = goods(match, slots, batches);
+            goods = goods(match, result, slots, batches);
         }
         if (batches <= 0) {
-            next = match.bake().result().copyWithCount(match.bake().result().getCount() * match.batches());
+            next = result.copyWithCount(result.getCount() * match.batches());
             status = Status.FULL;
             return;
         }
-        next = match.bake().result().copyWithCount(match.bake().result().getCount() * batches);
+        next = result.copyWithCount(result.getCount() * batches);
         if (burnTime <= 0 && !isFuel(items.getStackInSlot(FUEL))) {
             status = Status.NO_FUEL;
             return;
@@ -344,13 +427,30 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
         sync();
     }
 
-    /** The baked goods of {@code batches} batches of {@code match}, split into stacks, then the buckets and bottles they leave. */
-    private static List<ItemStack> goods(OvenRecipes.Match match, List<ItemStack> slots, int batches) {
+    /** How the batch {@code match} would make from {@code slots} would come out, from what goes in and how hot the oven is now. */
+    public BreadQuality.Judgement judge(OvenRecipes.Match match, List<ItemStack> slots) {
+        if (!BreadQuality.enabled()) {
+            return BreadQuality.Judgement.PLAIN;
+        }
+        List<ItemStack> used = new ArrayList<>();
+        for (int slot = 0; slot < match.uses().length && slot < slots.size(); slot++) {
+            if (match.uses()[slot] > 0) {
+                used.add(slots.get(slot).copyWithCount(match.uses()[slot]));
+            }
+        }
+        return BreadQuality.judge(used, heatFraction());
+    }
+
+    /**
+     * The baked goods of {@code batches} batches of {@code match}, each {@code result} (its recipe's result, with the batch's
+     * quality), split into stacks, then the buckets and bottles they leave.
+     */
+    private static List<ItemStack> goods(OvenRecipes.Match match, ItemStack result, List<ItemStack> slots, int batches) {
         List<ItemStack> goods = new ArrayList<>();
         if (batches <= 0) {
             return goods;
         }
-        addSplit(goods, match.bake().result(), match.bake().result().getCount() * batches);
+        addSplit(goods, result, result.getCount() * batches);
         for (ItemStack left : OvenRecipes.leftovers(match, slots)) {
             addSplit(goods, left, left.getCount() * batches);
         }
@@ -524,6 +624,8 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
         tag.putInt("BurnTime", burnTime);
         tag.putInt("BurnDuration", burnDuration);
         tag.putBoolean("HotFire", hotFire);
+        tag.putInt("Heat", heat);
+        tag.putBoolean("Preheating", preheating);
     }
 
     @Override
@@ -537,6 +639,8 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
         burnTime = tag.getInt("BurnTime");
         burnDuration = tag.getInt("BurnDuration");
         hotFire = tag.getBoolean("HotFire");
+        heat = tag.getInt("Heat");
+        preheating = tag.getBoolean("Preheating");
         contentsChanged = true;
     }
 

@@ -92,6 +92,7 @@ import net.minecraft.core.Holder;
 import io.github.reiko45.reikosfarming.icehouse.IceHouse;
 import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.sourdough.Sourdough;
+import io.github.reiko45.reikosfarming.proofing.Proofing;
 import io.github.reiko45.reikosfarming.sourdough.SourdoughStarterBlock;
 import io.github.reiko45.reikosfarming.sourdough.StarterState;
 import io.github.reiko45.reikosfarming.pantry.Pantry;
@@ -263,6 +264,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                                 .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
                                         .include(Sourdough.STARTER_STATE.get())
                                         .include(DataComponents.CUSTOM_NAME)))))));
+        // A Proofing Basket drops itself and spills its dough (see ProofingBasketBlock.onRemove).
+        dropSelf(Proofing.PROOFING_BASKET.get());
         TeaAndCoffee.bushes().forEach(bush -> dropOther(bush, bush.kind().cutting()));
         // A mulberry bush gives its cutting back, and a ripe one some of what was on it too (see MulberryBushBlock). The
         // Silkworm Tray and the Tofu Press drop themselves and spill what's on and in them (see their onRemove). Soybeans

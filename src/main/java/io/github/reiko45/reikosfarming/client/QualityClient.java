@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.client;
 import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.quality.Quality;
+import io.github.reiko45.reikosfarming.sourdough.Sourdough;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.component.DataComponents;
@@ -15,7 +16,7 @@ import net.neoforged.neoforge.client.IItemDecorator;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
-/** Shows crop quality: a small silver or gold star on the item, and a line in its tooltip. */
+/** Shows quality: a small bronze, silver or gold star on the item, and a line in its tooltip. */
 public final class QualityClient {
     private static final int STAR_SIZE = 8;
 
@@ -26,11 +27,13 @@ public final class QualityClient {
 
     /**
      * Every food can come out of a crop with quality, so every food gets the star decorator, and so does every milk
-     * bucket (happy animals give silver or gold quality milk) and the mash that silver and gold fruit ferments into.
+     * bucket (happy animals give silver or gold quality milk), the mash that silver and gold fruit ferments into, and the
+     * levain a strong sourdough starter gives.
      */
     public static void registerDecorations(RegisterItemDecorationsEvent event) {
         for (Item item : BuiltInRegistries.ITEM) {
-            if (item.components().has(DataComponents.FOOD) || item instanceof MilkBucketItem || DrinkQuality.carriesQuality(item)) {
+            if (item.components().has(DataComponents.FOOD) || item instanceof MilkBucketItem || DrinkQuality.carriesQuality(item)
+                    || item == Sourdough.LEVAIN.get()) {
                 event.register(item, STAR);
             }
         }
@@ -51,7 +54,7 @@ public final class QualityClient {
     public static void onTooltip(ItemTooltipEvent event) {
         Quality quality = CropQuality.get(event.getItemStack());
         if (quality != null && !event.getToolTip().isEmpty()) {
-            event.getToolTip().add(1, Component.translatable(quality.translationKey()).withStyle(quality.color()));
+            event.getToolTip().add(1, Component.translatable(quality.translationKey()).withColor(quality.rgb()));
         }
     }
 }
