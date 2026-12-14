@@ -4613,7 +4613,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         parts.part().modelFile(body).addModel().end();
         parts.part().modelFile(lever).addModel().condition(DripValveBlock.POWERED, false).end();
         parts.part().modelFile(lever).rotationY(90).addModel().condition(DripValveBlock.POWERED, true).end();
-        for (Direction side : DripValveBlock.PORTS.keySet()) {
+        for (Direction side : Direction.Plane.HORIZONTAL) { // a fixed order: PORTS is a Map.of, whose order changes from run to run
             var port = DripValveBlock.PORTS.get(side);
             int turn = yRotation(side);
             parts.part().modelFile(pipeSide).rotationY(turn).addModel().condition(port, DripValveBlock.Port.PIPE).end();

@@ -24,6 +24,30 @@
     },
     {
       "apply": {
+        "model": "reikosfarming:block/irrigation_pipe_side"
+      },
+      "when": {
+        "north": "pipe"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_valve_outlet"
+      },
+      "when": {
+        "north": "line"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_valve_hanging_outlet"
+      },
+      "when": {
+        "north": "hanging_line"
+      }
+    },
+    {
+      "apply": {
         "model": "reikosfarming:block/irrigation_pipe_side",
         "y": 90
       },
@@ -47,33 +71,6 @@
       },
       "when": {
         "east": "hanging_line"
-      }
-    },
-    {
-      "apply": {
-        "model": "reikosfarming:block/irrigation_pipe_side",
-        "y": 270
-      },
-      "when": {
-        "west": "pipe"
-      }
-    },
-    {
-      "apply": {
-        "model": "reikosfarming:block/drip_valve_outlet",
-        "y": 270
-      },
-      "when": {
-        "west": "line"
-      }
-    },
-    {
-      "apply": {
-        "model": "reikosfarming:block/drip_valve_hanging_outlet",
-        "y": 270
-      },
-      "when": {
-        "west": "hanging_line"
       }
     },
     {
@@ -105,26 +102,29 @@
     },
     {
       "apply": {
-        "model": "reikosfarming:block/irrigation_pipe_side"
+        "model": "reikosfarming:block/irrigation_pipe_side",
+        "y": 270
       },
       "when": {
-        "north": "pipe"
+        "west": "pipe"
       }
     },
     {
       "apply": {
-        "model": "reikosfarming:block/drip_valve_outlet"
+        "model": "reikosfarming:block/drip_valve_outlet",
+        "y": 270
       },
       "when": {
-        "north": "line"
+        "west": "line"
       }
     },
     {
       "apply": {
-        "model": "reikosfarming:block/drip_valve_hanging_outlet"
+        "model": "reikosfarming:block/drip_valve_hanging_outlet",
+        "y": 270
       },
       "when": {
-        "north": "hanging_line"
+        "west": "hanging_line"
       }
     },
     {
