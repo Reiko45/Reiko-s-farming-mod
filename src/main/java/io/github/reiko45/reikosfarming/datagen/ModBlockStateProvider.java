@@ -4738,12 +4738,12 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .texture("particle", modLoc("block/banana_plant_heart"))
                 .texture("heart", modLoc("block/banana_plant_heart"))
                 .renderType("cutout");
-        flower.element().from(9, 12, 7).to(11, 16, 9)
+        flower.element().from(9, 11.5F, 6.5F).to(12, 15.5F, 9.5F)
                 .allFaces((side, face) -> {
                     if (side.getAxis() == Direction.Axis.Y) {
-                        face.texture("#heart").uvs(2, 0, 4, 2);
+                        face.texture("#heart").uvs(4, 0, 7, 3);
                     } else {
-                        face.texture("#heart").uvs(0, 0, 2, 4);
+                        face.texture("#heart").uvs(0, 0, 3, 4);
                     }
                 })
                 .end();
@@ -4752,17 +4752,17 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .texture("bunch", modLoc("block/banana_plant_bunch"))
                 .texture("heart", modLoc("block/banana_plant_heart"))
                 .renderType("cutout");
-        fruit.element().from(9, 12.5F, 6.5F).to(12, 17, 9.5F)
+        fruit.element().from(9, 10.5F, 6).to(13, 16.5F, 10)
                 .allFaces((side, face) -> {
                     if (side.getAxis() == Direction.Axis.Y) {
-                        face.texture("#bunch").uvs(4, 0, 7, 3);
+                        face.texture("#bunch").uvs(6, 0, 10, 4);
                     } else {
-                        face.texture("#bunch").uvs(0, 0, 3, 4.5F);
+                        face.texture("#bunch").uvs(0, 0, 4, 6);
                     }
                 })
                 .end();
-        fruit.element().from(10, 10.5F, 7.5F).to(11, 12.5F, 8.5F)
-                .allFaces((side, face) -> face.texture("#heart").uvs(0, 1, 1, 3))
+        fruit.element().from(10, 8.5F, 7).to(12, 10.5F, 9)
+                .allFaces((side, face) -> face.texture("#heart").uvs(0, 1, 2, 3))
                 .end();
         var parts = getMultipartBuilder(GreenhouseFruits.POTTED_BANANA_PLANT.get());
         parts.part().modelFile(new ModelFile.UncheckedModelFile(modLoc("block/citrus_pot"))).addModel().end();
