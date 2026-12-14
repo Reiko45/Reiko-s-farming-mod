@@ -298,6 +298,10 @@ public final class AlmanacBook {
         // the other place to keep food by.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bakery_oven")) + 1, Component.translatable(KEY + "tools.stone_hearth_oven"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.pantry_shelf")) + 1, Component.translatable(KEY + "tools.bread_box"));
+        // Pastries, the Toaster Rack and the Sandwich Board right after sourdough: more from the Bakery Oven, then what to do
+        // with the bread.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.sourdough")) + 1, List.of(Component.translatable(KEY + "tools.pastries"),
+                Component.translatable(KEY + "tools.toaster_rack"), Component.translatable(KEY + "tools.sandwich_board")));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

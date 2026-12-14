@@ -48,6 +48,9 @@ import io.github.reiko45.reikosfarming.drinks.BottleRackBlock;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.liqueur.InfusionJarBlock;
 import io.github.reiko45.reikosfarming.sourdough.Sourdough;
+import io.github.reiko45.reikosfarming.pastry.Pastries;
+import io.github.reiko45.reikosfarming.sandwich.Sandwiches;
+import io.github.reiko45.reikosfarming.toast.Toasting;
 import io.github.reiko45.reikosfarming.sourdough.SourdoughStarterBlock;
 import io.github.reiko45.reikosfarming.sourdough.StarterState;
 import io.github.reiko45.reikosfarming.liqueur.InfusionJarBlockEntity;
@@ -230,6 +233,7 @@ import java.util.Map;
 import io.github.reiko45.reikosfarming.stable.HorseStallBlock;
 import io.github.reiko45.reikosfarming.stable.Stables;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.CakeBlock;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.data.PackOutput;
@@ -503,6 +507,9 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         bottleRack();
         infusionJar();
         sourdoughStarter();
+        toasterRack();
+        sandwichBoard();
+        honeyCake();
         barCounter();
         riceCrop();
         kojiTray();
@@ -3801,6 +3808,115 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .modelFile(models[state.getValue(InfusionJarBlock.FILL)])
                 .build());
         simpleBlockItem(Liqueurs.INFUSION_JAR.get(), models[3]);
+    }
+
+    /**
+     * Toaster Rack: a little square camp toaster. A perforated iron plate, a post in the middle with a cap, and four wire racks
+     * leaning in toward the post, one on each side, for bread to lean against (ToasterRackRenderer draws it there). The racks
+     * are cutout planes tipped 22.5 degrees.
+     */
+    private void toasterRack() {
+        var rack = models().getBuilder("toaster_rack")
+                .texture("particle", modLoc("block/toaster_rack_metal"))
+                .texture("plate", modLoc("block/toaster_rack_plate"))
+                .texture("metal", modLoc("block/toaster_rack_metal"))
+                .texture("wire", modLoc("block/toaster_rack_wire"))
+                .renderType("cutout");
+        rack.element().from(2, 0, 2).to(14, 1, 14)
+                .allFaces((side, face) -> {
+                    switch (side) {
+                        case UP -> face.texture("#plate").uvs(2, 2, 14, 14);
+                        case DOWN -> face.texture("#metal").uvs(2, 2, 14, 14).cullface(Direction.DOWN);
+                        default -> face.texture("#metal").uvs(2, 7, 14, 8);
+                    }
+                })
+                .end();
+        rack.element().from(7.5F, 1, 7.5F).to(8.5F, 9, 8.5F)
+                .allFaces((side, face) -> face.texture("#metal").uvs(7, 3, 8, 11))
+                .end();
+        rack.element().from(6.5F, 9, 6.5F).to(9.5F, 10, 9.5F)
+                .allFaces((side, face) -> face.texture("#metal").uvs(6, 6, 9, side.getAxis().isVertical() ? 9 : 7))
+                .end();
+        // The four wire racks: north and south lean about x, west and east about z, each tipped toward the post.
+        wireRack(rack, Direction.NORTH);
+        wireRack(rack, Direction.SOUTH);
+        wireRack(rack, Direction.WEST);
+        wireRack(rack, Direction.EAST);
+        simpleBlock(Toasting.TOASTER_RACK.get(), rack);
+        simpleBlockItem(Toasting.TOASTER_RACK.get(), rack);
+    }
+
+    /** One of a Toaster Rack's wire racks, standing a quarter in from the {@code side} edge and leaning in at the top. */
+    private static void wireRack(BlockModelBuilder rack, Direction side) {
+        boolean alongX = side.getAxis() == Direction.Axis.Z;
+        float at = side.getAxisDirection() == Direction.AxisDirection.NEGATIVE ? 4.0F : 12.0F;
+        float lean = switch (side) {
+            case NORTH, EAST -> 22.5F;
+            default -> -22.5F;
+        };
+        // Narrower and lower than the plate, so a rack's edges don't stand in front of the bread leaning on the next one.
+        var element = alongX
+                ? rack.element().from(4, 1, at).to(12, 8, at)
+                : rack.element().from(at, 1, 4).to(at, 8, 12);
+        element.rotation().origin(alongX ? 8 : at, 1, alongX ? at : 8).axis(alongX ? Direction.Axis.X : Direction.Axis.Z).angle(lean).end();
+        for (Direction face : alongX ? List.of(Direction.NORTH, Direction.SOUTH) : List.of(Direction.WEST, Direction.EAST)) {
+            element.face(face).texture("#wire").uvs(4, 8, 12, 15).end();
+        }
+        element.end();
+    }
+
+    /**
+     * Sandwich Board: a pale wooden board with a rounded handle, lying flat. The model's handle points north; it turns to point
+     * toward whoever set it down. What's on it is drawn by SandwichBoardRenderer.
+     */
+    private void sandwichBoard() {
+        var board = models().getBuilder("sandwich_board")
+                .texture("particle", modLoc("block/sandwich_board"))
+                .texture("board", modLoc("block/sandwich_board"))
+                .texture("edge", modLoc("block/sandwich_board_edge"));
+        board.element().from(1, 0, 2).to(15, 1, 14)
+                .allFaces((side, face) -> {
+                    switch (side) {
+                        case UP -> face.texture("#board").uvs(1, 2, 15, 14);
+                        case DOWN -> face.texture("#board").uvs(1, 2, 15, 14).cullface(Direction.DOWN);
+                        case NORTH, SOUTH -> face.texture("#edge").uvs(1, 0, 15, 1);
+                        default -> face.texture("#edge").uvs(2, 0, 14, 1);
+                    }
+                })
+                .end();
+        board.element().from(6, 0, 0).to(10, 1, 2)
+                .allFaces((side, face) -> {
+                    switch (side) {
+                        case UP, DOWN -> face.texture("#board").uvs(6, 0, 10, 2);
+                        case NORTH, SOUTH -> face.texture("#edge").uvs(6, 2, 10, 3);
+                        default -> face.texture("#edge").uvs(0, 2, 2, 3);
+                    }
+                })
+                .end();
+        horizontalBlock(Sandwiches.SANDWICH_BOARD.get(), board);
+        simpleBlockItem(Sandwiches.SANDWICH_BOARD.get(), board);
+    }
+
+    /**
+     * Honey Cake: vanilla's cake shape (and its slices as it's eaten), in honey sponge layered with cream and glazed with honey.
+     * The item is a flat picture, like the cake's.
+     */
+    private void honeyCake() {
+        ModelFile[] models = new ModelFile[CakeBlock.MAX_BITES + 1];
+        for (int bites = 0; bites <= CakeBlock.MAX_BITES; bites++) {
+            String name = bites == 0 ? "honey_cake" : "honey_cake_slice" + bites;
+            var model = models().withExistingParent(name, mcLoc(bites == 0 ? "block/cake" : "block/cake_slice" + bites))
+                    .texture("particle", modLoc("block/honey_cake_side"))
+                    .texture("bottom", modLoc("block/honey_cake_bottom"))
+                    .texture("top", modLoc("block/honey_cake_top"))
+                    .texture("side", modLoc("block/honey_cake_side"));
+            if (bites > 0) {
+                model.texture("inside", modLoc("block/honey_cake_inner"));
+            }
+            models[bites] = model;
+        }
+        getVariantBuilder(Pastries.HONEY_CAKE.get()).forAllStates(state ->
+                ConfiguredModel.builder().modelFile(models[state.getValue(CakeBlock.BITES)]).build());
     }
 
     /**

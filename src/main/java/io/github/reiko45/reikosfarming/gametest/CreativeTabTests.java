@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.gametest;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.pastry.Pastries;
 import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.winery.Winery;
@@ -28,9 +29,10 @@ public final class CreativeTabTests {
     public static void everyItemIsInTheModsOwnTab(GameTestHelper helper) {
         Set<Item> listed = ModRegistries.creativeTabItems().stream().map(DeferredItem::get).collect(Collectors.toSet());
         for (var entry : ModRegistries.ITEMS.getEntries()) {
-            // Fruit wines of HarvestCraft 2 fruit (and perry) only show when their fruit is in the game.
-            helper.assertTrue(listed.contains(entry.get()) != Winery.hiddenFromTab(entry.get()),
-                    entry.getId() + (Winery.hiddenFromTab(entry.get()) ? " should stay out of" : " should be in") + " the Reiko's Farming tab");
+            // Fruit wines of HarvestCraft 2 fruit (and perry), and Banana Bread, only show when their fruit is in the game.
+            boolean hidden = Winery.hiddenFromTab(entry.get()) || Pastries.hiddenFromTab(entry.get());
+            helper.assertTrue(listed.contains(entry.get()) != hidden,
+                    entry.getId() + (hidden ? " should stay out of" : " should be in") + " the Reiko's Farming tab");
         }
 
         var parameters = new CreativeModeTab.ItemDisplayParameters(helper.getLevel().enabledFeatures(), false,

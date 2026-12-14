@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reikosfarming:item/sandwich_bread_toasted",
+    "layer1": "reikosfarming:item/sandwich_filling_1",
+    "layer2": "reikosfarming:item/sandwich_filling_2",
+    "layer3": "reikosfarming:item/sandwich_filling_3"
+  }
+}
