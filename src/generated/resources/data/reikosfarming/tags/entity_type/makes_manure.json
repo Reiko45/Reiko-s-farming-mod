@@ -10,6 +10,7 @@
     "minecraft:donkey",
     "minecraft:mule",
     "minecraft:llama",
-    "minecraft:camel"
+    "minecraft:camel",
+    "reikosfarming:turkey"
   ]
 }

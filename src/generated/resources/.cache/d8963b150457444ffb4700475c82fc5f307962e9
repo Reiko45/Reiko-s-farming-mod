@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T00:39:24.027628663	Item Models: reikosfarming
+// 1.21.1	2026-12-14T00:45:58.335599404	Item Models: reikosfarming
 77b0d952b9e37523ab2c17a1009c01ad9a702051 assets/reikosfarming/models/item/abbey_yeast.json
 2c0e070912a7d1dc9b93a7010684f13d27601c3a assets/reikosfarming/models/item/absinthe.json
 d91b605b02723cdc58893d8a5541ba3a4482b38c assets/reikosfarming/models/item/absinthe_drip.json
@@ -269,6 +269,7 @@ ffc32abec657d6cee41ab89d3ba315416d145231 assets/reikosfarming/models/item/milk_c
 fc1368750a52643d1a490947031f03a3f77f395c assets/reikosfarming/models/item/moonberry_seeds.json
 e99095e112d3e53cf4b4bd924f28f5a0fb360165 assets/reikosfarming/models/item/moonshine.json
 3c69197b95550664d94a7626e105bd829c5311b1 assets/reikosfarming/models/item/moonshine_espresso.json
+63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/reikosfarming/models/item/mouse_spawn_egg.json
 d948a25fbc9afb47aa9d3221b7a9a6f5318072af assets/reikosfarming/models/item/mudslide.json
 7da20c8c98836aaf60056f2d91dc6d84beacee37 assets/reikosfarming/models/item/mug.json
 d651d5bc2d97b52778da47593c135d188e610537 assets/reikosfarming/models/item/mulberries.json
@@ -321,10 +322,12 @@ f5b1919d0ea823fa4032026af42a75e3321020a3 assets/reikosfarming/models/item/rambut
 1310e783c3d34c02894c077bea399c1a90e8d46e assets/reikosfarming/models/item/raspberry_wine.json
 58424ccdd723f5269eb86aac82549a30409a1d73 assets/reikosfarming/models/item/raw_crayfish.json
 6e7f23bc985ddd32df30f7f9c48ba8366813d598 assets/reikosfarming/models/item/raw_duck.json
+8aa2c94ea17740e8cbd55f29524152ec99601bdf assets/reikosfarming/models/item/raw_turkey.json
 b317e92f93646be5dbec3224f31ce715bb688aa8 assets/reikosfarming/models/item/red_wine.json
 1c4c7b47edfdb1e59a72a7172820028b5c8ab841 assets/reikosfarming/models/item/rice.json
 0d63ca3cafee1cf9e45d810e899d85d80ec63f84 assets/reikosfarming/models/item/rice_wine.json
 5d86c16894d51ef4c8a1aa4722d7cd79a0c145ba assets/reikosfarming/models/item/roast_duck.json
+ba18de4450f15253155a2303bb6441711ada4ee8 assets/reikosfarming/models/item/roast_turkey.json
 3bdc34e9c1861cd59488cf95973853c7935461a7 assets/reikosfarming/models/item/roasted_agave.json
 5ddfb2003a0804207c88e412fb37cdc0fb60d7ff assets/reikosfarming/models/item/roasted_cocoa_beans.json
 273d0a9eee8e4059ae3aa6b1a39d695de8879ce2 assets/reikosfarming/models/item/roasted_coffee_beans.json
@@ -430,6 +433,9 @@ eea331ae2f326800c3ba19f22d3266a054bf5708 assets/reikosfarming/models/item/tequil
 dfa97896c36bd508757a4764ab1246f693f0ad76 assets/reikosfarming/models/item/tractor_toolbox.json
 3b1a711fa44111a119d150b9b55946d58cbc6515 assets/reikosfarming/models/item/trail_mix.json
 b071d2f4d33d226b4a0025801fe30531aad51fe2 assets/reikosfarming/models/item/truffle_mushroom_stew.json
+c69cd0eddf18129662c338a6e424f14a78893b54 assets/reikosfarming/models/item/turkey_dinner.json
+eafe71151791207334e36c5e52978130b8ce5f2b assets/reikosfarming/models/item/turkey_egg.json
+63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/reikosfarming/models/item/turkey_spawn_egg.json
 05948bb1681b6418f33b898cf8a31f51e80538ca assets/reikosfarming/models/item/vanilla_cutting.json
 d9755d7faaff04b64b9dfc7bec2d33b98535d36b assets/reikosfarming/models/item/vanilla_flip.json
 f7c584041c8f6f928f864648e5db9df654925c27 assets/reikosfarming/models/item/vanilla_ice_cream.json

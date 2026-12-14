@@ -19,5 +19,54 @@
     "sounds": [
       "reikosfarming:entity/duck/death"
     ]
+  },
+  "entity.turkey.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.turkey.ambient",
+    "sounds": [
+      "reikosfarming:entity/turkey/cluck1",
+      "reikosfarming:entity/turkey/cluck2",
+      "reikosfarming:entity/turkey/cluck3"
+    ]
+  },
+  "entity.turkey.gobble": {
+    "subtitle": "subtitles.reikosfarming.entity.turkey.gobble",
+    "sounds": [
+      "reikosfarming:entity/turkey/gobble1",
+      "reikosfarming:entity/turkey/gobble2"
+    ]
+  },
+  "entity.turkey.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.turkey.hurt",
+    "sounds": [
+      "reikosfarming:entity/turkey/hurt1",
+      "reikosfarming:entity/turkey/hurt2"
+    ]
+  },
+  "entity.turkey.death": {
+    "subtitle": "subtitles.reikosfarming.entity.turkey.death",
+    "sounds": [
+      "reikosfarming:entity/turkey/death"
+    ]
+  },
+  "entity.mouse.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.mouse.ambient",
+    "sounds": [
+      "reikosfarming:entity/mouse/squeak1",
+      "reikosfarming:entity/mouse/squeak2",
+      "reikosfarming:entity/mouse/squeak3"
+    ]
+  },
+  "entity.mouse.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.mouse.hurt",
+    "sounds": [
+      "reikosfarming:entity/mouse/hurt1",
+      "reikosfarming:entity/mouse/hurt2"
+    ]
+  },
+  "entity.mouse.death": {
+    "subtitle": "subtitles.reikosfarming.entity.mouse.death",
+    "sounds": [
+      "reikosfarming:entity/mouse/death"
+    ]
   }
 }

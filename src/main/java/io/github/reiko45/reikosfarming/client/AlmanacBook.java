@@ -233,6 +233,10 @@ public final class AlmanacBook {
         // drinks the crock starts.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.tequila")) + 1, Component.translatable(KEY + "tools.soju_baijiu"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.sake")) + 1, Component.translatable(KEY + "tools.kombucha_kvass"));
+        // Turkeys right after ducks, the other birds whose eggs go in the Incubator, and barn cats right after the Farm Dog and
+        // its Farm Bell: the other animal that works the farm.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.ducks")) + 1, Component.translatable(KEY + "tools.turkeys"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_bell")) + 1, Component.translatable(KEY + "tools.barn_cats"));
         // The Spinning Wheel and knitting right after llama fiber: they spin it, with wool and silk, into yarn and knit warm clothes.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.llama_fiber")) + 1,
                 List.of(Component.translatable(KEY + "tools.spinning_wheel"), Component.translatable(KEY + "tools.knitting")));

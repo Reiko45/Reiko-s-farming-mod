@@ -16,6 +16,8 @@ import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.mice.BarnCats;
+import io.github.reiko45.reikosfarming.turkey.Turkeys;
 import io.github.reiko45.reikosfarming.icehouse.IceCreamRecipe;
 import io.github.reiko45.reikosfarming.icehouse.IceHouse;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
@@ -671,6 +673,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         smokehouse(output);
         chickenCoop(output);
         ducks(output);
+        turkeysAndBarnCats(output);
         animalCare(output);
         beeQueens(output);
         rabbitHutches(output);
@@ -1471,6 +1474,49 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('W', Items.WHEAT)
                 .unlockedBy("has_duck_egg", has(Ducks.DUCK_EGG.get()))
                 .save(output, ReikosFarming.id("cake_from_duck_egg"));
+    }
+
+    /** Roast turkey, a cake baked with a Turkey Egg, the Turkey Dinner, and the barn cat's Cat Basket. */
+    private static void turkeysAndBarnCats(RecipeOutput output) {
+        Ingredient rawTurkey = Ingredient.of(Turkeys.RAW_TURKEY.get());
+        var hasRawTurkey = has(Turkeys.RAW_TURKEY.get());
+        SimpleCookingRecipeBuilder.smelting(rawTurkey, RecipeCategory.FOOD, Turkeys.ROAST_TURKEY.get(), 0.35F, 200)
+                .unlockedBy("has_raw_turkey", hasRawTurkey)
+                .save(output, ReikosFarming.id("cooking/roast_turkey"));
+        SimpleCookingRecipeBuilder.smoking(rawTurkey, RecipeCategory.FOOD, Turkeys.ROAST_TURKEY.get(), 0.35F, 100)
+                .unlockedBy("has_raw_turkey", hasRawTurkey)
+                .save(output, ReikosFarming.id("cooking/roast_turkey_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(rawTurkey, RecipeCategory.FOOD, Turkeys.ROAST_TURKEY.get(), 0.35F, 600)
+                .unlockedBy("has_raw_turkey", hasRawTurkey)
+                .save(output, ReikosFarming.id("cooking/roast_turkey_campfire_cooking"));
+        // Vanilla's cake asks for a hen's egg by name, so a Turkey Egg gets a cake of its own, as a Duck Egg does.
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, Items.CAKE)
+                .pattern("MMM")
+                .pattern("SES")
+                .pattern("WWW")
+                .define('M', Items.MILK_BUCKET)
+                .define('S', Items.SUGAR)
+                .define('E', Turkeys.TURKEY_EGG.get())
+                .define('W', Items.WHEAT)
+                .unlockedBy("has_turkey_egg", has(Turkeys.TURKEY_EGG.get()))
+                .save(output, ReikosFarming.id("cake_from_turkey_egg"));
+        // A feast on a plate: roast turkey with a baked potato, a carrot and bread.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Turkeys.TURKEY_DINNER.get())
+                .requires(Turkeys.ROAST_TURKEY.get())
+                .requires(Items.BAKED_POTATO)
+                .requires(Items.CARROT)
+                .requires(Items.BREAD)
+                .unlockedBy("has_roast_turkey", has(Turkeys.ROAST_TURKEY.get()))
+                .save(output);
+        // A basket woven of sticks round a wool cushion.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BarnCats.CAT_BASKET_ITEM.get())
+                .pattern("SWS")
+                .pattern("SSS")
+                .define('S', Items.STICK)
+                .define('W', ItemTags.WOOL)
+                .unlockedBy("has_string", has(Items.STRING))
+                .unlockedBy("has_cod", has(Items.COD))
+                .save(output);
     }
 
     /** Hive Frames, and what a full one gives: honey with glass bottles, honeycomb on its own (the frame comes back). */

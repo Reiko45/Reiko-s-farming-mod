@@ -5,6 +5,9 @@
     },
     "reikosfarming:duck_egg": {
       "entity": "reikosfarming:duck"
+    },
+    "reikosfarming:turkey_egg": {
+      "entity": "reikosfarming:turkey"
     }
   }
 }

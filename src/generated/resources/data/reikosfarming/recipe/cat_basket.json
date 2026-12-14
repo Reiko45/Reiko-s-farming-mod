@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    "SWS",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:cat_basket"
+  }
+}

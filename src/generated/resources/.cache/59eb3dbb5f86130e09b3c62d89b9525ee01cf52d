@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T00:39:24.031623992	Loot Tables
+// 1.21.1	2026-12-14T00:45:58.341326599	Loot Tables
 14277aeecb51cb56738c0190383bf947b48df81b data/reikosfarming/loot_table/blocks/acacia_pantry_shelf.json
 6bf8bb7207aeb3b62a7669b1a034e6f017dcff55 data/reikosfarming/loot_table/blocks/acacia_spirit_cask.json
 77e0310f7ee9b101b762bebcb6181b329e00f389 data/reikosfarming/loot_table/blocks/agave.json
@@ -22,6 +22,7 @@ fb777ba03601f43511d9c2e0427ee1417d5414bf data/reikosfarming/loot_table/blocks/bu
 c7ff2cdee38a73c88a568c2edd2bc849b8eb8035 data/reikosfarming/loot_table/blocks/butterspud_crop.json
 64b9d68e4ff15bf6eb35d40dc8659de85ccdf6c2 data/reikosfarming/loot_table/blocks/cane_press.json
 bd3b843d34ff4c9115998cfba7caf86ed68d9290 data/reikosfarming/loot_table/blocks/canning_stove.json
+65137c126206d85f00ba2fc883f80d4d58435f48 data/reikosfarming/loot_table/blocks/cat_basket.json
 f293c521a79c883facdb9e80b26835b79d5c336d data/reikosfarming/loot_table/blocks/cellar_shelf.json
 de675dde228f5b10ae9b5217341c6fbade383a5a data/reikosfarming/loot_table/blocks/cellar_thermometer.json
 5d90e10b0239962b5eb45ba7e4fd4d9927f3e10b data/reikosfarming/loot_table/blocks/cheese_press.json
@@ -136,6 +137,8 @@ fbcd8daa9fdd569655f1d43df223e8aa77041fa8 data/reikosfarming/loot_table/blocks/wo
 2006e641d1e6bf4ed9718f8bdeb279b390b66114 data/reikosfarming/loot_table/entities/duck.json
 d9892f698125141c9a63c13dff3c232a80b95e6e data/reikosfarming/loot_table/entities/farm_dog.json
 d64d52e944d3db0480a4d0a8e51ed060db0cc2cb data/reikosfarming/loot_table/entities/farm_golem.json
+b3436208813b79661d1f728de2a46941bea93475 data/reikosfarming/loot_table/entities/mouse.json
+9c810885ffd96c260773c87aa737613ebaba9e7f data/reikosfarming/loot_table/entities/turkey.json
 d6ea026cb84f2b87ee533f308d45a6c978559e35 data/reikosfarming/loot_table/gameplay/fish_trap/ocean.json
 0a112699a206e62ff5628aed21ec931a13627b05 data/reikosfarming/loot_table/gameplay/fish_trap/pond.json
 ae3971e2c8e63dfcddad1a02e4662d70db35be18 data/reikosfarming/loot_table/gameplay/fish_trap/river.json

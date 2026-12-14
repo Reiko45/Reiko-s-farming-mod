@@ -9,7 +9,8 @@
     "ChickenMixin",
     "EntityMixin",
     "LlamaMixin",
-    "SheepMixin"
+    "SheepMixin",
+    "TamableAnimalMixin"
   ],
   "client": [
     "client.LevelRendererMixin",

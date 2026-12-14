@@ -11,6 +11,8 @@ import io.github.reiko45.reikosfarming.sunflower.SunflowerCropBlock;
 import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.mice.BarnCats;
+import io.github.reiko45.reikosfarming.mice.CatBasketBlock;
 import io.github.reiko45.reikosfarming.cocktail.BarCounterBlock;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
 import io.github.reiko45.reikosfarming.drinkware.Drinkware;
@@ -402,6 +404,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         nestingBox();
         incubator();
         duckHouse();
+        catBasket();
         rabbitHutch();
         horseStall();
         windmill();
@@ -1303,6 +1306,34 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         model.element().from(x1, y1, z1).to(x2, y2, z2)
                 .allFaces((side, face) -> face.texture(side == Direction.UP || side == Direction.DOWN ? "#hay_top" : "#hay_side"))
                 .end();
+    }
+
+    /**
+     * Cat Basket: a low wicker basket with a rolled rim and a red cushion inside. Only its floor is solid (see
+     * {@link CatBasketBlock}), so a cat lies down in it among the walls.
+     */
+    private void catBasket() {
+        var basket = models().getBuilder("cat_basket")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/cat_basket_wicker"))
+                .texture("wicker", modLoc("block/cat_basket_wicker"))
+                .texture("rim", modLoc("block/cat_basket_rim"))
+                .texture("cushion", mcLoc("block/red_wool"));
+        // The floor and the four walls.
+        box(basket, 1, 0, 1, 15, 1, 15, "#wicker");
+        box(basket, 1, 1, 1, 15, 5.5F, 2, "#wicker");
+        box(basket, 1, 1, 14, 15, 5.5F, 15, "#wicker");
+        box(basket, 1, 1, 2, 2, 5.5F, 14, "#wicker");
+        box(basket, 14, 1, 2, 15, 5.5F, 14, "#wicker");
+        // The rolled rim round the top, a little wider than the walls.
+        box(basket, 0.5F, 5, 0.5F, 15.5F, 6.5F, 2, "#rim");
+        box(basket, 0.5F, 5, 14, 15.5F, 6.5F, 15.5F, "#rim");
+        box(basket, 0.5F, 5, 2, 2, 6.5F, 14, "#rim");
+        box(basket, 14, 5, 2, 15.5F, 6.5F, 14, "#rim");
+        // The cushion.
+        box(basket, 2, 1, 2, 14, 2.5F, 14, "#cushion");
+        simpleBlock(BarnCats.CAT_BASKET.get(), basket);
+        simpleBlockItem(BarnCats.CAT_BASKET.get(), basket);
     }
 
     /**

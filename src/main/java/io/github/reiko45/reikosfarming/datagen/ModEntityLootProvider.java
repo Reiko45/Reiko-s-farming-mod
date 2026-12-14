@@ -3,6 +3,8 @@ package io.github.reiko45.reikosfarming.datagen;
 import net.minecraft.world.level.storage.loot.functions.SmeltItemFunction;
 import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFunction;
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.mice.Mice;
+import io.github.reiko45.reikosfarming.turkey.Turkeys;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import java.util.stream.Stream;
@@ -45,11 +47,24 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                         .add(LootItem.lootTableItem(Ducks.RAW_DUCK.get())
                                 .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
                                 .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        // A turkey drops one to three feathers, and a raw turkey or two (roasted, if it died on fire).
+        add(Turkeys.ENTITY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.FEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Turkeys.RAW_TURKEY.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        // A mouse drops nothing.
+        add(Mice.ENTITY.get(), LootTable.lootTable());
     }
 
     @Override
     protected Stream<EntityType<?>> getKnownEntityTypes() {
-        return Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), Ducks.ENTITY.get());
+        return Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), Ducks.ENTITY.get(), Turkeys.ENTITY.get(), Mice.ENTITY.get());
     }
 
     /** Golems are "misc" mobs, which vanilla expects to have no loot table unless it knows them. */

@@ -6,6 +6,8 @@ import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.mice.Mice;
+import io.github.reiko45.reikosfarming.turkey.Turkeys;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
 import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
@@ -696,13 +698,36 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 .addTag(ModTags.Items.seed("flax")).addTag(ModTags.Items.seed("cotton"));
         // Syrup, sugar and oil cake keep in Produce Crates.
         tag(ModTags.Items.CRATE_STORABLE).add(MapleTapping.MAPLE_SYRUP.get(), MapleTapping.MAPLE_SUGAR.get(), OilPressing.OIL_CAKE.get());
-        // Ducks eat seeds. Duck Eggs are eggs to every recipe that asks for eggs by tag (HarvestCraft's included), and its
-        // meat is meat: Farm Dogs and wolves eat it, and other mods see raw and cooked meat.
+        // Ducks eat seeds. Duck Eggs are eggs to every recipe that asks for eggs by tag (c:eggs, and c:egg, the tag
+        // HarvestCraft's egg recipes ask for), and its meat is meat: Farm Dogs and wolves eat it, and other mods see raw and
+        // cooked meat.
         tag(Ducks.FOOD).addTag(ModTags.Items.SEEDS);
         tag(Tags.Items.EGGS).add(Ducks.DUCK_EGG.get());
+        tag(common("egg")).add(Ducks.DUCK_EGG.get());
         tag(ItemTags.MEAT).add(Ducks.RAW_DUCK.get(), Ducks.ROAST_DUCK.get());
         tag(Tags.Items.FOODS_RAW_MEAT).add(Ducks.RAW_DUCK.get());
         tag(Tags.Items.FOODS_COOKED_MEAT).add(Ducks.ROAST_DUCK.get());
+        // Turkeys eat seeds and corn. Turkey Eggs are eggs the same way, and Raw Turkey goes in HarvestCraft's c:rawmeats (its
+        // "any raw meat", through a c:rawmeats/rawturkey tag like its own), so its stews and the like take it.
+        tag(Turkeys.FOOD).addTag(ModTags.Items.SEEDS).add(CornDrying.CORN_KERNELS.get());
+        tag(Tags.Items.EGGS).add(Turkeys.TURKEY_EGG.get());
+        tag(common("egg")).add(Turkeys.TURKEY_EGG.get());
+        tag(ItemTags.MEAT).add(Turkeys.RAW_TURKEY.get(), Turkeys.ROAST_TURKEY.get());
+        tag(Tags.Items.FOODS_RAW_MEAT).add(Turkeys.RAW_TURKEY.get());
+        tag(Tags.Items.FOODS_COOKED_MEAT).add(Turkeys.ROAST_TURKEY.get());
+        tag(common("rawmeats/rawturkey")).add(Turkeys.RAW_TURKEY.get());
+        tag(common("rawmeats")).addTag(common("rawmeats/rawturkey"));
+        tag(common("rawturkey")).add(Turkeys.RAW_TURKEY.get());
+        tag(common("cookedturkey")).add(Turkeys.ROAST_TURKEY.get());
+        tag(Tags.Items.FOODS).add(Turkeys.TURKEY_DINNER.get());
+        // What mice nibble in a Pantry Shelf, a Produce Crate or a Cellar Shelf: crops, seeds and grain, fruit and vegetables,
+        // bread, cookies, cheese and Animal Feed. Never a sealed jar or a bottle.
+        tag(Mice.MOUSE_FOOD).addTag(ModTags.Items.CROPS).addTag(ModTags.Items.SEEDS)
+                .addTag(Tags.Items.FOODS_FRUIT).addTag(Tags.Items.FOODS_VEGETABLE).addTag(Tags.Items.FOODS_BERRY)
+                .addTag(Tags.Items.FOODS_BREAD).addTag(Tags.Items.FOODS_COOKIE).addTag(ModTags.Items.CHEESE)
+                .add(Items.WHEAT, ModRegistries.ANIMAL_FEED.get(), CornDrying.CORN_KERNELS.get(), CornDrying.DRIED_CORN.get(),
+                        Dairy.CHEESE_WHEEL_ITEM.get(), Dairy.AGED_CHEESE_WHEEL_ITEM.get(), Dairy.GOAT_CHEESE_WHEEL_ITEM.get(),
+                        Dairy.AGED_GOAT_CHEESE_WHEEL_ITEM.get());
         // Animal care: the Animal Tonic and the Herbal Remedy (from herbs dried on a Drying Hook) cure sick animals (other medicine
         // can join the tag), and the Grooming Brush grooms them.
         tag(AnimalCare.MEDICINE).add(AnimalCare.ANIMAL_TONIC.get(), HerbDrying.HERBAL_REMEDY.get());
