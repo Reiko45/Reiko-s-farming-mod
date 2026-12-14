@@ -863,7 +863,6 @@ public final class ModRegistries {
         items.addAll(items.indexOf(BreadStyles.GOODS.get(BreadStyles.GOODS.size() - 1)) + 1,
                 io.github.reiko45.reikosfarming.worldbread.WorldBreads.GOODS);
         items.addAll(items.indexOf(Pastries.GOODS.get(Pastries.GOODS.size() - 1)) + 1, io.github.reiko45.reikosfarming.pie.Pies.goods());
-        items.removeIf(item -> Pastries.hiddenFromTab(item.get()));
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }

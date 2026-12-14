@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.mill;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.grain.GrainQuality;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -31,7 +32,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * when a Windmill stands on a column of Mill Shafts above, by running water, when a Water Wheel's
  * axle reaches it (see {@link MillPower}), or by hand: once they have turned
  * {@code millGrindTime} ticks' worth at full speed they grind one batch (as much grain as its
- * {@link MillingRecipe} asks for).
+ * {@link MillingRecipe} asks for). Bronze, silver or gold grain grinds into flour of the same quality,
+ * one quality at a time: the tray waits to be emptied before it takes flour of another.
  */
 public class GrainMillBlockEntity extends BlockEntity {
     public static final int GRAIN = 0;
@@ -193,7 +195,7 @@ public class GrainMillBlockEntity extends BlockEntity {
         if (grain.getCount() < recipe.count()) {
             return Grind.NOT_ENOUGH;
         }
-        return fits(recipe.assemble(new SingleRecipeInput(grain), level.registryAccess())) ? Grind.TURNED : Grind.FULL;
+        return fits(flourOf(recipe, grain)) ? Grind.TURNED : Grind.FULL;
     }
 
     /** Turns the stones {@code amount} ticks' worth at full speed, and grinds a batch once they've turned enough. */
@@ -213,7 +215,7 @@ public class GrainMillBlockEntity extends BlockEntity {
         }
         ItemStack grain = getGrain();
         MillingRecipe recipe = recipeFor(grain).orElseThrow().value();
-        ItemStack flour = recipe.assemble(new SingleRecipeInput(grain), level.registryAccess());
+        ItemStack flour = flourOf(recipe, grain);
         if (level instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, grain.copyWithCount(1)),
                     worldPosition.getX() + 0.5, worldPosition.getY() + 0.9, worldPosition.getZ() + 0.5, 6, 0.2, 0.05, 0.2, 0.02);
@@ -222,6 +224,11 @@ public class GrainMillBlockEntity extends BlockEntity {
         items.insertItem(FLOUR, flour, false);
         progress = 0;
         return Grind.GROUND;
+    }
+
+    /** What {@code recipe} grinds {@code grain} into: flour keeps the grain's quality (see {@link GrainQuality}). */
+    private ItemStack flourOf(MillingRecipe recipe, ItemStack grain) {
+        return GrainQuality.carryInto(recipe.assemble(new SingleRecipeInput(grain), level.registryAccess()), grain);
     }
 
     /** Whether {@code result} fits in the tray with the flour already there. */

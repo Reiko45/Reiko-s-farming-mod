@@ -1,17 +1,13 @@
 package io.github.reiko45.reikosfarming.client;
 
-import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.quality.Quality;
-import io.github.reiko45.reikosfarming.sourdough.Sourdough;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.MilkBucketItem;
 import net.neoforged.neoforge.client.IItemDecorator;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -26,16 +22,13 @@ public final class QualityClient {
     }
 
     /**
-     * Every food can come out of a crop with quality, so every food gets the star decorator, and so does every milk
-     * bucket (happy animals give silver or gold quality milk), the mash that silver and gold fruit ferments into, and the
-     * levain a strong sourdough starter gives.
+     * Every item gets the star decorator, which draws only on a stack with a quality. Quality isn't just for food (crops, milk,
+     * mash, levain): grain, flour and dough have it too (see {@code GrainQuality}), and which items those are is up to tags,
+     * which aren't loaded yet when decorators are registered.
      */
     public static void registerDecorations(RegisterItemDecorationsEvent event) {
         for (Item item : BuiltInRegistries.ITEM) {
-            if (item.components().has(DataComponents.FOOD) || item instanceof MilkBucketItem || DrinkQuality.carriesQuality(item)
-                    || item == Sourdough.LEVAIN.get()) {
-                event.register(item, STAR);
-            }
+            event.register(item, STAR);
         }
     }
 

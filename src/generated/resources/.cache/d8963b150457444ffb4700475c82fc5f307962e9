@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T16:20:33.028186788	Item Models: reikosfarming
+// 1.21.1	2026-12-14T17:03:17.056001412	Item Models: reikosfarming
 77b0d952b9e37523ab2c17a1009c01ad9a702051 assets/reikosfarming/models/item/abbey_yeast.json
 2c0e070912a7d1dc9b93a7010684f13d27601c3a assets/reikosfarming/models/item/absinthe.json
 d91b605b02723cdc58893d8a5541ba3a4482b38c assets/reikosfarming/models/item/absinthe_drip.json
@@ -37,7 +37,9 @@ fa71e7776cc6a40dc3b75e0a981c24a5c4176a08 assets/reikosfarming/models/item/baler.
 addf7585898469f75fe2746f477745746480f1c9 assets/reikosfarming/models/item/bamboo.json
 3252a4297f56337b747755b166cf223245fb925d assets/reikosfarming/models/item/bamboo_pole.json
 32aa88c50bb6688a31ad156e50b160928d1ce53a assets/reikosfarming/models/item/bamboo_shoot.json
+2e3f836bb1667f423aa04896f73fd3dd96e9f5a2 assets/reikosfarming/models/item/banana.json
 f14e5a3c48f0588e9c888674dab453fa647c51b3 assets/reikosfarming/models/item/banana_bread.json
+1d521e13ff50184ff2543925318a290e41dcfb3a assets/reikosfarming/models/item/banana_sucker.json
 4520cc9aadf8637d1afa0e999d90df4bf19fe8f2 assets/reikosfarming/models/item/banana_wine.json
 d9a5483b4f6ebcdaa68653ff2521c26994a7e48d assets/reikosfarming/models/item/barley.json
 2d77da6696e534ffe131a9427a7349a6e4c59a2a assets/reikosfarming/models/item/barley_flatbread.json

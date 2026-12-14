@@ -90,6 +90,7 @@ import io.github.reiko45.reikosfarming.tractor.HayBaling;
 import io.github.reiko45.reikosfarming.winery.Winery;
 import io.github.reiko45.reikosfarming.fruit.CitrusKind;
 import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
+import io.github.reiko45.reikosfarming.grain.GrainQuality;
 import io.github.reiko45.reikosfarming.meadow.HoneyFlavor;
 import io.github.reiko45.reikosfarming.meadow.Meadows;
 import io.github.reiko45.reikosfarming.meadow.WildflowerKind;
@@ -1297,6 +1298,13 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 tag(common("citrusfruits")).addTag(common("citrusfruits/" + name));
             }
         }
+        // Bananas from a Potted Banana Plant join HarvestCraft Trees' banana tags, so Banana Bread and its recipes take them.
+        Item banana = GreenhouseFruits.BANANA.get();
+        tag(ModTags.Items.crop("banana")).add(banana);
+        tag(Tags.Items.CROPS).addTag(ModTags.Items.crop("banana"));
+        tag(ModTags.Items.fruit("banana")).add(banana);
+        tag(ModTags.Items.FRUITS).add(banana);
+        tag(Tags.Items.FOODS_FRUIT).add(banana);
         // Melon seeds plant a melon vine on a Trellis; this mod's cantaloupe seeds and HarvestCraft's plant a cantaloupe vine.
         tag(GreenhouseFruits.PLANTS_MELONS).add(Items.MELON_SEEDS);
         tag(GreenhouseFruits.PLANTS_CANTALOUPES).add(GreenhouseFruits.CANTALOUPE_SEEDS.get())
@@ -1495,6 +1503,17 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(common("crops/oat")).add(oats);
         tag(common("grain/oat")).add(oats);
         tag(ModTags.Items.CRATE_STORABLE).addTag(io.github.reiko45.reikosfarming.grain.Grains.GRAIN_FLOURS);
+        // Grain quality: wheat, rye, barley, oats and spelt (either mod's) come out bronze, silver or gold, and keep it through the
+        // Grain Mill into flour, and through the crafting grid into dough, bread and cookies.
+        var qualityGrains = tag(GrainQuality.QUALITY_GRAINS).addTag(Tags.Items.CROPS_WHEAT);
+        io.github.reiko45.reikosfarming.grain.Grains.GRAINS.forEach(grain -> qualityGrains.addTag(grain.kind().cropTag()));
+        qualityGrains.addTag(common("crops/oat"));
+        tag(GrainQuality.GRAIN_GOODS).addTag(GrainQuality.QUALITY_GRAINS).addTag(common("flour"))
+                .addTag(io.github.reiko45.reikosfarming.grain.Grains.GRAIN_FLOURS).addTag(ModTags.Items.DOUGH)
+                .add(Hearth.HERB_DOUGH.get(), Hearth.BOULE_DOUGH.get());
+        tag(GrainQuality.TAKES_GRAIN_QUALITY).addTag(common("flour")).addTag(io.github.reiko45.reikosfarming.grain.Grains.GRAIN_FLOURS)
+                .addTag(ModTags.Items.DOUGH).add(Hearth.HERB_DOUGH.get(), Hearth.BOULE_DOUGH.get(), Items.BREAD, Items.COOKIE)
+                .addTag(common("bread"));
 
         var bread = tag(Tags.Items.FOODS_BREAD);
         io.github.reiko45.reikosfarming.breadstyle.BreadStyles.GOODS.forEach(item -> bread.add(item.get()));

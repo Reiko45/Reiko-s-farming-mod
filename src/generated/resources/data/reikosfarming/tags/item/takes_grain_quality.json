@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#c:flour",
+    "#reikosfarming:grain_flours",
+    "#c:dough",
+    "reikosfarming:herb_dough",
+    "reikosfarming:boule_dough",
+    "minecraft:bread",
+    "minecraft:cookie",
+    "#c:bread"
+  ]
+}
