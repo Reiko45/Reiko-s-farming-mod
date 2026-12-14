@@ -1,0 +1,9 @@
+{
+  "parent": "reikosfarming:block/coppice_stool_stage1",
+  "textures": {
+    "bark": "minecraft:block/mangrove_log",
+    "leaves": "minecraft:block/mangrove_leaves",
+    "particle": "minecraft:block/mangrove_log",
+    "rings": "minecraft:block/mangrove_log_top"
+  }
+}

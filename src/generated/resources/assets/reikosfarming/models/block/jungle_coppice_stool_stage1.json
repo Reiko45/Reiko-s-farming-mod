@@ -1,0 +1,9 @@
+{
+  "parent": "reikosfarming:block/coppice_stool_stage1",
+  "textures": {
+    "bark": "minecraft:block/jungle_log",
+    "leaves": "minecraft:block/jungle_leaves",
+    "particle": "minecraft:block/jungle_log",
+    "rings": "minecraft:block/jungle_log_top"
+  }
+}

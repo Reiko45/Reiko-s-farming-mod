@@ -1,0 +1,116 @@
+{
+  "variants": {
+    "axis=x,pieces=1": {
+      "model": "reikosfarming:block/firewood_pile_1",
+      "y": 90
+    },
+    "axis=x,pieces=10": {
+      "model": "reikosfarming:block/firewood_pile_10",
+      "y": 90
+    },
+    "axis=x,pieces=11": {
+      "model": "reikosfarming:block/firewood_pile_11",
+      "y": 90
+    },
+    "axis=x,pieces=12": {
+      "model": "reikosfarming:block/firewood_pile_12",
+      "y": 90
+    },
+    "axis=x,pieces=13": {
+      "model": "reikosfarming:block/firewood_pile_13",
+      "y": 90
+    },
+    "axis=x,pieces=14": {
+      "model": "reikosfarming:block/firewood_pile_14",
+      "y": 90
+    },
+    "axis=x,pieces=15": {
+      "model": "reikosfarming:block/firewood_pile_15",
+      "y": 90
+    },
+    "axis=x,pieces=16": {
+      "model": "reikosfarming:block/firewood_pile_16",
+      "y": 90
+    },
+    "axis=x,pieces=2": {
+      "model": "reikosfarming:block/firewood_pile_2",
+      "y": 90
+    },
+    "axis=x,pieces=3": {
+      "model": "reikosfarming:block/firewood_pile_3",
+      "y": 90
+    },
+    "axis=x,pieces=4": {
+      "model": "reikosfarming:block/firewood_pile_4",
+      "y": 90
+    },
+    "axis=x,pieces=5": {
+      "model": "reikosfarming:block/firewood_pile_5",
+      "y": 90
+    },
+    "axis=x,pieces=6": {
+      "model": "reikosfarming:block/firewood_pile_6",
+      "y": 90
+    },
+    "axis=x,pieces=7": {
+      "model": "reikosfarming:block/firewood_pile_7",
+      "y": 90
+    },
+    "axis=x,pieces=8": {
+      "model": "reikosfarming:block/firewood_pile_8",
+      "y": 90
+    },
+    "axis=x,pieces=9": {
+      "model": "reikosfarming:block/firewood_pile_9",
+      "y": 90
+    },
+    "axis=z,pieces=1": {
+      "model": "reikosfarming:block/firewood_pile_1"
+    },
+    "axis=z,pieces=10": {
+      "model": "reikosfarming:block/firewood_pile_10"
+    },
+    "axis=z,pieces=11": {
+      "model": "reikosfarming:block/firewood_pile_11"
+    },
+    "axis=z,pieces=12": {
+      "model": "reikosfarming:block/firewood_pile_12"
+    },
+    "axis=z,pieces=13": {
+      "model": "reikosfarming:block/firewood_pile_13"
+    },
+    "axis=z,pieces=14": {
+      "model": "reikosfarming:block/firewood_pile_14"
+    },
+    "axis=z,pieces=15": {
+      "model": "reikosfarming:block/firewood_pile_15"
+    },
+    "axis=z,pieces=16": {
+      "model": "reikosfarming:block/firewood_pile_16"
+    },
+    "axis=z,pieces=2": {
+      "model": "reikosfarming:block/firewood_pile_2"
+    },
+    "axis=z,pieces=3": {
+      "model": "reikosfarming:block/firewood_pile_3"
+    },
+    "axis=z,pieces=4": {
+      "model": "reikosfarming:block/firewood_pile_4"
+    },
+    "axis=z,pieces=5": {
+      "model": "reikosfarming:block/firewood_pile_5"
+    },
+    "axis=z,pieces=6": {
+      "model": "reikosfarming:block/firewood_pile_6"
+    },
+    "axis=z,pieces=7": {
+      "model": "reikosfarming:block/firewood_pile_7"
+    },
+    "axis=z,pieces=8": {
+      "model": "reikosfarming:block/firewood_pile_8"
+    },
+    "axis=z,pieces=9": {
+      "model": "reikosfarming:block/firewood_pile_9"
+    }
+  }
+}

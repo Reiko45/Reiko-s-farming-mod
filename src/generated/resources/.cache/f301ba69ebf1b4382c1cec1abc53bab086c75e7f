@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T12:15:53.332388451	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-14T13:02:08.99175208	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -291,6 +291,7 @@ cc7a204716ec992b02377779d725492c4d842e90 data/reikosfarming/tags/item/baled_crop
 b6ed877b67c1d1e61add7e1818b1881b2597fc39 data/reikosfarming/tags/item/beers.json
 af663f1e5e6cb304df8b58613d7df27d07e5d7b1 data/reikosfarming/tags/item/black_malts.json
 f2f7090f5ecbd761da20f340d4971773296f8e47 data/reikosfarming/tags/item/bouquet_wraps.json
+1918e9d3ea49ad2e8c6035f1c4e4e5cae024368c data/reikosfarming/tags/item/brazier_fuels.json
 325839ff7a5bd6f29d6ce705842b8a5ba980b422 data/reikosfarming/tags/item/bread_seeds.json
 21d50dc3c3f6e0e1a9f282ea43a50ce2594539b6 data/reikosfarming/tags/item/brewing_hops.json
 f155b58b608385fff232bd8627a90283cf2372a6 data/reikosfarming/tags/item/brewing_malts.json
@@ -315,6 +316,7 @@ e8db6c0282338a5d3b1f938fd54d71380ff264aa data/reikosfarming/tags/item/cocktail_s
 56657b88fbf55e91c4e7732f91b8bc78adac17c1 data/reikosfarming/tags/item/cocktails.json
 f5088ce743f25ebfe0d9dfe298889c732c1587c7 data/reikosfarming/tags/item/coffee_drinks.json
 7301fb383f794199b29c6258ee720bb021890bfc data/reikosfarming/tags/item/compost_tea_ingredients.json
+0dcd9c3bbcdfbcced1f469c537ee0e8609a78dde data/reikosfarming/tags/item/coppice_stools.json
 b23008bed3ccf57bbe44a4561b8b7d54b92ceb81 data/reikosfarming/tags/item/crate_storable.json
 5476db9190ceb24a5b1ed7bb5aad3bab5ff263c5 data/reikosfarming/tags/item/crib_corn.json
 a4e29cd91d47cb1250afa728a64e86a0efbd8a73 data/reikosfarming/tags/item/culturing_milk.json
@@ -350,6 +352,7 @@ adb3bc566891401b52dffd88961f70dc455f6141 data/reikosfarming/tags/item/harvest_sa
 c355652a37cce0c0ccb94b0aa63ddc5e72a97a60 data/reikosfarming/tags/item/hay_bales.json
 0bd624398a94ed0b3f263d0368577fea412f05e1 data/reikosfarming/tags/item/hedge_whips.json
 c2ea11d662742c68a574db95654249d884fa5bb6 data/reikosfarming/tags/item/honey_bottles.json
+3e3edfbba0d24e66bfc7b94206a2c68c642495ee data/reikosfarming/tags/item/hot_fuels.json
 fa228f6f7ff9edf3e52d981d4cb48842f4154a42 data/reikosfarming/tags/item/hot_peppers.json
 fc12f8d0cc14f028fbf5a459a60cbbae714636b8 data/reikosfarming/tags/item/hot_sauces.json
 64c2fbfb3371500a99ebf81c24d0582238ada237 data/reikosfarming/tags/item/ice_cream_berries.json

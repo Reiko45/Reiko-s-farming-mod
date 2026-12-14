@@ -567,5 +567,25 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(io.github.reiko45.reikosfarming.planter.Planters.NOT_FOR_PLANTERS).add(Blocks.NETHER_WART, Blocks.AZALEA,
                 Blocks.FLOWERING_AZALEA, BambooGrove.BAMBOO_SHOOT_BLOCK.get());
         tag(io.github.reiko45.reikosfarming.planter.Planters.PLANTER_PLANTS);
+        woodlot();
+    }
+
+    /**
+     * Coppice stools and Firewood piles are wood; the Charcoal Kiln and Charcoal Brazier are iron. A lit brazier smokes a Smokehouse,
+     * boils a Sap Boiler, Brew Kettle or Copper Still (and so warms a cask of Madeira beside it) and warms a Drying Rack, as a
+     * campfire would; a lit kiln or brazier warms a room too much to be a root cellar, and you can warm yourself at one.
+     */
+    private void woodlot() {
+        var stools = tag(io.github.reiko45.reikosfarming.woodlot.Woodlot.COPPICE_STOOLS);
+        io.github.reiko45.reikosfarming.woodlot.Woodlot.stools().forEach(stools::add);
+        tag(BlockTags.MINEABLE_WITH_AXE).addTag(io.github.reiko45.reikosfarming.woodlot.Woodlot.COPPICE_STOOLS)
+                .add(io.github.reiko45.reikosfarming.woodlot.Woodlot.FIREWOOD_PILE.get());
+        Block kiln = io.github.reiko45.reikosfarming.woodlot.Woodlot.CHARCOAL_KILN.get();
+        Block brazier = io.github.reiko45.reikosfarming.woodlot.Woodlot.CHARCOAL_BRAZIER.get();
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(kiln, brazier);
+        tag(Smokehouse.SMOKE_SOURCES).add(brazier);
+        tag(MapleTapping.BOILER_HEAT_SOURCES).add(brazier);
+        tag(Drying.HEAT_SOURCES).add(brazier);
+        tag(RootCellars.CELLAR_HEAT_SOURCES).add(kiln, brazier);
     }
 }

@@ -1462,6 +1462,21 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS_VEGETABLE).add(shoot);
         tag(Tags.Items.FOODS).add(BambooGrove.ROASTED_BAMBOO_SHOOT.get(), BambooGrove.PICKLED_BAMBOO_SHOOTS.get());
         tag(ModTags.Items.CRATE_STORABLE).add(shoot, BambooGrove.ROASTED_BAMBOO_SHOOT.get(), BambooGrove.PICKLED_BAMBOO_SHOOTS.get());
+        woodlot();
+    }
+
+    /**
+     * The coppice stools; charcoal (and other mods' blocks of charcoal) for the Charcoal Brazier, and as the hot fuel that speeds
+     * up a Canning Stove or Bakery Oven.
+     */
+    private void woodlot() {
+        var stools = tag(io.github.reiko45.reikosfarming.woodlot.Woodlot.COPPICE_STOOL_ITEMS);
+        for (var wood : io.github.reiko45.reikosfarming.woodlot.CoppiceWood.values()) {
+            stools.add(io.github.reiko45.reikosfarming.woodlot.Woodlot.stoolItem(wood).get());
+        }
+        tag(io.github.reiko45.reikosfarming.woodlot.Woodlot.BRAZIER_FUELS).add(net.minecraft.world.item.Items.CHARCOAL)
+                .addOptionalTag(common("storage_blocks/charcoal"));
+        tag(io.github.reiko45.reikosfarming.woodlot.Woodlot.HOT_FUELS).addTag(io.github.reiko45.reikosfarming.woodlot.Woodlot.BRAZIER_FUELS);
     }
 
     private static TagKey<Item> common(String path) {

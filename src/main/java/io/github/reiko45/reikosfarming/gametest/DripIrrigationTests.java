@@ -267,6 +267,10 @@ public final class DripIrrigationTests {
     public static void hungLineDripsOntoTheRowsUnderIt(GameTestHelper helper) {
         double chance = Config.DRIP_GROWTH_CHANCE.get();
         Config.DRIP_GROWTH_CHANCE.set(1.0);
+        // 200 growth tries on crowded wheat would now and then let pests settle on a crop and eat it back to nothing, so no
+        // crop catches anything here: this is about the drips reaching the rows.
+        double disease = Config.CROP_DISEASE_CHANCE.get();
+        Config.CROP_DISEASE_CHANCE.set(0.0);
         try {
             // A glass roof over the farmland, with the valve, its collector and the line hung under it, a row of wheat below.
             for (int x = 0; x <= 4; x++) {
@@ -305,6 +309,7 @@ public final class DripIrrigationTests {
             }
         } finally {
             Config.DRIP_GROWTH_CHANCE.set(chance);
+            Config.CROP_DISEASE_CHANCE.set(disease);
         }
         helper.succeed();
     }

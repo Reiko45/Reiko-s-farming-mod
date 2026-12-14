@@ -1,0 +1,231 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "reikosfarming:firewood_pile",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "pieces": "2"
+                  }
+                }
+              ],
+              "count": 2.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "reikosfarming:firewood_pile",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "pieces": "3"
+                  }
+                }
+              ],
+              "count": 3.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "reikosfarming:firewood_pile",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "pieces": "4"
+                  }
+                }
+              ],
+              "count": 4.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "reikosfarming:firewood_pile",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "pieces": "5"
+                  }
+                }
+              ],
+              "count": 5.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "reikosfarming:firewood_pile",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "pieces": "6"
+                  }
+                }
+              ],
+              "count": 6.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "reikosfarming:firewood_pile",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "pieces": "7"
+                  }
+                }
+              ],
+              "count": 7.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "reikosfarming:firewood_pile",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "pieces": "8"
+                  }
+                }
+              ],
+              "count": 8.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "reikosfarming:firewood_pile",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "pieces": "9"
+                  }
+                }
+              ],
+              "count": 9.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "reikosfarming:firewood_pile",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "pieces": "10"
+                  }
+                }
+              ],
+              "count": 10.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "reikosfarming:firewood_pile",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "pieces": "11"
+                  }
+                }
+              ],
+              "count": 11.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "reikosfarming:firewood_pile",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "pieces": "12"
+                  }
+                }
+              ],
+              "count": 12.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "reikosfarming:firewood_pile",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "pieces": "13"
+                  }
+                }
+              ],
+              "count": 13.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "reikosfarming:firewood_pile",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "pieces": "14"
+                  }
+                }
+              ],
+              "count": 14.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "reikosfarming:firewood_pile",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "pieces": "15"
+                  }
+                }
+              ],
+              "count": 15.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "reikosfarming:firewood_pile",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "pieces": "16"
+                  }
+                }
+              ],
+              "count": 16.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "reikosfarming:firewood"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "reikosfarming:blocks/firewood_pile"
+}

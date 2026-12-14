@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.brewing;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.woodlot.HotFires;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -264,7 +265,7 @@ public class BrewKettleBlockEntity extends BlockEntity {
         if (level == null || !isHeated(level, worldPosition)) {
             return Boil.COLD;
         }
-        progress += ticks;
+        progress += HotFires.heat(level, worldPosition, 1, ticks); // a Charcoal Brazier boils faster than a campfire
         setChanged();
         if (progress < boilTime()) {
             return Boil.BOILING;

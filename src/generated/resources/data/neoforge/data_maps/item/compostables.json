@@ -492,6 +492,9 @@
     "reikosfarming:wheat_malt": {
       "chance": 0.3
     },
+    "reikosfarming:wood_ash": {
+      "chance": 0.3
+    },
     "reikosfarming:wormwood": {
       "chance": 0.3
     },

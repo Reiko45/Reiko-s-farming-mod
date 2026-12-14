@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.smokehouse;
 
+import io.github.reiko45.reikosfarming.woodlot.HotFires;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -196,11 +197,13 @@ public class SmokehouseBlockEntity extends BlockEntity {
             return;
         }
         boolean finished = false;
+        // A Charcoal Brazier smokes faster than a campfire.
+        int heat = HotFires.heat(level, worldPosition, 2, ticks);
         for (int slot = 0; slot < SLOTS; slot++) {
             if (!isSmoking(slot)) {
                 continue;
             }
-            progress[slot] += ticks;
+            progress[slot] += heat;
             if (progress[slot] >= smokingTime[slot]) {
                 ItemStack stack = items.get(slot);
                 SingleRecipeInput input = new SingleRecipeInput(stack);

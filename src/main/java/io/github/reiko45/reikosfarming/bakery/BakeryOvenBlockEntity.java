@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.bakery;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.woodlot.HotFires;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -119,6 +120,8 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
     private int progress;
     private int burnTime;
     private int burnDuration;
+    /** Whether the fuel burning now is charcoal, which bakes faster (see {@link HotFires}). */
+    private boolean hotFire;
     /** What the next batch would be, worked out when the ingredients change. */
     private ItemStack next = ItemStack.EMPTY;
     private Status status = Status.EMPTY;
@@ -262,7 +265,7 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
                 lightFire();
             }
             if (burnTime > 0 && progress < bakeTime) {
-                progress++;
+                progress = Math.min(bakeTime, progress + 1 + (hotFire ? HotFires.extra(burnDuration - burnTime, 1, HotFires.stoveBonus()) : 0));
             }
             if (progress >= bakeTime) {
                 finishBatch();
@@ -408,6 +411,7 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
         }
         burnTime = time;
         burnDuration = time;
+        hotFire = HotFires.isHotFuel(fuel);
         ItemStack remainder = fuel.hasCraftingRemainingItem() ? fuel.getCraftingRemainingItem() : ItemStack.EMPTY;
         if (fuel.getCount() == 1 && !remainder.isEmpty()) {
             items.setStackInSlot(FUEL, remainder);
@@ -519,6 +523,7 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
         tag.putInt("Progress", progress);
         tag.putInt("BurnTime", burnTime);
         tag.putInt("BurnDuration", burnDuration);
+        tag.putBoolean("HotFire", hotFire);
     }
 
     @Override
@@ -531,6 +536,7 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
         progress = tag.getInt("Progress");
         burnTime = tag.getInt("BurnTime");
         burnDuration = tag.getInt("BurnDuration");
+        hotFire = tag.getBoolean("HotFire");
         contentsChanged = true;
     }
 

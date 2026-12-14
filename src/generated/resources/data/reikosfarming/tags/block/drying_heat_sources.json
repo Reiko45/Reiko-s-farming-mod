@@ -3,6 +3,7 @@
     "#minecraft:campfires",
     "minecraft:fire",
     "minecraft:soul_fire",
-    "minecraft:magma_block"
+    "minecraft:magma_block",
+    "reikosfarming:charcoal_brazier"
   ]
 }

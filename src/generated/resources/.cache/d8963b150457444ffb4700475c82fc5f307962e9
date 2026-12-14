@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T12:15:53.326382912	Item Models: reikosfarming
+// 1.21.1	2026-12-14T13:02:08.963833683	Item Models: reikosfarming
 77b0d952b9e37523ab2c17a1009c01ad9a702051 assets/reikosfarming/models/item/abbey_yeast.json
 2c0e070912a7d1dc9b93a7010684f13d27601c3a assets/reikosfarming/models/item/absinthe.json
 d91b605b02723cdc58893d8a5541ba3a4482b38c assets/reikosfarming/models/item/absinthe_drip.json
@@ -202,6 +202,7 @@ e4347c5d62e47d97ae8d287b6d105123ace1f206 assets/reikosfarming/models/item/filled
 c2d3b3435a25d3afeeeb32aa5a7413c18e32ee27 assets/reikosfarming/models/item/fireweed.json
 a3a531b3aa0c48302734851b3d0f392b2d31118b assets/reikosfarming/models/item/fireweed_honey.json
 78068c34a7a3ac42c22ec434800070267480c043 assets/reikosfarming/models/item/fireweed_seed_mix.json
+49eb9d8b3e112104676d42a89912c4c5c5e069d9 assets/reikosfarming/models/item/firewood.json
 94fec8f8feee11a47c1fffddda871d390483d1f9 assets/reikosfarming/models/item/firm_tofu.json
 5bb35d09dd999d1e1a850ea6ff8132abec84ad84 assets/reikosfarming/models/item/fish_food.json
 5f7c52516f5a4ccb2242fdc94e0afdbd5195faae assets/reikosfarming/models/item/flax.json
@@ -631,6 +632,7 @@ caebaf83ff08f55e72d5dca9bc489adb9266e86d assets/reikosfarming/models/item/whiske
 d735194754198ba2e5d54702ce2bceb06283dc82 assets/reikosfarming/models/item/wildflower_honey.json
 7f46b11f8ce7feb0a31b2d202d46811cc4e4d45a assets/reikosfarming/models/item/wine_glass.json
 4a78a0c2b7de665091e5dcd4fddeefee98260d2c assets/reikosfarming/models/item/wing_kit.json
+0eb2505546e7b3b804fa4776bb4b91d878823be8 assets/reikosfarming/models/item/wood_ash.json
 414295a37902d5a95d6acb5a6a1cdd86cfac2217 assets/reikosfarming/models/item/wool_yarn.json
 c5d8bc8b321bd4e260b7c4ea499a604d8237b35e assets/reikosfarming/models/item/woolen_cloth.json
 1795d932936bfba0da358fe8ebcf6407ea9bbe76 assets/reikosfarming/models/item/work_lights.json
