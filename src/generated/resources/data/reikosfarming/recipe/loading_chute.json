@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "c:fences/wooden"
+    },
+    "G": {
+      "tag": "c:fence_gates/wooden"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "FGF",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:loading_chute"
+  }
+}

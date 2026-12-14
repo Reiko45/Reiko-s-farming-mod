@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.dog;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.chute.LoadingChutes;
 import io.github.reiko45.reikosfarming.livestock.FeedingTroughBlockEntity;
 import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -33,7 +34,8 @@ import net.minecraft.world.phys.Vec3;
  * <p>A pen is the ground round a Feeding Trough that its fence closes in: everything an animal could walk to from the
  * trough without crossing a fence, wall, gate, door or a wall of blocks two high, as far as the trough reaches
  * ({@code troughRadius}). A trough with no fence round it makes a pen of all the ground it reaches. The fence gates on
- * the pen's edge are its gates, which the dog opens to let a stray in.
+ * the pen's edge are its gates, which the dog opens to let a stray in. A Loading Chute closes a pen in as a fence does
+ * ({@code reikosfarming:pen_barriers}).
  */
 public final class Pens {
     /** How far round an animal the dog looks for a fence that shuts it in: animals in a field fenced in bigger than this are strays. */
@@ -74,6 +76,15 @@ public final class Pens {
     public static Pen penAt(Level level, BlockPos trough) {
         Flood flood = flood(level, trough, troughRadius());
         return new Pen(trough.immutable(), flood.area(), !flood.escaped(), flood.gates());
+    }
+
+    /**
+     * The pen that closes in {@code start}, as far as {@code reach} blocks each way: the ground behind a Loading Chute, which
+     * needs no trough. Its {@link Pen#trough() trough} is {@code start}.
+     */
+    public static Pen penFrom(Level level, BlockPos start, int reach) {
+        Flood flood = flood(level, start, reach);
+        return new Pen(start.immutable(), flood.area(), !flood.escaped(), flood.gates());
     }
 
     /** The pens of every Feeding Trough in {@code area}, nearest to {@code from} first. */
@@ -195,7 +206,8 @@ public final class Pens {
         boolean solidBelow = false;
         for (int dy = 0; dy <= 1; dy++) {
             BlockState state = level.getBlockState(pos.set(x, y + dy, z));
-            if (state.is(BlockTags.FENCES) || state.is(BlockTags.WALLS) || state.getBlock() instanceof DoorBlock) {
+            if (state.is(BlockTags.FENCES) || state.is(BlockTags.WALLS) || state.getBlock() instanceof DoorBlock
+                    || state.is(LoadingChutes.PEN_BARRIERS)) {
                 return true;
             }
             boolean solid = !state.getCollisionShape(level, pos).isEmpty();

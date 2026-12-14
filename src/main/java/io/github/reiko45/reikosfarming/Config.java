@@ -1536,6 +1536,11 @@ public final class Config {
             .comment("How far from a Bakery Oven, in blocks, festive decorations count.")
             .defineInRange("holidayDecorationRange", 6, 1, 16);
 
+    public static final ModConfigSpec.IntValue LOADING_CHUTE_RADIUS = BUILDER
+            .comment("How far a Loading Chute's pen may reach each way from the back of the chute, in blocks: it loads the animals",
+                    "inside the fence behind it, up to this far off. 12 covers a 25x25 pen.")
+            .defineInRange("loadingChuteRadius", 12, 2, 32);
+
     public static final ModConfigSpec.DoubleValue SALT_PAN_DRYING_CHANCE = BUILDER
             .comment("Chance each random tick that a Salt Pan full of water dries a step, out under the open sky by day when it isn't",
                     "raining. Three steps and it's salt. Twice this in hot, dry biomes (deserts, savannas, badlands).")

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T20:41:52.416898205	Loot Tables
+// 1.21.1	2026-12-14T20:46:24.428451428	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -177,6 +177,7 @@ a139a9cc3e23489e0f7c19d86d3b9ff4c8f00717 data/reikosfarming/loot_table/blocks/ko
 0af9910767c88b78a62cdbd3e5d6ec8075026ec9 data/reikosfarming/loot_table/blocks/lavender.json
 a5b851cabb7d446dedf6ee5a5e147a8baa2bc6bb data/reikosfarming/loot_table/blocks/layer_cake.json
 2d9cc13e244d81a25c72a09167a74118b8d6ff52 data/reikosfarming/loot_table/blocks/lily_crop.json
+479fee5a0a7886f9e07479a16b7b0a6d35369679 data/reikosfarming/loot_table/blocks/loading_chute.json
 875bb1badeea36e34d52e96b2c44fb9cf8033856 data/reikosfarming/loot_table/blocks/madder_crop.json
 4e7890fe0c4d29f4b3fbcb841e33cc7a429f3ee3 data/reikosfarming/loot_table/blocks/mangrove_bakery_counter.json
 9799fc2259b15ba0cbf2c631c2b26b8c5f6e5f3e data/reikosfarming/loot_table/blocks/mangrove_bread_box.json

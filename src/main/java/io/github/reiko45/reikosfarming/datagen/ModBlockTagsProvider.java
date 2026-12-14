@@ -203,6 +203,8 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(FarmSigns.FARM_SIGN.get());
         // The Feeding Trough is wood; the Silo is metal, but any tool (or none) breaks it and keeps its contents.
         tag(BlockTags.MINEABLE_WITH_AXE).add(Livestock.FEEDING_TROUGH.get());
+        // The Loading Chute: wood, and it closes a pen in as a fence does.
+        LoadingChuteData.blocks(this::tag);
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(Livestock.SILO.get());
         tag(ModTags.Blocks.GREENHOUSE_GLASS).add(ModRegistries.GREENHOUSE_GLASS.get());
         // Hydroponic Trays grow every crop, HarvestCraft's too (but not its tree fruit, which grows on leaves).

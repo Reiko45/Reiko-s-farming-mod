@@ -836,6 +836,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .rotationY(state.getValue(FeedingTroughBlock.AXIS) == Direction.Axis.X ? 0 : 90)
                 .build());
         simpleBlockItem(Livestock.FEEDING_TROUGH.get(), troughs[2]);
+        LoadingChuteData.models(this);
 
         // Silo: eight-sided corrugated metal walls with a ladder up the front. The bottom block
         // stands on a smooth stone footing and the top block has a stepped dome; the shapes match

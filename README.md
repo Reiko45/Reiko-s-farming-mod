@@ -168,6 +168,8 @@ src/main/java/io/github/reiko45/reikosfarming/
                               upgrades (Front Tank, Tractor Toolbox, Wing Kit, Work Lights, Tractor Cab, Front
                               Loader), and the Farm Trailer it tows
   wagon/                      the horse-drawn Farm Wagon (client/FarmWagonModel.java, FarmWagonRenderer.java)
+  chute/                      the Loading Chute that drives a pen's animals into Reiko's Car Mod's Livestock Trailer
+                              and lets them back out
   drill/                      the hand-pushed Seed Drill (client/SeedDrillModel.java, SeedDrillRenderer.java)
   cart/                       hand-pushed carts (PushCartEntity.java, shared with the Seed Drill), the Wheelbarrow,
                               and tipping loads into stores and carts (Tipping.java)
@@ -2975,6 +2977,29 @@ It holds **54 stacks**, as much as a double chest.
   fill it from any side, so it can unload into a chest or a row of Produce Crates.
 - Recipe: planks, a chest and planks over three iron ingots, with a car mod Tire at each back
   corner (`PCP` / `III` / `T T`), unlocked by a Tire or a plow.
+
+### Livestock Trailer and Loading Chute
+
+Reiko's Car Mod already has a **Livestock Trailer**, and the **Farm Tractor** tows it: back the
+tractor up to its coupler and press **G**. It carries **6 cows, 3 horses or 12 chickens**, and with
+this mod also **ducks, turkeys, geese, quail and rabbits** (the car mod's `reikocars:livestock`
+entity tag). Lead animals up its ramp, or move a whole pen at once with a Loading Chute.
+
+- **The Loading Chute** goes in a pen's fence, its mouth facing out (it faces you when you place
+  it). It works as fence, so animals can't slip past it.
+- **Back the trailer up** to the chute's mouth, ramp first, and stop. Right-click the chute: its
+  gate lifts, the trailer's ramp comes down and the pen's animals walk up the chute and into the
+  trailer, one after another, until the pen is empty or the trailer is full.
+- **Hold an animal's food** while you right-click to load only the animals that eat it: a carrot
+  loads just the pigs, wheat the cows and sheep.
+- **Sneak and right-click** with an empty hand to let the trailer's animals down the chute into the
+  pen behind it.
+- The pen is everything inside the fence behind the chute, up to **12 blocks** each way
+  (`loadingChuteRadius`). Animals on a lead stay where they are. If the trailer drives off, the
+  chute stops and shuts its gate.
+- Animals in a trailer **aren't fed by Feeding Troughs**, and the Farm Dog leaves them be.
+- Recipe: a fence, a fence gate and a fence over three wooden slabs (`FGF` / `SSS`), unlocked by a
+  Feeding Trough or a fence gate.
 
 ### Farm Wagon
 
