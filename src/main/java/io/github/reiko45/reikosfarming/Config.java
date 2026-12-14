@@ -258,6 +258,20 @@ public final class Config {
             .comment("How many blocks above a sprinkler the bottom of a Water Tower must stand to give it water pressure.")
             .defineInRange("waterTowerPressureHeight", 3, 1, 64);
 
+    public static final ModConfigSpec.IntValue DRIP_LINE_WATER_USE = BUILDER
+            .comment("Water a Drip Valve uses a minute for every 4 blocks of Drip Line it runs, in mB. 4 blocks of line water up",
+                    "to 12 blocks of crops, where a sprinkler drinks 120 mB a minute for its 81. 0 makes drip lines free to run.")
+            .defineInRange("dripLineWaterUse", 1, 0, 1000);
+
+    public static final ModConfigSpec.DoubleValue DRIP_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each time a Drip Valve drips (every 5 seconds), that each crop its lines water gets an extra growth tick.",
+                    "0.15 makes crops grow roughly 3 times as fast: not quite as fast as under a sprinkler, for far less water.")
+            .defineInRange("dripGrowthChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue DRIP_LINE_LENGTH = BUILDER
+            .comment("Most blocks of Drip Line one Drip Valve runs, all its branches together.")
+            .defineInRange("dripLineLength", 256, 1, 4096);
+
     public static final ModConfigSpec.DoubleValue ANIMAL_FEED_GROWTH = BUILDER
             .comment("Share of a baby animal's 20 minutes of growing up that one Animal Feed skips.",
                     "0.25 means four feeds grow up a newborn; 1.0 makes a baby grow up at once.")

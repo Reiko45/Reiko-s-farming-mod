@@ -1,0 +1,333 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        },
+        "north": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        }
+      },
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        1,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#filter",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            6.0
+          ]
+        },
+        "east": {
+          "texture": "#filter",
+          "uv": [
+            5.0,
+            4.0,
+            11.0,
+            11.0
+          ]
+        },
+        "north": {
+          "texture": "#filter",
+          "uv": [
+            5.0,
+            4.0,
+            11.0,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#filter",
+          "uv": [
+            5.0,
+            4.0,
+            11.0,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#filter",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#filter",
+          "uv": [
+            5.0,
+            4.0,
+            11.0,
+            11.0
+          ]
+        }
+      },
+      "from": [
+        5,
+        1,
+        5
+      ],
+      "to": [
+        11,
+        8,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        },
+        "north": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        }
+      },
+      "from": [
+        4,
+        8,
+        4
+      ],
+      "to": [
+        12,
+        12,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        },
+        "north": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        }
+      },
+      "from": [
+        7.5,
+        12,
+        7.5
+      ],
+      "to": [
+        8.5,
+        13,
+        8.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#handle"
+        },
+        "east": {
+          "texture": "#handle"
+        },
+        "north": {
+          "texture": "#handle"
+        },
+        "south": {
+          "texture": "#handle"
+        },
+        "up": {
+          "texture": "#handle"
+        },
+        "west": {
+          "texture": "#handle"
+        }
+      },
+      "from": [
+        7,
+        13,
+        3
+      ],
+      "to": [
+        9,
+        14,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#line"
+        },
+        "west": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ]
+        }
+      },
+      "from": [
+        7,
+        0,
+        0
+      ],
+      "to": [
+        9,
+        2,
+        4
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#line"
+        },
+        "east": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#line",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ]
+        }
+      },
+      "from": [
+        7,
+        0,
+        12
+      ],
+      "to": [
+        9,
+        2,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "copper": "minecraft:block/cut_copper",
+    "filter": "reikosfarming:block/drip_valve_filter",
+    "handle": "minecraft:block/red_concrete",
+    "line": "reikosfarming:block/drip_line",
+    "particle": "minecraft:block/cut_copper"
+  }
+}

@@ -122,6 +122,7 @@ import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.registries.DeferredItem;
+import io.github.reiko45.reikosfarming.irrigation.DripIrrigation;
 
 /** What this mod's blocks drop when broken. */
 public final class ModBlockLootProvider extends BlockLootSubProvider {
@@ -139,6 +140,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModRegistries.AUTO_HARVESTER.get());
         dropSelf(ModRegistries.RAIN_COLLECTOR.get());
         dropSelf(ModRegistries.IRRIGATION_PIPE.get());
+        dropSelf(DripIrrigation.LINE.get());
+        dropSelf(DripIrrigation.VALVE.get());
         // A Water Tower Tank keeps its share of the tower's water; the stand just drops itself.
         Block towerTank = WaterTowers.TANK.get();
         add(towerTank, LootTable.lootTable().withPool(applyExplosionCondition(towerTank, LootPool.lootPool()

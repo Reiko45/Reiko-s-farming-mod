@@ -1,0 +1,41 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#handle"
+        },
+        "east": {
+          "texture": "#handle"
+        },
+        "north": {
+          "texture": "#handle"
+        },
+        "south": {
+          "texture": "#handle"
+        },
+        "up": {
+          "texture": "#handle"
+        },
+        "west": {
+          "texture": "#handle"
+        }
+      },
+      "from": [
+        7,
+        13,
+        3
+      ],
+      "to": [
+        9,
+        14,
+        13
+      ]
+    }
+  ],
+  "textures": {
+    "copper": "minecraft:block/cut_copper",
+    "handle": "minecraft:block/red_concrete",
+    "particle": "minecraft:block/red_concrete"
+  }
+}
