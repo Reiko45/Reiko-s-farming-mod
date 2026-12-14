@@ -410,5 +410,32 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         }
         // The Snow Plow pushes aside fallen snow and powder snow, but not snow blocks, which are built with.
         tag(SnowPlows.CLEARS).add(Blocks.SNOW, Blocks.POWDER_SNOW);
+
+        // The Sewing Table is wood. Rag rugs soak up sound like wool carpets, so sculk sensors don't hear through them.
+        tag(BlockTags.MINEABLE_WITH_AXE).add(io.github.reiko45.reikosfarming.sewing.Sewing.SEWING_TABLE.get());
+        tag(BlockTags.DAMPENS_VIBRATIONS).add(io.github.reiko45.reikosfarming.sewing.Sewing.RUG.get());
+
+        // Hedges are living fences: they join fences, fence gates and each other, mobs can't jump them and leads tie to them.
+        // Bees take them for flowers (they pollinate them, and an Apiary counts them), and they're picked like a berry bush: by
+        // right-click, sickles, the Auto-Harvester and the Farm Golem. Sprinklers, greenhouses and bees hurry their berries (and
+        // the whips) along. Cut through like leaves.
+        var hedges = tag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HEDGES_TAG);
+        for (Block hedge : io.github.reiko45.reikosfarming.hedge.Hedgerows.hedges()) {
+            hedges.add(hedge);
+            harvestable.add(hedge);
+            waterable.add(hedge);
+        }
+        tag(BlockTags.FENCES).addTag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HEDGES_TAG);
+        tag(BlockTags.WOODEN_FENCES).addTag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HEDGES_TAG);
+        tag(BlockTags.FLOWERS).addTag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HEDGES_TAG);
+        tag(BlockTags.BEE_GROWABLES).addTag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HEDGES_TAG);
+        tag(BlockTags.MINEABLE_WITH_HOE).addTag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HEDGES_TAG);
+        tag(BlockTags.MINEABLE_WITH_AXE).addTag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HEDGES_TAG);
+        tag(BlockTags.SWORD_EFFICIENT).addTag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HEDGES_TAG);
+        for (Block whip : io.github.reiko45.reikosfarming.hedge.Hedgerows.whips()) {
+            waterable.add(whip);
+            tag(BlockTags.BEE_GROWABLES).add(whip);
+            tag(BlockTags.SWORD_EFFICIENT).add(whip);
+        }
     }
 }

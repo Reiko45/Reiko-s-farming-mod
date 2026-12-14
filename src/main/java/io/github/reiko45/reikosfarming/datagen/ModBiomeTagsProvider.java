@@ -69,5 +69,10 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(GrainSpirits.WILD_SORGHUM_BIOMES).addTag(BiomeTags.IS_SAVANNA);
         // Wild peanuts in the grass of jungles and savannas, warm lands like the ones they first grew in.
         tag(Peanuts.WILD_PEANUT_BIOMES).addTag(BiomeTags.IS_JUNGLE).addTag(BiomeTags.IS_SAVANNA);
+        // Hawthorn and blackthorn hedgerows across plains, meadows and the edges of woods; elder in broadleaf woods and by rivers.
+        tag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HAS_WILD_THORN_HEDGES).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS,
+                Biomes.MEADOW, Biomes.FOREST, Biomes.FLOWER_FOREST);
+        tag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HAS_WILD_ELDER).add(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.FLOWER_FOREST,
+                Biomes.DARK_FOREST, Biomes.RIVER);
     }
 }

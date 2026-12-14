@@ -103,8 +103,8 @@ public final class BarkeepTests {
                 "a Whiskey Sour should be asked for only when its recipe loaded (" + sourLoaded + ")");
         helper.assertTrue(cocktails.contains(Cocktails.OLD_FASHIONED.get()), "an Old Fashioned can always be made");
         helper.assertTrue(BarkeepTrades.wantedDrinks(helper.getLevel(), List.of(Liqueurs.LIQUEURS)).size()
-                        == Liqueurs.ALL.size() + GrainSpirits.FRUIT_SOJUS.size(),
-                "every liqueur can be made, the fruit sojus too");
+                        == Liqueurs.ALL.size() + GrainSpirits.FRUIT_SOJUS.size() + 1,
+                "every liqueur can be made, the fruit sojus and Sloe Gin too");
         helper.assertTrue(BarkeepTrades.wantedDrinks(helper.getLevel(), List.of(Brewing.BEERS_TAG)).contains(Brewing.AGED_STOUT.get()),
                 "aged beers are wanted too");
         helper.succeed();

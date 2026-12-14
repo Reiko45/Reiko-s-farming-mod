@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_elderflowers": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:elderflowers"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:elderflower_cordial"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_elderflowers"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:elderflower_cordial"
+    ]
+  }
+}

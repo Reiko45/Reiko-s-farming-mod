@@ -1,0 +1,267 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#gathered",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            12.5,
+            3.5,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#gathered",
+          "tintindex": 0,
+          "uv": [
+            12.5,
+            1.5,
+            15.5,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#gathered",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            1.5,
+            3.5,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#gathered",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#gathered",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#gathered",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        0,
+        12.5
+      ],
+      "to": [
+        3.5,
+        14.5,
+        15.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#gathered",
+          "tintindex": 0,
+          "uv": [
+            12.5,
+            12.5,
+            16.0,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#gathered",
+          "tintindex": 0,
+          "uv": [
+            12.5,
+            1.5,
+            15.5,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#gathered",
+          "tintindex": 0,
+          "uv": [
+            12.5,
+            1.5,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#gathered",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#gathered",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#gathered",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        12.5,
+        0,
+        12.5
+      ],
+      "to": [
+        16,
+        14.5,
+        15.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rod",
+          "uv": [
+            0.0,
+            14.0,
+            16.0,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#rod",
+          "uv": [
+            14.0,
+            0.5,
+            15.0,
+            1.5
+          ]
+        },
+        "north": {
+          "texture": "#rod"
+        },
+        "south": {
+          "texture": "#rod"
+        },
+        "up": {
+          "texture": "#rod"
+        },
+        "west": {
+          "texture": "#rod"
+        }
+      },
+      "from": [
+        0,
+        14.5,
+        14
+      ],
+      "to": [
+        16,
+        15.5,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rod",
+          "uv": [
+            0.0,
+            13.5,
+            1.0,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#rod",
+          "uv": [
+            13.5,
+            0.0,
+            15.5,
+            2.0
+          ]
+        },
+        "north": {
+          "texture": "#rod",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#rod"
+        },
+        "up": {
+          "texture": "#rod"
+        },
+        "west": {
+          "texture": "#rod"
+        }
+      },
+      "from": [
+        0,
+        14,
+        13.5
+      ],
+      "to": [
+        1,
+        16,
+        15.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rod",
+          "uv": [
+            15.0,
+            13.5,
+            16.0,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#rod",
+          "uv": [
+            13.5,
+            0.0,
+            15.5,
+            2.0
+          ]
+        },
+        "north": {
+          "texture": "#rod",
+          "uv": [
+            15.0,
+            0.0,
+            16.0,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#rod"
+        },
+        "up": {
+          "texture": "#rod"
+        },
+        "west": {
+          "texture": "#rod"
+        }
+      },
+      "from": [
+        15,
+        14,
+        13.5
+      ],
+      "to": [
+        16,
+        16,
+        15.5
+      ]
+    }
+  ],
+  "textures": {
+    "cloth": "reikosfarming:block/curtain",
+    "gathered": "reikosfarming:block/curtain_gathered",
+    "particle": "reikosfarming:block/curtain",
+    "rod": "reikosfarming:block/curtain_rod"
+  }
+}

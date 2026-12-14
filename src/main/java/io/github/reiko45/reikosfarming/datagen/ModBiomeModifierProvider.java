@@ -24,6 +24,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistrySetBuilder;
+import io.github.reiko45.reikosfarming.hedge.HedgeKind;
+import io.github.reiko45.reikosfarming.hedge.HedgerowFeature;
+import io.github.reiko45.reikosfarming.hedge.Hedgerows;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
@@ -130,6 +134,20 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
         return ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_" + kind.getSerializedName()));
     }
 
+    /** A wild hedgerow of {@code kind}: {@code wild_<kind>_hedgerow}. */
+    public static ResourceKey<ConfiguredFeature<?, ?>> wildHedgerow(HedgeKind kind) {
+        return ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("wild_" + kind.getSerializedName() + "_hedgerow"));
+    }
+
+    public static ResourceKey<PlacedFeature> wildHedgerowPlaced(HedgeKind kind) {
+        return ResourceKey.create(Registries.PLACED_FEATURE, ReikosFarming.id("wild_" + kind.getSerializedName() + "_hedgerow"));
+    }
+
+    /** Wild hawthorn and blackthorn in {@code #reikosfarming:has_wild_thorn_hedges}, elder in {@code #reikosfarming:has_wild_elder}. */
+    public static ResourceKey<BiomeModifier> wildHedgerowModifier(HedgeKind kind) {
+        return ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_" + kind.getSerializedName() + "_hedgerow"));
+    }
+
     /** A patch of wild bushes turns up in about one chunk in this many where they grow. */
     public static final int WILD_BUSH_RARITY = 8;
 
@@ -148,6 +166,11 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                         .setValue(WormwoodBlock.AGE, WormwoodBlock.MAX_AGE), Blocks.GRASS_BLOCK, Blocks.COARSE_DIRT));
                 context.register(WILD_AGAVE, ripePatch(Spirits.AGAVE.get().defaultBlockState().setValue(AgaveBlock.AGE, AgaveBlock.MAX_AGE),
                         Blocks.SAND, Blocks.RED_SAND, Blocks.TERRACOTTA));
+                // A run of three to seven grown hedges, in fruit.
+                for (HedgeKind kind : HedgeKind.values()) {
+                    context.register(wildHedgerow(kind), new ConfiguredFeature<>(Hedgerows.HEDGEROW_FEATURE.get(),
+                            new HedgerowFeature.Config(kind.hedge(), UniformInt.of(3, 7))));
+                }
             })
             .add(Registries.PLACED_FEATURE, context -> {
                 var configured = context.lookup(Registries.CONFIGURED_FEATURE);
@@ -160,6 +183,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(WILD_JUNIPER_PLACED, wildPatch(configured.getOrThrow(WILD_JUNIPER)));
                 context.register(WILD_AGAVE_PLACED, wildPatch(configured.getOrThrow(WILD_AGAVE)));
                 context.register(WILD_WORMWOOD_PLACED, wildPatch(configured.getOrThrow(WILD_WORMWOOD)));
+                for (HedgeKind kind : HedgeKind.values()) {
+                    context.register(wildHedgerowPlaced(kind), wildPatch(configured.getOrThrow(wildHedgerow(kind))));
+                }
             })
             .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, context -> {
                 var biomes = context.lookup(Registries.BIOME);
@@ -195,6 +221,15 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(WILD_WORMWOOD_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(
                         biomes.getOrThrow(FortifiedWines.HAS_WILD_WORMWOOD), HolderSet.direct(placed.getOrThrow(WILD_WORMWOOD_PLACED)),
                         GenerationStep.Decoration.VEGETAL_DECORATION));
+                for (HedgeKind kind : HedgeKind.values()) {
+                    context.register(wildHedgerowModifier(kind), new BiomeModifiers.AddFeaturesBiomeModifier(
+                            biomes.getOrThrow(kind.thorny() ? Hedgerows.HAS_WILD_THORN_HEDGES : Hedgerows.HAS_WILD_ELDER),
+                            HolderSet.direct(placed.getOrThrow(wildHedgerowPlaced(kind))), GenerationStep.Decoration.VEGETAL_DECORATION));
+                }
+            })
+            // A thorny hedge's scratch: tired a little, like a sweet berry bush's, and "<player> was pricked to death by a hedge".
+            .add(Registries.DAMAGE_TYPE, context -> {
+                context.register(Hedgerows.HEDGE_THORNS, new net.minecraft.world.damagesource.DamageType("reikosfarming.hedgeThorns", 0.1F));
             });
 
     public ModBiomeModifierProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {

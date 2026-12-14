@@ -251,6 +251,10 @@ public final class AlmanacBook {
         // which smokes its bacon, ribs and sausages.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_feeder")) + 1, Component.translatable(KEY + "tools.fish_farming"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.smokehouse")), Component.translatable(KEY + "tools.butchery_block"));
+        // The Sewing Table right after knitting, the other way to make things of cloth and yarn; hedgerows right after the scarecrow
+        // outfits, since the birds in a hedge keep the bugs off crops as a scarecrow does.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.knitting")) + 1, Component.translatable(KEY + "tools.sewing_table"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.scarecrow_outfits")) + 1, Component.translatable(KEY + "tools.hedgerows"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

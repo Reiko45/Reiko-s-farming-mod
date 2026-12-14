@@ -35,6 +35,7 @@ import io.github.reiko45.reikosfarming.client.KnittingClient;
 import io.github.reiko45.reikosfarming.client.DrinksClient;
 import io.github.reiko45.reikosfarming.client.DrinkwareClient;
 import io.github.reiko45.reikosfarming.client.ScytheClient;
+import io.github.reiko45.reikosfarming.client.SewingClient;
 import io.github.reiko45.reikosfarming.client.DyeVatRenderer;
 import io.github.reiko45.reikosfarming.dyeing.DyeVatBlock;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
@@ -213,6 +214,8 @@ public final class ReikosFarmingClient {
         ScytheClient.register(modEventBus);
         // Carp and trout and their fry, and the meat lying on a Butchery Block.
         FishFarmingClient.register(modEventBus);
+        // The Sewing Table's screen, and quilts, curtains, rugs and overalls in the colours of their cloth.
+        SewingClient.register(modEventBus);
 
         // The name of the horse that lives at a Horse Stall, on its name plate.
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
