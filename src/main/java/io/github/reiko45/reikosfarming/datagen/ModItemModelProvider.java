@@ -300,6 +300,26 @@ public final class ModItemModelProvider extends ItemModelProvider {
                     .texture("layer0", modLoc("block/" + kind.getSerializedName() + "_whip_stage2"));
         }
         Hedgerows.GOODS.forEach(item -> basicItem(item.get()));
+        // Pepper seeds and peppers, their mashes and sauces, and the cut flowers' seeds and blooms: all flat.
+        io.github.reiko45.reikosfarming.pepper.HotPeppers.CROPS.forEach(item -> basicItem(item.get()));
+        io.github.reiko45.reikosfarming.pepper.HotPeppers.GOODS.forEach(item -> basicItem(item.get()));
+        io.github.reiko45.reikosfarming.florist.Floristry.CROPS.forEach(item -> basicItem(item.get()));
+        // A bouquet: the paper and stems (layer 0) under three bunches of flowers (layers 1 to 3), and a wreath: its ring and bow
+        // under three sets of flowers, the same pictures as the hung wreath. FloristClient tints the flowers.
+        getBuilder("bouquet")
+                .parent(new ModelFile.UncheckedModelFile("item/generated"))
+                .texture("layer0", modLoc("item/bouquet"))
+                .texture("layer1", modLoc("item/bouquet_flowers_1"))
+                .texture("layer2", modLoc("item/bouquet_flowers_2"))
+                .texture("layer3", modLoc("item/bouquet_flowers_3"));
+        getBuilder("wreath")
+                .parent(new ModelFile.UncheckedModelFile("item/generated"))
+                .texture("layer0", modLoc("block/wreath_ring"))
+                .texture("layer1", modLoc("block/wreath_flowers_1"))
+                .texture("layer2", modLoc("block/wreath_flowers_2"))
+                .texture("layer3", modLoc("block/wreath_flowers_3"));
+        // A Pressed Flower is drawn by PressedFlowerRenderer (models/item/pressed_flower.json), on this card.
+        basicItem(modLoc("pressed_flower_card"));
     }
 
     /** A flat item picture, {@code item/<name>}, for an override. */

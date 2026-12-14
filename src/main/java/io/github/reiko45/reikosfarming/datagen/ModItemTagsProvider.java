@@ -1275,6 +1275,66 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 .addOptionalTag(ModTags.Items.seed("cantaloupe").location());
         tag(ModTags.Items.CRATE_STORABLE).add(strawberry, cantaloupe, GreenhouseFruits.STRAWBERRY_RUNNER.get(),
                 GreenhouseFruits.CANTALOUPE_SEEDS.get());
+        hotPeppers();
+        floristry();
+    }
+
+    /**
+     * Hot peppers in HarvestCraft's tags (each in {@code c:crops/<pepper>}, {@code c:seeds/<pepper>}, {@code c:peppers/<pepper>}
+     * and {@code c:vegetables/<pepper>}; chili peppers in HarvestCraft's own {@code chilipepper} tags, so its recipes take them),
+     * and all of them in {@code reikosfarming:hot_peppers}, which season kimchi. The sauces are hot sauce to HarvestCraft
+     * ({@code c:condiments/hotsauce}), and everything in that tag spices food.
+     */
+    private void hotPeppers() {
+        var hotPeppers = tag(io.github.reiko45.reikosfarming.pepper.HotPeppers.HOT_PEPPERS);
+        for (var pepper : io.github.reiko45.reikosfarming.pepper.HotPeppers.PEPPERS) {
+            var kind = pepper.kind();
+            Item fruit = pepper.pepper().get();
+            Item seeds = pepper.seeds().get();
+            tag(kind.cropTag()).add(fruit);
+            tag(Tags.Items.CROPS).addTag(kind.cropTag());
+            tag(kind.seedTag()).add(seeds);
+            tag(Tags.Items.SEEDS).addTag(kind.seedTag());
+            tag(kind.pepperTag()).add(fruit);
+            tag(io.github.reiko45.reikosfarming.pepper.HotPeppers.PEPPERS_TAG).addTag(kind.pepperTag());
+            tag(kind.vegetableTag()).add(fruit);
+            tag(ModTags.Items.VEGETABLES).addTag(kind.vegetableTag());
+            tag(Tags.Items.FOODS_VEGETABLE).add(fruit);
+            tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(seeds);
+            hotPeppers.addTag(kind.cropTag());
+            tag(ModTags.Items.CRATE_STORABLE).add(fruit, seeds, pepper.mash().get());
+        }
+        tag(Fermentation.KIMCHI_SEASONINGS).addTag(io.github.reiko45.reikosfarming.pepper.HotPeppers.HOT_PEPPERS);
+        var hotSauce = tag(io.github.reiko45.reikosfarming.pepper.HotPeppers.CONDIMENTS_HOTSAUCE);
+        for (var pepper : io.github.reiko45.reikosfarming.pepper.HotPeppers.PEPPERS) {
+            hotSauce.add(pepper.sauce().get());
+        }
+        hotSauce.add(io.github.reiko45.reikosfarming.pepper.HotPeppers.SWEET_CHILI_SAUCE.get());
+        tag(io.github.reiko45.reikosfarming.pepper.HotPeppers.CONDIMENTS).addTag(io.github.reiko45.reikosfarming.pepper.HotPeppers.CONDIMENTS_HOTSAUCE);
+        tag(io.github.reiko45.reikosfarming.pepper.HotPeppers.HOT_SAUCES).addTag(io.github.reiko45.reikosfarming.pepper.HotPeppers.CONDIMENTS_HOTSAUCE);
+    }
+
+    /**
+     * The cut flowers are flowers (bees follow them, and HarvestCraft's flower salad takes them) and dye. Any flower can go on the
+     * Florist's Bench: the cut flowers, every small and tall flower, and pink petals. Paper or string ties a bouquet; vines or
+     * leaves are the base of a wreath.
+     */
+    private void floristry() {
+        var cutFlowers = tag(io.github.reiko45.reikosfarming.florist.Floristry.CUT_FLOWERS_TAG);
+        for (var flower : io.github.reiko45.reikosfarming.florist.Floristry.CUT_FLOWERS) {
+            cutFlowers.add(flower.bloom().get());
+            tag(Tags.Items.SEEDS).add(flower.seeds().get());
+            tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(flower.seeds().get());
+            tag(ModTags.Items.CRATE_STORABLE).add(flower.bloom().get(), flower.seeds().get());
+        }
+        tag(ItemTags.FLOWERS).addTag(io.github.reiko45.reikosfarming.florist.Floristry.CUT_FLOWERS_TAG);
+        tag(io.github.reiko45.reikosfarming.florist.Floristry.FLORIST_FLOWERS)
+                .addTag(io.github.reiko45.reikosfarming.florist.Floristry.CUT_FLOWERS_TAG)
+                .addTag(ItemTags.SMALL_FLOWERS)
+                .addTag(ItemTags.TALL_FLOWERS)
+                .add(Items.PINK_PETALS);
+        tag(io.github.reiko45.reikosfarming.florist.Floristry.BOUQUET_WRAPS).add(Items.PAPER).addTag(Tags.Items.STRINGS);
+        tag(io.github.reiko45.reikosfarming.florist.Floristry.WREATH_BASES).add(Items.VINE).addTag(ItemTags.LEAVES);
     }
 
     private static TagKey<Item> common(String path) {

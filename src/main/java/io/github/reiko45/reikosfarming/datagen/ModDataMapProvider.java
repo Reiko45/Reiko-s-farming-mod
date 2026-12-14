@@ -45,6 +45,10 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.data.DataMapProvider;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
+import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
 import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
@@ -259,5 +263,64 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(Items.LEATHER_CHESTPLATE.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
                 .add(Items.LEATHER_LEGGINGS.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
                 .add(Items.LEATHER_BOOTS.builtInRegistryHolder(), new ColdWeather.Warmth(1), false);
+        peppersAndFlowers(compostables);
+    }
+
+    /**
+     * Pepper and flower seeds compost like seeds, peppers and blooms like carrots. How hot each pepper, mash and sauce is
+     * (HarvestCraft's chili pepper and hot sauce are Medium, like this mod's), and each flower's colour in a bouquet or a wreath.
+     */
+    private void peppersAndFlowers(DataMapProvider.Builder<Compostable, Item> compostables) {
+        var heat = builder(io.github.reiko45.reikosfarming.pepper.HotPeppers.HEAT);
+        for (var pepper : io.github.reiko45.reikosfarming.pepper.HotPeppers.PEPPERS) {
+            compostables.add(pepper.seeds(), new Compostable(0.3F), false);
+            compostables.add(pepper.pepper(), new Compostable(0.65F), false);
+            heat.add(pepper.pepper(), pepper.heat(), false);
+            heat.add(pepper.mash(), pepper.heat(), false);
+            heat.add(pepper.sauce(), pepper.heat(), false);
+        }
+        heat.add(io.github.reiko45.reikosfarming.pepper.HotPeppers.SWEET_CHILI_SAUCE, io.github.reiko45.reikosfarming.pepper.Heat.MILD, false);
+        heat.add(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, "chilipepperitem"),
+                io.github.reiko45.reikosfarming.pepper.Heat.MEDIUM, false, new ModLoadedCondition(HarvestCraftCompat.CROPS));
+        heat.add(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_EXTENDED, "hotsauceitem"),
+                io.github.reiko45.reikosfarming.pepper.Heat.MEDIUM, false, new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED));
+
+        var colors = builder(io.github.reiko45.reikosfarming.florist.Floristry.FLOWER_COLOR);
+        for (var flower : io.github.reiko45.reikosfarming.florist.Floristry.CUT_FLOWERS) {
+            compostables.add(flower.seeds(), new Compostable(0.3F), false);
+            compostables.add(flower.bloom(), new Compostable(0.65F), false);
+            colors.add(flower.bloom(), new io.github.reiko45.reikosfarming.florist.Floristry.FlowerColor(flower.kind().color()), false);
+        }
+        java.util.Map<Item, Integer> vanilla = new java.util.LinkedHashMap<>();
+        vanilla.put(Items.DANDELION, 0xF6D32E);
+        vanilla.put(Items.POPPY, 0xDD2A22);
+        vanilla.put(Items.BLUE_ORCHID, 0x2FB4E6);
+        vanilla.put(Items.ALLIUM, 0xB872E2);
+        vanilla.put(Items.AZURE_BLUET, 0xE6ECF0);
+        vanilla.put(Items.RED_TULIP, 0xE0352B);
+        vanilla.put(Items.ORANGE_TULIP, 0xF2892C);
+        vanilla.put(Items.WHITE_TULIP, 0xF1F1EC);
+        vanilla.put(Items.PINK_TULIP, 0xF2A6C9);
+        vanilla.put(Items.OXEYE_DAISY, 0xF4F2E2);
+        vanilla.put(Items.CORNFLOWER, 0x4D6FE2);
+        vanilla.put(Items.LILY_OF_THE_VALLEY, 0xF7F7EE);
+        vanilla.put(Items.WITHER_ROSE, 0x2E2A2A);
+        vanilla.put(Items.TORCHFLOWER, 0xF29B3C);
+        vanilla.put(Items.PITCHER_PLANT, 0x5FB5CF);
+        vanilla.put(Items.SUNFLOWER, 0xF6C419);
+        vanilla.put(Items.LILAC, 0xD7A4E4);
+        vanilla.put(Items.ROSE_BUSH, 0xC9212D);
+        vanilla.put(Items.PEONY, 0xEAA8D8);
+        vanilla.put(Items.PINK_PETALS, 0xF6B8D2);
+        vanilla.forEach((flower, rgb) -> colors.add(flower.builtInRegistryHolder(),
+                new io.github.reiko45.reikosfarming.florist.Floristry.FlowerColor(rgb), false));
+        java.util.Map<io.github.reiko45.reikosfarming.meadow.WildflowerKind, Integer> wildflowers = java.util.Map.of(
+                io.github.reiko45.reikosfarming.meadow.WildflowerKind.CLOVER, 0xF2EFE6,
+                io.github.reiko45.reikosfarming.meadow.WildflowerKind.LAVENDER, 0x9A7AD8,
+                io.github.reiko45.reikosfarming.meadow.WildflowerKind.HEATHER, 0xC25FB6,
+                io.github.reiko45.reikosfarming.meadow.WildflowerKind.BUCKWHEAT, 0xF2CAD2,
+                io.github.reiko45.reikosfarming.meadow.WildflowerKind.FIREWEED, 0xD8428E);
+        wildflowers.forEach((kind, rgb) -> colors.add(io.github.reiko45.reikosfarming.meadow.Meadows.FLOWER_ITEMS.get(kind),
+                new io.github.reiko45.reikosfarming.florist.Floristry.FlowerColor(rgb), false));
     }
 }

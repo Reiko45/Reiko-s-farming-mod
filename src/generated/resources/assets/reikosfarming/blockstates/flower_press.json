@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "enabled=false": {
+      "model": "reikosfarming:block/flower_press"
+    },
+    "enabled=true": {
+      "model": "reikosfarming:block/flower_press_loaded"
+    }
+  }
+}

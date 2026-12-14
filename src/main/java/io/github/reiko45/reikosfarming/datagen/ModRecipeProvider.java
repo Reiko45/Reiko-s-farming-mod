@@ -14,6 +14,10 @@ import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
 import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.meadow.HoneyFlavor;
+import io.github.reiko45.reikosfarming.pepper.HotPeppers;
+import io.github.reiko45.reikosfarming.pepper.PepperKind;
+import io.github.reiko45.reikosfarming.pepper.SpicingRecipe;
+import io.github.reiko45.reikosfarming.florist.Floristry;
 import io.github.reiko45.reikosfarming.meadow.Meadows;
 import io.github.reiko45.reikosfarming.meadow.WildflowerKind;
 import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
@@ -772,6 +776,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         meadowsAndGreenhouseFruit(output);
         sewing(output);
         hedgerows(output);
+        hotPeppers(output);
+        flowerFarming(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -3648,6 +3654,114 @@ public final class ModRecipeProvider extends RecipeProvider {
         output.accept(ReikosFarming.id("crossbreeding/" + name),
                 new CrossbreedingRecipe(CrossbreedingRecipe.Parent.of(first), CrossbreedingRecipe.Parent.of(second), hybrid.crop().get()),
                 null);
+    }
+
+    /**
+     * Hot peppers: seeds from a pepper, each pepper's mash from the Fermentation Crock, hot sauce bottled from mash and vinegar
+     * (Food Extended's Hot Sauce from chili mash, with it), Sweet Chili Sauce with honey, sauce shaken over any food, and the
+     * ghost pepper crossbred from habanero and chili pepper plants (either mod's chili).
+     */
+    private static void hotPeppers(RecipeOutput output) {
+        var cropsLoaded = new ModLoadedCondition(HarvestCraftCompat.CROPS);
+        var foodExtendedLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED);
+        for (HotPeppers.Pepper pepper : HotPeppers.PEPPERS) {
+            PepperKind kind = pepper.kind();
+            String name = kind.getSerializedName();
+            // A pepper's seeds. HarvestCraft 2 Crops makes chili seeds from any chili itself.
+            RecipeOutput seedsOutput = kind == PepperKind.CHILI_PEPPER ? output.withConditions(new NotCondition(cropsLoaded)) : output;
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, pepper.seeds().get())
+                    .requires(pepper.pepper().get())
+                    .unlockedBy("has_" + name, has(pepper.pepper().get()))
+                    .save(seedsOutput);
+            // Peppers (any mod's of that kind) ferment in brine into a mash.
+            ferment(output, name + "_mash", Ingredient.of(kind.cropTag()), null, true, VEGETABLE_TIME, pepper.mash().get());
+            // Two mash, vinegar and two bottles make two bottles of sauce.
+            RecipeOutput sauceOutput = kind == PepperKind.CHILI_PEPPER ? output.withConditions(new NotCondition(foodExtendedLoaded)) : output;
+            bottleSauce(sauceOutput, name + "_sauce", pepper.mash().get(), pepper.sauce().get());
+        }
+        // Food Extended's own Hot Sauce takes the place of Chili Hot Sauce, so its hot wings and the like can use it.
+        bottleSauce(output.withConditions(foodExtendedLoaded), "chili_pepper_sauce_harvestcraft", HotPeppers.CHILI_PEPPER.mash().get(),
+                harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "hotsauceitem"));
+        // Chili mash sweetened with honey (any flavor): mild Sweet Chili Sauce.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, HotPeppers.SWEET_CHILI_SAUCE.get(), 2)
+                .requires(HotPeppers.CHILI_PEPPER.mash().get(), 2)
+                .requires(Meadows.HONEY_BOTTLES)
+                .requires(commonTag("vinegar"))
+                .requires(Items.GLASS_BOTTLE, 2)
+                .unlockedBy("has_chili_pepper_mash", has(HotPeppers.CHILI_PEPPER.mash().get()))
+                .save(output);
+        // A bottle of any hot sauce shaken over up to eight of one food spices it: its heat's extra effects and saturation.
+        SpecialRecipeBuilder.special(SpicingRecipe::new).save(output, ReikosFarming.id("spicing"));
+        // The ghost pepper is never found wild: cross a ripe habanero with a ripe chili pepper on Crop Sticks.
+        output.accept(ReikosFarming.id("crossbreeding/ghost_pepper"),
+                new CrossbreedingRecipe(CrossbreedingRecipe.Parent.of(HotPeppers.HABANERO.crop().get()),
+                        CrossbreedingRecipe.Parent.of(HotPeppers.CHILI_PEPPER_CROPS), HotPeppers.GHOST_PEPPER.crop().get()),
+                null);
+    }
+
+    /** Two of a pepper's mash, a vinegar and two glass bottles make two bottles of its sauce. */
+    private static void bottleSauce(RecipeOutput output, String name, ItemLike mash, ItemLike sauce) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, sauce, 2)
+                .requires(mash, 2)
+                .requires(commonTag("vinegar"))
+                .requires(Items.GLASS_BOTTLE, 2)
+                .unlockedBy("has_mash", has(mash))
+                .save(output, ReikosFarming.id(name));
+    }
+
+    /**
+     * Flower farming: each cut flower's dye, the Florist's Bench, the Flower Vase, the Flower Press and the Flower Frame.
+     * Bouquets and wreaths are tied on the bench itself, and pressed flowers come out of the press.
+     */
+    private static void flowerFarming(RecipeOutput output) {
+        for (Floristry.CutFlower flower : Floristry.CUT_FLOWERS) {
+            String name = flower.kind().getSerializedName();
+            DyeColor dye = flower.kind().dye();
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, DyeItem.byColor(dye))
+                    .requires(flower.bloom().get())
+                    .group(dye.getName() + "_dye")
+                    .unlockedBy("has_" + name, has(flower.bloom().get()))
+                    .save(output, ReikosFarming.id(dye.getName() + "_dye_from_" + name));
+        }
+        // A work table: twine and wrapping paper on top, planks, and fence legs.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Floristry.FLORIST_BENCH_ITEM.get())
+                .pattern("SPS")
+                .pattern("WWW")
+                .pattern("F F")
+                .define('S', Tags.Items.STRINGS)
+                .define('P', Items.PAPER)
+                .define('W', ItemTags.WOODEN_SLABS)
+                .define('F', ItemTags.WOODEN_FENCES)
+                .unlockedBy("has_flower", has(Floristry.FLORIST_FLOWERS))
+                .save(output);
+        // A narrow brick vase.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Floristry.FLOWER_VASE_ITEM.get())
+                .pattern("B B")
+                .pattern("B B")
+                .pattern(" B ")
+                .define('B', Items.BRICK)
+                .unlockedBy("has_brick", has(Items.BRICK))
+                .save(output);
+        // Boards screwed down over sheets of paper.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Floristry.FLOWER_PRESS_ITEM.get())
+                .pattern("WNW")
+                .pattern("PPP")
+                .pattern("WNW")
+                .define('W', ItemTags.PLANKS)
+                .define('N', Tags.Items.NUGGETS_IRON)
+                .define('P', Items.PAPER)
+                .unlockedBy("has_flower", has(Floristry.FLORIST_FLOWERS))
+                .save(output);
+        // A small glazed frame with a paper backing.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Floristry.FLOWER_FRAME_ITEM.get(), 2)
+                .pattern("SGS")
+                .pattern("SPS")
+                .pattern("SSS")
+                .define('S', Tags.Items.RODS_WOODEN)
+                .define('G', Tags.Items.GLASS_PANES)
+                .define('P', Items.PAPER)
+                .unlockedBy("has_pressed_flower", has(Floristry.PRESSED_FLOWER_ITEM.get()))
+                .save(output);
     }
 
     /** Four Fertilizer in a plus around {@code special} make four of a soil fertilizer. */

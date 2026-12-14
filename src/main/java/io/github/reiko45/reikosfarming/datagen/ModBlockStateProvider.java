@@ -1,5 +1,13 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.pepper.HotPeppers;
+import io.github.reiko45.reikosfarming.pepper.PepperCropBlock;
+import io.github.reiko45.reikosfarming.florist.CutFlowerCropBlock;
+import io.github.reiko45.reikosfarming.florist.FloristBenchBlock;
+import io.github.reiko45.reikosfarming.florist.Floristry;
+import io.github.reiko45.reikosfarming.florist.FlowerFrameBlock;
+import io.github.reiko45.reikosfarming.florist.FlowerPressBlock;
+import io.github.reiko45.reikosfarming.florist.WreathBlock;
 import java.util.Set;
 
 import io.github.reiko45.reikosfarming.hedge.HedgeWhipBlock;
@@ -500,6 +508,13 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         ragRug();
         downPillow();
         hedgerows();
+        hotPeppers();
+        cutFlowers();
+        floristBench();
+        flowerVase();
+        wreath();
+        flowerPress();
+        flowerFrame();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -4933,5 +4948,183 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 return ConfiguredModel.builder().modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout")).build();
             });
         }
+    }
+
+    // --- Hot peppers and flower farming
+
+    /**
+     * Hot peppers in the field: eight ages drawn in four stages. The seedling and the leafy plant look alike for every pepper; then
+     * white flowers and green peppers, and ripe peppers in each one's own colour.
+     */
+    private void hotPeppers() {
+        for (PepperCropBlock crop : HotPeppers.cropBlocks()) {
+            String name = crop.kind().getSerializedName();
+            getVariantBuilder(crop).forAllStates(state -> {
+                int stage = PepperCropBlock.stage(state.getValue(CropBlock.AGE));
+                String model = stage < 2 ? "pepper_stage" + stage : name + "_stage" + stage;
+                return ConfiguredModel.builder()
+                        .modelFile(models().crop(model, modLoc("block/" + model)).renderType("cutout"))
+                        .build();
+            });
+        }
+    }
+
+    /** Cut flowers in the field: a seedling and a leafy clump alike for every flower, then each one's buds, and full bloom. */
+    private void cutFlowers() {
+        for (CutFlowerCropBlock crop : Floristry.cropBlocks()) {
+            String name = crop.kind().getSerializedName();
+            getVariantBuilder(crop).forAllStates(state -> {
+                int stage = CutFlowerCropBlock.stage(state.getValue(CropBlock.AGE));
+                String model = stage < 2 ? "cut_flower_stage" + stage : name + "_stage" + stage;
+                return ConfiguredModel.builder()
+                        .modelFile(models().crop(model, modLoc("block/" + model)).renderType("cutout"))
+                        .build();
+            });
+        }
+    }
+
+    /**
+     * The Florist's Bench: a spruce potting table with a shelf underneath and a terracotta pot on it, and at the back of its top a
+     * stack of wrapping paper and a ball of twine. The flowers laid on it are drawn by its renderer. Faces north.
+     */
+    private void floristBench() {
+        var model = models().getBuilder("florist_bench").parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/spruce_planks"))
+                .texture("top", mcLoc("block/spruce_planks"))
+                .texture("leg", mcLoc("block/stripped_spruce_log"))
+                .texture("pot", mcLoc("block/terracotta"))
+                .texture("soil", mcLoc("block/rooted_dirt"))
+                .texture("paper", modLoc("block/florist_paper"))
+                .texture("twine", modLoc("block/florist_twine"));
+        box(model, 0, 12, 0, 16, 14, 16, "#top");
+        for (float[] leg : new float[][] {{1, 1}, {13, 1}, {1, 13}, {13, 13}}) {
+            box(model, leg[0], 0, leg[1], leg[0] + 2, 12, leg[1] + 2, "#leg");
+        }
+        box(model, 1, 3, 3, 15, 4, 13, "#top");
+        box(model, 9, 4, 6, 13, 8, 10, "#pot");
+        box(model, 9.5F, 8, 6.5F, 12.5F, 8.5F, 9.5F, "#soil");
+        box(model, 1, 14, 12, 5.5F, 15, 15.5F, "#paper");
+        box(model, 12, 14, 12, 15, 17, 15, "#twine");
+        getVariantBuilder(Floristry.FLORIST_BENCH.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(model)
+                .rotationY(yRotation(state.getValue(FloristBenchBlock.FACING)))
+                .build());
+        simpleBlockItem(Floristry.FLORIST_BENCH.get(), model);
+    }
+
+    /** The Flower Vase: a round-shouldered glazed vase with a narrow neck and a lip. What stands in it is drawn by its renderer. */
+    private void flowerVase() {
+        var model = models().getBuilder("flower_vase").parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/flower_vase"))
+                .texture("vase", modLoc("block/flower_vase"))
+                .texture("top", modLoc("block/flower_vase_top"));
+        vaseBox(model, 5, 0, 5, 11, 6, 11);
+        vaseBox(model, 5.5F, 6, 5.5F, 10.5F, 7, 10.5F);
+        vaseBox(model, 6.5F, 7, 6.5F, 9.5F, 8, 9.5F);
+        vaseBox(model, 6, 8, 6, 10, 9, 10);
+        simpleBlock(Floristry.FLOWER_VASE.get(), model);
+        simpleBlockItem(Floristry.FLOWER_VASE.get(), model);
+    }
+
+    /** A part of the vase: its sides drawn from the matching rows of the vase texture, its top from the top texture. */
+    private static void vaseBox(BlockModelBuilder model, float x1, float y1, float z1, float x2, float y2, float z2) {
+        model.element().from(x1, y1, z1).to(x2, y2, z2)
+                .allFaces((side, face) -> {
+                    if (side.getAxis() == Direction.Axis.Y) {
+                        face.texture("#top").uvs(x1, z1, x2, z2);
+                    } else {
+                        float u1 = side.getAxis() == Direction.Axis.X ? z1 : x1;
+                        float u2 = side.getAxis() == Direction.Axis.X ? z2 : x2;
+                        face.texture("#vase").uvs(u1, 16 - y2, u2, 16 - y1);
+                    }
+                })
+                .end();
+    }
+
+    /**
+     * A Wreath, flat against the wall behind it: the ring of leafy vines and its bow, and over it three layers of flowers, each
+     * tinted one of the arrangement's colours (tints 1 to 3). Faces north, out from a wall to the south.
+     */
+    private void wreath() {
+        var model = models().getBuilder("wreath")
+                .texture("particle", modLoc("block/wreath_ring"))
+                .texture("ring", modLoc("block/wreath_ring"))
+                .texture("flowers_1", modLoc("block/wreath_flowers_1"))
+                .texture("flowers_2", modLoc("block/wreath_flowers_2"))
+                .texture("flowers_3", modLoc("block/wreath_flowers_3"))
+                .renderType("cutout");
+        model.element().from(0, 0, 15.25F).to(16, 16, 15.25F)
+                .face(Direction.NORTH).texture("#ring").uvs(0, 0, 16, 16).end()
+                .face(Direction.SOUTH).texture("#ring").uvs(16, 0, 0, 16).end()
+                .end();
+        for (int layer = 1; layer <= 3; layer++) {
+            float z = 15.25F - 0.25F * layer;
+            model.element().from(0, 0, z).to(16, 16, z)
+                    .face(Direction.NORTH).texture("#flowers_" + layer).uvs(0, 0, 16, 16).tintindex(layer).end()
+                    .end();
+        }
+        getVariantBuilder(Floristry.WREATH.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(model)
+                .rotationY(yRotation(state.getValue(WreathBlock.FACING)))
+                .build());
+    }
+
+    /**
+     * The Flower Press: two oak boards held by four iron screws with wing nuts. Empty, the top board is screwed up high; loaded,
+     * it's screwed down on a stack of blotting paper with the flowers between.
+     */
+    private void flowerPress() {
+        var open = flowerPressModel("flower_press", false);
+        var loaded = flowerPressModel("flower_press_loaded", true);
+        getVariantBuilder(Floristry.FLOWER_PRESS.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(FlowerPressBlock.LOADED) ? loaded : open)
+                .build());
+        simpleBlockItem(Floristry.FLOWER_PRESS.get(), open);
+    }
+
+    private BlockModelBuilder flowerPressModel(String name, boolean loaded) {
+        var model = models().getBuilder(name).parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/oak_planks"))
+                .texture("board", mcLoc("block/oak_planks"))
+                .texture("lid", modLoc("block/flower_press_top"))
+                .texture("screw", mcLoc("block/iron_block"))
+                .texture("paper", modLoc("block/florist_paper"));
+        box(model, 2, 0, 2, 14, 2, 14, "#board");
+        float lid = loaded ? 4 : 8;
+        if (loaded) {
+            box(model, 2.5F, 2, 2.5F, 13.5F, 4, 13.5F, "#paper");
+        }
+        model.element().from(2, lid, 2).to(14, lid + 2, 14)
+                .allFaces((side, face) -> face.texture(side == Direction.UP ? "#lid" : "#board"))
+                .end();
+        for (float[] corner : new float[][] {{2.5F, 2.5F}, {12.5F, 2.5F}, {2.5F, 12.5F}, {12.5F, 12.5F}}) {
+            box(model, corner[0], 0, corner[1], corner[0] + 1, 11, corner[1] + 1, "#screw");
+            box(model, corner[0] - 1, lid + 2, corner[1], corner[0] + 2, lid + 3, corner[1] + 1, "#screw");
+        }
+        return model;
+    }
+
+    /**
+     * The Flower Frame: a spruce frame round a sheet of cream paper, flat against the wall behind it. The pressed flowers on the
+     * paper are drawn by its renderer. Faces north, out from a wall to the south.
+     */
+    private void flowerFrame() {
+        var model = models().getBuilder("flower_frame").parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/spruce_planks"))
+                .texture("frame", mcLoc("block/stripped_spruce_log"))
+                .texture("paper", modLoc("block/flower_frame_paper"));
+        model.element().from(2, 2, 15.5F).to(14, 14, 16)
+                .face(Direction.NORTH).texture("#paper").uvs(2, 2, 14, 14).end()
+                .face(Direction.SOUTH).texture("#frame").uvs(2, 2, 14, 14).end()
+                .end();
+        box(model, 1, 14, 15, 15, 15, 16, "#frame");
+        box(model, 1, 1, 15, 15, 2, 16, "#frame");
+        box(model, 1, 2, 15, 2, 14, 16, "#frame");
+        box(model, 14, 2, 15, 15, 14, 16, "#frame");
+        getVariantBuilder(Floristry.FLOWER_FRAME.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(model)
+                .rotationY(yRotation(state.getValue(FlowerFrameBlock.FACING)))
+                .build());
+        simpleBlockItem(Floristry.FLOWER_FRAME.get(), model);
     }
 }

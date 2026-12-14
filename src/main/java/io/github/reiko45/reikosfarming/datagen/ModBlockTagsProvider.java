@@ -475,5 +475,32 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
             tag(BlockTags.BEE_GROWABLES).add(whip);
             tag(BlockTags.SWORD_EFFICIENT).add(whip);
         }
+
+        // Hot peppers and cut flowers are ordinary crops. Chili peppers, this mod's and HarvestCraft's, are one parent of the
+        // ghost pepper. Wild flowers give cut flower seeds of their colour.
+        for (Block pepper : io.github.reiko45.reikosfarming.pepper.HotPeppers.cropBlocks()) {
+            crops.add(pepper);
+            maintainsFarmland.add(pepper);
+        }
+        tag(io.github.reiko45.reikosfarming.pepper.HotPeppers.CHILI_PEPPER_CROPS)
+                .add(io.github.reiko45.reikosfarming.pepper.HotPeppers.CHILI_PEPPER.crop().get())
+                .addOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("pamhc2crops", "pamchilipeppercrop"));
+        for (Block flower : io.github.reiko45.reikosfarming.florist.Floristry.cropBlocks()) {
+            crops.add(flower);
+            maintainsFarmland.add(flower);
+        }
+        tag(io.github.reiko45.reikosfarming.florist.CutFlowerKind.DAHLIA.wildFlowers()).add(Blocks.POPPY, Blocks.RED_TULIP, Blocks.ROSE_BUSH);
+        tag(io.github.reiko45.reikosfarming.florist.CutFlowerKind.MARIGOLD.wildFlowers()).add(Blocks.ORANGE_TULIP, Blocks.TORCHFLOWER);
+        tag(io.github.reiko45.reikosfarming.florist.CutFlowerKind.LILY.wildFlowers()).add(Blocks.OXEYE_DAISY, Blocks.WHITE_TULIP,
+                Blocks.LILY_OF_THE_VALLEY, Blocks.AZURE_BLUET);
+        tag(io.github.reiko45.reikosfarming.florist.CutFlowerKind.CARNATION.wildFlowers()).add(Blocks.PINK_TULIP, Blocks.PEONY,
+                Blocks.PINK_PETALS);
+        tag(io.github.reiko45.reikosfarming.florist.CutFlowerKind.DELPHINIUM.wildFlowers()).add(Blocks.CORNFLOWER, Blocks.BLUE_ORCHID);
+        tag(io.github.reiko45.reikosfarming.florist.CutFlowerKind.SWEET_PEA.wildFlowers()).add(Blocks.ALLIUM, Blocks.LILAC);
+        // The Florist's Bench, Flower Press and Flower Frame are wood; the vase is glazed clay.
+        tag(BlockTags.MINEABLE_WITH_AXE).add(io.github.reiko45.reikosfarming.florist.Floristry.FLORIST_BENCH.get(),
+                io.github.reiko45.reikosfarming.florist.Floristry.FLOWER_PRESS.get(),
+                io.github.reiko45.reikosfarming.florist.Floristry.FLOWER_FRAME.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(io.github.reiko45.reikosfarming.florist.Floristry.FLOWER_VASE.get());
     }
 }

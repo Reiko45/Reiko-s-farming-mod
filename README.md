@@ -656,6 +656,28 @@ Wildflower Seed Mixes sow meadows that feed bees, and the flowers round a hive f
 - **Beekeeper's Veil, Jacket and Trousers**, sewn at the Sewing Table from cloth and thread. Each
   piece stops some stings (40%, 35% and 25%); the whole suit stops every one.
 
+### Flower farming: cut flowers and the Florist's Bench
+
+Six flowers grown on farmland for cutting: **Dahlia** (red), **Marigold** (orange), **Lily** (white),
+**Carnation** (pink), **Delphinium** (blue) and **Sweet Pea** (purple).
+
+- Picking a wild flower of the same colour now and then gives a Dahlia Tuber, Lily Bulb or seeds
+  (`wildCutFlowerSeedChance` 8%, block tags `reikosfarming:gives_<flower>_seeds`); wandering
+  traders sell them too. Each bloom makes a dye, and bees follow it like any flower.
+- Cut a plant in full bloom with **shears** for three blooms: it goes back to buds and flowers
+  again. Right-click with an empty hand (or a sickle) harvests and replants it like any crop.
+- The **Florist's Bench** (string, paper, wooden slabs and fences): right-click with flowers to lay
+  out up to six (cut flowers or any vanilla flower), then with paper or string to tie a **Bouquet**
+  of three or more, or with vines or leaves to make a **Wreath** of four or more. Both are drawn in
+  their flowers' colours (data map `reikosfarming:flower_color`). An empty hand takes the last flower
+  back.
+- Give a bouquet to a villager (right-click) for good gossip about you (cheaper trades), once a day
+  each. A lovely bouquet, five flowers or more of three kinds, also wins a good word they never forget.
+- A **Flower Vase** (bricks) holds a bouquet or a single flower. Wreaths hang on walls.
+- The **Flower Press** takes up to four of one flower and presses them in half a day
+  (`flowerPressTime` 12000 ticks) into **Pressed Flowers**, and a **Flower Frame** hangs on a wall
+  with up to three.
+
 ### Butter Churn
 
 A wooden churn with a dasher, for turning milk into butter.
@@ -820,6 +842,28 @@ A stoneware crock that pickles, sours and ferments what the farm grows.
   HarvestCraft has no sauerkraut or wine, so those are always this mod's.
 - Two Vinegar in a water bottle make [Crop Spray](#crop-diseases-and-pests), no copper needed.
 - Recipe: a wooden slab over a terracotta jar (` L ` / `T T` / `TTT`).
+
+### Hot peppers and hot sauce
+
+Four peppers, each a step hotter: **Jalapeño** (Mild), **Chili Pepper** (Medium), **Habanero** (Hot)
+and **Ghost Pepper** (Extra Hot).
+
+- Jalapeño seeds turn up in savanna and badlands grass, chili seeds in savannas and jungles, habanero
+  seeds in jungles (`wildPepperChance` 3%, biome tags `reikosfarming:wild_<pepper>_biomes`), and
+  wandering traders sell them. Plant them on farmland; a pepper gives its seeds back. The ghost
+  pepper never grows wild: cross a ripe habanero with a ripe chili pepper on Crop Sticks.
+- Eaten raw a pepper warms you (Warmth); the hot ones make you dizzy, and a ghost pepper keeps out
+  the fire for a while. Peppers also season kimchi in the Fermentation Crock.
+- Up to eight peppers ferment in brine in the crock into that pepper's **Mash**. Two mash, a vinegar
+  and two glass bottles make two bottles of **Hot Sauce**; chili mash with a honey bottle makes mild
+  **Sweet Chili Sauce**. The sauces are in `c:condiments/hotsauce`, so HarvestCraft's hot wings and
+  the like take them.
+- Craft a sauce with up to eight of one food to **spice** it (the bottle comes back): it fills you for
+  longer and keeps you warm, and the hotter sauces add Speed, Haste and, Extra Hot, Fire Resistance.
+  Spiced food says how hot it is on its tooltip; eating Hot food puffs smoke, Extra Hot a little fire.
+  How hot an item is comes from the data map `reikosfarming:heat`.
+- With HarvestCraft 2 Crops, its chili peppers grow, ferment and cross the same (they're Medium), and
+  wild grass gives its chili seeds. With Food Extended, chili mash bottles its own **Hot Sauce**.
 
 ### Maple tapping: Tree Tap and Sap Boiler
 

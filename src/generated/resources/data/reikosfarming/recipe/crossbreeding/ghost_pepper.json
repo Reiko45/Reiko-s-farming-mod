@@ -1,0 +1,8 @@
+{
+  "type": "reikosfarming:crossbreeding",
+  "parents": [
+    "reikosfarming:habanero_crop",
+    "#reikosfarming:chili_pepper_crops"
+  ],
+  "result": "reikosfarming:ghost_pepper_crop"
+}

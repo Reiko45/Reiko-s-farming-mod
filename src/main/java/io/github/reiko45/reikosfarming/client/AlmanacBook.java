@@ -267,6 +267,10 @@ public final class AlmanacBook {
         // rest of the Apiary's work.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.turkeys")) + 1, Component.translatable(KEY + "tools.geese"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bee_queens")) + 1, Component.translatable(KEY + "tools.beekeeping"));
+        // Hot peppers right after the spice garden, the other hot and spicy crops; flower farming right after wildflower meadows,
+        // the other flowers grown on purpose.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.spice_garden")) + 1, Component.translatable(KEY + "tools.hot_peppers"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.wildflower_meadows")) + 1, Component.translatable(KEY + "tools.flower_farming"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
