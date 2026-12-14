@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.traps.FishTrapBlock;
 import io.github.reiko45.reikosfarming.traps.FishTrapBlockEntity;
+import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
 import java.util.HashSet;
 import java.util.List;
@@ -172,11 +173,14 @@ public final class FishTrapTests {
         assertKind(helper, biomes.getHolderOrThrow(Biomes.FOREST), FishTraps.WaterKind.POND);
 
         Item crayfish = FishTraps.RAW_CRAYFISH.get();
-        helper.assertTrue(catchable(helper, FishTraps.WaterKind.POND).equals(Set.of(crayfish, Items.COD, Items.SALMON)),
-                "ponds should give crayfish, cod and salmon");
-        helper.assertTrue(catchable(helper, FishTraps.WaterKind.RIVER).equals(Set.of(crayfish, Items.COD, Items.SALMON)),
-                "rivers should give salmon, crayfish and cod");
-        helper.assertTrue(catchable(helper, FishTraps.WaterKind.SWAMP).contains(crayfish), "swamps should give crayfish");
+        Item carp = FishFarming.RAW_CARP.get();
+        Item trout = FishFarming.RAW_TROUT.get();
+        helper.assertTrue(catchable(helper, FishTraps.WaterKind.POND).equals(Set.of(crayfish, carp, Items.COD, Items.SALMON)),
+                "ponds should give crayfish, carp, cod and salmon");
+        helper.assertTrue(catchable(helper, FishTraps.WaterKind.RIVER).equals(Set.of(crayfish, trout, Items.COD, Items.SALMON)),
+                "rivers should give salmon, crayfish, trout and cod");
+        Set<Item> swamp = catchable(helper, FishTraps.WaterKind.SWAMP);
+        helper.assertTrue(swamp.contains(crayfish) && swamp.contains(carp), "swamps should give crayfish and carp");
         Set<Item> ocean = catchable(helper, FishTraps.WaterKind.OCEAN);
         helper.assertTrue(ocean.contains(Items.COD) && ocean.contains(Items.PUFFERFISH) && !ocean.contains(crayfish),
                 "the sea gives cod and pufferfish, but no crayfish");

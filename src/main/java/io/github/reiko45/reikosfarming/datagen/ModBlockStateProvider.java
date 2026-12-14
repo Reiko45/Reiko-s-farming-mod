@@ -36,6 +36,8 @@ import io.github.reiko45.reikosfarming.bees.ApiaryBlock;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutchBlock;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
+import io.github.reiko45.reikosfarming.butchery.Butchery;
+import io.github.reiko45.reikosfarming.butchery.ButcheryBlock;
 import io.github.reiko45.reikosfarming.smokehouse.SmokehouseBlock;
 import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
 import io.github.reiko45.reikosfarming.textiles.LoomCloth;
@@ -401,6 +403,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         grapeTrellis();
         winePress();
         smokehouse();
+        butcheryBlock();
         nestingBox();
         incubator();
         duckHouse();
@@ -1171,6 +1174,39 @@ public final class ModBlockStateProvider extends BlockStateProvider {
             }
         }
         return house;
+    }
+
+    /**
+     * Butchery Block: a thick end-grain top of laminated wood on four stout spruce legs, with a shelf low between them and
+     * an iron rail along the front edge to hang a cleaver from.
+     */
+    private void butcheryBlock() {
+        var block = models().getBuilder("butchery_block")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/butchery_block_side"))
+                .texture("top", modLoc("block/butchery_block_top"))
+                .texture("side", modLoc("block/butchery_block_side"))
+                .texture("leg", mcLoc("block/stripped_spruce_log"))
+                .texture("shelf", mcLoc("block/spruce_planks"))
+                .texture("rail", mcLoc("block/iron_block"));
+        block.element().from(1, 9, 1).to(15, 16, 15)
+                .allFaces((side, face) -> face.texture(side.getAxis().isVertical() ? "#top" : "#side"))
+                .end();
+        for (float x : new float[] {2, 11}) {
+            for (float z : new float[] {2, 11}) {
+                box(block, x, 0, z, x + 3, 9, z + 3, "#leg");
+            }
+        }
+        box(block, 2.5F, 3, 2.5F, 13.5F, 4, 13.5F, "#shelf");
+        // The rail stands a little out from the front on two brackets.
+        box(block, 2, 10.5F, 0, 14, 11.5F, 0.75F, "#rail");
+        box(block, 3, 10.5F, 0.75F, 4, 11.5F, 1, "#rail");
+        box(block, 12, 10.5F, 0.75F, 13, 11.5F, 1, "#rail");
+        getVariantBuilder(Butchery.BUTCHERY_BLOCK.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(block)
+                .rotationY(yRotation(state.getValue(ButcheryBlock.FACING)))
+                .build());
+        simpleBlockItem(Butchery.BUTCHERY_BLOCK.get(), block);
     }
 
     /**

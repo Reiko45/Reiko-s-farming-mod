@@ -22,6 +22,8 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
 import io.github.reiko45.reikosfarming.stable.Stables;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.tags.EntityTypeTags;
+import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /** Entity type tags that belong to this mod. */
@@ -38,7 +40,11 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
                 EntityType.RABBIT, EntityType.GOAT, EntityType.HORSE, EntityType.DONKEY, EntityType.LLAMA,
                 EntityType.CAMEL, Ducks.ENTITY.get(), Turkeys.ENTITY.get());
         // Fish that breed in a pond with a Fish Feeder.
-        tag(FishPonds.POND_FISH).add(EntityType.COD, EntityType.SALMON, EntityType.TROPICAL_FISH, EntityType.PUFFERFISH);
+        tag(FishPonds.POND_FISH).add(EntityType.COD, EntityType.SALMON, EntityType.TROPICAL_FISH, EntityType.PUFFERFISH,
+                FishFarming.CARP.get(), FishFarming.TROUT.get());
+        // Carp and trout are fish to everything else too: Impaling hurts them more, and axolotls hunt them.
+        tag(EntityTypeTags.AQUATIC).add(FishFarming.CARP.get(), FishFarming.TROUT.get());
+        tag(EntityTypeTags.AXOLOTL_HUNT_TARGETS).add(FishFarming.CARP.get(), FishFarming.TROUT.get());
         // Farm animals a working Farm Dog herds into pens. Goats are left out: they think with a brain, which a dog can't drive.
         tag(FarmDogs.HERDS).add(EntityType.COW, EntityType.MOOSHROOM, EntityType.SHEEP, EntityType.PIG, EntityType.CHICKEN,
                 Ducks.ENTITY.get(), Turkeys.ENTITY.get());

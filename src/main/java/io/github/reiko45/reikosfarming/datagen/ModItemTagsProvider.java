@@ -8,6 +8,8 @@ import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.mice.Mice;
 import io.github.reiko45.reikosfarming.turkey.Turkeys;
+import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
+import io.github.reiko45.reikosfarming.butchery.Butchery;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
 import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
@@ -755,6 +757,70 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         grainSpirits();
         kombuchaAndKvass();
         mushroomLogsSunflowersPeanuts();
+        fishFarming();
+        butchery();
+    }
+
+    /**
+     * Fish farming: what Fish Food is pressed from and what eats it, and carp and trout in the fish tags (vanilla's, NeoForge's
+     * and HarvestCraft's), so cats, dolphins and other mods' recipes take them like cod and salmon.
+     */
+    private void fishFarming() {
+        tag(FishFarming.FRY_FOOD).add(FishFarming.FISH_FOOD.get());
+        tag(FishPonds.FISH_FOOD).addTag(FishFarming.FRY_FOOD);
+        tag(FishFarming.FISH_FOOD_MEALS).add(SoyFoods.OKARA.get(), OilPressing.OIL_CAKE.get());
+        tag(FishFarming.FISH_FOOD_GRAINS).addTag(Distilling.MASH_GRAINS).addTag(ModTags.Items.GRAIN);
+        Item rawCarp = FishFarming.RAW_CARP.get();
+        Item rawTrout = FishFarming.RAW_TROUT.get();
+        Item cookedCarp = FishFarming.COOKED_CARP.get();
+        Item cookedTrout = FishFarming.COOKED_TROUT.get();
+        Item smokedTrout = FishFarming.SMOKED_TROUT.get();
+        tag(ItemTags.FISHES).add(rawCarp, rawTrout, cookedCarp, cookedTrout);
+        tag(ItemTags.CAT_FOOD).add(rawCarp, rawTrout);
+        tag(ItemTags.OCELOT_FOOD).add(rawCarp, rawTrout);
+        tag(Tags.Items.FOODS_RAW_FISH).add(rawCarp, rawTrout);
+        tag(Tags.Items.FOODS_COOKED_FISH).add(cookedCarp, cookedTrout, smokedTrout);
+        tag(common("rawfish")).add(rawCarp, rawTrout);
+        tag(common("fishes")).add(rawCarp, rawTrout);
+        tag(common("cookedfish")).add(cookedCarp, cookedTrout, smokedTrout);
+        FishFarming.GOODS.forEach(item -> tag(ModTags.Items.CRATE_STORABLE).add(item.get()));
+        tag(ModTags.Items.CRATE_STORABLE).add(FishFarming.FISH_FOOD.get());
+    }
+
+    /**
+     * The Butchery Block: what chops on it and what stuffs a sausage, and the cuts in the meat tags. Bacon and ribs are raw
+     * pork to HarvestCraft's recipes (c:rawpork, and c:rawmeats through c:rawmeats/rawpork), the ribeye raw beef and the lamb
+     * chops raw mutton; cooked, they're its cooked pork, beef and mutton, and the sausages its sausage.
+     */
+    private void butchery() {
+        tag(Butchery.CLEAVERS).add(Butchery.CLEAVER.get());
+        tag(Butchery.BUTCHERING_TOOLS).addTag(Butchery.CLEAVERS).addTag(ItemTags.AXES).addOptionalTag(common("tools/knife").location());
+        tag(ItemTags.DURABILITY_ENCHANTABLE).add(Butchery.CLEAVER.get());
+        tag(ItemTags.SHARP_WEAPON_ENCHANTABLE).add(Butchery.CLEAVER.get());
+        tag(Tags.Items.MELEE_WEAPON_TOOLS).add(Butchery.CLEAVER.get());
+        tag(common("groundmeats")).add(Butchery.GROUND_MEAT.get());
+        tag(Butchery.SAUSAGE_MEATS).add(Butchery.GROUND_MEAT.get()).addTag(common("groundmeats"));
+        for (var item : Butchery.GOODS) {
+            if (item != Butchery.SAUSAGE_CASING) {
+                tag(ItemTags.MEAT).add(item.get());
+            }
+            tag(ModTags.Items.CRATE_STORABLE).add(item.get());
+        }
+        Butchery.RAW.forEach(item -> tag(Tags.Items.FOODS_RAW_MEAT).add(item.get()));
+        Butchery.COOKED.forEach(item -> tag(Tags.Items.FOODS_COOKED_MEAT).add(item.get()));
+        Butchery.SMOKED.forEach(item -> tag(Tags.Items.FOODS_COOKED_MEAT).add(item.get()));
+        Item[] rawPork = {Butchery.RAW_BACON.get(), Butchery.RAW_RIBS.get()};
+        tag(common("rawpork")).add(rawPork);
+        tag(common("rawmeats/rawpork")).add(rawPork);
+        tag(common("rawbeef")).add(Butchery.RAW_RIBEYE.get());
+        tag(common("rawmeats/rawbeef")).add(Butchery.RAW_RIBEYE.get());
+        tag(common("rawmutton")).add(Butchery.RAW_LAMB_CHOP.get());
+        tag(common("rawmeats/rawmutton")).add(Butchery.RAW_LAMB_CHOP.get());
+        tag(common("cookedpork")).add(Butchery.COOKED_BACON.get(), Butchery.SMOKED_BACON.get(), Butchery.ROAST_RIBS.get(),
+                Butchery.SMOKED_RIBS.get());
+        tag(common("cookedbeef")).add(Butchery.RIBEYE_STEAK.get());
+        tag(common("cookedmutton")).add(Butchery.COOKED_LAMB_CHOP.get());
+        tag(common("sausage")).add(Butchery.COOKED_SAUSAGE.get(), Butchery.SMOKED_SAUSAGE.get());
     }
 
     /**

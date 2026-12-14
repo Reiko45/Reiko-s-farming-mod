@@ -24,6 +24,9 @@ import io.github.reiko45.reikosfarming.traps.FishTraps;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
+import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
+import io.github.reiko45.reikosfarming.butchery.Butchery;
+import io.github.reiko45.reikosfarming.butchery.ButcheringRecipe;
 import io.github.reiko45.reikosfarming.smokehouse.SmokehouseRecipe;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
@@ -671,6 +674,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         compostTea(output);
         vineyard(output);
         smokehouse(output);
+        fishFarming(output);
+        butchery(output);
         chickenCoop(output);
         ducks(output);
         turkeysAndBarnCats(output);
@@ -1402,7 +1407,110 @@ public final class ModRecipeProvider extends RecipeProvider {
         // Any other raw fish (tropical fish, or other mods' fish) smokes into plain Smoked Fish.
         // Pufferfish is left out: smoking doesn't make it safe.
         smoke(output, "smoked_fish", DifferenceIngredient.of(Ingredient.of(Tags.Items.FOODS_RAW_FISH),
-                Ingredient.of(Items.COD, Items.SALMON, Items.PUFFERFISH)), Smokehouse.SMOKED_FISH.get(), 1800);
+                Ingredient.of(Items.COD, Items.SALMON, Items.PUFFERFISH, FishFarming.RAW_TROUT.get())), Smokehouse.SMOKED_FISH.get(), 1800);
+    }
+
+    /**
+     * Fish farming: Fish Food pressed from okara (or oil cake) and grain, and the carp and trout cooked, and trout smoked.
+     */
+    private static void fishFarming(RecipeOutput output) {
+        // Okara or oil cake with two grains makes a handful of pellets.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, FishFarming.FISH_FOOD.get(), 4)
+                .requires(FishFarming.FISH_FOOD_MEALS)
+                .requires(FishFarming.FISH_FOOD_GRAINS)
+                .requires(FishFarming.FISH_FOOD_GRAINS)
+                .unlockedBy("has_okara", has(SoyFoods.OKARA.get()))
+                .unlockedBy("has_oil_cake", has(OilPressing.OIL_CAKE.get()))
+                .unlockedBy("has_fry", has(FishFarming.CARP_FRY_BUCKET.get()))
+                .unlockedBy("has_trout_fry", has(FishFarming.TROUT_FRY_BUCKET.get()))
+                .save(output);
+        Criterion<?> carp = has(FishFarming.RAW_CARP.get());
+        Criterion<?> trout = has(FishFarming.RAW_TROUT.get());
+        cook(output, "cooked_carp", Ingredient.of(FishFarming.RAW_CARP.get()), FishFarming.COOKED_CARP.get(), 0.35F, carp);
+        cook(output, "cooked_trout", Ingredient.of(FishFarming.RAW_TROUT.get()), FishFarming.COOKED_TROUT.get(), 0.35F, trout);
+        smoke(output, "smoked_trout", Ingredient.of(FishFarming.RAW_TROUT.get()), FishFarming.SMOKED_TROUT.get(), 1800);
+    }
+
+    /**
+     * The Butchery Block and the Cleaver, what pork, beef and mutton cut into on the block, the sausages stuffed from the
+     * casings, and how the cuts cook and smoke. With HarvestCraft 2's Food Core the block's ground meat is its own ground pork,
+     * beef or mutton, and with Food Extended a sausage cooks into its Sausage; only one of each pair of recipes loads.
+     */
+    private static void butchery(RecipeOutput output) {
+        // A thick slab of logs on four sticks.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Butchery.BUTCHERY_BLOCK_ITEM.get())
+                .pattern("LLL")
+                .pattern("S S")
+                .pattern("S S")
+                .define('L', ItemTags.LOGS_THAT_BURN)
+                .define('S', Items.STICK)
+                .unlockedBy("has_raw_meat", has(Tags.Items.FOODS_RAW_MEAT))
+                .save(output);
+        // A broad iron blade on a stick.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Butchery.CLEAVER.get())
+                .pattern(" II")
+                .pattern(" II")
+                .pattern("S  ")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('S', Items.STICK)
+                .unlockedBy("has_butchery_block", has(Butchery.BUTCHERY_BLOCK_ITEM.get()))
+                .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON))
+                .save(output);
+
+        var foodCoreLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        RecipeOutput foodCore = output.withConditions(foodCoreLoaded);
+        RecipeOutput noFoodCore = output.withConditions(new NotCondition(foodCoreLoaded));
+        Item groundMeat = Butchery.GROUND_MEAT.get();
+        Item casing = Butchery.SAUSAGE_CASING.get();
+        // A porkchop: two rashers of bacon and the ribs, and now and then a casing and some ground pork.
+        for (boolean harvestCraft : new boolean[] {false, true}) {
+            RecipeOutput out = harvestCraft ? foodCore : noFoodCore;
+            String suffix = harvestCraft ? "_harvestcraft" : "";
+            Item pork = harvestCraft ? harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "groundporkitem") : groundMeat;
+            Item beef = harvestCraft ? harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "groundbeefitem") : groundMeat;
+            Item mutton = harvestCraft ? harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "groundmuttonitem") : groundMeat;
+            butcher(out, "porkchop" + suffix, Items.PORKCHOP, 4, cut(Butchery.RAW_BACON.get(), 2, 1.0F), cut(Butchery.RAW_RIBS.get(), 1, 1.0F),
+                    cut(casing, 1, 0.5F), cut(pork, 1, 0.5F));
+            // Beef: a ribeye, the ribs and some ground beef.
+            butcher(out, "beef" + suffix, Items.BEEF, 4, cut(Butchery.RAW_RIBEYE.get(), 1, 1.0F), cut(Butchery.RAW_RIBS.get(), 1, 1.0F),
+                    cut(beef, 1, 1.0F));
+            // Mutton: two lamb chops, and now and then a casing and some ground mutton.
+            butcher(out, "mutton" + suffix, Items.MUTTON, 3, cut(Butchery.RAW_LAMB_CHOP.get(), 2, 1.0F), cut(casing, 1, 0.5F),
+                    cut(mutton, 1, 0.5F));
+        }
+
+        // A casing stuffed with ground meat (or any of HarvestCraft's ground meats) makes two sausages.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Butchery.RAW_SAUSAGE.get(), 2)
+                .requires(casing)
+                .requires(Butchery.SAUSAGE_MEATS)
+                .requires(Butchery.SAUSAGE_MEATS)
+                .unlockedBy("has_sausage_casing", has(casing))
+                .save(output);
+
+        // The cuts cook like meat, and bacon, ribs and sausages smoke (meat in two minutes, the thin ones in a minute and a half).
+        cook(output, "cooked_bacon", Ingredient.of(Butchery.RAW_BACON.get()), Butchery.COOKED_BACON.get(), 0.35F, has(Butchery.RAW_BACON.get()));
+        cook(output, "roast_ribs", Ingredient.of(Butchery.RAW_RIBS.get()), Butchery.ROAST_RIBS.get(), 0.35F, has(Butchery.RAW_RIBS.get()));
+        cook(output, "ribeye_steak", Ingredient.of(Butchery.RAW_RIBEYE.get()), Butchery.RIBEYE_STEAK.get(), 0.35F, has(Butchery.RAW_RIBEYE.get()));
+        cook(output, "cooked_lamb_chop", Ingredient.of(Butchery.RAW_LAMB_CHOP.get()), Butchery.COOKED_LAMB_CHOP.get(), 0.35F,
+                has(Butchery.RAW_LAMB_CHOP.get()));
+        var foodExtendedLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_EXTENDED);
+        cook(output.withConditions(new NotCondition(foodExtendedLoaded)), "cooked_sausage", Ingredient.of(Butchery.RAW_SAUSAGE.get()),
+                Butchery.COOKED_SAUSAGE.get(), 0.35F, has(Butchery.RAW_SAUSAGE.get()));
+        cook(output.withConditions(foodExtendedLoaded), "cooked_sausage_harvestcraft", Ingredient.of(Butchery.RAW_SAUSAGE.get()),
+                harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "sausageitem"), 0.35F, has(Butchery.RAW_SAUSAGE.get()));
+        smoke(output, "smoked_bacon", Ingredient.of(Butchery.RAW_BACON.get()), Butchery.SMOKED_BACON.get(), 1800);
+        smoke(output, "smoked_ribs", Ingredient.of(Butchery.RAW_RIBS.get()), Butchery.SMOKED_RIBS.get(), 2400);
+        smoke(output, "smoked_sausage", Ingredient.of(Butchery.RAW_SAUSAGE.get()), Butchery.SMOKED_SAUSAGE.get(), 1800);
+    }
+
+    /** One cut of a butchering recipe: {@code count} of {@code item}, given with this {@code chance}. */
+    private static ButcheringRecipe.Cut cut(Item item, int count, float chance) {
+        return new ButcheringRecipe.Cut(new ItemStack(item, count), chance);
+    }
+
+    /** A Butchery Block recipe, {@code butchering/<name>}. Written straight out, with no recipe book advancement. */
+    private static void butcher(RecipeOutput output, String name, Item meat, int chops, ButcheringRecipe.Cut... cuts) {
+        output.accept(ReikosFarming.id("butchering/" + name), new ButcheringRecipe(Ingredient.of(meat), chops, List.of(cuts)), null);
     }
 
     /**

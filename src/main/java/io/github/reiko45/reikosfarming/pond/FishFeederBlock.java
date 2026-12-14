@@ -162,8 +162,22 @@ public class FishFeederBlock extends BaseEntityBlock implements SimpleWaterlogge
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
-    /** The food and the pond, shown above the hotbar, with what's holding breeding up if anything is. */
+    /**
+     * The food and the pond, shown above the hotbar, with what's holding breeding up if anything is, and how the carp and
+     * trout fry in it are getting on.
+     */
     static Component status(ServerLevel level, FishFeederBlockEntity feeder) {
+        Component pond = pondStatus(level, feeder);
+        long fry = PondFishing.fishIn(level, feeder.reach()).stream().filter(PondFishing::isFry).count();
+        if (fry == 0) {
+            return pond;
+        }
+        return Component.translatable(feeder.fryFood() > 0 ? "block.reikosfarming.fish_feeder.fry_growing"
+                : "block.reikosfarming.fish_feeder.fry_hungry", pond, fry);
+    }
+
+    /** The food and the pond's fish, with what's holding breeding up if anything is. */
+    private static Component pondStatus(ServerLevel level, FishFeederBlockEntity feeder) {
         if (feeder.food() == 0) {
             return Component.translatable("block.reikosfarming.fish_feeder.empty");
         }

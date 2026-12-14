@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.pond;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.fishfarm.FarmFishEntity;
+import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -35,7 +37,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * pond with cod and salmon keeps both.
  *
  * <p>A pond holds one fish for every {@link #WATER_PER_FISH} water blocks in reach, up to
- * {@code fishPondMaxFish}.
+ * {@code fishPondMaxFish}, fry included. Carp and trout hatch as fry, which grow up on Fish Food: each time the feeder
+ * feeds the pond, all the fry in it share one Fish Food (see {@link #feedFry}).
  */
 public class FishFeederBlockEntity extends BlockEntity {
     /** How many stacks of food fit: four, of any crops or seeds. */
@@ -94,10 +97,36 @@ public class FishFeederBlockEntity extends BlockEntity {
         return isFishFood(stack) ? ItemHandlerHelper.insertItemStacked(stock, stack.copy(), simulate) : stack;
     }
 
-    /** Takes one piece of food out, from the last stack put in, and returns it; empty if there is none. */
+    /**
+     * Takes one piece of food out for a breeding and returns it; empty if there is none. Crops and seeds go first, from the
+     * last stack put in, so Fish Food is kept for the fry while there's anything else.
+     */
     public ItemStack useFood() {
         for (int slot = SLOTS - 1; slot >= 0; slot--) {
-            if (!stock.getStackInSlot(slot).isEmpty()) {
+            ItemStack stack = stock.getStackInSlot(slot);
+            if (!stack.isEmpty() && !stack.is(FishFarming.FRY_FOOD)) {
+                return stock.extractItem(slot, 1, false);
+            }
+        }
+        return useFryFood();
+    }
+
+    /** How much of the food is Fish Food, which fry grow on. */
+    public int fryFood() {
+        int food = 0;
+        for (int slot = 0; slot < SLOTS; slot++) {
+            ItemStack stack = stock.getStackInSlot(slot);
+            if (stack.is(FishFarming.FRY_FOOD)) {
+                food += stack.getCount();
+            }
+        }
+        return food;
+    }
+
+    /** Takes one Fish Food out and returns it; empty if there is none. */
+    private ItemStack useFryFood() {
+        for (int slot = SLOTS - 1; slot >= 0; slot--) {
+            if (stock.getStackInSlot(slot).is(FishFarming.FRY_FOOD)) {
                 return stock.extractItem(slot, 1, false);
             }
         }
@@ -155,8 +184,37 @@ public class FishFeederBlockEntity extends BlockEntity {
         }
         feeder.cooldown = Config.FISH_BREED_TIME.get();
         if (feeder.food() > 0) {
-            feeder.feedPond((ServerLevel) level, feeder.reach());
+            AABB pond = feeder.reach();
+            feeder.feedFry((ServerLevel) level, pond);
+            feeder.feedPond((ServerLevel) level, pond);
         }
+    }
+
+    /**
+     * Feeds the carp and trout fry in the pond in {@code area} a meal: one Fish Food scattered for all of them, and each
+     * grows a meal's worth (see {@link FarmFishEntity#feed}). Returns how many fry ate; none do without Fish Food.
+     */
+    public int feedFry(ServerLevel level, AABB area) {
+        List<FarmFishEntity> fry = new ArrayList<>();
+        for (Mob fish : PondFishing.fishIn(level, area)) {
+            if (fish instanceof FarmFishEntity farmed && farmed.isFry()) {
+                fry.add(farmed);
+            }
+        }
+        if (fry.isEmpty()) {
+            return 0;
+        }
+        ItemStack eaten = useFryFood();
+        if (eaten.isEmpty()) {
+            return 0;
+        }
+        for (FarmFishEntity fish : fry) {
+            fish.feed(1);
+            level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, eaten), fish.getX(), fish.getY() + 0.3, fish.getZ(),
+                    3, 0.15, 0.1, 0.15, 0.02);
+        }
+        level.playSound(null, worldPosition, SoundEvents.FISH_SWIM, SoundSource.NEUTRAL, 0.5F, 1.4F);
+        return fry.size();
     }
 
     /**

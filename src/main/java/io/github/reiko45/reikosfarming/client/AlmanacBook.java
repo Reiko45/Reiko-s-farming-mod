@@ -247,6 +247,10 @@ public final class AlmanacBook {
         // The scythes right after the sickles, and the tractor's Snow Plow right after the Front Loader, the other tool for its nose.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.sickles")) + 1, Component.translatable(KEY + "tools.scythes"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.front_loader")) + 1, Component.translatable(KEY + "tools.snow_plow"));
+        // Fish farming right after the Fish Feeder, which raises the fry, and the Butchery Block right before the Smokehouse,
+        // which smokes its bacon, ribs and sausages.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_feeder")) + 1, Component.translatable(KEY + "tools.fish_farming"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.smokehouse")), Component.translatable(KEY + "tools.butchery_block"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

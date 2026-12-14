@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodcore"
+    }
+  ],
+  "type": "reikosfarming:butchering",
+  "cuts": [
+    {
+      "item": {
+        "count": 2,
+        "id": "reikosfarming:raw_bacon"
+      }
+    },
+    {
+      "item": {
+        "count": 1,
+        "id": "reikosfarming:raw_ribs"
+      }
+    },
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 1,
+        "id": "reikosfarming:sausage_casing"
+      }
+    },
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 1,
+        "id": "pamhc2foodcore:groundporkitem"
+      }
+    }
+  ],
+  "ingredient": {
+    "item": "minecraft:porkchop"
+  }
+}

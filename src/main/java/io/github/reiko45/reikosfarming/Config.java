@@ -1035,6 +1035,15 @@ public final class Config {
                     "plant (HarvestCraft's peanut seed, with HarvestCraft 2 Crops). 0 turns it off.")
             .defineInRange("wildPeanutChance", 0.04, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue FRY_MEALS = BUILDER
+            .comment("Meals of Fish Food a carp or trout fry eats before it's grown. A Fish Feeder feeds the fry in its pond one",
+                    "meal every fishBreedTime ticks (one Fish Food for all of them), and a fry fed by hand eats one too.")
+            .defineInRange("fryMeals", 5, 1, 100);
+
+    public static final ModConfigSpec.IntValue BUTCHERY_BLOCK_CAPACITY = BUILDER
+            .comment("How many pieces of meat a Butchery Block holds to cut, all of one kind.")
+            .defineInRange("butcheryBlockCapacity", 16, 1, 64);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {
