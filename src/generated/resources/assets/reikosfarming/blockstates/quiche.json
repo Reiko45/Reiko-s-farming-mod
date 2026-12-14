@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "bites=0": {
+      "model": "reikosfarming:block/quiche_slices4"
+    },
+    "bites=1": {
+      "model": "reikosfarming:block/quiche_slices3"
+    },
+    "bites=2": {
+      "model": "reikosfarming:block/quiche_slices2"
+    },
+    "bites=3": {
+      "model": "reikosfarming:block/quiche_slices1"
+    }
+  }
+}

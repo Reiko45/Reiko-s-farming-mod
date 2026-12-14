@@ -373,6 +373,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         knitting();
         // The Stone Hearth Oven and the Bread Boxes.
         BreadTags.items(this::tag);
+        WorldBreadTags.items(this::tag);
     }
 
     /**

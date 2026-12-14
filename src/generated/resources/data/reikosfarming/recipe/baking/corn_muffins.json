@@ -1,0 +1,18 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:batter"
+    },
+    {
+      "tag": "c:cornmeal"
+    },
+    {
+      "tag": "reikosfarming:baking_sweeteners"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:corn_muffin"
+  }
+}

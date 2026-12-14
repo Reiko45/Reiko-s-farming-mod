@@ -956,6 +956,53 @@ A wooden board with a handle, to build sandwiches on layer by layer.
 - Broken, the board drops what's on it.
 - Recipe: a wooden slab and a stick (`#S`).
 
+### Griddle, Bamboo Steamer and breads from around the world
+
+- **Griddle**: a cast iron plate for the top of a lit campfire, furnace, smoker, Bakery Oven,
+  Canning Stove or Charcoal Brazier (`reikosfarming:griddle_heat_sources`, which takes in
+  `toaster_heat_sources`). Right-click to lay things on it, four at a time; right-click with an
+  empty hand to take off what's done (sneak to take everything off), or to see how long is left.
+  It cooks **Masa Dough** (two corn kernels, wood ash and water, three at a time) into two **Corn
+  Tortillas**, dough into two **Flour Tortillas**, Soda Bread Dough into two **Soda Farls**, cornmeal
+  into two **Johnnycakes** and batter into two **Crumpets**. Recipe type
+  `reikosfarming:griddle_cooking`. Recipe: three iron ingots over two nuggets (`III` / `N N`).
+- Tortillas (`c:tortilla`) fold round cooked meat or fish and a vegetable into a **Taco**, with
+  cheese as well into a **Burrito**, or round two cheeses into a **Quesadilla**.
+- **Bamboo Steamer**: woven bamboo tiers that sit on a cauldron of water over a lit fire, up to three
+  stacked (only the top one wears the lid). Four things to a steamer: dough steams into a **Steamed
+  Bun**, a **Raw Pork Bun** (dough, pork and a sweetener) into a **Pork Bun**, **Raw Dumplings** (dough,
+  a meat, fish or mushroom filling and a vegetable, four at a time) into **Dumplings**, and a **Raw
+  Tamale** (masa, meat or cheese and a hot pepper) into a **Tamale**. Every 16 things steamed boil a
+  level of water away (`steamerWaterUse`, 0 = never). Recipe type `reikosfarming:steaming`. Recipe:
+  bamboo round a bamboo slab (`BSB` / `B B` / `BBB`).
+- **Challah**: three dough, an egg and honey braid into two **Challah Braids**, which rise in a
+  Proofing Basket and bake into Challah in the Bakery Oven or a hot Stone Hearth Oven. **Soda Bread**:
+  two flour and buttermilk make two Soda Bread Doughs, for the same ovens (or the griddle, for farls).
+- The Bakery Oven also bakes **Honey Cornbread** (two cornmeal, butter and honey, three a batch),
+  **Jalapeño Cornbread** (two cornmeal, cheese and a hot pepper, three a batch) and **Corn Muffins**
+  (batter, cornmeal and a sweetener, four a batch).
+- With HarvestCraft Food Extended, masa cooks into its Tortilla, and the taco and quesadilla are its
+  own. Challah and Soda Bread are in `c:bread`; the breads, tortillas, farls, johnnycakes, crumpets,
+  buns and muffins are in `c:foods/bread`, and keep in a Bread Box.
+
+### Pies and quiches
+
+- **Shortcrust Pastry**: two flour rubbed into butter, two at a time. Puff Pastry works as a crust
+  too (`reikosfarming:pie_crusts`).
+- A **Raw Fruit Pie** is two crusts, a sweetener and three of one fruit or berry
+  (`reikosfarming:pie_fruits`); a **Raw Meat Pie** two crusts, a vegetable and two of one meat or
+  fish (`pie_meats`); a **Raw Quiche** a crust, two eggs, cheese and one filling (`quiche_fillings`:
+  a vegetable, mushrooms, a fresh herb, smoked ham, cooked salmon or bacon). Fillings don't mix.
+- A pie keeps what it's filled with (data component `reikosfarming:pie_filling`), is named after it
+  ("Sloe Pie", "Pork Pie", "Carrot Quiche", and a **Quiche Lorraine** with bacon) and is drawn in its
+  colours, raw and baked.
+- Raw pies bake in the Bakery Oven (50 seconds) or a hot Stone Hearth Oven (35 seconds). A pie that
+  already exists comes out as that one: HarvestCraft's (its fruit pies, pot pies and quiches, looked
+  up by name) or the oven's own Apple and Sweet Berry Pies.
+- Set a baked pie down and eat it a slice at a time, four slices (2 food a slice for fruit, 3 for meat
+  and quiche). A whole pie broken drops itself, filling and all. Pies are in `c:foods/pie` and keep in
+  a Bread Box.
+
 ### Milking Machine
 
 A steel milk pail with a pulsator, a hose and four teat cups, that milks a pen of cows and goats by

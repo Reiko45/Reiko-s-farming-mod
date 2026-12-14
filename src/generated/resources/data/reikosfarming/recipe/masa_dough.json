@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "reikosfarming:masa_corn"
+    },
+    {
+      "tag": "reikosfarming:masa_corn"
+    },
+    {
+      "item": "reikosfarming:wood_ash"
+    },
+    {
+      "tag": "c:water"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:masa_dough"
+  }
+}

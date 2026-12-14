@@ -254,6 +254,8 @@ public final class ReikosFarmingClient {
         FloristClient.register(modEventBus);
         // What leans on a Toaster Rack and what's piled on a Sandwich Board, and sandwiches striped in their fillings' colours.
         KitchenClient.register(modEventBus);
+        // What lies on a Griddle, and pies and quiches in their fillings' colours.
+        io.github.reiko45.reikosfarming.client.WorldBreadClient.register(modEventBus);
 
         // The name of the horse that lives at a Horse Stall, on its name plate.
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->

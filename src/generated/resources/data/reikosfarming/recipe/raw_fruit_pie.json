@@ -1,0 +1,23 @@
+{
+  "type": "reikosfarming:filled_pie",
+  "category": "misc",
+  "filling": {
+    "tag": "reikosfarming:pie_fruits"
+  },
+  "filling_count": 3,
+  "ingredients": [
+    {
+      "tag": "reikosfarming:pie_crusts"
+    },
+    {
+      "tag": "reikosfarming:pie_crusts"
+    },
+    {
+      "tag": "reikosfarming:baking_sweeteners"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:raw_fruit_pie"
+  }
+}

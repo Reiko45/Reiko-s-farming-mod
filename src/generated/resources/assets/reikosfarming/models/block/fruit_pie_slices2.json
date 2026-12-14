@@ -1,0 +1,808 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#dish"
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            4.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            7.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            7.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "minecraft:missingno"
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            4.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        8,
+        0,
+        8
+      ],
+      "to": [
+        15,
+        1,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "minecraft:missingno"
+        },
+        "east": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            2.5
+          ]
+        },
+        "north": {
+          "texture": "#inside",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            11.0,
+            7.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            7.0,
+            2.5
+          ]
+        },
+        "up": {
+          "texture": "#filling",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#inside",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            11.0,
+            4.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        8,
+        1,
+        8
+      ],
+      "to": [
+        15,
+        3.5,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "texture": "#over"
+        }
+      },
+      "from": [
+        8,
+        3.52,
+        8
+      ],
+      "to": [
+        15,
+        3.52,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#dish"
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            2.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            6.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            6.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "minecraft:missingno"
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            2.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        8,
+        0,
+        12
+      ],
+      "to": [
+        14,
+        1,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "minecraft:missingno"
+        },
+        "east": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.5
+          ]
+        },
+        "north": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            2.5
+          ]
+        },
+        "south": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            2.5
+          ]
+        },
+        "up": {
+          "texture": "#filling",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#inside",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            11.0,
+            2.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        8,
+        1,
+        12
+      ],
+      "to": [
+        14,
+        3.5,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "texture": "#over"
+        }
+      },
+      "from": [
+        8,
+        3.52,
+        12
+      ],
+      "to": [
+        14,
+        3.52,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#dish"
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            1.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            4.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            4.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "minecraft:missingno"
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            1.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        8,
+        0,
+        14
+      ],
+      "to": [
+        12,
+        1,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "minecraft:missingno"
+        },
+        "east": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            2.5
+          ]
+        },
+        "north": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            2.5
+          ]
+        },
+        "south": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            2.5
+          ]
+        },
+        "up": {
+          "texture": "#filling",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#inside",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            11.0,
+            1.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        8,
+        1,
+        14
+      ],
+      "to": [
+        12,
+        3.5,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "texture": "#over"
+        }
+      },
+      "from": [
+        8,
+        3.52,
+        14
+      ],
+      "to": [
+        12,
+        3.52,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#dish"
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            4.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            7.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            7.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "minecraft:missingno"
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            4.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        1,
+        0,
+        8
+      ],
+      "to": [
+        8,
+        1,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "minecraft:missingno"
+        },
+        "east": {
+          "texture": "#inside",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            11.0,
+            4.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#inside",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            11.0,
+            7.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            7.0,
+            2.5
+          ]
+        },
+        "up": {
+          "texture": "#filling",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            2.5
+          ]
+        }
+      },
+      "from": [
+        1,
+        1,
+        8
+      ],
+      "to": [
+        8,
+        3.5,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "texture": "#over"
+        }
+      },
+      "from": [
+        1,
+        3.52,
+        8
+      ],
+      "to": [
+        8,
+        3.52,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#dish"
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            2.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            6.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            6.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "minecraft:missingno"
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            2.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        0,
+        12
+      ],
+      "to": [
+        8,
+        1,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "minecraft:missingno"
+        },
+        "east": {
+          "texture": "#inside",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            11.0,
+            2.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            2.5
+          ]
+        },
+        "south": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            2.5
+          ]
+        },
+        "up": {
+          "texture": "#filling",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.5
+          ]
+        }
+      },
+      "from": [
+        2,
+        1,
+        12
+      ],
+      "to": [
+        8,
+        3.5,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "texture": "#over"
+        }
+      },
+      "from": [
+        2,
+        3.52,
+        12
+      ],
+      "to": [
+        8,
+        3.52,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#dish"
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            1.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            4.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            4.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "minecraft:missingno"
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0.0,
+            15.0,
+            1.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        4,
+        0,
+        14
+      ],
+      "to": [
+        8,
+        1,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "minecraft:missingno"
+        },
+        "east": {
+          "texture": "#inside",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            11.0,
+            1.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            2.5
+          ]
+        },
+        "south": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            2.5
+          ]
+        },
+        "up": {
+          "texture": "#filling",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#crust",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            2.5
+          ]
+        }
+      },
+      "from": [
+        4,
+        1,
+        14
+      ],
+      "to": [
+        8,
+        3.5,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "texture": "#over"
+        }
+      },
+      "from": [
+        4,
+        3.52,
+        14
+      ],
+      "to": [
+        8,
+        3.52,
+        15
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "crust": "reikosfarming:block/pie_crust",
+    "dish": "reikosfarming:block/pie_dish",
+    "filling": "reikosfarming:block/fruit_pie_filling",
+    "inside": "reikosfarming:block/fruit_pie_inside",
+    "over": "reikosfarming:block/fruit_pie_top",
+    "particle": "reikosfarming:block/pie_crust"
+  }
+}

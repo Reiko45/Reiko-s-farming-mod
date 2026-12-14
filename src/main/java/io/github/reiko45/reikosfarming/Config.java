@@ -1418,6 +1418,11 @@ public final class Config {
                     "a minute. 0 means toast never burns.")
             .defineInRange("toastBurnTime", 600, 0, 240000);
 
+    public static final ModConfigSpec.IntValue STEAMER_WATER_USE = BUILDER
+            .comment("Things a Bamboo Steamer steams for each level of water boiled away from the cauldron under it. 0 means steaming",
+                    "never uses the water up.")
+            .defineInRange("steamerWaterUse", 16, 0, 10000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

@@ -1,0 +1,14 @@
+{
+  "values": [
+    "reikosfarming:smoked_ham",
+    "minecraft:cooked_salmon",
+    "#c:foods/vegetable",
+    {
+      "id": "#c:vegetables",
+      "required": false
+    },
+    "#c:mushrooms",
+    "#reikosfarming:fresh_herbs",
+    "#reikosfarming:quiche_lorraine"
+  ]
+}
