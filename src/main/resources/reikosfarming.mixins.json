@@ -12,6 +12,7 @@
     "BeehiveSmokeMixin",
     "CampfireBlockMixin",
     "ChickenMixin",
+    "CraftingMenuMixin",
     "EntityMixin",
     "LlamaMixin",
     "SheepMixin",

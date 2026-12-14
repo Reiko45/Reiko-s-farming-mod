@@ -358,6 +358,16 @@ public final class Config {
             .comment("Chance that each food item from a ripe crop is gold quality (half as much food again).")
             .defineInRange("cropQualityGoldChance", 0.05, 0.0, 1.0);
 
+    public static final ModConfigSpec.BooleanValue GRAIN_QUALITY = BUILDER
+            .comment("Whether wheat, rye, barley, oats and spelt come out bronze, silver or gold when harvested (silver and gold at the",
+                    "crop quality chances above), and their flour from the Grain Mill, the dough and bread crafted from them and the",
+                    "bread baked from them keep it.")
+            .define("grainQuality", true);
+
+    public static final ModConfigSpec.DoubleValue GRAIN_QUALITY_BRONZE_CHANCE = BUILDER
+            .comment("Chance that each grain of wheat, rye, barley, oats or spelt from a ripe crop is bronze quality.")
+            .defineInRange("grainQualityBronzeChance", 0.25, 0.0, 1.0);
+
     public static final ModConfigSpec.DoubleValue CROSSBREEDING_CHANCE = BUILDER
             .comment("Chance, each time Crop Sticks between two ripe crops that cross get a growth tick, that a hybrid sprouts.",
                     "Sticks get a growth tick about once a minute, more often near a sprinkler or watering can. Greenhouse Glass",
@@ -1101,6 +1111,19 @@ public final class Config {
             .comment("Chance, each random tick, that a tree in a Citrus Pot in good light grows a stage (seedling, young tree, grown,",
                     "in blossom, in fruit). A picked tree blossoms and fruits again.")
             .defineInRange("citrusGrowthChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue BANANA_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each random tick, that a potted banana plant in good light grows a stage (sucker, young plant, grown, in",
+                    "flower, in fruit). A picked plant flowers and fruits again.")
+            .defineInRange("bananaGrowthChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue BANANA_SUCKER_CHANCE = BUILDER
+            .comment("Chance that picking a bunch of bananas also gives a Banana Sucker, a new shoot from the plant's root, to pot up.")
+            .defineInRange("bananaSuckerChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WILD_BANANA_CHANCE = BUILDER
+            .comment("Chance that breaking grass or ferns in a jungle drops a Banana Sucker. Shears don't count.")
+            .defineInRange("wildBananaChance", 0.02, 0.0, 1.0);
 
     public static final ModConfigSpec.IntValue FRY_MEALS = BUILDER
             .comment("Meals of Fish Food a carp or trout fry eats before it's grown. A Fish Feeder feeds the fry in its pond one",

@@ -52,6 +52,7 @@ import net.neoforged.neoforge.common.CommonHooks;
  *       Auto-Harvester and the Farm Golem pick it too.</li>
  *   <li>A tree in blossom feeds bees, and a hive near enough of them makes Citrus Blossom Honey.</li>
  *   <li>Breaking the pot gives back the pot and the tree's seedling.</li>
+ *   <li>A Banana Sucker pots up in an empty one too: it becomes a {@link BananaPlantBlock}.</li>
  * </ul>
  *
  * <p>It gives HarvestCraft 2 Trees' fruit when that's installed (see {@link CitrusKind#produce()}).
@@ -164,6 +165,10 @@ public class CitrusPotBlock extends Block implements BonemealableBlock {
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
         if (state.getValue(TREE) == CitrusKind.NONE) {
+            if (stack.is(GreenhouseFruits.BANANA_SUCKER.get())) {
+                // A banana sucker pots up too, and the pot becomes a Potted Banana Plant.
+                return BananaPlantBlock.potUp(stack, level, pos, player);
+            }
             CitrusKind kind = planting(stack);
             if (kind == CitrusKind.NONE) {
                 return stack.isEmpty() ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION

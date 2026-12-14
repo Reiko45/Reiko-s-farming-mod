@@ -381,6 +381,14 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         }
         dropOther(GreenhouseFruits.STRAWBERRY_PLANT.get(), GreenhouseFruits.STRAWBERRY_RUNNER.get());
         citrusPot(GreenhouseFruits.CITRUS_POT.get());
+        // A potted banana plant breaks into the Citrus Pot it was potted in and a sucker.
+        add(GreenhouseFruits.POTTED_BANANA_PLANT.get(), LootTable.lootTable()
+                .withPool(applyExplosionCondition(GreenhouseFruits.POTTED_BANANA_PLANT.get(), LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(GreenhouseFruits.CITRUS_POT_ITEM.get()))))
+                .withPool(applyExplosionCondition(GreenhouseFruits.POTTED_BANANA_PLANT.get(), LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(GreenhouseFruits.BANANA_SUCKER.get())))));
 
         // A broken crate keeps what was in it, like a shulker box.
         Block crate = ModRegistries.PRODUCE_CRATE.get();

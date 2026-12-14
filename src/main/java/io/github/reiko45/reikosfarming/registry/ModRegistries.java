@@ -853,7 +853,6 @@ public final class ModRegistries {
         items.addAll(afterSourdough, Pastries.GOODS);
         items.addAll(afterSourdough + Pastries.GOODS.size(), Toasting.GOODS);
         items.add(afterSourdough + Pastries.GOODS.size() + Toasting.GOODS.size(), Sandwiches.SANDWICH);
-        items.removeIf(item -> Pastries.hiddenFromTab(item.get()));
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }

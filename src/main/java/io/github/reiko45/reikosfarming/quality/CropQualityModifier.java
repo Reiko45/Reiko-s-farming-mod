@@ -8,6 +8,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.Mutations;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizerType;
 import io.github.reiko45.reikosfarming.fertilizer.SoilFertilizers;
+import io.github.reiko45.reikosfarming.grain.GrainQuality;
 import io.github.reiko45.reikosfarming.soil.CropRotation;
 import io.github.reiko45.reikosfarming.soil.RichSoil;
 import io.github.reiko45.reikosfarming.soil.SoilMemory;
@@ -37,7 +38,8 @@ import net.neoforged.neoforge.common.loot.LootModifier;
  *       raises the quality chances too. If a different crop grew there last, the crop rotation
  *       bonus adds extra produce (see {@link CropRotation}).</li>
  *   <li>For crops in {@code reikosfarming:quality_crops}, each edible item can come out silver or
- *       gold quality. A shiny hybrid raises the chances too.</li>
+ *       gold quality. A shiny hybrid raises the chances too. Grain (wheat, rye, barley, oats and spelt)
+ *       can come out bronze as well (see {@link GrainQuality}).</li>
  * </ul>
  */
 public class CropQualityModifier extends LootModifier {
@@ -62,8 +64,8 @@ public class CropQualityModifier extends LootModifier {
     /**
      * What happens to every ripe harvest: uses up a harvest of the fertilizer and Vermicompost in
      * the farmland at {@code soil} (if any), adds Yield Fertilizer's extra produce and the crop
-     * rotation bonus, remembers the crop in the soil, and rolls silver and gold quality for crops in
-     * {@code reikosfarming:quality_crops}. Grape vines, which aren't harvested through
+     * rotation bonus, remembers the crop in the soil, and rolls silver and gold quality (and bronze
+     * for grain) for crops in {@code reikosfarming:quality_crops}. Grape vines, which aren't harvested through
      * their loot table, call this themselves.
      */
     public static ObjectArrayList<ItemStack> improveHarvest(ObjectArrayList<ItemStack> loot, ServerLevel level, @Nullable BlockPos soil,
@@ -82,27 +84,34 @@ public class CropQualityModifier extends LootModifier {
         }
         double silver = CropQuality.silverChance();
         double gold = CropQuality.goldChance();
+        double bronze = GrainQuality.bronzeChance();
         if (fertilizer == FertilizerType.QUALITY) {
             double multiplier = Config.QUALITY_FERTILIZER_MULTIPLIER.get();
             gold = Math.min(1.0, gold * multiplier);
             silver = Math.min(1.0 - gold, silver * multiplier);
+            bronze = Math.min(1.0 - gold - silver, bronze * multiplier);
         }
         if (memory.rich() > 0) {
             double multiplier = RichSoil.qualityMultiplier();
             gold = Math.min(1.0, gold * multiplier);
             silver = Math.min(1.0 - gold, silver * multiplier);
+            bronze = Math.min(1.0 - gold - silver, bronze * multiplier);
         }
         if (Mutations.isShiny(state)) {
             double multiplier = Mutations.qualityMultiplier();
             gold = Math.min(1.0, gold * multiplier);
             silver = Math.min(1.0 - gold, silver * multiplier);
+            bronze = Math.min(1.0 - gold - silver, bronze * multiplier);
         }
-        if (silver <= 0 && gold <= 0) {
+        if (silver <= 0 && gold <= 0 && bronze <= 0) {
             return loot;
         }
-        ObjectArrayList<ItemStack> result = new ObjectArrayList<>(loot.size() + 2);
+        ObjectArrayList<ItemStack> result = new ObjectArrayList<>(loot.size() + 3);
         for (ItemStack stack : loot) {
-            if (CropQuality.canHaveQuality(stack)) {
+            if (GrainQuality.isQualityGrain(stack)) {
+                // Grain isn't food, but it's bronze, silver or gold all the same, and its flour and bread are too.
+                result.addAll(GrainQuality.roll(stack, random, bronze, silver, gold));
+            } else if (CropQuality.canHaveQuality(stack)) {
                 result.addAll(CropQuality.roll(stack, random, silver, gold));
             } else {
                 result.add(stack);
