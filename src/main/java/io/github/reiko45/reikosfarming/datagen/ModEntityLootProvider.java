@@ -5,6 +5,9 @@ import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFu
 import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.mice.Mice;
 import io.github.reiko45.reikosfarming.turkey.Turkeys;
+import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import java.util.stream.Stream;
@@ -60,11 +63,26 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                                 .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         // A mouse drops nothing.
         add(Mice.ENTITY.get(), LootTable.lootTable());
+        // A grown carp or trout drops its meat (cooked, if it died on fire) and now and then a bit of bone meal, like cod and
+        // salmon. A fry drops nothing (in the entity).
+        add(FishFarming.CARP.get(), fish(FishFarming.RAW_CARP.get()));
+        add(FishFarming.TROUT.get(), fish(FishFarming.RAW_TROUT.get()));
+    }
+
+    /** A fish's loot: its meat, smelted if it died on fire, and a 5% chance of bone meal. */
+    private LootTable.Builder fish(Item meat) {
+        return LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(meat).apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.BONE_MEAL))
+                        .when(LootItemRandomChanceCondition.randomChance(0.05F)));
     }
 
     @Override
     protected Stream<EntityType<?>> getKnownEntityTypes() {
-        return Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), Ducks.ENTITY.get(), Turkeys.ENTITY.get(), Mice.ENTITY.get());
+        return Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), Ducks.ENTITY.get(), Turkeys.ENTITY.get(), Mice.ENTITY.get(),
+                FishFarming.CARP.get(), FishFarming.TROUT.get());
     }
 
     /** Golems are "misc" mobs, which vanilla expects to have no loot table unless it knows them. */

@@ -1,6 +1,12 @@
 {
   "values": [
     "reikosfarming:raw_duck",
-    "reikosfarming:raw_turkey"
+    "reikosfarming:raw_turkey",
+    "reikosfarming:raw_bacon",
+    "reikosfarming:raw_ribs",
+    "reikosfarming:raw_ribeye",
+    "reikosfarming:raw_lamb_chop",
+    "reikosfarming:ground_meat",
+    "reikosfarming:raw_sausage"
   ]
 }

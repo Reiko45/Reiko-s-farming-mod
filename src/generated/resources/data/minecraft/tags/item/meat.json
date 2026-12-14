@@ -3,6 +3,20 @@
     "reikosfarming:raw_duck",
     "reikosfarming:roast_duck",
     "reikosfarming:raw_turkey",
-    "reikosfarming:roast_turkey"
+    "reikosfarming:roast_turkey",
+    "reikosfarming:raw_bacon",
+    "reikosfarming:cooked_bacon",
+    "reikosfarming:smoked_bacon",
+    "reikosfarming:raw_ribs",
+    "reikosfarming:roast_ribs",
+    "reikosfarming:smoked_ribs",
+    "reikosfarming:raw_ribeye",
+    "reikosfarming:ribeye_steak",
+    "reikosfarming:raw_lamb_chop",
+    "reikosfarming:cooked_lamb_chop",
+    "reikosfarming:ground_meat",
+    "reikosfarming:raw_sausage",
+    "reikosfarming:cooked_sausage",
+    "reikosfarming:smoked_sausage"
   ]
 }

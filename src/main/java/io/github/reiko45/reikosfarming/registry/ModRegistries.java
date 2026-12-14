@@ -8,6 +8,8 @@ import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.mice.BarnCats;
 import io.github.reiko45.reikosfarming.mice.Mice;
 import io.github.reiko45.reikosfarming.turkey.Turkeys;
+import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
+import io.github.reiko45.reikosfarming.butchery.Butchery;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
@@ -725,6 +727,16 @@ public final class ModRegistries {
         // nose.
         items.addAll(items.indexOf(NETHERITE_SICKLE) + 1, Scythes.ALL);
         items.add(items.indexOf(FrontLoaders.ITEM) + 1, SnowPlows.ITEM);
+        // The buckets of carp and trout fry, the grown fish's buckets and Fish Food right after the Fish Feeder whose pond they
+        // stock, the carp's and trout's spawn eggs right after the mouse's, and their meat right after the crayfish. The Butchery
+        // Block right before the Smokehouse, where its bacon, ribs and sausages smoke, the Cleaver with the other hand tools
+        // after the Ice Saw, and the cuts right after the smoked fish.
+        items.addAll(items.indexOf(FishPonds.FISH_FEEDER_ITEM) + 1, FishFarming.STOCK);
+        items.addAll(items.indexOf(Mice.SPAWN_EGG) + 1, FishFarming.SPAWN_EGGS);
+        items.addAll(items.indexOf(FishTraps.CRAYFISH_BOIL) + 1, FishFarming.GOODS);
+        items.add(items.indexOf(Smokehouse.SMOKEHOUSE_ITEM), Butchery.BUTCHERY_BLOCK_ITEM);
+        items.add(items.indexOf(IceHouse.ICE_SAW) + 1, Butchery.CLEAVER);
+        items.addAll(items.indexOf(Smokehouse.SMOKED_FISH) + 1, Butchery.GOODS);
         // The Water Tower's tank and stand right after the Irrigation Pipe that carries its water, and the tractor's Sprayer
         // Boom right after the Hay Baler, with the other attachments on its tow ball.
         items.addAll(items.indexOf(IRRIGATION_PIPE_ITEM) + 1, WaterTowers.ITEMS);
@@ -836,6 +848,8 @@ public final class ModRegistries {
         Peanuts.register(modEventBus);
         Scythes.register(modEventBus);
         SnowPlows.register(modEventBus);
+        FishFarming.register(modEventBus);
+        Butchery.register(modEventBus);
         WaterTowers.register(modEventBus);
         SprayerBooms.register(modEventBus);
         Sewing.register(modEventBus);

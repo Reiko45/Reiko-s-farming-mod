@@ -52,6 +52,7 @@ import io.github.reiko45.reikosfarming.mill.Milling;
 import io.github.reiko45.reikosfarming.client.DuckModel;
 import io.github.reiko45.reikosfarming.client.DuckRenderer;
 import io.github.reiko45.reikosfarming.client.MouseModel;
+import io.github.reiko45.reikosfarming.client.FishFarmingClient;
 import io.github.reiko45.reikosfarming.client.MouseRenderer;
 import io.github.reiko45.reikosfarming.client.TurkeyModel;
 import io.github.reiko45.reikosfarming.client.TurkeyRenderer;
@@ -212,6 +213,8 @@ public final class ReikosFarmingClient {
         KnittingClient.register(modEventBus);
         // A scythe held in both hands, and wound back for a sweep.
         ScytheClient.register(modEventBus);
+        // Carp and trout and their fry, and the meat lying on a Butchery Block.
+        FishFarmingClient.register(modEventBus);
         // The Sewing Table's screen, and quilts, curtains, rugs and overalls in the colours of their cloth.
         SewingClient.register(modEventBus);
 

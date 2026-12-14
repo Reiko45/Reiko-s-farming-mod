@@ -7,17 +7,22 @@
         {
           "type": "minecraft:item",
           "name": "reikosfarming:raw_crayfish",
-          "weight": 60
+          "weight": 50
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_carp",
+          "weight": 20
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:salmon",
-          "weight": 20
+          "weight": 15
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:cod",
-          "weight": 20
+          "weight": 15
         }
       ],
       "rolls": 1.0

@@ -111,6 +111,8 @@ src/main/java/io/github/reiko45/reikosfarming/
                               Cellar Shelf (client/CellarShelfRenderer.java draws what's on it)
   bees/                       the Apiary, bee pollination, Beeswax and Beeswax Candles
   pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
+  fishfarm/                   carp and trout, their fry and fry buckets, and Fish Food
+  butchery/                   the Butchery Block, the Cleaver, the butchering recipe type and the cuts of meat
   smokehouse/                 the Smokehouse, its smokehouse recipe type and the smoked meat and fish
                               (client/SmokehouseRenderer.java draws what hangs inside)
   coop/                       the chicken coop: the Nesting Box hens lay in (mixin/ChickenMixin.java) and the
@@ -508,6 +510,33 @@ quick, filling snacks and go into Granola Bars and Herbal Tea.
   otherwise with a water bucket). Gives Regeneration for 10 seconds.
 - Recipe: string over wooden slabs on sticks (`SSS` / `WWW` / `R R`), unlocked by any crop.
 
+### Butchery Block
+
+A chopping block of end-grain wood on spruce legs, for cutting meat into better pieces. It uses
+vanilla pigs, cows and sheep: their porkchops, beef and mutton.
+
+- Right-click with raw pork, beef or mutton to lay it on the block (up to 16 of one kind,
+  `butcheryBlockCapacity`); hoppers can lay it on too. The top pieces show on the block. Right-click
+  with an empty hand to take it all back.
+- Right-click with a Cleaver (2 chops a swing) or any axe or knife (1 chop;
+  `reikosfarming:butchering_tools`, with HarvestCraft's `c:tools/knife`) to chop. When a piece has
+  had its chops it's cut up, the cuts pop out on top, and the tool wears by one.
+- Cuts (`reikosfarming:butchering` recipes, so data packs can add more): a porkchop (4 chops) gives
+  2 Raw Bacon and Raw Ribs, and half the time a Sausage Casing and Ground Meat; beef (4) gives a Raw
+  Ribeye, Raw Ribs and Ground Meat; mutton (3) gives 2 Raw Lamb Chops, and half the time a Sausage
+  Casing and Ground Meat.
+- A Sausage Casing and 2 ground meat (`reikosfarming:sausage_meats`, also `c:groundmeats`) make 2
+  Raw Sausages.
+- Everything cooks: Cooked Bacon, Roast Ribs, Ribeye Steak (9 hunger), Cooked Lamb Chop, Cooked
+  Sausage. Bacon, ribs and sausages hang in the Smokehouse for Smoked Bacon, Smoked Ribs and Smoked
+  Sausage.
+- With HarvestCraft Food Core, its Ground Pork, Ground Beef and Ground Mutton come off the block
+  instead of Ground Meat, and with Food Extended raw sausages cook into its Sausage. The cuts are in
+  HarvestCraft's tags (`c:rawpork`, `c:rawbeef`, `c:rawmutton`, `c:cookedpork`, `c:sausage` and so
+  on), so its bacon and steak dishes take them.
+- The Cleaver is a heavy iron weapon too (like an axe, slow). Recipe: two iron ingots over two iron
+  ingots on a stick. The block: three logs over two sticks on each side.
+
 ### Smokehouse
 
 A little wooden shed on stone legs, with a slatted door and a brick chimney, that stands over a
@@ -523,7 +552,9 @@ campfire and slowly smokes meat and fish into food that keeps you going much lon
   porkchop into Smoked Ham, beef into Smoked Brisket, and chicken, mutton and rabbit into Smoked
   Chicken, Mutton and Rabbit, 2 minutes each; cod and salmon (from a Fish Feeder pond too) into
   Smoked Cod and Smoked Salmon, and any other raw fish in `c:foods/raw_fish` (tropical fish, other
-  mods' fish) into Smoked Fish, 1.5 minutes. Pufferfish stays out.
+  mods' fish) into Smoked Fish, 1.5 minutes. Pufferfish stays out. Raw trout from a fish farm
+  smokes into Smoked Trout, and the Butchery Block's raw bacon, ribs and sausages into Smoked Bacon,
+  Smoked Ribs and Smoked Sausage.
 - Nothing spoils in Minecraft, so "long-lasting" means filling: smoked food fills as much as its
   cooked form and keeps you full about half as long again or more (saturation 1.0 to 1.2, like a
   golden carrot). Smoked Ham fills 8 with 19.2 saturation, against a cooked porkchop's 12.8.
@@ -1572,13 +1603,39 @@ A feed box on a post that turns any pond into a fish farm. Put it in the water o
   first, so a mixed pond stays mixed.
 - A pond has room for one fish per 4 water blocks in reach, up to 24 (`fishPondMaxFish`).
   A full pond stops breeding and saves the food.
-- Pond fish are cod, salmon, tropical fish and pufferfish (`reikosfarming:pond_fish` entity tag).
-  Bring the first pair in buckets.
+- Pond fish are cod, salmon, tropical fish, pufferfish, carp and trout (`reikosfarming:pond_fish`
+  entity tag). Bring the first pair in buckets.
+- Fish Food in it also feeds the carp and trout fry in the pond (see Fish farming below). Crops and
+  seeds go to breeding first, so the Fish Food is kept for the fry.
 - Fishing within a feeder's reach (`pondFishing`) catches one of the pond's own fish: one of the
   kind with the most, nearest the hook. It always leaves a pair of each kind, and without spare fish you get the usual
   catch. Breeding and catching together make a steady fish supply.
 - Comparators read how full it is. Broken, it drops its food.
 - Recipe: planks around a bowl on a wooden fence (`PBP` / ` F `), unlocked by catching a fish.
+
+### Fish farming: carp and trout
+
+Two farm fish to stock a pond with, raised from fry.
+
+- Carp (golden, deep-bodied, with orange fins) live wild in rivers and swamps, and trout (olive
+  with dark spots and a pink stripe) in rivers and taiga (`reikosfarming:spawns_carp`,
+  `reikosfarming:spawns_trout` biome tags). Fish Traps catch them too: carp in ponds and swamps,
+  trout in rivers.
+- Fishermen sell a Bucket of Carp Fry (level 2, 3 emeralds and a bucket) and a Bucket of Trout Fry
+  (level 3, 4 emeralds and a bucket); wandering traders sell both. A fry bucket holds three fry.
+- Carp and trout a Fish Feeder hatches start out as fry, half the size of a grown fish. Fry only
+  grow on Fish Food (`reikosfarming:fry_food`): a feeder with Fish Food in it feeds every fry in its
+  pond one meal each time it would breed (one Fish Food for all of them), or right-click a fry with
+  Fish Food to feed it by hand. After 5 meals (`fryMeals`) it's grown.
+- Fry can't breed, aren't caught by pond fishing and drop nothing. A water bucket scoops up one fry
+  (a Bucket of Carp Fry holding one), keeping the meals it has had; a grown fish goes in a Bucket of
+  Carp or Bucket of Trout.
+- Fish Food: okara or Oil Cake (`reikosfarming:fish_food_meals`) and two grain
+  (`reikosfarming:fish_food_grains`: wheat, corn and the other mash grains, or anything in
+  `c:grain`) make 4.
+- Raw Carp and Raw Trout cook like cod and salmon, and raw trout smokes into Smoked Trout in the
+  Smokehouse. They're in `minecraft:fishes`, `c:foods/raw_fish`, `c:rawfish` and `c:fishes`, so
+  cats, ocelots and HarvestCraft's fish recipes take them.
 
 ### Chicken coop: Nesting Box and Incubator
 
