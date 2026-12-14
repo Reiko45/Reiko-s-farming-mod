@@ -3,6 +3,7 @@
     "#reikosfarming:coffee_drinks",
     "#reikosfarming:low_alcohol_drinks",
     "reikosfarming:lavender_honey",
-    "reikosfarming:mint_tea"
+    "reikosfarming:mint_tea",
+    "#c:drinks/kefir"
   ]
 }

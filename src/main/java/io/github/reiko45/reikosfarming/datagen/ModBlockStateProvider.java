@@ -47,6 +47,9 @@ import io.github.reiko45.reikosfarming.keg.Kegs;
 import io.github.reiko45.reikosfarming.drinks.BottleRackBlock;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.liqueur.InfusionJarBlock;
+import io.github.reiko45.reikosfarming.sourdough.Sourdough;
+import io.github.reiko45.reikosfarming.sourdough.SourdoughStarterBlock;
+import io.github.reiko45.reikosfarming.sourdough.StarterState;
 import io.github.reiko45.reikosfarming.liqueur.InfusionJarBlockEntity;
 import io.github.reiko45.reikosfarming.liqueur.Liqueurs;
 import io.github.reiko45.reikosfarming.icehouse.IceBoxBlock;
@@ -499,6 +502,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         coldFrame();
         bottleRack();
         infusionJar();
+        sourdoughStarter();
         barCounter();
         riceCrop();
         kojiTray();
@@ -3793,6 +3797,99 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .modelFile(models[state.getValue(InfusionJarBlock.FILL)])
                 .build());
         simpleBlockItem(Liqueurs.INFUSION_JAR.get(), models[3]);
+    }
+
+    /**
+     * Sourdough Starter: a squat glass jar like the Infusion Jar's, with a square of muslin tied over its mouth with string. The
+     * starter inside shows how it's doing: a flat pale paste while it's new, rising and bubbly once fed, domed near the top when
+     * risen, low and streaky once its levain is taken, sunk under grey hooch when it's hungry, and fuzzy with mold when it's dead.
+     * The item shows a risen one.
+     */
+    private void sourdoughStarter() {
+        Map<StarterState.Look, ModelFile> models = new EnumMap<>(StarterState.Look.class);
+        for (StarterState.Look look : StarterState.Look.values()) {
+            String name = "sourdough_starter_" + look.getSerializedName();
+            float top = switch (look) {
+                case NEW -> 4.0F;
+                case RISING -> 7.0F;
+                case RISEN -> 10.0F;
+                case SPENT -> 5.0F;
+                case HUNGRY, DEAD -> 3.5F;
+            };
+            String side = look == StarterState.Look.NEW || look == StarterState.Look.DEAD ? "block/sourdough_paste_new" : "block/sourdough_paste";
+            String topTexture = switch (look) {
+                case NEW -> "block/sourdough_paste_new_top";
+                case RISEN -> "block/sourdough_paste_risen_top";
+                case DEAD -> "block/sourdough_paste_moldy_top";
+                default -> "block/sourdough_paste_top";
+            };
+            var jar = models().getBuilder(name)
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", modLoc("block/infusion_jar_glass"))
+                    .texture("glass", modLoc("block/infusion_jar_glass"))
+                    .texture("glass_top", modLoc("block/infusion_jar_glass_top"))
+                    .texture("paste", modLoc(side))
+                    .texture("paste_top", modLoc(topTexture))
+                    .texture("hooch", modLoc("block/sourdough_hooch"))
+                    .texture("cloth", modLoc("block/sourdough_cloth"))
+                    .texture("string", mcLoc("block/white_wool"))
+                    .renderType("translucent");
+            final float pasteTop = top;
+            jar.element().from(4.5F, 0.5F, 4.5F).to(11.5F, pasteTop, 11.5F)
+                    .allFaces((dir, face) -> {
+                        face.texture(dir == Direction.UP ? "#paste_top" : "#paste");
+                        if (dir.getAxis().isHorizontal()) {
+                            face.uvs(4.5F, 16.0F - pasteTop, 11.5F, 15.5F);
+                        }
+                    })
+                    .end();
+            if (look == StarterState.Look.HUNGRY) {
+                // A thin layer of grey hooch over the sunk starter.
+                jar.element().from(4.5F, pasteTop, 4.5F).to(11.5F, pasteTop + 1.0F, 11.5F)
+                        .allFaces((dir, face) -> face.texture("#hooch"))
+                        .end();
+            }
+            // The jar's body and shoulder, then its neck.
+            jar.element().from(4, 0, 4).to(12, 13, 12)
+                    .allFaces((dir, face) -> {
+                        face.texture(dir.getAxis().isVertical() ? "#glass_top" : "#glass");
+                        if (dir == Direction.DOWN) {
+                            face.cullface(dir);
+                        }
+                    })
+                    .end();
+            jar.element().from(5.5F, 13, 5.5F).to(10.5F, 14, 10.5F)
+                    .allFaces((dir, face) -> {
+                        face.texture(dir.getAxis().isVertical() ? "#glass_top" : "#glass");
+                        if (dir.getAxis().isHorizontal()) {
+                            face.uvs(5.5F, 3, 10.5F, 4);
+                        }
+                    })
+                    .end();
+            // The muslin over the mouth, hanging a little down the neck, and the string tied round it.
+            jar.element().from(5, 13.5F, 5).to(11, 15, 11)
+                    .allFaces((dir, face) -> face.texture("#cloth"))
+                    .end();
+            jar.element().from(5.25F, 12.25F, 5.25F).to(10.75F, 13.5F, 10.75F)
+                    .allFaces((dir, face) -> {
+                        if (dir.getAxis().isHorizontal()) {
+                            face.texture("#cloth").uvs(5.25F, 13.0F, 10.75F, 14.25F);
+                        }
+                    })
+                    .end();
+            jar.element().from(5.15F, 13.5F, 5.15F).to(10.85F, 14.0F, 10.85F)
+                    .allFaces((dir, face) -> {
+                        if (dir.getAxis().isHorizontal()) {
+                            face.texture("#string");
+                        }
+                    })
+                    .end();
+            models.put(look, jar);
+        }
+        getVariantBuilder(Sourdough.STARTER.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models.get(state.getValue(SourdoughStarterBlock.LOOK)))
+                .build());
+        simpleBlockItem(Sourdough.STARTER.get(), models.get(StarterState.Look.RISEN));
     }
 
     /**

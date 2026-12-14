@@ -37,6 +37,10 @@
       "required": false
     },
     "reikosfarming:pickled_quail_eggs",
-    "reikosfarming:pesto"
+    "reikosfarming:pesto",
+    "reikosfarming:yogurt",
+    "reikosfarming:honey_yogurt",
+    "reikosfarming:sour_cream",
+    "reikosfarming:sourdough_starter"
   ]
 }

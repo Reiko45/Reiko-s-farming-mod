@@ -1,0 +1,12 @@
+{
+  "values": [
+    "reikosfarming:sunflower_seeds",
+    "reikosfarming:roasted_sunflower_seeds",
+    "minecraft:pumpkin_seeds",
+    "reikosfarming:flax_seeds",
+    {
+      "id": "pamhc2crops:sesameseedsitem",
+      "required": false
+    }
+  ]
+}
