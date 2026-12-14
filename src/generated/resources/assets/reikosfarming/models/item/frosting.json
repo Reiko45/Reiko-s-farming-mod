@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reikosfarming:item/frosting_bowl",
+    "layer1": "reikosfarming:item/frosting"
+  }
+}

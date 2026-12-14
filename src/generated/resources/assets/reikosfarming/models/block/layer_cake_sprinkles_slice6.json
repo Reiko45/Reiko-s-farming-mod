@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "up": {
+          "texture": "#sprinkles"
+        }
+      },
+      "from": [
+        13,
+        8.02,
+        1
+      ],
+      "to": [
+        15,
+        8.02,
+        15
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "reikosfarming:block/layer_cake_side",
+    "sprinkles": "reikosfarming:block/layer_cake_sprinkles"
+  }
+}

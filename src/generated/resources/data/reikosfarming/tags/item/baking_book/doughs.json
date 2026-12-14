@@ -7,6 +7,7 @@
       "id": "#c:batter",
       "required": false
     },
+    "#reikosfarming:cookie_doughs",
     "reikosfarming:raw_cheese_pizza",
     "reikosfarming:raw_mushroom_pizza",
     "reikosfarming:raw_sausage_pizza",

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:spices/groundcinnamon",
+    {
+      "id": "#c:crops/ginger",
+      "required": false
+    }
+  ]
+}

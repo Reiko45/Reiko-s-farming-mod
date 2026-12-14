@@ -3,6 +3,9 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.bakebook.BakingBook;
 import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.breadbox.BreadBoxes;
+import io.github.reiko45.reikosfarming.cake.Cakes;
+import io.github.reiko45.reikosfarming.cake.SpongeFlavor;
+import io.github.reiko45.reikosfarming.cookie.Cookies;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.hearth.Hearth;
 import io.github.reiko45.reikosfarming.pastry.Pastries;
@@ -41,13 +44,17 @@ final class BakingBookTags {
         // Loaves, then every other bread: rolls, flatbreads, bagels and the like.
         tag.apply(BakingBook.tag("loaves")).addTag(common("bread")).add(Items.BREAD);
         tag.apply(BakingBook.tag("breads")).addTag(Tags.Items.FOODS_BREAD).addOptional(foodExtended("garlicbreaditem"));
-        // Pastries, cakes and cookies.
+        // Pastries, then cakes (and their sponges), then cookies and biscuits.
         var pastries = tag.apply(BakingBook.tag("pastries"));
         Pastries.GOODS.stream().filter(item -> item != Pastries.PUFF_PASTRY).forEach(item -> pastries.add(item.get()));
-        pastries.add(Items.CAKE, Items.COOKIE).addTag(Tags.Items.FOODS_COOKIE)
-                .addOptional(foodExtended("croissantitem"))
+        pastries.addOptional(foodExtended("croissantitem"))
                 .addOptional(foodExtended("cheesedanishitem"))
                 .addOptional(foodExtended("cinnamonrollitem"));
+        var cakes = tag.apply(BakingBook.tag("cakes")).addTag(Cakes.CAKES);
+        for (SpongeFlavor flavor : SpongeFlavor.values()) {
+            cakes.add(flavor.sponge().get());
+        }
+        tag.apply(BakingBook.tag("cookies")).add(Items.COOKIE).addTag(Tags.Items.FOODS_COOKIE).add(Cookies.GINGERBREAD_HOUSE_ITEM.get());
         tag.apply(BakingBook.tag("pies")).addTag(Tags.Items.FOODS_PIE);
         tag.apply(BakingBook.tag("pizzas")).addTag(Hearth.PIZZAS);
         // Toast, what goes on it, and sandwiches.
@@ -60,7 +67,8 @@ final class BakingBookTags {
         tag.apply(BakingBook.tag("spreads")).addTag(Spreads.SPREADS).add(Spreads.HUMMUS_PLATE.get(), Peanuts.PEANUT_BUTTER.get());
         // What goes into the ovens: doughs, batter, puff pastry and pizzas ready to bake.
         var doughs = tag.apply(BakingBook.tag("doughs"));
-        doughs.addTag(Proofing.PROOFABLE).add(Pastries.PUFF_PASTRY.get(), Bakery.BATTER.get()).addOptionalTag(common("batter"));
+        doughs.addTag(Proofing.PROOFABLE).add(Pastries.PUFF_PASTRY.get(), Bakery.BATTER.get()).addOptionalTag(common("batter"))
+                .addTag(Cookies.COOKIE_DOUGHS);
         for (Hearth.Pizza pizza : Hearth.Pizza.values()) {
             doughs.add(pizza.raw().get());
         }

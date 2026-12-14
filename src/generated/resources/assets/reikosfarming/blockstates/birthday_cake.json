@@ -1,0 +1,79 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/layer_cake"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/layer_cake_trim"
+      },
+      "when": {
+        "trim": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/layer_cake_sprinkles"
+      },
+      "when": {
+        "sprinkles": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birthday_cake_candles1"
+      },
+      "when": {
+        "candles": "1",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birthday_cake_candles1_lit"
+      },
+      "when": {
+        "candles": "1",
+        "lit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birthday_cake_candles2"
+      },
+      "when": {
+        "candles": "2",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birthday_cake_candles2_lit"
+      },
+      "when": {
+        "candles": "2",
+        "lit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birthday_cake_candles3"
+      },
+      "when": {
+        "candles": "3",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/birthday_cake_candles3_lit"
+      },
+      "when": {
+        "candles": "3",
+        "lit": "true"
+      }
+    }
+  ]
+}

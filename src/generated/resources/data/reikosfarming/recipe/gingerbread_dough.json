@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:flour"
+    },
+    {
+      "tag": "c:butter"
+    },
+    {
+      "tag": "reikosfarming:gingerbread_syrups"
+    },
+    {
+      "tag": "reikosfarming:gingerbread_spices"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:gingerbread_dough"
+  }
+}

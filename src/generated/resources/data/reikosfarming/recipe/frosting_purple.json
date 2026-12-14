@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "reikosfarming:dyed_frosting",
+  "ingredients": [
+    {
+      "item": "reikosfarming:frosting"
+    },
+    {
+      "tag": "c:dyes/purple"
+    }
+  ],
+  "result": {
+    "components": {
+      "reikosfarming:frosting_color": "purple"
+    },
+    "count": 1,
+    "id": "reikosfarming:frosting"
+  }
+}

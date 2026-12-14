@@ -103,6 +103,11 @@ src/main/java/io/github/reiko45/reikosfarming/
   proofing/                   the Proofing Basket and the proof on risen dough; BreadQuality.java judges a
                               batch's bronze, silver or gold from proofing, ingredients and oven heat
   pastry/                     Puff Pastry, croissants, danishes, cinnamon rolls, banana bread and the Honey Cake
+  cake/                       sponges, Frosting, Sprinkles, layer, birthday and wedding cakes, slices and the Cake
+                              Stand; CakeDecor.java is a cake's flavour, frosting, piping and sprinkles
+                              (client/CakeClient.java tints them, client/CakeStandRenderer.java draws the stand's cake)
+  cookie/                     cookie doughs, the Cookie Cutter and its shapes, shortbread, gingerbread, oat cookies
+                              and the Gingerbread House
   toast/                      the Toaster Rack, its toasting recipe type, toast and its toppings
                               (client/ToasterRackRenderer.java leans the bread on the rack's wires)
   sandwich/                   the Sandwich Board and the Sandwich item; SandwichContents.java is what a sandwich
@@ -1064,6 +1069,52 @@ Somewhere to show off and sell what the ovens bake, in every kind of wood.
   own. Challah and Soda Bread are in `c:bread`; the breads, tortillas, farls, johnnycakes, crumpets,
   buns and muffins are in `c:foods/bread`, and keep in a Bread Box.
 
+### Cakes and decorating
+
+- **Sponges** bake two at a time in the Bakery Oven from batter, a sweetener, an egg and butter, with
+  a flavour: vanilla (**Vanilla Sponge**), cocoa powder (**Chocolate**), a carrot (**Carrot**), a
+  lemon (**Lemon**), or cocoa powder and a beetroot (**Red Velvet**).
+- **Frosting**: butter and two sugars whip into two. A dye colours it, in all 16 colours.
+- **Sprinkles**: sugar and two dyes make four.
+- A **Layer Cake** is two sponges of one flavour and a frosting. It's named after its flavour
+  ("Chocolate Layer Cake"), frosted in its frosting's colour, and keeps what it's decorated with as
+  a data component (`reikosfarming:cake`). Set it down and eat it a slice at a time, seven slices of
+  3 food; cut, it shows its sponge and the frosting between the layers.
+- **Decorating**: on a whole layer cake, a Frosting pipes a border in its colour (once) and
+  Sprinkles go over its top. Pick-block and breaking a whole cake keep its decoration.
+- **Birthday Cake**: a layer cake, three candles and sprinkles, or a candle used on a whole layer
+  cake (up to three). Light it with flint and steel or a fire charge; use it to blow the candles out
+  and make a wish: Luck for 3 minutes, once per cake (`birthdayWishTicks`, 0 for none). Cutting the
+  first slice takes the candles out and leaves the layer cake.
+- **Wedding Cake**: three layer cakes, a frosting and two flowers. Three white tiers piped and
+  ringed with sugar flowers and a posy on top; using it serves twelve slices (4 food each), the top
+  tier going first.
+- **Cake Stand**: glass panes over a quartz slab, a porcelain plate under a glass dome. Put a cake on
+  it (a layer cake, vanilla's cake or the Honey Cake); using it cuts a **Slice of Cake** into
+  your hand, named after its cake and tinted like it; sneak with an empty hand to take the rest back,
+  with its missing slices. A comparator reads how much is left.
+- Cakes keep in a Bread Box, sell at a Bakery Counter (by the whole cake's food) and are in the
+  Almanac's new **Cakes** section, with the Honey Cake and vanilla's cake.
+
+### Cookies and biscuits
+
+- **Doughs**: flour, butter and a sweetener make **Shortbread Dough**; flour, butter, molasses or
+  honey and ground cinnamon or ginger make **Gingerbread Dough** (`reikosfarming:gingerbread_syrups`
+  and `gingerbread_spices`; HarvestCraft's ginger counts); oats, flour, butter and a sweetener make
+  **Oat Cookie Dough**.
+- **Cookie Cutter**: four iron nuggets. Use it in the air to turn it to its next shape: round,
+  heart, star or person. A dough and the cutter make four cut cookies in its shape, and the cutter
+  comes back out of the grid.
+- Cut cookies bake in the Bakery Oven (20 seconds) or on a warm Stone Hearth Oven (15 seconds) and
+  come out in the shape they were cut: **Shortbread**, **Gingerbread** (iced, the gingerbread men
+  with buttons) and **Oat Cookies**, named by shape ("Star Shortbread", "Gingerbread Man"). One
+  batch is one shape. Cookies are in `c:foods/cookie`.
+- **Gingerbread House**: five gingerbreads of any shape, a frosting and sprinkles. Set it down
+  facing you: iced roof, chimney, candy canes by the door. Light the candle inside with flint and
+  steel (light 8, its windows glow and the chimney smokes); sneak-use to snuff it. Eat it in four
+  pieces, 3 food each.
+- The Almanac's new **Cookies** section lists them, and cut cookies and doughs are with the doughs.
+
 ### Pies and quiches
 
 - **Shortcrust Pastry**: two flour rubbed into butter, two at a time. Puff Pastry works as a crust
@@ -1653,8 +1704,8 @@ click a kind in its contents.
 #### Baking
 
 The **Baking** chapter, after Brewing, does the same for everything from the ovens: loaves, other
-breads, pastries and cakes, pies, pizzas, toast and sandwiches, spreads and dips, and the doughs
-that go in. The title page shows how many there are; click it to jump there, then click a kind in
+breads, pastries, cakes, cookies, pies, pizzas, toast and sandwiches, spreads and dips, and the
+doughs that go in. The title page shows how many there are; click it to jump there, then click a kind in
 its contents.
 
 - Each bake has a line for every way it's made: the Bakery Oven (what goes in and how many come
@@ -1662,8 +1713,8 @@ its contents.
   Sourdough Starter or the Sandwich Board, and a reminder to let dough rise in a Proofing Basket.
 - It's read from the recipes too, so HarvestCraft's bakeware recipes and other mods' breads, pies
   and cookies show up by themselves. Where something goes is decided by the item tags
-  `reikosfarming:baking_book/<section>` (`loaves`, `breads`, `pastries`, `pies`, `pizzas`, `toast`,
-  `spreads`, `doughs`, `other`), which take in `c:bread`, `c:foods/bread`, `c:foods/pie` and
+  `reikosfarming:baking_book/<section>` (`loaves`, `breads`, `pastries`, `cakes`, `cookies`, `pies`,
+  `pizzas`, `toast`, `spreads`, `doughs`, `other`), which take in `c:bread`, `c:foods/bread`, `c:foods/pie` and
   `c:foods/cookie`; a data pack can add to them. Anything an oven or the Toaster Rack makes that's
   in none of them goes under **Other bakes**, and a recipe of another mod's kind names the block it
   shows in recipe viewers.

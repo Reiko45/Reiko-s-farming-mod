@@ -1,0 +1,12 @@
+{
+  "type": "reikosfarming:hearth_baking",
+  "heat": "warm",
+  "ingredient": {
+    "item": "reikosfarming:unbaked_oat_cookie"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:oat_cookie"
+  },
+  "time": 300
+}

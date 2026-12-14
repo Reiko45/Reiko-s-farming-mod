@@ -1,0 +1,25 @@
+{
+  "type": "reikosfarming:decorating",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:layer_cake"
+    },
+    {
+      "item": "minecraft:candle"
+    },
+    {
+      "item": "minecraft:candle"
+    },
+    {
+      "item": "minecraft:candle"
+    },
+    {
+      "item": "reikosfarming:sprinkles"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:birthday_cake"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "reikosfarming:decorating",
+  "category": "misc",
+  "group": "reikosfarming:layer_cake",
+  "ingredients": [
+    {
+      "item": "reikosfarming:carrot_sponge"
+    },
+    {
+      "item": "reikosfarming:carrot_sponge"
+    },
+    {
+      "item": "reikosfarming:frosting"
+    }
+  ],
+  "result": {
+    "components": {
+      "reikosfarming:cake": {
+        "flavor": "carrot"
+      }
+    },
+    "count": 1,
+    "id": "reikosfarming:layer_cake"
+  }
+}

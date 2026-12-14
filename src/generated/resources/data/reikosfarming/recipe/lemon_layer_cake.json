@@ -1,0 +1,25 @@
+{
+  "type": "reikosfarming:decorating",
+  "category": "misc",
+  "group": "reikosfarming:layer_cake",
+  "ingredients": [
+    {
+      "item": "reikosfarming:lemon_sponge"
+    },
+    {
+      "item": "reikosfarming:lemon_sponge"
+    },
+    {
+      "item": "reikosfarming:frosting"
+    }
+  ],
+  "result": {
+    "components": {
+      "reikosfarming:cake": {
+        "flavor": "lemon"
+      }
+    },
+    "count": 1,
+    "id": "reikosfarming:layer_cake"
+  }
+}

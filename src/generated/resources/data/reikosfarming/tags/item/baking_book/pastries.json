@@ -7,9 +7,6 @@
     "reikosfarming:cinnamon_roll",
     "reikosfarming:banana_bread",
     "reikosfarming:honey_cake",
-    "minecraft:cake",
-    "minecraft:cookie",
-    "#c:foods/cookie",
     {
       "id": "pamhc2foodextended:croissantitem",
       "required": false

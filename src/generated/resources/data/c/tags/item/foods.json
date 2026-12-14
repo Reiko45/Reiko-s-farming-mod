@@ -97,6 +97,15 @@
     "reikosfarming:jalapeno_cornbread",
     "reikosfarming:corn_muffin",
     "reikosfarming:johnnycake",
-    "reikosfarming:crumpet"
+    "reikosfarming:crumpet",
+    "reikosfarming:vanilla_sponge",
+    "reikosfarming:chocolate_sponge",
+    "reikosfarming:carrot_sponge",
+    "reikosfarming:lemon_sponge",
+    "reikosfarming:red_velvet_sponge",
+    "reikosfarming:cake_slice",
+    "reikosfarming:layer_cake",
+    "reikosfarming:birthday_cake",
+    "reikosfarming:wedding_cake"
   ]
 }

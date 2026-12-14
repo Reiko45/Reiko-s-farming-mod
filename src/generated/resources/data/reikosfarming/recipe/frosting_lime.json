@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "reikosfarming:dyed_frosting",
+  "ingredients": [
+    {
+      "item": "reikosfarming:frosting"
+    },
+    {
+      "tag": "c:dyes/lime"
+    }
+  ],
+  "result": {
+    "components": {
+      "reikosfarming:frosting_color": "lime"
+    },
+    "count": 1,
+    "id": "reikosfarming:frosting"
+  }
+}

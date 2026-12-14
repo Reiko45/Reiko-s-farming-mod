@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "reikosfarming:item/unbaked_shortbread_heart",
+      "predicate": {
+        "reikosfarming:shape": 0.1
+      }
+    },
+    {
+      "model": "reikosfarming:item/unbaked_shortbread_star",
+      "predicate": {
+        "reikosfarming:shape": 0.2
+      }
+    },
+    {
+      "model": "reikosfarming:item/unbaked_shortbread_person",
+      "predicate": {
+        "reikosfarming:shape": 0.3
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "reikosfarming:item/unbaked_shortbread"
+  }
+}

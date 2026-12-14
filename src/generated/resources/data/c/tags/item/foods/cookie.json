@@ -1,6 +1,9 @@
 {
   "values": [
     "reikosfarming:molasses_cookie",
-    "reikosfarming:vanilla_shortbread"
+    "reikosfarming:vanilla_shortbread",
+    "reikosfarming:shortbread",
+    "reikosfarming:gingerbread",
+    "reikosfarming:oat_cookie"
   ]
 }

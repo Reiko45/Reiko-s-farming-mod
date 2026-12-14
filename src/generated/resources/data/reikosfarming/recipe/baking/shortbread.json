@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "item": "reikosfarming:unbaked_shortbread"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:shortbread"
+  },
+  "time": 400
+}

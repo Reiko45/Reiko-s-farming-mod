@@ -1,0 +1,245 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#top"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        6,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "texture": "#flowers"
+        }
+      },
+      "from": [
+        1,
+        6.02,
+        1
+      ],
+      "to": [
+        15,
+        6.02,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#top"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        3,
+        6,
+        3
+      ],
+      "to": [
+        13,
+        11,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "texture": "#flowers"
+        }
+      },
+      "from": [
+        3,
+        11.02,
+        3
+      ],
+      "to": [
+        13,
+        11.02,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#top"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        5,
+        11,
+        5
+      ],
+      "to": [
+        11,
+        15,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "texture": "#flowers"
+        }
+      },
+      "from": [
+        5,
+        15.02,
+        5
+      ],
+      "to": [
+        11,
+        15.02,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#posy",
+          "uv": [
+            4.0,
+            9.0,
+            12.0,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#posy",
+          "uv": [
+            4.0,
+            9.0,
+            12.0,
+            15.0
+          ]
+        }
+      },
+      "from": [
+        6,
+        15,
+        8
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          8,
+          15,
+          8
+        ]
+      },
+      "to": [
+        10,
+        18,
+        8
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#posy",
+          "uv": [
+            4.0,
+            9.0,
+            12.0,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#posy",
+          "uv": [
+            4.0,
+            9.0,
+            12.0,
+            15.0
+          ]
+        }
+      },
+      "from": [
+        6,
+        15,
+        8
+      ],
+      "rotation": {
+        "angle": -45.0,
+        "axis": "y",
+        "origin": [
+          8,
+          15,
+          8
+        ]
+      },
+      "to": [
+        10,
+        18,
+        8
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "flowers": "reikosfarming:block/wedding_cake_flowers",
+    "particle": "reikosfarming:block/wedding_cake_side",
+    "posy": "reikosfarming:block/wedding_cake_posy",
+    "side": "reikosfarming:block/wedding_cake_side",
+    "top": "reikosfarming:block/wedding_cake_top"
+  }
+}

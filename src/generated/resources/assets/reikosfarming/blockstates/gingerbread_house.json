@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "bites=0,facing=east,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house",
+      "y": 90
+    },
+    "bites=0,facing=east,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_lit",
+      "y": 90
+    },
+    "bites=0,facing=north,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house"
+    },
+    "bites=0,facing=north,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_lit"
+    },
+    "bites=0,facing=south,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house",
+      "y": 180
+    },
+    "bites=0,facing=south,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_lit",
+      "y": 180
+    },
+    "bites=0,facing=west,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house",
+      "y": 270
+    },
+    "bites=0,facing=west,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_lit",
+      "y": 270
+    },
+    "bites=1,facing=east,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house_bitten1",
+      "y": 90
+    },
+    "bites=1,facing=east,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_bitten1_lit",
+      "y": 90
+    },
+    "bites=1,facing=north,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house_bitten1"
+    },
+    "bites=1,facing=north,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_bitten1_lit"
+    },
+    "bites=1,facing=south,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house_bitten1",
+      "y": 180
+    },
+    "bites=1,facing=south,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_bitten1_lit",
+      "y": 180
+    },
+    "bites=1,facing=west,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house_bitten1",
+      "y": 270
+    },
+    "bites=1,facing=west,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_bitten1_lit",
+      "y": 270
+    },
+    "bites=2,facing=east,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house_bitten2",
+      "y": 90
+    },
+    "bites=2,facing=east,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_bitten2_lit",
+      "y": 90
+    },
+    "bites=2,facing=north,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house_bitten2"
+    },
+    "bites=2,facing=north,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_bitten2_lit"
+    },
+    "bites=2,facing=south,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house_bitten2",
+      "y": 180
+    },
+    "bites=2,facing=south,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_bitten2_lit",
+      "y": 180
+    },
+    "bites=2,facing=west,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house_bitten2",
+      "y": 270
+    },
+    "bites=2,facing=west,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_bitten2_lit",
+      "y": 270
+    },
+    "bites=3,facing=east,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house_bitten3",
+      "y": 90
+    },
+    "bites=3,facing=east,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_bitten3_lit",
+      "y": 90
+    },
+    "bites=3,facing=north,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house_bitten3"
+    },
+    "bites=3,facing=north,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_bitten3_lit"
+    },
+    "bites=3,facing=south,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house_bitten3",
+      "y": 180
+    },
+    "bites=3,facing=south,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_bitten3_lit",
+      "y": 180
+    },
+    "bites=3,facing=west,lit=false": {
+      "model": "reikosfarming:block/gingerbread_house_bitten3",
+      "y": 270
+    },
+    "bites=3,facing=west,lit=true": {
+      "model": "reikosfarming:block/gingerbread_house_bitten3_lit",
+      "y": 270
+    }
+  }
+}

@@ -11,6 +11,8 @@
     "minecraft:cake",
     "reikosfarming:apple_pie",
     "reikosfarming:sweet_berry_pie",
-    "#reikosfarming:pies"
+    "#reikosfarming:pies",
+    "#reikosfarming:cakes",
+    "reikosfarming:cake_slice"
   ]
 }

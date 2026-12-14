@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reikosfarming:item/layer_cake",
+    "layer1": "reikosfarming:item/layer_cake_sponge",
+    "layer2": "reikosfarming:item/layer_cake_trim",
+    "layer3": "reikosfarming:item/layer_cake_sprinkles",
+    "layer4": "reikosfarming:item/birthday_cake_candles"
+  }
+}

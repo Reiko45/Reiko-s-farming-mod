@@ -25,6 +25,10 @@
     {
       "id": "pamhc2foodcore:softpretzelitem",
       "required": false
-    }
+    },
+    "#reikosfarming:cakes",
+    "#c:foods/cookie",
+    "reikosfarming:cake_slice",
+    "reikosfarming:gingerbread_house"
   ]
 }

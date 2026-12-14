@@ -1,0 +1,12 @@
+{
+  "type": "reikosfarming:hearth_baking",
+  "heat": "warm",
+  "ingredient": {
+    "item": "reikosfarming:unbaked_shortbread"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:shortbread"
+  },
+  "time": 300
+}
