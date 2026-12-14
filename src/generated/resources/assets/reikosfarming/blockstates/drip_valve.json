@@ -1,0 +1,149 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_valve"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_valve_handle"
+      },
+      "when": {
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_valve_handle",
+        "y": 90
+      },
+      "when": {
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/irrigation_pipe_side"
+      },
+      "when": {
+        "north": "pipe"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_valve_outlet"
+      },
+      "when": {
+        "north": "line"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_valve_hanging_outlet"
+      },
+      "when": {
+        "north": "hanging_line"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/irrigation_pipe_side",
+        "y": 90
+      },
+      "when": {
+        "east": "pipe"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_valve_outlet",
+        "y": 90
+      },
+      "when": {
+        "east": "line"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_valve_hanging_outlet",
+        "y": 90
+      },
+      "when": {
+        "east": "hanging_line"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/irrigation_pipe_side",
+        "y": 180
+      },
+      "when": {
+        "south": "pipe"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_valve_outlet",
+        "y": 180
+      },
+      "when": {
+        "south": "line"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_valve_hanging_outlet",
+        "y": 180
+      },
+      "when": {
+        "south": "hanging_line"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/irrigation_pipe_side",
+        "y": 270
+      },
+      "when": {
+        "west": "pipe"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_valve_outlet",
+        "y": 270
+      },
+      "when": {
+        "west": "line"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/drip_valve_hanging_outlet",
+        "y": 270
+      },
+      "when": {
+        "west": "hanging_line"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/irrigation_pipe_side",
+        "x": 270
+      },
+      "when": {
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/irrigation_pipe_side",
+        "x": 90
+      },
+      "when": {
+        "down": "true"
+      }
+    }
+  ]
+}
