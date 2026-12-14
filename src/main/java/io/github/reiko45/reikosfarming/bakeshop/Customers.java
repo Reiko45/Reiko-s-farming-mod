@@ -155,7 +155,7 @@ public final class Customers {
     }
 
     /** The hunger points {@code stack} fills: its food's, or a whole cake's (all its slices: a layer cake's are bigger). */
-    private static int hunger(ItemStack stack) {
+    public static int hunger(ItemStack stack) {
         FoodProperties food = stack.get(DataComponents.FOOD);
         if (food != null) {
             return food.nutrition();

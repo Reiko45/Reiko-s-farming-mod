@@ -145,6 +145,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         io.github.reiko45.reikosfarming.bakeshop.BakeShop.SHELVES.forEach(shelf -> dropSelf(shelf.get()));
         io.github.reiko45.reikosfarming.bakeshop.BakeShop.COUNTERS.forEach(counter -> dropSelf(counter.get()));
         worldBreadsAndPies();
+        marketStall();
         cakesAndCookies();
         fryerAndHoliday();
         dropSelf(ModRegistries.SPRINKLER.get());
@@ -669,6 +670,22 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
     @Override
     protected Iterable<Block> getKnownBlocks() {
         return ModRegistries.BLOCKS.getEntries().stream().map(Holder::value).map(Block.class::cast)::iterator;
+    }
+
+    /**
+     * A Market Stall drops itself from its counter (the canopy drops nothing), keeping its canopy's colour, and spills its goods
+     * and till (see its onRemove).
+     */
+    private void marketStall() {
+        Block stall = io.github.reiko45.reikosfarming.market.Market.MARKET_STALL.get();
+        add(stall, LootTable.lootTable().withPool(applyExplosionCondition(stall, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(stall)
+                        .apply(CopyBlockState.copyState(stall).copy(io.github.reiko45.reikosfarming.market.MarketStallBlock.CANOPY))
+                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(stall)
+                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                                        .hasProperty(io.github.reiko45.reikosfarming.market.MarketStallBlock.HALF,
+                                                net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER)))))));
     }
 
     /** A Citrus Pot: itself, and the seedling of the tree growing in it. */

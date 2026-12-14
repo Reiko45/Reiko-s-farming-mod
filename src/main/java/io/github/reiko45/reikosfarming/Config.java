@@ -1541,6 +1541,42 @@ public final class Config {
                     "inside the fence behind it, up to this far off. 12 covers a 25x25 pen.")
             .defineInRange("loadingChuteRadius", 12, 2, 32);
 
+    public static final ModConfigSpec.BooleanValue MARKET_SALES = BUILDER
+            .comment("Whether villagers come to Market Stalls on market day and buy the produce and goods on them, paying emeralds into",
+                    "their tills.")
+            .define("marketSales", true);
+
+    public static final ModConfigSpec.IntValue MARKET_DAY_INTERVAL = BUILDER
+            .comment("Days from one market day to the next, counted from the world's first day (a market day). Stalls open only on",
+                    "market days, from dawn to dusk. 1 makes every day a market day; 7 holds the market once a week.")
+            .defineInRange("marketDayInterval", 3, 1, 28);
+
+    public static final ModConfigSpec.IntValue MARKET_CUSTOMER_INTERVAL = BUILDER
+            .comment("Ticks between villagers a Market Stall calls over on market day. 100 is five seconds.")
+            .defineInRange("marketCustomerInterval", 100, 20, 72000);
+
+    public static final ModConfigSpec.IntValue MARKET_CUSTOMER_RANGE = BUILDER
+            .comment("How far away, in blocks, a Market Stall calls villagers over from.")
+            .defineInRange("marketCustomerRange", 32, 4, 64);
+
+    public static final ModConfigSpec.IntValue MARKET_CROWD = BUILDER
+            .comment("How many villagers can be on their way to (or shopping at) one Market Stall at once.")
+            .defineInRange("marketCrowd", 3, 1, 8);
+
+    public static final ModConfigSpec.IntValue MARKET_VISITS = BUILDER
+            .comment("Stalls each villager visits on a market day.")
+            .defineInRange("marketVisits", 2, 1, 16);
+
+    public static final ModConfigSpec.IntValue MARKET_ITEMS_PER_VISIT = BUILDER
+            .comment("The most things a villager buys on one visit to a stall.")
+            .defineInRange("marketItemsPerVisit", 3, 1, 16);
+
+    public static final ModConfigSpec.DoubleValue MARKET_PRICE_PER_POINT = BUILDER
+            .comment("What villagers think food is worth, in hundredths of an emerald, for each point of hunger and saturation it",
+                    "fills. Bronze is worth half as much again, silver twice as much and gold three times. At 1.5, a carrot is worth",
+                    "10 and a loaf of bread 17. Things that aren't food are worth what data map reikosfarming:market_value says.")
+            .defineInRange("marketPricePerPoint", 1.5, 0.1, 100.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {
