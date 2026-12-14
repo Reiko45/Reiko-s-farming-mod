@@ -376,6 +376,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         SpreadData.items(this::tag);
         BakingBookTags.items(this::tag);
         BakeShopTags.items(this::tag);
+        MarketData.items(this::tag);
         WorldBreadTags.items(this::tag);
         CakeTags.items(this::tag);
         FryerHolidayData.items(this::tag);

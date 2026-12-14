@@ -330,6 +330,8 @@ public final class AlmanacBook {
         // Herb oils, vinegars and salts right after the kitchen herbs; the tea house right after tea and coffee.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.kitchen_herbs")) + 1, Component.translatable(KEY + "tools.herb_preserves"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.tea_and_coffee")) + 1, Component.translatable(KEY + "tools.tea_house"));
+        // The Market Stall right after the bakery shop: the other place to sell to villagers.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.bakery_shop")) + 1, Component.translatable(KEY + "tools.market_stall"));
         // Grow lights right after the Cold Frame, with the other ways of growing out of season, and greywater and the compost
         // toilet right after drip irrigation, the last of the irrigation tools.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.cold_frame")) + 1, Component.translatable(KEY + "tools.grow_lights"));

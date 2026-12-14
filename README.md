@@ -48,6 +48,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   tags/ModTags.java           the shared c: item tags the mod reads
   compat/HarvestCraftCompat.java  checks which HarvestCraft 2 modules are installed
   compat/HarvestCraftTagFixes.java  registers the HarvestCraft Tag Fixes data pack
+  compat/EconomyCompat.java   shows prices as cash when Reiko's Economy is installed
   feature/RightClickHarvest.java  right-click harvesting
   item/SickleItem.java        the sickles (all four tiers)
   scythe/                     the scythes (all four tiers): the two-handed sweep, and what it mows
@@ -188,6 +189,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   tavern/                     the Barkeep villager and the rare yeasts they sell
   baker/                      the Baker villager: job site, profession and offers
   bakeshop/                   Bread Shelves, the Bakery Counter and the villagers who buy from it
+  market/                     the Market Stall: prices, market day and the villagers who come to buy
   datagen/                    data generators (./gradlew runData)
   gametest/                   in-game tests
 src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
@@ -1098,6 +1100,47 @@ Somewhere to show off and sell what the ovens bake, in every kind of wood.
 - `bakerySales` turns selling off.
 - Recipes: a Bread Shelf from sticks, two slabs and three planks (`RSR`, `RSR`, `PPP`); a Bakery
   Counter from five glass panes, two slabs and a plank (`GGG`, `G G`, `SPS`), each in one wood.
+
+### Farmers' market: the Market Stall
+
+A wooden stall with a striped canopy, where you set the prices and villagers come to buy on market
+day.
+
+- **The stall** is two blocks tall: a counter with three stepped rows of goods under a canopy. It
+  holds nine stacks of anything villagers buy: crops, fruit and other food, eggs, wool, flowers,
+  honeycomb, candles, cheese wheels, yarn, cloth and knitwear (not rotten flesh, spider eyes,
+  poisonous potatoes or pufferfish: tag `reikosfarming:not_market_goods`). The goods stand on the
+  steps with a paper price tag in front of each. Hoppers fill it from the top or sides.
+- **Canopies** come in all 16 colours. Craft one from three wool of a colour, two sticks, two planks
+  and a barrel (`WWW`, `R R`, `PBP`), or right-click a stall with a dye to dye it. A broken stall
+  keeps its colour.
+- **Prices.** Right-click the stall to open it. Each stack has a price card with `-`, `=` and `+`
+  buttons (Shift for ×10, Ctrl for ×100), or scroll over the price. `=` goes back to the fair
+  price, which follows what the goods are worth on the day. A price stays with its spot while you
+  restock it with the same thing; putting something else there starts it at the fair price again.
+  Prices show as cash when Reiko's Economy is installed (and its villagers use money), otherwise
+  in emeralds.
+- **What things are worth**, in hundredths of an emerald: food is worth `marketPricePerPoint` (1.5)
+  for each point of hunger and saturation it fills, so a carrot is worth 10 and a loaf of bread 17.
+  Bronze is worth half as much again, silver twice as much and gold three times. Cakes count as
+  their slices. Bread that went stale is worth what Stale Bread is. Other goods are worth what the
+  data map `reikosfarming:market_value` says (`{"price": 8}` for wool), and food listed there is
+  worth whichever is more.
+- **Buyers.** At the fair price every villager who stops buys one; a quarter off or more is a bargain
+  and they buy two at once. Dearer than fair, fewer buy: half of them at twice the price, nobody at
+  three times. The price card's colour shows which (green bargain, grey fair, then amber, orange and
+  red), and hovering over it says how many sold and how many turned it down today.
+- **Market day** comes every `marketDayInterval` days (3), counting the world's first day. From dawn
+  to dusk the stall puts up bunting and rings a bell when it opens, and every
+  `marketCustomerInterval` ticks (100) it calls the nearest grown-up villager within
+  `marketCustomerRange` blocks (32), up to `marketCrowd` (3) at once. Each villager visits
+  `marketVisits` stalls (2) a market day and buys up to `marketItemsPerVisit` things (3) a visit,
+  carrying them home. If nothing is worth the price, it shakes its head and leaves.
+- **The till** is the slot beside the goods: villagers pay into it in emeralds (with change kept as
+  credit until it makes another emerald). Take them out, or put a hopper under the stall. A full
+  till of 64 emeralds closes the stall until it's emptied. Comparators read how full the stall is.
+- What sells is written in the stall owner's **Farm Ledger** under "Sold at Market".
+- `marketSales` turns the market off.
 
 ### Griddle, Bamboo Steamer and breads from around the world
 

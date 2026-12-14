@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T20:38:38.407973449	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-14T20:41:52.419982143	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -473,6 +473,7 @@ e8db6c0282338a5d3b1f938fd54d71380ff264aa data/reikosfarming/tags/item/mash_sweet
 0af53806b8e563aa9143f18681765a993130a395 data/reikosfarming/tags/item/mouse_food.json
 7584ff146a0c7294b3c7301555a837e624351725 data/reikosfarming/tags/item/mug_drinks.json
 952020b74dfd5b200a5f8164b6860dc0528cd54b data/reikosfarming/tags/item/never_stale.json
+3e7f77a2c6eb9afcf001b87dd8ee7a8f3d816845 data/reikosfarming/tags/item/not_market_goods.json
 f20567cef34bcd32fe65f6dee4aa00075a497f50 data/reikosfarming/tags/item/oil_crops.json
 8bde6259989f2dcc42edc89ab5433183a1483fed data/reikosfarming/tags/item/oil_seeds.json
 d89cdbfa980493234de7ea57569dd2d55ebd8be1 data/reikosfarming/tags/item/own_flour_grains.json

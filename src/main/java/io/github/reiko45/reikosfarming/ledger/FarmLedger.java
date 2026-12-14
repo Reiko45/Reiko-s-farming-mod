@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -159,6 +160,23 @@ public final class FarmLedger {
         Player player = creditFor(level, at, actor);
         if (player != null) {
             of(player).add(LedgerData.Kind.PANTRY, itemId(stack), stack.getCount(), today(level), null, Config.FARM_LEDGER_DAYS.get());
+        }
+    }
+
+    /**
+     * Writes a sale down: villagers bought {@code stack} at a Market Stall belonging to {@code owner}, if they're on the server
+     * (an offline owner's ledger can't be written in).
+     */
+    public static void recordSale(ServerLevel level, @Nullable UUID owner, ItemStack stack) {
+        if (stack.isEmpty() || owner == null || !enabled()) {
+            return;
+        }
+        Player player = level.getPlayerByUUID(owner);
+        if (player == null) {
+            player = level.getServer().getPlayerList().getPlayer(owner);
+        }
+        if (player != null) {
+            of(player).add(LedgerData.Kind.MARKET, itemId(stack), stack.getCount(), today(level), null, Config.FARM_LEDGER_DAYS.get());
         }
     }
 
