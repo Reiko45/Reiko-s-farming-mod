@@ -327,6 +327,8 @@ public final class AlmanacBook {
         // The Fryer and the holiday breads right after the pies.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.pies")) + 1, List.of(
                 Component.translatable(KEY + "tools.fryer"), Component.translatable(KEY + "tools.holiday_breads")));
+        // The Market Stall right after the bakery shop: the other place to sell to villagers.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.bakery_shop")) + 1, Component.translatable(KEY + "tools.market_stall"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

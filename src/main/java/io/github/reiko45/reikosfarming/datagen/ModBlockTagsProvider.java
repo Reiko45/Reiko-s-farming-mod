@@ -107,6 +107,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         BreadTags.blocks(this::tag);
         SpreadData.blocks(this::tag);
         BakeShopTags.blocks(this::tag);
+        MarketData.blocks(this::tag);
         WorldBreadTags.blocks(this::tag);
         FryerHolidayData.blocks(this::tag);
         // The hybrid crops are ordinary crops, so everything that works on #minecraft:crops works on

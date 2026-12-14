@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "market_stall",
+  "key": {
+    "B": {
+      "item": "minecraft:barrel"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "R": {
+      "tag": "c:rods/wooden"
+    },
+    "W": {
+      "item": "minecraft:black_wool"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "R R",
+    "PBP"
+  ],
+  "result": {
+    "components": {
+      "minecraft:block_state": {
+        "canopy": "black"
+      }
+    },
+    "count": 1,
+    "id": "reikosfarming:market_stall"
+  }
+}

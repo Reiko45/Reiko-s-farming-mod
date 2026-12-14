@@ -292,6 +292,69 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(Items.LEATHER_LEGGINGS.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
                 .add(Items.LEATHER_BOOTS.builtInRegistryHolder(), new ColdWeather.Warmth(1), false);
         peppersAndFlowers(compostables);
+        marketValues();
+    }
+
+    /**
+     * What villagers pay at market for things that aren't food, in hundredths of an emerald (food goes by how filling it is, or
+     * this, whichever is more: a golden apple is worth far more than it fills). Single items win over the tags they're in.
+     */
+    private void marketValues() {
+        var values = builder(io.github.reiko45.reikosfarming.market.Market.MARKET_VALUE);
+        java.util.function.BiConsumer<Item, Integer> item = (thing, price) -> values.add(thing.builtInRegistryHolder(),
+                new io.github.reiko45.reikosfarming.market.MarketPrices.MarketValue(price), false);
+        java.util.function.BiConsumer<net.minecraft.tags.TagKey<Item>, Integer> tag = (things, price) -> values.add(things,
+                new io.github.reiko45.reikosfarming.market.MarketPrices.MarketValue(price), false);
+        // Seeds and saplings, and crops that aren't eaten as they are.
+        tag.accept(Tags.Items.SEEDS, 2);
+        tag.accept(net.minecraft.tags.ItemTags.SAPLINGS, 5);
+        item.accept(Items.WHEAT, 4);
+        item.accept(Items.SUGAR_CANE, 3);
+        item.accept(Items.SUGAR, 3);
+        item.accept(Items.COCOA_BEANS, 4);
+        item.accept(Items.BAMBOO, 1);
+        item.accept(Items.CACTUS, 2);
+        item.accept(Items.PUMPKIN, 15);
+        item.accept(Items.CARVED_PUMPKIN, 18);
+        item.accept(Items.JACK_O_LANTERN, 22);
+        item.accept(Items.MELON, 25);
+        item.accept(Items.HAY_BLOCK, 30);
+        tag.accept(io.github.reiko45.reikosfarming.tractor.HayBaling.HAY_BALES, 30);
+        // Flowers, cut and in bunches.
+        tag.accept(net.minecraft.tags.ItemTags.SMALL_FLOWERS, 4);
+        tag.accept(net.minecraft.tags.ItemTags.FLOWERS, 4);
+        item.accept(io.github.reiko45.reikosfarming.florist.Floristry.BOUQUET.get(), 40);
+        item.accept(io.github.reiko45.reikosfarming.florist.Floristry.WREATH_ITEM.get(), 60);
+        // From the animals.
+        tag.accept(Tags.Items.EGGS, 6);
+        tag.accept(net.minecraft.tags.ItemTags.WOOL, 8);
+        item.accept(Items.FEATHER, 3);
+        item.accept(Items.LEATHER, 15);
+        item.accept(Items.RABBIT_HIDE, 6);
+        item.accept(Items.HONEYCOMB, 10);
+        tag.accept(io.github.reiko45.reikosfarming.goose.Geese.DOWN, 5);
+        item.accept(io.github.reiko45.reikosfarming.llama.LlamaFleece.LLAMA_FIBER.get(), 10);
+        item.accept(io.github.reiko45.reikosfarming.bees.BeeProducts.BEESWAX.get(), 12);
+        tag.accept(net.minecraft.tags.ItemTags.CANDLES, 12);
+        item.accept(io.github.reiko45.reikosfarming.bees.BeeProducts.BEESWAX_CANDLE_ITEM.get(), 18);
+        // Cheese wheels by the wheel: eight wedges' worth, and aged ones are worth more.
+        item.accept(io.github.reiko45.reikosfarming.dairy.Dairy.CHEESE_WHEEL_ITEM.get(), 120);
+        item.accept(io.github.reiko45.reikosfarming.dairy.Dairy.GOAT_CHEESE_WHEEL_ITEM.get(), 140);
+        item.accept(io.github.reiko45.reikosfarming.dairy.Dairy.AGED_CHEESE_WHEEL_ITEM.get(), 240);
+        item.accept(io.github.reiko45.reikosfarming.dairy.Dairy.AGED_GOAT_CHEESE_WHEEL_ITEM.get(), 280);
+        // Thread, cloth and what's made from it.
+        item.accept(Items.STRING, 2);
+        item.accept(io.github.reiko45.reikosfarming.silk.Sericulture.SILK_THREAD.get(), 15);
+        tag.accept(io.github.reiko45.reikosfarming.knitting.Knitting.YARN, 12);
+        tag.accept(io.github.reiko45.reikosfarming.textiles.Textiles.CLOTH_TAG, 20);
+        item.accept(io.github.reiko45.reikosfarming.silk.Sericulture.SILK_CLOTH.get(), 60);
+        tag.accept(io.github.reiko45.reikosfarming.knitting.Knitting.KNITWEAR, 60);
+        tag.accept(io.github.reiko45.reikosfarming.sewing.Sewing.QUILTS, 150);
+        // Golden food is worth its gold.
+        item.accept(Items.GOLDEN_APPLE, 300);
+        item.accept(Items.ENCHANTED_GOLDEN_APPLE, 2500);
+        item.accept(Items.GLISTERING_MELON_SLICE, 60);
+        item.accept(Items.GOLDEN_CARROT, 60);
     }
 
     /**

@@ -1,0 +1,136 @@
+{
+  "values": {
+    "#c:eggs": {
+      "price": 6
+    },
+    "#c:seeds": {
+      "price": 2
+    },
+    "#minecraft:candles": {
+      "price": 12
+    },
+    "#minecraft:flowers": {
+      "price": 4
+    },
+    "#minecraft:saplings": {
+      "price": 5
+    },
+    "#minecraft:small_flowers": {
+      "price": 4
+    },
+    "#minecraft:wool": {
+      "price": 8
+    },
+    "#reikosfarming:cloth": {
+      "price": 20
+    },
+    "#reikosfarming:down": {
+      "price": 5
+    },
+    "#reikosfarming:hay_bales": {
+      "price": 30
+    },
+    "#reikosfarming:knitwear": {
+      "price": 60
+    },
+    "#reikosfarming:quilts": {
+      "price": 150
+    },
+    "#reikosfarming:yarn": {
+      "price": 12
+    },
+    "minecraft:bamboo": {
+      "price": 1
+    },
+    "minecraft:cactus": {
+      "price": 2
+    },
+    "minecraft:carved_pumpkin": {
+      "price": 18
+    },
+    "minecraft:cocoa_beans": {
+      "price": 4
+    },
+    "minecraft:enchanted_golden_apple": {
+      "price": 2500
+    },
+    "minecraft:feather": {
+      "price": 3
+    },
+    "minecraft:glistering_melon_slice": {
+      "price": 60
+    },
+    "minecraft:golden_apple": {
+      "price": 300
+    },
+    "minecraft:golden_carrot": {
+      "price": 60
+    },
+    "minecraft:hay_block": {
+      "price": 30
+    },
+    "minecraft:honeycomb": {
+      "price": 10
+    },
+    "minecraft:jack_o_lantern": {
+      "price": 22
+    },
+    "minecraft:leather": {
+      "price": 15
+    },
+    "minecraft:melon": {
+      "price": 25
+    },
+    "minecraft:pumpkin": {
+      "price": 15
+    },
+    "minecraft:rabbit_hide": {
+      "price": 6
+    },
+    "minecraft:string": {
+      "price": 2
+    },
+    "minecraft:sugar": {
+      "price": 3
+    },
+    "minecraft:sugar_cane": {
+      "price": 3
+    },
+    "minecraft:wheat": {
+      "price": 4
+    },
+    "reikosfarming:aged_cheese_wheel": {
+      "price": 240
+    },
+    "reikosfarming:aged_goat_cheese_wheel": {
+      "price": 280
+    },
+    "reikosfarming:beeswax": {
+      "price": 12
+    },
+    "reikosfarming:beeswax_candle": {
+      "price": 18
+    },
+    "reikosfarming:bouquet": {
+      "price": 40
+    },
+    "reikosfarming:cheese_wheel": {
+      "price": 120
+    },
+    "reikosfarming:goat_cheese_wheel": {
+      "price": 140
+    },
+    "reikosfarming:llama_fiber": {
+      "price": 10
+    },
+    "reikosfarming:silk_cloth": {
+      "price": 60
+    },
+    "reikosfarming:silk_thread": {
+      "price": 15
+    },
+    "reikosfarming:wreath": {
+      "price": 60
+    }
+  }
+}

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T19:41:02.332648952	Loot Tables
+// 1.21.1	2026-12-14T20:09:39.833133998	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -183,6 +183,7 @@ e58da7e0e958a21ddfda0bbeb85c54440e0612e8 data/reikosfarming/loot_table/blocks/ma
 e433a8e6f614c9e71b4979274603a389325e238a data/reikosfarming/loot_table/blocks/mangrove_planter.json
 297474f0bb7a8de5d121680b2903c43d12fef8bc data/reikosfarming/loot_table/blocks/mangrove_window_box.json
 a3579344b3414cfea436ab9f7082d4518174e566 data/reikosfarming/loot_table/blocks/marigold_crop.json
+a985359669dc28e1dba8a6a4d380c5c14d895161 data/reikosfarming/loot_table/blocks/market_stall.json
 8694d396eaea5484165b250920107795d288861a data/reikosfarming/loot_table/blocks/meat_pie.json
 98612d1ac2b5eb44d340c03f0d5a56799c54ce9f data/reikosfarming/loot_table/blocks/milking_machine.json
 a795a9b80686c270df481db954e5bdd5996debb8 data/reikosfarming/loot_table/blocks/mill_shaft.json

@@ -884,6 +884,9 @@ public final class ModRegistries {
         items.addAll(items.indexOf(pies.get(pies.size() - 1)) + 1, io.github.reiko45.reikosfarming.holiday.HolidayBreads.GOODS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.florist.Floristry.WREATH_ITEM) + 1,
                 io.github.reiko45.reikosfarming.holiday.HolidayBreads.BLOCK_ITEMS);
+        // The Market Stall right after the Cake Stand, the last of the furniture to sell baking from.
+        var cakeBlocks = io.github.reiko45.reikosfarming.cake.Cakes.BLOCK_ITEMS;
+        items.addAll(items.indexOf(cakeBlocks.get(cakeBlocks.size() - 1)) + 1, io.github.reiko45.reikosfarming.market.Market.BLOCK_ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1038,6 +1041,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.cookie.Cookies.bootstrap();
         io.github.reiko45.reikosfarming.fryer.Frying.register(modEventBus);
         io.github.reiko45.reikosfarming.holiday.HolidayBreads.register(modEventBus);
+        io.github.reiko45.reikosfarming.market.Market.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

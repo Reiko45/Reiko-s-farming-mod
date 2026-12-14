@@ -35,7 +35,9 @@ public final class LedgerData implements INBTSerializable<CompoundTag> {
         /** Animals raised: babies bred, by entity type. */
         RAISED("raised"),
         /** Preserves put up: jars of jam, jelly and canned vegetables from a Canning Stove, by item. */
-        PANTRY("pantry");
+        PANTRY("pantry"),
+        /** Sold at market: what villagers bought at the player's Market Stalls, by item. */
+        MARKET("market");
 
         private final String key;
 
