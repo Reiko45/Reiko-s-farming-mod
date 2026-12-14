@@ -128,6 +128,14 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
                         LootTableIdCondition.builder(Blocks.FERN.getLootTable().location()),
                         LootTableIdCondition.builder(Blocks.LARGE_FERN.getLootTable().location())).build(),
                 InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
+        // Banana Suckers from grass and ferns in jungles (the modifier checks the biome), not cut with shears.
+        add("wild_bananas", new io.github.reiko45.reikosfarming.fruit.WildBananaModifier(new LootItemCondition[] {
+                AnyOfCondition.anyOf(
+                        LootTableIdCondition.builder(Blocks.SHORT_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.TALL_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.FERN.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.LARGE_FERN.getLootTable().location())).build(),
+                InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
         // Rye, barley, oats and spelt from grass and ferns where each grows wild (the modifier checks the biome), not with shears.
         add("wild_grains", new io.github.reiko45.reikosfarming.grain.WildGrainModifier(new LootItemCondition[] {
                 AnyOfCondition.anyOf(

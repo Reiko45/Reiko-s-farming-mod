@@ -107,6 +107,7 @@ import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.vineyard.VineKind;
 import io.github.reiko45.reikosfarming.meadow.Meadows;
 import io.github.reiko45.reikosfarming.meadow.WildflowerKind;
+import io.github.reiko45.reikosfarming.fruit.BananaPlantBlock;
 import io.github.reiko45.reikosfarming.fruit.CitrusKind;
 import io.github.reiko45.reikosfarming.fruit.CitrusPotBlock;
 import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
@@ -525,6 +526,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         wildflowers();
         strawberryPlant();
         citrusPot();
+        bananaPlant();
         waterTowerTank();
         waterTowerStand();
         dripLine();
@@ -4704,6 +4706,74 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                     .condition(CitrusPotBlock.TREE, kind).condition(CitrusPotBlock.AGE, CitrusPotBlock.MAX_AGE).end();
         }
         itemModels().withExistingParent("citrus_pot", modLoc("block/citrus_pot"));
+    }
+
+    /**
+     * Potted Banana Plant: the Citrus Pot, and as parts the plant in it: a sucker, then a young plant (crosses standing in the pot),
+     * then a grown plant, a striped pseudostem with long paddle leaves fanning out over the top of the block. In flower a purple
+     * banana heart hangs under the leaves; in fruit, a yellow bunch with a small heart below it.
+     */
+    private void bananaPlant() {
+        var sucker = models().getBuilder("banana_plant_sucker")
+                .ao(false)
+                .texture("particle", modLoc("block/banana_plant_sucker"))
+                .texture("plant", modLoc("block/banana_plant_sucker"))
+                .renderType("cutout");
+        smallCross(sucker, 2, 14, 8, 14, "#plant");
+        var young = models().getBuilder("banana_plant_young")
+                .ao(false)
+                .texture("particle", modLoc("block/banana_plant_young"))
+                .texture("plant", modLoc("block/banana_plant_young"))
+                .renderType("cutout");
+        smallCross(young, 0, 16, 8, 18, "#plant");
+        var grown = models().getBuilder("banana_plant_grown")
+                .ao(false)
+                .texture("particle", modLoc("block/banana_plant_leaves"))
+                .texture("stem", modLoc("block/banana_plant_stem"))
+                .texture("leaves", modLoc("block/banana_plant_leaves"))
+                .renderType("cutout");
+        grown.element().from(7, 8, 7).to(9, 18, 9)
+                .allFaces((side, face) -> face.texture("#stem").uvs(7, side.getAxis() == Direction.Axis.Y ? 7 : 0, 9,
+                        side.getAxis() == Direction.Axis.Y ? 9 : 10))
+                .end();
+        smallCross(grown, 0, 16, 12, 24, "#leaves");
+        var flower = models().getBuilder("banana_plant_flower")
+                .texture("particle", modLoc("block/banana_plant_heart"))
+                .texture("heart", modLoc("block/banana_plant_heart"))
+                .renderType("cutout");
+        flower.element().from(9, 11.5F, 6.5F).to(12, 15.5F, 9.5F)
+                .allFaces((side, face) -> {
+                    if (side.getAxis() == Direction.Axis.Y) {
+                        face.texture("#heart").uvs(4, 0, 7, 3);
+                    } else {
+                        face.texture("#heart").uvs(0, 0, 3, 4);
+                    }
+                })
+                .end();
+        var fruit = models().getBuilder("banana_plant_fruit")
+                .texture("particle", modLoc("block/banana_plant_bunch"))
+                .texture("bunch", modLoc("block/banana_plant_bunch"))
+                .texture("heart", modLoc("block/banana_plant_heart"))
+                .renderType("cutout");
+        fruit.element().from(9, 10.5F, 6).to(13, 16.5F, 10)
+                .allFaces((side, face) -> {
+                    if (side.getAxis() == Direction.Axis.Y) {
+                        face.texture("#bunch").uvs(6, 0, 10, 4);
+                    } else {
+                        face.texture("#bunch").uvs(0, 0, 4, 6);
+                    }
+                })
+                .end();
+        fruit.element().from(10, 8.5F, 7).to(12, 10.5F, 9)
+                .allFaces((side, face) -> face.texture("#heart").uvs(0, 1, 2, 3))
+                .end();
+        var parts = getMultipartBuilder(GreenhouseFruits.POTTED_BANANA_PLANT.get());
+        parts.part().modelFile(new ModelFile.UncheckedModelFile(modLoc("block/citrus_pot"))).addModel().end();
+        parts.part().modelFile(sucker).addModel().condition(BananaPlantBlock.AGE, 0).end();
+        parts.part().modelFile(young).addModel().condition(BananaPlantBlock.AGE, 1).end();
+        parts.part().modelFile(grown).addModel().condition(BananaPlantBlock.AGE, 2, 3, 4).end();
+        parts.part().modelFile(flower).addModel().condition(BananaPlantBlock.AGE, BananaPlantBlock.FLOWER_AGE).end();
+        parts.part().modelFile(fruit).addModel().condition(BananaPlantBlock.AGE, BananaPlantBlock.MAX_AGE).end();
     }
 
     /** A citrus tree's crown, a box from y 9 to 16 standing {@code inset} pixels in from the block's sides. */

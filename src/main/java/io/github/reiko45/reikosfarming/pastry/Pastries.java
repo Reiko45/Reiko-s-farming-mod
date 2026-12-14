@@ -1,7 +1,6 @@
 package io.github.reiko45.reikosfarming.pastry;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
-import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
@@ -24,8 +23,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       with egg), Chocolate Croissants (rolled round a bar of chocolate), Fruit Danishes (a spoonful of jam or jelly) and Cheese
  *       Danishes (sweetened cheese).</li>
  *   <li>Dough spread with butter, cinnamon and sugar and rolled up bakes into Cinnamon Rolls.</li>
- *   <li>Batter with two ripe bananas and sugar bakes into Banana Bread. Bananas grow on HarvestCraft 2's trees, so it's only
- *       in the creative tab with HarvestCraft Trees.</li>
+ *   <li>Batter with two ripe bananas and sugar bakes into Banana Bread: this mod's bananas from a Potted Banana Plant, or
+ *       HarvestCraft Trees'.</li>
  *   <li>Batter, honey and eggs bake into a Honey Cake: set it down and eat it a slice at a time, like a cake, but each slice is
  *       more filling.</li>
  * </ul>
@@ -66,7 +65,7 @@ public final class Pastries {
 
     /** What a Fruit Danish is filled with: any jam from the Canning Stove, or a jelly ({@code c:jellies}). */
     public static final TagKey<Item> DANISH_FILLINGS = ItemTags.create(ReikosFarming.id("danish_fillings"));
-    /** Bananas, as HarvestCraft 2's recipes take them: {@code c:crops/banana}. */
+    /** Bananas, as HarvestCraft 2's recipes take them: {@code c:crops/banana}, which this mod's are in too. */
     public static final TagKey<Item> BANANAS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "crops/banana"));
 
     private Pastries() {
@@ -75,11 +74,6 @@ public final class Pastries {
     private static DeferredItem<Item> food(String name, int nutrition, float saturation) {
         return ModRegistries.ITEMS.register(name,
                 () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build())));
-    }
-
-    /** Banana Bread stays out of the creative tab without HarvestCraft Trees, the only bananas there are. */
-    public static boolean hiddenFromTab(Item item) {
-        return item == BANANA_BREAD.get() && !HarvestCraftCompat.isLoaded(HarvestCraftCompat.TREES);
     }
 
     /** Called from {@link ModRegistries#register}, so the entries above are added in time. */

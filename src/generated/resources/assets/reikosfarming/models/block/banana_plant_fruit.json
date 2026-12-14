@@ -1,0 +1,146 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#bunch",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#bunch",
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            6.0
+          ]
+        },
+        "north": {
+          "texture": "#bunch",
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#bunch",
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            6.0
+          ]
+        },
+        "up": {
+          "texture": "#bunch",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#bunch",
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        9,
+        10.5,
+        6
+      ],
+      "to": [
+        13,
+        16.5,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#heart",
+          "uv": [
+            0.0,
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "east": {
+          "texture": "#heart",
+          "uv": [
+            0.0,
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "north": {
+          "texture": "#heart",
+          "uv": [
+            0.0,
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#heart",
+          "uv": [
+            0.0,
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "up": {
+          "texture": "#heart",
+          "uv": [
+            0.0,
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "west": {
+          "texture": "#heart",
+          "uv": [
+            0.0,
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      },
+      "from": [
+        10,
+        8.5,
+        7
+      ],
+      "to": [
+        12,
+        10.5,
+        9
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bunch": "reikosfarming:block/banana_plant_bunch",
+    "heart": "reikosfarming:block/banana_plant_heart",
+    "particle": "reikosfarming:block/banana_plant_bunch"
+  }
+}

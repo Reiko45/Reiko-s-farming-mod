@@ -186,6 +186,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(GreenhouseFruits.CANTALOUPE_SEEDS, new Compostable(0.3F), false);
         GreenhouseFruits.SEEDLINGS.values().forEach(seedling -> compostables.add(seedling, new Compostable(0.3F), false));
         GreenhouseFruits.FRUITS.values().forEach(fruit -> compostables.add(fruit, new Compostable(0.65F), false));
+        compostables.add(GreenhouseFruits.BANANA, new Compostable(0.65F), false);
+        compostables.add(GreenhouseFruits.BANANA_SUCKER, new Compostable(0.3F), false);
         // Rye, barley, oats and spelt like rice and their flours like wheat; the breads like bread.
         io.github.reiko45.reikosfarming.grain.Grains.CROPS.forEach(grain -> compostables.add(grain, new Compostable(0.3F), false));
         io.github.reiko45.reikosfarming.grain.Grains.FLOURS.forEach(flour -> compostables.add(flour, new Compostable(0.65F), false));

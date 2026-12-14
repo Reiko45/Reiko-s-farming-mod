@@ -1,0 +1,94 @@
+{
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#plant",
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#plant",
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        0,
+        8,
+        8
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "shade": false,
+      "to": [
+        16,
+        18,
+        8
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#plant",
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#plant",
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        8,
+        8,
+        0
+      ],
+      "rotation": {
+        "angle": -45.0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "shade": false,
+      "to": [
+        8,
+        18,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "reikosfarming:block/banana_plant_young",
+    "plant": "reikosfarming:block/banana_plant_young"
+  }
+}

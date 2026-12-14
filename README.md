@@ -126,8 +126,9 @@ src/main/java/io/github/reiko45/reikosfarming/
   bees/                       the Apiary, bee pollination, Beeswax and Beeswax Candles
   meadow/                     wildflowers, seed mixes and their sprouts, counting the flowers round a hive
                               (MeadowSurvey.java) and flavoured honey (mixin/BeehiveBlockMixin.java for beehives)
-  fruit/                      greenhouse fruit: the Strawberry Plant, the Citrus Pot and its trees, and how they grow
-                              indoors and out (GreenhouseFruits.java); melons and cantaloupes are vines in vineyard/
+  fruit/                      greenhouse fruit: the Strawberry Plant, the Citrus Pot and its trees, the Potted Banana
+                              Plant, and how they grow indoors and out (GreenhouseFruits.java); melons and cantaloupes
+                              are vines in vineyard/
   planter/                    Window Boxes (how they hang, stand and join) and Planters, and the kitchen herbs
   pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
   fishfarm/                   carp and trout, their fry and fry buckets, and Fish Food
@@ -851,6 +852,18 @@ Dough rises before baking, and bread comes out bronze, silver or gold.
   for oven heat (+1 hot, +2 roaring). Loaves a Stone Hearth Oven bakes from dough earn the same
   (+1 for a hot dome, +2 searing), and its Herb and Boule Dough rise in a basket too. 1 point is
   bronze, 3 silver, 4 gold. Better bread fills more, like quality crops. Cakes and batter bake plain.
+- **Grain quality** (`grainQuality`): wheat, rye, barley, oats and spelt (this mod's and
+  HarvestCraft's, item tag `reikosfarming:quality_grains`) come out of a ripe crop **bronze**
+  (`grainQualityBronzeChance`, 25%), silver or gold (the crop quality chances), more often on
+  Quality Fertilizer or rich soil. Grain isn't food, so its quality shows as the star until it's made
+  into something:
+  - The Grain Mill grinds it into flour of the same quality (one quality in the tray at a time).
+  - The crafting grid carries it on (a mixin on the crafting menu): dough, bread, cookies and flour
+    crafted from grain, flour or dough (`reikosfarming:grain_goods`) take the average of their
+    quality, plain 0, bronze 1, silver 2, gold 3 (`reikosfarming:takes_grain_quality` says what can).
+    Two gold wheat and a plain one craft silver bread.
+  - In the ovens, quality flour and dough count toward bread quality like any other ingredient (plain
+    ones still don't), and a bake from quality flour with no dough, like a flatbread, is judged too.
 
 ### Grain flours and bread styles
 
@@ -893,8 +906,8 @@ Baked in the Bakery Oven, two or four to a batch.
   with jam or jelly and sugar into **Fruit Danishes**, and with cheese and sugar into **Cheese
   Danishes**.
 - **Cinnamon Rolls**: dough, butter, ground cinnamon and sugar, four to a batch.
-- **Banana Bread**: batter, two bananas and sugar. Bananas come from HarvestCraft Trees
-  (`c:crops/banana`), so without it Banana Bread stays out of the creative tab.
+- **Banana Bread**: batter, two bananas and sugar (`c:crops/banana`): this mod's from a [Potted
+  Banana Plant](#greenhouse-fruit-strawberries-melons-citrus-and-bananas), or HarvestCraft Trees'.
 - **Honey Cake**: two batters, a honey bottle and an egg, baked into a cake you set down and eat a
   slice at a time, like a vanilla cake (seven slices, 3 food each; candles don't go on it). The
   honey bottle comes back.
@@ -1808,7 +1821,7 @@ snows.
   `reikosfarming:frost_tender` says which crops feel it.
 - Recipe: three glass panes over planks, dirt and planks (`GGG` / `PDP`).
 
-### Greenhouse fruit: strawberries, melons and citrus
+### Greenhouse fruit: strawberries, melons, citrus and bananas
 
 Fruit that grows all year under glass: at full pace under Greenhouse Glass, any roof or a shut Cold
 Frame, at half pace in the open (`greenhouseFruitOutdoorGrowth`), and not at all out in snowy
@@ -1825,9 +1838,14 @@ biomes. Right-click a growing plant with an empty hand to see how it's getting o
   **Grapefruit Seedling**, or the fruit itself. The dwarf tree grows (`citrusGrowthChance`), blossoms
   (bees feed on it, for Citrus Blossom Honey) and fruits; picked, it gives 2 to 4 and fruits again.
   Breaking the pot gives the seedling back.
-- Wandering traders sell runners, cantaloupe seeds and seedlings. With HarvestCraft 2, its
-  strawberries, cantaloupes and (with Trees) citrus fruit are picked instead of this mod's; lemons
-  and limes of either mod go in cocktails.
+- **Bananas**: a **Banana Sucker** in an empty Citrus Pot makes a **Potted Banana Plant**. It grows
+  (`bananaGrowthChance`), hangs a purple banana heart, then a bunch; cut, it gives 3 to 5 **Bananas**
+  (`c:crops/banana`, `c:fruits/banana`), now and then a new sucker (`bananaSuckerChance`, 25%), and
+  fruits again. Breaking it gives the pot and a sucker back. Suckers turn up in jungle grass and ferns
+  (`wildBananaChance`, 2%). So Banana Bread bakes in any game.
+- Wandering traders sell runners, cantaloupe seeds, seedlings and banana suckers. With HarvestCraft 2,
+  its strawberries, cantaloupes and (with Trees) citrus fruit and bananas are picked instead of this
+  mod's; lemons and limes of either mod go in cocktails.
 
 ### Window boxes, planters and kitchen herbs
 

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T16:58:25.154692954	Loot Tables
+// 1.21.1	2026-12-14T17:02:46.21316826	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -197,6 +197,7 @@ d339ae4000b16805e4518c103c4a8e298c8c30d4 data/reikosfarming/loot_table/blocks/pa
 105c991a0e7c80952d86a4e20b47927d9fe179bd data/reikosfarming/loot_table/blocks/pasta_maker.json
 7515bcacfe236476396c3be39d17bb666f74429b data/reikosfarming/loot_table/blocks/peanut_crop.json
 e565bab68d746f9738a60e2ef8261e523cd6e701 data/reikosfarming/loot_table/blocks/pepper_vine.json
+91cbbc8839ce00874e45941fe7e9dcf4b42f7adb data/reikosfarming/loot_table/blocks/potted_banana_plant.json
 2df538d15c4c3000568fc021b381b57a276e5f92 data/reikosfarming/loot_table/blocks/potted_buckwheat.json
 ea75b681f9ad9d7fffb6e564ed72397e6fd94672 data/reikosfarming/loot_table/blocks/potted_clover.json
 3f44c7a691b3b3b515db6b9c91c562293297a6b4 data/reikosfarming/loot_table/blocks/potted_fireweed.json

@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.proofing;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
+import io.github.reiko45.reikosfarming.grain.GrainQuality;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.sourdough.Sourdough;
@@ -23,13 +24,14 @@ import net.minecraft.world.item.ItemStack;
  *   <li><b>Proofing</b>: dough or levain risen in a Proofing Basket, +1; risen there somewhere warm, +2; over-proofed, -1.</li>
  *   <li><b>Ingredients</b>: the quality of what goes in, averaged: +1 bronze, +2 silver, +3 gold. Levain from a strong starter is
  *       bronze, silver or gold (see {@code StarterState#levainQuality}), and so are the eggs, milk, butter, cheese and fruit a
- *       well-kept farm turns out. Flour and plain dough don't count either way.</li>
+ *       well-kept farm turns out, and the flour and dough of bronze, silver or gold grain (see {@link GrainQuality}). Plain flour
+ *       and dough don't count either way.</li>
  *   <li><b>Oven heat</b>: an oven at least half hot when the batch goes in, +1; hot right through, +2.</li>
  * </ul>
  *
  * <p>{@value #BRONZE_POINTS} or more points bakes bronze, {@value #SILVER_POINTS} silver and {@value #GOLD_POINTS} gold. Bakes with
- * no dough or levain in them (cakes from batter) aren't bread, and come out plain. Any oven can use this: give {@link #judge} what
- * one batch takes and how hot the oven is.
+ * no dough or levain in them (cakes from batter) aren't bread, and come out plain, unless they're made from flour with a quality
+ * (a flatbread of gold flour). Any oven can use this: give {@link #judge} what one batch takes and how hot the oven is.
  */
 public final class BreadQuality {
     public static final int BRONZE_POINTS = 1;
@@ -103,8 +105,8 @@ public final class BreadQuality {
 
     /**
      * Whether {@code stack}'s quality counts toward a bake's ingredients: Levain, anything with a quality, and any other food (eggs,
-     * cheese, fruit) that could have had one. Flour, dough and batter never have a quality, so (even where they're food) they
-     * don't count either way.
+     * cheese, fruit) that could have had one. Plain flour, dough and batter don't count either way (even where they're food): only
+     * flour and dough from quality grain do.
      */
     public static boolean countsAsIngredient(ItemStack stack) {
         if (CropQuality.get(stack) != null || stack.is(Sourdough.LEVAIN.get())) {
@@ -146,6 +148,7 @@ public final class BreadQuality {
      */
     public static Judgement judge(Collection<ItemStack> ingredients, float heat) {
         int leavening = 0;
+        boolean qualityGrain = false;
         int proofTotal = 0;
         int counted = 0;
         int ingredientTotal = 0;
@@ -158,15 +161,16 @@ public final class BreadQuality {
                 leavening += count;
                 proofTotal += proofPoints(stack) * count;
             }
+            qualityGrain |= GrainQuality.isQualityGrainGood(stack);
             if (countsAsIngredient(stack)) {
                 counted += count;
                 ingredientTotal += ingredientPoints(CropQuality.get(stack)) * count;
             }
         }
-        if (leavening == 0) {
+        if (leavening == 0 && !qualityGrain) {
             return Judgement.PLAIN;
         }
-        int proofing = average(proofTotal, leavening);
+        int proofing = leavening == 0 ? 0 : average(proofTotal, leavening);
         int ingredientPoints = counted == 0 ? 0 : average(ingredientTotal, counted);
         int heatPoints = Heat.of(heat).points();
         return new Judgement(true, proofing, ingredientPoints, heatPoints, ofPoints(proofing + ingredientPoints + heatPoints));

@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.fruit;
 
+import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.coldframe.ColdFrameBlock;
@@ -41,14 +42,16 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.BasicItemListing;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.event.level.block.CropGrowEvent;
 import net.neoforged.neoforge.event.village.WandererTradesEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
- * Greenhouse fruit: strawberries, melons and cantaloupes on a Trellis, and lemons, limes, oranges and grapefruit in Citrus
- * Pots. All of them grow indoors all year round, and do poorly out in the open:
+ * Greenhouse fruit: strawberries, melons and cantaloupes on a Trellis, and lemons, limes, oranges, grapefruit and bananas in
+ * Citrus Pots. All of them grow indoors all year round, and do poorly out in the open:
  *
  * <ul>
  *   <li>Indoors (under Greenhouse Glass, under a roof, or in a shut Cold Frame) they grow at their full pace, with the
@@ -59,8 +62,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *
  * <p>Strawberry Plants ({@link StrawberryPlantBlock}) grow from runners, found wild in woods and meadows, and spread on their
  * own. Melon seeds and cantaloupe seeds plant a vine on a Trellis ({@code VineKind.MELON} and {@code CANTALOUPE}). A Citrus
- * Pot ({@link CitrusPotBlock}) takes a seedling or a fruit. Wandering traders sell runners, cantaloupe seeds and seedlings.
- * Where HarvestCraft 2 has the same fruit (its strawberries, cantaloupes and citrus), the plants give its fruit instead.
+ * Pot ({@link CitrusPotBlock}) takes a seedling or a fruit, or a Banana Sucker, which makes it a Potted Banana Plant
+ * ({@link BananaPlantBlock}): bananas without HarvestCraft Trees. Wandering traders sell runners, cantaloupe seeds, seedlings and
+ * suckers, and suckers turn up in jungle grass ({@link WildBananaModifier}). Where HarvestCraft 2 has the same fruit (its
+ * strawberries, cantaloupes, citrus and bananas), the plants give its fruit instead.
  */
 public final class GreenhouseFruits {
     // --- Strawberries
@@ -105,6 +110,24 @@ public final class GreenhouseFruits {
         }
     }
 
+    // --- Bananas
+
+    /** A dwarf banana in a Citrus Pot: what a Banana Sucker turns an empty pot into. It has no item: it breaks into the pot and a sucker. */
+    public static final DeferredBlock<BananaPlantBlock> POTTED_BANANA_PLANT = ModRegistries.BLOCKS.register("potted_banana_plant",
+            () -> new BananaPlantBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_ORANGE)
+                    .strength(0.6F)
+                    .sound(SoundType.DECORATED_POT)
+                    .noOcclusion()
+                    .randomTicks()));
+    /** A young shoot off a banana plant's root: it pots up in a Citrus Pot. Found in jungle grass, or bought from a wandering trader. */
+    public static final DeferredItem<BananaSuckerItem> BANANA_SUCKER = ModRegistries.ITEMS.register("banana_sucker",
+            () -> new BananaSuckerItem(new Item.Properties()));
+    public static final DeferredItem<Item> BANANA = ModRegistries.ITEMS.register("banana",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).build())));
+    public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<WildBananaModifier>> WILD_BANANA_MODIFIER =
+            ModRegistries.LOOT_MODIFIERS.register("wild_bananas", () -> WildBananaModifier.CODEC);
+
     // --- Tags
 
     /** Plants that grow indoors all year and poorly outdoors: Strawberry Plants and Citrus Pots (trellis melons are by their vine). */
@@ -135,6 +158,8 @@ public final class GreenhouseFruits {
             items.add(SEEDLINGS.get(kind));
             items.add(FRUITS.get(kind));
         }
+        items.add(BANANA_SUCKER);
+        items.add(BANANA);
         return List.copyOf(items);
     }
 
@@ -218,8 +243,12 @@ public final class GreenhouseFruits {
         return Component.translatable(key + outlook(level, pos).name().toLowerCase(java.util.Locale.ROOT), stage, stages);
     }
 
-    /** Wandering traders sell Strawberry Runners, cantaloupe seeds, and a citrus seedling (one of the four, picked with the trade). */
+    /**
+     * Wandering traders sell Strawberry Runners, cantaloupe seeds, a citrus seedling (one of the four, picked with the trade) and
+     * Banana Suckers.
+     */
     private static void onWandererTrades(WandererTradesEvent event) {
+        event.getGenericTrades().add(new BasicItemListing(SEEDLING_PRICE, new ItemStack(BANANA_SUCKER.get()), 6, 1));
         event.getGenericTrades().add(new BasicItemListing(RUNNER_PRICE, new ItemStack(STRAWBERRY_RUNNER.get(), 2), 8, 1));
         event.getGenericTrades().add(new BasicItemListing(RUNNER_PRICE, new ItemStack(CANTALOUPE_SEEDS.get(), 2), 8, 1));
         event.getGenericTrades().add((trader, random) -> new MerchantOffer(new ItemCost(Items.EMERALD, SEEDLING_PRICE),
