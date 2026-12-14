@@ -652,6 +652,11 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
     /** The Fryer and the garlands drop themselves; a King Cake drops itself only if nobody has had a slice. */
     private void fryerAndHoliday() {
         dropSelf(io.github.reiko45.reikosfarming.fryer.Frying.FRYER.get());
+        dropSelf(io.github.reiko45.reikosfarming.growlight.GrowLights.GROW_LIGHT.get());
+        dropSelf(io.github.reiko45.reikosfarming.greywater.Greywater.KITCHEN_SINK.get());
+        dropSelf(io.github.reiko45.reikosfarming.greywater.Greywater.WASH_TUB.get());
+        dropSelf(io.github.reiko45.reikosfarming.greywater.Greywater.MULCH_BASIN.get());
+        dropSelf(io.github.reiko45.reikosfarming.greywater.Greywater.COMPOST_TOILET.get());
         io.github.reiko45.reikosfarming.holiday.HolidayBreads.GARLANDS.values().forEach(garland -> dropSelf(garland.get()));
         Block cake = io.github.reiko45.reikosfarming.holiday.HolidayBreads.KING_CAKE.get();
         add(cake, LootTable.lootTable().withPool(applyExplosionCondition(cake, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))

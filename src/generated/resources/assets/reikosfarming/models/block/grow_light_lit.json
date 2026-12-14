@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#back"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#panel"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        3,
+        15
+      ]
+    }
+  ],
+  "textures": {
+    "back": "reikosfarming:block/grow_light_back",
+    "panel": "reikosfarming:block/grow_light_panel_lit",
+    "particle": "reikosfarming:block/grow_light_side",
+    "side": "reikosfarming:block/grow_light_side"
+  }
+}

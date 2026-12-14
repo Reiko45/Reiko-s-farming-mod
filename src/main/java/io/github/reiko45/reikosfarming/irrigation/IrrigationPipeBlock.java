@@ -162,6 +162,9 @@ public class IrrigationPipeBlock extends Block {
             Component message;
             if (reach.tanks() == 0) {
                 message = Component.translatable("block.reikosfarming.irrigation_pipe.dry", Config.IRRIGATION_PIPE_LENGTH.get());
+            } else if (reach.greywater() > 0) {
+                message = Component.translatable("block.reikosfarming.irrigation_pipe.reach_greywater", reach.water(), reach.tea(),
+                        reach.greywater(), reach.tanks());
             } else if (reach.tea() > 0) {
                 message = Component.translatable("block.reikosfarming.irrigation_pipe.reach_tea", reach.water(), reach.tea(), reach.tanks());
             } else {

@@ -203,9 +203,13 @@ public final class GreenhouseFruits {
                 || state.getBlock() instanceof GrapeTrellisBlock && state.getValue(GrapeTrellisBlock.VINE).isGreenhouseFruit();
     }
 
-    /** Whether the plant at {@code pos} is indoors: under Greenhouse Glass, under a roof, or in a shut Cold Frame. */
+    /**
+     * Whether the plant at {@code pos} is indoors: under Greenhouse Glass, under a roof, in a shut Cold Frame, or under a lit Grow
+     * Light, which keeps it as warm.
+     */
     public static boolean isIndoors(Level level, BlockPos pos) {
-        return Greenhouse.isUnderGlass(level, pos) || !level.canSeeSky(pos) || ColdFrameBlock.isShut(level.getBlockState(pos.below()));
+        return Greenhouse.isUnderGlass(level, pos) || !level.canSeeSky(pos) || ColdFrameBlock.isShut(level.getBlockState(pos.below()))
+                || io.github.reiko45.reikosfarming.growlight.GrowLightNetwork.isLitOver(level, pos);
     }
 
     /** How a greenhouse fruit at {@code pos} is getting on. */

@@ -262,6 +262,8 @@ public final class ReikosFarmingClient {
         // Cakes in their frosting, sponge and piping colours, what's on a Cake Stand, and cookies and cutters in their shapes.
         io.github.reiko45.reikosfarming.client.CakeClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.FryerHolidayClient.register(modEventBus);
+        // Greywater, and the water in a Wash Tub.
+        io.github.reiko45.reikosfarming.client.GreywaterClient.register(modEventBus);
 
         // The name of the horse that lives at a Horse Stall, on its name plate.
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
