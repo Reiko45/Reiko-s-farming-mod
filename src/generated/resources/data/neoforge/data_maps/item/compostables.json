@@ -18,10 +18,22 @@
     "reikosfarming:brewers_yeast": {
       "chance": 0.3
     },
+    "reikosfarming:buckwheat": {
+      "chance": 0.65
+    },
+    "reikosfarming:buckwheat_seed_mix": {
+      "chance": 0.3
+    },
     "reikosfarming:butterspud": {
       "chance": 0.65
     },
     "reikosfarming:butterspud_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:cantaloupe": {
+      "chance": 0.5
+    },
+    "reikosfarming:cantaloupe_seeds": {
       "chance": 0.3
     },
     "reikosfarming:caramel_corn": {
@@ -34,6 +46,12 @@
       "chance": 0.3
     },
     "reikosfarming:cinnamon_cutting": {
+      "chance": 0.3
+    },
+    "reikosfarming:clover": {
+      "chance": 0.65
+    },
+    "reikosfarming:clover_seed_mix": {
       "chance": 0.3
     },
     "reikosfarming:coffee_beans": {
@@ -84,6 +102,12 @@
     "reikosfarming:emberroot_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:fireweed": {
+      "chance": 0.65
+    },
+    "reikosfarming:fireweed_seed_mix": {
+      "chance": 0.3
+    },
     "reikosfarming:flax": {
       "chance": 0.65
     },
@@ -105,8 +129,20 @@
     "reikosfarming:grain_mash": {
       "chance": 0.5
     },
+    "reikosfarming:grapefruit": {
+      "chance": 0.65
+    },
+    "reikosfarming:grapefruit_seedling": {
+      "chance": 0.3
+    },
     "reikosfarming:grilled_mushrooms": {
       "chance": 0.85
+    },
+    "reikosfarming:heather": {
+      "chance": 0.65
+    },
+    "reikosfarming:heather_seed_mix": {
+      "chance": 0.3
     },
     "reikosfarming:hops": {
       "chance": 0.3
@@ -135,6 +171,24 @@
     "reikosfarming:lager_yeast": {
       "chance": 0.3
     },
+    "reikosfarming:lavender": {
+      "chance": 0.65
+    },
+    "reikosfarming:lavender_seed_mix": {
+      "chance": 0.3
+    },
+    "reikosfarming:lemon": {
+      "chance": 0.65
+    },
+    "reikosfarming:lemon_seedling": {
+      "chance": 0.3
+    },
+    "reikosfarming:lime": {
+      "chance": 0.65
+    },
+    "reikosfarming:lime_seedling": {
+      "chance": 0.3
+    },
     "reikosfarming:madder_root": {
       "chance": 0.65
     },
@@ -146,6 +200,9 @@
     },
     "reikosfarming:manure": {
       "chance": 1.0
+    },
+    "reikosfarming:meadow_seed_mix": {
+      "chance": 0.3
     },
     "reikosfarming:molasses_cookie": {
       "chance": 0.85
@@ -173,6 +230,12 @@
     },
     "reikosfarming:okara": {
       "chance": 0.85
+    },
+    "reikosfarming:orange": {
+      "chance": 0.65
+    },
+    "reikosfarming:orange_seedling": {
+      "chance": 0.3
     },
     "reikosfarming:oyster_mushroom": {
       "chance": 0.65
@@ -254,6 +317,12 @@
     },
     "reikosfarming:steamed_rice": {
       "chance": 0.85
+    },
+    "reikosfarming:strawberry": {
+      "chance": 0.3
+    },
+    "reikosfarming:strawberry_runner": {
+      "chance": 0.3
     },
     "reikosfarming:sunflower_seeds": {
       "chance": 0.3

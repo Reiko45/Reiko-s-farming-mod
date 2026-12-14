@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.vineyard;
 
 import com.mojang.serialization.MapCodec;
+import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
 import io.github.reiko45.reikosfarming.quality.CropQualityModifier;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import java.util.List;
@@ -49,7 +50,9 @@ import net.neoforged.neoforge.common.ItemAbilities;
  * <ul>
  *   <li>Stand it on soil (dirt, grass or farmland) and right-click it with grapes, or grape seeds,
  *       to plant a vine. Red grapes plant a red vine, green grapes a green one: this mod's grapes
- *       or HarvestCraft 2's. Hops plant a hop bine, which grows the same way and gives hops.</li>
+ *       or HarvestCraft 2's. Hops plant a hop bine, which grows the same way and gives hops. Melon
+ *       seeds and cantaloupe seeds plant melon and cantaloupe vines, which are greenhouse fruit:
+ *       they grow best indoors (see {@link GreenhouseFruits}).</li>
  *   <li>The vine grows through {@value #MAX_AGE} stages, and from its third stage it climbs into an
  *       empty trellis above it. A vine needs a vine below it all the way down to the soil, or it
  *       withers.</li>
@@ -304,6 +307,10 @@ public class GrapeTrellisBlock extends Block implements BonemealableBlock {
         if (level.getRawBrightness(pos, 0) < MIN_LIGHT) {
             return Component.translatable("block.reikosfarming.grape_trellis.too_dark");
         }
+        if (state.getValue(VINE).isGreenhouseFruit() && level instanceof ServerLevel serverLevel) {
+            // Melons and cantaloupes say how they're getting on where they are: indoors, outdoors, or too cold.
+            return GreenhouseFruits.status(serverLevel, pos, state.getValue(AGE) + 1, MAX_AGE + 1, true);
+        }
         return Component.translatable("block.reikosfarming.grape_trellis.growing", state.getValue(AGE) + 1, MAX_AGE + 1);
     }
 
@@ -330,9 +337,9 @@ public class GrapeTrellisBlock extends Block implements BonemealableBlock {
      * vine used up a harvest (and adding its extra grapes or better quality), and quality rolled.
      */
     public static List<ItemStack> harvestDrops(ServerLevel level, BlockPos pos, BlockState state) {
-        int count = 2 + level.getRandom().nextInt(2);
+        VineKind kind = state.getValue(VINE);
         ObjectArrayList<ItemStack> grapes = new ObjectArrayList<>();
-        grapes.add(new ItemStack(state.getValue(VINE).produce(), count));
+        grapes.add(new ItemStack(kind.produce(), kind.pickCount(level.getRandom())));
         return CropQualityModifier.improveHarvest(grapes, level, rootSoil(level, pos), state, level.getRandom());
     }
 

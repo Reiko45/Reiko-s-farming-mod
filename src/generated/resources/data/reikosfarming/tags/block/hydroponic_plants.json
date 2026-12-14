@@ -388,6 +388,7 @@
     {
       "id": "pamhc2crops:pamzucchinicrop",
       "required": false
-    }
+    },
+    "reikosfarming:strawberry_plant"
   ]
 }

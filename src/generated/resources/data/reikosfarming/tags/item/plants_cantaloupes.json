@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:cantaloupe_seeds",
+    {
+      "id": "#c:seeds/cantaloupe",
+      "required": false
+    }
+  ]
+}

@@ -247,6 +247,10 @@ public final class AlmanacBook {
         // The scythes right after the sickles, and the tractor's Snow Plow right after the Front Loader, the other tool for its nose.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.sickles")) + 1, Component.translatable(KEY + "tools.scythes"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.front_loader")) + 1, Component.translatable(KEY + "tools.snow_plow"));
+        // Wildflower meadows right after the bee queens, the other way to more (and flavored) honey; greenhouse fruit right after
+        // the Cold Frame, the other thing that wants glass over it.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.bee_queens")) + 1, Component.translatable(KEY + "tools.wildflower_meadows"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.cold_frame")) + 1, Component.translatable(KEY + "tools.greenhouse_fruit"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

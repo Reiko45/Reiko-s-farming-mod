@@ -109,6 +109,10 @@ src/main/java/io/github/reiko45/reikosfarming/
   cellar/                     root cellars: the Cellar Thermometer that checks the room (CellarScan.java) and the
                               Cellar Shelf (client/CellarShelfRenderer.java draws what's on it)
   bees/                       the Apiary, bee pollination, Beeswax and Beeswax Candles
+  meadow/                     wildflowers, seed mixes and their sprouts, counting the flowers round a hive
+                              (MeadowSurvey.java) and flavoured honey (mixin/BeehiveBlockMixin.java for beehives)
+  fruit/                      greenhouse fruit: the Strawberry Plant, the Citrus Pot and its trees, and how they grow
+                              indoors and out (GreenhouseFruits.java); melons and cantaloupes are vines in vineyard/
   pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
   smokehouse/                 the Smokehouse, its smokehouse recipe type and the smoked meat and fish
                               (client/SmokehouseRenderer.java draws what hangs inside)
@@ -553,6 +557,34 @@ Honeycomb from an Apiary (or any beehive) melts down into Beeswax.
 - Rubbed on a fresh Cheese Wheel, Beeswax seals it so it ages twice as fast (see below).
 - Honey bottles are already in `c:honey`, so the Apiary's honey goes into every HarvestCraft
   recipe that takes honey (Honey Muffins and the rest) without any change.
+
+### Wildflower meadows and flavoured honey
+
+Wildflower Seed Mixes sow meadows that feed bees, and the flowers round a hive flavour its honey.
+
+- Five wildflowers: **White Clover**, **Lavender**, **Heather**, **Buckwheat** and **Fireweed**.
+  Each grows wild in its own biomes (biome tags `reikosfarming:has_wild_<flower>`), goes in a flower
+  pot, makes a dye (white, purple, magenta, pink, red) and counts as a small flower for bees.
+- Two of a wildflower and wheat seeds make two of its **Seed Mix**; any three small flowers and
+  wheat seeds make three **Meadow Seed Mix**, which sows a bit of everything (the five wildflowers
+  and six vanilla ones). Wandering traders sell mixes too.
+- Right-click grass or dirt with a mix (or fire it from a dispenser): sprouts come up on the open
+  ground round about (`seedMixRadius` 2, each spot `seedMixChance` 50%) and bloom over time
+  (`wildflowerBloomChance`) or with bone meal.
+- A hive looks at the flowers within 8 blocks. With at least 6, its honey has a flavour: the flower
+  that makes up at least half of them, or **Wildflower Honey** from a mix. A glass bottle (by hand
+  or from a dispenser) draws that honey from an Apiary or any beehive, and Hive Frames filled there
+  carry it (they drain into that honey). Block tags `reikosfarming:honey_flavors/<flavour>` say which
+  flowers make what; vanilla sunflowers and this mod's ripe sunflowers make **Sunflower Honey**,
+  citrus trees in blossom **Citrus Blossom Honey**.
+- With 12 or more flowers an Apiary stands in a **meadow**: a wild bee moves in sooner, and bees
+  sometimes bring back twice the nectar (`meadowHoneyChance` 25%).
+- What each honey does when drunk: Wildflower heals a little, Clover is more filling, Lavender
+  settles nausea and tipsiness (and hangovers), Heather gives Resistance, Buckwheat Absorption,
+  Fireweed Fire Resistance, Sunflower Haste and Citrus Blossom Speed.
+- Flavoured honeys are in `c:honey` and `c:drinks/honey`, so HarvestCraft's honey recipes take them;
+  this mod's recipes that took a honey bottle take any (tag `reikosfarming:honey_bottles`). Each makes
+  three sugar, and four make a honey block.
 
 ### Butter Churn
 
@@ -1270,6 +1302,27 @@ snows.
   Glass or any roof shelters them. Turn it off with `frostInColdBiomes`; tag
   `reikosfarming:frost_tender` says which crops feel it.
 - Recipe: three glass panes over planks, dirt and planks (`GGG` / `PDP`).
+
+### Greenhouse fruit: strawberries, melons and citrus
+
+Fruit that grows all year under glass: at full pace under Greenhouse Glass, any roof or a shut Cold
+Frame, at half pace in the open (`greenhouseFruitOutdoorGrowth`), and not at all out in snowy
+biomes. Right-click a growing plant with an empty hand to see how it's getting on.
+
+- **Strawberries**: plant a **Strawberry Runner** on grass, dirt or farmland. It grows leaves,
+  flowers and berries (`strawberryGrowthChance`); right-click (or use a sickle, the Auto-Harvester
+  or a Farm Golem) to pick 2 to 3, and it fruits again. A grown plant sends runners into empty
+  farmland beside it (`strawberryRunnerChance`), and shears snip one off a flowering plant. Wild
+  strawberries grow in forests and meadows.
+- **Melons and cantaloupes** climb the Grape Trellis: right-click one with melon or **Cantaloupe
+  Seeds**. A ripe vine gives 3 to 5 melon slices or 2 to 3 cantaloupes, which give their seeds.
+- **Citrus**: a **Citrus Pot** (terracotta round some dirt) takes a **Lemon**, **Lime**, **Orange** or
+  **Grapefruit Seedling**, or the fruit itself. The dwarf tree grows (`citrusGrowthChance`), blossoms
+  (bees feed on it, for Citrus Blossom Honey) and fruits; picked, it gives 2 to 4 and fruits again.
+  Breaking the pot gives the seedling back.
+- Wandering traders sell runners, cantaloupe seeds and seedlings. With HarvestCraft 2, its
+  strawberries, cantaloupes and (with Trees) citrus fruit are picked instead of this mod's; lemons
+  and limes of either mod go in cocktails.
 
 ### Mushroom Bed and Black Truffles
 

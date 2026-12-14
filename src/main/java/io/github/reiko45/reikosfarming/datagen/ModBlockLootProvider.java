@@ -6,6 +6,11 @@ import io.github.reiko45.reikosfarming.mushroomlog.LogWood;
 import io.github.reiko45.reikosfarming.mushroomlog.MushroomLogBlock;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
 import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
+import io.github.reiko45.reikosfarming.meadow.Meadows;
+import io.github.reiko45.reikosfarming.meadow.WildflowerKind;
+import io.github.reiko45.reikosfarming.fruit.CitrusKind;
+import io.github.reiko45.reikosfarming.fruit.CitrusPotBlock;
+import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
@@ -313,6 +318,15 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         LogMushrooms.LOGS.forEach(log -> mushroomLog(log.get()));
         sunflowerCrop(Sunflowers.SUNFLOWER_CROP.get(), Sunflowers.SUNFLOWER_SEEDS.get());
         beanCrop(Peanuts.PEANUT_CROP.get(), Peanuts.PEANUT.get());
+        // Wildflowers drop themselves, and potted ones the pot and the flower; a sprout that hasn't bloomed is just lost. A
+        // strawberry plant gives a runner back, and its berries when ripe (see StrawberryPlantBlock). A Citrus Pot drops itself
+        // and the seedling growing in it, and some fruit when it's in fruit (see CitrusPotBlock).
+        for (WildflowerKind kind : WildflowerKind.values()) {
+            dropSelf(Meadows.flower(kind));
+            dropPottedContents(Meadows.POTTED_FLOWERS.get(kind).get());
+        }
+        dropOther(GreenhouseFruits.STRAWBERRY_PLANT.get(), GreenhouseFruits.STRAWBERRY_RUNNER.get());
+        citrusPot(GreenhouseFruits.CITRUS_POT.get());
 
         // A broken crate keeps what was in it, like a shulker box.
         Block crate = ModRegistries.PRODUCE_CRATE.get();
@@ -450,6 +464,21 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
     @Override
     protected Iterable<Block> getKnownBlocks() {
         return ModRegistries.BLOCKS.getEntries().stream().map(Holder::value).map(Block.class::cast)::iterator;
+    }
+
+    /** A Citrus Pot: itself, and the seedling of the tree growing in it. */
+    private void citrusPot(CitrusPotBlock pot) {
+        LootPool.Builder seedling = LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F));
+        for (CitrusKind kind : CitrusKind.TREES) {
+            seedling.add(LootItem.lootTableItem(GreenhouseFruits.SEEDLINGS.get(kind).get())
+                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(pot)
+                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CitrusPotBlock.TREE, kind))));
+        }
+        add(pot, LootTable.lootTable()
+                .withPool(applyExplosionCondition(pot, LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(pot))))
+                .withPool(applyExplosionCondition(pot, seedling)));
     }
 
     /** A mushroom log: itself, keeping its wood (oak ones plain, so they stack with new ones), and two or three mushrooms when ripe. */

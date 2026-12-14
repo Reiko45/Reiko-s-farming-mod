@@ -1,6 +1,6 @@
 {
   "values": [
-    "minecraft:honey_bottle",
+    "#reikosfarming:honey_bottles",
     {
       "id": "#c:honey",
       "required": false

@@ -16,6 +16,10 @@ import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.spice.SpiceKind;
 import io.github.reiko45.reikosfarming.spice.SpicePlantBlock;
+import io.github.reiko45.reikosfarming.fruit.StrawberryPlantBlock;
+import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
+import io.github.reiko45.reikosfarming.meadow.Meadows;
+import io.github.reiko45.reikosfarming.meadow.WildflowerKind;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -124,6 +128,32 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
         return ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_" + kind.getSerializedName()));
     }
 
+    /** A patch of a wildflower: {@code wild_<flower>}. */
+    public static ResourceKey<ConfiguredFeature<?, ?>> wildFlower(WildflowerKind kind) {
+        return ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("wild_" + kind.getSerializedName()));
+    }
+
+    public static ResourceKey<PlacedFeature> wildFlowerPlaced(WildflowerKind kind) {
+        return ResourceKey.create(Registries.PLACED_FEATURE, ReikosFarming.id("wild_" + kind.getSerializedName()));
+    }
+
+    /** Wildflowers of {@code kind} in {@code #reikosfarming:has_wild_<flower>}. */
+    public static ResourceKey<BiomeModifier> wildFlowerModifier(WildflowerKind kind) {
+        return ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_" + kind.getSerializedName()));
+    }
+
+    /** A patch of ripe wild Strawberry Plants on grass. */
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_STRAWBERRIES =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("wild_strawberries"));
+    public static final ResourceKey<PlacedFeature> WILD_STRAWBERRIES_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, ReikosFarming.id("wild_strawberries"));
+    /** Wild Strawberry Plants in {@code #reikosfarming:has_wild_strawberries}. */
+    public static final ResourceKey<BiomeModifier> WILD_STRAWBERRIES_MODIFIER =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_strawberries"));
+
+    /** A patch of wildflowers turns up in about one chunk in this many where they grow: more often than wild bushes. */
+    public static final int WILDFLOWER_RARITY = 4;
+
     /** A patch of wild bushes turns up in about one chunk in this many where they grow. */
     public static final int WILD_BUSH_RARITY = 8;
 
@@ -142,6 +172,11 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                         .setValue(WormwoodBlock.AGE, WormwoodBlock.MAX_AGE), Blocks.GRASS_BLOCK, Blocks.COARSE_DIRT));
                 context.register(WILD_AGAVE, ripePatch(Spirits.AGAVE.get().defaultBlockState().setValue(AgaveBlock.AGE, AgaveBlock.MAX_AGE),
                         Blocks.SAND, Blocks.RED_SAND, Blocks.TERRACOTTA));
+                for (WildflowerKind kind : WildflowerKind.values()) {
+                    context.register(wildFlower(kind), ripePatch(Meadows.flower(kind).defaultBlockState(), Blocks.GRASS_BLOCK));
+                }
+                context.register(WILD_STRAWBERRIES, ripePatch(GreenhouseFruits.STRAWBERRY_PLANT.get().defaultBlockState()
+                        .setValue(StrawberryPlantBlock.AGE, StrawberryPlantBlock.MAX_AGE), Blocks.GRASS_BLOCK));
             })
             .add(Registries.PLACED_FEATURE, context -> {
                 var configured = context.lookup(Registries.CONFIGURED_FEATURE);
@@ -154,6 +189,10 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(WILD_JUNIPER_PLACED, wildPatch(configured.getOrThrow(WILD_JUNIPER)));
                 context.register(WILD_AGAVE_PLACED, wildPatch(configured.getOrThrow(WILD_AGAVE)));
                 context.register(WILD_WORMWOOD_PLACED, wildPatch(configured.getOrThrow(WILD_WORMWOOD)));
+                for (WildflowerKind kind : WildflowerKind.values()) {
+                    context.register(wildFlowerPlaced(kind), wildPatch(configured.getOrThrow(wildFlower(kind)), WILDFLOWER_RARITY));
+                }
+                context.register(WILD_STRAWBERRIES_PLACED, wildPatch(configured.getOrThrow(WILD_STRAWBERRIES)));
             })
             .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, context -> {
                 var biomes = context.lookup(Registries.BIOME);
@@ -184,6 +223,14 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                         HolderSet.direct(placed.getOrThrow(WILD_AGAVE_PLACED)), GenerationStep.Decoration.VEGETAL_DECORATION));
                 context.register(WILD_WORMWOOD_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(
                         biomes.getOrThrow(FortifiedWines.HAS_WILD_WORMWOOD), HolderSet.direct(placed.getOrThrow(WILD_WORMWOOD_PLACED)),
+                        GenerationStep.Decoration.VEGETAL_DECORATION));
+                for (WildflowerKind kind : WildflowerKind.values()) {
+                    context.register(wildFlowerModifier(kind), new BiomeModifiers.AddFeaturesBiomeModifier(
+                            biomes.getOrThrow(Meadows.wildBiomes(kind)), HolderSet.direct(placed.getOrThrow(wildFlowerPlaced(kind))),
+                            GenerationStep.Decoration.VEGETAL_DECORATION));
+                }
+                context.register(WILD_STRAWBERRIES_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(
+                        biomes.getOrThrow(GreenhouseFruits.HAS_WILD_STRAWBERRIES), HolderSet.direct(placed.getOrThrow(WILD_STRAWBERRIES_PLACED)),
                         GenerationStep.Decoration.VEGETAL_DECORATION));
             });
 
@@ -227,7 +274,12 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
 
     /** Now and then, on the ground under any trees' leaves (jungle canopies would hide it from the sky). */
     private static PlacedFeature wildPatch(net.minecraft.core.Holder<ConfiguredFeature<?, ?>> feature) {
-        return new PlacedFeature(feature, List.of(RarityFilter.onAverageOnceEvery(WILD_BUSH_RARITY), InSquarePlacement.spread(),
+        return wildPatch(feature, WILD_BUSH_RARITY);
+    }
+
+    /** About once in {@code rarity} chunks, on the ground under any trees' leaves. */
+    private static PlacedFeature wildPatch(net.minecraft.core.Holder<ConfiguredFeature<?, ?>> feature, int rarity) {
+        return new PlacedFeature(feature, List.of(RarityFilter.onAverageOnceEvery(rarity), InSquarePlacement.spread(),
                 HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), BiomeFilter.biome()));
     }
 }

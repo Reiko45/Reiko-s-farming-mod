@@ -1035,6 +1035,45 @@ public final class Config {
                     "plant (HarvestCraft's peanut seed, with HarvestCraft 2 Crops). 0 turns it off.")
             .defineInRange("wildPeanutChance", 0.04, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue SEED_MIX_RADIUS = BUILDER
+            .comment("How far a Wildflower Seed Mix scatters from the grass it's thrown on: 2 sows a 5 by 5 patch.")
+            .defineInRange("seedMixRadius", 2, 0, 4);
+
+    public static final ModConfigSpec.DoubleValue SEED_MIX_CHANCE = BUILDER
+            .comment("Chance that each bare patch of grass a Wildflower Seed Mix lands on gets a sprout.")
+            .defineInRange("seedMixChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WILDFLOWER_BLOOM_CHANCE = BUILDER
+            .comment("Chance, each random tick (about once a minute), that a wildflower sprout comes into flower.")
+            .defineInRange("wildflowerBloomChance", 0.4, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue MEADOW_HONEY_CHANCE = BUILDER
+            .comment("Chance that a bee coming home with nectar to an Apiary in a meadow (12 or more flowers within 8 blocks) brings",
+                    "twice as much: one more level of honey, and one more trip towards its Hive Frames. A meadow also makes a wild",
+                    "bee twice as likely to move into an empty Apiary. 0 turns the meadow's extra honey off.")
+            .defineInRange("meadowHoneyChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue GREENHOUSE_FRUIT_OUTDOOR_GROWTH = BUILDER
+            .comment("How fast greenhouse fruit (Strawberry Plants, Citrus Pots, and melons and cantaloupes on a Trellis) grows out",
+                    "in the open, as a share of its pace indoors (under Greenhouse Glass, a roof or a shut Cold Frame). In a biome",
+                    "cold enough to snow it doesn't grow outdoors at all. 1 lets it grow outdoors as well as in.")
+            .defineInRange("greenhouseFruitOutdoorGrowth", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue STRAWBERRY_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each random tick, that a Strawberry Plant in good light grows a stage (leaves, flowers, ripe berries).",
+                    "A picked plant flowers and fruits again.")
+            .defineInRange("strawberryGrowthChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue STRAWBERRY_RUNNER_CHANCE = BUILDER
+            .comment("Chance, each random tick, that a grown Strawberry Plant sends out a runner that roots in empty farmland (or a",
+                    "Hydroponic Tray or Cold Frame) right beside it, starting a new plant. 0 turns runners off.")
+            .defineInRange("strawberryRunnerChance", 0.05, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue CITRUS_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each random tick, that a tree in a Citrus Pot in good light grows a stage (seedling, young tree, grown,",
+                    "in blossom, in fruit). A picked tree blossoms and fruits again.")
+            .defineInRange("citrusGrowthChance", 0.15, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

@@ -78,6 +78,10 @@ import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.stable.Stables;
 import io.github.reiko45.reikosfarming.tractor.HayBaling;
 import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
+import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
+import io.github.reiko45.reikosfarming.meadow.HoneyFlavor;
+import io.github.reiko45.reikosfarming.meadow.Meadows;
+import io.github.reiko45.reikosfarming.meadow.WildflowerKind;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
@@ -408,5 +412,38 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         }
         // The Snow Plow pushes aside fallen snow and powder snow, but not snow blocks, which are built with.
         tag(SnowPlows.CLEARS).add(Blocks.SNOW, Blocks.POWDER_SNOW);
+
+        // The wildflowers are small flowers, so bees feed on them and they go in pots; seed mixes sow them on grass and dirt.
+        // Each gives its own honey, as do sunflowers (vanilla's and the crop's, once it has its head) and citrus in blossom.
+        for (WildflowerKind kind : WildflowerKind.values()) {
+            tag(BlockTags.SMALL_FLOWERS).add(Meadows.flower(kind));
+            tag(BlockTags.FLOWER_POTS).add(Meadows.POTTED_FLOWERS.get(kind).get());
+            tag(BlockTags.SWORD_EFFICIENT).add(Meadows.flower(kind));
+            tag(kind.honey().flowers()).add(Meadows.flower(kind));
+        }
+        tag(BlockTags.SWORD_EFFICIENT).add(Meadows.WILDFLOWER_SPROUT.get());
+        tag(Meadows.WILDFLOWER_SOIL).add(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.PODZOL, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT,
+                Blocks.MOSS_BLOCK);
+        tag(HoneyFlavor.SUNFLOWER.flowers()).add(Blocks.SUNFLOWER, Sunflowers.SUNFLOWER_CROP.get());
+        tag(HoneyFlavor.CITRUS.flowers()).add(GreenhouseFruits.CITRUS_POT.get());
+
+        // Strawberry Plants and Citrus Pots are picked like a tea bush (right-click, sickles, the Auto-Harvester, the Farm Golem
+        // and the tractor's harvester), give quality fruit, and sprinklers, greenhouses and bees speed them up. Strawberries
+        // grow in Hydroponic Trays and Cold Frames too, and keep their farmland. A blossoming citrus tree feeds bees, so the pot
+        // counts as a flower. Both grow best indoors.
+        Block strawberry = GreenhouseFruits.STRAWBERRY_PLANT.get();
+        Block citrus = GreenhouseFruits.CITRUS_POT.get();
+        for (Block fruit : List.of(strawberry, citrus)) {
+            harvestable.add(fruit);
+            waterable.add(fruit);
+            qualityCrops.add(fruit);
+            tag(BlockTags.BEE_GROWABLES).add(fruit);
+            tag(GreenhouseFruits.GREENHOUSE_FRUIT).add(fruit);
+        }
+        hydroponic.add(strawberry);
+        maintainsFarmland.add(strawberry);
+        tag(BlockTags.SWORD_EFFICIENT).add(strawberry);
+        tag(BlockTags.FLOWERS).add(citrus);
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(citrus);
     }
 }

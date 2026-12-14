@@ -3,22 +3,31 @@ package io.github.reiko45.reikosfarming.vineyard;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
+import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/** What grows on a Trellis: nothing yet, a red grape vine, a green one, or a hop bine. */
+/**
+ * What grows on a Trellis: nothing yet, a red grape vine, a green one, a hop bine, or a melon or cantaloupe vine. Melons and
+ * cantaloupes are greenhouse fruit: they grow best indoors (see {@code GreenhouseFruits}).
+ */
 public enum VineKind implements StringRepresentable {
     NONE("none", null, null),
     RED("red", "grapeitem", () -> Vineyard.GRAPES.get()),
     GREEN("green", "greengrapeitem", () -> Vineyard.GREEN_GRAPES.get()),
     /** Hops for the brewery. HarvestCraft 2 has no hops, so they're always this mod's. */
-    HOPS("hops", null, () -> Brewing.HOPS.get());
+    HOPS("hops", null, () -> Brewing.HOPS.get()),
+    /** Small melons hanging in slings, picked as slices. Vanilla's melons, so always the same. */
+    MELON("melon", null, () -> Items.MELON_SLICE),
+    /** Netted cantaloupes: HarvestCraft 2's when Crops is installed. */
+    CANTALOUPE("cantaloupe", "cantaloupeitem", () -> GreenhouseFruits.CANTALOUPE.get());
 
     private final String name;
     /** HarvestCraft 2 Crops' item for the same produce, by path; null if it has none. */
@@ -37,15 +46,25 @@ public enum VineKind implements StringRepresentable {
         return name;
     }
 
+    /** Whether this is a melon or cantaloupe vine: greenhouse fruit, which grows best indoors. */
+    public boolean isGreenhouseFruit() {
+        return this == MELON || this == CANTALOUPE;
+    }
+
+    /** How many a ripe vine gives when it's picked: three to five melon slices, or two or three of anything else. */
+    public int pickCount(RandomSource random) {
+        return this == MELON ? 3 + random.nextInt(3) : 2 + random.nextInt(2);
+    }
+
     /** Whether this is a grape vine (red or green), rather than hops or nothing. */
     public boolean isGrape() {
         return this == RED || this == GREEN;
     }
 
     /**
-     * What this vine gives when it's picked: grapes or hops. For grapes, HarvestCraft 2's own grapes
-     * when HarvestCraft 2 Crops is installed (so there's only one kind of red and one kind of green
-     * grape in the game), otherwise this mod's.
+     * What this vine gives when it's picked: grapes, hops, melon slices or cantaloupes. For grapes and
+     * cantaloupes, HarvestCraft 2's own when HarvestCraft 2 Crops is installed (so there's only one kind
+     * of each in the game), otherwise this mod's.
      */
     public Item produce() {
         if (this == NONE) {
@@ -67,6 +86,12 @@ public enum VineKind implements StringRepresentable {
         }
         if (stack.is(Vineyard.PLANTS_GREEN_GRAPES)) {
             return GREEN;
+        }
+        if (stack.is(GreenhouseFruits.PLANTS_MELONS)) {
+            return MELON;
+        }
+        if (stack.is(GreenhouseFruits.PLANTS_CANTALOUPES)) {
+            return CANTALOUPE;
         }
         return stack.is(Vineyard.PLANTS_HOPS) ? HOPS : NONE;
     }

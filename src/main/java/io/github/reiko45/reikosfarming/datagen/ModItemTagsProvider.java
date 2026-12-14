@@ -76,6 +76,11 @@ import net.minecraft.data.tags.ItemTagsProvider;
 import io.github.reiko45.reikosfarming.stable.Stables;
 import io.github.reiko45.reikosfarming.tractor.HayBaling;
 import io.github.reiko45.reikosfarming.winery.Winery;
+import io.github.reiko45.reikosfarming.fruit.CitrusKind;
+import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
+import io.github.reiko45.reikosfarming.meadow.HoneyFlavor;
+import io.github.reiko45.reikosfarming.meadow.Meadows;
+import io.github.reiko45.reikosfarming.meadow.WildflowerKind;
 import net.minecraft.tags.ItemTags;
 import java.util.List;
 import net.minecraft.world.item.Items;
@@ -574,7 +579,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 Brewing.ROASTED_MALT.get(), Brewing.BLACK_MALT.get(), Brewing.WHEAT_MALT.get(), Brewing.BREWERS_YEAST.get(),
                 Brewing.LAGER_YEAST.get());
         // Mead ferments from honey bottles (and any other mod's honey) and joins the shared drink tags.
-        tag(Brewing.MEAD_HONEYS).add(Items.HONEY_BOTTLE).addOptionalTag(common("honey").location());
+        tag(Brewing.MEAD_HONEYS).addTag(Meadows.HONEY_BOTTLES).addOptionalTag(common("honey").location());
         tag(Brewing.MEADS).add(Brewing.MEAD.get(), Brewing.AGED_MEAD.get());
         tag(common("drinks/mead")).addTag(Brewing.MEADS);
         tag(Tags.Items.DRINKS).addTag(Brewing.MEADS);
@@ -755,6 +760,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         grainSpirits();
         kombuchaAndKvass();
         mushroomLogsSunflowersPeanuts();
+        meadowsAndGreenhouseFruit();
     }
 
     /**
@@ -902,7 +908,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
      * HarvestCraft's jelly tags (so its toast takes them), everything in NeoForge's food tags.
      */
     private void canning() {
-        tag(Canning.SWEETENERS).add(Items.SUGAR, Items.HONEY_BOTTLE).addTag(ModTags.Items.SUGAR);
+        tag(Canning.SWEETENERS).add(Items.SUGAR).addTag(Meadows.HONEY_BOTTLES).addTag(ModTags.Items.SUGAR);
         tag(Canning.JAM_BERRIES).add(Items.SWEET_BERRIES, Items.GLOW_BERRIES).addTag(ModTags.Items.BERRIES).addTag(Tags.Items.FOODS_BERRY);
         tag(Canning.JAM_FRUITS).add(Items.APPLE, Items.MELON_SLICE).addTag(ModTags.Items.FRUITS);
         tag(Canning.CANNING_VEGETABLES).add(Items.CARROT, Items.POTATO, Items.BEETROOT).addTag(ModTags.Items.VEGETABLES)
@@ -1080,6 +1086,59 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 Peanuts.PEANUT_BUTTER_AND_JELLY_SANDWICH.get(), Peanuts.PEANUT_BRITTLE.get(), Peanuts.TRAIL_MIX.get());
         tag(Tags.Items.FOODS_CANDY).add(Peanuts.PEANUT_BRITTLE.get());
         tag(ModTags.Items.CRATE_STORABLE).add(seeds, Sunflowers.ROASTED_SUNFLOWER_SEEDS.get(), peanut, Peanuts.ROASTED_PEANUTS.get());
+    }
+
+    /** The wildflowers, seed mixes and flavoured honeys, and the strawberries, cantaloupes and citrus. */
+    private void meadowsAndGreenhouseFruit() {
+        // The wildflowers are small flowers: bees eat them, they make suspicious stew, and they go in the mod's flower tags.
+        for (WildflowerKind kind : WildflowerKind.values()) {
+            tag(ItemTags.SMALL_FLOWERS).add(Meadows.FLOWER_ITEMS.get(kind).get());
+        }
+        // Every honey, plain or flavoured, is honey to this mod's recipes and to HarvestCraft's (c:honey) and every drink tag.
+        var flavored = tag(Meadows.FLAVORED_HONEYS);
+        Meadows.HONEYS.values().forEach(honey -> flavored.add(honey.get()));
+        tag(Meadows.HONEY_BOTTLES).add(Items.HONEY_BOTTLE).addTag(Meadows.FLAVORED_HONEYS);
+        tag(common("honey")).addTag(Meadows.FLAVORED_HONEYS);
+        tag(Tags.Items.DRINKS_HONEY).addTag(Meadows.FLAVORED_HONEYS);
+        // Lavender Honey settles a hangover.
+        tag(Drinks.HANGOVER_CURES).add(HoneyFlavor.LAVENDER.honey());
+
+        // Strawberries, cantaloupes and citrus join HarvestCraft's tags for the same fruit, so its recipes take them, and the
+        // shared crop and fruit tags (Fruit Jam, the Grocer, crates). Lemons and limes in c:crops make a Whiskey Sour.
+        Item strawberry = GreenhouseFruits.STRAWBERRY.get();
+        tag(ModTags.Items.crop("strawberry")).add(strawberry);
+        tag(Tags.Items.CROPS).addTag(ModTags.Items.crop("strawberry"));
+        tag(ModTags.Items.fruit("strawberry")).add(strawberry);
+        tag(ModTags.Items.FRUITS).add(strawberry);
+        tag(Tags.Items.FOODS_FRUIT).add(strawberry);
+        Item cantaloupe = GreenhouseFruits.CANTALOUPE.get();
+        tag(ModTags.Items.crop("cantaloupe")).add(cantaloupe);
+        tag(Tags.Items.CROPS).addTag(ModTags.Items.crop("cantaloupe"));
+        tag(ModTags.Items.fruit("cantaloupe")).add(cantaloupe);
+        tag(ModTags.Items.FRUITS).add(cantaloupe);
+        tag(Tags.Items.FOODS_FRUIT).add(cantaloupe);
+        tag(ModTags.Items.seed("cantaloupe")).add(GreenhouseFruits.CANTALOUPE_SEEDS.get());
+        tag(Tags.Items.SEEDS).addTag(ModTags.Items.seed("cantaloupe"));
+        for (CitrusKind kind : CitrusKind.TREES) {
+            Item fruit = kind.ownFruit();
+            String name = kind.getSerializedName();
+            tag(ModTags.Items.crop(name)).add(fruit);
+            tag(Tags.Items.CROPS).addTag(ModTags.Items.crop(name));
+            tag(kind.fruitTag()).add(fruit);
+            tag(ModTags.Items.FRUITS).add(fruit);
+            tag(Tags.Items.FOODS_FRUIT).add(fruit);
+            // Food Extended files lemons, limes and grapefruit (not oranges) as c:citrusfruits.
+            if (kind != CitrusKind.ORANGE) {
+                tag(common("citrusfruits/" + name)).add(fruit);
+                tag(common("citrusfruits")).addTag(common("citrusfruits/" + name));
+            }
+        }
+        // Melon seeds plant a melon vine on a Trellis; this mod's cantaloupe seeds and HarvestCraft's plant a cantaloupe vine.
+        tag(GreenhouseFruits.PLANTS_MELONS).add(Items.MELON_SEEDS);
+        tag(GreenhouseFruits.PLANTS_CANTALOUPES).add(GreenhouseFruits.CANTALOUPE_SEEDS.get())
+                .addOptionalTag(ModTags.Items.seed("cantaloupe").location());
+        tag(ModTags.Items.CRATE_STORABLE).add(strawberry, cantaloupe, GreenhouseFruits.STRAWBERRY_RUNNER.get(),
+                GreenhouseFruits.CANTALOUPE_SEEDS.get());
     }
 
     private static TagKey<Item> common(String path) {

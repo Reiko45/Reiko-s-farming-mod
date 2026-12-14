@@ -578,6 +578,8 @@
       "required": false
     },
     "reikosfarming:black_truffle_crop",
-    "reikosfarming:grape_trellis"
+    "reikosfarming:grape_trellis",
+    "reikosfarming:strawberry_plant",
+    "reikosfarming:citrus_pot"
   ]
 }

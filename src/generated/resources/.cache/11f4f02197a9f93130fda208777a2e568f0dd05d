@@ -1,14 +1,20 @@
-// 1.21.1	2026-12-14T00:39:06.320831934	Tags for minecraft:worldgen/biome mod id reikosfarming
+// 1.21.1	2026-12-14T01:47:39.979505781	Tags for minecraft:worldgen/biome mod id reikosfarming
 669ce1a8139951d008adb9bdfe7d79dc050475f2 data/reikosfarming/tags/worldgen/biome/fish_trap/ocean.json
 92d2cbd84ddef8c77972b539dd8c7cffaa131aed data/reikosfarming/tags/worldgen/biome/fish_trap/river.json
 9e2b7b8df3fb20d96903d0086722adf15e71fb38 data/reikosfarming/tags/worldgen/biome/fish_trap/swamp.json
 6da7190ccb8f6b1e65242c7ea5834a1a69fd5db2 data/reikosfarming/tags/worldgen/biome/fish_trap/warm_ocean.json
 42d7f45693b54847c20b5f5ab083d343e1c0c14d data/reikosfarming/tags/worldgen/biome/has_wild_agave.json
+ef0d39385daa28661661a141b428f7cbb4f43cb7 data/reikosfarming/tags/worldgen/biome/has_wild_buckwheat.json
 604dc10fbf362a610f432e7ece957f8b4ce1f63a data/reikosfarming/tags/worldgen/biome/has_wild_cinnamon.json
+504ce6b3605529262c4210355cadec61a3ef87c7 data/reikosfarming/tags/worldgen/biome/has_wild_clover.json
 c3d4e55bd4ed5d178abb10df76626eccdab7c209 data/reikosfarming/tags/worldgen/biome/has_wild_coffee_bushes.json
+ea46f3443453d8284b493da1d114905730a490f1 data/reikosfarming/tags/worldgen/biome/has_wild_fireweed.json
+6b3805bc46458bc96c514d93c7ed809dbf0bf758 data/reikosfarming/tags/worldgen/biome/has_wild_heather.json
 7c56f41f360cab8a0313d3f3512d07681e466a0c data/reikosfarming/tags/worldgen/biome/has_wild_juniper.json
+da896cf2d5f86a3236a8d59cfb54bf39401a71e5 data/reikosfarming/tags/worldgen/biome/has_wild_lavender.json
 f332840ffbfb332209ec30664aa2a64b23e3bfc0 data/reikosfarming/tags/worldgen/biome/has_wild_mulberry_bushes.json
 c3d4e55bd4ed5d178abb10df76626eccdab7c209 data/reikosfarming/tags/worldgen/biome/has_wild_pepper.json
+e54c023d05710f2f365f432b2d0075a5230297b2 data/reikosfarming/tags/worldgen/biome/has_wild_strawberries.json
 6c10e8e5c2d3303dfe4688ffd146f47c0810a093 data/reikosfarming/tags/worldgen/biome/has_wild_tea_bushes.json
 4061d506cc579dd34e2cdedc939e851eca1bded2 data/reikosfarming/tags/worldgen/biome/has_wild_vanilla.json
 774dec9b35617898e86fa79f21f527306ab1b417 data/reikosfarming/tags/worldgen/biome/has_wild_wormwood.json

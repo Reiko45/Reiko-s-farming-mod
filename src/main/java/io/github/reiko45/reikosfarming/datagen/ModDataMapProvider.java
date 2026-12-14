@@ -5,6 +5,8 @@ import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
 import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
+import io.github.reiko45.reikosfarming.meadow.Meadows;
+import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.duck.Ducks;
@@ -153,6 +155,17 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(Peanuts.PEANUT, new Compostable(0.65F), false);
         compostables.add(Peanuts.ROASTED_PEANUTS, new Compostable(0.65F), false);
         compostables.add(Peanuts.TRAIL_MIX, new Compostable(0.85F), false);
+        // Wildflowers like vanilla flowers, seed mixes like seeds; strawberries and citrus like berries and apples, a
+        // cantaloupe like a melon slice, runners and seedlings like saplings.
+        Meadows.FLOWER_ITEMS.values().forEach(flower -> compostables.add(flower, new Compostable(0.65F), false));
+        Meadows.SEED_MIXES.values().forEach(mix -> compostables.add(mix, new Compostable(0.3F), false));
+        compostables.add(Meadows.MEADOW_SEED_MIX, new Compostable(0.3F), false);
+        compostables.add(GreenhouseFruits.STRAWBERRY, new Compostable(0.3F), false);
+        compostables.add(GreenhouseFruits.STRAWBERRY_RUNNER, new Compostable(0.3F), false);
+        compostables.add(GreenhouseFruits.CANTALOUPE, new Compostable(0.5F), false);
+        compostables.add(GreenhouseFruits.CANTALOUPE_SEEDS, new Compostable(0.3F), false);
+        GreenhouseFruits.SEEDLINGS.values().forEach(seedling -> compostables.add(seedling, new Compostable(0.3F), false));
+        GreenhouseFruits.FRUITS.values().forEach(fruit -> compostables.add(fruit, new Compostable(0.65F), false));
         // Manure always composts, like a cake. In a Turning Bin it heats the batch too.
         compostables.add(Composting.MANURE, new Compostable(1.0F), false);
 

@@ -3,6 +3,9 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
 import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
+import io.github.reiko45.reikosfarming.meadow.Meadows;
+import io.github.reiko45.reikosfarming.meadow.WildflowerKind;
+import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
@@ -235,6 +238,15 @@ public final class ModItemModelProvider extends ItemModelProvider {
         Sunflowers.GOODS.forEach(item -> basicItem(item.get()));
         Peanuts.CROPS.forEach(item -> basicItem(item.get()));
         Peanuts.GOODS.forEach(item -> basicItem(item.get()));
+        // Wildflowers in the hand look like their block, as vanilla flowers do; the Citrus Pot's item model is made with its block.
+        for (WildflowerKind kind : WildflowerKind.values()) {
+            String name = kind.getSerializedName();
+            withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name));
+        }
+        basicItem(Meadows.MEADOW_SEED_MIX.get());
+        Meadows.SEED_MIXES.values().forEach(item -> basicItem(item.get()));
+        Meadows.HONEY_ITEMS.forEach(item -> basicItem(item.get()));
+        GreenhouseFruits.CROPS.forEach(item -> basicItem(item.get()));
         // The Keg Tap (a flat picture), the empty glasses, and the full ones: the drink (layer 0, tinted its colour by
         // DrinkwareClient) seen through the glass (layer 1).
         basicItem(Kegs.KEG_TAP_ITEM.get());

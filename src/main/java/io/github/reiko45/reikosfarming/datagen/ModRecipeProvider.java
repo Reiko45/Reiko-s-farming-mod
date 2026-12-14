@@ -13,6 +13,10 @@ import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
 import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
+import io.github.reiko45.reikosfarming.meadow.HoneyFlavor;
+import io.github.reiko45.reikosfarming.meadow.Meadows;
+import io.github.reiko45.reikosfarming.meadow.WildflowerKind;
+import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.duck.Ducks;
@@ -142,6 +146,7 @@ import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.ItemStack;
@@ -351,7 +356,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         // strong roots) for growth, gold for quality, and a bone block (bone meal is what makes
         // plants flower and fruit) for yield.
         // All three unlock with the first Fertilizer.
-        soilFertilizer(output, Fertilizers.GROWTH_FERTILIZER.get(), Ingredient.of(Items.HONEY_BOTTLE));
+        soilFertilizer(output, Fertilizers.GROWTH_FERTILIZER.get(), Ingredient.of(Meadows.HONEY_BOTTLES));
         soilFertilizer(output, Fertilizers.QUALITY_FERTILIZER.get(), Ingredient.of(Tags.Items.INGOTS_GOLD));
         soilFertilizer(output, Fertilizers.YIELD_FERTILIZER.get(), Ingredient.of(Items.BONE_BLOCK));
 
@@ -718,6 +723,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         kombuchaAndKvass(output);
         knitting(output);
         mushroomLogsSunflowersPeanuts(output);
+        meadowsAndGreenhouseFruit(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -1243,7 +1249,7 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(Drying.DRIED_GRAIN.get())
                 .requires(Drying.DRIED_GRAIN.get())
                 .requires(Drying.DRIED_FRUIT.get())
-                .requires(Items.HONEY_BOTTLE)
+                .requires(Meadows.HONEY_BOTTLES)
                 .unlockedBy("has_dried_grain", has(Drying.DRIED_GRAIN.get()))
                 .save(output);
 
@@ -1530,8 +1536,9 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('W', BeeProducts.BEESWAX.get())
                 .unlockedBy("has_beeswax", has(BeeProducts.BEESWAX.get()))
                 .save(output);
+        // A plain frame drains into plain honey; a frame filled from a meadow (it carries the honey's flavor) into that honey.
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.HONEY_BOTTLE, 2)
-                .requires(BeeQueens.HONEY_FRAME.get())
+                .requires(DataComponentIngredient.of(true, DataComponentPredicate.EMPTY, BeeQueens.HONEY_FRAME.get()))
                 .requires(Items.GLASS_BOTTLE, 2)
                 .unlockedBy("has_honey_frame", has(BeeQueens.HONEY_FRAME.get()))
                 .save(output, ReikosFarming.id("honey_bottles_from_honey_frame"));
@@ -1652,7 +1659,7 @@ public final class ModRecipeProvider extends RecipeProvider {
 
         // Flavours: plain ice cream (ours or HarvestCraft's) stirred with honey, maple syrup or berries. Chocolate and vanilla
         // only without the HarvestCraft module that has its own.
-        flavour(output, IceHouse.HONEY_ICE_CREAM.get(), Ingredient.of(Items.HONEY_BOTTLE));
+        flavour(output, IceHouse.HONEY_ICE_CREAM.get(), Ingredient.of(Meadows.HONEY_BOTTLES));
         flavour(output, IceHouse.MAPLE_ICE_CREAM.get(), Ingredient.of(MapleTapping.MAPLE_SYRUPS));
         flavour(output, IceHouse.BERRY_ICE_CREAM.get(), Ingredient.of(IceHouse.ICE_CREAM_BERRIES));
         flavour(noFoodCore, IceHouse.CHOCOLATE_ICE_CREAM.get(), Ingredient.of(Items.COCOA_BEANS));
@@ -2309,11 +2316,11 @@ public final class ModRecipeProvider extends RecipeProvider {
         Ingredient chamomile = Ingredient.of(HerbDrying.DRIED_CHAMOMILE.get());
         var hasChamomile = has(HerbDrying.DRIED_CHAMOMILE.get());
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, HerbDrying.CHAMOMILE_TEA.get(), 2)
-                .requires(chamomile).requires(chamomile).requires(Items.HONEY_BOTTLE).requires(Items.WATER_BUCKET)
+                .requires(chamomile).requires(chamomile).requires(Meadows.HONEY_BOTTLES).requires(Items.WATER_BUCKET)
                 .unlockedBy("has_dried_chamomile", hasChamomile)
                 .save(output.withConditions(new NotCondition(foodCore)), ReikosFarming.id("cooking/chamomile_tea"));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, HerbDrying.CHAMOMILE_TEA.get(), 2)
-                .requires(Ingredient.of(ModTags.Items.TOOL_POT)).requires(chamomile).requires(chamomile).requires(Items.HONEY_BOTTLE)
+                .requires(Ingredient.of(ModTags.Items.TOOL_POT)).requires(chamomile).requires(chamomile).requires(Meadows.HONEY_BOTTLES)
                 .requires(Ingredient.of(ModTags.Items.WATER))
                 .unlockedBy("has_dried_chamomile", hasChamomile)
                 .save(output.withConditions(foodCore), ReikosFarming.id("cooking/chamomile_tea_harvestcraft"));
@@ -2685,6 +2692,69 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(Sunflowers.ROASTED_SUNFLOWER_SEEDS_TAG)
                 .requires(Peanuts.TRAIL_MIX_FRUITS)
                 .unlockedBy("has_roasted_peanuts", has(Peanuts.ROASTED_PEANUTS_TAG))
+                .save(output);
+    }
+
+    /**
+     * Wildflower meadows and greenhouse fruit: seed mixes from flowers, the wildflowers' dyes, flavored honey (sugar, honey
+     * blocks, and drained from flavored Honey Frames), the Citrus Pot, and cantaloupe seeds.
+     */
+    private static void meadowsAndGreenhouseFruit(RecipeOutput output) {
+        // Two of a wildflower and some wheat seeds (as a bulk to scatter) make two bags of that flower's mix; any three small
+        // flowers make three of the Meadow mix, which sows a bit of everything (three, so it can't be mistaken for a flower's own).
+        for (WildflowerKind kind : WildflowerKind.values()) {
+            Item flower = Meadows.flower(kind).asItem();
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Meadows.seedMix(kind), 2)
+                    .requires(flower, 2)
+                    .requires(Tags.Items.SEEDS_WHEAT)
+                    .unlockedBy("has_" + kind.getSerializedName(), has(flower))
+                    .save(output);
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, DyeItem.byColor(kind.dye()))
+                    .requires(flower)
+                    .group(kind.dye().getName() + "_dye")
+                    .unlockedBy("has_" + kind.getSerializedName(), has(flower))
+                    .save(output, ReikosFarming.id(kind.dye().getName() + "_dye_from_" + kind.getSerializedName()));
+        }
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Meadows.MEADOW_SEED_MIX.get(), 3)
+                .requires(ItemTags.SMALL_FLOWERS)
+                .requires(ItemTags.SMALL_FLOWERS)
+                .requires(ItemTags.SMALL_FLOWERS)
+                .requires(Tags.Items.SEEDS_WHEAT)
+                .unlockedBy("has_small_flower", has(ItemTags.SMALL_FLOWERS))
+                .save(output);
+
+        // Flavored honey does what a honey bottle does: three sugar, and four make a honey block.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.SUGAR, 3)
+                .requires(Meadows.FLAVORED_HONEYS)
+                .group("sugar")
+                .unlockedBy("has_flavored_honey", has(Meadows.FLAVORED_HONEYS))
+                .save(output, ReikosFarming.id("sugar_from_flavored_honey"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Items.HONEY_BLOCK)
+                .pattern("HH")
+                .pattern("HH")
+                .define('H', Meadows.FLAVORED_HONEYS)
+                .unlockedBy("has_flavored_honey", has(Meadows.FLAVORED_HONEYS))
+                .save(output, ReikosFarming.id("honey_block_from_flavored_honey"));
+        for (HoneyFlavor flavor : HoneyFlavor.values()) {
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Meadows.honey(flavor).getItem(), 2)
+                    .requires(DataComponentIngredient.of(false, Meadows.HONEY_FLAVOR.get(), flavor, BeeQueens.HONEY_FRAME.get()))
+                    .requires(Items.GLASS_BOTTLE, 2)
+                    .unlockedBy("has_honey_frame", has(BeeQueens.HONEY_FRAME.get()))
+                    .save(output, ReikosFarming.id(flavor.getSerializedName() + "_honey_from_honey_frame"));
+        }
+
+        // A terracotta pot of earth for a dwarf citrus tree.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, GreenhouseFruits.CITRUS_POT_ITEM.get())
+                .pattern("TDT")
+                .pattern(" T ")
+                .define('T', Items.TERRACOTTA)
+                .define('D', Items.DIRT)
+                .unlockedBy("has_terracotta", has(Items.TERRACOTTA))
+                .save(output);
+        // A cantaloupe gives its seeds, like a melon slice.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, GreenhouseFruits.CANTALOUPE_SEEDS.get())
+                .requires(GreenhouseFruits.CANTALOUPE.get())
+                .unlockedBy("has_cantaloupe", has(GreenhouseFruits.CANTALOUPE.get()))
                 .save(output);
     }
 

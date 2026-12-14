@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_clover": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:clover"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:clover_seed_mix"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_clover"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:clover_seed_mix"
+    ]
+  }
+}

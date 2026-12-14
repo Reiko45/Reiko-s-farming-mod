@@ -1,0 +1,94 @@
+{
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#plant",
+          "uv": [
+            2.0,
+            8.0,
+            14.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#plant",
+          "uv": [
+            2.0,
+            8.0,
+            14.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        8,
+        8
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "shade": false,
+      "to": [
+        14,
+        16,
+        8
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#plant",
+          "uv": [
+            2.0,
+            8.0,
+            14.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#plant",
+          "uv": [
+            2.0,
+            8.0,
+            14.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        8,
+        8,
+        2
+      ],
+      "rotation": {
+        "angle": -45.0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "shade": false,
+      "to": [
+        8,
+        16,
+        14
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "reikosfarming:block/citrus_tree_young",
+    "plant": "reikosfarming:block/citrus_tree_young"
+  }
+}

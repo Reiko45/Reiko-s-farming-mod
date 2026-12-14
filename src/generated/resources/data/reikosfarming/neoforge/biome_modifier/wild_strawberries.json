@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#reikosfarming:has_wild_strawberries",
+  "features": "reikosfarming:wild_strawberries",
+  "step": "vegetal_decoration"
+}
