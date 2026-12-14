@@ -12,6 +12,8 @@ displayName="${mod_name}" #mandatory
 authors="${mod_authors}" #optional
 #logoFile="reikosfarming.png" #optional
 description='''${mod_description}'''
+# The scythe's two-handed arm pose is added to vanilla's arm poses.
+enumExtensions="META-INF/enumextensions.json"
 
 # Two small mixins for the Tractor Cab: rain and snow stop at its roof, and whoever sits in it isn't out in the rain.
 [[mixins]]
