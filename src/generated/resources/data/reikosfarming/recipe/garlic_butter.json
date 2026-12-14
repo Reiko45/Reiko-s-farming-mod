@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "c:butter"
+      },
+      "subtracted": [
+        {
+          "item": "reikosfarming:garlic_butter"
+        },
+        {
+          "item": "reikosfarming:herb_butter"
+        }
+      ]
+    },
+    {
+      "tag": "c:crops/garlic"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:garlic_butter"
+  }
+}

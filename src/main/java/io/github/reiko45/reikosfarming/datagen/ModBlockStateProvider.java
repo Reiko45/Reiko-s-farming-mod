@@ -552,6 +552,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         ProofingModels.generate(this);
         // The Stone Hearth Oven, its pizzas and loaves, and the Bread Boxes.
         BreadModels.generate(this);
+        SpreadData.models(this);
         quailCage();
         windowBoxes();
         planters();
@@ -4688,12 +4689,18 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 .allFaces((side, face) -> face.texture("#trunk").uvs(7, 6, 9, 8))
                 .end();
         crown(grown, 3, "#leaves");
+        // The olive is the same little tree with a crown of narrow, silvery grey-green leaves.
+        var olive = models().withExistingParent("olive_tree_grown", modLoc("block/citrus_tree_grown"))
+                .texture("particle", modLoc("block/olive_tree_leaves"))
+                .texture("leaves", modLoc("block/olive_tree_leaves"));
         var parts = getMultipartBuilder(GreenhouseFruits.CITRUS_POT.get());
         parts.part().modelFile(pot).addModel().end();
         CitrusKind[] trees = CitrusKind.TREES;
+        CitrusKind[] citrus = java.util.Arrays.stream(trees).filter(CitrusKind::isCitrus).toArray(CitrusKind[]::new);
         parts.part().modelFile(seedling).addModel().condition(CitrusPotBlock.TREE, trees).condition(CitrusPotBlock.AGE, 0).end();
         parts.part().modelFile(young).addModel().condition(CitrusPotBlock.TREE, trees).condition(CitrusPotBlock.AGE, 1).end();
-        parts.part().modelFile(grown).addModel().condition(CitrusPotBlock.TREE, trees).condition(CitrusPotBlock.AGE, 2, 3, 4).end();
+        parts.part().modelFile(grown).addModel().condition(CitrusPotBlock.TREE, citrus).condition(CitrusPotBlock.AGE, 2, 3, 4).end();
+        parts.part().modelFile(olive).addModel().condition(CitrusPotBlock.TREE, CitrusKind.OLIVE).condition(CitrusPotBlock.AGE, 2, 3, 4).end();
         parts.part().modelFile(crownSkin("citrus_tree_blossom")).addModel()
                 .condition(CitrusPotBlock.TREE, trees).condition(CitrusPotBlock.AGE, CitrusPotBlock.BLOSSOM_AGE).end();
         for (CitrusKind kind : trees) {

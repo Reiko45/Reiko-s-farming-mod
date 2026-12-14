@@ -40,7 +40,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.CommonHooks;
 
 /**
- * A Citrus Pot: a big terracotta pot for a little lemon, lime, orange or grapefruit tree, the size of a bush, that stands
+ * A Citrus Pot: a big terracotta pot for a little lemon, lime, orange, grapefruit or olive tree, the size of a bush, that stands
  * anywhere and fruits again and again. No orchard needed.
  *
  * <ul>

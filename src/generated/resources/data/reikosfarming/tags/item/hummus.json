@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:hummus",
+    {
+      "id": "pamhc2foodextended:hummusitem",
+      "required": false
+    }
+  ]
+}

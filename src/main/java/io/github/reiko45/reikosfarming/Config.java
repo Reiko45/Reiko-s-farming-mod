@@ -1395,6 +1395,12 @@ public final class Config {
                     "a minute. 0 means toast never burns.")
             .defineInRange("toastBurnTime", 600, 0, 240000);
 
+    public static final ModConfigSpec.DoubleValue WILD_CHICKPEA_GARLIC_CHANCE = BUILDER
+            .comment("Chance that breaking grass also drops chickpeas on savannas, or garlic in forests, to plant (biome tags",
+                    "reikosfarming:wild_chickpea_biomes and wild_garlic_biomes). HarvestCraft's chickpea and garlic seeds instead, with",
+                    "HarvestCraft 2 Crops. 0 turns it off.")
+            .defineInRange("wildChickpeaGarlicChance", 0.03, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

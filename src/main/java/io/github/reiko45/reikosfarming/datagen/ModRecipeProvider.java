@@ -210,6 +210,7 @@ public final class ModRecipeProvider extends RecipeProvider {
     protected void buildRecipes(RecipeOutput output) {
         // The Stone Hearth Oven and what it bakes, and the Bread Boxes and what stale bread makes.
         BreadRecipes.generate(output);
+        SpreadData.recipes(output);
         // A curved blade on a stick. Unlocked in the recipe book once you have the material.
         sickle(output, ModRegistries.IRON_SICKLE.get(), Tags.Items.INGOTS_IRON, "has_iron_ingot");
         sickle(output, ModRegistries.GOLDEN_SICKLE.get(), Tags.Items.INGOTS_GOLD, "has_gold_ingot");
@@ -3649,9 +3650,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         pressOil(foodCore, "cooking_oil_harvestcraft", crops, 1, harvestCraftOil, 2);
         pressOil(noFoodCore, "cooking_oil_from_seeds", seeds, 4, OilPressing.COOKING_OIL.get(), 1);
         pressOil(foodCore, "cooking_oil_from_seeds_harvestcraft", seeds, 4, harvestCraftOil, 1);
-        // Olives grow on HarvestCraft 2 Trees' olive trees.
-        pressOil(output.withConditions(new ModLoadedCondition(HarvestCraftCompat.TREES)), "olive_oil",
-                Ingredient.of(ModTags.Items.crop("olive")), 1, OilPressing.OLIVE_OIL.get(), 2);
+        // Olives grow in a Citrus Pot, or on HarvestCraft 2 Trees' olive trees.
+        pressOil(output, "olive_oil", Ingredient.of(ModTags.Items.crop("olive")), 1, OilPressing.OLIVE_OIL.get(), 2);
         // Sesame (HarvestCraft 2 Crops) into Food Extended's Sesame Oil, or else into cooking oil.
         Ingredient sesame = Ingredient.of(ModTags.Items.crop("sesameseeds"));
         pressOil(output.withConditions(new AndCondition(List.of(cropsLoaded, foodExtendedLoaded))), "sesame_oil_harvestcraft", sesame, 1,

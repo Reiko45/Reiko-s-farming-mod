@@ -1,7 +1,8 @@
-// 1.21.1	2026-12-14T14:55:58.634385657	Global Loot Modifiers : reikosfarming
-8486fb09a7419eda194914b62e745bc250a6cb34 data/neoforge/loot_modifiers/global_loot_modifiers.json
+// 1.21.1	2026-12-14T16:20:33.042104566	Global Loot Modifiers : reikosfarming
+2a38e16ed48289a3e0f97d9eb20ceee80bb9924a data/neoforge/loot_modifiers/global_loot_modifiers.json
 62c7ebbf88b9097d812700258e5fa1bddbb83217 data/reikosfarming/loot_modifiers/crop_quality.json
 3fcfb32eaae75a4c79393845120ca7fb006ff4f3 data/reikosfarming/loot_modifiers/earthworms.json
+8c6be9b13558b1307a167f4eefdcedd93cb00647 data/reikosfarming/loot_modifiers/wild_chickpeas_and_garlic.json
 90aad8d6490a8b597c0c95712448e2430477f740 data/reikosfarming/loot_modifiers/wild_corn.json
 4ea86d28d9c265d909d5d3acc0151249e73bdcf8 data/reikosfarming/loot_modifiers/wild_cut_flower_seeds.json
 b79ad41074d5982ac21c4a5d868e3954832a0706 data/reikosfarming/loot_modifiers/wild_dye_seeds.json

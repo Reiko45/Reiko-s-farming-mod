@@ -13,9 +13,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
 /**
- * What grows in a Citrus Pot: nothing yet, or a lemon, lime, orange or grapefruit tree.
+ * What grows in a Citrus Pot: nothing yet, or a lemon, lime, orange or grapefruit tree, or a little olive tree (not a citrus,
+ * but just as happy in a pot) for Olive Tapenade and Olive Oil.
  *
- * <p>HarvestCraft 2 Trees grows the same four on full-size trees. When it's installed (and the integration is on), a potted
+ * <p>HarvestCraft 2 Trees grows the same five on full-size trees. When it's installed (and the integration is on), a potted
  * tree gives its fruit instead of this mod's, so there's only one lemon in the game and every HarvestCraft recipe takes it.
  */
 public enum CitrusKind implements StringRepresentable {
@@ -23,11 +24,12 @@ public enum CitrusKind implements StringRepresentable {
     LEMON("lemon"),
     LIME("lime"),
     ORANGE("orange"),
-    GRAPEFRUIT("grapefruit");
+    GRAPEFRUIT("grapefruit"),
+    OLIVE("olive");
 
     public static final Codec<CitrusKind> CODEC = StringRepresentable.fromEnum(CitrusKind::values);
-    /** The four trees. */
-    public static final CitrusKind[] TREES = {LEMON, LIME, ORANGE, GRAPEFRUIT};
+    /** The trees: the four citrus and the olive. */
+    public static final CitrusKind[] TREES = {LEMON, LIME, ORANGE, GRAPEFRUIT, OLIVE};
 
     private final String name;
 
@@ -50,9 +52,17 @@ public enum CitrusKind implements StringRepresentable {
         return GreenhouseFruits.SEEDLINGS.get(this).get();
     }
 
-    /** Any mod's fruit of this tree ({@code c:fruits/<name>}): planting one in an empty pot sows its pips. */
+    /**
+     * Any mod's fruit of this tree ({@code c:fruits/<name>}; for olives {@code c:crops/olive}, where HarvestCraft files them):
+     * planting one in an empty pot sows its pips.
+     */
     public TagKey<Item> fruitTag() {
-        return ModTags.Items.fruit(name);
+        return isCitrus() ? ModTags.Items.fruit(name) : ModTags.Items.crop(name);
+    }
+
+    /** Whether this is a citrus tree: its blossom makes Citrus Blossom Honey. Not the olive, nor an empty pot. */
+    public boolean isCitrus() {
+        return this != NONE && this != OLIVE;
     }
 
     /** Whether HarvestCraft 2 Trees' citrus takes the place of this mod's. */

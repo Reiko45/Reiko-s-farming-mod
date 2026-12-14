@@ -7,7 +7,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
-/** A lemon, lime, orange or grapefruit seedling: it plants only in a Citrus Pot, and says so. */
+/** A lemon, lime, orange, grapefruit or olive seedling: it plants only in a Citrus Pot, and says so. */
 public class CitrusSeedlingItem extends Item {
     public CitrusSeedlingItem(Properties properties) {
         super(properties);

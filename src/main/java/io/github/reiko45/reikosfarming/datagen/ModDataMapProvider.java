@@ -173,6 +173,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(Sunflowers.SUNFLOWER_SEEDS, new Compostable(0.3F), false);
         compostables.add(Sunflowers.ROASTED_SUNFLOWER_SEEDS, new Compostable(0.3F), false);
         compostables.add(Peanuts.PEANUT, new Compostable(0.65F), false);
+        io.github.reiko45.reikosfarming.spread.Spreads.CROPS.forEach(crop -> compostables.add(crop, new Compostable(0.65F), false));
         compostables.add(Peanuts.ROASTED_PEANUTS, new Compostable(0.65F), false);
         compostables.add(Peanuts.TRAIL_MIX, new Compostable(0.85F), false);
         // Wildflowers like vanilla flowers, seed mixes like seeds; strawberries and citrus like berries and apples, a

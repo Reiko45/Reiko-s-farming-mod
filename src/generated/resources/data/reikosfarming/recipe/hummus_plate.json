@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "reikosfarming:hummus"
+    },
+    {
+      "tag": "reikosfarming:dipping_breads"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:hummus_plate"
+  }
+}

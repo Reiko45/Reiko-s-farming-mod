@@ -1,0 +1,15 @@
+{
+  "values": [
+    "#reikosfarming:proofable",
+    "reikosfarming:puff_pastry",
+    "reikosfarming:batter",
+    {
+      "id": "#c:batter",
+      "required": false
+    },
+    "reikosfarming:raw_cheese_pizza",
+    "reikosfarming:raw_mushroom_pizza",
+    "reikosfarming:raw_sausage_pizza",
+    "reikosfarming:raw_hot_pepper_pizza"
+  ]
+}

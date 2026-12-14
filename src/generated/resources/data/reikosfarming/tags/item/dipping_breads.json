@@ -1,0 +1,12 @@
+{
+  "values": [
+    "reikosfarming:pita",
+    "reikosfarming:flatbread",
+    "reikosfarming:barley_flatbread",
+    "reikosfarming:naan",
+    {
+      "id": "pamhc2foodextended:naanitem",
+      "required": false
+    }
+  ]
+}

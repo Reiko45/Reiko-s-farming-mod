@@ -62,6 +62,7 @@ import io.github.reiko45.reikosfarming.breadbox.BreadBoxes;
 import io.github.reiko45.reikosfarming.pastry.Pastries;
 import io.github.reiko45.reikosfarming.sandwich.Sandwiches;
 import io.github.reiko45.reikosfarming.toast.Toasting;
+import io.github.reiko45.reikosfarming.spread.Spreads;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import com.google.common.collect.ImmutableSet;
@@ -853,6 +854,9 @@ public final class ModRegistries {
         items.addAll(afterSourdough, Pastries.GOODS);
         items.addAll(afterSourdough + Pastries.GOODS.size(), Toasting.GOODS);
         items.add(afterSourdough + Pastries.GOODS.size() + Toasting.GOODS.size(), Sandwiches.SANDWICH);
+        // Chickpeas and garlic at the end with the other crops, and the spreads and what's made with them right after the sandwich.
+        items.addAll(Spreads.CROPS);
+        items.addAll(items.indexOf(Sandwiches.SANDWICH) + 1, Spreads.GOODS);
         items.removeIf(item -> Pastries.hiddenFromTab(item.get()));
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
@@ -983,6 +987,7 @@ public final class ModRegistries {
         Pastries.bootstrap();
         Toasting.register(modEventBus);
         Sandwiches.bootstrap();
+        Spreads.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

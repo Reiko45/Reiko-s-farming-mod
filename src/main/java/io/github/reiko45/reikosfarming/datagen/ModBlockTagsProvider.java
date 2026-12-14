@@ -105,6 +105,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
     protected void addTags(HolderLookup.Provider provider) {
         // The Stone Hearth Oven and the Bread Boxes.
         BreadTags.blocks(this::tag);
+        SpreadData.blocks(this::tag);
         // The hybrid crops are ordinary crops, so everything that works on #minecraft:crops works on
         // them: right-click harvest, sickles, the Auto-Harvester, watering, quality, diseases, bees.
         var crops = tag(BlockTags.CROPS);

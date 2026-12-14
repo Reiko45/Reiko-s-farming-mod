@@ -90,6 +90,10 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(GrainSpirits.WILD_SORGHUM_BIOMES).addTag(BiomeTags.IS_SAVANNA);
         // Wild peanuts in the grass of jungles and savannas, warm lands like the ones they first grew in.
         tag(Peanuts.WILD_PEANUT_BIOMES).addTag(BiomeTags.IS_JUNGLE).addTag(BiomeTags.IS_SAVANNA);
+        // Chickpeas grow wild on savannas, and garlic in woods.
+        tag(io.github.reiko45.reikosfarming.spread.SpreadCrop.CHICKPEA.wildBiomes()).addTag(BiomeTags.IS_SAVANNA);
+        tag(io.github.reiko45.reikosfarming.spread.SpreadCrop.GARLIC.wildBiomes()).add(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST,
+                Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.FLOWER_FOREST);
         // The wildflowers: clover and buckwheat in the plains, lavender on meadows and in cherry groves, heather on the moors of
         // windswept hills and taigas, fireweed in the cool woods of taigas and windswept forests. Wild strawberries in woods,
         // flower forests and meadows.

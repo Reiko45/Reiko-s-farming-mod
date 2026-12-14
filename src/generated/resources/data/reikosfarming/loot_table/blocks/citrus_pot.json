@@ -75,6 +75,19 @@
             }
           ],
           "name": "reikosfarming:grapefruit_seedling"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "reikosfarming:citrus_pot",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "tree": "olive"
+              }
+            }
+          ],
+          "name": "reikosfarming:olive_seedling"
         }
       ],
       "rolls": 1.0

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T15:45:05.447136438	Item Models: reikosfarming
+// 1.21.1	2026-12-14T16:20:33.028186788	Item Models: reikosfarming
 77b0d952b9e37523ab2c17a1009c01ad9a702051 assets/reikosfarming/models/item/abbey_yeast.json
 2c0e070912a7d1dc9b93a7010684f13d27601c3a assets/reikosfarming/models/item/absinthe.json
 d91b605b02723cdc58893d8a5541ba3a4482b38c assets/reikosfarming/models/item/absinthe_drip.json
@@ -422,7 +422,9 @@ b9801abbcde8b5d6ef904e569fc4024159448680 assets/reikosfarming/models/item/noodle
 6e834f3b899d0c26a2d3279fb56ad817fc3824a6 assets/reikosfarming/models/item/oil_cake.json
 1f1f5f042cfe72870115a476b03b77d68d6c89e1 assets/reikosfarming/models/item/okara.json
 1f8955f6a729e032069d644143c8adc06707d1cd assets/reikosfarming/models/item/old_fashioned.json
+5cf84bfdb7e64f330f99a2859d81adcabae895f4 assets/reikosfarming/models/item/olive.json
 04f99aefc70ac62fdf9cfc289b0aa2443578e9c5 assets/reikosfarming/models/item/olive_oil.json
+76a739c4a5796f88eefc26691605b6615332d71a assets/reikosfarming/models/item/olive_seedling.json
 46e17e1e2a20d43685f40572bcb07f0b75ebe5ff assets/reikosfarming/models/item/orange.json
 eb5bd0b7ef235dbbfa797d7dcddf310f5ed90033 assets/reikosfarming/models/item/orange_seedling.json
 8ea56334e2b355796f33c745896c82d3906d863d assets/reikosfarming/models/item/orange_wine.json

@@ -1,5 +1,7 @@
 {
   "values": [
+    "reikosfarming:chickpea_crop",
+    "reikosfarming:garlic_crop",
     "reikosfarming:sunroot_crop",
     "reikosfarming:shiny_sunroot_crop",
     "reikosfarming:butterspud_crop",

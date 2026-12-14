@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:foods/bread",
+    {
+      "id": "pamhc2foodextended:garlicbreaditem",
+      "required": false
+    }
+  ]
+}

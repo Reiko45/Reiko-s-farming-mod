@@ -107,6 +107,11 @@ src/main/java/io/github/reiko45/reikosfarming/
                               (client/ToasterRackRenderer.java leans the bread on the rack's wires)
   sandwich/                   the Sandwich Board and the Sandwich item; SandwichContents.java is what a sandwich
                               holds, what it's called and how filling it is (client/KitchenClient.java tints it)
+  spread/                     chickpeas and garlic, wild ones from grass, hummus, garlic butter, olive tapenade
+                              and what goes on bread with them
+  bakebook/                   BakingBook.java, the Almanac's baking chapter read from the recipes and sorted by
+                              the reikosfarming:baking_book/<section> tags (brewbook/IngredientNames.java names
+                              the ingredients for it and the brewing chapter)
   mill/                       the Windmill, the Water Wheel, Mill Shafts and the Grain Mill, its milling recipe
                               type and Flour; MillPower.java finds what turns a mill or press
                               (client/WindmillRenderer.java and WaterWheelRenderer.java turn the sails and wheel)
@@ -943,6 +948,26 @@ A wooden board with a handle, to build sandwiches on layer by layer.
 - Broken, the board drops what's on it.
 - Recipe: a wooden slab and a stick (`#S`).
 
+### Spreads and dips
+
+Something to go with bread and toast: hummus, garlic butter, herb butter and olive tapenade.
+
+- **Chickpeas** and **Garlic** are crops: plant them on farmland like potatoes. Wild ones drop from
+  grass, chickpeas on savannas and garlic in forests (`wildChickpeaGarlicChance`, 0.03), and
+  wandering traders sell them. Chickpeas are a legume for [crop rotation](#crop-rotation).
+  **Olives** grow on an olive tree in a [Citrus Pot](#greenhouse-fruit-strawberries-melons-and-citrus).
+- **Hummus** (`c:crops/chickpea` x2, garlic, lemon and cooking oil, makes 3), **Garlic Butter**
+  (butter and garlic), **Olive Tapenade** (3 olives, garlic and cooking oil, makes 2) and the
+  [Herb Butter](#window-boxes-planters-and-kitchen-herbs) are `reikosfarming:spreads`. Garlic
+  and herb butter count as butter (`c:butter`) in other recipes.
+- On bread: **Hummus Toast** and **Tapenade Toast** (toast and the spread), a **Hummus Plate**
+  (hummus and a flatbread: pita, flatbread, barley flatbread or naan, `reikosfarming:dipping_breads`)
+  and **Garlic Bread**, baked in the Bakery Oven from a loaf, baguette or stale bread with garlic
+  butter (makes 2). Hummus and tapenade go in sandwiches; spreads go on Pantry Shelves.
+- With HarvestCraft 2, its chickpeas and garlic grow and drop instead of this mod's (its wild
+  seeds come from the grass), and Food Extended's Hummus and Garlic Bread are made instead of ours
+  (the hummus by this mod's recipe too, without a cutting board).
+
 ### Milking Machine
 
 A steel milk pail with a pulsator, a hose and four teat cups, that milks a pen of cows and goats by
@@ -1037,7 +1062,7 @@ A wooden screw press that squeezes sunflowers, nuts and seeds into cooking oil, 
     (`reikosfarming:oil_crops`), into 2 Cooking Oil;
   - 4 small seeds (wheat, pumpkin, melon, beetroot, flax or cotton, `reikosfarming:oil_seeds`)
     into 1 Cooking Oil;
-  - with HarvestCraft 2 Trees, olives into 2 Olive Oil;
+  - olives (from a Citrus Pot, or HarvestCraft 2 Trees' olive trees) into 2 Olive Oil;
   - with HarvestCraft 2 Crops, sesame seeds into 2 oil: Food Extended's Sesame Oil when it's
     there, otherwise Cooking Oil.
 - With HarvestCraft 2 Food Core the press makes HarvestCraft's own Cooking Oil, so it goes straight
@@ -1511,6 +1536,24 @@ click a kind in its contents.
 - An ingredient that can be several things is named by its tag: "Fruit", "Sugar or Raisins". A
   data pack names its own tags with a `tag.item.<namespace>.<path>` key in a language file.
 
+#### Baking
+
+The **Baking** chapter, after Brewing, does the same for everything from the ovens: loaves, other
+breads, pastries and cakes, pies, pizzas, toast and sandwiches, spreads and dips, and the doughs
+that go in. The title page shows how many there are; click it to jump there, then click a kind in
+its contents.
+
+- Each bake has a line for every way it's made: the Bakery Oven (what goes in and how many come
+  out), the Stone Hearth Oven (and how hot it must be), the Toaster Rack, the crafting grid, a
+  Sourdough Starter or the Sandwich Board, and a reminder to let dough rise in a Proofing Basket.
+- It's read from the recipes too, so HarvestCraft's bakeware recipes and other mods' breads, pies
+  and cookies show up by themselves. Where something goes is decided by the item tags
+  `reikosfarming:baking_book/<section>` (`loaves`, `breads`, `pastries`, `pies`, `pizzas`, `toast`,
+  `spreads`, `doughs`, `other`), which take in `c:bread`, `c:foods/bread`, `c:foods/pie` and
+  `c:foods/cookie`; a data pack can add to them. Anything an oven or the Toaster Rack makes that's
+  in none of them goes under **Other bakes**, and a recipe of another mod's kind names the block it
+  shows in recipe viewers.
+
 #### Farm Ledger
 
 A book that keeps itself: every crop you pick, every egg, bucket of milk, tuft of wool and bottle
@@ -1720,13 +1763,13 @@ biomes. Right-click a growing plant with an empty hand to see how it's getting o
   strawberries grow in forests and meadows.
 - **Melons and cantaloupes** climb the Grape Trellis: right-click one with melon or **Cantaloupe
   Seeds**. A ripe vine gives 3 to 5 melon slices or 2 to 3 cantaloupes, which give their seeds.
-- **Citrus**: a **Citrus Pot** (terracotta round some dirt) takes a **Lemon**, **Lime**, **Orange** or
-  **Grapefruit Seedling**, or the fruit itself. The dwarf tree grows (`citrusGrowthChance`), blossoms
+- **Citrus**: a **Citrus Pot** (terracotta round some dirt) takes a **Lemon**, **Lime**, **Orange**,
+  **Grapefruit** or **Olive Seedling**, or the fruit itself. The dwarf tree grows (`citrusGrowthChance`), blossoms
   (bees feed on it, for Citrus Blossom Honey) and fruits; picked, it gives 2 to 4 and fruits again.
   Breaking the pot gives the seedling back.
 - Wandering traders sell runners, cantaloupe seeds and seedlings. With HarvestCraft 2, its
-  strawberries, cantaloupes and (with Trees) citrus fruit are picked instead of this mod's; lemons
-  and limes of either mod go in cocktails.
+  strawberries, cantaloupes and (with Trees) citrus fruit and olives are picked instead of this mod's;
+  lemons and limes of either mod go in cocktails, and olives of either into olive oil and tapenade.
 
 ### Window boxes, planters and kitchen herbs
 
