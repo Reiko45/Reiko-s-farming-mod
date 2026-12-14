@@ -288,7 +288,8 @@ public class HearthOvenBlockEntity extends BlockEntity {
             }
             progress[spot]++;
             if (progress[spot] >= recipe.time()) {
-                ItemStack result = recipe.assemble(new SingleRecipeInput(stack), level.registryAccess());
+                ItemStack result = io.github.reiko45.reikosfarming.pie.PieFillings.baked(
+                        recipe.assemble(new SingleRecipeInput(stack), level.registryAccess()), List.of(stack));
                 // Loaves from proofed dough come out bronze, silver or gold like the Bakery Oven's, with searing counting as roaring.
                 float heatFraction = Math.min(1.0F, heat / (float) HeatLevel.SEARING.min());
                 result = BreadQuality.bake(result, BreadQuality.judge(List.of(stack), heatFraction));

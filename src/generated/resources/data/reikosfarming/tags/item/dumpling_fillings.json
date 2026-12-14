@@ -1,0 +1,12 @@
+{
+  "values": [
+    "minecraft:cod",
+    "minecraft:salmon",
+    "#c:foods/raw_meat",
+    {
+      "id": "#c:groundmeats",
+      "required": false
+    },
+    "#c:mushrooms"
+  ]
+}

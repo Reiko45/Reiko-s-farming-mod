@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:hearth_baking",
+  "ingredient": {
+    "item": "reikosfarming:soda_bread_dough"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:soda_bread"
+  }
+}

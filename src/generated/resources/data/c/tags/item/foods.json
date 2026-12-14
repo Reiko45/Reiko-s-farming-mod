@@ -80,6 +80,23 @@
     "reikosfarming:croutons",
     "reikosfarming:bread_salad",
     "reikosfarming:bread_pudding",
-    "reikosfarming:schnitzel"
+    "reikosfarming:schnitzel",
+    "reikosfarming:corn_tortilla",
+    "reikosfarming:flour_tortilla",
+    "reikosfarming:taco",
+    "reikosfarming:burrito",
+    "reikosfarming:quesadilla",
+    "reikosfarming:steamed_bun",
+    "reikosfarming:pork_bun",
+    "reikosfarming:dumplings",
+    "reikosfarming:tamale",
+    "reikosfarming:challah",
+    "reikosfarming:soda_bread",
+    "reikosfarming:soda_farl",
+    "reikosfarming:honey_cornbread",
+    "reikosfarming:jalapeno_cornbread",
+    "reikosfarming:corn_muffin",
+    "reikosfarming:johnnycake",
+    "reikosfarming:crumpet"
   ]
 }
