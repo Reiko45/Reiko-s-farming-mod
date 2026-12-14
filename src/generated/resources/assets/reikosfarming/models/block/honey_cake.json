@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cake",
+  "textures": {
+    "bottom": "reikosfarming:block/honey_cake_bottom",
+    "particle": "reikosfarming:block/honey_cake_side",
+    "side": "reikosfarming:block/honey_cake_side",
+    "top": "reikosfarming:block/honey_cake_top"
+  }
+}

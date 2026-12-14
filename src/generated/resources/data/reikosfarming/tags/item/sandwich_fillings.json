@@ -1,0 +1,39 @@
+{
+  "values": [
+    "#c:cheese",
+    "#reikosfarming:sandwich_meats",
+    "#c:foods/cooked_fish",
+    "#c:foods/vegetable",
+    "#c:vegetables",
+    "#c:mushrooms",
+    "#c:herbs",
+    "#reikosfarming:sandwich_lettuce",
+    "#reikosfarming:sandwich_tomatoes",
+    "reikosfarming:pickles",
+    "reikosfarming:pickled_beets",
+    "reikosfarming:sauerkraut",
+    "reikosfarming:kimchi",
+    "reikosfarming:firm_tofu",
+    "reikosfarming:fried_tofu",
+    {
+      "id": "#c:cookedfish",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:picklesitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pickledonionsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:friedeggitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:boiledeggitem",
+      "required": false
+    }
+  ]
+}

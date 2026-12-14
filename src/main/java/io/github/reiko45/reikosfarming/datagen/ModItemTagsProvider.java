@@ -21,6 +21,7 @@ import io.github.reiko45.reikosfarming.dog.FarmDogs;
 import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.cane.CanePressing;
 import io.github.reiko45.reikosfarming.pasta.PastaMaking;
+import io.github.reiko45.reikosfarming.breadbox.BreadBoxes;
 import io.github.reiko45.reikosfarming.bakery.Bakery;
 import io.github.reiko45.reikosfarming.oil.OilPressing;
 import io.github.reiko45.reikosfarming.tea.BushKind;
@@ -66,6 +67,9 @@ import io.github.reiko45.reikosfarming.cooking.HybridDishes;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.sourdough.Sourdough;
+import io.github.reiko45.reikosfarming.pastry.Pastries;
+import io.github.reiko45.reikosfarming.sandwich.Sandwiches;
+import io.github.reiko45.reikosfarming.toast.Toasting;
 import io.github.reiko45.reikosfarming.dairy.CulturedDairy;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
@@ -774,6 +778,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         hempAndBamboo();
         culturedDairyAndSourdough();
         proofing();
+        pastriesToastAndSandwiches();
         fishFarming();
         butchery();
         sewing();
@@ -1445,6 +1450,55 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
     private void proofing() {
         // The Stone Hearth Oven's shaped doughs rise in a basket too: a boule is what a banneton is for.
         tag(Proofing.PROOFABLE).addTag(ModTags.Items.DOUGH).add(Sourdough.LEVAIN.get(), Hearth.HERB_DOUGH.get(), Hearth.BOULE_DOUGH.get());
+    }
+
+    /**
+     * Pastries, toast and sandwiches: what fills a danish and spreads on toast (jams and jellies), the loaves a Toaster Rack
+     * toasts, toast in HarvestCraft's {@code c:toast} (so its jelly toasts and toast dishes take it), what burns, what a sandwich
+     * is made on and filled with (cheese, cooked meat and fish, vegetables, mushrooms, pickles, herbs, tofu and eggs, this mod's
+     * and HarvestCraft's), and the new foods in NeoForge's food tags.
+     */
+    private void pastriesToastAndSandwiches() {
+        tag(Pastries.DANISH_FILLINGS).addTag(Canning.JAMS_TAG).addTag(Canning.C_JELLIES);
+        tag(Toasting.TOAST_SPREADS).addTag(Canning.JAMS_TAG).addTag(Canning.C_JELLIES);
+        // Stale bread toasts as well as fresh, and toast is dry already: it doesn't go stale.
+        tag(Toasting.TOASTABLE_BREADS).add(Items.BREAD).addTag(common("bread")).add(BreadBoxes.STALE_BREAD.get());
+        tag(Toasting.C_TOAST).add(Toasting.TOAST.get());
+        tag(Toasting.BURNS_ON_RACK).addTag(Toasting.C_TOAST);
+        tag(BreadBoxes.NEVER_STALE).addTag(Toasting.C_TOAST);
+
+        tag(Sandwiches.BREADS).add(Items.BREAD).addTag(common("bread")).addTag(Toasting.C_TOAST)
+                .add(Sourdough.BAGEL.get(), Pastries.CROISSANT.get())
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_EXTENDED, "croissantitem"));
+        var meats = tag(Sandwiches.MEATS).addTag(Tags.Items.FOODS_COOKED_MEAT);
+        for (String meat : List.of("cookedbeef", "cookedpork", "cookedchicken", "cookedmutton", "cookedrabbit", "cookedturkey",
+                "cookedgoose", "cookedquail", "sausage")) {
+            meats.addOptionalTag(common(meat).location());
+        }
+        tag(Sandwiches.BACON).add(Butchery.COOKED_BACON.get(), Butchery.SMOKED_BACON.get());
+        tag(Sandwiches.LETTUCE).addOptionalTag(common("crops/lettuce").location()).addOptionalTag(common("vegetables/lettuce").location());
+        tag(Sandwiches.TOMATOES).addOptionalTag(common("crops/tomato").location()).addOptionalTag(common("vegetables/tomato").location());
+        var fillings = tag(Sandwiches.FILLINGS);
+        fillings.addTag(ModTags.Items.CHEESE).addTag(Sandwiches.MEATS).addTag(Tags.Items.FOODS_COOKED_FISH)
+                .addTag(Tags.Items.FOODS_VEGETABLE).addTag(ModTags.Items.VEGETABLES).addTag(Tags.Items.MUSHROOMS)
+                .addTag(common("herbs")).addTag(Sandwiches.LETTUCE).addTag(Sandwiches.TOMATOES);
+        fillings.add(Fermentation.PICKLES.get(), Fermentation.PICKLED_BEETS.get(), Fermentation.SAUERKRAUT.get(), Fermentation.KIMCHI.get(),
+                SoyFoods.FIRM_TOFU.get(), SoyFoods.FRIED_TOFU.get());
+        fillings.addOptionalTag(common("cookedfish").location())
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_EXTENDED, "picklesitem"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_EXTENDED, "pickledonionsitem"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_CORE, "friedeggitem"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.FOOD_CORE, "boiledeggitem"));
+
+        tag(Tags.Items.FOODS_BREAD).add(Toasting.TOAST.get(), Pastries.BANANA_BREAD.get());
+        var foods = tag(Tags.Items.FOODS).add(Sandwiches.SANDWICH.get(), Pastries.HONEY_CAKE_ITEM.get());
+        for (var item : Pastries.GOODS) {
+            if (item != Pastries.PUFF_PASTRY && item != Pastries.HONEY_CAKE_ITEM) {
+                foods.add(item.get());
+            }
+        }
+        Toasting.GOODS.forEach(item -> foods.add(item.get()));
+        tag(Pantry.PANTRY_GOODS).add(Pastries.HONEY_CAKE_ITEM.get());
     }
 
     /** Hemp, canvas, and bamboo shoots and their dishes. */

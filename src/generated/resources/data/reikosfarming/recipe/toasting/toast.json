@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "pamhc2foodcore"
+      }
+    }
+  ],
+  "type": "reikosfarming:toasting",
+  "category": "food",
+  "cookingtime": 300,
+  "experience": 0.0,
+  "ingredient": {
+    "tag": "reikosfarming:toastable_breads"
+  },
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:toast"
+  }
+}

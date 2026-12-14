@@ -1,0 +1,22 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:batter"
+    },
+    {
+      "tag": "c:batter"
+    },
+    {
+      "tag": "reikosfarming:honey_bottles"
+    },
+    {
+      "tag": "c:eggs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:honey_cake"
+  },
+  "time": 1200
+}

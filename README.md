@@ -102,6 +102,11 @@ src/main/java/io/github/reiko45/reikosfarming/
                               lifecycle), Levain and the sourdough loaves, bagels and pretzels
   proofing/                   the Proofing Basket and the proof on risen dough; BreadQuality.java judges a
                               batch's bronze, silver or gold from proofing, ingredients and oven heat
+  pastry/                     Puff Pastry, croissants, danishes, cinnamon rolls, banana bread and the Honey Cake
+  toast/                      the Toaster Rack, its toasting recipe type, toast and its toppings
+                              (client/ToasterRackRenderer.java leans the bread on the rack's wires)
+  sandwich/                   the Sandwich Board and the Sandwich item; SandwichContents.java is what a sandwich
+                              holds, what it's called and how filling it is (client/KitchenClient.java tints it)
   mill/                       the Windmill, the Water Wheel, Mill Shafts and the Grain Mill, its milling recipe
                               type and Flour; MillPower.java finds what turns a mill or press
                               (client/WindmillRenderer.java and WaterWheelRenderer.java turn the sails and wheel)
@@ -844,6 +849,67 @@ Dough rises before baking, and bread comes out bronze, silver or gold.
   for oven heat (+1 hot, +2 roaring). Loaves a Stone Hearth Oven bakes from dough earn the same
   (+1 for a hot dome, +2 searing), and its Herb and Boule Dough rise in a basket too. 1 point is
   bronze, 3 silver, 4 gold. Better bread fills more, like quality crops. Cakes and batter bake plain.
+
+### Pastries and sweet breads
+
+Baked in the Bakery Oven, two or four to a batch.
+
+- **Puff Pastry**: dough folded round two butters (`c:dough` and `c:butter`, shapeless), two at a
+  time. It bakes with an egg into **Croissants**, with chocolate into **Chocolate Croissants**,
+  with jam or jelly and sugar into **Fruit Danishes**, and with cheese and sugar into **Cheese
+  Danishes**.
+- **Cinnamon Rolls**: dough, butter, ground cinnamon and sugar, four to a batch.
+- **Banana Bread**: batter, two bananas and sugar. Bananas come from HarvestCraft Trees
+  (`c:crops/banana`), so without it Banana Bread stays out of the creative tab.
+- **Honey Cake**: two batters, a honey bottle and an egg, baked into a cake you set down and eat a
+  slice at a time, like a vanilla cake (seven slices, 3 food each; candles don't go on it). The
+  honey bottle comes back.
+- With HarvestCraft Food Extended the oven bakes its Croissant, Cheese Danish and Cinnamon Roll
+  instead, for its recipes that use them.
+- All of them sit on Pantry Shelves, and they're in `c:foods` (the banana bread in `c:foods/bread`).
+
+### Toaster Rack and toast
+
+An iron plate with four wire racks leaning together, for toasting bread over a fire.
+
+- Set it on a lit campfire, a lit furnace, smoker or blast furnace, a Bakery Oven, a Canning Stove,
+  a Charcoal Brazier, fire, magma or lava (`reikosfarming:toaster_heat_sources`; a brazier toasts
+  faster).
+  Right-click with bread to lean a loaf on a side, four at a time; each loaf toasts into two slices
+  of **Toast** in 15 seconds. Right-click with an empty hand to take the toast off (sneak to take
+  everything off), or to see how long is left.
+- Toast left on over the fire for 30 seconds more (`toastBurnTime`, 0 = never) turns to **Burnt
+  Toast**. With no fire below, nothing toasts and nothing burns.
+- Anything in `c:bread` toasts (`reikosfarming:toastable_breads`), so sourdough and HarvestCraft's
+  breads do too. Toasting is the `reikosfarming:toasting` recipe type, for data packs.
+- A sandwich leaned on the rack toasts in 10 seconds, keeping its fillings.
+- Toast (`c:toast`) is spread with butter for **Buttered Toast**, jam or jelly for **Jam Toast**,
+  a honey bottle for **Honey Toast**, or butter, ground cinnamon and sugar for **Cinnamon Toast**.
+  With HarvestCraft Food Core the rack makes its Toast, and with Food Extended the cinnamon toast is
+  its own.
+- Hoppers lean bread on empty sides and take toast off; comparators read how much is done.
+- Recipe: two iron bars over an iron nugget, an iron ingot and a nugget (`B B` / `NIN`).
+
+### Sandwich Board and sandwiches
+
+A wooden board with a handle, to build sandwiches on layer by layer.
+
+- Right-click with bread (`reikosfarming:sandwich_breads`: bread, toast, bagels, croissants,
+  sourdough and HarvestCraft's breads) to start one, then with up to six fillings
+  (`reikosfarming:sandwich_fillings`): cheese, cooked or smoked meat, bacon, sausage, cooked fish,
+  vegetables, mushrooms, herbs, pickles, sauerkraut, kimchi, tofu, and HarvestCraft's fried and
+  boiled eggs. Right-click with an
+  empty hand to close it and take the **Sandwich**; sneak to take the top layer back off.
+- A sandwich keeps what went in it, shown in its tooltip, and takes on its fillings' colours. It
+  fills as much as its bread and fillings together, one more for each different filling (up to
+  three more) and one more for being toasted (20 at most), and brings along any effects its
+  fillings have. The more in it, the longer it takes to eat.
+- It's named for what's in it: "Aged Cheese and Smoked Ham Sandwich", a **Stacked Sandwich** with
+  three or more fillings, a **BLT** (bacon, lettuce and tomato, from HarvestCraft Crops), and
+  toasted on the Toaster Rack or made on toast, a **Grilled Cheese**, a **Club Sandwich** (three or
+  more fillings, one of them meat) or a "Toasted ..." one.
+- Broken, the board drops what's on it.
+- Recipe: a wooden slab and a stick (`#S`).
 
 ### Milking Machine
 

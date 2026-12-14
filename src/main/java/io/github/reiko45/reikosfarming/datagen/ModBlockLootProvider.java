@@ -246,6 +246,11 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // The Pasta Maker and the Bakery Oven drop themselves and spill what's in them (see their onRemove).
         dropSelf(PastaMaking.PASTA_MAKER.get());
         dropSelf(Bakery.BAKERY_OVEN.get());
+        // The Toaster Rack and Sandwich Board drop themselves and spill what's on them (see their onRemove). A Honey Cake, like a
+        // cake, drops nothing.
+        dropSelf(io.github.reiko45.reikosfarming.toast.Toasting.TOASTER_RACK.get());
+        dropSelf(io.github.reiko45.reikosfarming.sandwich.Sandwiches.SANDWICH_BOARD.get());
+        add(io.github.reiko45.reikosfarming.pastry.Pastries.HONEY_CAKE.get(), noDrop());
         // A Sourdough Starter keeps how it's doing and its name; a dead one is cleaned out, leaving its glass jar.
         Block starter = Sourdough.STARTER.get();
         add(starter, LootTable.lootTable().withPool(applyExplosionCondition(starter, LootPool.lootPool()

@@ -572,6 +572,18 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
                 Blocks.FLOWERING_AZALEA, BambooGrove.BAMBOO_SHOOT_BLOCK.get());
         tag(io.github.reiko45.reikosfarming.planter.Planters.PLANTER_PLANTS);
         woodlot();
+        kitchen();
+    }
+
+    /**
+     * The Toaster Rack is iron, the Sandwich Board wood. A rack toasts over anything that boils a Sap Boiler (campfires, fire,
+     * magma, lava, a Charcoal Brazier) and over a lit furnace, smoker, Bakery Oven or Canning Stove.
+     */
+    private void kitchen() {
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(io.github.reiko45.reikosfarming.toast.Toasting.TOASTER_RACK.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(io.github.reiko45.reikosfarming.sandwich.Sandwiches.SANDWICH_BOARD.get());
+        tag(io.github.reiko45.reikosfarming.toast.Toasting.HEAT_SOURCES).addTag(MapleTapping.BOILER_HEAT_SOURCES)
+                .add(Blocks.FURNACE, Blocks.SMOKER, Blocks.BLAST_FURNACE, Bakery.BAKERY_OVEN.get(), Canning.CANNING_STOVE.get());
     }
 
     /**

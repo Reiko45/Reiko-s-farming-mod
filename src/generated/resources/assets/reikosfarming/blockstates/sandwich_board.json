@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/sandwich_board",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/sandwich_board"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/sandwich_board",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/sandwich_board",
+      "y": 270
+    }
+  }
+}
