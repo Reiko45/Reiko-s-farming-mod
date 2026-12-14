@@ -1,0 +1,26 @@
+package io.github.reiko45.reikosfarming.datagen;
+
+import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.hedge.Hedgerows;
+import io.github.reiko45.reikosfarming.sewing.Sewing;
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.TagsProvider;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+
+/** Damage type tags that belong to this mod. */
+public final class ModDamageTypeTagsProvider extends TagsProvider<DamageType> {
+    public ModDamageTypeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup, ExistingFileHelper existingFiles) {
+        super(output, Registries.DAMAGE_TYPE, lookup, ReikosFarming.MOD_ID, existingFiles);
+    }
+
+    @Override
+    protected void addTags(HolderLookup.Provider provider) {
+        // What Farm Overalls keep off: a sweet berry bush's prickles and a thorny hedge's.
+        tag(Sewing.THORNY).add(DamageTypes.SWEET_BERRY_BUSH, Hedgerows.HEDGE_THORNS);
+    }
+}

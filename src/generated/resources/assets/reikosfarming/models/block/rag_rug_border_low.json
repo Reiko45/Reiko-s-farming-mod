@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#border",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#border",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            14.0,
+            16.0,
+            15.1
+          ]
+        },
+        "north": {
+          "texture": "#border",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            14.0,
+            16.0,
+            15.1
+          ]
+        },
+        "south": {
+          "texture": "#border",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            14.0,
+            16.0,
+            15.1
+          ]
+        },
+        "up": {
+          "texture": "#border",
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#border",
+          "tintindex": 1,
+          "uv": [
+            0.0,
+            14.0,
+            16.0,
+            15.1
+          ]
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1.1,
+        2
+      ]
+    }
+  ],
+  "textures": {
+    "border": "reikosfarming:block/rag_rug_border",
+    "particle": "reikosfarming:block/rag_rug_border"
+  }
+}

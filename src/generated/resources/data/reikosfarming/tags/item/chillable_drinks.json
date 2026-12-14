@@ -266,6 +266,7 @@
     "reikosfarming:filled_wine_glass",
     "reikosfarming:filled_shot_glass",
     "#c:drinks/soju",
-    "#reikosfarming:low_alcohol_drinks"
+    "#reikosfarming:low_alcohol_drinks",
+    "reikosfarming:elderflower_cordial"
   ]
 }

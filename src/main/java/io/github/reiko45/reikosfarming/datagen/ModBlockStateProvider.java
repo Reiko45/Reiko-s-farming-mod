@@ -1,5 +1,23 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import java.util.Set;
+
+import io.github.reiko45.reikosfarming.hedge.HedgeWhipBlock;
+
+import io.github.reiko45.reikosfarming.hedge.HedgeKind;
+
+import io.github.reiko45.reikosfarming.hedge.HedgeBlock;
+
+import io.github.reiko45.reikosfarming.sewing.RugBlock;
+
+import io.github.reiko45.reikosfarming.sewing.CurtainBlock;
+
+import io.github.reiko45.reikosfarming.sewing.QuiltBlock;
+
+import io.github.reiko45.reikosfarming.sewing.SewingTableBlock;
+
+import io.github.reiko45.reikosfarming.sewing.Sewing;
+
 import io.github.reiko45.reikosfarming.grainspirits.SorghumCropBlock;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushroom;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
@@ -464,6 +482,11 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         peanutCrop();
         waterTowerTank();
         waterTowerStand();
+        sewingTable();
+        quilts();
+        curtain();
+        ragRug();
+        hedgerows();
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),
@@ -4430,6 +4453,262 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                     .rotation().origin(8, 7, depth).axis(Direction.Axis.Z).angle(i == 0 ? 45.0F : -45.0F).end()
                     .allFaces((side, face) -> face.texture("#planks"))
                     .end();
+        }
+    }
+
+    // --- Sewing
+
+    /**
+     * The Sewing Table: an oak table on turned legs with a cast-iron treadle between them, and a black-and-gold sewing machine on
+     * top (its bed, pillar, arm, needle head and handwheel), a spool of red thread and a little pile of cloth. Faces north.
+     */
+    private void sewingTable() {
+        var model = models().getBuilder("sewing_table").parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", mcLoc("block/oak_planks"))
+                .texture("top", mcLoc("block/oak_planks"))
+                .texture("leg", mcLoc("block/stripped_oak_log"))
+                .texture("machine", modLoc("block/sewing_machine"))
+                .texture("thread", mcLoc("block/red_wool"))
+                .texture("cloth", mcLoc("block/light_blue_wool"));
+        float[][] wood = {
+                {0, 12, 0, 16, 15, 16},
+                {1, 0, 1, 3, 12, 3}, {13, 0, 1, 15, 12, 3}, {1, 0, 13, 3, 12, 15}, {13, 0, 13, 15, 12, 15},
+        };
+        for (float[] box : wood) {
+            spinningWheelBox(model, box, box[1] == 12 ? "#top" : "#leg");
+        }
+        float[][] machine = {
+                {3, 1, 4, 13, 1.5F, 12}, // the treadle
+                {2.5F, 0.5F, 7.5F, 13.5F, 1.5F, 8.5F}, // its rocking bar
+                {3.5F, 15, 5.5F, 13.5F, 16, 10.5F}, // the bed
+                {10.5F, 16, 6.5F, 13, 22, 9.5F}, // the pillar
+                {4, 21, 6.75F, 13, 24, 9.25F}, // the arm
+                {3.5F, 18.5F, 6.25F, 6.5F, 24.5F, 9.75F}, // the needle head
+                {13, 18.5F, 5.5F, 14, 24.5F, 11.5F}, // the handwheel
+                {4.75F, 16, 7.75F, 5.25F, 18.5F, 8.25F}, // the needle
+        };
+        for (float[] box : machine) {
+            spinningWheelBox(model, box, "#machine");
+        }
+        spinningWheelBox(model, new float[] {8.5F, 24, 7.25F, 10, 26, 8.75F}, "#thread");
+        spinningWheelBox(model, new float[] {1, 15, 10.5F, 3.5F, 16.5F, 14.5F}, "#cloth");
+        spinningWheelBox(model, new float[] {0.75F, 16.5F, 11, 3.25F, 17.25F, 14}, "#cloth");
+        getVariantBuilder(Sewing.SEWING_TABLE.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(model)
+                .rotationY(yRotation(state.getValue(SewingTableBlock.FACING)))
+                .build());
+        simpleBlockItem(Sewing.SEWING_TABLE.get(), model);
+    }
+
+    /**
+     * Quilts: folded in a neat pile, or spread over a bed's head or foot (lying on the mattress, 7 pixels below the quilt's own
+     * space, and hanging down its sides and foot). Each is drawn twice over: the whole pattern in the main colour (tint 0), and
+     * the trim patches over it (tint 1, cut out). Faces north, like the bed it lies on.
+     */
+    private void quilts() {
+        for (var quilt : Sewing.QUILT_BLOCKS) {
+            QuiltBlock block = quilt.get();
+            String name = quilt.getId().getPath();
+            String pattern = block.pattern().getSerializedName();
+            var folded = quiltModel(name + "_folded", pattern);
+            quiltLayers(folded, new float[] {2, 0, 3, 14, 5, 13}, Set.of(Direction.values()));
+            var foot = quiltModel(name + "_foot", pattern);
+            quiltLayers(foot, new float[] {0, -7, 0, 16, -6, 16}, Set.of(Direction.UP, Direction.DOWN));
+            quiltLayers(foot, new float[] {-0.5F, -12, 0, 0, -6, 16.5F}, Set.of(Direction.WEST, Direction.EAST, Direction.SOUTH));
+            quiltLayers(foot, new float[] {16, -12, 0, 16.5F, -6, 16.5F}, Set.of(Direction.EAST, Direction.WEST, Direction.SOUTH));
+            quiltLayers(foot, new float[] {0, -12, 16, 16, -6, 16.5F}, Set.of(Direction.SOUTH, Direction.NORTH));
+            var head = quiltModel(name + "_head", pattern);
+            quiltLayers(head, new float[] {0, -7, 8, 16, -6, 16}, Set.of(Direction.UP, Direction.DOWN, Direction.NORTH));
+            quiltLayers(head, new float[] {-0.5F, -12, 8, 0, -6, 16}, Set.of(Direction.WEST, Direction.EAST, Direction.NORTH));
+            quiltLayers(head, new float[] {16, -12, 8, 16.5F, -6, 16}, Set.of(Direction.EAST, Direction.WEST, Direction.NORTH));
+            getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder()
+                    .modelFile(switch (state.getValue(QuiltBlock.PART)) {
+                        case FOLDED -> folded;
+                        case HEAD -> head;
+                        case FOOT -> foot;
+                    })
+                    .rotationY(yRotation(state.getValue(QuiltBlock.FACING)))
+                    .build());
+        }
+    }
+
+    private BlockModelBuilder quiltModel(String name, String pattern) {
+        return models().getBuilder(name).parent(models().getExistingFile(mcLoc("block/block")))
+                .ao(false)
+                .renderType("cutout")
+                .texture("particle", modLoc("block/quilt_" + pattern + "_main"))
+                .texture("main", modLoc("block/quilt_" + pattern + "_main"))
+                .texture("trim", modLoc("block/quilt_" + pattern + "_trim"));
+    }
+
+    /**
+     * A box of quilt with faces on {@code sides}: the main colour, then the trim over it a hair bigger. Each face shows the part of
+     * the pattern that lies there (its x and z across the top, the edge of the pattern down the sides).
+     */
+    private static void quiltLayers(BlockModelBuilder model, float[] box, Set<Direction> sides) {
+        for (int layer = 0; layer < 2; layer++) {
+            float grow = layer * 0.02F;
+            int tint = layer;
+            String texture = layer == 0 ? "#main" : "#trim";
+            var element = model.element().from(box[0] - grow, box[1] - grow, box[2] - grow).to(box[3] + grow, box[4] + grow, box[5] + grow);
+            for (Direction side : sides) {
+                float[] uv = switch (side) {
+                    case UP, DOWN -> new float[] {clamp16(box[0]), clamp16(box[2]), clamp16(box[3]), clamp16(box[5])};
+                    case NORTH, SOUTH -> new float[] {clamp16(box[0]), 0, clamp16(box[3]), Math.max(1, Math.min(16, box[4] - box[1]))};
+                    default -> new float[] {clamp16(box[2]), 0, clamp16(box[5]), Math.max(1, Math.min(16, box[4] - box[1]))};
+                };
+                if (uv[0] == uv[2]) {
+                    uv[2] = Math.min(16, uv[0] + 1);
+                }
+                element.face(side).uvs(uv[0], uv[1], uv[2], uv[3]).texture(texture).tintindex(tint).end();
+            }
+            element.end();
+        }
+    }
+
+    private static float clamp16(float value) {
+        return Math.max(0, Math.min(16, value));
+    }
+
+    /**
+     * Curtains: closed, a panel of folds hanging at the back of its space; open, gathered in two bunches at the sides. The top one
+     * of a column hangs from a wooden rod with brass ends. Faces north (hanging against the south side).
+     */
+    private void curtain() {
+        BlockModelBuilder[][] models = new BlockModelBuilder[2][2];
+        for (int open = 0; open < 2; open++) {
+            for (int rod = 0; rod < 2; rod++) {
+                String name = "curtain" + (open == 1 ? "_open" : "_closed") + (rod == 1 ? "_top" : "");
+                var model = models().getBuilder(name).parent(models().getExistingFile(mcLoc("block/block")))
+                        .texture("particle", modLoc("block/curtain"))
+                        .texture("cloth", modLoc("block/curtain"))
+                        .texture("gathered", modLoc("block/curtain_gathered"))
+                        .texture("rod", modLoc("block/curtain_rod"));
+                float top = rod == 1 ? 14.5F : 16;
+                if (open == 0) {
+                    curtainBox(model, new float[] {0, 0, 14, 16, top, 15}, "#cloth", 0);
+                } else {
+                    curtainBox(model, new float[] {0, 0, 12.5F, 3.5F, top, 15.5F}, "#gathered", 0);
+                    curtainBox(model, new float[] {12.5F, 0, 12.5F, 16, top, 15.5F}, "#gathered", 0);
+                }
+                if (rod == 1) {
+                    curtainBox(model, new float[] {0, 14.5F, 14, 16, 15.5F, 15}, "#rod", -1);
+                    curtainBox(model, new float[] {0, 14, 13.5F, 1, 16, 15.5F}, "#rod", -1);
+                    curtainBox(model, new float[] {15, 14, 13.5F, 16, 16, 15.5F}, "#rod", -1);
+                }
+                models[open][rod] = model;
+            }
+        }
+        getVariantBuilder(Sewing.CURTAIN.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(models[state.getValue(CurtainBlock.OPEN) ? 1 : 0][state.getValue(CurtainBlock.SHAPE).hasRod() ? 1 : 0])
+                .rotationY(yRotation(state.getValue(CurtainBlock.FACING)))
+                .build(), CurtainBlock.POWERED);
+    }
+
+    private static void curtainBox(BlockModelBuilder model, float[] box, String texture, int tint) {
+        var element = model.element().from(box[0], box[1], box[2]).to(box[3], box[4], box[5]);
+        for (Direction side : Direction.values()) {
+            var face = element.face(side).texture(texture);
+            switch (side) {
+                case NORTH, SOUTH -> face.uvs(box[0], 16 - box[4], box[3], 16 - box[1]);
+                case EAST, WEST -> face.uvs(box[2], 16 - box[4], box[5], 16 - box[1]);
+                default -> face.uvs(box[0], box[2], box[3], box[5]);
+            }
+            if (tint >= 0) {
+                face.tintindex(tint);
+            }
+            face.end();
+        }
+        element.end();
+    }
+
+    /**
+     * A Rag Rug: a woven tile in the main colour (tint 0), and a braided border in the trim colour (tint 1) on each side that
+     * doesn't join another rug, a hair higher (north and south a hair more than east and west, so the corners don't flicker).
+     */
+    private void ragRug() {
+        var base = models().getBuilder("rag_rug").parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/rag_rug"))
+                .texture("rug", modLoc("block/rag_rug"));
+        base.element().from(0, 0, 0).to(16, 1, 16)
+                .face(Direction.UP).uvs(0, 0, 16, 16).texture("#rug").tintindex(0).end()
+                .face(Direction.DOWN).uvs(0, 0, 16, 16).texture("#rug").tintindex(0).cullface(Direction.DOWN).end()
+                .end();
+        var border = models().getBuilder("rag_rug_border").parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/rag_rug_border"))
+                .texture("border", modLoc("block/rag_rug_border"));
+        border.element().from(0, 0, 0).to(16, 1.2F, 2)
+                .allFaces((side, face) -> face.uvs(0, side == Direction.UP || side == Direction.DOWN ? 0 : 14, 16,
+                        side == Direction.UP || side == Direction.DOWN ? 2 : 15.2F).texture("#border").tintindex(1))
+                .end();
+        var borderLow = models().getBuilder("rag_rug_border_low").parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/rag_rug_border"))
+                .texture("border", modLoc("block/rag_rug_border"));
+        borderLow.element().from(0, 0, 0).to(16, 1.1F, 2)
+                .allFaces((side, face) -> face.uvs(0, side == Direction.UP || side == Direction.DOWN ? 0 : 14, 16,
+                        side == Direction.UP || side == Direction.DOWN ? 2 : 15.1F).texture("#border").tintindex(1))
+                .end();
+        var parts = getMultipartBuilder(Sewing.RUG.get()).part().modelFile(base).addModel().end();
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            parts.part().modelFile(side.getAxis() == Direction.Axis.Z ? border : borderLow).rotationY(yRotation(side)).addModel()
+                    .condition(RugBlock.JOINED.get(side), false).end();
+        }
+    }
+
+    // --- Hedgerows
+
+    /**
+     * Hedges: a thick leafy post (twelve pixels wide) and a leafy arm out to each side it joins, like a fence's, drawn for each
+     * stage of the year (in leaf, in blossom, green berries, ripe berries) with that stage's leaves. Whips are crosses in three
+     * stages.
+     */
+    private void hedgerows() {
+        for (HedgeKind kind : HedgeKind.values()) {
+            String name = kind.getSerializedName();
+            HedgeBlock hedge = kind.hedge();
+            var parts = getMultipartBuilder(hedge);
+            for (int age = 0; age <= HedgeBlock.RIPE; age++) {
+                String texture = "block/" + name + "_hedge_stage" + age;
+                var post = models().getBuilder(name + "_hedge_post_stage" + age).parent(models().getExistingFile(mcLoc("block/block")))
+                        .renderType("cutout_mipped")
+                        .texture("particle", modLoc(texture))
+                        .texture("leaves", modLoc(texture));
+                post.element().from(2, 0, 2).to(14, 16, 14).allFaces((face, builder) -> builder.texture("#leaves")
+                        .uvs(2, face.getAxis() == Direction.Axis.Y ? 2 : 0, 14, face.getAxis() == Direction.Axis.Y ? 14 : 16)).end();
+                var side = models().getBuilder(name + "_hedge_side_stage" + age).parent(models().getExistingFile(mcLoc("block/block")))
+                        .renderType("cutout_mipped")
+                        .texture("particle", modLoc(texture))
+                        .texture("leaves", modLoc(texture));
+                side.element().from(2, 0, 0).to(14, 16, 2).allFaces((face, builder) -> {
+                    switch (face) {
+                        case NORTH, SOUTH -> builder.uvs(2, 0, 14, 16);
+                        case EAST, WEST -> builder.uvs(0, 0, 2, 16);
+                        default -> builder.uvs(2, 0, 14, 2);
+                    }
+                    builder.texture("#leaves");
+                }).end();
+                parts.part().modelFile(post).addModel().condition(HedgeBlock.AGE, age).end();
+                for (Direction direction : Direction.Plane.HORIZONTAL) {
+                    parts.part().modelFile(side).rotationY(yRotation(direction)).addModel()
+                            .condition(HedgeBlock.AGE, age)
+                            .condition(net.minecraft.world.level.block.PipeBlock.PROPERTY_BY_DIRECTION.get(direction), true).end();
+                }
+                if (age == 0) {
+                    var inventory = models().getBuilder(name + "_hedge_inventory").parent(models().getExistingFile(mcLoc("block/block")))
+                            .renderType("cutout_mipped")
+                            .texture("particle", modLoc(texture))
+                            .texture("leaves", modLoc(texture));
+                    inventory.element().from(2, 0, 2).to(14, 16, 14).allFaces((face, builder) -> builder.texture("#leaves").uvs(2, 0, 14, 16)).end();
+                    inventory.element().from(2, 2, 0).to(14, 14, 2).allFaces((face, builder) -> builder.texture("#leaves").uvs(2, 2, 14, 14)).end();
+                    inventory.element().from(2, 2, 14).to(14, 14, 16).allFaces((face, builder) -> builder.texture("#leaves").uvs(2, 2, 14, 14)).end();
+                    simpleBlockItem(hedge, inventory);
+                }
+            }
+            HedgeWhipBlock whip = kind.whip();
+            getVariantBuilder(whip).forAllStates(state -> {
+                String stage = name + "_whip_stage" + state.getValue(HedgeWhipBlock.AGE);
+                return ConfiguredModel.builder().modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout")).build();
+            });
         }
     }
 }

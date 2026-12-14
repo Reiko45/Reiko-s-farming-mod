@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "reikosfarming:block/blackthorn_whip_stage0"
+    },
+    "age=1": {
+      "model": "reikosfarming:block/blackthorn_whip_stage1"
+    },
+    "age=2": {
+      "model": "reikosfarming:block/blackthorn_whip_stage2"
+    }
+  }
+}

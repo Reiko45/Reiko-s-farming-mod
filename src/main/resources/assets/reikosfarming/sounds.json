@@ -68,5 +68,22 @@
     "sounds": [
       "reikosfarming:entity/mouse/death"
     ]
+  },
+  "block.hedge.birdsong": {
+    "subtitle": "subtitles.reikosfarming.block.hedge.birdsong",
+    "sounds": [
+      {
+        "name": "reikosfarming:block/hedge/birdsong1",
+        "volume": 0.6
+      },
+      {
+        "name": "reikosfarming:block/hedge/birdsong2",
+        "volume": 0.6
+      },
+      {
+        "name": "reikosfarming:block/hedge/birdsong3",
+        "volume": 0.6
+      }
+    ]
   }
 }

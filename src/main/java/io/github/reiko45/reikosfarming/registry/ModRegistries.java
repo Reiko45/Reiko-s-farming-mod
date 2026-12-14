@@ -31,6 +31,8 @@ import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.knitting.Knitting;
+import io.github.reiko45.reikosfarming.sewing.Sewing;
+import io.github.reiko45.reikosfarming.hedge.Hedgerows;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.sake.SakeBrewing;
@@ -727,6 +729,14 @@ public final class ModRegistries {
         // Boom right after the Hay Baler, with the other attachments on its tow ball.
         items.addAll(items.indexOf(IRRIGATION_PIPE_ITEM) + 1, WaterTowers.ITEMS);
         items.add(items.indexOf(HayBaling.BALER) + 1, SprayerBooms.ITEM);
+        // The Sewing Table right after the Spinning Wheel, and the quilts, curtains, rugs and overalls right after the knitted
+        // clothes. The hedge whips and hedges at the end with the other crops, then what hedges give, and Sloe Gin after the
+        // other liqueurs.
+        items.addAll(items.indexOf(Knitting.SPINNING_WHEEL_ITEM) + 1, Sewing.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Knitting.SOCKS) + 1, Sewing.GOODS);
+        items.addAll(Hedgerows.blockItems());
+        items.addAll(Hedgerows.GOODS.subList(0, Hedgerows.GOODS.size() - 1));
+        items.add(items.indexOf(Liqueurs.CREAM_LIQUEUR) + 1, Hedgerows.SLOE_GIN);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -828,6 +838,8 @@ public final class ModRegistries {
         SnowPlows.register(modEventBus);
         WaterTowers.register(modEventBus);
         SprayerBooms.register(modEventBus);
+        Sewing.register(modEventBus);
+        Hedgerows.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

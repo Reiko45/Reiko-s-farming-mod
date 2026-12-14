@@ -251,6 +251,10 @@ public final class AlmanacBook {
         // Hay Baler, the other attachment that works the crops.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.compost_tea")) + 1, Component.translatable(KEY + "tools.water_tower"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hay_baler")) + 1, Component.translatable(KEY + "tools.sprayer_boom"));
+        // The Sewing Table right after knitting, the other way to make things of cloth and yarn; hedgerows right after the scarecrow
+        // outfits, since the birds in a hedge keep the bugs off crops as a scarecrow does.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.knitting")) + 1, Component.translatable(KEY + "tools.sewing_table"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.scarecrow_outfits")) + 1, Component.translatable(KEY + "tools.hedgerows"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

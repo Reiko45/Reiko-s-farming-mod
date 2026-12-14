@@ -8,6 +8,10 @@
     "reikosfarming:juniper_bush",
     "reikosfarming:agave",
     "reikosfarming:wormwood_plant",
-    "reikosfarming:mulberry_bush"
+    "reikosfarming:mulberry_bush",
+    "#reikosfarming:hedges",
+    "reikosfarming:hawthorn_whip",
+    "reikosfarming:blackthorn_whip",
+    "reikosfarming:elder_whip"
   ]
 }

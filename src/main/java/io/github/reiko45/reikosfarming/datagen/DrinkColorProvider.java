@@ -136,6 +136,8 @@ public final class DrinkColorProvider extends DataMapProvider {
         color("green_grape_soju", 0xD6EE9E);
         color("apple_soju", 0xF2E2A4);
         color("melon_soju", 0xB6E8A6);
+        // Sloe gin, deep plum from its sloes.
+        color("sloe_gin", 0x6A1E48);
         // Kombucha and kvass.
         color("kombucha", 0xC8902E);
         color("berry_kombucha", 0xC0405A);
