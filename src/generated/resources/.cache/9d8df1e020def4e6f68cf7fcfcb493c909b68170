@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T23:24:58.669635946	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-14T00:34:36.709282722	Tags for minecraft:block mod id reikosfarming
 5f3f468135d9c91880282e3d44795a1228e35abb data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
@@ -40,7 +40,10 @@ a5e04c9cdbf876a0f2f2d71ab1948f55a7e8bd5d data/reikosfarming/tags/block/pasture.j
 5d3f902c6704a17a930826d536c5161ef2417760 data/reikosfarming/tags/block/right_click_harvestable.json
 af6d05ae63fca627782e7d94b767f63615ac8595 data/reikosfarming/tags/block/sap_boiler_heat_sources.json
 52413a870520da3227b0d97b44e5455211b16e49 data/reikosfarming/tags/block/sawable_ice.json
+df6f73b65b28dcdbc555c83607963e4c115623ac data/reikosfarming/tags/block/scythe_crops.json
+8abf731dcf35c03204e5b220f3caf94bcca2290a data/reikosfarming/tags/block/scythe_cuts.json
 b8aa17690b27ed9cdef06ded577fc79991acf1c4 data/reikosfarming/tags/block/smokehouse_smoke_sources.json
+b2419ce7f9ae82f33fcf136b18688c95cc044c05 data/reikosfarming/tags/block/snow_plow_clears.json
 631e81430c8d10e81d81d510fa6bbe779da50216 data/reikosfarming/tags/block/still_heat_sources.json
 6341eda2c776c84b8b68785b54a14e2d89411178 data/reikosfarming/tags/block/tappable_logs.json
 93b082666294536f71c90abe614943d9d788302d data/reikosfarming/tags/block/vine_soil.json

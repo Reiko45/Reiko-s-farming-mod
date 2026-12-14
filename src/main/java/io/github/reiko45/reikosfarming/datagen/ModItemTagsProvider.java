@@ -96,6 +96,13 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.TOOLS).add(sickles);
         // Piglins like gold, so they like the golden sickle too.
         tag(ItemTags.PIGLIN_LOVED).add(ModRegistries.GOLDEN_SICKLE.get());
+        // The scythes take the same enchantments as the sickles, and piglins like the golden one.
+        var scythes = io.github.reiko45.reikosfarming.scythe.Scythes.ALL.stream().map(net.neoforged.neoforge.registries.DeferredItem::get)
+                .toArray(net.minecraft.world.item.Item[]::new);
+        tag(ItemTags.DURABILITY_ENCHANTABLE).add(scythes);
+        tag(ItemTags.MINING_LOOT_ENCHANTABLE).add(scythes);
+        tag(Tags.Items.TOOLS).add(scythes);
+        tag(ItemTags.PIGLIN_LOVED).add(io.github.reiko45.reikosfarming.scythe.Scythes.GOLDEN_SCYTHE.get());
 
         // What a Silo turns into Animal Feed: every crop, the same as the feed recipe.
         tag(Livestock.SILO_CROPS).addTag(Tags.Items.CROPS);

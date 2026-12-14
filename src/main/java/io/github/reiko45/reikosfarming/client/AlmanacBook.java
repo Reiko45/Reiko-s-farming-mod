@@ -236,6 +236,9 @@ public final class AlmanacBook {
         // The Spinning Wheel and knitting right after llama fiber: they spin it, with wool and silk, into yarn and knit warm clothes.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.llama_fiber")) + 1,
                 List.of(Component.translatable(KEY + "tools.spinning_wheel"), Component.translatable(KEY + "tools.knitting")));
+        // The scythes right after the sickles, and the tractor's Snow Plow right after the Front Loader, the other tool for its nose.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.sickles")) + 1, Component.translatable(KEY + "tools.scythes"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.front_loader")) + 1, Component.translatable(KEY + "tools.snow_plow"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

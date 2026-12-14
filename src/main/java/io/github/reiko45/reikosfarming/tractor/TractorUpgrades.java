@@ -39,7 +39,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * the {@link ToolboxEntity Tractor Toolbox}, which carries anything, the {@link WingKitItem Wing Kit}, which makes the
  * plow, seeder or harvester work five rows wide, the {@link WorkLightsEntity Work Lights}, which light the field around
  * it at night, and the {@link CabEntity Tractor Cab}, which keeps its driver dry. A tractor takes one of each upgrade,
- * whatever's on its tow ball. The {@link FrontLoaderEntity Front Loader} (see {@link FrontLoaders}) is fitted the same way.
+ * whatever's on its tow ball. The {@link FrontLoaderEntity Front Loader} (see {@link FrontLoaders}) and the
+ * {@link SnowPlowEntity Snow Plow} (see {@link SnowPlows}) are fitted the same way, one or the other on the tractor's nose.
  */
 public final class TractorUpgrades {
     public static final DeferredItem<TractorUpgradeItem> FRONT_TANK = ModRegistries.ITEMS.register("front_tank",
@@ -193,8 +194,12 @@ public final class TractorUpgrades {
             refusal = Component.translatable("attachment.reikosfarming.locked");
         } else {
             part = item.create(level);
+            Class<? extends TractorPartEntity> rival = part.sharesPlaceWith();
+            TractorPartEntity inTheWay = rival == null ? null : TractorPartEntity.find(car, rival);
             if (TractorPartEntity.find(car, part.getClass()) != null) {
                 refusal = Component.translatable("upgrade.reikosfarming.already", name);
+            } else if (inTheWay != null) {
+                refusal = Component.translatable("upgrade.reikosfarming.in_the_way", inTheWay.getName(), name);
             }
         }
         if (refusal != null) {

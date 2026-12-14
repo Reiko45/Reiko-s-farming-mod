@@ -68,6 +68,15 @@ public abstract class TractorPartEntity extends Entity {
         yRotO = getYRot();
     }
 
+    /**
+     * The kind of part that takes the same place on a tractor as this one, so a tractor can't have both (the Front Loader
+     * and the Snow Plow, on its nose), or null if none does.
+     */
+    @Nullable
+    public Class<? extends TractorPartEntity> sharesPlaceWith() {
+        return null;
+    }
+
     /** Fills a new part with what its item held, before it goes on. */
     public void loadFromItem(ItemStack stack) {
     }

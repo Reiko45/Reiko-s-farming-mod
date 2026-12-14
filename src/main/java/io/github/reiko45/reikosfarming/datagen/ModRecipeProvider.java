@@ -98,6 +98,8 @@ import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.drill.SeedDrills;
 import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
 import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
+import io.github.reiko45.reikosfarming.tractor.SnowPlows;
+import io.github.reiko45.reikosfarming.scythe.Scythes;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import java.util.List;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
@@ -181,6 +183,19 @@ public final class ModRecipeProvider extends RecipeProvider {
                         RecipeCategory.TOOLS, ModRegistries.NETHERITE_SICKLE.get())
                 .unlocks("has_netherite_ingot", has(Tags.Items.INGOTS_NETHERITE))
                 .save(output, ReikosFarming.id("netherite_sickle_smithing"));
+
+        // Scythes: a long blade across the top on a snath of two sticks, in each sickle material. Netherite at a smithing
+        // table, like the sickle.
+        scythe(output, Scythes.IRON_SCYTHE.get(), Tags.Items.INGOTS_IRON, "has_iron_ingot");
+        scythe(output, Scythes.GOLDEN_SCYTHE.get(), Tags.Items.INGOTS_GOLD, "has_gold_ingot");
+        scythe(output, Scythes.DIAMOND_SCYTHE.get(), Tags.Items.GEMS_DIAMOND, "has_diamond");
+        SmithingTransformRecipeBuilder.smithing(
+                        Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+                        Ingredient.of(Scythes.DIAMOND_SCYTHE.get()),
+                        Ingredient.of(Tags.Items.INGOTS_NETHERITE),
+                        RecipeCategory.TOOLS, Scythes.NETHERITE_SCYTHE.get())
+                .unlocks("has_netherite_ingot", has(Tags.Items.INGOTS_NETHERITE))
+                .save(output, ReikosFarming.id("netherite_scythe_smithing"));
 
         // A copper can around a bucket, with a spout at the top left.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.WATERING_CAN.get())
@@ -508,6 +523,19 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('C', Items.CAULDRON)
                 .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
                 .unlockedBy("has_front_tank", has(TractorUpgrades.FRONT_TANK.get()))
+                .save(output);
+
+        // A Snow Plow: a piston to lift it between orange paint, over a curved blade of iron.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, SnowPlows.ITEM.get())
+                .pattern("OPO")
+                .pattern("I I")
+                .pattern("III")
+                .define('O', Tags.Items.DYES_ORANGE)
+                .define('P', Items.PISTON)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_plow", has(ModRegistries.PLOW.get()))
+                .unlockedBy("has_front_tank", has(TractorUpgrades.FRONT_TANK.get()))
+                .unlockedBy("has_snow", has(Items.SNOWBALL))
                 .save(output);
 
         // A Farm Trailer: a chest for the bed, wooden sides, an iron frame, and a tyre from the car mod each side.
@@ -3183,6 +3211,17 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('F', ModRegistries.FERTILIZER.get())
                 .define('X', special)
                 .unlockedBy("has_fertilizer", has(ModRegistries.FERTILIZER.get()))
+                .save(output);
+    }
+
+    private static void scythe(RecipeOutput output, ItemLike scythe, TagKey<Item> material, String unlockName) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, scythe)
+                .pattern("MMM")
+                .pattern("  S")
+                .pattern(" S ")
+                .define('M', material)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy(unlockName, has(material))
                 .save(output);
     }
 

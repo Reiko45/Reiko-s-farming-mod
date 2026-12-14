@@ -57,6 +57,8 @@ import io.github.reiko45.reikosfarming.greenhouse.IndoorFarming;
 import io.github.reiko45.reikosfarming.sign.FarmSigns;
 import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
+import io.github.reiko45.reikosfarming.scythe.Scythes;
+import io.github.reiko45.reikosfarming.tractor.SnowPlows;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import io.github.reiko45.reikosfarming.tags.ModTags;
@@ -378,5 +380,15 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
                         Blocks.SOUL_SAND, Blocks.SOUL_SOIL, Blocks.SNOW_BLOCK, Blocks.MOSS_BLOCK, Blocks.HAY_BLOCK)
                 .addTags(Tags.Blocks.GRAVELS, Tags.Blocks.SANDS);
         tag(FrontLoaders.SCOOPS_AS_DIRT).add(Blocks.GRASS_BLOCK, Blocks.PODZOL, Blocks.MYCELIUM, Blocks.DIRT_PATH, Blocks.FARMLAND);
+
+        // A scythe mows grass, ferns and dead bushes, and harvests ripe grain: what the Hay Baler takes, and rice, sorghum and
+        // HarvestCraft's other grains (and alfalfa, mown for hay). Never flowers or saplings.
+        tag(Scythes.CUTS).addTag(HayBaling.BALER_CUTS).add(Blocks.DEAD_BUSH);
+        var scytheCrops = tag(Scythes.CROPS).addTag(HayBaling.BALER_CROPS).add(SakeBrewing.RICE_CROP.get(), GrainSpirits.SORGHUM_CROP.get());
+        for (String grain : new String[] {"rice", "sorghum", "millet", "quinoa", "amaranth", "alfalfa"}) {
+            scytheCrops.addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, "pam" + grain + "crop"));
+        }
+        // The Snow Plow pushes aside fallen snow and powder snow, but not snow blocks, which are built with.
+        tag(SnowPlows.CLEARS).add(Blocks.SNOW, Blocks.POWDER_SNOW);
     }
 }

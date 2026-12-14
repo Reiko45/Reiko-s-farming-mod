@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T23:24:58.655457194	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-14T00:34:36.70158307	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 ffbd83a192214e3452b3560bcc159cdd1b54cada data/c/tags/item/berries.json
 8402f9d369441393a730be02e432239bc55928bc data/c/tags/item/berries/mulberry.json
@@ -148,21 +148,21 @@ e13e8ed243616bee427df4fdde1c4a97e4d84e92 data/c/tags/item/spices/groundcinnamon.
 ba68446c7243871357923b3f0d677ab114b7b224 data/c/tags/item/spices/vanilla.json
 8f3d72711c618f5017939186b50b7dc7ff35914f data/c/tags/item/strings.json
 f3f84580ea252ec3c15567f0aea6291568da4e1a data/c/tags/item/sugar.json
-17c8ab47afe3132830d6a44b3eeeaeeeebbc3f93 data/c/tags/item/tools.json
+825d4928b38713cc3b12e4d36a1df4ca16cd648e data/c/tags/item/tools.json
 a3813e6b2d2eb1ce489810fd25e140a6465d7eac data/c/tags/item/vegetables.json
 93a11a52654e6d97ed822b083d23d8ec80da1b08 data/c/tags/item/vinegar.json
 3b51aba0f2048d3d9eeb47d551e028401122d65c data/minecraft/tags/item/candles.json
 97d172cfa15af989cc30f247f38aceb240d45452 data/minecraft/tags/item/chest_armor.json
 e56275c804a071da2ed149696fd68903c67c941d data/minecraft/tags/item/chicken_food.json
 39fade3710ffe8f02b095477ec10ca0cbc12e47a data/minecraft/tags/item/dyeable.json
-17c8ab47afe3132830d6a44b3eeeaeeeebbc3f93 data/minecraft/tags/item/enchantable/durability.json
-17c8ab47afe3132830d6a44b3eeeaeeeebbc3f93 data/minecraft/tags/item/enchantable/mining_loot.json
+825d4928b38713cc3b12e4d36a1df4ca16cd648e data/minecraft/tags/item/enchantable/durability.json
+825d4928b38713cc3b12e4d36a1df4ca16cd648e data/minecraft/tags/item/enchantable/mining_loot.json
 7f138aa8eea8a26f5bcfe4344e5aa28a8ebcd184 data/minecraft/tags/item/foot_armor.json
 39fade3710ffe8f02b095477ec10ca0cbc12e47a data/minecraft/tags/item/freeze_immune_wearables.json
 ea59b1c9541e09bc12126f8d0ed75d8c4260c79f data/minecraft/tags/item/head_armor.json
 467a37745ac4354a2355a74c3a7fe3a616bac5ce data/minecraft/tags/item/meat.json
 784c4ae3a381a21c1ae0400332f49ffd83ea9e0e data/minecraft/tags/item/pig_food.json
-971533a2b2ee08395c0a009aefcce37b51677c3f data/minecraft/tags/item/piglin_loved.json
+887f6f7597c3567251a607bc7fe63c31e67b4ccf data/minecraft/tags/item/piglin_loved.json
 511a07ca89bb82963a7c218557e23b26e67f7665 data/minecraft/tags/item/villager_plantable_seeds.json
 6c0a6f3c3e7776d571d29c0bf2460bf4d0a279cf data/reikosfarming/tags/item/absinthe_bases.json
 a5a9cc594372203c1f8d3a493919b7cf2a7fe0dc data/reikosfarming/tags/item/absinthe_herbs.json

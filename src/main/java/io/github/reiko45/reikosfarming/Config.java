@@ -36,6 +36,23 @@ public final class Config {
             .comment("How far the Netherite Sickle reaches: 1 harvests a 3x3 square, 2 a 5x5, 3 a 7x7, 4 a 9x9.")
             .defineInRange("netheriteSickleRadius", 3, 1, 4);
 
+    // How far each scythe's sweep reaches: it mows a half circle in front of you, this many blocks out.
+    public static final ModConfigSpec.IntValue IRON_SCYTHE_REACH = BUILDER
+            .comment("How far the Iron Scythe's sweep reaches, in blocks: it cuts a half circle in front of you this far out.")
+            .defineInRange("ironScytheReach", 2, 1, 6);
+
+    public static final ModConfigSpec.IntValue GOLDEN_SCYTHE_REACH = BUILDER
+            .comment("How far the Golden Scythe's sweep reaches, in blocks.")
+            .defineInRange("goldenScytheReach", 3, 1, 6);
+
+    public static final ModConfigSpec.IntValue DIAMOND_SCYTHE_REACH = BUILDER
+            .comment("How far the Diamond Scythe's sweep reaches, in blocks.")
+            .defineInRange("diamondScytheReach", 3, 1, 6);
+
+    public static final ModConfigSpec.IntValue NETHERITE_SCYTHE_REACH = BUILDER
+            .comment("How far the Netherite Scythe's sweep reaches, in blocks.")
+            .defineInRange("netheriteScytheReach", 4, 1, 6);
+
     public static final ModConfigSpec.DoubleValue WATERING_CAN_GROWTH_CHANCE = BUILDER
             .comment("Chance, on each pour of a watering can (5 a second), that each crop it reaches gets an extra growth tick.")
             .defineInRange("wateringCanGrowthChance", 0.25, 0.0, 1.0);
