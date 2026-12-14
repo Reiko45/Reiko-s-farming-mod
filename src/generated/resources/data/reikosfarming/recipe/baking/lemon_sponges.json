@@ -1,0 +1,25 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:batter"
+    },
+    {
+      "tag": "reikosfarming:baking_sweeteners"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "tag": "c:butter"
+    },
+    {
+      "tag": "c:fruits/lemon"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:lemon_sponge"
+  },
+  "time": 1000
+}

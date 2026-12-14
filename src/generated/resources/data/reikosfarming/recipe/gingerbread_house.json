@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "reikosfarming:frosting"
+    },
+    "G": {
+      "item": "reikosfarming:gingerbread"
+    },
+    "S": {
+      "item": "reikosfarming:sprinkles"
+    }
+  },
+  "pattern": [
+    " F ",
+    "GSG",
+    "GGG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:gingerbread_house"
+  }
+}

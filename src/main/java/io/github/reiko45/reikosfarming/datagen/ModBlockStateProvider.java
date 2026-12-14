@@ -558,6 +558,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         BakeShopModels.generate(this);
         // The Griddle, the Bamboo Steamer, the breads from around the world, and the pies and quiches.
         WorldBreadModels.generate(this);
+        CakeModels.generate(this);
         FryerHolidayData.models(this);
         quailCage();
         windowBoxes();

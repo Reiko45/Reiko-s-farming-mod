@@ -1,0 +1,16 @@
+{
+  "type": "reikosfarming:decorating",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:gingerbread_dough"
+    },
+    {
+      "item": "reikosfarming:cookie_cutter"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:unbaked_gingerbread"
+  }
+}

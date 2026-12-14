@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reikosfarming:item/unbaked_oat_cookie_star"
+  }
+}

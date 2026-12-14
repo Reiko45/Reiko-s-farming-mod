@@ -1,0 +1,53 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#bottom",
+          "tintindex": 1
+        },
+        "east": {
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#top",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#side",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        8,
+        15
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "reikosfarming:block/layer_cake_bottom",
+    "inside": "reikosfarming:block/layer_cake_inside",
+    "layers": "reikosfarming:block/layer_cake_inside_frosting",
+    "particle": "reikosfarming:block/layer_cake_side",
+    "side": "reikosfarming:block/layer_cake_side",
+    "top": "reikosfarming:block/layer_cake_top"
+  }
+}

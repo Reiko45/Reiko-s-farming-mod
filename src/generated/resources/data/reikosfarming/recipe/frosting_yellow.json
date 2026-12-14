@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "reikosfarming:dyed_frosting",
+  "ingredients": [
+    {
+      "item": "reikosfarming:frosting"
+    },
+    {
+      "tag": "c:dyes/yellow"
+    }
+  ],
+  "result": {
+    "components": {
+      "reikosfarming:frosting_color": "yellow"
+    },
+    "count": 1,
+    "id": "reikosfarming:frosting"
+  }
+}

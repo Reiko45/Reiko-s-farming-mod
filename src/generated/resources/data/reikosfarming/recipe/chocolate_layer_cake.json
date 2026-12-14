@@ -1,0 +1,25 @@
+{
+  "type": "reikosfarming:decorating",
+  "category": "misc",
+  "group": "reikosfarming:layer_cake",
+  "ingredients": [
+    {
+      "item": "reikosfarming:chocolate_sponge"
+    },
+    {
+      "item": "reikosfarming:chocolate_sponge"
+    },
+    {
+      "item": "reikosfarming:frosting"
+    }
+  ],
+  "result": {
+    "components": {
+      "reikosfarming:cake": {
+        "flavor": "chocolate"
+      }
+    },
+    "count": 1,
+    "id": "reikosfarming:layer_cake"
+  }
+}

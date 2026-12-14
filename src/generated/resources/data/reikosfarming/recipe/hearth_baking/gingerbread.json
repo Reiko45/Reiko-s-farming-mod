@@ -1,0 +1,12 @@
+{
+  "type": "reikosfarming:hearth_baking",
+  "heat": "warm",
+  "ingredient": {
+    "item": "reikosfarming:unbaked_gingerbread"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:gingerbread"
+  },
+  "time": 300
+}

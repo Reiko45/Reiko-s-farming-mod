@@ -1,0 +1,301 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#gingerbread"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#back"
+        },
+        "up": {
+          "texture": "#gingerbread"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        7,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#gingerbread"
+        },
+        "east": {
+          "texture": "#gingerbread"
+        },
+        "north": {
+          "texture": "#gingerbread"
+        },
+        "south": {
+          "texture": "#gingerbread"
+        },
+        "up": {
+          "texture": "#gingerbread"
+        },
+        "west": {
+          "texture": "#gingerbread"
+        }
+      },
+      "from": [
+        4,
+        7,
+        4
+      ],
+      "to": [
+        12,
+        9,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#gingerbread"
+        },
+        "east": {
+          "texture": "#gingerbread"
+        },
+        "north": {
+          "texture": "#gingerbread"
+        },
+        "south": {
+          "texture": "#gingerbread"
+        },
+        "up": {
+          "texture": "#gingerbread"
+        },
+        "west": {
+          "texture": "#gingerbread"
+        }
+      },
+      "from": [
+        6,
+        9,
+        4
+      ],
+      "to": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#gingerbread"
+        },
+        "east": {
+          "texture": "#gingerbread"
+        },
+        "north": {
+          "texture": "#gingerbread"
+        },
+        "south": {
+          "texture": "#gingerbread"
+        },
+        "up": {
+          "texture": "#gingerbread"
+        },
+        "west": {
+          "texture": "#gingerbread"
+        }
+      },
+      "from": [
+        7.5,
+        11,
+        4
+      ],
+      "to": [
+        8.5,
+        12.5,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#gingerbread",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#icing",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            1.25
+          ]
+        },
+        "north": {
+          "texture": "#icing",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.25
+          ]
+        },
+        "south": {
+          "texture": "#icing",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.25
+          ]
+        },
+        "up": {
+          "rotation": 270,
+          "texture": "#roof",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#icing",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            1.25
+          ]
+        }
+      },
+      "from": [
+        8,
+        11.75,
+        3
+      ],
+      "rotation": {
+        "angle": -45.0,
+        "axis": "z",
+        "origin": [
+          8,
+          13,
+          8
+        ]
+      },
+      "to": [
+        16.75,
+        13,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#gingerbread",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#icing",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            1.25
+          ]
+        },
+        "north": {
+          "texture": "#icing",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.25
+          ]
+        },
+        "south": {
+          "texture": "#icing",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.25
+          ]
+        },
+        "up": {
+          "rotation": 90,
+          "texture": "#roof",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#icing",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            1.25
+          ]
+        }
+      },
+      "from": [
+        -0.75,
+        11.75,
+        3
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "z",
+        "origin": [
+          8,
+          13,
+          8
+        ]
+      },
+      "to": [
+        8,
+        13,
+        13
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "back": "reikosfarming:block/gingerbread_house_back",
+    "candy": "reikosfarming:block/gingerbread_candy_cane",
+    "front": "reikosfarming:block/gingerbread_house_front_lit",
+    "gingerbread": "reikosfarming:block/gingerbread",
+    "icing": "reikosfarming:block/gingerbread_icing",
+    "particle": "reikosfarming:block/gingerbread",
+    "roof": "reikosfarming:block/gingerbread_house_roof",
+    "side": "reikosfarming:block/gingerbread_house_side_lit"
+  }
+}

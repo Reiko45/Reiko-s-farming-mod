@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "reikosfarming:frosting"
+    },
+    "L": {
+      "item": "reikosfarming:layer_cake"
+    },
+    "P": {
+      "tag": "minecraft:small_flowers"
+    }
+  },
+  "pattern": [
+    "PFP",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:wedding_cake"
+  }
+}

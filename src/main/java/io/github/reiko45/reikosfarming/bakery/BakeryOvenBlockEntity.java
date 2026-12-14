@@ -402,9 +402,9 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
             status = Status.OUT_OF_SEASON;
             return;
         }
-        // A raw pie bakes into a pie of its filling (or the pie that's already of that filling).
-        ItemStack result = BreadQuality.bake(io.github.reiko45.reikosfarming.pie.PieFillings.baked(match.bake().result(), slots),
-                judge(match, slots));
+        // A raw pie bakes into a pie of its filling (or the pie that's already of that filling), and cut cookies keep their shape.
+        ItemStack result = BreadQuality.bake(io.github.reiko45.reikosfarming.cookie.Cookies.baked(
+                io.github.reiko45.reikosfarming.pie.PieFillings.baked(match.bake().result(), slots), slots), judge(match, slots));
         // The most batches whose baked goods (and the buckets they leave) fit on the shelves.
         int batches = match.batches();
         List<ItemStack> goods = goods(match, result, slots, batches);

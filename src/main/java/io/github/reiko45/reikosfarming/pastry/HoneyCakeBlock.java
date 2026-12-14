@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.pastry;
 
 import com.mojang.serialization.MapCodec;
+import io.github.reiko45.reikosfarming.cake.SlicedCake;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -24,7 +25,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * A Honey Cake: set down and eaten a slice at a time like a cake, seven slices in all, each filling {@value #NUTRITION} hunger
  * (a plain cake's slice fills 2). Candles don't go on it: it's glazed with honey.
  */
-public class HoneyCakeBlock extends CakeBlock {
+public class HoneyCakeBlock extends CakeBlock implements SlicedCake {
     public static final MapCodec<CakeBlock> CODEC = simpleCodec(HoneyCakeBlock::new);
     /** Hunger a slice fills. */
     public static final int NUTRITION = 3;
@@ -38,6 +39,21 @@ public class HoneyCakeBlock extends CakeBlock {
     @Override
     public MapCodec<CakeBlock> codec() {
         return CODEC;
+    }
+
+    @Override
+    public int slices() {
+        return MAX_BITES + 1;
+    }
+
+    @Override
+    public int sliceNutrition() {
+        return NUTRITION;
+    }
+
+    @Override
+    public float sliceSaturation() {
+        return SATURATION;
     }
 
     /** No candles: anything in hand is used as it normally would be, and an empty hand takes a slice. */

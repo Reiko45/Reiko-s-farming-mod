@@ -1,0 +1,25 @@
+{
+  "type": "reikosfarming:decorating",
+  "category": "misc",
+  "group": "reikosfarming:layer_cake",
+  "ingredients": [
+    {
+      "item": "reikosfarming:red_velvet_sponge"
+    },
+    {
+      "item": "reikosfarming:red_velvet_sponge"
+    },
+    {
+      "item": "reikosfarming:frosting"
+    }
+  ],
+  "result": {
+    "components": {
+      "reikosfarming:cake": {
+        "flavor": "red_velvet"
+      }
+    },
+    "count": 1,
+    "id": "reikosfarming:layer_cake"
+  }
+}

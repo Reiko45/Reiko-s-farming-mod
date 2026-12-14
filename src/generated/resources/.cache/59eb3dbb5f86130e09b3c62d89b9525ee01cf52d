@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T18:51:04.742256454	Loot Tables
+// 1.21.1	2026-12-14T19:41:02.332648952	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -38,6 +38,7 @@ e113c4ee4730f60d16e7f0761cf47c9e801e06f5 data/reikosfarming/loot_table/blocks/bi
 1f15c9b4727f1fd22fa05a76d6681b9025c21c7f data/reikosfarming/loot_table/blocks/birch_planter.json
 f2abf69620c4c083f2ad279e18bdee7a867e708d data/reikosfarming/loot_table/blocks/birch_spirit_cask.json
 8a673c324c7331205174d1606f23acddfa7a24ef data/reikosfarming/loot_table/blocks/birch_window_box.json
+2b2427a9ea8a15b8735cbfb5a10a08c1ddb63036 data/reikosfarming/loot_table/blocks/birthday_cake.json
 67ed777e87892cd56b638982b64ee84861bf1c3b data/reikosfarming/loot_table/blocks/black_truffle_crop.json
 311ac267e5be4593f449c424ddfe8802583e28b5 data/reikosfarming/loot_table/blocks/blackthorn_hedge.json
 bcb56a40d418a613a27eb87a52b47fcb7f398ef5 data/reikosfarming/loot_table/blocks/blackthorn_whip.json
@@ -48,6 +49,7 @@ cfcc452f57be939b4419be98b3d38f4cb77c163a data/reikosfarming/loot_table/blocks/bu
 b6bf5b217a0f86ac93790d77b57af4d3631e2a57 data/reikosfarming/loot_table/blocks/butchery_block.json
 fb777ba03601f43511d9c2e0427ee1417d5414bf data/reikosfarming/loot_table/blocks/butter_churn.json
 c7ff2cdee38a73c88a568c2edd2bc849b8eb8035 data/reikosfarming/loot_table/blocks/butterspud_crop.json
+8af3484d8849bec180d4fe2c1b50423040452fb5 data/reikosfarming/loot_table/blocks/cake_stand.json
 64b9d68e4ff15bf6eb35d40dc8659de85ccdf6c2 data/reikosfarming/loot_table/blocks/cane_press.json
 bd3b843d34ff4c9115998cfba7caf86ed68d9290 data/reikosfarming/loot_table/blocks/canning_stove.json
 e1b2e387b51d23bb6df32761d858915236b57faa data/reikosfarming/loot_table/blocks/carnation_crop.json
@@ -132,6 +134,7 @@ e4430b4f25830a4cce495cb8643768fb20f44fc8 data/reikosfarming/loot_table/blocks/fr
 6e61898d6044d190e6fa3311d44c05b691897657 data/reikosfarming/loot_table/blocks/garden_stake.json
 f4b79669542c2c34d0060e8afedcb556d242057b data/reikosfarming/loot_table/blocks/garlic_crop.json
 a8387aaf3438f8f2e5bc411a4b19d33e96f37e10 data/reikosfarming/loot_table/blocks/ghost_pepper_crop.json
+75b651d30398bcc8e4642504d83fd77d082431dc data/reikosfarming/loot_table/blocks/gingerbread_house.json
 e87dcc06d5b3c1908900581c2f92bd848867fb12 data/reikosfarming/loot_table/blocks/glowroot_crop.json
 3385d02da7eebaf525d60416e8b4e512ec83fd4b data/reikosfarming/loot_table/blocks/goat_cheese_wheel.json
 7c7c868e9b4fa767a934fdbe09989df9e984a8a2 data/reikosfarming/loot_table/blocks/grain_mill.json
@@ -169,6 +172,7 @@ d8a4bb5d96bd0edfe0f33d90cfe9a1176611eea8 data/reikosfarming/loot_table/blocks/ju
 a139a9cc3e23489e0f7c19d86d3b9ff4c8f00717 data/reikosfarming/loot_table/blocks/koji_tray.json
 914794a8968b85392078286f5008b239024493e9 data/reikosfarming/loot_table/blocks/label.json
 0af9910767c88b78a62cdbd3e5d6ec8075026ec9 data/reikosfarming/loot_table/blocks/lavender.json
+a5b851cabb7d446dedf6ee5a5e147a8baa2bc6bb data/reikosfarming/loot_table/blocks/layer_cake.json
 2d9cc13e244d81a25c72a09167a74118b8d6ff52 data/reikosfarming/loot_table/blocks/lily_crop.json
 875bb1badeea36e34d52e96b2c44fb9cf8033856 data/reikosfarming/loot_table/blocks/madder_crop.json
 4e7890fe0c4d29f4b3fbcb841e33cc7a429f3ee3 data/reikosfarming/loot_table/blocks/mangrove_bakery_counter.json
@@ -281,6 +285,7 @@ c9500ae2c4098222e30f1e323766777c28c9bbfd data/reikosfarming/loot_table/blocks/wa
 6386d525179723f979176d331ac49bde3680f529 data/reikosfarming/loot_table/blocks/water_tower_tank.json
 38db559eccee380b4e8fb3fe3d9e59467403ab83 data/reikosfarming/loot_table/blocks/water_wheel.json
 9794a6de00e34302598bd9a9b2b6e6730ce1a439 data/reikosfarming/loot_table/blocks/weaving_loom.json
+0a1cad7a2c1dd9b4ec0ed26e3074227805e023ac data/reikosfarming/loot_table/blocks/wedding_cake.json
 9126bc5953563f38978172f8bd34f142b4f9ad86 data/reikosfarming/loot_table/blocks/weld_crop.json
 3dc32adbefec40cbcdc9bfa485fc5aacbace8c53 data/reikosfarming/loot_table/blocks/windmill.json
 5df065134040e08c10b4cfdc04a7bbad79926777 data/reikosfarming/loot_table/blocks/wine_press.json

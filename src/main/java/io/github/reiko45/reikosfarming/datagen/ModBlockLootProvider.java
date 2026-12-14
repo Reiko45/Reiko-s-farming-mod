@@ -145,6 +145,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         io.github.reiko45.reikosfarming.bakeshop.BakeShop.SHELVES.forEach(shelf -> dropSelf(shelf.get()));
         io.github.reiko45.reikosfarming.bakeshop.BakeShop.COUNTERS.forEach(counter -> dropSelf(counter.get()));
         worldBreadsAndPies();
+        cakesAndCookies();
         fryerAndHoliday();
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
@@ -614,6 +615,38 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                     .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder
                             .properties().hasProperty(io.github.reiko45.reikosfarming.pie.PieBlock.BITES, 0))))));
         }
+    }
+
+    /**
+     * A layer or birthday cake drops itself, decorated as it was (and a birthday cake with its candles), and a Wedding Cake or
+     * Gingerbread House drops itself, only if nobody has had any of it. The Cake Stand drops itself and the cake on it (see
+     * CakeStandBlock.onRemove).
+     */
+    private void cakesAndCookies() {
+        Block layer = io.github.reiko45.reikosfarming.cake.Cakes.LAYER_CAKE.get();
+        add(layer, LootTable.lootTable().withPool(applyExplosionCondition(layer, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(layer).apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                        .include(io.github.reiko45.reikosfarming.cake.Cakes.CAKE.get())))
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(layer).setProperties(StatePropertiesPredicate.Builder
+                        .properties().hasProperty(io.github.reiko45.reikosfarming.cake.LayerCakeBlock.BITES, 0))))));
+        Block birthday = io.github.reiko45.reikosfarming.cake.Cakes.BIRTHDAY_CAKE.get();
+        add(birthday, LootTable.lootTable().withPool(applyExplosionCondition(birthday, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(birthday)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(io.github.reiko45.reikosfarming.cake.Cakes.CAKE.get()))
+                        .apply(net.minecraft.world.level.storage.loot.functions.CopyBlockState.copyState(birthday)
+                                .copy(io.github.reiko45.reikosfarming.cake.BirthdayCakeBlock.CANDLES))))));
+        Block wedding = io.github.reiko45.reikosfarming.cake.Cakes.WEDDING_CAKE.get();
+        add(wedding, LootTable.lootTable().withPool(applyExplosionCondition(wedding, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(wedding))
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(wedding).setProperties(StatePropertiesPredicate.Builder
+                        .properties().hasProperty(io.github.reiko45.reikosfarming.cake.WeddingCakeBlock.SERVED, 0))))));
+        Block house = io.github.reiko45.reikosfarming.cookie.Cookies.GINGERBREAD_HOUSE.get();
+        add(house, LootTable.lootTable().withPool(applyExplosionCondition(house, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(house))
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(house).setProperties(StatePropertiesPredicate.Builder
+                        .properties().hasProperty(io.github.reiko45.reikosfarming.cookie.GingerbreadHouseBlock.BITES, 0))))));
+        dropSelf(io.github.reiko45.reikosfarming.cake.Cakes.CAKE_STAND.get());
     }
 
     /** The Fryer and the garlands drop themselves; a King Cake drops itself only if nobody has had a slice. */

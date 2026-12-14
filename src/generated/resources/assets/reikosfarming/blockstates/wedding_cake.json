@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "served=0": {
+      "model": "reikosfarming:block/wedding_cake_tiers3"
+    },
+    "served=1": {
+      "model": "reikosfarming:block/wedding_cake_tiers3"
+    },
+    "served=10": {
+      "model": "reikosfarming:block/wedding_cake_tiers1"
+    },
+    "served=11": {
+      "model": "reikosfarming:block/wedding_cake_tiers1"
+    },
+    "served=2": {
+      "model": "reikosfarming:block/wedding_cake_tiers2"
+    },
+    "served=3": {
+      "model": "reikosfarming:block/wedding_cake_tiers2"
+    },
+    "served=4": {
+      "model": "reikosfarming:block/wedding_cake_tiers2"
+    },
+    "served=5": {
+      "model": "reikosfarming:block/wedding_cake_tiers2"
+    },
+    "served=6": {
+      "model": "reikosfarming:block/wedding_cake_tiers1"
+    },
+    "served=7": {
+      "model": "reikosfarming:block/wedding_cake_tiers1"
+    },
+    "served=8": {
+      "model": "reikosfarming:block/wedding_cake_tiers1"
+    },
+    "served=9": {
+      "model": "reikosfarming:block/wedding_cake_tiers1"
+    }
+  }
+}

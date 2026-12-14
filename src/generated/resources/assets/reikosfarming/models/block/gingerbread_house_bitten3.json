@@ -1,0 +1,49 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#gingerbread"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#back"
+        },
+        "up": {
+          "texture": "#gingerbread"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        7,
+        12
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "back": "reikosfarming:block/gingerbread_house_back",
+    "candy": "reikosfarming:block/gingerbread_candy_cane",
+    "front": "reikosfarming:block/gingerbread_house_front",
+    "gingerbread": "reikosfarming:block/gingerbread",
+    "icing": "reikosfarming:block/gingerbread_icing",
+    "particle": "reikosfarming:block/gingerbread",
+    "roof": "reikosfarming:block/gingerbread_house_roof",
+    "side": "reikosfarming:block/gingerbread_house_side"
+  }
+}

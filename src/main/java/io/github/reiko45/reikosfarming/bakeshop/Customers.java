@@ -34,7 +34,8 @@ import net.minecraft.world.phys.Vec3;
  *       {@code bakeryShelfRange} blocks of it, then carries it home: bread feeds a village, and helps it grow.</li>
  *   <li>The price is in hundredths of an emerald: {@code bakeryPricePerHunger} for every hunger point the food fills, half as much
  *       again for bronze, twice as much for silver and three times for gold. Bread that went stale on display sells as Stale
- *       Bread. A cake counts as fourteen hunger points, its seven slices.</li>
+ *       Bread. A cake counts as fourteen hunger points, its seven slices; a Honey Cake or a layer, birthday or
+ *       wedding cake as all its slices.</li>
  * </ul>
  */
 public final class Customers {
@@ -153,11 +154,14 @@ public final class Customers {
         };
     }
 
-    /** The hunger points {@code stack} fills: its food's, or a whole cake's. */
+    /** The hunger points {@code stack} fills: its food's, or a whole cake's (all its slices: a layer cake's are bigger). */
     private static int hunger(ItemStack stack) {
         FoodProperties food = stack.get(DataComponents.FOOD);
         if (food != null) {
             return food.nutrition();
+        }
+        if (stack.getItem() instanceof BlockItem block && block.getBlock() instanceof io.github.reiko45.reikosfarming.cake.SlicedCake cake) {
+            return cake.wholeNutrition();
         }
         return stack.getItem() instanceof BlockItem block && block.getBlock() instanceof CakeBlock ? CAKE_HUNGER : 0;
     }

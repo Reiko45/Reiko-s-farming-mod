@@ -867,6 +867,13 @@ public final class ModRegistries {
         items.addAll(items.indexOf(BreadStyles.GOODS.get(BreadStyles.GOODS.size() - 1)) + 1,
                 io.github.reiko45.reikosfarming.worldbread.WorldBreads.GOODS);
         items.addAll(items.indexOf(Pastries.GOODS.get(Pastries.GOODS.size() - 1)) + 1, io.github.reiko45.reikosfarming.pie.Pies.goods());
+        // The Cake Stand right after the Bread Shelves and Bakery Counters, the other things to show baking off on, and the sponges,
+        // frosting, cakes and slices, then the cookies and the Gingerbread House, right after the Honey Cake, the other cake.
+        items.addAll(items.indexOf(BakeShop.BLOCK_ITEMS.get(BakeShop.BLOCK_ITEMS.size() - 1)) + 1,
+                io.github.reiko45.reikosfarming.cake.Cakes.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Pastries.HONEY_CAKE_ITEM) + 1, io.github.reiko45.reikosfarming.cake.Cakes.GOODS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.cake.Cakes.CAKE_SLICE) + 1,
+                io.github.reiko45.reikosfarming.cookie.Cookies.GOODS);
         // The Fryer right after the Bamboo Steamer, and what it fries right after the breads from around the world; the holiday
         // breads right after the pies, and the garlands right after the Wreath.
         var worldBreadGoods = io.github.reiko45.reikosfarming.worldbread.WorldBreads.GOODS;
@@ -881,12 +888,28 @@ public final class ModRegistries {
         return items;
     }
 
+    /**
+     * What the tab shows for {@code item}: a filled glass as an example drink, Frosting in every colour, a layer cake of every
+     * flavour, cookies in every shape, and everything else as itself.
+     */
+    private static List<ItemStack> tabStacks(Item item) {
+        List<ItemStack> cakes = io.github.reiko45.reikosfarming.cake.Cakes.tabStacks(item);
+        if (cakes.size() > 1) {
+            return cakes;
+        }
+        List<ItemStack> cookies = io.github.reiko45.reikosfarming.cookie.Cookies.tabStacks(item);
+        if (cookies.size() > 1) {
+            return cookies;
+        }
+        return List.of(Drinkware.example(item));
+    }
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FARMING_TAB = CREATIVE_TABS.register("reikos_farming",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.reikosfarming"))
                     .icon(() -> new ItemStack(IRON_SICKLE.get()))
                     .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
-                    .displayItems((parameters, output) -> creativeTabItems().forEach(item -> output.accept(Drinkware.example(item.get()))))
+                    .displayItems((parameters, output) -> creativeTabItems().forEach(item -> tabStacks(item.get()).forEach(output::accept)))
                     .build());
 
     public static void register(IEventBus modEventBus) {
@@ -1011,6 +1034,8 @@ public final class ModRegistries {
         BakeShop.register(modEventBus);
         io.github.reiko45.reikosfarming.worldbread.WorldBreads.register(modEventBus);
         io.github.reiko45.reikosfarming.pie.Pies.bootstrap();
+        io.github.reiko45.reikosfarming.cake.Cakes.bootstrap();
+        io.github.reiko45.reikosfarming.cookie.Cookies.bootstrap();
         io.github.reiko45.reikosfarming.fryer.Frying.register(modEventBus);
         io.github.reiko45.reikosfarming.holiday.HolidayBreads.register(modEventBus);
         BLOCKS.register(modEventBus);

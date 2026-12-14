@@ -1,0 +1,462 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#candle0",
+          "uv": [
+            0.0,
+            14.0,
+            2.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#candle0",
+          "uv": [
+            0.0,
+            8.0,
+            2.0,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#candle0",
+          "uv": [
+            0.0,
+            8.0,
+            2.0,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#candle0",
+          "uv": [
+            0.0,
+            8.0,
+            2.0,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#candle0",
+          "uv": [
+            0.0,
+            6.0,
+            2.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#candle0",
+          "uv": [
+            0.0,
+            8.0,
+            2.0,
+            13.0
+          ]
+        }
+      },
+      "from": [
+        7,
+        8,
+        4
+      ],
+      "to": [
+        9,
+        13,
+        6
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#candle0",
+          "uv": [
+            0.0,
+            5.0,
+            1.0,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#candle0",
+          "uv": [
+            0.0,
+            5.0,
+            1.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        7.5,
+        13,
+        5
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          8,
+          13,
+          5
+        ]
+      },
+      "to": [
+        8.5,
+        14,
+        5
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#candle0",
+          "uv": [
+            0.0,
+            5.0,
+            1.0,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#candle0",
+          "uv": [
+            0.0,
+            5.0,
+            1.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        7.5,
+        13,
+        5
+      ],
+      "rotation": {
+        "angle": -45.0,
+        "axis": "y",
+        "origin": [
+          8,
+          13,
+          5
+        ]
+      },
+      "to": [
+        8.5,
+        14,
+        5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#candle1",
+          "uv": [
+            0.0,
+            14.0,
+            2.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#candle1",
+          "uv": [
+            0.0,
+            8.0,
+            2.0,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#candle1",
+          "uv": [
+            0.0,
+            8.0,
+            2.0,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#candle1",
+          "uv": [
+            0.0,
+            8.0,
+            2.0,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#candle1",
+          "uv": [
+            0.0,
+            6.0,
+            2.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#candle1",
+          "uv": [
+            0.0,
+            8.0,
+            2.0,
+            13.0
+          ]
+        }
+      },
+      "from": [
+        4,
+        8,
+        9.5
+      ],
+      "to": [
+        6,
+        13,
+        11.5
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#candle1",
+          "uv": [
+            0.0,
+            5.0,
+            1.0,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#candle1",
+          "uv": [
+            0.0,
+            5.0,
+            1.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        4.5,
+        13,
+        10.5
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          5,
+          13,
+          10.5
+        ]
+      },
+      "to": [
+        5.5,
+        14,
+        10.5
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#candle1",
+          "uv": [
+            0.0,
+            5.0,
+            1.0,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#candle1",
+          "uv": [
+            0.0,
+            5.0,
+            1.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        4.5,
+        13,
+        10.5
+      ],
+      "rotation": {
+        "angle": -45.0,
+        "axis": "y",
+        "origin": [
+          5,
+          13,
+          10.5
+        ]
+      },
+      "to": [
+        5.5,
+        14,
+        10.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#candle2",
+          "uv": [
+            0.0,
+            14.0,
+            2.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#candle2",
+          "uv": [
+            0.0,
+            8.0,
+            2.0,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#candle2",
+          "uv": [
+            0.0,
+            8.0,
+            2.0,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#candle2",
+          "uv": [
+            0.0,
+            8.0,
+            2.0,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#candle2",
+          "uv": [
+            0.0,
+            6.0,
+            2.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#candle2",
+          "uv": [
+            0.0,
+            8.0,
+            2.0,
+            13.0
+          ]
+        }
+      },
+      "from": [
+        10,
+        8,
+        9.5
+      ],
+      "to": [
+        12,
+        13,
+        11.5
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#candle2",
+          "uv": [
+            0.0,
+            5.0,
+            1.0,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#candle2",
+          "uv": [
+            0.0,
+            5.0,
+            1.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        10.5,
+        13,
+        10.5
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          11,
+          13,
+          10.5
+        ]
+      },
+      "to": [
+        11.5,
+        14,
+        10.5
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#candle2",
+          "uv": [
+            0.0,
+            5.0,
+            1.0,
+            6.0
+          ]
+        },
+        "south": {
+          "texture": "#candle2",
+          "uv": [
+            0.0,
+            5.0,
+            1.0,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        10.5,
+        13,
+        10.5
+      ],
+      "rotation": {
+        "angle": -45.0,
+        "axis": "y",
+        "origin": [
+          11,
+          13,
+          10.5
+        ]
+      },
+      "to": [
+        11.5,
+        14,
+        10.5
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "candle0": "minecraft:block/pink_candle",
+    "candle1": "minecraft:block/light_blue_candle",
+    "candle2": "minecraft:block/yellow_candle",
+    "particle": "minecraft:block/candle"
+  }
+}

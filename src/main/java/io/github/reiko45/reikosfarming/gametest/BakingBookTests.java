@@ -4,7 +4,11 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bakebook.BakingBook;
 import io.github.reiko45.reikosfarming.bakery.OvenRecipes;
 import io.github.reiko45.reikosfarming.breadbox.BreadBoxes;
+import io.github.reiko45.reikosfarming.cake.Cakes;
+import io.github.reiko45.reikosfarming.cake.SpongeFlavor;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
+import io.github.reiko45.reikosfarming.cookie.CookieKind;
+import io.github.reiko45.reikosfarming.cookie.Cookies;
 import io.github.reiko45.reikosfarming.fryer.Frying;
 import io.github.reiko45.reikosfarming.hearth.Hearth;
 import io.github.reiko45.reikosfarming.holiday.HolidayBreads;
@@ -97,14 +101,19 @@ public final class BakingBookTests {
         expect(helper, sectionOf, "loaves", Sourdough.SOURDOUGH_LOAF.get(), Hearth.COUNTRY_LOAF.get(), Items.BREAD);
         expect(helper, sectionOf, "breads", foodExtended ? MillTests.harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "garlicbreaditem")
                 : Spreads.GARLIC_BREAD.get());
-        expect(helper, sectionOf, "pastries", Pastries.HONEY_CAKE_ITEM.get(), Pastries.BANANA_BREAD.get(), Items.CAKE);
+        expect(helper, sectionOf, "pastries", Pastries.BANANA_BREAD.get());
+        expect(helper, sectionOf, "cakes", Pastries.HONEY_CAKE_ITEM.get(), Items.CAKE, Cakes.LAYER_CAKE_ITEM.get(), Cakes.BIRTHDAY_CAKE_ITEM.get(),
+                Cakes.WEDDING_CAKE_ITEM.get(), SpongeFlavor.CHOCOLATE.sponge().get());
+        expect(helper, sectionOf, "cookies", CookieKind.SHORTBREAD.baked().get(), CookieKind.GINGERBREAD.baked().get(),
+                Cookies.GINGERBREAD_HOUSE_ITEM.get());
         expect(helper, sectionOf, "pies", Items.PUMPKIN_PIE);
         expect(helper, sectionOf, "pizzas", Hearth.Pizza.values()[0].item().get().asItem());
         expect(helper, sectionOf, "toast", foodCore ? MillTests.harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "toastitem") : Toasting.TOAST.get(),
                 Spreads.HUMMUS_TOAST.get(), Spreads.TAPENADE_TOAST.get(), Sandwiches.SANDWICH.get());
         expect(helper, sectionOf, "spreads", foodExtended ? MillTests.harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "hummusitem")
                 : Spreads.HUMMUS.get(), Spreads.GARLIC_BUTTER.get(), Spreads.OLIVE_TAPENADE.get(), Spreads.HUMMUS_PLATE.get());
-        expect(helper, sectionOf, "doughs", Sourdough.LEVAIN.get(), Pastries.PUFF_PASTRY.get(), Hearth.Pizza.values()[0].raw().get());
+        expect(helper, sectionOf, "doughs", Sourdough.LEVAIN.get(), Pastries.PUFF_PASTRY.get(), Hearth.Pizza.values()[0].raw().get(),
+                CookieKind.OAT.dough().get(), CookieKind.OAT.unbaked().get());
         expect(helper, sectionOf, "other", Items.BAKED_POTATO, BreadBoxes.STALE_BREAD.get());
         expect(helper, sectionOf, "holiday", HolidayBreads.HOT_CROSS_BUN.get(), HolidayBreads.STOLLEN.get(), HolidayBreads.KING_CAKE_ITEM.get());
         expect(helper, sectionOf, "fried", FryerTests.donut(), Frying.CHURROS.get(), Frying.GLAZED_DONUT.get());
@@ -126,6 +135,10 @@ public final class BakingBookTests {
         helper.assertTrue(sandwich.contains("Sandwich Board"), "the book says " + sandwich);
         String tapenade = ways(sections, Spreads.OLIVE_TAPENADE.get());
         helper.assertTrue(tapenade.contains("3 Olive") && tapenade.contains("makes 2"), "the book says " + tapenade);
+        String gingerbread = ways(sections, CookieKind.GINGERBREAD.baked().get());
+        helper.assertTrue(gingerbread.contains("Bakery Oven") && gingerbread.contains("Stone Hearth Oven"), "the book says " + gingerbread);
+        String layerCake = ways(sections, Cakes.LAYER_CAKE_ITEM.get());
+        helper.assertTrue(layerCake.contains("2 Chocolate Sponge") && layerCake.contains("Frosting"), "the book says " + layerCake);
         helper.succeed();
     }
 

@@ -1,0 +1,59 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "east": {
+          "texture": "#side",
+          "tintindex": 2,
+          "uv": [
+            0.94,
+            7.94,
+            15.06,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "tintindex": 2,
+          "uv": [
+            12.94,
+            7.94,
+            15.06,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "tintindex": 2,
+          "uv": [
+            12.94,
+            7.94,
+            15.06,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#top",
+          "tintindex": 2
+        }
+      },
+      "from": [
+        12.94,
+        0,
+        0.94
+      ],
+      "to": [
+        15.06,
+        8.06,
+        15.06
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "reikosfarming:block/layer_cake_side",
+    "side": "reikosfarming:block/layer_cake_trim_side",
+    "top": "reikosfarming:block/layer_cake_trim_top"
+  }
+}

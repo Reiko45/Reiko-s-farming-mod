@@ -1452,6 +1452,11 @@ public final class Config {
                     "never uses the water up.")
             .defineInRange("steamerWaterUse", 16, 0, 10000);
 
+    public static final ModConfigSpec.IntValue BIRTHDAY_WISH_TICKS = BUILDER
+            .comment("Ticks of Luck for whoever first blows out a Birthday Cake's candles and makes a wish. 3600 is three minutes. 0",
+                    "means no wishes come true.")
+            .defineInRange("birthdayWishTicks", 3600, 0, 72000);
+
     public static final ModConfigSpec.IntValue FRYER_FRIES_PER_OIL = BUILDER
             .comment("Things a Fryer fries on each bottle of oil poured into it (from the Oil Press, or any mod's c:cookingoil).",
                     "0 means frying never uses the oil up.")

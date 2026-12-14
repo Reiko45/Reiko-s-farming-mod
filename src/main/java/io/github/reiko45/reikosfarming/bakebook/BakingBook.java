@@ -56,15 +56,15 @@ public final class BakingBook {
     public static final String OTHER = "other";
 
     /** The sections, in the order they're in the book. */
-    public static final List<String> SECTIONS = List.of("loaves", "breads", "holiday", "pastries", "fried", "pies", "pizzas", "toast", "spreads",
-            "doughs", OTHER);
+    public static final List<String> SECTIONS = List.of("loaves", "breads", "holiday", "pastries", "cakes", "cookies", "fried", "pies",
+            "pizzas", "toast", "spreads", "doughs", OTHER);
     /**
      * The order a bake is sorted into the sections, the first whose tag it's in: toast and the pastries before the breads, as toast
-     * and banana bread are bread too, and loaves before the other breads. A bake in none of them that an oven or the Toaster Rack
-     * makes goes in {@link #OTHER} too.
+     * and banana bread are bread too, cakes and cookies before the pastries (the Honey Cake is both), and loaves before the other
+     * breads. A bake in none of them that an oven or the Toaster Rack makes goes in {@link #OTHER} too.
      */
-    private static final List<String> SORTING = List.of("holiday", "fried", "toast", "spreads", "pastries", "pies", "pizzas", "doughs", "loaves",
-            "breads", OTHER);
+    private static final List<String> SORTING = List.of("holiday", "fried", "toast", "spreads", "cakes", "cookies", "pastries", "pies",
+            "pizzas", "doughs", "loaves", "breads", OTHER);
 
     /** A section of the chapter: its bakes, each with the ways it's made. */
     public record Section(String key, List<Bake> bakes) {
