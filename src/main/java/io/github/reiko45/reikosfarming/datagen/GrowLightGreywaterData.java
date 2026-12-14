@@ -176,21 +176,30 @@ final class GrowLightGreywaterData extends RecipeProvider {
          * face the way it shines. Lit, the lights glow pink and violet; the item shows it lit.
          */
         private void growLight() {
-            ModelFile off = growLightModel("grow_light", "block/grow_light_panel");
-            ModelFile lit = growLightModel("grow_light_lit", "block/grow_light_panel_lit");
+            ModelFile off = growLightModel("grow_light", "block/grow_light_panel", false);
+            ModelFile lit = growLightModel("grow_light_lit", "block/grow_light_panel_lit", true);
             provider.directionalBlock(GrowLights.GROW_LIGHT.get(), state -> state.getValue(GrowLightBlock.LIT) ? lit : off);
             provider.simpleBlockItem(GrowLights.GROW_LIGHT.get(), lit);
         }
 
-        private ModelFile growLightModel(String name, String panel) {
+        /**
+         * The lamp is drawn unshaded, or its face would be dimmed like the underside of any block when it hangs from a ceiling;
+         * lit, its face glows at full brightness whatever the light round it.
+         */
+        private ModelFile growLightModel(String name, String panel, boolean lit) {
             BlockModelBuilder model = model(name)
                     .texture("particle", provider.modLoc("block/grow_light_side"))
                     .texture("side", provider.modLoc("block/grow_light_side"))
                     .texture("back", provider.modLoc("block/grow_light_back"))
                     .texture("panel", provider.modLoc(panel));
-            model.element().from(1, 0, 1).to(15, 3, 15).allFaces((side, face) -> {
+            model.element().from(1, 0, 1).to(15, 3, 15).shade(false).allFaces((side, face) -> {
                 switch (side) {
-                    case UP -> face.texture("#panel").uvs(1, 1, 15, 15);
+                    case UP -> {
+                        face.texture("#panel").uvs(1, 1, 15, 15);
+                        if (lit) {
+                            face.emissivity(15, 15).ao(false);
+                        }
+                    }
                     case DOWN -> face.texture("#back").uvs(1, 1, 15, 15).cullface(Direction.DOWN);
                     default -> face.texture("#side").uvs(1, 13, 15, 16);
                 }
