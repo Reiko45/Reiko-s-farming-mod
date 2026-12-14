@@ -818,6 +818,35 @@ A starter you feed and keep alive, for loaves, bagels and pretzels.
   Pretzel when it's loaded). The loaves are in `c:bread` and `c:foods/bread`, so HarvestCraft's
   toast and sandwiches take them, and so does [kvass](#kombucha-and-kvass).
 
+### Grain flours and bread styles
+
+Four more grains for the [Grain Mill](#windmill-and-grain-mill), and the breads the Bakery Oven
+bakes from them and from plain dough.
+
+- **Rye**, **Barley**, **Oats** and **Spelt** grow like wheat. Breaking grass or ferns now and then
+  drops a grain (`wildGrainChance`, 0.03): rye in taigas, barley in plains, oats in forests, spelt
+  in meadows and windswept hills (biome tags `reikosfarming:wild_<grain>_biomes`). Wandering
+  Traders sell them too. With HarvestCraft 2 Crops loaded its rye, barley and oats take over: the
+  grass and traders give its seeds, and ours stay out of the Almanac. HarvestCraft has no spelt,
+  so that one is always ours.
+- The Grain Mill grinds each into its own flour: **Rye Flour**, **Barley Flour**, **Oat Flour**
+  and **Spelt Flour** (`c:flour/rye` and so on, all in `reikosfarming:grain_flours`), from ours or
+  HarvestCraft's grain. They aren't in plain `c:flour`, so they don't stand in for wheat flour.
+- All four malt in the Brew Kettle, go into mash for the still, and the Hay Baler and scythes take
+  them like wheat.
+- In the Bakery Oven: rye flour and dough make 3 **Rye Bread**; rye flour, Levain and sugar bake
+  slowly into 2 dark **Pumpernickel**; oat flour, dough and honey make 3 **Oat Loaves**; oat flour
+  and butter make 4 **Oatcakes**; spelt flour and dough make 3 **Spelt Loaves**; barley flour and
+  cooking oil make 4 **Barley Flatbreads**.
+- From plain dough: dough and flour make 3 **Baguettes**; dough, flour and oil 3 **Ciabatta**;
+  dough, eggs, butter and sugar 2 **Brioche**; dough, oil and a herb (rosemary, thyme or basil) 2
+  **Focaccia**; dough and yogurt 3 **Naan**; dough and oil 2 **Pita**; flour and oil 4
+  **Flatbreads**. With HarvestCraft Food Extended loaded the oven bakes its Brioche Buns and Naan
+  instead of ours.
+- The loaves (rye, pumpernickel, oat, spelt, baguette, ciabatta, brioche) are in `c:bread`, so
+  HarvestCraft's toast and sandwiches and [kvass](#kombucha-and-kvass) take them. Every one of
+  these breads is in `c:foods/bread`.
+
 ### Milking Machine
 
 A steel milk pail with a pulsator, a hose and four teat cups, that milks a pen of cows and goats by
