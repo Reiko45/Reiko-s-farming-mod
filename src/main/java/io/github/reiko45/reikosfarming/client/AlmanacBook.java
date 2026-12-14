@@ -237,6 +237,10 @@ public final class AlmanacBook {
         // its Farm Bell: the other animal that works the farm.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.ducks")) + 1, Component.translatable(KEY + "tools.turkeys"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_bell")) + 1, Component.translatable(KEY + "tools.barn_cats"));
+        // Mushroom logs right after the mushroom spores, the other way to grow mushrooms; sunflowers and peanuts right after the
+        // Oil Press, which presses them both.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.mushroom_spores")) + 1, Component.translatable(KEY + "tools.mushroom_logs"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.oil_press")) + 1, Component.translatable(KEY + "tools.sunflowers_peanuts"));
         // The scythes right after the sickles, and the tractor's Snow Plow right after the Front Loader, the other tool for its nose.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.sickles")) + 1, Component.translatable(KEY + "tools.scythes"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.front_loader")) + 1, Component.translatable(KEY + "tools.snow_plow"));

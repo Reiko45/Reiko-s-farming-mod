@@ -105,6 +105,9 @@
     "reikosfarming:grain_mash": {
       "chance": 0.5
     },
+    "reikosfarming:grilled_mushrooms": {
+      "chance": 0.85
+    },
     "reikosfarming:hops": {
       "chance": 0.3
     },
@@ -171,6 +174,12 @@
     "reikosfarming:okara": {
       "chance": 0.85
     },
+    "reikosfarming:oyster_mushroom": {
+      "chance": 0.65
+    },
+    "reikosfarming:peanut": {
+      "chance": 0.65
+    },
     "reikosfarming:pepper_cutting": {
       "chance": 0.3
     },
@@ -198,11 +207,20 @@
     "reikosfarming:roasted_malt": {
       "chance": 0.3
     },
+    "reikosfarming:roasted_peanuts": {
+      "chance": 0.65
+    },
+    "reikosfarming:roasted_sunflower_seeds": {
+      "chance": 0.3
+    },
     "reikosfarming:rosy_spud": {
       "chance": 0.65
     },
     "reikosfarming:rosy_spud_seeds": {
       "chance": 0.3
+    },
+    "reikosfarming:shiitake": {
+      "chance": 0.65
     },
     "reikosfarming:shiny_butterspud_seeds": {
       "chance": 0.3
@@ -237,6 +255,9 @@
     "reikosfarming:steamed_rice": {
       "chance": 0.85
     },
+    "reikosfarming:sunflower_seeds": {
+      "chance": 0.3
+    },
     "reikosfarming:sunroot": {
       "chance": 0.65
     },
@@ -248,6 +269,9 @@
     },
     "reikosfarming:tea_leaves": {
       "chance": 0.3
+    },
+    "reikosfarming:trail_mix": {
+      "chance": 0.85
     },
     "reikosfarming:vanilla_cutting": {
       "chance": 0.3

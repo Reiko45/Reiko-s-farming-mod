@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "reikosfarming:shiitake"
+    },
+    {
+      "item": "reikosfarming:oyster_mushroom"
+    },
+    {
+      "tag": "c:cookingoil"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:mushroom_stir_fry"
+  }
+}

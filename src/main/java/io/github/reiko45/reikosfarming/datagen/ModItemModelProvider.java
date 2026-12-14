@@ -1,5 +1,8 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
+import io.github.reiko45.reikosfarming.peanut.Peanuts;
+import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
@@ -224,6 +227,13 @@ public final class ModItemModelProvider extends ItemModelProvider {
         GrainSpirits.CROPS.forEach(item -> basicItem(item.get()));
         GrainSpirits.GOODS.forEach(item -> basicItem(item.get()));
         KombuchaAndKvass.GOODS.forEach(item -> basicItem(item.get()));
+        // Shiitake, oyster mushrooms and their dishes (the logs' models are with their blocks); sunflower seeds, peanuts and what's
+        // made from them.
+        LogMushrooms.GOODS.forEach(item -> basicItem(item.get()));
+        Sunflowers.CROPS.forEach(item -> basicItem(item.get()));
+        Sunflowers.GOODS.forEach(item -> basicItem(item.get()));
+        Peanuts.CROPS.forEach(item -> basicItem(item.get()));
+        Peanuts.GOODS.forEach(item -> basicItem(item.get()));
         // The Keg Tap (a flat picture), the empty glasses, and the full ones: the drink (layer 0, tinted its colour by
         // DrinkwareClient) seen through the glass (layer 1).
         basicItem(Kegs.KEG_TAP_ITEM.get());

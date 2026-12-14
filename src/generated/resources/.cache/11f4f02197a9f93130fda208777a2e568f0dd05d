@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T23:27:23.54810577	Tags for minecraft:worldgen/biome mod id reikosfarming
+// 1.21.1	2026-12-14T00:39:06.320831934	Tags for minecraft:worldgen/biome mod id reikosfarming
 669ce1a8139951d008adb9bdfe7d79dc050475f2 data/reikosfarming/tags/worldgen/biome/fish_trap/ocean.json
 92d2cbd84ddef8c77972b539dd8c7cffaa131aed data/reikosfarming/tags/worldgen/biome/fish_trap/river.json
 9e2b7b8df3fb20d96903d0086722adf15e71fb38 data/reikosfarming/tags/worldgen/biome/fish_trap/swamp.json
@@ -15,5 +15,6 @@ c3d4e55bd4ed5d178abb10df76626eccdab7c209 data/reikosfarming/tags/worldgen/biome/
 ffc28d20587312cc9d128740ef6efcfbd2c0e109 data/reikosfarming/tags/worldgen/biome/spawns_ducks.json
 5a09cf2aa6c6672efce9d3d01d5a19686b168583 data/reikosfarming/tags/worldgen/biome/spawns_farm_dogs.json
 fd2d11134303390352e4f4a87b34ad1663b2ca87 data/reikosfarming/tags/worldgen/biome/spawns_turkeys.json
+61a55303f6a4ab36e61dc5a19f717459dea93134 data/reikosfarming/tags/worldgen/biome/wild_peanut_biomes.json
 35d4fed9ff08479e30130c1b1ade7e1b06708c5a data/reikosfarming/tags/worldgen/biome/wild_rice_biomes.json
 123a8c4cf362352d397dc85738c4e8bb2ef2dc40 data/reikosfarming/tags/worldgen/biome/wild_sorghum_biomes.json

@@ -1,0 +1,1097 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        2.5,
+        9.5,
+        -2
+      ],
+      "to": [
+        6,
+        10.25,
+        0.01
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        3.25,
+        8,
+        -1
+      ],
+      "to": [
+        5.25,
+        8.75,
+        0.01
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        10.5,
+        12,
+        -2
+      ],
+      "to": [
+        14,
+        12.75,
+        0.01
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        11.25,
+        10.5,
+        -1
+      ],
+      "to": [
+        13.25,
+        11.25,
+        0.01
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        4.5,
+        15.99
+      ],
+      "to": [
+        5.5,
+        5.25,
+        18
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        2.75,
+        3,
+        15.99
+      ],
+      "to": [
+        4.75,
+        3.75,
+        17
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        11.5,
+        2.5,
+        15.99
+      ],
+      "to": [
+        15,
+        3.25,
+        18
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        12.25,
+        1,
+        15.99
+      ],
+      "to": [
+        14.25,
+        1.75,
+        17
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        -2,
+        7,
+        4
+      ],
+      "to": [
+        0.01,
+        7.75,
+        7.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        -1,
+        5.5,
+        4.75
+      ],
+      "to": [
+        0.01,
+        6.25,
+        6.75
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        -2,
+        2,
+        10.5
+      ],
+      "to": [
+        0.01,
+        2.75,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        -1,
+        0.5,
+        11.25
+      ],
+      "to": [
+        0.01,
+        1.25,
+        13.25
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        15.99,
+        11.5,
+        1.5
+      ],
+      "to": [
+        18,
+        12.25,
+        5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        15.99,
+        10,
+        2.25
+      ],
+      "to": [
+        17,
+        10.75,
+        4.25
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        15.99,
+        7.5,
+        10.5
+      ],
+      "to": [
+        18,
+        8.25,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mushroom",
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#mushroom",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            10.0
+          ]
+        }
+      },
+      "from": [
+        15.99,
+        6,
+        11.25
+      ],
+      "to": [
+        17,
+        6.75,
+        13.25
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "mushroom": "reikosfarming:block/oyster_log_mushroom",
+    "particle": "reikosfarming:block/oyster_log_mushroom"
+  }
+}

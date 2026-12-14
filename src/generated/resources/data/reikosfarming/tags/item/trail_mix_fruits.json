@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:dried_fruit",
+    {
+      "id": "pamhc2foodextended:raisinsitem",
+      "required": false
+    }
+  ]
+}

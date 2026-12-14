@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:oil_pressing",
+  "byproduct": {
+    "count": 1,
+    "id": "reikosfarming:oil_cake"
+  },
+  "ingredient": {
+    "item": "minecraft:sunflower"
+  },
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:sunflower_oil"
+  }
+}

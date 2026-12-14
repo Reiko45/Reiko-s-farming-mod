@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.peanut.Peanuts;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.duck.Ducks;
@@ -62,5 +63,7 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(SakeBrewing.WILD_RICE_BIOMES).addTag(Tags.Biomes.IS_SWAMP).addTag(BiomeTags.IS_JUNGLE).addTag(BiomeTags.IS_RIVER);
         // Wild sorghum in the grass of savannas, where it first grew.
         tag(GrainSpirits.WILD_SORGHUM_BIOMES).addTag(BiomeTags.IS_SAVANNA);
+        // Wild peanuts in the grass of jungles and savannas, warm lands like the ones they first grew in.
+        tag(Peanuts.WILD_PEANUT_BIOMES).addTag(BiomeTags.IS_JUNGLE).addTag(BiomeTags.IS_SAVANNA);
     }
 }
