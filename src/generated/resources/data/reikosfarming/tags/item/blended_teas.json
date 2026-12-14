@@ -1,0 +1,16 @@
+{
+  "values": [
+    "reikosfarming:chai",
+    "reikosfarming:earl_grey",
+    "reikosfarming:garden_tea",
+    "reikosfarming:bedtime_tea",
+    {
+      "id": "pamhc2foodextended:chaiteaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:earlgreyteaitem",
+      "required": false
+    }
+  ]
+}

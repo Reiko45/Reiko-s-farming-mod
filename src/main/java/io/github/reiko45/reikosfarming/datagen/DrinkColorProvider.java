@@ -187,6 +187,19 @@ public final class DrinkColorProvider extends DataMapProvider {
         color("somaek", 0xF0D47A);
         color("mint_julep", 0xD8D49A);
         color("mojito", 0xD6EDC0);
+        // Tea, coffee and cocoa, poured in a Teacup.
+        color("tea", 0x9A5524);
+        color("green_tea", 0xB8C870);
+        color("earl_grey", 0x8A4A22);
+        color("chai", 0xB8845A);
+        color("garden_tea", 0xA8C888);
+        color("bedtime_tea", 0xE8D070);
+        color("stewed_tea", 0x4A2412);
+        color("chamomile_tea", 0xF0D468);
+        color("mint_tea", 0x9CC86A);
+        color("herbal_tea", 0xB0B060);
+        color("coffee", 0x4A2814);
+        color("hot_cocoa", 0x6A3A20);
     }
 
     public DrinkColorProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {

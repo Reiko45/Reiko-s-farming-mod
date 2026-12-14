@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.drinkware;
 
 import com.mojang.serialization.Codec;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
+import io.github.reiko45.reikosfarming.teahouse.TeaHouse;
 import java.util.Locale;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
@@ -17,13 +18,15 @@ import net.minecraft.world.item.Item;
  *   <li>A Wine Glass takes wine ({@code reikosfarming:wine_glass_drinks}).</li>
  *   <li>A Shot Glass takes spirits, liqueurs and sake ({@code reikosfarming:shot_glass_drinks}).</li>
  *   <li>A Cocktail Glass holds a cocktail poured on a Bar Counter. It has no filled form of its own: the cocktail is.</li>
+ *   <li>A Teacup takes tea, coffee and cocoa ({@code reikosfarming:teacup_drinks}), poured from a Teapot.</li>
  * </ul>
  */
 public enum DrinkwareKind implements StringRepresentable {
     MUG(() -> Drinkware.MUG.get(), () -> Drinkware.FILLED_MUG.get(), Drinkware.MUG_DRINKS, 6.0F),
     WINE_GLASS(() -> Drinkware.WINE_GLASS.get(), () -> Drinkware.FILLED_WINE_GLASS.get(), Drinkware.WINE_GLASS_DRINKS, 8.5F),
     SHOT_GLASS(() -> Drinkware.SHOT_GLASS.get(), () -> Drinkware.FILLED_SHOT_GLASS.get(), Drinkware.SHOT_GLASS_DRINKS, 3.0F),
-    COCKTAIL_GLASS(() -> Cocktails.COCKTAIL_GLASS.get(), null, Cocktails.COCKTAILS, 6.0F);
+    COCKTAIL_GLASS(() -> Cocktails.COCKTAIL_GLASS.get(), null, Cocktails.COCKTAILS, 6.0F),
+    TEACUP(() -> TeaHouse.TEACUP.get(), () -> TeaHouse.FILLED_TEACUP.get(), TeaHouse.TEACUP_DRINKS, 4.0F);
 
     public static final Codec<DrinkwareKind> CODEC = StringRepresentable.fromEnum(DrinkwareKind::values);
 

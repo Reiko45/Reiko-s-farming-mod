@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "reikosfarming:hot_peppers"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:pickled_peppers"
+  },
+  "seasoning": {
+    "tag": "c:vinegar"
+  }
+}

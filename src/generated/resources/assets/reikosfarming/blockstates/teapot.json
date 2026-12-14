@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,steaming=false": {
+      "model": "reikosfarming:block/teapot",
+      "y": 90
+    },
+    "facing=east,steaming=true": {
+      "model": "reikosfarming:block/teapot",
+      "y": 90
+    },
+    "facing=north,steaming=false": {
+      "model": "reikosfarming:block/teapot"
+    },
+    "facing=north,steaming=true": {
+      "model": "reikosfarming:block/teapot"
+    },
+    "facing=south,steaming=false": {
+      "model": "reikosfarming:block/teapot",
+      "y": 180
+    },
+    "facing=south,steaming=true": {
+      "model": "reikosfarming:block/teapot",
+      "y": 180
+    },
+    "facing=west,steaming=false": {
+      "model": "reikosfarming:block/teapot",
+      "y": 270
+    },
+    "facing=west,steaming=true": {
+      "model": "reikosfarming:block/teapot",
+      "y": 270
+    }
+  }
+}

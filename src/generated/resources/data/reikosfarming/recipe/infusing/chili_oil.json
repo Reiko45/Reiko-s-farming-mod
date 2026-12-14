@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:infusing",
+  "color": "red",
+  "flavor": {
+    "tag": "reikosfarming:hot_peppers"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:chili_oil"
+  },
+  "spirit": {
+    "tag": "reikosfarming:infusing_oils"
+  }
+}

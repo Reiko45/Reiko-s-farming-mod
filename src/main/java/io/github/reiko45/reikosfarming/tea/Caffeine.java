@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.tea;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -35,6 +36,8 @@ public final class Caffeine {
         if (!Config.CAFFEINE_EFFECTS.get()) {
             return false;
         }
+        // A cup of tea poured into a Teacup perks you up as the tea does.
+        drink = Drinkware.servedDrink(drink);
         if (drink.is(TeaAndCoffee.COFFEE_DRINKS)) {
             drinker.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, COFFEE_TICKS, 0));
             drinker.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, COFFEE_TICKS, 0));

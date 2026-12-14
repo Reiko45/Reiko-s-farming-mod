@@ -1,0 +1,20 @@
+{
+  "values": [
+    "#reikosfarming:tea_drinks",
+    "#reikosfarming:coffee_drinks",
+    "reikosfarming:garden_tea",
+    "reikosfarming:bedtime_tea",
+    "reikosfarming:chamomile_tea",
+    "reikosfarming:mint_tea",
+    "reikosfarming:herbal_tea",
+    "reikosfarming:hot_cocoa",
+    {
+      "id": "pamhc2foodcore:hotchocolateitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:dandelionteaitem",
+      "required": false
+    }
+  ]
+}

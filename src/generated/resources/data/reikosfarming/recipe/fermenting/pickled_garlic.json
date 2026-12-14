@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "tag": "c:crops/garlic"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:pickled_garlic"
+  },
+  "seasoning": {
+    "tag": "c:vinegar"
+  }
+}

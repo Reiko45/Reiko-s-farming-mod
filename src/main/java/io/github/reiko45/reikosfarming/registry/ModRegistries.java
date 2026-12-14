@@ -884,6 +884,12 @@ public final class ModRegistries {
         items.addAll(items.indexOf(pies.get(pies.size() - 1)) + 1, io.github.reiko45.reikosfarming.holiday.HolidayBreads.GOODS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.florist.Floristry.WREATH_ITEM) + 1,
                 io.github.reiko45.reikosfarming.holiday.HolidayBreads.BLOCK_ITEMS);
+        // The Salt Pan right after the Infusion Jar, where the herb oils and vinegars steep, and the salt, oils, vinegars, salts
+        // and pickles right after what the kitchen herbs make. The Tea Kettle, Teapot and Teacups, the herbal blends and the teas
+        // right after the Coffee, the last of the tea and coffee.
+        items.addAll(items.indexOf(Liqueurs.INFUSION_JAR_ITEM) + 1, io.github.reiko45.reikosfarming.preserve.HerbPreserves.BLOCK_ITEMS);
+        items.addAll(items.indexOf(KitchenHerbs.HERB_BUTTER) + 1, io.github.reiko45.reikosfarming.preserve.HerbPreserves.GOODS);
+        items.addAll(items.indexOf(TeaAndCoffee.COFFEE) + 1, io.github.reiko45.reikosfarming.teahouse.TeaHouse.tabItems());
         // The Market Stall right after the Cake Stand, the last of the furniture to sell baking from.
         var cakeBlocks = io.github.reiko45.reikosfarming.cake.Cakes.BLOCK_ITEMS;
         items.addAll(items.indexOf(cakeBlocks.get(cakeBlocks.size() - 1)) + 1, io.github.reiko45.reikosfarming.market.Market.BLOCK_ITEMS);
@@ -1046,6 +1052,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.cookie.Cookies.bootstrap();
         io.github.reiko45.reikosfarming.fryer.Frying.register(modEventBus);
         io.github.reiko45.reikosfarming.holiday.HolidayBreads.register(modEventBus);
+        io.github.reiko45.reikosfarming.preserve.HerbPreserves.register(modEventBus);
+        io.github.reiko45.reikosfarming.teahouse.TeaHouse.register(modEventBus);
         io.github.reiko45.reikosfarming.market.Market.register(modEventBus);
         io.github.reiko45.reikosfarming.growlight.GrowLights.register(modEventBus);
         io.github.reiko45.reikosfarming.greywater.Greywater.register(modEventBus);
