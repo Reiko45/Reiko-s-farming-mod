@@ -884,6 +884,9 @@ public final class ModRegistries {
         items.addAll(items.indexOf(pies.get(pies.size() - 1)) + 1, io.github.reiko45.reikosfarming.holiday.HolidayBreads.GOODS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.florist.Floristry.WREATH_ITEM) + 1,
                 io.github.reiko45.reikosfarming.holiday.HolidayBreads.BLOCK_ITEMS);
+        // The Market Stall right after the Cake Stand, the last of the furniture to sell baking from.
+        var cakeBlocks = io.github.reiko45.reikosfarming.cake.Cakes.BLOCK_ITEMS;
+        items.addAll(items.indexOf(cakeBlocks.get(cakeBlocks.size() - 1)) + 1, io.github.reiko45.reikosfarming.market.Market.BLOCK_ITEMS);
         // The Grow Light right after the Greenhouse Controller, the other thing that runs a greenhouse; the Kitchen Sink, Wash Tub,
         // greywater, Mulch Basin, Compost Toilet and Humus right after drip irrigation, the last of the watering.
         items.addAll(items.indexOf(IndoorFarming.GREENHOUSE_CONTROLLER_ITEM) + 1, io.github.reiko45.reikosfarming.growlight.GrowLights.ITEMS);
@@ -1043,6 +1046,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.cookie.Cookies.bootstrap();
         io.github.reiko45.reikosfarming.fryer.Frying.register(modEventBus);
         io.github.reiko45.reikosfarming.holiday.HolidayBreads.register(modEventBus);
+        io.github.reiko45.reikosfarming.market.Market.register(modEventBus);
         io.github.reiko45.reikosfarming.growlight.GrowLights.register(modEventBus);
         io.github.reiko45.reikosfarming.greywater.Greywater.register(modEventBus);
         BLOCKS.register(modEventBus);

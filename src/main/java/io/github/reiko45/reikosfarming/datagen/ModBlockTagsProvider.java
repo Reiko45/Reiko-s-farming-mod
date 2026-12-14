@@ -107,6 +107,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         BreadTags.blocks(this::tag);
         SpreadData.blocks(this::tag);
         BakeShopTags.blocks(this::tag);
+        MarketData.blocks(this::tag);
         WorldBreadTags.blocks(this::tag);
         FryerHolidayData.blocks(this::tag);
         GrowLightGreywaterData.blocks(this::tag);

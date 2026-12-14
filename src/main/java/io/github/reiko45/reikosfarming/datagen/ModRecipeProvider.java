@@ -212,6 +212,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         BreadRecipes.generate(output);
         SpreadData.recipes(output);
         BakeShopRecipes.generate(output);
+        MarketData.recipes(output);
         WorldBreadRecipes.generate(output);
         CakeRecipes.generate(output);
         FryerHolidayData.recipes(output);
