@@ -1,5 +1,6 @@
 {
   "values": [
+    "reikosfarming:chickpea_crop",
     {
       "id": "pamhc2crops:pamalfalfacrop",
       "required": false

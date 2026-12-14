@@ -132,6 +132,10 @@ public final class Almanac {
             if (block instanceof GrainCropBlock grain && Grains.harvestCraftReplaces(grain.kind())) {
                 continue; // and its own rye, barley and oats (it has no spelt)
             }
+            if (block instanceof io.github.reiko45.reikosfarming.spread.SpreadCropBlock
+                    && io.github.reiko45.reikosfarming.spread.Spreads.harvestCraftReplaces()) {
+                continue; // and its own chickpeas and garlic
+            }
             ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
             int stages = crop.getMaxAge() + 1;
             if (id.getNamespace().equals(HarvestCraftCompat.TREES)) {

@@ -64,8 +64,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * own. Melon seeds and cantaloupe seeds plant a vine on a Trellis ({@code VineKind.MELON} and {@code CANTALOUPE}). A Citrus
  * Pot ({@link CitrusPotBlock}) takes a seedling or a fruit, or a Banana Sucker, which makes it a Potted Banana Plant
  * ({@link BananaPlantBlock}): bananas without HarvestCraft Trees. Wandering traders sell runners, cantaloupe seeds, seedlings and
- * suckers, and suckers turn up in jungle grass ({@link WildBananaModifier}). Where HarvestCraft 2 has the same fruit (its
- * strawberries, cantaloupes, citrus and bananas), the plants give its fruit instead.
+ * suckers, and suckers turn up in jungle grass ({@link WildBananaModifier}). A Citrus Pot grows an olive tree too. Where
+ * HarvestCraft 2 has the same fruit (its strawberries, cantaloupes, citrus, olives and bananas), the plants give its fruit instead.
  */
 public final class GreenhouseFruits {
     // --- Strawberries
@@ -103,10 +103,13 @@ public final class GreenhouseFruits {
         for (CitrusKind kind : CitrusKind.TREES) {
             String name = kind.getSerializedName();
             SEEDLINGS.put(kind, ModRegistries.ITEMS.register(name + "_seedling", () -> new CitrusSeedlingItem(new Item.Properties())));
-            // Lemons and limes are sour: a little food. Oranges and grapefruit are a proper bite.
+            // Lemons and limes are sour: a little food. Oranges and grapefruit are a proper bite. Olives off the tree are bitter,
+            // barely food at all: they're for tapenade and oil.
             boolean sour = kind == CitrusKind.LEMON || kind == CitrusKind.LIME;
+            int nutrition = kind == CitrusKind.OLIVE ? 1 : sour ? 2 : 4;
+            float saturation = kind == CitrusKind.OLIVE ? 0.1F : sour ? 0.2F : 0.3F;
             FRUITS.put(kind, ModRegistries.ITEMS.register(name, () -> new Item(new Item.Properties().food(new FoodProperties.Builder()
-                    .nutrition(sour ? 2 : 4).saturationModifier(sour ? 0.2F : 0.3F).build()))));
+                    .nutrition(nutrition).saturationModifier(saturation).build()))));
         }
     }
 

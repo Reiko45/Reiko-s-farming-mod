@@ -156,8 +156,8 @@ public final class OilPressTests {
                 "this mod's cooking oil recipe should only be there without Food Core");
         helper.assertTrue(recipes.byKey(ReikosFarming.id("oil_pressing/cooking_oil_harvestcraft")).isPresent() == foodCore,
                 "the HarvestCraft cooking oil recipe should only be there with Food Core");
-        helper.assertTrue(recipes.byKey(ReikosFarming.id("oil_pressing/olive_oil")).isPresent() == trees,
-                "olive oil needs HarvestCraft 2 Trees' olives");
+        helper.assertTrue(recipes.byKey(ReikosFarming.id("oil_pressing/olive_oil")).isPresent(),
+                "olive oil is pressed from olives, potted or HarvestCraft 2 Trees'");
         helper.assertTrue(recipes.byKey(ReikosFarming.id("oil_pressing/sesame_oil_harvestcraft")).isPresent() == (crops && foodExtended),
                 "sesame oil needs HarvestCraft's sesame and Food Extended");
 
@@ -169,6 +169,8 @@ public final class OilPressTests {
                     "HarvestCraft's cooking oil should be in c:cookingoil");
         }
 
+        // Olives from a Citrus Pot press into Olive Oil in any game.
+        assertPresses(helper, press, new ItemStack(io.github.reiko45.reikosfarming.fruit.CitrusKind.OLIVE.ownFruit()), OilPressing.OLIVE_OIL.get(), 2);
         if (trees) {
             assertPresses(helper, press, new ItemStack(MillTests.harvestCraftItem(HarvestCraftCompat.TREES, "oliveitem")),
                     OilPressing.OLIVE_OIL.get(), 2);

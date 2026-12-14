@@ -72,6 +72,9 @@ public record MeadowSurvey(int flowers, Map<HoneyFlavor, Integer> counts) {
     /** The honey flavour {@code state} gives, if any (Wildflower Honey comes from no flower in particular). */
     @Nullable
     public static HoneyFlavor flavorOf(BlockState state) {
+        if (state.getBlock() instanceof CitrusPotBlock && !state.getValue(CitrusPotBlock.TREE).isCitrus()) {
+            return null; // an olive in blossom feeds bees, but it's no citrus
+        }
         for (HoneyFlavor flavor : HoneyFlavor.values()) {
             if (flavor.flowers() != null && state.is(flavor.flowers())) {
                 return flavor;

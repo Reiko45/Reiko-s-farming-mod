@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T14:55:58.635630325	Tags for minecraft:worldgen/biome mod id reikosfarming
+// 1.21.1	2026-12-14T16:20:33.043116135	Tags for minecraft:worldgen/biome mod id reikosfarming
 669ce1a8139951d008adb9bdfe7d79dc050475f2 data/reikosfarming/tags/worldgen/biome/fish_trap/ocean.json
 92d2cbd84ddef8c77972b539dd8c7cffaa131aed data/reikosfarming/tags/worldgen/biome/fish_trap/river.json
 9e2b7b8df3fb20d96903d0086722adf15e71fb38 data/reikosfarming/tags/worldgen/biome/fish_trap/swamp.json
@@ -29,7 +29,9 @@ b8caa018ef23722df369f2156f989a20498b248f data/reikosfarming/tags/worldgen/biome/
 fd2d11134303390352e4f4a87b34ad1663b2ca87 data/reikosfarming/tags/worldgen/biome/spawns_turkeys.json
 135d8c35b01fe3128dfdd47ae52330fdc30b1295 data/reikosfarming/tags/worldgen/biome/wild_barley_biomes.json
 61a55303f6a4ab36e61dc5a19f717459dea93134 data/reikosfarming/tags/worldgen/biome/wild_basil_biomes.json
+123a8c4cf362352d397dc85738c4e8bb2ef2dc40 data/reikosfarming/tags/worldgen/biome/wild_chickpea_biomes.json
 7310929bfa5bf2983fc7a683fc4c9c8034306d4b data/reikosfarming/tags/worldgen/biome/wild_chili_pepper_biomes.json
+bcf35653a769fce82f31d9d2d4a7df4e35d617c7 data/reikosfarming/tags/worldgen/biome/wild_garlic_biomes.json
 c3d4e55bd4ed5d178abb10df76626eccdab7c209 data/reikosfarming/tags/worldgen/biome/wild_habanero_biomes.json
 b18a579346be7adf878caad9d30d937c5a0c5e82 data/reikosfarming/tags/worldgen/biome/wild_hemp_biomes.json
 ce8323e5e2579649e19bb3a93de27f221ac731fa data/reikosfarming/tags/worldgen/biome/wild_jalapeno_biomes.json

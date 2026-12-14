@@ -167,6 +167,8 @@
     "#reikosfarming:yarn",
     "reikosfarming:stale_bread",
     "reikosfarming:breadcrumbs",
-    "reikosfarming:croutons"
+    "reikosfarming:croutons",
+    "reikosfarming:chickpea",
+    "reikosfarming:garlic"
   ]
 }

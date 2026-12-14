@@ -1,0 +1,7 @@
+{
+  "parent": "reikosfarming:block/citrus_tree_grown",
+  "textures": {
+    "leaves": "reikosfarming:block/olive_tree_leaves",
+    "particle": "reikosfarming:block/olive_tree_leaves"
+  }
+}

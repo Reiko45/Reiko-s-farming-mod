@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T17:02:46.21316826	Loot Tables
+// 1.21.1	2026-12-14T17:07:47.766020165	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -68,10 +68,11 @@ ae8bbf5db838b6e4b402b9208925c9b248cc58e5 data/reikosfarming/loot_table/blocks/ch
 21429db0bbf4a775e4ebda6c94c38d2f0d45f0b5 data/reikosfarming/loot_table/blocks/cherry_planter.json
 3232a9a9568b4d75503338a0c8ec75a2efd644d1 data/reikosfarming/loot_table/blocks/cherry_spirit_cask.json
 a499f534d954cf55c0608d656c90ae21745278ca data/reikosfarming/loot_table/blocks/cherry_window_box.json
+0bdcf3aca07428c14bd00d5692a24fba205763c9 data/reikosfarming/loot_table/blocks/chickpea_crop.json
 50139ad2b2df17f61fb1de37fe9a7a95a09bd1f7 data/reikosfarming/loot_table/blocks/chili_pepper_crop.json
 9cce4b3660f6c5608038e8da6832f02b1b55966b data/reikosfarming/loot_table/blocks/chocolate_grinder.json
 8cf382abd1b2e4051950a437e9203d0e4d10a613 data/reikosfarming/loot_table/blocks/cinnamon_shrub.json
-26061dfb4274d4dd2a97b6660d9cda17c57cab36 data/reikosfarming/loot_table/blocks/citrus_pot.json
+73736aed80b98903a5410a680784bd7aff7e5d24 data/reikosfarming/loot_table/blocks/citrus_pot.json
 dbd6138c9634a43a92c0db1640e6ba7417ebf731 data/reikosfarming/loot_table/blocks/clover.json
 6973365be7dfc046d36851bf41b9f54de0871e69 data/reikosfarming/loot_table/blocks/coffee_bush.json
 87db45ae9852c66d444bb17ebe62524b68e3e050 data/reikosfarming/loot_table/blocks/cold_frame.json
@@ -126,6 +127,7 @@ ed98dd04139339829d9a649dfde7b5b7ba1947f8 data/reikosfarming/loot_table/blocks/fl
 9a8acfd6f46513da664d654b0c36e8520dbc36e2 data/reikosfarming/loot_table/blocks/flower_vase.json
 e4430b4f25830a4cce495cb8643768fb20f44fc8 data/reikosfarming/loot_table/blocks/fruit_pie.json
 6e61898d6044d190e6fa3311d44c05b691897657 data/reikosfarming/loot_table/blocks/garden_stake.json
+f4b79669542c2c34d0060e8afedcb556d242057b data/reikosfarming/loot_table/blocks/garlic_crop.json
 a8387aaf3438f8f2e5bc411a4b19d33e96f37e10 data/reikosfarming/loot_table/blocks/ghost_pepper_crop.json
 e87dcc06d5b3c1908900581c2f92bd848867fb12 data/reikosfarming/loot_table/blocks/glowroot_crop.json
 3385d02da7eebaf525d60416e8b4e512ec83fd4b data/reikosfarming/loot_table/blocks/goat_cheese_wheel.json

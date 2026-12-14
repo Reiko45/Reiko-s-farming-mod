@@ -43,6 +43,7 @@
     "reikosfarming:sour_cream",
     "reikosfarming:sourdough_starter",
     "reikosfarming:honey_cake",
-    "reikosfarming:breadcrumbs"
+    "reikosfarming:breadcrumbs",
+    "#reikosfarming:spreads"
   ]
 }

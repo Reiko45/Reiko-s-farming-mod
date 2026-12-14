@@ -81,6 +81,9 @@
     "reikosfarming:carnation_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:chickpea": {
+      "chance": 0.65
+    },
     "reikosfarming:chili_pepper": {
       "chance": 0.65
     },
@@ -200,6 +203,9 @@
     },
     "reikosfarming:fruit_mash": {
       "chance": 0.5
+    },
+    "reikosfarming:garlic": {
+      "chance": 0.65
     },
     "reikosfarming:ghost_pepper": {
       "chance": 0.65
@@ -377,6 +383,12 @@
     },
     "reikosfarming:okara": {
       "chance": 0.85
+    },
+    "reikosfarming:olive": {
+      "chance": 0.65
+    },
+    "reikosfarming:olive_seedling": {
+      "chance": 0.3
     },
     "reikosfarming:orange": {
       "chance": 0.65

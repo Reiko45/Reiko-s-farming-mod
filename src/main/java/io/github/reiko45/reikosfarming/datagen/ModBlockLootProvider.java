@@ -376,6 +376,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         LogMushrooms.LOGS.forEach(log -> mushroomLog(log.get()));
         sunflowerCrop(Sunflowers.SUNFLOWER_CROP.get(), Sunflowers.SUNFLOWER_SEEDS.get());
         beanCrop(Peanuts.PEANUT_CROP.get(), Peanuts.PEANUT.get());
+        // Chickpeas and garlic: more of themselves when ripe, and back what was planted when not.
+        io.github.reiko45.reikosfarming.spread.Spreads.cropBlocks().forEach(crop -> beanCrop(crop, io.github.reiko45.reikosfarming.spread.Spreads.own(crop.kind())));
         // Wildflowers drop themselves, and potted ones the pot and the flower; a sprout that hasn't bloomed is just lost. A
         // strawberry plant gives a runner back, and its berries when ripe (see StrawberryPlantBlock). A Citrus Pot drops itself
         // and the seedling growing in it, and some fruit when it's in fruit (see CitrusPotBlock).

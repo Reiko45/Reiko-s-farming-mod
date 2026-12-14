@@ -28,18 +28,13 @@ import io.github.reiko45.reikosfarming.vineyard.PressingRecipe;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -51,7 +46,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
@@ -65,7 +59,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *
  * <p>Works on either side: the Almanac builds it on the client from the recipes the server sent. Those come without their tags,
  * so an ingredient that's several items is named by a tag that holds just those items and has a name of its own
- * ({@code tag.item.<namespace>.<path>} in the language file), or else by its first item, "or the like".
+ * ({@code tag.item.<namespace>.<path>} in the language file), or else by its first item, "or the like" (see
+ * {@link IngredientNames}).
  */
 public final class BrewingBook {
     private static final String KEY = "almanac.reikosfarming.brewing.";
@@ -163,25 +158,10 @@ public final class BrewingBook {
     /** Works out the ways each drink is made from the recipes in one world. */
     private static final class Ways {
         private final Level level;
-        private final Map<Set<Item>, Component> tagNames = new HashMap<>();
+        private final IngredientNames names = new IngredientNames();
 
         Ways(Level level) {
             this.level = level;
-            // Tags with a name of their own, by what's in them; this mod's names win over others' for the same items.
-            Language language = Language.getInstance();
-            BuiltInRegistries.ITEM.getTags().forEach(pair -> {
-                TagKey<Item> tag = pair.getFirst();
-                String key = Tags.getTagTranslationKey(tag);
-                if (!language.has(key) || pair.getSecond().size() < 2) {
-                    return;
-                }
-                Set<Item> items = new HashSet<>();
-                pair.getSecond().forEach(holder -> items.add(holder.value()));
-                boolean ours = tag.location().getNamespace().equals("reikosfarming");
-                if (ours || !tagNames.containsKey(items)) {
-                    tagNames.put(items, Component.translatable(key));
-                }
-            });
         }
 
         List<Component> of(Item item) {
@@ -295,71 +275,21 @@ public final class BrewingBook {
 
         /** {@code ingredients} (the empty ones left out, each kind once) as "A, B and C". */
         private Component list(List<Ingredient> ingredients) {
-            List<Component> names = new ArrayList<>();
-            Set<String> seen = new LinkedHashSet<>();
-            for (Ingredient ingredient : ingredients) {
-                if (ingredient.isEmpty()) {
-                    continue;
-                }
-                Component name = name(ingredient);
-                if (seen.add(name.getString())) {
-                    names.add(name);
-                }
-            }
-            MutableComponent joined = Component.empty();
-            for (int i = 0; i < names.size(); i++) {
-                if (i > 0) {
-                    joined.append(i == names.size() - 1 ? Component.translatable(KEY + "and") : Component.literal(", "));
-                }
-                joined.append(names.get(i));
-            }
-            return joined;
+            return names.list(ingredients);
         }
 
-        /**
-         * What an ingredient is called: its item if it's one, a named tag holding just its items, the one name its items share,
-         * or its first item "or the like".
-         */
+        /** What an ingredient is called (see {@link IngredientNames}). */
         Component name(Ingredient ingredient) {
-            ItemStack[] stacks = ingredient.getItems();
-            List<Item> items = new ArrayList<>();
-            for (ItemStack stack : stacks) {
-                if (!items.contains(stack.getItem())) {
-                    items.add(stack.getItem());
-                }
-            }
-            if (items.isEmpty()) {
-                return Component.literal("?");
-            }
-            if (items.size() == 1) {
-                return stacks[0].getHoverName().copy().withStyle(ChatFormatting.DARK_BLUE);
-            }
-            Component tagName = tagNames.get(new HashSet<>(items));
-            if (tagName != null) {
-                return tagName.copy().withStyle(ChatFormatting.DARK_BLUE);
-            }
-            Set<String> names = new HashSet<>();
-            items.forEach(item -> names.add(new ItemStack(item).getHoverName().getString()));
-            if (names.size() == 1) {
-                return name(items.get(0));
-            }
-            return Component.translatable(KEY + "or_like", name(items.get(0)));
+            return names.name(ingredient);
         }
 
         private Component name(Item item) {
-            return new ItemStack(item).getHoverName().copy().withStyle(ChatFormatting.DARK_BLUE);
+            return names.name(item);
         }
 
         /** {@code ways} with no sentence twice (as when a recipe is there both with and without HarvestCraft's pot). */
         private static List<Component> dedupe(List<Component> ways) {
-            Set<String> seen = new HashSet<>();
-            List<Component> kept = new ArrayList<>();
-            for (Component way : ways) {
-                if (seen.add(way.getString())) {
-                    kept.add(way);
-                }
-            }
-            return kept;
+            return IngredientNames.dedupe(ways);
         }
     }
 }

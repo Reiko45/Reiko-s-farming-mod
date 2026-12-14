@@ -373,6 +373,8 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         knitting();
         // The Stone Hearth Oven and the Bread Boxes.
         BreadTags.items(this::tag);
+        SpreadData.items(this::tag);
+        BakingBookTags.items(this::tag);
         BakeShopTags.items(this::tag);
         WorldBreadTags.items(this::tag);
     }
@@ -1282,6 +1284,12 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
             String name = kind.getSerializedName();
             tag(ModTags.Items.crop(name)).add(fruit);
             tag(Tags.Items.CROPS).addTag(ModTags.Items.crop(name));
+            if (kind == CitrusKind.OLIVE) {
+                // HarvestCraft files olives as vegetables, not fruit.
+                tag(common("vegetables/olive")).add(fruit);
+                tag(ModTags.Items.VEGETABLES).addTag(common("vegetables/olive"));
+                continue;
+            }
             tag(kind.fruitTag()).add(fruit);
             tag(ModTags.Items.FRUITS).add(fruit);
             tag(Tags.Items.FOODS_FRUIT).add(fruit);

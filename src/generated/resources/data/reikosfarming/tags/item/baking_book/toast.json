@@ -1,0 +1,19 @@
+{
+  "values": [
+    "#c:toast",
+    "reikosfarming:toast",
+    "reikosfarming:burnt_toast",
+    "reikosfarming:buttered_toast",
+    "reikosfarming:jam_toast",
+    "reikosfarming:honey_toast",
+    "reikosfarming:cinnamon_toast",
+    "reikosfarming:hummus_toast",
+    "reikosfarming:tapenade_toast",
+    "reikosfarming:sandwich",
+    "reikosfarming:peanut_butter_and_jelly_sandwich",
+    {
+      "id": "pamhc2foodextended:cinnamontoastitem",
+      "required": false
+    }
+  ]
+}

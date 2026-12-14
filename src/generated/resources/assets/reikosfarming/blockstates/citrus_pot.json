@@ -11,7 +11,7 @@
       },
       "when": {
         "age": "0",
-        "tree": "lemon|lime|orange|grapefruit"
+        "tree": "lemon|lime|orange|grapefruit|olive"
       }
     },
     {
@@ -20,7 +20,7 @@
       },
       "when": {
         "age": "1",
-        "tree": "lemon|lime|orange|grapefruit"
+        "tree": "lemon|lime|orange|grapefruit|olive"
       }
     },
     {
@@ -34,11 +34,20 @@
     },
     {
       "apply": {
+        "model": "reikosfarming:block/olive_tree_grown"
+      },
+      "when": {
+        "age": "2|3|4",
+        "tree": "olive"
+      }
+    },
+    {
+      "apply": {
         "model": "reikosfarming:block/citrus_tree_blossom"
       },
       "when": {
         "age": "3",
-        "tree": "lemon|lime|orange|grapefruit"
+        "tree": "lemon|lime|orange|grapefruit|olive"
       }
     },
     {
@@ -75,6 +84,15 @@
       "when": {
         "age": "4",
         "tree": "grapefruit"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/citrus_tree_olive"
+      },
+      "when": {
+        "age": "4",
+        "tree": "olive"
       }
     }
   ]
