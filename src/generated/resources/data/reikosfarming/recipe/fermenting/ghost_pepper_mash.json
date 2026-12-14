@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "brine": true,
+  "ingredient": {
+    "tag": "c:crops/ghostpepper"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:ghost_pepper_mash"
+  }
+}

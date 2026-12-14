@@ -265,6 +265,10 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.scarecrow_outfits")) + 1, Component.translatable(KEY + "tools.hedgerows"));
         // The tractor's Rotary Tiller right after the Plow, the other attachment that tills.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.plow")) + 1, Component.translatable(KEY + "tools.rotary_tiller"));
+        // Hot peppers right after the spice garden, the other hot and spicy crops; flower farming right after wildflower meadows,
+        // the other flowers grown on purpose.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.spice_garden")) + 1, Component.translatable(KEY + "tools.hot_peppers"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.wildflower_meadows")) + 1, Component.translatable(KEY + "tools.flower_farming"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

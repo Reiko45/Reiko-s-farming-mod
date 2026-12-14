@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reikosfarming:block/wreath_ring",
+    "layer1": "reikosfarming:block/wreath_flowers_1",
+    "layer2": "reikosfarming:block/wreath_flowers_2",
+    "layer3": "reikosfarming:block/wreath_flowers_3"
+  }
+}

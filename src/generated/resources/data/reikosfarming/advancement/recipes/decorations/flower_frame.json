@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pressed_flower": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:pressed_flower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:flower_frame"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pressed_flower"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:flower_frame"
+    ]
+  }
+}

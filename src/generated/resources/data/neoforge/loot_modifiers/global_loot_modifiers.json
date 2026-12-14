@@ -11,7 +11,9 @@
     "reikosfarming:wild_peanuts",
     "reikosfarming:wild_log_mushrooms",
     "reikosfarming:wild_dye_seeds",
-    "reikosfarming:wild_hops"
+    "reikosfarming:wild_hops",
+    "reikosfarming:wild_peppers",
+    "reikosfarming:wild_cut_flower_seeds"
   ],
   "replace": false
 }

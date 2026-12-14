@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
+import io.github.reiko45.reikosfarming.pepper.PepperKind;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.duck.Ducks;
@@ -89,5 +90,10 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.MEADOW, Biomes.FOREST, Biomes.FLOWER_FOREST);
         tag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HAS_WILD_ELDER).add(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.FLOWER_FOREST,
                 Biomes.DARK_FOREST, Biomes.RIVER);
+        // Hot peppers in the grass of hot lands: jalapeños in savannas and badlands, chili peppers in savannas and jungles,
+        // habaneros in jungles. The ghost pepper is only ever crossbred.
+        tag(PepperKind.JALAPENO.wildBiomes()).addTag(BiomeTags.IS_SAVANNA).addTag(BiomeTags.IS_BADLANDS);
+        tag(PepperKind.CHILI_PEPPER.wildBiomes()).addTag(BiomeTags.IS_SAVANNA).addTag(BiomeTags.IS_JUNGLE);
+        tag(PepperKind.HABANERO.wildBiomes()).addTag(BiomeTags.IS_JUNGLE);
     }
 }

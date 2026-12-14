@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/flower_frame",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/flower_frame"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/flower_frame",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/flower_frame",
+      "y": 270
+    }
+  }
+}

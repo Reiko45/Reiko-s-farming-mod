@@ -23,6 +23,7 @@
     {
       "id": "#c:crops/spiceleaf",
       "required": false
-    }
+    },
+    "#reikosfarming:hot_peppers"
   ]
 }

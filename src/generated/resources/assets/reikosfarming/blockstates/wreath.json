@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/wreath",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/wreath"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/wreath",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/wreath",
+      "y": 270
+    }
+  }
+}
