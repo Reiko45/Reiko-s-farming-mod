@@ -1,0 +1,10 @@
+{
+  "values": [
+    "reikosfarming:milk_bottle",
+    "reikosfarming:goat_milk_bottle",
+    {
+      "id": "pamhc2foodcore:freshmilkitem",
+      "required": false
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -119,6 +121,21 @@ public class ButterChurnBlock extends BaseEntityBlock {
         if (stack.isEmpty() || stack.is(ModTags.Items.BUTTER) || !(level.getBlockEntity(pos) instanceof ButterChurnBlockEntity churn)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION; // see useWithoutItem
         }
+        if (stack.is(Items.GLASS_BOTTLE)) {
+            // A glass bottle draws off the buttermilk churning leaves behind.
+            if (!level.isClientSide()) {
+                ItemStack buttermilk = churn.drawButtermilk();
+                if (buttermilk.isEmpty()) {
+                    player.displayClientMessage(Component.translatable("block.reikosfarming.butter_churn.no_buttermilk"), true);
+                } else {
+                    player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, buttermilk));
+                    level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    level.gameEvent(player, GameEvent.FLUID_PICKUP, pos);
+                    player.displayClientMessage(Component.translatable("block.reikosfarming.butter_churn.drew_buttermilk", churn.buttermilk()), true);
+                }
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
         if (!churn.accepts(stack)) {
             // Butter waiting comes out with any click; otherwise the item does what it normally does.
             return churn.output().isEmpty() ? ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION
@@ -185,13 +202,18 @@ public class ButterChurnBlock extends BaseEntityBlock {
 
     /** What the churn is doing, shown above the hotbar. */
     static Component status(ButterChurnBlockEntity churn) {
+        MutableComponent status;
         if (churn.milkCount() == 0) {
-            return Component.translatable("block.reikosfarming.butter_churn.empty");
+            status = Component.translatable("block.reikosfarming.butter_churn.empty");
+        } else if (churn.isBlocked()) {
+            status = Component.translatable("block.reikosfarming.butter_churn.blocked");
+        } else {
+            status = Component.translatable("block.reikosfarming.butter_churn.status", churn.plunges(), churn.plungesNeeded(), churn.milkCount());
         }
-        if (churn.isBlocked()) {
-            return Component.translatable("block.reikosfarming.butter_churn.blocked");
+        if (churn.buttermilk() > 0) {
+            status.append(Component.translatable("block.reikosfarming.butter_churn.buttermilk", churn.buttermilk()));
         }
-        return Component.translatable("block.reikosfarming.butter_churn.status", churn.plunges(), churn.plungesNeeded(), churn.milkCount());
+        return status;
     }
 
     // --- Redstone: each new signal plunges the dasher once

@@ -134,6 +134,8 @@ import io.github.reiko45.reikosfarming.bees.BeeProducts;
 import io.github.reiko45.reikosfarming.bees.BeeQueens;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.dairy.ChurningRecipe;
+import io.github.reiko45.reikosfarming.dairy.CulturedDairy;
+import io.github.reiko45.reikosfarming.sourdough.Sourdough;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.shearing.Shearing;
 import io.github.reiko45.reikosfarming.drying.Drying;
@@ -797,6 +799,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         bambooGrove(output);
         hotPeppers(output);
         flowerFarming(output);
+        culturedDairy(output);
+        sourdough(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -1557,11 +1561,12 @@ public final class ModRecipeProvider extends RecipeProvider {
         RecipeOutput foodCore = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE));
         RecipeOutput noFoodCore = output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE)));
         Ingredient milk = Ingredient.of(Dairy.DAIRY_MILK);
+        // Each bucket leaves two bottles of buttermilk behind in the churn.
         noFoodCore.accept(ReikosFarming.id("churning/butter"),
-                new ChurningRecipe(milk, new ItemStack(Dairy.BUTTER.get(), 2), ChurningRecipe.DEFAULT_CHURNS), null);
+                new ChurningRecipe(milk, new ItemStack(Dairy.BUTTER.get(), 2), ChurningRecipe.DEFAULT_CHURNS, BUTTERMILK_PER_BUCKET), null);
         foodCore.accept(ReikosFarming.id("churning/butter_harvestcraft"),
                 new ChurningRecipe(milk, new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "butteritem"), 2),
-                        ChurningRecipe.DEFAULT_CHURNS), null);
+                        ChurningRecipe.DEFAULT_CHURNS, BUTTERMILK_PER_BUCKET), null);
 
         // Goat milk makes a cake like milk does (vanilla's cake asks for milk buckets by name), and with HarvestCraft 2
         // Food Core it pours into eight Fresh Milk, like a bucket of milk.
@@ -3642,6 +3647,95 @@ public final class ModRecipeProvider extends RecipeProvider {
         bake(noFoodCore, "apple_pie", List.of(dough, Ingredient.of(Items.APPLE), sweetener), new ItemStack(Bakery.APPLE_PIE.get()), 800);
         bake(noFoodCore, "sweet_berry_pie", List.of(dough, Ingredient.of(Items.SWEET_BERRIES), sweetener),
                 new ItemStack(Bakery.SWEET_BERRY_PIE.get()), 800);
+    }
+
+    /** Bottles of buttermilk a bucket of milk leaves in the Butter Churn. */
+    private static final int BUTTERMILK_PER_BUCKET = 2;
+    /** Ticks bottles of milk take to culture into yogurt with a spoonful kept back from the last batch, kefir, or sour cream. */
+    private static final int CULTURED_TIME = 1200;
+    /** Ticks warm milk takes to turn into yogurt with nothing to start it. */
+    private static final int WILD_YOGURT_TIME = 4800;
+
+    /**
+     * Cultured dairy, from bottles of milk in the Fermentation Crock: yogurt (only somewhere warm; slowly on its own, four times
+     * as fast with a yogurt kept back, which stays), kefir with Kefir Grains (a culture: they grow), and sour cream with a splash
+     * of buttermilk. With HarvestCraft's Food Core the yogurt is its own. And what they make: Honey Yogurt, Loaded Baked
+     * Potatoes and Buttermilk Biscuits.
+     */
+    private static void culturedDairy(RecipeOutput output) {
+        var foodCoreLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        RecipeOutput foodCore = output.withConditions(foodCoreLoaded);
+        RecipeOutput noFoodCore = output.withConditions(new NotCondition(foodCoreLoaded));
+        Ingredient milk = Ingredient.of(CulturedDairy.CULTURING_MILK);
+        Ingredient keptBack = Ingredient.of(CulturedDairy.C_YOGURT);
+        ItemStack hcYogurt = new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "yogurtitem"));
+        noFoodCore.accept(ReikosFarming.id("fermenting/yogurt"),
+                new FermentingRecipe(milk, Optional.empty(), false, WILD_YOGURT_TIME, new ItemStack(CulturedDairy.YOGURT.get())), null);
+        foodCore.accept(ReikosFarming.id("fermenting/yogurt_harvestcraft"),
+                new FermentingRecipe(milk, Optional.empty(), false, WILD_YOGURT_TIME, hcYogurt), null);
+        noFoodCore.accept(ReikosFarming.id("fermenting/yogurt_from_yogurt"),
+                new FermentingRecipe(milk, Optional.of(keptBack), false, CULTURED_TIME, new ItemStack(CulturedDairy.YOGURT.get()), true), null);
+        foodCore.accept(ReikosFarming.id("fermenting/yogurt_from_yogurt_harvestcraft"),
+                new FermentingRecipe(milk, Optional.of(keptBack), false, CULTURED_TIME, hcYogurt, true), null);
+        output.accept(ReikosFarming.id("fermenting/kefir"), new FermentingRecipe(milk, Optional.of(Ingredient.of(CulturedDairy.KEFIR_CULTURES)),
+                false, CULTURED_TIME, new ItemStack(CulturedDairy.KEFIR.get()), true), null);
+        ferment(output, "sour_cream", milk, Ingredient.of(CulturedDairy.C_BUTTERMILK), false, VEGETABLE_TIME, CulturedDairy.SOUR_CREAM.get());
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CulturedDairy.HONEY_YOGURT.get())
+                .requires(CulturedDairy.C_YOGURT)
+                .requires(Items.HONEY_BOTTLE)
+                .unlockedBy("has_yogurt", has(CulturedDairy.C_YOGURT))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CulturedDairy.LOADED_BAKED_POTATO.get())
+                .requires(Items.BAKED_POTATO)
+                .requires(CulturedDairy.SOUR_CREAM.get())
+                .requires(ModTags.Items.CHEESE)
+                .unlockedBy("has_sour_cream", has(CulturedDairy.SOUR_CREAM.get()))
+                .save(output);
+        bake(output, "buttermilk_biscuits", List.of(Ingredient.of(commonTag("flour")), Ingredient.of(ModTags.Items.BUTTER),
+                Ingredient.of(CulturedDairy.C_BUTTERMILK)), new ItemStack(CulturedDairy.BUTTERMILK_BISCUIT.get(), 4), 600);
+    }
+
+    /** Ticks a sourdough loaf takes in the Bakery Oven, and a batch of bagels or pretzels. */
+    private static final int LOAF_TIME = 1200;
+    private static final int ROLL_TIME = 800;
+
+    /**
+     * Sourdough: the starter (a glass jar of flour and water), and what its levain bakes into in the Bakery Oven: plain, seeded
+     * and cheese loaves, bagels sweetened in their water, and buttery soft pretzels (HarvestCraft's, with its Food Core). A
+     * bagel with smoked salmon and sour cream makes a Smoked Salmon Bagel.
+     */
+    private static void sourdough(RecipeOutput output) {
+        var foodCoreLoaded = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        RecipeOutput foodCore = output.withConditions(foodCoreLoaded);
+        RecipeOutput noFoodCore = output.withConditions(new NotCondition(foodCoreLoaded));
+        TagKey<Item> flourTag = commonTag("flour");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, Sourdough.STARTER_ITEM.get())
+                .requires(Canning.GLASS_JAR.get())
+                .requires(flourTag)
+                .requires(commonTag("water"))
+                .unlockedBy("has_flour", has(flourTag))
+                .save(output);
+
+        Ingredient levain = Ingredient.of(Sourdough.LEVAIN.get());
+        Ingredient flour = Ingredient.of(flourTag);
+        bake(output, "sourdough_loaf", List.of(levain, flour, flour), new ItemStack(Sourdough.SOURDOUGH_LOAF.get(), 2), LOAF_TIME);
+        bake(output, "seeded_sourdough", List.of(levain, flour, flour, Ingredient.of(Sourdough.BREAD_SEEDS)),
+                new ItemStack(Sourdough.SEEDED_SOURDOUGH.get(), 2), LOAF_TIME);
+        bake(output, "cheese_sourdough", List.of(levain, flour, flour, Ingredient.of(ModTags.Items.CHEESE)),
+                new ItemStack(Sourdough.CHEESE_SOURDOUGH.get(), 2), LOAF_TIME);
+        bake(output, "bagels", List.of(levain, flour, Ingredient.of(Bakery.SWEETENERS)), new ItemStack(Sourdough.BAGEL.get(), 3), ROLL_TIME);
+        List<Ingredient> pretzel = List.of(levain, flour, Ingredient.of(ModTags.Items.BUTTER));
+        bake(noFoodCore, "soft_pretzels", pretzel, new ItemStack(Sourdough.SOFT_PRETZEL.get(), 3), ROLL_TIME);
+        bake(foodCore, "soft_pretzels_harvestcraft", pretzel,
+                new ItemStack(harvestCraftItem(HarvestCraftCompat.FOOD_CORE, "softpretzelitem"), 3), ROLL_TIME);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Sourdough.SMOKED_SALMON_BAGEL.get())
+                .requires(Sourdough.BAGEL.get())
+                .requires(Smokehouse.SMOKED_SALMON.get())
+                .requires(CulturedDairy.SOUR_CREAM.get())
+                .unlockedBy("has_bagel", has(Sourdough.BAGEL.get()))
+                .save(output);
     }
 
     /** A Bakery Oven recipe, {@code baking/<name>}. */

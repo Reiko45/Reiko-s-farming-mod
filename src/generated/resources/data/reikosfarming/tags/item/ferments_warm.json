@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:yogurt",
+    {
+      "id": "pamhc2foodcore:yogurtitem",
+      "required": false
+    }
+  ]
+}

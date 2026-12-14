@@ -49,6 +49,7 @@ import io.github.reiko45.reikosfarming.cocktail.Cocktails;
 import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import io.github.reiko45.reikosfarming.keg.Kegs;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
+import io.github.reiko45.reikosfarming.sourdough.Sourdough;
 import io.github.reiko45.reikosfarming.spirits.Spirits;
 import io.github.reiko45.reikosfarming.cellar.RootCellars;
 import com.google.common.collect.ImmutableSet;
@@ -77,6 +78,7 @@ import io.github.reiko45.reikosfarming.crossbreeding.CropSticksBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
 import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
 import io.github.reiko45.reikosfarming.crossbreeding.HybridCrops;
+import io.github.reiko45.reikosfarming.dairy.CulturedDairy;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.ferment.Fermentation;
 import io.github.reiko45.reikosfarming.mill.Milling;
@@ -794,6 +796,11 @@ public final class ModRegistries {
         items.addAll(Floristry.CROPS);
         items.addAll(HotPeppers.GOODS);
         items.addAll(Floristry.GOODS);
+        // Buttermilk, kefir, yogurt and sour cream (and what they make) right after the Goat Cheese, the last of the dairy. The
+        // Sourdough Starter right after the Bakery Oven, and its levain, loaves, bagels and pretzels right after the oven's pies.
+        items.addAll(items.indexOf(Dairy.GOAT_CHEESE) + 1, CulturedDairy.GOODS);
+        items.addAll(items.indexOf(Bakery.BAKERY_OVEN_ITEM) + 1, Sourdough.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Bakery.SWEET_BERRY_PIE) + 1, Sourdough.GOODS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -908,6 +915,8 @@ public final class ModRegistries {
         BambooGrove.register(modEventBus);
         HotPeppers.register(modEventBus);
         Floristry.register(modEventBus);
+        CulturedDairy.register(modEventBus);
+        Sourdough.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

@@ -179,6 +179,9 @@ public final class AlmanacBook {
         // The Canning Stove right after the Bakery Oven, the other kitchen block with a firebox, and the Pantry Shelves right after
         // the root cellar, the other place to keep what the farm puts by.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bakery_oven")) + 1, Component.translatable(KEY + "tools.canning_stove"));
+        // Cultured dairy right after the Cheese Press, and the Sourdough Starter right after the Bakery Oven it bakes in.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.cheese_press")) + 1, Component.translatable(KEY + "tools.cultured_dairy"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.bakery_oven")) + 1, Component.translatable(KEY + "tools.sourdough"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.root_cellar")) + 1, Component.translatable(KEY + "tools.pantry_shelf"));
         // The Seed Drill right before the tractor's Plow: the hand-pushed way to sow rows before there's a tractor. The Farm
         // Ledger last: it keeps account of all of it.

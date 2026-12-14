@@ -3,6 +3,7 @@
     "#reikosfarming:still_heat_sources",
     "minecraft:furnace",
     "minecraft:smoker",
-    "minecraft:blast_furnace"
+    "minecraft:blast_furnace",
+    "reikosfarming:bakery_oven"
   ]
 }

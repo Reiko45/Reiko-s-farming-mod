@@ -3,6 +3,9 @@ package io.github.reiko45.reikosfarming.brewbook;
 import io.github.reiko45.reikosfarming.brewing.Brew;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.caskwood.CaskWoods;
+import io.github.reiko45.reikosfarming.dairy.ChurningRecipe;
+import io.github.reiko45.reikosfarming.dairy.CulturedDairy;
+import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.cocktail.CocktailRecipe;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
 import io.github.reiko45.reikosfarming.distillery.Distilling;
@@ -207,6 +210,13 @@ public final class BrewingBook {
             }
             if (item == MapleTapping.syrup()) {
                 ways.add(Component.translatable(KEY + "sap_boiler", name(MapleTapping.SAP_BUCKET.get())));
+            }
+            if (item == CulturedDairy.BUTTERMILK.get()) {
+                // What's left in a Butter Churn when it churns something that leaves buttermilk (milk into butter).
+                for (ChurningRecipe recipe : recipes(Dairy.CHURNING_TYPE.get(), item, recipe -> recipe.buttermilk() > 0
+                        ? new ItemStack(CulturedDairy.BUTTERMILK.get()) : ItemStack.EMPTY)) {
+                    ways.add(Component.translatable(KEY + "churn", name(recipe.ingredient()), recipe.result().getHoverName()));
+                }
             }
             for (CraftingRecipe recipe : recipes(RecipeType.CRAFTING, item, recipe -> recipe.getResultItem(level.registryAccess()))) {
                 if (!recipe.isSpecial()) {

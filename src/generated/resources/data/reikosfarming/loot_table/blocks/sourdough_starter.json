@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "reikosfarming:sourdough_starter",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "look": "dead"
+                  }
+                }
+              ],
+              "name": "reikosfarming:glass_jar"
+            },
+            {
+              "type": "minecraft:item",
+              "functions": [
+                {
+                  "function": "minecraft:copy_components",
+                  "include": [
+                    "reikosfarming:sourdough_starter",
+                    "minecraft:custom_name"
+                  ],
+                  "source": "block_entity"
+                }
+              ],
+              "name": "reikosfarming:sourdough_starter"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "reikosfarming:blocks/sourdough_starter"
+}

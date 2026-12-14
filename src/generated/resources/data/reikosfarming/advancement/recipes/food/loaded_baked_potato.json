@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sour_cream": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:sour_cream"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:loaded_baked_potato"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sour_cream"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:loaded_baked_potato"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "pamhc2foodcore"
+      }
+    }
+  ],
+  "type": "reikosfarming:fermenting",
+  "culture": true,
+  "ingredient": {
+    "tag": "reikosfarming:culturing_milk"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:yogurt"
+  },
+  "seasoning": {
+    "tag": "c:yogurt"
+  },
+  "time": 1200
+}

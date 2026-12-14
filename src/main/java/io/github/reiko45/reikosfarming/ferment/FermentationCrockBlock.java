@@ -73,7 +73,9 @@ public class FermentationCrockBlock extends BaseEntityBlock {
         /** Its lid on, fermenting. */
         LIDDED,
         /** Open, the batch done. */
-        READY;
+        READY,
+        /** Open, a finished batch of yogurt, kefir or sour cream. */
+        CREAMY;
 
         @Override
         public String getSerializedName() {
@@ -238,6 +240,8 @@ public class FermentationCrockBlock extends BaseEntityBlock {
             case EMPTY -> Component.translatable(key + "empty");
             case BRINE -> Component.translatable(key + "brine");
             case NEEDS_BRINE -> Component.translatable(key + "needs_brine", crock.getContents().getHoverName());
+            case NEEDS_WARMTH -> Component.translatable(key + "needs_warmth", crock.getContents().getHoverName(),
+                    Math.round(crock.fraction() * 100.0F));
             case WAITING -> Component.translatable(key + "waiting");
             case FERMENTING -> withYeast(crock, Component.translatable(crock.inRootCellar() ? key + "fermenting_root_cellar"
                             : crock.inCellar() ? key + "fermenting_cellar" : key + "fermenting",
