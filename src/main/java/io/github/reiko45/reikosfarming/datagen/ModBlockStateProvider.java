@@ -528,6 +528,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         wreath();
         flowerPress();
         flowerFrame();
+        // Coppice stools, Firewood piles, the Charcoal Kiln and the Charcoal Brazier.
+        WoodlotModels.generate(this);
 
         // Greenhouse glass: see-through, drawn like vanilla glass.
         simpleBlockWithItem(ModRegistries.GREENHOUSE_GLASS.get(),

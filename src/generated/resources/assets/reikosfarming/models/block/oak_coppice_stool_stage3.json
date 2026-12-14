@@ -1,0 +1,9 @@
+{
+  "parent": "reikosfarming:block/coppice_stool_stage3",
+  "textures": {
+    "bark": "minecraft:block/oak_log",
+    "leaves": "minecraft:block/oak_leaves",
+    "particle": "minecraft:block/oak_log",
+    "rings": "minecraft:block/oak_log_top"
+  }
+}

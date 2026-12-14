@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:charcoal",
+    {
+      "id": "#c:storage_blocks/charcoal",
+      "required": false
+    }
+  ]
+}

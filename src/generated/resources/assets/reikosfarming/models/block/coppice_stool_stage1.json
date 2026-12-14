@@ -1,0 +1,511 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#rings"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark"
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#rings"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        5,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rings"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark"
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#rings"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        1.5,
+        0,
+        6
+      ],
+      "to": [
+        3,
+        2,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rings"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark"
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#rings"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        13,
+        0,
+        6
+      ],
+      "to": [
+        14.5,
+        2,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rings"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark"
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#rings"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        6,
+        0,
+        1.5
+      ],
+      "to": [
+        10,
+        2,
+        3
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rings"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark"
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#rings"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        6,
+        0,
+        13
+      ],
+      "to": [
+        10,
+        2,
+        14.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rings"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark"
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#rings"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        4,
+        5,
+        4
+      ],
+      "to": [
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rings"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark"
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#rings"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        10,
+        5,
+        10
+      ],
+      "to": [
+        12,
+        6.5,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rings"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark"
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#rings"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        6,
+        5,
+        7
+      ],
+      "to": [
+        7,
+        8,
+        8
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#leaves",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        5.5,
+        7,
+        6.5
+      ],
+      "to": [
+        7.5,
+        9,
+        8.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rings"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark"
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#rings"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        9,
+        5,
+        5.5
+      ],
+      "to": [
+        10,
+        9,
+        6.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#leaves",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        8.5,
+        8,
+        5
+      ],
+      "to": [
+        10.5,
+        10,
+        7
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rings"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark"
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#rings"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        8.5,
+        5,
+        10
+      ],
+      "to": [
+        9.5,
+        7.5,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#leaves",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        8,
+        6.5,
+        9.5
+      ],
+      "to": [
+        10,
+        8.5,
+        11.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rings"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark"
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#rings"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        11,
+        5,
+        7.5
+      ],
+      "to": [
+        12,
+        8.5,
+        8.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#leaves",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#leaves",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        10.5,
+        7.5,
+        7
+      ],
+      "to": [
+        12.5,
+        9.5,
+        9
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout_mipped"
+}

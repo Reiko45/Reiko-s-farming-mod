@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.drinks.DrinkQuality;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.quality.Quality;
+import io.github.reiko45.reikosfarming.woodlot.HotFires;
 import java.util.Comparator;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -309,7 +310,7 @@ public class CopperStillBlockEntity extends BlockEntity {
         if (level == null || !isHeated(level, worldPosition)) {
             return Distil.COLD;
         }
-        progress += ticks;
+        progress += HotFires.heat(level, worldPosition, 1, ticks); // a Charcoal Brazier heats faster than a campfire
         setChanged();
         if (progress < distilTime()) {
             return Distil.DISTILLING;

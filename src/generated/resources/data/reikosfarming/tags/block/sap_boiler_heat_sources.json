@@ -4,6 +4,7 @@
     "minecraft:fire",
     "minecraft:soul_fire",
     "minecraft:magma_block",
-    "minecraft:lava"
+    "minecraft:lava",
+    "reikosfarming:charcoal_brazier"
   ]
 }

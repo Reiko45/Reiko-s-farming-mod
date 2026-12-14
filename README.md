@@ -123,6 +123,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   butchery/                   the Butchery Block, the Cleaver, the butchering recipe type and the cuts of meat
   smokehouse/                 the Smokehouse, its smokehouse recipe type and the smoked meat and fish
                               (client/SmokehouseRenderer.java draws what hangs inside)
+  woodlot/                    coppice stools, Firewood and woodpiles, the Charcoal Kiln and its charring recipe type,
+                              the Charcoal Brazier, hotter fires on charcoal (HotFires.java) and Wood Ash
   coop/                       the chicken coop: the Nesting Box hens lay in (mixin/ChickenMixin.java) and the
                               Incubator, with its reikosfarming:hatches_into data map
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
@@ -553,7 +555,8 @@ campfire and slowly smokes meat and fish into food that keeps you going much lon
 
 - Put it on top of a lit campfire (or soul campfire), or one block above one
   (`reikosfarming:smokehouse_smoke_sources`). With no lit fire under it nothing smokes; nothing is
-  lost either. Smoke rises from the chimney while it works.
+  lost either. Smoke rises from the chimney while it works. Over a lit
+  [Charcoal Brazier](#woodlot-and-charcoal) it smokes half as fast again.
 - Right-click with raw meat or fish to hang it on a hook; it holds six, and they show through the
   bars of the door. Right-click with an empty hand to take the smoked food down, or sneak to take
   everything down. Empty-handed, it also says how long is left.
@@ -573,6 +576,48 @@ campfire and slowly smokes meat and fish into food that keeps you going much lon
   has smoked. Broken, it drops what hangs in it.
 - Recipe: a brick over a chain between planks, on planks (` B ` / `PCP` / `PPP`), unlocked by a
   campfire, raw meat or raw fish.
+
+### Woodlot and charcoal
+
+Wood without felling trees, and a kiln that turns it into charcoal for hotter fires.
+
+- **Coppicing**: right-click a sapling with an axe to cut it back to a **Coppice Stool**
+  (`coppicing`), for oak, spruce, birch, jungle, acacia, dark oak, mangrove (a planted propagule)
+  and cherry. Instead of one trunk it sends up a ring of shoots, then whips, then a crown of leafy
+  poles taller than you: four stages in about a day in the light (`coppiceGrowthChance`; bone meal
+  and greenhouses hurry it). Right-click the grown poles with an axe to cut them for 3 to 5
+  **Firewood**, a log of its wood and up to 2 sticks
+  (`reikosfarming:gameplay/coppice/<wood>` loot tables), and the stool grows them again for as long
+  as you keep cutting. Broken, a stool gives itself (and its poles if they were grown), to plant
+  elsewhere on dirt.
+- **Firewood** burns in a furnace for 2 items (a plank burns for 1.5). Placed, it stacks into a
+  woodpile, 4 to a row and 16 to a block, lying the way you face; sneak to place a new pile beside
+  one. Woodpiles burn like planks. Three Firewood under a coal or charcoal and three sticks make a
+  campfire.
+- **Charcoal Kiln**: a steel ring kiln with a lid and two chimneys. Right-click with logs, Firewood
+  or bamboo blocks to stack them in, up to 32 pieces (`kilnCapacity`), then light it with flint and
+  steel (or a fire charge, or a dispenser). It needs no fuel: the load smoulders for 2 minutes
+  (`kilnBurnTime`) with smoke rising from the chimneys, then chars through and goes out. A log or
+  bamboo block makes a charcoal, two Firewood make one (an odd piece is left for next time), and
+  every 8 pieces leave a **Wood Ash** (`kilnWoodPerAsh`, at least one a load). Right-click with an
+  empty hand to take the charcoal and ash out, or sneak to take back wood that hasn't burned. It
+  won't light with too little in it, or with no room left for the charcoal, and takes no more wood
+  while it burns. Recipes are `reikosfarming:charring`, so data packs can add more. Hoppers and pipes
+  put wood in while it's cold and take the charcoal and ash out; comparators read the charcoal.
+  Recipe: `ITI` / `I I` / `ICI`, iron ingots round an iron trapdoor lid and a campfire.
+- **Charcoal Brazier**: an iron basket on legs that burns charcoal (`reikosfarming:brazier_fuels`,
+  also other mods' charcoal blocks), up to 16 (`brazierCapacity`), each for 2 minutes
+  (`brazierBurnTime`). Right-click with charcoal to fill it and with flint and steel to light it;
+  a shovel puts it out and keeps what's left; sneak with an empty hand to take the charcoal out.
+  It goes out when the last piece burns away. Lit, it's a hotter fire under a Smokehouse, Sap
+  Boiler, Brew Kettle or Copper Still: they work half as fast again (`brazierHeatBonus`). It also
+  heats a Drying Rack and, like a furnace, spoils a root cellar. Standing on it burns. Recipe: iron
+  bars in a basket (`B B` / `BBB`) on two iron ingot legs (`I I`).
+- **Charcoal in a stove**: a Canning Stove or Bakery Oven works a quarter faster while charcoal
+  (`reikosfarming:hot_fuels`) burns in its firebox (`charcoalStoveBonus`) than on wood or coal.
+- **Wood Ash**: right-click a crop (or the farmland under it) to dust it and the crops round it
+  (3×3): bugs are dusted off and kept off for half a day (`woodAshProtectTime`). It doesn't cure
+  blight. Four Fertilizer round a Wood Ash make 4 Yield Fertilizer, and ash composts.
 
 ### Vineyard: Grape Trellis, grapes and the Wine Press
 

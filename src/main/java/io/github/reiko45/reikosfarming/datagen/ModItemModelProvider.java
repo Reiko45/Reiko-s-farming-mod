@@ -338,6 +338,9 @@ public final class ModItemModelProvider extends ItemModelProvider {
         BambooGrove.GOODS.forEach(item -> basicItem(item.get()));
         basicItem(BambooGrove.BAMBOO_POLE.get());
         basicItem(BambooGrove.GARDEN_STAKE_ITEM.get());
+        // Firewood (flat in the hand, though it stacks into a pile when put down) and Wood Ash.
+        basicItem(io.github.reiko45.reikosfarming.woodlot.Woodlot.FIREWOOD.get());
+        basicItem(io.github.reiko45.reikosfarming.woodlot.Woodlot.WOOD_ASH.get());
     }
 
     /** The Seed Packet's model: drawn by its item renderer, held and shown like a flat item (left hands mirror the right). */

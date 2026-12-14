@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:charring",
+  "ingredient": {
+    "tag": "minecraft:bamboo_blocks"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:charcoal"
+  }
+}

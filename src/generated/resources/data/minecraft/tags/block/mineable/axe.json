@@ -81,6 +81,8 @@
     "reikosfarming:bamboo_shoot",
     "reikosfarming:florist_bench",
     "reikosfarming:flower_press",
-    "reikosfarming:flower_frame"
+    "reikosfarming:flower_frame",
+    "#reikosfarming:coppice_stools",
+    "reikosfarming:firewood_pile"
   ]
 }

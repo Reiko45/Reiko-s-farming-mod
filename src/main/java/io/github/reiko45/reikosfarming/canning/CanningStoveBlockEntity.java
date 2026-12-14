@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.canning;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
+import io.github.reiko45.reikosfarming.woodlot.HotFires;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -145,6 +146,8 @@ public class CanningStoveBlockEntity extends BlockEntity implements MenuProvider
     private int progress;
     private int burnTime;
     private int burnDuration;
+    /** Whether the fuel burning now is charcoal, which boils the jars faster (see {@link HotFires}). */
+    private boolean hotFire;
     private int clock;
     /** What the next batch would be, worked out when what's in the stove changes. */
     private ItemStack next = ItemStack.EMPTY;
@@ -355,7 +358,7 @@ public class CanningStoveBlockEntity extends BlockEntity implements MenuProvider
                 lightFire();
             }
             if (burnTime > 0 && progress < time) {
-                progress++;
+                progress = Math.min(time, progress + 1 + (hotFire ? HotFires.extra(burnDuration - burnTime, 1, HotFires.stoveBonus()) : 0));
                 if (level instanceof ServerLevel serverLevel && progress % 40 == 0) {
                     serverLevel.sendParticles(ParticleTypes.CLOUD, worldPosition.getX() + 0.5, worldPosition.getY() + 1.15,
                             worldPosition.getZ() + 0.5, 2, 0.15, 0.02, 0.15, 0.01);
@@ -523,6 +526,7 @@ public class CanningStoveBlockEntity extends BlockEntity implements MenuProvider
         }
         burnTime = burn;
         burnDuration = burn;
+        hotFire = HotFires.isHotFuel(fuel);
         ItemStack remainder = fuel.hasCraftingRemainingItem() ? fuel.getCraftingRemainingItem() : ItemStack.EMPTY;
         if (fuel.getCount() == 1 && !remainder.isEmpty()) {
             items.setStackInSlot(FUEL, remainder);
@@ -673,6 +677,7 @@ public class CanningStoveBlockEntity extends BlockEntity implements MenuProvider
         tag.putInt("Progress", progress);
         tag.putInt("BurnTime", burnTime);
         tag.putInt("BurnDuration", burnDuration);
+        tag.putBoolean("HotFire", hotFire);
     }
 
     @Override
@@ -687,6 +692,7 @@ public class CanningStoveBlockEntity extends BlockEntity implements MenuProvider
         progress = tag.getInt("Progress");
         burnTime = tag.getInt("BurnTime");
         burnDuration = tag.getInt("BurnDuration");
+        hotFire = tag.getBoolean("HotFire");
         contentsChanged = true;
     }
 

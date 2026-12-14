@@ -199,6 +199,13 @@ public final class ModDataMapProvider extends DataMapProvider {
         fuels.add(io.github.reiko45.reikosfarming.bamboo.BambooGrove.BAMBOO_POLE_FENCE_GATE_ITEM, new FurnaceFuel(300), false);
         // A dry corncob burns as long as a plank.
         fuels.add(CornDrying.CORNCOB, new FurnaceFuel(300), false);
+        // Firewood is split and seasoned, so a piece burns longer than a plank: two items smelted. A coppice stool burns like a log.
+        // Wood Ash composts, a little.
+        fuels.add(io.github.reiko45.reikosfarming.woodlot.Woodlot.FIREWOOD, new FurnaceFuel(400), false);
+        for (var wood : io.github.reiko45.reikosfarming.woodlot.CoppiceWood.values()) {
+            fuels.add(io.github.reiko45.reikosfarming.woodlot.Woodlot.stoolItem(wood), new FurnaceFuel(300), false);
+        }
+        compostables.add(io.github.reiko45.reikosfarming.woodlot.Woodlot.WOOD_ASH, new Compostable(0.3F), false);
 
         // Indigo Leaves, Madder Root and Weld Flowers go straight into a Dye Vat, each worth the two dyes it crafts into.
         var vatDyes = builder(Dyeing.VAT_DYES);

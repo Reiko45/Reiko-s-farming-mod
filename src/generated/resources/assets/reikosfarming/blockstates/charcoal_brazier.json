@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "filled=false,lit=false": {
+      "model": "reikosfarming:block/charcoal_brazier"
+    },
+    "filled=false,lit=true": {
+      "model": "reikosfarming:block/charcoal_brazier_lit"
+    },
+    "filled=true,lit=false": {
+      "model": "reikosfarming:block/charcoal_brazier_filled"
+    },
+    "filled=true,lit=true": {
+      "model": "reikosfarming:block/charcoal_brazier_lit"
+    }
+  }
+}

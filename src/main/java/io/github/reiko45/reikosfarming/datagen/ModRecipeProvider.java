@@ -797,6 +797,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         bambooGrove(output);
         hotPeppers(output);
         flowerFarming(output);
+        woodlot(output);
 
         // A leather bag tied with string.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.SEED_BAG.get())
@@ -3909,5 +3910,57 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy(unlockName, has(material))
                 .save(output);
+    }
+
+    /**
+     * The Charcoal Kiln (an iron drum with a trapdoor lid over a campfire) and the Charcoal Brazier (a basket of iron bars on legs);
+     * a campfire from Firewood; Yield Fertilizer from Wood Ash, which is potash; and what the kiln chars: a log or a bamboo block
+     * into a charcoal, and two Firewood into one.
+     */
+    private static void woodlot(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, io.github.reiko45.reikosfarming.woodlot.Woodlot.CHARCOAL_KILN_ITEM.get())
+                .pattern("ITI")
+                .pattern("I I")
+                .pattern("ICI")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('T', Items.IRON_TRAPDOOR)
+                .define('C', Items.CAMPFIRE)
+                .unlockedBy("has_firewood", has(io.github.reiko45.reikosfarming.woodlot.Woodlot.FIREWOOD.get()))
+                .unlockedBy("has_iron_ingot", has(Tags.Items.INGOTS_IRON))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, io.github.reiko45.reikosfarming.woodlot.Woodlot.CHARCOAL_BRAZIER_ITEM.get())
+                .pattern("B B")
+                .pattern("BBB")
+                .pattern("I I")
+                .define('B', Items.IRON_BARS)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_charcoal", has(Items.CHARCOAL))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.CAMPFIRE)
+                .pattern(" S ")
+                .pattern("SCS")
+                .pattern("FFF")
+                .define('S', Tags.Items.RODS_WOODEN)
+                .define('C', ItemTags.COALS)
+                .define('F', io.github.reiko45.reikosfarming.woodlot.Woodlot.FIREWOOD.get())
+                .unlockedBy("has_firewood", has(io.github.reiko45.reikosfarming.woodlot.Woodlot.FIREWOOD.get()))
+                .save(output, ReikosFarming.id("campfire_from_firewood"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Fertilizers.YIELD_FERTILIZER.get(), 4)
+                .pattern(" F ")
+                .pattern("FAF")
+                .pattern(" F ")
+                .define('F', ModRegistries.FERTILIZER.get())
+                .define('A', io.github.reiko45.reikosfarming.woodlot.Woodlot.WOOD_ASH.get())
+                .unlockedBy("has_wood_ash", has(io.github.reiko45.reikosfarming.woodlot.Woodlot.WOOD_ASH.get()))
+                .save(output, ReikosFarming.id("yield_fertilizer_from_wood_ash"));
+        charring(output, "logs", Ingredient.of(ItemTags.LOGS_THAT_BURN), 1);
+        charring(output, "bamboo_blocks", Ingredient.of(ItemTags.BAMBOO_BLOCKS), 1);
+        charring(output, "firewood", Ingredient.of(io.github.reiko45.reikosfarming.woodlot.Woodlot.FIREWOOD.get()), 2);
+    }
+
+    /** A Charcoal Kiln recipe, {@code charring/<name>}: {@code count} of {@code ingredient} char into a charcoal. */
+    private static void charring(RecipeOutput output, String name, Ingredient ingredient, int count) {
+        output.accept(ReikosFarming.id("charring/" + name),
+                new io.github.reiko45.reikosfarming.woodlot.CharringRecipe(ingredient, count, new ItemStack(Items.CHARCOAL)), null);
     }
 }

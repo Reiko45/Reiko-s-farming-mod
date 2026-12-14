@@ -1209,6 +1209,52 @@ public final class Config {
             .comment("Ticks flowers take to press flat in a Flower Press. 12000 is half a Minecraft day.")
             .defineInRange("flowerPressTime", 12000, 1, 240000);
 
+    public static final ModConfigSpec.BooleanValue COPPICING = BUILDER
+            .comment("Whether right-clicking a sapling with an axe cuts it back to a coppice stool, which grows poles to cut for",
+                    "Firewood again and again.")
+            .define("coppicing", true);
+
+    public static final ModConfigSpec.DoubleValue COPPICE_GROWTH_CHANCE = BUILDER
+            .comment("Chance, each random tick in the light, that a coppice stool's shoots grow a stage: sprouts, whips, then poles",
+                    "ready to cut. At 0.15 a bare stool is ready again in about a Minecraft day.")
+            .defineInRange("coppiceGrowthChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue KILN_CAPACITY = BUILDER
+            .comment("How many pieces of wood (logs, Firewood) a Charcoal Kiln holds.")
+            .defineInRange("kilnCapacity", 32, 1, 576);
+
+    public static final ModConfigSpec.IntValue KILN_BURN_TIME = BUILDER
+            .comment("Ticks a lit Charcoal Kiln smoulders before its load has charred through, however much is in it. 2400 is two",
+                    "minutes.")
+            .defineInRange("kilnBurnTime", 2400, 1, 72000);
+
+    public static final ModConfigSpec.IntValue KILN_WOOD_PER_ASH = BUILDER
+            .comment("How many pieces of wood char for each Wood Ash a Charcoal Kiln leaves (at least one ash a load).")
+            .defineInRange("kilnWoodPerAsh", 8, 1, 576);
+
+    public static final ModConfigSpec.IntValue BRAZIER_CAPACITY = BUILDER
+            .comment("How many charcoal a Charcoal Brazier's basket holds.")
+            .defineInRange("brazierCapacity", 16, 1, 64);
+
+    public static final ModConfigSpec.IntValue BRAZIER_BURN_TIME = BUILDER
+            .comment("Ticks one charcoal burns in a Charcoal Brazier. 2400 is two minutes. A block of charcoal from another mod",
+                    "burns for as many charcoals as it holds.")
+            .defineInRange("brazierBurnTime", 2400, 1, 72000);
+
+    public static final ModConfigSpec.DoubleValue BRAZIER_HEAT_BONUS = BUILDER
+            .comment("How much faster a Smokehouse, Sap Boiler, Brew Kettle or Copper Still works over a lit Charcoal Brazier than",
+                    "over a campfire: 0.5 is half as fast again. 0 makes a brazier just another fire.")
+            .defineInRange("brazierHeatBonus", 0.5, 0.0, 4.0);
+
+    public static final ModConfigSpec.DoubleValue CHARCOAL_STOVE_BONUS = BUILDER
+            .comment("How much faster a Canning Stove or Bakery Oven works while charcoal (item tag reikosfarming:hot_fuels) burns",
+                    "in its firebox: 0.25 is a quarter as fast again. 0 turns it off.")
+            .defineInRange("charcoalStoveBonus", 0.25, 0.0, 4.0);
+
+    public static final ModConfigSpec.IntValue WOOD_ASH_PROTECT_TIME = BUILDER
+            .comment("Ticks crops dusted with Wood Ash stay free of bugs. 12000 is half a Minecraft day.")
+            .defineInRange("woodAshProtectTime", 12000, 0, 240000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

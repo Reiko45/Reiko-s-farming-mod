@@ -360,6 +360,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                                 .include(ModRegistries.BULK_CONTENTS.get()))))));
         sewing();
         hedgerows();
+        woodlot();
         // Hemp gives 1 to 3 stalks and some seeds when ripe. The Paper Press, the bamboo pole fence, gate, trellis and Garden
         // Stake drop themselves; a Label drops itself, keeping a name it was given in an anvil (the item on it is copied
         // anew each time). A bamboo shoot gives itself, two once it's grown tall.
@@ -633,5 +634,36 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(shoot)
                                         .setProperties(StatePropertiesPredicate.Builder.properties()
                                                 .hasProperty(BambooShootBlock.AGE, BambooShootBlock.MAX_AGE))))))));
+    }
+
+    /**
+     * A coppice stool drops itself, and if its poles were grown, what an axe would have cut from them. A Firewood pile gives back
+     * every piece. The Charcoal Kiln and Charcoal Brazier drop themselves (their contents spill from the blocks themselves).
+     */
+    private void woodlot() {
+        for (io.github.reiko45.reikosfarming.woodlot.CoppiceWood wood : io.github.reiko45.reikosfarming.woodlot.CoppiceWood.values()) {
+            Block stool = wood.stool();
+            LootTable.Builder table = LootTable.lootTable().withPool(applyExplosionCondition(stool, LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(stool))));
+            LootItemCondition.Builder grown = LootItemBlockStatePropertyCondition.hasBlockStateProperties(stool)
+                    .setProperties(StatePropertiesPredicate.Builder.properties()
+                            .hasProperty(io.github.reiko45.reikosfarming.woodlot.CoppiceStoolBlock.GROWTH,
+                                    io.github.reiko45.reikosfarming.woodlot.CoppiceStoolBlock.GROWN));
+            for (LootPool.Builder pool : ModCoppiceLootProvider.harvestPools(wood)) {
+                table.withPool(pool.when(grown).apply(net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay.explosionDecay()));
+            }
+            add(stool, table);
+        }
+        Block pile = io.github.reiko45.reikosfarming.woodlot.Woodlot.FIREWOOD_PILE.get();
+        LootItem.Builder<?> pieces = LootItem.lootTableItem(io.github.reiko45.reikosfarming.woodlot.Woodlot.FIREWOOD.get());
+        for (int count = 2; count <= io.github.reiko45.reikosfarming.woodlot.FirewoodPileBlock.MAX_PIECES; count++) {
+            pieces.apply(SetItemCountFunction.setCount(ConstantValue.exactly(count))
+                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(pile).setProperties(StatePropertiesPredicate.Builder
+                            .properties().hasProperty(io.github.reiko45.reikosfarming.woodlot.FirewoodPileBlock.PIECES, count))));
+        }
+        add(pile, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(applyExplosionDecay(pile, pieces))));
+        dropSelf(io.github.reiko45.reikosfarming.woodlot.Woodlot.CHARCOAL_KILN.get());
+        dropSelf(io.github.reiko45.reikosfarming.woodlot.Woodlot.CHARCOAL_BRAZIER.get());
     }
 }

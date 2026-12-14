@@ -6,6 +6,8 @@
     "minecraft:magma_block",
     "minecraft:furnace",
     "minecraft:blast_furnace",
-    "minecraft:smoker"
+    "minecraft:smoker",
+    "reikosfarming:charcoal_kiln",
+    "reikosfarming:charcoal_brazier"
   ]
 }

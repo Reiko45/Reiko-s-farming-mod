@@ -278,6 +278,10 @@ public final class AlmanacBook {
         // the other flowers grown on purpose.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.spice_garden")) + 1, Component.translatable(KEY + "tools.hot_peppers"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.wildflower_meadows")) + 1, Component.translatable(KEY + "tools.flower_farming"));
+        // Coppicing right after the bamboo grove, the other woodland crop, and the Charcoal Kiln and Brazier right after the
+        // Smokehouse the brazier heats.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.bamboo_grove")) + 1, Component.translatable(KEY + "tools.coppicing"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.smokehouse")) + 1, Component.translatable(KEY + "tools.charcoal"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

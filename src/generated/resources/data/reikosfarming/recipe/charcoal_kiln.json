@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:campfire"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "T": {
+      "item": "minecraft:iron_trapdoor"
+    }
+  },
+  "pattern": [
+    "ITI",
+    "I I",
+    "ICI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:charcoal_kiln"
+  }
+}

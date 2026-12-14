@@ -37,6 +37,7 @@ import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.sewing.Sewing;
 import io.github.reiko45.reikosfarming.hedge.Hedgerows;
+import io.github.reiko45.reikosfarming.woodlot.Woodlot;
 import io.github.reiko45.reikosfarming.paper.Papermaking;
 import io.github.reiko45.reikosfarming.bamboo.BambooGrove;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
@@ -794,6 +795,10 @@ public final class ModRegistries {
         items.addAll(Floristry.CROPS);
         items.addAll(HotPeppers.GOODS);
         items.addAll(Floristry.GOODS);
+        // The Charcoal Kiln and Charcoal Brazier right after the Smokehouse the brazier heats, and the coppice stools, Firewood and
+        // Wood Ash at the end with the other things that grow.
+        items.addAll(items.indexOf(Smokehouse.SMOKEHOUSE_ITEM) + 1, Woodlot.BLOCK_ITEMS);
+        items.addAll(Woodlot.woodlotItems());
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -908,6 +913,7 @@ public final class ModRegistries {
         BambooGrove.register(modEventBus);
         HotPeppers.register(modEventBus);
         Floristry.register(modEventBus);
+        Woodlot.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

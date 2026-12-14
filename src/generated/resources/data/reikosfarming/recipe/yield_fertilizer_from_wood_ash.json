@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "reikosfarming:wood_ash"
+    },
+    "F": {
+      "item": "reikosfarming:fertilizer"
+    }
+  },
+  "pattern": [
+    " F ",
+    "FAF",
+    " F "
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:yield_fertilizer"
+  }
+}
