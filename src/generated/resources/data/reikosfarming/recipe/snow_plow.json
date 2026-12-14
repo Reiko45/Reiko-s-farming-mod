@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "O": {
+      "tag": "c:dyes/orange"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    }
+  },
+  "pattern": [
+    "OPO",
+    "I I",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:snow_plow"
+  }
+}

@@ -237,6 +237,9 @@ public final class AlmanacBook {
         // its Farm Bell: the other animal that works the farm.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.ducks")) + 1, Component.translatable(KEY + "tools.turkeys"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_bell")) + 1, Component.translatable(KEY + "tools.barn_cats"));
+        // The scythes right after the sickles, and the tractor's Snow Plow right after the Front Loader, the other tool for its nose.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.sickles")) + 1, Component.translatable(KEY + "tools.scythes"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.front_loader")) + 1, Component.translatable(KEY + "tools.snow_plow"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

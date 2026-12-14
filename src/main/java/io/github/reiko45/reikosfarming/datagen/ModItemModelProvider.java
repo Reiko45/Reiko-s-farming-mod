@@ -58,6 +58,8 @@ import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.drill.SeedDrills;
 import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
 import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
+import io.github.reiko45.reikosfarming.tractor.SnowPlows;
+import io.github.reiko45.reikosfarming.scythe.Scythes;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
@@ -86,6 +88,8 @@ public final class ModItemModelProvider extends ItemModelProvider {
         handheldItem(ModRegistries.GOLDEN_SICKLE.get());
         handheldItem(ModRegistries.DIAMOND_SICKLE.get());
         handheldItem(ModRegistries.NETHERITE_SICKLE.get());
+        // Scythes are held like a tool too, but drawn longer in the hands: they're two-handed.
+        Scythes.ALL.forEach(scythe -> scythe(scythe.get()));
         basicItem(ModRegistries.WATERING_CAN.get());
         basicItem(ModRegistries.SEED_BAG.get());
         basicItem(ModRegistries.FARMERS_ALMANAC.get());
@@ -107,6 +111,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(SeedDrills.ITEM.get());
         basicItem(Wheelbarrows.ITEM.get());
         basicItem(FrontLoaders.ITEM.get());
+        basicItem(SnowPlows.ITEM.get());
         basicItem(FarmLedger.ITEM.get());
         basicItem(FarmGolems.ITEM.get());
         spawnEggItem(FarmDogs.SPAWN_EGG.get());
@@ -229,6 +234,23 @@ public final class ModItemModelProvider extends ItemModelProvider {
                     .texture("layer0", modLoc("item/" + kind.getSerializedName() + "_liquid"))
                     .texture("layer1", modLoc("item/" + kind.getSerializedName() + "_overlay"));
         }
+    }
+
+    /**
+     * A scythe: its flat icon in the inventory, on the ground and in frames, but the long-handled {@code item/scythe_in_hand}
+     * model (snath, nibs and curved blade, drawn from the same texture) in the hands, posed for its two-handed hold.
+     */
+    private void scythe(net.minecraft.world.item.Item scythe) {
+        String name = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(scythe).getPath();
+        net.minecraft.resources.ResourceLocation texture = modLoc("item/" + name);
+        ItemModelBuilder builder = getBuilder(name).guiLight(net.minecraft.client.renderer.block.model.BlockModel.GuiLight.FRONT);
+        var loader = builder.customLoader(net.neoforged.neoforge.client.model.generators.loaders.SeparateTransformsModelBuilder::begin)
+                .base(nested().parent(getExistingFile(modLoc("item/scythe_in_hand"))).texture("scythe", texture));
+        for (net.minecraft.world.item.ItemDisplayContext flat : java.util.List.of(net.minecraft.world.item.ItemDisplayContext.GUI,
+                net.minecraft.world.item.ItemDisplayContext.GROUND, net.minecraft.world.item.ItemDisplayContext.FIXED)) {
+            loader.perspective(flat, nested().parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", texture));
+        }
+        builder.texture("particle", texture);
     }
 
     /** An item drawn from two textures: {@code item/<name>} under {@code item/<name>_overlay}. */

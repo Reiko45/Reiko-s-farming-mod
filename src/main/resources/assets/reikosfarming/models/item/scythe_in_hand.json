@@ -1,0 +1,702 @@
+{
+  "__comment": "The scythe as it's held: a long snath with two nibs and a curved blade. Its icon stays flat (see the scythe item models).",
+  "textures": {
+    "particle": "#scythe"
+  },
+  "elements": [
+    {
+      "name": "snath",
+      "from": [
+        9.4,
+        1,
+        7.4
+      ],
+      "to": [
+        10.6,
+        22,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10,
+          1,
+          8
+        ],
+        "axis": "x",
+        "angle": 45
+      }
+    },
+    {
+      "name": "lower nib",
+      "from": [
+        10.6,
+        15,
+        7.6
+      ],
+      "to": [
+        13,
+        16,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10,
+          1,
+          8
+        ],
+        "axis": "x",
+        "angle": 45
+      }
+    },
+    {
+      "name": "upper nib",
+      "from": [
+        10.6,
+        19,
+        7.6
+      ],
+      "to": [
+        12.5,
+        20,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#scythe",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10,
+          1,
+          8
+        ],
+        "axis": "x",
+        "angle": 45
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        9.1,
+        0.6,
+        7.1
+      ],
+      "to": [
+        10.9,
+        2.4,
+        8.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            1,
+            7,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            1,
+            7,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            1,
+            7,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            1,
+            7,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            1,
+            7,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            1,
+            7,
+            2
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10,
+          1,
+          8
+        ],
+        "axis": "x",
+        "angle": 45
+      }
+    },
+    {
+      "name": "blade heel",
+      "from": [
+        5,
+        1,
+        6
+      ],
+      "to": [
+        10,
+        1.6,
+        9.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            2,
+            13,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            5,
+            13,
+            2
+          ]
+        },
+        "north": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            2,
+            13,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            1,
+            13,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            1,
+            7,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            2,
+            7,
+            3
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10,
+          1,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "blade",
+      "from": [
+        1,
+        1,
+        6
+      ],
+      "to": [
+        5,
+        1.6,
+        8.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            2,
+            13,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            5,
+            13,
+            2
+          ]
+        },
+        "north": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            2,
+            13,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            1,
+            13,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            1,
+            7,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            2,
+            7,
+            3
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10,
+          1,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "blade point",
+      "from": [
+        -2,
+        1,
+        6.1
+      ],
+      "to": [
+        1,
+        1.6,
+        7.8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            2,
+            13,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            5,
+            13,
+            2
+          ]
+        },
+        "north": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            2,
+            13,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            1,
+            13,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            1,
+            7,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            2,
+            7,
+            3
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10,
+          1,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "blade tip",
+      "from": [
+        -4,
+        1,
+        6.3
+      ],
+      "to": [
+        -2,
+        1.6,
+        7.1
+      ],
+      "faces": {
+        "up": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            2,
+            13,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            5,
+            13,
+            2
+          ]
+        },
+        "north": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            2,
+            13,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            1,
+            13,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            1,
+            7,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#scythe",
+          "uv": [
+            6,
+            2,
+            7,
+            3
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10,
+          1,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        49.9,
+        -56.5,
+        0.0
+      ],
+      "translation": [
+        7.6,
+        3.74,
+        -8.94
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        49.9,
+        56.5,
+        -0.0
+      ],
+      "translation": [
+        7.6,
+        3.74,
+        -8.94
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        48.4,
+        -5.6,
+        -14.6
+      ],
+      "translation": [
+        -5.27,
+        3.89,
+        -6.19
+      ],
+      "scale": [
+        0.81,
+        0.81,
+        0.81
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        48.4,
+        5.6,
+        14.6
+      ],
+      "translation": [
+        -5.27,
+        3.89,
+        -6.19
+      ],
+      "scale": [
+        0.81,
+        0.81,
+        0.81
+      ]
+    }
+  }
+}
