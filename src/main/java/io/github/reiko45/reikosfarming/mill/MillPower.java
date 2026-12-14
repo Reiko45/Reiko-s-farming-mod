@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.cane.CanePressBlockEntity;
 import io.github.reiko45.reikosfarming.chocolate.ChocolateGrinderBlockEntity;
 import io.github.reiko45.reikosfarming.compost.TurningBinBlockEntity;
+import io.github.reiko45.reikosfarming.growlight.GrowLightBlockEntity;
 import io.github.reiko45.reikosfarming.oil.OilPressBlockEntity;
 import io.github.reiko45.reikosfarming.paper.PaperPressBlockEntity;
 import io.github.reiko45.reikosfarming.pasta.PastaMakerBlockEntity;
@@ -16,7 +17,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**
  * What turns the farm's mills and presses (the Grain Mill, the Oil Press, the Cane Press, the Pasta Maker, the Tofu Press, the Chocolate
- * Grinder and the Turning Bin): a Windmill
+ * Grinder, the Turning Bin and Grow Lights): a Windmill
  * on top of them, up a column of Mill Shafts, or a Water Wheel beside them, along a line of Mill Shafts laid on their side
  * from its axle. When both turn one, the faster does.
  */
@@ -118,13 +119,14 @@ public final class MillPower {
         return blockEntity instanceof GrainMillBlockEntity || blockEntity instanceof OilPressBlockEntity
                 || blockEntity instanceof CanePressBlockEntity || blockEntity instanceof TurningBinBlockEntity
                 || blockEntity instanceof PastaMakerBlockEntity || blockEntity instanceof TofuPressBlockEntity
-                || blockEntity instanceof ChocolateGrinderBlockEntity || blockEntity instanceof PaperPressBlockEntity;
+                || blockEntity instanceof ChocolateGrinderBlockEntity || blockEntity instanceof PaperPressBlockEntity
+                || blockEntity instanceof GrowLightBlockEntity;
     }
 
     /**
      * The word for {@code machine} in the windmill's and water wheel's messages, as in
      * {@code block.reikosfarming.windmill.turning_mill}: mill, press, cane_press, bin, pasta_maker, tofu_press,
-     * chocolate_grinder or paper_press. Empty
+     * chocolate_grinder, paper_press or grow_light. Empty
      * for none.
      */
     public static String machineKey(@Nullable BlockEntity machine) {
@@ -144,6 +146,8 @@ public final class MillPower {
             return "chocolate_grinder";
         } else if (machine instanceof PaperPressBlockEntity) {
             return "paper_press";
+        } else if (machine instanceof GrowLightBlockEntity) {
+            return "grow_light";
         }
         return "";
     }

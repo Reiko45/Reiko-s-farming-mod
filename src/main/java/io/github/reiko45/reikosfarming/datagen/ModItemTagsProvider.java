@@ -380,6 +380,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         CakeTags.items(this::tag);
         FryerHolidayData.items(this::tag);
         TeaHouseData.items(this::tag);
+        GrowLightGreywaterData.items(this::tag);
     }
 
     /**

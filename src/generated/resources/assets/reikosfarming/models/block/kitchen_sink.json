@@ -1,0 +1,455 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#bottom"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#side"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#front"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#basin"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#side"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        12,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#counter",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3.0
+          ]
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#counter",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            4.0
+          ]
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#counter"
+        },
+        "south": {
+          "texture": "#basin"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#counter"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#counter"
+        }
+      },
+      "from": [
+        0,
+        12,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        3
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#counter",
+          "uv": [
+            0.0,
+            12.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#counter",
+          "uv": [
+            12.0,
+            0.0,
+            16.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#basin"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#counter"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#counter"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#counter"
+        }
+      },
+      "from": [
+        0,
+        12,
+        12
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#counter",
+          "uv": [
+            0.0,
+            3.0,
+            3.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#basin",
+          "uv": [
+            3.0,
+            0.0,
+            12.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#basin",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#basin"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#counter"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#counter"
+        }
+      },
+      "from": [
+        0,
+        12,
+        3
+      ],
+      "to": [
+        3,
+        16,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#counter",
+          "uv": [
+            13.0,
+            3.0,
+            16.0,
+            12.0
+          ]
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#counter",
+          "uv": [
+            3.0,
+            0.0,
+            12.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#basin",
+          "uv": [
+            13.0,
+            0.0,
+            16.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#basin"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#counter"
+        },
+        "west": {
+          "texture": "#basin"
+        }
+      },
+      "from": [
+        13,
+        12,
+        3
+      ],
+      "to": [
+        16,
+        16,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#tap",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#tap",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            3.0
+          ]
+        },
+        "north": {
+          "texture": "#tap",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#tap",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            3.0
+          ]
+        },
+        "up": {
+          "texture": "#tap",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#tap",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            3.0
+          ]
+        }
+      },
+      "from": [
+        7,
+        16,
+        13
+      ],
+      "to": [
+        9,
+        19,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#tap",
+          "uv": [
+            4.0,
+            0.0,
+            6.0,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#tap",
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            1.5
+          ]
+        },
+        "north": {
+          "texture": "#tap",
+          "uv": [
+            4.0,
+            0.0,
+            6.0,
+            1.5
+          ]
+        },
+        "south": {
+          "texture": "#tap",
+          "uv": [
+            4.0,
+            0.0,
+            6.0,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#tap",
+          "uv": [
+            4.0,
+            0.0,
+            6.0,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#tap",
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            1.5
+          ]
+        }
+      },
+      "from": [
+        7,
+        18,
+        9
+      ],
+      "to": [
+        9,
+        19.5,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#tap",
+          "uv": [
+            8.0,
+            0.0,
+            9.0,
+            1.0
+          ]
+        },
+        "east": {
+          "texture": "#tap",
+          "uv": [
+            8.0,
+            0.0,
+            9.0,
+            1.0
+          ]
+        },
+        "north": {
+          "texture": "#tap",
+          "uv": [
+            8.0,
+            0.0,
+            9.0,
+            1.0
+          ]
+        },
+        "south": {
+          "texture": "#tap",
+          "uv": [
+            8.0,
+            0.0,
+            9.0,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#tap",
+          "uv": [
+            8.0,
+            0.0,
+            9.0,
+            1.0
+          ]
+        },
+        "west": {
+          "texture": "#tap",
+          "uv": [
+            8.0,
+            0.0,
+            9.0,
+            1.0
+          ]
+        }
+      },
+      "from": [
+        7.5,
+        17,
+        9
+      ],
+      "to": [
+        8.5,
+        18,
+        10
+      ]
+    }
+  ],
+  "textures": {
+    "basin": "reikosfarming:block/kitchen_sink_basin",
+    "bottom": "minecraft:block/spruce_planks",
+    "counter": "reikosfarming:block/kitchen_sink_counter",
+    "front": "reikosfarming:block/kitchen_sink_front",
+    "particle": "reikosfarming:block/kitchen_sink_side",
+    "side": "reikosfarming:block/kitchen_sink_side",
+    "tap": "reikosfarming:block/kitchen_sink_tap"
+  }
+}

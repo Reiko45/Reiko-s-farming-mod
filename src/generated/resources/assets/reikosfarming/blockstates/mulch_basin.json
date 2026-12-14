@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "wet=false": {
+      "model": "reikosfarming:block/mulch_basin"
+    },
+    "wet=true": {
+      "model": "reikosfarming:block/mulch_basin_wet"
+    }
+  }
+}

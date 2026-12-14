@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.greenhouse.HydroponicTrayBlock;
+import io.github.reiko45.reikosfarming.greywater.Greywater;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -21,11 +22,12 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
  * Finds the tanks a run of Irrigation Pipes reaches, and lets sprinklers and other mods' machines
- * take water or Compost Tea from them (or pour it into them) through any pipe of the run.
+ * take water or Compost Tea from them (or pour it into them) through any pipe of the run. Pipes carry
+ * Greywater too, from Kitchen Sinks and Wash Tubs to Mulch Basins.
  *
  * <p>Pipes hold nothing themselves. Asking a pipe for water or tea follows the pipes out from it,
  * at most {@code irrigationPipeLength} pipes, and drains the nearest tanks first. Pipes in chunks
- * that are not loaded are not followed. Water and tea never mix: each tank keeps its own.
+ * that are not loaded are not followed. Water, tea and greywater never mix: each tank keeps its own.
  */
 public final class IrrigationNetwork {
     /** Most pipes one search follows, however they branch, so a huge grid of pipes stays cheap. */
@@ -110,29 +112,37 @@ public final class IrrigationNetwork {
     }
 
     /**
-     * Sprinklers and Hydroponic Trays take water from pipes and never give any back, so the pipes
+     * Sprinklers, Hydroponic Trays, Kitchen Sinks and Wash Tubs take water from pipes and never give any back, so the pipes
      * don't count them as tanks (a tray's water stays in the tray).
      */
     private static boolean drinksFromPipes(BlockState state) {
-        return state.getBlock() instanceof SprinklerBlock || state.getBlock() instanceof HydroponicTrayBlock;
+        return state.getBlock() instanceof SprinklerBlock || state.getBlock() instanceof HydroponicTrayBlock || Greywater.isWashing(state);
     }
 
-    /** How many tanks the pipe at {@code pipe} reaches, and how much water and Compost Tea they hold in all, in mB. */
+    /** How many tanks the pipe at {@code pipe} reaches, and how much water, Compost Tea and greywater they hold in all, in mB. */
     public static Reach survey(Level level, BlockPos pipe) {
         List<IFluidHandler> tanks = findTanks(level, pipe, Config.IRRIGATION_PIPE_LENGTH.get());
-        return new Reach(tanks.size(), amount(tanks, Fluids.WATER), amount(tanks, CompostTea.SOURCE.get()));
+        return new Reach(tanks.size(), amount(tanks, Fluids.WATER), amount(tanks, CompostTea.SOURCE.get()),
+                amount(tanks, Greywater.SOURCE.get()));
     }
 
-    public record Reach(int tanks, long water, long tea) {
+    public record Reach(int tanks, long water, long tea, long greywater) {
     }
 
-    /** The fluids pipes carry: water, and Compost Tea. Tank 0 of a pipe is the water, tank 1 the tea. */
+    /** How many fluids pipes carry, each as a tank of its own. */
+    private static final int CARRIED = 3;
+
+    /** The fluids pipes carry: water, Compost Tea and greywater. Tank 0 of a pipe is the water, tank 1 the tea, tank 2 the greywater. */
     private static Fluid carried(int tank) {
-        return tank == 0 ? Fluids.WATER : CompostTea.SOURCE.get();
+        return switch (tank) {
+            case 0 -> Fluids.WATER;
+            case 1 -> CompostTea.SOURCE.get();
+            default -> Greywater.SOURCE.get();
+        };
     }
 
     private static boolean isCarried(FluidStack stack) {
-        return stack.is(Fluids.WATER) || CompostTea.isTea(stack);
+        return stack.is(Fluids.WATER) || CompostTea.isTea(stack) || Greywater.isGreywater(stack);
     }
 
     private static long amount(List<IFluidHandler> tanks, Fluid fluid) {
@@ -149,7 +159,7 @@ public final class IrrigationNetwork {
     }
 
     /**
-     * The water and tea behind one pipe, as two tanks: 0 is the water, 1 the tea. It looks the tanks
+     * The water, tea and greywater behind one pipe, as three tanks: 0 is the water, 1 the tea, 2 the greywater. It looks the tanks
      * up again each game tick, so a handler that another mod keeps hold of still sees pipes and
      * tanks that were added or broken since.
      */
@@ -175,12 +185,12 @@ public final class IrrigationNetwork {
 
         @Override
         public int getTanks() {
-            return 2;
+            return CARRIED;
         }
 
         @Override
         public FluidStack getFluidInTank(int tank) {
-            if (tank < 0 || tank > 1 || BUSY.get()) {
+            if (tank < 0 || tank >= CARRIED || BUSY.get()) {
                 return FluidStack.EMPTY;
             }
             BUSY.set(true);
@@ -195,7 +205,7 @@ public final class IrrigationNetwork {
 
         @Override
         public int getTankCapacity(int tank) {
-            if (tank < 0 || tank > 1 || BUSY.get()) {
+            if (tank < 0 || tank >= CARRIED || BUSY.get()) {
                 return 0;
             }
             BUSY.set(true);
@@ -217,10 +227,10 @@ public final class IrrigationNetwork {
 
         @Override
         public boolean isFluidValid(int tank, FluidStack stack) {
-            return tank >= 0 && tank <= 1 && stack.is(carried(tank));
+            return tank >= 0 && tank < CARRIED && stack.is(carried(tank));
         }
 
-        /** Pours water or tea into the nearest tanks with room. Pipes carry nothing else. */
+        /** Pours water, tea or greywater into the nearest tanks with room. Pipes carry nothing else. */
         @Override
         public int fill(FluidStack resource, FluidAction action) {
             if (resource.isEmpty() || !isCarried(resource) || BUSY.get()) {
@@ -241,7 +251,7 @@ public final class IrrigationNetwork {
             }
         }
 
-        /** Takes water or tea from the nearest tanks first, topping up from further ones when they run dry. */
+        /** Takes water, tea or greywater from the nearest tanks first, topping up from further ones when they run dry. */
         @Override
         public FluidStack drain(FluidStack resource, FluidAction action) {
             if (resource.isEmpty() || !isCarried(resource) || BUSY.get()) {
@@ -263,7 +273,7 @@ public final class IrrigationNetwork {
             }
         }
 
-        /** Takes water, as pipes always have. Ask for Compost Tea by name to get tea. */
+        /** Takes water, as pipes always have. Ask for Compost Tea or greywater by name to get them. */
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
             return maxDrain <= 0 ? FluidStack.EMPTY : drain(new FluidStack(Fluids.WATER, maxDrain), action);

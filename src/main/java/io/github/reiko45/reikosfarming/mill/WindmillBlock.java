@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.mill;
 
 import io.github.reiko45.reikosfarming.compost.TurningBinBlockEntity;
+import io.github.reiko45.reikosfarming.growlight.GrowLightBlockEntity;
 import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.cane.CanePressBlockEntity;
 import io.github.reiko45.reikosfarming.chocolate.ChocolateGrinderBlockEntity;
@@ -132,6 +133,8 @@ public class WindmillBlock extends BaseEntityBlock {
                             ? "block.reikosfarming.windmill.turning_chocolate_grinder"
                     : MillPower.atEndOfShafts(level, pos, Direction.DOWN) instanceof PaperPressBlockEntity
                             ? "block.reikosfarming.windmill.turning_paper_press"
+                    : MillPower.atEndOfShafts(level, pos, Direction.DOWN) instanceof GrowLightBlockEntity
+                            ? "block.reikosfarming.windmill.turning_grow_light"
                     : TurningBinBlockEntity.binBelow(level, pos) != null
                             ? "block.reikosfarming.windmill.turning_bin" : "block.reikosfarming.windmill.turning", percent(wind.speed()));
             case BLOCKED -> Component.translatable("block.reikosfarming.windmill.blocked");

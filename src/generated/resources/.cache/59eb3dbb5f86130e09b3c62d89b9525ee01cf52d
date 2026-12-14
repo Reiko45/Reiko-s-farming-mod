@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T20:21:04.048442295	Loot Tables
+// 1.21.1	2026-12-14T20:38:38.404342992	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -81,6 +81,7 @@ dbd6138c9634a43a92c0db1640e6ba7417ebf731 data/reikosfarming/loot_table/blocks/cl
 87db45ae9852c66d444bb17ebe62524b68e3e050 data/reikosfarming/loot_table/blocks/cold_frame.json
 05cb358dc853e643b9541b32387b52bc4ed31e8d data/reikosfarming/loot_table/blocks/compost_bin.json
 d4d2e8bb96dfd9a4ec4bcc8f8a056b6205388682 data/reikosfarming/loot_table/blocks/compost_tea_brewer.json
+9435ec5deb6fd4dfdc700a102c2c0755a3ad7c3d data/reikosfarming/loot_table/blocks/compost_toilet.json
 a4e3d0959c229ceeacd33431f2463470a4625e78 data/reikosfarming/loot_table/blocks/copper_still.json
 6ac3e5f3a736e029d1df68b89f8e8b6db9ee9666 data/reikosfarming/loot_table/blocks/corn_crib.json
 b74bcfba6356bdb8ff58e8bd54a336aaad649d7e data/reikosfarming/loot_table/blocks/corn_crop.json
@@ -142,6 +143,7 @@ e87dcc06d5b3c1908900581c2f92bd848867fb12 data/reikosfarming/loot_table/blocks/gl
 6f92b21bfb91d0357cfd9841c9f8f379da6e42b9 data/reikosfarming/loot_table/blocks/greenhouse_controller.json
 97a38a747505f6f2583bbccbc1b1386015d83326 data/reikosfarming/loot_table/blocks/greenhouse_glass.json
 ae6fa5801daaccb2ec4c957e0b3da19fe699d8d7 data/reikosfarming/loot_table/blocks/griddle.json
+4324d869c1d9859a16bb560d92704657e14f0b86 data/reikosfarming/loot_table/blocks/grow_light.json
 34cc97b48e89ddce12b1e8fc2d1a54a2288b135f data/reikosfarming/loot_table/blocks/habanero_crop.json
 f98bf960cd6490fc71a744fde921bd66e2cb03c4 data/reikosfarming/loot_table/blocks/hawthorn_hedge.json
 5a5b7c8c0036a335119d8ad49446ec3b4e770509 data/reikosfarming/loot_table/blocks/hawthorn_whip.json
@@ -169,6 +171,7 @@ d8a4bb5d96bd0edfe0f33d90cfe9a1176611eea8 data/reikosfarming/loot_table/blocks/ju
 4621ae2546fe61993e79ab75e8d70e58639ed6f0 data/reikosfarming/loot_table/blocks/keg.json
 15e09d41893de3c529074ce222ec73d86e3149c1 data/reikosfarming/loot_table/blocks/keg_tap.json
 3c854ec3b4a8473475acbec4a56f8ff0ea62eeae data/reikosfarming/loot_table/blocks/king_cake.json
+34aafbd54d39a4957ed0078b9e8b3f283a35916a data/reikosfarming/loot_table/blocks/kitchen_sink.json
 a139a9cc3e23489e0f7c19d86d3b9ff4c8f00717 data/reikosfarming/loot_table/blocks/koji_tray.json
 914794a8968b85392078286f5008b239024493e9 data/reikosfarming/loot_table/blocks/label.json
 0af9910767c88b78a62cdbd3e5d6ec8075026ec9 data/reikosfarming/loot_table/blocks/lavender.json
@@ -189,6 +192,7 @@ a795a9b80686c270df481db954e5bdd5996debb8 data/reikosfarming/loot_table/blocks/mi
 56736493351d27999d3f48568530ef76afb58e84 data/reikosfarming/loot_table/blocks/mint_crop.json
 9adbd0c821a5b031a21e1c25a042684226fd6b15 data/reikosfarming/loot_table/blocks/moonberry_crop.json
 ead80a77ee6ead0e2feba4619b1bb25fe09944fe data/reikosfarming/loot_table/blocks/mulberry_bush.json
+6c248715620d6071d8ee708ca2e2973d17b906e4 data/reikosfarming/loot_table/blocks/mulch_basin.json
 9d53fa94f0de36dbd3100cec7e717da676cf2dcc data/reikosfarming/loot_table/blocks/mushroom_bed.json
 61001bf62c676ca34d68333c79ce70a9d1f14516 data/reikosfarming/loot_table/blocks/mushroom_pizza.json
 5d68423382f06b09fa9b1388301a3651838f4700 data/reikosfarming/loot_table/blocks/nesting_box.json
@@ -284,6 +288,7 @@ da7b64e940ff2099e4e7bff90a1985d14c8677da data/reikosfarming/loot_table/blocks/wa
 27bb8e3a4029915f05d50755be2ef31a0341a804 data/reikosfarming/loot_table/blocks/warped_pantry_shelf.json
 f7d3533657cb78a1cd12b1310a06d24ddaa450f8 data/reikosfarming/loot_table/blocks/warped_planter.json
 c9500ae2c4098222e30f1e323766777c28c9bbfd data/reikosfarming/loot_table/blocks/warped_window_box.json
+31997b226c9e226bd649f60752b9dc57b09fdf9d data/reikosfarming/loot_table/blocks/wash_tub.json
 548624cf0ae00298fe7267f4d371218522a98cba data/reikosfarming/loot_table/blocks/water_tower_stand.json
 6386d525179723f979176d331ac49bde3680f529 data/reikosfarming/loot_table/blocks/water_tower_tank.json
 38db559eccee380b4e8fb3fe3d9e59467403ab83 data/reikosfarming/loot_table/blocks/water_wheel.json
