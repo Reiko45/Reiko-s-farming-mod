@@ -164,7 +164,8 @@ public final class CrossbreedingTests {
         Optional<RecipeHolder<?>> harvestCraft = helper.getLevel().getRecipeManager().byKey(ReikosFarming.id("crossbreeding/moonberry_from_harvestcraft"));
         boolean loaded = HarvestCraftCompat.isLoaded(HarvestCraftCompat.CROPS);
         helper.assertTrue(harvestCraft.isPresent() == loaded, "the HarvestCraft cross should load only with HarvestCraft");
-        helper.assertTrue(all.size() == (loaded ? 7 : 6), "expected " + (loaded ? 7 : 6) + " crosses, found " + all.size());
+        // Six hybrids, the ghost pepper (HotPepperTests), and the HarvestCraft Moonberry.
+        helper.assertTrue(all.size() == (loaded ? 8 : 7), "expected " + (loaded ? 8 : 7) + " crosses, found " + all.size());
         if (loaded) {
             checkCross(helper, ripe(harvestCraftCrop("pamstrawberrycrop")), ripe(harvestCraftCrop("pamblueberrycrop")), HybridCrops.MOONBERRY);
         }

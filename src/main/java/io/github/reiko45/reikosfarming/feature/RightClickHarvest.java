@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.feature;
 
+import io.github.reiko45.reikosfarming.florist.CutFlowerCropBlock;
 import io.github.reiko45.reikosfarming.fruit.CitrusPotBlock;
 import io.github.reiko45.reikosfarming.fruit.StrawberryPlantBlock;
 import io.github.reiko45.reikosfarming.mushroomlog.MushroomLogBlock;
@@ -36,6 +37,7 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
@@ -71,6 +73,9 @@ public final class RightClickHarvest {
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof CutFlowerCropBlock && player.getMainHandItem().is(Tags.Items.TOOLS_SHEAR)) {
+            return; // shears cut a cut flower's blooms and leave it to bud again, instead of digging it up
+        }
         if (!canHarvest(level, pos, state, player)) {
             return;
         }

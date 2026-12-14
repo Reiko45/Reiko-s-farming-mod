@@ -28,6 +28,16 @@
     "reikosfarming:strawberry_plant",
     "reikosfarming:hemp_crop",
     "reikosfarming:bamboo_trellis",
-    "reikosfarming:garden_stake"
+    "reikosfarming:garden_stake",
+    "reikosfarming:jalapeno_crop",
+    "reikosfarming:chili_pepper_crop",
+    "reikosfarming:habanero_crop",
+    "reikosfarming:ghost_pepper_crop",
+    "reikosfarming:dahlia_crop",
+    "reikosfarming:marigold_crop",
+    "reikosfarming:lily_crop",
+    "reikosfarming:carnation_crop",
+    "reikosfarming:delphinium_crop",
+    "reikosfarming:sweet_pea_crop"
   ]
 }

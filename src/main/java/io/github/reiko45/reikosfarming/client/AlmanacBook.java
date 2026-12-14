@@ -268,6 +268,10 @@ public final class AlmanacBook {
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.weaving_loom")) + 1,
                 List.of(Component.translatable(KEY + "tools.hemp"), Component.translatable(KEY + "tools.paper_press")));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgerows")) + 1, Component.translatable(KEY + "tools.bamboo_grove"));
+        // Hot peppers right after the spice garden, the other hot and spicy crops; flower farming right after wildflower meadows,
+        // the other flowers grown on purpose.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.spice_garden")) + 1, Component.translatable(KEY + "tools.hot_peppers"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.wildflower_meadows")) + 1, Component.translatable(KEY + "tools.flower_farming"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mash": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:habanero_mash"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:habanero_sauce"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mash"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:habanero_sauce"
+    ]
+  }
+}

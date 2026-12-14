@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:ghost_pepper"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:ghost_pepper_seeds"
+  }
+}

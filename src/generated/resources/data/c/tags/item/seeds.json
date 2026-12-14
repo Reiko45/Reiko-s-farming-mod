@@ -19,6 +19,16 @@
     "#c:seeds/weld",
     "#c:seeds/sunflower",
     "#c:seeds/cantaloupe",
+    "#c:seeds/jalapeno",
+    "#c:seeds/chilipepper",
+    "#c:seeds/habanero",
+    "#c:seeds/ghostpepper",
+    "reikosfarming:dahlia_tuber",
+    "reikosfarming:marigold_seeds",
+    "reikosfarming:lily_bulb",
+    "reikosfarming:carnation_seeds",
+    "reikosfarming:delphinium_seeds",
+    "reikosfarming:sweet_pea_seeds",
     "#c:seeds/hemp"
   ]
 }

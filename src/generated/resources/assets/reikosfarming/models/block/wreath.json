@@ -1,0 +1,92 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#ring"
+        },
+        "south": {
+          "texture": "#ring",
+          "uv": [
+            16.0,
+            0.0,
+            0.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        0,
+        0,
+        15.25
+      ],
+      "to": [
+        16,
+        16,
+        15.25
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#flowers_1",
+          "tintindex": 1
+        }
+      },
+      "from": [
+        0,
+        0,
+        15
+      ],
+      "to": [
+        16,
+        16,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#flowers_2",
+          "tintindex": 2
+        }
+      },
+      "from": [
+        0,
+        0,
+        14.75
+      ],
+      "to": [
+        16,
+        16,
+        14.75
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#flowers_3",
+          "tintindex": 3
+        }
+      },
+      "from": [
+        0,
+        0,
+        14.5
+      ],
+      "to": [
+        16,
+        16,
+        14.5
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "flowers_1": "reikosfarming:block/wreath_flowers_1",
+    "flowers_2": "reikosfarming:block/wreath_flowers_2",
+    "flowers_3": "reikosfarming:block/wreath_flowers_3",
+    "particle": "reikosfarming:block/wreath_ring",
+    "ring": "reikosfarming:block/wreath_ring"
+  }
+}

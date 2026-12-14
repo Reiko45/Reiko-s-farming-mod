@@ -48,6 +48,18 @@
     "reikosfarming:caramel_corn": {
       "chance": 0.85
     },
+    "reikosfarming:carnation": {
+      "chance": 0.65
+    },
+    "reikosfarming:carnation_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:chili_pepper": {
+      "chance": 0.65
+    },
+    "reikosfarming:chili_pepper_seeds": {
+      "chance": 0.3
+    },
     "reikosfarming:cinnamon_apple": {
       "chance": 0.65
     },
@@ -91,6 +103,18 @@
       "chance": 0.65
     },
     "reikosfarming:cotton_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:dahlia": {
+      "chance": 0.65
+    },
+    "reikosfarming:dahlia_tuber": {
+      "chance": 0.3
+    },
+    "reikosfarming:delphinium": {
+      "chance": 0.65
+    },
+    "reikosfarming:delphinium_seeds": {
       "chance": 0.3
     },
     "reikosfarming:dried_chamomile": {
@@ -141,6 +165,12 @@
     "reikosfarming:fruit_mash": {
       "chance": 0.5
     },
+    "reikosfarming:ghost_pepper": {
+      "chance": 0.65
+    },
+    "reikosfarming:ghost_pepper_seeds": {
+      "chance": 0.3
+    },
     "reikosfarming:glowroot": {
       "chance": 0.65
     },
@@ -158,6 +188,12 @@
     },
     "reikosfarming:grilled_mushrooms": {
       "chance": 0.85
+    },
+    "reikosfarming:habanero": {
+      "chance": 0.65
+    },
+    "reikosfarming:habanero_seeds": {
+      "chance": 0.3
     },
     "reikosfarming:haws": {
       "chance": 0.3
@@ -187,6 +223,12 @@
       "chance": 0.65
     },
     "reikosfarming:indigo_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:jalapeno": {
+      "chance": 0.65
+    },
+    "reikosfarming:jalapeno_seeds": {
       "chance": 0.3
     },
     "reikosfarming:juniper_berries": {
@@ -219,6 +261,12 @@
     "reikosfarming:lemon_seedling": {
       "chance": 0.3
     },
+    "reikosfarming:lily": {
+      "chance": 0.65
+    },
+    "reikosfarming:lily_bulb": {
+      "chance": 0.3
+    },
     "reikosfarming:lime": {
       "chance": 0.65
     },
@@ -236,6 +284,12 @@
     },
     "reikosfarming:manure": {
       "chance": 1.0
+    },
+    "reikosfarming:marigold": {
+      "chance": 0.65
+    },
+    "reikosfarming:marigold_seeds": {
+      "chance": 0.3
     },
     "reikosfarming:meadow_seed_mix": {
       "chance": 0.3
@@ -373,6 +427,12 @@
       "chance": 0.65
     },
     "reikosfarming:sunroot_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:sweet_pea": {
+      "chance": 0.65
+    },
+    "reikosfarming:sweet_pea_seeds": {
       "chance": 0.3
     },
     "reikosfarming:tea_cutting": {

@@ -1,0 +1,97 @@
+{
+  "values": {
+    "minecraft:allium": {
+      "color": "#B872E2"
+    },
+    "minecraft:azure_bluet": {
+      "color": "#E6ECF0"
+    },
+    "minecraft:blue_orchid": {
+      "color": "#2FB4E6"
+    },
+    "minecraft:cornflower": {
+      "color": "#4D6FE2"
+    },
+    "minecraft:dandelion": {
+      "color": "#F6D32E"
+    },
+    "minecraft:lilac": {
+      "color": "#D7A4E4"
+    },
+    "minecraft:lily_of_the_valley": {
+      "color": "#F7F7EE"
+    },
+    "minecraft:orange_tulip": {
+      "color": "#F2892C"
+    },
+    "minecraft:oxeye_daisy": {
+      "color": "#F4F2E2"
+    },
+    "minecraft:peony": {
+      "color": "#EAA8D8"
+    },
+    "minecraft:pink_petals": {
+      "color": "#F6B8D2"
+    },
+    "minecraft:pink_tulip": {
+      "color": "#F2A6C9"
+    },
+    "minecraft:pitcher_plant": {
+      "color": "#5FB5CF"
+    },
+    "minecraft:poppy": {
+      "color": "#DD2A22"
+    },
+    "minecraft:red_tulip": {
+      "color": "#E0352B"
+    },
+    "minecraft:rose_bush": {
+      "color": "#C9212D"
+    },
+    "minecraft:sunflower": {
+      "color": "#F6C419"
+    },
+    "minecraft:torchflower": {
+      "color": "#F29B3C"
+    },
+    "minecraft:white_tulip": {
+      "color": "#F1F1EC"
+    },
+    "minecraft:wither_rose": {
+      "color": "#2E2A2A"
+    },
+    "reikosfarming:buckwheat": {
+      "color": "#F2CAD2"
+    },
+    "reikosfarming:carnation": {
+      "color": "#F08EB0"
+    },
+    "reikosfarming:clover": {
+      "color": "#F2EFE6"
+    },
+    "reikosfarming:dahlia": {
+      "color": "#C4233A"
+    },
+    "reikosfarming:delphinium": {
+      "color": "#4C6FD9"
+    },
+    "reikosfarming:fireweed": {
+      "color": "#D8428E"
+    },
+    "reikosfarming:heather": {
+      "color": "#C25FB6"
+    },
+    "reikosfarming:lavender": {
+      "color": "#9A7AD8"
+    },
+    "reikosfarming:lily": {
+      "color": "#F4F0E2"
+    },
+    "reikosfarming:marigold": {
+      "color": "#F08C1A"
+    },
+    "reikosfarming:sweet_pea": {
+      "color": "#A466CC"
+    }
+  }
+}

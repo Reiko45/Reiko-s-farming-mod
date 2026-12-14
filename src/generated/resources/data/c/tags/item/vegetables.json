@@ -5,6 +5,10 @@
     "reikosfarming:rosy_spud",
     "reikosfarming:emberroot",
     "reikosfarming:glowroot",
+    "#c:vegetables/jalapeno",
+    "#c:vegetables/chilipepper",
+    "#c:vegetables/habanero",
+    "#c:vegetables/ghostpepper",
     "#c:vegetables/bambooshoot"
   ]
 }

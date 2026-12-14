@@ -7,6 +7,10 @@
     "reikosfarming:glowroot",
     "reikosfarming:corn",
     "reikosfarming:grilled_mushrooms",
+    "reikosfarming:jalapeno",
+    "reikosfarming:chili_pepper",
+    "reikosfarming:habanero",
+    "reikosfarming:ghost_pepper",
     "reikosfarming:bamboo_shoot"
   ]
 }
