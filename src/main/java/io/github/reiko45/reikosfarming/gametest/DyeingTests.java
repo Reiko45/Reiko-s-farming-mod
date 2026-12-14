@@ -119,13 +119,18 @@ public final class DyeingTests {
         checkFlowerSeeds(helper, Blocks.BLUE_ORCHID, DyePlant.INDIGO);
         checkFlowerSeeds(helper, Blocks.POPPY, DyePlant.MADDER);
         checkFlowerSeeds(helper, Blocks.DANDELION, DyePlant.WELD);
-        // Other flowers give none.
+        // Other flowers give none (but a cut flower's seeds now and then, see FlowerFarmingTests).
         for (int i = 0; i < 300; i++) {
             for (ItemStack stack : Block.getDrops(Blocks.OXEYE_DAISY.defaultBlockState(), helper.getLevel(), helper.absolutePos(VAT), null)) {
-                helper.assertTrue(stack.is(Items.OXEYE_DAISY), "an oxeye daisy should only drop itself, dropped " + stack);
+                helper.assertTrue(stack.is(Items.OXEYE_DAISY) || isCutFlowerSeed(stack), "an oxeye daisy should only drop itself, dropped " + stack);
             }
         }
         helper.succeed();
+    }
+
+    /** Whether {@code stack} is the seeds, bulb or tuber of a cut flower, which wild flowers also give now and then. */
+    private static boolean isCutFlowerSeed(ItemStack stack) {
+        return io.github.reiko45.reikosfarming.florist.Floristry.CUT_FLOWERS.stream().anyMatch(flower -> stack.is(flower.seeds().get()));
     }
 
     /** Picks {@code flower} 300 times: it always drops itself, and now and then {@code plant}'s seeds (10%). */
@@ -138,7 +143,7 @@ public final class DyeingTests {
                     flowers += stack.getCount();
                 } else if (stack.is(plant.seeds())) {
                     seeds += stack.getCount();
-                } else {
+                } else if (!isCutFlowerSeed(stack)) {
                     helper.fail(flower + " dropped " + stack);
                 }
             }

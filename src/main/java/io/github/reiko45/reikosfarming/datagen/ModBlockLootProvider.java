@@ -357,6 +357,31 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                                 .include(ModRegistries.BULK_CONTENTS.get()))))));
         sewing();
         hedgerows();
+        peppersAndFlowers();
+    }
+
+    /**
+     * A ripe pepper plant gives one to three peppers and some seeds, like wheat, and an unripe one its seeds back; a cut flower
+     * in bloom gives one to three blooms and its seeds, bulb or tuber. The bench, vase, press and frame drop themselves (and
+     * what's on or in them, as they're broken); a wreath drops itself with its flowers.
+     */
+    private void peppersAndFlowers() {
+        for (var pepper : io.github.reiko45.reikosfarming.pepper.HotPeppers.PEPPERS) {
+            seededCrop(pepper.crop().get(), pepper.pepper().get(), pepper.seeds().get());
+        }
+        for (var flower : io.github.reiko45.reikosfarming.florist.Floristry.CUT_FLOWERS) {
+            seededCrop(flower.crop().get(), flower.bloom().get(), flower.seeds().get());
+        }
+        dropSelf(io.github.reiko45.reikosfarming.florist.Floristry.FLORIST_BENCH.get());
+        dropSelf(io.github.reiko45.reikosfarming.florist.Floristry.FLOWER_VASE.get());
+        dropSelf(io.github.reiko45.reikosfarming.florist.Floristry.FLOWER_PRESS.get());
+        dropSelf(io.github.reiko45.reikosfarming.florist.Floristry.FLOWER_FRAME.get());
+        Block wreath = io.github.reiko45.reikosfarming.florist.Floristry.WREATH.get();
+        add(wreath, LootTable.lootTable().withPool(applyExplosionCondition(wreath, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(wreath)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(io.github.reiko45.reikosfarming.florist.Floristry.ARRANGEMENT.get()))))));
     }
 
     /**

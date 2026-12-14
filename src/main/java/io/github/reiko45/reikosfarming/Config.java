@@ -1126,6 +1126,19 @@ public final class Config {
                     "scratches you either way, unless you wear Farm Overalls.")
             .define("hedgeThorns", true);
 
+    public static final ModConfigSpec.DoubleValue WILD_PEPPER_CHANCE = BUILDER
+            .comment("Chance that breaking grass in a warm biome also drops a hot pepper's seeds: jalapenos in savannas and badlands,",
+                    "chili peppers in savannas and jungles, habaneros in jungles.")
+            .defineInRange("wildPepperChance", 0.03, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WILD_CUT_FLOWER_SEED_CHANCE = BUILDER
+            .comment("Chance that picking a wild flower also gives the seeds, bulb or tuber of the cut flower of its colour.")
+            .defineInRange("wildCutFlowerSeedChance", 0.08, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue FLOWER_PRESS_TIME = BUILDER
+            .comment("Ticks flowers take to press flat in a Flower Press. 12000 is half a Minecraft day.")
+            .defineInRange("flowerPressTime", 12000, 1, 240000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

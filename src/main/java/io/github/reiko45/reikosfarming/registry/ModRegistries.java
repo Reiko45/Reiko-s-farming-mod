@@ -113,6 +113,8 @@ import io.github.reiko45.reikosfarming.item.WateringCanItem;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
+import io.github.reiko45.reikosfarming.pepper.HotPeppers;
+import io.github.reiko45.reikosfarming.florist.Floristry;
 import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.scarecrow.ScarecrowOutfits;
 import io.github.reiko45.reikosfarming.shearing.Shearing;
@@ -758,6 +760,14 @@ public final class ModRegistries {
         items.addAll(Hedgerows.blockItems());
         items.addAll(Hedgerows.GOODS.subList(0, Hedgerows.GOODS.size() - 1));
         items.add(items.indexOf(Liqueurs.CREAM_LIQUEUR) + 1, Hedgerows.SLOE_GIN);
+        // The Florist's Bench, Flower Vase, Flower Press and Flower Frame right after the Sewing Table. The pepper and cut flower
+        // seeds with what they grow at the end with the other crops, then the pepper mashes and hot sauces, and the bouquet, wreath
+        // and pressed flower.
+        items.addAll(items.indexOf(Sewing.SEWING_TABLE_ITEM) + 1, Floristry.BLOCK_ITEMS);
+        items.addAll(HotPeppers.CROPS);
+        items.addAll(Floristry.CROPS);
+        items.addAll(HotPeppers.GOODS);
+        items.addAll(Floristry.GOODS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -865,6 +875,8 @@ public final class ModRegistries {
         SprayerBooms.register(modEventBus);
         Sewing.register(modEventBus);
         Hedgerows.register(modEventBus);
+        HotPeppers.register(modEventBus);
+        Floristry.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

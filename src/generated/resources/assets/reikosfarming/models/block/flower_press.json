@@ -1,0 +1,337 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#board"
+        },
+        "east": {
+          "texture": "#board"
+        },
+        "north": {
+          "texture": "#board"
+        },
+        "south": {
+          "texture": "#board"
+        },
+        "up": {
+          "texture": "#board"
+        },
+        "west": {
+          "texture": "#board"
+        }
+      },
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        2,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#board"
+        },
+        "east": {
+          "texture": "#board"
+        },
+        "north": {
+          "texture": "#board"
+        },
+        "south": {
+          "texture": "#board"
+        },
+        "up": {
+          "texture": "#lid"
+        },
+        "west": {
+          "texture": "#board"
+        }
+      },
+      "from": [
+        2,
+        8,
+        2
+      ],
+      "to": [
+        14,
+        10,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#screw"
+        },
+        "east": {
+          "texture": "#screw"
+        },
+        "north": {
+          "texture": "#screw"
+        },
+        "south": {
+          "texture": "#screw"
+        },
+        "up": {
+          "texture": "#screw"
+        },
+        "west": {
+          "texture": "#screw"
+        }
+      },
+      "from": [
+        2.5,
+        0,
+        2.5
+      ],
+      "to": [
+        3.5,
+        11,
+        3.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#screw"
+        },
+        "east": {
+          "texture": "#screw"
+        },
+        "north": {
+          "texture": "#screw"
+        },
+        "south": {
+          "texture": "#screw"
+        },
+        "up": {
+          "texture": "#screw"
+        },
+        "west": {
+          "texture": "#screw"
+        }
+      },
+      "from": [
+        1.5,
+        10,
+        2.5
+      ],
+      "to": [
+        4.5,
+        11,
+        3.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#screw"
+        },
+        "east": {
+          "texture": "#screw"
+        },
+        "north": {
+          "texture": "#screw"
+        },
+        "south": {
+          "texture": "#screw"
+        },
+        "up": {
+          "texture": "#screw"
+        },
+        "west": {
+          "texture": "#screw"
+        }
+      },
+      "from": [
+        12.5,
+        0,
+        2.5
+      ],
+      "to": [
+        13.5,
+        11,
+        3.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#screw"
+        },
+        "east": {
+          "texture": "#screw"
+        },
+        "north": {
+          "texture": "#screw"
+        },
+        "south": {
+          "texture": "#screw"
+        },
+        "up": {
+          "texture": "#screw"
+        },
+        "west": {
+          "texture": "#screw"
+        }
+      },
+      "from": [
+        11.5,
+        10,
+        2.5
+      ],
+      "to": [
+        14.5,
+        11,
+        3.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#screw"
+        },
+        "east": {
+          "texture": "#screw"
+        },
+        "north": {
+          "texture": "#screw"
+        },
+        "south": {
+          "texture": "#screw"
+        },
+        "up": {
+          "texture": "#screw"
+        },
+        "west": {
+          "texture": "#screw"
+        }
+      },
+      "from": [
+        2.5,
+        0,
+        12.5
+      ],
+      "to": [
+        3.5,
+        11,
+        13.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#screw"
+        },
+        "east": {
+          "texture": "#screw"
+        },
+        "north": {
+          "texture": "#screw"
+        },
+        "south": {
+          "texture": "#screw"
+        },
+        "up": {
+          "texture": "#screw"
+        },
+        "west": {
+          "texture": "#screw"
+        }
+      },
+      "from": [
+        1.5,
+        10,
+        12.5
+      ],
+      "to": [
+        4.5,
+        11,
+        13.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#screw"
+        },
+        "east": {
+          "texture": "#screw"
+        },
+        "north": {
+          "texture": "#screw"
+        },
+        "south": {
+          "texture": "#screw"
+        },
+        "up": {
+          "texture": "#screw"
+        },
+        "west": {
+          "texture": "#screw"
+        }
+      },
+      "from": [
+        12.5,
+        0,
+        12.5
+      ],
+      "to": [
+        13.5,
+        11,
+        13.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#screw"
+        },
+        "east": {
+          "texture": "#screw"
+        },
+        "north": {
+          "texture": "#screw"
+        },
+        "south": {
+          "texture": "#screw"
+        },
+        "up": {
+          "texture": "#screw"
+        },
+        "west": {
+          "texture": "#screw"
+        }
+      },
+      "from": [
+        11.5,
+        10,
+        12.5
+      ],
+      "to": [
+        14.5,
+        11,
+        13.5
+      ]
+    }
+  ],
+  "textures": {
+    "board": "minecraft:block/oak_planks",
+    "lid": "reikosfarming:block/flower_press_top",
+    "paper": "reikosfarming:block/florist_paper",
+    "particle": "minecraft:block/oak_planks",
+    "screw": "minecraft:block/iron_block"
+  }
+}

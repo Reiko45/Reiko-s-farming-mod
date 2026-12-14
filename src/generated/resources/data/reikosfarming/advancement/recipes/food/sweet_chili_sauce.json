@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_chili_pepper_mash": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:chili_pepper_mash"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:sweet_chili_sauce"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_chili_pepper_mash"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:sweet_chili_sauce"
+    ]
+  }
+}

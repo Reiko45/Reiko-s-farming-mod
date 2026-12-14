@@ -4,6 +4,10 @@
     "reikosfarming:butterspud",
     "reikosfarming:rosy_spud",
     "reikosfarming:emberroot",
-    "reikosfarming:glowroot"
+    "reikosfarming:glowroot",
+    "#c:vegetables/jalapeno",
+    "#c:vegetables/chilipepper",
+    "#c:vegetables/habanero",
+    "#c:vegetables/ghostpepper"
   ]
 }

@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.mushroomlog.WildLogMushroomModifier;
 import io.github.reiko45.reikosfarming.peanut.WildPeanutModifier;
+import io.github.reiko45.reikosfarming.pepper.WildPepperModifier;
+import io.github.reiko45.reikosfarming.florist.WildCutFlowerSeedsModifier;
 import io.github.reiko45.reikosfarming.grainspirits.WildSorghumModifier;
 import io.github.reiko45.reikosfarming.brewing.WildHopsModifier;
 import io.github.reiko45.reikosfarming.dyeing.WildDyeSeedsModifier;
@@ -99,5 +101,15 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
         // Hops now and then from ferns (the modifier checks the block), but not ferns cut with shears.
         add("wild_hops", new WildHopsModifier(new LootItemCondition[] {
                 InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
+        // Jalapeño, chili and habanero seeds from grass in hot biomes (the modifier checks the biome), not grass cut with shears.
+        add("wild_peppers", new WildPepperModifier(new LootItemCondition[] {
+                AnyOfCondition.anyOf(
+                        LootTableIdCondition.builder(Blocks.SHORT_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.TALL_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.FERN.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.LARGE_FERN.getLootTable().location())).build(),
+                InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
+        // Cut flower seeds, bulbs and tubers now and then from picking wild flowers of their colour (the modifier checks the flower).
+        add("wild_cut_flower_seeds", new WildCutFlowerSeedsModifier(new LootItemCondition[0]));
     }
 }
