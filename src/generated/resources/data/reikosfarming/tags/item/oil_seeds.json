@@ -5,6 +5,7 @@
     "minecraft:melon_seeds",
     "minecraft:beetroot_seeds",
     "#c:seeds/flax",
-    "#c:seeds/cotton"
+    "#c:seeds/cotton",
+    "#c:seeds/hemp"
   ]
 }

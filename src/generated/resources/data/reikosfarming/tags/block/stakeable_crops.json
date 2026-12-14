@@ -1,0 +1,61 @@
+{
+  "values": [
+    "reikosfarming:sunflower_crop",
+    {
+      "id": "pamhc2crops:pamtomatocrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambellpeppercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamchilipeppercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pameggplantcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambeancrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pampeascrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcucumbercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamtomatillocrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamokracrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamblackberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamraspberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamkiwicrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamgrapecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamgreengrapecrop",
+      "required": false
+    }
+  ]
+}

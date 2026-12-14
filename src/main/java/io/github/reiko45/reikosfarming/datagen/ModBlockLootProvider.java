@@ -13,6 +13,9 @@ import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.mushroomlog.LogWood;
 import io.github.reiko45.reikosfarming.mushroomlog.MushroomLogBlock;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
+import io.github.reiko45.reikosfarming.paper.Papermaking;
+import io.github.reiko45.reikosfarming.bamboo.BambooGrove;
+import io.github.reiko45.reikosfarming.bamboo.BambooShootBlock;
 import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
 import io.github.reiko45.reikosfarming.meadow.Meadows;
 import io.github.reiko45.reikosfarming.meadow.WildflowerKind;
@@ -357,6 +360,17 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                                 .include(ModRegistries.BULK_CONTENTS.get()))))));
         sewing();
         hedgerows();
+        // Hemp gives 1 to 3 stalks and some seeds when ripe. The Paper Press, the bamboo pole fence, gate, trellis and Garden
+        // Stake drop themselves; a Label drops itself, keeping a name it was given in an anvil (the item on it is copied
+        // anew each time). A bamboo shoot gives itself, two once it's grown tall.
+        seededCrop(Papermaking.HEMP_CROP.get(), Papermaking.HEMP.get(), Papermaking.HEMP_SEEDS.get());
+        dropSelf(Papermaking.PAPER_PRESS.get());
+        add(Papermaking.LABEL.get(), createNameableBlockEntityTable(Papermaking.LABEL.get()));
+        dropSelf(BambooGrove.BAMBOO_POLE_FENCE.get());
+        dropSelf(BambooGrove.BAMBOO_POLE_FENCE_GATE.get());
+        dropSelf(BambooGrove.BAMBOO_TRELLIS.get());
+        dropSelf(BambooGrove.GARDEN_STAKE.get());
+        bambooShoot();
         peppersAndFlowers();
     }
 
@@ -607,5 +621,17 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
     /** Neither shears nor Silk Touch on the tool. */
     private LootItemCondition.Builder doesNotHaveShearsOrSilkTouchCondition() {
         return HAS_SHEARS.or(hasSilkTouch()).invert();
+    }
+
+    /** A bamboo shoot gives itself: one, or two once it has grown tall. */
+    private void bambooShoot() {
+        Block shoot = BambooGrove.BAMBOO_SHOOT_BLOCK.get();
+        add(shoot, LootTable.lootTable().withPool(applyExplosionCondition(shoot, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(BambooGrove.BAMBOO_SHOOT.get())
+                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(2.0F))
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(shoot)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                .hasProperty(BambooShootBlock.AGE, BambooShootBlock.MAX_AGE))))))));
     }
 }

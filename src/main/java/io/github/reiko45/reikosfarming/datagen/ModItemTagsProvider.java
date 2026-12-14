@@ -3,6 +3,8 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
 import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
+import io.github.reiko45.reikosfarming.paper.Papermaking;
+import io.github.reiko45.reikosfarming.bamboo.BambooGrove;
 import io.github.reiko45.reikosfarming.kombucha.KombuchaAndKvass;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.duck.Ducks;
@@ -763,6 +765,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         kombuchaAndKvass();
         mushroomLogsSunflowersPeanuts();
         meadowsAndGreenhouseFruit();
+        hempAndBamboo();
         fishFarming();
         butchery();
         sewing();
@@ -1335,6 +1338,34 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
                 .add(Items.PINK_PETALS);
         tag(io.github.reiko45.reikosfarming.florist.Floristry.BOUQUET_WRAPS).add(Items.PAPER).addTag(Tags.Items.STRINGS);
         tag(io.github.reiko45.reikosfarming.florist.Floristry.WREATH_BASES).add(Items.VINE).addTag(ItemTags.LEAVES);
+    }
+
+    /** Hemp, canvas, and bamboo shoots and their dishes. */
+    private void hempAndBamboo() {
+        // Hemp joins the shared crop, seed and fiber tags (c:fiber makes string and rope, and pairs it for the Seed Maker), and
+        // HarvestCraft's c:paper_plants, so its paper recipe takes hemp too. Hemp seeds feed chickens and press into oil, four
+        // at a time. Canvas is cloth: it dyes in the Dye Vat and sews like linen.
+        Item hemp = Papermaking.HEMP.get();
+        Item hempSeeds = Papermaking.HEMP_SEEDS.get();
+        tag(Papermaking.CROPS_HEMP).add(hemp);
+        tag(Tags.Items.CROPS).addTag(Papermaking.CROPS_HEMP);
+        tag(Papermaking.SEEDS_HEMP).add(hempSeeds);
+        tag(Tags.Items.SEEDS).addTag(Papermaking.SEEDS_HEMP);
+        tag(Papermaking.FIBER_HEMP).add(hemp);
+        tag(Textiles.FIBER).addTag(Papermaking.FIBER_HEMP);
+        tag(Papermaking.PAPER_PLANTS_HEMP).add(hemp);
+        tag(Papermaking.PAPER_PLANTS).addTag(Papermaking.PAPER_PLANTS_HEMP);
+        tag(ItemTags.CHICKEN_FOOD).add(hempSeeds);
+        tag(OilPressing.OIL_SEEDS).addTag(Papermaking.SEEDS_HEMP);
+        tag(Textiles.CLOTH_TAG).add(Papermaking.CANVAS.get());
+
+        // Bamboo shoots are vegetables (c:vegetables/bambooshoot): they can, pickle and keep in Produce Crates.
+        Item shoot = BambooGrove.BAMBOO_SHOOT.get();
+        tag(BambooGrove.VEGETABLES_BAMBOO_SHOOT).add(shoot);
+        tag(ModTags.Items.VEGETABLES).addTag(BambooGrove.VEGETABLES_BAMBOO_SHOOT);
+        tag(Tags.Items.FOODS_VEGETABLE).add(shoot);
+        tag(Tags.Items.FOODS).add(BambooGrove.ROASTED_BAMBOO_SHOOT.get(), BambooGrove.PICKLED_BAMBOO_SHOOTS.get());
+        tag(ModTags.Items.CRATE_STORABLE).add(shoot, BambooGrove.ROASTED_BAMBOO_SHOOT.get(), BambooGrove.PICKLED_BAMBOO_SHOOTS.get());
     }
 
     private static TagKey<Item> common(String path) {
