@@ -89,5 +89,8 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.MEADOW, Biomes.FOREST, Biomes.FLOWER_FOREST);
         tag(io.github.reiko45.reikosfarming.hedge.Hedgerows.HAS_WILD_ELDER).add(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.FLOWER_FOREST,
                 Biomes.DARK_FOREST, Biomes.RIVER);
+        // Wild hemp in the grass of plains, meadows and the cool steppes of taigas.
+        tag(io.github.reiko45.reikosfarming.paper.Papermaking.WILD_HEMP_BIOMES).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW)
+                .addTag(BiomeTags.IS_TAIGA);
     }
 }

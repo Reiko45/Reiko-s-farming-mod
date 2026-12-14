@@ -72,6 +72,12 @@
     "reikosfarming:shiitake_log",
     "reikosfarming:oyster_log",
     "reikosfarming:sewing_table",
-    "#reikosfarming:hedges"
+    "#reikosfarming:hedges",
+    "reikosfarming:paper_press",
+    "reikosfarming:bamboo_trellis",
+    "reikosfarming:bamboo_pole_fence",
+    "reikosfarming:bamboo_pole_fence_gate",
+    "reikosfarming:garden_stake",
+    "reikosfarming:bamboo_shoot"
   ]
 }

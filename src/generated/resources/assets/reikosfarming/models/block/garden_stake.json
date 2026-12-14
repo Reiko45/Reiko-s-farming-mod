@@ -1,0 +1,112 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#twine"
+        },
+        "east": {
+          "texture": "#twine"
+        },
+        "north": {
+          "texture": "#twine"
+        },
+        "south": {
+          "texture": "#twine"
+        },
+        "up": {
+          "texture": "#twine"
+        },
+        "west": {
+          "texture": "#twine"
+        }
+      },
+      "from": [
+        6.75,
+        10.5,
+        6.75
+      ],
+      "to": [
+        9.25,
+        11.5,
+        9.25
+      ]
+    }
+  ],
+  "textures": {
+    "cane": "reikosfarming:block/bamboo_pole",
+    "particle": "reikosfarming:block/bamboo_pole",
+    "twine": "reikosfarming:block/twine"
+  }
+}

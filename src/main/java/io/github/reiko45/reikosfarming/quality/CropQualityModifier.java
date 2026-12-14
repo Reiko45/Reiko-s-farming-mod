@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.quality;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.bamboo.GardenStakes;
 import io.github.reiko45.reikosfarming.crossbreeding.Mutations;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizerType;
@@ -74,6 +75,7 @@ public class CropQualityModifier extends LootModifier {
         }
         if (soil != null) {
             loot = CropRotation.addBonus(loot, level, soil.above(), state, memory);
+            loot = GardenStakes.addBonus(loot, level, soil.above(), state);
         }
         if (!state.is(ModTags.Blocks.QUALITY_CROPS)) {
             return loot;

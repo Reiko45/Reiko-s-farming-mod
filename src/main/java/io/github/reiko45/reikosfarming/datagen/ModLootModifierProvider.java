@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.mushroomlog.WildLogMushroomModifier;
 import io.github.reiko45.reikosfarming.peanut.WildPeanutModifier;
+import io.github.reiko45.reikosfarming.paper.WildHempModifier;
 import io.github.reiko45.reikosfarming.grainspirits.WildSorghumModifier;
 import io.github.reiko45.reikosfarming.brewing.WildHopsModifier;
 import io.github.reiko45.reikosfarming.dyeing.WildDyeSeedsModifier;
@@ -81,6 +82,14 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
                 InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
         // And peanuts from grass in jungles and savannas (the modifier checks the biome).
         add("wild_peanuts", new WildPeanutModifier(new LootItemCondition[] {
+                AnyOfCondition.anyOf(
+                        LootTableIdCondition.builder(Blocks.SHORT_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.TALL_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.FERN.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.LARGE_FERN.getLootTable().location())).build(),
+                InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
+        // Wild hemp seeds now and then from grass in plains, meadows and taigas (the modifier checks the biome), not with shears.
+        add("wild_hemp", new WildHempModifier(new LootItemCondition[] {
                 AnyOfCondition.anyOf(
                         LootTableIdCondition.builder(Blocks.SHORT_GRASS.getLootTable().location()),
                         LootTableIdCondition.builder(Blocks.TALL_GRASS.getLootTable().location()),

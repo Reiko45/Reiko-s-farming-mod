@@ -88,6 +88,11 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(io.github.reiko45.reikosfarming.hedge.Hedgerows.SLOES, new Compostable(0.3F), false);
         compostables.add(io.github.reiko45.reikosfarming.hedge.Hedgerows.ELDERBERRIES, new Compostable(0.3F), false);
         compostables.add(io.github.reiko45.reikosfarming.hedge.Hedgerows.ELDERFLOWERS, new Compostable(0.65F), false);
+        // Hemp seeds like seeds, hemp and bamboo shoots like a crop, roasted shoots like baked food.
+        compostables.add(io.github.reiko45.reikosfarming.paper.Papermaking.HEMP_SEEDS, new Compostable(0.3F), false);
+        compostables.add(io.github.reiko45.reikosfarming.paper.Papermaking.HEMP, new Compostable(0.65F), false);
+        compostables.add(io.github.reiko45.reikosfarming.bamboo.BambooGrove.BAMBOO_SHOOT, new Compostable(0.65F), false);
+        compostables.add(io.github.reiko45.reikosfarming.bamboo.BambooGrove.ROASTED_BAMBOO_SHOOT, new Compostable(0.85F), false);
         // What's left in an Oil Press: rich stuff, like a baked potato.
         compostables.add(OilPressing.OIL_CAKE, new Compostable(0.85F), false);
         // Tea and coffee cuttings like saplings, fresh leaves and cherries like sweet berries, spent beans and leaves too.
@@ -183,6 +188,11 @@ public final class ModDataMapProvider extends DataMapProvider {
         fuels.add(OilPressing.COOKING_OIL, new FurnaceFuel(800), false);
         fuels.add(OilPressing.OLIVE_OIL, new FurnaceFuel(800), false);
         fuels.add(Sunflowers.SUNFLOWER_OIL, new FurnaceFuel(800), false);
+        // Bamboo burns like bamboo: a pole is a cane and a half, the fence and gate burn like wooden ones.
+        fuels.add(io.github.reiko45.reikosfarming.bamboo.BambooGrove.BAMBOO_POLE, new FurnaceFuel(75), false);
+        fuels.add(io.github.reiko45.reikosfarming.bamboo.BambooGrove.GARDEN_STAKE_ITEM, new FurnaceFuel(25), false);
+        fuels.add(io.github.reiko45.reikosfarming.bamboo.BambooGrove.BAMBOO_POLE_FENCE_ITEM, new FurnaceFuel(300), false);
+        fuels.add(io.github.reiko45.reikosfarming.bamboo.BambooGrove.BAMBOO_POLE_FENCE_GATE_ITEM, new FurnaceFuel(300), false);
         // A dry corncob burns as long as a plank.
         fuels.add(CornDrying.CORNCOB, new FurnaceFuel(300), false);
 

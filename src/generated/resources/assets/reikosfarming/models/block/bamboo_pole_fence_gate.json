@@ -1,0 +1,417 @@
+{
+  "parent": "minecraft:block/template_fence_gate",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            11.0
+          ]
+        },
+        "north": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#cane"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            11.0
+          ]
+        }
+      },
+      "from": [
+        0,
+        5,
+        7
+      ],
+      "to": [
+        2,
+        16,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            11.0
+          ]
+        },
+        "north": {
+          "texture": "#cane"
+        },
+        "south": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            11.0
+          ]
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            11.0
+          ]
+        }
+      },
+      "from": [
+        14,
+        5,
+        7
+      ],
+      "to": [
+        16,
+        16,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "rotation": 90,
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "north": {
+          "rotation": 90,
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            12.0
+          ]
+        },
+        "south": {
+          "rotation": 90,
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            12.0
+          ]
+        },
+        "up": {
+          "rotation": 90,
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        12,
+        7
+      ],
+      "to": [
+        14,
+        14,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "rotation": 90,
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "north": {
+          "rotation": 90,
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            12.0
+          ]
+        },
+        "south": {
+          "rotation": 90,
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            12.0
+          ]
+        },
+        "up": {
+          "rotation": 90,
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        6,
+        7
+      ],
+      "to": [
+        14,
+        8,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.2000003
+          ]
+        },
+        "east": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.2000003,
+            9.0
+          ]
+        },
+        "north": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.2000003
+          ]
+        },
+        "west": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.2000003,
+            9.0
+          ]
+        }
+      },
+      "from": [
+        6,
+        6,
+        6.9
+      ],
+      "to": [
+        8,
+        15,
+        9.1
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.2000003
+          ]
+        },
+        "east": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.2000003,
+            9.0
+          ]
+        },
+        "north": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.2000003
+          ]
+        },
+        "west": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.2000003,
+            9.0
+          ]
+        }
+      },
+      "from": [
+        8,
+        6,
+        6.9
+      ],
+      "to": [
+        10,
+        15,
+        9.1
+      ]
+    }
+  ],
+  "textures": {
+    "cane": "reikosfarming:block/bamboo_pole",
+    "particle": "reikosfarming:block/bamboo_pole"
+  }
+}

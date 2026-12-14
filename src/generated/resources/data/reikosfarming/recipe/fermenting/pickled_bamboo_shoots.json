@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "brine": true,
+  "ingredient": {
+    "tag": "c:vegetables/bambooshoot"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:pickled_bamboo_shoots"
+  }
+}

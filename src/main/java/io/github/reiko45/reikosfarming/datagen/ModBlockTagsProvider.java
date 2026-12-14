@@ -4,6 +4,8 @@ import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
 import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
+import io.github.reiko45.reikosfarming.paper.Papermaking;
+import io.github.reiko45.reikosfarming.bamboo.BambooGrove;
 import io.github.reiko45.reikosfarming.grainspirits.GrainSpirits;
 import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.cocktail.Cocktails;
@@ -474,6 +476,34 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
             waterable.add(whip);
             tag(BlockTags.BEE_GROWABLES).add(whip);
             tag(BlockTags.SWORD_EFFICIENT).add(whip);
+        }
+
+        // Hemp is an ordinary crop: everything that works on #minecraft:crops works on it. The Paper Press is wood.
+        crops.add(Papermaking.HEMP_CROP.get());
+        maintainsFarmland.add(Papermaking.HEMP_CROP.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(Papermaking.PAPER_PRESS.get());
+
+        // The Bamboo Trellis grows vines like the Grape Trellis, so it's a crop to the rest of the mod in the same ways. The
+        // bamboo pole fence joins other fences and gates; the gate is a fence gate. A Garden Stake keeps the farmland it stands
+        // in. All of them are cut like bamboo, and a bamboo shoot is cut through like a sapling.
+        Block bambooTrellis = BambooGrove.BAMBOO_TRELLIS.get();
+        harvestable.add(bambooTrellis);
+        waterable.add(bambooTrellis);
+        qualityCrops.add(bambooTrellis);
+        tag(BlockTags.BEE_GROWABLES).add(bambooTrellis);
+        maintainsFarmland.add(bambooTrellis, BambooGrove.GARDEN_STAKE.get());
+        tag(BlockTags.FENCES).add(BambooGrove.BAMBOO_POLE_FENCE.get());
+        tag(BlockTags.WOODEN_FENCES).add(BambooGrove.BAMBOO_POLE_FENCE.get());
+        tag(BlockTags.FENCE_GATES).add(BambooGrove.BAMBOO_POLE_FENCE_GATE.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(bambooTrellis, BambooGrove.BAMBOO_POLE_FENCE.get(), BambooGrove.BAMBOO_POLE_FENCE_GATE.get(),
+                BambooGrove.GARDEN_STAKE.get(), BambooGrove.BAMBOO_SHOOT_BLOCK.get());
+        tag(BlockTags.SWORD_EFFICIENT).add(BambooGrove.BAMBOO_SHOOT_BLOCK.get());
+        // Climbing and sprawling crops that crop up more with a Garden Stake beside them: sunflowers, and HarvestCraft's
+        // tomatoes, peppers, eggplants, beans, peas, cucumbers, tomatillos, okra, cane fruit, kiwis and grapes.
+        var stakeable = tag(BambooGrove.STAKEABLE_CROPS).add(Sunflowers.SUNFLOWER_CROP.get());
+        for (String crop : List.of("tomato", "bellpepper", "chilipepper", "eggplant", "bean", "peas", "cucumber", "tomatillo", "okra",
+                "blackberry", "raspberry", "kiwi", "grape", "greengrape")) {
+            stakeable.addOptional(ResourceLocation.fromNamespaceAndPath(HarvestCraftCompat.CROPS, "pam" + crop + "crop"));
         }
     }
 }

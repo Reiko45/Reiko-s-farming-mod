@@ -25,6 +25,9 @@
     "reikosfarming:sorghum_crop",
     "reikosfarming:sunflower_crop",
     "reikosfarming:peanut_crop",
-    "reikosfarming:strawberry_plant"
+    "reikosfarming:strawberry_plant",
+    "reikosfarming:hemp_crop",
+    "reikosfarming:bamboo_trellis",
+    "reikosfarming:garden_stake"
   ]
 }

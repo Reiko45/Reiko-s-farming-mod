@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.35,
+  "ingredient": {
+    "tag": "c:vegetables/bambooshoot"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:roasted_bamboo_shoot"
+  }
+}

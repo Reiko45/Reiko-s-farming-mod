@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:paper_pressing",
+  "frame": "packet",
+  "pulp": {
+    "tag": "c:crops/hemp"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:seed_packet"
+  }
+}

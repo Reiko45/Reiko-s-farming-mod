@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "reikosfarming:bamboo_pole"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "P P",
+    " S ",
+    "P P"
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:bamboo_trellis"
+  }
+}

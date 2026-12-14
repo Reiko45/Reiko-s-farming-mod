@@ -1,0 +1,151 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            6.5
+          ]
+        },
+        "east": {
+          "rotation": 90,
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            6.5
+          ]
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            6.5
+          ]
+        },
+        "west": {
+          "rotation": 90,
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            6.5
+          ]
+        }
+      },
+      "from": [
+        7,
+        12,
+        0
+      ],
+      "to": [
+        9,
+        14,
+        6.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            6.5
+          ]
+        },
+        "east": {
+          "rotation": 90,
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            6.5
+          ]
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#cane",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            6.5
+          ]
+        },
+        "west": {
+          "rotation": 90,
+          "texture": "#cane",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            6.5
+          ]
+        }
+      },
+      "from": [
+        7,
+        5,
+        0
+      ],
+      "to": [
+        9,
+        7,
+        6.5
+      ]
+    }
+  ],
+  "textures": {
+    "cane": "reikosfarming:block/bamboo_pole",
+    "particle": "reikosfarming:block/bamboo_pole"
+  }
+}

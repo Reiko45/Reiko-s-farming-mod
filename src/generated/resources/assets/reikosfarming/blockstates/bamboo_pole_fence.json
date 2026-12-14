@@ -1,0 +1,44 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/bamboo_pole_fence_post"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/bamboo_pole_fence_side"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/bamboo_pole_fence_side",
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/bamboo_pole_fence_side",
+        "y": 180
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/bamboo_pole_fence_side",
+        "y": 270
+      },
+      "when": {
+        "west": "true"
+      }
+    }
+  ]
+}

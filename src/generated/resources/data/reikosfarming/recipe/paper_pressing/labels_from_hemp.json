@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:paper_pressing",
+  "frame": "label",
+  "pulp": {
+    "tag": "c:crops/hemp"
+  },
+  "result": {
+    "count": 8,
+    "id": "reikosfarming:label"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bamboo_pole": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:bamboo_pole"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:bamboo_trellis"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bamboo_pole"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:bamboo_trellis"
+    ]
+  }
+}

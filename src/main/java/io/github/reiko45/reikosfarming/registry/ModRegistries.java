@@ -35,6 +35,8 @@ import io.github.reiko45.reikosfarming.textiles.Textiles;
 import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.sewing.Sewing;
 import io.github.reiko45.reikosfarming.hedge.Hedgerows;
+import io.github.reiko45.reikosfarming.paper.Papermaking;
+import io.github.reiko45.reikosfarming.bamboo.BambooGrove;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.sake.SakeBrewing;
@@ -758,6 +760,19 @@ public final class ModRegistries {
         items.addAll(Hedgerows.blockItems());
         items.addAll(Hedgerows.GOODS.subList(0, Hedgerows.GOODS.size() - 1));
         items.add(items.indexOf(Liqueurs.CREAM_LIQUEUR) + 1, Hedgerows.SLOE_GIN);
+        // The Paper Press right after the Chocolate Grinder, the last machine a windmill turns; the Seed Packet right after the
+        // Seed Bag, the other way to carry seeds; Labels right after the Produce Crate and Farm Sign, the other ways to mark what's
+        // stored; Canvas right after the Llama Cloth, the last of the cloth; and Hemp Seeds and hemp at the end with the crops.
+        items.addAll(items.indexOf(ChocolateMaking.CHOCOLATE_GRINDER_ITEM) + 1, Papermaking.BLOCK_ITEMS);
+        items.add(items.indexOf(SEED_BAG) + 1, Papermaking.SEED_PACKET);
+        items.add(items.indexOf(FarmSigns.FARM_SIGN_ITEM) + 1, Papermaking.LABEL_ITEM);
+        items.add(items.indexOf(LlamaFleece.LLAMA_CLOTH) + 1, Papermaking.CANVAS);
+        items.addAll(Papermaking.CROPS);
+        // The Bamboo Pole, Bamboo Trellis, Garden Stake and pole fence right after the wooden Trellis, the Bamboo Shoot at the end
+        // with the crops, and the roasted and pickled shoots at the end with the food.
+        items.addAll(items.indexOf(Vineyard.GRAPE_TRELLIS_ITEM) + 1, BambooGrove.POLE_ITEMS);
+        items.addAll(BambooGrove.CROPS);
+        items.addAll(BambooGrove.GOODS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -865,6 +880,8 @@ public final class ModRegistries {
         SprayerBooms.register(modEventBus);
         Sewing.register(modEventBus);
         Hedgerows.register(modEventBus);
+        Papermaking.register(modEventBus);
+        BambooGrove.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

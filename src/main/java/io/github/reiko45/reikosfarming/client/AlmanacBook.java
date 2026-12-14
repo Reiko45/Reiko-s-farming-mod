@@ -263,6 +263,11 @@ public final class AlmanacBook {
         // outfits, since the birds in a hedge keep the bugs off crops as a scarecrow does.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.knitting")) + 1, Component.translatable(KEY + "tools.sewing_table"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.scarecrow_outfits")) + 1, Component.translatable(KEY + "tools.hedgerows"));
+        // Hemp and the Paper Press right after the Weaving Loom (hemp weaves into Canvas and twists into rope), and the bamboo
+        // grove right after hedgerows, the other living part of the farm's edges.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.weaving_loom")) + 1,
+                List.of(Component.translatable(KEY + "tools.hemp"), Component.translatable(KEY + "tools.paper_press")));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgerows")) + 1, Component.translatable(KEY + "tools.bamboo_grove"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
