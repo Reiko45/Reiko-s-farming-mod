@@ -34,6 +34,7 @@ import io.github.reiko45.reikosfarming.spice.SpiceGarden;
 import io.github.reiko45.reikosfarming.herbs.HerbDrying;
 import io.github.reiko45.reikosfarming.bell.FarmBells;
 import io.github.reiko45.reikosfarming.compost.Composting;
+import io.github.reiko45.reikosfarming.irrigation.WaterTowers;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
 import io.github.reiko45.reikosfarming.textiles.FiberCropBlock;
@@ -121,6 +122,14 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModRegistries.AUTO_HARVESTER.get());
         dropSelf(ModRegistries.RAIN_COLLECTOR.get());
         dropSelf(ModRegistries.IRRIGATION_PIPE.get());
+        // A Water Tower Tank keeps its share of the tower's water; the stand just drops itself.
+        Block towerTank = WaterTowers.TANK.get();
+        add(towerTank, LootTable.lootTable().withPool(applyExplosionCondition(towerTank, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(towerTank)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(WaterTowers.TOWER_WATER.get()))))));
+        dropSelf(WaterTowers.STAND.get());
         dropSelf(ModRegistries.COMPOST_BIN.get());
         scarecrow();
         // Unlike vanilla glass, greenhouse glass drops itself, so a greenhouse can be moved.

@@ -56,6 +56,19 @@ public final class IrrigationNetwork {
      */
     public static List<IFluidHandler> findTanks(Level level, BlockPos start, int maxLength) {
         List<IFluidHandler> tanks = new ArrayList<>();
+        for (Found found : findTanksAt(level, start, maxLength)) {
+            tanks.add(found.tank());
+        }
+        return tanks;
+    }
+
+    /** A tank the pipes reach: where it is, and its fluid handler on the side the pipe joins it. */
+    public record Found(BlockPos pos, IFluidHandler tank) {
+    }
+
+    /** The tanks reached from the pipe at {@code start}, nearest first, with where they are. See {@link #findTanks}. */
+    public static List<Found> findTanksAt(Level level, BlockPos start, int maxLength) {
+        List<Found> tanks = new ArrayList<>();
         if (!level.isLoaded(start) || !(level.getBlockState(start).getBlock() instanceof IrrigationPipeBlock)) {
             return tanks;
         }
@@ -88,7 +101,7 @@ public final class IrrigationNetwork {
                     IFluidHandler tank = level.getCapability(Capabilities.FluidHandler.BLOCK, next, nextState, null,
                             side.getOpposite());
                     if (tank != null) {
-                        tanks.add(tank);
+                        tanks.add(new Found(next, tank));
                     }
                 }
             }

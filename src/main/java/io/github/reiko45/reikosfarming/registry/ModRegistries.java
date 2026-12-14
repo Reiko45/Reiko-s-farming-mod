@@ -94,6 +94,8 @@ import io.github.reiko45.reikosfarming.drill.SeedDrills;
 import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
 import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import io.github.reiko45.reikosfarming.tractor.SnowPlows;
+import io.github.reiko45.reikosfarming.tractor.SprayerBooms;
+import io.github.reiko45.reikosfarming.irrigation.WaterTowers;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -721,6 +723,10 @@ public final class ModRegistries {
         // nose.
         items.addAll(items.indexOf(NETHERITE_SICKLE) + 1, Scythes.ALL);
         items.add(items.indexOf(FrontLoaders.ITEM) + 1, SnowPlows.ITEM);
+        // The Water Tower's tank and stand right after the Irrigation Pipe that carries its water, and the tractor's Sprayer
+        // Boom right after the Hay Baler, with the other attachments on its tow ball.
+        items.addAll(items.indexOf(IRRIGATION_PIPE_ITEM) + 1, WaterTowers.ITEMS);
+        items.add(items.indexOf(HayBaling.BALER) + 1, SprayerBooms.ITEM);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -820,6 +826,8 @@ public final class ModRegistries {
         Peanuts.register(modEventBus);
         Scythes.register(modEventBus);
         SnowPlows.register(modEventBus);
+        WaterTowers.register(modEventBus);
+        SprayerBooms.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

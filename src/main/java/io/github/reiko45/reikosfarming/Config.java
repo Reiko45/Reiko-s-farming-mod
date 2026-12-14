@@ -244,6 +244,20 @@ public final class Config {
                     "20 means a bucket of tea (one Fertilizer) feeds 50 blocks of farmland for fertilizerHarvests harvests.")
             .defineInRange("compostTeaPerFarmland", 20, 1, 1000);
 
+    public static final ModConfigSpec.IntValue WATER_TOWER_RAIN_RATE = BUILDER
+            .comment("Rain each open-topped Water Tower Tank catches a second while it rains on it, in mB. A tower catches it in every",
+                    "tank with open sky above, so a tower three tanks wide catches nine times this. Each tank holds 32000 mB.")
+            .defineInRange("waterTowerRainRate", 40, 1, 1000);
+
+    public static final ModConfigSpec.IntValue WATER_TOWER_PRESSURE_RADIUS = BUILDER
+            .comment("How many blocks further a sprinkler sprays when it drinks from a Water Tower standing high above it (see",
+                    "waterTowerPressureHeight): 1 makes a 9x9 sprinkler water 11x11. 0 turns water pressure off.")
+            .defineInRange("waterTowerPressureRadius", 1, 0, 4);
+
+    public static final ModConfigSpec.IntValue WATER_TOWER_PRESSURE_HEIGHT = BUILDER
+            .comment("How many blocks above a sprinkler the bottom of a Water Tower must stand to give it water pressure.")
+            .defineInRange("waterTowerPressureHeight", 3, 1, 64);
+
     public static final ModConfigSpec.DoubleValue ANIMAL_FEED_GROWTH = BUILDER
             .comment("Share of a baby animal's 20 minutes of growing up that one Animal Feed skips.",
                     "0.25 means four feeds grow up a newborn; 1.0 makes a baby grow up at once.")

@@ -56,6 +56,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   block/RainCollectorBlock.java, RainCollectorBlockEntity.java  the rain collector (a water tank)
   irrigation/IrrigationPipeBlock.java  irrigation pipes (how they join up)
   irrigation/IrrigationNetwork.java    finds the tanks a run of pipes reaches and drinks from them
+  irrigation/WaterTower*.java          the Water Tower: tanks that join into one tower, its stands, and water pressure
   compost/                    Compost Tea: the fluid and its bucket, the Compost Tea Brewer, feeding a field from a sprinkler
   soil/                       the Worm Composter, Earthworms and Vermicompost, rich soil, the soil memory behind crop
                               rotation, and the soil report on farmland
@@ -339,6 +340,33 @@ field gets fed without walking it with Fertilizer.
   much tea it holds.
 - Recipe: planks round a bucket, with two Fertilizer and a copper ingot (`PFP` / `PBP` / `PCP`),
   unlocked by Fertilizer. Breaks with an axe and drops itself and its Fertilizer.
+
+### Water Tower
+
+A big wooden tank on a timber trestle that stores rainwater for dry spells, and feeds the
+[Irrigation Pipes](#irrigation-pipes) and sprinklers below it.
+
+- **Water Tower Tanks** hold **32 buckets** each. Tanks set side by side or stacked join into one
+  tower (up to 125 tanks, any shape), shown as one big tank with walls only round the outside.
+  The water lies in it the way water does: the bottom layer fills first, then the next, and you
+  can see it rise inside.
+- Every tank open to the sky **catches rain**, 40 mB a second each (`waterTowerRainRate`), where
+  it rains. Irrigation Pipes from a tank to [Rain Collectors](#rain-collector) **pump** their
+  water up into the tower, a bucket a second through each joined tank, so collectors round the
+  farm fill one big store.
+- Pipes from the tower carry its water on like any tank's: to sprinklers, Hydroponic Trays and the
+  Compost Tea Brewer. Buckets, watering cans and other mods' pipes and pumps use it too.
+- **Water pressure:** a sprinkler fed by a tower whose bottom is **3 or more blocks** above it
+  (`waterTowerPressureHeight`) reaches **one block further** each way (`waterTowerPressureRadius`),
+  11x11 instead of 9x9.
+- **Water Tower Stands** raise it up: stands side by side join into one frame with posts and cross
+  braces only round the outside and a column under each stand in the middle; stacked, they make a
+  taller trestle with the plank deck only on top.
+- Right-click a tank with an empty hand to see how full the tower is. Comparators read it. A
+  broken tank keeps its share of the water and puts it back when placed.
+- Recipes: planks round an empty middle, with an iron ingot top and bottom (`PIP` / `P P` / `PIP`),
+  make a tank; logs with sticks across (`L L` / `SSS` / `L L`) make 4 stands. Unlocked by a
+  Rain Collector or Irrigation Pipe. Both break with an axe.
 
 ### Produce Crate
 
@@ -1785,6 +1813,30 @@ A fourth Farm Tractor attachment, hitched, lowered and taken off like the others
 - Recipe: three iron ingots over shears, a piston and shears (`III` / `SPS`), unlocked by the plow
   or a hay bale.
 
+### Sprayer Boom
+
+A Farm Tractor attachment that sprays a **nine-row strip** behind the tractor (thirteen with a
+Wing Kit), hitched, lowered and taken off like the others. Its long boom folds up beside the tank
+when it's raised, for the road, and sight gauges down the tank's sides show what's in it and how much.
+
+- Its tank holds **8 buckets** of one of:
+  - **water**: wets farmland and gives the crops on it a chance to grow, like a watering can (5 mB a block);
+  - **[Compost Tea](#compost-tea)**: works Growth Fertilizer into farmland that needs feeding
+    (20 mB a block, as from a sprinkler);
+  - **Crop Spray**: cures blight and pests and keeps crops safe for a day, like the hand Sprayer
+    (2 mB a crop);
+  - **Growth, Quality or Yield Fertilizer**: works that fertilizer into the farmland (25 mB a block).
+- Fill it by right-clicking it with a bucket of water or tea, a bottle of Crop Spray (250 mB) or
+  Fertilizer bags (250 mB each, as many as fit). An empty bucket takes water or tea back out, or
+  flushes anything else away. Other mods' pipes and pumps can fill it with water or tea.
+- **Parked** beside a [Water Tower](#water-tower), Rain Collector, Compost Tea Brewer, Irrigation
+  Pipe or pond, it fills itself with water or tea, a bucket a second.
+- When it runs dry it tops up with more of the same from the Tractor Toolbox, then the Farm
+  Trailer, giving back the empty buckets and bottles. Each block is sprayed once a pass.
+- Taken off, it keeps what's in its tank, shown in its tooltip.
+- Recipe: Irrigation Pipe, Sprayer, Irrigation Pipe over iron, a cauldron and iron (`PSP` / `ICI`),
+  unlocked by the plow or the Sprayer.
+
 ### Farm Tractor upgrades: Front Tank, Tractor Toolbox and Wing Kit
 
 Upgrades for the **Farm Tractor** itself. Fit one by right-clicking the tractor with it (a tractor
@@ -1811,7 +1863,7 @@ toolbox. Recipe: three iron ingots over an iron ingot, a chest and an iron ingot
 **Wing Kit.** A pair of folding wings for an attachment, each a block more of toolbar with one
 more row of blades, openers or cutter. Right-click a hitched plow, seeder or harvester with it (or
 the tractor it's on) to bolt them on, and it works a strip **five blocks wide** instead of three.
-The wings fold up when the attachment is raised, for the road. They stay on the attachment when
+On a [Sprayer Boom](#sprayer-boom) they reach out to **thirteen rows**. The wings fold up when the attachment is raised, for the road. They stay on the attachment when
 it comes off, shown in its tooltip. Recipe: three iron ingots over two iron hoes (`III` / `H H`).
 
 ### Farm Tractor roof upgrades: Work Lights and Tractor Cab

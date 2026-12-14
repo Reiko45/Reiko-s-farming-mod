@@ -247,6 +247,10 @@ public final class AlmanacBook {
         // The scythes right after the sickles, and the tractor's Snow Plow right after the Front Loader, the other tool for its nose.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.sickles")) + 1, Component.translatable(KEY + "tools.scythes"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.front_loader")) + 1, Component.translatable(KEY + "tools.snow_plow"));
+        // The Water Tower right after Compost Tea, the last of the irrigation tools, and the tractor's Sprayer Boom right after the
+        // Hay Baler, the other attachment that works the crops.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.compost_tea")) + 1, Component.translatable(KEY + "tools.water_tower"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hay_baler")) + 1, Component.translatable(KEY + "tools.sprayer_boom"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
