@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T02:56:18.773012092	Recipes
+// 1.21.1	2026-12-14T03:22:43.126740276	Recipes
 5aa2768f65f331554e61b1449b6ef91cad3cc515 data/reikosfarming/advancement/recipes/building_blocks/black_wool_from_black_llama_fiber.json
 f6d873affcf85bf0f176b45fa953dbddaf724969 data/reikosfarming/advancement/recipes/building_blocks/blue_wool_from_blue_llama_fiber.json
 c466d6c54895551c1216acfaea203515c3fa8f4c data/reikosfarming/advancement/recipes/building_blocks/brown_wool_from_brown_llama_fiber.json
@@ -386,6 +386,7 @@ d2e74bf51737669fb66f5d8b57d5a4600016a863 data/reikosfarming/advancement/recipes/
 aa0b80956ece0446b8cc9efa5c32c2232afc7811 data/reikosfarming/advancement/recipes/tools/netherite_scythe_smithing.json
 fe9ae030fec2cd989081ab658111de688aa913e9 data/reikosfarming/advancement/recipes/tools/netherite_sickle_smithing.json
 69cebc9d37d4aebb336c14b18f157712f6bef975 data/reikosfarming/advancement/recipes/tools/plow.json
+4293b932748b529222b26d71b483925c7b181e61 data/reikosfarming/advancement/recipes/tools/rotary_tiller.json
 74181a37223590365ffa955b0c1c71db60d09701 data/reikosfarming/advancement/recipes/tools/seed_bag.json
 7e7dba4e9808c0679c5c374ee101b7c7ae257a69 data/reikosfarming/advancement/recipes/tools/seed_drill.json
 f11994d67be0d5aad9697b5022f81a46430fb81b data/reikosfarming/advancement/recipes/tools/seeder.json
@@ -1081,6 +1082,7 @@ b711edad2b2e95527fbefe46d60bec9bee55c22b data/reikosfarming/recipe/red_wool_from
 62b7863d2fed2f17872a49ce64fe90ed163b504f data/reikosfarming/recipe/roasted_coffee_beans_from_campfire_cooking.json
 f64d7821f6e272e3a576e2600dc385b9ab56f5cf data/reikosfarming/recipe/roasted_coffee_beans_from_smoking.json
 8a33042b88dd07ac18304fca9955ad2178200455 data/reikosfarming/recipe/rope.json
+8a46f0bfe7decfd3976fa1170c1b231d6d14b8f5 data/reikosfarming/recipe/rotary_tiller.json
 0767ec0f57f899c71265828736e56232be550a89 data/reikosfarming/recipe/sap_boiler.json
 762d9dedd0b8b74cfe58730e3870943528f1b527 data/reikosfarming/recipe/scarecrow.json
 8393c26b704856011ffc7d14a40bb6e6bc48be84 data/reikosfarming/recipe/scarf.json

@@ -10,6 +10,7 @@ import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import io.github.reiko45.reikosfarming.tractor.HayBaling;
 import io.github.reiko45.reikosfarming.tractor.SnowPlows;
 import io.github.reiko45.reikosfarming.tractor.SprayerBooms;
+import io.github.reiko45.reikosfarming.tractor.RotaryTillers;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import net.minecraft.client.KeyMapping;
@@ -56,6 +57,7 @@ public final class AttachmentClient {
         event.registerLayerDefinition(FrontLoaderModel.LAYER, FrontLoaderModel::createBodyLayer);
         event.registerLayerDefinition(SnowPlowModel.LAYER, SnowPlowModel::createBodyLayer);
         event.registerLayerDefinition(SprayerBoomModel.LAYER, SprayerBoomModel::createBodyLayer);
+        event.registerLayerDefinition(RotaryTillerModel.LAYER, RotaryTillerModel::createBodyLayer);
     }
 
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -77,13 +79,18 @@ public final class AttachmentClient {
         event.registerEntityRenderer(FrontLoaders.ENTITY.get(), FrontLoaderRenderer::new);
         event.registerEntityRenderer(SnowPlows.ENTITY.get(), SnowPlowRenderer::new);
         event.registerEntityRenderer(SprayerBooms.ENTITY.get(), SprayerBoomRenderer::new);
+        event.registerEntityRenderer(RotaryTillers.ENTITY.get(), RotaryTillerRenderer::new);
     }
 
-    /** The seeder's seed box, the harvester's bin and the baler's bale chamber open in the vanilla chest screen. */
+    /**
+     * The seeder's seed box, the harvester's bin, the baler's bale chamber and the tiller's compost hopper open in the vanilla
+     * chest screen.
+     */
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModRegistries.SEEDER_MENU.get(), ContainerScreen::new);
         event.register(ModRegistries.HARVESTER_MENU.get(), ContainerScreen::new);
         event.register(HayBaling.BALER_MENU.get(), ContainerScreen::new);
+        event.register(RotaryTillers.MENU.get(), ContainerScreen::new);
         event.register(FrontLoaders.MENU.get(), ContainerScreen::new);
     }
 

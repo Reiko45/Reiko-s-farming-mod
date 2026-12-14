@@ -99,6 +99,7 @@ import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
 import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
 import io.github.reiko45.reikosfarming.tractor.SnowPlows;
 import io.github.reiko45.reikosfarming.tractor.SprayerBooms;
+import io.github.reiko45.reikosfarming.tractor.RotaryTillers;
 import io.github.reiko45.reikosfarming.irrigation.WaterTowers;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import net.minecraft.core.particles.ParticleType;
@@ -758,6 +759,8 @@ public final class ModRegistries {
         items.addAll(Hedgerows.blockItems());
         items.addAll(Hedgerows.GOODS.subList(0, Hedgerows.GOODS.size() - 1));
         items.add(items.indexOf(Liqueurs.CREAM_LIQUEUR) + 1, Hedgerows.SLOE_GIN);
+        // The tractor's Rotary Tiller right after the Plow, the other attachment that tills.
+        items.add(items.indexOf(PLOW) + 1, RotaryTillers.ITEM);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -865,6 +868,7 @@ public final class ModRegistries {
         SprayerBooms.register(modEventBus);
         Sewing.register(modEventBus);
         Hedgerows.register(modEventBus);
+        RotaryTillers.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
