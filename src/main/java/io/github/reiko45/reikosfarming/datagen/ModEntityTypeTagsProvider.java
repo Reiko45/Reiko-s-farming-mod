@@ -74,6 +74,15 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         tag(Tipping.TAKES_LOADS).add(FarmTrailers.ENTITY.get(), FarmWagons.ENTITY.get(), Wheelbarrows.ENTITY.get(),
                 EntityType.CHEST_MINECART, EntityType.HOPPER_MINECART);
         geese();
+        quail();
+    }
+
+    /** Quail are farm animals like the rest: the Feeding Trough feeds them, the Farm Dog herds them, and animal care looks after them. */
+    private void quail() {
+        EntityType<?> quail = io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get();
+        tag(ModTags.EntityTypes.EATS_ANIMAL_FEED).add(quail);
+        tag(FarmDogs.HERDS).add(quail);
+        tag(AnimalCare.CARED_FOR).add(quail);
     }
 
     /**

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_roast_quail": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:roast_quail"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:herb_roasted_quail"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_roast_quail"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:herb_roasted_quail"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "brine": true,
+  "ingredient": {
+    "item": "reikosfarming:boiled_quail_egg"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:pickled_quail_eggs"
+  }
+}

@@ -173,6 +173,16 @@ public final class ReikosFarmingClient {
                 event.registerLayerDefinition(GooseModel.LAYER, GooseModel::createBodyLayer));
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerEntityRenderer(Geese.ENTITY.get(), GooseRenderer::new));
+        // Quail in their plumage, scurrying, and the quail in a Quail Cage, pecking at the straw by its egg tray.
+        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
+                event.registerLayerDefinition(io.github.reiko45.reikosfarming.client.QuailModel.LAYER,
+                        io.github.reiko45.reikosfarming.client.QuailModel::createBodyLayer));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
+            event.registerEntityRenderer(io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get(),
+                    io.github.reiko45.reikosfarming.client.QuailRenderer::new);
+            event.registerBlockEntityRenderer(io.github.reiko45.reikosfarming.quail.Quails.QUAIL_CAGE_BLOCK_ENTITY.get(),
+                    io.github.reiko45.reikosfarming.client.QuailCageRenderer::new);
+        });
         // The parts of the Turning Bin and the Farm Bell that move, drawn by their renderers.
         modEventBus.addListener((ModelEvent.RegisterAdditional event) -> {
             event.register(TurningBinRenderer.DRUM);

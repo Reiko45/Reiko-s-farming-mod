@@ -35,6 +35,8 @@
     {
       "id": "#c:honey",
       "required": false
-    }
+    },
+    "reikosfarming:pickled_quail_eggs",
+    "reikosfarming:pesto"
   ]
 }

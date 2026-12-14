@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_boiled_quail_egg": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:boiled_quail_egg"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:devilled_quail_eggs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_boiled_quail_egg"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:devilled_quail_eggs"
+    ]
+  }
+}

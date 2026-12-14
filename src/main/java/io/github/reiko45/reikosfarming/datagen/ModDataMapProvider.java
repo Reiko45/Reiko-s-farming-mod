@@ -124,6 +124,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(Spirits.JUNIPER_CUTTING, new Compostable(0.3F), false);
         // Wormwood cuttings like saplings, the sprigs and the dried herb like the other herbs.
         FortifiedWines.CROPS.forEach(item -> compostables.add(item, new Compostable(0.3F), false));
+        // Kitchen herb seeds and sprigs like the other herbs.
+        io.github.reiko45.reikosfarming.planter.KitchenHerbs.CROPS.forEach(item -> compostables.add(item, new Compostable(0.3F), false));
         compostables.add(Spirits.JUNIPER_BERRIES, new Compostable(0.3F), false);
         compostables.add(Spirits.AGAVE_PUP, new Compostable(0.3F), false);
         compostables.add(Spirits.AGAVE_HEART, new Compostable(0.65F), false);
@@ -212,7 +214,9 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(Ducks.DUCK_EGG.getId(), new ChickenCoop.Hatching(Ducks.ENTITY.get()), false)
                 .add(Turkeys.TURKEY_EGG.getId(), new ChickenCoop.Hatching(Turkeys.ENTITY.get()), false)
                 .add(io.github.reiko45.reikosfarming.goose.Geese.GOOSE_EGG.getId(),
-                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get()), false);
+                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get()), false)
+                .add(io.github.reiko45.reikosfarming.quail.Quails.QUAIL_EGG.getId(),
+                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get()), false);
 
         // Young spirits age in a Spirit Cask: Brandy and Schnapps into their aged kinds, Moonshine into Whiskey.
         var agesInto = builder(Distilling.AGES_INTO);

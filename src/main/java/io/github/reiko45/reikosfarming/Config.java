@@ -1209,6 +1209,31 @@ public final class Config {
             .comment("Ticks flowers take to press flat in a Flower Press. 12000 is half a Minecraft day.")
             .defineInRange("flowerPressTime", 12000, 1, 240000);
 
+    public static final ModConfigSpec.IntValue QUAIL_EGG_TIME = BUILDER
+            .comment("Shortest wait, in ticks, between a quail's tiny eggs; each wait is somewhere between this and twice this. 3000",
+                    "is two and a half minutes, so a quail lays about twice as often as a hen. In a Quail Cage each egg takes a seed",
+                    "from its feeder.")
+            .defineInRange("quailEggTime", 3000, 20, 72000);
+
+    public static final ModConfigSpec.IntValue QUAIL_CAGE_CAPACITY = BUILDER
+            .comment("How many quail fit in one Quail Cage.")
+            .defineInRange("quailCageCapacity", 4, 1, 8);
+
+    public static final ModConfigSpec.DoubleValue PLANTER_HERB_BONUS = BUILDER
+            .comment("Chance, each time a kitchen herb (basil, mint, parsley, rosemary or thyme) gets a growth roll, that it gets a",
+                    "second one when it grows in a Window Box or a Planter. 1 grows herbs in pots twice as fast; 0 turns it off.")
+            .defineInRange("planterHerbBonus", 1.0, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue MINT_SPREADS = BUILDER
+            .comment("Whether ripe mint creeps, now and then, into an empty Window Box or Planter right beside its own, as mint does.")
+            .define("mintSpreads", true);
+
+    public static final ModConfigSpec.DoubleValue WILD_HERB_CHANCE = BUILDER
+            .comment("Chance that breaking grass also drops a kitchen herb's seeds where it grows wild: basil in jungles and",
+                    "savannas, mint by rivers, in swamps and woods, parsley on plains and meadows, rosemary in savannas and badlands,",
+                    "thyme on meadows and windswept hills (biome tags reikosfarming:wild_<herb>_biomes). 0 turns it off.")
+            .defineInRange("wildHerbChance", 0.03, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

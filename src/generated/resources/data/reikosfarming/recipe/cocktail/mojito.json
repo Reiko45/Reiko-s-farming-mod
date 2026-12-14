@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:drinks/rum"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "reikosfarming:cocktail_citrus"
+      }
+    }
+  ],
+  "type": "reikosfarming:cocktail",
+  "ice": true,
+  "ingredients": [
+    {
+      "tag": "c:drinks/rum"
+    },
+    {
+      "tag": "c:crops/mint"
+    },
+    {
+      "tag": "reikosfarming:cocktail_citrus"
+    },
+    {
+      "tag": "reikosfarming:cocktail_sweeteners"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:mojito"
+  }
+}

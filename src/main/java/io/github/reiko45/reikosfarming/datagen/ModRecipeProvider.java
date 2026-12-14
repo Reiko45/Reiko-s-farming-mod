@@ -745,6 +745,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         ducks(output);
         turkeysAndBarnCats(output);
         geese(output);
+        quail(output);
+        planters(output);
         beekeeping(output);
         animalCare(output);
         beeQueens(output);
@@ -1841,6 +1843,132 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .save(output, ReikosFarming.id("cake_from_goose_egg"));
     }
 
+    /**
+     * The Quail Cage, roast quail, boiled, pickled and devilled quail eggs, and Herb-Roasted Quail. A quail egg is too small for a
+     * cake, so it gets no cake of its own.
+     */
+    private static void quail(RecipeOutput output) {
+        Item egg = io.github.reiko45.reikosfarming.quail.Quails.QUAIL_EGG.get();
+        Item raw = io.github.reiko45.reikosfarming.quail.Quails.RAW_QUAIL.get();
+        Item roast = io.github.reiko45.reikosfarming.quail.Quails.ROAST_QUAIL.get();
+        Item boiled = io.github.reiko45.reikosfarming.quail.Quails.BOILED_QUAIL_EGG.get();
+        // A hutch with a slab roof, wire sides, straw on its floor and a plank base.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, io.github.reiko45.reikosfarming.quail.Quails.QUAIL_CAGE_ITEM.get())
+                .pattern("SSS")
+                .pattern("BWB")
+                .pattern("PPP")
+                .define('S', ItemTags.WOODEN_SLABS)
+                .define('B', Items.IRON_BARS)
+                .define('W', Items.WHEAT)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_quail_egg", has(egg))
+                .unlockedBy("has_live_quail", has(io.github.reiko45.reikosfarming.quail.Quails.LIVE_QUAIL.get()))
+                .save(output);
+        cook(output, "roast_quail", Ingredient.of(raw), roast, 0.35F, has(raw));
+        cook(output, "boiled_quail_egg", Ingredient.of(egg), boiled, 0.1F, has(egg));
+        // Boiled eggs keep in brine in the Fermentation Crock.
+        ferment(output, "pickled_quail_eggs", Ingredient.of(boiled), null, true, VEGETABLE_TIME,
+                io.github.reiko45.reikosfarming.quail.Quails.PICKLED_QUAIL_EGGS.get());
+        // Three boiled eggs, halved and filled with their yolks mashed with parsley.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, io.github.reiko45.reikosfarming.quail.Quails.DEVILLED_QUAIL_EGGS.get())
+                .requires(boiled, 3)
+                .requires(io.github.reiko45.reikosfarming.planter.HerbKind.PARSLEY.cropTag())
+                .unlockedBy("has_boiled_quail_egg", has(boiled))
+                .save(output);
+        // A roast quail with rosemary and thyme.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, io.github.reiko45.reikosfarming.quail.Quails.HERB_ROASTED_QUAIL.get())
+                .requires(roast)
+                .requires(io.github.reiko45.reikosfarming.planter.HerbKind.ROSEMARY.cropTag())
+                .requires(io.github.reiko45.reikosfarming.planter.HerbKind.THYME.cropTag())
+                .unlockedBy("has_roast_quail", has(roast))
+                .save(output);
+    }
+
+    /**
+     * Window boxes and planters of each wood, the terracotta planter, each herb's seeds, Mint Tea, pesto, Pesto Pasta and Herb
+     * Butter. (Mint Julep and the Mojito are with the other cocktails.)
+     */
+    private static void planters(RecipeOutput output) {
+        for (Pantry.Wood wood : Pantry.Wood.values()) {
+            Item planks = BuiltInRegistries.ITEM.get(wood.planks());
+            // A long box of planks filled with dirt, on two iron brackets: two of them.
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS,
+                            io.github.reiko45.reikosfarming.planter.Planters.WINDOW_BOXES.get(wood.ordinal()).get(), 2)
+                    .pattern("PDP")
+                    .pattern("N N")
+                    .define('P', planks)
+                    .define('D', Items.DIRT)
+                    .define('N', Tags.Items.NUGGETS_IRON)
+                    .unlockedBy("has_planks", has(planks))
+                    .save(output);
+            // A square box of planks filled with dirt.
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS,
+                            io.github.reiko45.reikosfarming.planter.Planters.WOODEN_PLANTERS.get(wood.ordinal()).get())
+                    .pattern("P P")
+                    .pattern("PDP")
+                    .pattern("PPP")
+                    .define('P', planks)
+                    .define('D', Items.DIRT)
+                    .unlockedBy("has_planks", has(planks))
+                    .save(output);
+        }
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, io.github.reiko45.reikosfarming.planter.Planters.TERRACOTTA_PLANTER.get())
+                .pattern("T T")
+                .pattern("TDT")
+                .pattern("TTT")
+                .define('T', Items.TERRACOTTA)
+                .define('D', Items.DIRT)
+                .unlockedBy("has_terracotta", has(Items.TERRACOTTA))
+                .save(output);
+
+        // A sprig of any herb gives its seeds.
+        for (var herb : io.github.reiko45.reikosfarming.planter.KitchenHerbs.HERBS) {
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, herb.seeds().get())
+                    .requires(herb.herb().get())
+                    .unlockedBy("has_" + herb.kind().getSerializedName(), has(herb.herb().get()))
+                    .save(output);
+        }
+        // Mint Tea: two mint and a sweetener brewed with water into two cups, in HarvestCraft's pot with its water when Food Core
+        // is there.
+        var foodCore = new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE);
+        Ingredient mint = Ingredient.of(io.github.reiko45.reikosfarming.planter.HerbKind.MINT.cropTag());
+        var hasMint = has(io.github.reiko45.reikosfarming.planter.HerbKind.MINT.cropTag());
+        Item mintTea = io.github.reiko45.reikosfarming.planter.KitchenHerbs.MINT_TEA.get();
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, mintTea, 2)
+                .requires(mint).requires(mint).requires(Bakery.SWEETENERS).requires(Items.WATER_BUCKET)
+                .unlockedBy("has_mint", hasMint)
+                .save(output.withConditions(new NotCondition(foodCore)), ReikosFarming.id("cooking/mint_tea"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, mintTea, 2)
+                .requires(Ingredient.of(ModTags.Items.TOOL_POT)).requires(mint).requires(mint).requires(Bakery.SWEETENERS)
+                .requires(Ingredient.of(ModTags.Items.WATER))
+                .unlockedBy("has_mint", hasMint)
+                .save(output.withConditions(foodCore), ReikosFarming.id("cooking/mint_tea_harvestcraft"));
+        // Pesto: two basil pounded with cooking oil and cheese, two of it.
+        Item pesto = io.github.reiko45.reikosfarming.planter.KitchenHerbs.PESTO.get();
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, pesto, 2)
+                .requires(io.github.reiko45.reikosfarming.planter.HerbKind.BASIL.cropTag())
+                .requires(io.github.reiko45.reikosfarming.planter.HerbKind.BASIL.cropTag())
+                .requires(ModTags.Items.COOKING_OIL)
+                .requires(ModTags.Items.CHEESE)
+                .unlockedBy("has_basil", has(io.github.reiko45.reikosfarming.planter.HerbKind.BASIL.cropTag()))
+                .save(output);
+        // Any pasta tossed in pesto, in a bowl.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, io.github.reiko45.reikosfarming.planter.KitchenHerbs.PESTO_PASTA.get())
+                .requires(pesto)
+                .requires(commonTag("pasta"))
+                .requires(Items.BOWL)
+                .unlockedBy("has_pesto", has(pesto))
+                .save(output);
+        // Butter (any but Herb Butter itself) worked with two fresh herbs.
+        Item herbButter = io.github.reiko45.reikosfarming.planter.KitchenHerbs.HERB_BUTTER.get();
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, herbButter)
+                .requires(DifferenceIngredient.of(Ingredient.of(ModTags.Items.BUTTER), Ingredient.of(herbButter)))
+                .requires(io.github.reiko45.reikosfarming.planter.KitchenHerbs.FRESH_HERBS)
+                .requires(io.github.reiko45.reikosfarming.planter.KitchenHerbs.FRESH_HERBS)
+                .unlockedBy("has_herb", has(io.github.reiko45.reikosfarming.planter.KitchenHerbs.FRESH_HERBS))
+                .save(output);
+    }
+
     /** The Bee Smoker: an iron firebox with a spout, coal smouldering in it, and leather bellows between two boards. */
     private static void beekeeping(RecipeOutput output) {
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, io.github.reiko45.reikosfarming.beekeeping.Beekeeping.BEE_SMOKER.get())
@@ -2916,6 +3044,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         mix(output, Cocktails.VANILLA_FLIP, true, 2, brandy, Ingredient.of(Liqueurs.VANILLA_LIQUEUR.get()), eggs, sweetener);
         mix(output, Cocktails.MEAD_PUNCH, true, 4, Ingredient.of(Brewing.MEADS), Ingredient.of(Liqueurs.HONEY_LIQUEUR.get()), juice);
         mix(output, Cocktails.MAPLE_NIGHTCAP, false, 2, Ingredient.of(Liqueurs.MAPLE_LIQUEUR.get()), milk, cinnamon);
+        Ingredient mint = Ingredient.of(io.github.reiko45.reikosfarming.planter.HerbKind.MINT.cropTag());
+        mix(output, Cocktails.MINT_JULEP, true, 2, whiskey, mint, mint, sweetener);
 
         // From the farm's vermouth, sherry, port and absinthe.
         Ingredient anyGin = Ingredient.of(commonTag("drinks/gin"));
@@ -2960,6 +3090,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         mix(withAll(output, cider), Cocktails.SPICED_CIDER, false, 3, Ingredient.of(cider), cinnamon, honey);
         mix(withAll(output, sake), Cocktails.SAKE_TODDY, false, 2, Ingredient.of(sake), honey, tea);
         mix(withAll(output, Cocktails.CITRUS), Cocktails.WHISKEY_SOUR, true, 2, whiskey, Ingredient.of(Cocktails.CITRUS), sweetener);
+        mix(withAll(output, rum, Cocktails.CITRUS), Cocktails.MOJITO, true, 2, Ingredient.of(rum), mint, Ingredient.of(Cocktails.CITRUS),
+                sweetener);
     }
 
     /**

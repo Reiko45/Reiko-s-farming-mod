@@ -165,7 +165,8 @@ public final class CocktailTests {
                 Map.entry(Cocktails.SNAKEBITE.get(), List.of(common("drinks/lager"), common("drinks/cider"))),
                 Map.entry(Cocktails.SPICED_CIDER.get(), List.of(common("drinks/cider"))),
                 Map.entry(Cocktails.SAKE_TODDY.get(), List.of(common("drinks/sake"))),
-                Map.entry(Cocktails.WHISKEY_SOUR.get(), List.of(Cocktails.CITRUS)));
+                Map.entry(Cocktails.WHISKEY_SOUR.get(), List.of(Cocktails.CITRUS)),
+                Map.entry(Cocktails.MOJITO.get(), List.of(common("drinks/rum"), Cocktails.CITRUS)));
         helper.assertTrue(needs.size() == Cocktails.NEEDING_OTHER_DRINKS.size(), "every other cocktail should be listed here");
         for (var entry : needs.entrySet()) {
             boolean drinksExist = entry.getValue().stream().allMatch(tag -> BuiltInRegistries.ITEM.getTag(tag).map(set -> set.size() > 0)

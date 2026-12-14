@@ -531,5 +531,32 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
                 io.github.reiko45.reikosfarming.florist.Floristry.FLOWER_PRESS.get(),
                 io.github.reiko45.reikosfarming.florist.Floristry.FLOWER_FRAME.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(io.github.reiko45.reikosfarming.florist.Floristry.FLOWER_VASE.get());
+
+        // The Quail Cage is wood. Kitchen herbs are ordinary crops.
+        tag(BlockTags.MINEABLE_WITH_AXE).add(io.github.reiko45.reikosfarming.quail.Quails.QUAIL_CAGE.get());
+        for (Block herb : io.github.reiko45.reikosfarming.planter.KitchenHerbs.cropBlocks()) {
+            crops.add(herb);
+            maintainsFarmland.add(herb);
+        }
+        // Window boxes and planters: the wooden ones are cut with an axe, the terracotta one broken with a pickaxe. A window
+        // box hangs over fences, walls and iron bars. Plants that need their own ground (nether wart, bamboo shoots, azaleas
+        // that grow into trees) aren't planted in them; planter_plants is for packs to add plants that aren't bushes.
+        var planters = tag(io.github.reiko45.reikosfarming.planter.Planters.PLANTERS);
+        for (var planter : io.github.reiko45.reikosfarming.planter.Planters.planters()) {
+            planters.add(planter.get());
+        }
+        for (var box : io.github.reiko45.reikosfarming.planter.Planters.WINDOW_BOXES) {
+            planters.add(box.get());
+            tag(BlockTags.MINEABLE_WITH_AXE).add(box.get());
+        }
+        for (var planter : io.github.reiko45.reikosfarming.planter.Planters.WOODEN_PLANTERS) {
+            tag(BlockTags.MINEABLE_WITH_AXE).add(planter.get());
+        }
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(io.github.reiko45.reikosfarming.planter.Planters.TERRACOTTA_PLANTER.get());
+        tag(io.github.reiko45.reikosfarming.planter.Planters.PLANTER_RAILINGS).addTag(BlockTags.FENCES).addTag(BlockTags.WALLS)
+                .add(Blocks.IRON_BARS);
+        tag(io.github.reiko45.reikosfarming.planter.Planters.NOT_FOR_PLANTERS).add(Blocks.NETHER_WART, Blocks.AZALEA,
+                Blocks.FLOWERING_AZALEA, BambooGrove.BAMBOO_SHOOT_BLOCK.get());
+        tag(io.github.reiko45.reikosfarming.planter.Planters.PLANTER_PLANTS);
     }
 }

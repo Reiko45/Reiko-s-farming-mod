@@ -1,20 +1,20 @@
-// 1.21.1	2026-12-14T04:18:26.94912493	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-14T05:21:05.075788826	Tags for minecraft:block mod id reikosfarming
 67ba8c72798193dd3fe862bb93ba3b7d1ab601ab data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
 3b51aba0f2048d3d9eeb47d551e028401122d65c data/minecraft/tags/block/candles.json
 46b3118b54384e97c5c7bbf1e27dffce387ada84 data/minecraft/tags/block/climbable.json
-b5490c87fd0ba4a953b4d0a72c83edde8d13831e data/minecraft/tags/block/crops.json
+3b2dc286c1f5889a8edb0c9c3d447eab1f7d8b75 data/minecraft/tags/block/crops.json
 dcb23d2ca0a334be129e76545ba0310fcc8bd6d1 data/minecraft/tags/block/dampens_vibrations.json
 5a284ba955a5167a4b11c238f9ab667201385cee data/minecraft/tags/block/fence_gates.json
 98254f9925dd967076f5f195476e2c01a09294b1 data/minecraft/tags/block/fences.json
 c6d531544106c3143238c23a0e9a493287f4fa2e data/minecraft/tags/block/flower_pots.json
 00137d81dec6f96dd4e4f7a7c07ecb111d877613 data/minecraft/tags/block/flowers.json
 99083122522174cd8eb5dcba9713fa3fffc6a728 data/minecraft/tags/block/impermeable.json
-dac0b38c5323d658788ac3c48eebf117a33da74e data/minecraft/tags/block/maintains_farmland.json
-6bfd16d80e01531745cf1a4c65d700491c5c7343 data/minecraft/tags/block/mineable/axe.json
+5c329010551b5236f865f1f86f24de8e00c43743 data/minecraft/tags/block/maintains_farmland.json
+be10b593aefa0741da9973b239da4c3cf96c6c45 data/minecraft/tags/block/mineable/axe.json
 e058d1efcd4c0fab4ba70973620313cbeb9cc36c data/minecraft/tags/block/mineable/hoe.json
-82a812b86428d153f40684d5bf3b9ad113d7eb00 data/minecraft/tags/block/mineable/pickaxe.json
+973712d8ee299abdf1f352b67d2384fb2a844e76 data/minecraft/tags/block/mineable/pickaxe.json
 1aeb419ad38b937019553b29237e0d1bf4d31dca data/minecraft/tags/block/mineable/shovel.json
 634e6a4856faf5b7da37737d6f4e9e44f13c4e59 data/minecraft/tags/block/small_flowers.json
 3ec91c741544188d7fe575def2b01a77eb01f519 data/minecraft/tags/block/sword_efficient.json
@@ -58,8 +58,12 @@ c4dbca2c449b81a6b16ded3fcf367dae63654b8f data/reikosfarming/tags/block/ledger_cr
 16585808f3f4347054cbe97dfd3950730c8128bc data/reikosfarming/tags/block/loader_scoops_as_dirt.json
 2029fca82138a49da8ed2450dd16469f8ec73e3d data/reikosfarming/tags/block/maple_leaves.json
 39abcb51f5699b0fc2f287acbe89a5eec04d7bed data/reikosfarming/tags/block/maple_trunks.json
+9cec48fa3b1c626ed9f0f751c117f9dcc16b5d05 data/reikosfarming/tags/block/not_for_planters.json
 0b00861f8cfaed114754f2a1384b0ea097425f00 data/reikosfarming/tags/block/oyster_trees.json
 a5e04c9cdbf876a0f2f2d71ab1948f55a7e8bd5d data/reikosfarming/tags/block/pasture.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/block/planter_plants.json
+602834db29733f3225c6c1448b2b4f0771f17cbe data/reikosfarming/tags/block/planter_railings.json
+be5727366a73c0e7a094ec9d7240a65e575e354a data/reikosfarming/tags/block/planters.json
 8a5cd14537a70be930af2dedcc88e38d534b0ce2 data/reikosfarming/tags/block/plowable.json
 f9a4cacae8bf72aded4f9cca6cd9f0ca4d0e8d80 data/reikosfarming/tags/block/quality_crops.json
 d74d0f2e9601c950428b2e296461ef69bd0391d7 data/reikosfarming/tags/block/right_click_harvestable.json

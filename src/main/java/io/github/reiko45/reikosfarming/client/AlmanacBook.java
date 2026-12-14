@@ -278,6 +278,11 @@ public final class AlmanacBook {
         // the other flowers grown on purpose.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.spice_garden")) + 1, Component.translatable(KEY + "tools.hot_peppers"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.wildflower_meadows")) + 1, Component.translatable(KEY + "tools.flower_farming"));
+        // Quail right after geese, the last of the farm birds; kitchen herbs right after hot peppers, the other crops grown to
+        // flavour food; window boxes and planters right after flower farming, since herbs and flowers are what grow in them.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.geese")) + 1, Component.translatable(KEY + "tools.quail"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hot_peppers")) + 1, Component.translatable(KEY + "tools.kitchen_herbs"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.flower_farming")) + 1, Component.translatable(KEY + "tools.window_boxes"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
