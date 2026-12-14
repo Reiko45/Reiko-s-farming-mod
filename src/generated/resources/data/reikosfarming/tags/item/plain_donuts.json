@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:donut",
+    {
+      "id": "pamhc2foodcore:plaindonutitem",
+      "required": false
+    }
+  ]
+}

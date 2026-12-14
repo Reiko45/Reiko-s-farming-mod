@@ -25,6 +25,8 @@
     {
       "id": "pamhc2foodcore:softpretzelitem",
       "required": false
-    }
+    },
+    "#reikosfarming:fried_goods",
+    "reikosfarming:king_cake"
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dough"
+    },
+    {
+      "tag": "c:butter"
+    },
+    {
+      "tag": "reikosfarming:bread_fruits"
+    },
+    {
+      "tag": "c:nuts"
+    },
+    {
+      "tag": "reikosfarming:baking_sweeteners"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:stollen_dough"
+  }
+}

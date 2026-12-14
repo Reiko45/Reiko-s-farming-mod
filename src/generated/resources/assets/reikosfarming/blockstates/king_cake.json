@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "baby=0,bites=0": {
+      "model": "reikosfarming:block/king_cake"
+    },
+    "baby=0,bites=1": {
+      "model": "reikosfarming:block/king_cake_slices3"
+    },
+    "baby=0,bites=2": {
+      "model": "reikosfarming:block/king_cake_slices2"
+    },
+    "baby=0,bites=3": {
+      "model": "reikosfarming:block/king_cake_slices1"
+    },
+    "baby=1,bites=0": {
+      "model": "reikosfarming:block/king_cake"
+    },
+    "baby=1,bites=1": {
+      "model": "reikosfarming:block/king_cake_slices3"
+    },
+    "baby=1,bites=2": {
+      "model": "reikosfarming:block/king_cake_slices2"
+    },
+    "baby=1,bites=3": {
+      "model": "reikosfarming:block/king_cake_slices1"
+    },
+    "baby=2,bites=0": {
+      "model": "reikosfarming:block/king_cake"
+    },
+    "baby=2,bites=1": {
+      "model": "reikosfarming:block/king_cake_slices3"
+    },
+    "baby=2,bites=2": {
+      "model": "reikosfarming:block/king_cake_slices2"
+    },
+    "baby=2,bites=3": {
+      "model": "reikosfarming:block/king_cake_slices1"
+    },
+    "baby=3,bites=0": {
+      "model": "reikosfarming:block/king_cake"
+    },
+    "baby=3,bites=1": {
+      "model": "reikosfarming:block/king_cake_slices3"
+    },
+    "baby=3,bites=2": {
+      "model": "reikosfarming:block/king_cake_slices2"
+    },
+    "baby=3,bites=3": {
+      "model": "reikosfarming:block/king_cake_slices1"
+    }
+  }
+}

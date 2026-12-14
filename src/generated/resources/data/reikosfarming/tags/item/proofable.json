@@ -4,6 +4,9 @@
     "reikosfarming:levain",
     "reikosfarming:herb_dough",
     "reikosfarming:boule_dough",
-    "reikosfarming:challah_braid"
+    "reikosfarming:challah_braid",
+    "reikosfarming:hot_cross_bun_dough",
+    "reikosfarming:stollen_dough",
+    "reikosfarming:panettone_dough"
   ]
 }

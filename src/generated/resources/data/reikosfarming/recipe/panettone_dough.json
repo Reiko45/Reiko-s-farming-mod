@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:levain"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "tag": "c:butter"
+    },
+    {
+      "tag": "reikosfarming:panettone_citrus"
+    },
+    {
+      "tag": "reikosfarming:bread_fruits"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:panettone_dough"
+  }
+}

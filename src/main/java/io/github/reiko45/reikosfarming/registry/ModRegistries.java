@@ -867,6 +867,16 @@ public final class ModRegistries {
         items.addAll(items.indexOf(BreadStyles.GOODS.get(BreadStyles.GOODS.size() - 1)) + 1,
                 io.github.reiko45.reikosfarming.worldbread.WorldBreads.GOODS);
         items.addAll(items.indexOf(Pastries.GOODS.get(Pastries.GOODS.size() - 1)) + 1, io.github.reiko45.reikosfarming.pie.Pies.goods());
+        // The Fryer right after the Bamboo Steamer, and what it fries right after the breads from around the world; the holiday
+        // breads right after the pies, and the garlands right after the Wreath.
+        var worldBreadGoods = io.github.reiko45.reikosfarming.worldbread.WorldBreads.GOODS;
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.worldbread.WorldBreads.BAMBOO_STEAMER_ITEM) + 1,
+                io.github.reiko45.reikosfarming.fryer.Frying.BLOCK_ITEMS);
+        items.addAll(items.indexOf(worldBreadGoods.get(worldBreadGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.fryer.Frying.GOODS);
+        var pies = io.github.reiko45.reikosfarming.pie.Pies.goods();
+        items.addAll(items.indexOf(pies.get(pies.size() - 1)) + 1, io.github.reiko45.reikosfarming.holiday.HolidayBreads.GOODS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.florist.Floristry.WREATH_ITEM) + 1,
+                io.github.reiko45.reikosfarming.holiday.HolidayBreads.BLOCK_ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1001,6 +1011,8 @@ public final class ModRegistries {
         BakeShop.register(modEventBus);
         io.github.reiko45.reikosfarming.worldbread.WorldBreads.register(modEventBus);
         io.github.reiko45.reikosfarming.pie.Pies.bootstrap();
+        io.github.reiko45.reikosfarming.fryer.Frying.register(modEventBus);
+        io.github.reiko45.reikosfarming.holiday.HolidayBreads.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

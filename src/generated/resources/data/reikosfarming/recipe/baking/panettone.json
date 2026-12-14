@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "item": "reikosfarming:panettone_dough"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:panettone"
+  },
+  "time": 1200
+}

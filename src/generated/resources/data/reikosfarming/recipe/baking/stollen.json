@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "item": "reikosfarming:stollen_dough"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:stollen"
+  },
+  "time": 1000
+}

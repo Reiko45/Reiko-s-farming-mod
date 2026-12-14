@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:frying",
+  "category": "food",
+  "cookingtime": 160,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "reikosfarming:beignet_dough"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:beignets"
+  }
+}
