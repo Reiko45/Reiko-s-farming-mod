@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:griddle_cooking",
+  "category": "food",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "reikosfarming:soda_bread_dough"
+  },
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:soda_farl"
+  }
+}

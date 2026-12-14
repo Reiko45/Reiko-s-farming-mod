@@ -1,0 +1,22 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:cornmeal"
+    },
+    {
+      "tag": "c:cornmeal"
+    },
+    {
+      "tag": "c:butter"
+    },
+    {
+      "tag": "reikosfarming:baking_honeys"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:honey_cornbread"
+  },
+  "time": 800
+}

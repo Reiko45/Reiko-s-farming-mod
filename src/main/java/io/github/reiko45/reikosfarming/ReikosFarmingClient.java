@@ -257,6 +257,8 @@ public final class ReikosFarmingClient {
         KitchenClient.register(modEventBus);
         // Loaves, pies and pastries on Bread Shelves and in Bakery Counters.
         BakeShopClient.register(modEventBus);
+        // What lies on a Griddle, and pies and quiches in their fillings' colours.
+        io.github.reiko45.reikosfarming.client.WorldBreadClient.register(modEventBus);
 
         // The name of the horse that lives at a Horse Stall, on its name plate.
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->

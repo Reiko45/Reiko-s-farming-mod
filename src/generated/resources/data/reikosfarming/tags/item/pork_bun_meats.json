@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:porkchop",
+    "minecraft:cooked_porkchop",
+    {
+      "id": "#c:rawpork",
+      "required": false
+    },
+    {
+      "id": "#c:cookedpork",
+      "required": false
+    }
+  ]
+}

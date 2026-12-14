@@ -144,6 +144,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // The Bread Shelves and Bakery Counters drop themselves and spill what's on them, and the till (see their onRemove).
         io.github.reiko45.reikosfarming.bakeshop.BakeShop.SHELVES.forEach(shelf -> dropSelf(shelf.get()));
         io.github.reiko45.reikosfarming.bakeshop.BakeShop.COUNTERS.forEach(counter -> dropSelf(counter.get()));
+        worldBreadsAndPies();
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
         dropSelf(ModRegistries.AUTO_HARVESTER.get());
@@ -584,6 +585,23 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                     .add(LootItem.lootTableItem(block))
                     .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder
                             .properties().hasProperty(io.github.reiko45.reikosfarming.hearth.PizzaBlock.BITES, 0))))));
+        }
+    }
+
+    /**
+     * The Griddle and the Bamboo Steamer drop themselves and spill what's on them (see CookSpotsBlock.onRemove); a pie drops itself,
+     * with its filling, only if nobody has had a slice.
+     */
+    private void worldBreadsAndPies() {
+        dropSelf(io.github.reiko45.reikosfarming.worldbread.WorldBreads.GRIDDLE.get());
+        dropSelf(io.github.reiko45.reikosfarming.worldbread.WorldBreads.BAMBOO_STEAMER.get());
+        for (var kind : io.github.reiko45.reikosfarming.pie.PieKind.values()) {
+            Block block = kind.block().get();
+            add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                    .add(LootItem.lootTableItem(block).apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                            .include(io.github.reiko45.reikosfarming.pie.Pies.FILLING.get())))
+                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder
+                            .properties().hasProperty(io.github.reiko45.reikosfarming.pie.PieBlock.BITES, 0))))));
         }
     }
 

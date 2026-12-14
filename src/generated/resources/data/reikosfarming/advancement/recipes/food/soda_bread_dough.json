@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_buttermilk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:drinks/buttermilk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:soda_bread_dough"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_buttermilk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:soda_bread_dough"
+    ]
+  }
+}

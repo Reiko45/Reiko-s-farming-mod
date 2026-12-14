@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:steaming",
+  "category": "food",
+  "cookingtime": 500,
+  "experience": 0.2,
+  "ingredient": {
+    "item": "reikosfarming:raw_tamale"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:tamale"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:hearth_baking",
+  "ingredient": {
+    "item": "reikosfarming:challah_braid"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:challah"
+  }
+}
