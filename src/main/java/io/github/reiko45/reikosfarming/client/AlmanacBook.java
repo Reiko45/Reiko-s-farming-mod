@@ -165,6 +165,8 @@ public final class AlmanacBook {
                 List.of(Component.translatable(KEY + "tools.ducks"), Component.translatable(KEY + "tools.animal_care")));
         // The Farm Wagon right after the Farm Trailer: the horse-drawn way to haul crates before there's a tractor.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_trailer")) + 1, Component.translatable(KEY + "tools.farm_wagon"));
+        // The car mod's livestock trailers and the Loading Chute right after the Farm Wagon, the last of the things that haul.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_wagon")) + 1, Component.translatable(KEY + "tools.loading_chute"));
         // The Water Wheel right after the Windmill: the other way to turn a mill or a press.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.windmill")) + 1, Component.translatable(KEY + "tools.water_wheel"));
         // Hive Frames and Bee Queens right after the Beeswax from the same Apiary, and the Rabbit Hutch right after animal care.

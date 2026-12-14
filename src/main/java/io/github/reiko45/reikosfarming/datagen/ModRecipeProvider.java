@@ -753,6 +753,7 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('S', ItemTags.WOODEN_SLABS)
                 .unlockedBy("has_animal_feed", has(ModRegistries.ANIMAL_FEED.get()))
                 .save(output);
+        LoadingChuteData.recipes(output);
 
         // Iron walls around a barrel. Makes two blocks, as silos are built tall.
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Livestock.SILO_ITEM.get(), 2)

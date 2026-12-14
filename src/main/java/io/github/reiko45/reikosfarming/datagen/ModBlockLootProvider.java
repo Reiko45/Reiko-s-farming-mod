@@ -192,6 +192,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
 
         // The trough drops itself; the feed in it spills out (see FeedingTroughBlock.onRemove).
         dropSelf(Livestock.FEEDING_TROUGH.get());
+        dropSelf(io.github.reiko45.reikosfarming.chute.LoadingChutes.LOADING_CHUTE.get());
         // So do the Drying Rack and the Fish Feeder: what lies on the rack and the food in the feeder spill out.
         dropSelf(Drying.DRYING_RACK.get());
         dropSelf(FishPonds.FISH_FEEDER.get());

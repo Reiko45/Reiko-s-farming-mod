@@ -78,6 +78,8 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         tag(Tipping.TAKES_LOADS).add(ManureSpreaders.ENTITY.get());
         geese();
         quail();
+        // The farm animals that ride in Reiko's Car Mod's livestock trailers along with its own.
+        LoadingChuteData.entities(this::tag);
     }
 
     /** Quail are farm animals like the rest: the Feeding Trough feeds them, the Farm Dog herds them, and animal care looks after them. */

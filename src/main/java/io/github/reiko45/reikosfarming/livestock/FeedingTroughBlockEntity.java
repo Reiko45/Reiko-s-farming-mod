@@ -151,7 +151,9 @@ public class FeedingTroughBlockEntity extends BlockEntity {
         if (feed <= 0) {
             return null;
         }
-        List<Animal> animals = level.getEntitiesOfClass(Animal.class, area, animal -> animal.isAlive() && AnimalFeeding.eatsFeed(animal));
+        // Animals riding in a livestock trailer parked by the pen aren't fed: they'd breed in the trailer.
+        List<Animal> animals = level.getEntitiesOfClass(Animal.class, area,
+                animal -> animal.isAlive() && !animal.isPassenger() && AnimalFeeding.eatsFeed(animal));
         Vec3 here = Vec3.atCenterOf(worldPosition);
         Animal choice = choose(animals, here, Config.TROUGH_ANIMAL_LIMIT.get());
         boolean fed = choice != null && AnimalFeeding.feed(choice, null);

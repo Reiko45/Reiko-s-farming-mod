@@ -526,6 +526,8 @@ public final class ModRegistries {
         items.add(items.indexOf(PRODUCE_CRATE_ITEM) + 1, FarmSigns.FARM_SIGN_ITEM);
         // The Feeding Trough and Silo after the Auto-Harvester, with the other farm machines.
         items.addAll(items.indexOf(AUTO_HARVESTER_ITEM) + 1, Livestock.ITEMS);
+        // The Loading Chute right after them: it goes in a pen's fence, to load a livestock trailer.
+        items.addAll(items.indexOf(Livestock.SILO_ITEM) + 1, io.github.reiko45.reikosfarming.chute.LoadingChutes.ITEMS);
         // The Farm Golem right after the Auto-Harvester: both pick and replant ripe crops by themselves.
         items.add(items.indexOf(AUTO_HARVESTER_ITEM) + 1, FarmGolems.ITEM);
         // The Farm Dog's spawn egg right after the Farm Golem: the other helper that looks after the farm by itself.
@@ -930,6 +932,7 @@ public final class ModRegistries {
         FarmSigns.bootstrap();
         SeedCatalog.bootstrap();
         Livestock.register(modEventBus);
+        io.github.reiko45.reikosfarming.chute.LoadingChutes.register(modEventBus);
         Drying.register(modEventBus);
         Dairy.register(modEventBus);
         FishPonds.register(modEventBus);
