@@ -237,6 +237,9 @@ public final class AlmanacBook {
         // its Farm Bell: the other animal that works the farm.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.ducks")) + 1, Component.translatable(KEY + "tools.turkeys"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_bell")) + 1, Component.translatable(KEY + "tools.barn_cats"));
+        // The Spinning Wheel and knitting right after llama fiber: they spin it, with wool and silk, into yarn and knit warm clothes.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.llama_fiber")) + 1,
+                List.of(Component.translatable(KEY + "tools.spinning_wheel"), Component.translatable(KEY + "tools.knitting")));
         // Mushroom logs right after the mushroom spores, the other way to grow mushrooms; sunflowers and peanuts right after the
         // Oil Press, which presses them both.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.mushroom_spores")) + 1, Component.translatable(KEY + "tools.mushroom_logs"));

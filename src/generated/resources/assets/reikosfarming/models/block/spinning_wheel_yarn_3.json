@@ -1,0 +1,47 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#yarn",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#yarn",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#yarn",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#yarn",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#yarn",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#yarn",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        12.5,
+        7.25,
+        6.75
+      ],
+      "to": [
+        14.5,
+        10.75,
+        10.25
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "reikosfarming:block/spinning_wheel_yarn",
+    "yarn": "reikosfarming:block/spinning_wheel_yarn"
+  }
+}

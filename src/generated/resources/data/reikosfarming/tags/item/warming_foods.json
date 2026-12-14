@@ -1,0 +1,14 @@
+{
+  "values": [
+    "reikosfarming:hot_cocoa",
+    "reikosfarming:herbal_tea",
+    "reikosfarming:chamomile_tea",
+    "#reikosfarming:tea_drinks",
+    "#reikosfarming:coffee_drinks",
+    "#c:foods/soup",
+    {
+      "id": "pamhc2foodcore:hotchocolateitem",
+      "required": false
+    }
+  ]
+}

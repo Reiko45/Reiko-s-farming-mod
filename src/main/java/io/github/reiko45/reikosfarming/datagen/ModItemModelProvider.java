@@ -29,6 +29,7 @@ import io.github.reiko45.reikosfarming.soy.SoyFoods;
 import io.github.reiko45.reikosfarming.corn.CornDrying;
 import io.github.reiko45.reikosfarming.sake.SakeBrewing;
 import io.github.reiko45.reikosfarming.llama.LlamaFleece;
+import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
 import io.github.reiko45.reikosfarming.tea.TeaAndCoffee;
@@ -244,6 +245,23 @@ public final class ModItemModelProvider extends ItemModelProvider {
                     .texture("layer0", modLoc("item/" + kind.getSerializedName() + "_liquid"))
                     .texture("layer1", modLoc("item/" + kind.getSerializedName() + "_overlay"));
         }
+        // Yarn (tinted its colour on layer 0), the Knitting Needles held like a tool, and the knitted clothes: tinted their
+        // colour on layer 0, with a texture for each yarn they can be knitted from (reikosfarming:yarn 0.5 llama, 1 silk).
+        Knitting.YARNS.forEach(item -> basicItem(item.get()));
+        handheldItem(Knitting.KNITTING_NEEDLES.get());
+        for (var piece : Knitting.CLOTHES) {
+            String name = piece.getId().getPath();
+            var model = basicItem(piece.get());
+            model.override().predicate(ReikosFarming.id("yarn"), 0.5F).model(flat(name + "_llama")).end();
+            model.override().predicate(ReikosFarming.id("yarn"), 1.0F).model(flat(name + "_silk")).end();
+        }
+    }
+
+    /** A flat item picture, {@code item/<name>}, for an override. */
+    private ItemModelBuilder flat(String name) {
+        return getBuilder(name)
+                .parent(new ModelFile.UncheckedModelFile("item/generated"))
+                .texture("layer0", modLoc("item/" + name));
     }
 
     /**

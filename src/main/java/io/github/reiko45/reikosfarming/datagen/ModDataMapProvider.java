@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import io.github.reiko45.reikosfarming.knitting.ColdWeather;
+import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
 import io.github.reiko45.reikosfarming.peanut.Peanuts;
 import io.github.reiko45.reikosfarming.sunflower.Sunflowers;
@@ -221,5 +223,16 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(Tags.Items.DRINKS_MILK, new Drinks.Alcohol(-3), false)
                 .add(Items.MILK_BUCKET.builtInRegistryHolder(), new Drinks.Alcohol(-24), false)
                 .add(Dairy.GOAT_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false);
+        // How warm clothes keep you against the cold: a Knit Cap, Scarf or Socks 1, a Sweater 2 (and 1 more for each knitted from
+        // llama yarn), and leather, which keeps out powder snow, 1 a piece.
+        builder(ColdWeather.WARMTH_MAP)
+                .add(Knitting.KNIT_CAP, new ColdWeather.Warmth(1), false)
+                .add(Knitting.SCARF, new ColdWeather.Warmth(1), false)
+                .add(Knitting.SWEATER, new ColdWeather.Warmth(2), false)
+                .add(Knitting.SOCKS, new ColdWeather.Warmth(1), false)
+                .add(Items.LEATHER_HELMET.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
+                .add(Items.LEATHER_CHESTPLATE.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
+                .add(Items.LEATHER_LEGGINGS.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
+                .add(Items.LEATHER_BOOTS.builtInRegistryHolder(), new ColdWeather.Warmth(1), false);
     }
 }

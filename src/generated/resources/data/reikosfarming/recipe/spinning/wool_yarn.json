@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:spinning",
+  "ingredient": {
+    "tag": "minecraft:wool"
+  },
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:wool_yarn"
+  }
+}

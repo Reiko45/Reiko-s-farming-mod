@@ -30,6 +30,7 @@ import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.vineyard.Vineyard;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
+import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import io.github.reiko45.reikosfarming.brewing.Brewing;
 import io.github.reiko45.reikosfarming.sake.SakeBrewing;
@@ -704,6 +705,10 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Spirits.TEQUILA_ANEJO) + 1, GrainSpirits.GOODS);
         items.addAll(GrainSpirits.CROPS);
         items.addAll(items.indexOf(SakeBrewing.AGED_SAKE) + 1, KombuchaAndKvass.GOODS);
+        // The Spinning Wheel right after the Weaving Loom, and the yarn, the Knitting Needles and the knitted clothes right after
+        // the Llama Cloth, the last of the cloth.
+        items.addAll(items.indexOf(Textiles.WEAVING_LOOM_ITEM) + 1, Knitting.BLOCK_ITEMS);
+        items.addAll(items.indexOf(LlamaFleece.LLAMA_CLOTH) + 1, Knitting.GOODS);
         // The Shiitake and Oyster Logs right after the Mushroom Bed, and their mushrooms and dishes right after the Truffle
         // Mushroom Stew. Sunflower Seeds and Peanuts at the end with the other crops, and what's made of them after.
         items.addAll(items.indexOf(MushroomFarm.MUSHROOM_BED_ITEM) + 1, LogMushrooms.BLOCK_ITEMS);
@@ -809,6 +814,7 @@ public final class ModRegistries {
         Tavern.register(modEventBus);
         GrainSpirits.register(modEventBus);
         KombuchaAndKvass.register(modEventBus);
+        Knitting.register(modEventBus);
         LogMushrooms.register(modEventBus);
         Sunflowers.register(modEventBus);
         Peanuts.register(modEventBus);
