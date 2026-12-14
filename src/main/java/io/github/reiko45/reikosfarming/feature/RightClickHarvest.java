@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.feature;
 
 import io.github.reiko45.reikosfarming.florist.CutFlowerCropBlock;
+import io.github.reiko45.reikosfarming.fruit.BananaPlantBlock;
 import io.github.reiko45.reikosfarming.fruit.CitrusPotBlock;
 import io.github.reiko45.reikosfarming.fruit.StrawberryPlantBlock;
 import io.github.reiko45.reikosfarming.mushroomlog.MushroomLogBlock;
@@ -93,7 +94,7 @@ public final class RightClickHarvest {
         return (state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state) || GrapeTrellisBlock.isRipe(state)
                 || BeverageBushBlock.isRipe(state) || SpicePlantBlock.isRipe(state) || MulberryBushBlock.isRipe(state)
                 || JuniperBushBlock.isRipe(state) || AgaveBlock.isRipe(state) || MushroomLogBlock.isRipe(state) || HedgeBlock.isRipe(state)
-                || StrawberryPlantBlock.isRipe(state) || CitrusPotBlock.isRipe(state))
+                || StrawberryPlantBlock.isRipe(state) || CitrusPotBlock.isRipe(state) || BananaPlantBlock.isRipe(state))
                 && state.is(ModTags.Blocks.RIGHT_CLICK_HARVESTABLE);
     }
 
@@ -168,6 +169,10 @@ public final class RightClickHarvest {
         if (state.getBlock() instanceof CitrusPotBlock) {
             // A potted citrus tree has its fruit picked, and blossoms again.
             return CitrusPotBlock.pick(level, pos, state, player, dropSink);
+        }
+        if (state.getBlock() instanceof BananaPlantBlock) {
+            // So does a potted banana plant: its bunch is cut, and it flowers again.
+            return BananaPlantBlock.pick(level, pos, state, player, dropSink);
         }
         CropBlock crop = (CropBlock) state.getBlock();
         List<ItemStack> drops = Block.getDrops(state, level, pos, null, player, tool);

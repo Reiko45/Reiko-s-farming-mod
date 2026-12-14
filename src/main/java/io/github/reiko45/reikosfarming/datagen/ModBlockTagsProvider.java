@@ -471,6 +471,14 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.SWORD_EFFICIENT).add(strawberry);
         tag(BlockTags.FLOWERS).add(citrus);
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(citrus);
+        // A banana sucker potted in a Citrus Pot is greenhouse fruit too, picked and sped up the same way (but no honey flower).
+        Block banana = GreenhouseFruits.POTTED_BANANA_PLANT.get();
+        harvestable.add(banana);
+        waterable.add(banana);
+        qualityCrops.add(banana);
+        tag(BlockTags.BEE_GROWABLES).add(banana);
+        tag(GreenhouseFruits.GREENHOUSE_FRUIT).add(banana);
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(banana);
         // The Sewing Table is wood. Rag rugs soak up sound like wool carpets, so sculk sensors don't hear through them.
         tag(BlockTags.MINEABLE_WITH_AXE).add(io.github.reiko45.reikosfarming.sewing.Sewing.SEWING_TABLE.get());
         tag(BlockTags.DAMPENS_VIBRATIONS).add(io.github.reiko45.reikosfarming.sewing.Sewing.RUG.get());

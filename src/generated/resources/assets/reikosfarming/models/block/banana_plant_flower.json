@@ -1,0 +1,77 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#heart",
+          "uv": [
+            4.0,
+            0.0,
+            7.0,
+            3.0
+          ]
+        },
+        "east": {
+          "texture": "#heart",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#heart",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#heart",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#heart",
+          "uv": [
+            4.0,
+            0.0,
+            7.0,
+            3.0
+          ]
+        },
+        "west": {
+          "texture": "#heart",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            4.0
+          ]
+        }
+      },
+      "from": [
+        9,
+        11.5,
+        6.5
+      ],
+      "to": [
+        12,
+        15.5,
+        9.5
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "heart": "reikosfarming:block/banana_plant_heart",
+    "particle": "reikosfarming:block/banana_plant_heart"
+  }
+}

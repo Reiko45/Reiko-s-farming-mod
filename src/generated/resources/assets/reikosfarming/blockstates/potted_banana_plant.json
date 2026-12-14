@@ -1,0 +1,49 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/citrus_pot"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/banana_plant_sucker"
+      },
+      "when": {
+        "age": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/banana_plant_young"
+      },
+      "when": {
+        "age": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/banana_plant_grown"
+      },
+      "when": {
+        "age": "2|3|4"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/banana_plant_flower"
+      },
+      "when": {
+        "age": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/banana_plant_fruit"
+      },
+      "when": {
+        "age": "4"
+      }
+    }
+  ]
+}

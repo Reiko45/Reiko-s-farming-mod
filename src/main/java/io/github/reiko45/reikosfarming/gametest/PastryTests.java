@@ -6,6 +6,8 @@ import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.chocolate.ChocolateMaking;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
+import io.github.reiko45.reikosfarming.fruit.BananaPlantBlock;
+import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
 import io.github.reiko45.reikosfarming.pastry.HoneyCakeBlock;
 import io.github.reiko45.reikosfarming.pastry.Pastries;
 import io.github.reiko45.reikosfarming.spice.SpiceGarden;
@@ -81,14 +83,13 @@ public final class PastryTests {
         Item rolls = foodExtended() ? MillTests.harvestCraftItem(HarvestCraftCompat.FOOD_EXTENDED, "cinnamonrollitem") : Pastries.CINNAMON_ROLL.get();
         assertBakes(helper, level, rolls, 4, new ItemStack(BakeryOvenTests.dough()), new ItemStack(CulturedDairyTests.butterItem()),
                 new ItemStack(SpiceGarden.GROUND_CINNAMON.get()), new ItemStack(Items.SUGAR));
-        if (HarvestCraftCompat.isLoaded(HarvestCraftCompat.TREES)) {
-            ItemStack banana = new ItemStack(MillTests.harvestCraftItem(HarvestCraftCompat.TREES, "bananaitem"));
-            assertBakes(helper, level, Pastries.BANANA_BREAD.get(), 2, new ItemStack(BakeryOvenTests.batter()), banana, banana,
-                    new ItemStack(Items.SUGAR));
-            helper.assertFalse(Pastries.hiddenFromTab(Pastries.BANANA_BREAD.get()), "with bananas about, Banana Bread is in the tab");
-        } else {
-            helper.assertTrue(Pastries.hiddenFromTab(Pastries.BANANA_BREAD.get()), "with no bananas, Banana Bread stays out of the tab");
-        }
+        // Bananas from a Potted Banana Plant (HarvestCraft Trees' when it's installed) bake Banana Bread in any game.
+        ItemStack banana = new ItemStack(BananaPlantBlock.produce());
+        assertBakes(helper, level, Pastries.BANANA_BREAD.get(), 2, new ItemStack(BakeryOvenTests.batter()), banana, banana,
+                new ItemStack(Items.SUGAR));
+        ItemStack ownBanana = new ItemStack(GreenhouseFruits.BANANA.get());
+        assertBakes(helper, level, Pastries.BANANA_BREAD.get(), 2, new ItemStack(BakeryOvenTests.batter()), ownBanana, ownBanana,
+                new ItemStack(Items.SUGAR));
         helper.succeed();
     }
 
