@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T01:53:19.319446593	Item Models: reikosfarming
+// 1.21.1	2026-12-14T02:45:34.758693207	Item Models: reikosfarming
 77b0d952b9e37523ab2c17a1009c01ad9a702051 assets/reikosfarming/models/item/abbey_yeast.json
 2c0e070912a7d1dc9b93a7010684f13d27601c3a assets/reikosfarming/models/item/absinthe.json
 d91b605b02723cdc58893d8a5541ba3a4482b38c assets/reikosfarming/models/item/absinthe_drip.json
@@ -415,6 +415,7 @@ a110825ee6426ea40d702f50db797500be76db2a assets/reikosfarming/models/item/spooky
 acb9824da5d1795e155530e3a7f427c6fd0876c5 assets/reikosfarming/models/item/spore_jar_red.json
 d2c79a2ecd4e1054cefec5cb9030e86734df1621 assets/reikosfarming/models/item/spore_jar_truffle.json
 1a9669d8f03dded08d6c894661b49b408f1f9eaa assets/reikosfarming/models/item/sprayer.json
+3a65242a134fc47e7561451600e9621733a947e5 assets/reikosfarming/models/item/sprayer_boom.json
 32f4dec271024a7ea656af1bc72ff8652abfab7a assets/reikosfarming/models/item/sprouted_grain.json
 67c184cf95e1095da460c7e5e257b10c7873a5a4 assets/reikosfarming/models/item/star_quilt.json
 9c6359400242ad723b827bc1f408ef442f297bad assets/reikosfarming/models/item/starfruit_wine.json

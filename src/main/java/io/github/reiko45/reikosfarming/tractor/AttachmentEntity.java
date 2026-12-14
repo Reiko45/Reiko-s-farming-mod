@@ -317,19 +317,30 @@ public abstract class AttachmentEntity extends TractorPartEntity {
         setWings(true);
         kit.consume(1, player);
         playSound(SoundEvents.SMITHING_TABLE_USE, 0.8F, 1.1F);
-        player.displayClientMessage(Component.translatable("attachment.reikosfarming.wings.fitted", getName()), true);
+        player.displayClientMessage(Component.translatable("attachment.reikosfarming.wings.fitted", getName(), rows()), true);
         return true;
     }
 
-    /** Right-clicking it with a Wing Kit bolts the wings on; anything else uses it ({@link #use(Player)}). */
+    /**
+     * Right-clicking it with a Wing Kit bolts the wings on; with something it takes (see {@link #useWith}), puts that in;
+     * anything else uses it ({@link #use(Player)}).
+     */
     @Override
     protected final void use(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
         if (held.getItem() instanceof WingKitItem) {
             fitWings(player, held);
-        } else {
+        } else if (!useWith(player, hand, held)) {
             use(player);
         }
+    }
+
+    /**
+     * Right-clicking it with {@code held} (not sneaking, and not a Wing Kit): returns true if it did something with it, as
+     * the Sprayer Boom fills its tank from a bucket. By default it does nothing, and the click uses it.
+     */
+    protected boolean useWith(Player player, InteractionHand hand, ItemStack held) {
+        return false;
     }
 
     /** What right-clicking it does (not sneaking): lowers or raises it, unless it has something better to do. */

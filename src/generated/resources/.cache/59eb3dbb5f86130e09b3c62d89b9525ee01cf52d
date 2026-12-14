@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T01:53:19.324702954	Loot Tables
+// 1.21.1	2026-12-14T02:45:34.763535729	Loot Tables
 14277aeecb51cb56738c0190383bf947b48df81b data/reikosfarming/loot_table/blocks/acacia_pantry_shelf.json
 6bf8bb7207aeb3b62a7669b1a034e6f017dcff55 data/reikosfarming/loot_table/blocks/acacia_spirit_cask.json
 77e0310f7ee9b101b762bebcb6181b329e00f389 data/reikosfarming/loot_table/blocks/agave.json
@@ -139,6 +139,8 @@ a9608b1afa8149eb7429c87784633e8eb95debc5 data/reikosfarming/loot_table/blocks/to
 87b39afac0d9d77373c84782311ac96edfc3c603 data/reikosfarming/loot_table/blocks/turning_bin.json
 2c15edc3afa6c66da1d5f37d06906e155c4b9e00 data/reikosfarming/loot_table/blocks/vanilla_orchid.json
 27bb8e3a4029915f05d50755be2ef31a0341a804 data/reikosfarming/loot_table/blocks/warped_pantry_shelf.json
+548624cf0ae00298fe7267f4d371218522a98cba data/reikosfarming/loot_table/blocks/water_tower_stand.json
+6386d525179723f979176d331ac49bde3680f529 data/reikosfarming/loot_table/blocks/water_tower_tank.json
 38db559eccee380b4e8fb3fe3d9e59467403ab83 data/reikosfarming/loot_table/blocks/water_wheel.json
 9794a6de00e34302598bd9a9b2b6e6730ce1a439 data/reikosfarming/loot_table/blocks/weaving_loom.json
 9126bc5953563f38978172f8bd34f142b4f9ad86 data/reikosfarming/loot_table/blocks/weld_crop.json

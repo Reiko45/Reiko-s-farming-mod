@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.compost.CompostTea;
 import io.github.reiko45.reikosfarming.feature.Watering;
 import io.github.reiko45.reikosfarming.irrigation.IrrigationPipeBlock;
+import io.github.reiko45.reikosfarming.irrigation.WaterTowers;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.Nullable;
@@ -51,6 +52,9 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * one), it sprays the tea over any farmland in its area that isn't fed yet, working Growth
  * Fertilizer into it (see {@link CompostTea#feedField}). Once the field is fed it goes back to
  * water, and only drinks tea as water when it has no water.
+ *
+ * <p>Fed from a Water Tower standing high above it, it has water pressure and sprays further (see
+ * {@link WaterTowers#pressureBonus}).
  */
 public class SprinklerBlock extends Block implements SimpleWaterloggedBlock {
     public static final MapCodec<SprinklerBlock> CODEC = simpleCodec(SprinklerBlock::new);
@@ -146,7 +150,8 @@ public class SprinklerBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        Spray spray = spray(level, pos, state, random, Config.SPRINKLER_RADIUS.get(), Config.SPRINKLER_GROWTH_CHANCE.get());
+        int radius = Config.SPRINKLER_RADIUS.get() + WaterTowers.pressureBonus(level, pos);
+        Spray spray = spray(level, pos, state, random, radius, Config.SPRINKLER_GROWTH_CHANCE.get());
         boolean fed = spray == Spray.TEA || spray == Spray.WATER && !state.getValue(WATERLOGGED);
         boolean tea = spray == Spray.TEA;
         if (state.getValue(FED) != fed || state.getValue(TEA) != tea) {

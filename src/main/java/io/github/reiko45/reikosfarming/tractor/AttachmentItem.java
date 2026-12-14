@@ -36,11 +36,16 @@ public class AttachmentItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         if (stack.has(TractorUpgrades.WINGS.get())) {
-            tooltip.add(Component.translatable("item.reikosfarming.attachment.wings").withStyle(ChatFormatting.BLUE));
+            tooltip.add(Component.translatable("item.reikosfarming.attachment.wings", wingedRows()).withStyle(ChatFormatting.BLUE));
         }
         appendContents(stack, tooltip);
         tooltip.add(Component.translatable(getDescriptionId() + ".hint", Component.keybind(AttachmentControls.KEY_NAME))
                 .withStyle(ChatFormatting.DARK_GRAY));
+    }
+
+    /** How many rows it works with wings on: five for the plow, seeder and harvester. */
+    protected int wingedRows() {
+        return 5;
     }
 
     /** Lists what's kept in {@code stack} (a seeder's seeds, a harvester's crops, a toolbox's things), a few kinds at most. */

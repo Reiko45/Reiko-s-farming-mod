@@ -169,6 +169,9 @@ import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.drying.DryingRackBlock;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
 import io.github.reiko45.reikosfarming.irrigation.IrrigationPipeBlock;
+import io.github.reiko45.reikosfarming.irrigation.WaterTowerStandBlock;
+import io.github.reiko45.reikosfarming.irrigation.WaterTowerTankBlock;
+import io.github.reiko45.reikosfarming.irrigation.WaterTowers;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizedFarmlandBlock;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizerType;
 import io.github.reiko45.reikosfarming.fertilizer.Fertilizers;
@@ -196,6 +199,7 @@ import io.github.reiko45.reikosfarming.stable.HorseStallBlock;
 import io.github.reiko45.reikosfarming.stable.Stables;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.CandleBlock;
@@ -476,6 +480,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         mushroomLogs();
         sunflowerCrop();
         peanutCrop();
+        waterTowerTank();
+        waterTowerStand();
         sewingTable();
         quilts();
         curtain();
@@ -4296,6 +4302,158 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                     .modelFile(models().crop(stage, modLoc("block/" + stage)).renderType("cutout"))
                     .build();
         });
+    }
+
+    /**
+     * Water Tower Tank: an open-topped cedar tank with iron hoops. Only the outside is drawn: a wall on each side with no
+     * tank joined to it, and a floor when there's no tank under it, so tanks placed together look like one big tank. The
+     * water inside rises in eighths, tinted the biome's water colour, level across the whole tower. The item shows a whole
+     * empty tank.
+     */
+    private void waterTowerTank() {
+        var wall = models().getBuilder("water_tower_tank_wall")
+                .texture("particle", modLoc("block/water_tower_tank_side"))
+                .texture("side", modLoc("block/water_tower_tank_side"))
+                .texture("inside", modLoc("block/water_tower_tank_inside"))
+                .texture("top", modLoc("block/water_tower_tank_top"));
+        wall.element().from(0, 0, 0).to(16, 16, 2)
+                .face(Direction.NORTH).texture("#side").cullface(Direction.NORTH).end()
+                .face(Direction.SOUTH).texture("#inside").end()
+                .face(Direction.UP).texture("#top").end()
+                .face(Direction.DOWN).texture("#top").cullface(Direction.DOWN).end()
+                .end();
+        var floor = models().getBuilder("water_tower_tank_floor")
+                .texture("particle", modLoc("block/water_tower_tank_bottom"))
+                .texture("bottom", modLoc("block/water_tower_tank_bottom"))
+                .texture("inside", modLoc("block/water_tower_tank_floor"));
+        floor.element().from(0, 0, 0).to(16, 1, 16)
+                .face(Direction.DOWN).texture("#bottom").cullface(Direction.DOWN).end()
+                .face(Direction.UP).texture("#inside").end()
+                .end();
+        var parts = getMultipartBuilder(WaterTowers.TANK.get());
+        Direction[] sides = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+        for (Direction side : sides) {
+            parts.part().modelFile(wall).rotationY(yRotation(side)).addModel()
+                    .condition(WaterTowerTankBlock.JOINS.get(side), false).end();
+        }
+        parts.part().modelFile(floor).addModel().condition(WaterTowerTankBlock.DOWN, false).end();
+        for (int level = 1; level <= WaterTowerTankBlock.MAX_LEVEL; level++) {
+            float height = 1.0F + 14.0F * level / WaterTowerTankBlock.MAX_LEVEL;
+            var water = models().getBuilder("water_tower_tank_water" + level)
+                    .texture("particle", mcLoc("block/water_still"))
+                    .texture("water", mcLoc("block/water_still"))
+                    .renderType("translucent")
+                    .element().from(0, 0, 0).to(16, height, 16)
+                    .face(Direction.UP).texture("#water").tintindex(0).end()
+                    .end();
+            parts.part().modelFile(water).addModel().condition(WaterTowerTankBlock.LEVEL, level).end();
+        }
+        // The item: all four walls round a floor.
+        var item = models().getBuilder("water_tower_tank_inventory")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/water_tower_tank_side"))
+                .texture("side", modLoc("block/water_tower_tank_side"))
+                .texture("inside", modLoc("block/water_tower_tank_inside"))
+                .texture("top", modLoc("block/water_tower_tank_top"))
+                .texture("bottom", modLoc("block/water_tower_tank_bottom"))
+                .texture("floor", modLoc("block/water_tower_tank_floor"));
+        item.element().from(0, 0, 0).to(16, 16, 2)
+                .face(Direction.NORTH).texture("#side").end().face(Direction.SOUTH).texture("#inside").end()
+                .face(Direction.UP).texture("#top").end().face(Direction.DOWN).texture("#top").end()
+                .face(Direction.EAST).texture("#top").end().face(Direction.WEST).texture("#top").end().end();
+        item.element().from(0, 0, 14).to(16, 16, 16)
+                .face(Direction.SOUTH).texture("#side").end().face(Direction.NORTH).texture("#inside").end()
+                .face(Direction.UP).texture("#top").end().face(Direction.DOWN).texture("#top").end()
+                .face(Direction.EAST).texture("#top").end().face(Direction.WEST).texture("#top").end().end();
+        item.element().from(0, 0, 2).to(2, 16, 14)
+                .face(Direction.WEST).texture("#side").end().face(Direction.EAST).texture("#inside").end()
+                .face(Direction.UP).texture("#top").end().face(Direction.DOWN).texture("#top").end().end();
+        item.element().from(14, 0, 2).to(16, 16, 14)
+                .face(Direction.EAST).texture("#side").end().face(Direction.WEST).texture("#inside").end()
+                .face(Direction.UP).texture("#top").end().face(Direction.DOWN).texture("#top").end().end();
+        item.element().from(2, 0, 2).to(14, 1, 14)
+                .face(Direction.UP).texture("#floor").end().face(Direction.DOWN).texture("#bottom").end().end();
+        simpleBlockItem(WaterTowers.TANK.get(), item);
+    }
+
+    /**
+     * Water Tower Stand: a spruce deck on stripped-spruce posts, with a cross brace under the deck on each outer side. Posts
+     * stand only where a side is on the outside of the frame (see {@link WaterTowerStandBlock#hasPost}), so stands placed
+     * together make one frame with legs round its edge.
+     */
+    private void waterTowerStand() {
+        ResourceLocation log = mcLoc("block/stripped_spruce_log");
+        ResourceLocation logTop = mcLoc("block/stripped_spruce_log_top");
+        ResourceLocation planks = mcLoc("block/spruce_planks");
+        var deck = models().getBuilder("water_tower_stand_deck").texture("particle", planks).texture("planks", planks);
+        box(deck, 0, 14, 0, 16, 16, 16, "#planks");
+        var post = models().getBuilder("water_tower_stand_post").texture("particle", log).texture("log", log).texture("end", logTop);
+        post.element().from(0, 0, 0).to(3, 14, 3)
+                .allFaces((side, face) -> face.texture(side.getAxis().isVertical() ? "#end" : "#log"))
+                .end();
+        // Where another stand stands on it, the posts (and the column) carry on up through where the deck would be.
+        var postCap = models().getBuilder("water_tower_stand_post_cap").texture("particle", log).texture("log", log).texture("end", logTop);
+        postCap.element().from(0, 14, 0).to(3, 16, 3)
+                .allFaces((side, face) -> face.texture(side.getAxis().isVertical() ? "#end" : "#log"))
+                .end();
+        var column = models().getBuilder("water_tower_stand_column").texture("particle", log).texture("log", log).texture("end", logTop);
+        column.element().from(6, 0, 6).to(10, 14, 10)
+                .allFaces((side, face) -> face.texture(side.getAxis().isVertical() ? "#end" : "#log"))
+                .end();
+        var columnCap = models().getBuilder("water_tower_stand_column_cap").texture("particle", log).texture("log", log).texture("end", logTop);
+        columnCap.element().from(6, 14, 6).to(10, 16, 10)
+                .allFaces((side, face) -> face.texture(side.getAxis().isVertical() ? "#end" : "#log"))
+                .end();
+        var brace = models().getBuilder("water_tower_stand_brace").texture("particle", planks).texture("planks", planks);
+        standBraces(brace, 0.5F);
+        var parts = getMultipartBuilder(WaterTowers.STAND.get());
+        parts.part().modelFile(deck).addModel().condition(WaterTowerStandBlock.UP, false).end();
+        BooleanProperty[][] corners = {{WaterTowerStandBlock.NORTH, WaterTowerStandBlock.WEST},
+                {WaterTowerStandBlock.NORTH, WaterTowerStandBlock.EAST}, {WaterTowerStandBlock.SOUTH, WaterTowerStandBlock.EAST},
+                {WaterTowerStandBlock.SOUTH, WaterTowerStandBlock.WEST}};
+        for (int corner = 0; corner < 4; corner++) {
+            parts.part().modelFile(post).rotationY(corner * 90).addModel()
+                    .condition(corners[corner][0], false).condition(corners[corner][1], false).useOr().end();
+            parts.part().modelFile(postCap).rotationY(corner * 90).addModel()
+                    .nestedGroup().condition(WaterTowerStandBlock.UP, true).end()
+                    .nestedGroup().condition(corners[corner][0], false).condition(corners[corner][1], false).useOr().end()
+                    .end();
+        }
+        parts.part().modelFile(column).addModel().condition(WaterTowerStandBlock.NORTH, true).condition(WaterTowerStandBlock.EAST, true)
+                .condition(WaterTowerStandBlock.SOUTH, true).condition(WaterTowerStandBlock.WEST, true).end();
+        parts.part().modelFile(columnCap).addModel().condition(WaterTowerStandBlock.NORTH, true).condition(WaterTowerStandBlock.EAST, true)
+                .condition(WaterTowerStandBlock.SOUTH, true).condition(WaterTowerStandBlock.WEST, true)
+                .condition(WaterTowerStandBlock.UP, true).end();
+        Direction[] sides = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+        for (Direction side : sides) {
+            parts.part().modelFile(brace).rotationY(yRotation(side)).addModel()
+                    .condition(WaterTowerStandBlock.JOINS.get(side), false).end();
+        }
+        // The item: a stand on its own, with all four posts and a brace front and back.
+        var item = models().getBuilder("water_tower_stand_inventory")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", planks).texture("planks", planks).texture("log", log).texture("end", logTop);
+        box(item, 0, 14, 0, 16, 16, 16, "#planks");
+        for (float[] at : new float[][] {{0, 0}, {13, 0}, {13, 13}, {0, 13}}) {
+            item.element().from(at[0], 0, at[1]).to(at[0] + 3, 14, at[1] + 3)
+                    .allFaces((side, face) -> face.texture(side.getAxis().isVertical() ? "#end" : "#log"))
+                    .end();
+        }
+        standBraces(item, 0.5F);
+        standBraces(item, 14.5F);
+        simpleBlockItem(WaterTowers.STAND.get(), item);
+    }
+
+    /** A cross brace under a stand's deck: two spruce boards crossing, one just behind the other, from {@code z} back. */
+    private static void standBraces(BlockModelBuilder model, float z) {
+        float half = 7.0F * (float) Math.sqrt(2.0);
+        for (int i = 0; i < 2; i++) {
+            float depth = z + i * 0.5F;
+            model.element().from(8 - half, 6.25F, depth).to(8 + half, 7.75F, depth + 0.75F)
+                    .rotation().origin(8, 7, depth).axis(Direction.Axis.Z).angle(i == 0 ? 45.0F : -45.0F).end()
+                    .allFaces((side, face) -> face.texture("#planks"))
+                    .end();
+        }
     }
 
     // --- Sewing
