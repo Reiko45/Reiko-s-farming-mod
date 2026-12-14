@@ -25,7 +25,8 @@
             {
               "function": "minecraft:copy_components",
               "include": [
-                "reikosfarming:fabric_colors"
+                "reikosfarming:fabric_colors",
+                "reikosfarming:down_filled"
               ],
               "source": "block_entity"
             }

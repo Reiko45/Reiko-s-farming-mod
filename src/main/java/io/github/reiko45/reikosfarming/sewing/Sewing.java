@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.sewing;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.drinks.Drinks;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.textiles.Textiles;
 import java.util.EnumMap;
@@ -12,6 +13,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.Unit;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
@@ -45,6 +48,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *   <li>{@link CurtainBlock Curtains} hang in windows, draw open and shut together, and keep the light out when shut.</li>
  *   <li>{@link RugBlock Rag Rugs} join into one big rug with a border round its edge.</li>
  *   <li>{@link FarmOverallsItem Farm Overalls} keep you off the farmland and thorns off you.</li>
+ *   <li>{@link PillowBlock Down Pillows}, filled with Goose Down from the table's filling slot, sit on a floor or a bench, or at
+ *       the head of a bed to wake up {@link WellRestedEffect well rested}. A quilt sewn with down in the filling slot comes out
+ *       {@link #DOWN_FILLED down-filled}, and keeps you warmer still (see {@link Pillows} and {@link Quilts}).</li>
  * </ul>
  */
 public final class Sewing {
@@ -74,6 +80,12 @@ public final class Sewing {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<FabricColors>> FABRIC_COLORS =
             ModRegistries.DATA_COMPONENTS.registerComponentType("fabric_colors",
                     builder -> builder.persistent(FabricColors.CODEC).networkSynchronized(FabricColors.STREAM_CODEC));
+
+    /** On a quilt: sewn with a filling of Goose Down, for a warmer night under it. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> DOWN_FILLED =
+            ModRegistries.DATA_COMPONENTS.registerComponentType("down_filled",
+                    builder -> builder.persistent(com.mojang.serialization.Codec.unit(Unit.INSTANCE))
+                            .networkSynchronized(net.minecraft.network.codec.StreamCodec.unit(Unit.INSTANCE)));
 
     // --- Quilts
 
@@ -106,10 +118,24 @@ public final class Sewing {
                     .pushReaction(PushReaction.DESTROY)));
     public static final DeferredItem<BlockItem> RUG_ITEM = fabricItem(RUG, 64);
 
+    // --- Down Pillows
+
+    public static final DeferredBlock<PillowBlock> PILLOW = ModRegistries.BLOCKS.register("down_pillow",
+            () -> new PillowBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOL)
+                    .strength(0.3F)
+                    .sound(SoundType.WOOL)
+                    .noOcclusion()
+                    .ignitedByLava()
+                    .pushReaction(PushReaction.DESTROY)));
+    public static final DeferredItem<BlockItem> PILLOW_ITEM = fabricItem(PILLOW, 16);
+    /** Waking up rested on a Down Pillow: mining and chopping faster, and a little quicker on your feet. */
+    public static final DeferredHolder<MobEffect, WellRestedEffect> WELL_RESTED = Drinks.MOB_EFFECTS.register("well_rested", WellRestedEffect::new);
+
     @SuppressWarnings("DataFlowIssue") // The data fixer type is null for modded block entities.
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FabricBlockEntity>> FABRIC_BLOCK_ENTITY =
             ModRegistries.BLOCK_ENTITY_TYPES.register("fabric", () -> BlockEntityType.Builder.of(FabricBlockEntity::new,
-                    CHECKERED_QUILT.get(), STRIPED_QUILT.get(), STAR_QUILT.get(), CURTAIN.get(), RUG.get()).build(null));
+                    CHECKERED_QUILT.get(), STRIPED_QUILT.get(), STAR_QUILT.get(), CURTAIN.get(), RUG.get(), PILLOW.get()).build(null));
 
     // --- Farm Overalls
 
@@ -150,7 +176,7 @@ public final class Sewing {
     public static final List<DeferredItem<? extends Item>> BLOCK_ITEMS = List.of(SEWING_TABLE_ITEM);
     /** What it sews, in the creative tab right after the knitted clothes. */
     public static final List<DeferredItem<? extends Item>> GOODS = List.of(CHECKERED_QUILT_ITEM, STRIPED_QUILT_ITEM, STAR_QUILT_ITEM,
-            CURTAIN_ITEM, RUG_ITEM, FARM_OVERALLS);
+            CURTAIN_ITEM, RUG_ITEM, PILLOW_ITEM, FARM_OVERALLS);
 
     private Sewing() {
     }

@@ -1,0 +1,214 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#pillow",
+          "tintindex": 0,
+          "uv": [
+            2.0,
+            1.0,
+            14.0,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#pillow",
+          "tintindex": 0,
+          "uv": [
+            1.0,
+            6.25,
+            7.5,
+            9.75
+          ]
+        },
+        "north": {
+          "texture": "#pillow",
+          "tintindex": 0,
+          "uv": [
+            2.0,
+            6.25,
+            14.0,
+            9.75
+          ]
+        },
+        "south": {
+          "texture": "#pillow",
+          "tintindex": 0,
+          "uv": [
+            2.0,
+            6.25,
+            14.0,
+            9.75
+          ]
+        },
+        "up": {
+          "texture": "#pillow",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#pillow",
+          "tintindex": 0,
+          "uv": [
+            1.0,
+            6.25,
+            7.5,
+            9.75
+          ]
+        }
+      },
+      "from": [
+        2,
+        -7,
+        1
+      ],
+      "to": [
+        14,
+        -3.5,
+        7.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#pillow",
+          "tintindex": 0,
+          "uv": [
+            3.0,
+            1.75,
+            13.0,
+            6.75
+          ]
+        },
+        "east": {
+          "texture": "#pillow",
+          "tintindex": 0,
+          "uv": [
+            1.75,
+            7.625,
+            6.75,
+            8.375
+          ]
+        },
+        "north": {
+          "texture": "#pillow",
+          "tintindex": 0,
+          "uv": [
+            3.0,
+            7.625,
+            13.0,
+            8.375
+          ]
+        },
+        "south": {
+          "texture": "#pillow",
+          "tintindex": 0,
+          "uv": [
+            3.0,
+            7.625,
+            13.0,
+            8.375
+          ]
+        },
+        "up": {
+          "texture": "#pillow",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#pillow",
+          "tintindex": 0,
+          "uv": [
+            1.75,
+            7.625,
+            6.75,
+            8.375
+          ]
+        }
+      },
+      "from": [
+        3,
+        -3.5,
+        1.75
+      ],
+      "to": [
+        13,
+        -2.75,
+        6.75
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#piping",
+          "tintindex": 1,
+          "uv": [
+            1.75,
+            0.75,
+            14.25,
+            7.75
+          ]
+        },
+        "east": {
+          "texture": "#piping",
+          "tintindex": 1,
+          "uv": [
+            0.75,
+            7.625,
+            7.75,
+            8.375
+          ]
+        },
+        "north": {
+          "texture": "#piping",
+          "tintindex": 1,
+          "uv": [
+            1.75,
+            7.625,
+            14.25,
+            8.375
+          ]
+        },
+        "south": {
+          "texture": "#piping",
+          "tintindex": 1,
+          "uv": [
+            1.75,
+            7.625,
+            14.25,
+            8.375
+          ]
+        },
+        "up": {
+          "texture": "#piping",
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#piping",
+          "tintindex": 1,
+          "uv": [
+            0.75,
+            7.625,
+            7.75,
+            8.375
+          ]
+        }
+      },
+      "from": [
+        1.75,
+        -5.5,
+        0.75
+      ],
+      "to": [
+        14.25,
+        -4.75,
+        7.75
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "reikosfarming:block/down_pillow",
+    "pillow": "reikosfarming:block/down_pillow",
+    "piping": "reikosfarming:block/down_pillow_piping"
+  }
+}

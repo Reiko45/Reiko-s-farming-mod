@@ -19,15 +19,18 @@ import net.minecraft.world.level.Level;
 
 /**
  * The Sewing Table's screen: the main cloth, the trim cloth and the thread on the left, every pattern the table knows in the
- * middle (pick one, like on a stonecutter), and what it sews on the right. Taking it uses up the cloth and thread. Nothing stays
- * on the table when the screen is closed.
+ * middle (pick one, like on a stonecutter), what it sews on the right, and the filling (Goose Down) under it. Taking it uses up
+ * the cloth, thread and any filling it takes. Nothing stays on the table when the screen is closed.
  */
 public class SewingMenu extends AbstractContainerMenu {
     public static final int CLOTH = 0;
     public static final int TRIM = 1;
     public static final int THREAD = 2;
     public static final int RESULT = 3;
-    private static final int INVENTORY_START = 4;
+    /** The filling slot: the menu's slot index (after the result), and its place in the table's own container. */
+    public static final int FILLING = 4;
+    private static final int FILLING_INPUT = 3;
+    private static final int INVENTORY_START = 5;
     private static final int HOTBAR_START = INVENTORY_START + 27;
     private static final int INVENTORY_END = HOTBAR_START + 9;
 
@@ -35,7 +38,7 @@ public class SewingMenu extends AbstractContainerMenu {
     private final Level level;
     private final List<RecipeHolder<SewingRecipe>> recipes;
     private final DataSlot selected = DataSlot.standalone();
-    private final Container input = new SimpleContainer(3) {
+    private final Container input = new SimpleContainer(4) {
         @Override
         public void setChanged() {
             super.setChanged();
@@ -87,6 +90,12 @@ public class SewingMenu extends AbstractContainerMenu {
                 super.onTake(player, stack);
             }
         });
+        addSlot(new Slot(input, FILLING_INPUT, 143, 58) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return isFilling(stack);
+            }
+        });
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
                 addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18));
@@ -111,7 +120,7 @@ public class SewingMenu extends AbstractContainerMenu {
 
     /** What's on the table now. */
     public SewingRecipe.Input currentInput() {
-        return new SewingRecipe.Input(input.getItem(CLOTH), input.getItem(TRIM), input.getItem(THREAD));
+        return new SewingRecipe.Input(input.getItem(CLOTH), input.getItem(TRIM), input.getItem(THREAD), input.getItem(FILLING_INPUT));
     }
 
     /** Whether there's enough on the table to sew pattern {@code index}. */
@@ -130,6 +139,10 @@ public class SewingMenu extends AbstractContainerMenu {
 
     public boolean isThread(ItemStack stack) {
         return !stack.isEmpty() && recipes.stream().anyMatch(holder -> holder.value().thread().test(stack));
+    }
+
+    public boolean isFilling(ItemStack stack) {
+        return !stack.isEmpty() && recipes.stream().anyMatch(holder -> holder.value().takesFilling() && holder.value().filling().test(stack));
     }
 
     private boolean isValid(int index) {
@@ -182,6 +195,9 @@ public class SewingMenu extends AbstractContainerMenu {
         if (recipe.threadCount() > 0) {
             input.removeItem(THREAD, recipe.threadCount());
         }
+        if (recipe.fillingFromSlot(now)) {
+            input.removeItem(FILLING_INPUT, recipe.fillingCount());
+        }
         access.execute((level, pos) -> {
             long time = level.getGameTime();
             if (lastSoundTime != time) {
@@ -211,8 +227,12 @@ public class SewingMenu extends AbstractContainerMenu {
                 return ItemStack.EMPTY;
             }
             slot.onQuickCraft(stack, original);
-        } else if (index < RESULT) {
+        } else if (index < INVENTORY_START) {
             if (!moveItemStackTo(stack, INVENTORY_START, INVENTORY_END, false)) {
+                return ItemStack.EMPTY;
+            }
+        } else if (isFilling(stack) && !isCloth(stack) && !isThread(stack)) {
+            if (!moveItemStackTo(stack, FILLING, FILLING + 1, false)) {
                 return ItemStack.EMPTY;
             }
         } else if (isThread(stack) && !isCloth(stack)) {

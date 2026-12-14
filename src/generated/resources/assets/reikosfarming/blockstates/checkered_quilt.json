@@ -1,48 +1,93 @@
 {
   "variants": {
-    "facing=east,part=folded": {
+    "facing=east,part=folded,pillow=false": {
       "model": "reikosfarming:block/checkered_quilt_folded",
       "y": 90
     },
-    "facing=east,part=foot": {
+    "facing=east,part=folded,pillow=true": {
+      "model": "reikosfarming:block/checkered_quilt_folded",
+      "y": 90
+    },
+    "facing=east,part=foot,pillow=false": {
       "model": "reikosfarming:block/checkered_quilt_foot",
       "y": 90
     },
-    "facing=east,part=head": {
+    "facing=east,part=foot,pillow=true": {
+      "model": "reikosfarming:block/checkered_quilt_foot",
+      "y": 90
+    },
+    "facing=east,part=head,pillow=false": {
       "model": "reikosfarming:block/checkered_quilt_head",
       "y": 90
     },
-    "facing=north,part=folded": {
+    "facing=east,part=head,pillow=true": {
+      "model": "reikosfarming:block/checkered_quilt_head_pillow",
+      "y": 90
+    },
+    "facing=north,part=folded,pillow=false": {
       "model": "reikosfarming:block/checkered_quilt_folded"
     },
-    "facing=north,part=foot": {
+    "facing=north,part=folded,pillow=true": {
+      "model": "reikosfarming:block/checkered_quilt_folded"
+    },
+    "facing=north,part=foot,pillow=false": {
       "model": "reikosfarming:block/checkered_quilt_foot"
     },
-    "facing=north,part=head": {
+    "facing=north,part=foot,pillow=true": {
+      "model": "reikosfarming:block/checkered_quilt_foot"
+    },
+    "facing=north,part=head,pillow=false": {
       "model": "reikosfarming:block/checkered_quilt_head"
     },
-    "facing=south,part=folded": {
+    "facing=north,part=head,pillow=true": {
+      "model": "reikosfarming:block/checkered_quilt_head_pillow"
+    },
+    "facing=south,part=folded,pillow=false": {
       "model": "reikosfarming:block/checkered_quilt_folded",
       "y": 180
     },
-    "facing=south,part=foot": {
+    "facing=south,part=folded,pillow=true": {
+      "model": "reikosfarming:block/checkered_quilt_folded",
+      "y": 180
+    },
+    "facing=south,part=foot,pillow=false": {
       "model": "reikosfarming:block/checkered_quilt_foot",
       "y": 180
     },
-    "facing=south,part=head": {
+    "facing=south,part=foot,pillow=true": {
+      "model": "reikosfarming:block/checkered_quilt_foot",
+      "y": 180
+    },
+    "facing=south,part=head,pillow=false": {
       "model": "reikosfarming:block/checkered_quilt_head",
       "y": 180
     },
-    "facing=west,part=folded": {
+    "facing=south,part=head,pillow=true": {
+      "model": "reikosfarming:block/checkered_quilt_head_pillow",
+      "y": 180
+    },
+    "facing=west,part=folded,pillow=false": {
       "model": "reikosfarming:block/checkered_quilt_folded",
       "y": 270
     },
-    "facing=west,part=foot": {
+    "facing=west,part=folded,pillow=true": {
+      "model": "reikosfarming:block/checkered_quilt_folded",
+      "y": 270
+    },
+    "facing=west,part=foot,pillow=false": {
       "model": "reikosfarming:block/checkered_quilt_foot",
       "y": 270
     },
-    "facing=west,part=head": {
+    "facing=west,part=foot,pillow=true": {
+      "model": "reikosfarming:block/checkered_quilt_foot",
+      "y": 270
+    },
+    "facing=west,part=head,pillow=false": {
       "model": "reikosfarming:block/checkered_quilt_head",
+      "y": 270
+    },
+    "facing=west,part=head,pillow=true": {
+      "model": "reikosfarming:block/checkered_quilt_head_pillow",
       "y": 270
     }
   }

@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.sewing;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Optional;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
@@ -10,6 +11,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -37,42 +39,87 @@ import net.minecraft.world.level.Level;
  * }
  * }</pre>
  *
+ * <p>A recipe can also take a filling from the table's filling slot: {@code filling_count} of {@code filling} (Goose Down, for a
+ * Down Pillow). With {@code "filling_optional": true} it sews without one too, and comes out {@link Sewing#DOWN_FILLED down-filled}
+ * when there's enough in the slot (a quilt, with or without down).
+ *
  * <p>The table lists every sewing recipe as a pattern to pick, in the order of their ids. They stay out of the recipe book.
  */
-public record SewingRecipe(Ingredient cloth, int clothCount, int trimCount, Ingredient thread, int threadCount, ItemStack result)
-        implements Recipe<SewingRecipe.Input> {
+public record SewingRecipe(Ingredient cloth, int clothCount, int trimCount, Ingredient thread, int threadCount, ItemStack result,
+        Ingredient filling, int fillingCount, boolean fillingOptional) implements Recipe<SewingRecipe.Input> {
     public static final MapCodec<SewingRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Ingredient.CODEC_NONEMPTY.fieldOf("cloth").forGetter(SewingRecipe::cloth),
             Codec.intRange(1, 64).optionalFieldOf("cloth_count", 1).forGetter(SewingRecipe::clothCount),
             Codec.intRange(0, 64).optionalFieldOf("trim_count", 0).forGetter(SewingRecipe::trimCount),
             Ingredient.CODEC_NONEMPTY.fieldOf("thread").forGetter(SewingRecipe::thread),
             Codec.intRange(0, 64).optionalFieldOf("thread_count", 1).forGetter(SewingRecipe::threadCount),
-            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(SewingRecipe::result)
-    ).apply(instance, SewingRecipe::new));
-    public static final StreamCodec<RegistryFriendlyByteBuf, SewingRecipe> STREAM_CODEC = StreamCodec.composite(
-            Ingredient.CONTENTS_STREAM_CODEC, SewingRecipe::cloth,
-            ByteBufCodecs.VAR_INT, SewingRecipe::clothCount,
-            ByteBufCodecs.VAR_INT, SewingRecipe::trimCount,
-            Ingredient.CONTENTS_STREAM_CODEC, SewingRecipe::thread,
-            ByteBufCodecs.VAR_INT, SewingRecipe::threadCount,
-            ItemStack.STREAM_CODEC, SewingRecipe::result,
-            SewingRecipe::new);
+            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(SewingRecipe::result),
+            Ingredient.CODEC_NONEMPTY.optionalFieldOf("filling").forGetter(recipe -> recipe.filling().isEmpty()
+                    ? Optional.empty() : Optional.of(recipe.filling())),
+            Codec.intRange(0, 64).optionalFieldOf("filling_count", 0).forGetter(SewingRecipe::fillingCount),
+            Codec.BOOL.optionalFieldOf("filling_optional", false).forGetter(SewingRecipe::fillingOptional)
+    ).apply(instance, (cloth, clothCount, trimCount, thread, threadCount, result, filling, fillingCount, fillingOptional) ->
+            new SewingRecipe(cloth, clothCount, trimCount, thread, threadCount, result, filling.orElse(Ingredient.EMPTY),
+                    filling.isPresent() ? fillingCount : 0, fillingOptional)));
+    public static final StreamCodec<RegistryFriendlyByteBuf, SewingRecipe> STREAM_CODEC = StreamCodec.of(
+            (buffer, recipe) -> {
+                Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, recipe.cloth());
+                ByteBufCodecs.VAR_INT.encode(buffer, recipe.clothCount());
+                ByteBufCodecs.VAR_INT.encode(buffer, recipe.trimCount());
+                Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, recipe.thread());
+                ByteBufCodecs.VAR_INT.encode(buffer, recipe.threadCount());
+                ItemStack.STREAM_CODEC.encode(buffer, recipe.result());
+                Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, recipe.filling());
+                ByteBufCodecs.VAR_INT.encode(buffer, recipe.fillingCount());
+                ByteBufCodecs.BOOL.encode(buffer, recipe.fillingOptional());
+            },
+            buffer -> new SewingRecipe(
+                    Ingredient.CONTENTS_STREAM_CODEC.decode(buffer),
+                    ByteBufCodecs.VAR_INT.decode(buffer),
+                    ByteBufCodecs.VAR_INT.decode(buffer),
+                    Ingredient.CONTENTS_STREAM_CODEC.decode(buffer),
+                    ByteBufCodecs.VAR_INT.decode(buffer),
+                    ItemStack.STREAM_CODEC.decode(buffer),
+                    Ingredient.CONTENTS_STREAM_CODEC.decode(buffer),
+                    ByteBufCodecs.VAR_INT.decode(buffer),
+                    ByteBufCodecs.BOOL.decode(buffer)));
 
-    /** What's on the table: the main cloth, the trim cloth and the thread (any may be empty). */
-    public record Input(ItemStack cloth, ItemStack trim, ItemStack thread) implements RecipeInput {
+    /** Something sewn with no filling. */
+    public SewingRecipe(Ingredient cloth, int clothCount, int trimCount, Ingredient thread, int threadCount, ItemStack result) {
+        this(cloth, clothCount, trimCount, thread, threadCount, result, Ingredient.EMPTY, 0, false);
+    }
+
+    /** What's on the table: the main cloth, the trim cloth, the thread and the filling (any may be empty). */
+    public record Input(ItemStack cloth, ItemStack trim, ItemStack thread, ItemStack filling) implements RecipeInput {
+        /** Cloth, trim and thread, and nothing in the filling slot. */
+        public Input(ItemStack cloth, ItemStack trim, ItemStack thread) {
+            this(cloth, trim, thread, ItemStack.EMPTY);
+        }
+
         @Override
         public ItemStack getItem(int index) {
             return switch (index) {
                 case 0 -> cloth;
                 case 1 -> trim;
-                default -> thread;
+                case 2 -> thread;
+                default -> filling;
             };
         }
 
         @Override
         public int size() {
-            return 3;
+            return 4;
         }
+    }
+
+    /** Whether this takes a filling at all, needed or not. */
+    public boolean takesFilling() {
+        return fillingCount > 0 && !filling.isEmpty();
+    }
+
+    /** Whether the filling slot holds enough of the filling this takes, so that it goes in. */
+    public boolean fillingFromSlot(Input input) {
+        return takesFilling() && !input.filling().isEmpty() && filling.test(input.filling()) && input.filling().getCount() >= fillingCount;
     }
 
     /** Whether the trim comes from the trim slot: it holds enough of a cloth this takes. */
@@ -88,7 +135,8 @@ public record SewingRecipe(Ingredient cloth, int clothCount, int trimCount, Ingr
     @Override
     public boolean matches(Input input, Level level) {
         return !input.cloth().isEmpty() && cloth.test(input.cloth()) && input.cloth().getCount() >= clothNeeded(input)
-                && (threadCount == 0 || !input.thread().isEmpty() && thread.test(input.thread()) && input.thread().getCount() >= threadCount);
+                && (threadCount == 0 || !input.thread().isEmpty() && thread.test(input.thread()) && input.thread().getCount() >= threadCount)
+                && (!takesFilling() || fillingOptional || fillingFromSlot(input));
     }
 
     @Override
@@ -102,6 +150,10 @@ public record SewingRecipe(Ingredient cloth, int clothCount, int trimCount, Ingr
      */
     public ItemStack colored(Input input) {
         ItemStack stack = result.copy();
+        if (fillingOptional && fillingFromSlot(input)) {
+            // Filled with down, though it could have been sewn without.
+            stack.set(Sewing.DOWN_FILLED.get(), Unit.INSTANCE);
+        }
         if (input.cloth().isEmpty() || !cloth.test(input.cloth())) {
             return stack;
         }
@@ -130,7 +182,7 @@ public record SewingRecipe(Ingredient cloth, int clothCount, int trimCount, Ingr
 
     @Override
     public NonNullList<Ingredient> getIngredients() {
-        return NonNullList.of(Ingredient.EMPTY, cloth, thread);
+        return takesFilling() ? NonNullList.of(Ingredient.EMPTY, cloth, thread, filling) : NonNullList.of(Ingredient.EMPTY, cloth, thread);
     }
 
     @Override

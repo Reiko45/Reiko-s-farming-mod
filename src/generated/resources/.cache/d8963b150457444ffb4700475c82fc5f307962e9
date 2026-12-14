@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T04:23:06.122797579	Item Models: reikosfarming
+// 1.21.1	2026-12-14T04:27:47.807949713	Item Models: reikosfarming
 77b0d952b9e37523ab2c17a1009c01ad9a702051 assets/reikosfarming/models/item/abbey_yeast.json
 2c0e070912a7d1dc9b93a7010684f13d27601c3a assets/reikosfarming/models/item/absinthe.json
 d91b605b02723cdc58893d8a5541ba3a4482b38c assets/reikosfarming/models/item/absinthe_drip.json
@@ -38,6 +38,10 @@ addf7585898469f75fe2746f477745746480f1c9 assets/reikosfarming/models/item/bamboo
 4520cc9aadf8637d1afa0e999d90df4bf19fe8f2 assets/reikosfarming/models/item/banana_wine.json
 42b7cded941ab7f633fbc53a9aff46db37d7418b assets/reikosfarming/models/item/batter.json
 5c2d829548d95799f809a8940a395f79eb26e2bc assets/reikosfarming/models/item/bee_queen.json
+2719e95100aec6a7672d84a292ad7ab51e7cba40 assets/reikosfarming/models/item/bee_smoker.json
+8f664649feb6e4de72ec95ed75989eac25b30ee8 assets/reikosfarming/models/item/beekeeper_jacket.json
+c1e4cc0bee48660c68ff762851aa87c600d79c20 assets/reikosfarming/models/item/beekeeper_trousers.json
+8562ab3e48796a6b9c4e9d317c0b51455f34e6d2 assets/reikosfarming/models/item/beekeeper_veil.json
 c1d352c13b338eabadb3638022c819dd7c4f3406 assets/reikosfarming/models/item/beeswax.json
 e710107d9f126b1afe376f95551ffac6ac70050d assets/reikosfarming/models/item/beeswax_candle.json
 7649acf16858400374d9ee64f4a149e8d0ebe880 assets/reikosfarming/models/item/berry_cobbler.json
@@ -149,6 +153,7 @@ e357a6ab0173a1c93a04c39f5d3f2156bbb7afa9 assets/reikosfarming/models/item/delphi
 4e625e98b7d32c49fd1ecd1bd7f9791b96e075c2 assets/reikosfarming/models/item/diamond_sickle.json
 80b41d7ab217b6ac397ea1a54e69673b3c6ed5d9 assets/reikosfarming/models/item/distillers_yeast.json
 534821f7e57c8299ba404d2cad419e92530b8e13 assets/reikosfarming/models/item/dough.json
+a4b60385bda5df84fe0de447b8dcfab6489162d7 assets/reikosfarming/models/item/down_pillow.json
 94449be859aab3de3b6765cf6b568256c066d6cc assets/reikosfarming/models/item/dragonfruit_wine.json
 dd48cd77120cae0a24a2f5312b584a54c8c99fef assets/reikosfarming/models/item/dried_chamomile.json
 4fbad0a6722c836ba5792f3eba1611f27eef4c1d assets/reikosfarming/models/item/dried_corn.json
@@ -218,6 +223,9 @@ b9b860a84b2139449e88ecc952f0077de49c1286 assets/reikosfarming/models/item/goat_m
 a4ee595eb6dc66200595cd4d70ab4971eecd12f6 assets/reikosfarming/models/item/goat_milk_bucket.json
 1539bccb460b2c37ce99c2d0cf6a987e91ee6294 assets/reikosfarming/models/item/golden_scythe.json
 136963297762b834f8164a45dcd9986f1422a3a1 assets/reikosfarming/models/item/golden_sickle.json
+aa22df8eb6745aebe8cbad79050fa9a5c26edfa1 assets/reikosfarming/models/item/goose_down.json
+dd0920b7dc3cb816c45822b8fc2804bb34b02958 assets/reikosfarming/models/item/goose_egg.json
+63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/reikosfarming/models/item/goose_spawn_egg.json
 c12f10ce2fae426f9b916fe061650c0f820cad4b assets/reikosfarming/models/item/gooseberry_wine.json
 2037bdd5f83f80f5d17afc7ddef70cc38ee465c0 assets/reikosfarming/models/item/grain_mash.json
 e34ec1312fcaf37bc0946917678475df9a6bed2d assets/reikosfarming/models/item/granola_bar.json
@@ -409,6 +417,7 @@ f8963a4e7e4623138ae126599c3b8d728577a17a assets/reikosfarming/models/item/raw_ba
 4e590aec6f774f3434a52de36003f77ba31474c8 assets/reikosfarming/models/item/raw_carp.json
 58424ccdd723f5269eb86aac82549a30409a1d73 assets/reikosfarming/models/item/raw_crayfish.json
 6e7f23bc985ddd32df30f7f9c48ba8366813d598 assets/reikosfarming/models/item/raw_duck.json
+a5fab3e5f4744f40722cabff002db1c2a60484aa assets/reikosfarming/models/item/raw_goose.json
 478d747fc53d79ca975dd7853fc7765154af7a65 assets/reikosfarming/models/item/raw_lamb_chop.json
 959535034d81ee2f6a7f83694a3ba0861483652a assets/reikosfarming/models/item/raw_ribeye.json
 3f2567cc88cc32aeb425d3bcd3e926213babf76f assets/reikosfarming/models/item/raw_ribs.json
@@ -420,6 +429,7 @@ b317e92f93646be5dbec3224f31ce715bb688aa8 assets/reikosfarming/models/item/red_wi
 1c4c7b47edfdb1e59a72a7172820028b5c8ab841 assets/reikosfarming/models/item/rice.json
 0d63ca3cafee1cf9e45d810e899d85d80ec63f84 assets/reikosfarming/models/item/rice_wine.json
 5d86c16894d51ef4c8a1aa4722d7cd79a0c145ba assets/reikosfarming/models/item/roast_duck.json
+5c7bdcc2822a5c34e37fae5b839af6dc8a977ec4 assets/reikosfarming/models/item/roast_goose.json
 b5a44e8f2d8c9bb3e95fcd14bb1c5d0ca4159784 assets/reikosfarming/models/item/roast_ribs.json
 ba18de4450f15253155a2303bb6441711ada4ee8 assets/reikosfarming/models/item/roast_turkey.json
 3bdc34e9c1861cd59488cf95973853c7935461a7 assets/reikosfarming/models/item/roasted_agave.json

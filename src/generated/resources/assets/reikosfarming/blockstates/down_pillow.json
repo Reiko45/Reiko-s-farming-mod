@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,part=bed": {
+      "model": "reikosfarming:block/down_pillow_bed",
+      "y": 90
+    },
+    "facing=east,part=floor": {
+      "model": "reikosfarming:block/down_pillow_floor",
+      "y": 90
+    },
+    "facing=north,part=bed": {
+      "model": "reikosfarming:block/down_pillow_bed"
+    },
+    "facing=north,part=floor": {
+      "model": "reikosfarming:block/down_pillow_floor"
+    },
+    "facing=south,part=bed": {
+      "model": "reikosfarming:block/down_pillow_bed",
+      "y": 180
+    },
+    "facing=south,part=floor": {
+      "model": "reikosfarming:block/down_pillow_floor",
+      "y": 180
+    },
+    "facing=west,part=bed": {
+      "model": "reikosfarming:block/down_pillow_bed",
+      "y": 270
+    },
+    "facing=west,part=floor": {
+      "model": "reikosfarming:block/down_pillow_floor",
+      "y": 270
+    }
+  }
+}

@@ -48,6 +48,46 @@
       "reikosfarming:entity/turkey/death"
     ]
   },
+  "entity.goose.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.goose.ambient",
+    "sounds": [
+      "reikosfarming:entity/goose/honk1",
+      "reikosfarming:entity/goose/honk2",
+      "reikosfarming:entity/goose/honk3"
+    ]
+  },
+  "entity.goose.alarm": {
+    "subtitle": "subtitles.reikosfarming.entity.goose.alarm",
+    "sounds": [
+      "reikosfarming:entity/goose/alarm1",
+      "reikosfarming:entity/goose/alarm2"
+    ]
+  },
+  "entity.goose.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.goose.hiss",
+    "sounds": [
+      "reikosfarming:entity/goose/hiss"
+    ]
+  },
+  "entity.goose.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.goose.hurt",
+    "sounds": [
+      "reikosfarming:entity/goose/hurt1",
+      "reikosfarming:entity/goose/hurt2"
+    ]
+  },
+  "entity.goose.death": {
+    "subtitle": "subtitles.reikosfarming.entity.goose.death",
+    "sounds": [
+      "reikosfarming:entity/goose/death"
+    ]
+  },
+  "item.bee_smoker.puff": {
+    "subtitle": "subtitles.reikosfarming.item.bee_smoker.puff",
+    "sounds": [
+      "reikosfarming:item/bee_smoker/puff"
+    ]
+  },
   "entity.mouse.ambient": {
     "subtitle": "subtitles.reikosfarming.entity.mouse.ambient",
     "sounds": [

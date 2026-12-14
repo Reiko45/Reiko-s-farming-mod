@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reikosfarming:item/down_pillow",
+    "layer1": "reikosfarming:item/down_pillow_overlay"
+  }
+}

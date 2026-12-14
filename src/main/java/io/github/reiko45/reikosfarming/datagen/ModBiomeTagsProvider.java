@@ -46,6 +46,9 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // Wild turkeys live in open woods and the meadows and plains at their edges.
         tag(Turkeys.SPAWNS_IN).add(Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST,
                 Biomes.DARK_FOREST, Biomes.MEADOW, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+        // Wild geese graze by rivers and on the plains, meadows and swamps round about.
+        tag(io.github.reiko45.reikosfarming.goose.Geese.SPAWNS_IN).addTag(BiomeTags.IS_RIVER)
+                .add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW, Biomes.SWAMP);
         // Tea grows wild on the misty slopes of cherry groves and meadows, and in bamboo jungles; coffee in every jungle.
         tag(TeaAndCoffee.HAS_WILD_TEA_BUSHES).add(Biomes.CHERRY_GROVE, Biomes.MEADOW, Biomes.BAMBOO_JUNGLE);
         tag(TeaAndCoffee.HAS_WILD_COFFEE_BUSHES).addTag(BiomeTags.IS_JUNGLE);
