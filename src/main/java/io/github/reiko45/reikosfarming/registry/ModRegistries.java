@@ -89,6 +89,7 @@ import io.github.reiko45.reikosfarming.winery.Winery;
 import io.github.reiko45.reikosfarming.drill.SeedDrills;
 import io.github.reiko45.reikosfarming.cart.Wheelbarrows;
 import io.github.reiko45.reikosfarming.tractor.FrontLoaders;
+import io.github.reiko45.reikosfarming.tractor.SnowPlows;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -97,6 +98,7 @@ import io.github.reiko45.reikosfarming.item.FertilizerItem;
 import io.github.reiko45.reikosfarming.item.ProduceCrateItem;
 import io.github.reiko45.reikosfarming.item.SeedBagItem;
 import io.github.reiko45.reikosfarming.item.SickleItem;
+import io.github.reiko45.reikosfarming.scythe.Scythes;
 import io.github.reiko45.reikosfarming.item.WateringCanItem;
 import io.github.reiko45.reikosfarming.mushroom.MushroomFarm;
 import io.github.reiko45.reikosfarming.mushroomlog.LogMushrooms;
@@ -702,6 +704,10 @@ public final class ModRegistries {
         items.addAll(Peanuts.CROPS);
         items.addAll(Sunflowers.GOODS);
         items.addAll(Peanuts.GOODS);
+        // The scythes right after the sickles, and the Snow Plow right after the Front Loader, the other tool for the tractor's
+        // nose.
+        items.addAll(items.indexOf(NETHERITE_SICKLE) + 1, Scythes.ALL);
+        items.add(items.indexOf(FrontLoaders.ITEM) + 1, SnowPlows.ITEM);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -796,6 +802,8 @@ public final class ModRegistries {
         LogMushrooms.register(modEventBus);
         Sunflowers.register(modEventBus);
         Peanuts.register(modEventBus);
+        Scythes.register(modEventBus);
+        SnowPlows.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

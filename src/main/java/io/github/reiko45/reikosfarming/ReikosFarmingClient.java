@@ -33,6 +33,7 @@ import io.github.reiko45.reikosfarming.pantry.Pantry;
 import io.github.reiko45.reikosfarming.client.IceHouseClient;
 import io.github.reiko45.reikosfarming.client.DrinksClient;
 import io.github.reiko45.reikosfarming.client.DrinkwareClient;
+import io.github.reiko45.reikosfarming.client.ScytheClient;
 import io.github.reiko45.reikosfarming.client.DyeVatRenderer;
 import io.github.reiko45.reikosfarming.dyeing.DyeVatBlock;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
@@ -189,6 +190,8 @@ public final class ReikosFarmingClient {
         DrinksClient.register(modEventBus);
         // Glasses standing on tables, and full glasses tinted the colour of their drink.
         DrinkwareClient.register(modEventBus);
+        // A scythe held in both hands, and wound back for a sweep.
+        ScytheClient.register(modEventBus);
 
         // The name of the horse that lives at a Horse Stall, on its name plate.
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->

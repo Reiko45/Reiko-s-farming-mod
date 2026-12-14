@@ -237,6 +237,9 @@ public final class AlmanacBook {
         // Oil Press, which presses them both.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.mushroom_spores")) + 1, Component.translatable(KEY + "tools.mushroom_logs"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.oil_press")) + 1, Component.translatable(KEY + "tools.sunflowers_peanuts"));
+        // The scythes right after the sickles, and the tractor's Snow Plow right after the Front Loader, the other tool for its nose.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.sickles")) + 1, Component.translatable(KEY + "tools.scythes"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.front_loader")) + 1, Component.translatable(KEY + "tools.snow_plow"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

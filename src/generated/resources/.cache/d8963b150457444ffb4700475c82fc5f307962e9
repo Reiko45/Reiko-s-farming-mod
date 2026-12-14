@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T23:26:01.949348835	Item Models: reikosfarming
+// 1.21.1	2026-12-14T00:34:32.513230201	Item Models: reikosfarming
 77b0d952b9e37523ab2c17a1009c01ad9a702051 assets/reikosfarming/models/item/abbey_yeast.json
 2c0e070912a7d1dc9b93a7010684f13d27601c3a assets/reikosfarming/models/item/absinthe.json
 d91b605b02723cdc58893d8a5541ba3a4482b38c assets/reikosfarming/models/item/absinthe_drip.json
@@ -110,6 +110,7 @@ c0aeefeb64baa8bfe978312466fd4c5aee54cdf8 assets/reikosfarming/models/item/crop_s
 ee5f399ce13bcf6116b95c6906a05717561a2e6d assets/reikosfarming/models/item/dark_wort_bucket.json
 832adbe7d33c69101fa042798bb8df98a5f34232 assets/reikosfarming/models/item/date_wine.json
 ea7b515e4b2367a3dc939b39fccccf03d5e91947 assets/reikosfarming/models/item/death_in_the_afternoon.json
+25ec07fee925a9d8d0ffd15ac870c71fad71a062 assets/reikosfarming/models/item/diamond_scythe.json
 4e625e98b7d32c49fd1ecd1bd7f9791b96e075c2 assets/reikosfarming/models/item/diamond_sickle.json
 80b41d7ab217b6ac397ea1a54e69673b3c6ed5d9 assets/reikosfarming/models/item/distillers_yeast.json
 534821f7e57c8299ba404d2cad419e92530b8e13 assets/reikosfarming/models/item/dough.json
@@ -166,6 +167,7 @@ eafa798e938bd4eec34f001251e4416bf28a93e5 assets/reikosfarming/models/item/glowro
 f8098c359fc25eb0ece0f2a3933a045877f17bf0 assets/reikosfarming/models/item/goat_cheese.json
 b9b860a84b2139449e88ecc952f0077de49c1286 assets/reikosfarming/models/item/goat_milk_bottle.json
 a4ee595eb6dc66200595cd4d70ab4971eecd12f6 assets/reikosfarming/models/item/goat_milk_bucket.json
+1539bccb460b2c37ce99c2d0cf6a987e91ee6294 assets/reikosfarming/models/item/golden_scythe.json
 136963297762b834f8164a45dcd9986f1422a3a1 assets/reikosfarming/models/item/golden_sickle.json
 c12f10ce2fae426f9b916fe061650c0f820cad4b assets/reikosfarming/models/item/gooseberry_wine.json
 2037bdd5f83f80f5d17afc7ddef70cc38ee465c0 assets/reikosfarming/models/item/grain_mash.json
@@ -206,6 +208,7 @@ c0c2f426d155b6ee7f230008ff4d2a4f53b56503 assets/reikosfarming/models/item/huckle
 6611f546991207b532286d3f077a6be458a95ce5 assets/reikosfarming/models/item/ice_saw.json
 8c72f8036bfb890bf7d6f14767463d5fc2725239 assets/reikosfarming/models/item/indigo_leaves.json
 500476190fc2bc09b5440ef92d4585161d5e0051 assets/reikosfarming/models/item/indigo_seeds.json
+a6c72fe9e22cd84a7e5829da8c2859228ae61c13 assets/reikosfarming/models/item/iron_scythe.json
 20c36430b46c7c8634c33f0f21d616a3af8dcdf8 assets/reikosfarming/models/item/iron_sickle.json
 1c1310f466ee955e6f1668bdef29699e7eccc89f assets/reikosfarming/models/item/jackfruit_wine.json
 e19e48db33647f5f67f5a32747522af8f3f9983f assets/reikosfarming/models/item/jam_sandwich.json
@@ -270,6 +273,7 @@ d651d5bc2d97b52778da47593c135d188e610537 assets/reikosfarming/models/item/mulber
 ee248b4f777d063d1c910091fb59968a5bb00f64 assets/reikosfarming/models/item/mulled_wine.json
 8e2125d8d4a4bd6ee1122228813d50a3fcf64dc5 assets/reikosfarming/models/item/mushroom_stir_fry.json
 d41a0012f9ae0816cfa1da97e7bb01d421f58e94 assets/reikosfarming/models/item/negroni.json
+67301a40d4007210c2a5588e923167776126f897 assets/reikosfarming/models/item/netherite_scythe.json
 15b326b9ce690a847e3c033b42d198267ab47128 assets/reikosfarming/models/item/netherite_sickle.json
 b9801abbcde8b5d6ef904e569fc4024159448680 assets/reikosfarming/models/item/noodles.json
 6e834f3b899d0c26a2d3279fb56ad817fc3824a6 assets/reikosfarming/models/item/oil_cake.json
@@ -363,6 +367,7 @@ c3383770063b461d914c84e6014187374cc38449 assets/reikosfarming/models/item/smoked
 793fba982c062c4c36cc8ff713e43029799e2c52 assets/reikosfarming/models/item/smoked_rabbit.json
 0de25164c102b0e60559f60662a83a6ef6e6c461 assets/reikosfarming/models/item/smoked_salmon.json
 ca3dcc9e162a672c2c8b4ef9e5b554dd3bb8e087 assets/reikosfarming/models/item/snakebite.json
+003834f36c38ee9f6834c310e29b6c3f387048f4 assets/reikosfarming/models/item/snow_plow.json
 1fb56fe8a6796bec02a5654c2ced8b6d8ef93b4a assets/reikosfarming/models/item/soju.json
 b408803773827aaa64a26211c986482b950c1fb8 assets/reikosfarming/models/item/somaek.json
 115f5b20ee154c56b3656d197c43efd52ab4ec5c assets/reikosfarming/models/item/sorghum.json

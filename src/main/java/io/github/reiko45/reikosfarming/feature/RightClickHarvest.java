@@ -12,6 +12,7 @@ import io.github.reiko45.reikosfarming.item.SickleItem;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.mushroom.SporeJarItem;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
+import io.github.reiko45.reikosfarming.scythe.ScytheItem;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import java.util.List;
 import java.util.function.Consumer;
@@ -57,6 +58,9 @@ public final class RightClickHarvest {
         Player player = event.getEntity();
         if (player.getMainHandItem().getItem() instanceof SickleItem) {
             return; // the sickle harvests a whole area itself
+        }
+        if (player.getMainHandItem().getItem() instanceof ScytheItem) {
+            return; // the scythe is swung back with right-click, and sweeps a whole swath when let go
         }
         if (player.getMainHandItem().getItem() instanceof SporeJarItem) {
             return; // the jar collects spores from ripe mushrooms instead of picking them

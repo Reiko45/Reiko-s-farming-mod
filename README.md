@@ -50,6 +50,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   compat/HarvestCraftTagFixes.java  registers the HarvestCraft Tag Fixes data pack
   feature/RightClickHarvest.java  right-click harvesting
   item/SickleItem.java        the sickles (all four tiers)
+  scythe/                     the scythes (all four tiers): the two-handed sweep, and what it mows
   item/WateringCanItem.java   the watering can
   block/SprinklerBlock.java   the sprinkler
   block/RainCollectorBlock.java, RainCollectorBlockEntity.java  the rain collector (a water tank)
@@ -213,6 +214,36 @@ if that is switched off.
 - Each reach can be changed in `config/reikosfarming-common.toml` (`ironSickleRadius`,
   `goldenSickleRadius`, `diamondSickleRadius`, `netheriteSickleRadius`): 1 = 3×3, 2 = 5×5,
   3 = 7×7, 4 = 9×9.
+
+### Scythes
+
+A long blade on a two-handed snath, for mowing a meadow or cutting a field of grain in wide
+sweeps. **Hold right-click** to swing it back (half a second), then **let go** to sweep it round
+in a **half circle in front of you**, out to its reach. It works on the level you stand on and
+one block up or down, so it follows a slope.
+
+- It **mows** grass, tall grass, ferns and dead bushes (block tag `reikosfarming:scythe_cuts`),
+  which drop what they would if you broke them (wheat seeds now and then).
+- It **harvests and replants ripe grain** (block tag `reikosfarming:scythe_crops`): wheat, rice
+  and sorghum, and with HarvestCraft 2 its barley, oats, rye, rice, sorghum, millet, quinoa,
+  amaranth and alfalfa. Unripe grain, flowers, saplings and other crops are left standing: the
+  sickles are for picking a patch of anything.
+- It takes **both hands**: it only swings from the main hand, with the **off hand empty**. In the
+  hands it's a full-size scythe (model `item/scythe_in_hand`: snath, two nibs and the blade, drawn
+  from the item's own texture), held with both hands and its blade down on the ground in front;
+  winding up swings it back to the side. In the inventory it keeps its flat icon.
+- One sweep that cuts anything costs one durability. Enchantments as for the sickles (Unbreaking,
+  Mending, and Fortune for more seeds and grain); gold enchants best and piglins like it.
+
+| Scythe | Reach | Durability | Recipe |
+| --- | --- | --- | --- |
+| Iron | 2 blocks | 250 | three iron ingots over two sticks (`MMM` / `  S` / ` S `) |
+| Golden | 3 blocks | 32 | same shape with gold ingots |
+| Diamond | 3 blocks | 1561 | same shape with diamonds |
+| Netherite | 4 blocks | 2031, survives lava | Diamond Scythe + netherite ingot + upgrade template at a smithing table |
+
+- Each reach can be changed in `config/reikosfarming-common.toml` (`ironScytheReach`,
+  `goldenScytheReach`, `diamondScytheReach`, `netheriteScytheReach`), from 1 to 6 blocks.
 
 ### Watering Can
 
@@ -1822,6 +1853,26 @@ Farm Tractor with it; sneak-right-click the bucket or hit it to take it off. It 
 - **Right-click the bucket** to see what's in it and take things out by hand.
 - Recipe: iron ingots at the top corners, pistons below them, and an iron ingot, a cauldron and an
   iron ingot (`I I` / `P P` / `ICI`), unlocked by a plow or a Front Tank.
+
+### Farm Tractor Snow Plow
+
+An orange blade three blocks wide on a push frame bolted to the tractor's nose, set at an angle so
+the snow it pushes slides off one end. It goes where the Front Loader goes, so a tractor takes one
+or the other (a Front Tank still fits with it). Fit it like the other upgrades: right-click a Farm
+Tractor with it; sneak-right-click the blade or hit it to take it off.
+
+- From the seat, **B** (the Front Loader's key, or the one you choose under Controls) lowers and
+  raises the blade. With it **down**, driving forward pushes **fallen snow and powder snow** off a
+  strip three blocks wide (at the wheels and a block above, and a drift deep enough to drive on
+  top of) into a **bank** beside the strip, up to two blocks high. Where the bank's full or can't
+  go (a wall, water) the blade pushes the snow along until there's room. It never touches anything
+  but snow (block tag `reikosfarming:snow_plow_clears`); snow blocks you've built are left alone.
+- It throws to the **right**; **right-click the blade** to angle it to throw to the **left**
+  (and back), to keep a road's bank on its verge whichever way you drive.
+- Snow on a road costs Reiko's Car Mod's cars nearly half their grip; a cleared road gives it back.
+  A cleared field can be plowed straight away.
+- Recipe: orange dye either side of a piston over a curved blade of iron (`OPO` / `I I` / `III`),
+  unlocked by a plow, a Front Tank or a snowball.
 
 ### Farm Trailer
 

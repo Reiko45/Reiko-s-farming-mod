@@ -122,6 +122,12 @@ public class FrontLoaderEntity extends TractorPartEntity {
         return offsetFrom(tractorPos, yaw, new Vec3(0.0, isRaised() ? RAISED_HEIGHT : 0.0, AHEAD));
     }
 
+    /** The Snow Plow takes the same place on the tractor's nose. */
+    @Override
+    public Class<? extends TractorPartEntity> sharesPlaceWith() {
+        return SnowPlowEntity.class;
+    }
+
     /** The Front Loader on {@code tractor}, if it has one. */
     @Nullable
     public static FrontLoaderEntity of(CarEntity tractor) {
@@ -225,17 +231,25 @@ public class FrontLoaderEntity extends TractorPartEntity {
         }
     }
 
-    /** The driver's key, sent from the seat of a Farm Tractor: works the Front Loader on it, if it has one. */
+    /**
+     * The driver's key, sent from the seat of a Farm Tractor: works the Front Loader on it, if it has one, or else lowers or
+     * raises its {@link SnowPlowEntity Snow Plow}, the other tool that goes on the tractor's nose.
+     */
     public static void useFromSeat(Player player) {
         if (!(player.getVehicle() instanceof CarEntity car) || !isTractor(car) || car.getControllingPassenger() != player) {
             return;
         }
         FrontLoaderEntity loader = of(car);
-        if (loader == null) {
-            player.displayClientMessage(Component.translatable("loader.reikosfarming.none"), true);
+        if (loader != null) {
+            loader.operate(player);
             return;
         }
-        loader.operate(player);
+        SnowPlowEntity plow = SnowPlowEntity.of(car);
+        if (plow != null) {
+            plow.toggle(player);
+            return;
+        }
+        player.displayClientMessage(Component.translatable("loader.reikosfarming.none"), true);
     }
 
     // ---- scooping
