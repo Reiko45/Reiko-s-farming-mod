@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pasture_gate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:pasture_gate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:grazing_plan"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pasture_gate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:grazing_plan"
+    ]
+  }
+}

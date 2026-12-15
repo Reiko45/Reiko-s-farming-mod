@@ -359,6 +359,12 @@ public final class AlmanacBook {
         // with the scarecrow's outfits and the other things that dress up a farm.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.chocolate_grinder")) + 1, Component.translatable(KEY + "tools.candy_kitchen"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgerows")) + 1, Component.translatable(KEY + "tools.harvest_decor"));
+        // Pack animals right after the Farm Wagon, the other way a donkey carries a load; the Mill Sweep right after the Water
+        // Wheel, the other way to turn a mill; rotational grazing right after the Feeding Trough.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_wagon")) + 1, Component.translatable(KEY + "tools.pack_animals"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_wheel")) + 1, Component.translatable(KEY + "tools.mill_sweep"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.feeding_trough")) + 1,
+                Component.translatable(KEY + "tools.rotational_grazing"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

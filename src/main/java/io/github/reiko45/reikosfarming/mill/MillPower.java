@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.chocolate.ChocolateGrinderBlockEntity;
 import io.github.reiko45.reikosfarming.compost.TurningBinBlockEntity;
 import io.github.reiko45.reikosfarming.growlight.GrowLightBlockEntity;
 import io.github.reiko45.reikosfarming.oil.OilPressBlockEntity;
+import io.github.reiko45.reikosfarming.pack.MillSweepBlockEntity;
 import io.github.reiko45.reikosfarming.paper.PaperPressBlockEntity;
 import io.github.reiko45.reikosfarming.pasta.PastaMakerBlockEntity;
 import io.github.reiko45.reikosfarming.soy.TofuPressBlockEntity;
@@ -19,14 +20,17 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * What turns the farm's mills and presses (the Grain Mill, the Oil Press, the Cane Press, the Pasta Maker, the Tofu Press, the Chocolate
  * Grinder, the Turning Bin and Grow Lights): a Windmill
  * on top of them, up a column of Mill Shafts, or a Water Wheel beside them, along a line of Mill Shafts laid on their side
- * from its axle. When both turn one, the faster does.
+ * from its axle, or a Mill Sweep a donkey, mule or horse walks round, on top of them or under them, up or down a column of
+ * Mill Shafts. When more than one turns one, the fastest does.
  */
 public final class MillPower {
     /** What's turning a machine. */
     public enum Source {
         NONE,
         WINDMILL,
-        WATER_WHEEL
+        WATER_WHEEL,
+        /** A Mill Sweep, walked round by a donkey, mule or horse. */
+        SWEEP
     }
 
     /** What turns a machine, and how fast: 1 is full speed. */
@@ -38,11 +42,11 @@ public final class MillPower {
         }
 
         /**
-         * The word for it in the machines' messages, as in {@code block.reikosfarming.grain_mill.wind} and
-         * {@code block.reikosfarming.grain_mill.water}.
+         * The word for it in the machines' messages, as in {@code block.reikosfarming.grain_mill.wind},
+         * {@code block.reikosfarming.grain_mill.water} and {@code block.reikosfarming.grain_mill.sweep}.
          */
         public String messageKey() {
-            return source == Source.WATER_WHEEL ? "water" : "wind";
+            return source == Source.WATER_WHEEL ? "water" : source == Source.SWEEP ? "sweep" : "wind";
         }
     }
 
@@ -50,8 +54,8 @@ public final class MillPower {
     }
 
     /**
-     * What turns the machine at {@code pos}: the Windmill up the shafts on top of it, or a Water Wheel whose axle reaches
-     * it from one of its sides, whichever turns faster. {@link Power#NONE} if neither is turning.
+     * What turns the machine at {@code pos}: the Windmill up the shafts on top of it, a Water Wheel whose axle reaches
+     * it from one of its sides, or a Mill Sweep up or down the shafts from it, whichever turns fastest. {@link Power#NONE} if neither is turning.
      */
     public static Power at(Level level, BlockPos pos) {
         Power best = Power.NONE;
@@ -63,6 +67,11 @@ public final class MillPower {
             WaterWheelBlockEntity wheel = wheelAt(level, pos, side);
             if (wheel != null && wheel.getSpeed() > best.speed()) {
                 best = new Power(Source.WATER_WHEEL, wheel.getSpeed());
+            }
+        }
+        for (Direction upOrDown : new Direction[] {Direction.UP, Direction.DOWN}) {
+            if (atEndOfShafts(level, pos, upOrDown) instanceof MillSweepBlockEntity sweep && sweep.getSpeed() > best.speed()) {
+                best = new Power(Source.SWEEP, sweep.getSpeed());
             }
         }
         return best;
