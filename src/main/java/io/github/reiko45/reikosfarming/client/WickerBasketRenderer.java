@@ -16,11 +16,14 @@ import net.minecraft.world.item.ItemStack;
  * full basket is piled to the brim.
  */
 public class WickerBasketRenderer implements BlockEntityRenderer<WickerBasketBlockEntity> {
-    private static final float ITEM_SCALE = 0.36F;
-    /** Where each slot's item lies across the basket, in sixteenths from the middle, and how high in the heap. */
+    private static final float ITEM_SCALE = 0.42F;
+    /**
+     * Where each slot's item lies across the basket, in sixteenths from the middle, and how high in the heap. The heap starts
+     * halfway up the sides (the walls hide what's under it), so even a few things show over the rim.
+     */
     private static final float[][] SPOTS = {
-            {-2.5F, -2.0F, 1.5F}, {2.5F, 1.5F, 1.6F}, {-1.5F, 2.5F, 1.7F}, {2.0F, -2.5F, 1.8F}, {0.0F, 0.0F, 2.6F},
-            {-2.5F, 0.5F, 3.2F}, {2.5F, -0.5F, 3.3F}, {0.5F, 2.5F, 3.6F}, {-0.5F, -2.5F, 3.8F}};
+            {-2.0F, -2.0F, 4.5F}, {2.0F, 2.0F, 4.7F}, {-2.0F, 2.0F, 4.9F}, {2.0F, -2.0F, 5.1F}, {0.0F, 0.0F, 5.8F},
+            {-2.5F, 0.0F, 6.2F}, {2.5F, 0.0F, 6.4F}, {0.0F, 2.5F, 6.7F}, {0.0F, -2.5F, 7.0F}};
 
     private final ItemRenderer itemRenderer;
 
