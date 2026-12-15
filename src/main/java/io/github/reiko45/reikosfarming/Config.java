@@ -1755,6 +1755,12 @@ public final class Config {
             .comment("Chance a ripe corn plant, this mod's or HarvestCraft's, gives a bundle of Corn Stalks when it's harvested. 0 turns",
                     "it off.")
             .defineInRange("cornStalkChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue HAY_DRYING_MINUTES = BUILDER
+            .comment("Minutes of daylight it takes a row of hay the tractor's Mower cut to dry, ready for the Hay Baler. A row the",
+                    "Tedder has turned dries in half the time; rain knocks drying hay back a third of the way.")
+            .defineInRange("hayDryingMinutes", 6, 1, 60);
+
     public static final ModConfigSpec.BooleanValue SADDLEBAG_PICKUP = BUILDER
             .comment("Whether a donkey or mule wearing Saddlebags picks up the crops, seeds, eggs, wool and the like it walks over while",
                     "it's led (on a lead, in a pack string or ridden). What it picks up is the item tag reikosfarming:saddlebag_pickup.")

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T17:59:40.521887698	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-15T18:03:47.977998981	Tags for minecraft:block mod id reikosfarming
 73bae42133158f8d9f2238c767eeef34f9fdb39d data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
@@ -75,6 +75,7 @@ e2b1168a5e943d2d18a19ca71112de744017a6c7 data/reikosfarming/tags/block/legumes.j
 16585808f3f4347054cbe97dfd3950730c8128bc data/reikosfarming/tags/block/loader_scoops_as_dirt.json
 2029fca82138a49da8ed2450dd16469f8ec73e3d data/reikosfarming/tags/block/maple_leaves.json
 39abcb51f5699b0fc2f287acbe89a5eec04d7bed data/reikosfarming/tags/block/maple_trunks.json
+dcd9618a5c7ccc213ede20395054251a34052863 data/reikosfarming/tags/block/mower_cuts.json
 3b317786fef264e240a20450f4d39315730252f9 data/reikosfarming/tags/block/needs_sunlight.json
 15d30f210872e567babc61be7908efff4bad8809 data/reikosfarming/tags/block/non_food_plants.json
 9cec48fa3b1c626ed9f0f751c117f9dcc16b5d05 data/reikosfarming/tags/block/not_for_planters.json

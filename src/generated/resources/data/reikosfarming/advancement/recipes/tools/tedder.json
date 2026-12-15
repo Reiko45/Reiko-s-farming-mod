@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_baler": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:baler"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_mower": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:mower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:tedder"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mower",
+      "has_baler"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:tedder"
+    ]
+  }
+}

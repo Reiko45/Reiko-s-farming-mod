@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T17:59:40.503675328	Recipes
+// 1.21.1	2026-12-15T18:03:47.961408906	Recipes
 5aa2768f65f331554e61b1449b6ef91cad3cc515 data/reikosfarming/advancement/recipes/building_blocks/black_wool_from_black_llama_fiber.json
 f6d873affcf85bf0f176b45fa953dbddaf724969 data/reikosfarming/advancement/recipes/building_blocks/blue_wool_from_blue_llama_fiber.json
 c466d6c54895551c1216acfaea203515c3fa8f4c data/reikosfarming/advancement/recipes/building_blocks/brown_wool_from_brown_llama_fiber.json
@@ -669,6 +669,7 @@ d2e74bf51737669fb66f5d8b57d5a4600016a863 data/reikosfarming/advancement/recipes/
 484e0e4777c235eaa7d0ff4c8c446eea2450deb5 data/reikosfarming/advancement/recipes/tools/knitting_needles.json
 8b002e20ac2a8c21e1a8c764683410319e057394 data/reikosfarming/advancement/recipes/tools/lead_from_rope.json
 b2de3d1954e516784ce6b0a6415be3a0ecbfa0de data/reikosfarming/advancement/recipes/tools/manure_spreader.json
+47c79d1fe38b5ad01736f841a794a49b33f9e2ba data/reikosfarming/advancement/recipes/tools/mower.json
 aa0b80956ece0446b8cc9efa5c32c2232afc7811 data/reikosfarming/advancement/recipes/tools/netherite_scythe_smithing.json
 fe9ae030fec2cd989081ab658111de688aa913e9 data/reikosfarming/advancement/recipes/tools/netherite_sickle_smithing.json
 69cebc9d37d4aebb336c14b18f157712f6bef975 data/reikosfarming/advancement/recipes/tools/plow.json
@@ -681,6 +682,7 @@ c69a7d50b9c9d10a84eb18ec7148dd62b7afc5c7 data/reikosfarming/advancement/recipes/
 3c999ea21d6fadcb4dd4b12fb671895c7ce68100 data/reikosfarming/advancement/recipes/tools/spore_jar.json
 6e0d41620774d1fbc0b1f904aaa7746545c7b278 data/reikosfarming/advancement/recipes/tools/sprayer.json
 77ef49ace22da104396053fc9bcb65511de00c85 data/reikosfarming/advancement/recipes/tools/sprayer_boom.json
+22c93cace441aa668c1d46e7a29359d90565279a data/reikosfarming/advancement/recipes/tools/tedder.json
 4c8b58594399b6d58a33820f9c7a91b5581476c9 data/reikosfarming/advancement/recipes/tools/tractor_cab.json
 35b16fee06cb0bb2560289a5572cfcfa32887136 data/reikosfarming/advancement/recipes/tools/tractor_toolbox.json
 7e8a1145c7a1790dd709bf8867de18ddd8ca5956 data/reikosfarming/advancement/recipes/tools/tree_tap.json
@@ -1625,6 +1627,7 @@ e5c7fbf16eafd4e92b9732546f336f3069e3635c data/reikosfarming/recipe/milling/spelt
 d5bd6be00afea1d89371cb8c32c85431bb064edf data/reikosfarming/recipe/milling/sugar.json
 02633feed7f8e482eb5698935c0f808e097697f4 data/reikosfarming/recipe/mint_seeds.json
 d57bf10d53a2127f6d9848637c99db46061007ae data/reikosfarming/recipe/molasses_cookie.json
+7ff4a8e97ad17d882bfb816f0e897f30b1f5e03a data/reikosfarming/recipe/mower.json
 666629720d64a7d2a5b8a8ebdfe4db2e2c05b137 data/reikosfarming/recipe/mug.json
 d734ca1d6dcd6d15287b8e07ee1cd73a9db8e2e9 data/reikosfarming/recipe/mulch_basin.json
 146ba8e8a08989a29d460935ff8f3ea9e0fc241f data/reikosfarming/recipe/mushroom_bed.json
@@ -1913,6 +1916,7 @@ d037738ec5bf101206f81496f461230ebfef9a6a data/reikosfarming/recipe/taco.json
 5b6d99df74db42df0d2a81a84eb9453cf7f43dba data/reikosfarming/recipe/tea_kettle.json
 f91025b73962646d70a93c7d8ad2c91b7bc0a2a4 data/reikosfarming/recipe/teacup.json
 fb3d99a0b42c275850933ecb756c19a100778c0e data/reikosfarming/recipe/teapot.json
+ccb526e52067fb28233a27815f34695d906051eb data/reikosfarming/recipe/tedder.json
 aaceac526ebe38493d42618ec2b1cb76110e3247 data/reikosfarming/recipe/terracotta_planter.json
 5ebd3f4076c9c23ec4e59236e41fb11aa485edc0 data/reikosfarming/recipe/thyme_seeds.json
 2d4a48ed6f16fd46fc629f75e92e1e0130a3f429 data/reikosfarming/recipe/toasted_marshmallow.json
