@@ -1,0 +1,26 @@
+{
+  "values": [
+    "#c:crops",
+    "#c:seeds",
+    "#c:foods/fruit",
+    "#c:foods/vegetable",
+    "#c:foods/berry",
+    "#c:mushrooms",
+    "#c:eggs",
+    "#c:feathers",
+    "#c:leathers",
+    "#minecraft:wool",
+    "minecraft:apple",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "minecraft:sugar_cane",
+    "minecraft:bamboo",
+    "minecraft:cactus",
+    "minecraft:pumpkin",
+    "minecraft:melon",
+    "minecraft:melon_slice",
+    "minecraft:cocoa_beans",
+    "minecraft:honeycomb",
+    "minecraft:rabbit_hide"
+  ]
+}

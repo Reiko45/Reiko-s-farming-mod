@@ -1483,6 +1483,25 @@ beside it, the way a windmill drives one under it.
   isn't turning.
 - Recipe: planks and sticks around an iron ingot (`PSP` / `SIS` / `PSP`).
 
+### Mill Sweep
+
+A horse-walked sweep for turning a mill where there's no wind and no stream.
+
+- Put it **on top of** a Grain Mill, Oil Press, Cane Press, Pasta Maker, Tofu Press, Chocolate
+  Grinder, Paper Press, Turning Bin or Grow Light, or under one, or run upright **Mill Shafts**
+  between them. Its arm reaches 3 blocks out, and the animal walks the ring under the end of it,
+  one block below the sweep.
+- **Hitch** a donkey, mule or horse (`reikosfarming:mill_walkers`) by leading it up on a lead and
+  right-clicking the sweep. It walks round and round by itself and the arm swings with it. Sneak and
+  right-click to take it back on your lead. Led or carried more than 8 blocks off, or with the sweep
+  broken, it comes loose and drops its lead.
+- A **mule** turns the machine at full speed, a donkey or horse at three quarters, and a hungry one
+  at half that. A sick one stands still, and so does any animal when something solid stands on its
+  ring or in the arm's way. A machine with a windmill or water wheel too takes the fastest of them.
+- Walking a sweep is **hard work**: a hitched animal gets hungry twice as fast (see animal care).
+- Right-click it to see who's walking it, how fast and what it turns, or why it's still.
+- Recipe: planks over a log, a Mill Shaft and a log, over a Mill Shaft (` P ` / `LML` / ` M `).
+
 ### Oil Press
 
 A wooden screw press that squeezes sunflowers, nuts and seeds into cooking oil, by hand or by the wind.
@@ -2551,6 +2570,35 @@ A wooden trough that hands out Animal Feed by itself, for a pen of farm animals.
 - Troughs placed end to end join into one long trough. Broken, a trough spills its feed.
 - Recipe: five wooden slabs in a U (`S S` / `SSS`), unlocked by Animal Feed.
 
+### Rotational grazing: Pasture Gates and the Grazing Plan
+
+Fence your pasture into paddocks and move the herd round them, so the grass gets a rest and the
+animals stay healthy.
+
+- A **Pasture Gate** works like any fence gate, and looks after the paddocks on both sides of it:
+  the fenced ground an animal could walk to from it (`pastureReach`, 16 blocks each way). Ground
+  that isn't fenced in, or has fewer than 4 patches of grass or dirt, isn't a paddock.
+- Every 10 seconds each grown grazing animal in a paddock (cows, mooshrooms, sheep, goats, horses,
+  donkeys, mules, llamas and camels, `reikosfarming:grazers`) may take a mouthful (`pastureBiteChance`):
+  the best grass near it, tall grass cropped short, short grass to the turf and, when there's
+  nothing better, the turf down to dirt. It fills the animal, more from tall grass.
+- **Grass grows back** a step at a time: dirt greens over, turf grows short grass and short grass
+  grows tall (`pastureRegrowth`), four times as fast while the paddock rests empty.
+- **Fresh pasture** (60% grass or more) cheers its animals and halves their chance of falling sick;
+  a paddock grazed **bare** (under 30%) makes them unhappy. Animals that graze one paddock for
+  three days (`pastureWormTime`) pick up **worms** and may fall sick even when they're content,
+  until the paddock rests a day (`pastureRestTime`).
+- Sneak and right-click a Pasture Gate with an empty hand to see how both sides are doing: how
+  much grass, how many animals, and how long it has been grazed or rested.
+- A **Grazing Plan** keeps up to 8 gates: right-click a Pasture Gate with it to put it in the plan
+  or take it out, and use it to read the plan: every paddock behind those gates, and which herd to
+  move on to which rested paddock. Sneak and use it to clear it. Animals' status shows their
+  paddock too.
+- Paddocks only change behind Pasture Gates, so other pastures work as before. `rotationalGrazing`
+  turns it all off.
+- Recipes: a fence gate and white dye make a Pasture Gate; paper, a wooden slab and black dye make
+  a Grazing Plan.
+
 ### Silo
 
 A round metal tower that slowly turns spare crops into Animal Feed.
@@ -3272,6 +3320,23 @@ A manger with a brush hook and a name plate, for the back wall of a horse's stal
   It tells the breeder how fast the foal is.
 - Recipe: three wooden fences over planks, a hay bale and planks, over two planks (`FFF` / `PHP` /
   `P P`), unlocked by a saddle or a hay bale.
+
+### Pack animals: donkeys and mules
+
+- **Saddlebags**: right-click a tamed, grown donkey or mule with them to buckle them on, 18 slots
+  instead of a chest's 15. Sneak and right-click it with an empty hand to look inside, or with
+  shears to take them off, still packed (their tooltip lists what's in them). Hoppers and pipes
+  reach into them, and a donkey that dies drops them with everything still inside. A donkey with a
+  chest can't take bags, and one with bags won't take a chest.
+- While it's **led** (on a lead, in a pack string or ridden), a donkey or mule in saddlebags picks
+  up the harvest it walks over: crops, seeds, fruit, vegetables, berries, mushrooms, eggs, feathers,
+  leather and wool (`reikosfarming:saddlebag_pickup`, `saddlebagPickup`). Tied to a fence post, it
+  doesn't.
+- **Pack strings**: while you lead a donkey or mule, right-click another with a lead to tie it on
+  behind, nose to tail, up to 6 in a string (`packStringLength`). Each follows the one in front.
+  Shears cut one loose; the ones behind stay tied to it.
+- Donkeys and mules walk a [Mill Sweep](#mill-sweep) round too.
+- Recipe: leather, rope and leather over leather and leather (`LRL` / `L L`).
 
 ## Working with Pam's HarvestCraft 2
 

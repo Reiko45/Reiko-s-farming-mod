@@ -1774,6 +1774,44 @@ public final class Config {
             .comment("Water each farm animal drinks from a Water Trough once a day, in mB. An animal that had a drink today is happier.")
             .defineInRange("waterTroughDrink", 100, 0, 4000);
 
+    public static final ModConfigSpec.BooleanValue SADDLEBAG_PICKUP = BUILDER
+            .comment("Whether a donkey or mule wearing Saddlebags picks up the crops, seeds, eggs, wool and the like it walks over while",
+                    "it's led (on a lead, in a pack string or ridden). What it picks up is the item tag reikosfarming:saddlebag_pickup.")
+            .define("saddlebagPickup", true);
+
+    public static final ModConfigSpec.IntValue PACK_STRING_LENGTH = BUILDER
+            .comment("How many donkeys and mules can follow nose to tail in one pack string, counting the one you lead.")
+            .defineInRange("packStringLength", 6, 1, 16);
+
+    public static final ModConfigSpec.BooleanValue ROTATIONAL_GRAZING = BUILDER
+            .comment("Whether Pasture Gates look after their paddocks: grazing animals eat the grass down, it grows back while the",
+                    "paddock rests, fresh pasture keeps animals happier and healthier, and grazing one paddock too long gives them worms.")
+            .define("rotationalGrazing", true);
+
+    public static final ModConfigSpec.IntValue PASTURE_REACH = BUILDER
+            .comment("How far from a Pasture Gate its paddocks can reach, in blocks each way. A paddock whose fence is further off",
+                    "than this doesn't count as fenced in.")
+            .defineInRange("pastureReach", 16, 4, 32);
+
+    public static final ModConfigSpec.DoubleValue PASTURE_BITE_CHANCE = BUILDER
+            .comment("The chance each grazing animal in a paddock takes a mouthful of grass every 10 seconds, cropping tall grass short,",
+                    "short grass to the turf, and the turf at last to dirt.")
+            .defineInRange("pastureBiteChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PASTURE_REGROWTH = BUILDER
+            .comment("How fast a paddock's grass grows back: the share of its ground that grows a step every 10 seconds while it",
+                    "rests, and a quarter of that while it's being grazed.")
+            .defineInRange("pastureRegrowth", 0.02, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue PASTURE_WORM_TIME = BUILDER
+            .comment("How long animals can graze one paddock, in ticks, before they pick up worms and may fall sick even when",
+                    "they're content. 72000 is three days. Resting the paddock for pastureRestTime clears them.")
+            .defineInRange("pastureWormTime", 72000, 2400, 2400000);
+
+    public static final ModConfigSpec.IntValue PASTURE_REST_TIME = BUILDER
+            .comment("How long a paddock has to rest with no animals on it, in ticks, to be clean again. 24000 is a day.")
+            .defineInRange("pastureRestTime", 24000, 200, 2400000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

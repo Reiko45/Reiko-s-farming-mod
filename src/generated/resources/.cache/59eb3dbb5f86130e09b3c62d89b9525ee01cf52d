@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T17:28:19.591077336	Loot Tables
+// 1.21.1	2026-12-15T17:58:20.185610017	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -195,6 +195,7 @@ a985359669dc28e1dba8a6a4d380c5c14d895161 data/reikosfarming/loot_table/blocks/ma
 8694d396eaea5484165b250920107795d288861a data/reikosfarming/loot_table/blocks/meat_pie.json
 98612d1ac2b5eb44d340c03f0d5a56799c54ce9f data/reikosfarming/loot_table/blocks/milking_machine.json
 a795a9b80686c270df481db954e5bdd5996debb8 data/reikosfarming/loot_table/blocks/mill_shaft.json
+bed856fc57adfaa072b03db55a6e7bc220ac0ade data/reikosfarming/loot_table/blocks/mill_sweep.json
 56736493351d27999d3f48568530ef76afb58e84 data/reikosfarming/loot_table/blocks/mint_crop.json
 9adbd0c821a5b031a21e1c25a042684226fd6b15 data/reikosfarming/loot_table/blocks/moonberry_crop.json
 ead80a77ee6ead0e2feba4619b1bb25fe09944fe data/reikosfarming/loot_table/blocks/mulberry_bush.json
@@ -215,6 +216,7 @@ a1034aa658fb07487061a27b68ade6839b986be1 data/reikosfarming/loot_table/blocks/oa
 b621fc6a422487a465aa3b2a444a6ea85ff78c34 data/reikosfarming/loot_table/blocks/paper_press.json
 d339ae4000b16805e4518c103c4a8e298c8c30d4 data/reikosfarming/loot_table/blocks/parsley_crop.json
 105c991a0e7c80952d86a4e20b47927d9fe179bd data/reikosfarming/loot_table/blocks/pasta_maker.json
+7063ca3648527baf5602a8ef200dcadff50be485 data/reikosfarming/loot_table/blocks/pasture_gate.json
 7515bcacfe236476396c3be39d17bb666f74429b data/reikosfarming/loot_table/blocks/peanut_crop.json
 e565bab68d746f9738a60e2ef8261e523cd6e701 data/reikosfarming/loot_table/blocks/pepper_vine.json
 91cbbc8839ce00874e45941fe7e9dcf4b42f7adb data/reikosfarming/loot_table/blocks/potted_banana_plant.json
