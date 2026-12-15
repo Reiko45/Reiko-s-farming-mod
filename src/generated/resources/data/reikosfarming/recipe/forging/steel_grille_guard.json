@@ -1,0 +1,15 @@
+{
+  "type": "reikosfarming:forging",
+  "extra": {
+    "tag": "c:ingots/steel"
+  },
+  "extra_count": 4,
+  "ingredient": {
+    "item": "reikocars:body_panel"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:steel_grille_guard"
+  },
+  "time": 400
+}

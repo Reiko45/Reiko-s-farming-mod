@@ -1,0 +1,15 @@
+{
+  "type": "reikosfarming:forging",
+  "extra": {
+    "tag": "c:ingots/steel"
+  },
+  "extra_count": 2,
+  "ingredient": {
+    "item": "reikocars:brake_pads"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:hardened_brake_drums"
+  },
+  "time": 300
+}

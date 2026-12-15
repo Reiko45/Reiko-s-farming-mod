@@ -1,0 +1,23 @@
+{
+  "values": [
+    "#reikosfarming:quality_grains",
+    "reikosfarming:rice",
+    "#c:crops/sorghum",
+    {
+      "id": "#c:crops/rice",
+      "required": false
+    },
+    {
+      "id": "#c:crops/millet",
+      "required": false
+    },
+    {
+      "id": "#c:crops/quinoa",
+      "required": false
+    },
+    {
+      "id": "#c:crops/amaranth",
+      "required": false
+    }
+  ]
+}

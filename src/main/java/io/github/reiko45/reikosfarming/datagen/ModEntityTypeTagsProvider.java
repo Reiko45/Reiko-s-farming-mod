@@ -68,6 +68,8 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
                 Turkeys.ENTITY.get());
         // The animals that live at a Horse Stall.
         tag(Stables.STABLED).add(EntityType.HORSE, EntityType.DONKEY, EntityType.MULE);
+        // The animals a Blacksmith's Forge can shoe.
+        SmithyCombineData.entities(this::tag);
         // The animals that pull a Farm Wagon: ones a player can ride and steer.
         tag(FarmWagons.PULLERS).add(
                 EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.CAMEL, EntityType.SKELETON_HORSE, EntityType.ZOMBIE_HORSE);

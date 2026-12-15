@@ -167,11 +167,13 @@ src/main/java/io/github/reiko45/reikosfarming/
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
-                              Sprayer Boom, Rotary Tiller): hitching,
+                              Combine, Sprayer Boom, Rotary Tiller): hitching,
                               working the ground, the seeder's and harvester's stores, the driver's key; and its
                               upgrades (Front Tank, Tractor Toolbox, Wing Kit, Work Lights, Tractor Cab, Front
                               Loader), and the Farm Trailer it tows
   wagon/                      the horse-drawn Farm Wagon (client/FarmWagonModel.java, FarmWagonRenderer.java)
+  smithy/                     the Blacksmith's Forge and its forging recipe type, Steel Ingots, horseshoes and the
+                              forged tractor parts (client/ForgeScreen.java is its screen)
   chute/                      the Loading Chute that drives a pen's animals into Reiko's Car Mod's Livestock Trailer
                               and lets them back out
   drill/                      the hand-pushed Seed Drill (client/SeedDrillModel.java, SeedDrillRenderer.java)
@@ -2861,6 +2863,32 @@ A fourth Farm Tractor attachment, hitched, lowered and taken off like the others
 - Recipe: three iron ingots over shears, a piston and shears (`III` / `SPS`), unlocked by the plow
   or a hay bale.
 
+### Combine
+
+A Farm Tractor attachment that harvests grain like a real combine: it **cuts, threshes and bags** it
+in one pass. Hitched, lowered and taken off like the others, it works a **five-row strip** behind
+the tractor (seven with a Wing Kit), and its reel turns, its auger spins and its straw spreader
+throws chopped straw out of the back as it goes.
+
+- Lowered, it **harvests and replants** ripe wheat, rye, barley, oats, spelt, rice and sorghum (and
+  HarvestCraft's barley, oats, rye, rice, sorghum, millet, quinoa and amaranth when they're loaded),
+  `reikosfarming:combine_crops`. Unripe grain and other crops are left.
+- **Grain Sacks**: right-click the combine with empty sacks to load them onto its bagging platform
+  (two rows of nine). The grain goes into the sacks, **256 to a sack**, and each sack holds **one
+  grain of one quality**: plain, bronze, silver and gold wheat go into sacks of their own, so the
+  quality the field rolled carries on to the Grain Mill, the flour and the bread. Players nearby see
+  the filled sacks standing on the platform.
+- The spare seeds, and grain with no sack left to go in, go loose on the platform, then a Farm
+  Trailer hitched behind, then the Tractor Toolbox. When nothing has room it stops and says so.
+  Right-click it to open the platform and take the sacks off.
+- A **Grain Sack** in your hand: right-click to take a stack out, or sneak-right-click a chest,
+  barrel or anything with an inventory to pour it in. A filled sack is named for what's in it
+  ("Sack of Wheat") and shows its quality star; empty sacks stack to 16.
+  Which grains go in sacks: `reikosfarming:sack_grains`.
+- Recipes: three iron sickles over steel, a piston and steel, over steel, a chest and steel
+  (`SSS` / `TPT` / `TCT`), unlocked by the Hay Baler or steel; Grain Sacks are four cloth and a
+  string (`C C` / `CSC`), two at a time.
+
 ### Sprayer Boom
 
 A Farm Tractor attachment that sprays a **nine-row strip** behind the tractor (thirteen with a
@@ -3050,6 +3078,55 @@ entity tag). Lead animals up its ramp, or move a whole pen at once with a Loadin
 - Animals in a trailer **aren't fed by Feeding Troughs**, and the Farm Dog leaves them be.
 - Recipe: a fence, a fence gate and a fence over three wooden slabs (`FGF` / `SSS`), unlocked by a
   Feeding Trough or a fence gate.
+
+### Blacksmith's Forge
+
+A brick hearth with a bellows and a chimney, for working metal: steel, horseshoes, heavy-duty tractor
+parts and mending tools.
+
+- **Fuel**: coal or charcoal (`reikosfarming:forge_fuels`). It only burns while it has work. Coal
+  brings it to **forging heat**; charcoal (a hot fuel, like in the Canning Stove and Bakery Oven)
+  brings it to a **white heat**, where the work goes **twice as fast**. Metal can be worked from
+  half heat; the gauge on its screen shows how hot it is. **Sneak-right-click** it to work the
+  bellows for a quick burst of heat.
+- **Forging** (the `reikosfarming:forging` recipe type: one or two ingredients, in either slot):
+  - an iron ingot and a coal or charcoal make a **Steel Ingot** (in `c:ingots/steel`, so other
+    mods' steel works too);
+  - two ingots make a set of **horseshoes**: iron, steel or gold;
+  - Reiko's Car Mod's spares with steel make **forged tractor parts**: a tire and 2 steel make
+    **Steel-Belted Tires**, engine parts and 3 steel a **Forged Crankshaft**, brake pads and 2 steel
+    **Hardened Brake Drums**, a body panel and 4 steel a **Steel Grille Guard**.
+- **Mending**: a damaged tool or piece of armour with its own repair material (an iron ingot for
+  iron, a diamond for diamond, and so on) is mended a quarter of the way (`forgeRepairShare`) for
+  each one, without an anvil's cost in experience. Shears, flint and steel and the Ice Saw mend with
+  iron. A mended tool moves to the output once it's whole.
+- **Hoppers and pipes** put metal in from above and fuel from the sides, and take the work out
+  below. Comparators read the output.
+- Recipe: iron, leather and iron over bricks, a campfire and bricks, over three bricks (`ILI` /
+  `BCB` / `BBB`).
+
+#### Horseshoes
+
+Right-click a **tame horse, donkey or mule** with horseshoes to shoe it (`reikosfarming:shoeable`).
+
+| Shoes | Speed | Last about |
+|---|---|---|
+| Iron | +10% | 24,000 blocks |
+| Steel | +15% | 64,000 blocks |
+| Golden | +20% | 8,000 blocks |
+
+- Shoes wear as the horse travels (ridden, pulling a Farm Wagon or on its own) and come off when
+  they're worn through, which the rider is told. Getting on says how worn they are. They stack with
+  the Horse Stall's happy-horse bonus. `horseshoeWear` sets how fast they wear (0: never).
+- A set of the same kind won't go on over shoes that are less than a quarter worn; a different kind
+  replaces them.
+
+#### Forged tractor parts
+
+Right-click a **Farm Tractor** with a forged part to fit it. Each one **halves the wear** on its part
+of the tractor (`forgedPartWear`): Steel-Belted Tires the tires, the Forged Crankshaft the engine,
+Hardened Brake Drums the brakes and the Steel Grille Guard the body. A tractor takes one of each.
+They stay on until the tractor is picked up or wrecked, and then drop.
 
 ### Farm Wagon
 

@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#minecraft:coals",
+    "minecraft:coal_block",
+    {
+      "id": "#c:storage_blocks/charcoal",
+      "required": false
+    },
+    {
+      "id": "#c:coal_coke",
+      "required": false
+    }
+  ]
+}
