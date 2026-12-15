@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#minecraft:axes",
+    "#minecraft:pickaxes",
+    "#minecraft:shovels",
+    "#minecraft:hoes",
+    "#minecraft:swords",
+    {
+      "id": "#c:tools/knife",
+      "required": false
+    }
+  ]
+}

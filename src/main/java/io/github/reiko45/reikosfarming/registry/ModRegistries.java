@@ -963,6 +963,23 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.tractor.HedgeCutters.HEDGE_CUTTER);
         items.add(items.indexOf(Woodlot.FIREWOOD) + 1, io.github.reiko45.reikosfarming.clippings.Clippings.KINDLING);
         items.add(items.indexOf(Soils.VERMICOMPOST) + 1, io.github.reiko45.reikosfarming.clippings.Clippings.MULCH);
+        // The ostrich's, emu's and fallow deer's spawn eggs right after the water buffalo's; their eggs, plumes, meat and antlers
+        // right after the goose's goods, the other big farm birds'. The Game Fence and its gate right after the Pasture Gate, the
+        // other fencing for stock, and the Antler Mount and Antler Chandelier right after them.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.ratite.Ratites.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.ratite.Ratites.EMU_SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.deer.Deer.SPAWN_EGGS);
+        var gooseGoods = io.github.reiko45.reikosfarming.goose.Geese.GOODS;
+        items.addAll(items.indexOf(gooseGoods.get(gooseGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.ratite.Ratites.GOODS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.ratite.Ratites.EMU_STEAK) + 1,
+                io.github.reiko45.reikosfarming.deer.Deer.GOODS);
+        items.add(items.indexOf(io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH_PLUME) + 1,
+                io.github.reiko45.reikosfarming.ratite.Ratites.FEATHER_DUSTER);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.grazing.RotationalGrazing.PASTURE_GATE_ITEM) + 1,
+                io.github.reiko45.reikosfarming.gamefence.GameFences.ITEMS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.gamefence.GameFences.GAME_FENCE_GATE_ITEM) + 1,
+                io.github.reiko45.reikosfarming.deer.Deer.BLOCK_ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1142,6 +1159,9 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.leather.Leatherwork.register(modEventBus);
         io.github.reiko45.reikosfarming.fieldstone.FieldStones.register(modEventBus);
         io.github.reiko45.reikosfarming.clippings.Clippings.register(modEventBus);
+        io.github.reiko45.reikosfarming.gamefence.GameFences.register();
+        io.github.reiko45.reikosfarming.ratite.Ratites.register(modEventBus);
+        io.github.reiko45.reikosfarming.deer.Deer.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

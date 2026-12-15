@@ -146,5 +146,79 @@
     "sounds": [
       "reikosfarming:entity/quail/death"
     ]
+  },
+  "entity.ostrich.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.ostrich.ambient",
+    "sounds": [
+      "reikosfarming:entity/ostrich/boom1",
+      "reikosfarming:entity/ostrich/boom2"
+    ]
+  },
+  "entity.ostrich.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.ostrich.hiss",
+    "sounds": [
+      "reikosfarming:entity/ostrich/hiss1",
+      "reikosfarming:entity/ostrich/hiss2"
+    ]
+  },
+  "entity.ostrich.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.ostrich.hurt",
+    "sounds": [
+      "reikosfarming:entity/ostrich/hurt1",
+      "reikosfarming:entity/ostrich/hurt2"
+    ]
+  },
+  "entity.ostrich.death": {
+    "subtitle": "subtitles.reikosfarming.entity.ostrich.death",
+    "sounds": [
+      "reikosfarming:entity/ostrich/death"
+    ]
+  },
+  "entity.emu.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.emu.ambient",
+    "sounds": [
+      "reikosfarming:entity/emu/drum1",
+      "reikosfarming:entity/emu/drum2"
+    ]
+  },
+  "entity.emu.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.emu.hurt",
+    "sounds": [
+      "reikosfarming:entity/emu/hurt1",
+      "reikosfarming:entity/emu/hurt2"
+    ]
+  },
+  "entity.emu.death": {
+    "subtitle": "subtitles.reikosfarming.entity.emu.death",
+    "sounds": [
+      "reikosfarming:entity/emu/death"
+    ]
+  },
+  "entity.fallow_deer.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.fallow_deer.ambient",
+    "sounds": [
+      "reikosfarming:entity/fallow_deer/bleat1",
+      "reikosfarming:entity/fallow_deer/bleat2"
+    ]
+  },
+  "entity.fallow_deer.groan": {
+    "subtitle": "subtitles.reikosfarming.entity.fallow_deer.groan",
+    "sounds": [
+      "reikosfarming:entity/fallow_deer/groan1",
+      "reikosfarming:entity/fallow_deer/groan2"
+    ]
+  },
+  "entity.fallow_deer.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.fallow_deer.hurt",
+    "sounds": [
+      "reikosfarming:entity/fallow_deer/hurt1",
+      "reikosfarming:entity/fallow_deer/hurt2"
+    ]
+  },
+  "entity.fallow_deer.death": {
+    "subtitle": "subtitles.reikosfarming.entity.fallow_deer.death",
+    "sounds": [
+      "reikosfarming:entity/fallow_deer/death"
+    ]
   }
 }

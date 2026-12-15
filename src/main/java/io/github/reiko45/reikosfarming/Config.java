@@ -1875,7 +1875,7 @@ public final class Config {
             .defineInRange("cheeseKettleStretches", 6, 1, 64);
 
     public static final ModConfigSpec.BooleanValue RAW_HIDES = BUILDER
-            .comment("Whether cows, water buffalo, mooshrooms, horses, donkeys, mules, llamas and goats (the entity tag",
+            .comment("Whether cows, water buffalo, mooshrooms, horses, donkeys, mules, llamas, goats and fallow deer (the entity tag",
                     "reikosfarming:hide_animals) give a Raw Hide instead of their leather, to tan on a Tanning Rack and in a Tanning Vat.")
             .define("rawHides", true);
 
@@ -1927,6 +1927,28 @@ public final class Config {
             .comment("Whether the tractor's Hedge Cutter trims back the leaves of trees beside it, as well as hedges, grass and vines.",
                     "Leaves a player placed are never cut.")
             .define("hedgeCutterTrimsTrees", true);
+    public static final ModConfigSpec.IntValue GIANT_EGG_TIME = BUILDER
+            .comment("Ticks between an ostrich hen's giant eggs: this to twice this (an emu hen lays a quarter sooner). 24000 is a day.")
+            .defineInRange("giantEggTime", 24000, 1200, 240000);
+
+    public static final ModConfigSpec.BooleanValue FENCE_LEAPING = BUILDER
+            .comment("Whether ostriches, emus and fallow deer (the entity tag reikosfarming:leaps_fences) leap an ordinary fence, wall",
+                    "or shut gate when they're spooked or unhappy. A Game Fence, or two fences stacked, is too tall for them. Off, they",
+                    "keep to any fence.")
+            .define("fenceLeaping", true);
+
+    public static final ModConfigSpec.IntValue ANTLER_YEAR = BUILDER
+            .comment("How many days long a fallow buck's year is: in it he grows antlers in velvet, carries them hard, and sheds",
+                    "them for Shed Antlers to pick up.")
+            .defineInRange("antlerYear", 5, 1, 100);
+
+    public static final ModConfigSpec.DoubleValue DEER_TAME_CHANCE = BUILDER
+            .comment("The chance each apple, carrot or berry fed by hand wins a wild fallow deer's trust for good.")
+            .defineInRange("deerTameChance", 0.34, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue ANTLER_HANDLE_BONUS = BUILDER
+            .comment("How much longer a tool lasts once it's re-hafted with an Antler Handle: 0.25 is a quarter longer.")
+            .defineInRange("antlerHandleBonus", 0.25, 0.0, 4.0);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

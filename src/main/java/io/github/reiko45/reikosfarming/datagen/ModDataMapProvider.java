@@ -246,6 +246,10 @@ public final class ModDataMapProvider extends DataMapProvider {
                         new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get()), false)
                 .add(io.github.reiko45.reikosfarming.quail.Quails.QUAIL_EGG.getId(),
                         new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get()), false)
+                .add(io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH_EGG.getId(),
+                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH.get()), false)
+                .add(io.github.reiko45.reikosfarming.ratite.Ratites.EMU_EGG.getId(),
+                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.ratite.Ratites.EMU.get()), false)
                 // Blue and Brown Eggs hatch into chicks too, of the breed that lays them (see Breeds.hatchedFrom).
                 .add(io.github.reiko45.reikosfarming.breed.Breeds.BLUE_EGG.getId(), new ChickenCoop.Hatching(EntityType.CHICKEN), false)
                 .add(io.github.reiko45.reikosfarming.breed.Breeds.BROWN_EGG.getId(), new ChickenCoop.Hatching(EntityType.CHICKEN), false);
@@ -355,6 +359,11 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(Items.RABBIT_HIDE, 6);
         item.accept(Items.HONEYCOMB, 10);
         tag.accept(io.github.reiko45.reikosfarming.goose.Geese.DOWN, 5);
+        // A giant egg is a curiosity as well as a meal; an ostrich plume trims a hat; antlers make handles and decor.
+        item.accept(io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH_EGG.get(), 40);
+        item.accept(io.github.reiko45.reikosfarming.ratite.Ratites.EMU_EGG.get(), 30);
+        item.accept(io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH_PLUME.get(), 12);
+        item.accept(io.github.reiko45.reikosfarming.deer.Deer.SHED_ANTLER.get(), 25);
         item.accept(io.github.reiko45.reikosfarming.llama.LlamaFleece.LLAMA_FIBER.get(), 10);
         // From the sea: oysters and mussels in their shells, the shells, and now and then a pearl.
         item.accept(io.github.reiko45.reikosfarming.shellfish.Shellfish.OYSTER.get(), 6);
