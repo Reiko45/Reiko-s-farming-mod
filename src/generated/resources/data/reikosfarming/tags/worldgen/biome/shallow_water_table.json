@@ -1,0 +1,8 @@
+{
+  "values": [
+    "#c:is_wet/overworld",
+    "#c:is_swamp",
+    "#minecraft:is_river",
+    "#minecraft:is_beach"
+  ]
+}

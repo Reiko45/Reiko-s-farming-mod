@@ -1,6 +1,7 @@
-// 1.21.1	2026-12-15T04:56:25.325732183	Tags for minecraft:worldgen/biome mod id reikosfarming
+// 1.21.1	2026-12-15T17:28:19.601572426	Tags for minecraft:worldgen/biome mod id reikosfarming
 be64e3aba8c1911b84377956aefb659613be4f6b data/reikosfarming/tags/worldgen/biome/acidic_soil_biomes.json
 5b9802adc739b1848a48ad480d17f9d7104579a9 data/reikosfarming/tags/worldgen/biome/alkaline_soil_biomes.json
+a6975c980486de748c42ec250dafb33db26c1e22 data/reikosfarming/tags/worldgen/biome/deep_water_table.json
 669ce1a8139951d008adb9bdfe7d79dc050475f2 data/reikosfarming/tags/worldgen/biome/fish_trap/ocean.json
 92d2cbd84ddef8c77972b539dd8c7cffaa131aed data/reikosfarming/tags/worldgen/biome/fish_trap/river.json
 9e2b7b8df3fb20d96903d0086722adf15e71fb38 data/reikosfarming/tags/worldgen/biome/fish_trap/swamp.json
@@ -22,6 +23,7 @@ e54c023d05710f2f365f432b2d0075a5230297b2 data/reikosfarming/tags/worldgen/biome/
 7a5e5135b9eccbce7971d6ff5c0b1ec8c724f5fd data/reikosfarming/tags/worldgen/biome/has_wild_thorn_hedges.json
 4061d506cc579dd34e2cdedc939e851eca1bded2 data/reikosfarming/tags/worldgen/biome/has_wild_vanilla.json
 774dec9b35617898e86fa79f21f527306ab1b417 data/reikosfarming/tags/worldgen/biome/has_wild_wormwood.json
+6b82a00b8165abe532aa88c7daea6283e46c5c0b data/reikosfarming/tags/worldgen/biome/shallow_water_table.json
 e54987ba2ef879d93073dd7e315d4bb2f3ca6ad3 data/reikosfarming/tags/worldgen/biome/spawns_carp.json
 ffc28d20587312cc9d128740ef6efcfbd2c0e109 data/reikosfarming/tags/worldgen/biome/spawns_ducks.json
 5a09cf2aa6c6672efce9d3d01d5a19686b168583 data/reikosfarming/tags/worldgen/biome/spawns_farm_dogs.json
@@ -47,3 +49,4 @@ b8e064ab6875701d907f28ecc414ebd3cefa5bf8 data/reikosfarming/tags/worldgen/biome/
 123a8c4cf362352d397dc85738c4e8bb2ef2dc40 data/reikosfarming/tags/worldgen/biome/wild_sorghum_biomes.json
 c007db6446693b58e5ec1752ca34ac6c178fd6a4 data/reikosfarming/tags/worldgen/biome/wild_spelt_biomes.json
 146ba1f37bf46d7cf421a113dce18b976c7d653d data/reikosfarming/tags/worldgen/biome/wild_thyme_biomes.json
+bf64b9f5e8955ad623aedbcbd1025540c712d43e data/reikosfarming/tags/worldgen/biome/wild_willow_biomes.json

@@ -273,6 +273,8 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.GreywaterClient.register(modEventBus);
         // The Potter's Wheel's head spinning, and the clay or the pot on it.
         io.github.reiko45.reikosfarming.client.PotteryClient.register(modEventBus);
+        // What's heaped in a Wicker Basket, a Windpump's wheel, a Water Trough's water, and how fresh an egg is.
+        io.github.reiko45.reikosfarming.client.WillowWellClient.register(modEventBus);
 
         // The name of the horse that lives at a Horse Stall, on its name plate.
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T15:30:23.956785602	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-15T17:28:19.597399913	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -390,6 +390,9 @@ a6c23f766dd88e7c3d73302bba22df8c477aeb67 data/reikosfarming/tags/item/dryable_fr
 28d4ef40fe029a23460a6f358d8307709470ebf9 data/reikosfarming/tags/item/dryable_herbs.json
 355b8243103a08e764c947b0c79185011997131b data/reikosfarming/tags/item/duck_food.json
 2b6c6e9a5da0d2528c9932127f517efbbe964685 data/reikosfarming/tags/item/dumpling_fillings.json
+f51acdc0b16f0b85ef0a9f43a3291c05d2059347 data/reikosfarming/tags/item/egg_basket_eggs.json
+f51acdc0b16f0b85ef0a9f43a3291c05d2059347 data/reikosfarming/tags/item/eggs_go_off.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/item/eggs_never_go_off.json
 1df2b714140d871e368e251c04882b830d417ccd data/reikosfarming/tags/item/farm_dog_food.json
 15fa1662d5acb6ab6dfb6f3355a39a3a8957dc16 data/reikosfarming/tags/item/ferments_warm.json
 702eac65ed71f42963da3bbad468cb4bb83b6854 data/reikosfarming/tags/item/fish_food.json

@@ -1,0 +1,283 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#wicker"
+        },
+        "east": {
+          "texture": "#wicker"
+        },
+        "north": {
+          "texture": "#wicker"
+        },
+        "south": {
+          "texture": "#wicker"
+        },
+        "up": {
+          "texture": "#wicker"
+        },
+        "west": {
+          "texture": "#wicker"
+        }
+      },
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        1,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rim",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#wicker",
+          "uv": [
+            1.0,
+            4.0,
+            2.0,
+            15.0
+          ]
+        },
+        "north": {
+          "texture": "#wicker"
+        },
+        "south": {
+          "texture": "#wicker"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#wicker"
+        }
+      },
+      "from": [
+        1,
+        1,
+        1
+      ],
+      "to": [
+        15,
+        12,
+        2
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rim",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#wicker",
+          "uv": [
+            14.0,
+            4.0,
+            15.0,
+            15.0
+          ]
+        },
+        "north": {
+          "texture": "#wicker"
+        },
+        "south": {
+          "texture": "#wicker"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#wicker"
+        }
+      },
+      "from": [
+        1,
+        1,
+        14
+      ],
+      "to": [
+        15,
+        12,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#wicker"
+        },
+        "north": {
+          "texture": "#wicker",
+          "uv": [
+            1.0,
+            4.0,
+            2.0,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#wicker"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#wicker"
+        }
+      },
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        2,
+        12,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#wicker"
+        },
+        "north": {
+          "texture": "#wicker",
+          "uv": [
+            14.0,
+            4.0,
+            15.0,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#wicker"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#wicker"
+        }
+      },
+      "from": [
+        14,
+        1,
+        2
+      ],
+      "to": [
+        15,
+        12,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wicker"
+        },
+        "east": {
+          "texture": "#rim"
+        },
+        "north": {
+          "texture": "#rim"
+        },
+        "south": {
+          "texture": "#rim"
+        },
+        "up": {
+          "texture": "#wicker"
+        },
+        "west": {
+          "texture": "#rim"
+        }
+      },
+      "from": [
+        0.5,
+        12,
+        0.5
+      ],
+      "to": [
+        15.5,
+        14,
+        15.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rim",
+          "uv": [
+            7.0,
+            0.5,
+            9.0,
+            1.0
+          ]
+        },
+        "east": {
+          "texture": "#rim",
+          "uv": [
+            0.5,
+            4.0,
+            1.0,
+            7.0
+          ]
+        },
+        "north": {
+          "texture": "#rim"
+        },
+        "south": {
+          "texture": "#rim"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        }
+      },
+      "from": [
+        7,
+        9,
+        0.5
+      ],
+      "to": [
+        9,
+        12,
+        1
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "reikosfarming:block/wicker",
+    "rim": "reikosfarming:block/wicker_rim",
+    "wicker": "reikosfarming:block/wicker"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/wicker_basket",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/wicker_basket"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/wicker_basket",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/wicker_basket",
+      "y": 270
+    }
+  }
+}

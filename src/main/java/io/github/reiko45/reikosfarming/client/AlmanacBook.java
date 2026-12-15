@@ -355,6 +355,10 @@ public final class AlmanacBook {
         // Kiln, the other kiln.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.crop_rotation")) + 1, Component.translatable(KEY + "tools.soil_testing"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.charcoal")) + 1, Component.translatable(KEY + "tools.pottery"));
+        // Willow and basketry right after pottery, another craft from what the farm grows; wells right after the Water Tower,
+        // which a pump can fill.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.pottery")) + 1, Component.translatable(KEY + "tools.basketry"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_tower")) + 1, Component.translatable(KEY + "tools.wells"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

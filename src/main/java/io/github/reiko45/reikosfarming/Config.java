@@ -1737,6 +1737,43 @@ public final class Config {
             .comment("How far Wood Ash dusted over crops raises the pH of the soil under them. 0 turns it off.")
             .defineInRange("woodAshPhChange", 0.2, 0.0, 2.0);
 
+    public static final ModConfigSpec.DoubleValue WILLOW_GROWTH_CHANCE = BUILDER
+            .comment("Chance a willow stool grows a stage on each random tick, when there's water within four blocks of it and light",
+                    "enough. Three stages from a cutting to withies ready to cut.")
+            .defineInRange("willowGrowthChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WILD_WILLOW_CHANCE = BUILDER
+            .comment("Chance that breaking grass in swamps and by rivers (biome tag reikosfarming:wild_willow_biomes) drops a Willow",
+                    "Cutting. Not with shears.")
+            .defineInRange("wildWillowChance", 0.05, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue EGG_FRESH_DAYS = BUILDER
+            .comment("Minecraft days an egg keeps before it goes off and turns into a Rotten Egg (in a player's inventory, or when the",
+                    "chest it's in is opened). Eggs in an Egg Basket never do. 0 means eggs never go off.")
+            .defineInRange("eggFreshDays", 7, 0, 1000);
+
+    public static final ModConfigSpec.IntValue WELL_WATER_TABLE_DEPTH = BUILDER
+            .comment("How far below sea level the water table lies, in blocks: a well's pipes must reach it to find water. Swamps,",
+                    "rivers, beaches and wet lands have it at sea level; dry biomes have it deeper (wellDryWaterTableDepth).")
+            .defineInRange("wellWaterTableDepth", 8, 0, 128);
+
+    public static final ModConfigSpec.IntValue WELL_DRY_WATER_TABLE_DEPTH = BUILDER
+            .comment("How far below sea level the water table lies in dry biomes (deserts, badlands, savannas), in blocks.")
+            .defineInRange("wellDryWaterTableDepth", 24, 0, 128);
+
+    public static final ModConfigSpec.IntValue HAND_PUMP_STROKE = BUILDER
+            .comment("Water one stroke of a Hand Pump's handle lifts from its well, in mB (1000 mB is a bucket).")
+            .defineInRange("handPumpStroke", 250, 1, 4000);
+
+    public static final ModConfigSpec.IntValue WINDPUMP_RATE = BUILDER
+            .comment("Water a Windpump lifts each second at full speed, in mB. It turns faster up high and in rain or storms, like a",
+                    "windmill. For comparison, a Rain Collector gains 20 mB a second while it rains.")
+            .defineInRange("windpumpRate", 40, 1, 4000);
+
+    public static final ModConfigSpec.IntValue WATER_TROUGH_DRINK = BUILDER
+            .comment("Water each farm animal drinks from a Water Trough once a day, in mB. An animal that had a drink today is happier.")
+            .defineInRange("waterTroughDrink", 100, 0, 4000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

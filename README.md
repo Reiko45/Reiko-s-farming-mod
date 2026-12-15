@@ -58,6 +58,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   irrigation/IrrigationPipeBlock.java  irrigation pipes (how they join up)
   irrigation/IrrigationNetwork.java    finds the tanks a run of pipes reaches and drinks from them
   irrigation/WaterTower*.java          the Water Tower: tanks that join into one tower, its stands, and water pressure
+  irrigation/PipedWaterSource.java     what pipes draw water from (Rain Collectors, Hand Pumps) to fill towers and troughs
   compost/                    Compost Tea: the fluid and its bucket, the Compost Tea Brewer, feeding a field from a sprinkler
   soil/                       the Worm Composter, Earthworms and Vermicompost, rich soil, the soil memory behind crop
                               rotation, and the soil report on farmland
@@ -86,6 +87,9 @@ src/main/java/io/github/reiko45/reikosfarming/
                               crops growing faster under them, and crops held back where no daylight reaches
   greywater/                  greywater: the fluid, the Kitchen Sink and Wash Tub that drain it into pipes, the
                               Mulch Basin that waters non-food plants with it, the Compost Toilet and Humus
+  well/                       wells: Well Pipe, the Hand Pump, the Windpump and its tower, the water table
+                              (Wells.java) and the Water Trough animals drink from (client/WindpumpRenderer.java
+                              turns the wheel)
   heirloom/                   heirloom seeds: the traits component, the crops that remember their line (a chunk
                               attachment), the loot modifier that saves their seed, and the seed saving recipe
   insect/                     butterflies and fireflies: the mobs, where they spawn (InsectSpawning.java), the Bug Net,
@@ -160,6 +164,9 @@ src/main/java/io/github/reiko45/reikosfarming/
                               (client/SmokehouseRenderer.java draws what hangs inside)
   woodlot/                    coppice stools, Firewood and woodpiles, the Charcoal Kiln and its charring recipe type,
                               the Charcoal Brazier, hotter fires on charcoal (HotFires.java) and Wood Ash
+  basketry/                   willow stools, cuttings and withies, the Wicker Basket, Wicker Hamper, Wicker Chair
+                              (SeatEntity.java seats you), the Egg Basket, eggs going off (EggFreshness.java) and
+                              Rotten Eggs (client/WickerBasketRenderer.java heaps what's in a basket)
   coop/                       the chicken coop: the Nesting Box hens lay in (mixin/ChickenMixin.java) and the
                               Incubator, with its reikosfarming:hatches_into data map
   breed/                      animal breeds of cows, chickens and sheep (AnimalBreed.java), Blue and Brown Eggs, and what
@@ -428,6 +435,37 @@ A big wooden tank on a timber trestle that stores rainwater for dry spells, and 
 - Recipes: planks round an empty middle, with an iron ingot top and bottom (`PIP` / `P P` / `PIP`),
   make a tank; logs with sticks across (`L L` / `SSS` / `L L`) make 4 stands. Unlocked by a
   Rain Collector or Irrigation Pipe. Both break with an axe.
+
+### Wells: Hand Pump and Windpump
+
+Water from under the ground, for farms with no rain to collect.
+
+- **Well Pipe**: sink a column of it straight down under a **Hand Pump** until it reaches the
+  **water table**: sea level in wet lands, by rivers and on beaches (the
+  `reikosfarming:shallow_water_table` biome tag), 8 blocks under sea level in most places
+  (`wellWaterTableDepth`) and 24 under it in deserts, savannas and badlands
+  (`reikosfarming:deep_water_table`, `wellDryWaterTableDepth`). A pipe that touches water finds it
+  anywhere but the Nether. Right-click the pipe with more pipe to add a length at the bottom of the
+  column, so you don't have to dig down to it.
+- **Hand Pump**: right-click with an empty hand to work the handle. Each stroke lifts 250 mB
+  (`handPumpStroke`) into its barrel (4 buckets) and pours it out of the spout into whatever holds
+  water in front of it: a Water Trough, a tank, a barrel. Buckets, Watering Cans and glass bottles
+  fill at it (pumping as they need), [Irrigation Pipes](#irrigation-pipes) carry its water to
+  sprinklers and trays, and [Water Towers](#water-tower) and Water Troughs pull it through pipes like
+  a Rain Collector's. Sneak and right-click to look down the well: how deep it goes and why it's dry
+  if it is. Comparators read the barrel.
+- **Windpump**: stand **Windpump Tower** sections on the pump (up to 32) with a **Windpump** on top.
+  Its wheel turns in the wind like a windmill's sails, faster up high and in rain or storms, if the
+  3x3 in front of it is clear and it's under the open sky, and works the pump by itself: up to
+  40 mB a second (`windpumpRate`). Right-click it to see how it's doing.
+- **Water Trough**: a long smooth stone trough, filled from a pump's spout, through pipes from a
+  pump, Rain Collector or Water Tower (250 mB a second), or with buckets, Watering Cans and bottles.
+  Farm animals within the Feeding Trough's reach (`troughRadius`) have a drink from it once a day
+  (100 mB each, `waterTroughDrink`), and with animal care on they're happier for it all day.
+- Recipes: three iron ingots in a column make 12 Well Pipe; a stick, two iron ingots, a bucket and an
+  iron ingot (`SII` / ` B ` / ` I `) a Hand Pump; iron bars in an X make 4 Windpump Towers; iron
+  ingots round a stick (` I ` / `ISI` / ` I `) a Windpump; smooth stone slabs (`S S` / `SSS`) a Water
+  Trough. All break with a pickaxe.
 
 ### Greywater: Kitchen Sink, Wash Tub and Mulch Basin
 
@@ -738,6 +776,33 @@ Wood without felling trees, and a kiln that turns it into charcoal for hotter fi
 - **Wood Ash**: right-click a crop (or the farmland under it) to dust it and the crops round it
   (3×3): bugs are dusted off and kept off for half a day (`woodAshProtectTime`). It doesn't cure
   blight. Four Fertilizer round a Wood Ash make 4 Yield Fertilizer, and ash composts.
+
+### Willow and basketry
+
+Willow coppiced for withies, woven into baskets, a hamper and a chair, and an Egg Basket that keeps
+eggs fresh.
+
+- **Willow Cuttings** turn up in the grass of swamps and riverbanks, 1 time in 20 (`wildWillowChance`;
+  the `reikosfarming:wild_willow_biomes` biome tag), and wandering traders sell them. Plant one on dirt,
+  farmland or mud: it becomes a **Willow Stool** that shoots up withies in three stages
+  (`willowGrowthChance`), but only with water within four blocks or mud under it. Bone meal hurries
+  it. Cut the grown withies with shears or an axe for 5 to 8 **Willow Withies**, and now and then a
+  cutting; the stool grows again. Broken, it gives back its cutting.
+- **Wicker Basket**: 9 slots, and it keeps what's in it when you pick it up, like a shulker box, though
+  it won't take another basket or a shulker box. What's in it shows in the top. Hoppers use it.
+- **Wicker Hamper**: a lidded hamper that holds as much as a chest; broken, it spills what's in it.
+- **Wicker Chair**: right-click to sit in it.
+- **Eggs go off**: an egg keeps 7 Minecraft days (`eggFreshDays`, 0 turns this off; the
+  `reikosfarming:eggs_go_off` item tag, `#c:eggs`), then turns into a **Rotten Egg** in your inventory
+  or a chest you open. Its tooltip says how long it has left. Rotten Eggs can be thrown (whoever they
+  hit feels queasy) or composted.
+- **Egg Basket**: holds 4 stacks of eggs, and they never go off in it, carried or set down. Right-click
+  a Nesting Box, Duck House or Quail Cage (the `reikosfarming:egg_nests` block tag) with it to gather
+  all their eggs at once. Set down, right-click it with eggs to put them in, or with an empty hand to
+  take a stack out; hoppers use it too.
+- Recipes, all of withies: `W W` / `W W` / `WWW` a Wicker Basket, `WWW` / `W W` / `WWW` a Wicker
+  Hamper, `W  ` / `WWW` / `W W` a Wicker Chair, and `W W` / `WHW` with wheat an Egg Basket. Withies,
+  the hamper and the chair burn as fuel; cuttings, withies and Rotten Eggs compost.
 
 ### Vineyard: Grape Trellis, grapes and the Wine Press
 

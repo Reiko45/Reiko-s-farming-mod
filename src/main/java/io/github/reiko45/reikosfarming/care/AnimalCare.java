@@ -69,8 +69,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       mycelium or moss) it grazes and fills up again; ducks also forage while they swim. Animal Feed by hand or from a
  *       Feeding Trough is a meal, and its own food by hand a snack. A trough feeds any animal that isn't well fed.</li>
  *   <li><b>Mood</b> drifts towards how its life is going: up for being well fed, brushed with a Grooming Brush today
- *       and fed a treat today (a meal or snack from someone, or bugs for a duck), for ducks a swim today, for
- *       rabbits a Rabbit Hutch to live at, and for horses a Horse Stall; down for
+ *       and fed a treat today (a meal or snack from someone, or bugs for a duck), a drink from a Water Trough today,
+ *       for ducks a swim today, for rabbits a Rabbit Hutch to live at, and for horses a Horse Stall; down for
  *       hunger, crowding ({@code animalCrowdLimit} or more animals pressed round it), being hurt, and sickness.</li>
  *   <li><b>Sickness.</b> An unhappy animal may fall sick ({@code animalSicknessChance} each check). A sick animal
  *       sneezes, moves slowly, and gives nothing: no eggs, no milk, and its wool doesn't grow back. It gets better on its
@@ -130,6 +130,7 @@ public final class AnimalCare {
     static final float MOOD_STARVING = -40.0F;
     static final float MOOD_BRUSHED = 20.0F;
     static final float MOOD_TREAT = 10.0F;
+    static final float MOOD_WATERED = 10.0F;
     static final float MOOD_SWIM = 10.0F;
     static final float MOOD_NO_SWIM = -10.0F;
     static final float MOOD_HUTCH = 10.0F;
@@ -258,6 +259,26 @@ public final class AnimalCare {
     /** Whether {@code animal} was fed a meal or snack by someone (or found bugs, for a duck) within the last day. */
     public static boolean hadATreatToday(Animal animal) {
         return animal.level().getGameTime() - state(animal).lastTreat < DAY;
+    }
+
+    /** Whether {@code animal} had a drink from a Water Trough within the last day. */
+    public static boolean hadADrinkToday(Animal animal) {
+        return animal.level().getGameTime() - state(animal).lastDrink < DAY;
+    }
+
+    /** Whether a Water Trough would water {@code animal}: it's a farm animal that hasn't had a drink today. */
+    public static boolean wantsADrink(Animal animal) {
+        return enabled() && isCaredFor(animal) && !hadADrinkToday(animal);
+    }
+
+    /** {@code animal} has a drink from a Water Trough: it's happier for the rest of the day. */
+    public static void drink(Animal animal) {
+        if (!enabled() || !isCaredFor(animal)) {
+            return;
+        }
+        CareState state = state(animal);
+        state.lastDrink = animal.level().getGameTime();
+        changed(animal, state);
     }
 
     /** Whether a Feeding Trough would feed {@code animal}: it isn't well fed. */
@@ -442,6 +463,9 @@ public final class AnimalCare {
         }
         if (hadATreatToday(animal)) {
             target += MOOD_TREAT;
+        }
+        if (hadADrinkToday(animal)) {
+            target += MOOD_WATERED;
         }
         if (animal instanceof DuckEntity duck) {
             target += duck.hadASwimToday() ? MOOD_SWIM : MOOD_NO_SWIM;
@@ -745,6 +769,9 @@ public final class AnimalCare {
         }
         if (hadATreatToday(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.treat"));
+        }
+        if (hadADrinkToday(animal)) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.watered"));
         }
         if (isGrazing(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.grazing"));

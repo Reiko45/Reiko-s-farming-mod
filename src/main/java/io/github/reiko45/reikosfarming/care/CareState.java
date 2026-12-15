@@ -9,7 +9,8 @@ import net.neoforged.neoforge.attachment.IAttachmentHolder;
 
 /**
  * How one farm animal is doing: how full it is, its mood, whether it's sick, and when it was last brushed, given a
- * treat or hurt. Kept as the {@code reikosfarming:animal_care} data attachment on the animal and saved with it.
+ * treat, hurt or had a drink from a Water Trough. Kept as the {@code reikosfarming:animal_care} data attachment on the
+ * animal and saved with it.
  *
  * <p>The client only hears what it needs to show and predict: whether the animal is sick, and its mood and fullness
  * rounded to their levels (see {@link #SYNC}). The server sends that again only when one of those changes.
@@ -27,11 +28,18 @@ public final class CareState {
     long lastBrushed;
     long lastTreat;
     long lastHurt;
+    /** When it last had a drink from a Water Trough. */
+    long lastDrink = NEVER;
     /** What the client was last told, so the server only sends again when it changes. Not saved. */
     int syncedView = -1;
 
     public CareState() {
         this(AnimalCare.START_FULLNESS, AnimalCare.START_MOOD, false, NEVER, NEVER, NEVER, NEVER);
+    }
+
+    CareState(float fullness, float mood, boolean sick, long sickSince, long lastBrushed, long lastTreat, long lastHurt, long lastDrink) {
+        this(fullness, mood, sick, sickSince, lastBrushed, lastTreat, lastHurt);
+        this.lastDrink = lastDrink;
     }
 
     CareState(float fullness, float mood, boolean sick, long sickSince, long lastBrushed, long lastTreat, long lastHurt) {
@@ -51,7 +59,8 @@ public final class CareState {
             Codec.LONG.optionalFieldOf("sick_since", NEVER).forGetter(state -> state.sickSince),
             Codec.LONG.optionalFieldOf("last_brushed", NEVER).forGetter(state -> state.lastBrushed),
             Codec.LONG.optionalFieldOf("last_treat", NEVER).forGetter(state -> state.lastTreat),
-            Codec.LONG.optionalFieldOf("last_hurt", NEVER).forGetter(state -> state.lastHurt)
+            Codec.LONG.optionalFieldOf("last_hurt", NEVER).forGetter(state -> state.lastHurt),
+            Codec.LONG.optionalFieldOf("last_drink", NEVER).forGetter(state -> state.lastDrink)
     ).apply(instance, CareState::new));
 
     /** Sends the client whether the animal is sick, and its mood and fullness levels. */
