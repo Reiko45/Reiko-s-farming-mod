@@ -779,6 +779,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         canning();
         corn();
         pantry();
+        breedEggs();
         parlorAndLlamas();
         drinks();
         kegsAndDrinkware();
@@ -1093,6 +1094,15 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
      * What goes on a Pantry Shelf besides anything to eat: jars and bottles, drinks, cheese wheels, honey, eggs, flour, sugar,
      * salt, spices, vinegar, cooking oil, butter, dough and pasta.
      */
+    private void breedEggs() {
+        // The Blue and Brown Eggs some breeds of hen lay are eggs to every recipe that asks for eggs by tag (c:eggs, and c:egg,
+        // the tag HarvestCraft's egg recipes ask for).
+        Item[] eggs = io.github.reiko45.reikosfarming.breed.Breeds.EGGS.stream().map(egg -> egg.get()).toArray(Item[]::new);
+        tag(io.github.reiko45.reikosfarming.breed.Breeds.BREED_EGGS).add(eggs);
+        tag(Tags.Items.EGGS).addTag(io.github.reiko45.reikosfarming.breed.Breeds.BREED_EGGS);
+        tag(common("egg")).addTag(io.github.reiko45.reikosfarming.breed.Breeds.BREED_EGGS);
+    }
+
     private void pantry() {
         tag(Pantry.PANTRY_GOODS)
                 .add(Canning.GLASS_JAR.get(), Items.GLASS_BOTTLE, Items.HONEY_BOTTLE, Items.HONEYCOMB, Items.EGG, Items.SUGAR,

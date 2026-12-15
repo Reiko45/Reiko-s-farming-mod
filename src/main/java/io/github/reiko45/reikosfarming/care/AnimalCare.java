@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.care;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.breed.AnimalBreed;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.duck.DuckEntity;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
@@ -83,6 +85,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * run faster ({@link Stables}). A content animal
  * gives what it would in vanilla. Sneak and right-click one with an empty hand to see how it's doing (a horse: right-click
  * its Horse Stall, or brush it).
+ *
+ * <p>Some cows, chickens and sheep are of a breed ({@link Breeds}), which changes some of this: a Jersey's milk is a step
+ * richer, a Hereford fills up twice as fast grazing, an Araucana rarely falls sick and crowding never upsets an Orpington.
  *
  * <p>All of it can be turned off ({@code animalCare}), and sickness on its own ({@code animalSickness}).
  */
@@ -348,14 +353,19 @@ public final class AnimalCare {
         };
     }
 
-    /** The quality of the milk {@code animal} gives, or null for plain milk. */
+    /** The quality of the milk {@code animal} gives, or null for plain milk. A Jersey's is a step richer. */
     @Nullable
     public static Quality milkQuality(Animal animal) {
-        return switch (produce(animal)) {
+        Produce produce = produce(animal);
+        Quality quality = switch (produce) {
             case GOOD -> Quality.SILVER;
             case BEST -> Quality.GOLD;
             default -> null;
         };
+        if (produce != Produce.NONE && Breeds.richMilk(animal)) {
+            quality = quality == null ? Quality.SILVER : Quality.GOLD;
+        }
+        return quality;
     }
 
     /** {@code milk}, as {@code animal} gives it: plain, or silver or gold quality when it's happy. */
@@ -393,7 +403,7 @@ public final class AnimalCare {
         long now = level.getGameTime();
 
         float drain = CareState.MAX * CHECK_INTERVAL / Math.max(1, Config.ANIMAL_HUNGER_TIME.get());
-        state.setFullness(state.fullness - drain + (isGrazing(animal) ? GRAZE : 0.0F));
+        state.setFullness(state.fullness - drain + (isGrazing(animal) ? GRAZE * Breeds.grazing(animal) : 0.0F));
 
         if (state.sick) {
             if (!sicknessEnabled()
@@ -401,7 +411,7 @@ public final class AnimalCare {
                 setSick(animal, false);
             }
         } else if (sicknessEnabled() && state.moodLevel() == CareState.Mood.UNHAPPY
-                && animal.getRandom().nextDouble() < Config.ANIMAL_SICKNESS_CHANCE.get()) {
+                && animal.getRandom().nextDouble() < Config.ANIMAL_SICKNESS_CHANCE.get() * Breeds.sickness(animal)) {
             setSick(animal, true);
         }
         updateSlowness(animal, state);
@@ -442,7 +452,7 @@ public final class AnimalCare {
         if (Stables.isStalled(animal)) {
             target += MOOD_STALL;
         }
-        if (isCrowded(level, animal)) {
+        if (isCrowded(level, animal) && !Breeds.isCalm(animal)) {
             target += MOOD_CROWDED;
         }
         if (now - state.lastHurt < HURT_MEMORY) {
@@ -560,11 +570,18 @@ public final class AnimalCare {
      * feeds an animal that wouldn't otherwise eat it.
      */
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
-        if (!enabled() || !(event.getTarget() instanceof Animal animal) || !isCaredFor(animal)) {
+        if (!(event.getTarget() instanceof Animal animal) || !isCaredFor(animal)) {
             return;
         }
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
+        if (!enabled()) {
+            // Breeds count with animal care off too: a Jersey's milk is rich all the same.
+            if (Breeds.richMilk(animal) && !animal.isBaby() && stack.is(Items.BUCKET)) {
+                milkCow(event, animal, player, stack);
+            }
+            return;
+        }
         if (stack.is(MEDICINE)) {
             giveMedicine(event, animal, player, stack);
         } else if (stack.is(BRUSHES)) {
@@ -695,7 +712,7 @@ public final class AnimalCare {
     public static Component status(Animal animal) {
         CareState state = state(animal);
         Component health = Component.translatable(isSick(animal) ? "care.reikosfarming.health.sick" : "care.reikosfarming.health.healthy");
-        MutableComponent line = Component.translatable("care.reikosfarming.status", animal.getDisplayName(),
+        MutableComponent line = Component.translatable("care.reikosfarming.status", Breeds.displayName(animal),
                 Component.translatable(state.moodLevel().key()), Component.translatable(state.hungerLevel().key()), health);
         List<Component> reasons = reasons(animal);
         if (!reasons.isEmpty()) {
@@ -719,6 +736,10 @@ public final class AnimalCare {
         }
         CareState state = state(animal);
         long now = level.getGameTime();
+        AnimalBreed breed = Breeds.breed(animal);
+        if (breed != AnimalBreed.COMMON) {
+            reasons.add(Component.translatable(breed.strengthKey()));
+        }
         if (brushedToday(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.brushed"));
         }
@@ -737,7 +758,7 @@ public final class AnimalCare {
         if (Stables.isStalled(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.stall"));
         }
-        if (isCrowded(level, animal)) {
+        if (isCrowded(level, animal) && !Breeds.isCalm(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.crowded"));
         }
         if (now - state.lastHurt < HURT_MEMORY) {

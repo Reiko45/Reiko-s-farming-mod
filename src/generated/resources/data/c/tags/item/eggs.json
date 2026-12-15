@@ -2,6 +2,7 @@
   "values": [
     "reikosfarming:duck_egg",
     "reikosfarming:turkey_egg",
+    "#reikosfarming:breed_eggs",
     "reikosfarming:quail_egg",
     "reikosfarming:goose_egg"
   ]

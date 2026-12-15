@@ -800,6 +800,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         butchery(output);
         chickenCoop(output);
         ducks(output);
+        breedEggs(output);
         turkeysAndBarnCats(output);
         geese(output);
         quail(output);
@@ -1879,6 +1880,27 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('W', Items.WHEAT)
                 .unlockedBy("has_duck_egg", has(Ducks.DUCK_EGG.get()))
                 .save(output, ReikosFarming.id("cake_from_duck_egg"));
+    }
+
+    /** A cake and a pumpkin pie baked with a Blue or Brown Egg, as with a hen's white one (vanilla asks for that by name). */
+    private static void breedEggs(RecipeOutput output) {
+        var hasBreedEgg = has(io.github.reiko45.reikosfarming.breed.Breeds.BREED_EGGS);
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, Items.CAKE)
+                .pattern("MMM")
+                .pattern("SES")
+                .pattern("WWW")
+                .define('M', Items.MILK_BUCKET)
+                .define('S', Items.SUGAR)
+                .define('E', io.github.reiko45.reikosfarming.breed.Breeds.BREED_EGGS)
+                .define('W', Items.WHEAT)
+                .unlockedBy("has_breed_egg", hasBreedEgg)
+                .save(output, ReikosFarming.id("cake_from_breed_egg"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.PUMPKIN_PIE)
+                .requires(Items.PUMPKIN)
+                .requires(Items.SUGAR)
+                .requires(io.github.reiko45.reikosfarming.breed.Breeds.BREED_EGGS)
+                .unlockedBy("has_breed_egg", hasBreedEgg)
+                .save(output, ReikosFarming.id("pumpkin_pie_from_breed_egg"));
     }
 
     /** Roast goose, and a cake baked with a Goose Egg. */

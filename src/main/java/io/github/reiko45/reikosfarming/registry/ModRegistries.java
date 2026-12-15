@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.registry;
 
 import io.github.reiko45.reikosfarming.care.AnimalCare;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.caskwood.CaskWoods;
 import io.github.reiko45.reikosfarming.icehouse.IceHouse;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
@@ -632,6 +633,8 @@ public final class ModRegistries {
         items.add(items.indexOf(FarmBells.FARM_BELL_ITEM) + 1, Ducks.SPAWN_EGG);
         items.addAll(items.indexOf(ANIMAL_FEED) + 1, AnimalCare.ITEMS);
         items.addAll(Ducks.GOODS);
+        // The Blue and Brown Eggs some breeds of hen lay right before the Duck Egg, with the other eggs.
+        items.addAll(items.indexOf(Ducks.DUCK_EGG), Breeds.EGGS);
         // The Cat Basket right after the Duck House, with the other homes for farm animals, the turkey's and the mouse's spawn
         // eggs right after the duck's, and the turkey's eggs and meat right after the duck's.
         items.addAll(items.indexOf(Ducks.DUCK_HOUSE_ITEM) + 1, BarnCats.BLOCK_ITEMS);
@@ -997,6 +1000,7 @@ public final class ModRegistries {
         Beekeeping.register(modEventBus);
         Mice.register(modEventBus);
         AnimalCare.register(modEventBus);
+        Breeds.register(modEventBus);
         BeeQueens.register(modEventBus);
         RabbitHutches.register(modEventBus);
         IceHouse.register(modEventBus);
