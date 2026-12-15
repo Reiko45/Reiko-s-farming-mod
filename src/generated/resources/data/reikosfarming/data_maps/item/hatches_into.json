@@ -12,8 +12,14 @@
     "reikosfarming:duck_egg": {
       "entity": "reikosfarming:duck"
     },
+    "reikosfarming:emu_egg": {
+      "entity": "reikosfarming:emu"
+    },
     "reikosfarming:goose_egg": {
       "entity": "reikosfarming:goose"
+    },
+    "reikosfarming:ostrich_egg": {
+      "entity": "reikosfarming:ostrich"
     },
     "reikosfarming:quail_egg": {
       "entity": "reikosfarming:quail"

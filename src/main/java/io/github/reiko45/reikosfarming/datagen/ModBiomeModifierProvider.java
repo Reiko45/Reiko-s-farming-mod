@@ -79,6 +79,14 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Water buffalo in swamps and mangroves and on the edges of jungles: a weight of 6, in twos to fours. */
     public static final ResourceKey<BiomeModifier> WATER_BUFFALO_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("water_buffalo_spawns"));
+    /** Ostriches on the savanna, emus in the dry scrub of windswept savannas and badlands: weights of 4, in twos to fours. */
+    public static final ResourceKey<BiomeModifier> OSTRICH_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("ostrich_spawns"));
+    public static final ResourceKey<BiomeModifier> EMU_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("emu_spawns"));
+    /** Fallow deer in open woods and meadows: a weight of 6, in herds of two to five. */
+    public static final ResourceKey<BiomeModifier> FALLOW_DEER_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("fallow_deer_spawns"));
     /** Shoals of carp in rivers and swamps, and of trout in rivers and taiga lakes. */
     public static final ResourceKey<BiomeModifier> CARP_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("carp_spawns"));
@@ -253,6 +261,15 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(WATER_BUFFALO_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.ENTITY.get(), 6, 2, 4)));
+                context.register(OSTRICH_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH_SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH.get(), 4, 2, 4)));
+                context.register(EMU_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.ratite.Ratites.EMU_SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.ratite.Ratites.EMU.get(), 4, 2, 4)));
+                context.register(FALLOW_DEER_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.deer.Deer.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.deer.Deer.ENTITY.get(), 6, 2, 5)));
                 context.register(CARP_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(FishFarming.SPAWNS_CARP), new MobSpawnSettings.SpawnerData(FishFarming.CARP.get(), 4, 1, 3)));
                 context.register(TROUT_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(

@@ -45,7 +45,9 @@ public final class PieFillings {
             own("roast_ribs", "rib"), own("smoked_ribs", "rib"), own("raw_ribeye", "steak"), own("ribeye_steak", "steak"),
             own("raw_lamb_chop", "lamb"), own("cooked_lamb_chop", "lamb"), own("ground_meat", "mince"), own("raw_sausage", "sausage"),
             own("cooked_sausage", "sausage"), own("smoked_sausage", "sausage"), own("smoked_ham", "ham"), own("smoked_brisket", "brisket"),
-            own("smoked_chicken", "chicken"), own("smoked_mutton", "mutton"), own("smoked_rabbit", "rabbit"));
+            own("smoked_chicken", "chicken"), own("smoked_mutton", "mutton"), own("smoked_rabbit", "rabbit"),
+            own("raw_ostrich", "ostrich"), own("ostrich_steak", "ostrich"), own("raw_emu", "emu"), own("emu_steak", "emu"),
+            own("raw_venison", "venison"), own("venison_steak", "venison"), own("smoked_venison", "venison"));
 
     /** HarvestCraft's mods with pies in them, Food Extended first. */
     private static final List<String> PIE_MODS = List.of(HarvestCraftCompat.FOOD_EXTENDED, HarvestCraftCompat.FOOD_CORE);

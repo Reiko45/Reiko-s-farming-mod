@@ -123,6 +123,9 @@
     "reikosfarming:cheese_wheel": {
       "price": 120
     },
+    "reikosfarming:emu_egg": {
+      "price": 30
+    },
     "reikosfarming:goat_cheese_wheel": {
       "price": 140
     },
@@ -132,6 +135,12 @@
     "reikosfarming:mussel": {
       "price": 4
     },
+    "reikosfarming:ostrich_egg": {
+      "price": 40
+    },
+    "reikosfarming:ostrich_plume": {
+      "price": 12
+    },
     "reikosfarming:oyster": {
       "price": 6
     },
@@ -140,6 +149,9 @@
     },
     "reikosfarming:pearl": {
       "price": 150
+    },
+    "reikosfarming:shed_antler": {
+      "price": 25
     },
     "reikosfarming:silk_cloth": {
       "price": 60
