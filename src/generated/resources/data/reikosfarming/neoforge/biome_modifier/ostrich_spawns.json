@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_ostriches",
+  "spawners": {
+    "type": "reikosfarming:ostrich",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 4
+  }
+}

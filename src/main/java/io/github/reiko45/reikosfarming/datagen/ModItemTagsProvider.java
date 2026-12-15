@@ -389,6 +389,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         PackGrazingData.items(this::tag);
         LeatherStoneData.items(this::tag);
         DenimSeedData.items(this::tag);
+        RatiteDeerData.items(this::tag);
     }
 
     /**

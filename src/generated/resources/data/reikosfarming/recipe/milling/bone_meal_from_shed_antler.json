@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:milling",
+  "ingredient": {
+    "item": "reikosfarming:shed_antler"
+  },
+  "result": {
+    "count": 4,
+    "id": "minecraft:bone_meal"
+  }
+}

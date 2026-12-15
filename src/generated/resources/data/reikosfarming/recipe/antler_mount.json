@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "reikosfarming:shed_antler"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "A A",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:antler_mount"
+  }
+}

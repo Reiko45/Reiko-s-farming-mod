@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "reikosfarming:shed_antler"
+    },
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "K": {
+      "tag": "minecraft:candles"
+    }
+  },
+  "pattern": [
+    "KCK",
+    "AAA",
+    "K K"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:antler_chandelier"
+  }
+}

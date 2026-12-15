@@ -1,9 +1,12 @@
-// 1.21.1	2026-12-15T18:57:10.846917149	Registries
+// 1.21.1	2026-12-15T22:58:07.275085723	Registries
 0f3e48c6728d4b5210c50a3a5deeaab82b4724fb data/reikosfarming/damage_type/hedge_thorns.json
 c141b156ff4c94a884992de2bacf9a3b9980ae46 data/reikosfarming/neoforge/biome_modifier/carp_spawns.json
 8d90d757ed42cffb6584ca40be3d0add8e4bc4f3 data/reikosfarming/neoforge/biome_modifier/duck_spawns.json
+b892145a49e1da090582e60cfc652718bfab4e9d data/reikosfarming/neoforge/biome_modifier/emu_spawns.json
+3600aa98c60d536e09b71fae5fcc80e7635af351 data/reikosfarming/neoforge/biome_modifier/fallow_deer_spawns.json
 c6653320d3e1259995ce7a92ff63d2c424337dc3 data/reikosfarming/neoforge/biome_modifier/farm_dog_spawns.json
 8e2b47ce604f83d1a1e560bafcd3555da317c345 data/reikosfarming/neoforge/biome_modifier/goose_spawns.json
+5fda9899b10b7eaea641ffc34d6345bb70cdd824 data/reikosfarming/neoforge/biome_modifier/ostrich_spawns.json
 5ab4c1c01692a016a9759782094692e6681f03ed data/reikosfarming/neoforge/biome_modifier/quail_spawns.json
 364e79431e1b3fbcb96509913fa7b2d95cb66576 data/reikosfarming/neoforge/biome_modifier/trout_spawns.json
 9a5f688b4bfca233f94118ae2eb71d8fcfd64f60 data/reikosfarming/neoforge/biome_modifier/turkey_spawns.json

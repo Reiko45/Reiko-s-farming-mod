@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_ostrich": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:raw_ostrich"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:ostrich_steak_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_ostrich"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:ostrich_steak_from_smoking"
+    ]
+  }
+}
