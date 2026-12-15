@@ -205,6 +205,23 @@ public final class ReikosFarmingClient {
         modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> {
             event.registerLayerDefinition(WindmillRenderer.LAYER, WindmillRenderer::createLayer);
             event.registerLayerDefinition(WaterWheelRenderer.LAYER, WaterWheelRenderer::createLayer);
+            event.registerLayerDefinition(io.github.reiko45.reikosfarming.client.MillSweepRenderer.LAYER,
+                    io.github.reiko45.reikosfarming.client.MillSweepRenderer::createLayer);
+            event.registerLayerDefinition(io.github.reiko45.reikosfarming.client.SaddlebagsLayer.LAYER,
+                    io.github.reiko45.reikosfarming.client.SaddlebagsLayer::createLayer);
+        });
+        // Saddlebags on donkeys and mules.
+        modEventBus.addListener((EntityRenderersEvent.AddLayers event) -> {
+            net.minecraft.client.renderer.entity.ChestedHorseRenderer<net.minecraft.world.entity.animal.horse.Donkey> donkey =
+                    event.getRenderer(net.minecraft.world.entity.EntityType.DONKEY);
+            if (donkey != null) {
+                donkey.addLayer(new io.github.reiko45.reikosfarming.client.SaddlebagsLayer<>(donkey, event.getEntityModels()));
+            }
+            net.minecraft.client.renderer.entity.ChestedHorseRenderer<net.minecraft.world.entity.animal.horse.Mule> mule =
+                    event.getRenderer(net.minecraft.world.entity.EntityType.MULE);
+            if (mule != null) {
+                mule.addLayer(new io.github.reiko45.reikosfarming.client.SaddlebagsLayer<>(mule, event.getEntityModels()));
+            }
         });
         // The Seed Vault's screen.
         modEventBus.addListener((RegisterMenuScreensEvent event) -> event.register(SeedVaults.MENU.get(), SeedVaultScreen::new));
@@ -383,6 +400,9 @@ public final class ReikosFarmingClient {
         // Turns a Windmill's sails in the wind, and a Water Wheel in the stream.
         event.registerBlockEntityRenderer(Milling.WINDMILL_BLOCK_ENTITY.get(), WindmillRenderer::new);
         event.registerBlockEntityRenderer(Milling.WATER_WHEEL_BLOCK_ENTITY.get(), WaterWheelRenderer::new);
+        // A Mill Sweep's arm, pointing at the donkey, mule or horse walking it round.
+        event.registerBlockEntityRenderer(io.github.reiko45.reikosfarming.pack.MillSweeps.MILL_SWEEP_BLOCK_ENTITY.get(),
+                io.github.reiko45.reikosfarming.client.MillSweepRenderer::new);
         // Turns a Turning Bin's drum, and swings a Farm Bell after it's rung.
         event.registerBlockEntityRenderer(Composting.TURNING_BIN_BLOCK_ENTITY.get(), TurningBinRenderer::new);
         event.registerBlockEntityRenderer(FarmBells.FARM_BELL_BLOCK_ENTITY.get(), FarmBellRenderer::new);

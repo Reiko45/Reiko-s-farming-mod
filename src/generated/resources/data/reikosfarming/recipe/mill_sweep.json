@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "M": {
+      "item": "reikosfarming:mill_shaft"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    " P ",
+    "LML",
+    " M "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:mill_sweep"
+  }
+}
