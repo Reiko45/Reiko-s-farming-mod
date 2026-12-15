@@ -384,6 +384,8 @@ public final class AlmanacBook {
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.butchery_block")) + 1,
                 List.of(Component.translatable(KEY + "tools.tanning"), Component.translatable(KEY + "tools.leatherwork")));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.rotary_tiller")) + 1, Component.translatable(KEY + "tools.stone_picker"));
+        // The Hedge Cutter right after hedgerows, the hedges it trims.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgerows")) + 1, Component.translatable(KEY + "tools.hedge_cutter"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

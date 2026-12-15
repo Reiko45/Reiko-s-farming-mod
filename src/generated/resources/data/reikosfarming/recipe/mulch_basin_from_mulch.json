@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:coarse_dirt"
+    },
+    {
+      "item": "minecraft:coarse_dirt"
+    },
+    {
+      "item": "reikosfarming:mulch"
+    },
+    {
+      "item": "reikosfarming:mulch"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:mulch_basin"
+  }
+}

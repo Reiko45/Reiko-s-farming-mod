@@ -375,6 +375,9 @@
     "reikosfarming:mulberry_leaves": {
       "chance": 0.3
     },
+    "reikosfarming:mulch": {
+      "chance": 0.5
+    },
     "reikosfarming:naan": {
       "chance": 0.85
     },

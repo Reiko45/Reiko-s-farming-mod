@@ -215,6 +215,7 @@ public final class ModDataMapProvider extends DataMapProvider {
             fuels.add(io.github.reiko45.reikosfarming.woodlot.Woodlot.stoolItem(wood), new FurnaceFuel(300), false);
         }
         compostables.add(io.github.reiko45.reikosfarming.woodlot.Woodlot.WOOD_ASH, new Compostable(0.3F), false);
+        HedgeCutterData.dataMaps(fuels, compostables);
         // Gourd seeds like seeds, gourds like pumpkins, corn stalks like dried kelp, and a Straw Bale like a hay bale.
         compostables.add(io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.GOURD_SEEDS, new Compostable(0.3F), false);
         io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.gourdItems()

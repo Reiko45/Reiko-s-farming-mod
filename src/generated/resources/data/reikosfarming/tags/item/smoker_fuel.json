@@ -3,6 +3,8 @@
     "#c:rods/wooden",
     "minecraft:paper",
     "minecraft:wheat",
-    "minecraft:dried_kelp"
+    "minecraft:dried_kelp",
+    "reikosfarming:kindling",
+    "reikosfarming:mulch"
   ]
 }
