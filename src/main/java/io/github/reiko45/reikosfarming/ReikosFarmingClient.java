@@ -140,6 +140,8 @@ public final class ReikosFarmingClient {
         modEventBus.addListener(QualityClient::registerDecorations);
         NeoForge.EVENT_BUS.addListener(QualityClient::onTooltip);
         NeoForge.EVENT_BUS.addListener(ProofingClient::onTooltip);
+        // Butterflies and fireflies, and the glow in a Firefly Jar.
+        io.github.reiko45.reikosfarming.client.InsectClient.register(modEventBus);
         // Spores and bugs on sick crops.
         modEventBus.addListener(DiseaseClient::registerParticles);
         NeoForge.EVENT_BUS.addListener(DiseaseClient::onClientTick);

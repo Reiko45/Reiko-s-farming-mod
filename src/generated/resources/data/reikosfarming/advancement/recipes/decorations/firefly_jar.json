@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_firefly": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:firefly"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:firefly_jar"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_firefly"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:firefly_jar"
+    ]
+  }
+}

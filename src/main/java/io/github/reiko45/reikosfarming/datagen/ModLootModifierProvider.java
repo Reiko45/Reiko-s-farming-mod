@@ -152,5 +152,8 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
                         LootTableIdCondition.builder(Blocks.FERN.getLootTable().location()),
                         LootTableIdCondition.builder(Blocks.LARGE_FERN.getLootTable().location())).build(),
                 InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
+        // Heirloom seed saved from crops grown from it, after crop quality (which adds what Size and Flavor give). The modifier
+        // checks for a heirloom crop itself.
+        add("heirloom_seeds", new io.github.reiko45.reikosfarming.heirloom.HeirloomModifier(new LootItemCondition[0]));
     }
 }

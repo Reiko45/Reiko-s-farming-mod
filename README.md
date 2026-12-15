@@ -86,6 +86,10 @@ src/main/java/io/github/reiko45/reikosfarming/
                               crops growing faster under them, and crops held back where no daylight reaches
   greywater/                  greywater: the fluid, the Kitchen Sink and Wash Tub that drain it into pipes, the
                               Mulch Basin that waters non-food plants with it, the Compost Toilet and Humus
+  heirloom/                   heirloom seeds: the traits component, the crops that remember their line (a chunk
+                              attachment), the loot modifier that saves their seed, and the seed saving recipe
+  insect/                     butterflies and fireflies: the mobs, where they spawn (InsectSpawning.java), the Bug Net,
+                              caught insects and the Firefly Jar (client/ButterflyModel.java, FireflyRenderer.java)
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
   golem/                      the Farm Golem: the mob, its work (FarmGolemWorkGoal.java) and its item
                               (client/FarmGolemModel.java, FarmGolemRenderer.java draw it and its basket)
@@ -584,6 +588,29 @@ the Seed Maker gives twice as many and works on its own.
   Carrots and potatoes are their own seed, so it leaves them alone.
 - Recipe: an iron ingot over a grindstone in planks (` I ` / `PGP` / `PPP`), unlocked by any crop.
 
+### Heirloom seeds
+
+Save your own seed, and over the generations it gets better at what you grow it for.
+
+- Craft up to eight seeds of one kind (or carrots or potatoes, which plant themselves) with a sheet
+  of **Paper**: they come out as **Heirloom** seeds (special recipe `reikosfarming:seed_saving`). A
+  gold-quality crop crafted with Paper gives two Heirloom seeds of its seed that already have a star
+  of Flavor. Heirloom seed carries the component `reikosfarming:heirloom`; seeds of one line stack.
+- Plant them by hand (seed bags, the Seed Vault and seeders take only plain seeds). The crop
+  remembers its line (a chunk attachment). Harvest it ripe, by breaking it or right-click harvest, and
+  it saves `heirloomSavedSeeds` (2) of its seeds as Heirloom seed again; a HarvestCraft crop, which
+  drops no seeds, still saves one. Broken before it's ripe, it gives its one seed back.
+- Each ripe harvest, with `heirloomTraitChance` (25%), the saved seed gains a star in a trait, up to
+  three each: **Hardiness**, **Size** or **Flavor**. The trait the crop was grown for is four times as
+  likely: in a snowy biome, on dry farmland or among sick crops, Hardiness; on fertilized or rich
+  soil, Size; with bees or butterflies about, or a silver or gold harvest, Flavor.
+- Hardiness: each star, `heirloomHardiness` (25%) of the blight, pests and frost that would have got
+  the crop pass it by. Size: each star, `heirloomSize` (a fifth) more produce. Flavor: each star,
+  silver and gold produce `heirloomFlavor` (half again) likelier.
+- The seed's tooltip shows its stars; right-click a growing heirloom crop with an empty hand to see
+  them. Block tag `reikosfarming:heirloom_crops` (all `minecraft:crops` and HarvestCraft's crops) says
+  which crops can be saved.
+
 ### Drying Rack
 
 A low wooden table with a string mesh for drying the harvest in the open air. Dried goods are
@@ -796,6 +823,29 @@ Wildflower Seed Mixes sow meadows that feed bees, and the flowers round a hive f
   Recipe: iron, coal and leather over planks (` I ` / `ICI` / `PLP`), unlocked by honeycomb.
 - **Beekeeper's Veil, Jacket and Trousers**, sewn at the Sewing Table from cloth and thread. Each
   piece stops some stings (40%, 35% and 25%); the whole suit stops every one.
+
+### Butterflies and fireflies
+
+Garden insects drawn to flower beds.
+
+- **Butterflies** (Monarch, Cabbage White, Common Blue, Brimstone and Peacock) come on fine days to
+  open ground with at least `insectFlowers` (3) flowers in a 5x5 patch (block tag
+  `reikosfarming:butterfly_flowers`), in biomes at least `insectMinTemperature` (0.5) warm that don't
+  snow. Every five seconds a spot near each player has an `insectSpawnChance` (25%) to draw one, up to
+  `butterflyLimit` (6) within 32 blocks. They flit from flower to flower and perch a while; walk up on
+  one without sneaking and it takes off. Wild ones leave at night or in the rain.
+- Butterflies **pollinate** crops within `pollinationRadius` like bees do (`butterflyPollination`),
+  which also counts toward Flavor in heirloom seed.
+- **Fireflies** come out on warm, clear nights over flowers and long grass
+  (`reikosfarming:firefly_plants`), up to `fireflyLimit` (12), blinking yellow-green, and are gone by
+  morning. `butterflies` and `fireflies` turn either off.
+- A **Bug Net** (string and a stick, ` SS` / ` SS` / `R  `, 128 uses) catches either: swing it at one,
+  or right-click while looking at one within 4 blocks. Caught insects are items; right-click a block
+  or the air to let one go. One you let go stays round that spot for good, day and night, so they
+  can live in a greenhouse.
+- Three fireflies in a glass bottle make a **Firefly Jar**, a light-12 lantern that stands or hangs
+  and can be waterlogged. Right-click it with an empty hand to let the fireflies out and get the
+  bottle back.
 
 ### Flower farming: cut flowers and the Florist's Bench
 

@@ -345,6 +345,10 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.cold_frame")) + 1, Component.translatable(KEY + "tools.grow_lights"));
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.drip_irrigation")) + 1, List.of(
                 Component.translatable(KEY + "tools.greywater"), Component.translatable(KEY + "tools.compost_toilet")));
+        // Heirloom seeds right after the Seed Maker, the other way to get seeds back; butterflies and fireflies right after
+        // the wildflower meadows they come to.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.seed_maker")) + 1, Component.translatable(KEY + "tools.heirloom_seeds"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.wildflower_meadows")) + 1, Component.translatable(KEY + "tools.garden_insects"));
         // Soil testing right after crop rotation, the other way of looking after the soil, and pottery right after the Charcoal
         // Kiln, the other kiln.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.crop_rotation")) + 1, Component.translatable(KEY + "tools.soil_testing"));

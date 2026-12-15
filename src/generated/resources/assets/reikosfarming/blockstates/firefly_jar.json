@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "reikosfarming:block/firefly_jar"
+    },
+    "hanging=true": {
+      "model": "reikosfarming:block/firefly_jar_hanging"
+    }
+  }
+}

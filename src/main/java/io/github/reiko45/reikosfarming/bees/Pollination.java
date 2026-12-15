@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.bees;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.insect.GardenInsects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -19,8 +20,8 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
  *
  * <p>A plant that bees help grow ({@code #minecraft:bee_growables}: every crop, sweet berries, glow
  * berries, and HarvestCraft's crops and tree fruit through the HarvestCraft Tag Fixes pack) counts
- * as pollinated when, within {@code pollinationRadius} blocks, a bee is flying, or a beehive, bee
- * nest or Apiary has bees living in it (resting inside or out collecting nectar). Each time a
+ * as pollinated when, within {@code pollinationRadius} blocks, a bee or a butterfly is flying, or a
+ * beehive, bee nest or Apiary has bees living in it (resting inside or out collecting nectar). Each time a
  * pollinated plant would try to grow and doesn't, it gets another chance
  * ({@code pollinationGrowthChance}), and a few drops of nectar fall on it.
  *
@@ -61,10 +62,14 @@ public final class Pollination {
         }
     }
 
-    /** Whether bees are near enough to the plant at {@code pos} to pollinate it. */
+    /** Whether bees (or butterflies) are near enough to the plant at {@code pos} to pollinate it. */
     public static boolean isPollinated(ServerLevel level, BlockPos pos) {
         int radius = Config.POLLINATION_RADIUS.get();
         if (!level.getEntitiesOfClass(Bee.class, new AABB(pos).inflate(radius), Entity::isAlive).isEmpty()) {
+            return true;
+        }
+        // Butterflies from a flower bed nearby pollinate too.
+        if (GardenInsects.butterflyNear(level, pos, radius)) {
             return true;
         }
         return level.getPoiManager()

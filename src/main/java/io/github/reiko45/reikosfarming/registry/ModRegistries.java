@@ -907,6 +907,11 @@ public final class ModRegistries {
         items.addAll(items.indexOf(IndoorFarming.GREENHOUSE_CONTROLLER_ITEM) + 1, io.github.reiko45.reikosfarming.growlight.GrowLights.ITEMS);
         items.addAll(items.indexOf(DripIrrigation.ITEMS.get(DripIrrigation.ITEMS.size() - 1)) + 1,
                 io.github.reiko45.reikosfarming.greywater.Greywater.ITEMS);
+        // The Bug Net, the butterflies and fireflies it catches and the Firefly Jar right after the wildflower seed mixes, which
+        // sow the flower beds they come to; their spawn eggs right after the quail's.
+        var meadowItems = Meadows.ITEMS;
+        items.addAll(items.indexOf(meadowItems.get(meadowItems.size() - 1)) + 1, io.github.reiko45.reikosfarming.insect.GardenInsects.tabItems());
+        items.addAll(items.indexOf(Quails.SPAWN_EGG) + 1, io.github.reiko45.reikosfarming.insect.GardenInsects.SPAWN_EGGS);
         // The Soil Test Kit, Garden Lime and Garden Sulfur right after Vermicompost, the other things that look after the soil. The
         // Potter's Wheel and Pottery Kiln right after the Charcoal Kiln, then the Clay Jug and the greenware they make.
         items.addAll(items.indexOf(Soils.VERMICOMPOST) + 1, io.github.reiko45.reikosfarming.soil.SoilAcidity.ITEMS);
@@ -1073,6 +1078,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.market.Market.register(modEventBus);
         io.github.reiko45.reikosfarming.growlight.GrowLights.register(modEventBus);
         io.github.reiko45.reikosfarming.greywater.Greywater.register(modEventBus);
+        io.github.reiko45.reikosfarming.heirloom.Heirlooms.register(modEventBus);
+        io.github.reiko45.reikosfarming.insect.GardenInsects.register(modEventBus);
         io.github.reiko45.reikosfarming.soil.SoilAcidity.register(modEventBus);
         io.github.reiko45.reikosfarming.pottery.Pottery.register(modEventBus);
         BLOCKS.register(modEventBus);

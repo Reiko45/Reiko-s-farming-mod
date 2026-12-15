@@ -218,6 +218,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         FryerHolidayData.recipes(output);
         TeaHouseData.recipes(output);
         GrowLightGreywaterData.recipes(output);
+        InsectHeirloomData.recipes(output);
         SmithyCombineData.recipes(output);
         PotterySoilData.recipes(output);
         // A curved blade on a stick. Unlocked in the recipe book once you have the material.

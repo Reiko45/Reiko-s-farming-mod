@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T15:17:52.11478811	Loot Tables
+// 1.21.1	2026-12-15T15:22:36.115357729	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -122,6 +122,7 @@ d199669f98ce527f71b5ac416c7fc3a8dfd9bea3 data/reikosfarming/loot_table/blocks/fa
 d863a3d28dfcf024472a230afb98e1c5b0d743af data/reikosfarming/loot_table/blocks/feeding_trough.json
 b235fd262b5e9df5552b40c95c89c903626b38cc data/reikosfarming/loot_table/blocks/fermentation_crock.json
 bfc114b3a7af9470df10e94d9ea4b15c73fcc566 data/reikosfarming/loot_table/blocks/fertilized_farmland.json
+ea69727561c5a60d68fce0d815ab19595ad8c094 data/reikosfarming/loot_table/blocks/firefly_jar.json
 8ef76dc0959c6d7ac298ef722f6b4206ddfc0eec data/reikosfarming/loot_table/blocks/fireweed.json
 57fa48f4ef22b20462093a72d0b8875b7d215eab data/reikosfarming/loot_table/blocks/firewood_pile.json
 d73b47a0e689388b97c644416e88842bfb39c11a data/reikosfarming/loot_table/blocks/fish_feeder.json
