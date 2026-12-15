@@ -947,6 +947,16 @@ public final class ModRegistries {
         items.addAll(items.indexOf(insectEggs.get(insectEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.SPAWN_EGGS);
         items.addAll(items.indexOf(MilkingParlor.MILKING_MACHINE_ITEM) + 1, io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.TOOLS);
         items.addAll(items.indexOf(MilkingParlor.GOAT_MILK_BOTTLE) + 1, io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.GOODS);
+        // The Tanning Rack, Tanning Vat and Hide Rug right after the Butchery Block, then the knife, bark and hides; the Harness,
+        // Leather Apron and Tool Belt right after the Saddlebags. The tractor's Stone Picker right after the Rotary Tiller, the
+        // other attachment for new ground, and the Field Stone and fieldstone blocks right after it.
+        items.addAll(items.indexOf(Butchery.BUTCHERY_BLOCK_ITEM) + 1, io.github.reiko45.reikosfarming.leather.Tanning.GOODS);
+        items.addAll(items.indexOf(Butchery.BUTCHERY_BLOCK_ITEM) + 1, io.github.reiko45.reikosfarming.leather.Tanning.BLOCK_ITEMS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.pack.PackAnimals.SADDLEBAGS_ITEM) + 1,
+                io.github.reiko45.reikosfarming.leather.Leatherwork.GOODS);
+        items.add(items.indexOf(RotaryTillers.ITEM) + 1, io.github.reiko45.reikosfarming.tractor.StonePickers.STONE_PICKER);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.tractor.StonePickers.STONE_PICKER) + 1,
+                io.github.reiko45.reikosfarming.fieldstone.FieldStones.ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1123,6 +1133,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.basketry.Basketry.register(modEventBus);
         io.github.reiko45.reikosfarming.shellfish.Shellfish.register(modEventBus);
         io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.register(modEventBus);
+        io.github.reiko45.reikosfarming.leather.Leatherwork.register(modEventBus);
+        io.github.reiko45.reikosfarming.fieldstone.FieldStones.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

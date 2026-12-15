@@ -375,6 +375,11 @@ public final class AlmanacBook {
         // other milkers.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.shellfish"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.goats")) + 1, Component.translatable(KEY + "tools.water_buffalo"));
+        // Tanning and the leather goods right after the Butchery Block, where the same animals' meat goes; stony ground and the
+        // Stone Picker right after the Rotary Tiller, which turns the stones up.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.butchery_block")) + 1,
+                List.of(Component.translatable(KEY + "tools.tanning"), Component.translatable(KEY + "tools.leatherwork")));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.rotary_tiller")) + 1, Component.translatable(KEY + "tools.stone_picker"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

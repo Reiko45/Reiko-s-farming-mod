@@ -295,8 +295,10 @@ final class ShellfishBuffaloData extends RecipeProvider {
     static void entities(Function<TagKey<EntityType<?>>, IntrinsicHolderTagsProvider.IntrinsicTagAppender<EntityType<?>>> tag) {
         EntityType<?> buffalo = WaterBuffaloes.ENTITY.get();
         // A water buffalo is farm stock like a cow: fed at troughs, herded by the dog, milked by the machine, cared for, grazing
-        // paddocks, leaving manure, walking a Mill Sweep round and riding in a livestock trailer.
+        // paddocks, leaving manure, walking a Mill Sweep round and riding in a livestock trailer. And, like a cow, it leaves a
+        // Raw Hide for the Tanning Rack instead of its leather.
         tag.apply(ModTags.EntityTypes.EATS_ANIMAL_FEED).add(buffalo);
+        tag.apply(io.github.reiko45.reikosfarming.leather.Tanning.HIDE_ANIMALS).add(buffalo);
         tag.apply(FarmDogs.HERDS).add(buffalo);
         tag.apply(MilkingParlor.MILKS).add(buffalo);
         tag.apply(AnimalCare.CARED_FOR).add(buffalo);

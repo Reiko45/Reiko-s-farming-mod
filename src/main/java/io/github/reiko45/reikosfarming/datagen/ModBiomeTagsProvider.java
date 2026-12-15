@@ -147,5 +147,8 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(io.github.reiko45.reikosfarming.well.Wells.SHALLOW_WATER_TABLE).addTag(Tags.Biomes.IS_WET_OVERWORLD)
                 .addTag(Tags.Biomes.IS_SWAMP).addTag(BiomeTags.IS_RIVER).addTag(BiomeTags.IS_BEACH);
         tag(io.github.reiko45.reikosfarming.well.Wells.DEEP_WATER_TABLE).addTag(Tags.Biomes.IS_DRY_OVERWORLD);
+        // Stony ground, where tilling turns up more field stones: hills and mountains, and stony shores.
+        tag(io.github.reiko45.reikosfarming.fieldstone.FieldStones.STONY_GROUND).addTag(BiomeTags.IS_MOUNTAIN).addTag(BiomeTags.IS_HILL)
+                .add(Biomes.STONY_SHORE, Biomes.WINDSWEPT_GRAVELLY_HILLS);
     }
 }

@@ -22,5 +22,8 @@ public final class ModDamageTypeTagsProvider extends TagsProvider<DamageType> {
     protected void addTags(HolderLookup.Provider provider) {
         // What Farm Overalls keep off: a sweet berry bush's prickles and a thorny hedge's.
         tag(Sewing.THORNY).add(DamageTypes.SWEET_BERRY_BUSH, Hedgerows.HEDGE_THORNS);
+        // What a Leather Apron takes the worst of: flames, a campfire, burning and a magma floor.
+        tag(io.github.reiko45.reikosfarming.leather.Leatherwork.APRON_GUARDS).add(DamageTypes.IN_FIRE, DamageTypes.ON_FIRE,
+                DamageTypes.CAMPFIRE, DamageTypes.HOT_FLOOR);
     }
 }

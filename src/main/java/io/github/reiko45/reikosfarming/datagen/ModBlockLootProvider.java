@@ -152,6 +152,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         candyAndHarvestDecor();
         willowAndWells();
         shellfishAndBuffalo();
+        leatherAndStones();
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
         dropSelf(ModRegistries.AUTO_HARVESTER.get());
@@ -789,6 +790,30 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.well.Wells.WATER_TROUGH.get());
     }
 
+
+    /**
+     * The Tanning Rack and Tanning Vat drop themselves and what's in them (see their onRemove), as a Hide Rug does itself. Field
+     * stones drop one Field Stone for each stone; the fieldstone blocks drop themselves, a double slab two.
+     */
+    private void leatherAndStones() {
+        dropSelf(io.github.reiko45.reikosfarming.leather.Tanning.TANNING_RACK.get());
+        dropSelf(io.github.reiko45.reikosfarming.leather.Tanning.TANNING_VAT.get());
+        dropSelf(io.github.reiko45.reikosfarming.leather.Tanning.HIDE_RUG.get());
+        Block stones = io.github.reiko45.reikosfarming.fieldstone.FieldStones.FIELD_STONES.get();
+        var stone = LootItem.lootTableItem(io.github.reiko45.reikosfarming.fieldstone.FieldStones.FIELD_STONE.get());
+        for (int count = 2; count <= io.github.reiko45.reikosfarming.fieldstone.FieldStonesBlock.MAX_STONES; count++) {
+            stone.apply(SetItemCountFunction.setCount(ConstantValue.exactly(count))
+                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(stones).setProperties(StatePropertiesPredicate.Builder
+                            .properties().hasProperty(io.github.reiko45.reikosfarming.fieldstone.FieldStonesBlock.STONES, count))));
+        }
+        add(stones, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(applyExplosionDecay(stones, stone))));
+        dropSelf(io.github.reiko45.reikosfarming.fieldstone.FieldStones.FIELDSTONE.get());
+        dropSelf(io.github.reiko45.reikosfarming.fieldstone.FieldStones.FIELDSTONE_STAIRS.get());
+        add(io.github.reiko45.reikosfarming.fieldstone.FieldStones.FIELDSTONE_SLAB.get(),
+                createSlabItemTable(io.github.reiko45.reikosfarming.fieldstone.FieldStones.FIELDSTONE_SLAB.get()));
+        dropSelf(io.github.reiko45.reikosfarming.fieldstone.FieldStones.FIELDSTONE_WALL.get());
+    }
     @Override
     protected Iterable<Block> getKnownBlocks() {
         return ModRegistries.BLOCKS.getEntries().stream().map(Holder::value).map(Block.class::cast)::iterator;

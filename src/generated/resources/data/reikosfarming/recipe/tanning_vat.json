@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "I I",
+    "P P",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:tanning_vat"
+  }
+}

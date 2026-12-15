@@ -207,6 +207,8 @@ public class RotaryTillerEntity extends StorageAttachmentEntity {
             if (soil.is(Soils.WORM_SOIL) && Earthworms.rollWorm(level, ground, random)) {
                 stow(level, new ItemStack(Soils.EARTHWORM.get()));
             }
+            // Breaking new ground turns up stones now and then.
+            io.github.reiko45.reikosfarming.fieldstone.StonyGround.turnUp(level, ground, random);
             worked = true;
         }
         if (mixIn(level, ground, driver)) {

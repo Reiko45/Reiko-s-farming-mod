@@ -244,7 +244,8 @@ public class MillSweepBlockEntity extends BlockEntity {
                 && AnimalCare.state(farmAnimal).fullness() < AnimalCare.HUNGRY) {
             speed *= 0.5F;
         }
-        return speed;
+        // A harness lets it lean into the work.
+        return speed * io.github.reiko45.reikosfarming.leather.Harnesses.sweepFactor(animal);
     }
 
     /**

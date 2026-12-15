@@ -387,6 +387,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         ShellfishBuffaloData.items(this::tag);
         WillowWellData.items(this::tag);
         PackGrazingData.items(this::tag);
+        LeatherStoneData.items(this::tag);
     }
 
     /**

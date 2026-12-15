@@ -1874,6 +1874,50 @@ public final class Config {
             .comment("How many pulls (right-clicks with an empty hand) the hot curds in a Cheese Kettle take to stretch into mozzarella.")
             .defineInRange("cheeseKettleStretches", 6, 1, 64);
 
+    public static final ModConfigSpec.BooleanValue RAW_HIDES = BUILDER
+            .comment("Whether cows, water buffalo, mooshrooms, horses, donkeys, mules, llamas and goats (the entity tag",
+                    "reikosfarming:hide_animals) give a Raw Hide instead of their leather, to tan on a Tanning Rack and in a Tanning Vat.")
+            .define("rawHides", true);
+
+    public static final ModConfigSpec.IntValue LEATHER_PER_HIDE = BUILDER
+            .comment("How much Leather a tanned hide dries into on a Tanning Rack.")
+            .defineInRange("leatherPerHide", 3, 1, 16);
+
+    public static final ModConfigSpec.DoubleValue TANBARK_CHANCE = BUILDER
+            .comment("The chance that stripping an oak, dark oak, spruce, birch, acacia or mangrove log with an axe gives a piece of",
+                    "Tanbark (block tag reikosfarming:tanbark_logs).")
+            .defineInRange("tanbarkChance", 1.0, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue VAT_SOAK_MINUTES = BUILDER
+            .comment("Minutes a hide soaks in a Tanning Vat's lime water to lose its hair, or in its tan liquor to be tanned.")
+            .defineInRange("vatSoakMinutes", 4, 1, 60);
+
+    public static final ModConfigSpec.IntValue HIDE_DRYING_MINUTES = BUILDER
+            .comment("Minutes a wet Tanned Hide or Tanned Pelt takes to dry on a Tanning Rack, into Leather or a Hide Rug. It doesn't",
+                    "dry while it's rained on.")
+            .defineInRange("hideDryingMinutes", 5, 1, 60);
+
+    public static final ModConfigSpec.DoubleValue HARNESS_BOOST = BUILDER
+            .comment("How much faster a horse, donkey or mule in a Harness pulls a Farm Wagon and walks a Mill Sweep round: 0.25 is a",
+                    "quarter faster. 0 means a harness is only for show.")
+            .defineInRange("harnessBoost", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue APRON_FIRE_PROTECTION = BUILDER
+            .comment("How much less harm flames, campfires and hot floors do through a Leather Apron (damage type tag",
+                    "reikosfarming:apron_guards): 0.5 halves it. An apron always saves your hands at a hot Stone Hearth Oven.")
+            .defineInRange("apronFireProtection", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue FIELD_STONE_CHANCE = BUILDER
+            .comment("The chance that each block of grass or dirt tilled into farmland (by hoe, the tractor's plow or rotary tiller)",
+                    "turns up field stones, three times that in hills, mountains and on stony shores (biome tag",
+                    "reikosfarming:stony_ground). 0 turns field stones off.")
+            .defineInRange("fieldStoneChance", 0.08, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue STONY_GROUND_GROWTH = BUILDER
+            .comment("How fast a crop with field stones right beside it grows, as a share of its usual pace: 0.5 is half as fast.",
+                    "1 means stones don't slow crops at all.")
+            .defineInRange("stonyGroundGrowth", 0.5, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

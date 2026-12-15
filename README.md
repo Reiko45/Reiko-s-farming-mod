@@ -185,6 +185,10 @@ src/main/java/io/github/reiko45/reikosfarming/
                               forged tractor parts (client/ForgeScreen.java is its screen)
   chute/                      the Loading Chute that drives a pen's animals into Reiko's Car Mod's Livestock Trailer
                               and lets them back out
+  leather/                    tanning (Raw Hides, the Tanning Rack and Tanning Vat, Tanbark, Hide Rugs) and the
+                              leather goods: the Harness, Leather Apron and Tool Belt (client/HarnessLayer.java)
+  fieldstone/                 field stones turned up by tilling, stony ground slowing crops, Fieldstone blocks; the
+                              tractor's Stone Picker is tractor/StonePicker*.java
   drill/                      the hand-pushed Seed Drill (client/SeedDrillModel.java, SeedDrillRenderer.java)
   cart/                       hand-pushed carts (PushCartEntity.java, shared with the Seed Drill), the Wheelbarrow,
                               and tipping loads into stores and carts (Tipping.java)
@@ -705,6 +709,51 @@ vanilla pigs, cows and sheep: their porkchops, beef and mutton.
   on), so its bacon and steak dishes take them.
 - The Cleaver is a heavy iron weapon too (like an axe, slow). Recipe: two iron ingots over two iron
   ingots on a stick. The block: three logs over two sticks on each side.
+
+### Tanning and leatherwork
+
+Leather the old way: a hide off the animal, scraped on a rack, soaked in a vat, and dried.
+
+- **Raw Hides**: cows, water buffalo, mooshrooms, horses, donkeys, mules, llamas and goats
+  (`reikosfarming:hide_animals`) leave one Raw Hide when they die grown, in place of any leather.
+  Turn `rawHides` off to keep vanilla's leather drops.
+- **Tanning Rack**: two posts and two bars laced with string. Right-click it with a Raw Hide to lace
+  it in, then with a **Fleshing Knife** to scrape it (four strokes; the knife wears by one each).
+  Right-click with an empty hand to take the Scraped Hide down (sneak to take any hide down).
+- **Tanning Vat**: a hooped wooden tub holding four hides. Fill it with a water bucket (or a fluid
+  handler), then stir in its agent:
+  - **Garden Lime** or **Wood Ash** (`reikosfarming:tanning_limes`) makes **lime water**, two
+    strength a handful. It takes the hair off a Scraped Hide: a **Dehaired Hide**.
+  - **Tanbark** (`reikosfarming:tanbarks`), one strength a piece, makes **tan liquor**. It tans a
+    Dehaired Hide into a **Tanned Hide**, or a Scraped Hide, hair and all, into a **Tanned Pelt**.
+    Strip an oak, dark oak, spruce, birch, acacia or mangrove log with an axe for Tanbark
+    (`reikosfarming:tanbark_logs`, `tanbarkChance`).
+  - Each hide takes `vatSoakMinutes` (4) and uses one strength; a spent vat stops until you stir
+    more in. Liquors don't mix, and plain water does nothing. Right-click with an empty hand to take
+    out what's done (sneak for every hide). An empty bucket empties a vat with no hides in it.
+- Lace a Tanned Hide or Tanned Pelt back into the rack to dry for `hideDryingMinutes` (5), out of
+  the rain (rain pauses it). A Tanned Hide dries into **3 leather** (`leatherPerHide`), a Tanned
+  Pelt into a **Hide Rug**, a flat pelt to lay on the floor.
+- Hoppers fill the vat and the rack and take finished leather, hides and rugs out of them, and both
+  give a comparator signal for how much is done.
+- **Leather goods**:
+  - a **Saddle**: leather over leather, an iron ingot and leather, over two iron nuggets;
+  - a **Harness** for a tame, grown horse, donkey or mule (`reikosfarming:harness_animals`). It
+    walks a [Mill Sweep](#mill-sweep) and pulls a [Farm Wagon](#farm-wagon) 25% faster
+    (`harnessBoost`). Sneak and use shears to take it off; it drops if the animal dies.
+  - a **Leather Apron**, worn on the chest: leather armour's protection, it takes half off burns
+    from flames, campfires and magma (`reikosfarming:apron_guards`, `apronFireProtection`) and lets
+    you reach into a hot Stone Hearth Oven without a Bread Peel. It dyes like leather armour.
+  - a **Tool Belt**: click up to six tools onto it in your inventory, like a bundle
+    (`reikosfarming:tool_belt_tools`). Carried anywhere in your inventory, it hands you the right
+    tool when you start breaking a block with an empty hand or a tool that's worse for the job, and
+    puts the one you held back on the belt.
+- Recipes: the rack, sticks round a string (`S S` / `STS` / `S S`); the vat, two iron ingots over
+  planks (`I I` / `P P` / `PPP`); the Fleshing Knife, a stick, an iron ingot and a stick (`SIS`);
+  the saddle `LLL` / `LIL` / `N N`; the harness, leather, an iron ingot and leather over leather and
+  leather over string, leather and string (`LIL` / `L L` / `SLS`); the apron, two strings over six
+  leather (`S S` / `LLL` / `LLL`); the Tool Belt, leather, an iron nugget and leather over two
+  leather (`LNL` / `L L`).
 
 ### Smokehouse
 
@@ -3184,6 +3233,24 @@ tractor's power take-off. It's hitched, lowered and taken off like the others, a
 - Taken off, it keeps its hopper, and any compost already in its rotor, on the item.
 - Recipe: an iron ingot, a hopper and an iron ingot over an iron hoe, a piston and an iron hoe
   (`IHI` / `OPO`), unlocked by the plow or Vermicompost.
+
+### Stony ground and the Stone Picker
+
+- Breaking new ground turns up **field stones** now and then: plowing, rotary tilling or hoeing
+  grass or dirt into farmland lays one to three stones on it (`fieldStoneChance`, 8% a block), three
+  times as often in hills, mountains and stony shores (`reikosfarming:stony_ground`).
+- Nothing grows under them, and **crops next to one grow at half pace** (`stonyGroundGrowth`) until
+  it's picked off. Break them by hand for a **Field Stone** each.
+- **Stone Picker**: a Farm Tractor attachment with a reel of iron tines in front of a red bin on two
+  wheels. It's hitched, lowered and taken off like the others, and picks up the stones in a
+  **three-row strip** (five with a Wing Kit). The stones go into its 18-slot bin, then into a Farm
+  Trailer behind it, then the Tractor Toolbox; it says so when they're all full. Right-click it to
+  empty its bin. Players nearby see the stones heap up in the bin and the reel turning.
+- **Fieldstone**: four Field Stones make a block of dry-laid Fieldstone, with stairs, slabs and
+  walls in the crafting grid or a stonecutter. It also makes stone tools and furnaces, like
+  cobblestone.
+- Recipe: three iron bars over an iron ingot, a chest and an iron ingot (`BBB` / `ICI`), unlocked by
+  the plow or a Field Stone.
 
 ### Farm Tractor upgrades: Front Tank, Tractor Toolbox and Wing Kit
 
