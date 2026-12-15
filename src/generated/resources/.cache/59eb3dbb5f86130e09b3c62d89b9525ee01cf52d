@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T20:46:24.428451428	Loot Tables
+// 1.21.1	2026-12-15T04:56:25.319659175	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -219,6 +219,8 @@ ea75b681f9ad9d7fffb6e564ed72397e6fd94672 data/reikosfarming/loot_table/blocks/po
 3f44c7a691b3b3b515db6b9c91c562293297a6b4 data/reikosfarming/loot_table/blocks/potted_fireweed.json
 c370f017d9fdb34981b1bb2eedc5d5fa9d62437f data/reikosfarming/loot_table/blocks/potted_heather.json
 f49d94c5f9914c850a6669e93c43761512572020 data/reikosfarming/loot_table/blocks/potted_lavender.json
+2fd3298d2ede75c267649e782596e51042c57e0c data/reikosfarming/loot_table/blocks/potters_wheel.json
+b353ed693e232a1f075ac9bfbc7fedddc9db0b01 data/reikosfarming/loot_table/blocks/pottery_kiln.json
 e5f0414aeb91ddffaf8c73e794ba7b64891a5edc data/reikosfarming/loot_table/blocks/produce_crate.json
 263f82992f6323e2f28310d5499737d3b1938c65 data/reikosfarming/loot_table/blocks/proofing_basket.json
 f813a76c98349bd37e2561549abd2b2bf3c5fd95 data/reikosfarming/loot_table/blocks/quail_cage.json

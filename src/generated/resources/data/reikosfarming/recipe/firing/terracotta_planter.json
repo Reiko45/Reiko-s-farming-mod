@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:firing",
+  "ingredient": {
+    "item": "reikosfarming:unfired_planter"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:terracotta_planter"
+  }
+}
