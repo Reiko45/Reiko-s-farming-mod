@@ -205,6 +205,24 @@ public final class ReikosFarmingClient {
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerEntityRenderer(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.ENTITY.get(),
                         io.github.reiko45.reikosfarming.client.WaterBuffaloRenderer::new));
+        // Ostriches (cocks black and white, hens grey-brown) and emus, kicking and bounding over fences, and fallow deer with the
+        // antlers of the bucks' year.
+        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> {
+            event.registerLayerDefinition(io.github.reiko45.reikosfarming.client.RatiteModel.OSTRICH_LAYER,
+                    io.github.reiko45.reikosfarming.client.RatiteModel::createOstrichLayer);
+            event.registerLayerDefinition(io.github.reiko45.reikosfarming.client.RatiteModel.EMU_LAYER,
+                    io.github.reiko45.reikosfarming.client.RatiteModel::createEmuLayer);
+            event.registerLayerDefinition(io.github.reiko45.reikosfarming.client.FallowDeerModel.LAYER,
+                    io.github.reiko45.reikosfarming.client.FallowDeerModel::createBodyLayer);
+        });
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
+            event.registerEntityRenderer(io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH.get(),
+                    io.github.reiko45.reikosfarming.client.RatiteRenderer::ostrich);
+            event.registerEntityRenderer(io.github.reiko45.reikosfarming.ratite.Ratites.EMU.get(),
+                    io.github.reiko45.reikosfarming.client.RatiteRenderer::emu);
+            event.registerEntityRenderer(io.github.reiko45.reikosfarming.deer.Deer.ENTITY.get(),
+                    io.github.reiko45.reikosfarming.client.FallowDeerRenderer::new);
+        });
         // The parts of the Turning Bin and the Farm Bell that move, drawn by their renderers.
         modEventBus.addListener((ModelEvent.RegisterAdditional event) -> {
             event.register(TurningBinRenderer.DRUM);

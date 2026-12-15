@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    "LBL",
+    "LBL"
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:game_fence"
+  }
+}

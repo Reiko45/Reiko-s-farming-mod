@@ -21,6 +21,14 @@
     "reikosfarming:cooked_sausage",
     "reikosfarming:smoked_sausage",
     "reikosfarming:raw_goose",
-    "reikosfarming:roast_goose"
+    "reikosfarming:roast_goose",
+    "reikosfarming:raw_ostrich",
+    "reikosfarming:ostrich_steak",
+    "reikosfarming:raw_emu",
+    "reikosfarming:emu_steak",
+    "reikosfarming:raw_venison",
+    "reikosfarming:venison_steak",
+    "reikosfarming:smoked_venison",
+    "reikosfarming:venison_jerky"
   ]
 }
