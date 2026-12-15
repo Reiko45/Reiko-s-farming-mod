@@ -355,6 +355,8 @@ public final class AlmanacBook {
         // Kiln, the other kiln.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.crop_rotation")) + 1, Component.translatable(KEY + "tools.soil_testing"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.charcoal")) + 1, Component.translatable(KEY + "tools.pottery"));
+        // The Mower and Tedder right before the Hay Baler: they make the hay it bales.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hay_baler")), Component.translatable(KEY + "tools.mower_tedder"));
         // Pack animals right after the Farm Wagon, the other way a donkey carries a load; the Mill Sweep right after the Water
         // Wheel, the other way to turn a mill; rotational grazing right after the Feeding Trough.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_wagon")) + 1, Component.translatable(KEY + "tools.pack_animals"));

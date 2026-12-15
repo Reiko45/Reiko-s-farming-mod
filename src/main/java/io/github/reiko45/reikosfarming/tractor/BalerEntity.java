@@ -34,7 +34,8 @@ import net.minecraft.world.phys.Vec3;
  * that packs what the reel picks up into hay bales. Lowered, it cuts the grass and ferns it passes over (anything in
  * {@code reikosfarming:baler_cuts}; tall grass and large ferns count twice) and harvests and replants the ripe wheat
  * (and HarvestCraft's barley, oats and rye), three rows at a time, five with wings. Every
- * {@value #BALE_SIZE} cuttings or grain make a hay bale.
+ * {@value #BALE_SIZE} cuttings or grain make a hay bale. It also picks up the {@link HayRowBlock rows of hay} the
+ * {@link MowerEntity Mower} leaves, once they've dried, and cured hay packs twice as tight: a row's cuttings count double.
  *
  * <p>The bales (and any seeds the grain gave) go into its chamber of nine slots; once that's full, into the
  * {@link FarmTrailerEntity Farm Trailer} towed behind it, and then the tractor's toolbox, like a harvester's crops. When
@@ -45,6 +46,11 @@ public class BalerEntity extends StorageAttachmentEntity {
     public static final int ROWS = 1;
     /** How many cuttings (or grain) make one hay bale: as many wheat as craft into one. */
     public static final int BALE_SIZE = 9;
+    /**
+     * How many times as tight a row of dry hay from the {@link MowerEntity Mower} packs as grass cut green: each cutting in it
+     * counts this many towards a bale.
+     */
+    public static final int CURED_HAY_PACKS = 2;
     /** The pick-up reel's radius, in blocks. */
     private static final float REEL_RADIUS = 4.0F / 16.0F;
 
@@ -55,6 +61,8 @@ public class BalerEntity extends StorageAttachmentEntity {
     private int packed;
     /** Set once the driver's been told there's no room for more bales, so it isn't said every tick. */
     private boolean saidFull;
+    /** Set once the driver's been told the rows of hay here are still too green to bale, until it next picks one up. */
+    private boolean saidGreen;
 
     public BalerEntity(EntityType<? extends BalerEntity> type, Level level) {
         super(type, level, ROWS);
@@ -95,6 +103,13 @@ public class BalerEntity extends StorageAttachmentEntity {
     @Override
     protected Component loweredMessage() {
         return Component.translatable("attachment.reikosfarming.baler.lowered");
+    }
+
+    /** Lowering or raising it again lets it say once more that the hay's still green. */
+    @Override
+    public void toggle(Player player) {
+        saidGreen = false;
+        super.toggle(player);
     }
 
     /** On the back of the bale chute. */
@@ -164,6 +179,9 @@ public class BalerEntity extends StorageAttachmentEntity {
             cut(level, plant, state, driver);
             return true;
         }
+        if (HayRowBlock.isRow(state)) {
+            return pickUp(level, plant, state, driver);
+        }
         if (state.is(HayBaling.BALER_CROPS) && RightClickHarvest.isRipeHarvestableCrop(state)) {
             if (!hasRoom() || !mayChange(level, plant, driver)) {
                 return false;
@@ -177,6 +195,30 @@ public class BalerEntity extends StorageAttachmentEntity {
             });
         }
         return false;
+    }
+
+    /**
+     * Picks up the row of hay at {@code pos}, if it's dry, and packs it: cured hay packs {@value #CURED_HAY_PACKS} times as tight
+     * as fresh grass, so each cutting in it counts that many times. A row that's still green is left to dry, and the driver's
+     * told so, once.
+     */
+    private boolean pickUp(ServerLevel level, BlockPos pos, BlockState row, Player driver) {
+        if (!HayRowBlock.isDry(row)) {
+            if (!saidGreen) {
+                driver.displayClientMessage(Component.translatable("attachment.reikosfarming.baler.green"), true);
+                saidGreen = true;
+            }
+            return false;
+        }
+        if (!hasRoom() || !mayChange(level, pos, driver)) {
+            return false;
+        }
+        saidGreen = false;
+        level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(row));
+        level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        level.gameEvent(GameEvent.BLOCK_DESTROY, pos, GameEvent.Context.of(driver, row));
+        pack(level, row.getValue(HayRowBlock.CUTTINGS) * CURED_HAY_PACKS);
+        return true;
     }
 
     /** Cuts down the grass or fern at {@code pos} (both halves of a tall one) and packs it: two cuttings for a tall one. */

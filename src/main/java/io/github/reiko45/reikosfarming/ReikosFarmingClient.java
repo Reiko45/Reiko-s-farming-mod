@@ -154,6 +154,7 @@ public final class ReikosFarmingClient {
         modEventBus.addListener(AttachmentClient::registerRenderers);
         modEventBus.addListener(AttachmentClient::registerScreens);
         io.github.reiko45.reikosfarming.client.SmithyClient.register(modEventBus);
+        io.github.reiko45.reikosfarming.client.HayMakingClient.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
         // The rain sounds quieter from inside a Tractor Cab (it stops at the cab's roof by a mixin).
         NeoForge.EVENT_BUS.addListener(CabWeather::onPlaySound);
