@@ -921,6 +921,11 @@ public final class ModRegistries {
         // Potter's Wheel and Pottery Kiln right after the Charcoal Kiln, then the Clay Jug and the greenware they make.
         items.addAll(items.indexOf(Soils.VERMICOMPOST) + 1, io.github.reiko45.reikosfarming.soil.SoilAcidity.ITEMS);
         items.addAll(items.indexOf(Woodlot.CHARCOAL_KILN_ITEM) + 1, io.github.reiko45.reikosfarming.pottery.Pottery.ITEMS);
+        // The Mill Sweep right after the Water Wheel, the other thing that turns a mill, and the Saddlebags right after the Farm
+        // Wagon, the other thing a donkey carries a load in. The Pasture Gate and Grazing Plan right after the Feeding Trough.
+        items.add(items.indexOf(Milling.WATER_WHEEL_ITEM) + 1, io.github.reiko45.reikosfarming.pack.MillSweeps.MILL_SWEEP_ITEM);
+        items.add(items.indexOf(FarmWagons.ITEM) + 1, io.github.reiko45.reikosfarming.pack.PackAnimals.SADDLEBAGS_ITEM);
+        items.addAll(items.indexOf(Livestock.FEEDING_TROUGH_ITEM) + 1, io.github.reiko45.reikosfarming.grazing.RotationalGrazing.ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1061,6 +1066,8 @@ public final class ModRegistries {
         Woodlot.register(modEventBus);
         Quails.register(modEventBus);
         Planters.register(modEventBus);
+        io.github.reiko45.reikosfarming.pack.PackAnimals.register(modEventBus);
+        io.github.reiko45.reikosfarming.grazing.RotationalGrazing.register(modEventBus);
         CulturedDairy.register(modEventBus);
         Sourdough.register(modEventBus);
         Grains.register(modEventBus);

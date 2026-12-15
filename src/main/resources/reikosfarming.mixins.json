@@ -21,6 +21,7 @@
   "client": [
     "client.ChickenRendererMixin",
     "client.CowRendererMixin",
+    "client.HorseModelAccessor",
     "client.LevelRendererMixin",
     "client.LlamaModelMixin",
     "client.SheepFurLayerMixin",

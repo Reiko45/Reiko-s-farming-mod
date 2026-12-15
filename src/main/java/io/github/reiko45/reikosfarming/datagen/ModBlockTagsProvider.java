@@ -116,6 +116,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         SmithyCombineData.blocks(this::tag);
         PotterySoilData.blocks(this::tag);
         HayMakingData.blocks(this::tag);
+        PackGrazingData.blocks(this::tag);
         // The hybrid crops are ordinary crops, so everything that works on #minecraft:crops works on
         // them: right-click harvest, sickles, the Auto-Harvester, watering, quality, diseases, bees.
         var crops = tag(BlockTags.CROPS);

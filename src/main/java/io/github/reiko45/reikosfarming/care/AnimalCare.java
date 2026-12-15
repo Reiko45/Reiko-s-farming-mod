@@ -5,8 +5,11 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.breed.AnimalBreed;
 import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.duck.DuckEntity;
+import io.github.reiko45.reikosfarming.grazing.RotationalGrazing;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
+import io.github.reiko45.reikosfarming.pack.MillSweepBlockEntity;
+import io.github.reiko45.reikosfarming.pack.MillSweeps;
 import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
@@ -72,7 +75,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       and fed a treat today (a meal or snack from someone, or bugs for a duck), for ducks a swim today, for
  *       rabbits a Rabbit Hutch to live at, and for horses a Horse Stall; down for
  *       hunger, crowding ({@code animalCrowdLimit} or more animals pressed round it), being hurt, and sickness.</li>
- *   <li><b>Sickness.</b> An unhappy animal may fall sick ({@code animalSicknessChance} each check). A sick animal
+ *   <li><b>Paddocks.</b> In a paddock behind a Pasture Gate ({@link RotationalGrazing}), fresh pasture cheers an animal up
+ *       and grass grazed bare sours its mood. An animal hitched to a Mill Sweep gets hungry twice as fast.</li>
+ *   <li><b>Sickness.</b> An unhappy animal may fall sick ({@code animalSicknessChance} each check): half as likely on fresh
+ *       pasture, and twice as likely (content or not) with worms from grazing one paddock too long. A sick animal
  *       sneezes, moves slowly, and gives nothing: no eggs, no milk, and its wool doesn't grow back. It gets better on its
  *       own after {@code animalRecoveryTime} ticks if it isn't hungry, or at once with medicine (anything in
  *       {@code reikosfarming:animal_medicine}, like the Animal Tonic). Nothing ever dies of it.</li>
@@ -403,6 +409,9 @@ public final class AnimalCare {
         long now = level.getGameTime();
 
         float drain = CareState.MAX * CHECK_INTERVAL / Math.max(1, Config.ANIMAL_HUNGER_TIME.get());
+        if (MillSweeps.isHitched(animal)) {
+            drain *= MillSweepBlockEntity.HUNGER_RATE; // hard work, walking a Mill Sweep round
+        }
         state.setFullness(state.fullness - drain + (isGrazing(animal) ? GRAZE * Breeds.grazing(animal) : 0.0F));
 
         if (state.sick) {
@@ -410,8 +419,9 @@ public final class AnimalCare {
                     || now - state.sickSince >= Config.ANIMAL_RECOVERY_TIME.get() && state.fullness >= HUNGRY) {
                 setSick(animal, false);
             }
-        } else if (sicknessEnabled() && state.moodLevel() == CareState.Mood.UNHAPPY
-                && animal.getRandom().nextDouble() < Config.ANIMAL_SICKNESS_CHANCE.get() * Breeds.sickness(animal)) {
+        } else if (sicknessEnabled() && (state.moodLevel() == CareState.Mood.UNHAPPY || RotationalGrazing.hasWorms(animal))
+                && animal.getRandom().nextDouble()
+                        < Config.ANIMAL_SICKNESS_CHANCE.get() * Breeds.sickness(animal) * RotationalGrazing.sicknessFactor(animal)) {
             setSick(animal, true);
         }
         updateSlowness(animal, state);
@@ -461,6 +471,7 @@ public final class AnimalCare {
         if (isSick(animal)) {
             target += MOOD_SICK;
         }
+        target += RotationalGrazing.moodShift(animal);
         return CareState.clamp(target);
     }
 
@@ -748,6 +759,13 @@ public final class AnimalCare {
         }
         if (isGrazing(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.grazing"));
+        }
+        Component pasture = RotationalGrazing.reason(animal);
+        if (pasture != null) {
+            reasons.add(pasture);
+        }
+        if (MillSweeps.isHitched(animal)) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.sweep"));
         }
         if (animal instanceof DuckEntity duck) {
             reasons.add(Component.translatable(duck.hadASwimToday() ? "care.reikosfarming.reason.swam" : "care.reikosfarming.reason.no_swim"));

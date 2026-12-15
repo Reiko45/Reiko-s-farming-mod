@@ -666,6 +666,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.pottery.Pottery.POTTERY_KILN.get());
         // A row of hay drying in the field: only the Hay Baler gathers it.
         add(io.github.reiko45.reikosfarming.tractor.HayMaking.HAY_ROW.get(), noDrop());
+        dropSelf(io.github.reiko45.reikosfarming.pack.MillSweeps.MILL_SWEEP.get());
+        dropSelf(io.github.reiko45.reikosfarming.grazing.RotationalGrazing.PASTURE_GATE.get());
         io.github.reiko45.reikosfarming.holiday.HolidayBreads.GARLANDS.values().forEach(garland -> dropSelf(garland.get()));
         Block cake = io.github.reiko45.reikosfarming.holiday.HolidayBreads.KING_CAKE.get();
         add(cake, LootTable.lootTable().withPool(applyExplosionCondition(cake, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
