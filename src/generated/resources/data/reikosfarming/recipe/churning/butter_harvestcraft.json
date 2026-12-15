@@ -8,7 +8,13 @@
   "type": "reikosfarming:churning",
   "buttermilk": 2,
   "ingredient": {
-    "tag": "reikosfarming:dairy_milk"
+    "type": "neoforge:difference",
+    "base": {
+      "tag": "reikosfarming:dairy_milk"
+    },
+    "subtracted": {
+      "tag": "reikosfarming:buffalo_milk"
+    }
   },
   "result": {
     "count": 2,

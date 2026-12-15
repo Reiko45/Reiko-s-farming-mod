@@ -87,7 +87,9 @@ public final class Hearth {
         /** Cheese and sausage or bacon. */
         SAUSAGE(5, 0.7F),
         /** Cheese and hot peppers. */
-        HOT_PEPPER(4, 0.7F);
+        HOT_PEPPER(4, 0.7F),
+        /** Buffalo mozzarella and basil. */
+        MARGHERITA(4, 0.7F);
 
         private final int sliceNutrition;
         private final float sliceSaturation;

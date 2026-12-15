@@ -371,6 +371,10 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_wheel")) + 1, Component.translatable(KEY + "tools.mill_sweep"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.feeding_trough")) + 1,
                 Component.translatable(KEY + "tools.rotational_grazing"));
+        // Shellfish farming right after fish farming, the other harvest from the water; water buffalo right after goats, the
+        // other milkers.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.shellfish"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.goats")) + 1, Component.translatable(KEY + "tools.water_buffalo"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

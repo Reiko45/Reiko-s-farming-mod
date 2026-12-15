@@ -21,6 +21,11 @@
         },
         {
           "type": "minecraft:item",
+          "name": "reikosfarming:oyster",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:salmon",
           "weight": 10
         }

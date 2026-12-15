@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_water_buffalo",
+  "spawners": {
+    "type": "reikosfarming:water_buffalo",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 6
+  }
+}

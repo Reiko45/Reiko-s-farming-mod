@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_buffalo_milk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:buffalo_milk_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:cake_from_buffalo_milk"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_buffalo_milk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:cake_from_buffalo_milk"
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T15:35:23.328229014	Item Models: reikosfarming
+// 1.21.1	2026-12-15T18:57:10.837392885	Item Models: reikosfarming
 77b0d952b9e37523ab2c17a1009c01ad9a702051 assets/reikosfarming/models/item/abbey_yeast.json
 2c0e070912a7d1dc9b93a7010684f13d27601c3a assets/reikosfarming/models/item/absinthe.json
 d91b605b02723cdc58893d8a5541ba3a4482b38c assets/reikosfarming/models/item/absinthe_drip.json
@@ -667,6 +667,7 @@ e69bbda58532fbec2e05e5ec8d275eeba49dcf54 assets/reikosfarming/models/item/vermic
 f2d4b379f65910303109ad24f0ad4a96a9acc7df assets/reikosfarming/models/item/vinegar.json
 201143a8dcdb86ac110fd6f8296bcedb0d177e7f assets/reikosfarming/models/item/vintage_madeira.json
 3101b82afdbe656bc69b02d5f5abce6dc9f3fb69 assets/reikosfarming/models/item/vodka.json
+63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/reikosfarming/models/item/water_buffalo_spawn_egg.json
 d2e45b89b0157a336e6c192b4cb576da140cceef assets/reikosfarming/models/item/watering_can.json
 b24be77b07a55c92517b7c12d07bac01650ef0c2 assets/reikosfarming/models/item/weld_flowers.json
 c2c157221d70bc28af4db016c269a7500180a7a0 assets/reikosfarming/models/item/weld_seeds.json

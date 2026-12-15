@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:wheat",
+    "minecraft:sugar_cane",
+    {
+      "id": "#c:crops/rice",
+      "required": false
+    }
+  ]
+}

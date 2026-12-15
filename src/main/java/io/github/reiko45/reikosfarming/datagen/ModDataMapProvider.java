@@ -295,7 +295,8 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(TeaAndCoffee.COFFEE_DRINKS, new Drinks.Alcohol(-4), false)
                 .add(Tags.Items.DRINKS_MILK, new Drinks.Alcohol(-3), false)
                 .add(Items.MILK_BUCKET.builtInRegistryHolder(), new Drinks.Alcohol(-24), false)
-                .add(Dairy.GOAT_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false);
+                .add(Dairy.GOAT_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
+                .add(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.BUFFALO_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false);
         // How warm clothes keep you against the cold: a Knit Cap, Scarf or Socks 1, a Sweater 2 (and 1 more for each knitted from
         // llama yarn), Farm Overalls 1, and leather, which keeps out powder snow, 1 a piece.
         builder(ColdWeather.WARMTH_MAP)
@@ -354,6 +355,11 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(Items.HONEYCOMB, 10);
         tag.accept(io.github.reiko45.reikosfarming.goose.Geese.DOWN, 5);
         item.accept(io.github.reiko45.reikosfarming.llama.LlamaFleece.LLAMA_FIBER.get(), 10);
+        // From the sea: oysters and mussels in their shells, the shells, and now and then a pearl.
+        item.accept(io.github.reiko45.reikosfarming.shellfish.Shellfish.OYSTER.get(), 6);
+        item.accept(io.github.reiko45.reikosfarming.shellfish.Shellfish.MUSSEL.get(), 4);
+        item.accept(io.github.reiko45.reikosfarming.shellfish.Shellfish.OYSTER_SHELL.get(), 1);
+        item.accept(io.github.reiko45.reikosfarming.shellfish.Shellfish.PEARL.get(), 150);
         item.accept(io.github.reiko45.reikosfarming.bees.BeeProducts.BEESWAX.get(), 12);
         tag.accept(net.minecraft.tags.ItemTags.CANDLES, 12);
         item.accept(io.github.reiko45.reikosfarming.bees.BeeProducts.BEESWAX_CANDLE_ITEM.get(), 18);

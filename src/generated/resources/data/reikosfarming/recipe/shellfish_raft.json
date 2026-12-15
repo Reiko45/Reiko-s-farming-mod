@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "reikosfarming:rope"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "R R"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:shellfish_raft"
+  }
+}

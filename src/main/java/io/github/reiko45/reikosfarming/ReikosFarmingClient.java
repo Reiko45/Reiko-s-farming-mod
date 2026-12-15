@@ -197,6 +197,13 @@ public final class ReikosFarmingClient {
             event.registerBlockEntityRenderer(io.github.reiko45.reikosfarming.quail.Quails.QUAIL_CAGE_BLOCK_ENTITY.get(),
                     io.github.reiko45.reikosfarming.client.QuailCageRenderer::new);
         });
+        // Water buffalo, with their yoke and plough when they wear it.
+        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
+                event.registerLayerDefinition(io.github.reiko45.reikosfarming.client.WaterBuffaloModel.LAYER,
+                        io.github.reiko45.reikosfarming.client.WaterBuffaloModel::createBodyLayer));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerEntityRenderer(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.ENTITY.get(),
+                        io.github.reiko45.reikosfarming.client.WaterBuffaloRenderer::new));
         // The parts of the Turning Bin and the Farm Bell that move, drawn by their renderers.
         modEventBus.addListener((ModelEvent.RegisterAdditional event) -> {
             event.register(TurningBinRenderer.DRUM);

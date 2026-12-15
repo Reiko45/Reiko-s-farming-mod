@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mozzarella": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:mozzarella"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:raw_margherita_pizza"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mozzarella"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:raw_margherita_pizza"
+    ]
+  }
+}

@@ -160,6 +160,12 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
                         LootTableIdCondition.builder(Blocks.SHORT_GRASS.getLootTable().location()),
                         LootTableIdCondition.builder(Blocks.TALL_GRASS.getLootTable().location())).build(),
                 InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
+        // Oysters or mussels now and then from sand, gravel or clay dug from the sea floor (the modifier checks the sea's there).
+        add("wild_shellfish", new io.github.reiko45.reikosfarming.shellfish.WildShellfishModifier(new LootItemCondition[] {
+                AnyOfCondition.anyOf(
+                        LootTableIdCondition.builder(Blocks.SAND.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.GRAVEL.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.CLAY.getLootTable().location())).build()}));
         // Heirloom seed saved from crops grown from it, after crop quality (which adds what Size and Flavor give). The modifier
         // checks for a heirloom crop itself.
         add("heirloom_seeds", new io.github.reiko45.reikosfarming.heirloom.HeirloomModifier(new LootItemCondition[0]));

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:fries",
+    {
+      "id": "pamhc2foodcore:friesitem",
+      "required": false
+    }
+  ]
+}

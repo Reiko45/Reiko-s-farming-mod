@@ -1,0 +1,256 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#cluster",
+          "uv": [
+            2.75,
+            2.25,
+            5.25,
+            4.75
+          ]
+        },
+        "east": {
+          "texture": "#cluster",
+          "uv": [
+            2.25,
+            3.0,
+            4.75,
+            12.0
+          ]
+        },
+        "north": {
+          "texture": "#cluster",
+          "uv": [
+            2.75,
+            3.0,
+            5.25,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#cluster",
+          "uv": [
+            2.75,
+            3.0,
+            5.25,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#cluster"
+        },
+        "west": {
+          "texture": "#cluster",
+          "uv": [
+            2.25,
+            3.0,
+            4.75,
+            12.0
+          ]
+        }
+      },
+      "from": [
+        2.75,
+        0,
+        2.25
+      ],
+      "to": [
+        5.25,
+        9,
+        4.75
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cluster",
+          "uv": [
+            10.75,
+            2.25,
+            13.25,
+            4.75
+          ]
+        },
+        "east": {
+          "texture": "#cluster",
+          "uv": [
+            2.25,
+            3.0,
+            4.75,
+            12.0
+          ]
+        },
+        "north": {
+          "texture": "#cluster",
+          "uv": [
+            10.75,
+            3.0,
+            13.25,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#cluster",
+          "uv": [
+            10.75,
+            3.0,
+            13.25,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#cluster"
+        },
+        "west": {
+          "texture": "#cluster",
+          "uv": [
+            2.25,
+            3.0,
+            4.75,
+            12.0
+          ]
+        }
+      },
+      "from": [
+        10.75,
+        0,
+        2.25
+      ],
+      "to": [
+        13.25,
+        9,
+        4.75
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cluster",
+          "uv": [
+            2.75,
+            11.25,
+            5.25,
+            13.75
+          ]
+        },
+        "east": {
+          "texture": "#cluster",
+          "uv": [
+            11.25,
+            3.0,
+            13.75,
+            12.0
+          ]
+        },
+        "north": {
+          "texture": "#cluster",
+          "uv": [
+            2.75,
+            3.0,
+            5.25,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#cluster",
+          "uv": [
+            2.75,
+            3.0,
+            5.25,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#cluster"
+        },
+        "west": {
+          "texture": "#cluster",
+          "uv": [
+            11.25,
+            3.0,
+            13.75,
+            12.0
+          ]
+        }
+      },
+      "from": [
+        2.75,
+        0,
+        11.25
+      ],
+      "to": [
+        5.25,
+        9,
+        13.75
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cluster",
+          "uv": [
+            10.75,
+            11.25,
+            13.25,
+            13.75
+          ]
+        },
+        "east": {
+          "texture": "#cluster",
+          "uv": [
+            11.25,
+            3.0,
+            13.75,
+            12.0
+          ]
+        },
+        "north": {
+          "texture": "#cluster",
+          "uv": [
+            10.75,
+            3.0,
+            13.25,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#cluster",
+          "uv": [
+            10.75,
+            3.0,
+            13.25,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#cluster"
+        },
+        "west": {
+          "texture": "#cluster",
+          "uv": [
+            11.25,
+            3.0,
+            13.75,
+            12.0
+          ]
+        }
+      },
+      "from": [
+        10.75,
+        0,
+        11.25
+      ],
+      "to": [
+        13.25,
+        9,
+        13.75
+      ]
+    }
+  ],
+  "textures": {
+    "cluster": "reikosfarming:block/oyster_cluster",
+    "particle": "reikosfarming:block/oyster_cluster"
+  }
+}

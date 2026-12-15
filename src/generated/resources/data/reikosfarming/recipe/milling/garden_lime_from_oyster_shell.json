@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:milling",
+  "ingredient": {
+    "item": "reikosfarming:oyster_shell"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:garden_lime"
+  }
+}

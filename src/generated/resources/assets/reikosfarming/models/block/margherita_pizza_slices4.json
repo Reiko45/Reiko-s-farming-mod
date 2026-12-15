@@ -1,0 +1,9 @@
+{
+  "parent": "reikosfarming:block/pizza_slices4",
+  "textures": {
+    "bottom": "reikosfarming:block/pizza_bottom",
+    "inside": "reikosfarming:block/pizza_inside",
+    "side": "reikosfarming:block/pizza_crust",
+    "top": "reikosfarming:block/margherita_pizza_top"
+  }
+}

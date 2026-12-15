@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:rice_crop",
+    {
+      "id": "pamhc2crops:pamricecrop",
+      "required": false
+    }
+  ]
+}

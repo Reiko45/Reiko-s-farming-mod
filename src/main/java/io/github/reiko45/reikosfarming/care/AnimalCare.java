@@ -4,6 +4,8 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.breed.AnimalBreed;
 import io.github.reiko45.reikosfarming.breed.Breeds;
+import io.github.reiko45.reikosfarming.buffalo.WaterBuffaloEntity;
+import io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes;
 import io.github.reiko45.reikosfarming.duck.DuckEntity;
 import io.github.reiko45.reikosfarming.grazing.RotationalGrazing;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
@@ -73,10 +75,12 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       Feeding Trough is a meal, and its own food by hand a snack. A trough feeds any animal that isn't well fed.</li>
  *   <li><b>Mood</b> drifts towards how its life is going: up for being well fed, brushed with a Grooming Brush today
  *       and fed a treat today (a meal or snack from someone, or bugs for a duck), a drink from a Water Trough today,
- *       for ducks a swim today, for rabbits a Rabbit Hutch to live at, and for horses a Horse Stall; down for
+ *       for ducks a swim today, for water buffalo a wallow today, for rabbits a Rabbit Hutch to live at, and for horses a
+ *       Horse Stall; down for
  *       hunger, crowding ({@code animalCrowdLimit} or more animals pressed round it), being hurt, and sickness.</li>
  *   <li><b>Paddocks.</b> In a paddock behind a Pasture Gate ({@link RotationalGrazing}), fresh pasture cheers an animal up
- *       and grass grazed bare sours its mood. An animal hitched to a Mill Sweep gets hungry twice as fast.</li>
+ *       and grass grazed bare sours its mood. An animal hitched to a Mill Sweep, or a buffalo pulling a plough, gets hungry
+ *       twice as fast.</li>
  *   <li><b>Sickness.</b> An unhappy animal may fall sick ({@code animalSicknessChance} each check): half as likely on fresh
  *       pasture, and twice as likely (content or not) with worms from grazing one paddock too long. A sick animal
  *       sneezes, moves slowly, and gives nothing: no eggs, no milk, and its wool doesn't grow back. It gets better on its
@@ -430,8 +434,8 @@ public final class AnimalCare {
         long now = level.getGameTime();
 
         float drain = CareState.MAX * CHECK_INTERVAL / Math.max(1, Config.ANIMAL_HUNGER_TIME.get());
-        if (MillSweeps.isHitched(animal)) {
-            drain *= MillSweepBlockEntity.HUNGER_RATE; // hard work, walking a Mill Sweep round
+        if (MillSweeps.isHitched(animal) || WaterBuffaloes.isPloughing(animal)) {
+            drain *= MillSweepBlockEntity.HUNGER_RATE; // hard work, walking a Mill Sweep round or pulling a plough
         }
         state.setFullness(state.fullness - drain + (isGrazing(animal) ? GRAZE * Breeds.grazing(animal) : 0.0F));
 
@@ -479,6 +483,9 @@ public final class AnimalCare {
         }
         if (animal instanceof DuckEntity duck) {
             target += duck.hadASwimToday() ? MOOD_SWIM : MOOD_NO_SWIM;
+        }
+        if (animal instanceof WaterBuffaloEntity buffalo) {
+            target += buffalo.hadAWallowToday() ? MOOD_SWIM : MOOD_NO_SWIM;
         }
         if (RabbitHutches.isKept(animal)) {
             target += MOOD_HUTCH;
@@ -708,7 +715,7 @@ public final class AnimalCare {
             return;
         }
         cow.level().playSound(null, cow, SoundEvents.COW_MILK, SoundSource.PLAYERS, 1.0F, 1.0F);
-        ItemStack milk = CropQuality.withQuality(new ItemStack(Items.MILK_BUCKET), quality);
+        ItemStack milk = CropQuality.withQuality(WaterBuffaloes.milkBucketFor(cow), quality);
         FarmLedger.recordGoods(cow, player, milk);
         player.setItemInHand(event.getHand(), ItemUtils.createFilledResult(stack, player, milk));
         cow.gameEvent(GameEvent.ENTITY_INTERACT, player);

@@ -937,6 +937,16 @@ public final class ModRegistries {
         items.add(items.indexOf(Milling.WATER_WHEEL_ITEM) + 1, io.github.reiko45.reikosfarming.pack.MillSweeps.MILL_SWEEP_ITEM);
         items.add(items.indexOf(FarmWagons.ITEM) + 1, io.github.reiko45.reikosfarming.pack.PackAnimals.SADDLEBAGS_ITEM);
         items.addAll(items.indexOf(Livestock.FEEDING_TROUGH_ITEM) + 1, io.github.reiko45.reikosfarming.grazing.RotationalGrazing.ITEMS);
+        // The Shellfish Raft and Shucking Knife right after the Fish Trap, the other thing set in the water, and the shellfish
+        // right after the farmed fish. The water buffalo's spawn egg after the other animals', its plough, the Paddy Field and
+        // the Cheese Kettle right after the Milking Machine, and its milk and cheeses right after the goat milk bottle.
+        items.addAll(items.indexOf(FishTraps.FISH_TRAP_ITEM) + 1, io.github.reiko45.reikosfarming.shellfish.Shellfish.TOOLS);
+        items.addAll(items.indexOf(FishFarming.GOODS.get(FishFarming.GOODS.size() - 1)) + 1,
+                io.github.reiko45.reikosfarming.shellfish.Shellfish.GOODS);
+        var insectEggs = io.github.reiko45.reikosfarming.insect.GardenInsects.SPAWN_EGGS;
+        items.addAll(items.indexOf(insectEggs.get(insectEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.SPAWN_EGGS);
+        items.addAll(items.indexOf(MilkingParlor.MILKING_MACHINE_ITEM) + 1, io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.TOOLS);
+        items.addAll(items.indexOf(MilkingParlor.GOAT_MILK_BOTTLE) + 1, io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.GOODS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1111,6 +1121,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.register(modEventBus);
         io.github.reiko45.reikosfarming.well.Wells.register(modEventBus);
         io.github.reiko45.reikosfarming.basketry.Basketry.register(modEventBus);
+        io.github.reiko45.reikosfarming.shellfish.Shellfish.register(modEventBus);
+        io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

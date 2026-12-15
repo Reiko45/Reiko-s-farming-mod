@@ -129,6 +129,18 @@
     "reikosfarming:llama_fiber": {
       "price": 10
     },
+    "reikosfarming:mussel": {
+      "price": 4
+    },
+    "reikosfarming:oyster": {
+      "price": 6
+    },
+    "reikosfarming:oyster_shell": {
+      "price": 1
+    },
+    "reikosfarming:pearl": {
+      "price": 150
+    },
     "reikosfarming:silk_cloth": {
       "price": 60
     },

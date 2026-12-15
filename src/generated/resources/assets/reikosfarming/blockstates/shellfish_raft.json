@@ -1,0 +1,81 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/shellfish_raft"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shellfish_raft_oyster_stage0"
+      },
+      "when": {
+        "kind": "oyster",
+        "stage": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shellfish_raft_oyster_stage1"
+      },
+      "when": {
+        "kind": "oyster",
+        "stage": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shellfish_raft_oyster_stage2"
+      },
+      "when": {
+        "kind": "oyster",
+        "stage": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shellfish_raft_oyster_stage3"
+      },
+      "when": {
+        "kind": "oyster",
+        "stage": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shellfish_raft_mussel_stage0"
+      },
+      "when": {
+        "kind": "mussel",
+        "stage": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shellfish_raft_mussel_stage1"
+      },
+      "when": {
+        "kind": "mussel",
+        "stage": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shellfish_raft_mussel_stage2"
+      },
+      "when": {
+        "kind": "mussel",
+        "stage": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/shellfish_raft_mussel_stage3"
+      },
+      "when": {
+        "kind": "mussel",
+        "stage": "3"
+      }
+    }
+  ]
+}

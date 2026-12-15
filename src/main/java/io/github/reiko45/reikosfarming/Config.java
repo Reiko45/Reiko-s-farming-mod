@@ -1836,6 +1836,44 @@ public final class Config {
             .comment("How long a paddock has to rest with no animals on it, in ticks, to be clean again. 24000 is a day.")
             .defineInRange("pastureRestTime", 24000, 200, 2400000);
 
+    public static final ModConfigSpec.DoubleValue SHELLFISH_GROWTH_CHANCE = BUILDER
+            .comment("The chance each random tick that the oysters or mussels on a Shellfish Raft grow a stage (of three) in an ordinary",
+                    "sea. Half as likely again in a sea they like (warm for oysters, cold for mussels), half as likely in one they don't.")
+            .defineInRange("shellfishGrowthChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SHELLFISH_RAFT_DEPTH = BUILDER
+            .comment("How many blocks of water a Shellfish Raft needs under it for its lines to hang free and its shellfish to grow.")
+            .defineInRange("shellfishRaftDepth", 2, 1, 8);
+
+    public static final ModConfigSpec.IntValue SHELLFISH_RAFT_CROWD_LIMIT = BUILDER
+            .comment("How many other rafts can float within two blocks of a Shellfish Raft before they share out the food in the water",
+                    "and it grows at half the pace.")
+            .defineInRange("shellfishRaftCrowdLimit", 4, 0, 24);
+
+    public static final ModConfigSpec.DoubleValue WILD_SHELLFISH_CHANCE = BUILDER
+            .comment("The chance sand, gravel or clay dug from under salt water turns up a live oyster (warm seas, mangroves) or mussel.")
+            .defineInRange("wildShellfishChance", 0.08, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PEARL_CHANCE = BUILDER
+            .comment("The chance an oyster has a Pearl in it when it's shucked.")
+            .defineInRange("pearlChance", 0.03, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue BUFFALO_PLOUGH_WIDTH = BUILDER
+            .comment("How wide a strip a water buffalo with a Buffalo Plough ploughs behind it, in blocks.")
+            .defineInRange("buffaloPloughWidth", 3, 1, 5);
+
+    public static final ModConfigSpec.DoubleValue PADDY_GROWTH_CHANCE = BUILDER
+            .comment("How much faster rice grows in a Paddy Field: the chance it grows anyway each time it otherwise wouldn't have.")
+            .defineInRange("paddyGrowthChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue CHEESE_KETTLE_CURD_TIME = BUILDER
+            .comment("Ticks soured milk in a Cheese Kettle takes to set into curds over a fire. 600 is half a minute.")
+            .defineInRange("cheeseKettleCurdTime", 600, 1, 24000);
+
+    public static final ModConfigSpec.IntValue CHEESE_KETTLE_STRETCHES = BUILDER
+            .comment("How many pulls (right-clicks with an empty hand) the hot curds in a Cheese Kettle take to stretch into mozzarella.")
+            .defineInRange("cheeseKettleStretches", 6, 1, 64);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

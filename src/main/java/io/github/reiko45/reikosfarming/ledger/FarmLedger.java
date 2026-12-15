@@ -246,7 +246,7 @@ public final class FarmLedger {
                 || !event.getItemStack().is(Items.BUCKET)) {
             return;
         }
-        recordGoods(cow, event.getEntity(), new ItemStack(Items.MILK_BUCKET));
+        recordGoods(cow, event.getEntity(), io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.milkBucketFor(cow));
     }
 
     /** Honey taken from a full hive or Apiary with a bottle, or its honeycomb with shears. */
