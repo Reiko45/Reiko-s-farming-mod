@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.parlor;
 import com.mojang.serialization.Codec;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.dairy.GoatMilking;
@@ -133,13 +134,16 @@ public final class MilkingParlor {
         return !(animal instanceof Goat) && animal.hasData(COW_MILK_BACK) && ticksUntilMilk(animal) > 0;
     }
 
-    /** Marks {@code animal} as milked by a machine: a goat until its milk is back, a cow for {@code cowMilkRestTime}. */
+    /**
+     * Marks {@code animal} as milked by a machine: a goat until its milk is back, a cow for {@code cowMilkRestTime} (a
+     * Holstein half as long).
+     */
     public static void rest(Animal animal) {
         if (animal instanceof Goat goat) {
             GoatMilking.milk(goat);
             return;
         }
-        int rest = Config.COW_MILK_REST_TIME.get();
+        int rest = Breeds.milkRestTime(animal, Config.COW_MILK_REST_TIME.get());
         if (rest > 0) {
             animal.setData(COW_MILK_BACK, animal.level().getGameTime() + rest);
         }

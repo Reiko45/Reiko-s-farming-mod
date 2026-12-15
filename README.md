@@ -158,6 +158,8 @@ src/main/java/io/github/reiko45/reikosfarming/
                               the Charcoal Brazier, hotter fires on charcoal (HotFires.java) and Wood Ash
   coop/                       the chicken coop: the Nesting Box hens lay in (mixin/ChickenMixin.java) and the
                               Incubator, with its reikosfarming:hatches_into data map
+  breed/                      animal breeds of cows, chickens and sheep (AnimalBreed.java), Blue and Brown Eggs, and what
+                              each breed is good at (client/BreedTextures.java and mixin/client pick their skins)
   quail/                      quail, Live Quail, Quail Eggs and the Quail Cage (client/QuailCageRenderer.java draws the
                               birds, eggs and seeds inside)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
@@ -2556,6 +2558,39 @@ hatches, unlike a thrown egg's one in eight.
   the coop's eggs by itself.
 - Recipe: a lantern between planks, glass panes at the sides, planks around wheat
   (`PLP` / `G G` / `PWP`), unlocked by an egg.
+
+### Animal breeds
+
+Cows, chickens and sheep come in breeds, each with its own look and something it's good at. Half of
+those that spawn in the world (or from a spawn egg) are of a breed (`breedChance`, 0.5), and
+animals already in a world get theirs the first time they're loaded after the update; the rest are
+of no particular breed and work as in vanilla. Sneak and right-click one with an empty hand to see
+its breed and what it's good at.
+
+| Breed | Look | Good at |
+| --- | --- | --- |
+| Holstein cow | black and white | a Milking Machine milks her twice as often (half of `cowMilkRestTime`) |
+| Jersey cow | fawn, dark muzzle | milk a quality step richer: silver from a content cow, gold from a happy one, so more butter and faster cheese |
+| Angus cow | black, no horns | 1 or 2 more beef, and calves grow up twice as fast |
+| Hereford cow | red with a white face | 1 more beef, and grazing fills it twice as fast |
+| Leghorn hen | white, big red comb | lays half again as often |
+| Araucana hen | golden, ear tufts | lays Blue Eggs, and is hardy (a quarter the chance to fall sick) |
+| Marans hen | black with a copper neck | lays dark Brown Eggs, which villagers pay the most for |
+| Orpington hen | big and buff | 1 more chicken and a feather, and crowding never upsets it |
+| Merino sheep | thick crimped fleece | 1 more wool every shearing, and it grows back twice as fast on pasture |
+| Suffolk sheep | black face and legs | 1 or 2 more mutton, and lambs grow up twice as fast |
+| Jacob sheep | spotted fleece, black and white face | its first piece of wool and every other one after come off brown |
+
+- Babies take after their parents: two of a breed always have another, and a mixed pair (or a
+  breed and a common animal) has a baby of either parent's breed.
+- **Blue and Brown Eggs** are eggs to every recipe that takes them by tag (`c:eggs`, `c:egg`), and
+  bake a cake or a pumpkin pie. In an Incubator they hatch into Araucana and Marans chicks.
+  Wandering traders sell two for an emerald. The Market Stall values them at 0.10 and 0.12 (a
+  white egg 0.06).
+- A breed's strengths work with animal care off too, except those about care itself (grazing,
+  sickness, crowding).
+- The breed is the entity attachment `reikosfarming:breed`, so a summon command can pick one:
+  `/summon minecraft:cow ~ ~ ~ {"neoforge:attachments":{"reikosfarming:breed":"jersey"}}`.
 
 ### Geese
 

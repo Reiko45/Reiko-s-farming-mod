@@ -736,6 +736,13 @@ public final class Config {
             .comment("A farm animal with this many others pressed round it (within a block and a half) feels crowded and gets unhappy.")
             .defineInRange("animalCrowdLimit", 5, 1, 64);
 
+    public static final ModConfigSpec.DoubleValue BREED_CHANCE = BUILDER
+            .comment("Chance that a cow, chicken or sheep spawning in the world is of a breed (Holstein, Jersey, Angus or Hereford",
+                    "cows; Leghorn, Araucana, Marans or Orpington hens; Merino, Suffolk or Jacob sheep), each good at something. The",
+                    "rest are of no particular breed and work as in vanilla. Babies take after their parents either way. 0: no new",
+                    "breeds turn up in the world.")
+            .defineInRange("breedChance", 0.5, 0.0, 1.0);
+
     public static final ModConfigSpec.IntValue DUCK_HOUSE_RADIUS = BUILDER
             .comment("How far from a Duck House ducks lay their eggs in it instead of on the ground, in blocks.")
             .defineInRange("duckHouseRadius", 8, 1, 16);

@@ -230,7 +230,10 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(io.github.reiko45.reikosfarming.goose.Geese.GOOSE_EGG.getId(),
                         new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get()), false)
                 .add(io.github.reiko45.reikosfarming.quail.Quails.QUAIL_EGG.getId(),
-                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get()), false);
+                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get()), false)
+                // Blue and Brown Eggs hatch into chicks too, of the breed that lays them (see Breeds.hatchedFrom).
+                .add(io.github.reiko45.reikosfarming.breed.Breeds.BLUE_EGG.getId(), new ChickenCoop.Hatching(EntityType.CHICKEN), false)
+                .add(io.github.reiko45.reikosfarming.breed.Breeds.BROWN_EGG.getId(), new ChickenCoop.Hatching(EntityType.CHICKEN), false);
 
         // Young spirits age in a Spirit Cask: Brandy and Schnapps into their aged kinds, Moonshine into Whiskey.
         var agesInto = builder(Distilling.AGES_INTO);
@@ -327,6 +330,9 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(io.github.reiko45.reikosfarming.florist.Floristry.WREATH_ITEM.get(), 60);
         // From the animals.
         tag.accept(Tags.Items.EGGS, 6);
+        // Coloured eggs from breeds of hen fetch more, the dark Marans' eggs the most.
+        item.accept(io.github.reiko45.reikosfarming.breed.Breeds.BLUE_EGG.get(), 10);
+        item.accept(io.github.reiko45.reikosfarming.breed.Breeds.BROWN_EGG.get(), 12);
         tag.accept(net.minecraft.tags.ItemTags.WOOL, 8);
         item.accept(Items.FEATHER, 3);
         item.accept(Items.LEATHER, 15);

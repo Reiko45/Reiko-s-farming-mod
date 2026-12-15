@@ -152,6 +152,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         io.github.reiko45.reikosfarming.quail.Quails.GOODS.forEach(item -> basicItem(item.get()));
         io.github.reiko45.reikosfarming.beekeeping.Beekeeping.ITEMS.forEach(item -> basicItem(item.get()));
         AnimalCare.ITEMS.forEach(item -> basicItem(item.get()));
+        io.github.reiko45.reikosfarming.breed.Breeds.EGGS.forEach(item -> basicItem(item.get()));
         basicItem(ModRegistries.CROP_STICKS_ITEM.get());
         for (HybridCrops.Hybrid hybrid : HybridCrops.ALL) {
             basicItem(hybrid.seeds().get());

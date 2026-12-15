@@ -19,8 +19,12 @@
     "TamableAnimalMixin"
   ],
   "client": [
+    "client.ChickenRendererMixin",
+    "client.CowRendererMixin",
     "client.LevelRendererMixin",
-    "client.LlamaModelMixin"
+    "client.LlamaModelMixin",
+    "client.SheepFurLayerMixin",
+    "client.SheepRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

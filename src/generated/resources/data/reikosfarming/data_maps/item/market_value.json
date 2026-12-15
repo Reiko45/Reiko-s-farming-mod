@@ -111,8 +111,14 @@
     "reikosfarming:beeswax_candle": {
       "price": 18
     },
+    "reikosfarming:blue_egg": {
+      "price": 10
+    },
     "reikosfarming:bouquet": {
       "price": 40
+    },
+    "reikosfarming:brown_egg": {
+      "price": 12
     },
     "reikosfarming:cheese_wheel": {
       "price": 120

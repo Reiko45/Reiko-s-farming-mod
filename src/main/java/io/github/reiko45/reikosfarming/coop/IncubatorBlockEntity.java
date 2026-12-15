@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.coop;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -206,6 +207,8 @@ public class IncubatorBlockEntity extends BlockEntity {
         if (baby instanceof Mob mob) {
             EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(BlockPos.containing(spot)), MobSpawnType.BREEDING, null);
         }
+        // A Blue or Brown Egg hatches into a chick of the breed that lays them.
+        Breeds.hatchedFrom(egg, baby);
         if (baby instanceof AgeableMob ageable) {
             ageable.setAge(AgeableMob.BABY_START_AGE);
         }

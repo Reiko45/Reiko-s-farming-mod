@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T20:41:52.419982143	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-15T04:49:33.708001865	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -123,8 +123,8 @@ b1d0024d1603129e93bebb26fd57d8fbd890bfbb data/c/tags/item/drinks/vermouth.json
 5c8ad95f9b11b0989af511a4b5da3b9782a08c08 data/c/tags/item/drinks/wheat_beer.json
 946cfcc1afcfe109d97078ba361bff133c36f659 data/c/tags/item/drinks/whiskey.json
 b36d69ba0a59967c218d05b68b66e33f92d87e64 data/c/tags/item/drinks/wine.json
-bfc514be7564a488cbe72b66691095f87167781e data/c/tags/item/egg.json
-bfc514be7564a488cbe72b66691095f87167781e data/c/tags/item/eggs.json
+0dde085a21d856acd0155a6deecbd5a1673f6cfd data/c/tags/item/egg.json
+0dde085a21d856acd0155a6deecbd5a1673f6cfd data/c/tags/item/eggs.json
 c328e71368a60654e8c60d94e021f8430be4bee7 data/c/tags/item/fiber.json
 fe36220159f44b784c47a2e02123fff463ea0cdd data/c/tags/item/fiber/cotton.json
 311f515981bb5a8a34c88959ce9b546acf42fc79 data/c/tags/item/fiber/flax.json
@@ -344,6 +344,7 @@ f2f7090f5ecbd761da20f340d4971773296f8e47 data/reikosfarming/tags/item/bouquet_wr
 3a19f85ff02036aa43eeaa1f4430e95276144407 data/reikosfarming/tags/item/bread_box_goods.json
 f46a8304e3e34c718e34eabc5a460e1f769ef2a3 data/reikosfarming/tags/item/bread_fruits.json
 325839ff7a5bd6f29d6ce705842b8a5ba980b422 data/reikosfarming/tags/item/bread_seeds.json
+6c78c519ae3db1d0e419e0fadde9387ae6ff35a1 data/reikosfarming/tags/item/breed_eggs.json
 21d50dc3c3f6e0e1a9f282ea43a50ce2594539b6 data/reikosfarming/tags/item/brewing_hops.json
 f155b58b608385fff232bd8627a90283cf2372a6 data/reikosfarming/tags/item/brewing_malts.json
 75758adb80cb066e2f095fcbd8e836e5770879ca data/reikosfarming/tags/item/burns_on_toaster_rack.json
