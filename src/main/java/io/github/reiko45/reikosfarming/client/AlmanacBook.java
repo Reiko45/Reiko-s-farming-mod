@@ -359,6 +359,8 @@ public final class AlmanacBook {
         // which a pump can fill.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.pottery")) + 1, Component.translatable(KEY + "tools.basketry"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_tower")) + 1, Component.translatable(KEY + "tools.wells"));
+        // The Mower and Tedder right before the Hay Baler: they make the hay it bales.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hay_baler")), Component.translatable(KEY + "tools.mower_tedder"));
         // Pack animals right after the Farm Wagon, the other way a donkey carries a load; the Mill Sweep right after the Water
         // Wheel, the other way to turn a mill; rotational grazing right after the Feeding Trough.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_wagon")) + 1, Component.translatable(KEY + "tools.pack_animals"));

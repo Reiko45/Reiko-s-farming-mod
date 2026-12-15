@@ -222,6 +222,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         SmithyCombineData.recipes(output);
         PotterySoilData.recipes(output);
         WillowWellData.recipes(output);
+        HayMakingData.recipes(output);
         PackGrazingData.recipes(output);
         // A curved blade on a stick. Unlocked in the recipe book once you have the material.
         sickle(output, ModRegistries.IRON_SICKLE.get(), Tags.Items.INGOTS_IRON, "has_iron_ingot");
