@@ -1,0 +1,49 @@
+{
+  "values": [
+    "minecraft:potatoes",
+    "minecraft:sweet_berry_bush",
+    "reikosfarming:tea_bush",
+    "reikosfarming:coffee_bush",
+    "reikosfarming:strawberry_plant",
+    {
+      "id": "pamhc2crops:pamblueberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcranberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamraspberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamblackberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamstrawberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamhuckleberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamelderberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamsweetpotatocrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamtealeafcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcoffeebeancrop",
+      "required": false
+    }
+  ]
+}

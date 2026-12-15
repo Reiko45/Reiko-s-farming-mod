@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:firing",
+  "ingredient": {
+    "item": "reikosfarming:unfired_jug"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:clay_jug"
+  }
+}

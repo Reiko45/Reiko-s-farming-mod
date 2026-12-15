@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.woodlot;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.disease.Affliction;
 import io.github.reiko45.reikosfarming.disease.CropDiseases;
+import io.github.reiko45.reikosfarming.soil.SoilAcidity;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -22,7 +23,7 @@ import net.minecraft.world.level.Level;
 /**
  * Wood Ash from a Charcoal Kiln. Dusted over crops (right-click one), it drives the bugs off them and the crops around it, and
  * keeps them off for a while (config {@code woodAshProtectTime}); it does nothing for blight. It's potash, too: it goes into Yield
- * Fertilizer, and composts.
+ * Fertilizer, and composts. Like lime, it sweetens the soil under the crops a little (config {@code woodAshPhChange}).
  */
 public class WoodAshItem extends Item {
     /** How far round the crop you click the ash is dusted: 1 is a 3 by 3 patch. */
@@ -65,7 +66,8 @@ public class WoodAshItem extends Item {
 
     /**
      * Dusts the crops round {@code center}: each one that has bugs or nothing wrong with it is rid of them and kept clear for
-     * {@code woodAshProtectTime}. Blighted crops are left as they are. Returns how many crops were dusted.
+     * {@code woodAshProtectTime}, and the soil under it limed a little. Blighted crops are left as they are. Returns how many crops
+     * were dusted.
      */
     public static int dust(ServerLevel level, BlockPos center) {
         int dusted = 0;
@@ -74,6 +76,7 @@ public class WoodAshItem extends Item {
                 continue;
             }
             CropDiseases.cureAndProtect(level, pos.immutable(), protectTime());
+            SoilAcidity.change(level, pos.below(), SoilAcidity.woodAshChange());
             level.sendParticles(ParticleTypes.WHITE_ASH, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 12, 0.3, 0.2, 0.3, 0.02);
             dusted++;
         }

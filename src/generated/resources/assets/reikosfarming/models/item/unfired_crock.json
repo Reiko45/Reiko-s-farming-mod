@@ -1,0 +1,10 @@
+{
+  "parent": "reikosfarming:block/fermentation_crock",
+  "textures": {
+    "bottom": "minecraft:block/clay",
+    "mouth": "minecraft:block/clay",
+    "particle": "minecraft:block/clay",
+    "shoulder": "minecraft:block/clay",
+    "side": "minecraft:block/clay"
+  }
+}

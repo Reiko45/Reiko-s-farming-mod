@@ -905,6 +905,10 @@ public final class ModRegistries {
         var meadowItems = Meadows.ITEMS;
         items.addAll(items.indexOf(meadowItems.get(meadowItems.size() - 1)) + 1, io.github.reiko45.reikosfarming.insect.GardenInsects.tabItems());
         items.addAll(items.indexOf(Quails.SPAWN_EGG) + 1, io.github.reiko45.reikosfarming.insect.GardenInsects.SPAWN_EGGS);
+        // The Soil Test Kit, Garden Lime and Garden Sulfur right after Vermicompost, the other things that look after the soil. The
+        // Potter's Wheel and Pottery Kiln right after the Charcoal Kiln, then the Clay Jug and the greenware they make.
+        items.addAll(items.indexOf(Soils.VERMICOMPOST) + 1, io.github.reiko45.reikosfarming.soil.SoilAcidity.ITEMS);
+        items.addAll(items.indexOf(Woodlot.CHARCOAL_KILN_ITEM) + 1, io.github.reiko45.reikosfarming.pottery.Pottery.ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1067,6 +1071,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.greywater.Greywater.register(modEventBus);
         io.github.reiko45.reikosfarming.heirloom.Heirlooms.register(modEventBus);
         io.github.reiko45.reikosfarming.insect.GardenInsects.register(modEventBus);
+        io.github.reiko45.reikosfarming.soil.SoilAcidity.register(modEventBus);
+        io.github.reiko45.reikosfarming.pottery.Pottery.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

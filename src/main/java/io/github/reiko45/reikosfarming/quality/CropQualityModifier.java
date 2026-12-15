@@ -13,6 +13,7 @@ import io.github.reiko45.reikosfarming.heirloom.HeirloomTraits;
 import io.github.reiko45.reikosfarming.heirloom.Heirlooms;
 import io.github.reiko45.reikosfarming.soil.CropRotation;
 import io.github.reiko45.reikosfarming.soil.RichSoil;
+import io.github.reiko45.reikosfarming.soil.SoilAcidity;
 import io.github.reiko45.reikosfarming.soil.SoilMemory;
 import io.github.reiko45.reikosfarming.soil.Soils;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -41,6 +42,8 @@ import net.neoforged.neoforge.common.loot.LootModifier;
  *       bonus adds extra produce (see {@link CropRotation}).</li>
  *   <li>A crop grown from heirloom seed gives more produce for its Size, and its Flavor raises the
  *       quality chances below (see {@link Heirlooms}).</li>
+ *   <li>If the soil is at the pH the crop likes, it gives extra produce too, and each harvest wears off a little of the lime or
+ *       sulfur in it (see {@link SoilAcidity}).</li>
  *   <li>For crops in {@code reikosfarming:quality_crops}, each edible item can come out silver or
  *       gold quality. A shiny hybrid raises the chances too. Grain (wheat, rye, barley, oats and spelt)
  *       can come out bronze as well (see {@link GrainQuality}).</li>
@@ -83,6 +86,8 @@ public class CropQualityModifier extends LootModifier {
         HeirloomTraits heirloom = soil == null ? null : Heirlooms.traitsOf(level, soil.above(), state);
         if (soil != null) {
             loot = CropRotation.addBonus(loot, level, soil.above(), state, memory);
+            loot = SoilAcidity.addBonus(loot, level, soil, state);
+            SoilAcidity.useHarvest(level, soil);
             loot = GardenStakes.addBonus(loot, level, soil.above(), state);
             loot = Heirlooms.addSize(loot, heirloom, random);
         }

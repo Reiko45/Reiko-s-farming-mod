@@ -13,6 +13,7 @@ import io.github.reiko45.reikosfarming.maple.MapleTapping;
 import io.github.reiko45.reikosfarming.maple.SapBoilerBlockEntity;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
 import io.github.reiko45.reikosfarming.smokehouse.SmokehouseBlockEntity;
+import io.github.reiko45.reikosfarming.soil.SoilAcidity;
 import io.github.reiko45.reikosfarming.woodlot.BrazierBlock;
 import io.github.reiko45.reikosfarming.woodlot.BrazierBlockEntity;
 import io.github.reiko45.reikosfarming.woodlot.CharcoalKilnBlock;
@@ -361,6 +362,7 @@ public final class CharcoalTests {
             for (int x = 1; x <= 3; x++) {
                 for (int z = 1; z <= 3; z++) {
                     CropDiseases.forget(level, helper.absolutePos(new BlockPos(x, 1, z)));
+                    SoilAcidity.forget(level, helper.absolutePos(new BlockPos(x, 0, z)));
                 }
             }
         }

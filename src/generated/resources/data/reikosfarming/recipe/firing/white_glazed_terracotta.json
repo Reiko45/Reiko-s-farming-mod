@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:firing",
+  "ingredient": {
+    "item": "minecraft:white_terracotta"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:white_glazed_terracotta"
+  },
+  "time": 400
+}

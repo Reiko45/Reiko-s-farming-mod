@@ -73,6 +73,12 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.WINDSWEPT_GRAVELLY_HILLS);
         tag(Spirits.HAS_WILD_AGAVE).add(Biomes.DESERT, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS);
         // Wormwood on the dry, sunny ground of plains, meadows and savannas.
+        // Soil is acid under conifers, in swamps and in jungles, and alkaline in the dry country and on beaches.
+        tag(io.github.reiko45.reikosfarming.soil.SoilAcidity.ACIDIC_SOIL_BIOMES).addTag(BiomeTags.IS_TAIGA).addTag(BiomeTags.IS_JUNGLE)
+                .addTag(net.neoforged.neoforge.common.Tags.Biomes.IS_SWAMP).addTag(net.neoforged.neoforge.common.Tags.Biomes.IS_CONIFEROUS_TREE)
+                .add(Biomes.DARK_FOREST, Biomes.GROVE);
+        tag(io.github.reiko45.reikosfarming.soil.SoilAcidity.ALKALINE_SOIL_BIOMES).addTag(BiomeTags.IS_BADLANDS).addTag(BiomeTags.IS_SAVANNA)
+                .addTag(BiomeTags.IS_BEACH).addTag(net.neoforged.neoforge.common.Tags.Biomes.IS_DESERT).add(Biomes.DESERT);
         tag(FortifiedWines.HAS_WILD_WORMWOOD).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW, Biomes.SAVANNA);
         // Pepper vines climb in every jungle, cinnamon grows in savannas and sparse jungles, vanilla orchids in the wettest jungles.
         tag(SpiceGarden.wildBiomes(SpiceKind.PEPPER)).addTag(BiomeTags.IS_JUNGLE);
