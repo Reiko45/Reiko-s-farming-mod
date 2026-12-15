@@ -1,0 +1,27 @@
+{
+  "values": [
+    "#reikosfarming:baler_crops",
+    "reikosfarming:rice_crop",
+    "reikosfarming:sorghum_crop",
+    {
+      "id": "pamhc2crops:pamricecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamsorghumcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pammilletcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamquinoacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamamaranthcrop",
+      "required": false
+    }
+  ]
+}

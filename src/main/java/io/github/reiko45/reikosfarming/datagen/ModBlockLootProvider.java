@@ -152,6 +152,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
         dropSelf(ModRegistries.AUTO_HARVESTER.get());
+        dropSelf(io.github.reiko45.reikosfarming.smithy.Smithy.FORGE.get());
         dropSelf(ModRegistries.RAIN_COLLECTOR.get());
         dropSelf(ModRegistries.IRRIGATION_PIPE.get());
         dropSelf(DripIrrigation.LINE.get());

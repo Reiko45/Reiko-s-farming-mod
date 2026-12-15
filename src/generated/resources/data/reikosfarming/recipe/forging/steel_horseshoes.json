@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:forging",
+  "count": 2,
+  "ingredient": {
+    "tag": "c:ingots/steel"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:steel_horseshoes"
+  }
+}

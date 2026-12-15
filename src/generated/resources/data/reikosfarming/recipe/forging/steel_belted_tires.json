@@ -1,0 +1,15 @@
+{
+  "type": "reikosfarming:forging",
+  "extra": {
+    "tag": "c:ingots/steel"
+  },
+  "extra_count": 2,
+  "ingredient": {
+    "item": "reikocars:tire"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:steel_belted_tires"
+  },
+  "time": 300
+}

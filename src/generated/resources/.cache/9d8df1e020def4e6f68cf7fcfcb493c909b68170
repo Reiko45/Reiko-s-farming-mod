@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T04:56:25.343175696	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-15T15:17:52.141922896	Tags for minecraft:block mod id reikosfarming
 73bae42133158f8d9f2238c767eeef34f9fdb39d data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
@@ -14,7 +14,7 @@ c6d531544106c3143238c23a0e9a493287f4fa2e data/minecraft/tags/block/flower_pots.j
 f5d1b9ec20fb5e4bafc0ee35308e617ec6ead6d7 data/minecraft/tags/block/maintains_farmland.json
 31d6653b5e276c0848e82ba3e57afe101f2f7c02 data/minecraft/tags/block/mineable/axe.json
 e058d1efcd4c0fab4ba70973620313cbeb9cc36c data/minecraft/tags/block/mineable/hoe.json
-e990a228d299635f3d58006f458e2646b513dd64 data/minecraft/tags/block/mineable/pickaxe.json
+e25c466c9aa55e4a2ac8ae950c9617ee4eb1e95a data/minecraft/tags/block/mineable/pickaxe.json
 959e3cf2e8dc3128fc76edd34a9d8dba555ed34b data/minecraft/tags/block/mineable/shovel.json
 634e6a4856faf5b7da37737d6f4e9e44f13c4e59 data/minecraft/tags/block/small_flowers.json
 3ec91c741544188d7fe575def2b01a77eb01f519 data/minecraft/tags/block/sword_efficient.json
@@ -30,6 +30,7 @@ ac984eb25956af91bcf08484455145f331b971a0 data/reikosfarming/tags/block/cask_warm
 79dbed4fa7fc5919a3eda7819b43d3b0f7b016ac data/reikosfarming/tags/block/cellar_walls.json
 41e085a722a684ef37b23262c58a002d1f15c8ff data/reikosfarming/tags/block/chili_pepper_crops.json
 b48ac09ccfa946bb95260b963ed71ccc6b0be140 data/reikosfarming/tags/block/cold_frame_plants.json
+1361bf5aad5f3320cfeebdeea7cc4f14a513f4b1 data/reikosfarming/tags/block/combine_crops.json
 0dcd9c3bbcdfbcced1f469c537ee0e8609a78dde data/reikosfarming/tags/block/coppice_stools.json
 a800a24634163a0c6335901ec64b0d4d0d88bc99 data/reikosfarming/tags/block/disease_prone.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/block/drinkware_tables.json
