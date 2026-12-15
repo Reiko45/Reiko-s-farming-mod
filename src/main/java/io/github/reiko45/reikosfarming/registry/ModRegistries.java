@@ -937,6 +937,16 @@ public final class ModRegistries {
         items.add(items.indexOf(Milling.WATER_WHEEL_ITEM) + 1, io.github.reiko45.reikosfarming.pack.MillSweeps.MILL_SWEEP_ITEM);
         items.add(items.indexOf(FarmWagons.ITEM) + 1, io.github.reiko45.reikosfarming.pack.PackAnimals.SADDLEBAGS_ITEM);
         items.addAll(items.indexOf(Livestock.FEEDING_TROUGH_ITEM) + 1, io.github.reiko45.reikosfarming.grazing.RotationalGrazing.ITEMS);
+        // The Tanning Rack, Tanning Vat and Hide Rug right after the Butchery Block, then the knife, bark and hides; the Harness,
+        // Leather Apron and Tool Belt right after the Saddlebags. The tractor's Stone Picker right after the Rotary Tiller, the
+        // other attachment for new ground, and the Field Stone and fieldstone blocks right after it.
+        items.addAll(items.indexOf(Butchery.BUTCHERY_BLOCK_ITEM) + 1, io.github.reiko45.reikosfarming.leather.Tanning.GOODS);
+        items.addAll(items.indexOf(Butchery.BUTCHERY_BLOCK_ITEM) + 1, io.github.reiko45.reikosfarming.leather.Tanning.BLOCK_ITEMS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.pack.PackAnimals.SADDLEBAGS_ITEM) + 1,
+                io.github.reiko45.reikosfarming.leather.Leatherwork.GOODS);
+        items.add(items.indexOf(RotaryTillers.ITEM) + 1, io.github.reiko45.reikosfarming.tractor.StonePickers.STONE_PICKER);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.tractor.StonePickers.STONE_PICKER) + 1,
+                io.github.reiko45.reikosfarming.fieldstone.FieldStones.ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1111,6 +1121,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.register(modEventBus);
         io.github.reiko45.reikosfarming.well.Wells.register(modEventBus);
         io.github.reiko45.reikosfarming.basketry.Basketry.register(modEventBus);
+        io.github.reiko45.reikosfarming.leather.Leatherwork.register(modEventBus);
+        io.github.reiko45.reikosfarming.fieldstone.FieldStones.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

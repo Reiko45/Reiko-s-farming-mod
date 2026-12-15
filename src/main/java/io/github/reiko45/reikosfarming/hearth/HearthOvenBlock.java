@@ -257,7 +257,8 @@ public class HearthOvenBlock extends BaseEntityBlock {
         }
         taken.forEach(stack -> player.getInventory().placeItemBackInInventory(stack));
         level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6F, 1.0F);
-        if (bareHanded && burnsHands(oven) && !player.isCreative() && !player.fireImmune()) {
+        if (bareHanded && burnsHands(oven) && !player.isCreative() && !player.fireImmune()
+                && !io.github.reiko45.reikosfarming.leather.LeatherApronItem.isWearing(player)) {
             player.hurt(level.damageSources().hotFloor(), 1.0F);
             level.playSound(null, pos, SoundEvents.GENERIC_BURN, SoundSource.PLAYERS, 0.5F, 1.4F);
             player.displayClientMessage(Component.translatable("block.reikosfarming.stone_hearth_oven.burned"), true);

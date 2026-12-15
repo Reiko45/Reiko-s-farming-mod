@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "reikosfarming:block/fieldstone_slab"
+    },
+    "type=double": {
+      "model": "reikosfarming:block/fieldstone"
+    },
+    "type=top": {
+      "model": "reikosfarming:block/fieldstone_slab_top"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "T": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "S S",
+    "STS",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:tanning_rack"
+  }
+}

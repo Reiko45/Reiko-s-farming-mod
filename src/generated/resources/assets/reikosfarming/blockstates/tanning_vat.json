@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "liquor=empty,soaking=false": {
+      "model": "reikosfarming:block/tanning_vat"
+    },
+    "liquor=empty,soaking=true": {
+      "model": "reikosfarming:block/tanning_vat"
+    },
+    "liquor=lime,soaking=false": {
+      "model": "reikosfarming:block/tanning_vat_lime"
+    },
+    "liquor=lime,soaking=true": {
+      "model": "reikosfarming:block/tanning_vat_lime_soaking"
+    },
+    "liquor=tan,soaking=false": {
+      "model": "reikosfarming:block/tanning_vat_tan"
+    },
+    "liquor=tan,soaking=true": {
+      "model": "reikosfarming:block/tanning_vat_tan_soaking"
+    },
+    "liquor=water,soaking=false": {
+      "model": "reikosfarming:block/tanning_vat_water"
+    },
+    "liquor=water,soaking=true": {
+      "model": "reikosfarming:block/tanning_vat_water"
+    }
+  }
+}

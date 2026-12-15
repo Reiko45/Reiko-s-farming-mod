@@ -1,0 +1,21 @@
+{
+  "values": [
+    "#minecraft:pickaxes",
+    "#minecraft:axes",
+    "#minecraft:shovels",
+    "#minecraft:hoes",
+    "#minecraft:swords",
+    "#c:tools/shear",
+    "reikosfarming:iron_sickle",
+    "reikosfarming:golden_sickle",
+    "reikosfarming:diamond_sickle",
+    "reikosfarming:netherite_sickle",
+    "reikosfarming:cleaver",
+    "reikosfarming:ice_saw",
+    "reikosfarming:fleshing_knife",
+    "reikosfarming:iron_scythe",
+    "reikosfarming:golden_scythe",
+    "reikosfarming:diamond_scythe",
+    "reikosfarming:netherite_scythe"
+  ]
+}
