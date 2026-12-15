@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.coldframe;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.feature.Greenhouse;
 import io.github.reiko45.reikosfarming.growlight.GrowLightNetwork;
+import io.github.reiko45.reikosfarming.heirloom.Heirlooms;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -51,7 +52,8 @@ public final class Frost {
         }
         BlockPos pos = event.getPos();
         Effect effect = effect(isCold(level, pos), isSheltered(level, pos), isSnowing(level, pos), level.getRandom().nextDouble());
-        if (effect == Effect.NONE) {
+        if (effect == Effect.NONE || Heirlooms.shrugsOff(level, pos, level.getRandom())) {
+            // A hardy heirloom crop shrugs off the cold now and then.
             return;
         }
         event.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);

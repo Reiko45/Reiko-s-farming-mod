@@ -142,12 +142,13 @@ public final class GreenhouseFruitTests {
                 .setValue(GrapeTrellisBlock.VINE, VineKind.MELON)), "and melon vines");
         helper.assertFalse(GreenhouseFruits.isGreenhouseFruit(Vineyard.GRAPE_TRELLIS.get().defaultBlockState()
                 .setValue(GrapeTrellisBlock.VINE, VineKind.RED)), "but not grape vines");
-        // Sky light reaches the roofed plant until the light catches up with the stone, so look a few ticks later.
-        helper.runAfterDelay(5, () -> {
-            BlockPos open = helper.absolutePos(BED);
-            BlockPos roofed = helper.absolutePos(ROOFED);
+        // Sky light reaches the roofed plant until the light engine catches up with the stone, which can take a while when
+        // many tests run at once, so wait for it rather than for a set number of ticks.
+        BlockPos open = helper.absolutePos(BED);
+        BlockPos roofed = helper.absolutePos(ROOFED);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(GreenhouseFruits.outlook(level, roofed) == GreenhouseFruits.Outlook.INDOORS,
+                "the roofed one is indoors")).thenExecute(() -> {
             helper.assertTrue(GreenhouseFruits.outlook(level, open) == GreenhouseFruits.Outlook.OUTDOORS, "the open plant is outdoors");
-            helper.assertTrue(GreenhouseFruits.outlook(level, roofed) == GreenhouseFruits.Outlook.INDOORS, "the roofed one is indoors");
             helper.assertTrue(growRolls(helper, ROOFED) == TRIES, "indoors it grows at full pace");
             int outside = growRolls(helper, BED);
             double expected = Config.GREENHOUSE_FRUIT_OUTDOOR_GROWTH.get() * TRIES;
@@ -160,8 +161,7 @@ public final class GreenhouseFruitTests {
                 helper.assertTrue(key(GreenhouseFruits.status(level, open, 2, 4, true)).endsWith(".too_cold"), "and says so");
                 helper.assertTrue(growRolls(helper, ROOFED) == TRIES, "under a roof it still grows all year");
             });
-            helper.succeed();
-        });
+        }).thenSucceed();
     }
 
     // --- Melons and cantaloupes
