@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.block;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.irrigation.PipedWaterSource;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -19,7 +20,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * collector it gains {@code rainCollectorRate} mB a second. Pipes, buckets and other mods' tanks
  * can fill it and take from it, and sprinklers next to it drink from it.
  */
-public class RainCollectorBlockEntity extends BlockEntity {
+public class RainCollectorBlockEntity extends BlockEntity implements PipedWaterSource {
     public static final int CAPACITY = 16_000;
     /** Ticks between checks for rain. */
     public static final int INTERVAL = 20;
@@ -46,8 +47,14 @@ public class RainCollectorBlockEntity extends BlockEntity {
     }
 
     /** How much water it holds, in mB. */
+    @Override
     public int getWater() {
         return tank.getFluidAmount();
+    }
+
+    @Override
+    public int takeWater(int amount, IFluidHandler.FluidAction action) {
+        return amount <= 0 ? 0 : tank.drain(amount, action).getAmount();
     }
 
     public void setWater(int amount) {

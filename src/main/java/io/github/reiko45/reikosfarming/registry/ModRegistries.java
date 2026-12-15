@@ -927,6 +927,11 @@ public final class ModRegistries {
         items.addAll(items.indexOf(ChocolateMaking.CHOCOLATE_GRINDER_ITEM) + 1, io.github.reiko45.reikosfarming.candy.Candy.BLOCK_ITEMS);
         items.addAll(items.indexOf(ChocolateMaking.HOT_COCOA) + 1, io.github.reiko45.reikosfarming.candy.Candy.GOODS);
         items.addAll(items.indexOf(SCARECROW_ITEM) + 1, io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.tabItems());
+        // The Well Pipe, Hand Pump, Windpump and Water Trough right after the greywater things, the last of the watering; willow
+        // and the wicker woven from it right after the woodlot's Wood Ash, the other things cut from coppiced wood.
+        var greywaterItems = io.github.reiko45.reikosfarming.greywater.Greywater.ITEMS;
+        items.addAll(items.indexOf(greywaterItems.get(greywaterItems.size() - 1)) + 1, io.github.reiko45.reikosfarming.well.Wells.ITEMS);
+        items.addAll(items.indexOf(Woodlot.WOOD_ASH) + 1, io.github.reiko45.reikosfarming.basketry.Basketry.ITEMS);
         // The Mill Sweep right after the Water Wheel, the other thing that turns a mill, and the Saddlebags right after the Farm
         // Wagon, the other thing a donkey carries a load in. The Pasture Gate and Grazing Plan right after the Feeding Trough.
         items.add(items.indexOf(Milling.WATER_WHEEL_ITEM) + 1, io.github.reiko45.reikosfarming.pack.MillSweeps.MILL_SWEEP_ITEM);
@@ -1104,6 +1109,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.pottery.Pottery.register(modEventBus);
         io.github.reiko45.reikosfarming.candy.Candy.register(modEventBus);
         io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.register(modEventBus);
+        io.github.reiko45.reikosfarming.well.Wells.register(modEventBus);
+        io.github.reiko45.reikosfarming.basketry.Basketry.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

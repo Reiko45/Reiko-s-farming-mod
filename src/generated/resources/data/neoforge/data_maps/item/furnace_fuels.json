@@ -50,6 +50,15 @@
     },
     "reikosfarming:sunflower_oil": {
       "burn_time": 800
+    },
+    "reikosfarming:wicker_chair": {
+      "burn_time": 300
+    },
+    "reikosfarming:wicker_hamper": {
+      "burn_time": 300
+    },
+    "reikosfarming:willow_withy": {
+      "burn_time": 100
     }
   }
 }

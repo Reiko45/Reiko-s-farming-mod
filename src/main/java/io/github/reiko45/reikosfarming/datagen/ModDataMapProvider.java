@@ -221,6 +221,14 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .forEach(gourd -> compostables.add(gourd, new Compostable(0.65F), false));
         compostables.add(io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.CORN_STALKS, new Compostable(0.3F), false);
         compostables.add(io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.STRAW_BALE_ITEM, new Compostable(0.85F), false);
+        // Willow withies burn like sticks, and a hamper or chair like wooden things (not the baskets, which hold things); cuttings,
+        // withies and rotten eggs compost.
+        fuels.add(io.github.reiko45.reikosfarming.basketry.Basketry.WILLOW_WITHY, new FurnaceFuel(100), false);
+        fuels.add(io.github.reiko45.reikosfarming.basketry.Basketry.WICKER_HAMPER_ITEM, new FurnaceFuel(300), false);
+        fuels.add(io.github.reiko45.reikosfarming.basketry.Basketry.WICKER_CHAIR_ITEM, new FurnaceFuel(300), false);
+        compostables.add(io.github.reiko45.reikosfarming.basketry.Basketry.WILLOW_CUTTING, new Compostable(0.3F), false);
+        compostables.add(io.github.reiko45.reikosfarming.basketry.Basketry.WILLOW_WITHY, new Compostable(0.3F), false);
+        compostables.add(io.github.reiko45.reikosfarming.basketry.Basketry.ROTTEN_EGG, new Compostable(0.5F), false);
 
         // Indigo Leaves, Madder Root and Weld Flowers go straight into a Dye Vat, each worth the two dyes it crafts into.
         var vatDyes = builder(Dyeing.VAT_DYES);

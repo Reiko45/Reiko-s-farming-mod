@@ -1,0 +1,39 @@
+{
+  "variants": {
+    "axis=x,level=0": {
+      "model": "reikosfarming:block/water_trough"
+    },
+    "axis=x,level=1": {
+      "model": "reikosfarming:block/water_trough_level1"
+    },
+    "axis=x,level=2": {
+      "model": "reikosfarming:block/water_trough_level2"
+    },
+    "axis=x,level=3": {
+      "model": "reikosfarming:block/water_trough_level3"
+    },
+    "axis=x,level=4": {
+      "model": "reikosfarming:block/water_trough_level4"
+    },
+    "axis=z,level=0": {
+      "model": "reikosfarming:block/water_trough",
+      "y": 90
+    },
+    "axis=z,level=1": {
+      "model": "reikosfarming:block/water_trough_level1",
+      "y": 90
+    },
+    "axis=z,level=2": {
+      "model": "reikosfarming:block/water_trough_level2",
+      "y": 90
+    },
+    "axis=z,level=3": {
+      "model": "reikosfarming:block/water_trough_level3",
+      "y": 90
+    },
+    "axis=z,level=4": {
+      "model": "reikosfarming:block/water_trough_level4",
+      "y": 90
+    }
+  }
+}

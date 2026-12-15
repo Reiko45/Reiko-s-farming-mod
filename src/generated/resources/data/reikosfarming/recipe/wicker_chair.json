@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "reikosfarming:willow_withy"
+    }
+  },
+  "pattern": [
+    "W  ",
+    "WWW",
+    "W W"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:wicker_chair"
+  }
+}

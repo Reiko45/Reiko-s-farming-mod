@@ -477,6 +477,9 @@
     "reikosfarming:rosy_spud_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:rotten_egg": {
+      "chance": 0.5
+    },
     "reikosfarming:rye": {
       "chance": 0.3
     },
@@ -598,6 +601,12 @@
       "chance": 0.3
     },
     "reikosfarming:wheat_malt": {
+      "chance": 0.3
+    },
+    "reikosfarming:willow_cutting": {
+      "chance": 0.3
+    },
+    "reikosfarming:willow_withy": {
       "chance": 0.3
     },
     "reikosfarming:wood_ash": {

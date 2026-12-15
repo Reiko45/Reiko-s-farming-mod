@@ -150,6 +150,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         fryerAndHoliday();
         teaHouse();
         candyAndHarvestDecor();
+        willowAndWells();
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
         dropSelf(ModRegistries.AUTO_HARVESTER.get());
@@ -720,6 +721,40 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                 .add(LootItem.lootTableItem(teapot)
                         .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
                                 .include(io.github.reiko45.reikosfarming.teahouse.TeaHouse.TEAPOT_CONTENTS.get()))))));
+    }
+
+    /**
+     * A willow stool gives back a cutting, and its withies too when grown. A Wicker Basket keeps what's in it (like a shulker box)
+     * and an Egg Basket its eggs and how fresh they are; the hamper spills its contents (see its onRemove). The well's parts drop
+     * themselves; the water in a pump or trough is lost.
+     */
+    private void willowAndWells() {
+        Block stool = io.github.reiko45.reikosfarming.basketry.Basketry.WILLOW_STOOL.get();
+        add(stool, LootTable.lootTable()
+                .withPool(applyExplosionCondition(stool, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.basketry.Basketry.WILLOW_CUTTING.get()))))
+                .withPool(applyExplosionDecay(stool, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.basketry.Basketry.WILLOW_WITHY.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(3.0F, 5.0F))))
+                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(stool).setProperties(StatePropertiesPredicate
+                                .Builder.properties().hasProperty(io.github.reiko45.reikosfarming.basketry.WillowStoolBlock.GROWTH,
+                                        io.github.reiko45.reikosfarming.basketry.WillowStoolBlock.GROWN))))));
+        add(io.github.reiko45.reikosfarming.basketry.Basketry.WICKER_BASKET.get(),
+                createShulkerBoxDrop(io.github.reiko45.reikosfarming.basketry.Basketry.WICKER_BASKET.get()));
+        dropSelf(io.github.reiko45.reikosfarming.basketry.Basketry.WICKER_HAMPER.get());
+        dropSelf(io.github.reiko45.reikosfarming.basketry.Basketry.WICKER_CHAIR.get());
+        Block eggBasket = io.github.reiko45.reikosfarming.basketry.Basketry.EGG_BASKET.get();
+        add(eggBasket, LootTable.lootTable().withPool(applyExplosionCondition(eggBasket, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(eggBasket)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(DataComponents.CONTAINER)
+                                .include(io.github.reiko45.reikosfarming.basketry.Basketry.BASKET_DAY.get()))))));
+        dropSelf(io.github.reiko45.reikosfarming.well.Wells.WELL_PIPE.get());
+        dropSelf(io.github.reiko45.reikosfarming.well.Wells.HAND_PUMP.get());
+        dropSelf(io.github.reiko45.reikosfarming.well.Wells.WINDPUMP_TOWER.get());
+        dropSelf(io.github.reiko45.reikosfarming.well.Wells.WINDPUMP.get());
+        dropSelf(io.github.reiko45.reikosfarming.well.Wells.WATER_TROUGH.get());
     }
 
     @Override

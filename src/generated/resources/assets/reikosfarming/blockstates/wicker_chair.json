@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/wicker_chair",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/wicker_chair"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/wicker_chair",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/wicker_chair",
+      "y": 270
+    }
+  }
+}

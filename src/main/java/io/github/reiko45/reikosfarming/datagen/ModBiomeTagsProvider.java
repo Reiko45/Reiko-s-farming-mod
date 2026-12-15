@@ -131,5 +131,12 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(GrainKind.BARLEY.wildBiomes()).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
         tag(GrainKind.OATS.wildBiomes()).add(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.FLOWER_FOREST);
         tag(GrainKind.SPELT.wildBiomes()).add(Biomes.MEADOW, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS);
+        // Willow Cuttings in the grass of swamps and riverbanks.
+        tag(io.github.reiko45.reikosfarming.basketry.Basketry.WILD_WILLOW_BIOMES).addTag(Tags.Biomes.IS_SWAMP).addTag(BiomeTags.IS_RIVER);
+        // A well strikes water at sea level in wet lands, by rivers and on beaches, and deep down in deserts, savannas and
+        // badlands. Everywhere else it's some way under sea level (see Wells.waterTable).
+        tag(io.github.reiko45.reikosfarming.well.Wells.SHALLOW_WATER_TABLE).addTag(Tags.Biomes.IS_WET_OVERWORLD)
+                .addTag(Tags.Biomes.IS_SWAMP).addTag(BiomeTags.IS_RIVER).addTag(BiomeTags.IS_BEACH);
+        tag(io.github.reiko45.reikosfarming.well.Wells.DEEP_WATER_TABLE).addTag(Tags.Biomes.IS_DRY_OVERWORLD);
     }
 }
