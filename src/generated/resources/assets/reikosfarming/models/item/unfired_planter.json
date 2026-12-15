@@ -1,0 +1,9 @@
+{
+  "parent": "reikosfarming:block/terracotta_planter",
+  "textures": {
+    "frame": "minecraft:block/clay",
+    "panel": "minecraft:block/clay",
+    "particle": "minecraft:block/clay",
+    "soil": "minecraft:block/clay"
+  }
+}

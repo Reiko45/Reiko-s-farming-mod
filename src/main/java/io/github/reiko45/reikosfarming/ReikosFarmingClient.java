@@ -151,6 +151,7 @@ public final class ReikosFarmingClient {
         modEventBus.addListener(AttachmentClient::registerLayers);
         modEventBus.addListener(AttachmentClient::registerRenderers);
         modEventBus.addListener(AttachmentClient::registerScreens);
+        io.github.reiko45.reikosfarming.client.SmithyClient.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
         // The rain sounds quieter from inside a Tractor Cab (it stops at the cab's roof by a mixin).
         NeoForge.EVENT_BUS.addListener(CabWeather::onPlaySound);
@@ -268,6 +269,8 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.MarketClient.register(modEventBus);
         // Greywater, and the water in a Wash Tub.
         io.github.reiko45.reikosfarming.client.GreywaterClient.register(modEventBus);
+        // The Potter's Wheel's head spinning, and the clay or the pot on it.
+        io.github.reiko45.reikosfarming.client.PotteryClient.register(modEventBus);
 
         // The name of the horse that lives at a Horse Stall, on its name plate.
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->

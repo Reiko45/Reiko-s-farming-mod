@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:firing",
+  "ingredient": {
+    "item": "reikosfarming:unfired_citrus_pot"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:citrus_pot"
+  }
+}

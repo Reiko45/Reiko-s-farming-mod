@@ -1,0 +1,51 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "north": {
+          "texture": "#stone"
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#head",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#stone"
+        }
+      },
+      "from": [
+        4,
+        11,
+        4
+      ],
+      "to": [
+        12,
+        13,
+        12
+      ]
+    }
+  ],
+  "textures": {
+    "head": "reikosfarming:block/potters_wheel_head",
+    "leg": "minecraft:block/stripped_spruce_log",
+    "particle": "minecraft:block/spruce_planks",
+    "plank": "minecraft:block/spruce_planks",
+    "shaft": "minecraft:block/stripped_dark_oak_log",
+    "stone": "minecraft:block/smooth_stone"
+  }
+}

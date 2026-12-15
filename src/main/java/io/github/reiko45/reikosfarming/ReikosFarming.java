@@ -114,6 +114,7 @@ public final class ReikosFarming {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Earthworms::onToolModification);
         NeoForge.EVENT_BUS.addListener(RichSoil::onCropGrow);
         NeoForge.EVENT_BUS.addListener(Soils::onNeighborNotify);
+        NeoForge.EVENT_BUS.addListener(io.github.reiko45.reikosfarming.soil.SoilAcidity::onNeighborNotify);
         NeoForge.EVENT_BUS.addListener(SoilReport::onRightClickBlock);
     }
 
@@ -123,6 +124,10 @@ public final class ReikosFarming {
             FertilizerItem.registerDispenserBehavior(ModRegistries.FERTILIZER.get());
             Fertilizers.ALL.forEach(fertilizer -> SoilFertilizerItem.registerDispenserBehavior(fertilizer.get()));
             VermicompostItem.registerDispenserBehavior(Soils.VERMICOMPOST.get());
+            io.github.reiko45.reikosfarming.soil.SoilAmendmentItem.registerDispenserBehavior(
+                    io.github.reiko45.reikosfarming.soil.SoilAcidity.GARDEN_LIME.get());
+            io.github.reiko45.reikosfarming.soil.SoilAmendmentItem.registerDispenserBehavior(
+                    io.github.reiko45.reikosfarming.soil.SoilAcidity.GARDEN_SULFUR.get());
         });
     }
 

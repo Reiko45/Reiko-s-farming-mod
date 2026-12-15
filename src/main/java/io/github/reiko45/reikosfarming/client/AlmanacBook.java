@@ -304,6 +304,12 @@ public final class AlmanacBook {
         // right after the Water Tower, the last of the irrigation tools.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.rotary_tiller")) + 1, Component.translatable(KEY + "tools.manure_spreader"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_tower")) + 1, Component.translatable(KEY + "tools.drip_irrigation"));
+        // The Combine right after the Hay Baler, the other attachment that harvests grain; the Blacksmith's Forge, horseshoes and
+        // the forged tractor parts right after the Horse Stall, the last page on horses.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hay_baler")) + 1, Component.translatable(KEY + "tools.combine"));
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.horse_stall")) + 1, List.of(
+                Component.translatable(KEY + "tools.blacksmith_forge"), Component.translatable(KEY + "tools.horseshoes"),
+                Component.translatable(KEY + "tools.forged_tractor_parts")));
         // Rye, barley, oats and spelt right after the Water Wheel, the last of the mill's machinery, since the mill grinds them into
         // their flours; the other styles of bread right after the Sourdough Starter, the last of the Bakery Oven's pages.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_wheel")) + 1, Component.translatable(KEY + "tools.grain_flours"));
@@ -341,6 +347,10 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.cold_frame")) + 1, Component.translatable(KEY + "tools.grow_lights"));
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.drip_irrigation")) + 1, List.of(
                 Component.translatable(KEY + "tools.greywater"), Component.translatable(KEY + "tools.compost_toilet")));
+        // Soil testing right after crop rotation, the other way of looking after the soil, and pottery right after the Charcoal
+        // Kiln, the other kiln.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.crop_rotation")) + 1, Component.translatable(KEY + "tools.soil_testing"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.charcoal")) + 1, Component.translatable(KEY + "tools.pottery"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

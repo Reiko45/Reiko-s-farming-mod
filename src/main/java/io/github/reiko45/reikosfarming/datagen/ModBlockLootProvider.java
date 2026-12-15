@@ -152,6 +152,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
         dropSelf(ModRegistries.AUTO_HARVESTER.get());
+        dropSelf(io.github.reiko45.reikosfarming.smithy.Smithy.FORGE.get());
         dropSelf(ModRegistries.RAIN_COLLECTOR.get());
         dropSelf(ModRegistries.IRRIGATION_PIPE.get());
         dropSelf(DripIrrigation.LINE.get());
@@ -660,6 +661,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.greywater.Greywater.WASH_TUB.get());
         dropSelf(io.github.reiko45.reikosfarming.greywater.Greywater.MULCH_BASIN.get());
         dropSelf(io.github.reiko45.reikosfarming.greywater.Greywater.COMPOST_TOILET.get());
+        dropSelf(io.github.reiko45.reikosfarming.pottery.Pottery.POTTERS_WHEEL.get());
+        dropSelf(io.github.reiko45.reikosfarming.pottery.Pottery.POTTERY_KILN.get());
         io.github.reiko45.reikosfarming.holiday.HolidayBreads.GARLANDS.values().forEach(garland -> dropSelf(garland.get()));
         Block cake = io.github.reiko45.reikosfarming.holiday.HolidayBreads.KING_CAKE.get();
         add(cake, LootTable.lootTable().withPool(applyExplosionCondition(cake, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))

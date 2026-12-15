@@ -1548,6 +1548,21 @@ public final class Config {
                     "inside the fence behind it, up to this far off. 12 covers a 25x25 pen.")
             .defineInRange("loadingChuteRadius", 12, 2, 32);
 
+    public static final ModConfigSpec.DoubleValue FORGE_REPAIR_SHARE = BUILDER
+            .comment("How much of a tool or piece of armour each ingot (or diamond) mends at a Blacksmith's Forge, as a share of its",
+                    "whole durability. 0.25 mends a quarter, as an anvil does, but without costing experience.")
+            .defineInRange("forgeRepairShare", 0.25, 0.05, 1.0);
+
+    public static final ModConfigSpec.DoubleValue HORSESHOE_WEAR = BUILDER
+            .comment("How fast horseshoes wear out. At 1, Iron Horseshoes last about 24,000 blocks, Steel 64,000 and Golden 8,000;",
+                    "2 wears them out twice as fast. 0 keeps them on for good.")
+            .defineInRange("horseshoeWear", 1.0, 0.0, 100.0);
+
+    public static final ModConfigSpec.DoubleValue FORGED_PART_WEAR = BUILDER
+            .comment("How much of the usual wear a Farm Tractor's part still takes with a forged part fitted (Steel-Belted Tires,",
+                    "Forged Crankshaft, Hardened Brake Drums, Steel Grille Guard). 0.5 is half; 0 means it never wears at all.")
+            .defineInRange("forgedPartWear", 0.5, 0.0, 1.0);
+
     public static final ModConfigSpec.DoubleValue SALT_PAN_DRYING_CHANCE = BUILDER
             .comment("Chance each random tick that a Salt Pan full of water dries a step, out under the open sky by day when it isn't",
                     "raining. Three steps and it's salt. Twice this in hot, dry biomes (deserts, savannas, badlands).")
@@ -1632,6 +1647,38 @@ public final class Config {
                     "fills. Bronze is worth half as much again, silver twice as much and gold three times. At 1.5, a carrot is worth",
                     "10 and a loaf of bread 17. Things that aren't food are worth what data map reikosfarming:market_value says.")
             .defineInRange("marketPricePerPoint", 1.5, 0.1, 100.0);
+
+    public static final ModConfigSpec.IntValue POTTERS_WHEEL_TURNS = BUILDER
+            .comment("Right-clicks it takes to throw a pot on the Potter's Wheel, once there's enough clay on it.")
+            .defineInRange("pottersWheelTurns", 8, 1, 64);
+
+    public static final ModConfigSpec.DoubleValue POTTERY_KILN_SPEED = BUILDER
+            .comment("How fast a Pottery Kiln fires what's in it. 1 fires greenware in 30 seconds and clay into bricks or terracotta",
+                    "in 20; 2 is twice as fast.")
+            .defineInRange("potteryKilnSpeed", 1.0, 0.1, 10.0);
+
+    public static final ModConfigSpec.BooleanValue SOIL_ACIDITY = BUILDER
+            .comment("Whether the soil's acidity (pH) matters: crops harvested from soil at the pH they like give more, and Garden",
+                    "Lime and Garden Sulfur wear off a little with each harvest. A Soil Test Kit reads the pH either way.")
+            .define("soilAcidity", true);
+
+    public static final ModConfigSpec.DoubleValue SOIL_PH_YIELD_BONUS = BUILDER
+            .comment("Extra produce a ripe crop gives when the soil under it is at the pH it likes, as a share of what it drops, and",
+                    "always at least one more. 0.25 gives a quarter more.")
+            .defineInRange("soilPhYieldBonus", 0.25, 0.0, 4.0);
+
+    public static final ModConfigSpec.DoubleValue SOIL_AMENDMENT_PH_CHANGE = BUILDER
+            .comment("How far one Garden Lime raises the pH of the 3x3 patch of soil it's spread on, and one Garden Sulfur lowers it.")
+            .defineInRange("soilAmendmentPhChange", 0.5, 0.1, 2.0);
+
+    public static final ModConfigSpec.DoubleValue SOIL_PH_DRIFT = BUILDER
+            .comment("How far the pH of limed or sulfured soil drifts back toward its natural pH with each ripe harvest from it.",
+                    "0 makes Garden Lime and Garden Sulfur last for good.")
+            .defineInRange("soilPhDrift", 0.05, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WOOD_ASH_PH_CHANGE = BUILDER
+            .comment("How far Wood Ash dusted over crops raises the pH of the soil under them. 0 turns it off.")
+            .defineInRange("woodAshPhChange", 0.2, 0.0, 2.0);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 
