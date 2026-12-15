@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:firing",
+  "ingredient": {
+    "item": "reikosfarming:unfired_flower_pot"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:flower_pot"
+  }
+}

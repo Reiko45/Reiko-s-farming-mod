@@ -1641,6 +1641,38 @@ public final class Config {
                     "10 and a loaf of bread 17. Things that aren't food are worth what data map reikosfarming:market_value says.")
             .defineInRange("marketPricePerPoint", 1.5, 0.1, 100.0);
 
+    public static final ModConfigSpec.IntValue POTTERS_WHEEL_TURNS = BUILDER
+            .comment("Right-clicks it takes to throw a pot on the Potter's Wheel, once there's enough clay on it.")
+            .defineInRange("pottersWheelTurns", 8, 1, 64);
+
+    public static final ModConfigSpec.DoubleValue POTTERY_KILN_SPEED = BUILDER
+            .comment("How fast a Pottery Kiln fires what's in it. 1 fires greenware in 30 seconds and clay into bricks or terracotta",
+                    "in 20; 2 is twice as fast.")
+            .defineInRange("potteryKilnSpeed", 1.0, 0.1, 10.0);
+
+    public static final ModConfigSpec.BooleanValue SOIL_ACIDITY = BUILDER
+            .comment("Whether the soil's acidity (pH) matters: crops harvested from soil at the pH they like give more, and Garden",
+                    "Lime and Garden Sulfur wear off a little with each harvest. A Soil Test Kit reads the pH either way.")
+            .define("soilAcidity", true);
+
+    public static final ModConfigSpec.DoubleValue SOIL_PH_YIELD_BONUS = BUILDER
+            .comment("Extra produce a ripe crop gives when the soil under it is at the pH it likes, as a share of what it drops, and",
+                    "always at least one more. 0.25 gives a quarter more.")
+            .defineInRange("soilPhYieldBonus", 0.25, 0.0, 4.0);
+
+    public static final ModConfigSpec.DoubleValue SOIL_AMENDMENT_PH_CHANGE = BUILDER
+            .comment("How far one Garden Lime raises the pH of the 3x3 patch of soil it's spread on, and one Garden Sulfur lowers it.")
+            .defineInRange("soilAmendmentPhChange", 0.5, 0.1, 2.0);
+
+    public static final ModConfigSpec.DoubleValue SOIL_PH_DRIFT = BUILDER
+            .comment("How far the pH of limed or sulfured soil drifts back toward its natural pH with each ripe harvest from it.",
+                    "0 makes Garden Lime and Garden Sulfur last for good.")
+            .defineInRange("soilPhDrift", 0.05, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WOOD_ASH_PH_CHANGE = BUILDER
+            .comment("How far Wood Ash dusted over crops raises the pH of the soil under them. 0 turns it off.")
+            .defineInRange("woodAshPhChange", 0.2, 0.0, 2.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

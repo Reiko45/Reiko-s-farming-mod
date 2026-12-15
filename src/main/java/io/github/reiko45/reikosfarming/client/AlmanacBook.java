@@ -345,6 +345,10 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.cold_frame")) + 1, Component.translatable(KEY + "tools.grow_lights"));
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.drip_irrigation")) + 1, List.of(
                 Component.translatable(KEY + "tools.greywater"), Component.translatable(KEY + "tools.compost_toilet")));
+        // Soil testing right after crop rotation, the other way of looking after the soil, and pottery right after the Charcoal
+        // Kiln, the other kiln.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.crop_rotation")) + 1, Component.translatable(KEY + "tools.soil_testing"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.charcoal")) + 1, Component.translatable(KEY + "tools.pottery"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

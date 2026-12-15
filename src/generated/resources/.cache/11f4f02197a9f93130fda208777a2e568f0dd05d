@@ -1,4 +1,6 @@
-// 1.21.1	2026-12-14T16:20:33.043116135	Tags for minecraft:worldgen/biome mod id reikosfarming
+// 1.21.1	2026-12-15T04:56:25.325732183	Tags for minecraft:worldgen/biome mod id reikosfarming
+be64e3aba8c1911b84377956aefb659613be4f6b data/reikosfarming/tags/worldgen/biome/acidic_soil_biomes.json
+5b9802adc739b1848a48ad480d17f9d7104579a9 data/reikosfarming/tags/worldgen/biome/alkaline_soil_biomes.json
 669ce1a8139951d008adb9bdfe7d79dc050475f2 data/reikosfarming/tags/worldgen/biome/fish_trap/ocean.json
 92d2cbd84ddef8c77972b539dd8c7cffaa131aed data/reikosfarming/tags/worldgen/biome/fish_trap/river.json
 9e2b7b8df3fb20d96903d0086722adf15e71fb38 data/reikosfarming/tags/worldgen/biome/fish_trap/swamp.json

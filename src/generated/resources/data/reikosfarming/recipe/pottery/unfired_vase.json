@@ -1,0 +1,8 @@
+{
+  "type": "reikosfarming:pottery",
+  "clay": 2,
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:unfired_vase"
+  }
+}

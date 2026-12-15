@@ -565,6 +565,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         MarketData.models(this);
         GrowLightGreywaterData.models(this);
         SmithyCombineData.models(this);
+        PotterySoilData.models(this);
         quailCage();
         windowBoxes();
         planters();

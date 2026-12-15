@@ -907,6 +907,10 @@ public final class ModRegistries {
         items.addAll(items.indexOf(IndoorFarming.GREENHOUSE_CONTROLLER_ITEM) + 1, io.github.reiko45.reikosfarming.growlight.GrowLights.ITEMS);
         items.addAll(items.indexOf(DripIrrigation.ITEMS.get(DripIrrigation.ITEMS.size() - 1)) + 1,
                 io.github.reiko45.reikosfarming.greywater.Greywater.ITEMS);
+        // The Soil Test Kit, Garden Lime and Garden Sulfur right after Vermicompost, the other things that look after the soil. The
+        // Potter's Wheel and Pottery Kiln right after the Charcoal Kiln, then the Clay Jug and the greenware they make.
+        items.addAll(items.indexOf(Soils.VERMICOMPOST) + 1, io.github.reiko45.reikosfarming.soil.SoilAcidity.ITEMS);
+        items.addAll(items.indexOf(Woodlot.CHARCOAL_KILN_ITEM) + 1, io.github.reiko45.reikosfarming.pottery.Pottery.ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1069,6 +1073,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.market.Market.register(modEventBus);
         io.github.reiko45.reikosfarming.growlight.GrowLights.register(modEventBus);
         io.github.reiko45.reikosfarming.greywater.Greywater.register(modEventBus);
+        io.github.reiko45.reikosfarming.soil.SoilAcidity.register(modEventBus);
+        io.github.reiko45.reikosfarming.pottery.Pottery.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
