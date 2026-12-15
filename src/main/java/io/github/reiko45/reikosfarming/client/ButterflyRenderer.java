@@ -26,7 +26,7 @@ public class ButterflyRenderer extends MobRenderer<ButterflyEntity, ButterflyMod
 
     @Override
     protected void scale(ButterflyEntity butterfly, PoseStack poseStack, float partialTick) {
-        poseStack.scale(0.5F, 0.5F, 0.5F);
+        poseStack.scale(0.65F, 0.65F, 0.65F);
     }
 
     @Override

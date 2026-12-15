@@ -9,6 +9,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -37,7 +38,8 @@ public final class InsectSpawning {
 
     static void onLevelTick(LevelTickEvent.Post event) {
         if (!(event.getLevel() instanceof ServerLevel level) || level.getGameTime() % INTERVAL != 0
-                || level.dimensionType().hasFixedTime() || !level.dimensionType().hasSkyLight() || level.isRaining()) {
+                || level.dimensionType().hasFixedTime() || !level.dimensionType().hasSkyLight() || level.isRaining()
+                || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) {
             return;
         }
         boolean day = level.isDay();

@@ -22,7 +22,7 @@ public class FireflyRenderer extends EntityRenderer<FireflyEntity> {
     private static final RenderType BODY_TYPE = RenderType.entityCutoutNoCull(BODY);
     private static final RenderType GLOW_TYPE = RenderType.eyes(GLOW);
     /** How big the body card is, in blocks. */
-    private static final float BODY_SIZE = 0.16F;
+    private static final float BODY_SIZE = 0.12F;
     /** How big the glow is at its brightest, in blocks. */
     private static final float GLOW_SIZE = 0.6F;
 
@@ -36,7 +36,8 @@ public class FireflyRenderer extends EntityRenderer<FireflyEntity> {
         poseStack.pushPose();
         poseStack.translate(0.0F, firefly.getBbHeight() * 0.5F, 0.0F);
         poseStack.mulPose(entityRenderDispatcher.cameraOrientation());
-        card(buffers.getBuffer(BODY_TYPE), poseStack.last(), BODY_SIZE, light, 0xFFFFFFFF);
+        // A dark little body, all but lost at night but for its glow.
+        card(buffers.getBuffer(BODY_TYPE), poseStack.last(), BODY_SIZE, light, 0xFF8C8C8C);
         float glow = firefly.glow(firefly.tickCount + partialTick);
         if (glow > 0.01F) {
             int shade = (int) (255 * glow);

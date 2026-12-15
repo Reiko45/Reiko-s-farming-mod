@@ -49,8 +49,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 public final class GardenInsects {
     public static final DeferredHolder<EntityType<?>, EntityType<ButterflyEntity>> BUTTERFLY =
             ModRegistries.ENTITY_TYPES.register("butterfly", () -> EntityType.Builder.of(ButterflyEntity::new, MobCategory.MISC)
-                    .sized(0.4F, 0.25F)
-                    .eyeHeight(0.12F)
+                    .sized(0.5F, 0.3F)
+                    .eyeHeight(0.15F)
                     .clientTrackingRange(8)
                     .build("butterfly"));
     public static final DeferredHolder<EntityType<?>, EntityType<FireflyEntity>> FIREFLY_ENTITY =

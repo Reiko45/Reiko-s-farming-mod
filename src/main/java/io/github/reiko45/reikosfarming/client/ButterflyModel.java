@@ -10,6 +10,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.Mth;
 
 /**
@@ -29,6 +30,9 @@ public class ButterflyModel extends HierarchicalModel<ButterflyEntity> {
     private final ModelPart leftWing;
 
     public ButterflyModel(ModelPart root) {
+        // Culled: each wing is a flat sheet with its upper side and underside drawn on its two faces, so only the face
+        // turned towards the camera may be drawn, or the underside shows through from above.
+        super(RenderType::entityCutout);
         this.root = root;
         this.body = root.getChild("body");
         this.antennae = root.getChild("antennae");
@@ -61,9 +65,9 @@ public class ButterflyModel extends HierarchicalModel<ButterflyEntity> {
         root.getAllParts().forEach(ModelPart::resetPose);
         float lift;
         if (butterfly.isPerched()) {
-            // Wings held up together, opening slowly now and then to bask.
-            float bask = Math.max(0.0F, Mth.sin(ageInTicks * 0.06F + butterfly.getId()));
-            lift = 1.45F - bask * bask * 0.9F;
+            // Wings held open in a shallow V to bask, closing up slowly now and then.
+            float close = Math.max(0.0F, Mth.sin(ageInTicks * 0.05F + butterfly.getId()));
+            lift = 0.45F + close * close * close * 1.0F;
         } else {
             // Quick beats, and a body that bobs with them.
             lift = 0.35F + Mth.sin(ageInTicks * 1.9F + butterfly.getId()) * 0.95F;
