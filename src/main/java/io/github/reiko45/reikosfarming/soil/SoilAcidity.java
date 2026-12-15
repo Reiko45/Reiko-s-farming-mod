@@ -361,7 +361,7 @@ public final class SoilAcidity {
     }
 
     /**
-     * What a Soil Test Kit says about the soil at {@code soil}: "pH 6.0, slightly acidic · Wheat likes 6.2-7.0: add 1 Garden
+     * What a Soil Test Kit says about the soil at {@code soil}: "pH 6.0, slightly acid · Wheat likes 6.2-7.0: add 1 Garden
      * Lime".
      */
     public static Component report(Level level, BlockPos soil) {
@@ -369,8 +369,6 @@ public final class SoilAcidity {
         BlockState plant = level.getBlockState(soil.above());
         boolean planted = isPlant(plant);
         Liking liking = planted ? liking(plant) : Liking.NEUTRAL;
-        Component who = planted ? Crossbreeding.cropName(Mutations.plainForm(plant).getBlock())
-                : Component.translatable("soil.reikosfarming.ph.most_crops");
         int amendments = amendmentsToSuit(ph, liking);
         Component advice;
         if (amendments > 0) {
@@ -380,7 +378,12 @@ public final class SoilAcidity {
         } else {
             advice = Component.translatable("soil.reikosfarming.ph.just_right");
         }
-        return Component.translatable("soil.reikosfarming.ph.report", format(ph), describe(ph), who, format(liking.low()),
+        if (!planted) {
+            return Component.translatable("soil.reikosfarming.ph.report_bare", format(ph), describe(ph), format(liking.low()),
+                    format(liking.high()), advice);
+        }
+        Component crop = Crossbreeding.cropName(Mutations.plainForm(plant).getBlock());
+        return Component.translatable("soil.reikosfarming.ph.report", format(ph), describe(ph), crop, format(liking.low()),
                 format(liking.high()), advice);
     }
 

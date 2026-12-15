@@ -3817,7 +3817,7 @@
   "item.reikosfarming.garden_sulfur": "Garden Sulfur",
   "item.reikosfarming.garden_sulfur.hint": "Spread on soil or a crop: lowers the pH of the 3x3 patch by %s.",
   "soil.reikosfarming.ph.report": "pH %s, %s · %s likes %s-%s: %s",
-  "soil.reikosfarming.ph.most_crops": "Most crops",
+  "soil.reikosfarming.ph.report_bare": "pH %s, %s · Most crops like %s-%s: %s",
   "soil.reikosfarming.ph.just_right": "just right",
   "soil.reikosfarming.ph.add_lime": "add %s %s",
   "soil.reikosfarming.ph.add_sulfur": "add %s %s",
