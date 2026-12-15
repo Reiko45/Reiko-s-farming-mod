@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-14T20:46:24.428451428	Loot Tables
+// 1.21.1	2026-12-15T05:02:11.43322167	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -40,6 +40,7 @@ f2abf69620c4c083f2ad279e18bdee7a867e708d data/reikosfarming/loot_table/blocks/bi
 8a673c324c7331205174d1606f23acddfa7a24ef data/reikosfarming/loot_table/blocks/birch_window_box.json
 2b2427a9ea8a15b8735cbfb5a10a08c1ddb63036 data/reikosfarming/loot_table/blocks/birthday_cake.json
 67ed777e87892cd56b638982b64ee84861bf1c3b data/reikosfarming/loot_table/blocks/black_truffle_crop.json
+e4ea38813717394efff13a3b1d33e4f4b09d0d32 data/reikosfarming/loot_table/blocks/blacksmith_forge.json
 311ac267e5be4593f449c424ddfe8802583e28b5 data/reikosfarming/loot_table/blocks/blackthorn_hedge.json
 bcb56a40d418a613a27eb87a52b47fcb7f398ef5 data/reikosfarming/loot_table/blocks/blackthorn_whip.json
 b5fc73f52734d6dd101c5d89d524c1326030c7c3 data/reikosfarming/loot_table/blocks/bottle_rack.json

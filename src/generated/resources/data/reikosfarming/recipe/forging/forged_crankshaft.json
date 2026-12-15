@@ -1,0 +1,15 @@
+{
+  "type": "reikosfarming:forging",
+  "extra": {
+    "tag": "c:ingots/steel"
+  },
+  "extra_count": 3,
+  "ingredient": {
+    "item": "reikocars:engine_parts"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:forged_crankshaft"
+  },
+  "time": 400
+}

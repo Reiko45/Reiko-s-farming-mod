@@ -794,6 +794,13 @@ public final class ModRegistries {
         items.add(items.indexOf(Liqueurs.CREAM_LIQUEUR) + 1, Hedgerows.SLOE_GIN);
         // The tractor's Rotary Tiller right after the Plow, the other attachment that tills.
         items.add(items.indexOf(PLOW) + 1, RotaryTillers.ITEM);
+        // The tractor's combine and its Grain Sacks right after the Hay Baler, the other attachment that takes in the grain; the
+        // Blacksmith's Forge, steel and horseshoes right after the Horse Stall, and the forged tractor parts right after the Snow
+        // Plow, the last of the tractor's upgrades.
+        items.addAll(items.indexOf(HayBaling.BALER) + 1, io.github.reiko45.reikosfarming.tractor.Combines.ITEMS);
+        items.addAll(items.indexOf(Stables.HORSE_STALL_ITEM) + 1, io.github.reiko45.reikosfarming.smithy.Smithy.BLOCK_ITEMS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.smithy.Smithy.FORGE_ITEM) + 1, io.github.reiko45.reikosfarming.smithy.Smithy.GOODS);
+        items.addAll(items.indexOf(SnowPlows.ITEM) + 1, io.github.reiko45.reikosfarming.smithy.Smithy.TRACTOR_PARTS);
         // The Paper Press right after the Chocolate Grinder, the last machine a windmill turns; the Seed Packet right after the
         // Seed Bag, the other way to carry seeds; Labels right after the Produce Crate and Farm Sign, the other ways to mark what's
         // stored; Canvas right after the Llama Cloth, the last of the cloth; and Hemp Seeds and hemp at the end with the crops.
@@ -1028,6 +1035,8 @@ public final class ModRegistries {
         Hedgerows.register(modEventBus);
         RotaryTillers.register(modEventBus);
         ManureSpreaders.register(modEventBus);
+        io.github.reiko45.reikosfarming.tractor.Combines.register(modEventBus);
+        io.github.reiko45.reikosfarming.smithy.Smithy.register(modEventBus);
         DripIrrigation.register(modEventBus);
         Papermaking.register(modEventBus);
         BambooGrove.register(modEventBus);

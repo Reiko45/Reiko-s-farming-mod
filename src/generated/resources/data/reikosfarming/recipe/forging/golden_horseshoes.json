@@ -1,0 +1,12 @@
+{
+  "type": "reikosfarming:forging",
+  "count": 2,
+  "ingredient": {
+    "tag": "c:ingots/gold"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:golden_horseshoes"
+  },
+  "time": 120
+}

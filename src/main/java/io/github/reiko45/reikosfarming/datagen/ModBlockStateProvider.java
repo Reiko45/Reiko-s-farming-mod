@@ -564,6 +564,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         // The Market Stall's counter and canopy, with bunting up on market day.
         MarketData.models(this);
         GrowLightGreywaterData.models(this);
+        SmithyCombineData.models(this);
         quailCage();
         windowBoxes();
         planters();

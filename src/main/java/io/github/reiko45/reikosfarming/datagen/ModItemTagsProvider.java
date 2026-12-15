@@ -382,6 +382,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         FryerHolidayData.items(this::tag);
         TeaHouseData.items(this::tag);
         GrowLightGreywaterData.items(this::tag);
+        SmithyCombineData.items(this::tag);
     }
 
     /**

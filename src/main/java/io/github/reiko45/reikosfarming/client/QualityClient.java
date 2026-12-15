@@ -33,7 +33,9 @@ public final class QualityClient {
     }
 
     private static boolean drawStar(GuiGraphics graphics, Font font, ItemStack stack, int x, int y) {
-        Quality quality = CropQuality.get(stack);
+        // A Grain Sack shows the star of the grain in it.
+        Quality quality = CropQuality.get(stack.getItem() instanceof io.github.reiko45.reikosfarming.grain.GrainSackItem
+                ? io.github.reiko45.reikosfarming.grain.GrainSackItem.getContents(stack).stack(1) : stack);
         if (quality == null) {
             return false;
         }

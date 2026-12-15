@@ -1541,6 +1541,21 @@ public final class Config {
                     "inside the fence behind it, up to this far off. 12 covers a 25x25 pen.")
             .defineInRange("loadingChuteRadius", 12, 2, 32);
 
+    public static final ModConfigSpec.DoubleValue FORGE_REPAIR_SHARE = BUILDER
+            .comment("How much of a tool or piece of armour each ingot (or diamond) mends at a Blacksmith's Forge, as a share of its",
+                    "whole durability. 0.25 mends a quarter, as an anvil does, but without costing experience.")
+            .defineInRange("forgeRepairShare", 0.25, 0.05, 1.0);
+
+    public static final ModConfigSpec.DoubleValue HORSESHOE_WEAR = BUILDER
+            .comment("How fast horseshoes wear out. At 1, Iron Horseshoes last about 24,000 blocks, Steel 64,000 and Golden 8,000;",
+                    "2 wears them out twice as fast. 0 keeps them on for good.")
+            .defineInRange("horseshoeWear", 1.0, 0.0, 100.0);
+
+    public static final ModConfigSpec.DoubleValue FORGED_PART_WEAR = BUILDER
+            .comment("How much of the usual wear a Farm Tractor's part still takes with a forged part fitted (Steel-Belted Tires,",
+                    "Forged Crankshaft, Hardened Brake Drums, Steel Grille Guard). 0.5 is half; 0 means it never wears at all.")
+            .defineInRange("forgedPartWear", 0.5, 0.0, 1.0);
+
     public static final ModConfigSpec.DoubleValue SALT_PAN_DRYING_CHANCE = BUILDER
             .comment("Chance each random tick that a Salt Pan full of water dries a step, out under the open sky by day when it isn't",
                     "raining. Three steps and it's salt. Twice this in hot, dry biomes (deserts, savannas, badlands).")
