@@ -1,0 +1,1348 @@
+{
+  "variants": {
+    "cuttings=1,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_1"
+    },
+    "cuttings=1,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_1"
+    },
+    "cuttings=1,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_1_tedded"
+    },
+    "cuttings=1,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_1_tedded"
+    },
+    "cuttings=1,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_1"
+    },
+    "cuttings=1,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_1"
+    },
+    "cuttings=1,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_1_tedded"
+    },
+    "cuttings=1,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_1_tedded"
+    },
+    "cuttings=1,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_1"
+    },
+    "cuttings=1,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_1"
+    },
+    "cuttings=1,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_1_tedded"
+    },
+    "cuttings=1,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_1_tedded"
+    },
+    "cuttings=1,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_1"
+    },
+    "cuttings=1,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_1"
+    },
+    "cuttings=1,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_1_tedded"
+    },
+    "cuttings=1,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_1_tedded"
+    },
+    "cuttings=1,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_1"
+    },
+    "cuttings=1,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_1"
+    },
+    "cuttings=1,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_1_tedded"
+    },
+    "cuttings=1,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_1_tedded"
+    },
+    "cuttings=1,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_1"
+    },
+    "cuttings=1,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_1"
+    },
+    "cuttings=1,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_1_tedded"
+    },
+    "cuttings=1,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_1_tedded"
+    },
+    "cuttings=1,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_1"
+    },
+    "cuttings=1,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_1"
+    },
+    "cuttings=1,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_1_tedded"
+    },
+    "cuttings=1,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_1_tedded"
+    },
+    "cuttings=10,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_5"
+    },
+    "cuttings=10,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_5"
+    },
+    "cuttings=10,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_5_tedded"
+    },
+    "cuttings=10,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_5_tedded"
+    },
+    "cuttings=10,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_5"
+    },
+    "cuttings=10,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_5"
+    },
+    "cuttings=10,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_5_tedded"
+    },
+    "cuttings=10,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_5_tedded"
+    },
+    "cuttings=10,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_5"
+    },
+    "cuttings=10,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_5"
+    },
+    "cuttings=10,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_5_tedded"
+    },
+    "cuttings=10,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_5_tedded"
+    },
+    "cuttings=10,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_5"
+    },
+    "cuttings=10,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_5"
+    },
+    "cuttings=10,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_5_tedded"
+    },
+    "cuttings=10,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_5_tedded"
+    },
+    "cuttings=10,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_5"
+    },
+    "cuttings=10,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_5"
+    },
+    "cuttings=10,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_5_tedded"
+    },
+    "cuttings=10,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_5_tedded"
+    },
+    "cuttings=10,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_5"
+    },
+    "cuttings=10,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_5"
+    },
+    "cuttings=10,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_5_tedded"
+    },
+    "cuttings=10,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_5_tedded"
+    },
+    "cuttings=10,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_5"
+    },
+    "cuttings=10,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_5"
+    },
+    "cuttings=10,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_5_tedded"
+    },
+    "cuttings=10,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_5_tedded"
+    },
+    "cuttings=11,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_6"
+    },
+    "cuttings=11,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_6"
+    },
+    "cuttings=11,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_6_tedded"
+    },
+    "cuttings=11,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_6_tedded"
+    },
+    "cuttings=11,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_6"
+    },
+    "cuttings=11,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_6"
+    },
+    "cuttings=11,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_6_tedded"
+    },
+    "cuttings=11,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_6_tedded"
+    },
+    "cuttings=11,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_6"
+    },
+    "cuttings=11,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_6"
+    },
+    "cuttings=11,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_6_tedded"
+    },
+    "cuttings=11,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_6_tedded"
+    },
+    "cuttings=11,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_6"
+    },
+    "cuttings=11,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_6"
+    },
+    "cuttings=11,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_6_tedded"
+    },
+    "cuttings=11,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_6_tedded"
+    },
+    "cuttings=11,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_6"
+    },
+    "cuttings=11,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_6"
+    },
+    "cuttings=11,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_6_tedded"
+    },
+    "cuttings=11,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_6_tedded"
+    },
+    "cuttings=11,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_6"
+    },
+    "cuttings=11,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_6"
+    },
+    "cuttings=11,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_6_tedded"
+    },
+    "cuttings=11,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_6_tedded"
+    },
+    "cuttings=11,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_6"
+    },
+    "cuttings=11,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_6"
+    },
+    "cuttings=11,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_6_tedded"
+    },
+    "cuttings=11,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_6_tedded"
+    },
+    "cuttings=12,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_6"
+    },
+    "cuttings=12,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_6"
+    },
+    "cuttings=12,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_6_tedded"
+    },
+    "cuttings=12,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_6_tedded"
+    },
+    "cuttings=12,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_6"
+    },
+    "cuttings=12,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_6"
+    },
+    "cuttings=12,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_6_tedded"
+    },
+    "cuttings=12,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_6_tedded"
+    },
+    "cuttings=12,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_6"
+    },
+    "cuttings=12,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_6"
+    },
+    "cuttings=12,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_6_tedded"
+    },
+    "cuttings=12,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_6_tedded"
+    },
+    "cuttings=12,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_6"
+    },
+    "cuttings=12,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_6"
+    },
+    "cuttings=12,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_6_tedded"
+    },
+    "cuttings=12,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_6_tedded"
+    },
+    "cuttings=12,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_6"
+    },
+    "cuttings=12,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_6"
+    },
+    "cuttings=12,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_6_tedded"
+    },
+    "cuttings=12,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_6_tedded"
+    },
+    "cuttings=12,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_6"
+    },
+    "cuttings=12,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_6"
+    },
+    "cuttings=12,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_6_tedded"
+    },
+    "cuttings=12,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_6_tedded"
+    },
+    "cuttings=12,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_6"
+    },
+    "cuttings=12,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_6"
+    },
+    "cuttings=12,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_6_tedded"
+    },
+    "cuttings=12,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_6_tedded"
+    },
+    "cuttings=13,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_7"
+    },
+    "cuttings=13,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_7"
+    },
+    "cuttings=13,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_7_tedded"
+    },
+    "cuttings=13,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_7_tedded"
+    },
+    "cuttings=13,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_7"
+    },
+    "cuttings=13,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_7"
+    },
+    "cuttings=13,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_7_tedded"
+    },
+    "cuttings=13,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_7_tedded"
+    },
+    "cuttings=13,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_7"
+    },
+    "cuttings=13,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_7"
+    },
+    "cuttings=13,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_7_tedded"
+    },
+    "cuttings=13,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_7_tedded"
+    },
+    "cuttings=13,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_7"
+    },
+    "cuttings=13,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_7"
+    },
+    "cuttings=13,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_7_tedded"
+    },
+    "cuttings=13,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_7_tedded"
+    },
+    "cuttings=13,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_7"
+    },
+    "cuttings=13,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_7"
+    },
+    "cuttings=13,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_7_tedded"
+    },
+    "cuttings=13,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_7_tedded"
+    },
+    "cuttings=13,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_7"
+    },
+    "cuttings=13,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_7"
+    },
+    "cuttings=13,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_7_tedded"
+    },
+    "cuttings=13,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_7_tedded"
+    },
+    "cuttings=13,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_7"
+    },
+    "cuttings=13,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_7"
+    },
+    "cuttings=13,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_7_tedded"
+    },
+    "cuttings=13,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_7_tedded"
+    },
+    "cuttings=14,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_7"
+    },
+    "cuttings=14,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_7"
+    },
+    "cuttings=14,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_7_tedded"
+    },
+    "cuttings=14,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_7_tedded"
+    },
+    "cuttings=14,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_7"
+    },
+    "cuttings=14,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_7"
+    },
+    "cuttings=14,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_7_tedded"
+    },
+    "cuttings=14,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_7_tedded"
+    },
+    "cuttings=14,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_7"
+    },
+    "cuttings=14,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_7"
+    },
+    "cuttings=14,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_7_tedded"
+    },
+    "cuttings=14,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_7_tedded"
+    },
+    "cuttings=14,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_7"
+    },
+    "cuttings=14,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_7"
+    },
+    "cuttings=14,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_7_tedded"
+    },
+    "cuttings=14,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_7_tedded"
+    },
+    "cuttings=14,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_7"
+    },
+    "cuttings=14,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_7"
+    },
+    "cuttings=14,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_7_tedded"
+    },
+    "cuttings=14,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_7_tedded"
+    },
+    "cuttings=14,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_7"
+    },
+    "cuttings=14,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_7"
+    },
+    "cuttings=14,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_7_tedded"
+    },
+    "cuttings=14,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_7_tedded"
+    },
+    "cuttings=14,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_7"
+    },
+    "cuttings=14,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_7"
+    },
+    "cuttings=14,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_7_tedded"
+    },
+    "cuttings=14,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_7_tedded"
+    },
+    "cuttings=15,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_8"
+    },
+    "cuttings=15,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_8"
+    },
+    "cuttings=15,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_8_tedded"
+    },
+    "cuttings=15,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_8_tedded"
+    },
+    "cuttings=15,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_8"
+    },
+    "cuttings=15,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_8"
+    },
+    "cuttings=15,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_8_tedded"
+    },
+    "cuttings=15,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_8_tedded"
+    },
+    "cuttings=15,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_8"
+    },
+    "cuttings=15,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_8"
+    },
+    "cuttings=15,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_8_tedded"
+    },
+    "cuttings=15,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_8_tedded"
+    },
+    "cuttings=15,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_8"
+    },
+    "cuttings=15,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_8"
+    },
+    "cuttings=15,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_8_tedded"
+    },
+    "cuttings=15,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_8_tedded"
+    },
+    "cuttings=15,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_8"
+    },
+    "cuttings=15,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_8"
+    },
+    "cuttings=15,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_8_tedded"
+    },
+    "cuttings=15,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_8_tedded"
+    },
+    "cuttings=15,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_8"
+    },
+    "cuttings=15,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_8"
+    },
+    "cuttings=15,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_8_tedded"
+    },
+    "cuttings=15,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_8_tedded"
+    },
+    "cuttings=15,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_8"
+    },
+    "cuttings=15,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_8"
+    },
+    "cuttings=15,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_8_tedded"
+    },
+    "cuttings=15,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_8_tedded"
+    },
+    "cuttings=16,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_8"
+    },
+    "cuttings=16,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_8"
+    },
+    "cuttings=16,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_8_tedded"
+    },
+    "cuttings=16,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_8_tedded"
+    },
+    "cuttings=16,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_8"
+    },
+    "cuttings=16,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_8"
+    },
+    "cuttings=16,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_8_tedded"
+    },
+    "cuttings=16,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_8_tedded"
+    },
+    "cuttings=16,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_8"
+    },
+    "cuttings=16,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_8"
+    },
+    "cuttings=16,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_8_tedded"
+    },
+    "cuttings=16,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_8_tedded"
+    },
+    "cuttings=16,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_8"
+    },
+    "cuttings=16,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_8"
+    },
+    "cuttings=16,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_8_tedded"
+    },
+    "cuttings=16,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_8_tedded"
+    },
+    "cuttings=16,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_8"
+    },
+    "cuttings=16,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_8"
+    },
+    "cuttings=16,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_8_tedded"
+    },
+    "cuttings=16,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_8_tedded"
+    },
+    "cuttings=16,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_8"
+    },
+    "cuttings=16,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_8"
+    },
+    "cuttings=16,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_8_tedded"
+    },
+    "cuttings=16,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_8_tedded"
+    },
+    "cuttings=16,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_8"
+    },
+    "cuttings=16,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_8"
+    },
+    "cuttings=16,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_8_tedded"
+    },
+    "cuttings=16,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_8_tedded"
+    },
+    "cuttings=2,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_1"
+    },
+    "cuttings=2,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_1"
+    },
+    "cuttings=2,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_1_tedded"
+    },
+    "cuttings=2,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_1_tedded"
+    },
+    "cuttings=2,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_1"
+    },
+    "cuttings=2,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_1"
+    },
+    "cuttings=2,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_1_tedded"
+    },
+    "cuttings=2,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_1_tedded"
+    },
+    "cuttings=2,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_1"
+    },
+    "cuttings=2,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_1"
+    },
+    "cuttings=2,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_1_tedded"
+    },
+    "cuttings=2,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_1_tedded"
+    },
+    "cuttings=2,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_1"
+    },
+    "cuttings=2,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_1"
+    },
+    "cuttings=2,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_1_tedded"
+    },
+    "cuttings=2,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_1_tedded"
+    },
+    "cuttings=2,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_1"
+    },
+    "cuttings=2,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_1"
+    },
+    "cuttings=2,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_1_tedded"
+    },
+    "cuttings=2,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_1_tedded"
+    },
+    "cuttings=2,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_1"
+    },
+    "cuttings=2,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_1"
+    },
+    "cuttings=2,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_1_tedded"
+    },
+    "cuttings=2,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_1_tedded"
+    },
+    "cuttings=2,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_1"
+    },
+    "cuttings=2,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_1"
+    },
+    "cuttings=2,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_1_tedded"
+    },
+    "cuttings=2,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_1_tedded"
+    },
+    "cuttings=3,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_2"
+    },
+    "cuttings=3,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_2"
+    },
+    "cuttings=3,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_2_tedded"
+    },
+    "cuttings=3,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_2_tedded"
+    },
+    "cuttings=3,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_2"
+    },
+    "cuttings=3,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_2"
+    },
+    "cuttings=3,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_2_tedded"
+    },
+    "cuttings=3,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_2_tedded"
+    },
+    "cuttings=3,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_2"
+    },
+    "cuttings=3,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_2"
+    },
+    "cuttings=3,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_2_tedded"
+    },
+    "cuttings=3,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_2_tedded"
+    },
+    "cuttings=3,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_2"
+    },
+    "cuttings=3,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_2"
+    },
+    "cuttings=3,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_2_tedded"
+    },
+    "cuttings=3,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_2_tedded"
+    },
+    "cuttings=3,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_2"
+    },
+    "cuttings=3,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_2"
+    },
+    "cuttings=3,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_2_tedded"
+    },
+    "cuttings=3,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_2_tedded"
+    },
+    "cuttings=3,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_2"
+    },
+    "cuttings=3,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_2"
+    },
+    "cuttings=3,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_2_tedded"
+    },
+    "cuttings=3,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_2_tedded"
+    },
+    "cuttings=3,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_2"
+    },
+    "cuttings=3,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_2"
+    },
+    "cuttings=3,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_2_tedded"
+    },
+    "cuttings=3,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_2_tedded"
+    },
+    "cuttings=4,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_2"
+    },
+    "cuttings=4,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_2"
+    },
+    "cuttings=4,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_2_tedded"
+    },
+    "cuttings=4,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_2_tedded"
+    },
+    "cuttings=4,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_2"
+    },
+    "cuttings=4,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_2"
+    },
+    "cuttings=4,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_2_tedded"
+    },
+    "cuttings=4,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_2_tedded"
+    },
+    "cuttings=4,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_2"
+    },
+    "cuttings=4,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_2"
+    },
+    "cuttings=4,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_2_tedded"
+    },
+    "cuttings=4,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_2_tedded"
+    },
+    "cuttings=4,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_2"
+    },
+    "cuttings=4,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_2"
+    },
+    "cuttings=4,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_2_tedded"
+    },
+    "cuttings=4,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_2_tedded"
+    },
+    "cuttings=4,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_2"
+    },
+    "cuttings=4,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_2"
+    },
+    "cuttings=4,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_2_tedded"
+    },
+    "cuttings=4,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_2_tedded"
+    },
+    "cuttings=4,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_2"
+    },
+    "cuttings=4,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_2"
+    },
+    "cuttings=4,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_2_tedded"
+    },
+    "cuttings=4,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_2_tedded"
+    },
+    "cuttings=4,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_2"
+    },
+    "cuttings=4,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_2"
+    },
+    "cuttings=4,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_2_tedded"
+    },
+    "cuttings=4,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_2_tedded"
+    },
+    "cuttings=5,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_3"
+    },
+    "cuttings=5,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_3"
+    },
+    "cuttings=5,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_3_tedded"
+    },
+    "cuttings=5,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_3_tedded"
+    },
+    "cuttings=5,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_3"
+    },
+    "cuttings=5,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_3"
+    },
+    "cuttings=5,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_3_tedded"
+    },
+    "cuttings=5,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_3_tedded"
+    },
+    "cuttings=5,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_3"
+    },
+    "cuttings=5,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_3"
+    },
+    "cuttings=5,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_3_tedded"
+    },
+    "cuttings=5,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_3_tedded"
+    },
+    "cuttings=5,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_3"
+    },
+    "cuttings=5,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_3"
+    },
+    "cuttings=5,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_3_tedded"
+    },
+    "cuttings=5,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_3_tedded"
+    },
+    "cuttings=5,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_3"
+    },
+    "cuttings=5,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_3"
+    },
+    "cuttings=5,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_3_tedded"
+    },
+    "cuttings=5,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_3_tedded"
+    },
+    "cuttings=5,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_3"
+    },
+    "cuttings=5,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_3"
+    },
+    "cuttings=5,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_3_tedded"
+    },
+    "cuttings=5,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_3_tedded"
+    },
+    "cuttings=5,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_3"
+    },
+    "cuttings=5,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_3"
+    },
+    "cuttings=5,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_3_tedded"
+    },
+    "cuttings=5,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_3_tedded"
+    },
+    "cuttings=6,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_3"
+    },
+    "cuttings=6,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_3"
+    },
+    "cuttings=6,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_3_tedded"
+    },
+    "cuttings=6,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_3_tedded"
+    },
+    "cuttings=6,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_3"
+    },
+    "cuttings=6,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_3"
+    },
+    "cuttings=6,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_3_tedded"
+    },
+    "cuttings=6,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_3_tedded"
+    },
+    "cuttings=6,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_3"
+    },
+    "cuttings=6,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_3"
+    },
+    "cuttings=6,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_3_tedded"
+    },
+    "cuttings=6,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_3_tedded"
+    },
+    "cuttings=6,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_3"
+    },
+    "cuttings=6,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_3"
+    },
+    "cuttings=6,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_3_tedded"
+    },
+    "cuttings=6,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_3_tedded"
+    },
+    "cuttings=6,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_3"
+    },
+    "cuttings=6,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_3"
+    },
+    "cuttings=6,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_3_tedded"
+    },
+    "cuttings=6,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_3_tedded"
+    },
+    "cuttings=6,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_3"
+    },
+    "cuttings=6,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_3"
+    },
+    "cuttings=6,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_3_tedded"
+    },
+    "cuttings=6,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_3_tedded"
+    },
+    "cuttings=6,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_3"
+    },
+    "cuttings=6,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_3"
+    },
+    "cuttings=6,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_3_tedded"
+    },
+    "cuttings=6,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_3_tedded"
+    },
+    "cuttings=7,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_4"
+    },
+    "cuttings=7,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_4"
+    },
+    "cuttings=7,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_4_tedded"
+    },
+    "cuttings=7,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_4_tedded"
+    },
+    "cuttings=7,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_4"
+    },
+    "cuttings=7,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_4"
+    },
+    "cuttings=7,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_4_tedded"
+    },
+    "cuttings=7,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_4_tedded"
+    },
+    "cuttings=7,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_4"
+    },
+    "cuttings=7,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_4"
+    },
+    "cuttings=7,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_4_tedded"
+    },
+    "cuttings=7,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_4_tedded"
+    },
+    "cuttings=7,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_4"
+    },
+    "cuttings=7,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_4"
+    },
+    "cuttings=7,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_4_tedded"
+    },
+    "cuttings=7,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_4_tedded"
+    },
+    "cuttings=7,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_4"
+    },
+    "cuttings=7,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_4"
+    },
+    "cuttings=7,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_4_tedded"
+    },
+    "cuttings=7,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_4_tedded"
+    },
+    "cuttings=7,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_4"
+    },
+    "cuttings=7,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_4"
+    },
+    "cuttings=7,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_4_tedded"
+    },
+    "cuttings=7,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_4_tedded"
+    },
+    "cuttings=7,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_4"
+    },
+    "cuttings=7,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_4"
+    },
+    "cuttings=7,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_4_tedded"
+    },
+    "cuttings=7,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_4_tedded"
+    },
+    "cuttings=8,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_4"
+    },
+    "cuttings=8,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_4"
+    },
+    "cuttings=8,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_4_tedded"
+    },
+    "cuttings=8,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_4_tedded"
+    },
+    "cuttings=8,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_4"
+    },
+    "cuttings=8,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_4"
+    },
+    "cuttings=8,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_4_tedded"
+    },
+    "cuttings=8,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_4_tedded"
+    },
+    "cuttings=8,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_4"
+    },
+    "cuttings=8,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_4"
+    },
+    "cuttings=8,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_4_tedded"
+    },
+    "cuttings=8,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_4_tedded"
+    },
+    "cuttings=8,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_4"
+    },
+    "cuttings=8,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_4"
+    },
+    "cuttings=8,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_4_tedded"
+    },
+    "cuttings=8,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_4_tedded"
+    },
+    "cuttings=8,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_4"
+    },
+    "cuttings=8,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_4"
+    },
+    "cuttings=8,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_4_tedded"
+    },
+    "cuttings=8,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_4_tedded"
+    },
+    "cuttings=8,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_4"
+    },
+    "cuttings=8,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_4"
+    },
+    "cuttings=8,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_4_tedded"
+    },
+    "cuttings=8,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_4_tedded"
+    },
+    "cuttings=8,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_4"
+    },
+    "cuttings=8,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_4"
+    },
+    "cuttings=8,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_4_tedded"
+    },
+    "cuttings=8,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_4_tedded"
+    },
+    "cuttings=9,dryness=0,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_5"
+    },
+    "cuttings=9,dryness=0,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_5"
+    },
+    "cuttings=9,dryness=0,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_5_tedded"
+    },
+    "cuttings=9,dryness=0,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_5_tedded"
+    },
+    "cuttings=9,dryness=1,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_5"
+    },
+    "cuttings=9,dryness=1,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_5"
+    },
+    "cuttings=9,dryness=1,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_fresh_5_tedded"
+    },
+    "cuttings=9,dryness=1,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_fresh_5_tedded"
+    },
+    "cuttings=9,dryness=2,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_5"
+    },
+    "cuttings=9,dryness=2,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_5"
+    },
+    "cuttings=9,dryness=2,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_5_tedded"
+    },
+    "cuttings=9,dryness=2,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_5_tedded"
+    },
+    "cuttings=9,dryness=3,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_5"
+    },
+    "cuttings=9,dryness=3,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_5"
+    },
+    "cuttings=9,dryness=3,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_wilted_5_tedded"
+    },
+    "cuttings=9,dryness=3,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_wilted_5_tedded"
+    },
+    "cuttings=9,dryness=4,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_5"
+    },
+    "cuttings=9,dryness=4,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_5"
+    },
+    "cuttings=9,dryness=4,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_5_tedded"
+    },
+    "cuttings=9,dryness=4,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_5_tedded"
+    },
+    "cuttings=9,dryness=5,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_5"
+    },
+    "cuttings=9,dryness=5,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_5"
+    },
+    "cuttings=9,dryness=5,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_curing_5_tedded"
+    },
+    "cuttings=9,dryness=5,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_curing_5_tedded"
+    },
+    "cuttings=9,dryness=6,tedded=false,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_5"
+    },
+    "cuttings=9,dryness=6,tedded=false,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_5"
+    },
+    "cuttings=9,dryness=6,tedded=true,wet=false": {
+      "model": "reikosfarming:block/hay_row_dry_5_tedded"
+    },
+    "cuttings=9,dryness=6,tedded=true,wet=true": {
+      "model": "reikosfarming:block/hay_row_dry_5_tedded"
+    }
+  }
+}

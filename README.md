@@ -169,7 +169,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
-                              Combine, Sprayer Boom, Rotary Tiller): hitching,
+                              Combine, Sprayer Boom, Rotary Tiller, Mower, Tedder, and the rows of hay they leave): hitching,
                               working the ground, the seeder's and harvester's stores, the driver's key; and its
                               upgrades (Front Tank, Tractor Toolbox, Wing Kit, Work Lights, Tractor Cab, Front
                               Loader), and the Farm Trailer it tows
@@ -2890,6 +2890,8 @@ A fourth Farm Tractor attachment, hitched, lowered and taken off like the others
 - Every **9** cuttings or grain make one bale. The bales go into its bale chamber (9 slots), then a
   Farm Trailer if one is hitched behind it, then the Tractor Toolbox; the spare seeds the grain
   gives go the same way. Players nearby see up to three bales riding on its chamber.
+- It also picks up the **rows of hay** the [Mower](#mower-and-tedder) leaves, once they're dry, and
+  their cuttings count double.
 - When nothing has room for another bale it stops and says so. Right-click it to open the chamber
   and take the bales out; nothing can be put in. Taken off, it keeps what's in its chamber.
 - A hay bale is worth **9 Animal Feed**: a Feeding Trough takes it as 9 feed, a Silo as 9 crops and
@@ -2897,6 +2899,35 @@ A fourth Farm Tractor attachment, hitched, lowered and taken off like the others
   feed bales into all three.
 - Recipe: three iron ingots over shears, a piston and shears (`III` / `SPS`), unlocked by the plow
   or a hay bale.
+
+### Mower and Tedder
+
+Two Farm Tractor attachments for making hay the proper way: **mow** the grass, let it **dry** in the
+field, **turn** or **rake** it, then pick it up with the Hay Baler. Hitched, lowered (with the
+attachment key) and taken off like the others, each works a **five-row strip** behind the tractor,
+seven with a Wing Kit.
+
+- **Mower**: its knife discs cut short grass and ferns, and tall ones (`reikosfarming:mower_cuts`,
+  the same as the baler's), and lay each one down where it stood as a **Row of Hay**: a tuft makes a
+  row of one cutting, a tall one a row of two. It leaves crops and flowers alone. Its discs spin under
+  the hood while it's down and running.
+- **Rows of hay** dry while it's light out, from fresh green through wilted and curing to **golden
+  hay**: six minutes of daylight by default (`hayDryingMinutes`), and nothing at night. **Rain**
+  soaks a row and knocks it back a stage, once a shower; a wet row drips, and dries off before it
+  dries any further. Rows have no item: breaking one drops nothing, water washes them away, and dry
+  hay burns like grass.
+- **Tedder**: lowered over the rows, its four rotors of spring tines shake them out loose, so they
+  dry **twice as fast** (drawn with gaps between the strands), and shake a wet row dry again.
+  Right-click it to switch to **raking**: its windrow board drops, and it throws every row it passes
+  in to its middle, laying them in **one thick windrow** of up to 16 cuttings a block (drawn as a
+  heaped mound). A windrow dries only as fast as the greenest row raked into it. Right-click again to
+  go back to tedding.
+- The **Hay Baler** picks up rows of hay once they're **dry**, and cured hay packs **twice as
+  tight** as grass baled green: each cutting in a dry row counts two towards a bale, so mown hay
+  makes twice the bales. Rows that are still green are left to dry, and it says so once.
+- Recipes: the Mower is three iron ingots over shears, a grindstone and shears (`III` / `SGS`),
+  unlocked by the Hay Baler or a hay bale; the Tedder is three iron ingots over iron bars, a Reiko's
+  Car Mod Tire and iron bars (`III` / `BTB`).
 
 ### Combine
 
