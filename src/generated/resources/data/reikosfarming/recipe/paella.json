@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "tag": "c:crops/rice"
+    },
+    {
+      "tag": "c:crops/rice"
+    },
+    {
+      "tag": "c:spices/saffron"
+    },
+    {
+      "tag": "reikosfarming:paella_meats"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:paella"
+  }
+}

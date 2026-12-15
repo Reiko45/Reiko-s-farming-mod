@@ -1918,6 +1918,36 @@ public final class Config {
                     "1 means stones don't slow crops at all.")
             .defineInRange("stonyGroundGrowth", 0.5, 0.0, 1.0);
 
+    public static final ModConfigSpec.DoubleValue WILD_ROOT_CROP_CHANCE = BUILDER
+            .comment("Chance that breaking grass also drops a root crop to plant where it grows wild: ginger in jungles, turmeric on",
+                    "savannas, wasabi in cherry groves and old taigas, sugar beet seeds in taigas and windswept hills, saffron corms on",
+                    "meadows (biome tags reikosfarming:wild_<crop>_biomes). HarvestCraft's ginger seed instead, with HarvestCraft 2 Crops.",
+                    "0 turns it off.")
+            .defineInRange("wildRootCropChance", 0.03, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WASABI_SUN_GROWTH = BUILDER
+            .comment("How fast wasabi grows out in the open sun, as a share of its pace in the shade of a roof or trees: 0.25 is a",
+                    "quarter as fast. It never grows without water right beside it.")
+            .defineInRange("wasabiSunGrowth", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SAFFRON_GROWTH_CHANCE = BUILDER
+            .comment("Chance a Saffron Crocus grows a stage (sprout, leaves, bud, flower) each random tick, in daylight or under a light.")
+            .defineInRange("saffronGrowthChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SAFFRON_CORM_CHANCE = BUILDER
+            .comment("Chance a grown Saffron Crocus that's dug up gives a second corm as well as its own, so a patch can spread.")
+            .defineInRange("saffronCormChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SUGAR_BEET_COOL_BOOST = BUILDER
+            .comment("How much faster sugar beets grow where it's cool (taigas, hills, snowy lands; biome temperature under 0.5):",
+                    "0.5 is half again as fast.")
+            .defineInRange("sugarBeetCoolBoost", 0.5, 0.0, 4.0);
+
+    public static final ModConfigSpec.DoubleValue SUGAR_BEET_HEAT_GROWTH = BUILDER
+            .comment("How fast sugar beets grow where it's hot (deserts, savannas, badlands; biome temperature 1.0 and up), as a share",
+                    "of their usual pace: 0.5 is half as fast.")
+            .defineInRange("sugarBeetHeatGrowth", 0.5, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

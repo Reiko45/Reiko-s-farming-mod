@@ -109,6 +109,15 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(io.github.reiko45.reikosfarming.spread.SpreadCrop.CHICKPEA.wildBiomes()).addTag(BiomeTags.IS_SAVANNA);
         tag(io.github.reiko45.reikosfarming.spread.SpreadCrop.GARLIC.wildBiomes()).add(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST,
                 Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.FLOWER_FOREST);
+        // The root crops: ginger wild in jungles, turmeric on savannas, wasabi by the cool streams of cherry groves and old taigas,
+        // sugar beets in the cool of taigas and windswept hills, and saffron crocuses on meadows.
+        tag(io.github.reiko45.reikosfarming.rootcrop.RootCrop.GINGER.wildBiomes()).addTag(BiomeTags.IS_JUNGLE);
+        tag(io.github.reiko45.reikosfarming.rootcrop.RootCrop.TURMERIC.wildBiomes()).addTag(BiomeTags.IS_SAVANNA);
+        tag(io.github.reiko45.reikosfarming.rootcrop.RootCrop.WASABI.wildBiomes()).add(Biomes.CHERRY_GROVE, Biomes.OLD_GROWTH_PINE_TAIGA,
+                Biomes.OLD_GROWTH_SPRUCE_TAIGA);
+        tag(io.github.reiko45.reikosfarming.rootcrop.RootCrop.SUGAR_BEET.wildBiomes()).addTag(BiomeTags.IS_TAIGA).add(Biomes.WINDSWEPT_HILLS,
+                Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST);
+        tag(io.github.reiko45.reikosfarming.rootcrop.RootSpices.WILD_SAFFRON_BIOMES).add(Biomes.MEADOW);
         // The wildflowers: clover and buckwheat in the plains, lavender on meadows and in cherry groves, heather on the moors of
         // windswept hills and taigas, fireweed in the cool woods of taigas and windswept forests. Wild strawberries in woods,
         // flower forests and meadows.

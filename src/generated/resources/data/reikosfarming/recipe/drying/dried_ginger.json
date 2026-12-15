@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:drying",
+  "category": "food",
+  "cookingtime": 2400,
+  "experience": 0.0,
+  "ingredient": {
+    "tag": "c:crops/ginger"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:dried_ginger"
+  }
+}

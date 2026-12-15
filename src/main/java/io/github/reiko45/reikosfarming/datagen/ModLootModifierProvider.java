@@ -98,6 +98,15 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
                         LootTableIdCondition.builder(Blocks.FERN.getLootTable().location()),
                         LootTableIdCondition.builder(Blocks.LARGE_FERN.getLootTable().location())).build(),
                 InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
+        // Ginger, turmeric, wasabi, sugar beet seeds and saffron corms from grass where they grow wild (the modifier checks the biome),
+        // not with shears.
+        add("wild_root_crops", new io.github.reiko45.reikosfarming.rootcrop.WildRootCropModifier(new LootItemCondition[] {
+                AnyOfCondition.anyOf(
+                        LootTableIdCondition.builder(Blocks.SHORT_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.TALL_GRASS.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.FERN.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.LARGE_FERN.getLootTable().location())).build(),
+                InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
         // Wild hemp seeds now and then from grass in plains, meadows and taigas (the modifier checks the biome), not with shears.
         add("wild_hemp", new WildHempModifier(new LootItemCondition[] {
                 AnyOfCondition.anyOf(

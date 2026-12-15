@@ -1629,6 +1629,37 @@ and **Ghost Pepper** (Extra Hot).
 - With HarvestCraft 2 Crops, its chili peppers grow, ferment and cross the same (they're Medium), and
   wild grass gives its chili seeds. With Food Extended, chili mash bottles its own **Hot Sauce**.
 
+### Root spices: ginger, turmeric, wasabi and saffron
+
+Four spices grown for their roots and threads.
+
+- **Ginger**, **Turmeric** and **Wasabi** are planted from a piece of their own root on farmland, and
+  dug up ripe for two or three more. Ginger and turmeric want warmth: where it snows they only grow
+  under Greenhouse Glass (`spiceNeedsWarmth`). Wasabi only grows with water right beside it or its
+  farmland, and at a quarter of the pace out in the open sun (`wasabiSunGrowth`): shade it with
+  trees or a roof. Ginger and turmeric like slightly acid soil.
+- Wild roots turn up in grass (`wildRootCropChance` 3%): ginger in jungles, turmeric on savannas,
+  wasabi in cherry groves and old taigas (biome tags `reikosfarming:wild_<crop>_biomes`). Wandering
+  traders sell all of them, and Saffron Corms.
+- Ginger and turmeric dry on a Drying Rack and grind in a Grain Mill into two **Ground Ginger** or
+  **Ground Turmeric** (`c:spices/ginger`, `c:spices/turmeric`). Ground ginger spices gingerbread,
+  ground turmeric dyes yellow, and the two with Black Pepper make two **Curry Powder** for **Curry
+  and Rice**. Two ginger, a sweetener and water brew two **Ginger Tea** (or one root in a Teapot,
+  four cups), which settles nausea and hunger; ginger and sugar make **Candied Ginger**; ground
+  turmeric, milk and a sweetener make **Golden Milk**.
+- A **Grater** (two iron nuggets on a stick) grates a wasabi root into three **Wasabi Paste** and
+  stays in the grid, a use more worn. Paste goes in **Sushi Rolls** (dried kelp, rice, raw fish) and
+  **Sashimi** (raw fish and soy sauce).
+- **Saffron Crocus**: plant a Saffron Corm on grass, dirt or farmland. It grows into a lilac flower
+  with three red threads (`saffronGrowthChance`). Right-click to pick one thread at a time; when the
+  last is gone the flower fades back to leaves and blooms again. Sickles, harvesters and golems
+  leave it be, and a broken flower loses its threads, but a grown crocus dug up often gives a
+  second corm (`saffronCormChance`). Wild crocuses grow on meadows. Saffron colours **Saffron
+  Rice**, **Paella** (with shellfish, chicken or rabbit) and **Saffron Buns** (dough, in the Bakery
+  Oven).
+- With HarvestCraft 2 Crops its ginger grows instead of this mod's (wild grass and traders give its
+  seed). With Food Extended the curry powder and candied ginger recipes make its own.
+
 ### Maple tapping: Tree Tap and Sap Boiler
 
 Tap living trees for sap and boil it down into maple syrup and maple sugar.
@@ -1644,15 +1675,28 @@ Tap living trees for sap and boil it down into maple syrup and maple sugar.
 - Sap Boiler: a wide iron pan that sits over a campfire, fire, magma or lava
   (`reikosfarming:sap_boiler_heat_sources`). Pour in buckets of sap, up to 4 (`sapBoilerCapacity`),
   and it boils each one down into a Maple Syrup in 30 seconds (`sapBoilTime`), steaming as it goes.
-  Put Maple Syrup in and it boils on into 2 Maple Sugar (`syrupSugarTime`). Right-click with an
-  empty hand to take the syrup, sugar or empty buckets out, or let a hopper under it; hoppers can
-  pour sap in too.
+  Put Maple Syrup in and it boils on into 2 Maple Sugar (`syrupSugarTime`); a Beet Syrup boils into
+  2 Beet Sugar. Right-click with an empty hand to take the syrup, sugar or empty buckets out, or let
+  a hopper under it; hoppers can pour sap in too.
 - With HarvestCraft 2 Trees the boiler makes HarvestCraft's Maple Syrup, so its maple pancakes,
   waffles, oatmeal and bacon take it. This mod's Maple Syrup is in `c:crops/maple` either way.
 - Maple Syrup is a drink; Maple Sugar is in `c:sugar`, so HarvestCraft's recipes take it, and it
   crafts into sugar. Maple Syrup and a snowball make 2 Maple Taffy.
 - Recipes: Tree Tap, an iron ingot between two iron nuggets makes 2 (`NIN`); Sap Boiler, iron
   ingots round a bucket (`I I` / `IBI`).
+
+### Sugar beets
+
+A cool-country sugar crop, pressed and boiled down into Beet Sugar.
+
+- Sow **Sugar Beet Seeds** on farmland; a ripe beet gives one to three **Sugar Beets** and some seeds.
+  Seeds turn up in taiga and hill grass, and wandering traders sell them.
+- Beets grow half again as fast where it's cool (`sugarBeetCoolBoost`), half as fast in deserts,
+  savannas and badlands (`sugarBeetHeatGrowth`), and frost in snowy biomes never holds them back
+  (block tag `reikosfarming:frost_hardy`). They like limed soil.
+- The Cane Press squeezes two beets into a **Beet Syrup**, leaving **Beet Pulp** behind. The Sap
+  Boiler boils the syrup on into two **Beet Sugar**, which crafts into sugar. Beet sugar and syrup
+  are in `c:sugar`, and the syrup sweetens gingerbread. Beet Pulp makes two Animal Feed.
 
 ### Flax and cotton
 

@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:steeping",
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:ginger_tea"
+  },
+  "tea": {
+    "tag": "c:crops/ginger"
+  }
+}

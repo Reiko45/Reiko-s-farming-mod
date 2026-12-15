@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:milling",
+  "ingredient": {
+    "item": "reikosfarming:dried_ginger"
+  },
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:ground_ginger"
+  }
+}

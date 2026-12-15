@@ -35,6 +35,7 @@
     "#c:seeds/rosemary",
     "#c:seeds/thyme",
     "#c:seeds/hemp",
-    "reikosfarming:gourd_seeds"
+    "reikosfarming:gourd_seeds",
+    "#c:seeds/sugarbeet"
   ]
 }

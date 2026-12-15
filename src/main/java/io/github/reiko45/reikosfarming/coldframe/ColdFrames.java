@@ -51,6 +51,8 @@ public final class ColdFrames {
      * crops, by default. Packs can take hardy ones out.
      */
     public static final TagKey<Block> FROST_TENDER = BlockTags.create(ReikosFarming.id("frost_tender"));
+    /** Crops the frost leaves alone though they're in {@link #FROST_TENDER}: sugar beets, a cool-country crop. */
+    public static final TagKey<Block> FROST_HARDY = BlockTags.create(ReikosFarming.id("frost_hardy"));
 
     private ColdFrames() {
     }

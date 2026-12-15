@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ground_turmeric": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:spices/turmeric"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:yellow_dye_from_turmeric"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ground_turmeric"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:yellow_dye_from_turmeric"
+    ]
+  }
+}

@@ -44,6 +44,8 @@
     {
       "id": "pamhc2crops:pamcoffeebeancrop",
       "required": false
-    }
+    },
+    "reikosfarming:ginger_crop",
+    "reikosfarming:turmeric_crop"
   ]
 }

@@ -174,6 +174,12 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(Sunflowers.ROASTED_SUNFLOWER_SEEDS, new Compostable(0.3F), false);
         compostables.add(Peanuts.PEANUT, new Compostable(0.65F), false);
         io.github.reiko45.reikosfarming.spread.Spreads.CROPS.forEach(crop -> compostables.add(crop, new Compostable(0.65F), false));
+        // Roots, beets and corms like potatoes, seeds and saffron like seeds, beet pulp like a baked good.
+        io.github.reiko45.reikosfarming.rootcrop.RootSpices.CROPS.forEach(crop -> compostables.add(crop, new Compostable(0.65F), false));
+        compostables.add(io.github.reiko45.reikosfarming.rootcrop.RootSpices.SAFFRON, new Compostable(0.3F), false);
+        compostables.add(io.github.reiko45.reikosfarming.rootcrop.SugarBeets.SUGAR_BEET_SEEDS, new Compostable(0.3F), false);
+        compostables.add(io.github.reiko45.reikosfarming.rootcrop.SugarBeets.SUGAR_BEET, new Compostable(0.65F), false);
+        compostables.add(io.github.reiko45.reikosfarming.rootcrop.SugarBeets.BEET_PULP, new Compostable(0.85F), false);
         compostables.add(Peanuts.ROASTED_PEANUTS, new Compostable(0.65F), false);
         compostables.add(Peanuts.TRAIL_MIX, new Compostable(0.85F), false);
         // Wildflowers like vanilla flowers, seed mixes like seeds; strawberries and citrus like berries and apples, a
@@ -377,6 +383,20 @@ public final class ModDataMapProvider extends DataMapProvider {
         tag.accept(io.github.reiko45.reikosfarming.knitting.Knitting.KNITWEAR, 60);
         tag.accept(io.github.reiko45.reikosfarming.sewing.Sewing.QUILTS, 150);
         // Golden food is worth its gold.
+        // Root spices and sugar beets: saffron, picked thread by thread, is worth the most of any spice.
+        item.accept(io.github.reiko45.reikosfarming.rootcrop.RootSpices.GINGER.get(), 5);
+        item.accept(io.github.reiko45.reikosfarming.rootcrop.RootSpices.TURMERIC.get(), 5);
+        item.accept(io.github.reiko45.reikosfarming.rootcrop.RootSpices.WASABI.get(), 10);
+        item.accept(io.github.reiko45.reikosfarming.rootcrop.RootSpices.SAFFRON_CORM.get(), 20);
+        item.accept(io.github.reiko45.reikosfarming.rootcrop.RootSpices.SAFFRON.get(), 30);
+        item.accept(io.github.reiko45.reikosfarming.rootcrop.RootSpices.GROUND_GINGER.get(), 6);
+        item.accept(io.github.reiko45.reikosfarming.rootcrop.RootSpices.GROUND_TURMERIC.get(), 6);
+        item.accept(io.github.reiko45.reikosfarming.rootcrop.RootSpices.CURRY_POWDER.get(), 10);
+        item.accept(io.github.reiko45.reikosfarming.rootcrop.RootSpices.WASABI_PASTE.get(), 6);
+        item.accept(io.github.reiko45.reikosfarming.rootcrop.SugarBeets.SUGAR_BEET.get(), 3);
+        item.accept(io.github.reiko45.reikosfarming.rootcrop.SugarBeets.BEET_SYRUP.get(), 6);
+        item.accept(io.github.reiko45.reikosfarming.rootcrop.SugarBeets.BEET_SUGAR.get(), 3);
+        item.accept(io.github.reiko45.reikosfarming.rootcrop.SugarBeets.BEET_PULP.get(), 2);
         item.accept(Items.GOLDEN_APPLE, 300);
         item.accept(Items.ENCHANTED_GOLDEN_APPLE, 2500);
         item.accept(Items.GLISTERING_MELON_SLICE, 60);

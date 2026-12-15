@@ -136,6 +136,9 @@ public final class Almanac {
                     && io.github.reiko45.reikosfarming.spread.Spreads.harvestCraftReplaces()) {
                 continue; // and its own chickpeas and garlic
             }
+            if (block instanceof io.github.reiko45.reikosfarming.rootcrop.RootCropBlock root && root.kind().harvestCraftReplaces()) {
+                continue; // and its own ginger
+            }
             ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
             int stages = crop.getMaxAge() + 1;
             if (id.getNamespace().equals(HarvestCraftCompat.TREES)) {
@@ -212,6 +215,10 @@ public final class Almanac {
         // Bamboo shoots come up round a bamboo grove, and a shoot planted starts one.
         Item shoot = BambooGrove.BAMBOO_SHOOT.get();
         entries.add(new Entry(new ItemStack(shoot).getHoverName(), Kind.SPECIAL, ReikosFarming.MOD_ID, shoot, shoot, 0, null, "bamboo_shoot"));
+        // The saffron crocus grows from a corm and is picked by hand, strand by strand: named by the plant.
+        entries.add(new Entry(Component.translatable("block." + ReikosFarming.MOD_ID + ".saffron_crocus"), Kind.SPECIAL, ReikosFarming.MOD_ID,
+                io.github.reiko45.reikosfarming.rootcrop.RootSpices.SAFFRON_CORM.get(),
+                io.github.reiko45.reikosfarming.rootcrop.RootSpices.SAFFRON.get(), 0, null, "saffron_crocus"));
         entries.sort(Comparator.comparing(Entry::sortKey));
         return entries;
     }

@@ -66,6 +66,7 @@
     {
       "id": "pamhc2crops:pamalfalfacrop",
       "required": false
-    }
+    },
+    "reikosfarming:sugar_beet_crop"
   ]
 }

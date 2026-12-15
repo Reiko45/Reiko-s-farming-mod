@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T20:00:21.076959482	Tags for minecraft:worldgen/biome mod id reikosfarming
+// 1.21.1	2026-12-15T22:46:52.883008137	Tags for minecraft:worldgen/biome mod id reikosfarming
 be64e3aba8c1911b84377956aefb659613be4f6b data/reikosfarming/tags/worldgen/biome/acidic_soil_biomes.json
 5b9802adc739b1848a48ad480d17f9d7104579a9 data/reikosfarming/tags/worldgen/biome/alkaline_soil_biomes.json
 b98e0629f3453eda3cd9e50acdbe6a2577d6c170 data/reikosfarming/tags/worldgen/biome/cold_seas.json
@@ -41,6 +41,7 @@ cb0e06fcd5e28c1079a295617ccbabad13b4686e data/reikosfarming/tags/worldgen/biome/
 123a8c4cf362352d397dc85738c4e8bb2ef2dc40 data/reikosfarming/tags/worldgen/biome/wild_chickpea_biomes.json
 7310929bfa5bf2983fc7a683fc4c9c8034306d4b data/reikosfarming/tags/worldgen/biome/wild_chili_pepper_biomes.json
 bcf35653a769fce82f31d9d2d4a7df4e35d617c7 data/reikosfarming/tags/worldgen/biome/wild_garlic_biomes.json
+c3d4e55bd4ed5d178abb10df76626eccdab7c209 data/reikosfarming/tags/worldgen/biome/wild_ginger_biomes.json
 c3d4e55bd4ed5d178abb10df76626eccdab7c209 data/reikosfarming/tags/worldgen/biome/wild_habanero_biomes.json
 b18a579346be7adf878caad9d30d937c5a0c5e82 data/reikosfarming/tags/worldgen/biome/wild_hemp_biomes.json
 ce8323e5e2579649e19bb3a93de27f221ac731fa data/reikosfarming/tags/worldgen/biome/wild_jalapeno_biomes.json
@@ -51,7 +52,11 @@ ce8323e5e2579649e19bb3a93de27f221ac731fa data/reikosfarming/tags/worldgen/biome/
 35d4fed9ff08479e30130c1b1ade7e1b06708c5a data/reikosfarming/tags/worldgen/biome/wild_rice_biomes.json
 b8e064ab6875701d907f28ecc414ebd3cefa5bf8 data/reikosfarming/tags/worldgen/biome/wild_rosemary_biomes.json
 07ecd21cae8acc4735861c19ee51bbd8457289ae data/reikosfarming/tags/worldgen/biome/wild_rye_biomes.json
+2ea2f6b4e52c4ebdcb58dd12967cff289aefa815 data/reikosfarming/tags/worldgen/biome/wild_saffron_biomes.json
 123a8c4cf362352d397dc85738c4e8bb2ef2dc40 data/reikosfarming/tags/worldgen/biome/wild_sorghum_biomes.json
 c007db6446693b58e5ec1752ca34ac6c178fd6a4 data/reikosfarming/tags/worldgen/biome/wild_spelt_biomes.json
+bfc94f93f8b291eb71d0564ac59eb5c421d0777d data/reikosfarming/tags/worldgen/biome/wild_sugar_beet_biomes.json
 146ba1f37bf46d7cf421a113dce18b976c7d653d data/reikosfarming/tags/worldgen/biome/wild_thyme_biomes.json
+123a8c4cf362352d397dc85738c4e8bb2ef2dc40 data/reikosfarming/tags/worldgen/biome/wild_turmeric_biomes.json
+2c2607c7af98ed44a97598f4088083053894c059 data/reikosfarming/tags/worldgen/biome/wild_wasabi_biomes.json
 bf64b9f5e8955ad623aedbcbd1025540c712d43e data/reikosfarming/tags/worldgen/biome/wild_willow_biomes.json

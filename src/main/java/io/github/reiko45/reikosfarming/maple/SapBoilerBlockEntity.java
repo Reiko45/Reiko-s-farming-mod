@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.maple;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.rootcrop.SugarBeets;
 import io.github.reiko45.reikosfarming.woodlot.HotFires;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +24,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 /**
  * The sap in a Sap Boiler's pan and what it has boiled down to. Over a fire, each bucket of sap
  * boils down into a Maple Syrup in {@code sapBoilTime} ticks; once the sap is gone, syrup put in the
- * pan boils on into two Maple Sugar in {@code syrupSugarTime}.
+ * pan boils on into two Maple Sugar in {@code syrupSugarTime}. A Beet Syrup from the Cane Press boils
+ * on the same way, into two Beet Sugar.
  */
 public class SapBoilerBlockEntity extends BlockEntity {
     /** Syrup put in to boil on into sugar. */
@@ -87,8 +89,9 @@ public class SapBoilerBlockEntity extends BlockEntity {
         return items.getStackInSlot(OUTPUT);
     }
 
+    /** Whether {@code stack} boils on into sugar: maple syrup, or a Beet Syrup. */
     public static boolean isSyrup(ItemStack stack) {
-        return stack.is(MapleTapping.MAPLE_SYRUPS);
+        return stack.is(MapleTapping.MAPLE_SYRUPS) || stack.is(SugarBeets.BEET_SYRUP.get());
     }
 
     /** Pours in a bucket of sap, if the pan has room: true if it did. */
@@ -177,7 +180,7 @@ public class SapBoilerBlockEntity extends BlockEntity {
             }
             return Boil.EMPTY;
         }
-        ItemStack result = boilingSap ? new ItemStack(MapleTapping.syrup()) : new ItemStack(MapleTapping.MAPLE_SUGAR.get(), SUGAR_PER_SYRUP);
+        ItemStack result = boilingSap ? new ItemStack(MapleTapping.syrup()) : SugarBeets.sugarFrom(getSyrupIn());
         if (!fits(result)) {
             return Boil.FULL;
         }
@@ -238,7 +241,7 @@ public class SapBoilerBlockEntity extends BlockEntity {
             fill = Mth.clamp(Mth.ceil(sap * (float) SapBoilerBlock.MAX_LEVEL / capacity()), 1, SapBoilerBlock.MAX_LEVEL);
         } else if (!getSyrupIn().isEmpty() || isSyrup(getOutput())) {
             look = SapBoilerBlock.Look.SYRUP;
-        } else if (getOutput().is(MapleTapping.MAPLE_SUGAR.get())) {
+        } else if (getOutput().is(MapleTapping.MAPLE_SUGAR.get()) || getOutput().is(SugarBeets.BEET_SUGAR.get())) {
             look = SapBoilerBlock.Look.SUGAR;
         } else {
             look = SapBoilerBlock.Look.EMPTY;

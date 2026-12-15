@@ -380,6 +380,10 @@ public final class AlmanacBook {
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.butchery_block")) + 1,
                 List.of(Component.translatable(KEY + "tools.tanning"), Component.translatable(KEY + "tools.leatherwork")));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.rotary_tiller")) + 1, Component.translatable(KEY + "tools.stone_picker"));
+        // Root spices (ginger, turmeric, wasabi, saffron) right after the spice garden, and sugar beets right after the Cane Press
+        // that squeezes them.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.spice_garden")) + 1, Component.translatable(KEY + "tools.root_spices"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.cane_press")) + 1, Component.translatable(KEY + "tools.sugar_beets"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

@@ -2,6 +2,10 @@
   "values": [
     "reikosfarming:chickpea_crop",
     "reikosfarming:garlic_crop",
+    "reikosfarming:ginger_crop",
+    "reikosfarming:turmeric_crop",
+    "reikosfarming:wasabi_crop",
+    "reikosfarming:sugar_beet_crop",
     "reikosfarming:sunroot_crop",
     "reikosfarming:shiny_sunroot_crop",
     "reikosfarming:butterspud_crop",
