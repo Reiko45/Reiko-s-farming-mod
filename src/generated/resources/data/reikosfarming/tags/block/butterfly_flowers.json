@@ -1,0 +1,15 @@
+{
+  "remove": [
+    "minecraft:chorus_flower",
+    "minecraft:spore_blossom"
+  ],
+  "values": [
+    "#minecraft:flowers",
+    "reikosfarming:dahlia_crop",
+    "reikosfarming:marigold_crop",
+    "reikosfarming:lily_crop",
+    "reikosfarming:carnation_crop",
+    "reikosfarming:delphinium_crop",
+    "reikosfarming:sweet_pea_crop"
+  ]
+}

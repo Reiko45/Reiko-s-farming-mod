@@ -656,6 +656,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
     private void fryerAndHoliday() {
         dropSelf(io.github.reiko45.reikosfarming.fryer.Frying.FRYER.get());
         dropSelf(io.github.reiko45.reikosfarming.growlight.GrowLights.GROW_LIGHT.get());
+        dropSelf(io.github.reiko45.reikosfarming.insect.GardenInsects.FIREFLY_JAR.get());
         dropSelf(io.github.reiko45.reikosfarming.greywater.Greywater.KITCHEN_SINK.get());
         dropSelf(io.github.reiko45.reikosfarming.greywater.Greywater.WASH_TUB.get());
         dropSelf(io.github.reiko45.reikosfarming.greywater.Greywater.MULCH_BASIN.get());

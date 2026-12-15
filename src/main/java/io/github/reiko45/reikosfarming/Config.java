@@ -1626,6 +1626,63 @@ public final class Config {
                     "10 and a loaf of bread 17. Things that aren't food are worth what data map reikosfarming:market_value says.")
             .defineInRange("marketPricePerPoint", 1.5, 0.1, 100.0);
 
+    public static final ModConfigSpec.DoubleValue HEIRLOOM_TRAIT_CHANCE = BUILDER
+            .comment("Chance that the seed saved from a ripe heirloom crop gains a level in a trait (Hardiness, Size or Flavor, up to 3",
+                    "each). The trait the crop was grown for is likelier: somewhere cold, dry or among sick crops for Hardiness, on",
+                    "fertilized or rich soil for Size, with bees or butterflies about or a silver or gold harvest for Flavor.")
+            .defineInRange("heirloomTraitChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue HEIRLOOM_SAVED_SEEDS = BUILDER
+            .comment("Heirloom seeds a ripe heirloom crop saves, taken from the seeds it drops. A crop that drops no seeds of its own",
+                    "(HarvestCraft's) still saves one.")
+            .defineInRange("heirloomSavedSeeds", 2, 1, 8);
+
+    public static final ModConfigSpec.DoubleValue HEIRLOOM_HARDINESS = BUILDER
+            .comment("For each level of Hardiness, the chance an heirloom crop shrugs off blight, pests or frost that would have got it.")
+            .defineInRange("heirloomHardiness", 0.25, 0.0, 1.0 / 3.0);
+
+    public static final ModConfigSpec.DoubleValue HEIRLOOM_SIZE = BUILDER
+            .comment("For each level of Size, how much more produce an heirloom crop gives. 0.2 is a fifth more a level.")
+            .defineInRange("heirloomSize", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue HEIRLOOM_FLAVOR = BUILDER
+            .comment("For each level of Flavor, how much likelier an heirloom crop's produce is to come out silver or gold. 0.5 makes",
+                    "it twice as likely at level 2.")
+            .defineInRange("heirloomFlavor", 0.5, 0.0, 5.0);
+
+    public static final ModConfigSpec.BooleanValue BUTTERFLIES = BUILDER
+            .comment("Whether butterflies come to flower beds on fine days in warm biomes.")
+            .define("butterflies", true);
+
+    public static final ModConfigSpec.BooleanValue FIREFLIES = BUILDER
+            .comment("Whether fireflies come out over flowers and long grass on warm, clear nights.")
+            .define("fireflies", true);
+
+    public static final ModConfigSpec.IntValue BUTTERFLY_LIMIT = BUILDER
+            .comment("The most wild butterflies about within 32 blocks of a player.")
+            .defineInRange("butterflyLimit", 6, 0, 64);
+
+    public static final ModConfigSpec.IntValue FIREFLY_LIMIT = BUILDER
+            .comment("The most wild fireflies about within 32 blocks of a player.")
+            .defineInRange("fireflyLimit", 12, 0, 64);
+
+    public static final ModConfigSpec.DoubleValue INSECT_SPAWN_CHANCE = BUILDER
+            .comment("Chance, every five seconds, that a flower bed (or for fireflies, a patch of flowers and long grass) near a player",
+                    "draws a butterfly or a firefly, when the weather and the time of day suit it.")
+            .defineInRange("insectSpawnChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue INSECT_FLOWERS = BUILDER
+            .comment("Flowers needed in a 5x5 patch for butterflies to come to it (flowers and long grass, for fireflies).")
+            .defineInRange("insectFlowers", 3, 1, 25);
+
+    public static final ModConfigSpec.DoubleValue INSECT_MIN_TEMPERATURE = BUILDER
+            .comment("How warm a biome must be for butterflies and fireflies (plains are 0.8, forests 0.7, meadows 0.5, taigas 0.25).")
+            .defineInRange("insectMinTemperature", 0.5, -1.0, 2.0);
+
+    public static final ModConfigSpec.BooleanValue BUTTERFLY_POLLINATION = BUILDER
+            .comment("Whether butterflies pollinate crops like bees do (see pollinationGrowthChance and pollinationRadius).")
+            .define("butterflyPollination", true);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

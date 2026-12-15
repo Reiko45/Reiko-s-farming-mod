@@ -1,0 +1,252 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "neoforge_data": {
+            "ambient_occlusion": false,
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#jar",
+          "uv": [
+            0.0,
+            9.0,
+            6.0,
+            15.0
+          ]
+        },
+        "east": {
+          "neoforge_data": {
+            "ambient_occlusion": false,
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#jar",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            7.0
+          ]
+        },
+        "north": {
+          "neoforge_data": {
+            "ambient_occlusion": false,
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#jar",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            7.0
+          ]
+        },
+        "south": {
+          "neoforge_data": {
+            "ambient_occlusion": false,
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#jar",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            7.0
+          ]
+        },
+        "up": {
+          "neoforge_data": {
+            "ambient_occlusion": false,
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#jar",
+          "uv": [
+            0.0,
+            9.0,
+            6.0,
+            15.0
+          ]
+        },
+        "west": {
+          "neoforge_data": {
+            "ambient_occlusion": false,
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#jar",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            7.0
+          ]
+        }
+      },
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        7,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "minecraft:missingno"
+        },
+        "east": {
+          "neoforge_data": {
+            "ambient_occlusion": false,
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#jar",
+          "uv": [
+            7.0,
+            9.0,
+            11.0,
+            14.0
+          ]
+        },
+        "north": {
+          "neoforge_data": {
+            "ambient_occlusion": false,
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#jar",
+          "uv": [
+            7.0,
+            9.0,
+            11.0,
+            14.0
+          ]
+        },
+        "south": {
+          "neoforge_data": {
+            "ambient_occlusion": false,
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#jar",
+          "uv": [
+            7.0,
+            9.0,
+            11.0,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "minecraft:missingno"
+        },
+        "west": {
+          "neoforge_data": {
+            "ambient_occlusion": false,
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#jar",
+          "uv": [
+            7.0,
+            9.0,
+            11.0,
+            14.0
+          ]
+        }
+      },
+      "from": [
+        6,
+        1,
+        6
+      ],
+      "to": [
+        10,
+        6,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#jar",
+          "uv": [
+            8.0,
+            3.0,
+            12.0,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#jar",
+          "uv": [
+            8.0,
+            0.0,
+            12.0,
+            2.0
+          ]
+        },
+        "north": {
+          "texture": "#jar",
+          "uv": [
+            8.0,
+            0.0,
+            12.0,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#jar",
+          "uv": [
+            8.0,
+            0.0,
+            12.0,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#jar",
+          "uv": [
+            8.0,
+            3.0,
+            12.0,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#jar",
+          "uv": [
+            8.0,
+            0.0,
+            12.0,
+            2.0
+          ]
+        }
+      },
+      "from": [
+        6,
+        7,
+        6
+      ],
+      "to": [
+        10,
+        9,
+        10
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "jar": "reikosfarming:block/firefly_jar",
+    "particle": "reikosfarming:block/firefly_jar"
+  }
+}

@@ -9,6 +9,8 @@ import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.fertilizer.FertilizerType;
 import io.github.reiko45.reikosfarming.fertilizer.SoilFertilizers;
 import io.github.reiko45.reikosfarming.grain.GrainQuality;
+import io.github.reiko45.reikosfarming.heirloom.HeirloomTraits;
+import io.github.reiko45.reikosfarming.heirloom.Heirlooms;
 import io.github.reiko45.reikosfarming.soil.CropRotation;
 import io.github.reiko45.reikosfarming.soil.RichSoil;
 import io.github.reiko45.reikosfarming.soil.SoilMemory;
@@ -37,6 +39,8 @@ import net.neoforged.neoforge.common.loot.LootModifier;
  *   <li>The farmland remembers the crop, and uses up one harvest of its Vermicompost. Rich soil
  *       raises the quality chances too. If a different crop grew there last, the crop rotation
  *       bonus adds extra produce (see {@link CropRotation}).</li>
+ *   <li>A crop grown from heirloom seed gives more produce for its Size, and its Flavor raises the
+ *       quality chances below (see {@link Heirlooms}).</li>
  *   <li>For crops in {@code reikosfarming:quality_crops}, each edible item can come out silver or
  *       gold quality. A shiny hybrid raises the chances too. Grain (wheat, rye, barley, oats and spelt)
  *       can come out bronze as well (see {@link GrainQuality}).</li>
@@ -75,9 +79,12 @@ public class CropQualityModifier extends LootModifier {
         if (fertilizer == FertilizerType.YIELD) {
             loot = SoilFertilizers.addYield(loot);
         }
+        // A crop grown from heirloom seed: Size adds produce, and Flavor raises the quality chances below.
+        HeirloomTraits heirloom = soil == null ? null : Heirlooms.traitsOf(level, soil.above(), state);
         if (soil != null) {
             loot = CropRotation.addBonus(loot, level, soil.above(), state, memory);
             loot = GardenStakes.addBonus(loot, level, soil.above(), state);
+            loot = Heirlooms.addSize(loot, heirloom, random);
         }
         if (!state.is(ModTags.Blocks.QUALITY_CROPS)) {
             return loot;
@@ -93,6 +100,12 @@ public class CropQualityModifier extends LootModifier {
         }
         if (memory.rich() > 0) {
             double multiplier = RichSoil.qualityMultiplier();
+            gold = Math.min(1.0, gold * multiplier);
+            silver = Math.min(1.0 - gold, silver * multiplier);
+            bronze = Math.min(1.0 - gold - silver, bronze * multiplier);
+        }
+        if (heirloom != null && heirloom.flavor() > 0) {
+            double multiplier = Heirlooms.flavorMultiplier(heirloom);
             gold = Math.min(1.0, gold * multiplier);
             silver = Math.min(1.0 - gold, silver * multiplier);
             bronze = Math.min(1.0 - gold - silver, bronze * multiplier);
