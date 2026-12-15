@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cooked_mussels": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:cooked_mussels"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:moules_frites"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cooked_mussels"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:moules_frites"
+    ]
+  }
+}

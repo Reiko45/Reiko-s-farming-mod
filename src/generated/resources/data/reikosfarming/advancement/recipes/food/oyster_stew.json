@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_shucked_oyster": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:shucked_oyster"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:oyster_stew"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_shucked_oyster"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:oyster_stew"
+    ]
+  }
+}

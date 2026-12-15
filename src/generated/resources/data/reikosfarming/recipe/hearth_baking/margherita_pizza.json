@@ -1,0 +1,12 @@
+{
+  "type": "reikosfarming:hearth_baking",
+  "heat": "searing",
+  "ingredient": {
+    "item": "reikosfarming:raw_margherita_pizza"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:margherita_pizza"
+  },
+  "time": 200
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dough"
+    },
+    {
+      "item": "reikosfarming:mozzarella"
+    },
+    {
+      "tag": "c:crops/basil"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:raw_margherita_pizza"
+  }
+}

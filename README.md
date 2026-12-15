@@ -714,7 +714,7 @@ vanilla pigs, cows and sheep: their porkchops, beef and mutton.
 
 Leather the old way: a hide off the animal, scraped on a rack, soaked in a vat, and dried.
 
-- **Raw Hides**: cows, mooshrooms, horses, donkeys, mules, llamas and goats
+- **Raw Hides**: cows, water buffalo, mooshrooms, horses, donkeys, mules, llamas and goats
   (`reikosfarming:hide_animals`) leave one Raw Hide when they die grown, in place of any leather.
   Turn `rawHides` off to keep vanilla's leather drops.
 - **Tanning Rack**: two posts and two bars laced with string. Right-click it with a Raw Hide to lace
@@ -2745,6 +2745,36 @@ Two farm fish to stock a pond with, raised from fry.
   Smokehouse. They're in `minecraft:fishes`, `c:foods/raw_fish`, `c:rawfish` and `c:fishes`, so
   cats, ocelots and HarvestCraft's fish recipes take them.
 
+### Shellfish farming: oysters and mussels
+
+Oysters and mussels grown on rafts moored in the sea.
+
+- **Shellfish Raft**: a slatted deck that floats at the top of the water, with four lines hanging a
+  block deep under it. Right-click the sea's surface with it to float it there (it only goes on
+  still water with open air above). Recipe: three wooden slabs over two Rope (`SSS` / `R R`).
+- Seed an empty raft by right-clicking it with an oyster or a mussel. The shellfish grow in three
+  stages, a stage per random tick at `shellfishGrowthChance` (0.3), only in salt water
+  (`reikosfarming:salt_water`: oceans, beaches, stony shores, mangroves) with at least
+  `shellfishRaftDepth` (2) blocks of water under the raft. Oysters grow half again as fast in warm
+  seas (`reikosfarming:warm_seas`) and half as fast in cold ones (`reikosfarming:cold_seas`);
+  mussels the other way round. More than `shellfishRaftCrowdLimit` (4) other rafts within two
+  blocks share out the food in the water, and grow at half pace.
+- Right-click a raft to see how it's doing; right-click a ripe one with an empty hand to bring in
+  3 to 5 oysters or 4 to 6 mussels. The lines stay seeded. Broken, it drops itself and its crop (or
+  the shellfish it was seeded with).
+- Wild oysters and mussels: sand, gravel or clay dug from under salt water turns one up now and
+  then (`wildShellfishChance`, 0.08; oysters in warm seas and mangroves, mussels elsewhere), and
+  Fish Traps catch mussels in the sea and oysters in warm seas.
+- **Shucking Knife** (an iron nugget on a stick, `" N"` / `"S "`): hold right-click with oysters in
+  your other hand or your pack to prise one open into a Shucked Oyster and an Oyster Shell, with a
+  `pearlChance` (0.03) of a Pearl (`c:gems/pearl`, worth 1.50 at the Market Stall). It's in
+  `c:tools/knife`.
+- Shucked oysters are eaten raw, smoked into Smoked Oysters in the Smokehouse, fried in the Fryer
+  into Fried Oysters, or poached two to a bowl with milk for Oyster Stew. Mussels steam open into
+  Steamed Mussels over a campfire, in a smoker or a furnace; two with fries
+  (`reikosfarming:fries`, HarvestCraft's too) make a bowl of Moules Frites.
+- Two Oyster Shells crush into Garden Lime by hand, or one in the Grain Mill.
+
 ### Chicken coop: Nesting Box and Incubator
 
 **Nesting Box.** A roofed plank box lined with straw. Hens within 8 blocks (`nestingBoxRadius`)
@@ -2805,6 +2835,41 @@ its breed and what it's good at.
   sickness, crowding).
 - The breed is the entity attachment `reikosfarming:breed`, so a summon command can pick one:
   `/summon minecraft:cow ~ ~ ~ {"neoforge:attachments":{"reikosfarming:breed":"jersey"}}`.
+
+### Water buffalo
+
+Wet-loving buffalo that plough paddies, and give rich milk for mozzarella and burrata.
+
+- Water buffalo live in swamps, mangrove swamps and sparse jungle (`reikosfarming:spawns_water_buffalo`),
+  on grass or mud. They're bred and tempted with wheat, sugar cane or rice
+  (`reikosfarming:water_buffalo_food`), wade happily, and are farm stock like cows: fed at Feeding
+  Troughs, herded by the Farm Dog, milked by the Milking Machine, cared for, grazing paddocks,
+  leaving Manure, walking a Mill Sweep and riding in a Livestock Trailer. They drop 2 to 4 beef and
+  some leather.
+- They need a wallow every day, in water or mud: with animal care on, a buffalo that has wallowed
+  in the last day is happier, and one that hasn't sulks. When it wants one it finds water or mud
+  within 12 blocks and lies in it a while.
+- **Buffalo Milk**: a bucket on a buffalo (or the Milking Machine) fills a Buffalo Milk Bucket. It
+  works wherever milk does (`c:buckets/milk`, `c:milk/buffalomilk`), pours into four Buffalo Milk
+  Bottles, and is richer than cow's milk: a bucket churns into 3 butter instead of 2, and makes two
+  balls of mozzarella instead of one.
+- **Buffalo Plough** (planks, two Rope, a stick and an iron ingot: `PPP` / `R R` / `" SI"`):
+  right-click a grown buffalo with it to put it on. Led on a lead, the buffalo ploughs a strip
+  `buffaloPloughWidth` (3) blocks wide behind it: dry grass or dirt into farmland, and mud, or ground
+  right beside water, into a **Paddy Field**. Sneak and use shears to take the plough off. A buffalo
+  gets hungry twice as fast while it ploughs.
+- **Paddy Field**: flooded mud. Only rice grows in it (`reikosfarming:paddy_crops`: ours and
+  HarvestCraft's), and grows faster than anywhere (`paddyGrowthChance`, 0.5). It never dries out,
+  and trampling does it no harm. Broken, it drops mud.
+- **Cheese Kettle** (copper ingots on two sticks: `C C` / `CCC` / `S S`): set it over a lit campfire
+  or stove (`reikosfarming:cheese_kettle_heat_sources`, what heats a Fryer). Pour in up to four
+  buckets of milk, sour them with vinegar or a lemon or lime (`reikosfarming:curdlers`), and the
+  curds set in `cheeseKettleCurdTime` (600 ticks). Then right-click empty-handed
+  `cheeseKettleStretches` (6) times to stretch the hot curds into Mozzarella: two balls for each
+  bucket of buffalo milk, one for other milk, and one more for creamy milk from a happy animal.
+- Mozzarella is cheese (`c:cheese`, `c:cheese/mozzarella`). Two Mozzarella and cream or a bucket of
+  buffalo milk (`reikosfarming:burrata_creams`) make two Burrata, and Dough, Mozzarella and basil a
+  Raw Margherita Pizza for the Stone Hearth Oven.
 
 ### Geese
 

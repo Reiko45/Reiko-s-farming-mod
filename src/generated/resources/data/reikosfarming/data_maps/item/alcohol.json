@@ -48,6 +48,9 @@
     "reikosfarming:absinthe": {
       "units": 4
     },
+    "reikosfarming:buffalo_milk_bucket": {
+      "units": -24
+    },
     "reikosfarming:goat_milk_bucket": {
       "units": -24
     },

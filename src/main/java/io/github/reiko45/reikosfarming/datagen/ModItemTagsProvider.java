@@ -384,6 +384,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         GrowLightGreywaterData.items(this::tag);
         SmithyCombineData.items(this::tag);
         CandyDecorData.items(this::tag);
+        ShellfishBuffaloData.items(this::tag);
         WillowWellData.items(this::tag);
         PackGrazingData.items(this::tag);
         LeatherStoneData.items(this::tag);

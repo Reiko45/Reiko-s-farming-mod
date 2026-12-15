@@ -71,6 +71,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         // The animals a Blacksmith's Forge can shoe.
         SmithyCombineData.entities(this::tag);
         PackGrazingData.entities(this::tag);
+        ShellfishBuffaloData.entities(this::tag);
         LeatherStoneData.entities(this::tag);
         // The animals that pull a Farm Wagon: ones a player can ride and steer.
         tag(FarmWagons.PULLERS).add(

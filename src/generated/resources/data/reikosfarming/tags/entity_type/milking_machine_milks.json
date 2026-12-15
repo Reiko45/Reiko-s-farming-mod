@@ -2,6 +2,7 @@
   "values": [
     "minecraft:cow",
     "minecraft:mooshroom",
-    "minecraft:goat"
+    "minecraft:goat",
+    "reikosfarming:water_buffalo"
   ]
 }

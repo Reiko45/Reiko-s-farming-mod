@@ -1,5 +1,5 @@
-// 1.21.1	2026-12-15T18:07:43.405583146	Global Loot Modifiers : reikosfarming
-fdfca976a8ee12886a6a98e207beb01fa1ad28b4 data/neoforge/loot_modifiers/global_loot_modifiers.json
+// 1.21.1	2026-12-15T18:57:10.845468921	Global Loot Modifiers : reikosfarming
+7ffa5ee57516c550fe7bf6301af08bca50e5df45 data/neoforge/loot_modifiers/global_loot_modifiers.json
 ba46e4a79d98ff55515a73cd92a26f2b21b2fa6a data/reikosfarming/loot_modifiers/corn_stalks.json
 62c7ebbf88b9097d812700258e5fa1bddbb83217 data/reikosfarming/loot_modifiers/crop_quality.json
 3fcfb32eaae75a4c79393845120ca7fb006ff4f3 data/reikosfarming/loot_modifiers/earthworms.json
@@ -19,6 +19,7 @@ a7493ec752a3e28e303b39238b22d80d5fcd122c data/reikosfarming/loot_modifiers/wild_
 88bd9ae0658d952e92dd7cb12f4a811bb8c98faf data/reikosfarming/loot_modifiers/wild_peanuts.json
 5747dc4d70e0b11923cbae81a6551e3ef05eb234 data/reikosfarming/loot_modifiers/wild_peppers.json
 0772e0240b24a1b02880854659866f9c1192881a data/reikosfarming/loot_modifiers/wild_rice.json
+40dd767a342928e082ddae9dfcda3240e49131fb data/reikosfarming/loot_modifiers/wild_shellfish.json
 272035d5f95ff2169a0a9676edfa709a41ccb50b data/reikosfarming/loot_modifiers/wild_sorghum.json
 d9296599f5a66a4a3f4b5d07116a04c75ba4ca6b data/reikosfarming/loot_modifiers/wild_soybeans.json
 ab41e3def5d69ed7f75d93828b8ea919453609c9 data/reikosfarming/loot_modifiers/wild_willow.json

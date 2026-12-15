@@ -222,6 +222,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         SmithyCombineData.recipes(output);
         PotterySoilData.recipes(output);
         CandyDecorData.recipes(output);
+        ShellfishBuffaloData.recipes(output);
         WillowWellData.recipes(output);
         HayMakingData.recipes(output);
         PackGrazingData.recipes(output);
@@ -1628,7 +1629,9 @@ public final class ModRecipeProvider extends RecipeProvider {
         // it's HarvestCraft's own Butter, so there's only one kind of butter in the game.
         RecipeOutput foodCore = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE));
         RecipeOutput noFoodCore = output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE)));
-        Ingredient milk = Ingredient.of(Dairy.DAIRY_MILK);
+        // Buffalo milk is richer, and churns into more (see ShellfishBuffaloData).
+        Ingredient milk = DifferenceIngredient.of(Ingredient.of(Dairy.DAIRY_MILK),
+                Ingredient.of(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.BUFFALO_MILK));
         // Each bucket leaves two bottles of buttermilk behind in the churn.
         noFoodCore.accept(ReikosFarming.id("churning/butter"),
                 new ChurningRecipe(milk, new ItemStack(Dairy.BUTTER.get(), 2), ChurningRecipe.DEFAULT_CHURNS, BUTTERMILK_PER_BUCKET), null);
@@ -3871,7 +3874,7 @@ public final class ModRecipeProvider extends RecipeProvider {
     }
 
     /** Bottles of buttermilk a bucket of milk leaves in the Butter Churn. */
-    private static final int BUTTERMILK_PER_BUCKET = 2;
+    static final int BUTTERMILK_PER_BUCKET = 2;
     /** Ticks bottles of milk take to culture into yogurt with a spoonful kept back from the last batch, kefir, or sour cream. */
     private static final int CULTURED_TIME = 1200;
     /** Ticks warm milk takes to turn into yogurt with nothing to start it. */

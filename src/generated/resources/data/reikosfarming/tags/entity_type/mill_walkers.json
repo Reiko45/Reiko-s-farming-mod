@@ -2,6 +2,7 @@
   "values": [
     "minecraft:donkey",
     "minecraft:mule",
-    "minecraft:horse"
+    "minecraft:horse",
+    "reikosfarming:water_buffalo"
   ]
 }

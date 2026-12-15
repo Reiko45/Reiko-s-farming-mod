@@ -149,6 +149,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         io.github.reiko45.reikosfarming.goose.Geese.GOODS.forEach(item -> basicItem(item.get()));
         // Quail: a spawn egg, and the Live Quail, eggs and dishes all flat.
         spawnEggItem(io.github.reiko45.reikosfarming.quail.Quails.SPAWN_EGG.get());
+        spawnEggItem(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.SPAWN_EGG.get());
         io.github.reiko45.reikosfarming.quail.Quails.GOODS.forEach(item -> basicItem(item.get()));
         // Butterflies and fireflies: spawn eggs, the Bug Net held like a tool, and the caught insects flat (the Firefly Jar's item
         // model, flat too, comes with its block's).

@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:smokehouse",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "reikosfarming:shucked_oyster"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:smoked_oyster"
+  }
+}

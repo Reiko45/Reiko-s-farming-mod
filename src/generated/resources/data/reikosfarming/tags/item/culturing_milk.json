@@ -5,6 +5,7 @@
     {
       "id": "pamhc2foodcore:freshmilkitem",
       "required": false
-    }
+    },
+    "reikosfarming:buffalo_milk_bottle"
   ]
 }

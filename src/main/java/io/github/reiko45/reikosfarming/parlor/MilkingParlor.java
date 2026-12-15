@@ -4,6 +4,8 @@ import com.mojang.serialization.Codec;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.breed.Breeds;
+import io.github.reiko45.reikosfarming.buffalo.WaterBuffaloEntity;
+import io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.dairy.GoatMilking;
@@ -75,7 +77,7 @@ public final class MilkingParlor {
             ModRegistries.ATTACHMENT_TYPES.register("cow_milk_back",
                     () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG, time -> time != 0L).build());
 
-    /** The animals a Milking Machine milks: cows, mooshrooms and goats. Packs can add other mods' cows. */
+    /** The animals a Milking Machine milks: cows, mooshrooms, goats and water buffalo. Packs can add other mods' cows. */
     public static final TagKey<EntityType<?>> MILKS = TagKey.create(Registries.ENTITY_TYPE, ReikosFarming.id("milking_machine_milks"));
 
     /** Bottles of milk a bucket's worth fills, and pours from. */
@@ -156,15 +158,18 @@ public final class MilkingParlor {
 
     /**
      * The milk {@code animal} gives into a bucket ({@code bottles} 0) or into {@code bottles} glass bottles (at most
-     * {@value #BOTTLES_PER_BUCKET}): goat milk from a goat, milk from the rest; silver or gold when it's happy.
+     * {@value #BOTTLES_PER_BUCKET}): goat milk from a goat, buffalo milk from a water buffalo, milk from the rest; silver or
+     * gold when it's happy.
      */
     public static ItemStack milkFrom(Animal animal, int bottles) {
         boolean goat = animal instanceof Goat;
+        boolean buffalo = animal instanceof WaterBuffaloEntity;
         ItemStack milk;
         if (bottles <= 0) {
-            milk = new ItemStack(goat ? Dairy.GOAT_MILK_BUCKET.get() : Items.MILK_BUCKET);
+            milk = goat ? new ItemStack(Dairy.GOAT_MILK_BUCKET.get()) : WaterBuffaloes.milkBucketFor(animal);
         } else {
-            milk = new ItemStack(goat ? GOAT_MILK_BOTTLE.get() : MILK_BOTTLE.get(), Math.min(bottles, BOTTLES_PER_BUCKET));
+            Item bottle = goat ? GOAT_MILK_BOTTLE.get() : buffalo ? WaterBuffaloes.BUFFALO_MILK_BOTTLE.get() : MILK_BOTTLE.get();
+            milk = new ItemStack(bottle, Math.min(bottles, BOTTLES_PER_BUCKET));
         }
         return AnimalCare.milkFrom(animal, milk);
     }

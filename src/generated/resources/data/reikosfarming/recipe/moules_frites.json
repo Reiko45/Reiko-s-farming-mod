@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:cooked_mussels"
+    },
+    {
+      "item": "reikosfarming:cooked_mussels"
+    },
+    {
+      "tag": "reikosfarming:fries"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:moules_frites"
+  }
+}

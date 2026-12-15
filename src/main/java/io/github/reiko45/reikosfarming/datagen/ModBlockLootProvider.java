@@ -151,6 +151,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         teaHouse();
         candyAndHarvestDecor();
         willowAndWells();
+        shellfishAndBuffalo();
         leatherAndStones();
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
@@ -729,6 +730,37 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
      * and an Egg Basket its eggs and how fresh they are; the hamper spills its contents (see its onRemove). The well's parts drop
      * themselves; the water in a pump or trough is lost.
      */
+    /**
+     * A Shellfish Raft drops itself, and what's on its lines: a ripe crop of oysters or mussels, or the one it was seeded with.
+     * A Paddy Field drops mud, and the Cheese Kettle drops itself.
+     */
+    private void shellfishAndBuffalo() {
+        Block raft = io.github.reiko45.reikosfarming.shellfish.Shellfish.SHELLFISH_RAFT.get();
+        LootTable.Builder raftLoot = LootTable.lootTable().withPool(applyExplosionCondition(raft, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(raft))));
+        for (var kind : io.github.reiko45.reikosfarming.shellfish.RaftKind.values()) {
+            if (kind == io.github.reiko45.reikosfarming.shellfish.RaftKind.EMPTY) {
+                continue;
+            }
+            int extra = kind == io.github.reiko45.reikosfarming.shellfish.RaftKind.MUSSEL ? 1 : 0;
+            raftLoot.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                    .add(LootItem.lootTableItem(kind.shellfish())
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(
+                                    io.github.reiko45.reikosfarming.shellfish.Shellfish.MIN_HARVEST + extra,
+                                    io.github.reiko45.reikosfarming.shellfish.Shellfish.MAX_HARVEST + extra))
+                                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(raft)
+                                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(
+                                                    io.github.reiko45.reikosfarming.shellfish.ShellfishRaftBlock.STAGE,
+                                                    io.github.reiko45.reikosfarming.shellfish.ShellfishRaftBlock.RIPE)))))
+                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(raft)
+                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(
+                                    io.github.reiko45.reikosfarming.shellfish.ShellfishRaftBlock.KIND, kind))));
+        }
+        add(raft, raftLoot);
+        dropOther(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.PADDY_FIELD.get(), Blocks.MUD);
+        dropSelf(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.CHEESE_KETTLE.get());
+    }
+
     private void willowAndWells() {
         Block stool = io.github.reiko45.reikosfarming.basketry.Basketry.WILLOW_STOOL.get();
         add(stool, LootTable.lootTable()

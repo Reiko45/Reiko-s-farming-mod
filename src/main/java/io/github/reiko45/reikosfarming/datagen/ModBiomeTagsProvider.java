@@ -40,6 +40,15 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // Wild carp live in rivers and swamps; wild trout in rivers (frozen ones too) and the lakes of taigas.
         tag(FishFarming.SPAWNS_CARP).addTag(BiomeTags.IS_RIVER).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
         tag(FishFarming.SPAWNS_TROUT).addTag(BiomeTags.IS_RIVER).addTag(BiomeTags.IS_TAIGA);
+        // Water buffalo wallow in swamps and mangroves, and graze the wet edges of jungles.
+        tag(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.SPAWNS_IN).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.SPARSE_JUNGLE);
+        // Shellfish grow in salt water: the sea, beaches and shores, and mangroves. Oysters like it warm, mussels cold.
+        tag(io.github.reiko45.reikosfarming.shellfish.Shellfish.SALT_WATER).addTag(BiomeTags.IS_OCEAN).addTag(BiomeTags.IS_BEACH)
+                .add(Biomes.MANGROVE_SWAMP, Biomes.STONY_SHORE);
+        tag(io.github.reiko45.reikosfarming.shellfish.Shellfish.WARM_SEAS).add(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN,
+                Biomes.DEEP_LUKEWARM_OCEAN, Biomes.MANGROVE_SWAMP);
+        tag(io.github.reiko45.reikosfarming.shellfish.Shellfish.COLD_SEAS).add(Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN,
+                Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN, Biomes.SNOWY_BEACH);
         // Farm Dogs live wild in open grassland, where farms are.
         tag(FarmDogs.SPAWNS_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW);
         // Ducks live by rivers and in swamps, and in the plains and woods round about.

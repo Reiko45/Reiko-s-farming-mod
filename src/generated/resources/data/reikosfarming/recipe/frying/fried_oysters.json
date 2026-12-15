@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:frying",
+  "category": "food",
+  "cookingtime": 120,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "reikosfarming:shucked_oyster"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:fried_oysters"
+  }
+}

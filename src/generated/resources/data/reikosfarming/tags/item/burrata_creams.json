@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:buffalo_milk_bucket",
+    {
+      "id": "#c:cream",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/cheese_kettle"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/cheese_kettle_milk"
+      },
+      "when": {
+        "look": "milk"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/cheese_kettle_curds"
+      },
+      "when": {
+        "look": "curds"
+      }
+    }
+  ]
+}

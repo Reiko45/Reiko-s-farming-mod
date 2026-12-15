@@ -2,6 +2,7 @@
   "values": [
     "reikosfarming:milk_bottle",
     "reikosfarming:goat_milk_bottle",
-    "#c:drinks/milk"
+    "#c:drinks/milk",
+    "reikosfarming:buffalo_milk_bottle"
   ]
 }

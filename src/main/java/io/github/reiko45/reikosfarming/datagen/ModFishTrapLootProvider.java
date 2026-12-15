@@ -28,10 +28,11 @@ public record ModFishTrapLootProvider(HolderLookup.Provider registries) implemen
         output.accept(FishTraps.WaterKind.POND.lootTable(), catches(crayfish, 40, carp, 20, Items.COD, 20, Items.SALMON, 20));
         output.accept(FishTraps.WaterKind.RIVER.lootTable(), catches(Items.SALMON, 35, crayfish, 30, trout, 20, Items.COD, 15));
         output.accept(FishTraps.WaterKind.SWAMP.lootTable(), catches(crayfish, 50, carp, 20, Items.SALMON, 15, Items.COD, 15));
-        output.accept(FishTraps.WaterKind.OCEAN.lootTable(), catches(Items.COD, 60, Items.SALMON, 25, Items.PUFFERFISH, 10,
-                Items.TROPICAL_FISH, 5));
+        // Mussels crawl into traps in the open sea, oysters in warm water.
+        output.accept(FishTraps.WaterKind.OCEAN.lootTable(), catches(Items.COD, 60, Items.SALMON, 25,
+                io.github.reiko45.reikosfarming.shellfish.Shellfish.MUSSEL.get(), 15, Items.PUFFERFISH, 10, Items.TROPICAL_FISH, 5));
         output.accept(FishTraps.WaterKind.WARM_OCEAN.lootTable(), catches(Items.TROPICAL_FISH, 45, Items.PUFFERFISH, 25, Items.COD, 20,
-                Items.SALMON, 10));
+                io.github.reiko45.reikosfarming.shellfish.Shellfish.OYSTER.get(), 15, Items.SALMON, 10));
     }
 
     /** One roll, picking one of the items by weight: {@code item, weight, item, weight, ...}. */
