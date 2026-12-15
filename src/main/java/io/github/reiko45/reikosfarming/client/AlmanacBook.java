@@ -355,6 +355,12 @@ public final class AlmanacBook {
         // Kiln, the other kiln.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.crop_rotation")) + 1, Component.translatable(KEY + "tools.soil_testing"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.charcoal")) + 1, Component.translatable(KEY + "tools.pottery"));
+        // Pack animals right after the Farm Wagon, the other way a donkey carries a load; the Mill Sweep right after the Water
+        // Wheel, the other way to turn a mill; rotational grazing right after the Feeding Trough.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_wagon")) + 1, Component.translatable(KEY + "tools.pack_animals"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_wheel")) + 1, Component.translatable(KEY + "tools.mill_sweep"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.feeding_trough")) + 1,
+                Component.translatable(KEY + "tools.rotational_grazing"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
