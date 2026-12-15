@@ -1,5 +1,7 @@
 {
   "values": [
+    "reikosfarming:straw_bale",
+    "reikosfarming:corn_shock",
     "#reikosfarming:hedges"
   ]
 }

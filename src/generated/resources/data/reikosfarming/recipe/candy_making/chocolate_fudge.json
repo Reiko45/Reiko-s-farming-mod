@@ -1,0 +1,26 @@
+{
+  "type": "reikosfarming:candy_making",
+  "ingredients": [
+    {
+      "tag": "reikosfarming:candy_sweeteners"
+    },
+    {
+      "tag": "reikosfarming:candy_sweeteners"
+    },
+    {
+      "tag": "reikosfarming:candy_butters"
+    },
+    {
+      "tag": "reikosfarming:candy_milk"
+    },
+    {
+      "tag": "reikosfarming:candy_chocolates"
+    }
+  ],
+  "look": "fudge",
+  "result": {
+    "count": 8,
+    "id": "reikosfarming:chocolate_fudge"
+  },
+  "temperature": 114
+}

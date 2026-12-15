@@ -1,0 +1,20 @@
+{
+  "type": "reikosfarming:candy_making",
+  "ingredients": [
+    {
+      "tag": "reikosfarming:candy_sweeteners"
+    },
+    {
+      "tag": "reikosfarming:candy_sweeteners"
+    },
+    {
+      "tag": "reikosfarming:candy_butters"
+    }
+  ],
+  "look": "toffee",
+  "result": {
+    "count": 6,
+    "id": "reikosfarming:toffee"
+  },
+  "temperature": 150
+}

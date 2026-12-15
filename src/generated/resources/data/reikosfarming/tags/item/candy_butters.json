@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:butter",
+    {
+      "id": "pamhc2foodcore:butteritem",
+      "required": false
+    }
+  ]
+}

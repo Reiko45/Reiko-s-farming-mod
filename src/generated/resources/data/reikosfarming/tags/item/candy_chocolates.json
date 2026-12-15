@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#reikosfarming:chocolates",
+    {
+      "id": "#c:chocolatebar",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#reikosfarming:quality_grains",
+    {
+      "id": "#c:crops/rice",
+      "required": false
+    }
+  ]
+}

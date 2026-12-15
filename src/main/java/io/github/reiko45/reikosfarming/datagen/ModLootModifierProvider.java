@@ -152,6 +152,8 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
                         LootTableIdCondition.builder(Blocks.FERN.getLootTable().location()),
                         LootTableIdCondition.builder(Blocks.LARGE_FERN.getLootTable().location())).build(),
                 InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
+        // Corn Stalks now and then from ripe corn, this mod's or HarvestCraft's (the modifier checks the crop).
+        add("corn_stalks", new io.github.reiko45.reikosfarming.harvestdecor.CornStalksModifier(new LootItemCondition[0]));
         // Heirloom seed saved from crops grown from it, after crop quality (which adds what Size and Flavor give). The modifier
         // checks for a heirloom crop itself.
         add("heirloom_seeds", new io.github.reiko45.reikosfarming.heirloom.HeirloomModifier(new LootItemCondition[0]));

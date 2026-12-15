@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T15:22:36.139188669	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-15T17:34:45.637023188	Tags for minecraft:block mod id reikosfarming
 73bae42133158f8d9f2238c767eeef34f9fdb39d data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
@@ -12,12 +12,12 @@ c6d531544106c3143238c23a0e9a493287f4fa2e data/minecraft/tags/block/flower_pots.j
 00137d81dec6f96dd4e4f7a7c07ecb111d877613 data/minecraft/tags/block/flowers.json
 99083122522174cd8eb5dcba9713fa3fffc6a728 data/minecraft/tags/block/impermeable.json
 f5d1b9ec20fb5e4bafc0ee35308e617ec6ead6d7 data/minecraft/tags/block/maintains_farmland.json
-31d6653b5e276c0848e82ba3e57afe101f2f7c02 data/minecraft/tags/block/mineable/axe.json
-e058d1efcd4c0fab4ba70973620313cbeb9cc36c data/minecraft/tags/block/mineable/hoe.json
-e25c466c9aa55e4a2ac8ae950c9617ee4eb1e95a data/minecraft/tags/block/mineable/pickaxe.json
+20a7589f98c529553781aed0b88d6faabc709c14 data/minecraft/tags/block/mineable/axe.json
+de78849a1862ad2b2103bc6c0a1c9477d52b922f data/minecraft/tags/block/mineable/hoe.json
+ec9c22ac1244cf2bb58ffa66f25e14d018aeaa53 data/minecraft/tags/block/mineable/pickaxe.json
 959e3cf2e8dc3128fc76edd34a9d8dba555ed34b data/minecraft/tags/block/mineable/shovel.json
 634e6a4856faf5b7da37737d6f4e9e44f13c4e59 data/minecraft/tags/block/small_flowers.json
-3ec91c741544188d7fe575def2b01a77eb01f519 data/minecraft/tags/block/sword_efficient.json
+8f1857339bb00be28d09328a118357b2360cf2b3 data/minecraft/tags/block/sword_efficient.json
 98254f9925dd967076f5f195476e2c01a09294b1 data/minecraft/tags/block/wooden_fences.json
 e4cc7384562842e67b4f718daab617776e5ed7b3 data/neoforge/tags/block/villager_farmlands.json
 5587726b4bda4801dadc3ab129ef742a6bd91827 data/reikosfarming/tags/block/acid_loving_crops.json
@@ -26,6 +26,8 @@ e4cc7384562842e67b4f718daab617776e5ed7b3 data/neoforge/tags/block/villager_farml
 aa3f45a2b63092c7414f468979a4e4080571be8b data/reikosfarming/tags/block/baler_cuts.json
 339596a787046ed7048fcd3d64ba12874d7d0ded data/reikosfarming/tags/block/brew_kettle_heat_sources.json
 59fd0711fc6a145e5f646941d129afeb58204021 data/reikosfarming/tags/block/butterfly_flowers.json
+1bed270f9f0b8cb63e565d399339db7da056535a data/reikosfarming/tags/block/candy_coolers.json
+7d875007e7e6f39e955326104d70b46b194c6e38 data/reikosfarming/tags/block/candy_heat_sources.json
 ac984eb25956af91bcf08484455145f331b971a0 data/reikosfarming/tags/block/cask_warmers.json
 69147b7832d0c84ae65d8fccd801f8e14c16f929 data/reikosfarming/tags/block/cellar_heat_sources.json
 79dbed4fa7fc5919a3eda7819b43d3b0f7b016ac data/reikosfarming/tags/block/cellar_walls.json
@@ -33,6 +35,7 @@ ac984eb25956af91bcf08484455145f331b971a0 data/reikosfarming/tags/block/cask_warm
 b48ac09ccfa946bb95260b963ed71ccc6b0be140 data/reikosfarming/tags/block/cold_frame_plants.json
 1361bf5aad5f3320cfeebdeea7cc4f14a513f4b1 data/reikosfarming/tags/block/combine_crops.json
 0dcd9c3bbcdfbcced1f469c537ee0e8609a78dde data/reikosfarming/tags/block/coppice_stools.json
+3e19770e72a983efc25419e290f56bae1c330fed data/reikosfarming/tags/block/corn_stalk_crops.json
 a800a24634163a0c6335901ec64b0d4d0d88bc99 data/reikosfarming/tags/block/disease_prone.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/block/drinkware_tables.json
 79c5d63d38542998c0e9f817ba2b8ffc6da0cd05 data/reikosfarming/tags/block/drying_heat_sources.json

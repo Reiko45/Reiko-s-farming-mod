@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:corn_stalks"
+    },
+    {
+      "item": "reikosfarming:corn_stalks"
+    },
+    {
+      "item": "reikosfarming:corn_stalks"
+    },
+    {
+      "item": "reikosfarming:corn_stalks"
+    },
+    {
+      "item": "reikosfarming:corn_stalks"
+    },
+    {
+      "item": "reikosfarming:corn_stalks"
+    },
+    {
+      "tag": "c:strings"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:corn_shock"
+  }
+}

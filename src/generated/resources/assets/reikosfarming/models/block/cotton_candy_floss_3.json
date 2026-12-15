@@ -1,0 +1,46 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#floss",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#floss",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#floss",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#floss",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#floss",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#floss",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        3,
+        4,
+        3
+      ],
+      "to": [
+        13,
+        9.5,
+        13
+      ]
+    }
+  ],
+  "textures": {
+    "floss": "minecraft:block/white_wool",
+    "particle": "minecraft:block/white_wool"
+  }
+}

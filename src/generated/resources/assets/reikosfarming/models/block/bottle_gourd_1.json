@@ -1,0 +1,214 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#gourd",
+          "uv": [
+            8.0,
+            0.0,
+            14.0,
+            6.0
+          ]
+        },
+        "east": {
+          "texture": "#gourd",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#gourd",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#gourd",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#gourd",
+          "uv": [
+            8.0,
+            0.0,
+            14.0,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#gourd",
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            4.0
+          ]
+        }
+      },
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        4,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#gourd",
+          "uv": [
+            8.0,
+            8.0,
+            11.0,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#gourd",
+          "uv": [
+            0.0,
+            8.0,
+            3.0,
+            12.0
+          ]
+        },
+        "north": {
+          "texture": "#gourd",
+          "uv": [
+            0.0,
+            8.0,
+            3.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#gourd",
+          "uv": [
+            0.0,
+            8.0,
+            3.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#gourd",
+          "uv": [
+            8.0,
+            8.0,
+            11.0,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#gourd",
+          "uv": [
+            0.0,
+            8.0,
+            3.0,
+            12.0
+          ]
+        }
+      },
+      "from": [
+        6.5,
+        4,
+        6.5
+      ],
+      "to": [
+        9.5,
+        8,
+        9.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#gourd",
+          "uv": [
+            15.0,
+            8.0,
+            16.0,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#gourd",
+          "uv": [
+            14.0,
+            8.0,
+            15.0,
+            9.0
+          ]
+        },
+        "north": {
+          "texture": "#gourd",
+          "uv": [
+            14.0,
+            8.0,
+            15.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#gourd",
+          "uv": [
+            14.0,
+            8.0,
+            15.0,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#gourd",
+          "uv": [
+            15.0,
+            8.0,
+            16.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#gourd",
+          "uv": [
+            14.0,
+            8.0,
+            15.0,
+            9.0
+          ]
+        }
+      },
+      "from": [
+        7.5,
+        8,
+        7.5
+      ],
+      "to": [
+        8.5,
+        9,
+        8.5
+      ]
+    }
+  ],
+  "textures": {
+    "gourd": "reikosfarming:block/bottle_gourd",
+    "particle": "reikosfarming:block/bottle_gourd"
+  }
+}

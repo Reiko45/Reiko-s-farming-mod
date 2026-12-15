@@ -1,0 +1,17 @@
+{
+  "type": "reikosfarming:candy_making",
+  "ingredients": [
+    {
+      "tag": "reikosfarming:maple_syrups"
+    },
+    {
+      "tag": "reikosfarming:maple_syrups"
+    }
+  ],
+  "look": "maple_candy",
+  "result": {
+    "count": 6,
+    "id": "reikosfarming:maple_candy"
+  },
+  "temperature": 112
+}

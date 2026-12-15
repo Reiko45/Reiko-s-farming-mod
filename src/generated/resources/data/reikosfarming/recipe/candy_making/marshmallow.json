@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "pamhc2foodcore"
+      }
+    }
+  ],
+  "type": "reikosfarming:candy_making",
+  "ingredients": [
+    {
+      "tag": "reikosfarming:candy_sweeteners"
+    },
+    {
+      "tag": "reikosfarming:candy_sweeteners"
+    },
+    {
+      "tag": "reikosfarming:baking_honeys"
+    },
+    {
+      "tag": "c:eggs"
+    }
+  ],
+  "look": "marshmallow",
+  "result": {
+    "count": 12,
+    "id": "reikosfarming:marshmallow"
+  },
+  "temperature": 121
+}

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:marshmallow",
+    {
+      "id": "pamhc2foodcore:marshmellowsitem",
+      "required": false
+    }
+  ]
+}

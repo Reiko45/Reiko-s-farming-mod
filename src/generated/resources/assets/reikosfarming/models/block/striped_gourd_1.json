@@ -1,0 +1,146 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#gourd",
+          "uv": [
+            8.0,
+            0.0,
+            13.0,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#gourd",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            7.0
+          ]
+        },
+        "north": {
+          "texture": "#gourd",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#gourd",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": "#gourd",
+          "uv": [
+            8.0,
+            0.0,
+            13.0,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#gourd",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            7.0
+          ]
+        }
+      },
+      "from": [
+        5.5,
+        0,
+        5.5
+      ],
+      "to": [
+        10.5,
+        7,
+        10.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#gourd",
+          "uv": [
+            15.0,
+            8.0,
+            16.0,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#gourd",
+          "uv": [
+            14.0,
+            8.0,
+            15.0,
+            9.5
+          ]
+        },
+        "north": {
+          "texture": "#gourd",
+          "uv": [
+            14.0,
+            8.0,
+            15.0,
+            9.5
+          ]
+        },
+        "south": {
+          "texture": "#gourd",
+          "uv": [
+            14.0,
+            8.0,
+            15.0,
+            9.5
+          ]
+        },
+        "up": {
+          "texture": "#gourd",
+          "uv": [
+            15.0,
+            8.0,
+            16.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#gourd",
+          "uv": [
+            14.0,
+            8.0,
+            15.0,
+            9.5
+          ]
+        }
+      },
+      "from": [
+        7.5,
+        7,
+        7.5
+      ],
+      "to": [
+        8.5,
+        8.5,
+        8.5
+      ]
+    }
+  ],
+  "textures": {
+    "gourd": "reikosfarming:block/striped_gourd",
+    "particle": "reikosfarming:block/striped_gourd"
+  }
+}
