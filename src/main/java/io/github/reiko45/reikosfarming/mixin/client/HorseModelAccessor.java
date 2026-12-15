@@ -10,4 +10,8 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface HorseModelAccessor {
     @Accessor("body")
     ModelPart reikosfarming$getBody();
+
+    /** The neck and head, for the Harness layer's collar. */
+    @Accessor("headParts")
+    ModelPart reikosfarming$getHeadParts();
 }

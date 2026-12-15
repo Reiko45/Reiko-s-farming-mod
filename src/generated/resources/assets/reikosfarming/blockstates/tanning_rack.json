@@ -1,0 +1,109 @@
+{
+  "variants": {
+    "facing=east,hide=leather": {
+      "model": "reikosfarming:block/tanning_rack_leather",
+      "y": 90
+    },
+    "facing=east,hide=none": {
+      "model": "reikosfarming:block/tanning_rack",
+      "y": 90
+    },
+    "facing=east,hide=pelt": {
+      "model": "reikosfarming:block/tanning_rack_pelt",
+      "y": 90
+    },
+    "facing=east,hide=raw": {
+      "model": "reikosfarming:block/tanning_rack_raw",
+      "y": 90
+    },
+    "facing=east,hide=rug": {
+      "model": "reikosfarming:block/tanning_rack_rug",
+      "y": 90
+    },
+    "facing=east,hide=scraped": {
+      "model": "reikosfarming:block/tanning_rack_scraped",
+      "y": 90
+    },
+    "facing=east,hide=tanned": {
+      "model": "reikosfarming:block/tanning_rack_tanned",
+      "y": 90
+    },
+    "facing=north,hide=leather": {
+      "model": "reikosfarming:block/tanning_rack_leather"
+    },
+    "facing=north,hide=none": {
+      "model": "reikosfarming:block/tanning_rack"
+    },
+    "facing=north,hide=pelt": {
+      "model": "reikosfarming:block/tanning_rack_pelt"
+    },
+    "facing=north,hide=raw": {
+      "model": "reikosfarming:block/tanning_rack_raw"
+    },
+    "facing=north,hide=rug": {
+      "model": "reikosfarming:block/tanning_rack_rug"
+    },
+    "facing=north,hide=scraped": {
+      "model": "reikosfarming:block/tanning_rack_scraped"
+    },
+    "facing=north,hide=tanned": {
+      "model": "reikosfarming:block/tanning_rack_tanned"
+    },
+    "facing=south,hide=leather": {
+      "model": "reikosfarming:block/tanning_rack_leather",
+      "y": 180
+    },
+    "facing=south,hide=none": {
+      "model": "reikosfarming:block/tanning_rack",
+      "y": 180
+    },
+    "facing=south,hide=pelt": {
+      "model": "reikosfarming:block/tanning_rack_pelt",
+      "y": 180
+    },
+    "facing=south,hide=raw": {
+      "model": "reikosfarming:block/tanning_rack_raw",
+      "y": 180
+    },
+    "facing=south,hide=rug": {
+      "model": "reikosfarming:block/tanning_rack_rug",
+      "y": 180
+    },
+    "facing=south,hide=scraped": {
+      "model": "reikosfarming:block/tanning_rack_scraped",
+      "y": 180
+    },
+    "facing=south,hide=tanned": {
+      "model": "reikosfarming:block/tanning_rack_tanned",
+      "y": 180
+    },
+    "facing=west,hide=leather": {
+      "model": "reikosfarming:block/tanning_rack_leather",
+      "y": 270
+    },
+    "facing=west,hide=none": {
+      "model": "reikosfarming:block/tanning_rack",
+      "y": 270
+    },
+    "facing=west,hide=pelt": {
+      "model": "reikosfarming:block/tanning_rack_pelt",
+      "y": 270
+    },
+    "facing=west,hide=raw": {
+      "model": "reikosfarming:block/tanning_rack_raw",
+      "y": 270
+    },
+    "facing=west,hide=rug": {
+      "model": "reikosfarming:block/tanning_rack_rug",
+      "y": 270
+    },
+    "facing=west,hide=scraped": {
+      "model": "reikosfarming:block/tanning_rack_scraped",
+      "y": 270
+    },
+    "facing=west,hide=tanned": {
+      "model": "reikosfarming:block/tanning_rack_tanned",
+      "y": 270
+    }
+  }
+}

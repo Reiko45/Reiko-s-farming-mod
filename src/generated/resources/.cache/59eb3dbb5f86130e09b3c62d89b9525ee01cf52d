@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T18:07:43.398464186	Loot Tables
+// 1.21.1	2026-12-15T18:53:06.569341768	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -129,6 +129,11 @@ d199669f98ce527f71b5ac416c7fc3a8dfd9bea3 data/reikosfarming/loot_table/blocks/fa
 d863a3d28dfcf024472a230afb98e1c5b0d743af data/reikosfarming/loot_table/blocks/feeding_trough.json
 b235fd262b5e9df5552b40c95c89c903626b38cc data/reikosfarming/loot_table/blocks/fermentation_crock.json
 bfc114b3a7af9470df10e94d9ea4b15c73fcc566 data/reikosfarming/loot_table/blocks/fertilized_farmland.json
+56c25a435e2fa278862e7935cb90fd16c08574c0 data/reikosfarming/loot_table/blocks/field_stones.json
+5a61371e40b94cb17bacb2ad9abe33dfea5b1812 data/reikosfarming/loot_table/blocks/fieldstone.json
+76ea423e47ef166aeb39bea8896e97907de539b6 data/reikosfarming/loot_table/blocks/fieldstone_slab.json
+c3f4e5ed43308be3c963816c048ac1ea47899239 data/reikosfarming/loot_table/blocks/fieldstone_stairs.json
+1b991fe5947e2e26112243385cc9272eebe082a9 data/reikosfarming/loot_table/blocks/fieldstone_wall.json
 ea69727561c5a60d68fce0d815ab19595ad8c094 data/reikosfarming/loot_table/blocks/firefly_jar.json
 8ef76dc0959c6d7ac298ef722f6b4206ddfc0eec data/reikosfarming/loot_table/blocks/fireweed.json
 57fa48f4ef22b20462093a72d0b8875b7d215eab data/reikosfarming/loot_table/blocks/firewood_pile.json
@@ -160,6 +165,7 @@ f98bf960cd6490fc71a744fde921bd66e2cb03c4 data/reikosfarming/loot_table/blocks/ha
 f71e9e08850b2b3d79140b2c32e50ebf1d507048 data/reikosfarming/loot_table/blocks/hay_row.json
 7412766d0929c255f5639a4e492ff9489b94bfae data/reikosfarming/loot_table/blocks/heather.json
 4f409ad463fdd2aebf23a5e7f1ba86d2aaf28915 data/reikosfarming/loot_table/blocks/hemp_crop.json
+571b8c3faa04c533b3b29c8265034f20040d624b data/reikosfarming/loot_table/blocks/hide_rug.json
 a27bff7a4cff193c5f1a38b8c3ab7eb1fe59b6c9 data/reikosfarming/loot_table/blocks/honey_cake.json
 5be7c028d80d81ba7d8e43f4755527438b3fc81b data/reikosfarming/loot_table/blocks/horse_stall.json
 dae788db037898d4d736ae7f56cb3ee9ae0670f5 data/reikosfarming/loot_table/blocks/hot_pepper_pizza.json
@@ -293,6 +299,8 @@ b18101d4ad6425ee268dbc5e811c2f328594d7b5 data/reikosfarming/loot_table/blocks/st
 2231c1edca0644078e4cec97e9730b75dc4c13f7 data/reikosfarming/loot_table/blocks/sunflower_crop.json
 55db5ca8a2a0ed44093c097b8bb81652a5e3cd89 data/reikosfarming/loot_table/blocks/sunroot_crop.json
 e0179ce4b0e290af1be2cb675210c290d284b7bd data/reikosfarming/loot_table/blocks/sweet_pea_crop.json
+3cf9a4d1a935b3ca1c83d066ae8c2b493bf189af data/reikosfarming/loot_table/blocks/tanning_rack.json
+8ee8d2416164e5fdab20b634696ff434a57225c2 data/reikosfarming/loot_table/blocks/tanning_vat.json
 3cf03efb4242dda1ec7531a1fd5eac22f4697b09 data/reikosfarming/loot_table/blocks/tea_bush.json
 b02c4c6b6dbd6c6e3bfb492a8790a948f883772b data/reikosfarming/loot_table/blocks/tea_kettle.json
 fdfa2a14fd555d56c7790e60f3692e61d87e9180 data/reikosfarming/loot_table/blocks/teapot.json

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_field_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:field_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:fieldstone"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_field_stone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:fieldstone"
+    ]
+  }
+}

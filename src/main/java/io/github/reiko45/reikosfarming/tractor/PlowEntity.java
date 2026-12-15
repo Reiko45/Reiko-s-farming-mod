@@ -70,6 +70,8 @@ public class PlowEntity extends AttachmentEntity {
         level.gameEvent(GameEvent.BLOCK_CHANGE, ground, GameEvent.Context.of(driver, farmland));
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, soil), ground.getX() + 0.5, ground.getY() + 1.0,
                 ground.getZ() + 0.5, 3, 0.3, 0.05, 0.3, 0.0);
+        // Breaking new ground turns up stones now and then.
+        io.github.reiko45.reikosfarming.fieldstone.StonyGround.turnUp(level, ground, random);
         return true;
     }
 
