@@ -355,6 +355,10 @@ public final class AlmanacBook {
         // Kiln, the other kiln.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.crop_rotation")) + 1, Component.translatable(KEY + "tools.soil_testing"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.charcoal")) + 1, Component.translatable(KEY + "tools.pottery"));
+        // Willow and basketry right after pottery, another craft from what the farm grows; wells right after the Water Tower,
+        // which a pump can fill.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.pottery")) + 1, Component.translatable(KEY + "tools.basketry"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_tower")) + 1, Component.translatable(KEY + "tools.wells"));
         // The Mower and Tedder right before the Hay Baler: they make the hay it bales.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hay_baler")), Component.translatable(KEY + "tools.mower_tedder"));
         // Pack animals right after the Farm Wagon, the other way a donkey carries a load; the Mill Sweep right after the Water

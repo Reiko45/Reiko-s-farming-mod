@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": {
+      "item": "minecraft:wheat"
+    },
+    "W": {
+      "item": "reikosfarming:willow_withy"
+    }
+  },
+  "pattern": [
+    "W W",
+    "WHW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:egg_basket"
+  }
+}

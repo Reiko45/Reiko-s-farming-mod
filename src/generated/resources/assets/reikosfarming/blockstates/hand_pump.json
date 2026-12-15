@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,pumping=false": {
+      "model": "reikosfarming:block/hand_pump",
+      "y": 90
+    },
+    "facing=east,pumping=true": {
+      "model": "reikosfarming:block/hand_pump_pumping",
+      "y": 90
+    },
+    "facing=north,pumping=false": {
+      "model": "reikosfarming:block/hand_pump"
+    },
+    "facing=north,pumping=true": {
+      "model": "reikosfarming:block/hand_pump_pumping"
+    },
+    "facing=south,pumping=false": {
+      "model": "reikosfarming:block/hand_pump",
+      "y": 180
+    },
+    "facing=south,pumping=true": {
+      "model": "reikosfarming:block/hand_pump_pumping",
+      "y": 180
+    },
+    "facing=west,pumping=false": {
+      "model": "reikosfarming:block/hand_pump",
+      "y": 270
+    },
+    "facing=west,pumping=true": {
+      "model": "reikosfarming:block/hand_pump_pumping",
+      "y": 270
+    }
+  }
+}

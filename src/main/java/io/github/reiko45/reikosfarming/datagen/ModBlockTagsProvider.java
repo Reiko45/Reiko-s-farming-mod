@@ -115,6 +115,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         InsectHeirloomData.blocks(this::tag);
         SmithyCombineData.blocks(this::tag);
         PotterySoilData.blocks(this::tag);
+        WillowWellData.blocks(this::tag);
         HayMakingData.blocks(this::tag);
         PackGrazingData.blocks(this::tag);
         // The hybrid crops are ordinary crops, so everything that works on #minecraft:crops works on

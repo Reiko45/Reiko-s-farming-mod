@@ -112,11 +112,12 @@ public final class IrrigationNetwork {
     }
 
     /**
-     * Sprinklers, Hydroponic Trays, Kitchen Sinks and Wash Tubs take water from pipes and never give any back, so the pipes
-     * don't count them as tanks (a tray's water stays in the tray).
+     * Sprinklers, Hydroponic Trays, Kitchen Sinks, Wash Tubs and Water Troughs take water from pipes and never give any back, so
+     * the pipes don't count them as tanks (a tray's water stays in the tray, and a trough's is for the animals).
      */
     private static boolean drinksFromPipes(BlockState state) {
-        return state.getBlock() instanceof SprinklerBlock || state.getBlock() instanceof HydroponicTrayBlock || Greywater.isWashing(state);
+        return state.getBlock() instanceof SprinklerBlock || state.getBlock() instanceof HydroponicTrayBlock || Greywater.isWashing(state)
+                || state.getBlock() instanceof io.github.reiko45.reikosfarming.well.WaterTroughBlock;
     }
 
     /** How many tanks the pipe at {@code pipe} reaches, and how much water, Compost Tea and greywater they hold in all, in mB. */

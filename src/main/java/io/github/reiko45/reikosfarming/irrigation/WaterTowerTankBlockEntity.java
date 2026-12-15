@@ -1,7 +1,6 @@
 package io.github.reiko45.reikosfarming.irrigation;
 
 import io.github.reiko45.reikosfarming.Config;
-import io.github.reiko45.reikosfarming.block.RainCollectorBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -87,8 +86,8 @@ public class WaterTowerTankBlockEntity extends BlockEntity {
     }
 
     /**
-     * Draws the water Rain Collectors have caught into the tower, through any Irrigation Pipe joined to this block, up to
-     * {@value #PIPE_INFLOW} mB. Other tanks at the end of the pipes keep their water.
+     * Draws the water Rain Collectors have caught and Hand Pumps have lifted into the tower, through any Irrigation Pipe joined to
+     * this block, up to {@value #PIPE_INFLOW} mB. Other tanks at the end of the pipes keep their water.
      */
     private void drawFromCollectors(Level level, BlockPos pos) {
         int wanted = PIPE_INFLOW;
@@ -100,17 +99,18 @@ public class WaterTowerTankBlockEntity extends BlockEntity {
                 continue;
             }
             for (IrrigationNetwork.Found found : IrrigationNetwork.findTanksAt(level, pipe, Config.IRRIGATION_PIPE_LENGTH.get())) {
-                if (!(level.getBlockEntity(found.pos()) instanceof RainCollectorBlockEntity collector) || collector.getWater() <= 0) {
+                // Rain Collectors and Hand Pumps (and Windpumps) are what the tower draws from.
+                if (!(level.getBlockEntity(found.pos()) instanceof PipedWaterSource source) || source.getWater() <= 0) {
                     continue;
                 }
                 if (tower == null) {
                     tower = WaterTower.at(level, pos);
                 }
-                int moved = tower.fill(Math.min(wanted, collector.getWater()), true);
+                int moved = tower.fill(Math.min(wanted, source.getWater()), true);
                 if (moved <= 0) {
                     return; // the tower's full
                 }
-                moved = collector.getTank().drain(moved, IFluidHandler.FluidAction.EXECUTE).getAmount();
+                moved = source.takeWater(moved, IFluidHandler.FluidAction.EXECUTE);
                 tower.fill(moved, false);
                 wanted -= moved;
                 if (wanted <= 0) {

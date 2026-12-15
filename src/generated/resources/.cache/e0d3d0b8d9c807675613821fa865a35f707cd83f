@@ -1,6 +1,6 @@
-// 1.21.1	2026-12-15T04:49:33.710787722	Data Maps
-f20fe8896c4986b01cc24cbeb7ee03dbbfd1be5b data/neoforge/data_maps/item/compostables.json
-f9b74e959b677243b4fea13a4f95578aa8ea7a6d data/neoforge/data_maps/item/furnace_fuels.json
+// 1.21.1	2026-12-15T17:28:19.601206619	Data Maps
+fb9572abc1a7f16bb8fb631716243b157a127963 data/neoforge/data_maps/item/compostables.json
+8ed7d256da6b560c33b338f4d8518805da468058 data/neoforge/data_maps/item/furnace_fuels.json
 539814c824bf90b7064f01e3232154e763c825b2 data/reikosfarming/data_maps/item/ages_into.json
 f03ac92d3f4d21f377c9fc13ec441bf870c9f65f data/reikosfarming/data_maps/item/alcohol.json
 95a49ef51972f92f257e73c5c6870d0bb6dee6e4 data/reikosfarming/data_maps/item/flower_color.json

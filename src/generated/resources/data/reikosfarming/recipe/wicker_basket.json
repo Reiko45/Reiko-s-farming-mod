@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "reikosfarming:willow_withy"
+    }
+  },
+  "pattern": [
+    "W W",
+    "W W",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:wicker_basket"
+  }
+}
