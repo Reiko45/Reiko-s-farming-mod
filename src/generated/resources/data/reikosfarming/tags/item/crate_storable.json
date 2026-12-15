@@ -169,6 +169,9 @@
     "reikosfarming:breadcrumbs",
     "reikosfarming:croutons",
     "reikosfarming:chickpea",
-    "reikosfarming:garlic"
+    "reikosfarming:garlic",
+    "reikosfarming:cotton_lint",
+    "reikosfarming:cotton_thread",
+    "reikosfarming:seed_screenings"
   ]
 }

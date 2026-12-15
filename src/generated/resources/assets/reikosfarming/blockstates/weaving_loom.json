@@ -60,6 +60,66 @@
       "model": "reikosfarming:block/weaving_loom_cotton3",
       "y": 270
     },
+    "cloth=denim,facing=east,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 90
+    },
+    "cloth=denim,facing=east,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_denim1",
+      "y": 90
+    },
+    "cloth=denim,facing=east,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_denim2",
+      "y": 90
+    },
+    "cloth=denim,facing=east,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_denim3",
+      "y": 90
+    },
+    "cloth=denim,facing=north,progress=0": {
+      "model": "reikosfarming:block/weaving_loom"
+    },
+    "cloth=denim,facing=north,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_denim1"
+    },
+    "cloth=denim,facing=north,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_denim2"
+    },
+    "cloth=denim,facing=north,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_denim3"
+    },
+    "cloth=denim,facing=south,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 180
+    },
+    "cloth=denim,facing=south,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_denim1",
+      "y": 180
+    },
+    "cloth=denim,facing=south,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_denim2",
+      "y": 180
+    },
+    "cloth=denim,facing=south,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_denim3",
+      "y": 180
+    },
+    "cloth=denim,facing=west,progress=0": {
+      "model": "reikosfarming:block/weaving_loom",
+      "y": 270
+    },
+    "cloth=denim,facing=west,progress=1": {
+      "model": "reikosfarming:block/weaving_loom_denim1",
+      "y": 270
+    },
+    "cloth=denim,facing=west,progress=2": {
+      "model": "reikosfarming:block/weaving_loom_denim2",
+      "y": 270
+    },
+    "cloth=denim,facing=west,progress=3": {
+      "model": "reikosfarming:block/weaving_loom_denim3",
+      "y": 270
+    },
     "cloth=linen,facing=east,progress=0": {
       "model": "reikosfarming:block/weaving_loom",
       "y": 90

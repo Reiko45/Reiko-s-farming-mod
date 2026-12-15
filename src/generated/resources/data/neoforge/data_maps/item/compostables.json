@@ -141,6 +141,9 @@
     "reikosfarming:cotton": {
       "chance": 0.65
     },
+    "reikosfarming:cotton_lint": {
+      "chance": 0.65
+    },
     "reikosfarming:cotton_seeds": {
       "chance": 0.3
     },
@@ -488,6 +491,9 @@
     },
     "reikosfarming:rye_flour": {
       "chance": 0.65
+    },
+    "reikosfarming:seed_screenings": {
+      "chance": 0.3
     },
     "reikosfarming:shiitake": {
       "chance": 0.65

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,filled=false": {
+      "model": "reikosfarming:block/seed_cleaner",
+      "y": 90
+    },
+    "facing=east,filled=true": {
+      "model": "reikosfarming:block/seed_cleaner_filled",
+      "y": 90
+    },
+    "facing=north,filled=false": {
+      "model": "reikosfarming:block/seed_cleaner"
+    },
+    "facing=north,filled=true": {
+      "model": "reikosfarming:block/seed_cleaner_filled"
+    },
+    "facing=south,filled=false": {
+      "model": "reikosfarming:block/seed_cleaner",
+      "y": 180
+    },
+    "facing=south,filled=true": {
+      "model": "reikosfarming:block/seed_cleaner_filled",
+      "y": 180
+    },
+    "facing=west,filled=false": {
+      "model": "reikosfarming:block/seed_cleaner",
+      "y": 270
+    },
+    "facing=west,filled=true": {
+      "model": "reikosfarming:block/seed_cleaner_filled",
+      "y": 270
+    }
+  }
+}

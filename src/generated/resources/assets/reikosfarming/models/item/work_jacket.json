@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reikosfarming:item/work_jacket",
+    "layer1": "reikosfarming:item/work_jacket_overlay"
+  }
+}

@@ -33,9 +33,11 @@ import net.minecraft.world.level.Level;
  * }</pre>
  *
  * <p>The loom checks the fiber it holds against these, so data packs can add more. They stay out of the recipe book.
- * Coloured fiber (dyed wool) weaves into cloth of its colour.
+ * Coloured fiber (dyed wool) weaves into cloth of its colour, unless the recipe says {@code "dyes_result": false}: Denim is woven
+ * from blue thread, and comes out Denim, not blue Denim.
  */
-public record WeavingRecipe(Ingredient ingredient, int count, int passes, ItemStack result) implements Recipe<SingleRecipeInput> {
+public record WeavingRecipe(Ingredient ingredient, int count, int passes, ItemStack result, boolean dyesResult)
+        implements Recipe<SingleRecipeInput> {
     /** Throws of the shuttle a recipe takes when its file doesn't say. */
     public static final int DEFAULT_PASSES = 4;
 
@@ -43,25 +45,35 @@ public record WeavingRecipe(Ingredient ingredient, int count, int passes, ItemSt
             Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(WeavingRecipe::ingredient),
             Codec.intRange(1, 64).optionalFieldOf("count", 1).forGetter(WeavingRecipe::count),
             Codec.intRange(1, 64).optionalFieldOf("passes", DEFAULT_PASSES).forGetter(WeavingRecipe::passes),
-            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(WeavingRecipe::result)
+            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(WeavingRecipe::result),
+            Codec.BOOL.optionalFieldOf("dyes_result", true).forGetter(WeavingRecipe::dyesResult)
     ).apply(instance, WeavingRecipe::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, WeavingRecipe> STREAM_CODEC = StreamCodec.composite(
             Ingredient.CONTENTS_STREAM_CODEC, WeavingRecipe::ingredient,
             ByteBufCodecs.VAR_INT, WeavingRecipe::count,
             ByteBufCodecs.VAR_INT, WeavingRecipe::passes,
             ItemStack.STREAM_CODEC, WeavingRecipe::result,
+            ByteBufCodecs.BOOL, WeavingRecipe::dyesResult,
             WeavingRecipe::new);
+
+    /** A recipe whose cloth takes the colour of dyed fiber. */
+    public WeavingRecipe(Ingredient ingredient, int count, int passes, ItemStack result) {
+        this(ingredient, count, passes, result, true);
+    }
 
     @Override
     public boolean matches(SingleRecipeInput input, Level level) {
         return ingredient.test(input.item());
     }
 
-    /** The result; coloured like what was woven if that had a colour and the result can take one (blue wool weaves blue cloth). */
+    /**
+     * The result; coloured like what was woven if that had a colour and the result can take one (blue wool weaves blue cloth), unless
+     * this recipe keeps its result's own colour.
+     */
     @Override
     public ItemStack assemble(SingleRecipeInput input, HolderLookup.Provider registries) {
         ItemStack made = result.copy();
-        DyeColor color = Dyeing.colorOf(input.item());
+        DyeColor color = dyesResult ? Dyeing.colorOf(input.item()) : null;
         return color != null && Dyeing.isDyeable(made) ? Dyeing.dyed(made, color) : made;
     }
 

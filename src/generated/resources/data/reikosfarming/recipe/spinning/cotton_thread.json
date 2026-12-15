@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:spinning",
+  "ingredient": {
+    "item": "reikosfarming:cotton_lint"
+  },
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:cotton_thread"
+  },
+  "spins": 3
+}
