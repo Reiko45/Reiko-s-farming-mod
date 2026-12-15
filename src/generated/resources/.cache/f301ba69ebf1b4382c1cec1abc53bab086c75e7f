@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T18:53:06.572099944	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-15T22:44:12.970013212	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -450,7 +450,7 @@ f38bb3187e3bfa7ff2d5f481552a7579f89f48d7 data/reikosfarming/tags/item/grocer_buy
 e3cc52ebc29dd77338bfad03396d569f485d88ce data/reikosfarming/tags/item/hangover_cures.json
 adb3bc566891401b52dffd88961f70dc455f6141 data/reikosfarming/tags/item/harvest_sack_produce.json
 c355652a37cce0c0ccb94b0aa63ddc5e72a97a60 data/reikosfarming/tags/item/hay_bales.json
-218bac52fecd089b8bad06c92b393ece330ec8ea data/reikosfarming/tags/item/hearth_fuels.json
+41dee96c37ed23a4fbb184687b1d06bd3b824298 data/reikosfarming/tags/item/hearth_fuels.json
 0bd624398a94ed0b3f263d0368577fea412f05e1 data/reikosfarming/tags/item/hedge_whips.json
 6c6e0f9cdd6bd2f07141c65bbab794123505c56f data/reikosfarming/tags/item/holiday_bakes/carnival.json
 e9863c471cdc1740fe8e7d9bf840f5a182efe491 data/reikosfarming/tags/item/holiday_bakes/christmas.json
@@ -570,7 +570,7 @@ df075ad58875b6fc8f8111c12f96062cea44bf6a data/reikosfarming/tags/item/shot_glass
 c9e4d0e9ee9c7b4a7157d2be19c967353762e942 data/reikosfarming/tags/item/silken_tofu.json
 f53fd416c9923eb939570c27a20596f8eb6fa4f6 data/reikosfarming/tags/item/silkworm_food.json
 f38bb3187e3bfa7ff2d5f481552a7579f89f48d7 data/reikosfarming/tags/item/silo_crops.json
-fb0310c0e8162ab03249ccc4cf9e4d2edbab3b8d data/reikosfarming/tags/item/smoker_fuel.json
+4758d034647e9ac18e0f7642bfb89d3294206df5 data/reikosfarming/tags/item/smoker_fuel.json
 ef1e837559135b55dccdbe00e5efe0da981d569e data/reikosfarming/tags/item/soju_bases.json
 a9dfea6bb3ae590598b1f86491144b708277c262 data/reikosfarming/tags/item/soju_flavors/apple.json
 4b0b11b5a695ef40d3d7254fe33164fa337157d6 data/reikosfarming/tags/item/soju_flavors/green_grape.json

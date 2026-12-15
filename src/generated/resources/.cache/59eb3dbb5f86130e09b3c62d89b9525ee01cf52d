@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T18:53:06.569341768	Loot Tables
+// 1.21.1	2026-12-15T22:44:12.963875192	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -366,5 +366,9 @@ b99d5a279cc3a31d928ef840b7c7d444f88426f1 data/reikosfarming/loot_table/gameplay/
 9d26156ba7193cbd723a66a85bf3f2a2f81d6ab5 data/reikosfarming/loot_table/gameplay/fish_trap/river.json
 433b0369040aea746158a02c955e3da622048d94 data/reikosfarming/loot_table/gameplay/fish_trap/swamp.json
 0ee25c853d48f5cf2cf39cb4ee082c89cf0fe082 data/reikosfarming/loot_table/gameplay/fish_trap/warm_ocean.json
+62570ac2b8f14b0af0cb0ad4725b2537909289a6 data/reikosfarming/loot_table/gameplay/hedge_cutter/brush.json
+6aeed0ca2091d9ae12423349a20731e9da01341d data/reikosfarming/loot_table/gameplay/hedge_cutter/greens.json
+96f67e0251765baaf997c82bd0e583dc2e7b33a5 data/reikosfarming/loot_table/gameplay/hedge_cutter/hedge.json
+c1e89b994d25b09449269ae7d2dad8e9c2b1edb1 data/reikosfarming/loot_table/gameplay/hedge_cutter/leaves.json
 904fe912401aafda7d0c879003efe22a22c6cba3 data/reikosfarming/loot_table/gameplay/seed_catalog/complete.json
 d97c5213d00238ccff027471d9ac91c225017a16 data/reikosfarming/loot_table/gameplay/seed_catalog/section.json

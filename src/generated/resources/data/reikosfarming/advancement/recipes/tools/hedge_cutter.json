@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_hedge_whip": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:hedge_whips"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_plow": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:plow"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:hedge_cutter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_plow",
+      "has_hedge_whip"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:hedge_cutter"
+    ]
+  }
+}

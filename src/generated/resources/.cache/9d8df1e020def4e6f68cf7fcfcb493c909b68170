@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T20:00:21.085018302	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-15T22:44:12.994123727	Tags for minecraft:block mod id reikosfarming
 73bae42133158f8d9f2238c767eeef34f9fdb39d data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
@@ -61,6 +61,8 @@ e19e6acebf1434e39bcc3c07be2516d6fa7cee35 data/reikosfarming/tags/block/gives_mar
 076d9cdcb118b04502844caffb328436e85dddc7 data/reikosfarming/tags/block/greenhouse_fruit.json
 99083122522174cd8eb5dcba9713fa3fffc6a728 data/reikosfarming/tags/block/greenhouse_glass.json
 b58fa4cf053446190444b16c43ae6a5091b5ce33 data/reikosfarming/tags/block/griddle_heat_sources.json
+73a9189c77b1bf661a7fdedbcb9d4b517a712ab6 data/reikosfarming/tags/block/hedge_cutter_brush.json
+d3ca59703f8fc471d9856b9b0c3f09eac8664b39 data/reikosfarming/tags/block/hedge_cutter_greens.json
 cdc5b8ebd346336754deceffda0f55a9ef4b28a4 data/reikosfarming/tags/block/hedges.json
 37c8db888778151c1096c2297c941a1eb2c706bf data/reikosfarming/tags/block/heirloom_crops.json
 89b2d5acf3c4329208a5c68c26652ab9d528bab4 data/reikosfarming/tags/block/honey_flavors/buckwheat.json

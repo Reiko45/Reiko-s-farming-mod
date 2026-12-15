@@ -1918,6 +1918,16 @@ public final class Config {
                     "1 means stones don't slow crops at all.")
             .defineInRange("stonyGroundGrowth", 0.5, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue MULCH_HARVESTS = BUILDER
+            .comment("How many harvests Mulch keeps farmland moist for, with no water near it. Each ripe harvest of the crop on it uses",
+                    "one up. 0 means Mulch can't be spread on farmland (it still composts and burns in a Bee Smoker).")
+            .defineInRange("mulchHarvests", 3, 0, 10);
+
+    public static final ModConfigSpec.BooleanValue HEDGE_CUTTER_TRIMS_TREES = BUILDER
+            .comment("Whether the tractor's Hedge Cutter trims back the leaves of trees beside it, as well as hedges, grass and vines.",
+                    "Leaves a player placed are never cut.")
+            .define("hedgeCutterTrimsTrees", true);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {
