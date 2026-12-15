@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodcore"
+    }
+  ],
+  "type": "reikosfarming:candy_making",
+  "ingredients": [
+    {
+      "tag": "reikosfarming:candy_sweeteners"
+    },
+    {
+      "tag": "reikosfarming:candy_sweeteners"
+    },
+    {
+      "tag": "reikosfarming:candy_butters"
+    },
+    {
+      "tag": "reikosfarming:candy_milk"
+    }
+  ],
+  "look": "caramel",
+  "result": {
+    "count": 8,
+    "id": "pamhc2foodcore:caramelitem"
+  },
+  "temperature": 118
+}

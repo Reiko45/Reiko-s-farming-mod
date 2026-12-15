@@ -1,0 +1,23 @@
+{
+  "type": "reikosfarming:candy_making",
+  "ingredients": [
+    {
+      "tag": "reikosfarming:maple_syrups"
+    },
+    {
+      "tag": "reikosfarming:maple_syrups"
+    },
+    {
+      "tag": "reikosfarming:candy_butters"
+    },
+    {
+      "tag": "reikosfarming:candy_milk"
+    }
+  ],
+  "look": "maple_fudge",
+  "result": {
+    "count": 8,
+    "id": "reikosfarming:maple_fudge"
+  },
+  "temperature": 114
+}

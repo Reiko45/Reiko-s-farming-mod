@@ -34,6 +34,7 @@
     "#c:seeds/parsley",
     "#c:seeds/rosemary",
     "#c:seeds/thyme",
-    "#c:seeds/hemp"
+    "#c:seeds/hemp",
+    "reikosfarming:gourd_seeds"
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#candy"
+        },
+        "east": {
+          "texture": "#candy"
+        },
+        "north": {
+          "texture": "#candy"
+        },
+        "south": {
+          "texture": "#candy"
+        },
+        "up": {
+          "texture": "#candy"
+        },
+        "west": {
+          "texture": "#candy"
+        }
+      },
+      "from": [
+        2,
+        1,
+        2
+      ],
+      "to": [
+        14,
+        1.75,
+        14
+      ]
+    }
+  ],
+  "textures": {
+    "candy": "reikosfarming:block/candy_tray_maple_fudge",
+    "particle": "reikosfarming:block/candy_tray_maple_fudge"
+  }
+}

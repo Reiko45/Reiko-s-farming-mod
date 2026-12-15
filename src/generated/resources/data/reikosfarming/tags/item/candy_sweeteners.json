@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:sugar",
+    {
+      "id": "#c:sugar",
+      "required": false
+    },
+    "#reikosfarming:baking_honeys"
+  ]
+}

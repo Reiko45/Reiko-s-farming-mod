@@ -1737,6 +1737,25 @@ public final class Config {
             .comment("How far Wood Ash dusted over crops raises the pH of the soil under them. 0 turns it off.")
             .defineInRange("woodAshPhChange", 0.2, 0.0, 2.0);
 
+    public static final ModConfigSpec.DoubleValue CANDY_POT_HEAT_RATE = BUILDER
+            .comment("How fast a Candy Pot heats over a fire. 1 heats it to boiling in 8 seconds, then a degree a second, so caramel",
+                    "is ready in about half a minute; 2 is twice as fast (and leaves half as long to pour it at the best moment).")
+            .defineInRange("candyPotHeatRate", 1.0, 0.1, 10.0);
+
+    public static final ModConfigSpec.IntValue CANDY_TRAY_SET_TIME = BUILDER
+            .comment("Ticks candy poured into a Candy Tray takes to set before it can be cut (half that beside ice or snow, or",
+                    "anywhere it snows). 600 is half a minute.")
+            .defineInRange("candyTraySetTime", 600, 1, 24000);
+
+    public static final ModConfigSpec.IntValue COTTON_CANDY_SPINNER_TURNS = BUILDER
+            .comment("Turns of a Cotton Candy Spinner's crank (right-clicks) it takes to spin one sugar into a cotton candy's worth of floss.")
+            .defineInRange("cottonCandySpinnerTurns", 8, 1, 64);
+
+    public static final ModConfigSpec.DoubleValue CORN_STALK_CHANCE = BUILDER
+            .comment("Chance a ripe corn plant, this mod's or HarvestCraft's, gives a bundle of Corn Stalks when it's harvested. 0 turns",
+                    "it off.")
+            .defineInRange("cornStalkChance", 0.5, 0.0, 1.0);
+
     public static final ModConfigSpec.DoubleValue WILLOW_GROWTH_CHANCE = BUILDER
             .comment("Chance a willow stool grows a stage on each random tick, when there's water within four blocks of it and light",
                     "enough. Three stages from a cutting to withies ready to cut.")

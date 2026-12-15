@@ -215,6 +215,12 @@ public final class ModDataMapProvider extends DataMapProvider {
             fuels.add(io.github.reiko45.reikosfarming.woodlot.Woodlot.stoolItem(wood), new FurnaceFuel(300), false);
         }
         compostables.add(io.github.reiko45.reikosfarming.woodlot.Woodlot.WOOD_ASH, new Compostable(0.3F), false);
+        // Gourd seeds like seeds, gourds like pumpkins, corn stalks like dried kelp, and a Straw Bale like a hay bale.
+        compostables.add(io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.GOURD_SEEDS, new Compostable(0.3F), false);
+        io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.gourdItems()
+                .forEach(gourd -> compostables.add(gourd, new Compostable(0.65F), false));
+        compostables.add(io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.CORN_STALKS, new Compostable(0.3F), false);
+        compostables.add(io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.STRAW_BALE_ITEM, new Compostable(0.85F), false);
         // Willow withies burn like sticks, and a hamper or chair like wooden things (not the baskets, which hold things); cuttings,
         // withies and rotten eggs compost.
         fuels.add(io.github.reiko45.reikosfarming.basketry.Basketry.WILLOW_WITHY, new FurnaceFuel(100), false);

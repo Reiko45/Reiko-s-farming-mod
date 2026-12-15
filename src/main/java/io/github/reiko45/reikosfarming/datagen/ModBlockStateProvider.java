@@ -567,6 +567,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         InsectHeirloomData.models(this);
         SmithyCombineData.models(this);
         PotterySoilData.models(this);
+        CandyDecorData.models(this);
         WillowWellData.models(this);
         HayMakingData.models(this);
         PackGrazingData.models(this);
@@ -1771,12 +1772,12 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         for (Direction.Axis axis : List.of(Direction.Axis.X, Direction.Axis.Z)) {
             int turn = axis == Direction.Axis.X ? 0 : 90;
             parts.part().modelFile(frame).rotationY(turn).addModel().condition(GrapeTrellisBlock.AXIS, axis).end();
-            for (VineKind kind : List.of(VineKind.RED, VineKind.GREEN, VineKind.HOPS, VineKind.MELON, VineKind.CANTALOUPE)) {
+            for (VineKind kind : List.of(VineKind.RED, VineKind.GREEN, VineKind.HOPS, VineKind.MELON, VineKind.CANTALOUPE, VineKind.GOURD)) {
                 for (int age = 0; age <= GrapeTrellisBlock.MAX_AGE; age++) {
-                    // Melons and cantaloupes share a vine; only their ripe fruit differs.
+                    // Melons, cantaloupes and gourds share a vine; only their ripe fruit differs.
                     String texture = switch (kind) {
                         case HOPS -> age < GrapeTrellisBlock.MAX_AGE ? "hop_bine_stage" + age : "hop_bine_ripe";
-                        case MELON, CANTALOUPE -> age < GrapeTrellisBlock.MAX_AGE ? "melon_vine_stage" + age
+                        case MELON, CANTALOUPE, GOURD -> age < GrapeTrellisBlock.MAX_AGE ? "melon_vine_stage" + age
                                 : kind.getSerializedName() + "_vine_ripe";
                         default -> age < GrapeTrellisBlock.MAX_AGE ? "grape_vine_stage" + age : "grape_vine_" + kind.getSerializedName() + "_ripe";
                     };

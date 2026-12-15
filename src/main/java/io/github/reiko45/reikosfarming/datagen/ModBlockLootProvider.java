@@ -149,6 +149,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         cakesAndCookies();
         fryerAndHoliday();
         teaHouse();
+        candyAndHarvestDecor();
         willowAndWells();
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
@@ -675,6 +676,36 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                 .add(LootItem.lootTableItem(cake))
                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(cake).setProperties(StatePropertiesPredicate.Builder
                         .properties().hasProperty(io.github.reiko45.reikosfarming.holiday.KingCakeBlock.BITES, 0))))));
+    }
+
+    /**
+     * The candy kitchen drops itself (a tray spills its candy, and a pot what's cool in it: see their onRemove). A carved pumpkin
+     * keeps its face and its light; gourds drop as many as there are; a Corn Shock drops from its lower half.
+     */
+    private void candyAndHarvestDecor() {
+        dropSelf(io.github.reiko45.reikosfarming.candy.Candy.CANDY_POT.get());
+        dropSelf(io.github.reiko45.reikosfarming.candy.Candy.CANDY_TRAY.get());
+        dropSelf(io.github.reiko45.reikosfarming.candy.Candy.COTTON_CANDY_SPINNER.get());
+        Block pumpkin = io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.CARVED_PUMPKIN.get();
+        add(pumpkin, LootTable.lootTable().withPool(applyExplosionCondition(pumpkin, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(pumpkin)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.CARVING.get()))
+                        .apply(CopyBlockState.copyState(pumpkin)
+                                .copy(io.github.reiko45.reikosfarming.harvestdecor.CarvedPumpkinBlock.LIGHT))))));
+        io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.GOURDS.values().forEach(holder -> {
+            Block gourd = holder.get();
+            add(gourd, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                    .add(applyExplosionDecay(gourd, LootItem.lootTableItem(gourd)
+                            .apply(java.util.List.of(2, 3), count -> SetItemCountFunction.setCount(ConstantValue.exactly(count))
+                                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(gourd)
+                                            .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                    .hasProperty(io.github.reiko45.reikosfarming.harvestdecor.GourdBlock.GOURDS, count))))))));
+        });
+        Block shock = io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.CORN_SHOCK.get();
+        add(shock, createSinglePropConditionTable(shock, net.minecraft.world.level.block.DoublePlantBlock.HALF,
+                net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));
+        dropSelf(io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.STRAW_BALE.get());
     }
 
     /** The Salt Pan drops itself; a Tea Kettle keeps its water, and a Teapot its tea. */

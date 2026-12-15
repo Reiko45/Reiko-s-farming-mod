@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodcore"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:smore_harvestcraft"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_toasted_marshmallow": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:toasted_marshmallow"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_toasted_marshmallow"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:smore_harvestcraft"
+    ]
+  }
+}

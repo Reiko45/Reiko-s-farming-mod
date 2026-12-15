@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "reikosfarming:block/corn_shock_bottom"
+    },
+    "half=upper": {
+      "model": "reikosfarming:block/corn_shock_top"
+    }
+  }
+}

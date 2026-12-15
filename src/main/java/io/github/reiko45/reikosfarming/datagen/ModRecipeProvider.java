@@ -221,6 +221,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         InsectHeirloomData.recipes(output);
         SmithyCombineData.recipes(output);
         PotterySoilData.recipes(output);
+        CandyDecorData.recipes(output);
         WillowWellData.recipes(output);
         HayMakingData.recipes(output);
         PackGrazingData.recipes(output);

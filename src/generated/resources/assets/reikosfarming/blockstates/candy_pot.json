@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "bubbling=false,facing=east,powered=false": {
+      "model": "reikosfarming:block/candy_pot",
+      "y": 90
+    },
+    "bubbling=false,facing=east,powered=true": {
+      "model": "reikosfarming:block/candy_pot",
+      "y": 90
+    },
+    "bubbling=false,facing=north,powered=false": {
+      "model": "reikosfarming:block/candy_pot"
+    },
+    "bubbling=false,facing=north,powered=true": {
+      "model": "reikosfarming:block/candy_pot"
+    },
+    "bubbling=false,facing=south,powered=false": {
+      "model": "reikosfarming:block/candy_pot",
+      "y": 180
+    },
+    "bubbling=false,facing=south,powered=true": {
+      "model": "reikosfarming:block/candy_pot",
+      "y": 180
+    },
+    "bubbling=false,facing=west,powered=false": {
+      "model": "reikosfarming:block/candy_pot",
+      "y": 270
+    },
+    "bubbling=false,facing=west,powered=true": {
+      "model": "reikosfarming:block/candy_pot",
+      "y": 270
+    },
+    "bubbling=true,facing=east,powered=false": {
+      "model": "reikosfarming:block/candy_pot",
+      "y": 90
+    },
+    "bubbling=true,facing=east,powered=true": {
+      "model": "reikosfarming:block/candy_pot",
+      "y": 90
+    },
+    "bubbling=true,facing=north,powered=false": {
+      "model": "reikosfarming:block/candy_pot"
+    },
+    "bubbling=true,facing=north,powered=true": {
+      "model": "reikosfarming:block/candy_pot"
+    },
+    "bubbling=true,facing=south,powered=false": {
+      "model": "reikosfarming:block/candy_pot",
+      "y": 180
+    },
+    "bubbling=true,facing=south,powered=true": {
+      "model": "reikosfarming:block/candy_pot",
+      "y": 180
+    },
+    "bubbling=true,facing=west,powered=false": {
+      "model": "reikosfarming:block/candy_pot",
+      "y": 270
+    },
+    "bubbling=true,facing=west,powered=true": {
+      "model": "reikosfarming:block/candy_pot",
+      "y": 270
+    }
+  }
+}

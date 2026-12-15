@@ -921,6 +921,12 @@ public final class ModRegistries {
         // Potter's Wheel and Pottery Kiln right after the Charcoal Kiln, then the Clay Jug and the greenware they make.
         items.addAll(items.indexOf(Soils.VERMICOMPOST) + 1, io.github.reiko45.reikosfarming.soil.SoilAcidity.ITEMS);
         items.addAll(items.indexOf(Woodlot.CHARCOAL_KILN_ITEM) + 1, io.github.reiko45.reikosfarming.pottery.Pottery.ITEMS);
+        // The Candy Pot, Candy Tray and Cotton Candy Spinner right after the Chocolate Grinder, and the sweets right after the hot
+        // cocoa. The Carving Knife, carved pumpkins, gourds, corn shocks and straw bales right after the Scarecrow, the other thing
+        // that stands in an autumn field.
+        items.addAll(items.indexOf(ChocolateMaking.CHOCOLATE_GRINDER_ITEM) + 1, io.github.reiko45.reikosfarming.candy.Candy.BLOCK_ITEMS);
+        items.addAll(items.indexOf(ChocolateMaking.HOT_COCOA) + 1, io.github.reiko45.reikosfarming.candy.Candy.GOODS);
+        items.addAll(items.indexOf(SCARECROW_ITEM) + 1, io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.tabItems());
         // The Well Pipe, Hand Pump, Windpump and Water Trough right after the greywater things, the last of the watering; willow
         // and the wicker woven from it right after the woodlot's Wood Ash, the other things cut from coppiced wood.
         var greywaterItems = io.github.reiko45.reikosfarming.greywater.Greywater.ITEMS;
@@ -1101,6 +1107,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.insect.GardenInsects.register(modEventBus);
         io.github.reiko45.reikosfarming.soil.SoilAcidity.register(modEventBus);
         io.github.reiko45.reikosfarming.pottery.Pottery.register(modEventBus);
+        io.github.reiko45.reikosfarming.candy.Candy.register(modEventBus);
+        io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.register(modEventBus);
         io.github.reiko45.reikosfarming.well.Wells.register(modEventBus);
         io.github.reiko45.reikosfarming.basketry.Basketry.register(modEventBus);
         BLOCKS.register(modEventBus);

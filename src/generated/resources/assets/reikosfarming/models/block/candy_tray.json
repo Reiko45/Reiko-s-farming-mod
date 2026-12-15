@@ -1,0 +1,206 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#tin"
+        },
+        "east": {
+          "texture": "#tin"
+        },
+        "north": {
+          "texture": "#tin"
+        },
+        "south": {
+          "texture": "#tin"
+        },
+        "up": {
+          "texture": "#tin"
+        },
+        "west": {
+          "texture": "#tin"
+        }
+      },
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        1,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#tin",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#tin",
+          "uv": [
+            1.0,
+            14.0,
+            2.0,
+            15.0
+          ]
+        },
+        "north": {
+          "texture": "#tin"
+        },
+        "south": {
+          "texture": "#tin"
+        },
+        "up": {
+          "texture": "#tin"
+        },
+        "west": {
+          "texture": "#tin"
+        }
+      },
+      "from": [
+        1,
+        1,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        2
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#tin",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#tin",
+          "uv": [
+            14.0,
+            14.0,
+            15.0,
+            15.0
+          ]
+        },
+        "north": {
+          "texture": "#tin"
+        },
+        "south": {
+          "texture": "#tin"
+        },
+        "up": {
+          "texture": "#tin"
+        },
+        "west": {
+          "texture": "#tin"
+        }
+      },
+      "from": [
+        1,
+        1,
+        14
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#tin"
+        },
+        "east": {
+          "texture": "#tin"
+        },
+        "north": {
+          "texture": "#tin",
+          "uv": [
+            1.0,
+            14.0,
+            2.0,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#tin"
+        },
+        "up": {
+          "texture": "#tin"
+        },
+        "west": {
+          "texture": "#tin"
+        }
+      },
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        2,
+        2,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#tin"
+        },
+        "east": {
+          "texture": "#tin"
+        },
+        "north": {
+          "texture": "#tin",
+          "uv": [
+            14.0,
+            14.0,
+            15.0,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#tin"
+        },
+        "up": {
+          "texture": "#tin"
+        },
+        "west": {
+          "texture": "#tin"
+        }
+      },
+      "from": [
+        14,
+        1,
+        2
+      ],
+      "to": [
+        15,
+        2,
+        14
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "minecraft:block/iron_block",
+    "tin": "minecraft:block/iron_block"
+  }
+}

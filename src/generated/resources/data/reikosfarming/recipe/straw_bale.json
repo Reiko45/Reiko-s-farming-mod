@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": {
+      "tag": "reikosfarming:straw_grains"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "GSG",
+    "GGG",
+    "GSG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:straw_bale"
+  }
+}

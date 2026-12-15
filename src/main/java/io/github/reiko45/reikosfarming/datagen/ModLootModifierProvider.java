@@ -152,6 +152,8 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
                         LootTableIdCondition.builder(Blocks.FERN.getLootTable().location()),
                         LootTableIdCondition.builder(Blocks.LARGE_FERN.getLootTable().location())).build(),
                 InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).build()}));
+        // Corn Stalks now and then from ripe corn, this mod's or HarvestCraft's (the modifier checks the crop).
+        add("corn_stalks", new io.github.reiko45.reikosfarming.harvestdecor.CornStalksModifier(new LootItemCondition[0]));
         // Willow Cuttings from grass in swamps and by rivers (the modifier checks the biome), not grass cut with shears.
         add("wild_willow", new io.github.reiko45.reikosfarming.basketry.WildWillowModifier(new LootItemCondition[] {
                 AnyOfCondition.anyOf(

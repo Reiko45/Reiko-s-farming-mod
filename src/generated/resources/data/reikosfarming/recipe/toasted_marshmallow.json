@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "tag": "reikosfarming:toastable_marshmallows"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:toasted_marshmallow"
+  }
+}

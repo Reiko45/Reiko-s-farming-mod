@@ -355,6 +355,10 @@ public final class AlmanacBook {
         // Kiln, the other kiln.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.crop_rotation")) + 1, Component.translatable(KEY + "tools.soil_testing"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.charcoal")) + 1, Component.translatable(KEY + "tools.pottery"));
+        // The candy kitchen right after the Chocolate Grinder, the other sweet maker, and harvest decor right after the hedgerows,
+        // with the scarecrow's outfits and the other things that dress up a farm.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.chocolate_grinder")) + 1, Component.translatable(KEY + "tools.candy_kitchen"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgerows")) + 1, Component.translatable(KEY + "tools.harvest_decor"));
         // Willow and basketry right after pottery, another craft from what the farm grows; wells right after the Water Tower,
         // which a pump can fill.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.pottery")) + 1, Component.translatable(KEY + "tools.basketry"));

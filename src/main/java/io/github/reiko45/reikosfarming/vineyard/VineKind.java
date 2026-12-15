@@ -15,8 +15,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * What grows on a Trellis: nothing yet, a red grape vine, a green one, a hop bine, or a melon or cantaloupe vine. Melons and
- * cantaloupes are greenhouse fruit: they grow best indoors (see {@code GreenhouseFruits}).
+ * What grows on a Trellis: nothing yet, a red grape vine, a green one, a hop bine, a melon or cantaloupe vine, or an ornamental
+ * gourd vine. Melons and cantaloupes are greenhouse fruit: they grow best indoors (see {@code GreenhouseFruits}).
  */
 public enum VineKind implements StringRepresentable {
     NONE("none", null, null),
@@ -27,7 +27,9 @@ public enum VineKind implements StringRepresentable {
     /** Small melons hanging in slings, picked as slices. Vanilla's melons, so always the same. */
     MELON("melon", null, () -> Items.MELON_SLICE),
     /** Netted cantaloupes: HarvestCraft 2's when Crops is installed. */
-    CANTALOUPE("cantaloupe", "cantaloupeitem", () -> GreenhouseFruits.CANTALOUPE.get());
+    CANTALOUPE("cantaloupe", "cantaloupeitem", () -> GreenhouseFruits.CANTALOUPE.get()),
+    /** Ornamental gourds of every kind, mixed (see {@code GourdKind}): for autumn decorations, not for eating. */
+    GOURD("gourd", null, () -> io.github.reiko45.reikosfarming.harvestdecor.GourdKind.WARTY.item());
 
     private final String name;
     /** HarvestCraft 2 Crops' item for the same produce, by path; null if it has none. */
@@ -92,6 +94,9 @@ public enum VineKind implements StringRepresentable {
         }
         if (stack.is(GreenhouseFruits.PLANTS_CANTALOUPES)) {
             return CANTALOUPE;
+        }
+        if (stack.is(io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.PLANTS_GOURDS)) {
+            return GOURD;
         }
         return stack.is(Vineyard.PLANTS_HOPS) ? HOPS : NONE;
     }

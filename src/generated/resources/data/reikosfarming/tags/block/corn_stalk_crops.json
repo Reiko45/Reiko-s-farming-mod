@@ -1,0 +1,9 @@
+{
+  "values": [
+    "reikosfarming:corn_crop",
+    {
+      "id": "pamhc2crops:pamcorncrop",
+      "required": false
+    }
+  ]
+}

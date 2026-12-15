@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=east,light=flame": {
+      "model": "minecraft:block/pumpkin"
+    },
+    "facing=east,light=none": {
+      "model": "minecraft:block/pumpkin"
+    },
+    "facing=east,light=soul": {
+      "model": "minecraft:block/pumpkin"
+    },
+    "facing=north,light=flame": {
+      "model": "minecraft:block/pumpkin"
+    },
+    "facing=north,light=none": {
+      "model": "minecraft:block/pumpkin"
+    },
+    "facing=north,light=soul": {
+      "model": "minecraft:block/pumpkin"
+    },
+    "facing=south,light=flame": {
+      "model": "minecraft:block/pumpkin"
+    },
+    "facing=south,light=none": {
+      "model": "minecraft:block/pumpkin"
+    },
+    "facing=south,light=soul": {
+      "model": "minecraft:block/pumpkin"
+    },
+    "facing=west,light=flame": {
+      "model": "minecraft:block/pumpkin"
+    },
+    "facing=west,light=none": {
+      "model": "minecraft:block/pumpkin"
+    },
+    "facing=west,light=soul": {
+      "model": "minecraft:block/pumpkin"
+    }
+  }
+}

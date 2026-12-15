@@ -339,7 +339,14 @@ public class GrapeTrellisBlock extends Block implements BonemealableBlock {
     public static List<ItemStack> harvestDrops(ServerLevel level, BlockPos pos, BlockState state) {
         VineKind kind = state.getValue(VINE);
         ObjectArrayList<ItemStack> grapes = new ObjectArrayList<>();
-        grapes.add(new ItemStack(kind.produce(), kind.pickCount(level.getRandom())));
+        if (kind == VineKind.GOURD) {
+            // Gourds come mixed: each one picked is any kind.
+            for (int i = kind.pickCount(level.getRandom()); i > 0; i--) {
+                grapes.add(new ItemStack(io.github.reiko45.reikosfarming.harvestdecor.GourdKind.random(level.getRandom()).item()));
+            }
+        } else {
+            grapes.add(new ItemStack(kind.produce(), kind.pickCount(level.getRandom())));
+        }
         return CropQualityModifier.improveHarvest(grapes, level, rootSoil(level, pos), state, level.getRandom());
     }
 

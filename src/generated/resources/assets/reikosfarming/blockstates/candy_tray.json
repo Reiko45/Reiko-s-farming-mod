@@ -1,0 +1,153 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_caramel"
+      },
+      "when": {
+        "look": "caramel",
+        "set": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_caramel_set"
+      },
+      "when": {
+        "look": "caramel",
+        "set": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_fudge"
+      },
+      "when": {
+        "look": "fudge",
+        "set": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_fudge_set"
+      },
+      "when": {
+        "look": "fudge",
+        "set": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_maple_fudge"
+      },
+      "when": {
+        "look": "maple_fudge",
+        "set": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_maple_fudge_set"
+      },
+      "when": {
+        "look": "maple_fudge",
+        "set": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_peanut_fudge"
+      },
+      "when": {
+        "look": "peanut_fudge",
+        "set": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_peanut_fudge_set"
+      },
+      "when": {
+        "look": "peanut_fudge",
+        "set": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_toffee"
+      },
+      "when": {
+        "look": "toffee",
+        "set": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_toffee_set"
+      },
+      "when": {
+        "look": "toffee",
+        "set": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_marshmallow"
+      },
+      "when": {
+        "look": "marshmallow",
+        "set": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_marshmallow_set"
+      },
+      "when": {
+        "look": "marshmallow",
+        "set": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_candy_corn"
+      },
+      "when": {
+        "look": "candy_corn",
+        "set": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_candy_corn_set"
+      },
+      "when": {
+        "look": "candy_corn",
+        "set": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_maple_candy"
+      },
+      "when": {
+        "look": "maple_candy",
+        "set": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/candy_tray_maple_candy_set"
+      },
+      "when": {
+        "look": "maple_candy",
+        "set": "true"
+      }
+    }
+  ]
+}

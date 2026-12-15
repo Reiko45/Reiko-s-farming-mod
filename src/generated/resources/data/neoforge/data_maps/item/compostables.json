@@ -48,6 +48,9 @@
     "reikosfarming:blackthorn_whip": {
       "chance": 0.3
     },
+    "reikosfarming:bottle_gourd": {
+      "chance": 0.65
+    },
     "reikosfarming:brewers_yeast": {
       "chance": 0.3
     },
@@ -121,6 +124,9 @@
       "chance": 0.65
     },
     "reikosfarming:corn_kernels": {
+      "chance": 0.3
+    },
+    "reikosfarming:corn_stalks": {
       "chance": 0.3
     },
     "reikosfarming:cornbread": {
@@ -217,6 +223,9 @@
       "chance": 0.65
     },
     "reikosfarming:glowroot_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:gourd_seeds": {
       "chance": 0.3
     },
     "reikosfarming:grain_mash": {
@@ -336,6 +345,9 @@
     "reikosfarming:meadow_seed_mix": {
       "chance": 0.3
     },
+    "reikosfarming:mini_pumpkin": {
+      "chance": 0.65
+    },
     "reikosfarming:mint": {
       "chance": 0.3
     },
@@ -404,6 +416,9 @@
     },
     "reikosfarming:parsley_seeds": {
       "chance": 0.3
+    },
+    "reikosfarming:pattypan_gourd": {
+      "chance": 0.65
     },
     "reikosfarming:peanut": {
       "chance": 0.65
@@ -522,11 +537,17 @@
     "reikosfarming:steamed_rice": {
       "chance": 0.85
     },
+    "reikosfarming:straw_bale": {
+      "chance": 0.85
+    },
     "reikosfarming:strawberry": {
       "chance": 0.3
     },
     "reikosfarming:strawberry_runner": {
       "chance": 0.3
+    },
+    "reikosfarming:striped_gourd": {
+      "chance": 0.65
     },
     "reikosfarming:sunflower_seeds": {
       "chance": 0.3
@@ -558,6 +579,9 @@
     "reikosfarming:trail_mix": {
       "chance": 0.85
     },
+    "reikosfarming:turban_gourd": {
+      "chance": 0.65
+    },
     "reikosfarming:vanilla_cutting": {
       "chance": 0.3
     },
@@ -566,6 +590,9 @@
     },
     "reikosfarming:vanilla_shortbread": {
       "chance": 0.85
+    },
+    "reikosfarming:warty_gourd": {
+      "chance": 0.65
     },
     "reikosfarming:weld_flowers": {
       "chance": 0.65

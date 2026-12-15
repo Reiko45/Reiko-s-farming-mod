@@ -383,6 +383,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         TeaHouseData.items(this::tag);
         GrowLightGreywaterData.items(this::tag);
         SmithyCombineData.items(this::tag);
+        CandyDecorData.items(this::tag);
         WillowWellData.items(this::tag);
         PackGrazingData.items(this::tag);
     }

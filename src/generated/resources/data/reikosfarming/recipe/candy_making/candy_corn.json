@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "pamhc2foodextended"
+      }
+    }
+  ],
+  "type": "reikosfarming:candy_making",
+  "ingredients": [
+    {
+      "tag": "reikosfarming:candy_sweeteners"
+    },
+    {
+      "tag": "reikosfarming:candy_sweeteners"
+    },
+    {
+      "tag": "reikosfarming:candy_butters"
+    },
+    {
+      "tag": "reikosfarming:fritter_corn"
+    }
+  ],
+  "look": "candy_corn",
+  "result": {
+    "count": 12,
+    "id": "reikosfarming:candy_corn"
+  },
+  "temperature": 112
+}

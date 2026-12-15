@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,gourds=1": {
+      "model": "reikosfarming:block/striped_gourd_1",
+      "y": 90
+    },
+    "facing=east,gourds=2": {
+      "model": "reikosfarming:block/striped_gourd_2",
+      "y": 90
+    },
+    "facing=east,gourds=3": {
+      "model": "reikosfarming:block/striped_gourd_3",
+      "y": 90
+    },
+    "facing=north,gourds=1": {
+      "model": "reikosfarming:block/striped_gourd_1"
+    },
+    "facing=north,gourds=2": {
+      "model": "reikosfarming:block/striped_gourd_2"
+    },
+    "facing=north,gourds=3": {
+      "model": "reikosfarming:block/striped_gourd_3"
+    },
+    "facing=south,gourds=1": {
+      "model": "reikosfarming:block/striped_gourd_1",
+      "y": 180
+    },
+    "facing=south,gourds=2": {
+      "model": "reikosfarming:block/striped_gourd_2",
+      "y": 180
+    },
+    "facing=south,gourds=3": {
+      "model": "reikosfarming:block/striped_gourd_3",
+      "y": 180
+    },
+    "facing=west,gourds=1": {
+      "model": "reikosfarming:block/striped_gourd_1",
+      "y": 270
+    },
+    "facing=west,gourds=2": {
+      "model": "reikosfarming:block/striped_gourd_2",
+      "y": 270
+    },
+    "facing=west,gourds=3": {
+      "model": "reikosfarming:block/striped_gourd_3",
+      "y": 270
+    }
+  }
+}

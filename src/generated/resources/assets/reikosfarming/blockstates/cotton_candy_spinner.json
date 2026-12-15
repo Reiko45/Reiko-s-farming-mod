@@ -1,0 +1,71 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/cotton_candy_spinner"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/cotton_candy_spinner",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/cotton_candy_spinner",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/cotton_candy_spinner",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/cotton_candy_floss_1"
+      },
+      "when": {
+        "floss": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/cotton_candy_floss_2"
+      },
+      "when": {
+        "floss": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/cotton_candy_floss_3"
+      },
+      "when": {
+        "floss": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/cotton_candy_floss_4"
+      },
+      "when": {
+        "floss": "4"
+      }
+    }
+  ]
+}
