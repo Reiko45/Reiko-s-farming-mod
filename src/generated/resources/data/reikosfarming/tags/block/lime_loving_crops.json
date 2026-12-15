@@ -1,0 +1,71 @@
+{
+  "values": [
+    "minecraft:beetroots",
+    "reikosfarming:garlic_crop",
+    "reikosfarming:chickpea_crop",
+    {
+      "id": "pamhc2crops:pamasparaguscrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcabbagecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcauliflowercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambroccolicrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambrusselsproutcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamkalecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamkohlrabicrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamspinachcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcelerycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamleekcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamonioncrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamgarliccrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamartichokecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamchickpeacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamlentilcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamalfalfacrop",
+      "required": false
+    }
+  ]
+}

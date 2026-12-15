@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:firing",
+  "ingredient": {
+    "item": "reikosfarming:unfired_vase"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:flower_vase"
+  }
+}

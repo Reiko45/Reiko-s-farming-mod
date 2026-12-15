@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#minecraft:is_taiga",
+    "#minecraft:is_jungle",
+    "#c:is_swamp",
+    "#c:is_tree/coniferous",
+    "minecraft:dark_forest",
+    "minecraft:grove"
+  ]
+}

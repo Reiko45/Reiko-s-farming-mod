@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:firing",
+  "ingredient": {
+    "item": "reikosfarming:unfired_crock"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:fermentation_crock"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "reikosfarming:block/citrus_pot",
+  "textures": {
+    "particle": "minecraft:block/clay",
+    "side": "minecraft:block/clay",
+    "top": "minecraft:block/clay"
+  }
+}
