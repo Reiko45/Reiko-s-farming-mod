@@ -957,6 +957,13 @@ public final class ModRegistries {
         items.add(items.indexOf(RotaryTillers.ITEM) + 1, io.github.reiko45.reikosfarming.tractor.StonePickers.STONE_PICKER);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.tractor.StonePickers.STONE_PICKER) + 1,
                 io.github.reiko45.reikosfarming.fieldstone.FieldStones.ITEMS);
+        // The Cotton Gin right before the Weaving Loom, which weaves its lint; Cotton Lint, Cotton Thread and Denim right after
+        // Cotton Cloth; Jeans and the Work Jacket right after the Farm Overalls. The Seed Cleaner and its screenings right after the
+        // Seed Maker.
+        items.addAll(items.indexOf(Textiles.WEAVING_LOOM_ITEM), io.github.reiko45.reikosfarming.denim.Denim.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Textiles.COTTON_CLOTH) + 1, io.github.reiko45.reikosfarming.denim.Denim.GOODS);
+        items.addAll(items.indexOf(Sewing.FARM_OVERALLS) + 1, io.github.reiko45.reikosfarming.denim.Denim.CLOTHES);
+        items.addAll(items.indexOf(SEED_MAKER_ITEM) + 1, io.github.reiko45.reikosfarming.seedgrade.SeedGrading.ITEMS);
         // The tractor's Hedge Cutter right after the Tedder, the last of the attachments that cut what grows; Kindling right after
         // Firewood, and Mulch right after Vermicompost, the other thing spread on farmland.
         items.add(items.indexOf(io.github.reiko45.reikosfarming.tractor.HayMaking.TEDDER) + 1,
@@ -1158,6 +1165,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.register(modEventBus);
         io.github.reiko45.reikosfarming.leather.Leatherwork.register(modEventBus);
         io.github.reiko45.reikosfarming.fieldstone.FieldStones.register(modEventBus);
+        io.github.reiko45.reikosfarming.denim.Denim.register(modEventBus);
+        io.github.reiko45.reikosfarming.seedgrade.SeedGrading.register(modEventBus);
         io.github.reiko45.reikosfarming.clippings.Clippings.register(modEventBus);
         io.github.reiko45.reikosfarming.gamefence.GameFences.register();
         io.github.reiko45.reikosfarming.ratite.Ratites.register(modEventBus);

@@ -123,11 +123,23 @@
     "reikosfarming:cheese_wheel": {
       "price": 120
     },
+    "reikosfarming:cotton_lint": {
+      "price": 3
+    },
+    "reikosfarming:cotton_thread": {
+      "price": 3
+    },
+    "reikosfarming:denim": {
+      "price": 30
+    },
     "reikosfarming:emu_egg": {
       "price": 30
     },
     "reikosfarming:goat_cheese_wheel": {
       "price": 140
+    },
+    "reikosfarming:jeans": {
+      "price": 120
     },
     "reikosfarming:llama_fiber": {
       "price": 10
@@ -158,6 +170,9 @@
     },
     "reikosfarming:silk_thread": {
       "price": 15
+    },
+    "reikosfarming:work_jacket": {
+      "price": 150
     },
     "reikosfarming:wreath": {
       "price": 60

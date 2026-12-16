@@ -138,6 +138,11 @@ src/main/java/io/github/reiko45/reikosfarming/
   oil/                        the Oil Press, its oil_pressing recipe type, the oils and Oil Cake
   textiles/                   flax and cotton, the Weaving Loom and its weaving recipe type, linen and cotton cloth,
                               Rope and the Harvest Sack (HarvestSacks.java picks produce up into an open sack)
+  denim/                      the Cotton Gin, Cotton Lint and Cotton Thread, Denim, Jeans and the Work Jacket, and work
+                              clothes sparing farm tools (mixin/ItemStackMixin.java); mill/CrankMachineBlockEntity.java
+                              is the crank-or-mill-power base it shares with the Seed Cleaner
+  seedgrade/                  the Seed Cleaner, Select seed (a data component), the crops sown from it (a chunk
+                              attachment) and Seed Screenings
   paper/                      hemp, the Paper Press and its paper_pressing recipe type, Seed Packets and Labels
                               (client/LabelRenderer.java draws a label's item and writing)
   bamboo/                     bamboo shoots and how a grove sends them up (mixin/BambooStalkBlockMixin.java), Bamboo
@@ -656,6 +661,30 @@ Save your own seed, and over the generations it gets better at what you grow it 
 - The seed's tooltip shows its stars; right-click a growing heirloom crop with an empty hand to see
   them. Block tag `reikosfarming:heirloom_crops` (all `minecraft:crops` and HarvestCraft's crops) says
   which crops can be saved.
+
+### Seed Cleaner and Select seed
+
+A fanning mill on four legs: it blows the chaff out of seed and sorts it by size, so the best seed
+goes in the ground.
+
+- Right-click with seed to fill its hopper (up to a stack of one kind; hoppers fill it too). Turn the
+  crank with an empty hand: two turns (`seedCleanerHandTurns`) sort eight seeds. A Windmill above it,
+  a Water Wheel beside it or a Mill Sweep on its shafts turns it by itself (`seedCleanerTime`, 80
+  ticks a batch at full speed).
+- Each seed comes out of one of three spouts: **Select** seed (`selectSeedShare`, a quarter),
+  **Seed Screenings** (`seedScreeningsShare`, a fifth: broken seed, chaff and weed seed) or plain
+  seed again. Sneak and right-click with an empty hand to take them, or put a hopper under it.
+- Select seed is the same seed with the `reikosfarming:select_seed` component, called "Select Wheat
+  Seeds" and so on. Heirloom seed sorts too, and keeps its line. Select seed isn't sorted again.
+- A crop sown from Select seed, by hand, with the [Seed Drill](#seed-drill) or the tractor's seeder,
+  remembers it (a chunk attachment, like heirloom crops). Each time it would not grow, it gets
+  another chance (`selectSeedGrowth`, 15%), and harvested ripe it gives a quarter more produce
+  (`selectSeedYield`). Then the spot forgets it: the seed it gives back is plain, ready to sort again.
+  Seed bags and the Seed Vault keep to plain seed.
+- Seed Screenings are chicken and duck food, compost, and four make an Animal Feed.
+- Which seed sorts: item tag `reikosfarming:gradable_seeds` (`c:seeds` and HarvestCraft's seeds)
+  that plants a crop in `reikosfarming:heirloom_crops`.
+- Recipe: planks and iron bars over two sticks (`P P` / `PBP` / `S S`).
 
 ### Drying Rack
 
@@ -1690,6 +1719,31 @@ An upright wooden loom with a white warp, for weaving fibre into cloth.
   drops what's on it.
 - Linen and Cotton Cloth are in `reikosfarming:cloth`. Eight sticks around a cloth make a Painting.
 - Recipe: planks around a stick and a string (`PRP` / `PSP` / `P P`), unlocked by fibre.
+
+### Cotton Gin and denim
+
+A crank-turned spruce cabinet with iron ribs and saws in its throat, to clean raw cotton; and the
+indigo twill, jeans and work jackets made from what comes out of it.
+
+- Right-click with raw cotton (yours or HarvestCraft's, item tag `reikosfarming:seed_cotton`) to fill
+  the hopper. Turn the crank with an empty hand: three turns (`cottonGinHandTurns`) gin four bolls into
+  four **Cotton Lint**, and each boll gives back a cotton seed half the time (`cottonGinSeedChance`), of
+  the boll's own mod, for sowing or the Oil Press. A Windmill, Water Wheel or Mill Sweep turns it by
+  itself (`cottonGinTime`, 60 ticks a batch). Sneak and right-click with an empty hand to take the lint
+  and seed, or put a hopper under it.
+- Clean lint weaves faster: two lint in two passes of the [Weaving Loom](#weaving-loom) make a Cotton
+  Cloth (three raw bolls take four). One lint spins into two **Cotton Thread** on the Spinning Wheel;
+  thread sews like string and dyes in the Dye Vat.
+- Three blue thread (dyed in the Dye Vat) weave into a **Denim** in six passes. Denim is cloth: it
+  dyes, makes paintings and Harvest Sacks, and Farm Overalls sewn from it come out denim blue. The
+  weaving recipe's `dyes_result` (default true) says whether the cloth takes its fibre's dye; denim's
+  is false, so it stays indigo.
+- On the Sewing Table: **Jeans** (4 Denim, 2 thread) and a **Work Jacket** (5 Denim, 3 thread). They
+  wear like iron (armour 2 and 3), keep you warm (warmth 1 each), dye like leather, and fade paler as
+  they wear. Thorns (berry bushes, hedges) can't scratch through Jeans. In both together, a farm tool
+  (`reikosfarming:work_clothes_tools`: hoes, shears, sickles, scythes, the Fleshing Knife and the
+  Cleaver) is spared each point of wear half the time (`workClothesToolSaving`).
+- Recipe: a stick over planks, iron bars and an iron ingot (` S ` / `PBP` / `PIP`).
 
 ### Llama fiber
 

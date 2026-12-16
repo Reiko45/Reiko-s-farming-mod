@@ -2,6 +2,7 @@
   "values": [
     "#c:fiber/flax",
     "#c:fiber/cotton",
-    "#c:fiber/hemp"
+    "#c:fiber/hemp",
+    "reikosfarming:cotton_lint"
   ]
 }

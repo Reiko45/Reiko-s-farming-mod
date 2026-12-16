@@ -1,0 +1,17 @@
+{
+  "type": "reikosfarming:weaving",
+  "count": 3,
+  "dyes_result": false,
+  "ingredient": {
+    "type": "neoforge:components",
+    "components": {
+      "reikosfarming:dye_color": "blue"
+    },
+    "items": "reikosfarming:cotton_thread"
+  },
+  "passes": 6,
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:denim"
+  }
+}

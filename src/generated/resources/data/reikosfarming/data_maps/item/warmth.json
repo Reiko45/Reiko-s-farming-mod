@@ -15,6 +15,9 @@
     "reikosfarming:farm_overalls": {
       "warmth": 1
     },
+    "reikosfarming:jeans": {
+      "warmth": 1
+    },
     "reikosfarming:knit_cap": {
       "warmth": 1
     },
@@ -26,6 +29,9 @@
     },
     "reikosfarming:sweater": {
       "warmth": 2
+    },
+    "reikosfarming:work_jacket": {
+      "warmth": 1
     }
   }
 }

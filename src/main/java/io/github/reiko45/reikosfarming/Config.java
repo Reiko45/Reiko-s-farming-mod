@@ -1918,6 +1918,52 @@ public final class Config {
                     "1 means stones don't slow crops at all.")
             .defineInRange("stonyGroundGrowth", 0.5, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue COTTON_GIN_TIME = BUILDER
+            .comment("Ticks a Cotton Gin turned by a Windmill, Water Wheel or Mill Sweep at full speed takes to gin a batch of up to four",
+                    "cotton bolls. 60 is three seconds.")
+            .defineInRange("cottonGinTime", 60, 1, 24000);
+
+    public static final ModConfigSpec.IntValue COTTON_GIN_HAND_TURNS = BUILDER
+            .comment("How many turns of a Cotton Gin's crank (right-clicks with an empty hand) gin a batch of up to four cotton bolls.")
+            .defineInRange("cottonGinHandTurns", 3, 1, 64);
+
+    public static final ModConfigSpec.DoubleValue COTTON_GIN_SEED_CHANCE = BUILDER
+            .comment("The chance that each cotton boll a Cotton Gin cleans gives back a cotton seed as well as its Cotton Lint.")
+            .defineInRange("cottonGinSeedChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WORK_CLOTHES_TOOL_SAVING = BUILDER
+            .comment("The chance that a farm tool (item tag reikosfarming:work_clothes_tools: hoes, sickles, scythes, shears and the like)",
+                    "takes no wear from a use while you wear Jeans and a Work Jacket together. 0 turns it off.")
+            .defineInRange("workClothesToolSaving", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SEED_CLEANER_TIME = BUILDER
+            .comment("Ticks a Seed Cleaner turned by a Windmill, Water Wheel or Mill Sweep at full speed takes to sort a batch of up to",
+                    "eight seeds. 80 is four seconds.")
+            .defineInRange("seedCleanerTime", 80, 1, 24000);
+
+    public static final ModConfigSpec.IntValue SEED_CLEANER_HAND_TURNS = BUILDER
+            .comment("How many turns of a Seed Cleaner's crank (right-clicks with an empty hand) sort a batch of up to eight seeds.")
+            .defineInRange("seedCleanerHandTurns", 2, 1, 64);
+
+    public static final ModConfigSpec.DoubleValue SELECT_SEED_SHARE = BUILDER
+            .comment("How much of the seed through a Seed Cleaner comes out as big, plump Select seed. The rest is plain seed, or",
+                    "Seed Screenings (see seedScreeningsShare).")
+            .defineInRange("selectSeedShare", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SEED_SCREENINGS_SHARE = BUILDER
+            .comment("How much of the seed through a Seed Cleaner is too small or broken to sow, and comes out as Seed Screenings",
+                    "(chicken feed). Together with selectSeedShare it can't be more than 1.")
+            .defineInRange("seedScreeningsShare", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SELECT_SEED_GROWTH = BUILDER
+            .comment("How much faster a crop sown from Select seed grows: the chance it grows anyway each time it otherwise wouldn't have.")
+            .defineInRange("selectSeedGrowth", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SELECT_SEED_YIELD = BUILDER
+            .comment("How much more produce a crop sown from Select seed gives when it's harvested ripe: 0.25 is a quarter more, the part",
+                    "of an item left over given with that chance.")
+            .defineInRange("selectSeedYield", 0.25, 0.0, 4.0);
+
     public static final ModConfigSpec.IntValue MULCH_HARVESTS = BUILDER
             .comment("How many harvests Mulch keeps farmland moist for, with no water near it. Each ripe harvest of the crop on it uses",
                     "one up. 0 means Mulch can't be spread on farmland (it still composts and burns in a Bee Smoker).")

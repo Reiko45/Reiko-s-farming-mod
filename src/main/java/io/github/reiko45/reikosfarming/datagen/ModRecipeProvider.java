@@ -227,6 +227,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         HayMakingData.recipes(output);
         PackGrazingData.recipes(output);
         LeatherStoneData.recipes(output);
+        DenimSeedData.recipes(output);
         HedgeCutterData.recipes(output);
         RatiteDeerData.recipes(output);
         // A curved blade on a stick. Unlocked in the recipe book once you have the material.

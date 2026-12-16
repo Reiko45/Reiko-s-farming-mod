@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.tractor;
 
 import io.github.reiko45.reikosfarming.item.SeedBagItem;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.seedgrade.SeedGrading;
+import io.github.reiko45.reikosfarming.tags.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -39,9 +41,10 @@ public class SeederEntity extends StorageAttachmentEntity {
         super(type, level, ROWS);
     }
 
-    /** Whether {@code stack} can go in a seeder's box: seeds that plant a crop, as in a Seed Bag. */
+    /** Whether {@code stack} can go in a seeder's box: seeds that plant a crop, as in a Seed Bag, plain or Select. */
     public static boolean canSow(ItemStack stack) {
-        return SeedBagItem.canHold(stack);
+        return SeedBagItem.canHold(stack)
+                || SeedGrading.isPlainSelect(stack) && stack.is(ModTags.Items.SEED_BAG_SEEDS) && stack.getItem() instanceof BlockItem;
     }
 
     @Override
@@ -148,6 +151,8 @@ public class SeederEntity extends StorageAttachmentEntity {
             }
             level.setBlock(spot, plant, Block.UPDATE_ALL_IMMEDIATE);
             level.gameEvent(GameEvent.BLOCK_PLACE, spot, GameEvent.Context.of(driver, plant));
+            // A crop sown from Select seed remembers it.
+            SeedGrading.sown(level, spot, plant.getBlock(), seeds);
             if (!driver.hasInfiniteMaterials()) {
                 seeds.shrink(1);
                 container.setChanged();

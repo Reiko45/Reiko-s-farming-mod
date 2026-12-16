@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reikosfarming:item/cotton_thread",
+    "layer1": "reikosfarming:item/cotton_thread_spool"
+  }
+}

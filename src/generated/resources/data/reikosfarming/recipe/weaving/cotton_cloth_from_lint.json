@@ -1,0 +1,12 @@
+{
+  "type": "reikosfarming:weaving",
+  "count": 2,
+  "ingredient": {
+    "item": "reikosfarming:cotton_lint"
+  },
+  "passes": 2,
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:cotton_cloth"
+  }
+}

@@ -15,6 +15,7 @@
     "CraftingMenuMixin",
     "EntityMixin",
     "FarmBlockMixin",
+    "ItemStackMixin",
     "LlamaMixin",
     "SheepMixin",
     "TamableAnimalMixin"

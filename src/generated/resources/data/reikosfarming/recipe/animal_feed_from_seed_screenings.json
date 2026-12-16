@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:seed_screenings"
+    },
+    {
+      "item": "reikosfarming:seed_screenings"
+    },
+    {
+      "item": "reikosfarming:seed_screenings"
+    },
+    {
+      "item": "reikosfarming:seed_screenings"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:animal_feed"
+  }
+}
