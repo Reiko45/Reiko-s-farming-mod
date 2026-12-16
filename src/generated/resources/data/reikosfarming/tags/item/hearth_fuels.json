@@ -1,6 +1,7 @@
 {
   "values": [
     "reikosfarming:firewood",
-    "#reikosfarming:brazier_fuels"
+    "#reikosfarming:brazier_fuels",
+    "reikosfarming:kindling"
   ]
 }

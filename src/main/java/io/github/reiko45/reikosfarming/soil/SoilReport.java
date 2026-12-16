@@ -68,6 +68,9 @@ public final class SoilReport {
         if (memory.rich() > 0) {
             parts.add(Component.translatable("soil.reikosfarming.rich", memory.rich()));
         }
+        if (memory.mulch() > 0) {
+            parts.add(Component.translatable("soil.reikosfarming.mulched", memory.mulch()));
+        }
         if (parts.isEmpty()) {
             return Component.translatable("soil.reikosfarming.plain");
         }

@@ -194,6 +194,8 @@ src/main/java/io/github/reiko45/reikosfarming/
                               leather goods: the Harness, Leather Apron and Tool Belt (client/HarnessLayer.java)
   fieldstone/                 field stones turned up by tilling, stony ground slowing crops, Fieldstone blocks; the
                               tractor's Stone Picker is tractor/StonePicker*.java
+  clippings/                  Mulch (farmland that keeps moist, with mixin/FarmBlockMixin.java) and Kindling from the
+                              tractor's Hedge Cutter, which is tractor/HedgeCutter*.java
   drill/                      the hand-pushed Seed Drill (client/SeedDrillModel.java, SeedDrillRenderer.java)
   cart/                       hand-pushed carts (PushCartEntity.java, shared with the Seed Drill), the Wheelbarrow,
                               and tipping loads into stores and carts (Tipping.java)
@@ -3305,6 +3307,38 @@ tractor's power take-off. It's hitched, lowered and taken off like the others, a
   cobblestone.
 - Recipe: three iron bars over an iron ingot, a chest and an iron ingot (`BBB` / `ICI`), unlocked by
   the plow or a Field Stone.
+
+### Hedge Cutter, Mulch and Kindling
+
+A Farm Tractor attachment for hedgerows and field edges: an orange headstock on the drawbar with a
+slewing post, and a jointed arm that reaches up and out to the side to hang an upright **flail
+head** beside the tractor. It's hitched, lowered and taken off like the others.
+
+- Lowered, and driven along a hedgerow, its flail trims a strip **two and three blocks out to the
+  right** of the tractor (two to four with a Wing Kit's second head), from the ground up to **three
+  blocks high**:
+  - a **hedge** that has grown out since it was last cut (in blossom or berry) is cut back to leaf,
+    as shears leave it, and its ripe berries or an elder's flowers are knocked off and kept;
+  - **grass, ferns and vines** on the verge (`reikosfarming:hedge_cutter_greens`) and **dead
+    bushes** (`reikosfarming:hedge_cutter_brush`) are cut down;
+  - **leaves of trees** hanging over the edge are cut back (`hedgeCutterTrimsTrees`); leaves a
+    player placed are never cut. Crops, flowers, saplings and young hedge whips are left alone.
+- Right-click the cutter to **swing its arm round** behind to the tractor's left, and back.
+- The clippings come out as **Mulch** and **Kindling** (loot tables
+  `reikosfarming:gameplay/hedge_cutter/<hedge|leaves|greens|brush>`): a grown-out hedge gives two
+  Mulch and a Kindling or two, a block of leaves a Mulch (sometimes a Kindling), grass and vines
+  half a Mulch, a dead bush a Kindling or two. They go into a Farm Trailer behind it, then the
+  Tractor Toolbox, else they drop at the foot of the hedge.
+- Players nearby see the flails spinning while it's down, and the arm fold up when it's raised.
+- **Mulch**: right-click farmland (or a crop on it), or let a dispenser do it, to mulch the 3×3
+  around. Mulched farmland **keeps moist with no water near it** for three harvests
+  (`mulchHarvests`); each ripe harvest of the crop on it uses one up, and the soil report shows how
+  many are left. It composts (and feeds a Worm Composter), smoulders in a Bee Smoker, and two with
+  two Coarse Dirt dig two Mulch Basins.
+- **Kindling** burns in a furnace (one item) and a Stone Hearth Oven, smoulders in a Bee Smoker,
+  and four char into a charcoal in a Charcoal Kiln.
+- Recipe: two iron ingots and shears over an iron ingot, a piston and shears (`IIS` / `IPS`),
+  unlocked by the plow or a hedge whip.
 
 ### Farm Tractor upgrades: Front Tank, Tractor Toolbox and Wing Kit
 

@@ -1964,6 +1964,15 @@ public final class Config {
                     "of an item left over given with that chance.")
             .defineInRange("selectSeedYield", 0.25, 0.0, 4.0);
 
+    public static final ModConfigSpec.IntValue MULCH_HARVESTS = BUILDER
+            .comment("How many harvests Mulch keeps farmland moist for, with no water near it. Each ripe harvest of the crop on it uses",
+                    "one up. 0 means Mulch can't be spread on farmland (it still composts and burns in a Bee Smoker).")
+            .defineInRange("mulchHarvests", 3, 0, 10);
+
+    public static final ModConfigSpec.BooleanValue HEDGE_CUTTER_TRIMS_TREES = BUILDER
+            .comment("Whether the tractor's Hedge Cutter trims back the leaves of trees beside it, as well as hedges, grass and vines.",
+                    "Leaves a player placed are never cut.")
+            .define("hedgeCutterTrimsTrees", true);
     public static final ModConfigSpec.IntValue GIANT_EGG_TIME = BUILDER
             .comment("Ticks between an ostrich hen's giant eggs: this to twice this (an emu hen lays a quarter sooner). 24000 is a day.")
             .defineInRange("giantEggTime", 24000, 1200, 240000);

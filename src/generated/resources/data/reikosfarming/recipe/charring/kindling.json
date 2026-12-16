@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:charring",
+  "count": 4,
+  "ingredient": {
+    "item": "reikosfarming:kindling"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:charcoal"
+  }
+}
