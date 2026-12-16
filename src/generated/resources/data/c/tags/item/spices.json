@@ -2,6 +2,10 @@
   "values": [
     "#c:spices/blackpepper",
     "#c:spices/groundcinnamon",
-    "#c:spices/vanilla"
+    "#c:spices/vanilla",
+    "#c:spices/ginger",
+    "#c:spices/turmeric",
+    "#c:spices/saffron",
+    "#c:spices/currypowder"
   ]
 }

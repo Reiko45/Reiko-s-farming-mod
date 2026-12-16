@@ -957,6 +957,13 @@ public final class ModRegistries {
         items.add(items.indexOf(RotaryTillers.ITEM) + 1, io.github.reiko45.reikosfarming.tractor.StonePickers.STONE_PICKER);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.tractor.StonePickers.STONE_PICKER) + 1,
                 io.github.reiko45.reikosfarming.fieldstone.FieldStones.ITEMS);
+        // Ginger, turmeric, wasabi, saffron and sugar beets at the end with the other crops; the root spices' goods right after
+        // the spice garden's, and the beet syrup, sugar and pulp right after the molasses from the same press.
+        items.addAll(io.github.reiko45.reikosfarming.rootcrop.RootSpices.CROPS);
+        items.addAll(io.github.reiko45.reikosfarming.rootcrop.SugarBeets.CROPS);
+        items.addAll(items.indexOf(SpiceGarden.GOODS.get(SpiceGarden.GOODS.size() - 1)) + 1,
+                io.github.reiko45.reikosfarming.rootcrop.RootSpices.GOODS);
+        items.addAll(items.indexOf(CanePressing.MOLASSES) + 1, io.github.reiko45.reikosfarming.rootcrop.SugarBeets.GOODS);
         // The Cotton Gin right before the Weaving Loom, which weaves its lint; Cotton Lint, Cotton Thread and Denim right after
         // Cotton Cloth; Jeans and the Work Jacket right after the Farm Overalls. The Seed Cleaner and its screenings right after the
         // Seed Maker.
@@ -1165,6 +1172,9 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.register(modEventBus);
         io.github.reiko45.reikosfarming.leather.Leatherwork.register(modEventBus);
         io.github.reiko45.reikosfarming.fieldstone.FieldStones.register(modEventBus);
+        io.github.reiko45.reikosfarming.rootcrop.RootCrops.register(modEventBus);
+        io.github.reiko45.reikosfarming.rootcrop.RootSpices.register(modEventBus);
+        io.github.reiko45.reikosfarming.rootcrop.SugarBeets.register(modEventBus);
         io.github.reiko45.reikosfarming.denim.Denim.register(modEventBus);
         io.github.reiko45.reikosfarming.seedgrade.SeedGrading.register(modEventBus);
         io.github.reiko45.reikosfarming.clippings.Clippings.register(modEventBus);

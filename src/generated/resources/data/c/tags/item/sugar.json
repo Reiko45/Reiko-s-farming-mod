@@ -1,6 +1,8 @@
 {
   "values": [
     "reikosfarming:maple_sugar",
-    "reikosfarming:molasses"
+    "reikosfarming:molasses",
+    "reikosfarming:beet_sugar",
+    "reikosfarming:beet_syrup"
   ]
 }

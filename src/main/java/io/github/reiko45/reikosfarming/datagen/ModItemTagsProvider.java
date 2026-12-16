@@ -388,6 +388,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         WillowWellData.items(this::tag);
         PackGrazingData.items(this::tag);
         LeatherStoneData.items(this::tag);
+        RootCropData.items(this::tag);
         DenimSeedData.items(this::tag);
         HedgeCutterData.items(this::tag);
         RatiteDeerData.items(this::tag);

@@ -12,6 +12,9 @@
       "required": false
     },
     "reikosfarming:garden_tea",
-    "reikosfarming:bedtime_tea"
+    "reikosfarming:bedtime_tea",
+    "reikosfarming:ginger_tea",
+    "reikosfarming:golden_milk",
+    "reikosfarming:curry_and_rice"
   ]
 }

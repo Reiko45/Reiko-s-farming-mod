@@ -4,6 +4,7 @@
     {
       "id": "#c:crops/ginger",
       "required": false
-    }
+    },
+    "#c:spices/ginger"
   ]
 }

@@ -36,6 +36,9 @@
     "reikosfarming:basil_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:beet_pulp": {
+      "chance": 0.85
+    },
     "reikosfarming:black_malt": {
       "chance": 0.3
     },
@@ -221,6 +224,9 @@
     },
     "reikosfarming:ghost_pepper_seeds": {
       "chance": 0.3
+    },
+    "reikosfarming:ginger": {
+      "chance": 0.65
     },
     "reikosfarming:glowroot": {
       "chance": 0.65
@@ -495,6 +501,12 @@
     "reikosfarming:rye_flour": {
       "chance": 0.65
     },
+    "reikosfarming:saffron": {
+      "chance": 0.3
+    },
+    "reikosfarming:saffron_corm": {
+      "chance": 0.65
+    },
     "reikosfarming:seed_screenings": {
       "chance": 0.3
     },
@@ -558,6 +570,12 @@
     "reikosfarming:striped_gourd": {
       "chance": 0.65
     },
+    "reikosfarming:sugar_beet": {
+      "chance": 0.65
+    },
+    "reikosfarming:sugar_beet_seeds": {
+      "chance": 0.3
+    },
     "reikosfarming:sunflower_seeds": {
       "chance": 0.3
     },
@@ -591,6 +609,9 @@
     "reikosfarming:turban_gourd": {
       "chance": 0.65
     },
+    "reikosfarming:turmeric": {
+      "chance": 0.65
+    },
     "reikosfarming:vanilla_cutting": {
       "chance": 0.3
     },
@@ -601,6 +622,9 @@
       "chance": 0.85
     },
     "reikosfarming:warty_gourd": {
+      "chance": 0.65
+    },
+    "reikosfarming:wasabi": {
       "chance": 0.65
     },
     "reikosfarming:weld_flowers": {

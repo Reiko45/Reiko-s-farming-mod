@@ -121,6 +121,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         HayMakingData.blocks(this::tag);
         PackGrazingData.blocks(this::tag);
         LeatherStoneData.blocks(this::tag);
+        RootCropData.blocks(this::tag);
         DenimSeedData.blocks(this::tag);
         HedgeCutterData.blocks(this::tag);
         RatiteDeerData.blocks(this::tag);

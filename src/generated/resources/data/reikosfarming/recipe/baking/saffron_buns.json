@@ -1,0 +1,16 @@
+{
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:dough"
+    },
+    {
+      "tag": "c:spices/saffron"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:saffron_bun"
+  },
+  "time": 800
+}

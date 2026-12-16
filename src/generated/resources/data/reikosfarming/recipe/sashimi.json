@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/raw_fish"
+    },
+    {
+      "item": "reikosfarming:wasabi_paste"
+    },
+    {
+      "tag": "c:soysauce"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:sashimi"
+  }
+}

@@ -16,7 +16,7 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
 
 /**
  * Frost, in biomes cold enough to snow (on snowy plains and taigas, and high on mountains): crops out in the open there
- * (anything in {@code reikosfarming:frost_tender})
+ * (anything in {@code reikosfarming:frost_tender} but not in {@code reikosfarming:frost_hardy})
  *
  * <ul>
  *   <li>grow slower, at {@code coldBiomeGrowth} of their usual pace;</li>
@@ -47,7 +47,7 @@ public final class Frost {
             return;
         }
         BlockState state = event.getState();
-        if (!state.is(ColdFrames.FROST_TENDER)) {
+        if (!state.is(ColdFrames.FROST_TENDER) || state.is(ColdFrames.FROST_HARDY)) {
             return;
         }
         BlockPos pos = event.getPos();

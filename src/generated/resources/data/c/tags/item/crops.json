@@ -51,6 +51,10 @@
     "#c:crops/mulberry",
     "#c:crops/soybean",
     "#c:crops/chickpea",
-    "#c:crops/garlic"
+    "#c:crops/garlic",
+    "#c:crops/ginger",
+    "#c:crops/turmeric",
+    "#c:crops/wasabi",
+    "#c:crops/sugarbeet"
   ]
 }

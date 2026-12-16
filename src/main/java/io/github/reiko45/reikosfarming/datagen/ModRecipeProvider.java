@@ -227,6 +227,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         HayMakingData.recipes(output);
         PackGrazingData.recipes(output);
         LeatherStoneData.recipes(output);
+        RootCropData.recipes(output);
         DenimSeedData.recipes(output);
         HedgeCutterData.recipes(output);
         RatiteDeerData.recipes(output);

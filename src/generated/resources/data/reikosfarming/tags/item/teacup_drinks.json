@@ -15,6 +15,8 @@
     {
       "id": "pamhc2foodextended:dandelionteaitem",
       "required": false
-    }
+    },
+    "reikosfarming:ginger_tea",
+    "reikosfarming:golden_milk"
   ]
 }

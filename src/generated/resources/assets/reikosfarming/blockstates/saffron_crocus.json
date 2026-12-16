@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "age=0,strands=0": {
+      "model": "reikosfarming:block/saffron_crocus_sprout"
+    },
+    "age=0,strands=1": {
+      "model": "reikosfarming:block/saffron_crocus_sprout"
+    },
+    "age=0,strands=2": {
+      "model": "reikosfarming:block/saffron_crocus_sprout"
+    },
+    "age=0,strands=3": {
+      "model": "reikosfarming:block/saffron_crocus_sprout"
+    },
+    "age=1,strands=0": {
+      "model": "reikosfarming:block/saffron_crocus_leaves"
+    },
+    "age=1,strands=1": {
+      "model": "reikosfarming:block/saffron_crocus_leaves"
+    },
+    "age=1,strands=2": {
+      "model": "reikosfarming:block/saffron_crocus_leaves"
+    },
+    "age=1,strands=3": {
+      "model": "reikosfarming:block/saffron_crocus_leaves"
+    },
+    "age=2,strands=0": {
+      "model": "reikosfarming:block/saffron_crocus_bud"
+    },
+    "age=2,strands=1": {
+      "model": "reikosfarming:block/saffron_crocus_bud"
+    },
+    "age=2,strands=2": {
+      "model": "reikosfarming:block/saffron_crocus_bud"
+    },
+    "age=2,strands=3": {
+      "model": "reikosfarming:block/saffron_crocus_bud"
+    },
+    "age=3,strands=0": {
+      "model": "reikosfarming:block/saffron_crocus_flower0"
+    },
+    "age=3,strands=1": {
+      "model": "reikosfarming:block/saffron_crocus_flower1"
+    },
+    "age=3,strands=2": {
+      "model": "reikosfarming:block/saffron_crocus_flower2"
+    },
+    "age=3,strands=3": {
+      "model": "reikosfarming:block/saffron_crocus_flower3"
+    }
+  }
+}

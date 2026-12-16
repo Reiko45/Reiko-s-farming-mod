@@ -111,6 +111,15 @@
     "reikosfarming:beeswax_candle": {
       "price": 18
     },
+    "reikosfarming:beet_pulp": {
+      "price": 2
+    },
+    "reikosfarming:beet_sugar": {
+      "price": 3
+    },
+    "reikosfarming:beet_syrup": {
+      "price": 6
+    },
     "reikosfarming:blue_egg": {
       "price": 10
     },
@@ -129,14 +138,26 @@
     "reikosfarming:cotton_thread": {
       "price": 3
     },
+    "reikosfarming:curry_powder": {
+      "price": 10
+    },
     "reikosfarming:denim": {
       "price": 30
     },
     "reikosfarming:emu_egg": {
       "price": 30
     },
+    "reikosfarming:ginger": {
+      "price": 5
+    },
     "reikosfarming:goat_cheese_wheel": {
       "price": 140
+    },
+    "reikosfarming:ground_ginger": {
+      "price": 6
+    },
+    "reikosfarming:ground_turmeric": {
+      "price": 6
     },
     "reikosfarming:jeans": {
       "price": 120
@@ -162,6 +183,12 @@
     "reikosfarming:pearl": {
       "price": 150
     },
+    "reikosfarming:saffron": {
+      "price": 30
+    },
+    "reikosfarming:saffron_corm": {
+      "price": 20
+    },
     "reikosfarming:shed_antler": {
       "price": 25
     },
@@ -170,6 +197,18 @@
     },
     "reikosfarming:silk_thread": {
       "price": 15
+    },
+    "reikosfarming:sugar_beet": {
+      "price": 3
+    },
+    "reikosfarming:turmeric": {
+      "price": 5
+    },
+    "reikosfarming:wasabi": {
+      "price": 10
+    },
+    "reikosfarming:wasabi_paste": {
+      "price": 6
     },
     "reikosfarming:work_jacket": {
       "price": 150

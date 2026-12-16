@@ -1,0 +1,15 @@
+{
+  "type": "reikosfarming:cane_pressing",
+  "byproduct": {
+    "count": 1,
+    "id": "reikosfarming:beet_pulp"
+  },
+  "count": 2,
+  "ingredient": {
+    "tag": "c:crops/sugarbeet"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:beet_syrup"
+  }
+}
