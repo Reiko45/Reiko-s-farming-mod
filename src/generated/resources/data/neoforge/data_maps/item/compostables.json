@@ -144,6 +144,9 @@
     "reikosfarming:cotton": {
       "chance": 0.65
     },
+    "reikosfarming:cotton_lint": {
+      "chance": 0.65
+    },
     "reikosfarming:cotton_seeds": {
       "chance": 0.3
     },
@@ -381,6 +384,9 @@
     "reikosfarming:mulberry_leaves": {
       "chance": 0.3
     },
+    "reikosfarming:mulch": {
+      "chance": 0.5
+    },
     "reikosfarming:naan": {
       "chance": 0.85
     },
@@ -500,6 +506,9 @@
     },
     "reikosfarming:saffron_corm": {
       "chance": 0.65
+    },
+    "reikosfarming:seed_screenings": {
+      "chance": 0.3
     },
     "reikosfarming:shiitake": {
       "chance": 0.65

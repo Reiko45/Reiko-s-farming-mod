@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "cotton=false,facing=east,lint=false": {
+      "model": "reikosfarming:block/cotton_gin",
+      "y": 90
+    },
+    "cotton=false,facing=east,lint=true": {
+      "model": "reikosfarming:block/cotton_gin_lint",
+      "y": 90
+    },
+    "cotton=false,facing=north,lint=false": {
+      "model": "reikosfarming:block/cotton_gin"
+    },
+    "cotton=false,facing=north,lint=true": {
+      "model": "reikosfarming:block/cotton_gin_lint"
+    },
+    "cotton=false,facing=south,lint=false": {
+      "model": "reikosfarming:block/cotton_gin",
+      "y": 180
+    },
+    "cotton=false,facing=south,lint=true": {
+      "model": "reikosfarming:block/cotton_gin_lint",
+      "y": 180
+    },
+    "cotton=false,facing=west,lint=false": {
+      "model": "reikosfarming:block/cotton_gin",
+      "y": 270
+    },
+    "cotton=false,facing=west,lint=true": {
+      "model": "reikosfarming:block/cotton_gin_lint",
+      "y": 270
+    },
+    "cotton=true,facing=east,lint=false": {
+      "model": "reikosfarming:block/cotton_gin_cotton",
+      "y": 90
+    },
+    "cotton=true,facing=east,lint=true": {
+      "model": "reikosfarming:block/cotton_gin_cotton_lint",
+      "y": 90
+    },
+    "cotton=true,facing=north,lint=false": {
+      "model": "reikosfarming:block/cotton_gin_cotton"
+    },
+    "cotton=true,facing=north,lint=true": {
+      "model": "reikosfarming:block/cotton_gin_cotton_lint"
+    },
+    "cotton=true,facing=south,lint=false": {
+      "model": "reikosfarming:block/cotton_gin_cotton",
+      "y": 180
+    },
+    "cotton=true,facing=south,lint=true": {
+      "model": "reikosfarming:block/cotton_gin_cotton_lint",
+      "y": 180
+    },
+    "cotton=true,facing=west,lint=false": {
+      "model": "reikosfarming:block/cotton_gin_cotton",
+      "y": 270
+    },
+    "cotton=true,facing=west,lint=true": {
+      "model": "reikosfarming:block/cotton_gin_cotton_lint",
+      "y": 270
+    }
+  }
+}

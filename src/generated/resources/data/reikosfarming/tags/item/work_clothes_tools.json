@@ -1,0 +1,16 @@
+{
+  "values": [
+    "#minecraft:hoes",
+    "#c:tools/shear",
+    "reikosfarming:iron_sickle",
+    "reikosfarming:golden_sickle",
+    "reikosfarming:diamond_sickle",
+    "reikosfarming:netherite_sickle",
+    "reikosfarming:fleshing_knife",
+    "reikosfarming:cleaver",
+    "reikosfarming:iron_scythe",
+    "reikosfarming:golden_scythe",
+    "reikosfarming:diamond_scythe",
+    "reikosfarming:netherite_scythe"
+  ]
+}

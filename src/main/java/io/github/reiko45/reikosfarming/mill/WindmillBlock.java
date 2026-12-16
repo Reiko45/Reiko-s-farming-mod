@@ -5,9 +5,11 @@ import io.github.reiko45.reikosfarming.growlight.GrowLightBlockEntity;
 import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.cane.CanePressBlockEntity;
 import io.github.reiko45.reikosfarming.chocolate.ChocolateGrinderBlockEntity;
+import io.github.reiko45.reikosfarming.denim.CottonGinBlockEntity;
 import io.github.reiko45.reikosfarming.oil.OilPressBlockEntity;
 import io.github.reiko45.reikosfarming.paper.PaperPressBlockEntity;
 import io.github.reiko45.reikosfarming.pasta.PastaMakerBlockEntity;
+import io.github.reiko45.reikosfarming.seedgrade.SeedCleanerBlockEntity;
 import io.github.reiko45.reikosfarming.soy.TofuPressBlockEntity;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -135,6 +137,10 @@ public class WindmillBlock extends BaseEntityBlock {
                             ? "block.reikosfarming.windmill.turning_paper_press"
                     : MillPower.atEndOfShafts(level, pos, Direction.DOWN) instanceof GrowLightBlockEntity
                             ? "block.reikosfarming.windmill.turning_grow_light"
+                    : MillPower.atEndOfShafts(level, pos, Direction.DOWN) instanceof CottonGinBlockEntity
+                            ? "block.reikosfarming.windmill.turning_cotton_gin"
+                    : MillPower.atEndOfShafts(level, pos, Direction.DOWN) instanceof SeedCleanerBlockEntity
+                            ? "block.reikosfarming.windmill.turning_seed_cleaner"
                     : TurningBinBlockEntity.binBelow(level, pos) != null
                             ? "block.reikosfarming.windmill.turning_bin" : "block.reikosfarming.windmill.turning", percent(wind.speed()));
             case BLOCKED -> Component.translatable("block.reikosfarming.windmill.blocked");

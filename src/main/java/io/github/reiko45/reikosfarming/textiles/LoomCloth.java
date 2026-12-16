@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * What a Weaving Loom shows woven on its warp: nothing, linen (pale flax), cotton (white), wool (thick and soft), silk
- * (smooth and shiny) or llama (fluffy and cream).
+ * (smooth and shiny), llama (fluffy and cream) or denim (an indigo twill).
  */
 public enum LoomCloth implements StringRepresentable {
     NONE("none"),
@@ -15,7 +15,8 @@ public enum LoomCloth implements StringRepresentable {
     COTTON("cotton"),
     WOOL("wool"),
     SILK("silk"),
-    LLAMA("llama");
+    LLAMA("llama"),
+    DENIM("denim");
 
     private final String name;
 
@@ -41,6 +42,9 @@ public enum LoomCloth implements StringRepresentable {
         }
         if (result.is(LlamaFleece.LLAMA_CLOTH.get())) {
             return LLAMA;
+        }
+        if (result.is(io.github.reiko45.reikosfarming.denim.Denim.DENIM.get())) {
+            return DENIM;
         }
         return result.is(Textiles.COTTON_CLOTH.get()) ? COTTON : LINEN;
     }

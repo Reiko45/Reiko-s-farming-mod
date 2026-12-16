@@ -13,8 +13,9 @@ import net.minecraft.resources.ResourceLocation;
 
 /**
  * What the farmland in one chunk remembers, kept as a data attachment on the chunk and saved with
- * it: the last crop harvested on each block (for crop rotation), how many times in a row, and how
- * many more harvests Vermicompost keeps it rich. Farmland nothing has happened to has no entry.
+ * it: the last crop harvested on each block (for crop rotation), how many times in a row, how
+ * many more harvests Vermicompost keeps it rich, and how many more Mulch keeps it moist. Farmland
+ * nothing has happened to has no entry.
  */
 public final class SoilMemory {
     /**
@@ -24,25 +25,36 @@ public final class SoilMemory {
      *                 its plain form), or null if none has been
      * @param streak   how many times in a row that crop was harvested here
      * @param rich     harvests left of Vermicompost, 0 for none
+     * @param mulch    harvests left of Mulch, 0 for none
      */
-    public record Entry(@Nullable ResourceLocation lastCrop, int streak, int rich) {
-        public static final Entry EMPTY = new Entry(null, 0, 0);
+    public record Entry(@Nullable ResourceLocation lastCrop, int streak, int rich, int mulch) {
+        public static final Entry EMPTY = new Entry(null, 0, 0, 0);
+
+        /** A memory without Mulch. */
+        public Entry(@Nullable ResourceLocation lastCrop, int streak, int rich) {
+            this(lastCrop, streak, rich, 0);
+        }
 
         public boolean isEmpty() {
-            return lastCrop == null && rich <= 0;
+            return lastCrop == null && rich <= 0 && mulch <= 0;
         }
 
         public Entry withRich(int harvests) {
-            return new Entry(lastCrop, streak, Math.max(0, harvests));
+            return new Entry(lastCrop, streak, Math.max(0, harvests), mulch);
+        }
+
+        public Entry withMulch(int harvests) {
+            return new Entry(lastCrop, streak, rich, Math.max(0, harvests));
         }
     }
 
-    private record Saved(long pos, Optional<ResourceLocation> lastCrop, int streak, int rich) {
+    private record Saved(long pos, Optional<ResourceLocation> lastCrop, int streak, int rich, int mulch) {
         static final Codec<Saved> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.LONG.fieldOf("pos").forGetter(Saved::pos),
                 ResourceLocation.CODEC.optionalFieldOf("last_crop").forGetter(Saved::lastCrop),
                 Codec.INT.optionalFieldOf("streak", 0).forGetter(Saved::streak),
-                Codec.INT.optionalFieldOf("rich", 0).forGetter(Saved::rich)
+                Codec.INT.optionalFieldOf("rich", 0).forGetter(Saved::rich),
+                Codec.INT.optionalFieldOf("mulch", 0).forGetter(Saved::mulch)
         ).apply(instance, Saved::new));
     }
 
@@ -80,7 +92,7 @@ public final class SoilMemory {
     private static SoilMemory fromSaved(List<Saved> saved) {
         SoilMemory memory = new SoilMemory();
         for (Saved s : saved) {
-            memory.set(BlockPos.of(s.pos()), new Entry(s.lastCrop().orElse(null), s.streak(), s.rich()));
+            memory.set(BlockPos.of(s.pos()), new Entry(s.lastCrop().orElse(null), s.streak(), s.rich(), s.mulch()));
         }
         return memory;
     }
@@ -89,7 +101,7 @@ public final class SoilMemory {
         List<Saved> out = new ArrayList<>(entries.size());
         for (Long2ObjectMap.Entry<Entry> e : entries.long2ObjectEntrySet()) {
             Entry entry = e.getValue();
-            out.add(new Saved(e.getLongKey(), Optional.ofNullable(entry.lastCrop()), entry.streak(), entry.rich()));
+            out.add(new Saved(e.getLongKey(), Optional.ofNullable(entry.lastCrop()), entry.streak(), entry.rich(), entry.mulch()));
         }
         return out;
     }

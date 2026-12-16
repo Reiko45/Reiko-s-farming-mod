@@ -1,0 +1,15 @@
+{
+  "type": "reikosfarming:sewing",
+  "cloth": {
+    "item": "reikosfarming:denim"
+  },
+  "cloth_count": 5,
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:work_jacket"
+  },
+  "thread": {
+    "tag": "reikosfarming:sewing_thread"
+  },
+  "thread_count": 3
+}

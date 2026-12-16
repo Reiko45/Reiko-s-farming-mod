@@ -76,6 +76,9 @@ public final class ModDataMapProvider extends DataMapProvider {
             compostables.add(kind.seeds().builtInRegistryHolder(), new Compostable(0.3F), false);
             compostables.add(kind.fiber().builtInRegistryHolder(), new Compostable(0.65F), false);
         }
+        // Seed Screenings like seeds; Cotton Lint like the boll it came from.
+        compostables.add(io.github.reiko45.reikosfarming.seedgrade.SeedGrading.SEED_SCREENINGS, new Compostable(0.3F), false);
+        compostables.add(io.github.reiko45.reikosfarming.denim.Denim.COTTON_LINT, new Compostable(0.65F), false);
         // Dye plants' seeds like any seeds; their leaves, roots and flowers like wheat.
         for (DyePlant plant : DyePlant.values()) {
             compostables.add(plant.seeds().builtInRegistryHolder(), new Compostable(0.3F), false);
@@ -221,6 +224,7 @@ public final class ModDataMapProvider extends DataMapProvider {
             fuels.add(io.github.reiko45.reikosfarming.woodlot.Woodlot.stoolItem(wood), new FurnaceFuel(300), false);
         }
         compostables.add(io.github.reiko45.reikosfarming.woodlot.Woodlot.WOOD_ASH, new Compostable(0.3F), false);
+        HedgeCutterData.dataMaps(fuels, compostables);
         // Gourd seeds like seeds, gourds like pumpkins, corn stalks like dried kelp, and a Straw Bale like a hay bale.
         compostables.add(io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.GOURD_SEEDS, new Compostable(0.3F), false);
         io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.gourdItems()
@@ -308,13 +312,15 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(Dairy.GOAT_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
                 .add(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.BUFFALO_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false);
         // How warm clothes keep you against the cold: a Knit Cap, Scarf or Socks 1, a Sweater 2 (and 1 more for each knitted from
-        // llama yarn), Farm Overalls 1, and leather, which keeps out powder snow, 1 a piece.
+        // llama yarn), Farm Overalls, Jeans and a Work Jacket 1, and leather, which keeps out powder snow, 1 a piece.
         builder(ColdWeather.WARMTH_MAP)
                 .add(Knitting.KNIT_CAP, new ColdWeather.Warmth(1), false)
                 .add(Knitting.SCARF, new ColdWeather.Warmth(1), false)
                 .add(Knitting.SWEATER, new ColdWeather.Warmth(2), false)
                 .add(Knitting.SOCKS, new ColdWeather.Warmth(1), false)
                 .add(io.github.reiko45.reikosfarming.sewing.Sewing.FARM_OVERALLS, new ColdWeather.Warmth(1), false)
+                .add(io.github.reiko45.reikosfarming.denim.Denim.JEANS, new ColdWeather.Warmth(1), false)
+                .add(io.github.reiko45.reikosfarming.denim.Denim.WORK_JACKET, new ColdWeather.Warmth(1), false)
                 .add(Items.LEATHER_HELMET.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
                 .add(Items.LEATHER_CHESTPLATE.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
                 .add(Items.LEATHER_LEGGINGS.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
@@ -391,6 +397,11 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(io.github.reiko45.reikosfarming.silk.Sericulture.SILK_CLOTH.get(), 60);
         tag.accept(io.github.reiko45.reikosfarming.knitting.Knitting.KNITWEAR, 60);
         tag.accept(io.github.reiko45.reikosfarming.sewing.Sewing.QUILTS, 150);
+        item.accept(io.github.reiko45.reikosfarming.denim.Denim.COTTON_LINT.get(), 3);
+        item.accept(io.github.reiko45.reikosfarming.denim.Denim.COTTON_THREAD.get(), 3);
+        item.accept(io.github.reiko45.reikosfarming.denim.Denim.DENIM.get(), 30);
+        item.accept(io.github.reiko45.reikosfarming.denim.Denim.JEANS.get(), 120);
+        item.accept(io.github.reiko45.reikosfarming.denim.Denim.WORK_JACKET.get(), 150);
         // Golden food is worth its gold.
         // Root spices and sugar beets: saffron, picked thread by thread, is worth the most of any spice.
         item.accept(io.github.reiko45.reikosfarming.rootcrop.RootSpices.GINGER.get(), 5);

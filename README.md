@@ -138,6 +138,11 @@ src/main/java/io/github/reiko45/reikosfarming/
   oil/                        the Oil Press, its oil_pressing recipe type, the oils and Oil Cake
   textiles/                   flax and cotton, the Weaving Loom and its weaving recipe type, linen and cotton cloth,
                               Rope and the Harvest Sack (HarvestSacks.java picks produce up into an open sack)
+  denim/                      the Cotton Gin, Cotton Lint and Cotton Thread, Denim, Jeans and the Work Jacket, and work
+                              clothes sparing farm tools (mixin/ItemStackMixin.java); mill/CrankMachineBlockEntity.java
+                              is the crank-or-mill-power base it shares with the Seed Cleaner
+  seedgrade/                  the Seed Cleaner, Select seed (a data component), the crops sown from it (a chunk
+                              attachment) and Seed Screenings
   paper/                      hemp, the Paper Press and its paper_pressing recipe type, Seed Packets and Labels
                               (client/LabelRenderer.java draws a label's item and writing)
   bamboo/                     bamboo shoots and how a grove sends them up (mixin/BambooStalkBlockMixin.java), Bamboo
@@ -189,6 +194,8 @@ src/main/java/io/github/reiko45/reikosfarming/
                               leather goods: the Harness, Leather Apron and Tool Belt (client/HarnessLayer.java)
   fieldstone/                 field stones turned up by tilling, stony ground slowing crops, Fieldstone blocks; the
                               tractor's Stone Picker is tractor/StonePicker*.java
+  clippings/                  Mulch (farmland that keeps moist, with mixin/FarmBlockMixin.java) and Kindling from the
+                              tractor's Hedge Cutter, which is tractor/HedgeCutter*.java
   drill/                      the hand-pushed Seed Drill (client/SeedDrillModel.java, SeedDrillRenderer.java)
   cart/                       hand-pushed carts (PushCartEntity.java, shared with the Seed Drill), the Wheelbarrow,
                               and tipping loads into stores and carts (Tipping.java)
@@ -654,6 +661,30 @@ Save your own seed, and over the generations it gets better at what you grow it 
 - The seed's tooltip shows its stars; right-click a growing heirloom crop with an empty hand to see
   them. Block tag `reikosfarming:heirloom_crops` (all `minecraft:crops` and HarvestCraft's crops) says
   which crops can be saved.
+
+### Seed Cleaner and Select seed
+
+A fanning mill on four legs: it blows the chaff out of seed and sorts it by size, so the best seed
+goes in the ground.
+
+- Right-click with seed to fill its hopper (up to a stack of one kind; hoppers fill it too). Turn the
+  crank with an empty hand: two turns (`seedCleanerHandTurns`) sort eight seeds. A Windmill above it,
+  a Water Wheel beside it or a Mill Sweep on its shafts turns it by itself (`seedCleanerTime`, 80
+  ticks a batch at full speed).
+- Each seed comes out of one of three spouts: **Select** seed (`selectSeedShare`, a quarter),
+  **Seed Screenings** (`seedScreeningsShare`, a fifth: broken seed, chaff and weed seed) or plain
+  seed again. Sneak and right-click with an empty hand to take them, or put a hopper under it.
+- Select seed is the same seed with the `reikosfarming:select_seed` component, called "Select Wheat
+  Seeds" and so on. Heirloom seed sorts too, and keeps its line. Select seed isn't sorted again.
+- A crop sown from Select seed, by hand, with the [Seed Drill](#seed-drill) or the tractor's seeder,
+  remembers it (a chunk attachment, like heirloom crops). Each time it would not grow, it gets
+  another chance (`selectSeedGrowth`, 15%), and harvested ripe it gives a quarter more produce
+  (`selectSeedYield`). Then the spot forgets it: the seed it gives back is plain, ready to sort again.
+  Seed bags and the Seed Vault keep to plain seed.
+- Seed Screenings are chicken and duck food, compost, and four make an Animal Feed.
+- Which seed sorts: item tag `reikosfarming:gradable_seeds` (`c:seeds` and HarvestCraft's seeds)
+  that plants a crop in `reikosfarming:heirloom_crops`.
+- Recipe: planks and iron bars over two sticks (`P P` / `PBP` / `S S`).
 
 ### Drying Rack
 
@@ -1732,6 +1763,31 @@ An upright wooden loom with a white warp, for weaving fibre into cloth.
   drops what's on it.
 - Linen and Cotton Cloth are in `reikosfarming:cloth`. Eight sticks around a cloth make a Painting.
 - Recipe: planks around a stick and a string (`PRP` / `PSP` / `P P`), unlocked by fibre.
+
+### Cotton Gin and denim
+
+A crank-turned spruce cabinet with iron ribs and saws in its throat, to clean raw cotton; and the
+indigo twill, jeans and work jackets made from what comes out of it.
+
+- Right-click with raw cotton (yours or HarvestCraft's, item tag `reikosfarming:seed_cotton`) to fill
+  the hopper. Turn the crank with an empty hand: three turns (`cottonGinHandTurns`) gin four bolls into
+  four **Cotton Lint**, and each boll gives back a cotton seed half the time (`cottonGinSeedChance`), of
+  the boll's own mod, for sowing or the Oil Press. A Windmill, Water Wheel or Mill Sweep turns it by
+  itself (`cottonGinTime`, 60 ticks a batch). Sneak and right-click with an empty hand to take the lint
+  and seed, or put a hopper under it.
+- Clean lint weaves faster: two lint in two passes of the [Weaving Loom](#weaving-loom) make a Cotton
+  Cloth (three raw bolls take four). One lint spins into two **Cotton Thread** on the Spinning Wheel;
+  thread sews like string and dyes in the Dye Vat.
+- Three blue thread (dyed in the Dye Vat) weave into a **Denim** in six passes. Denim is cloth: it
+  dyes, makes paintings and Harvest Sacks, and Farm Overalls sewn from it come out denim blue. The
+  weaving recipe's `dyes_result` (default true) says whether the cloth takes its fibre's dye; denim's
+  is false, so it stays indigo.
+- On the Sewing Table: **Jeans** (4 Denim, 2 thread) and a **Work Jacket** (5 Denim, 3 thread). They
+  wear like iron (armour 2 and 3), keep you warm (warmth 1 each), dye like leather, and fade paler as
+  they wear. Thorns (berry bushes, hedges) can't scratch through Jeans. In both together, a farm tool
+  (`reikosfarming:work_clothes_tools`: hoes, shears, sickles, scythes, the Fleshing Knife and the
+  Cleaver) is spared each point of wear half the time (`workClothesToolSaving`).
+- Recipe: a stick over planks, iron bars and an iron ingot (` S ` / `PBP` / `PIP`).
 
 ### Llama fiber
 
@@ -3295,6 +3351,38 @@ tractor's power take-off. It's hitched, lowered and taken off like the others, a
   cobblestone.
 - Recipe: three iron bars over an iron ingot, a chest and an iron ingot (`BBB` / `ICI`), unlocked by
   the plow or a Field Stone.
+
+### Hedge Cutter, Mulch and Kindling
+
+A Farm Tractor attachment for hedgerows and field edges: an orange headstock on the drawbar with a
+slewing post, and a jointed arm that reaches up and out to the side to hang an upright **flail
+head** beside the tractor. It's hitched, lowered and taken off like the others.
+
+- Lowered, and driven along a hedgerow, its flail trims a strip **two and three blocks out to the
+  right** of the tractor (two to four with a Wing Kit's second head), from the ground up to **three
+  blocks high**:
+  - a **hedge** that has grown out since it was last cut (in blossom or berry) is cut back to leaf,
+    as shears leave it, and its ripe berries or an elder's flowers are knocked off and kept;
+  - **grass, ferns and vines** on the verge (`reikosfarming:hedge_cutter_greens`) and **dead
+    bushes** (`reikosfarming:hedge_cutter_brush`) are cut down;
+  - **leaves of trees** hanging over the edge are cut back (`hedgeCutterTrimsTrees`); leaves a
+    player placed are never cut. Crops, flowers, saplings and young hedge whips are left alone.
+- Right-click the cutter to **swing its arm round** behind to the tractor's left, and back.
+- The clippings come out as **Mulch** and **Kindling** (loot tables
+  `reikosfarming:gameplay/hedge_cutter/<hedge|leaves|greens|brush>`): a grown-out hedge gives two
+  Mulch and a Kindling or two, a block of leaves a Mulch (sometimes a Kindling), grass and vines
+  half a Mulch, a dead bush a Kindling or two. They go into a Farm Trailer behind it, then the
+  Tractor Toolbox, else they drop at the foot of the hedge.
+- Players nearby see the flails spinning while it's down, and the arm fold up when it's raised.
+- **Mulch**: right-click farmland (or a crop on it), or let a dispenser do it, to mulch the 3×3
+  around. Mulched farmland **keeps moist with no water near it** for three harvests
+  (`mulchHarvests`); each ripe harvest of the crop on it uses one up, and the soil report shows how
+  many are left. It composts (and feeds a Worm Composter), smoulders in a Bee Smoker, and two with
+  two Coarse Dirt dig two Mulch Basins.
+- **Kindling** burns in a furnace (one item) and a Stone Hearth Oven, smoulders in a Bee Smoker,
+  and four char into a charcoal in a Charcoal Kiln.
+- Recipe: two iron ingots and shears over an iron ingot, a piston and shears (`IIS` / `IPS`),
+  unlocked by the plow or a hedge whip.
 
 ### Farm Tractor upgrades: Front Tank, Tractor Toolbox and Wing Kit
 

@@ -128,6 +128,14 @@ public abstract class AttachmentEntity extends TractorPartEntity {
         return 0.0;
     }
 
+    /**
+     * How far to the driver's left of its middle the strip it works lies, in blocks (to the right if negative): 0 for an attachment
+     * that works the ground under it, more for one that reaches out to the side, as the Hedge Cutter's arm does.
+     */
+    protected double workAside() {
+        return 0.0;
+    }
+
     /** Fills a new attachment with what its item held, before it's hitched: its wings, if it has them. */
     @Override
     public void loadFromItem(ItemStack stack) {
@@ -269,7 +277,7 @@ public abstract class AttachmentEntity extends TractorPartEntity {
             }
             ServerLevel level = (ServerLevel) level();
             Vec3 side = new Vec3(forward.z, 0.0, -forward.x);
-            Vec3 behind = forward.scale(-workBehind());
+            Vec3 behind = forward.scale(-workBehind()).add(side.scale(workAside()));
             double halfWidth = halfWidth();
             int steps = Math.max(1, Mth.ceil(distance / 0.5));
             LongSet seen = new LongOpenHashSet();

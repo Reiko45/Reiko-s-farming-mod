@@ -11,6 +11,7 @@ import io.github.reiko45.reikosfarming.fertilizer.SoilFertilizers;
 import io.github.reiko45.reikosfarming.grain.GrainQuality;
 import io.github.reiko45.reikosfarming.heirloom.HeirloomTraits;
 import io.github.reiko45.reikosfarming.heirloom.Heirlooms;
+import io.github.reiko45.reikosfarming.seedgrade.SeedGrading;
 import io.github.reiko45.reikosfarming.soil.CropRotation;
 import io.github.reiko45.reikosfarming.soil.RichSoil;
 import io.github.reiko45.reikosfarming.soil.SoilAcidity;
@@ -42,6 +43,7 @@ import net.neoforged.neoforge.common.loot.LootModifier;
  *       bonus adds extra produce (see {@link CropRotation}).</li>
  *   <li>A crop grown from heirloom seed gives more produce for its Size, and its Flavor raises the
  *       quality chances below (see {@link Heirlooms}).</li>
+ *   <li>A crop sown from Select seed gives more produce (see {@link SeedGrading}).</li>
  *   <li>If the soil is at the pH the crop likes, it gives extra produce too, and each harvest wears off a little of the lime or
  *       sulfur in it (see {@link SoilAcidity}).</li>
  *   <li>For crops in {@code reikosfarming:quality_crops}, each edible item can come out silver or
@@ -90,6 +92,8 @@ public class CropQualityModifier extends LootModifier {
             SoilAcidity.useHarvest(level, soil);
             loot = GardenStakes.addBonus(loot, level, soil.above(), state);
             loot = Heirlooms.addSize(loot, heirloom, random);
+            // A crop sown from Select seed gives more, and the spot forgets it.
+            loot = SeedGrading.harvest(loot, level, soil.above(), state, random);
         }
         if (!state.is(ModTags.Blocks.QUALITY_CROPS)) {
             return loot;

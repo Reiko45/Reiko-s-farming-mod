@@ -388,6 +388,12 @@ public final class AlmanacBook {
         // that squeezes them.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.spice_garden")) + 1, Component.translatable(KEY + "tools.root_spices"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.cane_press")) + 1, Component.translatable(KEY + "tools.sugar_beets"));
+        // The Cotton Gin and denim right after the Weaving Loom, which weaves the lint; the Seed Cleaner right after the Seed Maker.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.weaving_loom")) + 1, Component.translatable(KEY + "tools.cotton_gin"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.cotton_gin")) + 1, Component.translatable(KEY + "tools.denim"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.seed_maker")) + 1, Component.translatable(KEY + "tools.seed_cleaner"));
+        // The Hedge Cutter right after hedgerows, the hedges it trims.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgerows")) + 1, Component.translatable(KEY + "tools.hedge_cutter"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

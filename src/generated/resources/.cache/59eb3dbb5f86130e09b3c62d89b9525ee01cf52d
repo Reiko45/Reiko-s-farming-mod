@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T23:59:56.1453091	Loot Tables
+// 1.21.1	2026-12-16T01:27:55.32970398	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -96,6 +96,7 @@ b74bcfba6356bdb8ff58e8bd54a336aaad649d7e data/reikosfarming/loot_table/blocks/co
 224373537992a6e15f57e01b868ccf6ffaea3a6e data/reikosfarming/loot_table/blocks/corn_shock.json
 4c1e11739dbcc81835ad2ecc3427b5951fb02a6a data/reikosfarming/loot_table/blocks/cotton_candy_spinner.json
 5ff77ef1a23477b39f1464156d46009b01f8d4ad data/reikosfarming/loot_table/blocks/cotton_crop.json
+1296b25722d270c8dbf063c43dfc9b1ccceb2837 data/reikosfarming/loot_table/blocks/cotton_gin.json
 0f9045089c8c41dda921108cff4d902ae6b0ca04 data/reikosfarming/loot_table/blocks/crimson_bakery_counter.json
 09620a97bf008222549547e9358687078829a2ba data/reikosfarming/loot_table/blocks/crimson_bread_box.json
 a25b3b63db697a55eeb36fb5d830e8f6dbf9581c data/reikosfarming/loot_table/blocks/crimson_bread_shelf.json
@@ -269,6 +270,7 @@ bf1da6d728332a661ad209336130df24015f377a data/reikosfarming/loot_table/blocks/sa
 8400d89827538336f8df19379cacb3856d60703a data/reikosfarming/loot_table/blocks/sap_boiler.json
 856717cd89bc39f193ee5914b7050b08514dcc47 data/reikosfarming/loot_table/blocks/sausage_pizza.json
 60ea0289be0a159bf9e5aa6bb156772b9f3b69cb data/reikosfarming/loot_table/blocks/scarecrow.json
+1a4e19ec0455b79a114d88e995b478ce6fa3e926 data/reikosfarming/loot_table/blocks/seed_cleaner.json
 b6a773ee8e7d7f875f0412511b189f17238fc8fc data/reikosfarming/loot_table/blocks/seed_maker.json
 94cb6723e77c486f2d8de03a27fc0b336d267a65 data/reikosfarming/loot_table/blocks/seed_vault.json
 1da3529b006326147f63bdd318263c6643f39cbb data/reikosfarming/loot_table/blocks/sewing_table.json
@@ -378,5 +380,9 @@ b99d5a279cc3a31d928ef840b7c7d444f88426f1 data/reikosfarming/loot_table/gameplay/
 9d26156ba7193cbd723a66a85bf3f2a2f81d6ab5 data/reikosfarming/loot_table/gameplay/fish_trap/river.json
 433b0369040aea746158a02c955e3da622048d94 data/reikosfarming/loot_table/gameplay/fish_trap/swamp.json
 0ee25c853d48f5cf2cf39cb4ee082c89cf0fe082 data/reikosfarming/loot_table/gameplay/fish_trap/warm_ocean.json
+62570ac2b8f14b0af0cb0ad4725b2537909289a6 data/reikosfarming/loot_table/gameplay/hedge_cutter/brush.json
+6aeed0ca2091d9ae12423349a20731e9da01341d data/reikosfarming/loot_table/gameplay/hedge_cutter/greens.json
+96f67e0251765baaf997c82bd0e583dc2e7b33a5 data/reikosfarming/loot_table/gameplay/hedge_cutter/hedge.json
+c1e89b994d25b09449269ae7d2dad8e9c2b1edb1 data/reikosfarming/loot_table/gameplay/hedge_cutter/leaves.json
 904fe912401aafda7d0c879003efe22a22c6cba3 data/reikosfarming/loot_table/gameplay/seed_catalog/complete.json
 d97c5213d00238ccff027471d9ac91c225017a16 data/reikosfarming/loot_table/gameplay/seed_catalog/section.json

@@ -2,6 +2,8 @@
   "values": [
     "reikosfarming:farm_overalls",
     "#reikosfarming:knitwear",
-    "reikosfarming:leather_apron"
+    "reikosfarming:leather_apron",
+    "reikosfarming:jeans",
+    "reikosfarming:work_jacket"
   ]
 }

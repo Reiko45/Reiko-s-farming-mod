@@ -176,6 +176,9 @@
     "reikosfarming:saffron_corm",
     "reikosfarming:sugar_beet",
     "reikosfarming:beet_sugar",
-    "reikosfarming:beet_pulp"
+    "reikosfarming:beet_pulp",
+    "reikosfarming:cotton_lint",
+    "reikosfarming:cotton_thread",
+    "reikosfarming:seed_screenings"
   ]
 }

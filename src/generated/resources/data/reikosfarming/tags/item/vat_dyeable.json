@@ -5,6 +5,7 @@
     "#minecraft:wool",
     "#minecraft:wool_carpets",
     "reikosfarming:llama_fiber",
-    "#reikosfarming:yarn"
+    "#reikosfarming:yarn",
+    "reikosfarming:cotton_thread"
   ]
 }

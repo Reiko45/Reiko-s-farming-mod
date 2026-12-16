@@ -69,6 +69,9 @@ public record FabricColors(int main, int trim) {
         if (cloth.is(LlamaFleece.LLAMA_CLOTH.get())) {
             return 0xE4D3B0;
         }
+        if (cloth.is(io.github.reiko45.reikosfarming.denim.Denim.DENIM.get())) {
+            return io.github.reiko45.reikosfarming.denim.Denim.denimColor();
+        }
         return NATURAL;
     }
 }

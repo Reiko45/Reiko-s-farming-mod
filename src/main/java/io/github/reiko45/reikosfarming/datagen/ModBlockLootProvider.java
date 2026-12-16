@@ -153,6 +153,9 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         willowAndWells();
         shellfishAndBuffalo();
         leatherAndStones();
+        // The Cotton Gin and the Seed Cleaner drop themselves and what's in them (see their onRemove).
+        dropSelf(io.github.reiko45.reikosfarming.denim.Denim.COTTON_GIN.get());
+        dropSelf(io.github.reiko45.reikosfarming.seedgrade.SeedGrading.SEED_CLEANER.get());
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
         dropSelf(ModRegistries.AUTO_HARVESTER.get());

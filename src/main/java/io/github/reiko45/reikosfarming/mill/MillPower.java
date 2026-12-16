@@ -4,11 +4,13 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.cane.CanePressBlockEntity;
 import io.github.reiko45.reikosfarming.chocolate.ChocolateGrinderBlockEntity;
 import io.github.reiko45.reikosfarming.compost.TurningBinBlockEntity;
+import io.github.reiko45.reikosfarming.denim.CottonGinBlockEntity;
 import io.github.reiko45.reikosfarming.growlight.GrowLightBlockEntity;
 import io.github.reiko45.reikosfarming.oil.OilPressBlockEntity;
 import io.github.reiko45.reikosfarming.pack.MillSweepBlockEntity;
 import io.github.reiko45.reikosfarming.paper.PaperPressBlockEntity;
 import io.github.reiko45.reikosfarming.pasta.PastaMakerBlockEntity;
+import io.github.reiko45.reikosfarming.seedgrade.SeedCleanerBlockEntity;
 import io.github.reiko45.reikosfarming.soy.TofuPressBlockEntity;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -129,13 +131,14 @@ public final class MillPower {
                 || blockEntity instanceof CanePressBlockEntity || blockEntity instanceof TurningBinBlockEntity
                 || blockEntity instanceof PastaMakerBlockEntity || blockEntity instanceof TofuPressBlockEntity
                 || blockEntity instanceof ChocolateGrinderBlockEntity || blockEntity instanceof PaperPressBlockEntity
-                || blockEntity instanceof GrowLightBlockEntity;
+                || blockEntity instanceof GrowLightBlockEntity || blockEntity instanceof CottonGinBlockEntity
+                || blockEntity instanceof SeedCleanerBlockEntity;
     }
 
     /**
      * The word for {@code machine} in the windmill's and water wheel's messages, as in
      * {@code block.reikosfarming.windmill.turning_mill}: mill, press, cane_press, bin, pasta_maker, tofu_press,
-     * chocolate_grinder, paper_press or grow_light. Empty
+     * chocolate_grinder, paper_press, grow_light, cotton_gin or seed_cleaner. Empty
      * for none.
      */
     public static String machineKey(@Nullable BlockEntity machine) {
@@ -157,6 +160,10 @@ public final class MillPower {
             return "paper_press";
         } else if (machine instanceof GrowLightBlockEntity) {
             return "grow_light";
+        } else if (machine instanceof CottonGinBlockEntity) {
+            return "cotton_gin";
+        } else if (machine instanceof SeedCleanerBlockEntity) {
+            return "seed_cleaner";
         }
         return "";
     }

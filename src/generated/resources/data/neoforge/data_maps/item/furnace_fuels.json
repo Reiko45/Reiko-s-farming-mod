@@ -36,6 +36,9 @@
     "reikosfarming:jungle_coppice_stool": {
       "burn_time": 300
     },
+    "reikosfarming:kindling": {
+      "burn_time": 200
+    },
     "reikosfarming:mangrove_coppice_stool": {
       "burn_time": 300
     },
