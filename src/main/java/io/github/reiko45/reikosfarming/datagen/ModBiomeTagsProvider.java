@@ -42,6 +42,12 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(FishFarming.SPAWNS_TROUT).addTag(BiomeTags.IS_RIVER).addTag(BiomeTags.IS_TAIGA);
         // Water buffalo wallow in swamps and mangroves, and graze the wet edges of jungles.
         tag(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.SPAWNS_IN).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.SPARSE_JUNGLE);
+        // Ostriches roam the savanna; emus the dry scrub of windswept savannas and badlands. Fallow deer browse open woods.
+        tag(io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH_SPAWNS_IN).add(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
+        tag(io.github.reiko45.reikosfarming.ratite.Ratites.EMU_SPAWNS_IN).add(Biomes.WINDSWEPT_SAVANNA, Biomes.BADLANDS,
+                Biomes.WOODED_BADLANDS);
+        tag(io.github.reiko45.reikosfarming.deer.Deer.SPAWNS_IN).add(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST,
+                Biomes.DARK_FOREST, Biomes.FLOWER_FOREST, Biomes.MEADOW);
         // Shellfish grow in salt water: the sea, beaches and shores, and mangroves. Oysters like it warm, mussels cold.
         tag(io.github.reiko45.reikosfarming.shellfish.Shellfish.SALT_WATER).addTag(BiomeTags.IS_OCEAN).addTag(BiomeTags.IS_BEACH)
                 .add(Biomes.MANGROVE_SWAMP, Biomes.STONY_SHORE);

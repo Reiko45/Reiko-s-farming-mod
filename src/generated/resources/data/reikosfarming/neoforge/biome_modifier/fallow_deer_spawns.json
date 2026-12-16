@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_fallow_deer",
+  "spawners": {
+    "type": "reikosfarming:fallow_deer",
+    "maxCount": 5,
+    "minCount": 2,
+    "weight": 6
+  }
+}

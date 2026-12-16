@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    "BLB",
+    "BLB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:game_fence_gate"
+  }
+}

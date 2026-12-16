@@ -300,6 +300,10 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.geese")) + 1, Component.translatable(KEY + "tools.quail"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hot_peppers")) + 1, Component.translatable(KEY + "tools.kitchen_herbs"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.flower_farming")) + 1, Component.translatable(KEY + "tools.window_boxes"));
+        // The big birds and the deer farm right after quail, with the Game Fence that keeps them in first.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.quail")) + 1, List.of(Component.translatable(KEY + "tools.game_fence"),
+                Component.translatable(KEY + "tools.ostriches_emus"), Component.translatable(KEY + "tools.fallow_deer"),
+                Component.translatable(KEY + "tools.antlers")));
         // The tractor's Manure Spreader right after the Rotary Tiller, the other attachment that feeds the soil, and drip irrigation
         // right after the Water Tower, the last of the irrigation tools.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.rotary_tiller")) + 1, Component.translatable(KEY + "tools.manure_spreader"));

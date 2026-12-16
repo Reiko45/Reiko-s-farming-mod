@@ -770,6 +770,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         add(raft, raftLoot);
         dropOther(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.PADDY_FIELD.get(), Blocks.MUD);
         dropSelf(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.CHEESE_KETTLE.get());
+        dropSelf(io.github.reiko45.reikosfarming.gamefence.GameFences.GAME_FENCE.get());
+        dropSelf(io.github.reiko45.reikosfarming.gamefence.GameFences.GAME_FENCE_GATE.get());
+        dropSelf(io.github.reiko45.reikosfarming.deer.Deer.ANTLER_MOUNT.get());
+        dropSelf(io.github.reiko45.reikosfarming.deer.Deer.ANTLER_CHANDELIER.get());
     }
 
     private void willowAndWells() {

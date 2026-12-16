@@ -228,6 +228,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         PackGrazingData.recipes(output);
         LeatherStoneData.recipes(output);
         RootCropData.recipes(output);
+        RatiteDeerData.recipes(output);
         // A curved blade on a stick. Unlocked in the recipe book once you have the material.
         sickle(output, ModRegistries.IRON_SICKLE.get(), Tags.Items.INGOTS_IRON, "has_iron_ingot");
         sickle(output, ModRegistries.GOLDEN_SICKLE.get(), Tags.Items.INGOTS_GOLD, "has_gold_ingot");

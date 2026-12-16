@@ -1,0 +1,542 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#shield",
+          "uv": [
+            4.0,
+            15.0,
+            12.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#shield",
+          "uv": [
+            15.0,
+            4.0,
+            16.0,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#shield"
+        },
+        "south": {
+          "texture": "#shield"
+        },
+        "up": {
+          "texture": "#shield"
+        },
+        "west": {
+          "texture": "#shield"
+        }
+      },
+      "from": [
+        4,
+        3,
+        15
+      ],
+      "to": [
+        12,
+        12,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#shield",
+          "uv": [
+            5.0,
+            15.0,
+            11.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#shield",
+          "uv": [
+            15.0,
+            13.0,
+            16.0,
+            14.0
+          ]
+        },
+        "north": {
+          "texture": "#shield"
+        },
+        "south": {
+          "texture": "#shield"
+        },
+        "up": {
+          "texture": "#shield"
+        },
+        "west": {
+          "texture": "#shield"
+        }
+      },
+      "from": [
+        5,
+        2,
+        15
+      ],
+      "to": [
+        11,
+        3,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#antler",
+          "uv": [
+            6.0,
+            13.0,
+            10.0,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#antler",
+          "uv": [
+            13.0,
+            7.0,
+            15.0,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#antler"
+        },
+        "south": {
+          "texture": "#antler"
+        },
+        "up": {
+          "texture": "#antler"
+        },
+        "west": {
+          "texture": "#antler"
+        }
+      },
+      "from": [
+        6,
+        6,
+        13
+      ],
+      "to": [
+        10,
+        9,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#antler",
+          "uv": [
+            5.0,
+            12.0,
+            6.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#antler",
+          "uv": [
+            12.0,
+            3.0,
+            14.0,
+            9.0
+          ]
+        },
+        "north": {
+          "texture": "#antler",
+          "uv": [
+            5.0,
+            3.0,
+            6.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#antler"
+        },
+        "up": {
+          "texture": "#antler"
+        },
+        "west": {
+          "texture": "#antler"
+        }
+      },
+      "from": [
+        5,
+        7,
+        12
+      ],
+      "to": [
+        6,
+        13,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#antler",
+          "uv": [
+            2.0,
+            11.0,
+            5.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#antler",
+          "uv": [
+            11.0,
+            3.0,
+            14.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#antler",
+          "uv": [
+            2.0,
+            3.0,
+            5.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#antler"
+        },
+        "up": {
+          "texture": "#antler"
+        },
+        "west": {
+          "texture": "#antler"
+        }
+      },
+      "from": [
+        2,
+        12,
+        11
+      ],
+      "to": [
+        5,
+        13,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#antler",
+          "uv": [
+            1.0,
+            10.0,
+            3.0,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#antler",
+          "uv": [
+            10.0,
+            0.0,
+            13.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#antler",
+          "uv": [
+            1.0,
+            0.0,
+            3.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#antler"
+        },
+        "up": {
+          "texture": "#antler"
+        },
+        "west": {
+          "texture": "#antler"
+        }
+      },
+      "from": [
+        1,
+        12,
+        10
+      ],
+      "to": [
+        3,
+        16,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#antler",
+          "uv": [
+            5.0,
+            10.0,
+            6.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#antler",
+          "uv": [
+            10.0,
+            6.0,
+            12.0,
+            7.0
+          ]
+        },
+        "north": {
+          "texture": "#antler",
+          "uv": [
+            5.0,
+            6.0,
+            6.0,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#antler"
+        },
+        "up": {
+          "texture": "#antler"
+        },
+        "west": {
+          "texture": "#antler"
+        }
+      },
+      "from": [
+        5,
+        9,
+        10
+      ],
+      "to": [
+        6,
+        10,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#antler",
+          "uv": [
+            10.0,
+            12.0,
+            11.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#antler",
+          "uv": [
+            12.0,
+            3.0,
+            14.0,
+            9.0
+          ]
+        },
+        "north": {
+          "texture": "#antler",
+          "uv": [
+            10.0,
+            3.0,
+            11.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#antler"
+        },
+        "up": {
+          "texture": "#antler"
+        },
+        "west": {
+          "texture": "#antler"
+        }
+      },
+      "from": [
+        10,
+        7,
+        12
+      ],
+      "to": [
+        11,
+        13,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#antler",
+          "uv": [
+            11.0,
+            11.0,
+            14.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#antler",
+          "uv": [
+            11.0,
+            3.0,
+            14.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#antler",
+          "uv": [
+            11.0,
+            3.0,
+            14.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#antler"
+        },
+        "up": {
+          "texture": "#antler"
+        },
+        "west": {
+          "texture": "#antler"
+        }
+      },
+      "from": [
+        11,
+        12,
+        11
+      ],
+      "to": [
+        14,
+        13,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#antler",
+          "uv": [
+            13.0,
+            10.0,
+            15.0,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#antler",
+          "uv": [
+            10.0,
+            0.0,
+            13.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#antler",
+          "uv": [
+            13.0,
+            0.0,
+            15.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#antler"
+        },
+        "up": {
+          "texture": "#antler"
+        },
+        "west": {
+          "texture": "#antler"
+        }
+      },
+      "from": [
+        13,
+        12,
+        10
+      ],
+      "to": [
+        15,
+        16,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#antler",
+          "uv": [
+            10.0,
+            10.0,
+            11.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#antler",
+          "uv": [
+            10.0,
+            6.0,
+            12.0,
+            7.0
+          ]
+        },
+        "north": {
+          "texture": "#antler",
+          "uv": [
+            10.0,
+            6.0,
+            11.0,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#antler"
+        },
+        "up": {
+          "texture": "#antler"
+        },
+        "west": {
+          "texture": "#antler"
+        }
+      },
+      "from": [
+        10,
+        9,
+        10
+      ],
+      "to": [
+        11,
+        10,
+        12
+      ]
+    }
+  ],
+  "textures": {
+    "antler": "reikosfarming:block/antler",
+    "particle": "minecraft:block/dark_oak_planks",
+    "shield": "minecraft:block/dark_oak_planks"
+  }
+}

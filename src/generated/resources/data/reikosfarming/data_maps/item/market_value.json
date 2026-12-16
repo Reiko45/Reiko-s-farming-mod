@@ -135,6 +135,9 @@
     "reikosfarming:curry_powder": {
       "price": 10
     },
+    "reikosfarming:emu_egg": {
+      "price": 30
+    },
     "reikosfarming:ginger": {
       "price": 5
     },
@@ -153,6 +156,12 @@
     "reikosfarming:mussel": {
       "price": 4
     },
+    "reikosfarming:ostrich_egg": {
+      "price": 40
+    },
+    "reikosfarming:ostrich_plume": {
+      "price": 12
+    },
     "reikosfarming:oyster": {
       "price": 6
     },
@@ -167,6 +176,9 @@
     },
     "reikosfarming:saffron_corm": {
       "price": 20
+    },
+    "reikosfarming:shed_antler": {
+      "price": 25
     },
     "reikosfarming:silk_cloth": {
       "price": 60
