@@ -46,8 +46,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *       you, and the herd round it comes too ({@code bisonCharge}), until they've seen you off or calmed down.</li>
  *   <li>Raw Bison is a rich red meat: seared into Bison Steaks, dried into Bison Jerky on the Drying Rack, cut on the Butchery
  *       Block like beef, or made into Bison Burgers and Bison Chili.</li>
- *   <li>A grown bison's hide is so big it gives two Raw Hides for the Tanning Rack. Four Tanned Pelts (tanned hair and all)
- *       lined with Bison Wool make a {@link BisonRobeItem Bison Robe}, the warmest thing to wear in the snow.</li>
+ *   <li>A grown bison's hide is so big it gives two Raw Hides for the Tanning Rack. Two Tanned Pelts (tanned hair and all)
+ *       lined with three Bison Wool make a {@link BisonRobeItem Bison Robe}, the warmest thing to wear in the snow.</li>
  *   <li>Its winter coat: shears (or a Shearing Station) comb out two to four Bison Wool from a bison in full coat. The coat
  *       grows back in a day ({@code bisonWoolRegrowTime}), twice as fast where it's cold enough to snow, and not at all where
  *       it's hot, where a bison in full coat moults it in tufts on the ground instead. Bison Wool spins into Bison Yarn: warm
