@@ -4,6 +4,7 @@
     {
       "id": "pamhc2foodcore:butteritem",
       "required": false
-    }
+    },
+    "reikosfarming:yak_butter"
   ]
 }

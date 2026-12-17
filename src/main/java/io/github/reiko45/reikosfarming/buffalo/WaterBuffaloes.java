@@ -163,8 +163,14 @@ public final class WaterBuffaloes {
 
     // --- Milk
 
-    /** The milk a bucket on {@code animal} fills with, before any quality: buffalo milk from a buffalo, milk from a cow. */
+    /**
+     * The milk a bucket on {@code animal} fills with, before any quality: buffalo milk from a buffalo, yak milk from a yak, milk
+     * from a cow.
+     */
     public static ItemStack milkBucketFor(Animal animal) {
+        if (animal instanceof io.github.reiko45.reikosfarming.yak.YakEntity) {
+            return new ItemStack(io.github.reiko45.reikosfarming.yak.Yaks.YAK_MILK_BUCKET.get());
+        }
         return new ItemStack(animal instanceof WaterBuffaloEntity ? BUFFALO_MILK_BUCKET.get() : Items.MILK_BUCKET);
     }
 

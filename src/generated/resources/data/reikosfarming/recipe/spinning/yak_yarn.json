@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:spinning",
+  "count": 2,
+  "ingredient": {
+    "item": "reikosfarming:yak_fiber"
+  },
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:yak_yarn"
+  }
+}

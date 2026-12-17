@@ -125,6 +125,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         DenimSeedData.blocks(this::tag);
         HedgeCutterData.blocks(this::tag);
         RatiteDeerData.blocks(this::tag);
+        YakData.blocks(this::tag);
         // The hybrid crops are ordinary crops, so everything that works on #minecraft:crops works on
         // them: right-click harvest, sickles, the Auto-Harvester, watering, quality, diseases, bees.
         var crops = tag(BlockTags.CROPS);

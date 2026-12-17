@@ -16,6 +16,8 @@ import io.github.reiko45.reikosfarming.quality.CropQuality;
 import io.github.reiko45.reikosfarming.quality.Quality;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.stable.Stables;
+import io.github.reiko45.reikosfarming.yak.YakEntity;
+import io.github.reiko45.reikosfarming.yak.Yaks;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -75,9 +77,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       Feeding Trough is a meal, and its own food by hand a snack. A trough feeds any animal that isn't well fed.</li>
  *   <li><b>Mood</b> drifts towards how its life is going: up for being well fed, brushed with a Grooming Brush today
  *       and fed a treat today (a meal or snack from someone, or bugs for a duck), a drink from a Water Trough today,
- *       for ducks a swim today, for water buffalo a wallow today, for rabbits a Rabbit Hutch to live at, and for horses a
- *       Horse Stall; down for
- *       hunger, crowding ({@code animalCrowdLimit} or more animals pressed round it), being hurt, and sickness.</li>
+ *       for ducks a swim today, for water buffalo a wallow today, for yaks cold air (where it's cold enough to snow), for
+ *       rabbits a Rabbit Hutch to live at, and for horses a Horse Stall; down for hunger, a yak's being somewhere hot,
+ *       crowding ({@code animalCrowdLimit} or more animals pressed round it), being hurt, and sickness.</li>
  *   <li><b>Paddocks.</b> In a paddock behind a Pasture Gate ({@link RotationalGrazing}), fresh pasture cheers an animal up
  *       and grass grazed bare sours its mood. An animal hitched to a Mill Sweep, or a buffalo pulling a plough, gets hungry
  *       twice as fast.</li>
@@ -91,7 +93,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * <p>A happy animal that isn't hungry gives more: hens and ducks sometimes lay two eggs (always, when very happy),
  * sheep grow one more wool (two when very happy), cows, mooshrooms and goats give silver quality milk (gold when
  * very happy), which churns into more butter and presses into cheese faster, and rabbits shed more fur and give more
- * meat and hide ({@link RabbitHutches}), llamas grow one more fiber (two when very happy), and horses, donkeys and mules
+ * meat and hide ({@link RabbitHutches}), llamas and yaks grow one more fiber (two when very happy), and horses, donkeys and mules
  * run faster ({@link Stables}). A content animal
  * gives what it would in vanilla. Sneak and right-click one with an empty hand to see how it's doing (a horse: right-click
  * its Horse Stall, or brush it).
@@ -143,6 +145,8 @@ public final class AnimalCare {
     static final float MOOD_WATERED = 10.0F;
     static final float MOOD_SWIM = 10.0F;
     static final float MOOD_NO_SWIM = -10.0F;
+    static final float MOOD_COLD_AIR = 10.0F;
+    static final float MOOD_HEAT = -15.0F;
     static final float MOOD_HUTCH = 10.0F;
     static final float MOOD_STALL = 10.0F;
     static final float MOOD_CROWDED = -20.0F;
@@ -487,6 +491,14 @@ public final class AnimalCare {
         if (animal instanceof WaterBuffaloEntity buffalo) {
             target += buffalo.hadAWallowToday() ? MOOD_SWIM : MOOD_NO_SWIM;
         }
+        if (animal instanceof YakEntity) {
+            // A yak is happiest where it's cold enough to snow, and sulks in the heat under all that hair.
+            target += switch (Yaks.climate(level, animal.blockPosition())) {
+                case COLD -> MOOD_COLD_AIR;
+                case HOT -> MOOD_HEAT;
+                case MILD -> 0.0F;
+            };
+        }
         if (RabbitHutches.isKept(animal)) {
             target += MOOD_HUTCH;
         }
@@ -804,6 +816,13 @@ public final class AnimalCare {
         if (animal instanceof DuckEntity duck) {
             reasons.add(Component.translatable(duck.hadASwimToday() ? "care.reikosfarming.reason.swam" : "care.reikosfarming.reason.no_swim"));
         }
+        if (animal instanceof YakEntity) {
+            Yaks.Climate climate = Yaks.climate(level, animal.blockPosition());
+            if (climate != Yaks.Climate.MILD) {
+                reasons.add(Component.translatable(climate == Yaks.Climate.COLD ? "care.reikosfarming.reason.cold_air"
+                        : "care.reikosfarming.reason.too_hot"));
+            }
+        }
         if (RabbitHutches.isKept(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.hutch"));
         }
@@ -823,6 +842,8 @@ public final class AnimalCare {
                 reasons.add(Component.translatable("care.reikosfarming.reason.eggs" + best));
             } else if (animal instanceof Sheep) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.wool" + best));
+            } else if (animal instanceof YakEntity) {
+                reasons.add(Component.translatable("care.reikosfarming.reason.yak" + best));
             } else if (animal instanceof Cow || animal instanceof Goat) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.milk" + best));
             } else if (animal instanceof Rabbit) {

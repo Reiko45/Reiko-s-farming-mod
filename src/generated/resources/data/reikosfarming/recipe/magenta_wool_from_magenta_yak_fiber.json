@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "wool_from_yak_fiber",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "magenta"
+      },
+      "items": "reikosfarming:yak_fiber"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "magenta"
+      },
+      "items": "reikosfarming:yak_fiber"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "magenta"
+      },
+      "items": "reikosfarming:yak_fiber"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "magenta"
+      },
+      "items": "reikosfarming:yak_fiber"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:magenta_wool"
+  }
+}
