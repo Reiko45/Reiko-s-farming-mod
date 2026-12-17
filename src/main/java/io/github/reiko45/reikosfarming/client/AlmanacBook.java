@@ -404,6 +404,8 @@ public final class AlmanacBook {
         // Belt Splitters and Sorters right after the belts they go in, and the Grain Cart right after the Combine that fills it.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.grain_auger")) + 1, Component.translatable(KEY + "tools.belt_sorter"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.combine")) + 1, Component.translatable(KEY + "tools.grain_cart"));
+        // The Bale Wrapper and Bale Stacker right after the Hay Baler, whose bales they wrap and stack.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hay_baler")) + 1, Component.translatable(KEY + "tools.bale_wrapper"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

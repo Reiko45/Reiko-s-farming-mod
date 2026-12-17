@@ -161,6 +161,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.conveying.Conveying.CONVEYOR_BELT.get());
         dropSelf(io.github.reiko45.reikosfarming.conveying.Conveying.BELT_SPLITTER.get());
         dropSelf(io.github.reiko45.reikosfarming.conveying.Conveying.BELT_SORTER.get());
+        // Wrapped bales and haylage keep their wrap's colour (and how far they've fermented).
+        BaleWrappingData.loot(this::add);
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
         dropSelf(ModRegistries.AUTO_HARVESTER.get());

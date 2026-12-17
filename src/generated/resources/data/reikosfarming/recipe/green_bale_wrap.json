@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "c:dyes/green"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "W": {
+      "tag": "reikosfarming:bale_wrap_waxes"
+    }
+  },
+  "pattern": [
+    " D ",
+    "PWP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:green_bale_wrap"
+  }
+}

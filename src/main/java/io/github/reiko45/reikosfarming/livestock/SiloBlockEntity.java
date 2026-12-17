@@ -53,14 +53,15 @@ public class SiloBlockEntity extends BlockEntity {
 
     /**
      * How many crops one of {@code stack} counts as in a silo: one for a crop, {@value HayBaling#FEED_PER_BALE} for a hay
-     * bale (it makes as much feed as the wheat it was baled from), none for anything a silo doesn't take.
+     * bale (it makes as much feed as the wheat it was baled from), {@value HayBaling#HAYLAGE_FEED} for a Haylage Bale, none for
+     * anything a silo doesn't take.
      */
     public static int cropsIn(ItemStack stack) {
         if (stack.isEmpty()) {
             return 0;
         }
         if (HayBaling.isHayBale(stack)) {
-            return HayBaling.FEED_PER_BALE;
+            return HayBaling.feedPerBale(stack);
         }
         return stack.is(Livestock.SILO_CROPS) ? 1 : 0;
     }

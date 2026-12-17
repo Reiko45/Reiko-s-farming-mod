@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "age=0,wrap=black": {
+      "model": "reikosfarming:block/wrapped_bale"
+    },
+    "age=0,wrap=green": {
+      "model": "reikosfarming:block/wrapped_bale"
+    },
+    "age=0,wrap=pink": {
+      "model": "reikosfarming:block/wrapped_bale"
+    },
+    "age=0,wrap=white": {
+      "model": "reikosfarming:block/wrapped_bale"
+    },
+    "age=1,wrap=black": {
+      "model": "reikosfarming:block/wrapped_bale"
+    },
+    "age=1,wrap=green": {
+      "model": "reikosfarming:block/wrapped_bale"
+    },
+    "age=1,wrap=pink": {
+      "model": "reikosfarming:block/wrapped_bale"
+    },
+    "age=1,wrap=white": {
+      "model": "reikosfarming:block/wrapped_bale"
+    },
+    "age=2,wrap=black": {
+      "model": "reikosfarming:block/wrapped_bale"
+    },
+    "age=2,wrap=green": {
+      "model": "reikosfarming:block/wrapped_bale"
+    },
+    "age=2,wrap=pink": {
+      "model": "reikosfarming:block/wrapped_bale"
+    },
+    "age=2,wrap=white": {
+      "model": "reikosfarming:block/wrapped_bale"
+    },
+    "age=3,wrap=black": {
+      "model": "reikosfarming:block/wrapped_bale"
+    },
+    "age=3,wrap=green": {
+      "model": "reikosfarming:block/wrapped_bale"
+    },
+    "age=3,wrap=pink": {
+      "model": "reikosfarming:block/wrapped_bale"
+    },
+    "age=3,wrap=white": {
+      "model": "reikosfarming:block/wrapped_bale"
+    }
+  }
+}

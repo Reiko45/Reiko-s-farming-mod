@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "T": {
+      "item": "reikocars:tire"
+    }
+  },
+  "pattern": [
+    "I I",
+    "BPB",
+    "T T"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:bale_stacker"
+  }
+}

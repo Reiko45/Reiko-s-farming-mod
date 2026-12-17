@@ -234,7 +234,8 @@ public class FrontLoaderEntity extends TractorPartEntity {
     /**
      * The driver's key, sent from the seat of a Farm Tractor: works the Front Loader on it, if it has one, or else lowers or
      * raises its {@link SnowPlowEntity Snow Plow}, the other tool that goes on the tractor's nose. With neither, it swings out or
-     * folds the auger of the {@link GrainCartEntity Grain Cart} the tractor's towing.
+     * folds the auger of the {@link GrainCartEntity Grain Cart} the tractor's towing, or else sets down the bales on its
+     * {@link BaleStackerEntity Bale Stacker}.
      */
     public static void useFromSeat(Player player) {
         if (!(player.getVehicle() instanceof CarEntity car) || !isTractor(car) || car.getControllingPassenger() != player) {
@@ -254,6 +255,11 @@ public class FrontLoaderEntity extends TractorPartEntity {
         GrainCartEntity cart = GrainCartEntity.of(car);
         if (cart != null) {
             cart.toggleAuger(player);
+            return;
+        }
+        // And with none of those, it has a Bale Stacker set down the bales it holds.
+        if (AttachmentEntity.of(car) instanceof BaleStackerEntity stacker) {
+            stacker.setDownFromSeat(player);
             return;
         }
         player.displayClientMessage(Component.translatable("loader.reikosfarming.none"), true);

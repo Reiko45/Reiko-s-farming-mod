@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-17T03:09:09.294900128	Loot Tables
+// 1.21.1	2026-12-17T13:26:56.703151086	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -174,6 +174,7 @@ ae6fa5801daaccb2ec4c957e0b3da19fe699d8d7 data/reikosfarming/loot_table/blocks/gr
 f98bf960cd6490fc71a744fde921bd66e2cb03c4 data/reikosfarming/loot_table/blocks/hawthorn_hedge.json
 5a5b7c8c0036a335119d8ad49446ec3b4e770509 data/reikosfarming/loot_table/blocks/hawthorn_whip.json
 f71e9e08850b2b3d79140b2c32e50ebf1d507048 data/reikosfarming/loot_table/blocks/hay_row.json
+520a2297b377cd437b2f4a4b4f146fff49b37c24 data/reikosfarming/loot_table/blocks/haylage_bale.json
 7412766d0929c255f5639a4e492ff9489b94bfae data/reikosfarming/loot_table/blocks/heather.json
 4f409ad463fdd2aebf23a5e7f1ba86d2aaf28915 data/reikosfarming/loot_table/blocks/hemp_crop.json
 571b8c3faa04c533b3b29c8265034f20040d624b data/reikosfarming/loot_table/blocks/hide_rug.json
@@ -359,6 +360,7 @@ f3346d23c6b2dc7a36b3f7465bf7ed6399f0990e data/reikosfarming/loot_table/blocks/wi
 5df065134040e08c10b4cfdc04a7bbad79926777 data/reikosfarming/loot_table/blocks/wine_press.json
 fbcd8daa9fdd569655f1d43df223e8aa77041fa8 data/reikosfarming/loot_table/blocks/worm_composter.json
 53218a842ab9885ba9b68ca1b8f24412c2b60ff2 data/reikosfarming/loot_table/blocks/wormwood_plant.json
+6ca232450390ba3c3eab359c68a519a3d3f32362 data/reikosfarming/loot_table/blocks/wrapped_bale.json
 4b4014e03cda322d9dff7c7cfd16d6a029114fd2 data/reikosfarming/loot_table/blocks/wreath.json
 9e24725628f0775d360c389e50742a5d96bc4b65 data/reikosfarming/loot_table/entities/barn_owl.json
 652c44c7bfd3dcdbe4bbdf03c14e0dc08e60eb5d data/reikosfarming/loot_table/entities/bison.json

@@ -101,7 +101,7 @@ public class FeedingTroughBlockEntity extends BlockEntity {
 
     /**
      * Puts as much of {@code stack} in as fits: Animal Feed one for one, hay bales as {@value HayBaling#FEED_PER_BALE}
-     * feed each, and only whole bales. Returns how many items went in.
+     * feed each (Haylage Bales as {@value HayBaling#HAYLAGE_FEED}), and only whole bales. Returns how many items went in.
      */
     public int insertItems(ItemStack stack, boolean simulate) {
         if (stack.is(ModRegistries.ANIMAL_FEED.get())) {
@@ -110,9 +110,10 @@ public class FeedingTroughBlockEntity extends BlockEntity {
         if (!HayBaling.isHayBale(stack)) {
             return 0;
         }
-        int bales = Math.min(stack.getCount(), (CAPACITY - feed) / HayBaling.FEED_PER_BALE);
+        int perBale = HayBaling.feedPerBale(stack);
+        int bales = Math.min(stack.getCount(), (CAPACITY - feed) / perBale);
         if (bales > 0 && !simulate) {
-            setFeed(feed + bales * HayBaling.FEED_PER_BALE);
+            setFeed(feed + bales * perBale);
         }
         return Math.max(0, bales);
     }

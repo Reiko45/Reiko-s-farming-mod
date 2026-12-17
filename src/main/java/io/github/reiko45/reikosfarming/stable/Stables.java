@@ -330,11 +330,11 @@ public final class Stables {
                 Math.round(horse.getMaxHealth()));
     }
 
-    /** What one of {@code stack} feeds a horse at its manger, in meals: nine for a hay bale, one for feed or wheat. */
+    /** What one of {@code stack} feeds a horse at its manger, in meals: nine for a hay bale (twelve for haylage), one for feed or wheat. */
     public static int mealsIn(ItemStack stack) {
         if (stack.isEmpty() || !stack.is(MANGER_FOOD)) {
             return 0;
         }
-        return HayBaling.isHayBale(stack) ? HayBaling.FEED_PER_BALE : 1;
+        return HayBaling.isHayBale(stack) ? HayBaling.feedPerBale(stack) : 1;
     }
 }

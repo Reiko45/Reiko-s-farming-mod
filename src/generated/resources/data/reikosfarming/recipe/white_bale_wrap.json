@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "W": {
+      "tag": "reikosfarming:bale_wrap_waxes"
+    }
+  },
+  "pattern": [
+    "PWP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:white_bale_wrap"
+  }
+}

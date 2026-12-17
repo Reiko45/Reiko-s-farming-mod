@@ -1016,6 +1016,8 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Livestock.SILO_ITEM) + 1, io.github.reiko45.reikosfarming.conveying.Conveying.ITEMS);
         // The Grain Cart right after the Farm Trailer, the other cart the tractor tows.
         items.add(items.indexOf(FarmTrailers.ITEM) + 1, io.github.reiko45.reikosfarming.tractor.GrainCarts.ITEM);
+        // The Bale Wrapper and Bale Stacker, Bale Wrap and the wrapped bales right after the Hay Baler that makes the bales.
+        items.addAll(items.indexOf(HayBaling.BALER) + 1, io.github.reiko45.reikosfarming.tractor.BaleWrapping.ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1208,6 +1210,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.owl.BarnOwls.register(modEventBus);
         io.github.reiko45.reikosfarming.conveying.Conveying.register(modEventBus);
         io.github.reiko45.reikosfarming.tractor.GrainCarts.register(modEventBus);
+        io.github.reiko45.reikosfarming.tractor.BaleWrapping.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

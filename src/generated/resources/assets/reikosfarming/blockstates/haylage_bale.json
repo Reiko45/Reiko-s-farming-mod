@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "wrap=black": {
+      "model": "reikosfarming:block/haylage_bale"
+    },
+    "wrap=green": {
+      "model": "reikosfarming:block/haylage_bale"
+    },
+    "wrap=pink": {
+      "model": "reikosfarming:block/haylage_bale"
+    },
+    "wrap=white": {
+      "model": "reikosfarming:block/haylage_bale"
+    }
+  }
+}

@@ -2075,6 +2075,10 @@ public final class Config {
                     "0 means only owls from spawn eggs (or that find a box on their own) move in.")
             .defineInRange("owlArrivalChance", 0.25, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue HAYLAGE_MINUTES = BUILDER
+            .comment("Minutes it takes a hay bale wrapped in Bale Wrap to ferment into a Haylage Bale. 20 minutes is one Minecraft day.")
+            .defineInRange("haylageMinutes", 20, 1, 240);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {
