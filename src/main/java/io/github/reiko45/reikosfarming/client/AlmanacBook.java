@@ -386,6 +386,8 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.barn_cats")) + 1, Component.translatable(KEY + "tools.barn_owls"));
         // Reindeer right after bison: the other herd of the snowy north.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bison")) + 1, Component.translatable(KEY + "tools.reindeer"));
+        // The Horse Plough right after the Farm Wagon: the other thing a horse pulls about the farm before there's a tractor.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_wagon")) + 1, Component.translatable(KEY + "tools.horse_plough"));
         // Tanning and the leather goods right after the Butchery Block, where the same animals' meat goes; stony ground and the
         // Stone Picker right after the Rotary Tiller, which turns the stones up.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.butchery_block")) + 1,

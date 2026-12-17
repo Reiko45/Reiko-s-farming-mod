@@ -1899,8 +1899,8 @@ public final class Config {
             .defineInRange("hideDryingMinutes", 5, 1, 60);
 
     public static final ModConfigSpec.DoubleValue HARNESS_BOOST = BUILDER
-            .comment("How much faster a horse, donkey or mule in a Harness pulls a Farm Wagon and walks a Mill Sweep round: 0.25 is a",
-                    "quarter faster. 0 means a harness is only for show.")
+            .comment("How much faster a horse, donkey or mule in a Harness pulls a Farm Wagon or a Horse Plough and walks a Mill Sweep",
+                    "round: 0.25 is a quarter faster. 0 means a harness is only for show.")
             .defineInRange("harnessBoost", 0.25, 0.0, 1.0);
 
     public static final ModConfigSpec.DoubleValue APRON_FIRE_PROTECTION = BUILDER
@@ -2157,6 +2157,21 @@ public final class Config {
             .comment("Ticks cured meat (Prosciutto, Salami, Pepperoni) left hanging on a Curing Rack in a root cellar takes to go up a",
                     "quality: meat cured there comes out silver, and after this long more it's gold. 24000 is a Minecraft day.")
             .defineInRange("curedMeatAgingTime", 24000, 1, 480000);
+
+    public static final ModConfigSpec.IntValue HORSE_PLOUGH_WIDTH = BUILDER
+            .comment("How many rows a Horse Plough ploughs at once: 1 is the row it's in, 2 adds the row to its right (where its",
+                    "mouldboard turns the soil over), 3 the row to its left as well.")
+            .defineInRange("horsePloughWidth", 2, 1, 3);
+
+    public static final ModConfigSpec.DoubleValue HORSE_PLOUGH_DRAG = BUILDER
+            .comment("How much slower a horse, donkey, mule or camel walks while it pulls a Horse Plough with the share in the",
+                    "ground: 0.3 is three tenths slower. A Harness makes up harnessBoost of it. 0 means it doesn't slow down.")
+            .defineInRange("horsePloughDrag", 0.3, 0.0, 0.9);
+
+    public static final ModConfigSpec.DoubleValue HORSE_PLOUGH_WEAR = BUILDER
+            .comment("Chance that ploughing a block wears a Horse Plough's share by one (it lasts 1024 blocks, mended with iron at an",
+                    "anvil or a Blacksmith's Forge). 1 wears it every block; 0 means it never wears.")
+            .defineInRange("horsePloughWear", 1.0, 0.0, 1.0);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

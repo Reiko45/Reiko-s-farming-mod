@@ -101,8 +101,10 @@ public final class AttachmentClient {
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         while (TOGGLE_ATTACHMENT.consumeClick()) {
-            // Only from a Farm Tractor's seat; the server checks the rest and says what happened.
-            if (mc.player != null && AttachmentEntity.isTractor(mc.player.getVehicle())) {
+            // Only from a Farm Tractor's seat, or the saddle of an animal pulling a Horse Plough; the server checks the rest and
+            // says what happened.
+            if (mc.player != null && (AttachmentEntity.isTractor(mc.player.getVehicle())
+                    || mc.player.getVehicle() != null && io.github.reiko45.reikosfarming.plough.HorsePloughEntity.of(mc.player.getVehicle()) != null)) {
                 PacketDistributor.sendToServer(new AttachmentControls.ToggleAttachment());
             }
         }
