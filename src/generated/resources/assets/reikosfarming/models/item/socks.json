@@ -8,6 +8,12 @@
       }
     },
     {
+      "model": "reikosfarming:item/socks_yak",
+      "predicate": {
+        "reikosfarming:yarn": 0.75
+      }
+    },
+    {
       "model": "reikosfarming:item/socks_silk",
       "predicate": {
         "reikosfarming:yarn": 1.0

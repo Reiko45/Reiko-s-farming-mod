@@ -192,6 +192,7 @@ public final class DrinkColorProvider extends DataMapProvider {
         color("green_tea", 0xB8C870);
         color("earl_grey", 0x8A4A22);
         color("chai", 0xB8845A);
+        color("butter_tea", 0xC9A27C);
         color("garden_tea", 0xA8C888);
         color("bedtime_tea", 0xE8D070);
         color("stewed_tea", 0x4A2412);

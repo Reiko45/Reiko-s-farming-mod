@@ -1,0 +1,10 @@
+{
+  "values": [
+    "reikosfarming:tea",
+    "reikosfarming:stewed_tea",
+    {
+      "id": "pamhc2crops:hotteaitem",
+      "required": false
+    }
+  ]
+}

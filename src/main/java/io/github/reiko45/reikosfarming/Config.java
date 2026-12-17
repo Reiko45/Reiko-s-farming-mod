@@ -1875,8 +1875,9 @@ public final class Config {
             .defineInRange("cheeseKettleStretches", 6, 1, 64);
 
     public static final ModConfigSpec.BooleanValue RAW_HIDES = BUILDER
-            .comment("Whether cows, water buffalo, mooshrooms, horses, donkeys, mules, llamas, goats and fallow deer (the entity tag",
-                    "reikosfarming:hide_animals) give a Raw Hide instead of their leather, to tan on a Tanning Rack and in a Tanning Vat.")
+            .comment("Whether cows, water buffalo, yaks, mooshrooms, horses, donkeys, mules, llamas, goats and fallow deer (the",
+                    "entity tag reikosfarming:hide_animals) give a Raw Hide instead of their leather, to tan on a Tanning Rack and in a",
+                    "Tanning Vat.")
             .define("rawHides", true);
 
     public static final ModConfigSpec.IntValue LEATHER_PER_HIDE = BUILDER
@@ -2025,6 +2026,16 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue ANTLER_HANDLE_BONUS = BUILDER
             .comment("How much longer a tool lasts once it's re-hafted with an Antler Handle: 0.25 is a quarter longer.")
             .defineInRange("antlerHandleBonus", 0.25, 0.0, 4.0);
+
+    public static final ModConfigSpec.IntValue YAK_FIBER_REGROW_TIME = BUILDER
+            .comment("Ticks a shorn yak's coat takes to grow back by itself. Grazing (one Animal Feed, from a Feeding Trough or by",
+                    "hand) grows it back at once. 12000 is ten minutes.")
+            .defineInRange("yakFiberRegrowTime", 12000, 1, 240000);
+
+    public static final ModConfigSpec.IntValue TEA_CHURN_PLUNGES = BUILDER
+            .comment("How many plunges of a Tea Churn's dasher (right-clicks with an empty hand, or redstone pulses) churn tea, Yak",
+                    "Butter and salt into Butter Tea.")
+            .defineInRange("teaChurnPlunges", 6, 1, 64);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

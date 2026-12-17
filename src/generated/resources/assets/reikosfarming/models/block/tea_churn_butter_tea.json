@@ -1,0 +1,205 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        16,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        }
+      },
+      "from": [
+        4.75,
+        1,
+        4.75
+      ],
+      "to": [
+        11.25,
+        2,
+        11.25
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        }
+      },
+      "from": [
+        4.75,
+        7.5,
+        4.75
+      ],
+      "to": [
+        11.25,
+        8.5,
+        11.25
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        }
+      },
+      "from": [
+        4.75,
+        14,
+        4.75
+      ],
+      "to": [
+        11.25,
+        15,
+        11.25
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#dasher"
+        },
+        "east": {
+          "texture": "#dasher"
+        },
+        "north": {
+          "texture": "#dasher"
+        },
+        "south": {
+          "texture": "#dasher"
+        },
+        "up": {
+          "texture": "#dasher"
+        },
+        "west": {
+          "texture": "#dasher"
+        }
+      },
+      "from": [
+        7.5,
+        12,
+        7.5
+      ],
+      "to": [
+        8.5,
+        22,
+        8.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#dasher"
+        },
+        "east": {
+          "texture": "#dasher"
+        },
+        "north": {
+          "texture": "#dasher"
+        },
+        "south": {
+          "texture": "#dasher"
+        },
+        "up": {
+          "texture": "#dasher"
+        },
+        "west": {
+          "texture": "#dasher"
+        }
+      },
+      "from": [
+        5.5,
+        21,
+        7.5
+      ],
+      "to": [
+        10.5,
+        22,
+        8.5
+      ]
+    }
+  ],
+  "textures": {
+    "band": "reikosfarming:block/tea_churn_band",
+    "dasher": "minecraft:block/stripped_spruce_log",
+    "particle": "reikosfarming:block/tea_churn_side",
+    "side": "reikosfarming:block/tea_churn_side",
+    "top": "reikosfarming:block/tea_churn_top_butter_tea"
+  }
+}

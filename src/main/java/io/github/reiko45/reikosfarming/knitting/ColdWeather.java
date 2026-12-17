@@ -35,8 +35,9 @@ import net.neoforged.neoforge.registries.datamaps.DataMapType;
  * Indoors and dry, it isn't cold at all.
  *
  * <p>What keeps you warm ({@link #warmth}): what you wear, by the {@code reikosfarming:warmth} data map (a Knit Cap, Scarf or
- * Socks 1, a Sweater 2, any leather armour piece 1, and 1 more for each piece knitted from llama yarn); a hot drink or a bowl
- * of soup ({@link Knitting#WARMTH}, 2 for {@code warmthTime} ticks); and standing by a fire ({@value #FIRESIDE_WARMTH}).
+ * Socks 1, a Sweater 2, any leather armour piece 1, and 1 more for each piece knitted from llama yarn, 2 from yak yarn); a hot
+ * drink or a bowl of soup ({@link Knitting#WARMTH}, 2 for {@code warmthTime} ticks); and standing by a fire
+ * ({@value #FIRESIDE_WARMTH}).
  *
  * <p>Each point of cold past your warmth lets the frost in a quarter of the way to frozen, up to {@code coldWeatherMaxChill}
  * (three quarters, which never hurts). Turned off with {@code coldWeatherChill}. Knitted clothes, like leather, also stop
@@ -130,7 +131,10 @@ public final class ColdWeather {
         return warmth;
     }
 
-    /** How warm {@code stack} keeps whoever wears it: its {@code reikosfarming:warmth}, and 1 more if it's knitted from llama yarn. */
+    /**
+     * How warm {@code stack} keeps whoever wears it: its {@code reikosfarming:warmth}, and 1 more if it's knitted from llama yarn,
+     * 2 from yak yarn.
+     */
     public static int warmthOf(ItemStack stack) {
         if (stack.isEmpty()) {
             return 0;

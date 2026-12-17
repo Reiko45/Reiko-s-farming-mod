@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:yak_milk_bottles_from_bucket"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_yak_milk_bucket": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:yak_milk_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_yak_milk_bucket"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:yak_milk_bottles_from_bucket"
+    ]
+  }
+}

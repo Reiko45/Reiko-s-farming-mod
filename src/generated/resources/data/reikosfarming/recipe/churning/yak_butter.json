@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:churning",
+  "buttermilk": 2,
+  "ingredient": {
+    "item": "reikosfarming:yak_milk_bucket"
+  },
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:yak_butter"
+  }
+}
