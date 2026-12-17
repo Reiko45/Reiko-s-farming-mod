@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.gametest;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.conveying.BeltCorner;
+import io.github.reiko45.reikosfarming.conveying.BeltPath;
 import io.github.reiko45.reikosfarming.conveying.ConveyorBeltBlock;
 import io.github.reiko45.reikosfarming.conveying.ConveyorBeltBlockEntity;
 import io.github.reiko45.reikosfarming.conveying.Conveying;
@@ -18,6 +20,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -67,12 +70,17 @@ public final class ConveyorBeltTests {
         helper.setBlock(to, Blocks.CHEST);
         ConveyorBeltBlockEntity first = helper.getBlockEntity(new BlockPos(0, 1, 1));
         first.accept(new ItemStack(Items.POTATO, 4), null, false);
+        // Fed from the side and not from behind, the belts at the turns curve round; the one between runs straight.
+        helper.assertBlockProperty(new BlockPos(2, 1, 1), ConveyorBeltBlock.CORNER, BeltCorner.RIGHT);
+        helper.assertBlockProperty(new BlockPos(2, 1, 2), ConveyorBeltBlock.CORNER, BeltCorner.NONE);
+        helper.assertBlockProperty(new BlockPos(2, 1, 3), ConveyorBeltBlock.CORNER, BeltCorner.RIGHT);
         ConveyorBeltBlockEntity corner = helper.getBlockEntity(new BlockPos(2, 1, 1));
         helper.startSequence()
                 .thenWaitUntil(() -> {
                     helper.assertTrue(!corner.lots().isEmpty(), "the potatoes come onto the corner belt");
-                    helper.assertTrue(Math.abs(corner.lots().getFirst().progress(1.0F) - 0.5F) < 0.01F,
-                            "coming on from the side, they come on halfway along it");
+                    ConveyorBeltBlockEntity.Lot lot = corner.lots().getFirst();
+                    helper.assertTrue(lot.progress(1.0F) < 0.2F && lot.side(1.0F) == 0.0F,
+                            "round a corner, they come on at its start, got " + lot.progress(1.0F));
                 })
                 .thenWaitUntil(() -> helper.assertTrue(GrainAugerTests.count(helper, to, Items.POTATO) == 4,
                         "the potatoes go round two corners into the chest"))
@@ -171,7 +179,42 @@ public final class ConveyorBeltTests {
     }
 
     /** Places a belt at {@code pos} running {@code facing}. */
+    @GameTest(template = "empty")
+    public static void aBeltFedFromTheSideByAnAugerCurvesRoundFromIt(GameTestHelper helper) {
+        // An auger pointing south into the north side of a belt running east: the belt curves round from north to east.
+        BlockPos at = new BlockPos(2, 1, 2);
+        belt(helper, at, Direction.EAST);
+        GrainAugerTests.auger(helper, new BlockPos(2, 1, 1), Direction.SOUTH);
+        helper.assertBlockProperty(at, ConveyorBeltBlock.CORNER, BeltCorner.LEFT);
+        BlockState state = helper.getBlockState(at);
+        helper.assertTrue(BeltPath.at(state, 0.0F, 0.0F).distanceTo(new Vec3(0.5, 0.0, 0.0)) < 0.001,
+                "things come on at the middle of its north edge");
+        helper.assertTrue(BeltPath.at(state, 1.0F, 0.0F).distanceTo(new Vec3(1.0, 0.0, 0.5)) < 0.001,
+                "and go off at the middle of its east edge");
+        Vec3 halfway = BeltPath.at(state, 0.5F, 0.0F);
+        helper.assertTrue(Math.abs(BeltPath.progressAt(state, halfway) - 0.5F) < 0.001F, "halfway round is halfway along");
+        helper.assertTrue(BeltPath.headingAt(state, 0.0F).distanceTo(new Vec3(0.0, 0.0, 1.0)) < 0.001
+                && BeltPath.headingAt(state, 1.0F).distanceTo(new Vec3(1.0, 0.0, 0.0)) < 0.001, "heading south, then east");
+
+        // A belt feeding it from behind makes it run straight, with no rail on the auger's side; taken away, it curves again.
+        belt(helper, new BlockPos(1, 1, 2), Direction.EAST);
+        helper.assertBlockProperty(at, ConveyorBeltBlock.CORNER, BeltCorner.NONE);
+        helper.assertBlockProperty(at, ConveyorBeltBlock.OPEN_LEFT, true);
+        helper.assertBlockProperty(at, ConveyorBeltBlock.OPEN_RIGHT, false);
+        helper.setBlock(new BlockPos(1, 1, 2), Blocks.AIR);
+        helper.assertBlockProperty(at, ConveyorBeltBlock.CORNER, BeltCorner.LEFT);
+
+        // What the auger brings comes round the corner and off the end.
+        ConveyorBeltBlockEntity belt = helper.getBlockEntity(at);
+        belt.accept(new ItemStack(Items.WHEAT, 2), Direction.NORTH, false);
+        helper.assertTrue(belt.lots().getFirst().progress(1.0F) == 0.0F, "from the auger's side, things come on at the start");
+        helper.succeedWhen(() -> helper.assertTrue(GrainAugerTests.looseNear(helper, new BlockPos(3, 1, 2), Items.WHEAT) == 2,
+                "the wheat goes off its east end"));
+    }
+
     static void belt(GameTestHelper helper, BlockPos pos, Direction facing) {
-        helper.setBlock(pos, Conveying.CONVEYOR_BELT.get().defaultBlockState().setValue(ConveyorBeltBlock.FACING, facing));
+        BlockPos at = helper.absolutePos(pos);
+        helper.getLevel().setBlock(at, ConveyorBeltBlock.joined(helper.getLevel(), at,
+                Conveying.CONVEYOR_BELT.get().defaultBlockState().setValue(ConveyorBeltBlock.FACING, facing)), 3);
     }
 }

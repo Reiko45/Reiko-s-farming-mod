@@ -130,7 +130,7 @@ public class ConveyorBeltBlockEntity extends BlockEntity {
             if (i > 0) {
                 limit = lots.get(i - 1).progress - SPACING;
             } else {
-                ConveyorBeltBlockEntity next = straightOn();
+                ConveyorBeltBlockEntity next = inLine();
                 if (next != null) {
                     limit = Math.min(limit, 1.0F + next.lastInLine() - SPACING);
                 }
@@ -141,15 +141,21 @@ public class ConveyorBeltBlockEntity extends BlockEntity {
         }
     }
 
-    /** The belt this one runs straight on into, or null. */
+    /** The belt this one runs on into, where what it hands on comes on at the start (straight on, or round its corner), or null. */
     @Nullable
-    private ConveyorBeltBlockEntity straightOn() {
+    private ConveyorBeltBlockEntity inLine() {
         if (level == null) {
             return null;
         }
         BlockPos front = worldPosition.relative(getFacing());
         return level.isLoaded(front) && level.getBlockEntity(front) instanceof ConveyorBeltBlockEntity next
-                && next.getFacing() == getFacing() ? next : null;
+                && next.startsFrom(getFacing().getOpposite()) ? next : null;
+    }
+
+    /** Whether what comes on from its side {@code from} comes on at the start of the belt: from behind, or round its corner. */
+    private boolean startsFrom(@Nullable Direction from) {
+        Direction facing = getFacing();
+        return from == null || from == facing.getOpposite() || from == getBlockState().getValue(ConveyorBeltBlock.CORNER).from(facing);
     }
 
     /** How far along the hindmost lot in the middle of the belt is, or more than 1 if there's none. */
@@ -226,14 +232,13 @@ public class ConveyorBeltBlockEntity extends BlockEntity {
         AABB onTop = new AABB(worldPosition.getX(), top - 0.05, worldPosition.getZ(), worldPosition.getX() + 1, top + 0.5,
                 worldPosition.getZ() + 1);
         boolean picked = false;
-        Vec3 along = Vec3.atLowerCornerOf(getFacing().getNormal());
-        Vec3 middle = Vec3.atCenterOf(worldPosition);
+        Vec3 corner = Vec3.atLowerCornerOf(worldPosition);
         for (ItemEntity loose : level.getEntitiesOfClass(ItemEntity.class, onTop, EntitySelector.ENTITY_STILL_ALIVE)) {
             ItemStack stack = loose.getItem();
             if (stack.isEmpty()) {
                 continue;
             }
-            float progress = Mth.clamp((float) (0.5 + loose.position().subtract(middle).dot(along)), 0.0F, 1.0F);
+            float progress = BeltPath.progressAt(getBlockState(), loose.position().subtract(corner));
             ItemStack left = acceptAt(stack, progress, 0.0F, false);
             if (left.getCount() != stack.getCount()) {
                 picked = true;
@@ -250,13 +255,13 @@ public class ConveyorBeltBlockEntity extends BlockEntity {
     // --- Putting items on and taking them off
 
     /**
-     * Puts {@code stack} on the belt, coming from its side {@code from}: at its start if it comes from behind (or {@code from} is
-     * null), in the middle if it's dropped from above, or in the middle at the edge if it comes from the side. Nothing comes on at
-     * the belt's end. Gives back what didn't fit.
+     * Puts {@code stack} on the belt, coming from its side {@code from}: at its start if it comes from behind or round the corner
+     * (or {@code from} is null), in the middle if it's dropped from above, or in the middle at the edge if it comes from the side.
+     * Nothing comes on at the belt's end. Gives back what didn't fit.
      */
     public ItemStack accept(ItemStack stack, @Nullable Direction from, boolean simulate) {
         Direction facing = getFacing();
-        if (from == null || from == facing.getOpposite()) {
+        if (startsFrom(from)) {
             return acceptAt(stack, 0.0F, 0.0F, simulate);
         } else if (from == facing) {
             return stack;

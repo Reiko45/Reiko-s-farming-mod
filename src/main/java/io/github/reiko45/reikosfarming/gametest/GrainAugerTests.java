@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.gametest;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.conveying.Conveying;
+import io.github.reiko45.reikosfarming.conveying.FedFrom;
 import io.github.reiko45.reikosfarming.conveying.GrainAugerBlock;
 import io.github.reiko45.reikosfarming.conveying.GrainAugerBlockEntity;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
@@ -40,7 +41,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Tests for the Grain Auger: carrying items up a column from one chest to another, moving only the item it's set to, stopping for
- * redstone, pouring out of its spout with nothing in front, turning a corner into another auger, scooping loose items, filling and
+ * redstone, pouring out of its spout with nothing in front, turning a corner into another auger (an elbow, unless there's something
+ * behind the next auger to scoop from), scooping loose items, filling and
  * emptying a silo, unloading a parked wagon, and scooping twice as fast turned by a water wheel.
  */
 @GameTestHolder(ReikosFarming.MOD_ID)
@@ -173,12 +175,32 @@ public final class GrainAugerTests {
         ItemEntity loose = new ItemEntity(helper.getLevel(), mouth.x, mouth.y, mouth.z, new ItemStack(Items.WHEAT, 12));
         loose.setDeltaMovement(Vec3.ZERO);
         helper.getLevel().addFreshEntity(loose);
-        helper.assertBlockProperty(new BlockPos(1, 1, 2), GrainAugerBlock.SPOUT, true);
+        // With nothing under the upright auger, the two join in an elbow: no open spout, no funnel.
+        helper.assertBlockProperty(new BlockPos(1, 1, 2), GrainAugerBlock.SPOUT, false);
         helper.assertBlockProperty(new BlockPos(2, 1, 2), GrainAugerBlock.INTAKE, true);
+        helper.assertBlockProperty(new BlockPos(2, 1, 2), GrainAugerBlock.FED_FROM, FedFrom.WEST);
         helper.succeedWhen(() -> {
             helper.assertTrue(count(helper, to, Items.WHEAT) == 12, "the loose wheat goes round the corner and up, got " + count(helper, to, Items.WHEAT));
             helper.assertTrue(!loose.isAlive(), "the loose wheat is all scooped up");
         });
+    }
+
+    @GameTest(template = "empty")
+    public static void anElbowTurnsBackIntoAFunnelWithSomethingBehindItToScoopFrom(GameTestHelper helper) {
+        // A sideways auger feeds one pointing down: an elbow, until a chest goes on top of the lower one to scoop from.
+        auger(helper, new BlockPos(1, 2, 2), Direction.EAST);
+        auger(helper, new BlockPos(2, 2, 2), Direction.DOWN);
+        BlockPos lower = new BlockPos(2, 2, 2);
+        helper.assertBlockProperty(lower, GrainAugerBlock.FED_FROM, FedFrom.WEST);
+        helper.setBlock(new BlockPos(2, 3, 2), Blocks.CHEST);
+        helper.assertBlockProperty(lower, GrainAugerBlock.FED_FROM, FedFrom.NONE);
+        helper.assertBlockProperty(lower, GrainAugerBlock.INTAKE, true);
+        helper.setBlock(new BlockPos(2, 3, 2), Blocks.AIR);
+        helper.assertBlockProperty(lower, GrainAugerBlock.FED_FROM, FedFrom.WEST);
+        // Taking the feeding auger away leaves a plain intake with its funnel.
+        helper.setBlock(new BlockPos(1, 2, 2), Blocks.AIR);
+        helper.assertBlockProperty(lower, GrainAugerBlock.FED_FROM, FedFrom.NONE);
+        helper.succeed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 200)

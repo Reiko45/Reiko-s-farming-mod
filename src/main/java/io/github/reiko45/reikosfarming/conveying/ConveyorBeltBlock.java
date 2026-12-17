@@ -23,6 +23,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
@@ -34,7 +35,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -47,6 +50,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *
  * <ul>
  *   <li>Placed, it runs away from you.</li>
+ *   <li>Fed from one side (by a belt or an auger pointing into it) and not from behind, it curves round from that side to its front:
+ *       a corner, which what it carries follows.</li>
  *   <li>Items dropped or thrown onto it are picked up and carried; hoppers and augers put items onto it, and a hopper under its end
  *       takes them off.</li>
  *   <li>Right-click with items to put them on the belt; right-click with an empty hand to take what's on it.</li>
@@ -58,6 +63,12 @@ public class ConveyorBeltBlock extends BaseEntityBlock {
     public static final MapCodec<ConveyorBeltBlock> CODEC = simpleCodec(ConveyorBeltBlock::new);
     /** Which way the belt carries things. */
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Whether it curves round from one side, fed from there. */
+    public static final EnumProperty<BeltCorner> CORNER = EnumProperty.create("corner", BeltCorner.class);
+    /** Whether a belt running straight is fed from its left as well, so it has no rail there to meet what feeds it. */
+    public static final BooleanProperty OPEN_LEFT = BooleanProperty.create("open_left");
+    /** Whether a belt running straight is fed from its right as well, so it has no rail there to meet what feeds it. */
+    public static final BooleanProperty OPEN_RIGHT = BooleanProperty.create("open_right");
     /** How high the belt's surface is, in sixteenths: what's on it lies at this height. */
     public static final int HEIGHT = 4;
     private static final VoxelShape SHAPE = box(0, 0, 0, 16, HEIGHT, 16);
@@ -66,7 +77,8 @@ public class ConveyorBeltBlock extends BaseEntityBlock {
 
     public ConveyorBeltBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(CORNER, BeltCorner.NONE)
+                .setValue(OPEN_LEFT, false).setValue(OPEN_RIGHT, false));
     }
 
     @Override
@@ -76,12 +88,42 @@ public class ConveyorBeltBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING, CORNER, OPEN_LEFT, OPEN_RIGHT);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection());
+        return joined(context.getLevel(), context.getClickedPos(), defaultBlockState().setValue(FACING, context.getHorizontalDirection()));
+    }
+
+    /**
+     * {@code state} joined up with what feeds it: curving round a corner if it's fed from one side only (by a belt or an auger
+     * pointing into it there) and not from behind; otherwise running straight, open at each side something feeds it from.
+     */
+    public static BlockState joined(LevelAccessor level, BlockPos pos, BlockState state) {
+        Direction facing = state.getValue(FACING);
+        boolean behind = feeds(level, pos, facing.getOpposite());
+        boolean left = feeds(level, pos, facing.getCounterClockWise());
+        boolean right = feeds(level, pos, facing.getClockWise());
+        BeltCorner corner = !behind && left != right ? (left ? BeltCorner.LEFT : BeltCorner.RIGHT) : BeltCorner.NONE;
+        boolean straight = corner == BeltCorner.NONE;
+        return state.setValue(CORNER, corner).setValue(OPEN_LEFT, straight && left).setValue(OPEN_RIGHT, straight && right);
+    }
+
+    /** Whether what's on the {@code side} side of {@code pos} hands things into it: a belt or an auger pointing at it. */
+    private static boolean feeds(LevelAccessor level, BlockPos pos, Direction side) {
+        BlockState there = level.getBlockState(pos.relative(side));
+        Direction toward = side.getOpposite();
+        if (there.getBlock() instanceof ConveyorBeltBlock) {
+            return there.getValue(FACING) == toward;
+        }
+        return there.getBlock() instanceof GrainAugerBlock && there.getValue(GrainAugerBlock.FACING) == toward;
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos,
+            BlockPos neighborPos) {
+        return direction.getAxis().isHorizontal() ? joined(level, pos, state) : state;
     }
 
     @Override
@@ -91,7 +133,11 @@ public class ConveyorBeltBlock extends BaseEntityBlock {
 
     @Override
     protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+        if (mirror == Mirror.NONE) {
+            return state;
+        }
+        return state.setValue(FACING, mirror.mirror(state.getValue(FACING))).setValue(CORNER, state.getValue(CORNER).mirrored())
+                .setValue(OPEN_LEFT, state.getValue(OPEN_RIGHT)).setValue(OPEN_RIGHT, state.getValue(OPEN_LEFT));
     }
 
     @Override
@@ -123,7 +169,7 @@ public class ConveyorBeltBlock extends BaseEntityBlock {
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
         if (entity instanceof LivingEntity && !entity.isSteppingCarefully() && Config.CONVEYORS_CARRY_MOBS.get()) {
-            Vec3 along = Vec3.atLowerCornerOf(state.getValue(FACING).getNormal());
+            Vec3 along = BeltPath.heading(state, entity.position().subtract(Vec3.atLowerCornerOf(pos)));
             Vec3 motion = entity.getDeltaMovement();
             double speed = motion.dot(along);
             if (speed < PULL) {
@@ -166,7 +212,7 @@ public class ConveyorBeltBlock extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         }
         if (player.isSecondaryUseActive()) {
-            level.setBlock(pos, state.setValue(FACING, state.getValue(FACING).getClockWise()), Block.UPDATE_ALL);
+            level.setBlock(pos, joined(level, pos, state.setValue(FACING, state.getValue(FACING).getClockWise())), Block.UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
             return InteractionResult.CONSUME;
         }
