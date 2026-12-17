@@ -2095,6 +2095,54 @@ public final class Config {
                     "its own, white with White Mold or a wedge of Brie or Camembert in with it. Rye bread molds twice as fast, and a",
                     "root cellar doubles it again. 6000 is five minutes.")
             .defineInRange("moldJarTime", 6000, 1, 240000);
+    public static final ModConfigSpec.BooleanValue GUINEA_ALARM = BUILDER
+            .comment("Whether guinea fowl keep watch: a grown guinea fowl that sees a monster, a fox or a wild wolf nearby raises the",
+                    "alarm, a rattling racket heard across the farm, and the intruder glows for a few seconds.")
+            .define("guineaAlarm", true);
+
+    public static final ModConfigSpec.IntValue GUINEA_ALARM_RADIUS = BUILDER
+            .comment("How far a guinea fowl keeps watch, in blocks: intruders this close (and in sight) set it calling. A roosting",
+                    "guinea fowl, up high, sees half as far again.")
+            .defineInRange("guineaAlarmRadius", 16, 2, 48);
+
+    public static final ModConfigSpec.BooleanValue GUINEA_NIGHT_WARNINGS = BUILDER
+            .comment("Whether a guinea fowl alarm at night also tells the players who can hear it what's coming and from where,",
+                    "e.g. \"Guinea fowl alarm: Zombie, 14 blocks north-east\".")
+            .define("guineaNightWarnings", true);
+
+    public static final ModConfigSpec.IntValue GUINEA_FORAGE_RADIUS = BUILDER
+            .comment("How far a guinea fowl ranges for ticks on the livestock and bugs on the crops, in blocks. No animal this",
+                    "close to a grown guinea fowl picks up new ticks.")
+            .defineInRange("guineaForageRadius", 12, 2, 32);
+
+    public static final ModConfigSpec.BooleanValue ANIMAL_TICKS = BUILDER
+            .comment("Whether livestock (cows, sheep, goats, pigs, horses, camels and the like) pick up ticks in long grass, which",
+                    "sour their mood until a brush combs them out, a guinea fowl pecks them off or they drop off by themselves.",
+                    "Needs animalCare.")
+            .define("animalTicks", true);
+
+    public static final ModConfigSpec.DoubleValue TICK_CHANCE = BUILDER
+            .comment("Chance, every five seconds, that an animal standing in grass or ferns picks up ticks (never where it's cold",
+                    "enough to snow, nor near a grown guinea fowl). At 0.004 that's about once a day spent in the long grass.")
+            .defineInRange("tickChance", 0.004, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue TICK_STAY_TIME = BUILDER
+            .comment("Ticks before ticks an animal picked up drop off by themselves. 48000 is two days.")
+            .defineInRange("tickStayTime", 48000, 1200, 480000);
+
+    public static final ModConfigSpec.IntValue CAMEL_MILK_REFILL_TIME = BUILDER
+            .comment("Ticks a milked camel takes to have milk again by itself. Grazing (one Animal Feed, from a Feeding Trough or",
+                    "by hand) fills it at once. 0 lets camels be milked any time. 6000 is five minutes.")
+            .defineInRange("camelMilkRefillTime", 6000, 0, 240000);
+
+    public static final ModConfigSpec.IntValue CAMEL_HAIR_REGROW_TIME = BUILDER
+            .comment("Ticks a shorn camel's coat takes to grow back by itself. Grazing grows it back at once. 12000 is ten minutes.")
+            .defineInRange("camelHairRegrowTime", 12000, 1, 240000);
+
+    public static final ModConfigSpec.IntValue CAMEL_SHED_TIME = BUILDER
+            .comment("How often, on average, a camel in its full coat sheds a tuft of Camel Hair on the ground, in ticks. A led",
+                    "camel wearing Saddlebags picks the tufts up. 0 turns shedding off. 12000 is ten minutes.")
+            .defineInRange("camelShedTime", 12000, 0, 240000);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

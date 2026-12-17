@@ -9,6 +9,7 @@ import io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes;
 import io.github.reiko45.reikosfarming.duck.DuckEntity;
 import io.github.reiko45.reikosfarming.felt.SaddlePads;
 import io.github.reiko45.reikosfarming.grazing.RotationalGrazing;
+import io.github.reiko45.reikosfarming.guinea.Ticks;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.pack.MillSweepBlockEntity;
@@ -47,6 +48,7 @@ import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.MushroomCow;
 import net.minecraft.world.entity.animal.Rabbit;
+import net.minecraft.world.entity.animal.camel.Camel;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
@@ -452,7 +454,8 @@ public final class AnimalCare {
             }
         } else if (sicknessEnabled() && (state.moodLevel() == CareState.Mood.UNHAPPY || RotationalGrazing.hasWorms(animal))
                 && animal.getRandom().nextDouble()
-                        < Config.ANIMAL_SICKNESS_CHANCE.get() * Breeds.sickness(animal) * RotationalGrazing.sicknessFactor(animal)) {
+                        < Config.ANIMAL_SICKNESS_CHANCE.get() * Breeds.sickness(animal) * RotationalGrazing.sicknessFactor(animal)
+                                * Ticks.sicknessFactor(animal)) {
             setSick(animal, true);
         }
         updateSlowness(animal, state);
@@ -501,6 +504,14 @@ public final class AnimalCare {
                 case MILD -> 0.0F;
             };
         }
+        if (animal instanceof Camel) {
+            // A camel is the other way round: happiest in the heat of a desert or savanna, and miserable in the snow.
+            target += switch (Yaks.climate(level, animal.blockPosition())) {
+                case HOT -> MOOD_COLD_AIR;
+                case COLD -> MOOD_HEAT;
+                case MILD -> 0.0F;
+            };
+        }
         if (RabbitHutches.isKept(animal)) {
             target += MOOD_HUTCH;
         }
@@ -520,6 +531,7 @@ public final class AnimalCare {
             target += MOOD_SICK;
         }
         target += RotationalGrazing.moodShift(animal);
+        target += Ticks.moodShift(animal);
         return CareState.clamp(target);
     }
 
@@ -698,8 +710,19 @@ public final class AnimalCare {
         }
         CareState state = state(animal);
         long now = level.getGameTime();
+        // The brush combs any ticks out, even when the animal had its brushing today.
+        boolean combed = Ticks.remove(animal);
+        if (combed) {
+            puff(level, animal, ParticleTypes.POOF, 4);
+        }
         if (now - state.lastBrushed < BRUSH_AGAIN) {
-            player.displayClientMessage(Component.translatable("care.reikosfarming.already_brushed", animal.getDisplayName()), true);
+            if (combed) {
+                level.playSound(null, animal.getX(), animal.getY(), animal.getZ(), SoundEvents.BRUSH_GENERIC, SoundSource.PLAYERS, 1.0F, 1.2F);
+                stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(event.getHand()));
+                player.displayClientMessage(Component.translatable("care.reikosfarming.ticks_combed", animal.getDisplayName()), true);
+            } else {
+                player.displayClientMessage(Component.translatable("care.reikosfarming.already_brushed", animal.getDisplayName()), true);
+            }
             return;
         }
         state.lastBrushed = now;
@@ -828,6 +851,16 @@ public final class AnimalCare {
                         : "care.reikosfarming.reason.too_hot"));
             }
         }
+        if (animal instanceof Camel) {
+            Yaks.Climate climate = Yaks.climate(level, animal.blockPosition());
+            if (climate != Yaks.Climate.MILD) {
+                reasons.add(Component.translatable(climate == Yaks.Climate.HOT ? "care.reikosfarming.reason.warm_air"
+                        : "care.reikosfarming.reason.too_cold"));
+            }
+        }
+        if (Ticks.hasTicks(animal)) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.ticks"));
+        }
         if (RabbitHutches.isKept(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.hutch"));
         }
@@ -860,6 +893,8 @@ public final class AnimalCare {
                 reasons.add(Component.translatable("care.reikosfarming.reason.fur" + best));
             } else if (animal instanceof Llama) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.fiber" + best));
+            } else if (animal instanceof Camel) {
+                reasons.add(Component.translatable("care.reikosfarming.reason.camel" + best));
             } else if (animal instanceof AbstractHorse) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.stride" + best));
             }

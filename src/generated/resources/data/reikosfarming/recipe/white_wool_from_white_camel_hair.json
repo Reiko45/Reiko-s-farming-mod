@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "wool_from_camel_hair",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "white"
+      },
+      "items": "reikosfarming:camel_hair"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "white"
+      },
+      "items": "reikosfarming:camel_hair"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "white"
+      },
+      "items": "reikosfarming:camel_hair"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "white"
+      },
+      "items": "reikosfarming:camel_hair"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:white_wool"
+  }
+}

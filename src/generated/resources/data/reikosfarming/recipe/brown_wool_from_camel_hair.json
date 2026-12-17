@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "wool_from_camel_hair",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:camel_hair",
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:camel_hair",
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:camel_hair",
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:camel_hair",
+      "strict": true
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:brown_wool"
+  }
+}

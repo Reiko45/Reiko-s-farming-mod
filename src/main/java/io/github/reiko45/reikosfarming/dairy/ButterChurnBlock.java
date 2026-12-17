@@ -136,6 +136,13 @@ public class ButterChurnBlock extends BaseEntityBlock {
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
+        if (!churn.accepts(stack) && stack.is(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_MILK) && churn.output().isEmpty()) {
+            // Camel milk is famously hard to churn: say so, rather than leave the player wondering.
+            if (!level.isClientSide()) {
+                player.displayClientMessage(Component.translatable("block.reikosfarming.butter_churn.camel_milk"), true);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
         if (!churn.accepts(stack)) {
             // Butter waiting comes out with any click; otherwise the item does what it normally does.
             return churn.output().isEmpty() ? ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION

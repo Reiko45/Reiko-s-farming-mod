@@ -407,6 +407,9 @@ public final class AlmanacBook {
         // Felting right after the Sewing Table, the other way to make things of wool; soft cheeses right after cultured dairy.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.sewing_table")) + 1, Component.translatable(KEY + "tools.felting"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.cultured_dairy")) + 1, Component.translatable(KEY + "tools.soft_cheeses"));
+        // Guinea fowl right after quail, the last of the small farm birds; camels right after bison, the last of the big herds.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.quail")) + 1, Component.translatable(KEY + "tools.guinea_fowl"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.bison")) + 1, Component.translatable(KEY + "tools.camels"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

@@ -304,7 +304,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         }
         // Yarn (tinted its colour on layer 0), the Knitting Needles held like a tool, and the knitted clothes: tinted their
         // colour on layer 0, with a texture for each yarn they can be knitted from (reikosfarming:yarn 0.5 llama, 0.625 bison,
-        // 0.75 yak, 1 silk).
+        // 0.75 yak, 0.875 camel, 1 silk).
         Knitting.YARNS.forEach(item -> basicItem(item.get()));
         handheldItem(Knitting.KNITTING_NEEDLES.get());
         for (var piece : Knitting.CLOTHES) {
@@ -313,6 +313,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
             model.override().predicate(ReikosFarming.id("yarn"), 0.5F).model(flat(name + "_llama")).end();
             model.override().predicate(ReikosFarming.id("yarn"), 0.625F).model(flat(name + "_bison")).end();
             model.override().predicate(ReikosFarming.id("yarn"), 0.75F).model(flat(name + "_yak")).end();
+            model.override().predicate(ReikosFarming.id("yarn"), 0.875F).model(flat(name + "_camel")).end();
             model.override().predicate(ReikosFarming.id("yarn"), 1.0F).model(flat(name + "_silk")).end();
         }
         // Carp and trout: their spawn eggs, the buckets of fish and fry, Fish Food and the fish to eat.

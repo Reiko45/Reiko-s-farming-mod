@@ -1012,6 +1012,12 @@ public final class ModRegistries {
         items.addAll(items.indexOf(deerGoods.get(deerGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.bison.Bison.GOODS);
         items.addAll(items.indexOf(Mice.SPAWN_EGG) + 1, io.github.reiko45.reikosfarming.owl.BarnOwls.SPAWN_EGGS);
         items.addAll(items.indexOf(BarnCats.CAT_BASKET_ITEM) + 1, io.github.reiko45.reikosfarming.owl.BarnOwls.ITEMS);
+        // The guinea fowl's spawn egg right after the quail's, and its eggs and meat right after the quail's goods; camel milk and
+        // Shubat right after the yak's butter, and Camel Hair right after the Yak Fiber.
+        items.addAll(items.indexOf(Quails.SPAWN_EGG) + 1, io.github.reiko45.reikosfarming.guinea.GuineaFowl.SPAWN_EGGS);
+        items.addAll(items.indexOf(Quails.GOODS.get(Quails.GOODS.size() - 1)) + 1, io.github.reiko45.reikosfarming.guinea.GuineaFowl.GOODS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.yak.Yaks.YAK_BUTTER) + 1, io.github.reiko45.reikosfarming.camel.Camels.DAIRY);
+        items.add(items.indexOf(io.github.reiko45.reikosfarming.yak.Yaks.YAK_FIBER) + 1, io.github.reiko45.reikosfarming.camel.Camels.CAMEL_HAIR);
         // The Grain Auger and Conveyor Belt right after the Silo, which they fill and empty.
         items.addAll(items.indexOf(Livestock.SILO_ITEM) + 1, io.github.reiko45.reikosfarming.conveying.Conveying.ITEMS);
         // The Grain Cart right after the Farm Trailer, the other cart the tractor tows.
@@ -1211,6 +1217,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.yak.Yaks.register(modEventBus);
         io.github.reiko45.reikosfarming.bison.Bison.register(modEventBus);
         io.github.reiko45.reikosfarming.owl.BarnOwls.register(modEventBus);
+        io.github.reiko45.reikosfarming.guinea.GuineaFowl.register(modEventBus);
+        io.github.reiko45.reikosfarming.camel.Camels.register(modEventBus);
         io.github.reiko45.reikosfarming.conveying.Conveying.register(modEventBus);
         io.github.reiko45.reikosfarming.tractor.GrainCarts.register(modEventBus);
         io.github.reiko45.reikosfarming.felt.Felting.register(modEventBus);
