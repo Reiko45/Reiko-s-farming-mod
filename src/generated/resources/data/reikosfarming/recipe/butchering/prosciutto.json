@@ -1,0 +1,14 @@
+{
+  "type": "reikosfarming:butchering",
+  "cuts": [
+    {
+      "item": {
+        "count": 8,
+        "id": "reikosfarming:prosciutto_slices"
+      }
+    }
+  ],
+  "ingredient": {
+    "item": "reikosfarming:prosciutto"
+  }
+}

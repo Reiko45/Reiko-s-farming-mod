@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:curing",
+  "category": "food",
+  "cookingtime": 18000,
+  "experience": 0.5,
+  "ingredient": {
+    "item": "reikosfarming:raw_pepperoni"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:pepperoni"
+  }
+}

@@ -1,10 +1,14 @@
 package io.github.reiko45.reikosfarming.butchery;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.quality.CropQuality;
+import io.github.reiko45.reikosfarming.quality.Quality;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -127,7 +131,7 @@ public class ButcheryBlockEntity extends BlockEntity {
         }
         chops = 0;
         meat.extractItem(0, 1, false);
-        List<ItemStack> cuts = recipe.get().value().roll(level.random);
+        List<ItemStack> cuts = withQualityOf(piece, recipe.get().value().roll(level.random));
         for (ItemStack cut : cuts) {
             ItemEntity item = new ItemEntity(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1.05, worldPosition.getZ() + 0.5, cut.copy());
             item.setDeltaMovement(level.random.triangle(0.0, 0.08), 0.2, level.random.triangle(0.0, 0.08));
@@ -137,6 +141,19 @@ public class ButcheryBlockEntity extends BlockEntity {
         level.playSound(null, worldPosition, SoundEvents.SLIME_SQUISH_SMALL, SoundSource.BLOCKS, 0.6F, 0.8F);
         tool.hurtAndBreak(1, user, slot);
         return cuts;
+    }
+
+    /** {@code cuts}, the food among them as good as {@code piece} was: silver prosciutto slices into silver slices. */
+    private static List<ItemStack> withQualityOf(ItemStack piece, List<ItemStack> cuts) {
+        Quality quality = CropQuality.get(piece);
+        if (quality == null) {
+            return cuts;
+        }
+        List<ItemStack> better = new ArrayList<>(cuts.size());
+        for (ItemStack cut : cuts) {
+            better.add(cut.has(DataComponents.FOOD) && cut.isComponentsPatchEmpty() ? CropQuality.withQuality(cut, quality) : cut);
+        }
+        return better;
     }
 
     /** Saves, and tells players nearby so the block shows the meat on it. */

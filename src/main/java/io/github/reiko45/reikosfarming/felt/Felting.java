@@ -46,13 +46,13 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * Hat, Felt Slippers, Felt Boots and a Saddle Pad.
  *
  * <ul>
- *   <li>The Felting Table takes wool (one block makes two Felt), Llama Fiber, Yak Fiber or Bison Wool (two make one), or rabbit
- *       fur. The fiber has to be wet: a bucket of water on the table felts four batches, a bottle one, and pipes can fill it.
+ *   <li>The Felting Table takes wool (one block makes two Felt), Llama Fiber, Yak Fiber, Bison Wool or Camel Hair (two make
+ *       one), or rabbit fur. The fiber has to be wet: a bucket of water on the table felts four batches, a bottle one, and pipes can fill it.
  *       Then roll it by hand ({@code feltingTableRolls} right-clicks), or let a Windmill, Water Wheel or Mill Sweep drive it,
  *       like a fulling mill. Felt keeps the colour of its fiber, and dyes in a Dye Vat.</li>
  *   <li>Felt goods are crafted from felt all of one kind ({@link FeltworkRecipe}), in its colour, and like knitwear what the felt
- *       was decides how warm they are and how long they last: llama felt is warm, yak and bison felt warmer, and bison felt
- *       hard-wearing ({@link YarnKind}).</li>
+ *       was decides how warm they are and how long they last: llama felt is warm, yak and bison felt warmer, camel felt warm, and
+ *       bison and camel felt hard-wearing ({@link YarnKind}).</li>
  *   <li>A Felt Hat sheds falling snow, so a snowstorm doesn't chill you any more than a clear night; Felt Slippers make your
  *       footsteps silent to sculk sensors and wardens; Felt Boots are warm and walk over powder snow, like leather boots.</li>
  *   <li>A Saddle Pad goes on a tame, grown horse, donkey or mule under its saddle: a comfortable animal is a happier one, and a
@@ -94,6 +94,8 @@ public final class Felting {
     public static final DeferredItem<Item> YAK_FELT = ModRegistries.ITEMS.registerSimpleItem("yak_felt");
     /** Felted from Bison Wool: dark brown, thick, warm and hard-wearing. */
     public static final DeferredItem<Item> BISON_FELT = ModRegistries.ITEMS.registerSimpleItem("bison_felt");
+    /** Felted from Camel Hair: tawny, soft, warm and hard-wearing. */
+    public static final DeferredItem<Item> CAMEL_FELT = ModRegistries.ITEMS.registerSimpleItem("camel_felt");
 
     // --- What's made of it
 
@@ -144,7 +146,7 @@ public final class Felting {
 
     // --- Tags
 
-    /** The four felts. Felt goods are made from them, and mend on an anvil with them. */
+    /** The five felts. Felt goods are made from them, and mend on an anvil with them. */
     public static final TagKey<Item> FELT = ItemTags.create(ReikosFarming.id("felt"));
     /** The felt clothes and the Saddle Pad. */
     public static final TagKey<Item> FELT_GOODS = ItemTags.create(ReikosFarming.id("felt_goods"));
@@ -158,10 +160,10 @@ public final class Felting {
     /** The Felting Table, in the creative tab right after the Spinning Wheel. */
     public static final List<DeferredItem<? extends Item>> BLOCK_ITEMS = List.of(FELTING_TABLE_ITEM);
     /** The felt and what's made of it, in the creative tab right after the knitwear. */
-    public static final List<DeferredItem<? extends Item>> GOODS = List.of(WOOL_FELT, LLAMA_FELT, YAK_FELT, BISON_FELT, FELT_HAT,
-            FELT_SLIPPERS, FELT_BOOTS, SADDLE_PAD);
+    public static final List<DeferredItem<? extends Item>> GOODS = List.of(WOOL_FELT, LLAMA_FELT, YAK_FELT, BISON_FELT, CAMEL_FELT,
+            FELT_HAT, FELT_SLIPPERS, FELT_BOOTS, SADDLE_PAD);
     /** The felts, in order. */
-    public static final List<DeferredItem<Item>> FELTS = List.of(WOOL_FELT, LLAMA_FELT, YAK_FELT, BISON_FELT);
+    public static final List<DeferredItem<Item>> FELTS = List.of(WOOL_FELT, LLAMA_FELT, YAK_FELT, BISON_FELT, CAMEL_FELT);
     /** The felt clothes, head to toe. */
     public static final List<DeferredItem<FeltClothingItem>> CLOTHES = List.of(FELT_HAT, FELT_SLIPPERS, FELT_BOOTS);
 
@@ -186,6 +188,8 @@ public final class Felting {
             return YarnKind.YAK;
         } else if (stack.is(BISON_FELT.get())) {
             return YarnKind.BISON;
+        } else if (stack.is(CAMEL_FELT.get())) {
+            return YarnKind.CAMEL;
         }
         return stack.is(FELT) ? YarnKind.WOOL : null;
     }

@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:felting",
+  "count": 2,
+  "ingredient": {
+    "item": "reikosfarming:camel_hair"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:camel_felt"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "reikosfarming:block/curing_rack"
+    },
+    "axis=z": {
+      "model": "reikosfarming:block/curing_rack",
+      "y": 90
+    }
+  }
+}

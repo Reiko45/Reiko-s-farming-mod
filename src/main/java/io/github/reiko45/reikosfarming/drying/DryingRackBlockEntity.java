@@ -78,6 +78,14 @@ public class DryingRackBlockEntity extends BlockEntity {
         return !items.get(slot).isEmpty() && dryingTime[slot] == 0;
     }
 
+    /**
+     * Whether hoppers and pipes may take the item on {@code slot} off: once it has dried. A block that keeps some dried things a
+     * while longer (the Curing Rack, ageing meat in a root cellar) says no for those.
+     */
+    protected boolean canTakeOut(int slot) {
+        return isDried(slot);
+    }
+
     /** Whether the item on {@code slot} is still drying. */
     public boolean isDrying(int slot) {
         return !items.get(slot).isEmpty() && dryingTime[slot] > 0;
@@ -362,7 +370,7 @@ public class DryingRackBlockEntity extends BlockEntity {
 
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if (amount <= 0 || !isDried(slot)) {
+            if (amount <= 0 || !canTakeOut(slot)) {
                 return ItemStack.EMPTY;
             }
             ItemStack stack = items.get(slot);

@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_prosciutto_slices": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:prosciutto_slices"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_salami_slices": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:salami_slices"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:charcuterie_board"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_prosciutto_slices",
+      "has_salami_slices"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:charcuterie_board"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fresh_ham": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:fresh_ham"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:salted_ham"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fresh_ham"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:salted_ham"
+    ]
+  }
+}

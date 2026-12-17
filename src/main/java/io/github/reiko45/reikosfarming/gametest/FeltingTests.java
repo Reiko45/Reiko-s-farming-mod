@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.gametest;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bison.Bison;
+import io.github.reiko45.reikosfarming.camel.Camels;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import io.github.reiko45.reikosfarming.felt.FeltClothingItem;
@@ -149,6 +150,33 @@ public final class FeltingTests {
                 "black yak fiber felts black Yak Felt, got " + table.getFelt());
         helper.assertTrue(table.recipeFor(new ItemStack(Bison.BISON_WOOL.get(), 2)).map(r -> r.value().result().is(Felting.BISON_FELT.get()))
                 .orElse(false), "bison wool felts into Bison Felt");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void camelHairFeltsIntoTawnyCamelFeltForWarmLongLastingClothes(GameTestHelper helper) {
+        FeltingTableBlockEntity table = placeTable(helper);
+        helper.assertTrue(table.canFelt(new ItemStack(Camels.CAMEL_HAIR.get())), "camel hair goes on the table");
+        table.addFiber(new ItemStack(Camels.CAMEL_HAIR.get(), 2));
+        table.addWater(FeltingTableBlockEntity.WATER_PER_BATCH);
+        helper.assertTrue(table.problem() == FeltingTableBlockEntity.Problem.NONE, "ready to felt, " + table.problem());
+        table.turn(table.handTurn() * table.handTurns());
+        ItemStack felt = table.getFelt();
+        helper.assertTrue(felt.is(Felting.CAMEL_FELT.get()) && felt.getCount() == 1, "two Camel Hair felt into one Camel Felt, got " + felt);
+        helper.assertTrue(felt.is(Felting.FELT), "Camel Felt is felt");
+        helper.assertTrue(Felting.colorOf(felt) == YarnKind.CAMEL.naturalColor(), "undyed, it's camel coloured");
+
+        // A camel felt hat is warmer and lasts twice as long, like camel hair yarn.
+        ItemStack camel = new ItemStack(Felting.CAMEL_FELT.get());
+        ItemStack o = ItemStack.EMPTY;
+        ItemStack hat = craft(helper, grid(3, o, camel, o, camel, camel, camel));
+        helper.assertTrue(hat.is(Felting.FELT_HAT.get()) && Felting.fiberOf(hat) == YarnKind.CAMEL, "a camel felt hat, got " + hat);
+        helper.assertTrue(colorOf(hat) == YarnKind.CAMEL.naturalColor(), "in camel colour, " + Integer.toHexString(colorOf(hat)));
+        helper.assertTrue(ColdWeather.warmthOf(hat) == 2, "a felt hat is warmth 1, and camel felt 1 more: " + ColdWeather.warmthOf(hat));
+        helper.assertTrue(hat.getMaxDamage() == new ItemStack(Felting.FELT_HAT.get()).getMaxDamage() * 2, "it lasts twice as long");
+        helper.assertTrue(nameKey(hat, 0).equals("yarn.reikosfarming.camel"), "its name starts with its felt, " + nameKey(hat, 0));
+        helper.assertTrue(craft(helper, grid(3, o, camel, o, new ItemStack(Felting.WOOL_FELT.get()), camel, camel)).isEmpty(),
+                "camel and wool felt don't mix");
         helper.succeed();
     }
 

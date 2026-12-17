@@ -156,6 +156,13 @@
     "reikosfarming:camembert",
     "reikosfarming:blue_cheese",
     "reikosfarming:baked_camembert",
-    "reikosfarming:cheese_board"
+    "reikosfarming:cheese_board",
+    "reikosfarming:fresh_ham",
+    "reikosfarming:prosciutto_slices",
+    "reikosfarming:salami",
+    "reikosfarming:salami_slices",
+    "reikosfarming:pepperoni",
+    "reikosfarming:pepperoni_slices",
+    "reikosfarming:charcuterie_board"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:curing",
+  "category": "food",
+  "cookingtime": 24000,
+  "experience": 0.5,
+  "ingredient": {
+    "item": "reikosfarming:raw_salami"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:salami"
+  }
+}

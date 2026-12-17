@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:sausage_casing"
+    },
+    {
+      "tag": "reikosfarming:sausage_meats"
+    },
+    {
+      "tag": "reikosfarming:sausage_meats"
+    },
+    {
+      "tag": "c:salt"
+    },
+    {
+      "tag": "reikosfarming:salami_spices"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:raw_salami"
+  }
+}
