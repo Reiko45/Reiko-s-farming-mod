@@ -65,8 +65,8 @@ public final class FarmTrailers {
     }
 
     /**
-     * Hitches the trailer in {@code stack} to {@code car}, if it's a Farm Tractor without a trailer: behind whatever's on
-     * its tow ball, or on the ball itself.
+     * Hitches the trailer (or Grain Cart) in {@code stack} to {@code car}, if it's a Farm Tractor without a trailer: behind
+     * whatever's on its tow ball, or on the ball itself.
      */
     public static boolean hitch(CarEntity car, Player player, ItemStack stack) {
         Component name = stack.getHoverName();
@@ -86,7 +86,8 @@ public final class FarmTrailers {
             return false;
         }
         Level level = car.level();
-        FarmTrailerEntity trailer = ENTITY.get().create(level);
+        EntityType<? extends FarmTrailerEntity> type = stack.getItem() instanceof FarmTrailerItem item ? item.entityType() : ENTITY.get();
+        FarmTrailerEntity trailer = type.create(level);
         if (trailer == null) {
             return false;
         }

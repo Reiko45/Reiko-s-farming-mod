@@ -1582,6 +1582,27 @@ A horse-walked sweep for turning a mill where there's no wind and no stream.
 - Right-click it to see who's walking it, how fast and what it turns, or why it's still.
 - Recipe: planks over a log, a Mill Shaft and a log, over a Mill Shaft (` P ` / `LML` / ` M `).
 
+### Grain Augers, Conveyor Belts, Belt Splitters and Belt Sorters
+
+Move the harvest from bin to mill without hoppers. The **Grain Auger** carries items up a tube,
+uphill too, from what's behind its intake to its spout; the **Conveyor Belt** carries them along the
+ground where you can see them (the Almanac's tools chapter has the details). Two more pieces go in a
+line of belts like another belt:
+
+- A **Belt Splitter** shares what comes along **evenly** between the ways out to its **left, ahead and
+  right**: it takes each batch in shares, one for each way out (nine wheat with three ways out go
+  three each), and sends them off in turn. A way out with nothing there, or that's full, is skipped;
+  with every way full it holds the share until one has room. A way out can be a belt (which curves round from the
+  splitter's side), a Grain Auger, a chest, a Silo or anything else that takes items.
+- A **Belt Sorter** sends each item where it's set to go. Right-click the **left or right half** of it
+  with an item to hang that item on the gate on that side, up to **four kinds a side**, and right-click
+  with it again to take it off. Those items turn off to that side; everything else goes **straight
+  on**. Players see the items hanging on its gates.
+- Neither takes items in from its sides. Right-click one with an empty hand to see how it's set (or to
+  take what's on it), and sneak and right-click to turn it. They carry animals along like a belt.
+- Recipes: a Mill Shaft between iron ingots over a belt between iron ingots (`ISI` / `IBI`) for the
+  splitter; the same with a comparator in place of the shaft (`ICI` / `IBI`) for the sorter.
+
 ### Oil Press
 
 A wooden screw press that squeezes sunflowers, nuts and seeds into cooking oil, by hand or by the wind.
@@ -3498,6 +3519,28 @@ It holds **54 stacks**, as much as a double chest.
   fill it from any side, so it can unload into a chest or a row of Produce Crates.
 - Recipe: planks, a chest and planks over three iron ingots, with a car mod Tire at each back
   corner (`PCP` / `III` / `T T`), unlocked by a Tire or a plow.
+
+### Grain Cart
+
+A big towed cart for the **Farm Tractor**, with its own **unloading auger**, to carry grain from the
+combine to the silo. Its red, hopper-bottomed bin holds **108 stacks**, twice a Farm Trailer, but only
+loose crops, grain and seeds (`reikosfarming:grain_cart_loads`).
+
+- It **hitches, follows, parks and is picked up** just like a Farm Trailer, and a tractor tows one
+  or the other. Behind a harvester or **Combine**, it fills once their own bins are full.
+- **Right-click** it to open its bin: two chests' worth of slots side by side, a gauge of how full it
+  is, and the **auger button**.
+- The auger lies folded across the front while you drive. **Swing it out** with the button, or from
+  the driver's seat with **B** (the Front Loader's key) when there's no Front Loader or Snow Plow on.
+  It lifts, swings round and reaches out over the **left side**, and pours the bin out of its spout,
+  16 items every tenth of a second (`grainCartUnloadBatch`), into whatever is **under the spout**: a
+  Farm Trailer, Farm Wagon or another cart driven alongside, or a Silo, chest, Grain Auger intake or
+  anything else that takes items from above. Grain streams out of the spout as it pours.
+- With nothing under the spout it **waits** rather than spill on the ground; the screen says what
+  the auger's doing. Press B again to fold it.
+- A **hopper** under a parked cart empties it too, as it does a trailer.
+- Recipe: an iron ingot, a Grain Auger and an iron ingot, over a chest, a hopper and a chest, with a
+  car mod Tire at each back corner (`IAI` / `CHC` / `T T`).
 
 ### Livestock Trailer and Loading Chute
 

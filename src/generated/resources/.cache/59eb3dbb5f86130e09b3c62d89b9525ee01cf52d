@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-17T00:53:05.24663919	Loot Tables
+// 1.21.1	2026-12-17T01:58:33.231833966	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -32,6 +32,8 @@ e4bf92608a7726660b127acf75b69f2314ea5959 data/reikosfarming/loot_table/blocks/ba
 2f9c941be43d57f686692a66bf5f5e41f41707cf data/reikosfarming/loot_table/blocks/basil_crop.json
 bff3674d95696d0e5c592a40d9495e414a950173 data/reikosfarming/loot_table/blocks/beeswax_candle.json
 74faa576ad8e2fde308585dd74599baf8381af84 data/reikosfarming/loot_table/blocks/beeswax_candle_cake.json
+9c63c18ce237b71e92529908b5b8fcbdde4c5708 data/reikosfarming/loot_table/blocks/belt_sorter.json
+c7763b90688aabc68eaac9ad55b63446da98075a data/reikosfarming/loot_table/blocks/belt_splitter.json
 d3904c38bf6bddfa2d645f851701c068b766c490 data/reikosfarming/loot_table/blocks/birch_bakery_counter.json
 e113c4ee4730f60d16e7f0761cf47c9e801e06f5 data/reikosfarming/loot_table/blocks/birch_bread_box.json
 94694844bde4d0ba7df72e54d90b76cbdfdac66a data/reikosfarming/loot_table/blocks/birch_bread_shelf.json

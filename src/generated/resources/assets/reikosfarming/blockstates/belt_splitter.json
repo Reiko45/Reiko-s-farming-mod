@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/belt_splitter",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/belt_splitter"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/belt_splitter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/belt_splitter",
+      "y": 270
+    }
+  }
+}
