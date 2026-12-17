@@ -2050,6 +2050,11 @@ public final class Config {
             .comment("Whether Conveyor Belts carry along the animals, mobs and players standing on them. Sneaking players stay put.")
             .define("conveyorsCarryMobs", true);
 
+    public static final ModConfigSpec.IntValue GRAIN_CART_UNLOAD_BATCH = BUILDER
+            .comment("How many items a Grain Cart's unloading auger pours out every two ticks. By default a full cart (108 stacks)",
+                    "empties in about 43 seconds.")
+            .defineInRange("grainCartUnloadBatch", 16, 1, 64);
+
     public static final ModConfigSpec.BooleanValue BISON_CHARGE = BUILDER
             .comment("Whether bison stand their ground: a grown bison that's hurt charges whoever hurt it, and the herd round it",
                     "joins in. Off, they run like cows.")

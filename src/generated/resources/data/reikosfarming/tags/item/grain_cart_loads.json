@@ -1,0 +1,19 @@
+{
+  "values": [
+    "#c:crops",
+    "#reikosfarming:seed_bag_seeds",
+    "#reikosfarming:sack_grains",
+    {
+      "id": "#c:grain",
+      "required": false
+    },
+    {
+      "id": "#c:vegetables",
+      "required": false
+    },
+    {
+      "id": "#c:nuts",
+      "required": false
+    }
+  ]
+}

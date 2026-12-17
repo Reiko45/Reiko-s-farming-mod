@@ -50,8 +50,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *
  * <ul>
  *   <li>Placed, it runs away from you.</li>
- *   <li>Fed from one side (by a belt or an auger pointing into it) and not from behind, it curves round from that side to its front:
- *       a corner, which what it carries follows.</li>
+ *   <li>Fed from one side (by a belt or an auger pointing into it, or a sorter or splitter beside it) and not from behind, it curves
+ *       round from that side to its front: a corner, which what it carries follows.</li>
  *   <li>Items dropped or thrown onto it are picked up and carried; hoppers and augers put items onto it, and a hopper under its end
  *       takes them off.</li>
  *   <li>Right-click with items to put them on the belt; right-click with an empty hand to take what's on it.</li>
@@ -110,12 +110,18 @@ public class ConveyorBeltBlock extends BaseEntityBlock {
         return state.setValue(CORNER, corner).setValue(OPEN_LEFT, straight && left).setValue(OPEN_RIGHT, straight && right);
     }
 
-    /** Whether what's on the {@code side} side of {@code pos} hands things into it: a belt or an auger pointing at it. */
+    /**
+     * Whether what's on the {@code side} side of {@code pos} hands things into it: a belt or an auger pointing at it, or a sorter or
+     * splitter with it at its front or one of its sides.
+     */
     private static boolean feeds(LevelAccessor level, BlockPos pos, Direction side) {
         BlockState there = level.getBlockState(pos.relative(side));
         Direction toward = side.getOpposite();
         if (there.getBlock() instanceof ConveyorBeltBlock) {
             return there.getValue(FACING) == toward;
+        }
+        if (there.getBlock() instanceof BeltDividerBlock) {
+            return BeltDividerBlock.handsOnToward(there, toward);
         }
         return there.getBlock() instanceof GrainAugerBlock && there.getValue(GrainAugerBlock.FACING) == toward;
     }
@@ -185,8 +191,7 @@ public class ConveyorBeltBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
-        if (stack.isEmpty() || stack.is(Conveying.CONVEYOR_BELT_ITEM.get()) || stack.is(Conveying.GRAIN_AUGER_ITEM.get())
-                || !(level.getBlockEntity(pos) instanceof ConveyorBeltBlockEntity belt)) {
+        if (stack.isEmpty() || Conveying.isConveyorPart(stack) || !(level.getBlockEntity(pos) instanceof ConveyorBeltBlockEntity belt)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!level.isClientSide()) {

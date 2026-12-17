@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "reikosfarming:grain_auger"
+    },
+    "C": {
+      "tag": "c:chests/wooden"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "T": {
+      "item": "reikocars:tire"
+    }
+  },
+  "pattern": [
+    "IAI",
+    "CHC",
+    "T T"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:grain_cart"
+  }
+}

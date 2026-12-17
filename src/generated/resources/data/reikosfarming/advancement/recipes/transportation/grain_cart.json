@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_farm_trailer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:farm_trailer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_grain_auger": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:grain_auger"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:grain_cart"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_farm_trailer",
+      "has_grain_auger"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:grain_cart"
+    ]
+  }
+}

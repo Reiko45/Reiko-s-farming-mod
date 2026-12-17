@@ -53,6 +53,9 @@ import org.jetbrains.annotations.Nullable;
  * <p>Unhitched, it stays parked where it was left: back a tractor's hitch up to its coupler to hitch it again. Right-click
  * it to open its bed; a hopper under it empties it, and one pointing into it fills it. Sneak and right-click it to unhitch
  * it, and again, once it's parked, to pick it up; it keeps its load in the item.
+ *
+ * <p>The {@link GrainCartEntity Grain Cart} is a bigger trailer of the same kind: everything here holds for it too, with its own
+ * size, bed and item.
  */
 public class FarmTrailerEntity extends Entity {
     public static final int ROWS = 6;
@@ -91,7 +94,7 @@ public class FarmTrailerEntity extends Entity {
         }
     }
 
-    private final Bed bed = new Bed(ROWS * 9);
+    private final Bed bed;
     @Nullable
     private UUID tractorId;
     private int lostTicks;
@@ -106,11 +109,17 @@ public class FarmTrailerEntity extends Entity {
     private float spinO;
 
     public FarmTrailerEntity(EntityType<? extends FarmTrailerEntity> type, Level level) {
+        this(type, level, ROWS * 9);
+    }
+
+    /** A trailer whose bed has {@code slots} slots. */
+    protected FarmTrailerEntity(EntityType<? extends FarmTrailerEntity> type, Level level, int slots) {
         super(type, level);
+        bed = new Bed(slots);
         bed.addListener(container -> updateLoad());
     }
 
-    /** The trailer hitched to {@code tractor}, if it has one. */
+    /** The trailer (or Grain Cart) hitched to {@code tractor}, if it has one. */
     @Nullable
     public static FarmTrailerEntity of(CarEntity tractor) {
         List<FarmTrailerEntity> trailers = tractor.level().getEntitiesOfClass(FarmTrailerEntity.class, tractor.getBoundingBox().inflate(10.0),
@@ -138,14 +147,39 @@ public class FarmTrailerEntity extends Entity {
         return Vec3.directionFromRotation(0.0F, yaw);
     }
 
-    /** Where its coupler is, on the ground under it: on its tractor's hitch, when it's hitched. */
-    public Vec3 coupler() {
-        return position().add(forward(getYRot()).scale(COUPLER_FORWARD));
+    /** How far the coupler on the end of its tongue is ahead of its middle, in blocks. */
+    public double couplerForward() {
+        return COUPLER_FORWARD;
     }
 
-    /** Where a trailer heading {@code yaw} with its coupler at {@code hitch} has its middle. */
+    /** How far its axle is behind its middle, in blocks: the point it swings about. */
+    public double axleBack() {
+        return AXLE_BACK;
+    }
+
+    /** Its wheels' radius, in blocks. */
+    public double wheelRadius() {
+        return WHEEL_RADIUS;
+    }
+
+    /** Where its coupler is, on the ground under it: on its tractor's hitch, when it's hitched. */
+    public Vec3 coupler() {
+        return position().add(forward(getYRot()).scale(couplerForward()));
+    }
+
+    /** Where a Farm Trailer heading {@code yaw} with its coupler at {@code hitch} has its middle. */
     public static Vec3 middleFor(Vec3 hitch, float yaw) {
-        return hitch.subtract(forward(yaw).scale(COUPLER_FORWARD));
+        return middleFor(hitch, yaw, COUPLER_FORWARD);
+    }
+
+    /** Where a trailer heading {@code yaw} with its coupler {@code couplerForward} ahead of its middle, at {@code hitch}, has its middle. */
+    public static Vec3 middleFor(Vec3 hitch, float yaw, double couplerForward) {
+        return hitch.subtract(forward(yaw).scale(couplerForward));
+    }
+
+    /** Where this trailer, heading {@code yaw} with its coupler at {@code hitch}, has its middle. */
+    public Vec3 middleAt(Vec3 hitch, float yaw) {
+        return middleFor(hitch, yaw, couplerForward());
     }
 
     /**
@@ -155,7 +189,12 @@ public class FarmTrailerEntity extends Entity {
      * the new heading.
      */
     public static float swing(Vec3 middle, float yaw, Vec3 hitch, float leaderYaw) {
-        Vec3 axle = middle.subtract(forward(yaw).scale(AXLE_BACK));
+        return swing(middle, yaw, hitch, leaderYaw, AXLE_BACK);
+    }
+
+    /** As {@link #swing(Vec3, float, Vec3, float)}, for a trailer with its axle {@code axleBack} behind its middle. */
+    public static float swing(Vec3 middle, float yaw, Vec3 hitch, float leaderYaw, double axleBack) {
+        Vec3 axle = middle.subtract(forward(yaw).scale(axleBack));
         double dx = hitch.x - axle.x;
         double dz = hitch.z - axle.z;
         float heading = dx * dx + dz * dz < 1.0E-8 ? yaw : (float) (Mth.atan2(-dx, dz) * Mth.RAD_TO_DEG);
@@ -170,7 +209,7 @@ public class FarmTrailerEntity extends Entity {
         lostTicks = 0;
         entityData.set(DATA_TRACTOR, tractor.getId());
         Vec3 hitch = hitchPoint(tractor, 1.0F);
-        Vec3 middle = middleFor(hitch, tractor.getYRot());
+        Vec3 middle = middleAt(hitch, tractor.getYRot());
         moveTo(middle.x, tractor.getY(), middle.z, tractor.getYRot(), 0.0F);
         setDeltaMovement(Vec3.ZERO);
     }
@@ -242,9 +281,9 @@ public class FarmTrailerEntity extends Entity {
         if (coupler().distanceTo(new Vec3(hitch.x, getY(), hitch.z)) > MAX_STEP) {
             yaw = tractor.getYRot(); // a jump: start again straight behind
         } else {
-            yaw = swing(position(), getYRot(), hitch, tractor.getYRot());
+            yaw = swing(position(), getYRot(), hitch, tractor.getYRot(), axleBack());
         }
-        Vec3 middle = middleFor(hitch, yaw);
+        Vec3 middle = middleAt(hitch, yaw);
         setPos(middle.x, tractor.getY(), middle.z);
         setYRot(yaw);
         setDeltaMovement(Vec3.ZERO);
@@ -267,7 +306,7 @@ public class FarmTrailerEntity extends Entity {
         Vec3 forward = forward(getYRot());
         double moved = (getX() - before.x) * forward.x + (getZ() - before.z) * forward.z;
         if (Math.abs(moved) < MAX_STEP) {
-            spin += (float) (moved / WHEEL_RADIUS);
+            spin += (float) (moved / wheelRadius());
             if (Math.abs(spin) > Mth.TWO_PI * 64.0F) {
                 float wrap = Math.copySign(Mth.TWO_PI * 64.0F, spin);
                 spin -= wrap;
@@ -314,7 +353,7 @@ public class FarmTrailerEntity extends Entity {
     /** Whether every chunk its tractor could be in has its entities loaded, so a missing tractor really is gone. */
     private boolean tractorChunksLoaded() {
         ServerLevel level = (ServerLevel) level();
-        double reach = COUPLER_FORWARD + 6.0;
+        double reach = couplerForward() + 6.0;
         for (int dx = -1; dx <= 1; dx += 2) {
             for (int dz = -1; dz <= 1; dz += 2) {
                 BlockPos corner = BlockPos.containing(getX() + dx * reach, getY(), getZ() + dz * reach);
@@ -351,12 +390,17 @@ public class FarmTrailerEntity extends Entity {
         return stack.getItem().canFitInsideContainerItems();
     }
 
+    /** Whether {@code stack} may go in its bed: anything that fits inside containers, in a Farm Trailer. */
+    public boolean mayHold(ItemStack stack) {
+        return mayPlace(stack);
+    }
+
     /** Puts as much of {@code stack} in the bed as fits, and returns the rest. */
     public ItemStack load(ItemStack stack) {
         return bed.addItem(stack);
     }
 
-    /** Opens its bed for {@code player}, in the vanilla chest screen. */
+    /** Opens its bed for {@code player}, in the vanilla chest screen (a Grain Cart opens its own). */
     public void open(Player player) {
         player.openMenu(new SimpleMenuProvider((id, inventory, opener) ->
                 new AttachmentMenu(MenuType.GENERIC_9x6, id, inventory, bed, ROWS, FarmTrailerEntity::mayPlace), getName()));
@@ -474,6 +518,11 @@ public class FarmTrailerEntity extends Entity {
 
     // ---- as an item
 
+    /** Its item, as it's picked up or picked with the middle button. */
+    protected Item item() {
+        return FarmTrailers.ITEM.get();
+    }
+
     /** Fills a new trailer with the load kept in its item. */
     public void loadFromItem(ItemStack stack) {
         stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(bed.getItems());
@@ -482,7 +531,7 @@ public class FarmTrailerEntity extends Entity {
 
     /** Its item, with its load kept inside. */
     public ItemStack toItem() {
-        ItemStack stack = new ItemStack(FarmTrailers.ITEM.get());
+        ItemStack stack = new ItemStack(item());
         if (!bed.isEmpty()) {
             stack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(bed.getItems()));
         }
@@ -491,7 +540,7 @@ public class FarmTrailerEntity extends Entity {
 
     @Override
     public ItemStack getPickResult() {
-        return new ItemStack(FarmTrailers.ITEM.get());
+        return new ItemStack(item());
     }
 
     // ---- the rest
@@ -539,7 +588,10 @@ public class FarmTrailerEntity extends Entity {
         ContainerHelper.saveAllItems(tag, bed.getItems(), registryAccess());
     }
 
-    /** The bed's slots: open only while the player is close by, and only for what may go in. */
+    /**
+     * The bed's slots: open only while the player is close by, and only for what may go in, whether it's put in by hand, by a
+     * hopper, or by an attachment filling it.
+     */
     private final class Bed extends SimpleContainer {
         Bed(int size) {
             super(size);
@@ -552,7 +604,17 @@ public class FarmTrailerEntity extends Entity {
 
         @Override
         public boolean canPlaceItem(int slot, ItemStack stack) {
-            return mayPlace(stack);
+            return mayHold(stack);
+        }
+
+        @Override
+        public ItemStack addItem(ItemStack stack) {
+            return mayHold(stack) ? super.addItem(stack) : stack;
+        }
+
+        @Override
+        public boolean canAddItem(ItemStack stack) {
+            return mayHold(stack) && super.canAddItem(stack);
         }
     }
 }

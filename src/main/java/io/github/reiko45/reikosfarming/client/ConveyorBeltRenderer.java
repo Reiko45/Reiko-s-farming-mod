@@ -19,9 +19,9 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Draws what rides on a Conveyor Belt the way dropped items look, lying on the belt and sliding along it (or in from the side it
- * came on from, or round its corner), smoothly between ticks.
+ * came on from, or round its corner, or on a sorter or splitter out through the side it leaves by), smoothly between ticks.
  */
-public class ConveyorBeltRenderer implements BlockEntityRenderer<ConveyorBeltBlockEntity> {
+public class ConveyorBeltRenderer<T extends ConveyorBeltBlockEntity> implements BlockEntityRenderer<T> {
     private static final float SURFACE = ConveyorBeltBlock.HEIGHT / 16.0F;
 
     private final ItemRenderer itemRenderer;
@@ -32,7 +32,7 @@ public class ConveyorBeltRenderer implements BlockEntityRenderer<ConveyorBeltBlo
     }
 
     @Override
-    public void render(ConveyorBeltBlockEntity belt, float partialTick, PoseStack pose, MultiBufferSource buffers, int packedLight,
+    public void render(T belt, float partialTick, PoseStack pose, MultiBufferSource buffers, int packedLight,
             int packedOverlay) {
         if (belt.getLevel() == null || belt.lots().isEmpty()) {
             return;
@@ -41,8 +41,8 @@ public class ConveyorBeltRenderer implements BlockEntityRenderer<ConveyorBeltBlo
         for (ConveyorBeltBlockEntity.Lot lot : belt.lots()) {
             ItemStack stack = lot.stack();
             float progress = lot.progress(partialTick);
-            Vec3 at = BeltPath.at(state, progress, lot.side(partialTick));
-            Vec3 heading = BeltPath.headingAt(state, progress);
+            Vec3 at = BeltPath.at(state, progress, lot.side(partialTick), lot.exit());
+            Vec3 heading = BeltPath.headingAt(state, progress, lot.exit());
             pose.pushPose();
             pose.translate(at.x, SURFACE, at.z);
             BakedModel model = itemRenderer.getModel(stack, belt.getLevel(), null, 0);

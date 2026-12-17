@@ -126,6 +126,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(HayBaling.BALER.get());
         TractorUpgrades.ITEMS.forEach(item -> basicItem(item.get()));
         basicItem(FarmTrailers.ITEM.get());
+        basicItem(io.github.reiko45.reikosfarming.tractor.GrainCarts.ITEM.get());
         basicItem(FarmWagons.ITEM.get());
         basicItem(SeedDrills.ITEM.get());
         basicItem(Wheelbarrows.ITEM.get());
