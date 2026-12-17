@@ -122,29 +122,32 @@ public class ReindeerModel extends HierarchicalModel<ReindeerEntity> {
     private static void antlers(PartDefinition parent, int u, int v) {
         for (int side = -1; side <= 1; side += 2) {
             String name = side < 0 ? "right" : "left";
+            // The beam sweeps up and well back from the crown, spreading out...
             PartDefinition beam = parent.addOrReplaceChild(name + "_beam", CubeListBuilder.create()
                             .texOffs(u, v).addBox(-0.5F, -8.0F, -0.5F, 1.0F, 8.0F, 1.0F),
-                    PartPose.offsetAndRotation(side * 1.5F, -2.5F, -0.5F, -0.55F, 0.0F, side * 0.35F));
+                    PartPose.offsetAndRotation(side * 1.5F, -2.5F, 0.5F, -1.0F, 0.0F, side * 0.5F));
+            // ...then curves up and forward at the top into a small palm of tines.
             PartDefinition top = beam.addOrReplaceChild("top", CubeListBuilder.create()
                             .texOffs(u, v).addBox(-0.5F, -7.0F, -0.5F, 1.0F, 7.0F, 1.0F),
-                    PartPose.offsetAndRotation(0.0F, -7.5F, 0.0F, 1.05F, 0.0F, side * 0.1F));
+                    PartPose.offsetAndRotation(0.0F, -7.5F, 0.0F, 1.55F, 0.0F, -side * 0.15F));
             top.addOrReplaceChild("tine_up", CubeListBuilder.create()
                             .texOffs(u, v).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F),
-                    PartPose.offsetAndRotation(0.0F, -6.5F, 0.0F, -0.7F, 0.0F, side * 0.45F));
+                    PartPose.offsetAndRotation(0.0F, -6.5F, 0.0F, -0.6F, 0.0F, side * 0.45F));
             top.addOrReplaceChild("tine_in", CubeListBuilder.create()
                             .texOffs(u, v).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F),
-                    PartPose.offsetAndRotation(0.0F, -6.5F, 0.0F, 0.35F, 0.0F, -side * 0.5F));
+                    PartPose.offsetAndRotation(0.0F, -6.5F, 0.0F, 0.4F, 0.0F, -side * 0.6F));
             top.addOrReplaceChild("tine_back", CubeListBuilder.create()
                             .texOffs(u, v).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F),
-                    PartPose.offsetAndRotation(0.0F, -3.0F, 0.0F, -1.2F, 0.0F, side * 0.2F));
+                    PartPose.offsetAndRotation(0.0F, -2.5F, 0.0F, -1.3F, 0.0F, side * 0.25F));
+            // A tine reaching forward off the middle of the beam.
             beam.addOrReplaceChild("bez", CubeListBuilder.create()
                             .texOffs(u, v).addBox(-0.5F, -4.0F, -0.5F, 1.0F, 4.0F, 1.0F),
-                    PartPose.offsetAndRotation(0.0F, -3.5F, 0.0F, 1.25F, 0.0F, side * 0.15F));
+                    PartPose.offsetAndRotation(0.0F, -3.5F, 0.0F, 1.6F, 0.0F, side * 0.1F));
             if (side < 0) {
-                // The shovel: a flat, upright plate reaching forward from the foot of the beam, out over the face.
+                // The shovel: a flat, upright plate reaching forward and down from the foot of the beam, out over the face.
                 beam.addOrReplaceChild("shovel", CubeListBuilder.create()
                                 .texOffs(u, v).addBox(-0.5F, -2.5F, -5.0F, 1.0F, 3.0F, 5.0F),
-                        PartPose.offsetAndRotation(side * -0.5F, -1.0F, 0.0F, 0.75F, side * 0.15F, -side * 0.35F));
+                        PartPose.offsetAndRotation(0.5F, -1.0F, 0.0F, 1.25F, -0.15F, 0.45F));
             }
         }
     }

@@ -26,7 +26,7 @@ public class ReindeerSledRenderer extends EntityRenderer<ReindeerSledEntity> {
     private static final double GIRTH_SIDE = 0.31;
     private static final double GIRTH_HEIGHT = 0.9;
     /** How wide a trace is, in blocks. */
-    private static final float STRAP = 0.06F;
+    private static final float STRAP = 0.08F;
 
     private final ReindeerSledModel model;
 

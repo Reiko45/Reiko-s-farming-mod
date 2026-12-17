@@ -65,7 +65,7 @@ public class ReindeerSledEntity extends Entity {
     /** Rows of nine in its box. */
     public static final int ROWS = 2;
     /** How far ahead of its middle its team stands, in blocks. */
-    public static final double TEAM_AHEAD = 2.15;
+    public static final double TEAM_AHEAD = 2.5;
     /** How far to either side of the middle each of a pair stands. */
     public static final double TEAM_SPREAD = 0.55;
     /** How high its bench is, where a rider sits, and how far behind its middle. */
