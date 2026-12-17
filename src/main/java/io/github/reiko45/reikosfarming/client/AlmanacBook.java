@@ -406,6 +406,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.combine")) + 1, Component.translatable(KEY + "tools.grain_cart"));
         // The Bale Wrapper and Bale Stacker right after the Hay Baler, whose bales they wrap and stack.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hay_baler")) + 1, Component.translatable(KEY + "tools.bale_wrapper"));
+        // Guinea fowl right after quail, the last of the small farm birds; camels right after bison, the last of the big herds.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.quail")) + 1, Component.translatable(KEY + "tools.guinea_fowl"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.bison")) + 1, Component.translatable(KEY + "tools.camels"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

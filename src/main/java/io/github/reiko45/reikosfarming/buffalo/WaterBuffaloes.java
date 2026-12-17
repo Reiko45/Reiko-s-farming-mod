@@ -171,6 +171,9 @@ public final class WaterBuffaloes {
         if (animal instanceof io.github.reiko45.reikosfarming.yak.YakEntity) {
             return new ItemStack(io.github.reiko45.reikosfarming.yak.Yaks.YAK_MILK_BUCKET.get());
         }
+        if (animal instanceof net.minecraft.world.entity.animal.camel.Camel) {
+            return new ItemStack(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_MILK_BUCKET.get());
+        }
         return new ItemStack(animal instanceof WaterBuffaloEntity ? BUFFALO_MILK_BUCKET.get() : Items.MILK_BUCKET);
     }
 

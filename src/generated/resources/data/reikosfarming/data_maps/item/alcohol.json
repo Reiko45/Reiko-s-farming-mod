@@ -51,10 +51,16 @@
     "reikosfarming:buffalo_milk_bucket": {
       "units": -24
     },
+    "reikosfarming:camel_milk_bucket": {
+      "units": -24
+    },
     "reikosfarming:goat_milk_bucket": {
       "units": -24
     },
     "reikosfarming:kvass": {
+      "units": 1
+    },
+    "reikosfarming:shubat": {
       "units": 1
     },
     "reikosfarming:yak_milk_bucket": {

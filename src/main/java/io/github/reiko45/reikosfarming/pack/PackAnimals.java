@@ -107,9 +107,9 @@ public final class PackAnimals {
         MillSweeps.register(modEventBus);
     }
 
-    /** Hoppers, pipes and other mods' machines reach into the bags of a donkey or mule that carries them. */
+    /** Hoppers, pipes and other mods' machines reach into the bags of a donkey, mule or camel that carries them. */
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        for (EntityType<? extends AbstractHorse> type : List.of(EntityType.DONKEY, EntityType.MULE)) {
+        for (EntityType<? extends AbstractHorse> type : List.of(EntityType.DONKEY, EntityType.MULE, EntityType.CAMEL)) {
             event.registerEntity(Capabilities.ItemHandler.ENTITY, type, (animal, context) -> hasBags(animal) ? new InvWrapper(bags(animal)) : null);
             event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, type, (animal, side) -> hasBags(animal) ? new InvWrapper(bags(animal)) : null);
         }

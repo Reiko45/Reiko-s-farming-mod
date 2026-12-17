@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.livestock;
 
+import io.github.reiko45.reikosfarming.camel.Camels;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.dairy.GoatMilking;
 import io.github.reiko45.reikosfarming.llama.LlamaFleece;
@@ -7,6 +8,7 @@ import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import io.github.reiko45.reikosfarming.yak.YakEntity;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Sheep;
+import net.minecraft.world.entity.animal.camel.Camel;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.animal.horse.Llama;
 
@@ -47,6 +49,9 @@ public final class Grazing {
         if (animal instanceof YakEntity yak && yak.isShorn()) {
             return true;
         }
+        if (animal instanceof Camel camel) {
+            return Camels.needsGrazing(camel);
+        }
         return MilkingParlor.isResting(animal);
     }
 
@@ -65,6 +70,8 @@ public final class Grazing {
                 GoatMilking.refill(goat);
             } else if (animal instanceof Llama llama && LlamaFleece.isFleecy(llama)) {
                 LlamaFleece.regrow(llama);
+            } else if (animal instanceof Camel camel) {
+                Camels.graze(camel);
             } else {
                 if (animal instanceof YakEntity yak) {
                     yak.regrowFiber();

@@ -21,6 +21,8 @@
     "minecraft:melon_slice",
     "minecraft:cocoa_beans",
     "minecraft:honeycomb",
-    "minecraft:rabbit_hide"
+    "minecraft:rabbit_hide",
+    "reikosfarming:camel_hair",
+    "reikosfarming:guinea_egg"
   ]
 }

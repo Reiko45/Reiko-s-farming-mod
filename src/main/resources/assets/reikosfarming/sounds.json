@@ -239,5 +239,32 @@
     "sounds": [
       "reikosfarming:entity/barn_owl/death"
     ]
+  },
+  "entity.guinea_fowl.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.guinea_fowl.ambient",
+    "sounds": [
+      "reikosfarming:entity/guinea_fowl/call1",
+      "reikosfarming:entity/guinea_fowl/call2",
+      "reikosfarming:entity/guinea_fowl/call3"
+    ]
+  },
+  "entity.guinea_fowl.alarm": {
+    "subtitle": "subtitles.reikosfarming.entity.guinea_fowl.alarm",
+    "sounds": [
+      "reikosfarming:entity/guinea_fowl/alarm1",
+      "reikosfarming:entity/guinea_fowl/alarm2"
+    ]
+  },
+  "entity.guinea_fowl.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.guinea_fowl.hurt",
+    "sounds": [
+      "reikosfarming:entity/guinea_fowl/hurt"
+    ]
+  },
+  "entity.guinea_fowl.death": {
+    "subtitle": "subtitles.reikosfarming.entity.guinea_fowl.death",
+    "sounds": [
+      "reikosfarming:entity/guinea_fowl/death"
+    ]
   }
 }
