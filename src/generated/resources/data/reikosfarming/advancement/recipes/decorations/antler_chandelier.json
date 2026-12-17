@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "reikosfarming:shed_antler"
+            "items": "#reikosfarming:antlers"
           }
         ]
       },

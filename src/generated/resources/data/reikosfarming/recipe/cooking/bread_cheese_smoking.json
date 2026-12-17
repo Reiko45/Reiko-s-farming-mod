@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "reikosfarming:reindeer_curds"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:bread_cheese"
+  }
+}

@@ -173,7 +173,7 @@ public final class MilkingParlor {
     /**
      * The milk {@code animal} gives into a bucket ({@code bottles} 0) or into {@code bottles} glass bottles (at most
      * {@value #BOTTLES_PER_BUCKET}): goat milk from a goat, buffalo milk from a water buffalo, yak milk from a yak, milk from the
-     * rest; camel milk from a camel; silver or gold when it's happy.
+     * rest; camel milk from a camel, reindeer milk from a reindeer; silver or gold when it's happy.
      */
     public static ItemStack milkFrom(Animal animal, int bottles) {
         boolean goat = animal instanceof Goat;
@@ -185,6 +185,8 @@ public final class MilkingParlor {
             Item bottle = goat ? GOAT_MILK_BOTTLE.get() : buffalo ? WaterBuffaloes.BUFFALO_MILK_BOTTLE.get()
                     : animal instanceof YakEntity ? Yaks.YAK_MILK_BOTTLE.get()
                     : animal instanceof Camel ? Camels.CAMEL_MILK_BOTTLE.get()
+                    : animal instanceof io.github.reiko45.reikosfarming.reindeer.ReindeerEntity
+                            ? io.github.reiko45.reikosfarming.reindeer.Reindeer.REINDEER_MILK_BOTTLE.get()
                     : MILK_BOTTLE.get();
             milk = new ItemStack(bottle, Math.min(bottles, BOTTLES_PER_BUCKET));
         }

@@ -2037,6 +2037,11 @@ public final class Config {
                     "Butter and salt into Butter Tea.")
             .defineInRange("teaChurnPlunges", 6, 1, 64);
 
+    public static final ModConfigSpec.DoubleValue REINDEER_SLED_SPEED = BUILDER
+            .comment("A Reindeer Sled's top speed over snow and ice with one reindeer pulling it, in blocks a second. A pair pulls it a",
+                    "quarter faster; over anything else it drags at a third of the speed. A horse gallops at about 9.")
+            .defineInRange("reindeerSledSpeed", 7.0, 1.0, 20.0);
+
     public static final ModConfigSpec.IntValue GRAIN_AUGER_BATCH = BUILDER
             .comment("How many items a Grain Auger scoops up at a time, all of one kind.")
             .defineInRange("grainAugerBatch", 8, 1, 64);

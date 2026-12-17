@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_reindeer_sled": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:reindeer_sled"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:sleigh_bells"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_reindeer_sled"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:sleigh_bells"
+    ]
+  }
+}

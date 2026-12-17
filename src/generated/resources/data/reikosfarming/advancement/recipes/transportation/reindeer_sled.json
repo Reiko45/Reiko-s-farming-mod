@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_lead": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:lead"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_reindeer_antler": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:reindeer_antler"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_reindeer_milk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:reindeer_milk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:reindeer_sled"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_reindeer_antler",
+      "has_reindeer_milk",
+      "has_lead"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:reindeer_sled"
+    ]
+  }
+}

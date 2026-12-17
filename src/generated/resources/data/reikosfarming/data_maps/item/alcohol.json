@@ -60,6 +60,9 @@
     "reikosfarming:kvass": {
       "units": 1
     },
+    "reikosfarming:reindeer_milk_bucket": {
+      "units": -24
+    },
     "reikosfarming:shubat": {
       "units": 1
     },

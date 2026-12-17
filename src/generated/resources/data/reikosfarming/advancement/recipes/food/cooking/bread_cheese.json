@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_reindeer_curds": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:reindeer_curds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:cooking/bread_cheese"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_reindeer_curds"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:cooking/bread_cheese"
+    ]
+  }
+}
