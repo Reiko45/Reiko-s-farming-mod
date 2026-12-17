@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -25,6 +26,11 @@ public class FarmTrailerItem extends Item {
         super(properties);
     }
 
+    /** What it makes when it's hitched or parked: a Farm Trailer (or, for a Grain Cart's item, a Grain Cart). */
+    public EntityType<? extends FarmTrailerEntity> entityType() {
+        return FarmTrailers.ENTITY.get();
+    }
+
     /** Parks a trailer on the block clicked, facing the way the player looks. */
     @Override
     public InteractionResult useOn(UseOnContext context) {
@@ -35,7 +41,7 @@ public class FarmTrailerItem extends Item {
             return InteractionResult.SUCCESS;
         }
         Player player = context.getPlayer();
-        FarmTrailerEntity trailer = FarmTrailers.ENTITY.get().create(level);
+        FarmTrailerEntity trailer = entityType().create(level);
         if (trailer == null) {
             return InteractionResult.FAIL;
         }

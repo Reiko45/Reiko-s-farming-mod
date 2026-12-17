@@ -159,6 +159,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // The Grain Auger and Conveyor Belt drop themselves and spill what's in or on them (see their onRemove).
         dropSelf(io.github.reiko45.reikosfarming.conveying.Conveying.GRAIN_AUGER.get());
         dropSelf(io.github.reiko45.reikosfarming.conveying.Conveying.CONVEYOR_BELT.get());
+        dropSelf(io.github.reiko45.reikosfarming.conveying.Conveying.BELT_SPLITTER.get());
+        dropSelf(io.github.reiko45.reikosfarming.conveying.Conveying.BELT_SORTER.get());
         dropSelf(ModRegistries.SPRINKLER.get());
         dropSelf(ModRegistries.SEED_MAKER.get());
         dropSelf(ModRegistries.AUTO_HARVESTER.get());

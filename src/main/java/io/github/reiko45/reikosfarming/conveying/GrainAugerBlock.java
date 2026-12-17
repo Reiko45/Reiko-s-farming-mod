@@ -215,7 +215,7 @@ public class GrainAugerBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
-        if (stack.isEmpty() || stack.is(Conveying.GRAIN_AUGER_ITEM.get()) || stack.is(Conveying.CONVEYOR_BELT_ITEM.get())) {
+        if (stack.isEmpty() || Conveying.isConveyorPart(stack)) {
             // Another length or a belt is being placed against it.
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }

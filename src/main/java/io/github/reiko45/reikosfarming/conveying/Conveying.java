@@ -10,6 +10,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -34,6 +35,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       Sweep, it scoops twice as fast.</li>
  *   <li>A {@link ConveyorBeltBlock Conveyor Belt} carries items along the ground where you can see them, round corners, into
  *       whatever is at its end, or off the end onto the floor. It picks up what's dropped on it, and carries animals too.</li>
+ *   <li>A {@link BeltSplitterBlock Belt Splitter} shares what comes along a belt out between the belts (or anything else) at its
+ *       sides and front, and a {@link BeltSorterBlock Belt Sorter} sends the items hung on its gates off to their sides.</li>
  * </ul>
  *
  * <p>Both hand items on through the ordinary item handler capability, so they feed and empty silos, mills, presses, troughs,
@@ -66,8 +69,35 @@ public final class Conveying {
             ModRegistries.BLOCK_ENTITY_TYPES.register("conveyor_belt",
                     () -> BlockEntityType.Builder.of(ConveyorBeltBlockEntity::new, CONVEYOR_BELT.get()).build(null));
 
-    /** The auger and the belt, in the creative tab right after the Silo they fill and empty. */
-    public static final List<DeferredItem<? extends Item>> ITEMS = List.of(GRAIN_AUGER_ITEM, CONVEYOR_BELT_ITEM);
+    public static final DeferredBlock<BeltSplitterBlock> BELT_SPLITTER = ModRegistries.BLOCKS.register("belt_splitter",
+            () -> new BeltSplitterBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(1.5F, 6.0F)
+                    .sound(SoundType.WOOL)
+                    .noOcclusion()));
+    public static final DeferredItem<BlockItem> BELT_SPLITTER_ITEM = ModRegistries.ITEMS.registerSimpleBlockItem(BELT_SPLITTER);
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BeltSplitterBlockEntity>> BELT_SPLITTER_BLOCK_ENTITY =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("belt_splitter",
+                    () -> BlockEntityType.Builder.of(BeltSplitterBlockEntity::new, BELT_SPLITTER.get()).build(null));
+
+    public static final DeferredBlock<BeltSorterBlock> BELT_SORTER = ModRegistries.BLOCKS.register("belt_sorter",
+            () -> new BeltSorterBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .strength(1.5F, 6.0F)
+                    .sound(SoundType.WOOL)
+                    .noOcclusion()));
+    public static final DeferredItem<BlockItem> BELT_SORTER_ITEM = ModRegistries.ITEMS.registerSimpleBlockItem(BELT_SORTER);
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BeltSorterBlockEntity>> BELT_SORTER_BLOCK_ENTITY =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("belt_sorter",
+                    () -> BlockEntityType.Builder.of(BeltSorterBlockEntity::new, BELT_SORTER.get()).build(null));
+
+    /** The auger, the belt, the splitter and the sorter, in the creative tab right after the Silo they fill and empty. */
+    public static final List<DeferredItem<? extends Item>> ITEMS = List.of(GRAIN_AUGER_ITEM, CONVEYOR_BELT_ITEM, BELT_SPLITTER_ITEM,
+            BELT_SORTER_ITEM);
 
     private Conveying() {
     }
@@ -81,6 +111,17 @@ public final class Conveying {
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GRAIN_AUGER_BLOCK_ENTITY.get(), GrainAugerBlockEntity::itemHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CONVEYOR_BELT_BLOCK_ENTITY.get(), ConveyorBeltBlockEntity::itemHandler);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BELT_SPLITTER_BLOCK_ENTITY.get(), ConveyorBeltBlockEntity::itemHandler);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BELT_SORTER_BLOCK_ENTITY.get(), ConveyorBeltBlockEntity::itemHandler);
+    }
+
+    /**
+     * Whether {@code stack} is a length of auger, a belt, a splitter or a sorter: right-clicking one of those with it places it
+     * against them, rather than putting it on, or setting what they move.
+     */
+    public static boolean isConveyorPart(ItemStack stack) {
+        return stack.is(GRAIN_AUGER_ITEM.get()) || stack.is(CONVEYOR_BELT_ITEM.get()) || stack.is(BELT_SPLITTER_ITEM.get())
+                || stack.is(BELT_SORTER_ITEM.get());
     }
 
     /**

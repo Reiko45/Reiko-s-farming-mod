@@ -398,6 +398,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgerows")) + 1, Component.translatable(KEY + "tools.hedge_cutter"));
         // The Grain Auger and Conveyor Belt right after the Silo, which they fill and empty.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.silo")) + 1, Component.translatable(KEY + "tools.grain_auger"));
+        // Belt Splitters and Sorters right after the belts they go in, and the Grain Cart right after the Combine that fills it.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.grain_auger")) + 1, Component.translatable(KEY + "tools.belt_sorter"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.combine")) + 1, Component.translatable(KEY + "tools.grain_cart"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

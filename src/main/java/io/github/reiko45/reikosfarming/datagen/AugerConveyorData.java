@@ -1,11 +1,17 @@
 package io.github.reiko45.reikosfarming.datagen;
 
+import com.reiko.cars.registry.ModItems;
+import io.github.reiko45.reikosfarming.conveying.BeltDividerBlock;
 import io.github.reiko45.reikosfarming.conveying.ConveyorBeltBlock;
 import io.github.reiko45.reikosfarming.conveying.Conveying;
 import io.github.reiko45.reikosfarming.conveying.FedFrom;
 import io.github.reiko45.reikosfarming.conveying.GrainAugerBlock;
 import io.github.reiko45.reikosfarming.livestock.Livestock;
 import io.github.reiko45.reikosfarming.mill.Milling;
+import io.github.reiko45.reikosfarming.tags.ModTags;
+import io.github.reiko45.reikosfarming.tractor.Combines;
+import io.github.reiko45.reikosfarming.tractor.FarmTrailers;
+import io.github.reiko45.reikosfarming.tractor.GrainCarts;
 import java.util.function.Function;
 import net.minecraft.core.Direction;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -15,6 +21,8 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
@@ -24,8 +32,9 @@ import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.Tags;
 
 /**
- * Recipes, tags and models for the Grain Auger and the Conveyor Belt. Kept apart from the providers so they stay readable. (It's a
- * recipe provider only to share its helpers; it's never run on its own.)
+ * Recipes, tags and models for the Grain Auger, the Conveyor Belt, the Belt Splitter and the Belt Sorter, and the Grain Cart's recipe
+ * and what goes in its bin. Kept apart from the providers so they stay readable. (It's a recipe provider only to share its helpers;
+ * it's never run on its own.)
  */
 final class AugerConveyorData extends RecipeProvider {
     private AugerConveyorData() {
@@ -55,12 +64,53 @@ final class AugerConveyorData extends RecipeProvider {
                 .unlockedBy("has_silo", has(Livestock.SILO_ITEM.get()))
                 .unlockedBy("has_mill_shaft", has(Milling.MILL_SHAFT_ITEM.get()))
                 .save(output);
+        // A splitter: a belt under an iron frame, with a Mill Shaft for the diverter's pivot.
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Conveying.BELT_SPLITTER_ITEM.get())
+                .pattern("ISI")
+                .pattern("IBI")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('S', Milling.MILL_SHAFT_ITEM.get())
+                .define('B', Conveying.CONVEYOR_BELT_ITEM.get())
+                .unlockedBy("has_conveyor_belt", has(Conveying.CONVEYOR_BELT_ITEM.get()))
+                .save(output);
+        // A sorter: a belt under an iron frame, with a comparator to tell what comes along it.
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Conveying.BELT_SORTER_ITEM.get())
+                .pattern("ICI")
+                .pattern("IBI")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('C', Items.COMPARATOR)
+                .define('B', Conveying.CONVEYOR_BELT_ITEM.get())
+                .unlockedBy("has_conveyor_belt", has(Conveying.CONVEYOR_BELT_ITEM.get()))
+                .save(output);
+        // A Grain Cart: a hopper and a chest for the bin in an iron body, a Grain Auger for its unloading auger, and a tyre from the
+        // car mod each side.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, GrainCarts.ITEM.get())
+                .pattern("IAI")
+                .pattern("CHC")
+                .pattern("T T")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('A', Conveying.GRAIN_AUGER_ITEM.get())
+                .define('C', Tags.Items.CHESTS_WOODEN)
+                .define('H', Items.HOPPER)
+                .define('T', ModItems.TIRE.get())
+                .unlockedBy("has_farm_trailer", has(FarmTrailers.ITEM.get()))
+                .unlockedBy("has_grain_auger", has(Conveying.GRAIN_AUGER_ITEM.get()))
+                .save(output);
     }
 
     // --- Tags
 
+    static void items(Function<TagKey<Item>, IntrinsicHolderTagsProvider.IntrinsicTagAppender<Item>> tag) {
+        // What a Grain Cart's bin takes: loose crops, grain and seeds (and HarvestCraft's grains, vegetables and nuts).
+        tag.apply(GrainCarts.LOADS).addTag(Tags.Items.CROPS).addTag(ModTags.Items.SEED_BAG_SEEDS).addTag(Combines.SACK_GRAINS)
+                .addOptionalTag(ModTags.Items.GRAIN.location())
+                .addOptionalTag(ModTags.Items.VEGETABLES.location())
+                .addOptionalTag(ModTags.Items.NUTS.location());
+    }
+
     static void blocks(Function<TagKey<Block>, IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block>> tag) {
-        tag.apply(BlockTags.MINEABLE_WITH_PICKAXE).add(Conveying.GRAIN_AUGER.get(), Conveying.CONVEYOR_BELT.get());
+        tag.apply(BlockTags.MINEABLE_WITH_PICKAXE).add(Conveying.GRAIN_AUGER.get(), Conveying.CONVEYOR_BELT.get(), Conveying.BELT_SPLITTER.get(),
+                Conveying.BELT_SORTER.get());
     }
 
     // --- Models
@@ -68,6 +118,8 @@ final class AugerConveyorData extends RecipeProvider {
     static void models(BlockStateProvider provider) {
         grainAuger(provider);
         conveyorBelt(provider);
+        beltDivider(provider, Conveying.BELT_SPLITTER.get(), "belt_splitter", true);
+        beltDivider(provider, Conveying.BELT_SORTER.get(), "belt_sorter", false);
     }
 
     /**
@@ -271,6 +323,40 @@ final class AugerConveyorData extends RecipeProvider {
         part(model, left ? 0 : 1, 0, 15, left ? 15 : 16, height + 2, 16, face -> "#frame");
         part(model, left ? 0 : 15, 0, 0, left ? 1 : 16, height + 2, 1, face -> "#frame");
         return model;
+    }
+
+    /**
+     * A Belt Splitter ({@code splitter}) or Belt Sorter, facing north: a length of belt open at both sides, a post at each corner, and
+     * a painted bar over each of its ways out, from post to post. The splitter's bars are over both sides and its front; the sorter's
+     * are over its sides only, and taller, to hang the items it sorts on.
+     */
+    private static void beltDivider(BlockStateProvider provider, Block block, String name, boolean splitter) {
+        BlockModelBuilder model = provider.models().getBuilder(name)
+                .parent(provider.models().getExistingFile(provider.mcLoc("block/block")))
+                .texture("particle", provider.modLoc("block/" + name + "_frame"))
+                .texture("belt", provider.modLoc("block/conveyor_belt_top"))
+                .texture("frame", provider.modLoc("block/" + name + "_frame"))
+                .texture("roller", provider.modLoc("block/conveyor_belt_end"));
+        float height = ConveyorBeltBlock.HEIGHT;
+        part(model, 0, 0, 0, 16, height, 16, face -> face == Direction.UP ? "#belt" : face == Direction.DOWN ? "#frame" : "#roller");
+        float barBottom = splitter ? 10 : 9;
+        float barTop = splitter ? 12 : 13;
+        // The posts stand on the belt's corners, up to the bars.
+        for (float x : new float[] {0, 14}) {
+            for (float z : new float[] {0, 14}) {
+                part(model, x, height, z, x + 2, barBottom, z + 2, face -> face == Direction.DOWN || face == Direction.UP ? null : "#frame");
+            }
+        }
+        part(model, 0, barBottom, 0, 2, barTop, 16, face -> "#frame");
+        part(model, 14, barBottom, 0, 16, barTop, 16, face -> "#frame");
+        if (splitter) {
+            part(model, 2, barBottom, 0, 14, barTop, 2, face -> face == Direction.WEST || face == Direction.EAST ? null : "#frame");
+        }
+        provider.getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(model)
+                .rotationY(((int) state.getValue(BeltDividerBlock.FACING).toYRot() + 180) % 360)
+                .build());
+        provider.simpleBlockItem(block, model);
     }
 
     /**

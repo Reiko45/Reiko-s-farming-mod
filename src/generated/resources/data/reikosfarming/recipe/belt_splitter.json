@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "reikosfarming:conveyor_belt"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "S": {
+      "item": "reikosfarming:mill_shaft"
+    }
+  },
+  "pattern": [
+    "ISI",
+    "IBI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:belt_splitter"
+  }
+}
