@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.wagon;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.plough.HorsePloughEntity;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -73,6 +74,10 @@ public final class FarmWagons {
         FarmWagonEntity already = FarmWagonEntity.of(animal);
         if (already != null) {
             player.displayClientMessage(Component.translatable("wagon.reikosfarming.already", animal.getName()), true);
+            return false;
+        }
+        if (HorsePloughEntity.of(animal) != null) {
+            player.displayClientMessage(Component.translatable("plough.reikosfarming.already", animal.getName()), true);
             return false;
         }
         Level level = animal.level();

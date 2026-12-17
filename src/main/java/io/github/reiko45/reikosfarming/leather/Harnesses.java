@@ -28,7 +28,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 /**
  * Harnesses on horses, donkeys and mules ({@link Leatherwork#HARNESS_ANIMALS}). Right-click a tame, grown one with a Harness to
  * put it on; sneak and right-click it with shears to take it off (its Saddlebags, if it has them, come off first). A harnessed
- * animal pulls a Farm Wagon {@code harnessBoost} faster than its own pace, and walks a Mill Sweep round that much faster too. It
+ * animal pulls a Farm Wagon or a Horse Plough {@code harnessBoost} faster than its own pace, and walks a Mill Sweep round that much faster too. It
  * drops its harness when it dies.
  */
 public final class Harnesses {
@@ -100,13 +100,14 @@ public final class Harnesses {
         return new ItemStack(Leatherwork.HARNESS.get());
     }
 
-    /** Gives {@code animal} its harness's speed while it pulls a wagon, and takes it away when it doesn't. */
+    /** Gives {@code animal} its harness's speed while it pulls a wagon or a plough, and takes it away when it doesn't. */
     public static void updatePulling(LivingEntity animal) {
         AttributeInstance speed = animal.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed == null) {
             return;
         }
-        boolean pulling = isHarnessed(animal) && FarmWagonEntity.of(animal) != null && boost() > 0.0;
+        boolean pulling = isHarnessed(animal) && boost() > 0.0
+                && (FarmWagonEntity.of(animal) != null || io.github.reiko45.reikosfarming.plough.HorsePloughEntity.of(animal) != null);
         if (!pulling) {
             if (speed.hasModifier(PULLING)) {
                 speed.removeModifier(PULLING);

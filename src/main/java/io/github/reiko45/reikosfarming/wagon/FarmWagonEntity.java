@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -38,6 +39,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import io.github.reiko45.reikosfarming.plough.HorsePloughEntity;
 import io.github.reiko45.reikosfarming.tractor.AttachmentMenu;
 
 /**
@@ -358,11 +360,20 @@ public class FarmWagonEntity extends Entity {
      */
     @Nullable
     public static Mob pullerOf(Player player) {
-        if (canPull(player.getVehicle())) {
+        return pullerOf(player, FarmWagonEntity::canPull, LEAD_REACH);
+    }
+
+    /**
+     * The animal {@code player} is riding, if {@code canPull} takes it, or else the nearest one {@code canPull} takes that
+     * they're leading on a lead within {@code reach}. Null if there's none. (The Horse Plough finds its animal this way too.)
+     */
+    @Nullable
+    public static Mob pullerOf(Player player, Predicate<Entity> canPull, double reach) {
+        if (canPull.test(player.getVehicle())) {
             return (Mob) player.getVehicle();
         }
-        List<Mob> led = player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(LEAD_REACH),
-                mob -> canPull(mob) && mob.isLeashed() && mob.getLeashHolder() == player);
+        List<Mob> led = player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(reach),
+                mob -> canPull.test(mob) && mob.isLeashed() && mob.getLeashHolder() == player);
         led.sort(Comparator.comparingDouble(mob -> mob.distanceToSqr(player)));
         return led.isEmpty() ? null : led.get(0);
     }
@@ -381,6 +392,8 @@ public class FarmWagonEntity extends Entity {
             refusal = Component.translatable("wagon.reikosfarming.not_a_puller", animal.getName());
         } else if (other != null && other != this) {
             refusal = Component.translatable("wagon.reikosfarming.already", animal.getName());
+        } else if (HorsePloughEntity.of(animal) != null) {
+            refusal = Component.translatable("plough.reikosfarming.already", animal.getName());
         } else if (distance > HITCH_REACH || Math.abs(hitch.y - getY()) > 1.5) {
             refusal = Component.translatable("wagon.reikosfarming.too_far", animal.getName());
         }

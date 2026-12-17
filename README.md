@@ -186,6 +186,8 @@ src/main/java/io/github/reiko45/reikosfarming/
                               upgrades (Front Tank, Tractor Toolbox, Wing Kit, Work Lights, Tractor Cab, Front
                               Loader), and the Farm Trailer it tows
   wagon/                      the horse-drawn Farm Wagon (client/FarmWagonModel.java, FarmWagonRenderer.java)
+  plough/                     the Horse Plough, ploughing behind a horse (client/HorsePloughModel.java,
+                              HorsePloughRenderer.java)
   smithy/                     the Blacksmith's Forge and its forging recipe type, Steel Ingots, horseshoes and the
                               forged tractor parts (client/ForgeScreen.java is its screen)
   chute/                      the Loading Chute that drives a pen's animals into Reiko's Car Mod's Livestock Trailer
@@ -770,8 +772,9 @@ Leather the old way: a hide off the animal, scraped on a rack, soaked in a vat, 
 - **Leather goods**:
   - a **Saddle**: leather over leather, an iron ingot and leather, over two iron nuggets;
   - a **Harness** for a tame, grown horse, donkey or mule (`reikosfarming:harness_animals`). It
-    walks a [Mill Sweep](#mill-sweep) and pulls a [Farm Wagon](#farm-wagon) 25% faster
-    (`harnessBoost`). Sneak and use shears to take it off; it drops if the animal dies.
+    walks a [Mill Sweep](#mill-sweep) and pulls a [Farm Wagon](#farm-wagon) or a
+    [Horse Plough](#horse-plough) 25% faster (`harnessBoost`). Sneak and use shears to take it
+    off; it drops if the animal dies.
   - a **Leather Apron**, worn on the chest: leather armour's protection, it takes half off burns
     from flames, campfires and magma (`reikosfarming:apron_guards`, `apronFireProtection`) and lets
     you reach into a hot Stone Hearth Oven without a Bread Peel. It dyes like leather armour.
@@ -3195,7 +3198,7 @@ How they all work:
 - **Hitch one** by right-clicking a Farm Tractor with it. The tractor must be one you can use
   (unlocked, yours, or you have its key) and have nothing on its tow ball. Only the Farm Tractor
   takes them.
-- **Lower or raise it** from the driver's seat with **J** (*Lower/Raise Tractor Attachment* in
+- **Lower or raise it** from the driver's seat with **J** (*Lower/Raise Attachment or Plough* in
   Controls, under Reiko's Farming). The plow can also be lowered and raised by right-clicking it.
   Each goes on raised.
 - **Take it off** by sneaking and right-clicking it (it goes back into your inventory), or by
@@ -3669,6 +3672,38 @@ as much as a chest.
 - A **hopper** under a parked wagon empties it, and hoppers and pipes can fill it from any side.
 - Recipe: planks, a chest and planks over planks, with a stick at each bottom corner around a lead
   (`PCP` / `PPP` / `SLS`), unlocked by a lead or a saddle.
+
+### Horse Plough
+
+A walking plough a horse pulls, to break ground into farmland before you have a tractor: an ash
+beam over a little gauge wheel, a coulter, an iron share with a polished mouldboard that turns the
+soil over to the right, two long handles, and a whippletree for the traces.
+
+- **Hitch it** by riding a horse up to its nose and right-clicking it, or by leading a horse on a
+  lead up to it. Or right-click a horse with the plough in hand to hitch it straight on. Horses,
+  donkeys, mules, camels, and skeleton and zombie horses can pull it, once they're grown
+  (`reikosfarming:plough_pullers`, which holds `reikosfarming:wagon_pullers`). An animal pulls a
+  plough or a Farm Wagon, not both.
+- It comes along **tipped up on its side**, so it doesn't plough up the way to the field, and
+  follows the horse on its traces, swinging in behind it round a bend. A horse at the plough that
+  nobody rides or leads stands still and waits.
+- **Right-click** it, or press the tractor attachment key (**J**) in the saddle, to set the share
+  in the ground; do it again to tip it back up.
+- With the share in, going **forward** with someone riding or leading the horse, it ploughs a
+  strip **two rows** wide (`horsePloughWidth`, 1 to 3): the row it's in and the row to its right,
+  where the mouldboard throws the soil (at 3, the row to its left too). Grass, dirt, coarse and
+  rooted dirt, podzol, mycelium and paths (`reikosfarming:plowable`) become farmland, with grass and
+  flowers ploughed under; crops and anything else in the way are left alone, and so is claimed or
+  spawn-protected ground. Like any new ground, it turns up field stones now and then.
+- The horse **leans into the traces**: it walks 30% slower with the share in the ground
+  (`horsePloughDrag`), and gets hungry twice as fast. A Harness makes up 25% of that.
+- **The share wears** a little for every block it ploughs (`horsePloughWear`), 1024 blocks from
+  new, shown as the plough item's durability. Worn blunt, it stops ploughing until it's mended with
+  iron ingots at an anvil or a Blacksmith's Forge. Unbreaking and Mending go on it from a book.
+- **Unhitch it** by sneaking and right-clicking it; **pick it up** by sneaking and right-clicking
+  it again, or by hitting it. It keeps its wear. Right-click the ground with it to set it down there.
+- Recipe: two sticks (the handles) at the top left, two planks (the beam) to their right, over two
+  iron ingots and a lead (`S  ` / `SPP` / `IIL`), unlocked by a lead, a saddle or a Farm Wagon.
 
 ### Horse Stall
 

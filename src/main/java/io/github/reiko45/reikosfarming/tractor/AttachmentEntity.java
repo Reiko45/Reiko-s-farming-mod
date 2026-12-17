@@ -307,7 +307,7 @@ public abstract class AttachmentEntity extends TractorPartEntity {
      * Whether the driver may change the block at {@code pos} (resting on the block below it): not spawn protection, nor
      * a claim (any mod that cancels it).
      */
-    protected static boolean mayChange(ServerLevel level, BlockPos pos, Player driver) {
+    public static boolean mayChange(ServerLevel level, BlockPos pos, Player driver) {
         if (!level.mayInteract(driver, pos) || !driver.mayBuild()) {
             return false;
         }
