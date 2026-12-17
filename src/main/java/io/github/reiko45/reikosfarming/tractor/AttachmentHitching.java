@@ -71,8 +71,8 @@ public final class AttachmentHitching {
      * ball but a Farm Trailer, unhitches that.
      */
     public static void toggleFromSeat(Player player) {
-        if (io.github.reiko45.reikosfarming.plough.HorsePloughs.toggleFromSaddle(player)) {
-            return; // in the saddle of a horse at the plough, the key sets the share in the ground or tips it up
+        if (io.github.reiko45.reikosfarming.plough.HorseImplements.toggleFromSaddle(player)) {
+            return; // in the saddle of a horse at the plough, harrow or seeder, the key sets it to work or raises it
         }
         if (!(player.getVehicle() instanceof CarEntity car) || !AttachmentEntity.isTractor(car) || car.getControllingPassenger() != player) {
             return;

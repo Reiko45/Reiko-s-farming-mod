@@ -1899,8 +1899,8 @@ public final class Config {
             .defineInRange("hideDryingMinutes", 5, 1, 60);
 
     public static final ModConfigSpec.DoubleValue HARNESS_BOOST = BUILDER
-            .comment("How much faster a horse, donkey or mule in a Harness pulls a Farm Wagon or a Horse Plough and walks a Mill Sweep",
-                    "round: 0.25 is a quarter faster. 0 means a harness is only for show.")
+            .comment("How much faster a horse, donkey or mule in a Harness pulls a Farm Wagon, a Horse Plough, Harrow or Seeder and",
+                    "walks a Mill Sweep round: 0.25 is a quarter faster. 0 means a harness is only for show.")
             .defineInRange("harnessBoost", 0.25, 0.0, 1.0);
 
     public static final ModConfigSpec.DoubleValue APRON_FIRE_PROTECTION = BUILDER
@@ -2172,6 +2172,29 @@ public final class Config {
             .comment("Chance that ploughing a block wears a Horse Plough's share by one (it lasts 1024 blocks, mended with iron at an",
                     "anvil or a Blacksmith's Forge). 1 wears it every block; 0 means it never wears.")
             .defineInRange("horsePloughWear", 1.0, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue HORSE_HARROW_WIDTH = BUILDER
+            .comment("How many rows a Horse Harrow harrows at once: the row it's in, then the rows to its right and left, and so on.")
+            .defineInRange("horseHarrowWidth", 3, 1, 5);
+
+    public static final ModConfigSpec.DoubleValue HORSE_HARROW_DRAG = BUILDER
+            .comment("How much slower a horse, donkey, mule or camel walks while it drags a Horse Harrow with its tines down: 0.15",
+                    "is fifteen hundredths slower. A Harness makes up harnessBoost of it. 0 means it doesn't slow down.")
+            .defineInRange("horseHarrowDrag", 0.15, 0.0, 0.9);
+
+    public static final ModConfigSpec.DoubleValue SEEDBED_GROWTH_CHANCE = BUILDER
+            .comment("On farmland a Horse Harrow has broken down to a fine seedbed, the chance that the crop sown in it, failing its",
+                    "normal growth roll, grows anyway, until it's harvested. It adds to Vermicompost's and Growth Fertilizer's.")
+            .defineInRange("seedbedGrowthChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue HORSE_SEEDER_WIDTH = BUILDER
+            .comment("How many rows a Horse Seeder sows at once: the row it's in, then the rows to its right and left, and so on.")
+            .defineInRange("horseSeederWidth", 3, 1, 5);
+
+    public static final ModConfigSpec.DoubleValue HORSE_SEEDER_DRAG = BUILDER
+            .comment("How much slower a horse, donkey, mule or camel walks while it pulls a Horse Seeder with its openers down. A",
+                    "Harness makes up harnessBoost of it. 0 means it doesn't slow down.")
+            .defineInRange("horseSeederDrag", 0.1, 0.0, 0.9);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

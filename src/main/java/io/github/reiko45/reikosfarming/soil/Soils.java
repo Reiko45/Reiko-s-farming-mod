@@ -140,7 +140,7 @@ public final class Soils {
 
     /**
      * What happens to the soil when the ripe crop on it is harvested: it remembers the crop (for
-     * crop rotation) and uses up one harvest of its Vermicompost and its Mulch. Returns what it remembered
+     * crop rotation) and uses up one harvest of its Vermicompost, its Mulch and its seedbed. Returns what it remembered
      * before, for the harvest to use. Not farmland: nothing happens, and it remembers nothing.
      */
     public static SoilMemory.Entry useHarvest(ServerLevel level, BlockPos soil, BlockState crop) {
@@ -151,7 +151,7 @@ public final class Soils {
         ResourceLocation key = CropRotation.cropKey(crop);
         int streak = key == null ? before.streak() : key.equals(before.lastCrop()) ? before.streak() + 1 : 1;
         SoilMemory.Entry after = new SoilMemory.Entry(key != null ? key : before.lastCrop(), streak, Math.max(0, before.rich() - 1),
-                Math.max(0, before.mulch() - 1));
+                Math.max(0, before.mulch() - 1), Math.max(0, before.seedbed() - 1));
         if (!after.equals(before)) {
             set(level, soil, after);
         }

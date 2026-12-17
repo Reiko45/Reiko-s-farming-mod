@@ -240,8 +240,8 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.GuineaCamelClient.register(modEventBus);
         // Reindeer, and the Reindeer Sled with its traces to the team pulling it.
         io.github.reiko45.reikosfarming.client.ReindeerClient.register(modEventBus);
-        // The Horse Plough, with its traces to the animal pulling it.
-        io.github.reiko45.reikosfarming.client.HorsePloughClient.register(modEventBus);
+        // The Horse Plough, Harrow and Seeder, with their traces to the animal pulling them.
+        io.github.reiko45.reikosfarming.client.HorseImplementsClient.register(modEventBus);
         // The parts of the Turning Bin and the Farm Bell that move, drawn by their renderers.
         modEventBus.addListener((ModelEvent.RegisterAdditional event) -> {
             event.register(TurningBinRenderer.DRUM);

@@ -1045,6 +1045,9 @@ public final class ModRegistries {
         // The Horse Plough right after the Farm Wagon: the other thing a horse pulls about the farm before there's a tractor.
         items.add(items.indexOf(io.github.reiko45.reikosfarming.wagon.FarmWagons.ITEM) + 1,
                 io.github.reiko45.reikosfarming.plough.HorsePloughs.ITEM);
+        // The Horse Harrow and Horse Seeder right after the plough: what follows it over the field.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.plough.HorsePloughs.ITEM) + 1,
+                List.of(io.github.reiko45.reikosfarming.plough.HorseHarrows.ITEM, io.github.reiko45.reikosfarming.plough.HorseSeeders.ITEM));
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
