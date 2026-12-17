@@ -2075,6 +2075,27 @@ public final class Config {
                     "0 means only owls from spawn eggs (or that find a box on their own) move in.")
             .defineInRange("owlArrivalChance", 0.25, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue FELTING_TABLE_ROLLS = BUILDER
+            .comment("Right-clicks it takes to roll one batch of wet fiber into felt by hand on a Felting Table.")
+            .defineInRange("feltingTableRolls", 8, 1, 64);
+
+    public static final ModConfigSpec.IntValue FELTING_TABLE_TIME = BUILDER
+            .comment("Ticks a Windmill, Water Wheel or Mill Sweep turning a Felting Table at full speed takes to full one batch of wet",
+                    "fiber into felt, like a fulling mill. 200 is ten seconds.")
+            .defineInRange("feltingTableTime", 200, 1, 72000);
+
+    public static final ModConfigSpec.DoubleValue SOFT_CHEESE_RIPENING_CHANCE = BUILDER
+            .comment("Chance, each time a fresh Brie, Camembert or Blue Cheese gets a random tick (about once a minute), that it ripens",
+                    "a stage. It takes four stages. Soft cheeses only ripen somewhere dark (light cheeseCellarMaxLight or less), and twice",
+                    "as fast in a root cellar. At 0.5 one takes about half a Minecraft day in a dark cellar.")
+            .defineInRange("softCheeseRipeningChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue MOLD_JAR_TIME = BUILDER
+            .comment("Ticks bread in a Mold Jar takes to grow mold somewhere dark (light cheeseCellarMaxLight or less): blue on",
+                    "its own, white with White Mold or a wedge of Brie or Camembert in with it. Rye bread molds twice as fast, and a",
+                    "root cellar doubles it again. 6000 is five minutes.")
+            .defineInRange("moldJarTime", 6000, 1, 240000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

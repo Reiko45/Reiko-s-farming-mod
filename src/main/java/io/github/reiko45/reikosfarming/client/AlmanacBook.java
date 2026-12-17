@@ -404,6 +404,9 @@ public final class AlmanacBook {
         // Belt Splitters and Sorters right after the belts they go in, and the Grain Cart right after the Combine that fills it.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.grain_auger")) + 1, Component.translatable(KEY + "tools.belt_sorter"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.combine")) + 1, Component.translatable(KEY + "tools.grain_cart"));
+        // Felting right after the Sewing Table, the other way to make things of wool; soft cheeses right after cultured dairy.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.sewing_table")) + 1, Component.translatable(KEY + "tools.felting"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.cultured_dairy")) + 1, Component.translatable(KEY + "tools.soft_cheeses"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

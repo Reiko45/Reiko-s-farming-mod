@@ -27,6 +27,12 @@
     "#reikosfarming:down": {
       "price": 5
     },
+    "#reikosfarming:felt": {
+      "price": 15
+    },
+    "#reikosfarming:felt_goods": {
+      "price": 60
+    },
     "#reikosfarming:hay_bales": {
       "price": 30
     },
@@ -123,14 +129,26 @@
     "reikosfarming:bison_wool": {
       "price": 14
     },
+    "reikosfarming:blue_cheese_wheel": {
+      "price": 260
+    },
     "reikosfarming:blue_egg": {
       "price": 10
+    },
+    "reikosfarming:blue_mold": {
+      "price": 60
     },
     "reikosfarming:bouquet": {
       "price": 40
     },
+    "reikosfarming:brie_wheel": {
+      "price": 220
+    },
     "reikosfarming:brown_egg": {
       "price": 12
+    },
+    "reikosfarming:cheese_iron": {
+      "price": 40
     },
     "reikosfarming:cheese_wheel": {
       "price": 120
@@ -149,6 +167,15 @@
     },
     "reikosfarming:emu_egg": {
       "price": 30
+    },
+    "reikosfarming:fresh_blue_cheese": {
+      "price": 100
+    },
+    "reikosfarming:fresh_brie": {
+      "price": 100
+    },
+    "reikosfarming:fresh_camembert": {
+      "price": 100
     },
     "reikosfarming:ginger": {
       "price": 5
@@ -189,6 +216,9 @@
     "reikosfarming:pearl": {
       "price": 150
     },
+    "reikosfarming:saddle_pad": {
+      "price": 75
+    },
     "reikosfarming:saffron": {
       "price": 30
     },
@@ -215,6 +245,12 @@
     },
     "reikosfarming:wasabi_paste": {
       "price": 6
+    },
+    "reikosfarming:white_mold": {
+      "price": 100
+    },
+    "reikosfarming:whole_camembert": {
+      "price": 220
     },
     "reikosfarming:work_jacket": {
       "price": 150

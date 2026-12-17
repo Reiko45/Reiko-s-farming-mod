@@ -234,7 +234,7 @@ public class CheeseWheelBlock extends Block {
     }
 
     /** How far along the wheel is, about how long it has left here, and what would speed it up. */
-    static Component status(Level level, BlockPos pos, BlockState state) {
+    public static Component status(Level level, BlockPos pos, BlockState state) {
         int stage = state.getValue(AGE) + 1;
         double chance = agingChance(level, pos, state);
         int randomTickSpeed = level.getGameRules().getInt(GameRules.RULE_RANDOMTICKING);

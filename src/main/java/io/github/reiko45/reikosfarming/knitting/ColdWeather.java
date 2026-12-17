@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.coldframe.Frost;
 import io.github.reiko45.reikosfarming.drinkware.Drinkware;
+import io.github.reiko45.reikosfarming.felt.Felting;
 import io.github.reiko45.reikosfarming.icehouse.ChilledDrinks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -92,7 +93,8 @@ public final class ColdWeather {
             if (level.isNight()) {
                 cold++;
             }
-            if (Frost.isSnowing(level, head)) {
+            // A felt hat sheds falling snow, so snow falling on you makes it no colder.
+            if (Frost.isSnowing(level, head) && !player.getItemBySlot(EquipmentSlot.HEAD).is(Felting.SHEDS_SNOW)) {
                 cold++;
             }
             if (biome.getBaseTemperature() < 0.0F) {
@@ -132,8 +134,8 @@ public final class ColdWeather {
     }
 
     /**
-     * How warm {@code stack} keeps whoever wears it: its {@code reikosfarming:warmth}, and 1 more if it's knitted from llama yarn,
-     * 2 from yak yarn.
+     * How warm {@code stack} keeps whoever wears it: its {@code reikosfarming:warmth}, and 1 more if it's knitted or felted from
+     * llama fiber, 2 from yak or bison.
      */
     public static int warmthOf(ItemStack stack) {
         if (stack.isEmpty()) {
@@ -144,6 +146,9 @@ public final class ColdWeather {
             return 0;
         }
         YarnKind yarn = stack.get(Knitting.KNIT_YARN.get());
+        if (yarn == null) {
+            yarn = stack.get(Felting.FELT_FIBER.get());
+        }
         return warmth.warmth() + (yarn == null ? 0 : yarn.extraWarmth());
     }
 

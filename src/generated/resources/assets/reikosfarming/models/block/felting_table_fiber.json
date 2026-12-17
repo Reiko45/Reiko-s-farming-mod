@@ -1,0 +1,121 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#fiber",
+          "tintindex": 0,
+          "uv": [
+            3.5,
+            4.0,
+            10.5,
+            10.5
+          ]
+        },
+        "east": {
+          "texture": "#fiber",
+          "tintindex": 0,
+          "uv": [
+            4.0,
+            1.75,
+            10.5,
+            2.75
+          ]
+        },
+        "north": {
+          "texture": "#fiber",
+          "tintindex": 0,
+          "uv": [
+            3.5,
+            1.75,
+            10.5,
+            2.75
+          ]
+        },
+        "south": {
+          "texture": "#fiber",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#fiber",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#fiber",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        3.5,
+        13.25,
+        4
+      ],
+      "to": [
+        10.5,
+        14.25,
+        10.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#fiber",
+          "tintindex": 0,
+          "uv": [
+            4.5,
+            5.0,
+            9.5,
+            9.5
+          ]
+        },
+        "east": {
+          "texture": "#fiber",
+          "tintindex": 0,
+          "uv": [
+            5.0,
+            1.25,
+            9.5,
+            1.75
+          ]
+        },
+        "north": {
+          "texture": "#fiber",
+          "tintindex": 0,
+          "uv": [
+            4.5,
+            1.25,
+            9.5,
+            1.75
+          ]
+        },
+        "south": {
+          "texture": "#fiber",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#fiber",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#fiber",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        4.5,
+        14.25,
+        5
+      ],
+      "to": [
+        9.5,
+        14.75,
+        9.5
+      ]
+    }
+  ],
+  "textures": {
+    "fiber": "reikosfarming:block/felting_table_fiber",
+    "particle": "reikosfarming:block/felting_table_fiber"
+  }
+}

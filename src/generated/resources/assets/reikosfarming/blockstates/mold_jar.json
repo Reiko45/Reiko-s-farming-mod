@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "look=blue": {
+      "model": "reikosfarming:block/mold_jar_blue"
+    },
+    "look=bread": {
+      "model": "reikosfarming:block/mold_jar_bread"
+    },
+    "look=empty": {
+      "model": "reikosfarming:block/mold_jar"
+    },
+    "look=white": {
+      "model": "reikosfarming:block/mold_jar_white"
+    }
+  }
+}

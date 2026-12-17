@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "J": {
+      "item": "reikosfarming:glass_jar"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "S",
+    "J"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:mold_jar"
+  }
+}

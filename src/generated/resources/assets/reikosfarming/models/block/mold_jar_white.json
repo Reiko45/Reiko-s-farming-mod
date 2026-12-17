@@ -1,0 +1,231 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#crust"
+        },
+        "east": {
+          "texture": "#crust"
+        },
+        "north": {
+          "texture": "#crust"
+        },
+        "south": {
+          "texture": "#crust"
+        },
+        "up": {
+          "texture": "#crumb"
+        },
+        "west": {
+          "texture": "#crust"
+        }
+      },
+      "from": [
+        5,
+        0.5,
+        5
+      ],
+      "to": [
+        11,
+        2.5,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#crumb"
+        },
+        "east": {
+          "texture": "#crumb",
+          "uv": [
+            5.25,
+            4.0,
+            10.75,
+            5.0
+          ]
+        },
+        "north": {
+          "texture": "#crumb",
+          "uv": [
+            5.25,
+            4.0,
+            10.75,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#crumb",
+          "uv": [
+            5.25,
+            4.0,
+            10.75,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#crumb"
+        },
+        "west": {
+          "texture": "#crumb",
+          "uv": [
+            5.25,
+            4.0,
+            10.75,
+            5.0
+          ]
+        }
+      },
+      "from": [
+        5.25,
+        2.5,
+        5.25
+      ],
+      "to": [
+        10.75,
+        3.5,
+        10.75
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#glass_top"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass_top"
+        },
+        "west": {
+          "texture": "#glass"
+        }
+      },
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        12,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#glass_top"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass_top"
+        },
+        "west": {
+          "texture": "#glass"
+        }
+      },
+      "from": [
+        5.5,
+        12,
+        5.5
+      ],
+      "to": [
+        10.5,
+        13,
+        10.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lid"
+        },
+        "east": {
+          "texture": "#lid"
+        },
+        "north": {
+          "texture": "#lid"
+        },
+        "south": {
+          "texture": "#lid"
+        },
+        "up": {
+          "texture": "#lid"
+        },
+        "west": {
+          "texture": "#lid"
+        }
+      },
+      "from": [
+        5,
+        13,
+        5
+      ],
+      "to": [
+        11,
+        14.5,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lid"
+        },
+        "east": {
+          "texture": "#lid"
+        },
+        "north": {
+          "texture": "#lid"
+        },
+        "south": {
+          "texture": "#lid"
+        },
+        "up": {
+          "texture": "#lid"
+        },
+        "west": {
+          "texture": "#lid"
+        }
+      },
+      "from": [
+        7,
+        14.5,
+        7
+      ],
+      "to": [
+        9,
+        15.5,
+        9
+      ]
+    }
+  ],
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "crumb": "reikosfarming:block/mold_jar_white_mold",
+    "crust": "reikosfarming:block/mold_jar_bread_side",
+    "glass": "reikosfarming:block/infusion_jar_glass",
+    "glass_top": "reikosfarming:block/infusion_jar_glass_top",
+    "lid": "minecraft:block/stripped_oak_log",
+    "particle": "reikosfarming:block/infusion_jar_glass"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "reikosfarming:cheese_curds"
+    },
+    "M": {
+      "item": "reikosfarming:white_mold"
+    }
+  },
+  "pattern": [
+    "C",
+    "M",
+    "C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:fresh_camembert"
+  }
+}
