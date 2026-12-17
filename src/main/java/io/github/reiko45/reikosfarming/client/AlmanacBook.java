@@ -381,6 +381,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.goats")) + 1, Component.translatable(KEY + "tools.water_buffalo"));
         // Yaks right after water buffalo: more milkers, and the mountain ones.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_buffalo")) + 1, Component.translatable(KEY + "tools.yaks"));
+        // Bison right after yaks, the other big shaggy herd; barn owls right after barn cats, the other mousers.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.yaks")) + 1, Component.translatable(KEY + "tools.bison"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.barn_cats")) + 1, Component.translatable(KEY + "tools.barn_owls"));
         // Tanning and the leather goods right after the Butchery Block, where the same animals' meat goes; stony ground and the
         // Stone Picker right after the Rotary Tiller, which turns the stones up.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.butchery_block")) + 1,

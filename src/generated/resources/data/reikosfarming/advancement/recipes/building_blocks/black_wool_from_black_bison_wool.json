@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bison_wool": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:bison_wool"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:black_wool_from_black_bison_wool"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bison_wool"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:black_wool_from_black_bison_wool"
+    ]
+  }
+}

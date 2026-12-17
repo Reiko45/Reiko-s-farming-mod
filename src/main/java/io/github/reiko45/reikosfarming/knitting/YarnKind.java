@@ -11,20 +11,22 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The four yarns a Spinning Wheel spins, and what each brings to the clothes knitted from it.
+ * The five yarns a Spinning Wheel spins, and what each brings to the clothes knitted from it.
  *
  * <ul>
  *   <li>Wool yarn, from wool in any of its sixteen colours (and rabbit fur): the everyday yarn.</li>
  *   <li>Llama yarn, from Llama Fiber in the llama's own colour: warm, one more warmth for every piece.</li>
  *   <li>Silk yarn, from Silk Cocoons or Silk Thread: smooth and strong, so silk clothes last twice as long.</li>
  *   <li>Yak yarn, from Yak Fiber in the yak's own colour: the warmest of all, two more warmth for every piece.</li>
+ *   <li>Bison yarn, from Bison Wool, dark brown: as warm as yak yarn and hard-wearing, so bison clothes last twice as long.</li>
  * </ul>
  */
 public enum YarnKind implements StringRepresentable {
     WOOL(0, "wool", 0xF9FFFE, 0, 1),
     LLAMA(1, "llama", 0xE9DDC4, 1, 1),
     SILK(2, "silk", 0xF6F0DE, 0, 2),
-    YAK(3, "yak", 0xE6DCC8, 2, 1);
+    YAK(3, "yak", 0xE6DCC8, 2, 1),
+    BISON(4, "bison", io.github.reiko45.reikosfarming.bison.Bison.NATURAL_WOOL_COLOR, 2, 2);
 
     public static final Codec<YarnKind> CODEC = StringRepresentable.fromEnum(YarnKind::values);
     public static final StreamCodec<ByteBuf, YarnKind> STREAM_CODEC =
@@ -53,7 +55,7 @@ public enum YarnKind implements StringRepresentable {
         return name;
     }
 
-    /** The yarn's colour before it's dyed: white wool, creamy llama, ivory silk, oatmeal yak. */
+    /** The yarn's colour before it's dyed: white wool, creamy llama, ivory silk, oatmeal yak, dark brown bison. */
     public int naturalColor() {
         return naturalColor;
     }
@@ -68,12 +70,12 @@ public enum YarnKind implements StringRepresentable {
         return durabilityMultiplier;
     }
 
-    /** "Wool", "Llama", "Silk" or "Yak", to put in front of a knitted piece's name. */
+    /** "Wool", "Llama", "Silk", "Yak" or "Bison", to put in front of a knitted piece's name. */
     public Component displayName() {
         return Component.translatable("yarn.reikosfarming." + name);
     }
 
-    /** The kind of yarn {@code stack} is, or null if it isn't one of the four yarns. */
+    /** The kind of yarn {@code stack} is, or null if it isn't one of the five yarns. */
     @Nullable
     public static YarnKind of(ItemStack stack) {
         if (stack.is(Knitting.WOOL_YARN.get())) {
@@ -84,6 +86,8 @@ public enum YarnKind implements StringRepresentable {
             return SILK;
         } else if (stack.is(Knitting.YAK_YARN.get())) {
             return YAK;
+        } else if (stack.is(Knitting.BISON_YARN.get())) {
+            return BISON;
         }
         return null;
     }

@@ -40,15 +40,16 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 /**
- * Spinning and knitting: the Spinning Wheel spins wool, Llama Fiber, silk and Yak Fiber into yarn, and Knitting Needles knit the yarn
- * into warm clothes (a Knit Cap, a Scarf, a Sweater and Socks) that keep the frost off you in snowy places (see
- * {@link ColdWeather}).
+ * Spinning and knitting: the Spinning Wheel spins wool, Llama Fiber, silk, Yak Fiber and Bison Wool into yarn, and Knitting
+ * Needles knit the yarn into warm clothes (a Knit Cap, a Scarf, a Sweater and Socks) that keep the frost off you in snowy
+ * places (see {@link ColdWeather}).
  *
  * <ul>
  *   <li>Yarn keeps the colour of what it was spun from (blue wool spins blue yarn, a brown llama's fiber brown yarn), and a
  *       Dye Vat dyes it like cloth. Clothes come out in the colour of their yarn, mixed if the yarn was, and dye in the
  *       crafting grid like leather.</li>
- *   <li>What the yarn was decides how the clothes wear: llama yarn is warm, yak yarn the warmest, silk lasts twice as long.</li>
+ *   <li>What the yarn was decides how the clothes wear: llama yarn is warm, yak yarn the warmest, silk lasts twice as long,
+ *       and bison yarn is both warm and hard-wearing.</li>
  * </ul>
  */
 public final class Knitting {
@@ -86,6 +87,8 @@ public final class Knitting {
     public static final DeferredItem<Item> SILK_YARN = ModRegistries.ITEMS.registerSimpleItem("silk_yarn");
     /** Spun from Yak Fiber, one for one, in the yak's colour: the warmest yarn. */
     public static final DeferredItem<Item> YAK_YARN = ModRegistries.ITEMS.registerSimpleItem("yak_yarn");
+    /** Spun from Bison Wool, one for one: a dark brown yarn, warm and hard-wearing. */
+    public static final DeferredItem<Item> BISON_YARN = ModRegistries.ITEMS.registerSimpleItem("bison_yarn");
 
     // --- Knitting
 
@@ -160,10 +163,10 @@ public final class Knitting {
     /** The Spinning Wheel, in the creative tab right after the Weaving Loom. */
     public static final List<DeferredItem<? extends Item>> BLOCK_ITEMS = List.of(SPINNING_WHEEL_ITEM);
     /** The yarn, the needles and the clothes, in the creative tab right after the Llama Cloth. */
-    public static final List<DeferredItem<? extends Item>> GOODS = List.of(WOOL_YARN, LLAMA_YARN, SILK_YARN, YAK_YARN, KNITTING_NEEDLES,
-            KNIT_CAP, SCARF, SWEATER, SOCKS);
+    public static final List<DeferredItem<? extends Item>> GOODS = List.of(WOOL_YARN, LLAMA_YARN, SILK_YARN, YAK_YARN, BISON_YARN,
+            KNITTING_NEEDLES, KNIT_CAP, SCARF, SWEATER, SOCKS);
     /** The yarns, in order. */
-    public static final List<DeferredItem<Item>> YARNS = List.of(WOOL_YARN, LLAMA_YARN, SILK_YARN, YAK_YARN);
+    public static final List<DeferredItem<Item>> YARNS = List.of(WOOL_YARN, LLAMA_YARN, SILK_YARN, YAK_YARN, BISON_YARN);
     /** The knitted clothes, head to toe. */
     public static final List<DeferredItem<KnitwearItem>> CLOTHES = List.of(KNIT_CAP, SCARF, SWEATER, SOCKS);
 

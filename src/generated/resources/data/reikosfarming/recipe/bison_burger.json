@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/bread"
+    },
+    {
+      "item": "reikosfarming:bison_steak"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:bison_burger"
+  }
+}

@@ -1875,9 +1875,9 @@ public final class Config {
             .defineInRange("cheeseKettleStretches", 6, 1, 64);
 
     public static final ModConfigSpec.BooleanValue RAW_HIDES = BUILDER
-            .comment("Whether cows, water buffalo, yaks, mooshrooms, horses, donkeys, mules, llamas, goats and fallow deer (the",
-                    "entity tag reikosfarming:hide_animals) give a Raw Hide instead of their leather, to tan on a Tanning Rack and in a",
-                    "Tanning Vat.")
+            .comment("Whether cows, water buffalo, yaks, bison, mooshrooms, horses, donkeys, mules, llamas, goats and fallow deer",
+                    "(the entity tag reikosfarming:hide_animals) give a Raw Hide instead of their leather (two from a bison), to tan on",
+                    "a Tanning Rack and in a Tanning Vat.")
             .define("rawHides", true);
 
     public static final ModConfigSpec.IntValue LEATHER_PER_HIDE = BUILDER
@@ -2049,6 +2049,26 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue CONVEYORS_CARRY_MOBS = BUILDER
             .comment("Whether Conveyor Belts carry along the animals, mobs and players standing on them. Sneaking players stay put.")
             .define("conveyorsCarryMobs", true);
+
+    public static final ModConfigSpec.BooleanValue BISON_CHARGE = BUILDER
+            .comment("Whether bison stand their ground: a grown bison that's hurt charges whoever hurt it, and the herd round it",
+                    "joins in. Off, they run like cows.")
+            .define("bisonCharge", true);
+
+    public static final ModConfigSpec.IntValue BISON_WOOL_REGROW_TIME = BUILDER
+            .comment("Ticks a shorn (or moulted) bison's winter coat takes to grow back where it's mild. It grows twice as fast",
+                    "where it's cold enough to snow, and not at all where it's hot. 24000 is a day.")
+            .defineInRange("bisonWoolRegrowTime", 24000, 1, 480000);
+
+    public static final ModConfigSpec.IntValue OWL_BOX_RADIUS = BUILDER
+            .comment("How far from its Owl Box a barn owl hunts mice at night, and how far round a lived-in Owl Box no mouse moves",
+                    "in at night.")
+            .defineInRange("owlBoxRadius", 24, 4, 64);
+
+    public static final ModConfigSpec.DoubleValue OWL_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the night, that a wild barn owl comes to live in an empty Owl Box near a player.",
+                    "0 means only owls from spawn eggs (or that find a box on their own) move in.")
+            .defineInRange("owlArrivalChance", 0.25, 0.0, 1.0);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

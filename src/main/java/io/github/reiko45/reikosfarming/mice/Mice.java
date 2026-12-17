@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.mice;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.owl.BarnOwls;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
@@ -44,7 +45,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * Cellar Shelf, a Pantry Shelf or a Produce Crate with something in it a mouse would eat (see {@link Larders}). It never
  * does with a cat within {@code catGuardRadius} blocks, nor when {@code miceLimit} mice are already about. A mouse (see
  * {@link MouseEntity}) takes a bite of its store every {@code mouseNibbleTime} ticks and leaves after a day, or sooner
- * when the food runs out or a cat comes by. Cats hunt the mice they see (see {@link BarnCats}).
+ * when the food runs out or a cat comes by. Cats hunt the mice they see (see {@link BarnCats}), and barn owls the mice they
+ * hear at night; no mouse moves in near a lived-in Owl Box at night (see {@link BarnOwls}).
  *
  * <p>It's all kept mild: a mouse eats one crop, one Animal Feed or one piece of food a bite, never more than a few a day,
  * and {@code mice = false} turns them off.
@@ -178,7 +180,8 @@ public final class Mice {
 
     /**
      * With {@code chance}, a mouse moves in at the store at {@code store}: if mice are on, it has food a mouse would eat, no
-     * cat keeps watch over it and fewer than {@code miceLimit} mice are about. Returns the mouse, or null.
+     * cat keeps watch over it (nor, at night, a barn owl: see {@link BarnOwls}) and fewer than {@code miceLimit} mice are
+     * about. Returns the mouse, or null.
      */
     @Nullable
     public static MouseEntity tryMoveIn(ServerLevel level, BlockPos store, RandomSource random, double chance) {
@@ -186,7 +189,7 @@ public final class Mice {
             return null;
         }
         store = Larders.entrance(level, store);
-        if (isGuarded(level, store) || miceNear(level, store).size() >= limit()) {
+        if (isGuarded(level, store) || BarnOwls.watchesOver(level, store) || miceNear(level, store).size() >= limit()) {
             return null;
         }
         BlockPos spot = findSpot(level, store, random);
@@ -226,8 +229,8 @@ public final class Mice {
     // ---- what stores and thermometers tell the player
 
     /**
-     * A note on mice for a store's status: how many are nibbling there, or that a cat keeps them away. Null when there's
-     * neither to tell (or mice are off).
+     * A note on mice for a store's status: how many are nibbling there, or that a cat keeps them away, or a barn owl at
+     * night. Null when there's none of that to tell (or mice are off).
      */
     @Nullable
     public static Component statusNote(Level level, BlockPos pos) {
@@ -238,7 +241,11 @@ public final class Mice {
         if (mice > 0) {
             return Component.translatable("mice.reikosfarming.nibbling", mice).withStyle(ChatFormatting.GOLD);
         }
-        return isGuarded(level, pos) ? Component.translatable("mice.reikosfarming.guarded").withStyle(ChatFormatting.GREEN) : null;
+        if (isGuarded(level, pos)) {
+            return Component.translatable("mice.reikosfarming.guarded").withStyle(ChatFormatting.GREEN);
+        }
+        return BarnOwls.livedInBoxNear(level, pos)
+                ? Component.translatable("mice.reikosfarming.owl_watch").withStyle(ChatFormatting.GREEN) : null;
     }
 
     /** Called from {@link ModRegistries#register}, so the entries above are added in time. */

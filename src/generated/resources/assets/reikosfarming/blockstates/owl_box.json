@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,owl=false": {
+      "model": "reikosfarming:block/owl_box",
+      "y": 90
+    },
+    "facing=east,owl=true": {
+      "model": "reikosfarming:block/owl_box_owl",
+      "y": 90
+    },
+    "facing=north,owl=false": {
+      "model": "reikosfarming:block/owl_box"
+    },
+    "facing=north,owl=true": {
+      "model": "reikosfarming:block/owl_box_owl"
+    },
+    "facing=south,owl=false": {
+      "model": "reikosfarming:block/owl_box",
+      "y": 180
+    },
+    "facing=south,owl=true": {
+      "model": "reikosfarming:block/owl_box_owl",
+      "y": 180
+    },
+    "facing=west,owl=false": {
+      "model": "reikosfarming:block/owl_box",
+      "y": 270
+    },
+    "facing=west,owl=true": {
+      "model": "reikosfarming:block/owl_box_owl",
+      "y": 270
+    }
+  }
+}

@@ -90,6 +90,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Yaks on snowy slopes, in groves and on windswept hills: a weight of 5, in herds of two to five. */
     public static final ResourceKey<BiomeModifier> YAK_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("yak_spawns"));
+    /** Bison on the plains and snowy plains: a weight of 4, in herds of three to six. */
+    public static final ResourceKey<BiomeModifier> BISON_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("bison_spawns"));
     /** Shoals of carp in rivers and swamps, and of trout in rivers and taiga lakes. */
     public static final ResourceKey<BiomeModifier> CARP_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("carp_spawns"));
@@ -276,6 +279,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(YAK_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.yak.Yaks.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.yak.Yaks.ENTITY.get(), 5, 2, 5)));
+                context.register(BISON_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.bison.Bison.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.bison.Bison.ENTITY.get(), 4, 3, 6)));
                 context.register(CARP_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(FishFarming.SPAWNS_CARP), new MobSpawnSettings.SpawnerData(FishFarming.CARP.get(), 4, 1, 3)));
                 context.register(TROUT_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(

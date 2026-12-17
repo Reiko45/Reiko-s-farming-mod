@@ -93,9 +93,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * <p>A happy animal that isn't hungry gives more: hens and ducks sometimes lay two eggs (always, when very happy),
  * sheep grow one more wool (two when very happy), cows, mooshrooms and goats give silver quality milk (gold when
  * very happy), which churns into more butter and presses into cheese faster, and rabbits shed more fur and give more
- * meat and hide ({@link RabbitHutches}), llamas and yaks grow one more fiber (two when very happy), and horses, donkeys and mules
- * run faster ({@link Stables}). A content animal
- * gives what it would in vanilla. Sneak and right-click one with an empty hand to see how it's doing (a horse: right-click
+ * meat and hide ({@link RabbitHutches}), llamas and yaks grow one more fiber (two when very happy), bison one more wool
+ * (two when very happy), and horses, donkeys and mules run faster ({@link Stables}). A content animal gives what it would
+ * in vanilla. Sneak and right-click one with an empty hand to see how it's doing (a horse: right-click
  * its Horse Stall, or brush it).
  *
  * <p>Some cows, chickens and sheep are of a breed ({@link Breeds}), which changes some of this: a Jersey's milk is a step
@@ -844,6 +844,8 @@ public final class AnimalCare {
                 reasons.add(Component.translatable("care.reikosfarming.reason.wool" + best));
             } else if (animal instanceof YakEntity) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.yak" + best));
+            } else if (animal instanceof io.github.reiko45.reikosfarming.bison.BisonEntity) {
+                reasons.add(Component.translatable("care.reikosfarming.reason.bison" + best));
             } else if (animal instanceof Cow || animal instanceof Goat) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.milk" + best));
             } else if (animal instanceof Rabbit) {

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-17T00:53:05.24663919	Loot Tables
+// 1.21.1	2026-12-17T02:01:54.912990712	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -236,6 +236,7 @@ a1034aa658fb07487061a27b68ade6839b986be1 data/reikosfarming/loot_table/blocks/oa
 9d414fd4dd235239b41f6681ce1218e67e5f7871 data/reikosfarming/loot_table/blocks/oak_window_box.json
 6ee206621587b3dee39f2122d02d67030f122f96 data/reikosfarming/loot_table/blocks/oats_crop.json
 27a93d561d1f5fa1fb9edb2f36893c48087dc881 data/reikosfarming/loot_table/blocks/oil_press.json
+738b0536779d15744d6f0ed0e995cecf482b9011 data/reikosfarming/loot_table/blocks/owl_box.json
 35658c48073e71ee04e3caea571a16286260c72d data/reikosfarming/loot_table/blocks/oyster_log.json
 bbafc2ddeb5b47077a1840d1ccdfd55b005b21e0 data/reikosfarming/loot_table/blocks/paddy_field.json
 b621fc6a422487a465aa3b2a444a6ea85ff78c34 data/reikosfarming/loot_table/blocks/paper_press.json
@@ -357,6 +358,8 @@ f3346d23c6b2dc7a36b3f7465bf7ed6399f0990e data/reikosfarming/loot_table/blocks/wi
 fbcd8daa9fdd569655f1d43df223e8aa77041fa8 data/reikosfarming/loot_table/blocks/worm_composter.json
 53218a842ab9885ba9b68ca1b8f24412c2b60ff2 data/reikosfarming/loot_table/blocks/wormwood_plant.json
 4b4014e03cda322d9dff7c7cfd16d6a029114fd2 data/reikosfarming/loot_table/blocks/wreath.json
+9e24725628f0775d360c389e50742a5d96bc4b65 data/reikosfarming/loot_table/entities/barn_owl.json
+652c44c7bfd3dcdbe4bbdf03c14e0dc08e60eb5d data/reikosfarming/loot_table/entities/bison.json
 d32d389776c9f616673970a5e9af1898310e6aa9 data/reikosfarming/loot_table/entities/carp.json
 2006e641d1e6bf4ed9718f8bdeb279b390b66114 data/reikosfarming/loot_table/entities/duck.json
 1a2d3b62abf3966ab4d1f2f4afb8a4ddb9630056 data/reikosfarming/loot_table/entities/emu.json

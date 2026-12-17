@@ -233,6 +233,8 @@ public final class ReikosFarmingClient {
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerEntityRenderer(io.github.reiko45.reikosfarming.yak.Yaks.ENTITY.get(),
                         io.github.reiko45.reikosfarming.client.YakRenderer::new));
+        // Bison, with the winter cape they lose to the shears, and barn owls; Bison Wool in its colour.
+        io.github.reiko45.reikosfarming.client.BisonOwlClient.register(modEventBus);
         // The parts of the Turning Bin and the Farm Bell that move, drawn by their renderers.
         modEventBus.addListener((ModelEvent.RegisterAdditional event) -> {
             event.register(TurningBinRenderer.DRUM);

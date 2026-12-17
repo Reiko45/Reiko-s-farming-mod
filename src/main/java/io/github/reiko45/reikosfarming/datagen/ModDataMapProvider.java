@@ -325,7 +325,10 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(Items.LEATHER_HELMET.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
                 .add(Items.LEATHER_CHESTPLATE.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
                 .add(Items.LEATHER_LEGGINGS.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
-                .add(Items.LEATHER_BOOTS.builtInRegistryHolder(), new ColdWeather.Warmth(1), false);
+                .add(Items.LEATHER_BOOTS.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
+                .add(io.github.reiko45.reikosfarming.bison.Bison.BISON_ROBE, new ColdWeather.Warmth(4), false);
+        // An Owl Pellet (fur and little bones) rots down well.
+        compostables.add(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_PELLET, new Compostable(0.65F), false);
         peppersAndFlowers(compostables);
         marketValues();
     }
@@ -379,6 +382,9 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(io.github.reiko45.reikosfarming.llama.LlamaFleece.LLAMA_FIBER.get(), 10);
         // Yak down is the warmest fiber of all, and fetches more than llama fiber.
         item.accept(io.github.reiko45.reikosfarming.yak.Yaks.YAK_FIBER.get(), 14);
+        // Bison wool is as warm and as dear as yak down; owl pellets are a curiosity for the naturalist.
+        item.accept(io.github.reiko45.reikosfarming.bison.Bison.BISON_WOOL.get(), 14);
+        item.accept(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_PELLET.get(), 3);
         // From the sea: oysters and mussels in their shells, the shells, and now and then a pearl.
         item.accept(io.github.reiko45.reikosfarming.shellfish.Shellfish.OYSTER.get(), 6);
         item.accept(io.github.reiko45.reikosfarming.shellfish.Shellfish.MUSSEL.get(), 4);

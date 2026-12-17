@@ -44,12 +44,14 @@ public final class KnittingClient {
                 Knitting.CLOTHES.stream().map(piece -> (Item) piece.get()).toArray(Item[]::new));
     }
 
-    /** {@code reikosfarming:yarn}: 0 for a piece knitted from wool, 0.5 from llama yarn, 0.75 from yak yarn, 1 from silk. */
+    /** {@code reikosfarming:yarn}: 0 for a piece knitted from wool, 0.5 from llama yarn, 0.625 from bison yarn, 0.75 from yak
+     * yarn, 1 from silk. */
     private static void registerItemProperties() {
         for (var piece : Knitting.CLOTHES) {
             ItemProperties.register(piece.get(), ReikosFarming.id("yarn"), (stack, level, entity, seed) -> switch (KnitwearItem.yarnOf(stack)) {
                 case WOOL -> 0.0F;
                 case LLAMA -> 0.5F;
+                case BISON -> 0.625F;
                 case YAK -> 0.75F;
                 case SILK -> 1.0F;
             });
