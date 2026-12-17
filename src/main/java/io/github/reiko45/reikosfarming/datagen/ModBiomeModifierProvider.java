@@ -93,6 +93,12 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Bison on the plains and snowy plains: a weight of 4, in herds of three to six. */
     public static final ResourceKey<BiomeModifier> BISON_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("bison_spawns"));
+    /** Guinea fowl on the savanna: a weight of 6, in flocks of three to six. */
+    public static final ResourceKey<BiomeModifier> GUINEA_FOWL_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("guinea_fowl_spawns"));
+    /** Wild camels in the desert: a weight of 2, alone or two or three together. */
+    public static final ResourceKey<BiomeModifier> CAMEL_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("camel_spawns"));
     /** Shoals of carp in rivers and swamps, and of trout in rivers and taiga lakes. */
     public static final ResourceKey<BiomeModifier> CARP_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("carp_spawns"));
@@ -282,6 +288,12 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(BISON_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.bison.Bison.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.bison.Bison.ENTITY.get(), 4, 3, 6)));
+                context.register(GUINEA_FOWL_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.guinea.GuineaFowl.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.guinea.GuineaFowl.ENTITY.get(), 6, 3, 6)));
+                context.register(CAMEL_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.camel.Camels.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.CAMEL, 2, 1, 3)));
                 context.register(CARP_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(FishFarming.SPAWNS_CARP), new MobSpawnSettings.SpawnerData(FishFarming.CARP.get(), 4, 1, 3)));
                 context.register(TROUT_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(

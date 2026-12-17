@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:camel_milk_bottle"
+    },
+    {
+      "item": "reikosfarming:camel_milk_bottle"
+    },
+    {
+      "item": "reikosfarming:camel_milk_bottle"
+    },
+    {
+      "item": "reikosfarming:camel_milk_bottle"
+    },
+    {
+      "item": "minecraft:bucket"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:camel_milk_bucket"
+  }
+}

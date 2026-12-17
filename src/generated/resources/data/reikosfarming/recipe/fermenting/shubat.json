@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "item": "reikosfarming:camel_milk_bottle"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:shubat"
+  },
+  "time": 4800
+}

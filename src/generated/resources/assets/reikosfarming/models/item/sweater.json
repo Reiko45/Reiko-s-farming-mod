@@ -20,6 +20,12 @@
       }
     },
     {
+      "model": "reikosfarming:item/sweater_camel",
+      "predicate": {
+        "reikosfarming:yarn": 0.875
+      }
+    },
+    {
       "model": "reikosfarming:item/sweater_silk",
       "predicate": {
         "reikosfarming:yarn": 1.0

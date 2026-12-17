@@ -404,6 +404,9 @@ public final class AlmanacBook {
         // Belt Splitters and Sorters right after the belts they go in, and the Grain Cart right after the Combine that fills it.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.grain_auger")) + 1, Component.translatable(KEY + "tools.belt_sorter"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.combine")) + 1, Component.translatable(KEY + "tools.grain_cart"));
+        // Guinea fowl right after quail, the last of the small farm birds; camels right after bison, the last of the big herds.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.quail")) + 1, Component.translatable(KEY + "tools.guinea_fowl"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.bison")) + 1, Component.translatable(KEY + "tools.camels"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
