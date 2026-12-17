@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_horse_plough": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:horse_plough"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_lead": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:lead"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_seed_drill": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:seed_drill"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:horse_seeder"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lead",
+      "has_horse_plough",
+      "has_seed_drill"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:horse_seeder"
+    ]
+  }
+}

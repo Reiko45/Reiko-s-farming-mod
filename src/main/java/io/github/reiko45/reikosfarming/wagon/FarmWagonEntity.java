@@ -39,7 +39,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
-import io.github.reiko45.reikosfarming.plough.HorsePloughEntity;
+import io.github.reiko45.reikosfarming.plough.HorseImplementEntity;
 import io.github.reiko45.reikosfarming.tractor.AttachmentMenu;
 
 /**
@@ -385,6 +385,7 @@ public class FarmWagonEntity extends Entity {
     public boolean tryHitch(Player player, Mob animal) {
         Component refusal = null;
         FarmWagonEntity other = of(animal);
+        HorseImplementEntity tool = HorseImplementEntity.pulledBy(animal);
         Vec3 hitch = hitchPoint(animal, 1.0F);
         Vec3 front = front();
         double distance = Math.sqrt(Mth.square(hitch.x - front.x) + Mth.square(hitch.z - front.z));
@@ -392,8 +393,8 @@ public class FarmWagonEntity extends Entity {
             refusal = Component.translatable("wagon.reikosfarming.not_a_puller", animal.getName());
         } else if (other != null && other != this) {
             refusal = Component.translatable("wagon.reikosfarming.already", animal.getName());
-        } else if (HorsePloughEntity.of(animal) != null) {
-            refusal = Component.translatable("plough.reikosfarming.already", animal.getName());
+        } else if (tool != null) {
+            refusal = Component.translatable("implement.reikosfarming.already", animal.getName(), tool.getName());
         } else if (distance > HITCH_REACH || Math.abs(hitch.y - getY()) > 1.5) {
             refusal = Component.translatable("wagon.reikosfarming.too_far", animal.getName());
         }

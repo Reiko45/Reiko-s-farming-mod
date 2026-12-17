@@ -186,8 +186,9 @@ src/main/java/io/github/reiko45/reikosfarming/
                               upgrades (Front Tank, Tractor Toolbox, Wing Kit, Work Lights, Tractor Cab, Front
                               Loader), and the Farm Trailer it tows
   wagon/                      the horse-drawn Farm Wagon (client/FarmWagonModel.java, FarmWagonRenderer.java)
-  plough/                     the Horse Plough, ploughing behind a horse (client/HorsePloughModel.java,
-                              HorsePloughRenderer.java)
+  plough/                     horse-drawn tools on a shared base (HorseImplementEntity.java): the Horse Plough,
+                              Horse Harrow (fine seedbeds) and Horse Seeder (client/HorseImplementsClient.java and
+                              each tool's Model and Renderer)
   smithy/                     the Blacksmith's Forge and its forging recipe type, Steel Ingots, horseshoes and the
                               forged tractor parts (client/ForgeScreen.java is its screen)
   chute/                      the Loading Chute that drives a pen's animals into Reiko's Car Mod's Livestock Trailer
@@ -678,7 +679,8 @@ goes in the ground.
   seed again. Sneak and right-click with an empty hand to take them, or put a hopper under it.
 - Select seed is the same seed with the `reikosfarming:select_seed` component, called "Select Wheat
   Seeds" and so on. Heirloom seed sorts too, and keeps its line. Select seed isn't sorted again.
-- A crop sown from Select seed, by hand, with the [Seed Drill](#seed-drill) or the tractor's seeder,
+- A crop sown from Select seed, by hand, with the [Seed Drill](#seed-drill), the
+  [Horse Seeder](#horse-seeder) or the tractor's seeder,
   remembers it (a chunk attachment, like heirloom crops). Each time it would not grow, it gets
   another chance (`selectSeedGrowth`, 15%), and harvested ripe it gives a quarter more produce
   (`selectSeedYield`). Then the spot forgets it: the seed it gives back is plain, ready to sort again.
@@ -772,8 +774,9 @@ Leather the old way: a hide off the animal, scraped on a rack, soaked in a vat, 
 - **Leather goods**:
   - a **Saddle**: leather over leather, an iron ingot and leather, over two iron nuggets;
   - a **Harness** for a tame, grown horse, donkey or mule (`reikosfarming:harness_animals`). It
-    walks a [Mill Sweep](#mill-sweep) and pulls a [Farm Wagon](#farm-wagon) or a
-    [Horse Plough](#horse-plough) 25% faster (`harnessBoost`). Sneak and use shears to take it
+    walks a [Mill Sweep](#mill-sweep) and pulls a [Farm Wagon](#farm-wagon), a
+    [Horse Plough](#horse-plough), [Harrow](#horse-harrow) or [Seeder](#horse-seeder) 25% faster
+    (`harnessBoost`). Sneak and use shears to take it
     off; it drops if the animal dies.
   - a **Leather Apron**, worn on the chest: leather armour's protection, it takes half off burns
     from flames, campfires and magma (`reikosfarming:apron_guards`, `apronFireProtection`) and lets
@@ -3198,7 +3201,7 @@ How they all work:
 - **Hitch one** by right-clicking a Farm Tractor with it. The tractor must be one you can use
   (unlocked, yours, or you have its key) and have nothing on its tow ball. Only the Farm Tractor
   takes them.
-- **Lower or raise it** from the driver's seat with **J** (*Lower/Raise Attachment or Plough* in
+- **Lower or raise it** from the driver's seat with **J** (*Lower/Raise Attachment or Horse Tool* in
   Controls, under Reiko's Farming). The plow can also be lowered and raised by right-clicking it.
   Each goes on raised.
 - **Take it off** by sneaking and right-clicking it (it goes back into your inventory), or by
@@ -3704,6 +3707,52 @@ soil over to the right, two long handles, and a whippletree for the traces.
   it again, or by hitting it. It keeps its wear. Right-click the ground with it to set it down there.
 - Recipe: two sticks (the handles) at the top left, two planks (the beam) to their right, over two
   iron ingots and a lead (`S  ` / `SPP` / `IIL`), unlocked by a lead, a saddle or a Farm Wagon.
+
+### Horse Harrow
+
+A spike-tooth harrow to drag over ploughed ground behind the [Horse Plough](#horse-plough): two
+square sections of ash bars bristling with iron tines, a lever on each, hung on chains from a draw
+bar and a whippletree.
+
+- **Hitch it, drive it and pick it up** just like the Horse Plough: ride or lead a horse, donkey,
+  mule or camel up to it and right-click it, or right-click the animal with the harrow in hand.
+  Sneak-right-click unhitches it, and again picks it up. An animal pulls one horse tool, or a Farm
+  Wagon, at a time.
+- **Right-click** it, or press **J** in the saddle, to stand the tines up to bite; do it again to
+  lay them back, and it rides over the ground on its bars.
+- With the tines down, going **forward** with someone riding or leading the animal, it harrows a
+  strip **three rows** wide (`horseHarrowWidth`, 1 to 5): bare farmland, with nothing sown in it
+  yet, has its clods broken up into a **fine seedbed**. Crops already growing, and claimed or
+  spawn-protected ground, it rides over.
+- **A fine seedbed** gives the crop sown in it a head start: whenever it would miss a growth tick,
+  it has a 20% chance (`seedbedGrowthChance`) to grow anyway. It lasts until that crop is
+  harvested ripe. Right-click the farmland with an empty hand and the soil report says
+  *Harrowed to a fine seedbed*.
+- It's hard work: the animal walks 15% slower (`horseHarrowDrag`) and gets hungry twice as fast. A
+  Harness makes up 25% of that.
+- Recipe: a stick, a lead and a stick over three planks, over two iron ingots (`SLS` / `PPP` /
+  `I I`), unlocked by a lead or a Horse Plough.
+
+### Horse Seeder
+
+A grain drill a horse pulls, to sow a field the size the plough and harrow can make: a red seed
+box with its lid propped open between two tall iron-tyred wheels, three seed tubes down to the hoe
+openers, and a drag chain behind that covers the seed.
+
+- **Hitch, drive, raise and lower it** like the Horse Plough and Harrow. Raised (as it comes),
+  its openers are lifted clear of the ground.
+- **Fill it** by right-clicking it with seeds, hitched or parked, or with a hopper pointing into
+  it. Parked, right-click it with anything else to open its **seed box**: 18 slots, any mix of
+  the seeds a Seed Bag or the tractor's Seeder takes. The seeds show in the open box.
+- With the openers down, going **forward** with someone riding or leading the animal, it sows the
+  empty farmland it passes over **three rows** at a time (`horseSeederWidth`, 1 to 5), each with
+  the first seeds in the box that will grow there. Select seed sows as it does from a Seed Drill.
+  An empty seeder says so once and sows nothing.
+- It rolls along on its wheels, so it's light work: the animal walks 10% slower
+  (`horseSeederDrag`) and doesn't get any hungrier.
+- Picked up, it **keeps its seeds** in the item, listed in its tooltip.
+- Recipe: planks, a barrel and planks over a stick, a lead and a stick, over two iron ingots
+  (`PBP` / `SLS` / `I I`), unlocked by a lead, a Horse Plough or a Seed Drill.
 
 ### Horse Stall
 
