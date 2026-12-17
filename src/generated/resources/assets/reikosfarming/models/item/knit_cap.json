@@ -8,6 +8,12 @@
       }
     },
     {
+      "model": "reikosfarming:item/knit_cap_yak",
+      "predicate": {
+        "reikosfarming:yarn": 0.75
+      }
+    },
+    {
       "model": "reikosfarming:item/knit_cap_silk",
       "predicate": {
         "reikosfarming:yarn": 1.0

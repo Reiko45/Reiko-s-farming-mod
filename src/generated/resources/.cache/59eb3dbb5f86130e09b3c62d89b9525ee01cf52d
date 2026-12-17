@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-17T00:23:58.184093771	Loot Tables
+// 1.21.1	2026-12-17T00:53:05.24663919	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -317,6 +317,7 @@ e0179ce4b0e290af1be2cb675210c290d284b7bd data/reikosfarming/loot_table/blocks/sw
 3cf9a4d1a935b3ca1c83d066ae8c2b493bf189af data/reikosfarming/loot_table/blocks/tanning_rack.json
 8ee8d2416164e5fdab20b634696ff434a57225c2 data/reikosfarming/loot_table/blocks/tanning_vat.json
 3cf03efb4242dda1ec7531a1fd5eac22f4697b09 data/reikosfarming/loot_table/blocks/tea_bush.json
+06064e7b1de2e9c0fd990f316006e89300e8e2b1 data/reikosfarming/loot_table/blocks/tea_churn.json
 b02c4c6b6dbd6c6e3bfb492a8790a948f883772b data/reikosfarming/loot_table/blocks/tea_kettle.json
 fdfa2a14fd555d56c7790e60f3692e61d87e9180 data/reikosfarming/loot_table/blocks/teapot.json
 18442f4897089eaab2ed0767a2700184c130b49e data/reikosfarming/loot_table/blocks/terracotta_planter.json
@@ -369,6 +370,7 @@ a0a7b9d3bfce93007e0fb18e3a738618c9ef3ea7 data/reikosfarming/loot_table/entities/
 1381c2e1305fc2ed5ffb8855301b3e3a6c42cf98 data/reikosfarming/loot_table/entities/trout.json
 9c810885ffd96c260773c87aa737613ebaba9e7f data/reikosfarming/loot_table/entities/turkey.json
 98262c5374687d6ad406d1042a21c35825d79527 data/reikosfarming/loot_table/entities/water_buffalo.json
+554c9e5ed9060f51c97b48e4e5f12b16b2970dd9 data/reikosfarming/loot_table/entities/yak.json
 6cc2600f231c8cb1ec342458c12d53d4a1531f87 data/reikosfarming/loot_table/gameplay/coppice/acacia.json
 9a97d67413134ebce213e326800463a18249e6da data/reikosfarming/loot_table/gameplay/coppice/birch.json
 3a753e7167cfe4f8d2285942aa0e5d18500320ba data/reikosfarming/loot_table/gameplay/coppice/cherry.json

@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "facing=east,liquid=butter_tea,plunged=false,powered=false": {
+      "model": "reikosfarming:block/tea_churn_butter_tea",
+      "y": 90
+    },
+    "facing=east,liquid=butter_tea,plunged=false,powered=true": {
+      "model": "reikosfarming:block/tea_churn_butter_tea",
+      "y": 90
+    },
+    "facing=east,liquid=butter_tea,plunged=true,powered=false": {
+      "model": "reikosfarming:block/tea_churn_butter_tea_plunged",
+      "y": 90
+    },
+    "facing=east,liquid=butter_tea,plunged=true,powered=true": {
+      "model": "reikosfarming:block/tea_churn_butter_tea_plunged",
+      "y": 90
+    },
+    "facing=east,liquid=none,plunged=false,powered=false": {
+      "model": "reikosfarming:block/tea_churn",
+      "y": 90
+    },
+    "facing=east,liquid=none,plunged=false,powered=true": {
+      "model": "reikosfarming:block/tea_churn",
+      "y": 90
+    },
+    "facing=east,liquid=none,plunged=true,powered=false": {
+      "model": "reikosfarming:block/tea_churn_plunged",
+      "y": 90
+    },
+    "facing=east,liquid=none,plunged=true,powered=true": {
+      "model": "reikosfarming:block/tea_churn_plunged",
+      "y": 90
+    },
+    "facing=east,liquid=tea,plunged=false,powered=false": {
+      "model": "reikosfarming:block/tea_churn_tea",
+      "y": 90
+    },
+    "facing=east,liquid=tea,plunged=false,powered=true": {
+      "model": "reikosfarming:block/tea_churn_tea",
+      "y": 90
+    },
+    "facing=east,liquid=tea,plunged=true,powered=false": {
+      "model": "reikosfarming:block/tea_churn_tea_plunged",
+      "y": 90
+    },
+    "facing=east,liquid=tea,plunged=true,powered=true": {
+      "model": "reikosfarming:block/tea_churn_tea_plunged",
+      "y": 90
+    },
+    "facing=north,liquid=butter_tea,plunged=false,powered=false": {
+      "model": "reikosfarming:block/tea_churn_butter_tea"
+    },
+    "facing=north,liquid=butter_tea,plunged=false,powered=true": {
+      "model": "reikosfarming:block/tea_churn_butter_tea"
+    },
+    "facing=north,liquid=butter_tea,plunged=true,powered=false": {
+      "model": "reikosfarming:block/tea_churn_butter_tea_plunged"
+    },
+    "facing=north,liquid=butter_tea,plunged=true,powered=true": {
+      "model": "reikosfarming:block/tea_churn_butter_tea_plunged"
+    },
+    "facing=north,liquid=none,plunged=false,powered=false": {
+      "model": "reikosfarming:block/tea_churn"
+    },
+    "facing=north,liquid=none,plunged=false,powered=true": {
+      "model": "reikosfarming:block/tea_churn"
+    },
+    "facing=north,liquid=none,plunged=true,powered=false": {
+      "model": "reikosfarming:block/tea_churn_plunged"
+    },
+    "facing=north,liquid=none,plunged=true,powered=true": {
+      "model": "reikosfarming:block/tea_churn_plunged"
+    },
+    "facing=north,liquid=tea,plunged=false,powered=false": {
+      "model": "reikosfarming:block/tea_churn_tea"
+    },
+    "facing=north,liquid=tea,plunged=false,powered=true": {
+      "model": "reikosfarming:block/tea_churn_tea"
+    },
+    "facing=north,liquid=tea,plunged=true,powered=false": {
+      "model": "reikosfarming:block/tea_churn_tea_plunged"
+    },
+    "facing=north,liquid=tea,plunged=true,powered=true": {
+      "model": "reikosfarming:block/tea_churn_tea_plunged"
+    },
+    "facing=south,liquid=butter_tea,plunged=false,powered=false": {
+      "model": "reikosfarming:block/tea_churn_butter_tea",
+      "y": 180
+    },
+    "facing=south,liquid=butter_tea,plunged=false,powered=true": {
+      "model": "reikosfarming:block/tea_churn_butter_tea",
+      "y": 180
+    },
+    "facing=south,liquid=butter_tea,plunged=true,powered=false": {
+      "model": "reikosfarming:block/tea_churn_butter_tea_plunged",
+      "y": 180
+    },
+    "facing=south,liquid=butter_tea,plunged=true,powered=true": {
+      "model": "reikosfarming:block/tea_churn_butter_tea_plunged",
+      "y": 180
+    },
+    "facing=south,liquid=none,plunged=false,powered=false": {
+      "model": "reikosfarming:block/tea_churn",
+      "y": 180
+    },
+    "facing=south,liquid=none,plunged=false,powered=true": {
+      "model": "reikosfarming:block/tea_churn",
+      "y": 180
+    },
+    "facing=south,liquid=none,plunged=true,powered=false": {
+      "model": "reikosfarming:block/tea_churn_plunged",
+      "y": 180
+    },
+    "facing=south,liquid=none,plunged=true,powered=true": {
+      "model": "reikosfarming:block/tea_churn_plunged",
+      "y": 180
+    },
+    "facing=south,liquid=tea,plunged=false,powered=false": {
+      "model": "reikosfarming:block/tea_churn_tea",
+      "y": 180
+    },
+    "facing=south,liquid=tea,plunged=false,powered=true": {
+      "model": "reikosfarming:block/tea_churn_tea",
+      "y": 180
+    },
+    "facing=south,liquid=tea,plunged=true,powered=false": {
+      "model": "reikosfarming:block/tea_churn_tea_plunged",
+      "y": 180
+    },
+    "facing=south,liquid=tea,plunged=true,powered=true": {
+      "model": "reikosfarming:block/tea_churn_tea_plunged",
+      "y": 180
+    },
+    "facing=west,liquid=butter_tea,plunged=false,powered=false": {
+      "model": "reikosfarming:block/tea_churn_butter_tea",
+      "y": 270
+    },
+    "facing=west,liquid=butter_tea,plunged=false,powered=true": {
+      "model": "reikosfarming:block/tea_churn_butter_tea",
+      "y": 270
+    },
+    "facing=west,liquid=butter_tea,plunged=true,powered=false": {
+      "model": "reikosfarming:block/tea_churn_butter_tea_plunged",
+      "y": 270
+    },
+    "facing=west,liquid=butter_tea,plunged=true,powered=true": {
+      "model": "reikosfarming:block/tea_churn_butter_tea_plunged",
+      "y": 270
+    },
+    "facing=west,liquid=none,plunged=false,powered=false": {
+      "model": "reikosfarming:block/tea_churn",
+      "y": 270
+    },
+    "facing=west,liquid=none,plunged=false,powered=true": {
+      "model": "reikosfarming:block/tea_churn",
+      "y": 270
+    },
+    "facing=west,liquid=none,plunged=true,powered=false": {
+      "model": "reikosfarming:block/tea_churn_plunged",
+      "y": 270
+    },
+    "facing=west,liquid=none,plunged=true,powered=true": {
+      "model": "reikosfarming:block/tea_churn_plunged",
+      "y": 270
+    },
+    "facing=west,liquid=tea,plunged=false,powered=false": {
+      "model": "reikosfarming:block/tea_churn_tea",
+      "y": 270
+    },
+    "facing=west,liquid=tea,plunged=false,powered=true": {
+      "model": "reikosfarming:block/tea_churn_tea",
+      "y": 270
+    },
+    "facing=west,liquid=tea,plunged=true,powered=false": {
+      "model": "reikosfarming:block/tea_churn_tea_plunged",
+      "y": 270
+    },
+    "facing=west,liquid=tea,plunged=true,powered=true": {
+      "model": "reikosfarming:block/tea_churn_tea_plunged",
+      "y": 270
+    }
+  }
+}

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-17T00:23:58.204816456	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-17T00:53:05.272239302	Tags for minecraft:block mod id reikosfarming
 73bae42133158f8d9f2238c767eeef34f9fdb39d data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
@@ -12,7 +12,7 @@ c6d531544106c3143238c23a0e9a493287f4fa2e data/minecraft/tags/block/flower_pots.j
 00137d81dec6f96dd4e4f7a7c07ecb111d877613 data/minecraft/tags/block/flowers.json
 99083122522174cd8eb5dcba9713fa3fffc6a728 data/minecraft/tags/block/impermeable.json
 ead1fdd4cc5f54188126b13e3fddf40cd6c176c3 data/minecraft/tags/block/maintains_farmland.json
-7866f249c7f0784a6fb68092b62b362f645de95b data/minecraft/tags/block/mineable/axe.json
+1a47ee2c8396f94b8f97610306c4fc38791ea529 data/minecraft/tags/block/mineable/axe.json
 de78849a1862ad2b2103bc6c0a1c9477d52b922f data/minecraft/tags/block/mineable/hoe.json
 2411b86ab2f6e7f2628f8ec8335abc31fe296985 data/minecraft/tags/block/mineable/pickaxe.json
 326aa3e35fad7819a817c7a138ad5d513586e452 data/minecraft/tags/block/mineable/shovel.json
@@ -125,3 +125,4 @@ e30e5a5ab91bce9938591a4ec5ceacb3cae18d85 data/reikosfarming/tags/block/toaster_h
 a51e4f26a7259126cca5e414a5d07a3ad46e0817 data/reikosfarming/tags/block/wild_weld.json
 eee2938db39dce794d9b6688af7369e1d6caab27 data/reikosfarming/tags/block/wildflower_soil.json
 b993d3aa5260f8a6a411c786b09e596b09853bc6 data/reikosfarming/tags/block/worm_soil.json
+041716d8457d969262d6598e1ecc6ff9fe1ba78e data/reikosfarming/tags/block/yak_spawnable_on.json

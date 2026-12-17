@@ -231,6 +231,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         DenimSeedData.recipes(output);
         HedgeCutterData.recipes(output);
         RatiteDeerData.recipes(output);
+        YakData.recipes(output);
         AugerConveyorData.recipes(output);
         // A curved blade on a stick. Unlocked in the recipe book once you have the material.
         sickle(output, ModRegistries.IRON_SICKLE.get(), Tags.Items.INGOTS_IRON, "has_iron_ingot");
@@ -1634,9 +1635,10 @@ public final class ModRecipeProvider extends RecipeProvider {
         // it's HarvestCraft's own Butter, so there's only one kind of butter in the game.
         RecipeOutput foodCore = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE));
         RecipeOutput noFoodCore = output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE)));
-        // Buffalo milk is richer, and churns into more (see ShellfishBuffaloData).
+        // Buffalo and yak milk are richer, and churn into more (see ShellfishBuffaloData and YakData).
         Ingredient milk = DifferenceIngredient.of(Ingredient.of(Dairy.DAIRY_MILK),
-                Ingredient.of(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.BUFFALO_MILK));
+                CompoundIngredient.of(Ingredient.of(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.BUFFALO_MILK),
+                        Ingredient.of(io.github.reiko45.reikosfarming.yak.Yaks.YAK_MILK)));
         // Each bucket leaves two bottles of buttermilk behind in the churn.
         noFoodCore.accept(ReikosFarming.id("churning/butter"),
                 new ChurningRecipe(milk, new ItemStack(Dairy.BUTTER.get(), 2), ChurningRecipe.DEFAULT_CHURNS, BUTTERMILK_PER_BUCKET), null);

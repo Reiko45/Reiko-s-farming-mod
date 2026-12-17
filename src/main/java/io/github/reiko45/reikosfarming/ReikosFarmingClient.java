@@ -226,6 +226,13 @@ public final class ReikosFarmingClient {
             event.registerEntityRenderer(io.github.reiko45.reikosfarming.deer.Deer.ENTITY.get(),
                     io.github.reiko45.reikosfarming.client.FallowDeerRenderer::new);
         });
+        // Yaks in their four coats, with the skirt of long hair they lose to the shears.
+        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
+                event.registerLayerDefinition(io.github.reiko45.reikosfarming.client.YakModel.LAYER,
+                        io.github.reiko45.reikosfarming.client.YakModel::createBodyLayer));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerEntityRenderer(io.github.reiko45.reikosfarming.yak.Yaks.ENTITY.get(),
+                        io.github.reiko45.reikosfarming.client.YakRenderer::new));
         // The parts of the Turning Bin and the Farm Bell that move, drawn by their renderers.
         modEventBus.addListener((ModelEvent.RegisterAdditional event) -> {
             event.register(TurningBinRenderer.DRUM);
@@ -347,7 +354,8 @@ public final class ReikosFarmingClient {
             DyeColor color = Dyeing.colorOf(stack);
             return tintIndex == 0 && color != null ? FastColor.ARGB32.opaque(color.getTextureDiffuseColor()) : -1;
         }, Textiles.LINEN.get(), Textiles.COTTON_CLOTH.get(), Textiles.WOOLEN_CLOTH.get(), Sericulture.SILK_CLOTH.get(),
-                Textiles.HARVEST_SACK.get(), LlamaFleece.LLAMA_FIBER.get(), LlamaFleece.LLAMA_CLOTH.get(), Papermaking.CANVAS.get());
+                Textiles.HARVEST_SACK.get(), LlamaFleece.LLAMA_FIBER.get(), LlamaFleece.LLAMA_CLOTH.get(), Papermaking.CANVAS.get(),
+                io.github.reiko45.reikosfarming.yak.Yaks.YAK_FIBER.get());
         event.getBlockColors().register((state, level, pos, tintIndex) -> {
             if (state.getValue(DyeVatBlock.DYED)) {
                 return state.getValue(DyeVatBlock.COLOR).getTextureDiffuseColor();

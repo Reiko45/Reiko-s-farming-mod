@@ -379,6 +379,8 @@ public final class AlmanacBook {
         // other milkers.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.shellfish"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.goats")) + 1, Component.translatable(KEY + "tools.water_buffalo"));
+        // Yaks right after water buffalo: more milkers, and the mountain ones.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.water_buffalo")) + 1, Component.translatable(KEY + "tools.yaks"));
         // Tanning and the leather goods right after the Butchery Block, where the same animals' meat goes; stony ground and the
         // Stone Picker right after the Rotary Tiller, which turns the stones up.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.butchery_block")) + 1,

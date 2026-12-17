@@ -3,6 +3,7 @@
     "minecraft:donkey",
     "minecraft:mule",
     "minecraft:horse",
-    "reikosfarming:water_buffalo"
+    "reikosfarming:water_buffalo",
+    "reikosfarming:yak"
   ]
 }

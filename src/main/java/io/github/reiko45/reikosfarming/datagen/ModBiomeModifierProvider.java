@@ -87,6 +87,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Fallow deer in open woods and meadows: a weight of 6, in herds of two to five. */
     public static final ResourceKey<BiomeModifier> FALLOW_DEER_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("fallow_deer_spawns"));
+    /** Yaks on snowy slopes, in groves and on windswept hills: a weight of 5, in herds of two to five. */
+    public static final ResourceKey<BiomeModifier> YAK_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("yak_spawns"));
     /** Shoals of carp in rivers and swamps, and of trout in rivers and taiga lakes. */
     public static final ResourceKey<BiomeModifier> CARP_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("carp_spawns"));
@@ -270,6 +273,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(FALLOW_DEER_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.deer.Deer.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.deer.Deer.ENTITY.get(), 6, 2, 5)));
+                context.register(YAK_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.yak.Yaks.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.yak.Yaks.ENTITY.get(), 5, 2, 5)));
                 context.register(CARP_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(FishFarming.SPAWNS_CARP), new MobSpawnSettings.SpawnerData(FishFarming.CARP.get(), 4, 1, 3)));
                 context.register(TROUT_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(

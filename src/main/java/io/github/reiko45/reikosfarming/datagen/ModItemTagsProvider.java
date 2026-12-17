@@ -392,6 +392,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         DenimSeedData.items(this::tag);
         HedgeCutterData.items(this::tag);
         RatiteDeerData.items(this::tag);
+        YakData.items(this::tag);
     }
 
     /**

@@ -215,6 +215,9 @@
     },
     "reikosfarming:wreath": {
       "price": 60
+    },
+    "reikosfarming:yak_fiber": {
+      "price": 14
     }
   }
 }

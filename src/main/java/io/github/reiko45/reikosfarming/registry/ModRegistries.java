@@ -994,6 +994,16 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.gamefence.GameFences.ITEMS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.gamefence.GameFences.GAME_FENCE_GATE_ITEM) + 1,
                 io.github.reiko45.reikosfarming.deer.Deer.BLOCK_ITEMS);
+        // The yak's spawn egg right after the fallow deer's; its milk and butter right after the water buffalo's cheeses, its
+        // fiber right after the Llama Cloth, and the Tea Churn and its Butter Tea right after the teas.
+        var deerEggs = io.github.reiko45.reikosfarming.deer.Deer.SPAWN_EGGS;
+        items.addAll(items.indexOf(deerEggs.get(deerEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.yak.Yaks.SPAWN_EGGS);
+        var buffaloGoods = io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.GOODS;
+        items.addAll(items.indexOf(buffaloGoods.get(buffaloGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.yak.Yaks.DAIRY);
+        items.add(items.indexOf(io.github.reiko45.reikosfarming.llama.LlamaFleece.LLAMA_CLOTH) + 1,
+                io.github.reiko45.reikosfarming.yak.Yaks.YAK_FIBER);
+        var teas = io.github.reiko45.reikosfarming.teahouse.TeaHouse.TEAS;
+        items.addAll(items.indexOf(teas.get(teas.size() - 1)) + 1, io.github.reiko45.reikosfarming.yak.Yaks.TEA_THINGS);
         // The Grain Auger and Conveyor Belt right after the Silo, which they fill and empty.
         items.addAll(items.indexOf(Livestock.SILO_ITEM) + 1, io.github.reiko45.reikosfarming.conveying.Conveying.ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
@@ -1183,6 +1193,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.gamefence.GameFences.register();
         io.github.reiko45.reikosfarming.ratite.Ratites.register(modEventBus);
         io.github.reiko45.reikosfarming.deer.Deer.register(modEventBus);
+        io.github.reiko45.reikosfarming.yak.Yaks.register(modEventBus);
         io.github.reiko45.reikosfarming.conveying.Conveying.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);

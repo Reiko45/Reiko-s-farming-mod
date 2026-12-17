@@ -2,6 +2,7 @@
   "values": [
     "minecraft:sheep",
     "minecraft:llama",
-    "minecraft:trader_llama"
+    "minecraft:trader_llama",
+    "reikosfarming:yak"
   ]
 }

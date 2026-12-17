@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T22:58:07.275085723	Registries
+// 1.21.1	2026-12-17T00:27:56.891098293	Registries
 0f3e48c6728d4b5210c50a3a5deeaab82b4724fb data/reikosfarming/damage_type/hedge_thorns.json
 c141b156ff4c94a884992de2bacf9a3b9980ae46 data/reikosfarming/neoforge/biome_modifier/carp_spawns.json
 8d90d757ed42cffb6584ca40be3d0add8e4bc4f3 data/reikosfarming/neoforge/biome_modifier/duck_spawns.json
@@ -29,6 +29,7 @@ b92595d4d4796df02fba010d9b3d26ef558ea14a data/reikosfarming/neoforge/biome_modif
 5a64c53dcb556d3c5d07ec7562ec878c6055ec7c data/reikosfarming/neoforge/biome_modifier/wild_tea_bushes.json
 84eeea0db2d0289e9293f964428af936f14be66a data/reikosfarming/neoforge/biome_modifier/wild_vanilla.json
 a6ae67125a26081bdc24012bbb4455ed5ac38d33 data/reikosfarming/neoforge/biome_modifier/wild_wormwood.json
+45166d84bb0108d83127447d73772350173d359e data/reikosfarming/neoforge/biome_modifier/yak_spawns.json
 55f001c9459c638454fe87ceb173a9a36eed391c data/reikosfarming/worldgen/configured_feature/wild_agave.json
 156eb011a1e634c2268b665a5082ca1a21fea184 data/reikosfarming/worldgen/configured_feature/wild_blackthorn_hedgerow.json
 c342a5e581bb870f294d407978d60eb270ee918a data/reikosfarming/worldgen/configured_feature/wild_buckwheat.json

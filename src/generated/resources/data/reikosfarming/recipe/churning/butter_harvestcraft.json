@@ -12,9 +12,14 @@
     "base": {
       "tag": "reikosfarming:dairy_milk"
     },
-    "subtracted": {
-      "tag": "reikosfarming:buffalo_milk"
-    }
+    "subtracted": [
+      {
+        "tag": "reikosfarming:buffalo_milk"
+      },
+      {
+        "tag": "reikosfarming:yak_milk"
+      }
+    ]
   },
   "result": {
     "count": 2,
