@@ -36,6 +36,9 @@
     {
       "id": "#c:sausage",
       "required": false
-    }
+    },
+    "reikosfarming:prosciutto_slices",
+    "reikosfarming:salami_slices",
+    "reikosfarming:pepperoni_slices"
   ]
 }

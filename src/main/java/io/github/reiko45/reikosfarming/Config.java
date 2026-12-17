@@ -2148,6 +2148,11 @@ public final class Config {
                     "camel wearing Saddlebags picks the tufts up. 0 turns shedding off. 12000 is ten minutes.")
             .defineInRange("camelShedTime", 12000, 0, 240000);
 
+    public static final ModConfigSpec.IntValue CURED_MEAT_AGING_TIME = BUILDER
+            .comment("Ticks cured meat (Prosciutto, Salami, Pepperoni) left hanging on a Curing Rack in a root cellar takes to go up a",
+                    "quality: meat cured there comes out silver, and after this long more it's gold. 24000 is a Minecraft day.")
+            .defineInRange("curedMeatAgingTime", 24000, 1, 480000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

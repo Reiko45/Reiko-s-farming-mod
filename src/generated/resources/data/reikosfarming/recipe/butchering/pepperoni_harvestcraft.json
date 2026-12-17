@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodextended"
+    }
+  ],
+  "type": "reikosfarming:butchering",
+  "chops": 2,
+  "cuts": [
+    {
+      "item": {
+        "count": 4,
+        "id": "pamhc2foodextended:pepperoniitem"
+      }
+    }
+  ],
+  "ingredient": {
+    "item": "reikosfarming:pepperoni"
+  }
+}

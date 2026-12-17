@@ -150,6 +150,9 @@
     "reikosfarming:camel_hair": {
       "price": 12
     },
+    "reikosfarming:charcuterie_board": {
+      "price": 80
+    },
     "reikosfarming:cheese_iron": {
       "price": 40
     },
@@ -161,6 +164,9 @@
     },
     "reikosfarming:cotton_thread": {
       "price": 3
+    },
+    "reikosfarming:curing_rack": {
+      "price": 20
     },
     "reikosfarming:curry_powder": {
       "price": 10
@@ -219,6 +225,18 @@
     "reikosfarming:pearl": {
       "price": 150
     },
+    "reikosfarming:pepperoni": {
+      "price": 45
+    },
+    "reikosfarming:prosciutto": {
+      "price": 120
+    },
+    "reikosfarming:raw_pepperoni": {
+      "price": 10
+    },
+    "reikosfarming:raw_salami": {
+      "price": 10
+    },
     "reikosfarming:saddle_pad": {
       "price": 75
     },
@@ -226,6 +244,12 @@
       "price": 30
     },
     "reikosfarming:saffron_corm": {
+      "price": 20
+    },
+    "reikosfarming:salami": {
+      "price": 45
+    },
+    "reikosfarming:salted_ham": {
       "price": 20
     },
     "reikosfarming:shed_antler": {

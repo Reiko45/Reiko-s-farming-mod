@@ -1,0 +1,15 @@
+{
+  "type": "reikosfarming:butchering",
+  "chops": 2,
+  "cuts": [
+    {
+      "item": {
+        "count": 4,
+        "id": "reikosfarming:salami_slices"
+      }
+    }
+  ],
+  "ingredient": {
+    "item": "reikosfarming:salami"
+  }
+}

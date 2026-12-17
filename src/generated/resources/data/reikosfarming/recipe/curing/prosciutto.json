@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:curing",
+  "category": "food",
+  "cookingtime": 48000,
+  "experience": 0.5,
+  "ingredient": {
+    "item": "reikosfarming:salted_ham"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:prosciutto"
+  }
+}

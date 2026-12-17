@@ -412,6 +412,8 @@ public final class AlmanacBook {
         // Guinea fowl right after quail, the last of the small farm birds; camels right after bison, the last of the big herds.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.quail")) + 1, Component.translatable(KEY + "tools.guinea_fowl"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bison")) + 1, Component.translatable(KEY + "tools.camels"));
+        // The curing cellar right before the Smokehouse, the other way to keep meat.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.smokehouse")), Component.translatable(KEY + "tools.curing"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

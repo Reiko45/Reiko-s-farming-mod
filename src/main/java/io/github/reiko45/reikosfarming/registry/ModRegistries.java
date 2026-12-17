@@ -1029,6 +1029,9 @@ public final class ModRegistries {
         items.addAll(items.indexOf(Knitting.SOCKS) + 1, io.github.reiko45.reikosfarming.felt.Felting.GOODS);
         // Curds, molds and the soft cheeses right after the goat cheese.
         items.addAll(items.indexOf(Dairy.GOAT_CHEESE) + 1, io.github.reiko45.reikosfarming.softcheese.SoftCheeses.GOODS);
+        // The Curing Rack right after the Cellar Shelf, and the hams and sausages right after the Butchery Block's meat.
+        items.addAll(items.indexOf(RootCellars.SHELF_ITEM) + 1, io.github.reiko45.reikosfarming.curing.Curing.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Butchery.SMOKED_SAUSAGE) + 1, io.github.reiko45.reikosfarming.curing.Curing.GOODS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1226,6 +1229,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.tractor.BaleWrapping.register(modEventBus);
         io.github.reiko45.reikosfarming.felt.Felting.register(modEventBus);
         io.github.reiko45.reikosfarming.softcheese.SoftCheeses.register(modEventBus);
+        io.github.reiko45.reikosfarming.curing.Curing.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

@@ -830,6 +830,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
     private void feltAndSoftCheeses() {
         dropSelf(io.github.reiko45.reikosfarming.felt.Felting.FELTING_TABLE.get());
         dropSelf(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.MOLD_JAR.get());
+        // The Curing Rack drops itself and what hangs on it (see its onRemove).
+        dropSelf(io.github.reiko45.reikosfarming.curing.Curing.CURING_RACK.get());
         for (var holder : io.github.reiko45.reikosfarming.softcheese.SoftCheeses.FRESH) {
             Block fresh = holder.get();
             add(fresh, LootTable.lootTable().withPool(applyExplosionCondition(fresh, LootPool.lootPool()

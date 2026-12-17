@@ -128,6 +128,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         YakData.blocks(this::tag);
         BisonOwlData.blocks(this::tag);
         FeltCheeseData.blocks(this::tag);
+        CuringData.blocks(this::tag);
         GuineaCamelData.blocks(this::tag);
         AugerConveyorData.blocks(this::tag);
         BaleWrappingData.blocks(this::tag);

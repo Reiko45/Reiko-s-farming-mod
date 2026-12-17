@@ -1,0 +1,170 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#twine"
+        },
+        "east": {
+          "texture": "#twine"
+        },
+        "north": {
+          "texture": "#twine"
+        },
+        "south": {
+          "texture": "#twine"
+        },
+        "up": {
+          "texture": "#twine"
+        },
+        "west": {
+          "texture": "#twine"
+        }
+      },
+      "from": [
+        7.75,
+        10.5,
+        7.75
+      ],
+      "to": [
+        8.25,
+        12,
+        8.25
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#skin"
+        },
+        "east": {
+          "texture": "#skin"
+        },
+        "north": {
+          "texture": "#skin"
+        },
+        "south": {
+          "texture": "#skin"
+        },
+        "up": {
+          "texture": "#skin"
+        },
+        "west": {
+          "texture": "#skin"
+        }
+      },
+      "from": [
+        7,
+        8.5,
+        7
+      ],
+      "to": [
+        9,
+        10.5,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#skin"
+        },
+        "east": {
+          "texture": "#skin"
+        },
+        "north": {
+          "texture": "#skin"
+        },
+        "south": {
+          "texture": "#skin"
+        },
+        "up": {
+          "texture": "#skin"
+        },
+        "west": {
+          "texture": "#skin"
+        }
+      },
+      "from": [
+        6.5,
+        6.5,
+        6.5
+      ],
+      "to": [
+        9.5,
+        8.5,
+        9.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cut"
+        },
+        "east": {
+          "texture": "#skin"
+        },
+        "north": {
+          "texture": "#cut"
+        },
+        "south": {
+          "texture": "#skin"
+        },
+        "up": {
+          "texture": "#skin"
+        },
+        "west": {
+          "texture": "#skin"
+        }
+      },
+      "from": [
+        5.5,
+        3.5,
+        5.75
+      ],
+      "to": [
+        10.5,
+        6.5,
+        10.25
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cut"
+        },
+        "east": {
+          "texture": "#skin"
+        },
+        "north": {
+          "texture": "#cut"
+        },
+        "south": {
+          "texture": "#skin"
+        },
+        "up": {
+          "texture": "#skin"
+        },
+        "west": {
+          "texture": "#skin"
+        }
+      },
+      "from": [
+        5,
+        0.75,
+        5.5
+      ],
+      "to": [
+        11,
+        3.5,
+        10.5
+      ]
+    }
+  ],
+  "textures": {
+    "cut": "reikosfarming:block/ham_prosciutto_cut",
+    "particle": "reikosfarming:block/ham_prosciutto",
+    "skin": "reikosfarming:block/ham_prosciutto",
+    "twine": "reikosfarming:block/curing_twine"
+  }
+}

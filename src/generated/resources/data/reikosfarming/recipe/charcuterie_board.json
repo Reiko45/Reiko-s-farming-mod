@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:prosciutto_slices"
+    },
+    {
+      "item": "reikosfarming:salami_slices"
+    },
+    {
+      "tag": "c:cheese"
+    },
+    {
+      "tag": "c:foods/bread"
+    },
+    {
+      "tag": "minecraft:wooden_slabs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:charcuterie_board"
+  }
+}

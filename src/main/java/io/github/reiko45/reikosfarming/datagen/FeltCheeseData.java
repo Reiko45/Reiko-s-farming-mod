@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.datagen;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bison.Bison;
 import io.github.reiko45.reikosfarming.breadstyle.BreadStyles;
+import io.github.reiko45.reikosfarming.camel.Camels;
 import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.dyeing.Dyeing;
 import io.github.reiko45.reikosfarming.felt.FeltingRecipe;
@@ -88,13 +89,14 @@ final class FeltCheeseData extends RecipeProvider {
                 .define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_wool", has(ItemTags.WOOL))
                 .save(output);
-        // A block of wool felts into two Wool Felt; two rabbit fur, Llama Fiber, Yak Fiber or Bison Wool into one of its felt,
-        // in its colour.
+        // A block of wool felts into two Wool Felt; two rabbit fur, Llama Fiber, Yak Fiber, Bison Wool or Camel Hair into one of
+        // its felt, in its colour.
         felt(output, "wool_felt", Ingredient.of(ItemTags.WOOL), 1, Felting.WOOL_FELT.get(), 2);
         felt(output, "wool_felt_from_rabbit_fur", Ingredient.of(RabbitHutches.RABBIT_FUR.get()), 2, Felting.WOOL_FELT.get(), 1);
         felt(output, "llama_felt", Ingredient.of(LlamaFleece.LLAMA_FIBER.get()), 2, Felting.LLAMA_FELT.get(), 1);
         felt(output, "yak_felt", Ingredient.of(Yaks.YAK_FIBER.get()), 2, Felting.YAK_FELT.get(), 1);
         felt(output, "bison_felt", Ingredient.of(Bison.BISON_WOOL.get()), 2, Felting.BISON_FELT.get(), 1);
+        felt(output, "camel_felt", Ingredient.of(Camels.CAMEL_HAIR.get()), 2, Felting.CAMEL_FELT.get(), 1);
         // Felt goods, all of one felt, in its colour.
         feltwork(output, Felting.FELT_HAT.get(), " F ", "FFF");
         feltwork(output, Felting.FELT_SLIPPERS.get(), "F F");

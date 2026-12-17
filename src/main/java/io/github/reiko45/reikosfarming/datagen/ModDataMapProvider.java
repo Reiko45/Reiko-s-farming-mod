@@ -423,6 +423,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.WHITE_MOLD.get(), 100);
         item.accept(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.BLUE_MOLD.get(), 60);
         item.accept(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.CHEESE_IRON.get(), 40);
+        // Hams and sausages from the curing cellar: a whole prosciutto, two days in the making, fetches the most.
+        CuringData.marketValues(item);
         // Thread, cloth and what's made from it.
         item.accept(Items.STRING, 2);
         item.accept(io.github.reiko45.reikosfarming.silk.Sericulture.SILK_THREAD.get(), 15);

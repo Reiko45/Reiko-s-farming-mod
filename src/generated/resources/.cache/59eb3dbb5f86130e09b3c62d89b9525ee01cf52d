@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-17T14:33:49.864764915	Loot Tables
+// 1.21.1	2026-12-17T15:57:12.428276348	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -109,6 +109,7 @@ a25b3b63db697a55eeb36fb5d830e8f6dbf9581c data/reikosfarming/loot_table/blocks/cr
 2cc597dafc4eaf7b7bd8a34aa98da519281e6707 data/reikosfarming/loot_table/blocks/crimson_planter.json
 631bd8ea1b7c8800fb43c2bde4dfe1a86f9c8def data/reikosfarming/loot_table/blocks/crimson_window_box.json
 56040df7ce4ee3c45f48371166b80ad362bbe30c data/reikosfarming/loot_table/blocks/crop_sticks.json
+e2d6ed70a3e54b48ea9159fd75a034eea831f9b8 data/reikosfarming/loot_table/blocks/curing_rack.json
 84587dfd4b621c7dbc4ace6a016cab250350ce4d data/reikosfarming/loot_table/blocks/curtain.json
 9b7897bbc1b5d425eb30e3014dcbecced2a0179c data/reikosfarming/loot_table/blocks/dahlia_crop.json
 98d65baeb4b0e04219f226acc4c2dbd3cc449727 data/reikosfarming/loot_table/blocks/dark_oak_bakery_counter.json

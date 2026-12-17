@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-17T14:33:49.869623158	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-17T15:57:12.432253033	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -157,7 +157,7 @@ ddcfadd886d7f690c921202e9075ab1b8b3ec46a data/c/tags/item/flour_plants.json
 91f79cef9881548c3614bce89f9a04d6f99654b3 data/c/tags/item/flour_plants/rye.json
 ab9496130b5fce2016599c9df47bbb535d8253ef data/c/tags/item/flour_plants/spelt.json
 8f5c5a034d990835d771c63b0ceb4cba8bf08ca5 data/c/tags/item/flour_plants/sunflowerseeds.json
-6d6516ed3d9120e9738935d03d95c0c730c9d985 data/c/tags/item/foods.json
+3ddae8562e3f042f6503f562b324f53957b63f9f data/c/tags/item/foods.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/foods/berry.json
 24ea717042fdce6ef857f37a3ec5f69d79902f3a data/c/tags/item/foods/bread.json
 16638c424d367540fa7f4a45493b31ce0b09d8f4 data/c/tags/item/foods/candy.json
@@ -242,6 +242,7 @@ f2a9713edb72a52800ba4aab9dc734f05add1739 data/c/tags/item/nuts.json
 1b8b65f0e8b01d312bf450349bdb29476062f146 data/c/tags/item/paper_plants.json
 68901ee9e8a9fbebd6486dec3a51a996d28b7142 data/c/tags/item/paper_plants/hemp.json
 aa4e541094dd264042bb43fe76ceedc0981415bf data/c/tags/item/pasta.json
+6acb2a43b6f43464633862e761054493baecc9a9 data/c/tags/item/pepperoni.json
 ac72757b49254455feefe1cb8060e337486eadab data/c/tags/item/peppers.json
 44a6781ffa13efc1f73c471cd71719b95d7219a3 data/c/tags/item/peppers/chilipepper.json
 c6fc20a52f14f6ba5aa9de61b0edc9a43f55dfb6 data/c/tags/item/peppers/ghostpepper.json
@@ -437,6 +438,7 @@ f5088ce743f25ebfe0d9dfe298889c732c1587c7 data/reikosfarming/tags/item/coffee_dri
 5476db9190ceb24a5b1ed7bb5aad3bab5ff263c5 data/reikosfarming/tags/item/crib_corn.json
 f422e15bd8392905e11d0cb9cd0bde8afe45fe14 data/reikosfarming/tags/item/culturing_milk.json
 c45cb706cb37d8459a28063155b98911b55b5cf6 data/reikosfarming/tags/item/curdlers.json
+9471cb5db2d6de5f10e9459c19592da9befabcfb data/reikosfarming/tags/item/cured_meats.json
 9bff21a2a78f8744696e13a0eddf32c6d1486c24 data/reikosfarming/tags/item/cut_flowers.json
 0a5428c21b099aab5136e577b75f616c79c060df data/reikosfarming/tags/item/dairy_milk.json
 59ba0d794a923e3bd72ad530b410630cdded3bb3 data/reikosfarming/tags/item/danish_fillings.json
@@ -454,7 +456,7 @@ f51acdc0b16f0b85ef0a9f43a3291c05d2059347 data/reikosfarming/tags/item/egg_basket
 f51acdc0b16f0b85ef0a9f43a3291c05d2059347 data/reikosfarming/tags/item/eggs_go_off.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/item/eggs_never_go_off.json
 1df2b714140d871e368e251c04882b830d417ccd data/reikosfarming/tags/item/farm_dog_food.json
-957a795920c1abf3aaf549cecbb5e69c242d7dd9 data/reikosfarming/tags/item/felt.json
+2334dc5ac2923587480e8b82477d7b188cfb8e47 data/reikosfarming/tags/item/felt.json
 0c5ee3714841333c924e95f9e19300b5d4a813c3 data/reikosfarming/tags/item/felt_goods.json
 15fa1662d5acb6ab6dfb6f3355a39a3a8957dc16 data/reikosfarming/tags/item/ferments_warm.json
 702eac65ed71f42963da3bbad468cb4bb83b6854 data/reikosfarming/tags/item/fish_food.json
@@ -559,12 +561,13 @@ d89cdbfa980493234de7ea57569dd2d55ebd8be1 data/reikosfarming/tags/item/own_flour_
 ef60ae3cba8c6b42f16546d0db86737bef2e8b8b data/reikosfarming/tags/item/paella_meats.json
 94219715deb3adbb14200bc63098876e0a05e713 data/reikosfarming/tags/item/panettone_citrus.json
 dbd23e6162cecfdef063bb169f799b2cb88a10c0 data/reikosfarming/tags/item/pantry_goods.json
+43429d32f24e7f0c31739bb3c1e7378b27c2554a data/reikosfarming/tags/item/pepperoni_spices.json
 4e0b714bd2b96545a12e3c91191880e8e61e1c4e data/reikosfarming/tags/item/pie_crusts.json
 f18ee2675ee43bfca3e17da1dbf40c71407521b3 data/reikosfarming/tags/item/pie_fruits.json
 9d3f0edd04ae3268090d00fab8c9afb971ca9ca0 data/reikosfarming/tags/item/pie_meats.json
 2b3f3f0d2b187a1c14f02c9c2ca74912f38a0475 data/reikosfarming/tags/item/pie_vegetables.json
 9d19085dbb097c1e367777a9680fae75e0a90feb data/reikosfarming/tags/item/pies.json
-4d21e570022208a83eaeb17d7e51e6de71ba3f29 data/reikosfarming/tags/item/pizza_meats.json
+f988f2c35f30032642704c0d5a65602dc47438d0 data/reikosfarming/tags/item/pizza_meats.json
 b0af18aa8f64e9aaffa479e27b7c5849fcb8824a data/reikosfarming/tags/item/pizzas.json
 01294d88a0284a3874a243b2c978a54e8fb52235 data/reikosfarming/tags/item/plain_donuts.json
 5bb2f7e7208df3d72fac2ae93f83ba76fe27b28e data/reikosfarming/tags/item/plants_cantaloupes.json
@@ -601,12 +604,13 @@ a8c36293e98cc7b04de14e3db4595315cae296e1 data/reikosfarming/tags/item/rum_sugars
 4f7ffcb3abf6d37b7c1a890a0e89df5c24c0e409 data/reikosfarming/tags/item/sack_grains.json
 8233ea61870a3209246780aca1e8b03007522ccb data/reikosfarming/tags/item/saddlebag_pickup.json
 572d39e29c61f322f196a0ab3a33938ddb428010 data/reikosfarming/tags/item/sakes.json
+7beab06a0d8f29d5a49c90c6d6065b408d17ad7f data/reikosfarming/tags/item/salami_spices.json
 494beeb1cf786e799dc94da28912ad4666a0ffcf data/reikosfarming/tags/item/salt_herbs.json
 7ebfc5f981c25bf7c6522ee2e6a00b61d212b893 data/reikosfarming/tags/item/sandwich_bacon.json
 b4f5fae428ed605a027ef3720f6eef3683789dde data/reikosfarming/tags/item/sandwich_breads.json
 775887457d19ab626246fd6a169103cca851f939 data/reikosfarming/tags/item/sandwich_fillings.json
 ba65561e9980ebefea35d3a5a3ffe4abca689103 data/reikosfarming/tags/item/sandwich_lettuce.json
-a4287c0db0cf70d39bbdb7dc1a04eaaa043a48f8 data/reikosfarming/tags/item/sandwich_meats.json
+0be5a91811c209943e714248d3c0b2702b7ce4ca data/reikosfarming/tags/item/sandwich_meats.json
 d4bdcecc70093936542ac34b2f39ec813a72c32e data/reikosfarming/tags/item/sandwich_spreads.json
 3edf62ba6c0ded06721126a74abfc65990783bee data/reikosfarming/tags/item/sandwich_tomatoes.json
 8aefc4bbd188635967fac9a22c5e9c1a380feceb data/reikosfarming/tags/item/sausage_meats.json
