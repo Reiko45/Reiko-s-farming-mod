@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-17T14:29:15.698708619	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-17T14:33:49.895677277	Tags for minecraft:block mod id reikosfarming
 73bae42133158f8d9f2238c767eeef34f9fdb39d data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
@@ -13,7 +13,7 @@ c6d531544106c3143238c23a0e9a493287f4fa2e data/minecraft/tags/block/flower_pots.j
 99083122522174cd8eb5dcba9713fa3fffc6a728 data/minecraft/tags/block/impermeable.json
 ead1fdd4cc5f54188126b13e3fddf40cd6c176c3 data/minecraft/tags/block/maintains_farmland.json
 f7a274d8cf4a03ca4ad6601d8233b8ef62704a8b data/minecraft/tags/block/mineable/axe.json
-de78849a1862ad2b2103bc6c0a1c9477d52b922f data/minecraft/tags/block/mineable/hoe.json
+1e081f720d1ff5cf59736bc8355544dba80e73e2 data/minecraft/tags/block/mineable/hoe.json
 ef2afa5e830149e4b17844735dfe93b10220b314 data/minecraft/tags/block/mineable/pickaxe.json
 326aa3e35fad7819a817c7a138ad5d513586e452 data/minecraft/tags/block/mineable/shovel.json
 d6e56fead8ffd68490fa36c502cc0c9ca84458f8 data/minecraft/tags/block/slabs.json
@@ -112,6 +112,7 @@ ee5ac00190e70bc47b2a393250866f9577f1e977 data/reikosfarming/tags/block/shiitake_
 7df5599d00044214d72b617d051529ce80c629be data/reikosfarming/tags/block/smokehouse_smoke_sources.json
 b2419ce7f9ae82f33fcf136b18688c95cc044c05 data/reikosfarming/tags/block/snow_plow_clears.json
 098de68b8d9e48214ecaa7ed0fa90a0a3dcdb156 data/reikosfarming/tags/block/spreader_pasture.json
+6dbfbd19b76447fad766bc0364f882024d3413ec data/reikosfarming/tags/block/stacker_bales.json
 ecc11c78541159de45755d05e7e5bd23aab3da68 data/reikosfarming/tags/block/stakeable_crops.json
 b58fa4cf053446190444b16c43ae6a5091b5ce33 data/reikosfarming/tags/block/steamer_heat_sources.json
 631e81430c8d10e81d81d510fa6bbe779da50216 data/reikosfarming/tags/block/still_heat_sources.json
@@ -129,4 +130,5 @@ e30e5a5ab91bce9938591a4ec5ceacb3cae18d85 data/reikosfarming/tags/block/toaster_h
 a51e4f26a7259126cca5e414a5d07a3ad46e0817 data/reikosfarming/tags/block/wild_weld.json
 eee2938db39dce794d9b6688af7369e1d6caab27 data/reikosfarming/tags/block/wildflower_soil.json
 b993d3aa5260f8a6a411c786b09e596b09853bc6 data/reikosfarming/tags/block/worm_soil.json
+c355652a37cce0c0ccb94b0aa63ddc5e72a97a60 data/reikosfarming/tags/block/wrappable_bales.json
 041716d8457d969262d6598e1ecc6ff9fe1ba78e data/reikosfarming/tags/block/yak_spawnable_on.json

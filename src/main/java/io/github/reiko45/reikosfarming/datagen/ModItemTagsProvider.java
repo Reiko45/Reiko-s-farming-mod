@@ -395,6 +395,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         YakData.items(this::tag);
         AugerConveyorData.items(this::tag);
         BisonOwlData.items(this::tag);
+        BaleWrappingData.items(this::tag);
         FeltCheeseData.items(this::tag);
         GuineaCamelData.items(this::tag);
     }

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-17T14:29:15.681958572	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-17T14:33:49.869623158	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -382,6 +382,8 @@ c252f847bbe2392de3ca12fe818b7ecd134330ba data/reikosfarming/tags/item/baking_boo
 ed9e572f67b0fbd6f4072aecd1b270059125fdfe data/reikosfarming/tags/item/baking_book/toast.json
 b915debef66ca42246c76ab54cb9b042ffd39dc6 data/reikosfarming/tags/item/baking_honeys.json
 e8db6c0282338a5d3b1f938fd54d71380ff264aa data/reikosfarming/tags/item/baking_sweeteners.json
+3d5cdf02530ca65c80fc1c90ec889d718409acba data/reikosfarming/tags/item/bale_wrap_waxes.json
+7c7daf479246ec3dfb5a99aa188c74aa14ab7f53 data/reikosfarming/tags/item/bale_wraps.json
 68894731e441e14844afc352796a85d16271dab2 data/reikosfarming/tags/item/baled_crops.json
 10a526c5258f3ae263eb0ad00893c35fa47d6d09 data/reikosfarming/tags/item/barkeep_buys.json
 b6ed877b67c1d1e61add7e1818b1881b2597fc39 data/reikosfarming/tags/item/beers.json
@@ -492,7 +494,8 @@ f38bb3187e3bfa7ff2d5f481552a7579f89f48d7 data/reikosfarming/tags/item/grocer_buy
 5615443d71f173a98f837f326f5d8a9a61030d57 data/reikosfarming/tags/item/hanging_herbs.json
 d3e627703ff868be8a5fb876bc9bfd1118622efb data/reikosfarming/tags/item/hangover_cures.json
 adb3bc566891401b52dffd88961f70dc455f6141 data/reikosfarming/tags/item/harvest_sack_produce.json
-c355652a37cce0c0ccb94b0aa63ddc5e72a97a60 data/reikosfarming/tags/item/hay_bales.json
+04a0e1ee8c820ac8b9718f543894654a20fb3844 data/reikosfarming/tags/item/hay_bales.json
+c52a838d5eec2742a40abdc80e7c27bb7d69fc7c data/reikosfarming/tags/item/haylage_bales.json
 41dee96c37ed23a4fbb184687b1d06bd3b824298 data/reikosfarming/tags/item/hearth_fuels.json
 0bd624398a94ed0b3f263d0368577fea412f05e1 data/reikosfarming/tags/item/hedge_whips.json
 6c6e0f9cdd6bd2f07141c65bbab794123505c56f data/reikosfarming/tags/item/holiday_bakes/carnival.json
@@ -665,6 +668,7 @@ a58bbaee94f3cffd7ebf8754e5c1add6d7ad6250 data/reikosfarming/tags/item/white_mold
 872f86608451487a11e2439621000e0e3711b2b6 data/reikosfarming/tags/item/wine_glass_drinks.json
 aad168fe5179ed9ae3f11c1c1ef37253b328e8fa data/reikosfarming/tags/item/wines.json
 246385d595537f86d1d037a74ad442996d00e242 data/reikosfarming/tags/item/work_clothes_tools.json
+c355652a37cce0c0ccb94b0aa63ddc5e72a97a60 data/reikosfarming/tags/item/wrappable_bales.json
 43d23a34d9f09cf91dd9c6dfb0eb4b1d1138991e data/reikosfarming/tags/item/wreath_bases.json
 a9df6507508f90c7bae41146a06e0b6393f51f6f data/reikosfarming/tags/item/yak_food.json
 0f01f604964c01c166aad15e33ec87853324ba0b data/reikosfarming/tags/item/yak_milk.json

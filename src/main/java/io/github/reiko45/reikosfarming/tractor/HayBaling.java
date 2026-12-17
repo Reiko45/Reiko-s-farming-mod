@@ -29,6 +29,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
 public final class HayBaling {
     /** What one hay bale is worth, in Animal Feed (or crops, in a Silo). */
     public static final int FEED_PER_BALE = 9;
+    /**
+     * What one Haylage Bale is worth: a third more than hay, being richer and kept green in its wrap (see {@link BaleWrapping}).
+     */
+    public static final int HAYLAGE_FEED = 12;
 
     /** Hay bales: what troughs, silos and stall mangers count as {@value #FEED_PER_BALE} feed. */
     public static final TagKey<Item> HAY_BALES = ItemTags.create(ReikosFarming.id("hay_bales"));
@@ -68,7 +72,15 @@ public final class HayBaling {
     public static void register(IEventBus modEventBus) {
     }
 
-    /** Whether {@code stack} is a hay bale, worth {@value #FEED_PER_BALE} feed. */
+    /**
+     * What one of {@code stack}, a hay bale, is worth in Animal Feed: {@value #HAYLAGE_FEED} for a Haylage Bale,
+     * {@value #FEED_PER_BALE} for any other.
+     */
+    public static int feedPerBale(ItemStack stack) {
+        return stack.is(BaleWrapping.HAYLAGE_BALES) ? HAYLAGE_FEED : FEED_PER_BALE;
+    }
+
+    /** Whether {@code stack} is a hay bale (a Haylage Bale too), worth {@link #feedPerBale} feed. */
     public static boolean isHayBale(ItemStack stack) {
         return !stack.isEmpty() && stack.is(HAY_BALES);
     }

@@ -3248,6 +3248,42 @@ A fourth Farm Tractor attachment, hitched, lowered and taken off like the others
 - Recipe: three iron ingots over shears, a piston and shears (`III` / `SPS`), unlocked by the plow
   or a hay bale.
 
+### Bale Wrapper, Bale Stacker and haylage
+
+Two more Farm Tractor attachments for the bales the Hay Baler makes: one wraps them into
+**haylage**, the other clears them off the field in neat stacks. Hitched, switched on (lowered) and
+taken off like the others. Neither takes a Wing Kit.
+
+- **Bale Wrap** comes in rolls that wrap **8** bales each: two paper and a wax (Beeswax, honeycomb
+  or a slimeball, `reikosfarming:bale_wrap_waxes`) side by side (`PWP`), white, or with black, green
+  or pink dye on top for coloured wrap. Right-click a hay bale with a roll to wrap it where it stands.
+- The **Bale Wrapper** runs on its own two wheels beside the tractor, on the right: a turntable
+  under a satellite arm that swings the roll of film round the bale. Right-click it to load its bin
+  (9 slots) with hay bales (`reikosfarming:wrappable_bales`) and rolls. Switched on with someone
+  driving, it takes a bale from its bin, else a Farm Trailer it tows, else the Tractor Toolbox, wraps
+  it in **2 seconds** with film from a roll in its bin (or the toolbox, or the trailer), and sets it
+  down **two blocks to the right** of the tractor's line, tipped off the back of its table. The next bale waits
+  on the table until there's room, so driving along leaves a neat line of bales. It says when it's out
+  of bales, out of wrap, or has nowhere to put a bale down.
+- A **Wrapped Bale** ferments in its wrap: in `haylageMinutes` (20, one Minecraft day), in four
+  stages, it turns into a **Haylage Bale** in the same colour, with a red spray-painted tick on top.
+  Right-click one with an empty hand to see how far it's got. Broken or picked up, a bale keeps its
+  colour and how far it's fermented.
+- A Haylage Bale is a hay bale (`reikosfarming:haylage_bales` is in `reikosfarming:hay_bales`), and
+  worth **12 Animal Feed** where hay is worth 9: a Feeding Trough takes it as 12 feed, a Silo as 12
+  crops and a Horse Stall's manger as 12 meals. Bales break a fall like hay, and compost like it.
+- The **Bale Stacker** is a flat bed with a chain loader on its right that reaches down beside the
+  tractor. Lowered and driven along a line of bales so they pass **two blocks to the right** (where
+  the wrapper puts them), it lifts them onto its bed one at a time
+  (`reikosfarming:stacker_bales`: hay and straw bales, wrapped bales and haylage), but never a bale
+  out of a stack. Once it holds **12**, it tips its bed up and stands them on the ground behind it in
+  a neat stack, **two by two and three high**, squared to the way it's heading. The front-loader key
+  (B, when the tractor has no Front Loader, Snow Plow or Grain Cart) sets down what it carries early,
+  as a shorter stack. It needs open, level ground behind it, and says so when there's none. Taken
+  off, it keeps the bales on its bed.
+- Recipes: Bale Wrapper `IPI` / `BSB` / `T T` (iron ingots, a piston, iron bars, a smooth stone slab
+  and two of Reiko's Car Mod's tires); Bale Stacker `I I` / `BPB` / `T T`.
+
 ### Mower and Tedder
 
 Two Farm Tractor attachments for making hay the proper way: **mow** the grass, let it **dry** in the

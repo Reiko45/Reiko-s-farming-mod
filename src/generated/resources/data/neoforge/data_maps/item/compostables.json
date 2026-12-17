@@ -267,6 +267,9 @@
     "reikosfarming:hawthorn_whip": {
       "chance": 0.3
     },
+    "reikosfarming:haylage_bale": {
+      "chance": 0.85
+    },
     "reikosfarming:heather": {
       "chance": 0.65
     },
@@ -659,6 +662,9 @@
     },
     "reikosfarming:wormwood_cutting": {
       "chance": 0.3
+    },
+    "reikosfarming:wrapped_bale": {
+      "chance": 0.85
     }
   }
 }

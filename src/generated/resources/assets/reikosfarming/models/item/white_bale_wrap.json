@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reikosfarming:item/bale_wrap",
+    "layer1": "reikosfarming:item/bale_wrap_core"
+  }
+}
