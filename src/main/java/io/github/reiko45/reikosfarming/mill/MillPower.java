@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**
  * What turns the farm's mills and presses (the Grain Mill, the Oil Press, the Cane Press, the Pasta Maker, the Tofu Press, the Chocolate
- * Grinder, the Turning Bin and Grow Lights): a Windmill
+ * Grinder, the Turning Bin, Grow Lights and Grain Augers): a Windmill
  * on top of them, up a column of Mill Shafts, or a Water Wheel beside them, along a line of Mill Shafts laid on their side
  * from its axle, or a Mill Sweep a donkey, mule or horse walks round, on top of them or under them, up or down a column of
  * Mill Shafts. When more than one turns one, the fastest does.
@@ -132,13 +132,14 @@ public final class MillPower {
                 || blockEntity instanceof PastaMakerBlockEntity || blockEntity instanceof TofuPressBlockEntity
                 || blockEntity instanceof ChocolateGrinderBlockEntity || blockEntity instanceof PaperPressBlockEntity
                 || blockEntity instanceof GrowLightBlockEntity || blockEntity instanceof CottonGinBlockEntity
-                || blockEntity instanceof SeedCleanerBlockEntity;
+                || blockEntity instanceof SeedCleanerBlockEntity
+                || blockEntity instanceof io.github.reiko45.reikosfarming.conveying.GrainAugerBlockEntity auger && auger.isIntake();
     }
 
     /**
      * The word for {@code machine} in the windmill's and water wheel's messages, as in
      * {@code block.reikosfarming.windmill.turning_mill}: mill, press, cane_press, bin, pasta_maker, tofu_press,
-     * chocolate_grinder, paper_press, grow_light, cotton_gin or seed_cleaner. Empty
+     * chocolate_grinder, paper_press, grow_light, cotton_gin, seed_cleaner or grain_auger. Empty
      * for none.
      */
     public static String machineKey(@Nullable BlockEntity machine) {
@@ -164,6 +165,8 @@ public final class MillPower {
             return "cotton_gin";
         } else if (machine instanceof SeedCleanerBlockEntity) {
             return "seed_cleaner";
+        } else if (machine instanceof io.github.reiko45.reikosfarming.conveying.GrainAugerBlockEntity) {
+            return "grain_auger";
         }
         return "";
     }

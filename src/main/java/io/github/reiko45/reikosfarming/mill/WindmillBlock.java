@@ -141,6 +141,10 @@ public class WindmillBlock extends BaseEntityBlock {
                             ? "block.reikosfarming.windmill.turning_cotton_gin"
                     : MillPower.atEndOfShafts(level, pos, Direction.DOWN) instanceof SeedCleanerBlockEntity
                             ? "block.reikosfarming.windmill.turning_seed_cleaner"
+                    : MillPower.isMachine(MillPower.atEndOfShafts(level, pos, Direction.DOWN))
+                            && MillPower.atEndOfShafts(level, pos, Direction.DOWN)
+                                    instanceof io.github.reiko45.reikosfarming.conveying.GrainAugerBlockEntity
+                            ? "block.reikosfarming.windmill.turning_grain_auger"
                     : TurningBinBlockEntity.binBelow(level, pos) != null
                             ? "block.reikosfarming.windmill.turning_bin" : "block.reikosfarming.windmill.turning", percent(wind.speed()));
             case BLOCKED -> Component.translatable("block.reikosfarming.windmill.blocked");

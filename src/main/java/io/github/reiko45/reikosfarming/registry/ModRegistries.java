@@ -1004,6 +1004,8 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.yak.Yaks.YAK_FIBER);
         var teas = io.github.reiko45.reikosfarming.teahouse.TeaHouse.TEAS;
         items.addAll(items.indexOf(teas.get(teas.size() - 1)) + 1, io.github.reiko45.reikosfarming.yak.Yaks.TEA_THINGS);
+        // The Grain Auger and Conveyor Belt right after the Silo, which they fill and empty.
+        items.addAll(items.indexOf(Livestock.SILO_ITEM) + 1, io.github.reiko45.reikosfarming.conveying.Conveying.ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1192,6 +1194,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.ratite.Ratites.register(modEventBus);
         io.github.reiko45.reikosfarming.deer.Deer.register(modEventBus);
         io.github.reiko45.reikosfarming.yak.Yaks.register(modEventBus);
+        io.github.reiko45.reikosfarming.conveying.Conveying.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

@@ -2037,6 +2037,19 @@ public final class Config {
                     "Butter and salt into Butter Tea.")
             .defineInRange("teaChurnPlunges", 6, 1, 64);
 
+    public static final ModConfigSpec.IntValue GRAIN_AUGER_BATCH = BUILDER
+            .comment("How many items a Grain Auger scoops up at a time, all of one kind.")
+            .defineInRange("grainAugerBatch", 8, 1, 64);
+
+    public static final ModConfigSpec.IntValue GRAIN_AUGER_INTERVAL = BUILDER
+            .comment("Ticks between a Grain Auger's scoops. A Windmill, Water Wheel or Mill Sweep turning its intake halves it.",
+                    "A hopper moves one item every 8 ticks; by default an auger moves eight every 10.")
+            .defineInRange("grainAugerInterval", 10, 1, 200);
+
+    public static final ModConfigSpec.BooleanValue CONVEYORS_CARRY_MOBS = BUILDER
+            .comment("Whether Conveyor Belts carry along the animals, mobs and players standing on them. Sneaking players stay put.")
+            .define("conveyorsCarryMobs", true);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {
