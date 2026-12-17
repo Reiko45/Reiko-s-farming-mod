@@ -274,5 +274,39 @@
     "sounds": [
       "reikosfarming:entity/guinea_fowl/death"
     ]
+  },
+  "entity.peafowl.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.peafowl.ambient",
+    "sounds": [
+      "reikosfarming:entity/peafowl/call1",
+      "reikosfarming:entity/peafowl/call2",
+      "reikosfarming:entity/peafowl/call3"
+    ]
+  },
+  "entity.peafowl.rattle": {
+    "subtitle": "subtitles.reikosfarming.entity.peafowl.rattle",
+    "sounds": [
+      "reikosfarming:entity/peafowl/rattle1",
+      "reikosfarming:entity/peafowl/rattle2"
+    ]
+  },
+  "entity.peafowl.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.peafowl.hurt",
+    "sounds": [
+      "reikosfarming:entity/peafowl/hurt"
+    ]
+  },
+  "entity.peafowl.death": {
+    "subtitle": "subtitles.reikosfarming.entity.peafowl.death",
+    "sounds": [
+      "reikosfarming:entity/peafowl/death"
+    ]
+  },
+  "item.peacock_fan.swish": {
+    "subtitle": "subtitles.reikosfarming.item.peacock_fan.swish",
+    "sounds": [
+      "reikosfarming:item/peacock_fan/swish1",
+      "reikosfarming:item/peacock_fan/swish2"
+    ]
   }
 }

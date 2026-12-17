@@ -59,6 +59,8 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // Flocks of guinea fowl scratch about the savanna; a few wild camels wander the desert.
         tag(io.github.reiko45.reikosfarming.guinea.GuineaFowl.SPAWNS_IN).add(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA);
         tag(io.github.reiko45.reikosfarming.camel.Camels.SPAWNS_IN).add(Biomes.DESERT);
+        // Peafowl strut about the jungle, as they do the forests of India and Java.
+        tag(io.github.reiko45.reikosfarming.peafowl.Peafowl.SPAWNS_IN).add(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
         // Shellfish grow in salt water: the sea, beaches and shores, and mangroves. Oysters like it warm, mussels cold.
         tag(io.github.reiko45.reikosfarming.shellfish.Shellfish.SALT_WATER).addTag(BiomeTags.IS_OCEAN).addTag(BiomeTags.IS_BEACH)
                 .add(Biomes.MANGROVE_SWAMP, Biomes.STONY_SHORE);

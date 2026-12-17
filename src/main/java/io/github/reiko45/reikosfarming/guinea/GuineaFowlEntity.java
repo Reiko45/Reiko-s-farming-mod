@@ -68,7 +68,7 @@ import net.minecraft.world.phys.Vec3;
  *       then. Like other farm animals it gets hungry, has moods and can fall sick (see {@link AnimalCare}).</li>
  * </ul>
  */
-public class GuineaFowlEntity extends Animal {
+public class GuineaFowlEntity extends Animal implements GuineaRoostGoal.Roosting {
     /** Ticks an alarm call lasts: neck up, beak open, wings half out, hopping on the spot. */
     public static final int ALARM_TICKS = 30;
     /** Ticks a peck takes. */
@@ -196,10 +196,12 @@ public class GuineaFowlEntity extends Animal {
     }
 
     /** Whether it's settled on a roost for the night, feathers fluffed up. Works on the client too. */
+    @Override
     public boolean isRoosting() {
         return entityData.get(DATA_ROOSTING);
     }
 
+    @Override
     public void setRoosting(boolean roosting) {
         entityData.set(DATA_ROOSTING, roosting);
     }

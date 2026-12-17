@@ -1,0 +1,20 @@
+{
+  "type": "reikosfarming:hearth_baking",
+  "heat": "warm",
+  "ingredient": {
+    "item": "reikosfarming:russet_potato"
+  },
+  "result": {
+    "components": {
+      "minecraft:food": {
+        "nutrition": 7,
+        "saturation": 7.5
+      },
+      "reikosfarming:potato_variety": "russet",
+      "reikosfarming:quality": "silver"
+    },
+    "count": 1,
+    "id": "minecraft:baked_potato"
+  },
+  "time": 400
+}

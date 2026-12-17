@@ -1,0 +1,27 @@
+{
+  "values": [
+    "reikosfarming:potato_salad",
+    "reikosfarming:venison_stew",
+    "reikosfarming:crayfish_boil",
+    {
+      "id": "pamhc2foodcore:potatosoupitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:potatosaladitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:potatoandleeksoupitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:potatoesobrienitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cornedbeefandcabbageitem",
+      "required": false
+    }
+  ]
+}

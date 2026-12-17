@@ -2173,6 +2173,42 @@ public final class Config {
                     "anvil or a Blacksmith's Forge). 1 wears it every block; 0 means it never wears.")
             .defineInRange("horsePloughWear", 1.0, 0.0, 1.0);
 
+    public static final ModConfigSpec.DoubleValue POTATO_VARIETY_CHANCE = BUILDER
+            .comment("Chance that lifting a ripe plant of plain potatoes turns up a russet, red or purple potato among them. Wandering",
+                    "traders sell them too.")
+            .defineInRange("potatoVarietyChance", 0.04, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue CHITTING_TIME = BUILDER
+            .comment("Ticks a potato in a Chitting Tray takes to sprout into a chitted seed potato, counting only the time it stands",
+                    "in the light (chittingLight or brighter) and not out in the snow. 12000 is half a Minecraft day.")
+            .defineInRange("chittingTime", 12000, 20, 480000);
+
+    public static final ModConfigSpec.IntValue CHITTING_LIGHT = BUILDER
+            .comment("How bright it must be where a Chitting Tray stands for its potatoes to sprout: daylight or a lamp nearby. At",
+                    "night out of doors, or in a dark cellar, they wait.")
+            .defineInRange("chittingLight", 9, 0, 15);
+
+    public static final ModConfigSpec.IntValue CHITTED_HEAD_START = BUILDER
+            .comment("How many growth steps (of the seven to ripe) a chitted seed potato is along when it comes up: 2 saves about",
+                    "a quarter of the time to harvest.")
+            .defineInRange("chittedHeadStart", 2, 0, 6);
+
+    public static final ModConfigSpec.BooleanValue POTATO_DISH_BONUS = BUILDER
+            .comment("Whether a potato dish made with only the potato best for it comes out silver: russets for baked potatoes,",
+                    "fries and mash, red potatoes for salads, soups and stews, purple potatoes for roast potatoes and chips",
+                    "(HarvestCraft 2's potato dishes too).")
+            .define("potatoDishBonus", true);
+
+    public static final ModConfigSpec.IntValue PEACOCK_FEATHER_TIME = BUILDER
+            .comment("How often, on average, a grown peacock drops one of his long train feathers, in ticks (a peahen drops a plain",
+                    "feather as often). A happy bird drops more, and a sick one none. 12000 is ten minutes.")
+            .defineInRange("peacockFeatherTime", 12000, 600, 480000);
+
+    public static final ModConfigSpec.IntValue FAN_HEAT = BUILDER
+            .comment("How much heat fanning the fire of a lit Stone Hearth Oven or Bakery Oven with a Peacock Fan adds, as a share",
+                    "of all it can hold, in hundredths: 4 is a twenty-fifth. 0 turns it off.")
+            .defineInRange("fanHeat", 4, 0, 50);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/chitting_tray",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/chitting_tray"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/chitting_tray",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/chitting_tray",
+      "y": 270
+    }
+  }
+}

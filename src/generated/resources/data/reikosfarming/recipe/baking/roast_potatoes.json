@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "pamhc2foodextended"
+      }
+    }
+  ],
+  "type": "reikosfarming:baking",
+  "ingredients": [
+    {
+      "tag": "c:crops/potato"
+    },
+    {
+      "tag": "c:crops/potato"
+    },
+    {
+      "tag": "c:cookingoil"
+    },
+    {
+      "tag": "c:herbs"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:roast_potatoes"
+  },
+  "time": 500
+}

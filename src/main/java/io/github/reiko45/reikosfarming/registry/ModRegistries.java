@@ -1045,6 +1045,18 @@ public final class ModRegistries {
         // The Horse Plough right after the Farm Wagon: the other thing a horse pulls about the farm before there's a tractor.
         items.add(items.indexOf(io.github.reiko45.reikosfarming.wagon.FarmWagons.ITEM) + 1,
                 io.github.reiko45.reikosfarming.plough.HorsePloughs.ITEM);
+        // Russet, red and purple potatoes, the chitted seed potatoes and the Chitting Tray at the end with the other crops; the
+        // potato dishes right after the Fryer's goods. The peafowl's spawn egg right after the guinea fowl's, its feathers and fans
+        // right after the ostrich's plume and the Feather Duster.
+        items.addAll(io.github.reiko45.reikosfarming.potato.Potatoes.POTATOES);
+        items.addAll(io.github.reiko45.reikosfarming.potato.Potatoes.CHITTED);
+        items.add(io.github.reiko45.reikosfarming.potato.Potatoes.CHITTING_TRAY_ITEM);
+        var fryerGoods = io.github.reiko45.reikosfarming.fryer.Frying.GOODS;
+        items.addAll(items.indexOf(fryerGoods.get(fryerGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.potato.PotatoDishes.DISHES);
+        var guineaEggs = io.github.reiko45.reikosfarming.guinea.GuineaFowl.SPAWN_EGGS;
+        items.addAll(items.indexOf(guineaEggs.get(guineaEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.peafowl.Peafowl.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.ratite.Ratites.FEATHER_DUSTER) + 1,
+                io.github.reiko45.reikosfarming.peafowl.Peafowl.GOODS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1245,6 +1257,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.felt.Felting.register(modEventBus);
         io.github.reiko45.reikosfarming.softcheese.SoftCheeses.register(modEventBus);
         io.github.reiko45.reikosfarming.curing.Curing.register(modEventBus);
+        io.github.reiko45.reikosfarming.potato.Potatoes.register(modEventBus);
+        io.github.reiko45.reikosfarming.peafowl.Peafowl.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
