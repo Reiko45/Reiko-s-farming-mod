@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_guinea_fowl",
+  "spawners": {
+    "type": "reikosfarming:guinea_fowl",
+    "maxCount": 6,
+    "minCount": 3,
+    "weight": 6
+  }
+}

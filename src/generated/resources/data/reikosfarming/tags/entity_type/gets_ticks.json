@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:cow",
+    "minecraft:mooshroom",
+    "minecraft:sheep",
+    "minecraft:goat",
+    "minecraft:pig",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "minecraft:mule",
+    "minecraft:llama",
+    "minecraft:camel",
+    "reikosfarming:yak",
+    "reikosfarming:bison",
+    "reikosfarming:water_buffalo"
+  ]
+}

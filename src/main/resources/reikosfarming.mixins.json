@@ -10,6 +10,7 @@
     "BeehiveBlockMixin",
     "BeehiveSedationMixin",
     "BeehiveSmokeMixin",
+    "CamelMixin",
     "CampfireBlockMixin",
     "ChickenMixin",
     "CraftingMenuMixin",

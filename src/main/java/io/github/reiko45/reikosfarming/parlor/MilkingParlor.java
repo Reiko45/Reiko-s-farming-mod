@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.buffalo.WaterBuffaloEntity;
 import io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes;
+import io.github.reiko45.reikosfarming.camel.Camels;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.dairy.GoatMilking;
@@ -19,6 +20,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.camel.Camel;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -121,6 +123,9 @@ public final class MilkingParlor {
         if (animal instanceof Goat goat) {
             return GoatMilking.hasMilk(goat);
         }
+        if (animal instanceof Camel camel) {
+            return Camels.hasMilk(camel);
+        }
         return ticksUntilMilk(animal) <= 0;
     }
 
@@ -129,13 +134,16 @@ public final class MilkingParlor {
         if (animal instanceof Goat goat) {
             return GoatMilking.hasMilk(goat) ? 0L : GoatMilking.ticksUntilMilk(goat);
         }
+        if (animal instanceof Camel camel) {
+            return Camels.hasMilk(camel) ? 0L : Camels.ticksUntilMilk(camel);
+        }
         long back = animal.getData(COW_MILK_BACK);
         return back == 0L ? 0L : Math.max(0L, back - animal.level().getGameTime());
     }
 
     /** Whether {@code animal} is a cow resting after the machine milked her, which grazing ends. */
     public static boolean isResting(Animal animal) {
-        return !(animal instanceof Goat) && animal.hasData(COW_MILK_BACK) && ticksUntilMilk(animal) > 0;
+        return !(animal instanceof Goat) && !(animal instanceof Camel) && animal.hasData(COW_MILK_BACK) && ticksUntilMilk(animal) > 0;
     }
 
     /**
@@ -145,6 +153,10 @@ public final class MilkingParlor {
     public static void rest(Animal animal) {
         if (animal instanceof Goat goat) {
             GoatMilking.milk(goat);
+            return;
+        }
+        if (animal instanceof Camel camel) {
+            Camels.milk(camel);
             return;
         }
         int rest = Breeds.milkRestTime(animal, Config.COW_MILK_REST_TIME.get());
@@ -161,7 +173,7 @@ public final class MilkingParlor {
     /**
      * The milk {@code animal} gives into a bucket ({@code bottles} 0) or into {@code bottles} glass bottles (at most
      * {@value #BOTTLES_PER_BUCKET}): goat milk from a goat, buffalo milk from a water buffalo, yak milk from a yak, milk from the
-     * rest; silver or gold when it's happy.
+     * rest; camel milk from a camel; silver or gold when it's happy.
      */
     public static ItemStack milkFrom(Animal animal, int bottles) {
         boolean goat = animal instanceof Goat;
@@ -172,6 +184,7 @@ public final class MilkingParlor {
         } else {
             Item bottle = goat ? GOAT_MILK_BOTTLE.get() : buffalo ? WaterBuffaloes.BUFFALO_MILK_BOTTLE.get()
                     : animal instanceof YakEntity ? Yaks.YAK_MILK_BOTTLE.get()
+                    : animal instanceof Camel ? Camels.CAMEL_MILK_BOTTLE.get()
                     : MILK_BOTTLE.get();
             milk = new ItemStack(bottle, Math.min(bottles, BOTTLES_PER_BUCKET));
         }

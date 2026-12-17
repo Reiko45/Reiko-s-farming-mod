@@ -259,6 +259,8 @@ public final class ModDataMapProvider extends DataMapProvider {
                         new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH.get()), false)
                 .add(io.github.reiko45.reikosfarming.ratite.Ratites.EMU_EGG.getId(),
                         new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.ratite.Ratites.EMU.get()), false)
+                .add(io.github.reiko45.reikosfarming.guinea.GuineaFowl.GUINEA_EGG.getId(),
+                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.guinea.GuineaFowl.ENTITY.get()), false)
                 // Blue and Brown Eggs hatch into chicks too, of the breed that lays them (see Breeds.hatchedFrom).
                 .add(io.github.reiko45.reikosfarming.breed.Breeds.BLUE_EGG.getId(), new ChickenCoop.Hatching(EntityType.CHICKEN), false)
                 .add(io.github.reiko45.reikosfarming.breed.Breeds.BROWN_EGG.getId(), new ChickenCoop.Hatching(EntityType.CHICKEN), false);
@@ -311,7 +313,10 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(Items.MILK_BUCKET.builtInRegistryHolder(), new Drinks.Alcohol(-24), false)
                 .add(Dairy.GOAT_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
                 .add(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.BUFFALO_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
-                .add(io.github.reiko45.reikosfarming.yak.Yaks.YAK_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false);
+                .add(io.github.reiko45.reikosfarming.yak.Yaks.YAK_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
+                .add(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
+                // Shubat, camel milk fermented in the crock, is about as strong as kvass.
+                .add(io.github.reiko45.reikosfarming.camel.Camels.SHUBAT.getId(), new Drinks.Alcohol(1), false);
         // How warm clothes keep you against the cold: a Knit Cap, Scarf or Socks 1, a Sweater 2 (and 1 more for each knitted from
         // llama yarn, 2 more from yak yarn), Farm Overalls, Jeans and a Work Jacket 1, and leather, which keeps out powder snow, 1 a piece.
         builder(ColdWeather.WARMTH_MAP)
@@ -385,6 +390,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         // Bison wool is as warm and as dear as yak down; owl pellets are a curiosity for the naturalist.
         item.accept(io.github.reiko45.reikosfarming.bison.Bison.BISON_WOOL.get(), 14);
         item.accept(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_PELLET.get(), 3);
+        // Camel hair is soft and fine, a little dearer than llama fiber.
+        item.accept(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_HAIR.get(), 12);
         // From the sea: oysters and mussels in their shells, the shells, and now and then a pearl.
         item.accept(io.github.reiko45.reikosfarming.shellfish.Shellfish.OYSTER.get(), 6);
         item.accept(io.github.reiko45.reikosfarming.shellfish.Shellfish.MUSSEL.get(), 4);

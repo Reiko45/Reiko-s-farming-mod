@@ -45,7 +45,7 @@ public final class KnittingClient {
     }
 
     /** {@code reikosfarming:yarn}: 0 for a piece knitted from wool, 0.5 from llama yarn, 0.625 from bison yarn, 0.75 from yak
-     * yarn, 1 from silk. */
+     * yarn, 0.875 from camel yarn, 1 from silk. */
     private static void registerItemProperties() {
         for (var piece : Knitting.CLOTHES) {
             ItemProperties.register(piece.get(), ReikosFarming.id("yarn"), (stack, level, entity, seed) -> switch (KnitwearItem.yarnOf(stack)) {
@@ -53,6 +53,7 @@ public final class KnittingClient {
                 case LLAMA -> 0.5F;
                 case BISON -> 0.625F;
                 case YAK -> 0.75F;
+                case CAMEL -> 0.875F;
                 case SILK -> 1.0F;
             });
         }

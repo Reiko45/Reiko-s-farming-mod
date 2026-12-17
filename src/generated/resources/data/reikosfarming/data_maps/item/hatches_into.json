@@ -18,6 +18,9 @@
     "reikosfarming:goose_egg": {
       "entity": "reikosfarming:goose"
     },
+    "reikosfarming:guinea_egg": {
+      "entity": "reikosfarming:guinea_fowl"
+    },
     "reikosfarming:ostrich_egg": {
       "entity": "reikosfarming:ostrich"
     },
