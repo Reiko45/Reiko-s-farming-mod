@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reikosfarming:item/saddle_pad",
+    "layer1": "reikosfarming:item/saddle_pad_overlay"
+  }
+}

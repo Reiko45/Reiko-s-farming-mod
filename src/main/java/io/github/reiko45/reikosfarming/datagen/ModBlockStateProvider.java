@@ -579,6 +579,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         RatiteDeerData.models(this);
         YakData.models(this);
         BisonOwlData.models(this);
+        FeltCheeseData.models(this);
         GuineaCamelData.models(this);
         AugerConveyorData.models(this);
         BaleWrappingData.models(this);

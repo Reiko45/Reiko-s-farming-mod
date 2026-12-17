@@ -18,6 +18,15 @@
     "reikosfarming:farm_overalls": {
       "warmth": 1
     },
+    "reikosfarming:felt_boots": {
+      "warmth": 2
+    },
+    "reikosfarming:felt_hat": {
+      "warmth": 1
+    },
+    "reikosfarming:felt_slippers": {
+      "warmth": 1
+    },
     "reikosfarming:jeans": {
       "warmth": 1
     },

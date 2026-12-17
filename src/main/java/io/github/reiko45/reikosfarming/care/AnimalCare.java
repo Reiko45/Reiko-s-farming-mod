@@ -7,6 +7,7 @@ import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.buffalo.WaterBuffaloEntity;
 import io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes;
 import io.github.reiko45.reikosfarming.duck.DuckEntity;
+import io.github.reiko45.reikosfarming.felt.SaddlePads;
 import io.github.reiko45.reikosfarming.grazing.RotationalGrazing;
 import io.github.reiko45.reikosfarming.guinea.Ticks;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
@@ -151,6 +152,7 @@ public final class AnimalCare {
     static final float MOOD_HEAT = -15.0F;
     static final float MOOD_HUTCH = 10.0F;
     static final float MOOD_STALL = 10.0F;
+    static final float MOOD_SADDLE_PAD = 10.0F;
     static final float MOOD_CROWDED = -20.0F;
     static final float MOOD_HURT = -20.0F;
     static final float MOOD_SICK = -25.0F;
@@ -516,6 +518,9 @@ public final class AnimalCare {
         if (Stables.isStalled(animal)) {
             target += MOOD_STALL;
         }
+        if (SaddlePads.isPadded(animal)) {
+            target += MOOD_SADDLE_PAD;
+        }
         if (isCrowded(level, animal) && !Breeds.isCalm(animal)) {
             target += MOOD_CROWDED;
         }
@@ -861,6 +866,9 @@ public final class AnimalCare {
         }
         if (Stables.isStalled(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.stall"));
+        }
+        if (SaddlePads.isPadded(animal)) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.saddle_pad"));
         }
         if (isCrowded(level, animal) && !Breeds.isCalm(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.crowded"));

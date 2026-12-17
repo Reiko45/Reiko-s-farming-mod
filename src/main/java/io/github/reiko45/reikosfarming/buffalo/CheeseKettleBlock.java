@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.buffalo;
 
 import com.mojang.serialization.MapCodec;
+import io.github.reiko45.reikosfarming.softcheese.SoftCheeses;
 import java.util.List;
 import java.util.Locale;
 import javax.annotation.Nullable;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -111,6 +113,15 @@ public class CheeseKettleBlock extends BaseEntityBlock {
             InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof CheeseKettleBlockEntity kettle)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (stack.is(Items.BOWL) && kettle.hasCurds()) {
+            // A bowl ladles the curds out as Cheese Curds, for soft cheeses, instead of stretching them.
+            if (!level.isClientSide() && kettle.ladle()) {
+                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(SoftCheeses.CHEESE_CURDS.get())));
+                level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 0.6F, 1.5F);
+                level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
         boolean milk = stack.is(WaterBuffaloes.KETTLE_MILK);
         boolean sour = stack.is(WaterBuffaloes.CURDLERS);

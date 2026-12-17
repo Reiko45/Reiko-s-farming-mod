@@ -15,6 +15,12 @@
     "reikosfarming:cheese_wheel",
     "reikosfarming:aged_cheese_wheel",
     "reikosfarming:goat_cheese_wheel",
-    "reikosfarming:aged_goat_cheese_wheel"
+    "reikosfarming:aged_goat_cheese_wheel",
+    "reikosfarming:fresh_brie",
+    "reikosfarming:fresh_camembert",
+    "reikosfarming:fresh_blue_cheese",
+    "reikosfarming:brie_wheel",
+    "reikosfarming:whole_camembert",
+    "reikosfarming:blue_cheese_wheel"
   ]
 }

@@ -332,7 +332,14 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(Items.LEATHER_CHESTPLATE.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
                 .add(Items.LEATHER_LEGGINGS.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
                 .add(Items.LEATHER_BOOTS.builtInRegistryHolder(), new ColdWeather.Warmth(1), false)
-                .add(io.github.reiko45.reikosfarming.bison.Bison.BISON_ROBE, new ColdWeather.Warmth(4), false);
+                .add(io.github.reiko45.reikosfarming.bison.Bison.BISON_ROBE, new ColdWeather.Warmth(4), false)
+                // Felt: a Felt Hat or Slippers 1, Felt Boots 2 (and more for llama, yak or bison felt, like knitwear).
+                .add(io.github.reiko45.reikosfarming.felt.Felting.FELT_HAT, new ColdWeather.Warmth(1), false)
+                .add(io.github.reiko45.reikosfarming.felt.Felting.FELT_SLIPPERS, new ColdWeather.Warmth(1), false)
+                .add(io.github.reiko45.reikosfarming.felt.Felting.FELT_BOOTS, new ColdWeather.Warmth(2), false);
+        // Bread gone moldy in a Mold Jar rots down like bread.
+        compostables.add(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.BLUE_MOLD, new Compostable(0.3F), false);
+        compostables.add(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.WHITE_MOLD, new Compostable(0.3F), false);
         // An Owl Pellet (fur and little bones) rots down well.
         compostables.add(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_PELLET, new Compostable(0.65F), false);
         peppersAndFlowers(compostables);
@@ -406,6 +413,16 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(io.github.reiko45.reikosfarming.dairy.Dairy.GOAT_CHEESE_WHEEL_ITEM.get(), 140);
         item.accept(io.github.reiko45.reikosfarming.dairy.Dairy.AGED_CHEESE_WHEEL_ITEM.get(), 240);
         item.accept(io.github.reiko45.reikosfarming.dairy.Dairy.AGED_GOAT_CHEESE_WHEEL_ITEM.get(), 280);
+        // Soft cheeses whole, fresh or ripe (ripe ones fetch more, blue most), and the molds and the iron that make them.
+        item.accept(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.FRESH_BRIE_ITEM.get(), 100);
+        item.accept(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.FRESH_CAMEMBERT_ITEM.get(), 100);
+        item.accept(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.FRESH_BLUE_CHEESE_ITEM.get(), 100);
+        item.accept(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.BRIE_WHEEL_ITEM.get(), 220);
+        item.accept(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.WHOLE_CAMEMBERT_ITEM.get(), 220);
+        item.accept(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.BLUE_CHEESE_WHEEL_ITEM.get(), 260);
+        item.accept(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.WHITE_MOLD.get(), 100);
+        item.accept(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.BLUE_MOLD.get(), 60);
+        item.accept(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.CHEESE_IRON.get(), 40);
         // Thread, cloth and what's made from it.
         item.accept(Items.STRING, 2);
         item.accept(io.github.reiko45.reikosfarming.silk.Sericulture.SILK_THREAD.get(), 15);
@@ -413,6 +430,10 @@ public final class ModDataMapProvider extends DataMapProvider {
         tag.accept(io.github.reiko45.reikosfarming.textiles.Textiles.CLOTH_TAG, 20);
         item.accept(io.github.reiko45.reikosfarming.silk.Sericulture.SILK_CLOTH.get(), 60);
         tag.accept(io.github.reiko45.reikosfarming.knitting.Knitting.KNITWEAR, 60);
+        // Felt by the piece, felt clothes like knitwear, and a Saddle Pad a little more.
+        tag.accept(io.github.reiko45.reikosfarming.felt.Felting.FELT, 15);
+        tag.accept(io.github.reiko45.reikosfarming.felt.Felting.FELT_GOODS, 60);
+        item.accept(io.github.reiko45.reikosfarming.felt.Felting.SADDLE_PAD.get(), 75);
         tag.accept(io.github.reiko45.reikosfarming.sewing.Sewing.QUILTS, 150);
         item.accept(io.github.reiko45.reikosfarming.denim.Denim.COTTON_LINT.get(), 3);
         item.accept(io.github.reiko45.reikosfarming.denim.Denim.COTTON_THREAD.get(), 3);

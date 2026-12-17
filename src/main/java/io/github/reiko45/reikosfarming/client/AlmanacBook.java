@@ -406,6 +406,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.combine")) + 1, Component.translatable(KEY + "tools.grain_cart"));
         // The Bale Wrapper and Bale Stacker right after the Hay Baler, whose bales they wrap and stack.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hay_baler")) + 1, Component.translatable(KEY + "tools.bale_wrapper"));
+        // Felting right after the Sewing Table, the other way to make things of wool; soft cheeses right after cultured dairy.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.sewing_table")) + 1, Component.translatable(KEY + "tools.felting"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.cultured_dairy")) + 1, Component.translatable(KEY + "tools.soft_cheeses"));
         // Guinea fowl right after quail, the last of the small farm birds; camels right after bison, the last of the big herds.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.quail")) + 1, Component.translatable(KEY + "tools.guinea_fowl"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bison")) + 1, Component.translatable(KEY + "tools.camels"));

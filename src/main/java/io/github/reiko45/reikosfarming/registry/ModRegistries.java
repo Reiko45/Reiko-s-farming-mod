@@ -1024,6 +1024,11 @@ public final class ModRegistries {
         items.add(items.indexOf(FarmTrailers.ITEM) + 1, io.github.reiko45.reikosfarming.tractor.GrainCarts.ITEM);
         // The Bale Wrapper and Bale Stacker, Bale Wrap and the wrapped bales right after the Hay Baler that makes the bales.
         items.addAll(items.indexOf(HayBaling.BALER) + 1, io.github.reiko45.reikosfarming.tractor.BaleWrapping.ITEMS);
+        // The Felting Table right after the Spinning Wheel, and felt and felt goods right after the knitwear.
+        items.addAll(items.indexOf(Knitting.SPINNING_WHEEL_ITEM) + 1, io.github.reiko45.reikosfarming.felt.Felting.BLOCK_ITEMS);
+        items.addAll(items.indexOf(Knitting.SOCKS) + 1, io.github.reiko45.reikosfarming.felt.Felting.GOODS);
+        // Curds, molds and the soft cheeses right after the goat cheese.
+        items.addAll(items.indexOf(Dairy.GOAT_CHEESE) + 1, io.github.reiko45.reikosfarming.softcheese.SoftCheeses.GOODS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1219,6 +1224,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.conveying.Conveying.register(modEventBus);
         io.github.reiko45.reikosfarming.tractor.GrainCarts.register(modEventBus);
         io.github.reiko45.reikosfarming.tractor.BaleWrapping.register(modEventBus);
+        io.github.reiko45.reikosfarming.felt.Felting.register(modEventBus);
+        io.github.reiko45.reikosfarming.softcheese.SoftCheeses.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

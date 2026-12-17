@@ -153,6 +153,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         willowAndWells();
         shellfishAndBuffalo();
         leatherAndStones();
+        feltAndSoftCheeses();
         // The Cotton Gin and the Seed Cleaner drop themselves and what's in them (see their onRemove).
         dropSelf(io.github.reiko45.reikosfarming.denim.Denim.COTTON_GIN.get());
         dropSelf(io.github.reiko45.reikosfarming.seedgrade.SeedGrading.SEED_CLEANER.get());
@@ -822,6 +823,37 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
      * The Tanning Rack and Tanning Vat drop themselves and what's in them (see their onRemove), as a Hide Rug does itself. Field
      * stones drop one Field Stone for each stone; the fieldstone blocks drop themselves, a double slab two.
      */
+    /**
+     * The Felting Table and the Mold Jar drop themselves, and what's on or in them (see their onRemove). A fresh soft cheese keeps
+     * how far it has ripened and whether it was pierced; a ripe one drops itself whole, or the wedges left once it's cut.
+     */
+    private void feltAndSoftCheeses() {
+        dropSelf(io.github.reiko45.reikosfarming.felt.Felting.FELTING_TABLE.get());
+        dropSelf(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.MOLD_JAR.get());
+        for (var holder : io.github.reiko45.reikosfarming.softcheese.SoftCheeses.FRESH) {
+            Block fresh = holder.get();
+            add(fresh, LootTable.lootTable().withPool(applyExplosionCondition(fresh, LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1.0F))
+                    .add(LootItem.lootTableItem(fresh)
+                            .apply(CopyBlockState.copyState(fresh)
+                                    .copy(io.github.reiko45.reikosfarming.softcheese.SoftCheeseBlock.AGE)
+                                    .copy(io.github.reiko45.reikosfarming.softcheese.SoftCheeseBlock.PIERCED))))));
+        }
+        for (var holder : io.github.reiko45.reikosfarming.softcheese.SoftCheeses.RIPE) {
+            var ripe = holder.get();
+            LootPool.Builder pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F));
+            for (int cut = 0; cut < AgedCheeseWheelBlock.SLICES; cut++) {
+                LootItemCondition.Builder wasCut = LootItemBlockStatePropertyCondition.hasBlockStateProperties(ripe)
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(AgedCheeseWheelBlock.CUT, cut));
+                pool.add(cut == 0 ? LootItem.lootTableItem(ripe).when(wasCut)
+                        : LootItem.lootTableItem(ripe.slice())
+                                .apply(SetItemCountFunction.setCount(ConstantValue.exactly(AgedCheeseWheelBlock.SLICES - cut)))
+                                .when(wasCut));
+            }
+            add(ripe, LootTable.lootTable().withPool(applyExplosionCondition(ripe, pool)));
+        }
+    }
+
     private void leatherAndStones() {
         dropSelf(io.github.reiko45.reikosfarming.leather.Tanning.TANNING_RACK.get());
         dropSelf(io.github.reiko45.reikosfarming.leather.Tanning.TANNING_VAT.get());

@@ -63,6 +63,12 @@
     "reikosfarming:chai_blend",
     "reikosfarming:earl_grey_blend",
     "reikosfarming:garden_blend",
-    "reikosfarming:bedtime_blend"
+    "reikosfarming:bedtime_blend",
+    "reikosfarming:fresh_brie",
+    "reikosfarming:fresh_camembert",
+    "reikosfarming:fresh_blue_cheese",
+    "reikosfarming:brie_wheel",
+    "reikosfarming:whole_camembert",
+    "reikosfarming:blue_cheese_wheel"
   ]
 }

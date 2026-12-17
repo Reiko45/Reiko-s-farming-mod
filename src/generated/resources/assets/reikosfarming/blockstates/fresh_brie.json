@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0,pierced=false": {
+      "model": "reikosfarming:block/fresh_brie_stage0"
+    },
+    "age=0,pierced=true": {
+      "model": "reikosfarming:block/fresh_brie_stage0"
+    },
+    "age=1,pierced=false": {
+      "model": "reikosfarming:block/fresh_brie_stage1"
+    },
+    "age=1,pierced=true": {
+      "model": "reikosfarming:block/fresh_brie_stage1"
+    },
+    "age=2,pierced=false": {
+      "model": "reikosfarming:block/fresh_brie_stage2"
+    },
+    "age=2,pierced=true": {
+      "model": "reikosfarming:block/fresh_brie_stage2"
+    },
+    "age=3,pierced=false": {
+      "model": "reikosfarming:block/fresh_brie_stage3"
+    },
+    "age=3,pierced=true": {
+      "model": "reikosfarming:block/fresh_brie_stage3"
+    }
+  }
+}
