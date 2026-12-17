@@ -18,7 +18,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Right-click farmland with both hands empty to see what's in the soil: the last crop harvested
- * there and how many times in a row, the fertilizer in it, and its Vermicompost.
+ * there and how many times in a row, the fertilizer in it, its Vermicompost and Mulch, and whether it's
+ * harrowed to a fine seedbed.
  */
 public final class SoilReport {
     private SoilReport() {
@@ -70,6 +71,9 @@ public final class SoilReport {
         }
         if (memory.mulch() > 0) {
             parts.add(Component.translatable("soil.reikosfarming.mulched", memory.mulch()));
+        }
+        if (memory.seedbed() > 0) {
+            parts.add(Component.translatable("soil.reikosfarming.seedbed"));
         }
         if (parts.isEmpty()) {
             return Component.translatable("soil.reikosfarming.plain");

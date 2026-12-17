@@ -1057,6 +1057,9 @@ public final class ModRegistries {
         items.addAll(items.indexOf(guineaEggs.get(guineaEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.peafowl.Peafowl.SPAWN_EGGS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.ratite.Ratites.FEATHER_DUSTER) + 1,
                 io.github.reiko45.reikosfarming.peafowl.Peafowl.GOODS);
+        // The Horse Harrow and Horse Seeder right after the plough: what follows it over the field.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.plough.HorsePloughs.ITEM) + 1,
+                List.of(io.github.reiko45.reikosfarming.plough.HorseHarrows.ITEM, io.github.reiko45.reikosfarming.plough.HorseSeeders.ITEM));
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }

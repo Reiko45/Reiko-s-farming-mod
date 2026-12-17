@@ -85,7 +85,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       crowding ({@code animalCrowdLimit} or more animals pressed round it), being hurt, and sickness.</li>
  *   <li><b>Paddocks.</b> In a paddock behind a Pasture Gate ({@link RotationalGrazing}), fresh pasture cheers an animal up
  *       and grass grazed bare sours its mood. An animal hitched to a Mill Sweep, or a buffalo or horse pulling a plough with
- *       its share in the ground, gets hungry twice as fast.</li>
+ *       its share in the ground (or a horse dragging a harrow), gets hungry twice as fast.</li>
  *   <li><b>Sickness.</b> An unhappy animal may fall sick ({@code animalSicknessChance} each check): half as likely on fresh
  *       pasture, and twice as likely (content or not) with worms from grazing one paddock too long. A sick animal
  *       sneezes, moves slowly, and gives nothing: no eggs, no milk, and its wool doesn't grow back. It gets better on its
@@ -443,8 +443,8 @@ public final class AnimalCare {
 
         float drain = CareState.MAX * CHECK_INTERVAL / Math.max(1, Config.ANIMAL_HUNGER_TIME.get());
         if (MillSweeps.isHitched(animal) || WaterBuffaloes.isPloughing(animal)
-                || io.github.reiko45.reikosfarming.plough.HorsePloughs.isPloughing(animal)) {
-            drain *= MillSweepBlockEntity.HUNGER_RATE; // hard work, walking a Mill Sweep round or pulling a plough
+                || io.github.reiko45.reikosfarming.plough.HorseImplements.isHardAtWork(animal)) {
+            drain *= MillSweepBlockEntity.HUNGER_RATE; // hard work, walking a Mill Sweep round or pulling a plough or harrow
         }
         state.setFullness(state.fullness - drain + (isGrazing(animal) ? GRAZE * Breeds.grazing(animal) : 0.0F));
 
