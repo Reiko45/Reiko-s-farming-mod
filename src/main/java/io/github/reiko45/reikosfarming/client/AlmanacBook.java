@@ -394,6 +394,8 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seed_maker")) + 1, Component.translatable(KEY + "tools.seed_cleaner"));
         // The Hedge Cutter right after hedgerows, the hedges it trims.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgerows")) + 1, Component.translatable(KEY + "tools.hedge_cutter"));
+        // The Grain Auger and Conveyor Belt right after the Silo, which they fill and empty.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.silo")) + 1, Component.translatable(KEY + "tools.grain_auger"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

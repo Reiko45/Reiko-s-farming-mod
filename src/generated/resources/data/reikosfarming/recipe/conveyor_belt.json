@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "L": {
+      "tag": "c:leathers"
+    },
+    "S": {
+      "item": "reikosfarming:mill_shaft"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "ISI"
+  ],
+  "result": {
+    "count": 6,
+    "id": "reikosfarming:conveyor_belt"
+  }
+}

@@ -994,6 +994,8 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.gamefence.GameFences.ITEMS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.gamefence.GameFences.GAME_FENCE_GATE_ITEM) + 1,
                 io.github.reiko45.reikosfarming.deer.Deer.BLOCK_ITEMS);
+        // The Grain Auger and Conveyor Belt right after the Silo, which they fill and empty.
+        items.addAll(items.indexOf(Livestock.SILO_ITEM) + 1, io.github.reiko45.reikosfarming.conveying.Conveying.ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1181,6 +1183,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.gamefence.GameFences.register();
         io.github.reiko45.reikosfarming.ratite.Ratites.register(modEventBus);
         io.github.reiko45.reikosfarming.deer.Deer.register(modEventBus);
+        io.github.reiko45.reikosfarming.conveying.Conveying.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

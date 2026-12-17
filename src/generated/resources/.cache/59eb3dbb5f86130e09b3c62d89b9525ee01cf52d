@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-16T01:27:55.32970398	Loot Tables
+// 1.21.1	2026-12-17T00:23:58.184093771	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -90,6 +90,7 @@ dbd6138c9634a43a92c0db1640e6ba7417ebf731 data/reikosfarming/loot_table/blocks/cl
 05cb358dc853e643b9541b32387b52bc4ed31e8d data/reikosfarming/loot_table/blocks/compost_bin.json
 d4d2e8bb96dfd9a4ec4bcc8f8a056b6205388682 data/reikosfarming/loot_table/blocks/compost_tea_brewer.json
 9435ec5deb6fd4dfdc700a102c2c0755a3ad7c3d data/reikosfarming/loot_table/blocks/compost_toilet.json
+150093044cc0a1c7447b242dff3df778d61d852b data/reikosfarming/loot_table/blocks/conveyor_belt.json
 a4e3d0959c229ceeacd33431f2463470a4625e78 data/reikosfarming/loot_table/blocks/copper_still.json
 6ac3e5f3a736e029d1df68b89f8e8b6db9ee9666 data/reikosfarming/loot_table/blocks/corn_crib.json
 b74bcfba6356bdb8ff58e8bd54a336aaad649d7e data/reikosfarming/loot_table/blocks/corn_crop.json
@@ -159,6 +160,7 @@ a8387aaf3438f8f2e5bc411a4b19d33e96f37e10 data/reikosfarming/loot_table/blocks/gh
 75b651d30398bcc8e4642504d83fd77d082431dc data/reikosfarming/loot_table/blocks/gingerbread_house.json
 e87dcc06d5b3c1908900581c2f92bd848867fb12 data/reikosfarming/loot_table/blocks/glowroot_crop.json
 3385d02da7eebaf525d60416e8b4e512ec83fd4b data/reikosfarming/loot_table/blocks/goat_cheese_wheel.json
+761b02672bcc4b67c039bd364683e310d569edac data/reikosfarming/loot_table/blocks/grain_auger.json
 7c7c868e9b4fa767a934fdbe09989df9e984a8a2 data/reikosfarming/loot_table/blocks/grain_mill.json
 050a01adb8a72a47b0ba820d60f5afbf6550baf3 data/reikosfarming/loot_table/blocks/grape_trellis.json
 6f92b21bfb91d0357cfd9841c9f8f379da6e42b9 data/reikosfarming/loot_table/blocks/greenhouse_controller.json

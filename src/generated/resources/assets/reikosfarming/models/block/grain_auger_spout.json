@@ -1,0 +1,71 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "east": {
+          "texture": "#tube"
+        },
+        "north": {
+          "texture": "#tube"
+        },
+        "south": {
+          "texture": "#tube"
+        },
+        "west": {
+          "texture": "#tube"
+        }
+      },
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        12,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#funnel"
+        },
+        "east": {
+          "texture": "#funnel"
+        },
+        "north": {
+          "texture": "#funnel"
+        },
+        "south": {
+          "texture": "#funnel"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#end"
+        },
+        "west": {
+          "texture": "#funnel"
+        }
+      },
+      "from": [
+        3,
+        12,
+        3
+      ],
+      "to": [
+        13,
+        16,
+        13
+      ]
+    }
+  ],
+  "textures": {
+    "end": "reikosfarming:block/grain_auger_end",
+    "funnel": "reikosfarming:block/grain_auger_funnel",
+    "mouth": "reikosfarming:block/grain_auger_mouth",
+    "particle": "reikosfarming:block/grain_auger_tube",
+    "tube": "reikosfarming:block/grain_auger_tube"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "variants": {
+    "facing=down,intake=false,spout=false": {
+      "model": "reikosfarming:block/grain_auger",
+      "x": 180
+    },
+    "facing=down,intake=false,spout=true": {
+      "model": "reikosfarming:block/grain_auger_spout",
+      "x": 180
+    },
+    "facing=down,intake=true,spout=false": {
+      "model": "reikosfarming:block/grain_auger_intake",
+      "x": 180
+    },
+    "facing=down,intake=true,spout=true": {
+      "model": "reikosfarming:block/grain_auger_intake_spout",
+      "x": 180
+    },
+    "facing=east,intake=false,spout=false": {
+      "model": "reikosfarming:block/grain_auger",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,intake=false,spout=true": {
+      "model": "reikosfarming:block/grain_auger_spout",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,intake=true,spout=false": {
+      "model": "reikosfarming:block/grain_auger_intake",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,intake=true,spout=true": {
+      "model": "reikosfarming:block/grain_auger_intake_spout",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,intake=false,spout=false": {
+      "model": "reikosfarming:block/grain_auger",
+      "x": 90
+    },
+    "facing=north,intake=false,spout=true": {
+      "model": "reikosfarming:block/grain_auger_spout",
+      "x": 90
+    },
+    "facing=north,intake=true,spout=false": {
+      "model": "reikosfarming:block/grain_auger_intake",
+      "x": 90
+    },
+    "facing=north,intake=true,spout=true": {
+      "model": "reikosfarming:block/grain_auger_intake_spout",
+      "x": 90
+    },
+    "facing=south,intake=false,spout=false": {
+      "model": "reikosfarming:block/grain_auger",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,intake=false,spout=true": {
+      "model": "reikosfarming:block/grain_auger_spout",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,intake=true,spout=false": {
+      "model": "reikosfarming:block/grain_auger_intake",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,intake=true,spout=true": {
+      "model": "reikosfarming:block/grain_auger_intake_spout",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,intake=false,spout=false": {
+      "model": "reikosfarming:block/grain_auger"
+    },
+    "facing=up,intake=false,spout=true": {
+      "model": "reikosfarming:block/grain_auger_spout"
+    },
+    "facing=up,intake=true,spout=false": {
+      "model": "reikosfarming:block/grain_auger_intake"
+    },
+    "facing=up,intake=true,spout=true": {
+      "model": "reikosfarming:block/grain_auger_intake_spout"
+    },
+    "facing=west,intake=false,spout=false": {
+      "model": "reikosfarming:block/grain_auger",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,intake=false,spout=true": {
+      "model": "reikosfarming:block/grain_auger_spout",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,intake=true,spout=false": {
+      "model": "reikosfarming:block/grain_auger_intake",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,intake=true,spout=true": {
+      "model": "reikosfarming:block/grain_auger_intake_spout",
+      "x": 90,
+      "y": 270
+    }
+  }
+}
