@@ -120,6 +120,9 @@
     "reikosfarming:beet_syrup": {
       "price": 6
     },
+    "reikosfarming:bison_wool": {
+      "price": 14
+    },
     "reikosfarming:blue_egg": {
       "price": 10
     },
@@ -173,6 +176,9 @@
     },
     "reikosfarming:ostrich_plume": {
       "price": 12
+    },
+    "reikosfarming:owl_pellet": {
+      "price": 3
     },
     "reikosfarming:oyster": {
       "price": 6

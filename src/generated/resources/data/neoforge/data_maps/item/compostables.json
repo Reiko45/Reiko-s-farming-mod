@@ -420,6 +420,9 @@
     "reikosfarming:orange_seedling": {
       "chance": 0.3
     },
+    "reikosfarming:owl_pellet": {
+      "chance": 0.65
+    },
     "reikosfarming:oyster_mushroom": {
       "chance": 0.65
     },

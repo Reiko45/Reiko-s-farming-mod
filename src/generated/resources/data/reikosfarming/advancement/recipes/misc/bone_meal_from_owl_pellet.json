@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_owl_pellet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:owl_pellet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:bone_meal_from_owl_pellet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_owl_pellet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:bone_meal_from_owl_pellet"
+    ]
+  }
+}

@@ -43,7 +43,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *
  * <ol>
  *   <li>A cow, mooshroom, horse, donkey, mule, llama or goat (the {@code reikosfarming:hide_animals} entity tag) gives a
- *       {@link #RAW_HIDE Raw Hide} instead of its leather (config {@code rawHides}).</li>
+ *       {@link #RAW_HIDE Raw Hide} instead of its leather (config {@code rawHides}); a bison gives two.</li>
  *   <li>Lace it into a {@link TanningRackBlock Tanning Rack} and scrape it clean with a {@link #FLESHING_KNIFE Fleshing Knife}:
  *       a {@link #SCRAPED_HIDE Scraped Hide}.</li>
  *   <li>Soak it in a {@link TanningVatBlock Tanning Vat} of lime water (water and Garden Lime or Wood Ash) and the hair comes
@@ -115,6 +115,8 @@ public final class Tanning {
 
     /** Animals that give a Raw Hide instead of their leather. */
     public static final TagKey<EntityType<?>> HIDE_ANIMALS = TagKey.create(Registries.ENTITY_TYPE, ReikosFarming.id("hide_animals"));
+    /** Animals among those so big their hide makes two Raw Hides: bison. */
+    public static final TagKey<EntityType<?>> BIG_HIDE_ANIMALS = TagKey.create(Registries.ENTITY_TYPE, ReikosFarming.id("big_hide_animals"));
     /** Logs whose bark comes off as Tanbark when an axe strips them: oak, dark oak, spruce, birch, acacia and mangrove. */
     public static final TagKey<Block> TANBARK_LOGS = BlockTags.create(ReikosFarming.id("tanbark_logs"));
     /** What turns a Tanning Vat's water into lime water, to take the hair off a hide: Garden Lime and Wood Ash. */
@@ -154,8 +156,8 @@ public final class Tanning {
     // --- Raw hides
 
     /**
-     * A grown animal with a hide ({@link #HIDE_ANIMALS}) gives one Raw Hide when it dies, and none of the leather it would have
-     * given. A young one gives neither.
+     * A grown animal with a hide ({@link #HIDE_ANIMALS}) gives one Raw Hide when it dies (two from a big one, in
+     * {@link #BIG_HIDE_ANIMALS}), and none of the leather it would have given. A young one gives neither.
      */
     public static void onLivingDrops(LivingDropsEvent event) {
         LivingEntity animal = event.getEntity();
@@ -166,7 +168,8 @@ public final class Tanning {
         if (animal.isBaby() || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
             return;
         }
-        ItemEntity hide = new ItemEntity(level, animal.getX(), animal.getY(), animal.getZ(), new ItemStack(RAW_HIDE.get()));
+        int hides = animal.getType().is(BIG_HIDE_ANIMALS) ? 2 : 1;
+        ItemEntity hide = new ItemEntity(level, animal.getX(), animal.getY(), animal.getZ(), new ItemStack(RAW_HIDE.get(), hides));
         hide.setDefaultPickUpDelay();
         event.getDrops().add(hide);
     }

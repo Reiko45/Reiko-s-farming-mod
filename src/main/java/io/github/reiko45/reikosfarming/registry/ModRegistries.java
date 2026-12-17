@@ -1004,6 +1004,14 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.yak.Yaks.YAK_FIBER);
         var teas = io.github.reiko45.reikosfarming.teahouse.TeaHouse.TEAS;
         items.addAll(items.indexOf(teas.get(teas.size() - 1)) + 1, io.github.reiko45.reikosfarming.yak.Yaks.TEA_THINGS);
+        // The bison's spawn egg right after the yak's, and its meat, wool and robe right after the fallow deer's goods; the barn
+        // owl's spawn egg right after the mouse's, and the Owl Box and its pellets right after the Cat Basket.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.yak.Yaks.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.bison.Bison.SPAWN_EGGS);
+        var deerGoods = io.github.reiko45.reikosfarming.deer.Deer.GOODS;
+        items.addAll(items.indexOf(deerGoods.get(deerGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.bison.Bison.GOODS);
+        items.addAll(items.indexOf(Mice.SPAWN_EGG) + 1, io.github.reiko45.reikosfarming.owl.BarnOwls.SPAWN_EGGS);
+        items.addAll(items.indexOf(BarnCats.CAT_BASKET_ITEM) + 1, io.github.reiko45.reikosfarming.owl.BarnOwls.ITEMS);
         // The Grain Auger and Conveyor Belt right after the Silo, which they fill and empty.
         items.addAll(items.indexOf(Livestock.SILO_ITEM) + 1, io.github.reiko45.reikosfarming.conveying.Conveying.ITEMS);
         // The Grain Cart right after the Farm Trailer, the other cart the tractor tows.
@@ -1196,6 +1204,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.ratite.Ratites.register(modEventBus);
         io.github.reiko45.reikosfarming.deer.Deer.register(modEventBus);
         io.github.reiko45.reikosfarming.yak.Yaks.register(modEventBus);
+        io.github.reiko45.reikosfarming.bison.Bison.register(modEventBus);
+        io.github.reiko45.reikosfarming.owl.BarnOwls.register(modEventBus);
         io.github.reiko45.reikosfarming.conveying.Conveying.register(modEventBus);
         io.github.reiko45.reikosfarming.tractor.GrainCarts.register(modEventBus);
         BLOCKS.register(modEventBus);

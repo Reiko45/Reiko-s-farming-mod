@@ -8,6 +8,12 @@
       }
     },
     {
+      "model": "reikosfarming:item/knit_cap_bison",
+      "predicate": {
+        "reikosfarming:yarn": 0.625
+      }
+    },
+    {
       "model": "reikosfarming:item/knit_cap_yak",
       "predicate": {
         "reikosfarming:yarn": 0.75

@@ -220,5 +220,24 @@
     "sounds": [
       "reikosfarming:entity/fallow_deer/death"
     ]
+  },
+  "entity.barn_owl.screech": {
+    "subtitle": "subtitles.reikosfarming.entity.barn_owl.screech",
+    "sounds": [
+      "reikosfarming:entity/barn_owl/screech1",
+      "reikosfarming:entity/barn_owl/screech2"
+    ]
+  },
+  "entity.barn_owl.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.barn_owl.hurt",
+    "sounds": [
+      "reikosfarming:entity/barn_owl/hurt"
+    ]
+  },
+  "entity.barn_owl.death": {
+    "subtitle": "subtitles.reikosfarming.entity.barn_owl.death",
+    "sounds": [
+      "reikosfarming:entity/barn_owl/death"
+    ]
   }
 }

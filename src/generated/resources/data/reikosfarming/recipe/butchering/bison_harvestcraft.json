@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pamhc2foodcore"
+    }
+  ],
+  "type": "reikosfarming:butchering",
+  "cuts": [
+    {
+      "item": {
+        "count": 1,
+        "id": "reikosfarming:raw_ribeye"
+      }
+    },
+    {
+      "item": {
+        "count": 1,
+        "id": "reikosfarming:raw_ribs"
+      }
+    },
+    {
+      "item": {
+        "count": 2,
+        "id": "pamhc2foodcore:groundbeefitem"
+      }
+    }
+  ],
+  "ingredient": {
+    "item": "reikosfarming:raw_bison"
+  }
+}

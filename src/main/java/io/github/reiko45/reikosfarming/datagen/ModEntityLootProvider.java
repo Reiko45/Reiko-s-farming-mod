@@ -141,6 +141,24 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
                                 .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
                                 .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        // A bison drops leather (two Raw Hides, when grown: see Tanning) and plenty of meat, cooked if it died on fire. Its wool
+        // comes only from the shears, or as it moults.
+        add(io.github.reiko45.reikosfarming.bison.Bison.ENTITY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.LEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.bison.Bison.RAW_BISON.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 4.0F)))
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        // A barn owl drops a feather or two.
+        add(io.github.reiko45.reikosfarming.owl.BarnOwls.ENTITY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.FEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         // A mouse drops nothing.
         add(Mice.ENTITY.get(), LootTable.lootTable());
         // A grown carp or trout drops its meat (cooked, if it died on fire) and now and then a bit of bone meal, like cod and
@@ -165,7 +183,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get(), io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get(),
                 FishFarming.CARP.get(), FishFarming.TROUT.get(), io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.ENTITY.get(),
                 io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH.get(), io.github.reiko45.reikosfarming.ratite.Ratites.EMU.get(),
-                io.github.reiko45.reikosfarming.deer.Deer.ENTITY.get(), io.github.reiko45.reikosfarming.yak.Yaks.ENTITY.get());
+                io.github.reiko45.reikosfarming.deer.Deer.ENTITY.get(), io.github.reiko45.reikosfarming.yak.Yaks.ENTITY.get(),
+                io.github.reiko45.reikosfarming.bison.Bison.ENTITY.get(), io.github.reiko45.reikosfarming.owl.BarnOwls.ENTITY.get());
     }
 
     /** Golems are "misc" mobs, which vanilla expects to have no loot table unless it knows them. */

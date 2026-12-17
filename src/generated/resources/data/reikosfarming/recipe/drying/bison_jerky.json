@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:drying",
+  "category": "food",
+  "cookingtime": 3600,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "reikosfarming:raw_bison"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:bison_jerky"
+  }
+}

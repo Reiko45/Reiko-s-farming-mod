@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "wool_from_bison_wool",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:bison_wool",
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:bison_wool",
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:bison_wool",
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:bison_wool",
+      "strict": true
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:brown_wool"
+  }
+}

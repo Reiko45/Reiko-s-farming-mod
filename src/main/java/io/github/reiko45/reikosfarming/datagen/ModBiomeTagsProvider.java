@@ -51,6 +51,8 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // Yaks roam the high, cold mountains: snowy slopes, groves and windswept hills.
         tag(io.github.reiko45.reikosfarming.yak.Yaks.SPAWNS_IN).add(Biomes.SNOWY_SLOPES, Biomes.GROVE, Biomes.WINDSWEPT_HILLS,
                 Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST);
+        // Bison roam the open plains, the snowy plains too: their thick winter coats keep out the cold.
+        tag(io.github.reiko45.reikosfarming.bison.Bison.SPAWNS_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SNOWY_PLAINS);
         // Shellfish grow in salt water: the sea, beaches and shores, and mangroves. Oysters like it warm, mussels cold.
         tag(io.github.reiko45.reikosfarming.shellfish.Shellfish.SALT_WATER).addTag(BiomeTags.IS_OCEAN).addTag(BiomeTags.IS_BEACH)
                 .add(Biomes.MANGROVE_SWAMP, Biomes.STONY_SHORE);

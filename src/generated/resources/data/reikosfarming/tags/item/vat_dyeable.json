@@ -7,6 +7,7 @@
     "reikosfarming:llama_fiber",
     "#reikosfarming:yarn",
     "reikosfarming:cotton_thread",
-    "reikosfarming:yak_fiber"
+    "reikosfarming:yak_fiber",
+    "reikosfarming:bison_wool"
   ]
 }
