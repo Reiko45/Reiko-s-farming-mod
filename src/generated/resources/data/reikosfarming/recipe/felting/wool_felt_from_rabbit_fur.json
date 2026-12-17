@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:felting",
+  "count": 2,
+  "ingredient": {
+    "item": "reikosfarming:rabbit_fur"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:wool_felt"
+  }
+}

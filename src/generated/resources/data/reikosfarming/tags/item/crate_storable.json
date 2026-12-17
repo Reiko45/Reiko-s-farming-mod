@@ -182,6 +182,7 @@
     "reikosfarming:seed_screenings",
     "reikosfarming:yak_fiber",
     "reikosfarming:bison_wool",
+    "#reikosfarming:felt",
     "reikosfarming:camel_hair"
   ]
 }

@@ -233,6 +233,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         RatiteDeerData.recipes(output);
         YakData.recipes(output);
         BisonOwlData.recipes(output);
+        FeltCheeseData.recipes(output);
         GuineaCamelData.recipes(output);
         AugerConveyorData.recipes(output);
         // A curved blade on a stick. Unlocked in the recipe book once you have the material.

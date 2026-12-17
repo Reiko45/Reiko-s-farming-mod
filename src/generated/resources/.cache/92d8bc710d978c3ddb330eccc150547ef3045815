@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-17T13:33:57.87662249	Tags for minecraft:entity_type mod id reikosfarming
+// 1.21.1	2026-12-17T14:29:15.678447243	Tags for minecraft:entity_type mod id reikosfarming
 780737d3d152fe369b8a2d77163152e05ad4703d data/minecraft/tags/entity_type/aquatic.json
 780737d3d152fe369b8a2d77163152e05ad4703d data/minecraft/tags/entity_type/axolotl_hunt_targets.json
 f61915cce7f23dd2f82c6974a1b2f27118725326 data/reikocars/tags/entity_type/livestock.json
@@ -24,6 +24,7 @@ e03ee603a7e10e89bfe77bf25772be5c4775b76f data/reikosfarming/tags/entity_type/mak
 a6d0022c1a23c8f25cc16207e40d27f9e34e8eb6 data/reikosfarming/tags/entity_type/mill_walkers.json
 3e68428e4d4e6e189df7c4d5b4fe4344328d3b09 data/reikosfarming/tags/entity_type/pack_animals.json
 5f7f23e0d43442d978b418a2997d2f812ceab1fc data/reikosfarming/tags/entity_type/pond_fish.json
+113fcf0aefa526f67eaf6f17722d13ae48d538fa data/reikosfarming/tags/entity_type/saddle_pad_animals.json
 6b252b1b4d4ac88011a76dac9e99e41fd9c74dfd data/reikosfarming/tags/entity_type/shearing_station_shears.json
 113fcf0aefa526f67eaf6f17722d13ae48d538fa data/reikosfarming/tags/entity_type/shoeable.json
 113fcf0aefa526f67eaf6f17722d13ae48d538fa data/reikosfarming/tags/entity_type/stabled.json

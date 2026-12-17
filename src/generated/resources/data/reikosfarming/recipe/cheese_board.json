@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:brie"
+    },
+    {
+      "item": "reikosfarming:camembert"
+    },
+    {
+      "item": "reikosfarming:blue_cheese"
+    },
+    {
+      "tag": "c:foods/bread"
+    },
+    {
+      "tag": "minecraft:wooden_slabs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:cheese_board"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,wet=false": {
+      "model": "reikosfarming:block/felting_table",
+      "y": 90
+    },
+    "facing=east,wet=true": {
+      "model": "reikosfarming:block/felting_table_wet",
+      "y": 90
+    },
+    "facing=north,wet=false": {
+      "model": "reikosfarming:block/felting_table"
+    },
+    "facing=north,wet=true": {
+      "model": "reikosfarming:block/felting_table_wet"
+    },
+    "facing=south,wet=false": {
+      "model": "reikosfarming:block/felting_table",
+      "y": 180
+    },
+    "facing=south,wet=true": {
+      "model": "reikosfarming:block/felting_table_wet",
+      "y": 180
+    },
+    "facing=west,wet=false": {
+      "model": "reikosfarming:block/felting_table",
+      "y": 270
+    },
+    "facing=west,wet=true": {
+      "model": "reikosfarming:block/felting_table_wet",
+      "y": 270
+    }
+  }
+}

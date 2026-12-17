@@ -144,6 +144,26 @@ public class CheeseKettleBlockEntity extends BlockEntity {
         return mozzarella;
     }
 
+    /**
+     * Ladles a bowlful of the curds out instead of stretching them: a Cheese Curds for each Mozzarella they'd have made, and the
+     * last bowl empties the kettle. Returns whether there were curds to ladle.
+     */
+    public boolean ladle() {
+        if (!curds || balls <= 0) {
+            return false;
+        }
+        balls--;
+        if (balls <= 0) {
+            buckets = 0;
+            soured = false;
+            warmed = 0;
+            curds = false;
+            stretches = 0;
+        }
+        changed();
+        return true;
+    }
+
     /** What the kettle's doing, for a right-click that has nothing else to do. */
     public Component status() {
         if (buckets == 0) {

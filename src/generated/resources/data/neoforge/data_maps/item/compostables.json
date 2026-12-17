@@ -51,6 +51,9 @@
     "reikosfarming:blackthorn_whip": {
       "chance": 0.3
     },
+    "reikosfarming:blue_mold": {
+      "chance": 0.3
+    },
     "reikosfarming:bottle_gourd": {
       "chance": 0.65
     },
@@ -637,6 +640,9 @@
       "chance": 0.3
     },
     "reikosfarming:wheat_malt": {
+      "chance": 0.3
+    },
+    "reikosfarming:white_mold": {
       "chance": 0.3
     },
     "reikosfarming:willow_cutting": {

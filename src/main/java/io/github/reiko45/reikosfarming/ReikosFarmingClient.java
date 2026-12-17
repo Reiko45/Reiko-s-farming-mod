@@ -335,6 +335,8 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.CandyDecorClient.register(modEventBus);
         // What's heaped in a Wicker Basket, a Windpump's wheel, a Water Trough's water, and how fresh an egg is.
         io.github.reiko45.reikosfarming.client.WillowWellClient.register(modEventBus);
+        // What's on a Felting Table and its rolling pin, felt goods in their colour, and Saddle Pads on horses.
+        io.github.reiko45.reikosfarming.client.FeltingClient.register(modEventBus);
 
         // The name of the horse that lives at a Horse Stall, on its name plate.
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->

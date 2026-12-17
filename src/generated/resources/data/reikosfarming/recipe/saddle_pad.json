@@ -1,0 +1,17 @@
+{
+  "type": "reikosfarming:feltwork",
+  "category": "equipment",
+  "key": {
+    "F": {
+      "tag": "reikosfarming:felt"
+    }
+  },
+  "pattern": [
+    "FFF",
+    "F F"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:saddle_pad"
+  }
+}

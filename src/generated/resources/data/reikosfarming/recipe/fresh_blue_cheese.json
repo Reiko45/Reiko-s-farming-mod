@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:cheese_curds"
+    },
+    {
+      "item": "reikosfarming:cheese_curds"
+    },
+    {
+      "item": "reikosfarming:blue_mold"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:fresh_blue_cheese"
+  }
+}

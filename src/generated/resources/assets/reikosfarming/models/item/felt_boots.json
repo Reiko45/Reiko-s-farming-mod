@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reikosfarming:item/felt_boots",
+    "layer1": "reikosfarming:item/felt_boots_overlay"
+  }
+}
