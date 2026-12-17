@@ -1032,6 +1032,16 @@ public final class ModRegistries {
         // The Curing Rack right after the Cellar Shelf, and the hams and sausages right after the Butchery Block's meat.
         items.addAll(items.indexOf(RootCellars.SHELF_ITEM) + 1, io.github.reiko45.reikosfarming.curing.Curing.BLOCK_ITEMS);
         items.addAll(items.indexOf(Butchery.SMOKED_SAUSAGE) + 1, io.github.reiko45.reikosfarming.curing.Curing.GOODS);
+        // The reindeer's spawn egg right after the camel's place among the animals (the bison's), its milk and cheese right after
+        // camel milk, its antlers right after the fallow deer's, and the Reindeer Sled and Sleigh Bells right after the Farm Wagon.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.bison.Bison.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.reindeer.Reindeer.SPAWN_EGGS);
+        var camelDairy = io.github.reiko45.reikosfarming.camel.Camels.DAIRY;
+        items.addAll(items.indexOf(camelDairy.get(camelDairy.size() - 1)) + 1, io.github.reiko45.reikosfarming.reindeer.Reindeer.DAIRY);
+        items.add(items.indexOf(io.github.reiko45.reikosfarming.deer.Deer.SHED_ANTLER) + 1,
+                io.github.reiko45.reikosfarming.reindeer.Reindeer.REINDEER_ANTLER);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.wagon.FarmWagons.ITEM) + 1,
+                io.github.reiko45.reikosfarming.reindeer.Reindeer.SLEDDING);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1220,6 +1230,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.ratite.Ratites.register(modEventBus);
         io.github.reiko45.reikosfarming.deer.Deer.register(modEventBus);
         io.github.reiko45.reikosfarming.yak.Yaks.register(modEventBus);
+        io.github.reiko45.reikosfarming.reindeer.Reindeer.register(modEventBus);
         io.github.reiko45.reikosfarming.bison.Bison.register(modEventBus);
         io.github.reiko45.reikosfarming.owl.BarnOwls.register(modEventBus);
         io.github.reiko45.reikosfarming.guinea.GuineaFowl.register(modEventBus);

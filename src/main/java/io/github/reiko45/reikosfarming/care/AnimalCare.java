@@ -80,7 +80,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       Feeding Trough is a meal, and its own food by hand a snack. A trough feeds any animal that isn't well fed.</li>
  *   <li><b>Mood</b> drifts towards how its life is going: up for being well fed, brushed with a Grooming Brush today
  *       and fed a treat today (a meal or snack from someone, or bugs for a duck), a drink from a Water Trough today,
- *       for ducks a swim today, for water buffalo a wallow today, for yaks cold air (where it's cold enough to snow), for
+ *       for ducks a swim today, for water buffalo a wallow today, for yaks and reindeer cold air (where it's cold enough to snow), for
  *       rabbits a Rabbit Hutch to live at, and for horses a Horse Stall; down for hunger, a yak's being somewhere hot,
  *       crowding ({@code animalCrowdLimit} or more animals pressed round it), being hurt, and sickness.</li>
  *   <li><b>Paddocks.</b> In a paddock behind a Pasture Gate ({@link RotationalGrazing}), fresh pasture cheers an animal up
@@ -496,8 +496,8 @@ public final class AnimalCare {
         if (animal instanceof WaterBuffaloEntity buffalo) {
             target += buffalo.hadAWallowToday() ? MOOD_SWIM : MOOD_NO_SWIM;
         }
-        if (animal instanceof YakEntity) {
-            // A yak is happiest where it's cold enough to snow, and sulks in the heat under all that hair.
+        if (animal instanceof YakEntity || animal instanceof io.github.reiko45.reikosfarming.reindeer.ReindeerEntity) {
+            // A yak (or a reindeer) is happiest where it's cold enough to snow, and sulks in the heat under all that hair.
             target += switch (Yaks.climate(level, animal.blockPosition())) {
                 case COLD -> MOOD_COLD_AIR;
                 case HOT -> MOOD_HEAT;
@@ -844,7 +844,7 @@ public final class AnimalCare {
         if (animal instanceof DuckEntity duck) {
             reasons.add(Component.translatable(duck.hadASwimToday() ? "care.reikosfarming.reason.swam" : "care.reikosfarming.reason.no_swim"));
         }
-        if (animal instanceof YakEntity) {
+        if (animal instanceof YakEntity || animal instanceof io.github.reiko45.reikosfarming.reindeer.ReindeerEntity) {
             Yaks.Climate climate = Yaks.climate(level, animal.blockPosition());
             if (climate != Yaks.Climate.MILD) {
                 reasons.add(Component.translatable(climate == Yaks.Climate.COLD ? "care.reikosfarming.reason.cold_air"

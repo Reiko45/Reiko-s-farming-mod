@@ -1,7 +1,7 @@
 {
   "type": "reikosfarming:milling",
   "ingredient": {
-    "item": "reikosfarming:shed_antler"
+    "tag": "reikosfarming:antlers"
   },
   "result": {
     "count": 4,

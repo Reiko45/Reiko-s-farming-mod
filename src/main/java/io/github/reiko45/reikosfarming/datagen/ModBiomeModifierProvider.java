@@ -90,6 +90,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Yaks on snowy slopes, in groves and on windswept hills: a weight of 5, in herds of two to five. */
     public static final ResourceKey<BiomeModifier> YAK_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("yak_spawns"));
+    /** Reindeer in snowy taiga, snowy plains, groves and ice spikes: a weight of 5, in herds of three to six. */
+    public static final ResourceKey<BiomeModifier> REINDEER_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("reindeer_spawns"));
     /** Bison on the plains and snowy plains: a weight of 4, in herds of three to six. */
     public static final ResourceKey<BiomeModifier> BISON_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("bison_spawns"));
@@ -285,6 +288,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(YAK_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.yak.Yaks.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.yak.Yaks.ENTITY.get(), 5, 2, 5)));
+                context.register(REINDEER_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.reindeer.Reindeer.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.reindeer.Reindeer.ENTITY.get(), 5, 3, 6)));
                 context.register(BISON_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.bison.Bison.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.bison.Bison.ENTITY.get(), 4, 3, 6)));

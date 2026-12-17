@@ -315,6 +315,7 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(Dairy.GOAT_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
                 .add(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.BUFFALO_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
                 .add(io.github.reiko45.reikosfarming.yak.Yaks.YAK_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
+                .add(io.github.reiko45.reikosfarming.reindeer.Reindeer.REINDEER_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
                 .add(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
                 // Shubat, camel milk fermented in the crock, is about as strong as kvass.
                 .add(io.github.reiko45.reikosfarming.camel.Camels.SHUBAT.getId(), new Drinks.Alcohol(1), false);
@@ -392,6 +393,9 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(io.github.reiko45.reikosfarming.ratite.Ratites.EMU_EGG.get(), 30);
         item.accept(io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH_PLUME.get(), 12);
         item.accept(io.github.reiko45.reikosfarming.deer.Deer.SHED_ANTLER.get(), 25);
+        item.accept(io.github.reiko45.reikosfarming.reindeer.Reindeer.REINDEER_ANTLER.get(), 25);
+        // Bread Cheese, baked from reindeer curds, is a northern treat.
+        item.accept(io.github.reiko45.reikosfarming.reindeer.Reindeer.BREAD_CHEESE.get(), 20);
         item.accept(io.github.reiko45.reikosfarming.llama.LlamaFleece.LLAMA_FIBER.get(), 10);
         // Yak down is the warmest fiber of all, and fetches more than llama fiber.
         item.accept(io.github.reiko45.reikosfarming.yak.Yaks.YAK_FIBER.get(), 14);

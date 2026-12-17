@@ -238,6 +238,8 @@ public final class ReikosFarmingClient {
         // Bison, with the winter cape they lose to the shears, and barn owls; Bison Wool in its colour.
         io.github.reiko45.reikosfarming.client.BisonOwlClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.GuineaCamelClient.register(modEventBus);
+        // Reindeer, and the Reindeer Sled with its traces to the team pulling it.
+        io.github.reiko45.reikosfarming.client.ReindeerClient.register(modEventBus);
         // The parts of the Turning Bin and the Farm Bell that move, drawn by their renderers.
         modEventBus.addListener((ModelEvent.RegisterAdditional event) -> {
             event.register(TurningBinRenderer.DRUM);
