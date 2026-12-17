@@ -141,6 +141,9 @@
     "reikosfarming:bouquet": {
       "price": 40
     },
+    "reikosfarming:bread_cheese": {
+      "price": 20
+    },
     "reikosfarming:brie_wheel": {
       "price": 220
     },
@@ -218,6 +221,9 @@
     },
     "reikosfarming:pearl": {
       "price": 150
+    },
+    "reikosfarming:reindeer_antler": {
+      "price": 25
     },
     "reikosfarming:saddle_pad": {
       "price": 75

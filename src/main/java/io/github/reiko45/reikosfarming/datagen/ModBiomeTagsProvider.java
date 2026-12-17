@@ -51,6 +51,9 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // Yaks roam the high, cold mountains: snowy slopes, groves and windswept hills.
         tag(io.github.reiko45.reikosfarming.yak.Yaks.SPAWNS_IN).add(Biomes.SNOWY_SLOPES, Biomes.GROVE, Biomes.WINDSWEPT_HILLS,
                 Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST);
+        // Reindeer roam the snowy north: snowy taiga and snowy plains, groves and the ice spikes.
+        tag(io.github.reiko45.reikosfarming.reindeer.Reindeer.SPAWNS_IN).add(Biomes.SNOWY_TAIGA, Biomes.SNOWY_PLAINS, Biomes.GROVE,
+                Biomes.ICE_SPIKES);
         // Bison roam the open plains, the snowy plains too: their thick winter coats keep out the cold.
         tag(io.github.reiko45.reikosfarming.bison.Bison.SPAWNS_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SNOWY_PLAINS);
         // Flocks of guinea fowl scratch about the savanna; a few wild camels wander the desert.

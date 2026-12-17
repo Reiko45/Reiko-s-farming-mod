@@ -221,6 +221,14 @@
       "reikosfarming:entity/fallow_deer/death"
     ]
   },
+  "entity.reindeer_sled.bells": {
+    "subtitle": "subtitles.reikosfarming.entity.reindeer_sled.bells",
+    "sounds": [
+      "reikosfarming:entity/reindeer_sled/bells1",
+      "reikosfarming:entity/reindeer_sled/bells2",
+      "reikosfarming:entity/reindeer_sled/bells3"
+    ]
+  },
   "entity.barn_owl.screech": {
     "subtitle": "subtitles.reikosfarming.entity.barn_owl.screech",
     "sounds": [

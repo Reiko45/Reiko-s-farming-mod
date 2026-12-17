@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "A": {
-      "item": "reikosfarming:shed_antler"
+      "tag": "reikosfarming:antlers"
     },
     "C": {
       "item": "minecraft:chain"

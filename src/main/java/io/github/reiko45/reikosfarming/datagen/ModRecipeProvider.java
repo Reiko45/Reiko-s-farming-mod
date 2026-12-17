@@ -232,6 +232,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         HedgeCutterData.recipes(output);
         RatiteDeerData.recipes(output);
         YakData.recipes(output);
+        ReindeerData.recipes(output);
         BisonOwlData.recipes(output);
         FeltCheeseData.recipes(output);
         GuineaCamelData.recipes(output);
@@ -1639,11 +1640,12 @@ public final class ModRecipeProvider extends RecipeProvider {
         // it's HarvestCraft's own Butter, so there's only one kind of butter in the game.
         RecipeOutput foodCore = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE));
         RecipeOutput noFoodCore = output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE)));
-        // Buffalo and yak milk are richer, and churn into more (see ShellfishBuffaloData and YakData); camel milk won't churn at
-        // all (see GuineaCamelData).
+        // Buffalo, yak and reindeer milk are richer, and churn into more (see ShellfishBuffaloData, YakData and ReindeerData);
+        // camel milk won't churn at all (see GuineaCamelData).
         Ingredient milk = DifferenceIngredient.of(Ingredient.of(Dairy.DAIRY_MILK),
                 CompoundIngredient.of(Ingredient.of(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.BUFFALO_MILK),
                         Ingredient.of(io.github.reiko45.reikosfarming.yak.Yaks.YAK_MILK),
+                        Ingredient.of(io.github.reiko45.reikosfarming.reindeer.Reindeer.REINDEER_MILK),
                         Ingredient.of(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_MILK)));
         // Each bucket leaves two bottles of buttermilk behind in the churn.
         noFoodCore.accept(ReikosFarming.id("churning/butter"),

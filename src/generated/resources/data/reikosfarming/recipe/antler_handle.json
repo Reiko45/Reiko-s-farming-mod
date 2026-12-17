@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "reikosfarming:shed_antler"
+      "tag": "reikosfarming:antlers"
     }
   ],
   "result": {

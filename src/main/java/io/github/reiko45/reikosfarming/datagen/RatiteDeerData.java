@@ -133,13 +133,14 @@ final class RatiteDeerData extends RecipeProvider {
                 .unlockedBy("has_venison_steak", has(Deer.VENISON_STEAK.get()))
                 .save(output);
 
-        // A shed antler is cut into handles, or ground down in the Grain Mill for bone meal.
+        // A shed antler (a fallow deer's or a reindeer's) is cut into handles, or ground down in the Grain Mill for bone meal.
+        TagKey<Item> antlers = io.github.reiko45.reikosfarming.reindeer.Reindeer.ANTLERS;
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Deer.ANTLER_HANDLE.get(), HANDLES_PER_ANTLER)
-                .requires(Deer.SHED_ANTLER.get())
-                .unlockedBy("has_shed_antler", has(Deer.SHED_ANTLER.get()))
+                .requires(antlers)
+                .unlockedBy("has_shed_antler", has(antlers))
                 .save(output);
         output.accept(ReikosFarming.id("milling/bone_meal_from_shed_antler"),
-                new MillingRecipe(Ingredient.of(Deer.SHED_ANTLER.get()), 1, new ItemStack(Items.BONE_MEAL, BONE_MEAL_PER_ANTLER)), null);
+                new MillingRecipe(Ingredient.of(antlers), 1, new ItemStack(Items.BONE_MEAL, BONE_MEAL_PER_ANTLER)), null);
         // An Antler Handle fitted to a tool (in the crafting grid, the handle and the tool) makes it last longer.
         SpecialRecipeBuilder.special(AntlerHaftingRecipe::new).save(output, ReikosFarming.id("antler_hafting"));
 
@@ -147,9 +148,9 @@ final class RatiteDeerData extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Deer.ANTLER_MOUNT_ITEM.get())
                 .pattern("A A")
                 .pattern(" S ")
-                .define('A', Deer.SHED_ANTLER.get())
+                .define('A', antlers)
                 .define('S', ItemTags.WOODEN_SLABS)
-                .unlockedBy("has_shed_antler", has(Deer.SHED_ANTLER.get()))
+                .unlockedBy("has_shed_antler", has(antlers))
                 .save(output);
         // Antlers bound into a ring, hung from a chain, with a candle on each point.
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Deer.ANTLER_CHANDELIER_ITEM.get())
@@ -158,8 +159,8 @@ final class RatiteDeerData extends RecipeProvider {
                 .pattern("K K")
                 .define('K', ItemTags.CANDLES)
                 .define('C', Items.CHAIN)
-                .define('A', Deer.SHED_ANTLER.get())
-                .unlockedBy("has_shed_antler", has(Deer.SHED_ANTLER.get()))
+                .define('A', antlers)
+                .unlockedBy("has_shed_antler", has(antlers))
                 .save(output);
     }
 

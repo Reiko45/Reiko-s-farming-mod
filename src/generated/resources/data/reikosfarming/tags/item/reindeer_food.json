@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:wheat",
+    "minecraft:glow_lichen",
+    "minecraft:moss_carpet",
+    {
+      "id": "#c:crops/barley",
+      "required": false
+    }
+  ]
+}
