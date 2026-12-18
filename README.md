@@ -176,6 +176,11 @@ src/main/java/io/github/reiko45/reikosfarming/
                               Incubator, with its reikosfarming:hatches_into data map
   breed/                      animal breeds of cows, chickens and sheep (AnimalBreed.java), Blue and Brown Eggs, and what
                               each breed is good at (client/BreedTextures.java and mixin/client pick their skins)
+  genetics/                   animal genes (Yield, Hardiness, Growth, Temper stars), how young inherit them, and their
+                              lineage (parents, generation, birthday)
+  herd/                       Ear Tags, Name Collars and the Herd Book: the per-player herd book saved data, the book's
+                              payload (client/HerdBookPages.java lays out its pages, client/HerdMarksLayer.java draws
+                              tags and collars on any farm animal's head)
   quail/                      quail, Live Quail, Quail Eggs and the Quail Cage (client/QuailCageRenderer.java draws the
                               birds, eggs and seeds inside)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
@@ -2988,6 +2993,57 @@ its breed and what it's good at.
   sickness, crowding).
 - The breed is the entity attachment `reikosfarming:breed`, so a summon command can pick one:
   `/summon minecraft:cow ~ ~ ~ {"neoforge:attachments":{"reikosfarming:breed":"jersey"}}`.
+
+### Animal genetics
+
+Every farm animal (all those animal care looks after: `reikosfarming:cared_for`) has genes: stars,
+from none to five, in four traits. Breed your best to your best and the herd gets better
+generation by generation.
+
+| Trait | Each star |
+| --- | --- |
+| Yield | a 1 in 10 chance of one more egg or wool (or fiber, hair) each time, and of milk a quality step richer |
+| Hardiness | 15% less chance to fall sick (five stars: a quarter of the usual) |
+| Growth | young grow up 20% faster (five stars: twice as fast) |
+| Temper | settles 2 mood points happier |
+
+- Animals that spawn in the world, or from a spawn egg, have a few stars here and there (most
+  traits none or one, now and then two or three), and so do animals already in a world the first
+  time they're loaded after the update. Animals made any other way start with none, and an animal
+  of no stars works just as before.
+- A young one takes each trait from one parent or the other at random. It may come out a star
+  better (`geneImproveChance`, 0.25, or 0.35 when both parents are happy), or now and then
+  (1 in 10) a star worse. Five is the most.
+- Genes stack with breeds and animal care: a happy Jersey bred for Yield gives the best milk.
+- `animalGenetics` (on) turns what genes do off: animals still keep and pass them on.
+- The genes are the entity attachment `reikosfarming:genes`, and parents and birthday are
+  `reikosfarming:lineage`.
+
+### Ear Tags, Name Collars and the Herd Book
+
+Number your animals, name them, and keep a book of the herd: who their parents are, their young,
+their genes and everything they've given.
+
+- **Ear Tags** (4 from an iron nugget, leather and yellow dye) go on any farm animal with a
+  right-click, horses too (they're tagged, not ridden). It gets the next number in your Herd Book
+  (#1, #2...), shown as its name until it's given one, and wears a tag in each ear. Dye tags like
+  leather armour to tag in other colours, say one colour per family.
+- **Name Collars** (leather, string and a gold nugget) name an animal: rename the collar in an
+  anvil first, or it picks a farm name (Daisy, Clover, Bluebell...). It's drawn as a band round
+  the neck with a little bell, and dyes like leather too.
+- Sneak and use shears on an animal to take its collar off, and then its tag; you get them back.
+  Its page stays in the book.
+- Tagged and collared animals never despawn.
+- Young born to a tagged parent are tagged into the same Herd Book when they're born, in their
+  parent's tag colour, with their parents written in (`herdBookTagsYoung`, on).
+- **Herd Book** (a book and quill, leather and an Ear Tag): right-click to read it. The first page
+  has your herd's totals, best producer, best genes and how many generations it goes back; then a
+  list of the herd linking to each animal's page: its breed and age, generation and birthday, its
+  parents and young (links to their pages), its genes as stars, everything it has given (from the
+  Farm Ledger's records: milk, eggs, wool and so on) and when it died or its tag came out.
+- Right-click an animal with the Herd Book to turn to its page, or, if it isn't in your book, to
+  look it over (its genes and breed) before you buy or breed it.
+- Each player keeps their own Herd Book (saved with the world as `reikosfarming_herd_book`).
 
 ### Water buffalo
 

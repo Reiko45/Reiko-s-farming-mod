@@ -22,11 +22,13 @@
     "TamableAnimalMixin"
   ],
   "client": [
+    "client.AgeableListModelAccessor",
     "client.ChickenRendererMixin",
     "client.CowRendererMixin",
     "client.HorseModelAccessor",
     "client.LevelRendererMixin",
     "client.LlamaModelMixin",
+    "client.ModelPartAccessor",
     "client.SheepFurLayerMixin",
     "client.SheepRendererMixin"
   ],
