@@ -325,6 +325,8 @@ public final class ModItemModelProvider extends ItemModelProvider {
         // The Cleaver held like a tool, and the cuts of meat.
         handheldItem(Butchery.CLEAVER.get());
         Butchery.GOODS.forEach(item -> basicItem(item.get()));
+        // Finishing Ration, and raw beef and ribeye that look more marbled the better they grade.
+        BeefData.itemModels(this);
         // Quilts, the curtain and the rag rug: the main colour (layer 0) under the trim (layer 1), both tinted by SewingClient; the
         // Farm Overalls in their dyed denim (layer 0) with brass buttons and stitching that keep their colour (layer 1).
         for (var quilt : Sewing.QUILT_BLOCKS) {

@@ -1,4 +1,5 @@
-// 1.21.1	2026-12-18T04:02:10.434274003	Item Models: reikosfarming
+// 1.21.1	2026-12-18T23:10:58.103890685	Item Models: reikosfarming
+d9ba6b2c4692a0799fb83414ee7b94ab07de3790 assets/minecraft/models/item/beef.json
 77b0d952b9e37523ab2c17a1009c01ad9a702051 assets/reikosfarming/models/item/abbey_yeast.json
 2c0e070912a7d1dc9b93a7010684f13d27601c3a assets/reikosfarming/models/item/absinthe.json
 d91b605b02723cdc58893d8a5541ba3a4482b38c assets/reikosfarming/models/item/absinthe_drip.json
@@ -225,6 +226,7 @@ ab565efcc9b6dcb3f41a40e93e07e025018385f1 assets/reikosfarming/models/item/farm_w
 c7b59de42e93ee777dc9196b191042b85affcc60 assets/reikosfarming/models/item/filled_mug.json
 e4347c5d62e47d97ae8d287b6d105123ace1f206 assets/reikosfarming/models/item/filled_shot_glass.json
 020afd910d5ec912427ee11d6aff926ef7ee975e assets/reikosfarming/models/item/filled_wine_glass.json
+83a4a4ae3854a976380787a00bee6b83334c0c9a assets/reikosfarming/models/item/finishing_ration.json
 1773c0056ce74dba7c3643fabd087920a7bcc817 assets/reikosfarming/models/item/fino_sherry.json
 d00bf34d1c686af05b4829efebcb663fb2377331 assets/reikosfarming/models/item/firefly.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/reikosfarming/models/item/firefly_spawn_egg.json
@@ -269,6 +271,14 @@ aa22df8eb6745aebe8cbad79050fa9a5c26edfa1 assets/reikosfarming/models/item/goose_
 dd0920b7dc3cb816c45822b8fc2804bb34b02958 assets/reikosfarming/models/item/goose_egg.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/reikosfarming/models/item/goose_spawn_egg.json
 c12f10ce2fae426f9b916fe061650c0f820cad4b assets/reikosfarming/models/item/gooseberry_wine.json
+e28694d88ed5432146a6221c0547dd956e7c35bc assets/reikosfarming/models/item/graded_beef_a5.json
+d5b68b57cc1e2a1e045f29effbff9098587b2cc2 assets/reikosfarming/models/item/graded_beef_choice.json
+b35c9ad52d0eed830b567dcab0ec7482285c8d39 assets/reikosfarming/models/item/graded_beef_prime.json
+7c178fea59dc0c141e9718ea59865d1e3fed98b1 assets/reikosfarming/models/item/graded_beef_select.json
+83bde694f3849b47b4686fb294eed3eee1c83243 assets/reikosfarming/models/item/graded_ribeye_a5.json
+ff8cee9ab125708fb3a294f693fed5d342adba86 assets/reikosfarming/models/item/graded_ribeye_choice.json
+1b42d14822823d86aa1e7f998e02cdbcddf419e6 assets/reikosfarming/models/item/graded_ribeye_prime.json
+bf769b8bc7f93df6861e475561cc9b12949dd163 assets/reikosfarming/models/item/graded_ribeye_select.json
 86ceb1abf6398b4c2e210ce1b58750298517394e assets/reikosfarming/models/item/grain_cart.json
 2037bdd5f83f80f5d17afc7ddef70cc38ee465c0 assets/reikosfarming/models/item/grain_mash.json
 e34ec1312fcaf37bc0946917678475df9a6bed2d assets/reikosfarming/models/item/granola_bar.json
@@ -507,7 +517,7 @@ f8963a4e7e4623138ae126599c3b8d728577a17a assets/reikosfarming/models/item/raw_ba
 a5fab3e5f4744f40722cabff002db1c2a60484aa assets/reikosfarming/models/item/raw_goose.json
 478d747fc53d79ca975dd7853fc7765154af7a65 assets/reikosfarming/models/item/raw_lamb_chop.json
 db942c32d8dad8a738edfbeb78d5efaa9b756cb0 assets/reikosfarming/models/item/raw_quail.json
-959535034d81ee2f6a7f83694a3ba0861483652a assets/reikosfarming/models/item/raw_ribeye.json
+1eff630815799b029ea8e3beb5001a1e0556a70d assets/reikosfarming/models/item/raw_ribeye.json
 3f2567cc88cc32aeb425d3bcd3e926213babf76f assets/reikosfarming/models/item/raw_ribs.json
 810c7581ee5f7d7e3fbd0dd75500e891bbebcf94 assets/reikosfarming/models/item/raw_sausage.json
 8691dbad3d579cd5d648316fcda4e55f4779fc62 assets/reikosfarming/models/item/raw_trout.json

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "reikosfarming:ration_grains"
+    },
+    {
+      "tag": "reikosfarming:ration_grains"
+    },
+    {
+      "tag": "reikosfarming:ration_mixers"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "reikosfarming:finishing_ration"
+  }
+}

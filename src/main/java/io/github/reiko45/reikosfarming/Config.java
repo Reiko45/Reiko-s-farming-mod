@@ -737,17 +737,17 @@ public final class Config {
             .defineInRange("animalCrowdLimit", 5, 1, 64);
 
     public static final ModConfigSpec.DoubleValue BREED_CHANCE = BUILDER
-            .comment("Chance that a cow, chicken, sheep, pig, goat, horse, duck, water buffalo, yak, alpaca, camel, turkey, goose,",
-                    "guinea fowl, quail, peafowl or ostrich spawning in the world is of a breed (Holstein, Jersey, Angus or Hereford",
-                    "cows; Leghorn, Araucana, Marans or Orpington hens; Merino, Suffolk or Jacob sheep; Berkshire, Tamworth, Large White",
-                    "or Old Spot pigs; Saanen, Nubian, Angora or Boer goats; Clydesdale, Arabian, Appaloosa or Fjord horses; Khaki",
-                    "Campbell, Pekin, Indian Runner or Muscovy ducks; Murrah, Mediterranean, Carabao or Jafarabadi buffalo; Tianzhu White,",
-                    "Jiulong, Maiwa or Datong yaks; Huacaya, Suri or Paco-Vicuna alpacas; Bactrian, Majaheem, Mahari or Bikaneri camels;",
-                    "Broad Breasted White, Narragansett, Royal Palm or Black Spanish turkeys; Toulouse, Embden, Chinese or Pomeranian",
-                    "geese; French, Vulturine or Crested guinea fowl; Jumbo, Tibetan, Bobwhite or King quail; Spalding, Black-Shouldered",
-                    "or Cameo peafowl; African Black, Red-Necked or Blue-Necked ostriches), each good at something. The rest are of no",
-                    "particular breed and work as in vanilla. Babies take after their parents either way. 0: no new breeds turn up in",
-                    "the world.")
+            .comment("Chance that a cow, chicken, sheep, pig, goat, horse, duck, water buffalo, yak, alpaca, camel, turkey, goose, guinea",
+                    "fowl, quail, peafowl or ostrich spawning in the world is of a breed (Holstein, Jersey, Angus, Hereford, Wagyu,",
+                    "Highland, Charolais or Limousin cows; Leghorn, Araucana, Marans or Orpington hens; Merino, Suffolk or Jacob sheep;",
+                    "Berkshire, Tamworth, Large White or Old Spot pigs; Saanen, Nubian, Angora or Boer goats; Clydesdale, Arabian,",
+                    "Appaloosa or Fjord horses; Khaki Campbell, Pekin, Indian Runner or Muscovy ducks; Murrah, Mediterranean, Carabao or",
+                    "Jafarabadi buffalo; Tianzhu White, Jiulong, Maiwa or Datong yaks; Huacaya, Suri or Paco-Vicuna alpacas; Bactrian,",
+                    "Majaheem, Mahari or Bikaneri camels; Broad Breasted White, Narragansett, Royal Palm or Black Spanish turkeys;",
+                    "Toulouse, Embden, Chinese or Pomeranian geese; French, Vulturine or Crested guinea fowl; Jumbo, Tibetan, Bobwhite or",
+                    "King quail; Spalding, Black-Shouldered or Cameo peafowl; African Black, Red-Necked or Blue-Necked ostriches), each",
+                    "good at something. The rest are of no particular breed and work as in vanilla. Babies take after their parents",
+                    "either way. 0: no new breeds turn up in the world.")
             .defineInRange("breedChance", 0.5, 0.0, 1.0);
 
     public static final ModConfigSpec.IntValue DUCK_HOUSE_RADIUS = BUILDER
@@ -2341,6 +2341,26 @@ public final class Config {
     public static final ModConfigSpec.IntValue VET_BENCH_RADIUS = BUILDER
             .comment("How far round a Vet Bench its herd health board shows farm animals, in blocks.")
             .defineInRange("vetBenchRadius", 16, 4, 48);
+
+    public static final ModConfigSpec.IntValue FEED_BUNK_RADIUS = BUILDER
+            .comment("How far from a Feed Bunk it feeds beef cattle, in blocks.")
+            .defineInRange("feedBunkRadius", 4, 1, 16);
+
+    public static final ModConfigSpec.IntValue FEED_BUNK_MEAL_TIME = BUILDER
+            .comment("How long a head of beef cattle waits after a ration from a Feed Bunk before it has another, in ticks. 1200 is a",
+                    "minute, so a beast on full rations finishes in about twenty minutes, a Minecraft day.")
+            .defineInRange("feedBunkMealTime", 1200, 20, 48000);
+
+    public static final ModConfigSpec.DoubleValue FEEDLOT_FINISH_PER_MEAL = BUILDER
+            .comment("How much finish (out of 100) a ration from a Feed Bunk puts on a content head of beef cattle. A happy one puts",
+                    "on a quarter more, a very happy one half as much again, an unhappy one half as much, and a Limousin half as much",
+                    "again on top.")
+            .defineInRange("feedlotFinishPerMeal", 5.0, 0.1, 100.0);
+
+    public static final ModConfigSpec.DoubleValue GRASS_FINISH_CAP = BUILDER
+            .comment("How far (out of 100) beef cattle finish on grass alone, grazing pasture without going hungry. Highlands and",
+                    "Herefords, which finish on grass, go to 70 whatever this is. Beyond it takes Finishing Ration from a Feed Bunk.")
+            .defineInRange("grassFinishCap", 40.0, 0.0, 100.0);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

@@ -143,8 +143,14 @@ public class ButcheryBlockEntity extends BlockEntity {
         return cuts;
     }
 
-    /** {@code cuts}, the food among them as good as {@code piece} was: silver prosciutto slices into silver slices. */
+    /**
+     * {@code cuts}, the food among them as good as {@code piece} was: silver prosciutto slices into silver slices, and Prime beef
+     * cuts into Prime ribeye ({@link io.github.reiko45.reikosfarming.beef.BeefGrades}).
+     */
     private static List<ItemStack> withQualityOf(ItemStack piece, List<ItemStack> cuts) {
+        if (io.github.reiko45.reikosfarming.beef.BeefGrades.get(piece) != null) {
+            return cuts.stream().map(cut -> io.github.reiko45.reikosfarming.beef.BeefGrades.carryGrade(piece, cut)).toList();
+        }
         Quality quality = CropQuality.get(piece);
         if (quality == null) {
             return cuts;

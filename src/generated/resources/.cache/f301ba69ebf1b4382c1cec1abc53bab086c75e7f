@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-18T04:02:10.440317457	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-18T23:10:58.11334727	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -442,7 +442,7 @@ f5088ce743f25ebfe0d9dfe298889c732c1587c7 data/reikosfarming/tags/item/coffee_dri
 249d657e14f56482bf2c954887da14cdd0719218 data/reikosfarming/tags/item/cookie_doughs.json
 0dcd9c3bbcdfbcced1f469c537ee0e8609a78dde data/reikosfarming/tags/item/coppice_stools.json
 17d6243a844e8fd7adffe836d4c2304d8adc458b data/reikosfarming/tags/item/cotton_candy_sugars.json
-48952169de8f5fb1ebb8e30bf04a2c1f5f7b2d3f data/reikosfarming/tags/item/crate_storable.json
+8737d9afee420db7678536ac4db57068163a714b data/reikosfarming/tags/item/crate_storable.json
 5476db9190ceb24a5b1ed7bb5aad3bab5ff263c5 data/reikosfarming/tags/item/crib_corn.json
 257e4b81e0e666b32a3e9373a6493b5433318ed5 data/reikosfarming/tags/item/culturing_milk.json
 c45cb706cb37d8459a28063155b98911b55b5cf6 data/reikosfarming/tags/item/curdlers.json
@@ -469,6 +469,7 @@ f51acdc0b16f0b85ef0a9f43a3291c05d2059347 data/reikosfarming/tags/item/eggs_go_of
 2334dc5ac2923587480e8b82477d7b188cfb8e47 data/reikosfarming/tags/item/felt.json
 0c5ee3714841333c924e95f9e19300b5d4a813c3 data/reikosfarming/tags/item/felt_goods.json
 15fa1662d5acb6ab6dfb6f3355a39a3a8957dc16 data/reikosfarming/tags/item/ferments_warm.json
+a4f30b5a40a269193d765a149ebbed8db9607cd6 data/reikosfarming/tags/item/finishing_rations.json
 702eac65ed71f42963da3bbad468cb4bb83b6854 data/reikosfarming/tags/item/fish_food.json
 b6ee65c1514b32c0a5bf228e9d0684332fe8f229 data/reikosfarming/tags/item/fish_food_grains.json
 7654c3305fac3d485dad7d962c2db7df0d54b248 data/reikosfarming/tags/item/fish_food_meals.json
@@ -498,6 +499,7 @@ c4ebbe610b9c03df3a299cce8a6e8de88fdae7d8 data/reikosfarming/tags/item/gingerbrea
 5485133b6589b40f1904509cbb0a3dd8fa088d20 data/reikosfarming/tags/item/goose_food.json
 e22edef6f5ec06d123b8fd0ceb6d90674e8318ed data/reikosfarming/tags/item/gourds.json
 b837a9da147bfc16213ad11eb7ff0ff0739d8223 data/reikosfarming/tags/item/gradable_seeds.json
+204bc213ab60b216ccf1e343ce66e9c06b4c4cbb data/reikosfarming/tags/item/graded_beef.json
 5edf77170e967f75b8a19fb647af40917e4493c9 data/reikosfarming/tags/item/grain_cart_loads.json
 a1767effdc66b5b7f70ee51f443ded3744ae1bcd data/reikosfarming/tags/item/grain_flours.json
 2df81673a85528befbabfd9c2995c69168362c7e data/reikosfarming/tags/item/grain_goods.json
@@ -609,6 +611,8 @@ ce165203ecf892d1f60f39628c4224e0315fdd37 data/reikosfarming/tags/item/quiche_lor
 ba47452e6082467aa5f2cc0b784a8ad83d8a9caf data/reikosfarming/tags/item/rack_drinks.json
 8299f7c30f18306882331b79b43559835e1216b5 data/reikosfarming/tags/item/raisin_grapes.json
 954cb2a7648b2815fa67479b77602c791cade468 data/reikosfarming/tags/item/rare_yeasts.json
+b6ee65c1514b32c0a5bf228e9d0684332fe8f229 data/reikosfarming/tags/item/ration_grains.json
+35623ee877724314bc47d6d0efa204ed488c529c data/reikosfarming/tags/item/ration_mixers.json
 7c1a967b70030ce9a32c7c09b3009484313f49c3 data/reikosfarming/tags/item/ratite_food.json
 8bea6981ec64df10b1bb7a19c607eb73e0473160 data/reikosfarming/tags/item/reindeer_food.json
 c7fccf5ea72d20bf26667f3e11ec016c2a476956 data/reikosfarming/tags/item/reindeer_milk.json

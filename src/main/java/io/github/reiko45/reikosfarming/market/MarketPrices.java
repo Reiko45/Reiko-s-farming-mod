@@ -115,7 +115,8 @@ public final class MarketPrices {
         if (base <= 0) {
             return 0;
         }
-        return (int) Math.clamp(Math.round(base * Customers.qualityFactor(CropQuality.get(sold))), 1, Short.MAX_VALUE);
+        double factor = Customers.qualityFactor(CropQuality.get(sold)) * io.github.reiko45.reikosfarming.beef.BeefGrades.priceFactor(sold);
+        return (int) Math.clamp(Math.round(base * factor), 1, Short.MAX_VALUE);
     }
 
     /** What a plain one of {@code stack} is worth, before its quality. */
@@ -125,8 +126,9 @@ public final class MarketPrices {
         }
         MarketValue value = stack.getItemHolder().getData(Market.MARKET_VALUE);
         double listed = value == null ? 0 : value.price();
-        // A quality crop's food is better than a plain one's, but its quality already sets its price: go by the plain food.
-        FoodProperties food = CropQuality.get(stack) != null
+        // A quality crop's food is better than a plain one's, but its quality already sets its price: go by the plain food. The
+        // same goes for graded beef.
+        FoodProperties food = CropQuality.get(stack) != null || io.github.reiko45.reikosfarming.beef.BeefGrades.get(stack) != null
                 ? stack.getItem().components().get(DataComponents.FOOD)
                 : stack.get(DataComponents.FOOD);
         double eaten = food != null && food.nutrition() > 0
