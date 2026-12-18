@@ -12,8 +12,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.goat.Goat;
 
 /**
- * The look of each breed: its own skin for the vanilla cow, chicken, sheep, pig, goat and horse models and the duck's, for
- * sheep its own fleece, and for a shorn Angora goat its trim coat, in {@code textures/entity/breed/<breed>.png},
+ * The look of each breed: its own skin for the vanilla cow, chicken, sheep, pig and goat models and the duck's, for sheep
+ * its own fleece, for a shorn Angora goat its trim coat, and for horses a coat drawn over vanilla's (so its saddle and
+ * bridle, which share the horse's texture, stay vanilla's), in {@code textures/entity/breed/<breed>.png},
  * {@code <breed>_fur.png} and {@code angora_shorn.png}. Animals of no breed keep vanilla's (or, for ducks, their plumage).
  */
 public final class BreedTextures {
@@ -42,7 +43,14 @@ public final class BreedTextures {
         if (breed == AnimalBreed.ANGORA && animal instanceof Goat goat && Mohair.looksShorn(goat)) {
             return ANGORA_SHORN;
         }
-        return SKINS.get(breed);
+        return breed.kind() == AnimalBreed.Kind.HORSE ? null : SKINS.get(breed);
+    }
+
+    /** A horse's breed's coat, drawn over its vanilla skin in place of vanilla's markings, or null to keep vanilla's. */
+    @Nullable
+    public static ResourceLocation coat(Entity horse) {
+        AnimalBreed breed = Breeds.breed(horse);
+        return breed.kind() == AnimalBreed.Kind.HORSE ? SKINS.get(breed) : null;
     }
 
     /** A sheep's breed's fleece, or null to keep vanilla's. */

@@ -28,7 +28,6 @@
     "client.GoatRendererMixin",
     "client.HorseMarkingLayerMixin",
     "client.HorseModelAccessor",
-    "client.HorseRendererMixin",
     "client.LevelRendererMixin",
     "client.LlamaModelMixin",
     "client.PigRendererMixin",
