@@ -75,13 +75,13 @@ public class AlpacaModel extends HierarchicalModel<AlpacaEntity> {
                         .texOffs(32, 38).addBox(-3.0F, -6.5F, -3.0F, 6.0F, 3.0F, 5.0F, new CubeDeformation(0.3F)),
                 PartPose.offset(0.0F, -7.0F, 0.0F));
         head.addOrReplaceChild("right_ear", CubeListBuilder.create()
-                        .texOffs(54, 0).addBox(-0.5F, -4.0F, -0.5F, 1.0F, 4.0F, 1.0F),
-                PartPose.offsetAndRotation(-2.0F, -5.0F, 0.5F, 0.0F, 0.0F, -0.2F));
+                        .texOffs(54, 0).addBox(-0.5F, -5.0F, -0.5F, 1.0F, 5.0F, 1.0F),
+                PartPose.offsetAndRotation(-2.0F, -5.5F, 0.5F, 0.0F, 0.0F, -0.15F));
         head.addOrReplaceChild("left_ear", CubeListBuilder.create()
-                        .texOffs(54, 0).mirror().addBox(-0.5F, -4.0F, -0.5F, 1.0F, 4.0F, 1.0F),
-                PartPose.offsetAndRotation(2.0F, -5.0F, 0.5F, 0.0F, 0.0F, 0.2F));
+                        .texOffs(54, 0).mirror().addBox(-0.5F, -5.0F, -0.5F, 1.0F, 5.0F, 1.0F),
+                PartPose.offsetAndRotation(2.0F, -5.5F, 0.5F, 0.0F, 0.0F, 0.15F));
         root.addOrReplaceChild("tail", CubeListBuilder.create()
-                        .texOffs(54, 5).addBox(-1.0F, 0.0F, 0.0F, 2.0F, 4.0F, 2.0F),
+                        .texOffs(54, 6).addBox(-1.0F, 0.0F, 0.0F, 2.0F, 4.0F, 2.0F),
                 PartPose.offsetAndRotation(0.0F, 9.5F, 6.0F, 0.5F, 0.0F, 0.0F));
         leg(root, "right_hind_leg", -2.0F, 4.0F, false);
         leg(root, "left_hind_leg", 2.0F, 4.0F, true);
@@ -122,8 +122,8 @@ public class AlpacaModel extends HierarchicalModel<AlpacaEntity> {
         tail.xRot = 0.5F + Mth.cos(stride) * 0.2F * limbSwingAmount;
         // Now and then an ear flicks.
         float flick = Mth.sin(ageInTicks * 0.9F) * Math.max(0.0F, Mth.sin(ageInTicks * 0.05F) - 0.9F) * 4.0F;
-        rightEar.zRot = -0.2F + flick;
-        leftEar.zRot = 0.2F - flick * 0.5F;
+        rightEar.zRot = -0.15F + flick;
+        leftEar.zRot = 0.15F - flick * 0.5F;
         boolean fleeced = !alpaca.isShorn() || young;
         fleece.visible = fleeced;
         neckFleece.visible = fleeced;
