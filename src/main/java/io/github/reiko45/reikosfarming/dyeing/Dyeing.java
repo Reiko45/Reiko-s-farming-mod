@@ -135,13 +135,18 @@ public final class Dyeing {
         return !stack.isEmpty() && stack.is(VAT_DYEABLE);
     }
 
-    /** A copy of {@code stack} dyed {@code color}, its name saying so ("Blue Linen"). Wool and carpets turn into the block of that colour. */
+    /**
+     * A copy of {@code stack} dyed {@code color}, its name saying so ("Blue Linen"). Wool and carpets turn into the block of that
+     * colour. Alpaca fiber and yarn lose their natural shade to the dye.
+     */
     public static ItemStack dyed(ItemStack stack, DyeColor color) {
         Item recolored = WoolColors.recolored(stack.getItem(), color);
         if (recolored != null) {
             return stack.transmuteCopy(recolored, stack.getCount());
         }
         ItemStack copy = stack.copy();
+        // The dye takes the place of an alpaca fiber's natural shade.
+        copy.remove(io.github.reiko45.reikosfarming.alpaca.Alpacas.SHADE.get());
         copy.set(DYE_COLOR.get(), color);
         copy.set(DataComponents.ITEM_NAME, Component.translatable("item.reikosfarming.dyed",
                 Component.translatable("color.minecraft." + color.getName()), copy.getItem().getName(copy)));

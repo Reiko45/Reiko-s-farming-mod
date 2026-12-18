@@ -245,6 +245,8 @@ public final class ReikosFarmingClient {
         // Bison, with the winter cape they lose to the shears, and barn owls; Bison Wool in its colour.
         io.github.reiko45.reikosfarming.client.BisonOwlClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.GuineaCamelClient.register(modEventBus);
+        // Mini cows, goats and pigs on short legs, and alpacas in their fleece.
+        io.github.reiko45.reikosfarming.client.MiniAlpacaClient.register(modEventBus);
         // Reindeer, and the Reindeer Sled with its traces to the team pulling it.
         io.github.reiko45.reikosfarming.client.ReindeerClient.register(modEventBus);
         // The Horse Plough, Harrow and Seeder, with their traces to the animal pulling them.

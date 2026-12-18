@@ -6,6 +6,8 @@
     "reikosfarming:water_buffalo",
     "reikosfarming:yak",
     "reikosfarming:reindeer",
-    "minecraft:camel"
+    "minecraft:camel",
+    "reikosfarming:mini_cow",
+    "reikosfarming:mini_goat"
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:wheat",
+    "minecraft:hay_block",
+    {
+      "id": "#c:crops/barley",
+      "required": false
+    }
+  ]
+}

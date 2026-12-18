@@ -88,6 +88,8 @@ public class HerdMarksLayer<T extends LivingEntity, M extends EntityModel<T>> ex
             return;
         }
         pose.pushPose();
+        // A mini cow, goat or pig is drawn lower than its parts say, by what its short legs lost
+        pose.translate(0.0F, MiniModels.dropOf(getParentModel()) / 16.0F, 0.0F);
         if (path.ageable() && getParentModel().young && getParentModel() instanceof AgeableListModelAccessor ageable) {
             // As the model draws a young one's head: bigger for its body, and lower.
             if (ageable.reikosfarming$scaleHead()) {

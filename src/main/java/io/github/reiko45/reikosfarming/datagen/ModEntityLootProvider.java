@@ -189,6 +189,25 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                                 .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         // A mouse drops nothing.
         add(Mice.ENTITY.get(), LootTable.lootTable());
+        // Mini animals give less than full-size ones: a mini cow a bit of beef and maybe leather, a mini pig a porkchop (both
+        // cooked, if they died on fire), a mini goat nothing, like a goat. An alpaca drops nothing here (a fleeced one leaves a
+        // little fiber: see AlpacaEntity).
+        add(io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_COW.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.LEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.BEEF)
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        add(io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_PIG.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.PORKCHOP)
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        add(io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_GOAT.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.alpaca.Alpacas.ENTITY.get(), LootTable.lootTable());
         // A grown carp or trout drops its meat (cooked, if it died on fire) and now and then a bit of bone meal, like cod and
         // salmon. A fry drops nothing (in the entity).
         add(FishFarming.CARP.get(), fish(FishFarming.RAW_CARP.get()));
@@ -214,7 +233,9 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.deer.Deer.ENTITY.get(), io.github.reiko45.reikosfarming.yak.Yaks.ENTITY.get(),
                 io.github.reiko45.reikosfarming.bison.Bison.ENTITY.get(), io.github.reiko45.reikosfarming.owl.BarnOwls.ENTITY.get(),
                 io.github.reiko45.reikosfarming.guinea.GuineaFowl.ENTITY.get(), io.github.reiko45.reikosfarming.reindeer.Reindeer.ENTITY.get(),
-                io.github.reiko45.reikosfarming.peafowl.Peafowl.ENTITY.get());
+                io.github.reiko45.reikosfarming.peafowl.Peafowl.ENTITY.get(), io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_COW.get(),
+                io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_GOAT.get(), io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_PIG.get(),
+                io.github.reiko45.reikosfarming.alpaca.Alpacas.ENTITY.get());
     }
 
     /** Golems are "misc" mobs, which vanilla expects to have no loot table unless it knows them. */

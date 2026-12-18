@@ -111,6 +111,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * <p>Pigs are happier for a roll in the mud that day, and for a bedded Pigsty nearby
  * ({@link io.github.reiko45.reikosfarming.pigfarm.PigFarming}).
  *
+ * <p>Mini cows, goats and pigs ({@link io.github.reiko45.reikosfarming.mini.MiniAnimals}) get hungry half as fast, take half the
+ * room in a crowd and never mind one, and are happier for being petted today. Alpacas are herd animals: on its own an alpaca
+ * is unhappy, and with only one other a little low ({@link io.github.reiko45.reikosfarming.alpaca.Alpacas#herdMood}).
+ *
  * <p>An animal's genes ({@link Genetics}) count too: Yield now and then gives an extra egg or wool or richer milk,
  * Hardiness keeps sickness off, and Temper lifts its mood.
  *
@@ -163,6 +167,7 @@ public final class AnimalCare {
     static final float MOOD_HUTCH = 10.0F;
     static final float MOOD_STALL = 10.0F;
     static final float MOOD_SADDLE_PAD = 10.0F;
+    static final float MOOD_PETTED = 10.0F;
     static final float MOOD_CROWDED = -20.0F;
     static final float MOOD_HURT = -20.0F;
     static final float MOOD_SICK = -25.0F;
@@ -468,6 +473,7 @@ public final class AnimalCare {
                 || io.github.reiko45.reikosfarming.plough.HorseImplements.isHardAtWork(animal)) && !Breeds.isDraft(animal)) {
             drain *= MillSweepBlockEntity.HUNGER_RATE; // hard work, walking a Mill Sweep round or pulling a plough or harrow
         }
+        drain *= io.github.reiko45.reikosfarming.mini.MiniAnimals.hungerRate(animal); // a mini eats half as much
         drain *= Breeds.appetite(animal); // a thrifty Fjord gets hungry half as fast
         state.setFullness(state.fullness - drain + (isGrazing(animal) ? GRAZE * Breeds.grazing(animal) : 0.0F));
 
@@ -512,6 +518,9 @@ public final class AnimalCare {
         if (hadATreatToday(animal)) {
             target += MOOD_TREAT;
         }
+        if (io.github.reiko45.reikosfarming.mini.MiniAnimals.pettedToday(animal)) {
+            target += MOOD_PETTED;
+        }
         if (hadADrinkToday(animal)) {
             target += MOOD_WATERED;
         }
@@ -553,7 +562,7 @@ public final class AnimalCare {
         if (SaddlePads.isPadded(animal)) {
             target += MOOD_SADDLE_PAD;
         }
-        if (isCrowded(level, animal) && !Breeds.isCalm(animal)) {
+        if (isCrowded(level, animal) && !Breeds.isCalm(animal) && !io.github.reiko45.reikosfarming.mini.MiniAnimals.isMini(animal)) {
             target += MOOD_CROWDED;
         }
         if (now - state.lastHurt < HURT_MEMORY) {
@@ -564,6 +573,7 @@ public final class AnimalCare {
         }
         target += RotationalGrazing.moodShift(animal);
         target += Ticks.moodShift(animal);
+        target += io.github.reiko45.reikosfarming.alpaca.Alpacas.herdMood(animal);
         target += Genetics.moodShift(animal);
         target += io.github.reiko45.reikosfarming.vet.Injuries.moodShift(animal);
         return CareState.clamp(target);
@@ -577,11 +587,18 @@ public final class AnimalCare {
         return animal.getBlockStateOn().is(PASTURE);
     }
 
-    /** Whether {@code animalCrowdLimit} or more other farm animals are pressed round {@code animal}. */
+    /**
+     * Whether {@code animalCrowdLimit} or more other farm animals are pressed round {@code animal}. A mini takes half the room, so
+     * it counts as half an animal.
+     */
     public static boolean isCrowded(ServerLevel level, Animal animal) {
         int limit = Config.ANIMAL_CROWD_LIMIT.get();
-        return level.getEntitiesOfClass(Animal.class, animal.getBoundingBox().inflate(CROWD_REACH, 0.5, CROWD_REACH),
-                other -> other != animal && other.isAlive() && isCaredFor(other)).size() >= limit;
+        float crowd = 0.0F;
+        for (Animal other : level.getEntitiesOfClass(Animal.class, animal.getBoundingBox().inflate(CROWD_REACH, 0.5, CROWD_REACH),
+                other -> other != animal && other.isAlive() && isCaredFor(other))) {
+            crowd += io.github.reiko45.reikosfarming.mini.MiniAnimals.crowdWeight(other);
+        }
+        return crowd >= limit;
     }
 
     /** Slows a sick animal down, and lets it move freely again once it's well. */
@@ -863,6 +880,9 @@ public final class AnimalCare {
         if (hadATreatToday(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.treat"));
         }
+        if (io.github.reiko45.reikosfarming.mini.MiniAnimals.pettedToday(animal)) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.petted"));
+        }
         if (hadADrinkToday(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.watered"));
         }
@@ -909,6 +929,11 @@ public final class AnimalCare {
         if (Ticks.hasTicks(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.ticks"));
         }
+        float herd = io.github.reiko45.reikosfarming.alpaca.Alpacas.herdMood(animal);
+        if (herd != 0.0F) {
+            reasons.add(Component.translatable(herd <= io.github.reiko45.reikosfarming.alpaca.Alpacas.MOOD_ALONE
+                    ? "care.reikosfarming.reason.alpaca_alone" : "care.reikosfarming.reason.alpaca_pair"));
+        }
         io.github.reiko45.reikosfarming.vet.Injuries.addReasons(animal, reasons);
         if (RabbitHutches.isKept(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.hutch"));
@@ -919,7 +944,7 @@ public final class AnimalCare {
         if (SaddlePads.isPadded(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.saddle_pad"));
         }
-        if (isCrowded(level, animal) && !Breeds.isCalm(animal)) {
+        if (isCrowded(level, animal) && !Breeds.isCalm(animal) && !io.github.reiko45.reikosfarming.mini.MiniAnimals.isMini(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.crowded"));
         }
         if (now - state.lastHurt < HURT_MEMORY) {
@@ -940,7 +965,7 @@ public final class AnimalCare {
                 reasons.add(Component.translatable("care.reikosfarming.reason.milk" + best));
             } else if (animal instanceof Rabbit) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.fur" + best));
-            } else if (animal instanceof Llama) {
+            } else if (animal instanceof Llama || animal instanceof io.github.reiko45.reikosfarming.alpaca.AlpacaEntity) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.fiber" + best));
             } else if (animal instanceof Camel) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.camel" + best));

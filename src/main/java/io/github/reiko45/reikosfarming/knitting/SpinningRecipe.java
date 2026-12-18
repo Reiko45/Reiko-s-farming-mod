@@ -57,12 +57,22 @@ public record SpinningRecipe(Ingredient ingredient, int count, int spins, ItemSt
         return ingredient.test(input.item());
     }
 
-    /** The result, coloured like what was spun if that had a colour and the result can take one (blue wool spins blue yarn). */
+    /**
+     * The result, coloured like what was spun if that had a colour and the result can take one (blue wool spins blue yarn), and in
+     * the natural shade of alpaca fiber (fawn fiber spins fawn yarn).
+     */
     @Override
     public ItemStack assemble(SingleRecipeInput input, HolderLookup.Provider registries) {
         ItemStack made = result.copy();
         DyeColor color = Dyeing.colorOf(input.item());
-        return color != null && Dyeing.isDyeable(made) ? Dyeing.dyed(made, color) : made;
+        if (color != null && Dyeing.isDyeable(made)) {
+            return Dyeing.dyed(made, color);
+        }
+        io.github.reiko45.reikosfarming.alpaca.AlpacaShade shade = io.github.reiko45.reikosfarming.alpaca.Alpacas.shadeOf(input.item());
+        if (shade != null) {
+            made.set(io.github.reiko45.reikosfarming.alpaca.Alpacas.SHADE.get(), shade);
+        }
+        return made;
     }
 
     @Override

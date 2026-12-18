@@ -2,6 +2,12 @@
   "parent": "minecraft:item/generated",
   "overrides": [
     {
+      "model": "reikosfarming:item/knit_cap_alpaca",
+      "predicate": {
+        "reikosfarming:yarn": 0.375
+      }
+    },
+    {
       "model": "reikosfarming:item/knit_cap_llama",
       "predicate": {
         "reikosfarming:yarn": 0.5

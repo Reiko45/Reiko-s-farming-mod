@@ -23,6 +23,8 @@ import net.minecraft.world.item.ItemStack;
  *       long.</li>
  *   <li>Mohair yarn, from an Angora goat's Mohair, a lustrous white: warm and strong, one more warmth for every piece, and
  *       mohair clothes last twice as long.</li>
+ *   <li>Alpaca yarn, from Alpaca Fiber in the alpaca's natural shade (eight of them, from white through fawn and browns to
+ *       black, and two greys): fine and soft, one more warmth for every piece, and alpaca clothes last twice as long.</li>
  * </ul>
  */
 public enum YarnKind implements StringRepresentable {
@@ -32,7 +34,8 @@ public enum YarnKind implements StringRepresentable {
     YAK(3, "yak", 0xE6DCC8, 2, 1),
     BISON(4, "bison", io.github.reiko45.reikosfarming.bison.Bison.NATURAL_WOOL_COLOR, 2, 2),
     CAMEL(5, "camel", 0xC9A578, 1, 2),
-    MOHAIR(6, "mohair", 0xF4F0E6, 1, 2);
+    MOHAIR(6, "mohair", 0xF4F0E6, 1, 2),
+    ALPACA(7, "alpaca", 0xF2EEE4, 1, 2);
 
     public static final Codec<YarnKind> CODEC = StringRepresentable.fromEnum(YarnKind::values);
     public static final StreamCodec<ByteBuf, YarnKind> STREAM_CODEC =
@@ -61,7 +64,10 @@ public enum YarnKind implements StringRepresentable {
         return name;
     }
 
-    /** The yarn's colour before it's dyed: white wool, creamy llama, ivory silk, oatmeal yak, dark brown bison, tawny camel. */
+    /**
+     * The yarn's colour before it's dyed: white wool, creamy llama, ivory silk, oatmeal yak, dark brown bison, tawny camel, white
+     * alpaca (alpaca yarn in another natural shade carries it: see {@link SpinningWheelBlockEntity#colorOf}).
+     */
     public int naturalColor() {
         return naturalColor;
     }
@@ -76,12 +82,12 @@ public enum YarnKind implements StringRepresentable {
         return durabilityMultiplier;
     }
 
-    /** "Wool", "Llama", "Silk", "Yak", "Bison" or "Camel", to put in front of a knitted piece's name. */
+    /** "Wool", "Llama", "Silk", "Yak", "Bison", "Camel" or "Alpaca", to put in front of a knitted piece's name. */
     public Component displayName() {
         return Component.translatable("yarn.reikosfarming." + name);
     }
 
-    /** The kind of yarn {@code stack} is, or null if it isn't one of the six yarns. */
+    /** The kind of yarn {@code stack} is, or null if it isn't one of the seven yarns. */
     @Nullable
     public static YarnKind of(ItemStack stack) {
         if (stack.is(Knitting.WOOL_YARN.get())) {
@@ -98,6 +104,8 @@ public enum YarnKind implements StringRepresentable {
             return CAMEL;
         } else if (stack.is(Knitting.MOHAIR_YARN.get())) {
             return MOHAIR;
+        } else if (stack.is(Knitting.ALPACA_YARN.get())) {
+            return ALPACA;
         }
         return null;
     }

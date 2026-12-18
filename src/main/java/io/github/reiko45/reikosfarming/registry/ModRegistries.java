@@ -1060,6 +1060,15 @@ public final class ModRegistries {
         // The Horse Harrow and Horse Seeder right after the plough: what follows it over the field.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.plough.HorsePloughs.ITEM) + 1,
                 List.of(io.github.reiko45.reikosfarming.plough.HorseHarrows.ITEM, io.github.reiko45.reikosfarming.plough.HorseSeeders.ITEM));
+        // The mini cow, goat and pig's spawn eggs and then the alpaca's right after the reindeer's; the Wicker Carrier that carries a
+        // mini about right after the Live Quail; Alpaca Fiber right after the Camel Hair.
+        var reindeerEggs = io.github.reiko45.reikosfarming.reindeer.Reindeer.SPAWN_EGGS;
+        items.addAll(items.indexOf(reindeerEggs.get(reindeerEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.mini.MiniAnimals.SPAWN_EGGS);
+        var miniEggs = io.github.reiko45.reikosfarming.mini.MiniAnimals.SPAWN_EGGS;
+        items.addAll(items.indexOf(miniEggs.get(miniEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.alpaca.Alpacas.SPAWN_EGGS);
+        items.add(items.indexOf(Quails.LIVE_QUAIL) + 1, io.github.reiko45.reikosfarming.mini.MiniAnimals.WICKER_CARRIER);
+        items.add(items.indexOf(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_HAIR) + 1,
+                io.github.reiko45.reikosfarming.alpaca.Alpacas.ALPACA_FIBER);
         // The Swill Trough and the Pigsty right after the Feeding Trough and the Silo; Mohair right after Camel Hair, with the
         // other fibers.
         items.addAll(items.indexOf(Livestock.SILO_ITEM) + 1, io.github.reiko45.reikosfarming.pigfarm.PigFarming.ITEMS);
@@ -1273,6 +1282,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.curing.Curing.register(modEventBus);
         io.github.reiko45.reikosfarming.potato.Potatoes.register(modEventBus);
         io.github.reiko45.reikosfarming.peafowl.Peafowl.register(modEventBus);
+        io.github.reiko45.reikosfarming.mini.MiniAnimals.register(modEventBus);
+        io.github.reiko45.reikosfarming.alpaca.Alpacas.register(modEventBus);
         io.github.reiko45.reikosfarming.pigfarm.PigFarming.register(modEventBus);
         io.github.reiko45.reikosfarming.breed.Mohair.register(modEventBus);
         io.github.reiko45.reikosfarming.genetics.Genetics.register(modEventBus);
