@@ -126,57 +126,60 @@ public final class MushroomLogTests {
 
     // --- Shade and damp
 
-    @GameTest(template = "empty", skyAccess = true, timeoutTicks = 100)
+    /**
+     * Light takes a few ticks to settle after a block goes up or comes down, longer when the server is busy, so each change
+     * waits until the log sees it rather than for a fixed time.
+     */
+    @GameTest(template = "empty", skyAccess = true, timeoutTicks = 200)
     public static void logsFruitOnlyInTheShade(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos pos = helper.absolutePos(LOG);
         helper.setBlock(LOG, LogMushrooms.SHIITAKE_LOG.get());
-        helper.runAfterDelay(5, () -> {
-            helper.assertTrue(MushroomLogBlock.shadeAt(level, pos) == MushroomLogBlock.Shade.TOO_SUNNY,
-                    "a log out in the open is too sunny, sky light " + MushroomLogBlock.skyLightOver(level, pos));
-            helper.assertTrue(MushroomLogBlock.growthChance(level, pos) == 0.0, "so it grows nothing");
-            helper.assertTrue(key(MushroomLogBlock.status(level, pos)).endsWith(".too_sunny"), "and says so");
-            helper.assertTrue(ticks(helper, LOG) == 0, "random ticks in the sun grow nothing");
-            // Leaves overhead give it shade.
-            helper.setBlock(LOG.above(2), Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true));
-        });
-        helper.runAfterDelay(15, () -> {
-            helper.assertTrue(MushroomLogBlock.shadeAt(level, pos) == MushroomLogBlock.Shade.SHADED,
-                    "under leaves it's in the shade, sky light " + MushroomLogBlock.skyLightOver(level, pos));
-            double base = Config.MUSHROOM_LOG_GROWTH_CHANCE.get();
-            boolean damp = MushroomLogBlock.isDamp(level, pos);
-            helper.assertTrue(MushroomLogBlock.growthChance(level, pos) == Math.min(1.0, damp ? base * 2 : base),
-                    "it grows at the set chance, or double while it rains");
-            helper.assertTrue(key(MushroomLogBlock.status(level, pos)).contains(".shaded"), "and says it's in the shade");
-            helper.assertTrue(ticks(helper, LOG) == MushroomLogBlock.RIPE, "random ticks in the shade grow it ripe");
-            helper.assertFalse(level.getBlockState(pos).isRandomlyTicking(), "a ripe log stops ticking until it's picked");
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(MushroomLogBlock.shadeAt(level, pos) == MushroomLogBlock.Shade.TOO_SUNNY,
+                        "a log out in the open is too sunny, sky light " + MushroomLogBlock.skyLightOver(level, pos)))
+                .thenExecute(() -> {
+                    helper.assertTrue(MushroomLogBlock.growthChance(level, pos) == 0.0, "so it grows nothing");
+                    helper.assertTrue(key(MushroomLogBlock.status(level, pos)).endsWith(".too_sunny"), "and says so");
+                    helper.assertTrue(ticks(helper, LOG) == 0, "random ticks in the sun grow nothing");
+                    // Leaves overhead give it shade.
+                    helper.setBlock(LOG.above(2), Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true));
+                })
+                .thenWaitUntil(() -> helper.assertTrue(MushroomLogBlock.shadeAt(level, pos) == MushroomLogBlock.Shade.SHADED,
+                        "under leaves it's in the shade, sky light " + MushroomLogBlock.skyLightOver(level, pos)))
+                .thenExecute(() -> {
+                    double base = Config.MUSHROOM_LOG_GROWTH_CHANCE.get();
+                    boolean damp = MushroomLogBlock.isDamp(level, pos);
+                    helper.assertTrue(MushroomLogBlock.growthChance(level, pos) == Math.min(1.0, damp ? base * 2 : base),
+                            "it grows at the set chance, or double while it rains");
+                    helper.assertTrue(key(MushroomLogBlock.status(level, pos)).contains(".shaded"), "and says it's in the shade");
+                    helper.assertTrue(ticks(helper, LOG) == MushroomLogBlock.RIPE, "random ticks in the shade grow it ripe");
+                    helper.assertFalse(level.getBlockState(pos).isRandomlyTicking(), "a ripe log stops ticking until it's picked");
 
-            // Logs stacked under the leaves share their shade.
-            helper.setBlock(LOG, LogMushrooms.SHIITAKE_LOG.get());
-            helper.setBlock(LOG.above(), LogMushrooms.OYSTER_LOG.get());
-            helper.assertTrue(MushroomLogBlock.shadeAt(level, pos) == MushroomLogBlock.Shade.SHADED, "the bottom log of a stack is shaded");
-            helper.assertTrue(MushroomLogBlock.shadeAt(level, pos.above()) == MushroomLogBlock.Shade.SHADED, "and the top one");
-            helper.setBlock(LOG.above(), Blocks.AIR);
+                    // Logs stacked under the leaves share their shade.
+                    helper.setBlock(LOG, LogMushrooms.SHIITAKE_LOG.get());
+                    helper.setBlock(LOG.above(), LogMushrooms.OYSTER_LOG.get());
+                    helper.assertTrue(MushroomLogBlock.shadeAt(level, pos) == MushroomLogBlock.Shade.SHADED, "the bottom log of a stack is shaded");
+                    helper.assertTrue(MushroomLogBlock.shadeAt(level, pos.above()) == MushroomLogBlock.Shade.SHADED, "and the top one");
+                    helper.setBlock(LOG.above(), Blocks.AIR);
 
-            // Shut in under stone, no air reaches it.
-            helper.setBlock(LOG.above(), Blocks.STONE);
-        });
-        helper.runAfterDelay(25, () -> {
-            helper.setBlock(LOG, LogMushrooms.SHIITAKE_LOG.get());
-            helper.assertTrue(MushroomLogBlock.shadeAt(level, pos) == MushroomLogBlock.Shade.TOO_DARK,
-                    "a log shut under stone is too dark, sky light " + MushroomLogBlock.skyLightOver(level, pos));
-            helper.assertTrue(key(MushroomLogBlock.status(level, pos)).endsWith(".too_dark"), "and says so");
-            helper.assertTrue(ticks(helper, LOG) == 0, "it grows nothing");
-            // A roof just over it shades it too: light still comes in from the open sides.
-            helper.setBlock(LOG.above(), Blocks.AIR);
-            helper.setBlock(LOG.above(2), Blocks.AIR);
-            helper.setBlock(LOG.above(3), Blocks.OAK_PLANKS);
-        });
-        helper.runAfterDelay(35, () -> {
-            helper.assertTrue(MushroomLogBlock.shadeAt(level, pos) == MushroomLogBlock.Shade.SHADED,
-                    "under a roof it's in the shade, sky light " + MushroomLogBlock.skyLightOver(level, pos));
-            helper.succeed();
-        });
+                    // Shut in under stone, no air reaches it.
+                    helper.setBlock(LOG.above(), Blocks.STONE);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(MushroomLogBlock.shadeAt(level, pos) == MushroomLogBlock.Shade.TOO_DARK,
+                        "a log shut under stone is too dark, sky light " + MushroomLogBlock.skyLightOver(level, pos)))
+                .thenExecute(() -> {
+                    helper.setBlock(LOG, LogMushrooms.SHIITAKE_LOG.get());
+                    helper.assertTrue(key(MushroomLogBlock.status(level, pos)).endsWith(".too_dark"), "and says so");
+                    helper.assertTrue(ticks(helper, LOG) == 0, "it grows nothing");
+                    // A roof just over it shades it too: light still comes in from the open sides.
+                    helper.setBlock(LOG.above(), Blocks.AIR);
+                    helper.setBlock(LOG.above(2), Blocks.AIR);
+                    helper.setBlock(LOG.above(3), Blocks.OAK_PLANKS);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(MushroomLogBlock.shadeAt(level, pos) == MushroomLogBlock.Shade.SHADED,
+                        "under a roof it's in the shade, sky light " + MushroomLogBlock.skyLightOver(level, pos)))
+                .thenSucceed();
     }
 
     @GameTest(template = "empty", skyAccess = true, timeoutTicks = 100)

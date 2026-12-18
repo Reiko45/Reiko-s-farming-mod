@@ -1069,6 +1069,10 @@ public final class ModRegistries {
         items.add(items.indexOf(Quails.LIVE_QUAIL) + 1, io.github.reiko45.reikosfarming.mini.MiniAnimals.WICKER_CARRIER);
         items.add(items.indexOf(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_HAIR) + 1,
                 io.github.reiko45.reikosfarming.alpaca.Alpacas.ALPACA_FIBER);
+        // The Stethoscope and the vet's supplies right after the Animal Tonic, and the Vet Bench right after the Horse Stall, with
+        // the other blocks for farm animals.
+        items.addAll(items.indexOf(AnimalCare.ANIMAL_TONIC) + 1, io.github.reiko45.reikosfarming.vet.Vet.ITEMS);
+        items.addAll(items.indexOf(Stables.HORSE_STALL_ITEM) + 1, io.github.reiko45.reikosfarming.vet.Vet.BLOCK_ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1273,6 +1277,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.peafowl.Peafowl.register(modEventBus);
         io.github.reiko45.reikosfarming.mini.MiniAnimals.register(modEventBus);
         io.github.reiko45.reikosfarming.alpaca.Alpacas.register(modEventBus);
+        io.github.reiko45.reikosfarming.vet.Vet.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

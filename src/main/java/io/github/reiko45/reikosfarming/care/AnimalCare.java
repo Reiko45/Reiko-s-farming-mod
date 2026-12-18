@@ -82,7 +82,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       and fed a treat today (a meal or snack from someone, or bugs for a duck), a drink from a Water Trough today,
  *       for ducks a swim today, for water buffalo a wallow today, for yaks and reindeer cold air (where it's cold enough to snow), for
  *       rabbits a Rabbit Hutch to live at, and for horses a Horse Stall; down for hunger, a yak's being somewhere hot,
- *       crowding ({@code animalCrowdLimit} or more animals pressed round it), being hurt, and sickness.</li>
+ *       crowding ({@code animalCrowdLimit} or more animals pressed round it), being hurt, a wound or a lame leg (see
+ *       {@link io.github.reiko45.reikosfarming.vet.Injuries}), and sickness.</li>
  *   <li><b>Paddocks.</b> In a paddock behind a Pasture Gate ({@link RotationalGrazing}), fresh pasture cheers an animal up
  *       and grass grazed bare sours its mood. An animal hitched to a Mill Sweep, or a buffalo or horse pulling a plough with
  *       its share in the ground (or a horse dragging a harrow), gets hungry twice as fast.</li>
@@ -462,7 +463,7 @@ public final class AnimalCare {
         } else if (sicknessEnabled() && (state.moodLevel() == CareState.Mood.UNHAPPY || RotationalGrazing.hasWorms(animal))
                 && animal.getRandom().nextDouble()
                         < Config.ANIMAL_SICKNESS_CHANCE.get() * Breeds.sickness(animal) * RotationalGrazing.sicknessFactor(animal)
-                                * Ticks.sicknessFactor(animal)) {
+                                * Ticks.sicknessFactor(animal) * io.github.reiko45.reikosfarming.vet.Injuries.sicknessFactor(animal)) {
             setSick(animal, true);
         }
         updateSlowness(animal, state);
@@ -543,6 +544,7 @@ public final class AnimalCare {
         target += RotationalGrazing.moodShift(animal);
         target += Ticks.moodShift(animal);
         target += io.github.reiko45.reikosfarming.alpaca.Alpacas.herdMood(animal);
+        target += io.github.reiko45.reikosfarming.vet.Injuries.moodShift(animal);
         return CareState.clamp(target);
     }
 
@@ -887,6 +889,7 @@ public final class AnimalCare {
             reasons.add(Component.translatable(herd <= io.github.reiko45.reikosfarming.alpaca.Alpacas.MOOD_ALONE
                     ? "care.reikosfarming.reason.alpaca_alone" : "care.reikosfarming.reason.alpaca_pair"));
         }
+        io.github.reiko45.reikosfarming.vet.Injuries.addReasons(animal, reasons);
         if (RabbitHutches.isKept(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.hutch"));
         }

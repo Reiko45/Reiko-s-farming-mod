@@ -427,6 +427,8 @@ public final class AlmanacBook {
         // Mini animals right after goats, the other small farm's milkers; alpacas right after llama fiber, the other fine fleece.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.goats")) + 1, Component.translatable(KEY + "tools.mini_animals"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.llama_fiber")) + 1, Component.translatable(KEY + "tools.alpacas"));
+        // The vet station right after animal care, which it looks after.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.animal_care")) + 1, Component.translatable(KEY + "tools.vet_station"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
