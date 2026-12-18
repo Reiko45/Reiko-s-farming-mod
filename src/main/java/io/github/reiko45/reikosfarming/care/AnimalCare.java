@@ -936,6 +936,7 @@ public final class AnimalCare {
                     ? "care.reikosfarming.reason.alpaca_alone" : "care.reikosfarming.reason.alpaca_pair"));
         }
         io.github.reiko45.reikosfarming.vet.Injuries.addReasons(animal, reasons);
+        io.github.reiko45.reikosfarming.beef.Feedlots.addReasons(animal, reasons);
         if (RabbitHutches.isKept(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.hutch"));
         }

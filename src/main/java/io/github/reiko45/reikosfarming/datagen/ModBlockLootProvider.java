@@ -784,6 +784,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // Pig farming: the Swill Trough and the Pigsty drop themselves (a Pigsty drops its manure too; swill and bedding are lost).
         dropSelf(io.github.reiko45.reikosfarming.pigfarm.PigFarming.SWILL_TROUGH.get());
         dropSelf(io.github.reiko45.reikosfarming.pigfarm.PigFarming.PIGSTY.get());
+        dropSelf(io.github.reiko45.reikosfarming.beef.Feedlots.FEED_BUNK.get());
         dropSelf(io.github.reiko45.reikosfarming.gamefence.GameFences.GAME_FENCE.get());
         dropSelf(io.github.reiko45.reikosfarming.gamefence.GameFences.GAME_FENCE_GATE.get());
         dropSelf(io.github.reiko45.reikosfarming.deer.Deer.ANTLER_MOUNT.get());

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "S": {
+      "item": "minecraft:smooth_stone"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "S S",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:feed_bunk"
+  }
+}

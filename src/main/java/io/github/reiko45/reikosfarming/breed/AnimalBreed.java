@@ -23,9 +23,11 @@ import net.minecraft.world.entity.EntityType;
  * of no particular breed, which looks and works as in vanilla.
  *
  * <p>Dairy cows give more milk (Holstein) or richer milk (Jersey); beef cows give more beef and either grow up fast
- * (Angus) or graze well (Hereford). Hens lay more often (Leghorn) or lay coloured eggs (Araucana's blue, Marans' dark
- * brown); the Orpington is a big, calm table bird. Merino sheep grow more, finer wool, Suffolks are meat sheep, and a Jacob's
- * spotted fleece shears into brown wool as well as white.
+ * (Angus) or graze well (Hereford). The Wagyu's beef is the most finely marbled of all, the shaggy, long-horned Highland is hardy
+ * and finishes on grass, the big white Charolais gives the most beef, and the lean, golden Limousin finishes fast on rations
+ * (see {@link io.github.reiko45.reikosfarming.beef.Feedlots}). Hens lay more often (Leghorn) or lay coloured eggs (Araucana's
+ * blue, Marans' dark brown); the Orpington is a big, calm table bird. Merino sheep grow more, finer wool, Suffolks are meat
+ * sheep, and a Jacob's spotted fleece shears into brown wool as well as white.
  *
  * <p>Berkshire pigs give more pork, Tamworths are hardy foragers, Large Whites have big litters and Old Spots are calm,
  * motherly pigs whose piglets grow up fast. Saanen goats give milk more often, Nubians richer milk, Angoras grow Mohair to
@@ -51,6 +53,10 @@ public enum AnimalBreed implements StringRepresentable {
     JERSEY(Kind.COW),
     ANGUS(Kind.COW),
     HEREFORD(Kind.COW),
+    WAGYU(Kind.COW),
+    HIGHLAND(Kind.COW),
+    CHAROLAIS(Kind.COW),
+    LIMOUSIN(Kind.COW),
 
     LEGHORN(Kind.CHICKEN),
     ARAUCANA(Kind.CHICKEN),

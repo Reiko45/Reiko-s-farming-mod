@@ -58,6 +58,11 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *   <li><b>Cows.</b> Holstein: a Milking Machine milks her twice as often. Jersey: her milk is a quality step richer
  *       (silver from a content cow, gold from a happy one), so it churns more butter and presses cheese faster. Angus: more
  *       beef, and calves grow up twice as fast. Hereford: more beef, and grazing fills it twice as fast.</li>
+ *   <li><b>Beef cattle.</b> How marbled a cow's beef is ({@link io.github.reiko45.reikosfarming.beef.BeefGrades}) depends on
+ *       its breed too: an Angus's marbles well, a Hereford's and a Highland's somewhat. Wagyu: the finest marbling of all, the
+ *       only beef that grades A5, and calm (a crowded feedlot never upsets it). Highland: a shaggy, long-horned hardy cow that
+ *       finishes further on grass alone, as a Hereford does. Charolais: a big, heavy white cow, with more health and the most
+ *       beef. Limousin: a lean, golden cow with more beef, that finishes half as fast again on Finishing Ration.</li>
  *   <li><b>Chickens.</b> Leghorn: lays half again as often. Araucana: lays Blue Eggs, and is hardy (a quarter as likely to
  *       fall sick). Marans: lays dark Brown Eggs, which villagers pay the most for. Orpington: more meat and a feather, and
  *       calm (crowding never upsets it).</li>
@@ -128,6 +133,12 @@ public final class Breeds {
     public static final double MAHARI_SPEED = 0.15;
     /** How much more health a big Bikaneri camel has, in half hearts. */
     public static final double BIKANERI_HEALTH = 8.0;
+    /** How much more health a big Charolais has, in half hearts. */
+    public static final double CHAROLAIS_HEALTH = 6.0;
+    /** How much bigger a Charolais is than other cows, as a share of its size. */
+    public static final double CHAROLAIS_SIZE = 0.1;
+    /** How many times the usual finish a Limousin puts on from a Feed Bunk's ration. */
+    public static final double LIMOUSIN_FINISH = 1.5;
     /** How much bigger a Bikaneri camel is than other camels, as a share of its size. */
     public static final double BIKANERI_SIZE = 0.1;
     /** How much bigger a Broad Breasted White is than other turkeys, as a share of its size. */
@@ -224,10 +235,10 @@ public final class Breeds {
     }
 
     /**
-     * Gives {@code animal} its breed's health, speed, jump or size on top of its own: a Clydesdale, a Jafarabadi, a Jiulong or a
-     * Bikaneri more health, an Arabian, an Indian Runner or a Mahari more speed, an Appaloosa a higher jump, and a Bikaneri or a
-     * Broad Breasted White a bigger build. They're added to its own (which foals take after), never to its own base values, so
-     * they don't grow over generations.
+     * Gives {@code animal} its breed's health, speed, jump or size on top of its own: a Clydesdale, a Jafarabadi, a Jiulong, a
+     * Bikaneri or a Charolais more health, an Arabian, an Indian Runner or a Mahari more speed, an Appaloosa a higher jump, and a
+     * Bikaneri, a Broad Breasted White or a Charolais a bigger build. They're added to its own (which foals take after), never to
+     * its own base values, so they don't grow over generations.
      */
     public static void updateAttributes(Animal animal) {
         AnimalBreed breed = breed(animal);
@@ -241,7 +252,12 @@ public final class Breeds {
         modify(animal, Attributes.MOVEMENT_SPEED, BREED_SPEED, speed, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         modify(animal, Attributes.JUMP_STRENGTH, BREED_JUMP, breed == AnimalBreed.APPALOOSA ? APPALOOSA_JUMP : 0.0,
                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        double size = breed == AnimalBreed.BIKANERI ? BIKANERI_SIZE : breed == AnimalBreed.BROAD_BREASTED_WHITE ? BROAD_BREASTED_SIZE : 0.0;
+        double size = switch (breed) {
+            case BIKANERI -> BIKANERI_SIZE;
+            case BROAD_BREASTED_WHITE -> BROAD_BREASTED_SIZE;
+            case CHAROLAIS -> CHAROLAIS_SIZE;
+            default -> 0.0;
+        };
         modify(animal, Attributes.SCALE, BREED_SCALE, size, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
     }
 
@@ -251,6 +267,7 @@ public final class Breeds {
             case CLYDESDALE, JAFARABADI -> CLYDESDALE_HEALTH;
             case JIULONG -> JIULONG_HEALTH;
             case BIKANERI -> BIKANERI_HEALTH;
+            case CHAROLAIS -> CHAROLAIS_HEALTH;
             default -> 0.0;
         };
     }
@@ -435,22 +452,22 @@ public final class Breeds {
 
     /**
      * How many times the usual chance an unhappy animal has of falling sick: a quarter for a hardy Araucana, Tamworth, Fjord,
-     * Paco-Vicuña, Bikaneri or Black Spanish.
+     * Paco-Vicuña, Bikaneri, Black Spanish or Highland.
      */
     public static double sickness(Animal animal) {
         return switch (breed(animal)) {
-            case ARAUCANA, TAMWORTH, FJORD, PACO_VICUNA, BIKANERI, BLACK_SPANISH -> HARDY_SICKNESS;
+            case ARAUCANA, TAMWORTH, FJORD, PACO_VICUNA, BIKANERI, BLACK_SPANISH, HIGHLAND -> HARDY_SICKNESS;
             default -> 1.0;
         };
     }
 
     /**
-     * Whether crowding never upsets {@code animal}: an Orpington, an Old Spot, a Pekin, a hornless Datong yak or a Royal Palm turkey
-     * is too calm to mind.
+     * Whether crowding never upsets {@code animal}: an Orpington, an Old Spot, a Pekin, a hornless Datong yak, a Royal Palm turkey or
+     * a Wagyu is too calm to mind.
      */
     public static boolean isCalm(Animal animal) {
         return switch (breed(animal)) {
-            case ORPINGTON, OLD_SPOT, PEKIN, DATONG, ROYAL_PALM -> true;
+            case ORPINGTON, OLD_SPOT, PEKIN, DATONG, ROYAL_PALM, WAGYU -> true;
             default -> false;
         };
     }
@@ -467,15 +484,40 @@ public final class Breeds {
     }
 
     /**
-     * How much meat a grown {@code breed} gives besides the usual: 1 or 2 from Angus, Suffolk, Berkshire, Jafarabadi, Jiulong and
-     * Broad Breasted White, 1 from Hereford, Orpington and Pekin.
+     * How much meat a grown {@code breed} gives besides the usual: 1 to 3 from a Charolais, 1 or 2 from Angus, Limousin, Suffolk,
+     * Berkshire, Jafarabadi, Jiulong and Broad Breasted White, 1 from Hereford, Highland, Orpington and Pekin.
      */
     public static int extraMeat(AnimalBreed breed, RandomSource random) {
         return switch (breed) {
-            case ANGUS, SUFFOLK, BERKSHIRE, JAFARABADI, JIULONG, BROAD_BREASTED_WHITE -> 1 + random.nextInt(2);
-            case HEREFORD, ORPINGTON, PEKIN -> 1;
+            case CHAROLAIS -> 1 + random.nextInt(3);
+            case ANGUS, LIMOUSIN, SUFFOLK, BERKSHIRE, JAFARABADI, JIULONG, BROAD_BREASTED_WHITE -> 1 + random.nextInt(2);
+            case HEREFORD, HIGHLAND, ORPINGTON, PEKIN -> 1;
             default -> 0;
         };
+    }
+
+    /**
+     * How marbled {@code breed}'s beef is, in points towards its grade ({@link io.github.reiko45.reikosfarming.beef.BeefGrades}):
+     * 3 for a Wagyu, 2 for an Angus, 1 for a Hereford or a Highland.
+     */
+    public static double marbling(AnimalBreed breed) {
+        return switch (breed) {
+            case WAGYU -> 3.0;
+            case ANGUS -> 2.0;
+            case HEREFORD, HIGHLAND -> 1.0;
+            default -> 0.0;
+        };
+    }
+
+    /** Whether {@code animal} finishes further on grass alone than other cattle: a Highland or a Hereford. */
+    public static boolean finishesOnGrass(Animal animal) {
+        AnimalBreed breed = breed(animal);
+        return breed == AnimalBreed.HIGHLAND || breed == AnimalBreed.HEREFORD;
+    }
+
+    /** How many times the usual finish {@code animal} puts on from a Feed Bunk's ration: half as much again for a Limousin. */
+    public static double finishRate(Animal animal) {
+        return is(animal, AnimalBreed.LIMOUSIN) ? LIMOUSIN_FINISH : 1.0;
     }
 
     /** How many times as hungry as usual {@code animal} gets: half for a thrifty Fjord. */
@@ -585,8 +627,8 @@ public final class Breeds {
     }
 
     /**
-     * Beef breeds, Suffolks, Berkshires, Orpingtons, Pekins, Jafarabadi buffalo, Jiulong yaks and Broad Breasted White turkeys give
-     * more meat (cooked, if they were on fire); an Orpington a feather too.
+     * Beef breeds (but the Wagyu), Suffolks, Berkshires, Orpingtons, Pekins, Jafarabadi buffalo, Jiulong yaks and Broad Breasted
+     * White turkeys give more meat (cooked, if they were on fire); an Orpington a feather too.
      */
     public static void onLivingDrops(LivingDropsEvent event) {
         if (!(event.getEntity() instanceof Animal animal) || !(animal.level() instanceof ServerLevel level) || animal.isBaby()

@@ -241,6 +241,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         MiniAlpacaData.recipes(output);
         PotatoPeafowlData.recipes(output);
         PigFarmData.recipes(output);
+        BeefData.recipes(output);
         HerdData.recipes(output);
         AugerConveyorData.recipes(output);
         BaleWrappingData.recipes(output);

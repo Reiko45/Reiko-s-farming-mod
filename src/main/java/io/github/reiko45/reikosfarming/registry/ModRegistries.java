@@ -1080,6 +1080,9 @@ public final class ModRegistries {
         // the other blocks for farm animals.
         items.addAll(items.indexOf(AnimalCare.ANIMAL_TONIC) + 1, io.github.reiko45.reikosfarming.vet.Vet.ITEMS);
         items.addAll(items.indexOf(Stables.HORSE_STALL_ITEM) + 1, io.github.reiko45.reikosfarming.vet.Vet.BLOCK_ITEMS);
+        // The Feed Bunk and Finishing Ration right after the Swill Trough and the Pigsty: the beef cattle's own trough, and its feed.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.pigfarm.PigFarming.PIGSTY_ITEM) + 1,
+                io.github.reiko45.reikosfarming.beef.Feedlots.ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1289,6 +1292,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.genetics.Genetics.register(modEventBus);
         io.github.reiko45.reikosfarming.herd.HerdBooks.register(modEventBus);
         io.github.reiko45.reikosfarming.vet.Vet.register(modEventBus);
+        io.github.reiko45.reikosfarming.beef.Feedlots.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

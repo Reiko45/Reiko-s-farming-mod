@@ -438,6 +438,8 @@ public final class AlmanacBook {
                 Component.translatable(KEY + "tools.alpaca_camel_turkey_breeds"));
         // The vet station right after animal care, which it looks after.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.animal_care")) + 1, Component.translatable(KEY + "tools.vet_station"));
+        // Beef cattle and the feedlot right before the Butchery Block, where their beef is cut.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.butchery_block")), Component.translatable(KEY + "tools.beef_cattle"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
