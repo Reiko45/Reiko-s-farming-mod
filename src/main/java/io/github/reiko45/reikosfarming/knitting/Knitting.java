@@ -91,6 +91,9 @@ public final class Knitting {
     public static final DeferredItem<Item> BISON_YARN = ModRegistries.ITEMS.registerSimpleItem("bison_yarn");
     /** Spun from Camel Hair, one for one: a tawny yarn, soft, warm and hard-wearing. */
     public static final DeferredItem<Item> CAMEL_YARN = ModRegistries.ITEMS.registerSimpleItem("camel_yarn");
+    /** Spun from Alpaca Fiber, two for one: fine, soft yarn in the alpaca's natural shade. */
+    public static final DeferredItem<Item> ALPACA_YARN = ModRegistries.ITEMS.register("alpaca_yarn",
+            () -> new io.github.reiko45.reikosfarming.alpaca.ShadedFiberItem(new Item.Properties()));
 
     // --- Knitting
 
@@ -166,9 +169,10 @@ public final class Knitting {
     public static final List<DeferredItem<? extends Item>> BLOCK_ITEMS = List.of(SPINNING_WHEEL_ITEM);
     /** The yarn, the needles and the clothes, in the creative tab right after the Llama Cloth. */
     public static final List<DeferredItem<? extends Item>> GOODS = List.of(WOOL_YARN, LLAMA_YARN, SILK_YARN, YAK_YARN, BISON_YARN,
-            CAMEL_YARN, KNITTING_NEEDLES, KNIT_CAP, SCARF, SWEATER, SOCKS);
+            CAMEL_YARN, ALPACA_YARN, KNITTING_NEEDLES, KNIT_CAP, SCARF, SWEATER, SOCKS);
     /** The yarns, in order. */
-    public static final List<DeferredItem<Item>> YARNS = List.of(WOOL_YARN, LLAMA_YARN, SILK_YARN, YAK_YARN, BISON_YARN, CAMEL_YARN);
+    public static final List<DeferredItem<Item>> YARNS = List.of(WOOL_YARN, LLAMA_YARN, SILK_YARN, YAK_YARN, BISON_YARN, CAMEL_YARN,
+            ALPACA_YARN);
     /** The knitted clothes, head to toe. */
     public static final List<DeferredItem<KnitwearItem>> CLOTHES = List.of(KNIT_CAP, SCARF, SWEATER, SOCKS);
 

@@ -308,5 +308,13 @@
       "reikosfarming:item/peacock_fan/swish1",
       "reikosfarming:item/peacock_fan/swish2"
     ]
+  },
+  "entity.alpaca.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.alpaca.ambient",
+    "sounds": [
+      "reikosfarming:entity/alpaca/hum1",
+      "reikosfarming:entity/alpaca/hum2",
+      "reikosfarming:entity/alpaca/hum3"
+    ]
   }
 }

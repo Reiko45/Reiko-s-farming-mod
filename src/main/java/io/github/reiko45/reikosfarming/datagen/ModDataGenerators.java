@@ -55,7 +55,8 @@ public final class ModDataGenerators {
                         new LootTableProvider.SubProviderEntry(ModEntityLootProvider::new, LootContextParamSets.ENTITY),
                         new LootTableProvider.SubProviderEntry(ModFishTrapLootProvider::new, LootContextParamSets.CHEST),
                         new LootTableProvider.SubProviderEntry(ModCoppiceLootProvider::new, LootContextParamSets.BLOCK),
-                        new LootTableProvider.SubProviderEntry(HedgeCutterData.Loot::new, LootContextParamSets.BLOCK)), lookup));
+                        new LootTableProvider.SubProviderEntry(HedgeCutterData.Loot::new, LootContextParamSets.BLOCK),
+                        new LootTableProvider.SubProviderEntry(MiniAlpacaData.Loot::new, LootContextParamSets.GIFT)), lookup));
         generator.addProvider(event.includeServer(), new ModLootModifierProvider(output, lookup));
         generator.addProvider(event.includeServer(), new ModDataMapProvider(output, lookup));
         generator.addProvider(event.includeServer(), new DrinkColorProvider(output, lookup));

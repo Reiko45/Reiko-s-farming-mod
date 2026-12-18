@@ -105,6 +105,12 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Peafowl in the jungle: a weight of 5, in parties of two to four. */
     public static final ResourceKey<BiomeModifier> PEAFOWL_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("peafowl_spawns"));
+    /** Mini cows, goats and pigs in meadows, flower forests, sunflower plains and cherry groves: rare, alone or a few together. */
+    public static final ResourceKey<BiomeModifier> MINI_ANIMAL_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("mini_animal_spawns"));
+    /** Alpacas in meadows, on windswept hills and savanna plateaus: a weight of 5, in herds of two to four. */
+    public static final ResourceKey<BiomeModifier> ALPACA_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("alpaca_spawns"));
     /** Shoals of carp in rivers and swamps, and of trout in rivers and taiga lakes. */
     public static final ResourceKey<BiomeModifier> CARP_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("carp_spawns"));
@@ -306,6 +312,14 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(PEAFOWL_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.peafowl.Peafowl.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.peafowl.Peafowl.ENTITY.get(), 5, 2, 4)));
+                context.register(MINI_ANIMAL_SPAWNS, new BiomeModifiers.AddSpawnsBiomeModifier(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.mini.MiniAnimals.SPAWNS_IN), java.util.List.of(
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_COW.get(), 2, 1, 3),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_GOAT.get(), 2, 1, 3),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_PIG.get(), 2, 1, 3))));
+                context.register(ALPACA_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.alpaca.Alpacas.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.alpaca.Alpacas.ENTITY.get(), 5, 2, 4)));
                 context.register(CARP_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(FishFarming.SPAWNS_CARP), new MobSpawnSettings.SpawnerData(FishFarming.CARP.get(), 4, 1, 3)));
                 context.register(TROUT_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(

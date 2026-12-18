@@ -49,6 +49,9 @@ public final class Grazing {
         if (animal instanceof YakEntity yak && yak.isShorn()) {
             return true;
         }
+        if (animal instanceof io.github.reiko45.reikosfarming.alpaca.AlpacaEntity alpaca && alpaca.isShorn()) {
+            return true;
+        }
         if (animal instanceof Camel camel) {
             return Camels.needsGrazing(camel);
         }
@@ -72,6 +75,8 @@ public final class Grazing {
                 LlamaFleece.regrow(llama);
             } else if (animal instanceof Camel camel) {
                 Camels.graze(camel);
+            } else if (animal instanceof io.github.reiko45.reikosfarming.alpaca.AlpacaEntity alpaca) {
+                alpaca.regrowFleece();
             } else {
                 if (animal instanceof YakEntity yak) {
                     yak.regrowFiber();

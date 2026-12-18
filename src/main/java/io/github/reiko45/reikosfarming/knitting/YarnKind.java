@@ -11,7 +11,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The six yarns a Spinning Wheel spins, and what each brings to the clothes knitted from it.
+ * The seven yarns a Spinning Wheel spins, and what each brings to the clothes knitted from it.
  *
  * <ul>
  *   <li>Wool yarn, from wool in any of its sixteen colours (and rabbit fur): the everyday yarn.</li>
@@ -21,6 +21,8 @@ import net.minecraft.world.item.ItemStack;
  *   <li>Bison yarn, from Bison Wool, dark brown: as warm as yak yarn and hard-wearing, so bison clothes last twice as long.</li>
  *   <li>Camel yarn, from Camel Hair, tawny: soft and light, one more warmth for every piece, and camel clothes last twice as
  *       long.</li>
+ *   <li>Alpaca yarn, from Alpaca Fiber in the alpaca's natural shade (eight of them, from white through fawn and browns to
+ *       black, and two greys): fine and soft, one more warmth for every piece, and alpaca clothes last twice as long.</li>
  * </ul>
  */
 public enum YarnKind implements StringRepresentable {
@@ -29,7 +31,8 @@ public enum YarnKind implements StringRepresentable {
     SILK(2, "silk", 0xF6F0DE, 0, 2),
     YAK(3, "yak", 0xE6DCC8, 2, 1),
     BISON(4, "bison", io.github.reiko45.reikosfarming.bison.Bison.NATURAL_WOOL_COLOR, 2, 2),
-    CAMEL(5, "camel", 0xC9A578, 1, 2);
+    CAMEL(5, "camel", 0xC9A578, 1, 2),
+    ALPACA(6, "alpaca", 0xF2EEE4, 1, 2);
 
     public static final Codec<YarnKind> CODEC = StringRepresentable.fromEnum(YarnKind::values);
     public static final StreamCodec<ByteBuf, YarnKind> STREAM_CODEC =
@@ -58,7 +61,10 @@ public enum YarnKind implements StringRepresentable {
         return name;
     }
 
-    /** The yarn's colour before it's dyed: white wool, creamy llama, ivory silk, oatmeal yak, dark brown bison, tawny camel. */
+    /**
+     * The yarn's colour before it's dyed: white wool, creamy llama, ivory silk, oatmeal yak, dark brown bison, tawny camel, white
+     * alpaca (alpaca yarn in another natural shade carries it: see {@link SpinningWheelBlockEntity#colorOf}).
+     */
     public int naturalColor() {
         return naturalColor;
     }
@@ -73,12 +79,12 @@ public enum YarnKind implements StringRepresentable {
         return durabilityMultiplier;
     }
 
-    /** "Wool", "Llama", "Silk", "Yak", "Bison" or "Camel", to put in front of a knitted piece's name. */
+    /** "Wool", "Llama", "Silk", "Yak", "Bison", "Camel" or "Alpaca", to put in front of a knitted piece's name. */
     public Component displayName() {
         return Component.translatable("yarn.reikosfarming." + name);
     }
 
-    /** The kind of yarn {@code stack} is, or null if it isn't one of the six yarns. */
+    /** The kind of yarn {@code stack} is, or null if it isn't one of the seven yarns. */
     @Nullable
     public static YarnKind of(ItemStack stack) {
         if (stack.is(Knitting.WOOL_YARN.get())) {
@@ -93,6 +99,8 @@ public enum YarnKind implements StringRepresentable {
             return BISON;
         } else if (stack.is(Knitting.CAMEL_YARN.get())) {
             return CAMEL;
+        } else if (stack.is(Knitting.ALPACA_YARN.get())) {
+            return ALPACA;
         }
         return null;
     }

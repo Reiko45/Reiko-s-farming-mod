@@ -2232,6 +2232,25 @@ public final class Config {
                     "Harness makes up harnessBoost of it. 0 means it doesn't slow down.")
             .defineInRange("horseSeederDrag", 0.1, 0.0, 0.9);
 
+    public static final ModConfigSpec.DoubleValue MINI_BABY_CHANCE = BUILDER
+            .comment("The chance that two cows, goats or pigs bred on the farm have a mini calf, kid or piglet instead of a full-size",
+                    "one. Mini cows, goats and pigs always have minis. 0 turns it off.")
+            .defineInRange("miniBabyChance", 0.04, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue MINI_PIG_ROOTING = BUILDER
+            .comment("Whether grown mini pigs root about in grass, podzol, mycelium and coarse or rooted dirt, turning it over to dirt",
+                    "and now and then digging something up (seeds, a potato or carrot, a mushroom, flint or a bone).")
+            .define("miniPigRooting", true);
+
+    public static final ModConfigSpec.IntValue MINI_PIG_ROOT_TIME = BUILDER
+            .comment("How often, on average, a grown mini pig roots about, in ticks. 3600 is three minutes.")
+            .defineInRange("miniPigRootTime", 3600, 200, 240000);
+
+    public static final ModConfigSpec.IntValue ALPACA_FLEECE_REGROW_TIME = BUILDER
+            .comment("Ticks a shorn alpaca's fleece takes to grow back by itself. A hay bale by hand, or a feed from a Feeding Trough,",
+                    "grows it back at once. 24000 is twenty minutes, a whole day.")
+            .defineInRange("alpacaFleeceRegrowTime", 24000, 1, 480000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

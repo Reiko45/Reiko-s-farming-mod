@@ -13,6 +13,10 @@
     "reikosfarming:fallow_deer",
     "reikosfarming:yak",
     "reikosfarming:reindeer",
-    "reikosfarming:bison"
+    "reikosfarming:bison",
+    "reikosfarming:mini_cow",
+    "reikosfarming:mini_goat",
+    "reikosfarming:mini_pig",
+    "reikosfarming:alpaca"
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_mini_animals",
+  "spawners": [
+    {
+      "type": "reikosfarming:mini_cow",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 2
+    },
+    {
+      "type": "reikosfarming:mini_goat",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 2
+    },
+    {
+      "type": "reikosfarming:mini_pig",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 2
+    }
+  ]
+}

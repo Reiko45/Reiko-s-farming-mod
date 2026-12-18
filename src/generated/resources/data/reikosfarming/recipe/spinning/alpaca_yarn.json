@@ -1,0 +1,10 @@
+{
+  "type": "reikosfarming:spinning",
+  "ingredient": {
+    "item": "reikosfarming:alpaca_fiber"
+  },
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:alpaca_yarn"
+  }
+}

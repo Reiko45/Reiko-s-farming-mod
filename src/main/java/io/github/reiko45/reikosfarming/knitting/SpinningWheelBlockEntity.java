@@ -220,11 +220,18 @@ public class SpinningWheelBlockEntity extends BlockEntity {
         return yarn > 0 || spins > 0 ? 1 : 0;
     }
 
-    /** The colour {@code yarn} shows in: its dye, else the natural colour of its kind (white for yarn a data pack adds). */
+    /**
+     * The colour {@code yarn} shows in: its dye, else its alpaca shade, else the natural colour of its kind (white for yarn a data
+     * pack adds).
+     */
     public static int colorOf(ItemStack yarn) {
         DyeColor dyed = Dyeing.colorOf(yarn);
         if (dyed != null) {
             return dyed.getTextureDiffuseColor() & 0xFFFFFF;
+        }
+        io.github.reiko45.reikosfarming.alpaca.AlpacaShade shade = io.github.reiko45.reikosfarming.alpaca.Alpacas.shadeOf(yarn);
+        if (shade != null) {
+            return shade.color();
         }
         YarnKind kind = YarnKind.of(yarn);
         return kind == null ? 0xFFFFFF : kind.naturalColor();

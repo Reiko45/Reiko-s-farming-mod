@@ -238,6 +238,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         FeltCheeseData.recipes(output);
         CuringData.recipes(output);
         GuineaCamelData.recipes(output);
+        MiniAlpacaData.recipes(output);
         PotatoPeafowlData.recipes(output);
         AugerConveyorData.recipes(output);
         BaleWrappingData.recipes(output);
