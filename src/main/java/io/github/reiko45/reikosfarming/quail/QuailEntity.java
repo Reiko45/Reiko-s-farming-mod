@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.quail;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
@@ -61,6 +62,8 @@ import net.minecraft.world.phys.Vec3;
  *   <li>It lays a tiny Quail Egg every {@code quailEggTime} to twice that (two and a half to five minutes): into a Nesting
  *       Box nearby, like a hen, or else on the ground.</li>
  *   <li>Like other farm animals it gets hungry, has moods and can fall sick (see {@link AnimalCare}).</li>
+ *   <li>A quail of a breed ({@link Breeds}) wears its breed's plumage whatever colour it was born: a Tibetan lays more often, and a
+ *       tiny King quail is never shy, wild or not.</li>
  * </ul>
  */
 public class QuailEntity extends Animal {
@@ -142,7 +145,7 @@ public class QuailEntity extends Animal {
 
     /** Whether a wild quail runs from {@code entity}: a player who isn't holding seeds (or flying round in creative). */
     private boolean scares(net.minecraft.world.entity.LivingEntity entity) {
-        return !tame && EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(entity) && !(entity instanceof Player player && holdsFood(player));
+        return !isTame() && EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(entity) && !(entity instanceof Player player && holdsFood(player));
     }
 
     private static boolean holdsFood(Player player) {
@@ -163,9 +166,9 @@ public class QuailEntity extends Animal {
         entityData.set(DATA_VARIANT, variant.ordinal());
     }
 
-    /** Whether it's tame: it doesn't run off, and can be picked up. */
+    /** Whether it's tame (or a King quail, never shy even wild): it doesn't run off, and can be picked up. */
     public boolean isTame() {
-        return tame;
+        return tame || Breeds.neverShy(this);
     }
 
     public void setTame(boolean tame) {
@@ -196,7 +199,7 @@ public class QuailEntity extends Animal {
 
         if (!level().isClientSide() && isAlive() && !isBaby() && --eggTime <= 0) {
             layEgg();
-            eggTime = nextEggTime(random);
+            eggTime = Breeds.layingTime(this, nextEggTime(random));
         }
     }
 
@@ -230,14 +233,14 @@ public class QuailEntity extends Animal {
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (isFood(stack) && !tame) {
+        if (isFood(stack) && !isTame()) {
             if (!level().isClientSide()) {
                 setTame(true);
                 level().broadcastEntityEvent(this, (byte) 7);
             }
         }
         if (stack.isEmpty() && hand == InteractionHand.MAIN_HAND && isAlive()) {
-            if (!tame) {
+            if (!isTame()) {
                 if (!level().isClientSide()) {
                     player.displayClientMessage(Component.translatable("entity.reikosfarming.quail.too_shy"), true);
                 }

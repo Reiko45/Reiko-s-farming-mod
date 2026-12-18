@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.goose;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.List;
 import java.util.Map;
@@ -137,10 +138,15 @@ public final class Geese {
         return entity.getType().is(KEEPS_CLEAR_OF);
     }
 
-    /** The nearest intruder within {@code gooseGuardRadius} of {@code goose} (and 4 blocks up or down), or null. */
+    /** How far round itself {@code goose} guards, in blocks: {@code gooseGuardRadius}, or half again for a Chinese goose. */
+    public static double guardRadius(GooseEntity goose) {
+        return Config.GOOSE_GUARD_RADIUS.get() * Breeds.guardReach(goose);
+    }
+
+    /** The nearest intruder within {@link #guardRadius} of {@code goose} (and 4 blocks up or down), or null. */
     @Nullable
     public static LivingEntity findIntruder(GooseEntity goose) {
-        int radius = Config.GOOSE_GUARD_RADIUS.get();
+        double radius = guardRadius(goose);
         if (radius <= 0) {
             return null;
         }

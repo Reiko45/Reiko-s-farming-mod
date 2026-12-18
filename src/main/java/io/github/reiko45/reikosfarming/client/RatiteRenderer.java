@@ -9,7 +9,8 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * Draws an ostrich or an emu. An ostrich cock is black with white plumes and a hen grey-brown; emu cocks and hens look alike.
+ * Draws an ostrich or an emu. An ostrich cock is black with white plumes and a hen grey-brown (or, of a breed, in its breed's
+ * colours: the bare neck and thighs pink-red on a Red-Necked, blue-grey on a Blue-Necked); emu cocks and hens look alike.
  * Chicks are drawn small, in their striped down.
  */
 public class RatiteRenderer extends MobRenderer<RatiteEntity, RatiteModel<RatiteEntity>> {
@@ -39,7 +40,11 @@ public class RatiteRenderer extends MobRenderer<RatiteEntity, RatiteModel<Ratite
 
     @Override
     public ResourceLocation getTextureLocation(RatiteEntity bird) {
-        return bird.isBaby() ? chick : bird.isHen() ? hen : cock;
+        if (bird.isBaby()) {
+            return chick;
+        }
+        ResourceLocation breed = BreedTextures.skin(bird, bird.isHen());
+        return breed != null ? breed : bird.isHen() ? hen : cock;
     }
 
     @Override

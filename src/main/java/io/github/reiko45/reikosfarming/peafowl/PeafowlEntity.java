@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.peafowl;
 
+import io.github.reiko45.reikosfarming.breed.AnimalBreed;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.guinea.GuineaRoostGoal;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
@@ -61,6 +63,8 @@ import net.minecraft.world.phys.Vec3;
  *   <li>A grown peacock drops one of his train feathers every so often ({@code peacockFeatherTime}); a peahen drops a plain feather
  *       as often. Like other farm animals peafowl get hungry, have moods and can fall sick (see {@link AnimalCare}): a happy bird
  *       drops two now and then, a sick one none.</li>
+ *   <li>A peafowl of a breed ({@link Breeds}) wears its breed's plumage whatever colour it was born: a Black-Shouldered drops its
+ *       feathers twice as often.</li>
  * </ul>
  */
 public class PeafowlEntity extends Animal implements GuineaRoostGoal.Roosting {
@@ -264,7 +268,7 @@ public class PeafowlEntity extends Animal implements GuineaRoostGoal.Roosting {
             }
             if (--featherTime <= 0) {
                 dropFeathers();
-                featherTime = nextFeatherTime(random);
+                featherTime = Breeds.featherTime(this, nextFeatherTime(random));
             }
         }
     }
@@ -341,12 +345,16 @@ public class PeafowlEntity extends Animal implements GuineaRoostGoal.Roosting {
         }
     }
 
-    /** The feather it drops: a peacock's train feather (white from a white bird), or a peahen's plain one. */
+    /**
+     * The feather it drops: a peacock's train feather (white from a white bird, but not from one of a breed, which wears its breed's
+     * colours), or a peahen's plain one.
+     */
     public Item featherItem() {
         if (!isMale()) {
             return Items.FEATHER;
         }
-        return getVariant() == Variant.WHITE ? Peafowl.WHITE_PEACOCK_FEATHER.get() : Peafowl.PEACOCK_FEATHER.get();
+        boolean white = getVariant() == Variant.WHITE && Breeds.breed(this) == AnimalBreed.COMMON;
+        return white ? Peafowl.WHITE_PEACOCK_FEATHER.get() : Peafowl.PEACOCK_FEATHER.get();
     }
 
     // ---- breeding, spawning, sounds

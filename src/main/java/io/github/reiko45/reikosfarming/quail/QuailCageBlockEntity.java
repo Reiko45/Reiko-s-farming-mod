@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.quail;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.breed.AnimalBreed;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import java.util.ArrayList;
 import java.util.List;
@@ -56,13 +58,17 @@ public class QuailCageBlockEntity extends BlockEntity {
             return QuailEntity.Variant.byName(data.getString("Variant"));
         }
 
+        AnimalBreed breed() {
+            return Breeds.breedOf(data);
+        }
+
         boolean isBaby() {
             return data.getInt("Age") < 0;
         }
     }
 
-    /** A quail as the client sees it, to draw: its colour, and whether it's a chick. */
-    public record Shown(QuailEntity.Variant variant, boolean baby) {
+    /** A quail as the client sees it, to draw: its colour, its breed, and whether it's a chick. */
+    public record Shown(QuailEntity.Variant variant, AnimalBreed breed, boolean baby) {
     }
 
     private final List<Resident> residents = new ArrayList<>();
@@ -255,7 +261,7 @@ public class QuailCageBlockEntity extends BlockEntity {
             feeder.extractItem(0, 1, false);
             FarmLedger.recordGoods(level, Vec3.atCenterOf(worldPosition), null, egg);
             ItemHandlerHelper.insertItemStacked(eggs, egg, false);
-            resident.eggTime = QuailEntity.nextEggTime(level.random);
+            resident.eggTime = Breeds.layingTime(resident.breed(), QuailEntity.nextEggTime(level.random));
             laid++;
         }
         if (laid > 0) {
@@ -286,7 +292,7 @@ public class QuailCageBlockEntity extends BlockEntity {
 
     private void updateShown() {
         shown.clear();
-        residents.forEach(resident -> shown.add(new Shown(resident.variant(), resident.isBaby())));
+        residents.forEach(resident -> shown.add(new Shown(resident.variant(), resident.breed(), resident.isBaby())));
         shownEggs = eggCount();
         shownSeeds = feeder.getStackInSlot(0).getCount();
     }
@@ -325,7 +331,8 @@ public class QuailCageBlockEntity extends BlockEntity {
             shown.clear();
             for (Tag entry : tag.getList("Shown", Tag.TAG_COMPOUND)) {
                 CompoundTag quail = (CompoundTag) entry;
-                shown.add(new Shown(QuailEntity.Variant.byName(quail.getString("Variant")), quail.getBoolean("Baby")));
+                shown.add(new Shown(QuailEntity.Variant.byName(quail.getString("Variant")), AnimalBreed.byName(quail.getString("Breed")),
+                        quail.getBoolean("Baby")));
             }
             shownEggs = tag.getInt("EggCount");
             shownSeeds = tag.getInt("SeedCount");
@@ -339,6 +346,7 @@ public class QuailCageBlockEntity extends BlockEntity {
         for (Shown quail : shown) {
             CompoundTag entry = new CompoundTag();
             entry.putString("Variant", quail.variant().getSerializedName());
+            entry.putString("Breed", quail.breed().getSerializedName());
             entry.putBoolean("Baby", quail.baby());
             list.add(entry);
         }

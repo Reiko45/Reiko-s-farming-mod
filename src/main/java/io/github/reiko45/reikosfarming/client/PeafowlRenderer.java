@@ -12,8 +12,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 /**
- * Draws a peafowl in its plumage: a peacock at 0.85 size, a peahen a little smaller, a chick half a peahen, downy buff whatever
- * it grows into. One roosting on a fence or a wall sits on its rail, as a guinea fowl does.
+ * Draws a peafowl in its plumage (or, of a breed, in its breed's): a peacock at 0.85 size, a peahen a little smaller, a chick half
+ * a peahen, downy buff whatever it grows into. One roosting on a fence or a wall sits on its rail, as a guinea fowl does.
  */
 public class PeafowlRenderer extends MobRenderer<PeafowlEntity, PeafowlModel> {
     private static final Map<PeafowlEntity.Variant, ResourceLocation> PEACOCKS = new EnumMap<>(PeafowlEntity.Variant.class);
@@ -38,7 +38,8 @@ public class PeafowlRenderer extends MobRenderer<PeafowlEntity, PeafowlModel> {
         if (peafowl.isBaby()) {
             return CHICK;
         }
-        return (peafowl.isMale() ? PEACOCKS : PEAHENS).get(peafowl.getVariant());
+        ResourceLocation breed = BreedTextures.skin(peafowl, !peafowl.isMale());
+        return breed != null ? breed : (peafowl.isMale() ? PEACOCKS : PEAHENS).get(peafowl.getVariant());
     }
 
     @Override

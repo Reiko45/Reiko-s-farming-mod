@@ -10,7 +10,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * A grown goose keeping watch. Every half second it looks for an intruder (see {@link Geese#isIntruder}) within
- * {@code gooseGuardRadius} blocks. When it sees one it honks the alarm, again every two to four seconds while the intruder's
+ * {@code gooseGuardRadius} blocks (half again for a Chinese goose, see {@link Geese#guardRadius}). When it sees one it honks the alarm, again every two to four seconds while the intruder's
  * about, and goes for it: it runs at it, pecks it back the way it came, falls back a step, and comes on again, until it's gone
  * or out of range. A creeper (or anything else in {@link Geese#KEEPS_CLEAR_OF}) it only honks at, backing off if it comes
  * close.
@@ -60,7 +60,7 @@ public class GooseGuardGoal extends Goal {
         if (intruder == null || !intruder.isAlive() || intruder.isRemoved() || !Geese.isIntruderKind(intruder)) {
             return false;
         }
-        double reach = Config.GOOSE_GUARD_RADIUS.get() + 4.0;
+        double reach = Geese.guardRadius(goose) + 4.0;
         return goose.distanceToSqr(intruder) <= reach * reach;
     }
 
