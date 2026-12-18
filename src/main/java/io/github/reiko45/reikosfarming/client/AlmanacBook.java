@@ -427,6 +427,8 @@ public final class AlmanacBook {
         // Genetics and the Herd Book right after animal breeds: breeding your own better animals, and keeping track of them.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.animal_breeds")) + 1,
                 List.of(Component.translatable(KEY + "tools.genetics"), Component.translatable(KEY + "tools.herd_book")));
+        // The vet station right after animal care, which it looks after.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.animal_care")) + 1, Component.translatable(KEY + "tools.vet_station"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

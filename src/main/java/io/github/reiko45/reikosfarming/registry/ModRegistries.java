@@ -1062,6 +1062,10 @@ public final class ModRegistries {
                 List.of(io.github.reiko45.reikosfarming.plough.HorseHarrows.ITEM, io.github.reiko45.reikosfarming.plough.HorseSeeders.ITEM));
         // The Herd Book, Ear Tags and Name Collars right after the Farm Ledger: the herd's own book, and what goes in it.
         items.addAll(items.indexOf(FarmLedger.ITEM) + 1, io.github.reiko45.reikosfarming.herd.HerdBooks.ITEMS);
+        // The Stethoscope and the vet's supplies right after the Animal Tonic, and the Vet Bench right after the Horse Stall, with
+        // the other blocks for farm animals.
+        items.addAll(items.indexOf(AnimalCare.ANIMAL_TONIC) + 1, io.github.reiko45.reikosfarming.vet.Vet.ITEMS);
+        items.addAll(items.indexOf(Stables.HORSE_STALL_ITEM) + 1, io.github.reiko45.reikosfarming.vet.Vet.BLOCK_ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1266,6 +1270,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.peafowl.Peafowl.register(modEventBus);
         io.github.reiko45.reikosfarming.genetics.Genetics.register(modEventBus);
         io.github.reiko45.reikosfarming.herd.HerdBooks.register(modEventBus);
+        io.github.reiko45.reikosfarming.vet.Vet.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
