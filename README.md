@@ -3006,7 +3006,7 @@ its breed and what it's good at.
 | Mediterranean buffalo | dark grey, horns sweeping back and up | milk a quality step richer: more butter, and a ball more mozzarella from gold milk |
 | Carabao buffalo | pale grey, great crescent horns, white chevrons on the throat | a Buffalo Plough ploughs a strip 2 wider behind it, and ploughing never makes it hungrier |
 | Jafarabadi buffalo | big and black, heavy horns drooping beside the neck | 4 hearts more health, and 1 or 2 more beef |
-| Tianzhu White yak | pure white, pink muzzle | always white (natural fiber), and 1 more Yak Fiber at every combing |
+| Tianzhu White yak | pure white, pink muzzle | always white (natural fiber), and 1 more Yak Fiber at every shearing |
 | Jiulong yak | big and black, white blaze | 3 hearts more health, and 1 or 2 more beef |
 | Maiwa yak | black with white face, legs and skirt | milk a quality step richer, so more Yak Butter |
 | Datong yak | dark brown, pale muzzle, no horns | calves grow up twice as fast, and crowding never upsets it |
@@ -3021,7 +3021,7 @@ its breed and what it's good at.
   sickness, crowding).
 - Horses keep vanilla's saddle and bridle: a breed's coat is drawn over the vanilla skin, in place of vanilla's white
   markings.
-- A yak of a breed wears its breed's coat whatever coat it was born with, and combs out fiber in that colour: white for a
+- A yak of a breed wears its breed's coat whatever coat it was born with, and is sheared for fiber in that colour: white for a
   Tianzhu White, black for a Jiulong, grey for a Maiwa and brown for a Datong. Calves of no breed take a parent's coat.
 - **Mohair**: an Angora goat grows 1 to 3 Mohair (more when it's happy), sheared with shears or by a Shearing Station.
   Its coat grows back in `mohairRegrowTime` (12000 ticks), or at once when it grazes (Animal Feed from a trough or by
