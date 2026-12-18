@@ -407,6 +407,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_PELLET.get(), 3);
         // Camel hair is soft and fine, a little dearer than llama fiber.
         item.accept(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_HAIR.get(), 12);
+        // Mohair from Angora goats is lustrous and fine, a little dearer again.
+        item.accept(io.github.reiko45.reikosfarming.breed.Mohair.MOHAIR.get(), 13);
         // From the sea: oysters and mussels in their shells, the shells, and now and then a pearl.
         item.accept(io.github.reiko45.reikosfarming.shellfish.Shellfish.OYSTER.get(), 6);
         item.accept(io.github.reiko45.reikosfarming.shellfish.Shellfish.MUSSEL.get(), 4);

@@ -3,10 +3,13 @@ package io.github.reiko45.reikosfarming.breed;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
+import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.List;
 import javax.annotation.Nullable;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -14,6 +17,10 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Sheep;
@@ -38,11 +45,11 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
- * Animal breeds: cows, chickens and sheep come in breeds ({@link AnimalBreed}), each good at something, and each with a
- * look of its own.
+ * Animal breeds: cows, chickens, sheep, pigs, goats, horses and ducks come in breeds ({@link AnimalBreed}), each good at
+ * something, and each with a look of its own.
  *
  * <ul>
- *   <li><b>Where they come from.</b> A cow, chicken or sheep that spawns in the world (or from a spawn egg) is of a breed
+ *   <li><b>Where they come from.</b> One of these animals that spawns in the world (or from a spawn egg) is of a breed
  *       {@code breedChance} of the time, one of its kind's at random, and else of no particular breed. Animals already in
  *       a world from before get theirs the same way the first time they're loaded. A baby takes after its parents: the
  *       same breed when they're both of it, else either parent's at random. Blue and Brown Eggs hatch in an Incubator into
@@ -55,12 +62,25 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       calm (crowding never upsets it).</li>
  *   <li><b>Sheep.</b> Merino: one more wool every shearing, and it grows back twice as fast on pasture. Suffolk: more
  *       mutton, and lambs grow up twice as fast. Jacob: its spotted fleece shears into brown wool as well as white.</li>
+ *   <li><b>Pigs.</b> Berkshire: more pork. Tamworth: a hardy forager, filling up twice as fast grazing and a quarter as likely
+ *       to fall sick. Large White: a piglet more in every litter ({@link io.github.reiko45.reikosfarming.pigfarm.Litters}).
+ *       Old Spot: piglets grow up twice as fast, and calm.</li>
+ *   <li><b>Goats.</b> Saanen: her milk comes back twice as fast. Nubian: her milk is a quality step richer. Angora: grows a
+ *       long coat that shears into Mohair ({@link Mohair}). Boer: kids grow up twice as fast, and often come as twins.</li>
+ *   <li><b>Horses.</b> Clydesdale: a big draft horse with more health, which pulling a plough, harrow, seeder or Mill Sweep
+ *       makes no hungrier. Arabian: runs faster. Appaloosa: jumps higher. Fjord: a thrifty, hardy horse that gets hungry
+ *       half as fast and is a quarter as likely to fall sick.</li>
+ *   <li><b>Ducks.</b> Khaki Campbell: lays half again as often. Pekin: more meat, and calm. Indian Runner: runs faster and
+ *       spots crops with bugs on them twice as far off. Muscovy: lays and stays happy without a swim.</li>
  * </ul>
  */
 public final class Breeds {
     // ---- tuning
 
-    /** Share of {@code cowMilkRestTime} a Holstein rests after a Milking Machine milks her. */
+    /**
+     * Share of {@code cowMilkRestTime} a Holstein rests after a Milking Machine milks her, and of {@code goatMilkRefillTime} a
+     * Saanen's milk takes to come back.
+     */
     public static final double HOLSTEIN_REST = 0.5;
     /** Share of the usual time between eggs a Leghorn takes. */
     public static final double LEGHORN_LAYING = 2.0 / 3.0;
@@ -77,6 +97,25 @@ public final class Breeds {
      * again as it would by eating grass, so twice as fast in all.
      */
     public static final double MERINO_REGROW_CHANCE = 0.1;
+    /** How much more health a Clydesdale has, in half hearts. */
+    public static final double CLYDESDALE_HEALTH = 8.0;
+    /** How much faster an Arabian runs, as a share of its own speed. */
+    public static final double ARABIAN_SPEED = 0.15;
+    /** How much higher an Appaloosa jumps, as a share of its own jump. */
+    public static final double APPALOOSA_JUMP = 0.15;
+    /** How much faster an Indian Runner runs, as a share of its own speed. */
+    public static final double RUNNER_SPEED = 0.3;
+    /** How much hungrier a Fjord gets than other animals, as a share: half. */
+    public static final float FJORD_APPETITE = 0.5F;
+    /** How many times as far as other ducks an Indian Runner spots crops with bugs on them. */
+    public static final int RUNNER_PEST_REACH = 2;
+    /** The chance a Boer has twins. */
+    public static final double BOER_TWINS = 0.5;
+
+    /** The ids of the attribute modifiers breeds give: a Clydesdale's health, an Arabian's or Indian Runner's speed, an Appaloosa's jump. */
+    private static final ResourceLocation BREED_HEALTH = ReikosFarming.id("breed_health");
+    private static final ResourceLocation BREED_SPEED = ReikosFarming.id("breed_speed");
+    private static final ResourceLocation BREED_JUMP = ReikosFarming.id("breed_jump");
 
     // ---- registry entries
 
@@ -138,7 +177,43 @@ public final class Breeds {
         if (!animal.level().isClientSide() && animal.isAddedToLevel()) {
             animal.syncData(BREED);
         }
+        float health = animal.getMaxHealth();
+        updateAttributes(animal);
+        // A Clydesdale's extra health comes with it, already healed; a horse that stops being one keeps no more than it has.
+        if (animal.getMaxHealth() > health) {
+            animal.heal(animal.getMaxHealth() - health);
+        } else if (animal.getHealth() > animal.getMaxHealth()) {
+            animal.setHealth(animal.getMaxHealth());
+        }
         return true;
+    }
+
+    /**
+     * Gives {@code animal} its breed's health, speed or jump on top of its own: a Clydesdale more health, an Arabian or an
+     * Indian Runner more speed and an Appaloosa a higher jump. They're added to its own (which foals take after), never to
+     * its own base values, so they don't grow over generations.
+     */
+    public static void updateAttributes(Animal animal) {
+        AnimalBreed breed = breed(animal);
+        modify(animal, Attributes.MAX_HEALTH, BREED_HEALTH, breed == AnimalBreed.CLYDESDALE ? CLYDESDALE_HEALTH : 0.0,
+                AttributeModifier.Operation.ADD_VALUE);
+        double speed = breed == AnimalBreed.ARABIAN ? ARABIAN_SPEED : breed == AnimalBreed.INDIAN_RUNNER ? RUNNER_SPEED : 0.0;
+        modify(animal, Attributes.MOVEMENT_SPEED, BREED_SPEED, speed, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        modify(animal, Attributes.JUMP_STRENGTH, BREED_JUMP, breed == AnimalBreed.APPALOOSA ? APPALOOSA_JUMP : 0.0,
+                AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+    }
+
+    private static void modify(Animal animal, Holder<Attribute> attribute, ResourceLocation id, double amount,
+            AttributeModifier.Operation operation) {
+        AttributeInstance instance = animal.getAttribute(attribute);
+        if (instance == null) {
+            return;
+        }
+        if (amount == 0.0) {
+            instance.removeModifier(id);
+        } else {
+            instance.addOrReplacePermanentModifier(new AttributeModifier(id, amount, operation));
+        }
     }
 
     /** A breed for a newly spawned animal of {@code kind}: one of its breeds {@code breedChance} of the time, else none. */
@@ -167,7 +242,7 @@ public final class Breeds {
 
     // ---- where breeds come from
 
-    /** A cow, chicken or sheep spawning in the world (or from a spawn egg or a command) may be of a breed. */
+    /** An animal that comes in breeds spawning in the world (or from a spawn egg or a command) may be of a breed. */
     public static void onFinalizeSpawn(FinalizeSpawnEvent event) {
         MobSpawnType type = event.getSpawnType();
         if (type == MobSpawnType.BREEDING || type == MobSpawnType.CONVERSION || !(event.getEntity() instanceof Animal animal)) {
@@ -184,7 +259,13 @@ public final class Breeds {
      * with no breed set (hatched from a plain egg, or made by some other mod) is of no breed.
      */
     public static void onEntityJoinLevel(EntityJoinLevelEvent event) {
-        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Animal animal) || animal.hasData(BREED)) {
+        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Animal animal)) {
+            return;
+        }
+        if (animal.hasData(BREED)) {
+            if (AnimalBreed.Kind.of(animal) != null) {
+                updateAttributes(animal); // its breed's speed, jump or health, in case they've been tuned since
+            }
             return;
         }
         AnimalBreed.Kind kind = AnimalBreed.Kind.of(animal);
@@ -233,9 +314,13 @@ public final class Breeds {
         };
     }
 
-    /** Ticks until {@code hen} lays again, from the usual {@code ticks}: a Leghorn lays half again as often. */
-    public static int layingTime(Chicken hen, int ticks) {
-        return is(hen, AnimalBreed.LEGHORN) ? Math.max(1, (int) (ticks * LEGHORN_LAYING)) : ticks;
+    /**
+     * Ticks until {@code layer} lays again, from the usual {@code ticks}: a Leghorn hen or a Khaki Campbell duck lays half
+     * again as often.
+     */
+    public static int layingTime(Animal layer, int ticks) {
+        AnimalBreed breed = breed(layer);
+        return breed == AnimalBreed.LEGHORN || breed == AnimalBreed.KHAKI_CAMPBELL ? Math.max(1, (int) (ticks * LEGHORN_LAYING)) : ticks;
     }
 
     /** Wool a sheep gives besides the usual when it's sheared: one more from a Merino. */
@@ -251,43 +336,102 @@ public final class Breeds {
         return is(sheep, AnimalBreed.JACOB) && piece % 2 == 0 ? Items.BROWN_WOOL : wool;
     }
 
-    /** Whether {@code animal}'s milk is a quality step richer than its mood alone would make it: a Jersey's. */
+    /** Whether {@code animal}'s milk is a quality step richer than its mood alone would make it: a Jersey's or a Nubian's. */
     public static boolean richMilk(Animal animal) {
-        return is(animal, AnimalBreed.JERSEY);
+        AnimalBreed breed = breed(animal);
+        return breed == AnimalBreed.JERSEY || breed == AnimalBreed.NUBIAN;
     }
 
-    /** Ticks a cow rests after a Milking Machine milks her, from the usual {@code ticks}: half as long for a Holstein. */
-    public static int milkRestTime(Animal cow, int ticks) {
-        return is(cow, AnimalBreed.HOLSTEIN) ? (int) (ticks * HOLSTEIN_REST) : ticks;
+    /**
+     * Ticks a cow rests after a Milking Machine milks her, or a goat's milk takes to come back, from the usual {@code ticks}:
+     * half as long for a Holstein or a Saanen.
+     */
+    public static int milkRestTime(Animal animal, int ticks) {
+        AnimalBreed breed = breed(animal);
+        return breed == AnimalBreed.HOLSTEIN || breed == AnimalBreed.SAANEN ? (int) (ticks * HOLSTEIN_REST) : ticks;
     }
 
-    /** How many times the usual an animal fills up when it grazes: twice for a Hereford. */
+    /** How many times the usual an animal fills up when it grazes: twice for a Hereford or a foraging Tamworth. */
     public static float grazing(Animal animal) {
-        return is(animal, AnimalBreed.HEREFORD) ? HEREFORD_GRAZING : 1.0F;
+        AnimalBreed breed = breed(animal);
+        return breed == AnimalBreed.HEREFORD || breed == AnimalBreed.TAMWORTH ? HEREFORD_GRAZING : 1.0F;
     }
 
-    /** How many times the usual chance an unhappy animal has of falling sick: a quarter for a hardy Araucana. */
+    /**
+     * How many times the usual chance an unhappy animal has of falling sick: a quarter for a hardy Araucana, Tamworth or
+     * Fjord.
+     */
     public static double sickness(Animal animal) {
-        return is(animal, AnimalBreed.ARAUCANA) ? HARDY_SICKNESS : 1.0;
+        return switch (breed(animal)) {
+            case ARAUCANA, TAMWORTH, FJORD -> HARDY_SICKNESS;
+            default -> 1.0;
+        };
     }
 
-    /** Whether crowding never upsets {@code animal}: an Orpington's too calm to mind. */
+    /** Whether crowding never upsets {@code animal}: an Orpington, an Old Spot or a Pekin is too calm to mind. */
     public static boolean isCalm(Animal animal) {
-        return is(animal, AnimalBreed.ORPINGTON);
+        return switch (breed(animal)) {
+            case ORPINGTON, OLD_SPOT, PEKIN -> true;
+            default -> false;
+        };
     }
 
-    /** Whether babies of {@code breed} grow up twice as fast: Angus calves and Suffolk lambs. */
+    /** Whether babies of {@code breed} grow up twice as fast: Angus calves, Suffolk lambs, Old Spot piglets and Boer kids. */
     public static boolean growsFast(AnimalBreed breed) {
-        return breed == AnimalBreed.ANGUS || breed == AnimalBreed.SUFFOLK;
+        return switch (breed) {
+            case ANGUS, SUFFOLK, OLD_SPOT, BOER -> true;
+            default -> false;
+        };
     }
 
-    /** How much meat a grown {@code breed} gives besides the usual: 1 or 2 from Angus and Suffolk, 1 from Hereford and Orpington. */
+    /**
+     * How much meat a grown {@code breed} gives besides the usual: 1 or 2 from Angus, Suffolk and Berkshire, 1 from Hereford,
+     * Orpington and Pekin.
+     */
     public static int extraMeat(AnimalBreed breed, RandomSource random) {
         return switch (breed) {
-            case ANGUS, SUFFOLK -> 1 + random.nextInt(2);
-            case HEREFORD, ORPINGTON -> 1;
+            case ANGUS, SUFFOLK, BERKSHIRE -> 1 + random.nextInt(2);
+            case HEREFORD, ORPINGTON, PEKIN -> 1;
             default -> 0;
         };
+    }
+
+    /** How many times as hungry as usual {@code animal} gets: half for a thrifty Fjord. */
+    public static float appetite(Animal animal) {
+        return is(animal, AnimalBreed.FJORD) ? FJORD_APPETITE : 1.0F;
+    }
+
+    /**
+     * Whether {@code animal} is a draft horse that hard work (a plough, harrow, seeder or Mill Sweep) makes no hungrier: a
+     * Clydesdale.
+     */
+    public static boolean isDraft(Animal animal) {
+        return is(animal, AnimalBreed.CLYDESDALE);
+    }
+
+    /** How many times as far as usual {@code duck} spots crops with bugs on them: twice for an Indian Runner. */
+    public static int pestReach(Animal duck) {
+        return is(duck, AnimalBreed.INDIAN_RUNNER) ? RUNNER_PEST_REACH : 1;
+    }
+
+    /** Whether {@code duck} lays and stays happy without a swim: a Muscovy. */
+    public static boolean needsNoSwim(Animal duck) {
+        return is(duck, AnimalBreed.MUSCOVY);
+    }
+
+    /**
+     * How many more babies than one a pair of these parents have, for their breeds: a litter with a Large White parent has a
+     * piglet more, and a Boer pair (or a Boer and another goat) twins {@value #BOER_TWINS} of the time.
+     */
+    public static int extraBabies(AnimalBreed mother, AnimalBreed father, RandomSource random) {
+        int extra = 0;
+        if (mother == AnimalBreed.LARGE_WHITE || father == AnimalBreed.LARGE_WHITE) {
+            extra++;
+        }
+        if ((mother == AnimalBreed.BOER || father == AnimalBreed.BOER) && random.nextDouble() < BOER_TWINS) {
+            extra++;
+        }
+        return extra;
     }
 
     // ---- growing, grazing and meat
@@ -326,7 +470,10 @@ public final class Breeds {
         return !sheep.isSheared();
     }
 
-    /** Beef breeds, Suffolks and Orpingtons give more meat (cooked, if they were on fire); an Orpington a feather too. */
+    /**
+     * Beef breeds, Suffolks, Berkshires, Orpingtons and Pekins give more meat (cooked, if they were on fire); an Orpington a
+     * feather too.
+     */
     public static void onLivingDrops(LivingDropsEvent event) {
         if (!(event.getEntity() instanceof Animal animal) || !(animal.level() instanceof ServerLevel level) || animal.isBaby()
                 || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
@@ -341,12 +488,21 @@ public final class Breeds {
             case COW -> Items.BEEF;
             case SHEEP -> Items.MUTTON;
             case CHICKEN -> Items.CHICKEN;
+            case PIG -> Items.PORKCHOP;
+            case DUCK -> Ducks.RAW_DUCK.get();
+            case GOAT, HORSE -> Items.AIR;
         };
         Item cooked = switch (breed.kind()) {
             case COW -> Items.COOKED_BEEF;
             case SHEEP -> Items.COOKED_MUTTON;
             case CHICKEN -> Items.COOKED_CHICKEN;
+            case PIG -> Items.COOKED_PORKCHOP;
+            case DUCK -> Ducks.ROAST_DUCK.get();
+            case GOAT, HORSE -> Items.AIR;
         };
+        if (raw == Items.AIR) {
+            return;
+        }
         boolean onFire = animal.isOnFire() || event.getDrops().stream().anyMatch(drop -> drop.getItem().is(cooked));
         drop(event, animal, new ItemStack(onFire ? cooked : raw, meat));
         if (breed == AnimalBreed.ORPINGTON) {

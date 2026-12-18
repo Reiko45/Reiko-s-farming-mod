@@ -1,0 +1,383 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#feet"
+        },
+        "east": {
+          "texture": "#feet"
+        },
+        "north": {
+          "texture": "#feet",
+          "uv": [
+            1.0,
+            14.0,
+            3.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#feet"
+        },
+        "up": {
+          "texture": "#feet"
+        },
+        "west": {
+          "texture": "#feet"
+        }
+      },
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        3,
+        2,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#feet"
+        },
+        "east": {
+          "texture": "#feet"
+        },
+        "north": {
+          "texture": "#feet",
+          "uv": [
+            13.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#feet"
+        },
+        "up": {
+          "texture": "#feet"
+        },
+        "west": {
+          "texture": "#feet"
+        }
+      },
+      "from": [
+        13,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        2,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        0,
+        2,
+        3
+      ],
+      "to": [
+        16,
+        3,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            2.0,
+            16.0,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            2.0,
+            8.0,
+            4.0,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        0,
+        3,
+        2
+      ],
+      "to": [
+        16,
+        8,
+        4
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            12.0,
+            16.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            12.0,
+            8.0,
+            14.0,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        0,
+        3,
+        12
+      ],
+      "to": [
+        16,
+        8,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            8.0,
+            1.5,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        0,
+        3,
+        4
+      ],
+      "to": [
+        1.5,
+        8,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            14.5,
+            8.0,
+            16.0,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        14.5,
+        3,
+        4
+      ],
+      "to": [
+        16,
+        8,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#band",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            12.5
+          ]
+        },
+        "north": {
+          "texture": "#band",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            4.5
+          ]
+        },
+        "south": {
+          "texture": "#band",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            4.5
+          ]
+        }
+      },
+      "from": [
+        4,
+        2.5,
+        1.75
+      ],
+      "to": [
+        5,
+        7,
+        14.25
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#band",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            12.5
+          ]
+        },
+        "north": {
+          "texture": "#band",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            4.5
+          ]
+        },
+        "south": {
+          "texture": "#band",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            4.5
+          ]
+        }
+      },
+      "from": [
+        11,
+        2.5,
+        1.75
+      ],
+      "to": [
+        12,
+        7,
+        14.25
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "texture": "#swill"
+        }
+      },
+      "from": [
+        1.5,
+        3,
+        4
+      ],
+      "to": [
+        14.5,
+        7.5,
+        12
+      ]
+    }
+  ],
+  "textures": {
+    "band": "minecraft:block/iron_block",
+    "feet": "minecraft:block/stripped_dark_oak_log",
+    "particle": "reikosfarming:block/swill_trough",
+    "swill": "reikosfarming:block/swill_trough_swill",
+    "wood": "reikosfarming:block/swill_trough"
+  }
+}

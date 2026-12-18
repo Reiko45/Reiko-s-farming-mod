@@ -1060,6 +1060,11 @@ public final class ModRegistries {
         // The Horse Harrow and Horse Seeder right after the plough: what follows it over the field.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.plough.HorsePloughs.ITEM) + 1,
                 List.of(io.github.reiko45.reikosfarming.plough.HorseHarrows.ITEM, io.github.reiko45.reikosfarming.plough.HorseSeeders.ITEM));
+        // The Swill Trough and the Pigsty right after the Feeding Trough and the Silo; Mohair right after Camel Hair, with the
+        // other fibers.
+        items.addAll(items.indexOf(Livestock.SILO_ITEM) + 1, io.github.reiko45.reikosfarming.pigfarm.PigFarming.ITEMS);
+        items.add(items.indexOf(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_HAIR) + 1,
+                io.github.reiko45.reikosfarming.breed.Mohair.MOHAIR);
         // The Herd Book, Ear Tags and Name Collars right after the Farm Ledger: the herd's own book, and what goes in it.
         items.addAll(items.indexOf(FarmLedger.ITEM) + 1, io.github.reiko45.reikosfarming.herd.HerdBooks.ITEMS);
         // The Stethoscope and the vet's supplies right after the Animal Tonic, and the Vet Bench right after the Horse Stall, with
@@ -1268,6 +1273,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.curing.Curing.register(modEventBus);
         io.github.reiko45.reikosfarming.potato.Potatoes.register(modEventBus);
         io.github.reiko45.reikosfarming.peafowl.Peafowl.register(modEventBus);
+        io.github.reiko45.reikosfarming.pigfarm.PigFarming.register(modEventBus);
+        io.github.reiko45.reikosfarming.breed.Mohair.register(modEventBus);
         io.github.reiko45.reikosfarming.genetics.Genetics.register(modEventBus);
         io.github.reiko45.reikosfarming.herd.HerdBooks.register(modEventBus);
         io.github.reiko45.reikosfarming.vet.Vet.register(modEventBus);

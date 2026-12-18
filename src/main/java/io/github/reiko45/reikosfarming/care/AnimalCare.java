@@ -103,8 +103,13 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * in vanilla. Sneak and right-click one with an empty hand to see how it's doing (a horse: right-click
  * its Horse Stall, or brush it).
  *
- * <p>Some cows, chickens and sheep are of a breed ({@link Breeds}), which changes some of this: a Jersey's milk is a step
- * richer, a Hereford fills up twice as fast grazing, an Araucana rarely falls sick and crowding never upsets an Orpington.
+ * <p>Some animals are of a breed ({@link Breeds}), which changes some of this: a Jersey's or a Nubian's milk is a step
+ * richer, a Hereford or a Tamworth fills up twice as fast grazing, an Araucana, a Tamworth or a Fjord rarely falls sick,
+ * crowding never upsets an Orpington, an Old Spot or a Pekin, a Fjord gets hungry half as fast, hard work makes a Clydesdale
+ * no hungrier, and a Muscovy duck doesn't mind going without a swim.
+ *
+ * <p>Pigs are happier for a roll in the mud that day, and for a bedded Pigsty nearby
+ * ({@link io.github.reiko45.reikosfarming.pigfarm.PigFarming}).
  *
  * <p>An animal's genes ({@link Genetics}) count too: Yield now and then gives an extra egg or wool or richer milk,
  * Hardiness keeps sickness off, and Temper lifts its mood.
@@ -459,10 +464,11 @@ public final class AnimalCare {
         long now = level.getGameTime();
 
         float drain = CareState.MAX * CHECK_INTERVAL / Math.max(1, Config.ANIMAL_HUNGER_TIME.get());
-        if (MillSweeps.isHitched(animal) || WaterBuffaloes.isPloughing(animal)
-                || io.github.reiko45.reikosfarming.plough.HorseImplements.isHardAtWork(animal)) {
+        if ((MillSweeps.isHitched(animal) || WaterBuffaloes.isPloughing(animal)
+                || io.github.reiko45.reikosfarming.plough.HorseImplements.isHardAtWork(animal)) && !Breeds.isDraft(animal)) {
             drain *= MillSweepBlockEntity.HUNGER_RATE; // hard work, walking a Mill Sweep round or pulling a plough or harrow
         }
+        drain *= Breeds.appetite(animal); // a thrifty Fjord gets hungry half as fast
         state.setFullness(state.fullness - drain + (isGrazing(animal) ? GRAZE * Breeds.grazing(animal) : 0.0F));
 
         if (state.sick) {
@@ -510,7 +516,14 @@ public final class AnimalCare {
             target += MOOD_WATERED;
         }
         if (animal instanceof DuckEntity duck) {
-            target += duck.hadASwimToday() ? MOOD_SWIM : MOOD_NO_SWIM;
+            // A Muscovy is happy with a swim, but doesn't sulk without one.
+            target += duck.hadASwimToday() ? MOOD_SWIM : Breeds.needsNoSwim(duck) ? 0.0F : MOOD_NO_SWIM;
+        }
+        if (io.github.reiko45.reikosfarming.pigfarm.PigFarming.hadAWallowToday(animal)) {
+            target += MOOD_SWIM; // a pig loves a roll in the mud
+        }
+        if (io.github.reiko45.reikosfarming.pigfarm.PigFarming.isHoused(animal)) {
+            target += MOOD_STALL; // a bedded Pigsty to sleep in
         }
         if (animal instanceof WaterBuffaloEntity buffalo) {
             target += buffalo.hadAWallowToday() ? MOOD_SWIM : MOOD_NO_SWIM;
@@ -864,7 +877,20 @@ public final class AnimalCare {
             reasons.add(Component.translatable("care.reikosfarming.reason.sweep"));
         }
         if (animal instanceof DuckEntity duck) {
-            reasons.add(Component.translatable(duck.hadASwimToday() ? "care.reikosfarming.reason.swam" : "care.reikosfarming.reason.no_swim"));
+            if (duck.hadASwimToday()) {
+                reasons.add(Component.translatable("care.reikosfarming.reason.swam"));
+            } else if (!Breeds.needsNoSwim(duck)) {
+                reasons.add(Component.translatable("care.reikosfarming.reason.no_swim"));
+            }
+        }
+        if (io.github.reiko45.reikosfarming.pigfarm.PigFarming.hadAWallowToday(animal)) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.wallowed"));
+        }
+        if (io.github.reiko45.reikosfarming.pigfarm.PigFarming.isHoused(animal)) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.sty"));
+        }
+        if (io.github.reiko45.reikosfarming.pigfarm.PigFarming.isSwillFed(animal)) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.swill"));
         }
         if (animal instanceof YakEntity || animal instanceof io.github.reiko45.reikosfarming.reindeer.ReindeerEntity) {
             Yaks.Climate climate = Yaks.climate(level, animal.blockPosition());

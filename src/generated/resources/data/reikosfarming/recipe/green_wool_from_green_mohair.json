@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "wool_from_mohair",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "green"
+      },
+      "items": "reikosfarming:mohair"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "green"
+      },
+      "items": "reikosfarming:mohair"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "green"
+      },
+      "items": "reikosfarming:mohair"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "reikosfarming:dye_color": "green"
+      },
+      "items": "reikosfarming:mohair"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:green_wool"
+  }
+}

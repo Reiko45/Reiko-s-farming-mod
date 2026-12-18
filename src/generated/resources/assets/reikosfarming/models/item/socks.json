@@ -26,6 +26,12 @@
       }
     },
     {
+      "model": "reikosfarming:item/socks_mohair",
+      "predicate": {
+        "reikosfarming:yarn": 0.9375
+      }
+    },
+    {
       "model": "reikosfarming:item/socks_silk",
       "predicate": {
         "reikosfarming:yarn": 1.0

@@ -81,6 +81,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         FeltCheeseData.entities(this::tag);
         GuineaCamelData.entities(this::tag);
         PotatoPeafowlData.entities(this::tag);
+        PigFarmData.entities(this::tag);
         // The animals that pull a Farm Wagon: ones a player can ride and steer.
         tag(FarmWagons.PULLERS).add(
                 EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.CAMEL, EntityType.SKELETON_HORSE, EntityType.ZOMBIE_HORSE);

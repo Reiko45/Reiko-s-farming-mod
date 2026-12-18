@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "wool_from_mohair",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:mohair",
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:mohair",
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:mohair",
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:mohair",
+      "strict": true
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:white_wool"
+  }
+}

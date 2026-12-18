@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.duck;
 
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -180,18 +181,19 @@ public class DuckEntity extends Animal {
             }
             if (isAlive() && !isBaby() && --eggTime <= 0) {
                 layEgg();
-                eggTime = nextEggTime(random);
+                // A Khaki Campbell lays half again as often.
+                eggTime = Breeds.layingTime(this, nextEggTime(random));
             }
         }
     }
 
     /**
      * Lays its egg (or two, if it's happy): into a Duck House nearby if there's one with room, else on the ground. A duck
-     * that hasn't had a swim today, or is sick, lays nothing. Returns how many it laid.
+     * that hasn't had a swim today (unless it's a Muscovy), or is sick, lays nothing. Returns how many it laid.
      */
     public int layEgg() {
-        if (!hadASwimToday()) {
-            return 0;
+        if (!hadASwimToday() && !Breeds.needsNoSwim(this)) {
+            return 0; // (a Muscovy lays without a swim)
         }
         int eggs = AnimalCare.eggsToLay(this);
         if (eggs <= 0) {

@@ -11,7 +11,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The six yarns a Spinning Wheel spins, and what each brings to the clothes knitted from it.
+ * The seven yarns a Spinning Wheel spins, and what each brings to the clothes knitted from it.
  *
  * <ul>
  *   <li>Wool yarn, from wool in any of its sixteen colours (and rabbit fur): the everyday yarn.</li>
@@ -21,6 +21,8 @@ import net.minecraft.world.item.ItemStack;
  *   <li>Bison yarn, from Bison Wool, dark brown: as warm as yak yarn and hard-wearing, so bison clothes last twice as long.</li>
  *   <li>Camel yarn, from Camel Hair, tawny: soft and light, one more warmth for every piece, and camel clothes last twice as
  *       long.</li>
+ *   <li>Mohair yarn, from an Angora goat's Mohair, a lustrous white: warm and strong, one more warmth for every piece, and
+ *       mohair clothes last twice as long.</li>
  * </ul>
  */
 public enum YarnKind implements StringRepresentable {
@@ -29,7 +31,8 @@ public enum YarnKind implements StringRepresentable {
     SILK(2, "silk", 0xF6F0DE, 0, 2),
     YAK(3, "yak", 0xE6DCC8, 2, 1),
     BISON(4, "bison", io.github.reiko45.reikosfarming.bison.Bison.NATURAL_WOOL_COLOR, 2, 2),
-    CAMEL(5, "camel", 0xC9A578, 1, 2);
+    CAMEL(5, "camel", 0xC9A578, 1, 2),
+    MOHAIR(6, "mohair", 0xF4F0E6, 1, 2);
 
     public static final Codec<YarnKind> CODEC = StringRepresentable.fromEnum(YarnKind::values);
     public static final StreamCodec<ByteBuf, YarnKind> STREAM_CODEC =
@@ -93,6 +96,8 @@ public enum YarnKind implements StringRepresentable {
             return BISON;
         } else if (stack.is(Knitting.CAMEL_YARN.get())) {
             return CAMEL;
+        } else if (stack.is(Knitting.MOHAIR_YARN.get())) {
+            return MOHAIR;
         }
         return null;
     }
