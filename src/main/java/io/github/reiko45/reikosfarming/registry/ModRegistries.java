@@ -1060,6 +1060,11 @@ public final class ModRegistries {
         // The Horse Harrow and Horse Seeder right after the plough: what follows it over the field.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.plough.HorsePloughs.ITEM) + 1,
                 List.of(io.github.reiko45.reikosfarming.plough.HorseHarrows.ITEM, io.github.reiko45.reikosfarming.plough.HorseSeeders.ITEM));
+        // The Swill Trough and the Pigsty right after the Feeding Trough and the Silo; Mohair right after Camel Hair, with the
+        // other fibers.
+        items.addAll(items.indexOf(Livestock.SILO_ITEM) + 1, io.github.reiko45.reikosfarming.pigfarm.PigFarming.ITEMS);
+        items.add(items.indexOf(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_HAIR) + 1,
+                io.github.reiko45.reikosfarming.breed.Mohair.MOHAIR);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1262,6 +1267,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.curing.Curing.register(modEventBus);
         io.github.reiko45.reikosfarming.potato.Potatoes.register(modEventBus);
         io.github.reiko45.reikosfarming.peafowl.Peafowl.register(modEventBus);
+        io.github.reiko45.reikosfarming.pigfarm.PigFarming.register(modEventBus);
+        io.github.reiko45.reikosfarming.breed.Mohair.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.duck;
 
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.disease.Affliction;
 import io.github.reiko45.reikosfarming.disease.CropDiseases;
@@ -69,7 +70,7 @@ public class DuckForageGoal extends Goal {
     /** The nearest crop with bugs on it in reach, that it isn't leaving be. */
     @Nullable
     BlockPos nearestBuggyCrop(ServerLevel level) {
-        int radius = Ducks.pestRadius();
+        int radius = Ducks.pestRadius() * Breeds.pestReach(duck); // an Indian Runner looks twice as far
         long now = level.getGameTime();
         ignored.values().removeIf(until -> until < now);
         AABB around = duck.getBoundingBox().inflate(radius, LOOK_HEIGHT, radius);

@@ -16,6 +16,7 @@
     "CraftingMenuMixin",
     "EntityMixin",
     "FarmBlockMixin",
+    "GoatMixin",
     "ItemStackMixin",
     "LlamaMixin",
     "SheepMixin",
@@ -24,9 +25,13 @@
   "client": [
     "client.ChickenRendererMixin",
     "client.CowRendererMixin",
+    "client.GoatRendererMixin",
+    "client.HorseMarkingLayerMixin",
     "client.HorseModelAccessor",
+    "client.HorseRendererMixin",
     "client.LevelRendererMixin",
     "client.LlamaModelMixin",
+    "client.PigRendererMixin",
     "client.SheepFurLayerMixin",
     "client.SheepRendererMixin"
   ],

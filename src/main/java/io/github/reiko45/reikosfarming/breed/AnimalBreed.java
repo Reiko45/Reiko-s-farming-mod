@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.breed;
 
 import com.mojang.serialization.Codec;
+import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.netty.buffer.ByteBuf;
 import java.util.Arrays;
 import java.util.List;
@@ -13,13 +14,19 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
 /**
- * The breeds of cows, chickens and sheep, and what each is good at. {@link #COMMON} is an animal of no particular breed,
- * which looks and works as in vanilla.
+ * The breeds of cows, chickens, sheep, pigs, goats, horses and ducks, and what each is good at. {@link #COMMON} is an animal
+ * of no particular breed, which looks and works as in vanilla.
  *
  * <p>Dairy cows give more milk (Holstein) or richer milk (Jersey); beef cows give more beef and either grow up fast
  * (Angus) or graze well (Hereford). Hens lay more often (Leghorn) or lay coloured eggs (Araucana's blue, Marans' dark
  * brown); the Orpington is a big, calm table bird. Merino sheep grow more, finer wool, Suffolks are meat sheep, and a Jacob's
  * spotted fleece shears into brown wool as well as white.
+ *
+ * <p>Berkshire pigs give more pork, Tamworths are hardy foragers, Large Whites have big litters and Old Spots are calm,
+ * motherly pigs whose piglets grow up fast. Saanen goats give milk more often, Nubians richer milk, Angoras grow Mohair to
+ * shear and Boers are meat goats that often have twins. Clydesdales are draft horses that work hard without tiring,
+ * Arabians are fast, Appaloosas jump high and Fjords are thrifty, hardy ponies. Khaki Campbell ducks lay the most eggs,
+ * Pekins are big, calm table ducks, Indian Runners hunt bugs far and fast, and Muscovies don't need a swim.
  */
 public enum AnimalBreed implements StringRepresentable {
     COMMON(null),
@@ -36,7 +43,27 @@ public enum AnimalBreed implements StringRepresentable {
 
     MERINO(Kind.SHEEP),
     SUFFOLK(Kind.SHEEP),
-    JACOB(Kind.SHEEP);
+    JACOB(Kind.SHEEP),
+
+    BERKSHIRE(Kind.PIG),
+    TAMWORTH(Kind.PIG),
+    LARGE_WHITE(Kind.PIG),
+    OLD_SPOT(Kind.PIG),
+
+    SAANEN(Kind.GOAT),
+    NUBIAN(Kind.GOAT),
+    ANGORA(Kind.GOAT),
+    BOER(Kind.GOAT),
+
+    CLYDESDALE(Kind.HORSE),
+    ARABIAN(Kind.HORSE),
+    APPALOOSA(Kind.HORSE),
+    FJORD(Kind.HORSE),
+
+    KHAKI_CAMPBELL(Kind.DUCK),
+    PEKIN(Kind.DUCK),
+    INDIAN_RUNNER(Kind.DUCK),
+    MUSCOVY(Kind.DUCK);
 
     /** Saved by name, so the order above can change; a name the mod no longer knows loads as {@link #COMMON}. */
     public static final Codec<AnimalBreed> CODEC = Codec.STRING.xmap(AnimalBreed::byName, AnimalBreed::getSerializedName);
@@ -86,14 +113,21 @@ public enum AnimalBreed implements StringRepresentable {
     public enum Kind {
         COW,
         CHICKEN,
-        SHEEP;
+        SHEEP,
+        PIG,
+        GOAT,
+        HORSE,
+        DUCK;
 
         /** This kind's breeds, not counting {@link #COMMON}. */
         public List<AnimalBreed> breeds() {
             return Arrays.stream(AnimalBreed.values()).filter(breed -> breed.kind == this).toList();
         }
 
-        /** The kind {@code entity} is, or null if it doesn't come in breeds (a mooshroom is no cow, here). */
+        /**
+         * The kind {@code entity} is, or null if it doesn't come in breeds. Only those exact animals come in breeds: a
+         * mooshroom is no cow here, nor a donkey or a mule a horse.
+         */
         @Nullable
         public static Kind of(Entity entity) {
             EntityType<?> type = entity.getType();
@@ -105,6 +139,18 @@ public enum AnimalBreed implements StringRepresentable {
             }
             if (type == EntityType.SHEEP) {
                 return SHEEP;
+            }
+            if (type == EntityType.PIG) {
+                return PIG;
+            }
+            if (type == EntityType.GOAT) {
+                return GOAT;
+            }
+            if (type == EntityType.HORSE) {
+                return HORSE;
+            }
+            if (type == Ducks.ENTITY.get()) {
+                return DUCK;
             }
             return null;
         }

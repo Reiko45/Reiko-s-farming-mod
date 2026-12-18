@@ -74,9 +74,12 @@ public final class GoatMilking {
         return back == 0L ? 0L : Math.max(0L, back - goat.level().getGameTime());
     }
 
-    /** Marks {@code goat} as milked: it has no milk until it grazes, or for {@code goatMilkRefillTime} ticks. */
+    /**
+     * Marks {@code goat} as milked: it has no milk until it grazes, or for {@code goatMilkRefillTime} ticks (half as long for
+     * a Saanen).
+     */
     public static void milk(Goat goat) {
-        int refill = Config.GOAT_MILK_REFILL_TIME.get();
+        int refill = io.github.reiko45.reikosfarming.breed.Breeds.milkRestTime(goat, Config.GOAT_MILK_REFILL_TIME.get());
         if (refill > 0) {
             goat.setData(Dairy.GOAT_MILK_BACK, goat.level().getGameTime() + refill);
         }

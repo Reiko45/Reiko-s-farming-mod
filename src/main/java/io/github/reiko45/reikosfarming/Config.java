@@ -737,8 +737,10 @@ public final class Config {
             .defineInRange("animalCrowdLimit", 5, 1, 64);
 
     public static final ModConfigSpec.DoubleValue BREED_CHANCE = BUILDER
-            .comment("Chance that a cow, chicken or sheep spawning in the world is of a breed (Holstein, Jersey, Angus or Hereford",
-                    "cows; Leghorn, Araucana, Marans or Orpington hens; Merino, Suffolk or Jacob sheep), each good at something. The",
+            .comment("Chance that a cow, chicken, sheep, pig, goat, horse or duck spawning in the world is of a breed (Holstein,",
+                    "Jersey, Angus or Hereford cows; Leghorn, Araucana, Marans or Orpington hens; Merino, Suffolk or Jacob sheep;",
+                    "Berkshire, Tamworth, Large White or Old Spot pigs; Saanen, Nubian, Angora or Boer goats; Clydesdale, Arabian,",
+                    "Appaloosa or Fjord horses; Khaki Campbell, Pekin, Indian Runner or Muscovy ducks), each good at something. The",
                     "rest are of no particular breed and work as in vanilla. Babies take after their parents either way. 0: no new",
                     "breeds turn up in the world.")
             .defineInRange("breedChance", 0.5, 0.0, 1.0);
@@ -2231,6 +2233,38 @@ public final class Config {
             .comment("How much slower a horse, donkey, mule or camel walks while it pulls a Horse Seeder with its openers down. A",
                     "Harness makes up harnessBoost of it. 0 means it doesn't slow down.")
             .defineInRange("horseSeederDrag", 0.1, 0.0, 0.9);
+
+    public static final ModConfigSpec.IntValue PIG_LITTER_MIN = BUILDER
+            .comment("The fewest piglets two pigs have at a time. A Large White parent adds one, and so does a parent living at a",
+                    "bedded Pigsty (never more than six). 1 with pigLitterMax 1 is vanilla's single piglet.")
+            .defineInRange("pigLitterMin", 2, 1, 6);
+
+    public static final ModConfigSpec.IntValue PIG_LITTER_MAX = BUILDER
+            .comment("The most piglets two pigs have at a time, before a Large White parent or a bedded Pigsty adds to it. Below",
+                    "pigLitterMin it counts as pigLitterMin.")
+            .defineInRange("pigLitterMax", 3, 1, 6);
+
+    public static final ModConfigSpec.IntValue SWILL_TROUGH_RADIUS = BUILDER
+            .comment("How far from a Swill Trough it feeds pigs, in blocks.")
+            .defineInRange("swillTroughRadius", 6, 1, 16);
+
+    public static final ModConfigSpec.IntValue SWILL_FED_PORK = BUILDER
+            .comment("How much more pork a grown pig gives if it ate from a Swill Trough within the last day. 0 turns it off.")
+            .defineInRange("swillFedPork", 1, 0, 8);
+
+    public static final ModConfigSpec.IntValue PIGSTY_RADIUS = BUILDER
+            .comment("How far from a bedded Pigsty pigs live at it (happier, and a piglet more in their litters), in blocks.")
+            .defineInRange("pigstyRadius", 6, 1, 16);
+
+    public static final ModConfigSpec.IntValue PIGSTY_BEDDING_TIME = BUILDER
+            .comment("How long pigs living at a Pigsty take to foul one straw of its bedding into a Manure, in ticks. 6000 is five",
+                    "minutes, so a bale of straw lasts about three quarters of an hour.")
+            .defineInRange("pigstyBeddingTime", 6000, 100, 240000);
+
+    public static final ModConfigSpec.IntValue MOHAIR_REGROW_TIME = BUILDER
+            .comment("Ticks a shorn Angora goat's coat takes to grow back by itself. Grazing (one Animal Feed, from a Feeding Trough",
+                    "or by hand) grows it back at once. 12000 is ten minutes.")
+            .defineInRange("mohairRegrowTime", 12000, 1, 240000);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 
