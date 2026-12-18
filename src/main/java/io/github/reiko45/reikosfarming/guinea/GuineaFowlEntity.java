@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.guinea;
 
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
@@ -66,6 +67,8 @@ import net.minecraft.world.phys.Vec3;
  *       ({@link GuineaRoostGoal}).</li>
  *   <li>It lays a Guinea Egg every ten to twenty minutes (into a Nesting Box nearby, like a hen) and drops a feather now and
  *       then. Like other farm animals it gets hungry, has moods and can fall sick (see {@link AnimalCare}).</li>
+ *   <li>A guinea fowl of a breed ({@link Breeds}) wears its breed's plumage whatever colour it was born: a Vulturine sees trouble
+ *       coming further off, and a Crested forages further afield.</li>
  * </ul>
  */
 public class GuineaFowlEntity extends Animal implements GuineaRoostGoal.Roosting {
@@ -251,9 +254,14 @@ public class GuineaFowlEntity extends Animal implements GuineaRoostGoal.Roosting
 
     // ---- keeping watch
 
-    /** How far it can see trouble coming: further from up on a roost. */
+    /** How far it can see trouble coming: further from up on a roost, and further for a sharp-eyed Vulturine. */
     public double watchRadius() {
-        return GuineaFowl.alarmRadius() * (isRoosting() ? 1.5 : 1.0);
+        return GuineaFowl.alarmRadius() * (isRoosting() ? 1.5 : 1.0) * Breeds.watchReach(this);
+    }
+
+    /** How far afield it forages for ticks and bugs, in blocks: {@code guineaForageRadius}, or twice that for a Crested. */
+    public double forageRadius() {
+        return GuineaFowl.forageRadius() * Breeds.forageReach(this);
     }
 
     /**

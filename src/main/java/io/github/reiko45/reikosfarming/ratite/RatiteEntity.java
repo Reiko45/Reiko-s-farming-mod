@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.ratite;
 
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.gamefence.FenceLeaper;
@@ -27,7 +28,8 @@ import net.minecraft.world.level.gameevent.GameEvent;
  * What ostriches and emus have in common: they're cocks or hens, the hens lay a giant egg every day or two (into a Nesting
  * Box nearby if there's one with room, or on the ground), they shed a feather or plume now and then, and they bound over an
  * ordinary fence when they're spooked or unhappy ({@link FenceLeaper}). Like other farm animals they get hungry, have moods
- * and can fall sick ({@link AnimalCare}): a happy hen lays two eggs now and then, and a sick bird gives nothing.
+ * and can fall sick ({@link AnimalCare}): a happy hen lays two eggs now and then, and a sick bird gives nothing. Ostriches come in
+ * breeds ({@link Breeds}): an African Black sheds its plumes twice as often, and a Blue-Necked hen lays half again as often.
  */
 public abstract class RatiteEntity extends Animal {
     private static final EntityDataAccessor<Boolean> DATA_HEN = SynchedEntityData.defineId(RatiteEntity.class, EntityDataSerializers.BOOLEAN);
@@ -102,11 +104,11 @@ public abstract class RatiteEntity extends Animal {
         if (!level().isClientSide() && isAlive() && !isBaby()) {
             if (isHen() && --eggTime <= 0) {
                 layEgg();
-                eggTime = nextEggTime(random);
+                eggTime = Breeds.layingTime(this, nextEggTime(random));
             }
             if (--featherTime <= 0) {
                 dropFeathers();
-                featherTime = nextFeatherTime(random);
+                featherTime = Breeds.featherTime(this, nextFeatherTime(random));
             }
         }
     }

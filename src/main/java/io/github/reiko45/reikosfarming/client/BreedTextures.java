@@ -13,7 +13,8 @@ import net.minecraft.world.entity.animal.goat.Goat;
 
 /**
  * The look of each breed: its own skin for the vanilla cow, chicken, sheep, pig and goat models and the duck's, water
- * buffalo's, yak's and turkey's, for sheep its own fleece, for a shorn Angora goat its trim coat, and for horses and camels a
+ * buffalo's, yak's, turkey's, goose's, guinea fowl's and quail's, a cock's and a hen's for peafowl ({@code <breed>_peacock.png},
+ * {@code <breed>_peahen.png}) and ostriches ({@code <breed>_cock.png}, {@code <breed>_hen.png}), for sheep its own fleece, for a shorn Angora goat its trim coat, and for horses and camels a
  * coat drawn over vanilla's (so their saddles and bridles, which share their texture, stay vanilla's), in
  * {@code textures/entity/breed/<breed>.png}, {@code <breed>_fur.png} and {@code angora_shorn.png}. A camel of a breed has its
  * own shaggy hair too ({@code <breed>_coat.png}), and a Bactrian its two humps ({@code bactrian_humps.png}). Of the alpacas only
@@ -24,6 +25,7 @@ public final class BreedTextures {
     private static final Map<AnimalBreed, ResourceLocation> SKINS = new EnumMap<>(AnimalBreed.class);
     private static final Map<AnimalBreed, ResourceLocation> FLEECES = new EnumMap<>(AnimalBreed.class);
     private static final Map<AnimalBreed, ResourceLocation> CAMEL_COATS = new EnumMap<>(AnimalBreed.class);
+    private static final Map<AnimalBreed, ResourceLocation> HEN_SKINS = new EnumMap<>(AnimalBreed.class);
     private static final ResourceLocation ANGORA_SHORN = ReikosFarming.id("textures/entity/breed/angora_shorn.png");
     private static final ResourceLocation CAMEL_COAT = ReikosFarming.id("textures/entity/camel_coat.png");
     public static final ResourceLocation BACTRIAN_HUMPS = ReikosFarming.id("textures/entity/breed/bactrian_humps.png");
@@ -31,6 +33,17 @@ public final class BreedTextures {
     static {
         for (AnimalBreed breed : AnimalBreed.values()) {
             if (breed == AnimalBreed.COMMON || breed == AnimalBreed.HUACAYA || breed == AnimalBreed.SURI) {
+                continue;
+            }
+            String name = breed.getSerializedName();
+            if (breed.kind() == AnimalBreed.Kind.PEAFOWL) {
+                SKINS.put(breed, ReikosFarming.id("textures/entity/breed/" + name + "_peacock.png"));
+                HEN_SKINS.put(breed, ReikosFarming.id("textures/entity/breed/" + name + "_peahen.png"));
+                continue;
+            }
+            if (breed.kind() == AnimalBreed.Kind.OSTRICH) {
+                SKINS.put(breed, ReikosFarming.id("textures/entity/breed/" + name + "_cock.png"));
+                HEN_SKINS.put(breed, ReikosFarming.id("textures/entity/breed/" + name + "_hen.png"));
                 continue;
             }
             SKINS.put(breed, ReikosFarming.id("textures/entity/breed/" + breed.getSerializedName() + ".png"));
@@ -54,6 +67,22 @@ public final class BreedTextures {
             return ANGORA_SHORN;
         }
         return breed.kind() == AnimalBreed.Kind.HORSE || breed.kind() == AnimalBreed.Kind.CAMEL ? null : SKINS.get(breed);
+    }
+
+    /**
+     * {@code animal}'s breed's skin as a cock ({@code hen} false) or a hen: for peafowl and ostriches, whose cocks and hens look
+     * different. Null to keep its own.
+     */
+    @Nullable
+    public static ResourceLocation skin(Entity animal, boolean hen) {
+        AnimalBreed breed = Breeds.breed(animal);
+        return hen ? HEN_SKINS.get(breed) : skin(animal);
+    }
+
+    /** The skin of a bird of {@code breed} (a quail in a Quail Cage, say), or null for one of no breed. */
+    @Nullable
+    public static ResourceLocation skin(AnimalBreed breed) {
+        return SKINS.get(breed);
     }
 
     /**

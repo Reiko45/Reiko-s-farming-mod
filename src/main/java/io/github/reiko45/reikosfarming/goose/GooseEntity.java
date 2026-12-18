@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.goose;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
@@ -60,6 +61,8 @@ import net.minecraft.world.phys.Vec3;
  *   <li>It likes water, and paddles about on ponds.</li>
  *   <li>Like other farm animals it gets hungry, has moods and can fall sick (see {@link AnimalCare}): a happy goose lays extra
  *       eggs and sheds more down, and a sick one neither.</li>
+ *   <li>A goose of a breed ({@link Breeds}) wears its breed's plumage whatever colour it was born: a Chinese lays more often and
+ *       guards further round, and an Embden sheds more down.</li>
  * </ul>
  */
 public class GooseEntity extends Animal {
@@ -201,11 +204,11 @@ public class GooseEntity extends Animal {
         if (!level().isClientSide() && isAlive() && !isBaby()) {
             if (--eggTime <= 0) {
                 layEgg();
-                eggTime = nextEggTime(random);
+                eggTime = Breeds.layingTime(this, nextEggTime(random));
             }
             if (--downTime <= 0) {
                 shedDown();
-                downTime = nextDownTime(random);
+                downTime = Breeds.featherTime(this, nextDownTime(random));
             }
         }
     }

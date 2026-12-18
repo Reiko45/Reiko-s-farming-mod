@@ -19,8 +19,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Draws a guinea fowl in its colour, at 0.8 size. Keets are half that, striped brown, whatever colour they'll grow into. One
- * roosting on a fence or a wall sits on its rail.
+ * Draws a guinea fowl in its colour (or, of a breed, in its breed's: a Vulturine with no casque, a Crested with a black tuft for
+ * one), at 0.8 size. Keets are half that, striped brown, whatever colour they'll grow into. One roosting on a fence or a wall
+ * sits on its rail.
  */
 public class GuineaFowlRenderer extends MobRenderer<GuineaFowlEntity, GuineaFowlModel> {
     private static final Map<GuineaFowlEntity.Variant, ResourceLocation> PLUMAGES = new EnumMap<>(GuineaFowlEntity.Variant.class);
@@ -39,7 +40,11 @@ public class GuineaFowlRenderer extends MobRenderer<GuineaFowlEntity, GuineaFowl
 
     @Override
     public ResourceLocation getTextureLocation(GuineaFowlEntity guinea) {
-        return guinea.isBaby() ? KEET : PLUMAGES.get(guinea.getVariant());
+        if (guinea.isBaby()) {
+            return KEET;
+        }
+        ResourceLocation breed = BreedTextures.skin(guinea);
+        return breed != null ? breed : PLUMAGES.get(guinea.getVariant());
     }
 
     @Override

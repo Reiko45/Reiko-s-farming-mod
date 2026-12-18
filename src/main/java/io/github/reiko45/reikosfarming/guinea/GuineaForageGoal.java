@@ -70,7 +70,7 @@ public class GuineaForageGoal extends Goal {
     public boolean findSomething(ServerLevel level) {
         crop = null;
         animal = null;
-        int radius = GuineaFowl.forageRadius();
+        double radius = guinea.forageRadius();
         long now = level.getGameTime();
         ignored.values().removeIf(until -> until < now);
         AABB around = guinea.getBoundingBox().inflate(radius, LOOK_HEIGHT, radius);

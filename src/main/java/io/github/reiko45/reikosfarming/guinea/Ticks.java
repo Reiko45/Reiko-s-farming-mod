@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.guinea;
 import com.mojang.serialization.Codec;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.yak.Yaks;
@@ -118,11 +119,17 @@ public final class Ticks {
         return Yaks.climate(animal.level(), animal.blockPosition()) == Yaks.Climate.COLD;
     }
 
-    /** Whether a grown guinea fowl is near enough {@code pos} ({@code guineaForageRadius} blocks) to keep the ticks down. */
+    /**
+     * Whether a grown guinea fowl is near enough {@code pos} ({@code guineaForageRadius} blocks, twice that for a Crested) to keep
+     * the ticks down.
+     */
     public static boolean guarded(ServerLevel level, BlockPos pos) {
-        int radius = GuineaFowl.forageRadius();
-        return !level.getEntitiesOfClass(GuineaFowlEntity.class, new AABB(pos).inflate(radius, 4.0, radius),
-                guinea -> guinea.isAlive() && !guinea.isBaby()).isEmpty();
+        double radius = GuineaFowl.forageRadius() * Breeds.CRESTED_FORAGE;
+        AABB near = new AABB(pos);
+        return !level.getEntitiesOfClass(GuineaFowlEntity.class, near.inflate(radius, 4.0, radius), guinea -> {
+            double reach = guinea.forageRadius();
+            return guinea.isAlive() && !guinea.isBaby() && near.inflate(reach, 4.0, reach).intersects(guinea.getBoundingBox());
+        }).isEmpty();
     }
 
     /**
