@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-18T03:30:10.260270298	Item Models: reikosfarming
+// 1.21.1	2026-12-18T03:50:18.524190072	Item Models: reikosfarming
 77b0d952b9e37523ab2c17a1009c01ad9a702051 assets/reikosfarming/models/item/abbey_yeast.json
 2c0e070912a7d1dc9b93a7010684f13d27601c3a assets/reikosfarming/models/item/absinthe.json
 d91b605b02723cdc58893d8a5541ba3a4482b38c assets/reikosfarming/models/item/absinthe_drip.json
@@ -201,6 +201,7 @@ b7c8a75fe9eba0fdfdf1f48de3e50bef5715f131 assets/reikosfarming/models/item/drying
 7d79ce394c90d658bf11a334464a9bceabbe0a6a assets/reikosfarming/models/item/duck_egg.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/reikosfarming/models/item/duck_spawn_egg.json
 bdea52db4c87e2e62f4f5434c9b11baefabbee19 assets/reikosfarming/models/item/durian_wine.json
+0dbe2b946a9601471837c2ef7ba22f7195c11fdc assets/reikosfarming/models/item/ear_tag.json
 5f31bc7b39b23acacdfa63934d2a054b7bc00d00 assets/reikosfarming/models/item/earthworm.json
 cef56efd4e903e281802da86ccfefa7829a0408c assets/reikosfarming/models/item/elder_whip.json
 cae688f19901bc0ebc09361445b59fce29646f14 assets/reikosfarming/models/item/elderberries.json
@@ -307,6 +308,7 @@ fb16bdee7b42db726974a59864813c818ee295d1 assets/reikosfarming/models/item/hemp_s
 1efc704dcba68a524349bcd9d1291aacebd75675 assets/reikosfarming/models/item/herb_roasted_quail.json
 1511cdc16a3912608f44e1f47e263487fb81d322 assets/reikosfarming/models/item/herbal_remedy.json
 1d8bb882c2a32192ab2880e1d41829baec418091 assets/reikosfarming/models/item/herbal_tea.json
+cdc66a405004f2a7a40a06230e8f1ecef4751c2f assets/reikosfarming/models/item/herd_book.json
 567211111f4ec2b4c60c41b09e650c2a18020158 assets/reikosfarming/models/item/hive_frame.json
 e795349509365f3809974961d36315442ad4de9c assets/reikosfarming/models/item/honey_cake.json
 cd6a0760e3d0a4658b02c63c5ff4f7c2a3602347 assets/reikosfarming/models/item/honey_frame.json
@@ -431,6 +433,7 @@ d651d5bc2d97b52778da47593c135d188e610537 assets/reikosfarming/models/item/mulber
 ee248b4f777d063d1c910091fb59968a5bb00f64 assets/reikosfarming/models/item/mulled_wine.json
 8e2125d8d4a4bd6ee1122228813d50a3fcf64dc5 assets/reikosfarming/models/item/mushroom_stir_fry.json
 311d0495f87fef3307fbc9f1e22e24ee60aa6f86 assets/reikosfarming/models/item/naan.json
+96cf9fba35ad1da29bba576ba27fa4ccb526b1ee assets/reikosfarming/models/item/name_collar.json
 d41a0012f9ae0816cfa1da97e7bb01d421f58e94 assets/reikosfarming/models/item/negroni.json
 67301a40d4007210c2a5588e923167776126f897 assets/reikosfarming/models/item/netherite_scythe.json
 15b326b9ce690a847e3c033b42d198267ab47128 assets/reikosfarming/models/item/netherite_sickle.json

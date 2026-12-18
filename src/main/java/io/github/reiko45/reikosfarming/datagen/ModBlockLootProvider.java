@@ -883,6 +883,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
             beanCrop(variety.crop(), variety.potato());
         }
         dropSelf(io.github.reiko45.reikosfarming.potato.Potatoes.CHITTING_TRAY.get());
+        // The Vet Bench drops itself and spills its cabinet (see its onRemove).
+        dropSelf(io.github.reiko45.reikosfarming.vet.Vet.VET_BENCH.get());
     }
     @Override
     protected Iterable<Block> getKnownBlocks() {

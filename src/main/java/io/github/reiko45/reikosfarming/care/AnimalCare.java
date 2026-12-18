@@ -8,6 +8,7 @@ import io.github.reiko45.reikosfarming.buffalo.WaterBuffaloEntity;
 import io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes;
 import io.github.reiko45.reikosfarming.duck.DuckEntity;
 import io.github.reiko45.reikosfarming.felt.SaddlePads;
+import io.github.reiko45.reikosfarming.genetics.Genetics;
 import io.github.reiko45.reikosfarming.grazing.RotationalGrazing;
 import io.github.reiko45.reikosfarming.guinea.Ticks;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
@@ -82,7 +83,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       and fed a treat today (a meal or snack from someone, or bugs for a duck), a drink from a Water Trough today,
  *       for ducks a swim today, for water buffalo a wallow today, for yaks and reindeer cold air (where it's cold enough to snow), for
  *       rabbits a Rabbit Hutch to live at, and for horses a Horse Stall; down for hunger, a yak's being somewhere hot,
- *       crowding ({@code animalCrowdLimit} or more animals pressed round it), being hurt, and sickness.</li>
+ *       crowding ({@code animalCrowdLimit} or more animals pressed round it), being hurt, a wound or a lame leg (see
+ *       {@link io.github.reiko45.reikosfarming.vet.Injuries}), and sickness.</li>
  *   <li><b>Paddocks.</b> In a paddock behind a Pasture Gate ({@link RotationalGrazing}), fresh pasture cheers an animal up
  *       and grass grazed bare sours its mood. An animal hitched to a Mill Sweep, or a buffalo or horse pulling a plough with
  *       its share in the ground (or a horse dragging a harrow), gets hungry twice as fast.</li>
@@ -108,6 +110,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *
  * <p>Pigs are happier for a roll in the mud that day, and for a bedded Pigsty nearby
  * ({@link io.github.reiko45.reikosfarming.pigfarm.PigFarming}).
+ *
+ * <p>An animal's genes ({@link Genetics}) count too: Yield now and then gives an extra egg or wool or richer milk,
+ * Hardiness keeps sickness off, and Temper lifts its mood.
  *
  * <p>All of it can be turned off ({@code animalCare}), and sickness on its own ({@code animalSickness}).
  */
@@ -378,26 +383,35 @@ public final class AnimalCare {
         };
     }
 
-    /** How many eggs a hen or duck lays this time: none when sick, sometimes two when happy, two when very happy. */
+    /**
+     * How many eggs a hen or duck lays this time: none when sick, sometimes two when happy, two when very happy, and now and
+     * then one more for a hen bred for Yield ({@link Genetics}).
+     */
     public static int eggsToLay(Animal layer) {
-        return switch (produce(layer)) {
+        int eggs = switch (produce(layer)) {
             case NONE -> 0;
             case NORMAL -> 1;
             case GOOD -> layer.getRandom().nextBoolean() ? 2 : 1;
             case BEST -> 2;
         };
+        return eggs > 0 ? eggs + Genetics.extraYield(layer) : 0;
     }
 
-    /** How many more wool a sheep (or fiber a llama) gives when it's sheared. */
+    /** How many more wool a sheep (or fiber a llama) gives when it's sheared: more when it's happy, or bred for Yield. */
     public static int extraWool(Animal sheep) {
-        return switch (produce(sheep)) {
+        Produce produce = produce(sheep);
+        int extra = switch (produce) {
             case GOOD -> 1;
             case BEST -> 2;
             default -> 0;
         };
+        return produce == Produce.NONE ? 0 : extra + Genetics.extraYield(sheep);
     }
 
-    /** The quality of the milk {@code animal} gives, or null for plain milk. A Jersey's is a step richer. */
+    /**
+     * The quality of the milk {@code animal} gives, or null for plain milk. A Jersey's is a step richer, and a cow bred for
+     * Yield's now and then a step richer again.
+     */
     @Nullable
     public static Quality milkQuality(Animal animal) {
         Produce produce = produce(animal);
@@ -407,6 +421,9 @@ public final class AnimalCare {
             default -> null;
         };
         if (produce != Produce.NONE && Breeds.richMilk(animal)) {
+            quality = quality == null ? Quality.SILVER : Quality.GOLD;
+        }
+        if (produce != Produce.NONE && Genetics.richerMilk(animal)) {
             quality = quality == null ? Quality.SILVER : Quality.GOLD;
         }
         return quality;
@@ -462,7 +479,8 @@ public final class AnimalCare {
         } else if (sicknessEnabled() && (state.moodLevel() == CareState.Mood.UNHAPPY || RotationalGrazing.hasWorms(animal))
                 && animal.getRandom().nextDouble()
                         < Config.ANIMAL_SICKNESS_CHANCE.get() * Breeds.sickness(animal) * RotationalGrazing.sicknessFactor(animal)
-                                * Ticks.sicknessFactor(animal)) {
+                                * Ticks.sicknessFactor(animal) * Genetics.sicknessFactor(animal)
+                                * io.github.reiko45.reikosfarming.vet.Injuries.sicknessFactor(animal)) {
             setSick(animal, true);
         }
         updateSlowness(animal, state);
@@ -546,6 +564,8 @@ public final class AnimalCare {
         }
         target += RotationalGrazing.moodShift(animal);
         target += Ticks.moodShift(animal);
+        target += Genetics.moodShift(animal);
+        target += io.github.reiko45.reikosfarming.vet.Injuries.moodShift(animal);
         return CareState.clamp(target);
     }
 
@@ -661,8 +681,9 @@ public final class AnimalCare {
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
         if (!enabled()) {
-            // Breeds count with animal care off too: a Jersey's milk is rich all the same.
-            if (Breeds.richMilk(animal) && !animal.isBaby() && stack.is(Items.BUCKET)) {
+            // Breeds and genes count with animal care off too: a Jersey's milk is rich all the same.
+            if ((Breeds.richMilk(animal) || Genetics.genes(animal).yield() > 0) && animal instanceof Cow && !animal.isBaby()
+                    && stack.is(Items.BUCKET)) {
                 milkCow(event, animal, player, stack);
             }
             return;
@@ -888,6 +909,7 @@ public final class AnimalCare {
         if (Ticks.hasTicks(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.ticks"));
         }
+        io.github.reiko45.reikosfarming.vet.Injuries.addReasons(animal, reasons);
         if (RabbitHutches.isKept(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.hutch"));
         }
