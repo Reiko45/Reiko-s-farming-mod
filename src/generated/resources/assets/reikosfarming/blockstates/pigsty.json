@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "bedded=false,facing=east": {
+      "model": "reikosfarming:block/pigsty",
+      "y": 90
+    },
+    "bedded=false,facing=north": {
+      "model": "reikosfarming:block/pigsty"
+    },
+    "bedded=false,facing=south": {
+      "model": "reikosfarming:block/pigsty",
+      "y": 180
+    },
+    "bedded=false,facing=west": {
+      "model": "reikosfarming:block/pigsty",
+      "y": 270
+    },
+    "bedded=true,facing=east": {
+      "model": "reikosfarming:block/pigsty_bedded",
+      "y": 90
+    },
+    "bedded=true,facing=north": {
+      "model": "reikosfarming:block/pigsty_bedded"
+    },
+    "bedded=true,facing=south": {
+      "model": "reikosfarming:block/pigsty_bedded",
+      "y": 180
+    },
+    "bedded=true,facing=west": {
+      "model": "reikosfarming:block/pigsty_bedded",
+      "y": 270
+    }
+  }
+}

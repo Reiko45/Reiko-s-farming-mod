@@ -207,6 +207,9 @@
     "reikosfarming:llama_fiber": {
       "price": 10
     },
+    "reikosfarming:mohair": {
+      "price": 13
+    },
     "reikosfarming:mussel": {
       "price": 4
     },

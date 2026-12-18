@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.livestock;
 
+import io.github.reiko45.reikosfarming.breed.Mohair;
 import io.github.reiko45.reikosfarming.camel.Camels;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.dairy.GoatMilking;
@@ -14,7 +15,7 @@ import net.minecraft.world.entity.animal.horse.Llama;
 
 /**
  * Grazing: what a feed does for a grown animal besides breeding. A sheared sheep grows its wool back
- * (as it does when it eats grass), a milked goat has milk again, a shorn llama or yak grows its fleece back, a
+ * (as it does when it eats grass), a milked goat has milk again (and a shorn Angora its coat), a shorn llama or yak grows its fleece back, a
  * cow resting after a Milking Machine milked her is ready again, and a farm animal that isn't well fed
  * gets a meal (see {@link AnimalCare}). Feed from a Feeding Trough or by hand counts, so a pen with a
  * trough keeps its sheep woolly, its goats and cows in milk and every animal fed without any grass. A sick
@@ -41,7 +42,7 @@ public final class Grazing {
             return sheep.isSheared();
         }
         if (animal instanceof Goat goat) {
-            return !GoatMilking.hasMilk(goat);
+            return !GoatMilking.hasMilk(goat) || Mohair.needsRegrowing(goat);
         }
         if (animal instanceof Llama llama && LlamaFleece.isFleecy(llama)) {
             return !LlamaFleece.hasFleece(llama);
@@ -71,6 +72,7 @@ public final class Grazing {
                 sheep.ate(); // what eating grass does: the wool grows back
             } else if (animal instanceof Goat goat) {
                 GoatMilking.refill(goat);
+                Mohair.regrow(goat); // a shorn Angora's coat grows back too
             } else if (animal instanceof Llama llama && LlamaFleece.isFleecy(llama)) {
                 LlamaFleece.regrow(llama);
             } else if (animal instanceof Camel camel) {

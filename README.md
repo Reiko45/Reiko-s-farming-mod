@@ -174,13 +174,16 @@ src/main/java/io/github/reiko45/reikosfarming/
                               Rotten Eggs (client/WickerBasketRenderer.java heaps what's in a basket)
   coop/                       the chicken coop: the Nesting Box hens lay in (mixin/ChickenMixin.java) and the
                               Incubator, with its reikosfarming:hatches_into data map
-  breed/                      animal breeds of cows, chickens and sheep (AnimalBreed.java), Blue and Brown Eggs, and what
-                              each breed is good at (client/BreedTextures.java and mixin/client pick their skins)
+  breed/                      animal breeds of cows, chickens, sheep, pigs, goats, horses and ducks (AnimalBreed.java),
+                              Blue and Brown Eggs, Angora mohair (Mohair.java, mixin/GoatMixin.java), and what each
+                              breed is good at (client/BreedTextures.java and mixin/client pick their skins)
   genetics/                   animal genes (Yield, Hardiness, Growth, Temper stars), how young inherit them, and their
                               lineage (parents, generation, birthday)
   herd/                       Ear Tags, Name Collars and the Herd Book: the per-player herd book saved data, the book's
                               payload (client/HerdBookPages.java lays out its pages, client/HerdMarksLayer.java draws
                               tags and collars on any farm animal's head)
+  pigfarm/                    the Pigsty, the Swill Trough, pigs wallowing in mud (PigWallowGoal.java) and litters
+                              of piglets and twin kids (Litters.java); client/PigFarmClient.java draws the mud
   quail/                      quail, Live Quail, Quail Eggs and the Quail Cage (client/QuailCageRenderer.java draws the
                               birds, eggs and seeds inside)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
@@ -2963,7 +2966,7 @@ hatches, unlike a thrown egg's one in eight.
 
 ### Animal breeds
 
-Cows, chickens and sheep come in breeds, each with its own look and something it's good at. Half of
+Cows, chickens, sheep, pigs, goats, horses and ducks come in breeds, each with its own look and something it's good at. Half of
 those that spawn in the world (or from a spawn egg) are of a breed (`breedChance`, 0.5), and
 animals already in a world get theirs the first time they're loaded after the update; the rest are
 of no particular breed and work as in vanilla. Sneak and right-click one with an empty hand to see
@@ -2982,6 +2985,22 @@ its breed and what it's good at.
 | Merino sheep | thick crimped fleece | 1 more wool every shearing, and it grows back twice as fast on pasture |
 | Suffolk sheep | black face and legs | 1 or 2 more mutton, and lambs grow up twice as fast |
 | Jacob sheep | spotted fleece, black and white face | its first piece of wool and every other one after come off brown |
+| Berkshire pig | black with white feet, face and tail tip | 1 or 2 more porkchops |
+| Tamworth pig | ginger and bristly | grazing fills it twice as fast, and it's hardy |
+| Large White pig | pale pink, pricked ears | a piglet more in every litter it has a part in |
+| Old Spot pig | white with black spots, ears over its eyes | piglets grow up twice as fast, and crowding never upsets it |
+| Saanen goat | white | her milk comes back twice as fast (half of `goatMilkRefillTime`, by hand or by machine) |
+| Nubian goat | red-brown, dappled, dark ears and muzzle | milk a quality step richer, like a Jersey's |
+| Angora goat | long white ringlets | grows Mohair: shear it (by hand or at a Shearing Station) |
+| Boer goat | white with a red head and neck | kids grow up twice as fast, and half the time it has twins |
+| Clydesdale horse | bay with a blaze and white feathered feet | 4 hearts more health, and hard work never makes it hungrier |
+| Arabian horse | flea-bitten grey, dark muzzle | 15% faster |
+| Appaloosa horse | spotted blanket over its hips, striped hooves | jumps 15% higher |
+| Fjord horse | dun with a dark stripe through its mane | eats half as much, and is hardy |
+| Khaki Campbell duck | khaki brown | lays half again as often |
+| Pekin duck | big and creamy, orange bill | 1 more duck meat, and crowding never upsets it |
+| Indian Runner duck | stands tall, fawn and white | 30% faster, and hunts crop bugs twice as far off |
+| Muscovy duck | black with a white head and red face | lays without a swim, and is content without one |
 
 - Babies take after their parents: two of a breed always have another, and a mixed pair (or a
   breed and a common animal) has a baby of either parent's breed.
@@ -2991,9 +3010,32 @@ its breed and what it's good at.
   white egg 0.06).
 - A breed's strengths work with animal care off too, except those about care itself (grazing,
   sickness, crowding).
+- Horses keep vanilla's saddle and bridle: a breed's coat is drawn over the vanilla skin, in place of vanilla's white
+  markings.
+- **Mohair**: an Angora goat grows 1 to 3 Mohair (more when it's happy), sheared with shears or by a Shearing Station.
+  Its coat grows back in `mohairRegrowTime` (12000 ticks), or at once when it grazes (Animal Feed from a trough or by
+  hand). Two spin into two Mohair Yarn on the Spinning Wheel (a fuzzy knit, in its own colour), two weave into a
+  Woolen Cloth, four make a block of wool, and it takes dye in the Dye Vat. The Market Stall values it at 0.13.
 - The breed is the entity attachment `reikosfarming:breed`, so a summon command can pick one:
   `/summon minecraft:cow ~ ~ ~ {"neoforge:attachments":{"reikosfarming:breed":"jersey"}}`.
 
+### Pig farming: Pigsty, Swill Trough, wallowing and litters
+
+- **Litters**: two pigs that breed have 2 or 3 piglets (`pigLitterMin`, `pigLitterMax`), one more with a Large White
+  parent and one more if a parent lives at a bedded Pigsty, never more than 6. Each piglet takes after its parents and
+  counts in the Farm Ledger as if it were bred on its own. Boer goats have twins half the time.
+- **Swill Trough** (planks round an iron nugget): fill it with swill, by hand or with a hopper: vegetables, fruit,
+  bread and pig food, and the kitchen's leftovers (Stale Bread, Spent Grain, Okara, Oil Cake, Beet Pulp, Buttermilk,
+  Rotten Eggs), one serving each, 64 at most. Like a Feeding Trough it feeds pigs within `swillTroughRadius` (6) by
+  itself: grown ones in pairs to breed, piglets to grow, and hungry ones a meal. A pig that ate swill within the last
+  day gives `swillFedPork` (1) more porkchop. Comparators read how full it is.
+- **Pigsty** (slab roof, plank walls, a hay bale): bed it with wheat (1 straw) or hay and straw bales (9), 32 at most.
+  Pigs within `pigstyRadius` (6) live at a bedded sty: they're happier and have bigger litters. Every
+  `pigstyBeddingTime` (6000 ticks) the pigs living there foul one straw into Manure; at 16 Manure the sty is too filthy
+  to live in. Muck it out with a shovel (right-click) or a hopper underneath, which takes the Manure for the compost.
+  Right-click it empty-handed to see its straw, Manure and pigs.
+- **Wallowing**: pigs look for mud (or a paddy field) close by now and then and roll in it, coming out muddy for a few
+  minutes. A pig that wallowed today, or lives at a sty, is happier (animal care).
 ### Animal genetics
 
 Every farm animal (all those animal care looks after: `reikosfarming:cared_for`) has genes: stars,

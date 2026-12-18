@@ -172,7 +172,7 @@ public class FeedingTroughBlockEntity extends BlockEntity {
 
     /** Picks which of {@code animals} to let graze, nearest to {@code trough} first, or null if none needs to. */
     @Nullable
-    static Animal chooseGrazer(List<Animal> animals, Vec3 trough) {
+    public static Animal chooseGrazer(List<Animal> animals, Vec3 trough) {
         return animals.stream()
                 .filter(Grazing::needsGrazing)
                 .min(Comparator.comparingDouble(animal -> animal.distanceToSqr(trough)))
@@ -181,7 +181,7 @@ public class FeedingTroughBlockEntity extends BlockEntity {
 
     /** Picks which of {@code animals} to feed, nearest to {@code trough} first. */
     @Nullable
-    static Animal choose(List<Animal> animals, Vec3 trough, int limit) {
+    public static Animal choose(List<Animal> animals, Vec3 trough, int limit) {
         List<Animal> nearestFirst = new ArrayList<>(animals);
         nearestFirst.sort(Comparator.comparingDouble(animal -> animal.distanceToSqr(trough)));
         Map<EntityType<?>, List<Animal>> byKind = new LinkedHashMap<>();
