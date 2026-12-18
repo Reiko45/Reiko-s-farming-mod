@@ -64,6 +64,8 @@
     "reikosfarming:felting_table",
     "reikosfarming:curing_rack",
     "reikosfarming:chitting_tray",
+    "reikosfarming:swill_trough",
+    "reikosfarming:pigsty",
     "reikosfarming:produce_crate",
     "reikosfarming:seed_maker",
     "reikosfarming:compost_bin",

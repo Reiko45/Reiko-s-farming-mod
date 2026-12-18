@@ -1,0 +1,20 @@
+{
+  "values": [
+    "#minecraft:pig_food",
+    "#c:foods/vegetable",
+    "#c:foods/fruit",
+    "#c:foods/bread",
+    "minecraft:apple",
+    "minecraft:melon_slice",
+    "minecraft:pumpkin",
+    "minecraft:sweet_berries",
+    "minecraft:bread",
+    "reikosfarming:stale_bread",
+    "reikosfarming:spent_grain",
+    "reikosfarming:okara",
+    "reikosfarming:oil_cake",
+    "reikosfarming:beet_pulp",
+    "reikosfarming:buttermilk",
+    "reikosfarming:rotten_egg"
+  ]
+}

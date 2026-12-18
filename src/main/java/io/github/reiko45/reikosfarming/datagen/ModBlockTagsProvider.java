@@ -132,6 +132,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         CuringData.blocks(this::tag);
         GuineaCamelData.blocks(this::tag);
         PotatoPeafowlData.blocks(this::tag);
+        PigFarmData.blocks(this::tag);
         AugerConveyorData.blocks(this::tag);
         BaleWrappingData.blocks(this::tag);
         // The hybrid crops are ordinary crops, so everything that works on #minecraft:crops works on

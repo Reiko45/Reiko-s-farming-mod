@@ -856,7 +856,20 @@ public final class AnimalCare {
             reasons.add(Component.translatable("care.reikosfarming.reason.sweep"));
         }
         if (animal instanceof DuckEntity duck) {
-            reasons.add(Component.translatable(duck.hadASwimToday() ? "care.reikosfarming.reason.swam" : "care.reikosfarming.reason.no_swim"));
+            if (duck.hadASwimToday()) {
+                reasons.add(Component.translatable("care.reikosfarming.reason.swam"));
+            } else if (!Breeds.needsNoSwim(duck)) {
+                reasons.add(Component.translatable("care.reikosfarming.reason.no_swim"));
+            }
+        }
+        if (io.github.reiko45.reikosfarming.pigfarm.PigFarming.hadAWallowToday(animal)) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.wallowed"));
+        }
+        if (io.github.reiko45.reikosfarming.pigfarm.PigFarming.isHoused(animal)) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.sty"));
+        }
+        if (io.github.reiko45.reikosfarming.pigfarm.PigFarming.isSwillFed(animal)) {
+            reasons.add(Component.translatable("care.reikosfarming.reason.swill"));
         }
         if (animal instanceof YakEntity || animal instanceof io.github.reiko45.reikosfarming.reindeer.ReindeerEntity) {
             Yaks.Climate climate = Yaks.climate(level, animal.blockPosition());

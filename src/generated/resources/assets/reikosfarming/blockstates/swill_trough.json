@@ -1,0 +1,39 @@
+{
+  "variants": {
+    "axis=x,fill=0": {
+      "model": "reikosfarming:block/swill_trough"
+    },
+    "axis=x,fill=1": {
+      "model": "reikosfarming:block/swill_trough_fill1"
+    },
+    "axis=x,fill=2": {
+      "model": "reikosfarming:block/swill_trough_fill2"
+    },
+    "axis=x,fill=3": {
+      "model": "reikosfarming:block/swill_trough_fill3"
+    },
+    "axis=x,fill=4": {
+      "model": "reikosfarming:block/swill_trough_fill4"
+    },
+    "axis=z,fill=0": {
+      "model": "reikosfarming:block/swill_trough",
+      "y": 90
+    },
+    "axis=z,fill=1": {
+      "model": "reikosfarming:block/swill_trough_fill1",
+      "y": 90
+    },
+    "axis=z,fill=2": {
+      "model": "reikosfarming:block/swill_trough_fill2",
+      "y": 90
+    },
+    "axis=z,fill=3": {
+      "model": "reikosfarming:block/swill_trough_fill3",
+      "y": 90
+    },
+    "axis=z,fill=4": {
+      "model": "reikosfarming:block/swill_trough_fill4",
+      "y": 90
+    }
+  }
+}

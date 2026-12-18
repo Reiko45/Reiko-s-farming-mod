@@ -239,6 +239,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         CuringData.recipes(output);
         GuineaCamelData.recipes(output);
         PotatoPeafowlData.recipes(output);
+        PigFarmData.recipes(output);
         AugerConveyorData.recipes(output);
         BaleWrappingData.recipes(output);
         // A curved blade on a stick. Unlocked in the recipe book once you have the material.
