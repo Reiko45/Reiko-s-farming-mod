@@ -546,10 +546,11 @@ public final class AnimalCare {
             };
         }
         if (animal instanceof Camel) {
-            // A camel is the other way round: happiest in the heat of a desert or savanna, and miserable in the snow.
+            // A camel is the other way round: happiest in the heat of a desert or savanna, and miserable in the snow (but for a
+            // Bactrian, from the cold steppes).
             target += switch (Yaks.climate(level, animal.blockPosition())) {
                 case HOT -> MOOD_COLD_AIR;
-                case COLD -> MOOD_HEAT;
+                case COLD -> Breeds.mindsNoCold(animal) ? 0.0F : MOOD_HEAT;
                 case MILD -> 0.0F;
             };
         }
@@ -921,7 +922,7 @@ public final class AnimalCare {
         }
         if (animal instanceof Camel) {
             Yaks.Climate climate = Yaks.climate(level, animal.blockPosition());
-            if (climate != Yaks.Climate.MILD) {
+            if (climate == Yaks.Climate.HOT || climate == Yaks.Climate.COLD && !Breeds.mindsNoCold(animal)) {
                 reasons.add(Component.translatable(climate == Yaks.Climate.HOT ? "care.reikosfarming.reason.warm_air"
                         : "care.reikosfarming.reason.too_cold"));
             }

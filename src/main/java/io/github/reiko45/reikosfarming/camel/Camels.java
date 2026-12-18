@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.camel;
 import com.mojang.serialization.Codec;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.care.CareState;
 import io.github.reiko45.reikosfarming.dairy.SettlingFoodItem;
@@ -70,6 +71,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       after {@code camelHairRegrowTime} ticks, or at once from a graze. A camel with its hair sheds a tuft now and then
  *       (about every {@code camelShedTime} ticks, never where it's cold enough to snow), which saddlebags pick up.</li>
  *   <li>Camels take Saddlebags like donkeys and mules, and walk in pack strings (see {@code PackAnimals}).</li>
+ *   <li>Camels come in breeds ({@link Breeds}): a two-humped Bactrian gives more hair and doesn't mind the cold, and a
+ *       Majaheem's milk comes back in half the time.</li>
  *   <li>Camels are cared for like the other livestock: happiest in the heat, miserable in the snow, and a happy one gives
  *       silver or gold quality milk and more hair. Cactus by hand fills one up.</li>
  *   <li>A few wild camels roam deserts ({@code reikosfarming:spawns_camels}), on sand ({@code reikosfarming:camel_spawnable_on}).</li>
@@ -176,9 +179,12 @@ public final class Camels {
         return back == 0L ? 0L : Math.max(0L, back - camel.level().getGameTime());
     }
 
-    /** Marks {@code camel} as milked: it has no milk until it grazes, or for {@code camelMilkRefillTime} ticks. */
+    /**
+     * Marks {@code camel} as milked: it has no milk until it grazes, or for {@code camelMilkRefillTime} ticks (half that for a
+     * Majaheem, a dairy camel).
+     */
     public static void milk(Camel camel) {
-        int refill = milkRefillTime();
+        int refill = Breeds.milkRestTime(camel, milkRefillTime());
         if (refill > 0) {
             camel.setData(MILK_BACK, camel.level().getGameTime() + refill);
         }
@@ -220,7 +226,7 @@ public final class Camels {
         if (camel.level().isClientSide() || !canShear(camel)) {
             return List.of();
         }
-        int count = MIN_HAIR + camel.getRandom().nextInt(EXTRA_HAIR + 1) + AnimalCare.extraWool(camel);
+        int count = MIN_HAIR + camel.getRandom().nextInt(EXTRA_HAIR + 1) + AnimalCare.extraWool(camel) + Breeds.extraFiber(camel);
         ItemStack hair = new ItemStack(CAMEL_HAIR.get(), count);
         int regrow = hairRegrowTime();
         if (regrow > 0) {
