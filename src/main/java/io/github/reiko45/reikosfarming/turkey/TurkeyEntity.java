@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.turkey;
 
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
@@ -56,6 +57,8 @@ import net.minecraft.world.phys.Vec3;
  *   <li>It drops a feather now and then as it goes about.</li>
  *   <li>Like other farm animals it gets hungry, has moods and can fall sick (see {@link AnimalCare}): a happy turkey lays
  *       extra eggs and sheds more feathers, and a sick one neither.</li>
+ *   <li>A turkey of a breed ({@link Breeds}) wears its breed's plumage whatever colour it was born: a Narragansett lays more
+ *       often and a Royal Palm sheds more feathers.</li>
  * </ul>
  */
 public class TurkeyEntity extends Animal {
@@ -188,11 +191,11 @@ public class TurkeyEntity extends Animal {
         if (!level().isClientSide() && isAlive() && !isBaby()) {
             if (--eggTime <= 0) {
                 layEgg();
-                eggTime = nextEggTime(random);
+                eggTime = Breeds.layingTime(this, nextEggTime(random));
             }
             if (--featherTime <= 0) {
                 dropFeathers();
-                featherTime = nextFeatherTime(random);
+                featherTime = Breeds.featherTime(this, nextFeatherTime(random));
             }
         }
     }

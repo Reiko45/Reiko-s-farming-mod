@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.alpaca;
 
+import io.github.reiko45.reikosfarming.breed.AnimalBreed;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.shearing.Shearing;
@@ -53,6 +55,8 @@ import net.neoforged.neoforge.common.IShearable;
  *   <li>Shears take two to four Alpaca Fiber in its shade ({@link #onSheared}). Shorn, it's thin-necked and slim, its topknot
  *       left on, until the fleece grows back: by itself, with a hay bale by hand, or with a feed from a trough.</li>
  *   <li>A cria takes after one parent, now and then in a shade between them ({@link AlpacaShade#blend}).</li>
+ *   <li>An alpaca of a breed ({@link Breeds}) shears its own way: a Huacaya gives a fiber more, a Suri's locks grow back in half the
+ *       time, and a Paco-Vicuña is always vicuña fawn ({@link #fleeceShade}).</li>
  *   <li>Killed in its fleece, it drops a fiber.</li>
  * </ul>
  */
@@ -136,6 +140,14 @@ public class AlpacaEntity extends Animal implements IShearable {
         entityData.set(DATA_SHADE, shade.id());
     }
 
+    /**
+     * The shade its fleece shears (and its crias take after) in: a Paco-Vicuña's is always vicuña fawn, whatever shade it was
+     * born with; any other alpaca's is its own.
+     */
+    public AlpacaShade fleeceShade() {
+        return Breeds.is(this, AnimalBreed.PACO_VICUNA) ? AlpacaShade.FAWN : getShade();
+    }
+
     /** Whether its fleece has been shorn and hasn't grown back yet. Works on the client too. */
     public boolean isShorn() {
         return entityData.get(DATA_SHORN);
@@ -164,17 +176,17 @@ public class AlpacaEntity extends Animal implements IShearable {
 
     /**
      * Shears its fleece, by {@code player} (null for a Shearing Station), for two to four Alpaca Fiber in its shade (more from a
-     * happy alpaca). On the client, or if it can't be shorn, it changes nothing and gives nothing.
+     * happy alpaca, or a Huacaya). On the client, or if it can't be shorn, it changes nothing and gives nothing.
      */
     @Override
     public List<ItemStack> onSheared(@Nullable Player player, ItemStack item, Level level, BlockPos pos) {
         if (level.isClientSide() || !readyForShearing()) {
             return List.of();
         }
-        int count = Alpacas.MIN_FIBER + random.nextInt(Alpacas.EXTRA_FIBER + 1) + AnimalCare.extraWool(this);
-        ItemStack fiber = Alpacas.fiberFrom(getShade(), count);
+        int count = Alpacas.MIN_FIBER + random.nextInt(Alpacas.EXTRA_FIBER + 1) + AnimalCare.extraWool(this) + Breeds.extraFiber(this);
+        ItemStack fiber = Alpacas.fiberFrom(fleeceShade(), count);
         entityData.set(DATA_SHORN, true);
-        fleeceBack = level.getGameTime() + Alpacas.fleeceRegrowTime();
+        fleeceBack = level.getGameTime() + Breeds.fleeceRegrowTime(this, Alpacas.fleeceRegrowTime());
         level.playSound(null, this, SoundEvents.SHEEP_SHEAR, player == null ? SoundSource.BLOCKS : SoundSource.PLAYERS, 1.0F, 1.1F);
         FarmLedger.recordGoods(this, player, fiber);
         return List.of(fiber);
@@ -229,7 +241,7 @@ public class AlpacaEntity extends Animal implements IShearable {
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, damageSource, recentlyHit);
         if (!isBaby() && !isShorn()) {
-            spawnAtLocation(Alpacas.fiberFrom(getShade(), 1));
+            spawnAtLocation(Alpacas.fiberFrom(fleeceShade(), 1));
         }
     }
 
@@ -240,8 +252,8 @@ public class AlpacaEntity extends Animal implements IShearable {
     public AlpacaEntity getBreedOffspring(ServerLevel level, AgeableMob otherParent) {
         AlpacaEntity cria = Alpacas.ENTITY.get().create(level);
         if (cria != null) {
-            AlpacaShade mine = getShade();
-            AlpacaShade theirs = otherParent instanceof AlpacaEntity other ? other.getShade() : mine;
+            AlpacaShade mine = fleeceShade();
+            AlpacaShade theirs = otherParent instanceof AlpacaEntity other ? other.fleeceShade() : mine;
             AlpacaShade between = AlpacaShade.blend(mine, theirs);
             cria.setShade(between != null && random.nextFloat() < Alpacas.BLEND_CHANCE ? between : random.nextBoolean() ? mine : theirs);
         }

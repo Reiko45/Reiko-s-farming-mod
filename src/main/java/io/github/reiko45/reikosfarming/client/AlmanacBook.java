@@ -433,6 +433,9 @@ public final class AlmanacBook {
         // Buffalo and yak breeds right after the first breeds, before genetics.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.animal_breeds")) + 1,
                 Component.translatable(KEY + "tools.buffalo_yak_breeds"));
+        // Alpaca, camel and turkey breeds right after them.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.buffalo_yak_breeds")) + 1,
+                Component.translatable(KEY + "tools.alpaca_camel_turkey_breeds"));
         // The vet station right after animal care, which it looks after.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.animal_care")) + 1, Component.translatable(KEY + "tools.vet_station"));
         front.addAll(paginate(font, tools, true));

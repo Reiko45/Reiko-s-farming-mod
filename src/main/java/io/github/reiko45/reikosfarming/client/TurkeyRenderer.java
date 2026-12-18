@@ -11,7 +11,10 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
-/** Draws a turkey in its plumage. Poults are half size and fluffy, whatever colour they'll grow into. */
+/**
+ * Draws a turkey in its plumage, or a turkey of a breed in its breed's. Poults are half size and fluffy, whatever colour they'll
+ * grow into. (A Broad Breasted White is bigger by its scale.)
+ */
 public class TurkeyRenderer extends MobRenderer<TurkeyEntity, TurkeyModel> {
     private static final Map<TurkeyEntity.Variant, ResourceLocation> PLUMAGES = new EnumMap<>(TurkeyEntity.Variant.class);
     private static final ResourceLocation POULT = ReikosFarming.id("textures/entity/turkey/poult.png");
@@ -28,7 +31,11 @@ public class TurkeyRenderer extends MobRenderer<TurkeyEntity, TurkeyModel> {
 
     @Override
     public ResourceLocation getTextureLocation(TurkeyEntity turkey) {
-        return turkey.isBaby() ? POULT : PLUMAGES.get(turkey.getVariant());
+        if (turkey.isBaby()) {
+            return POULT;
+        }
+        ResourceLocation breed = BreedTextures.skin(turkey);
+        return breed != null ? breed : PLUMAGES.get(turkey.getVariant());
     }
 
     @Override

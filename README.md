@@ -174,10 +174,11 @@ src/main/java/io/github/reiko45/reikosfarming/
                               Rotten Eggs (client/WickerBasketRenderer.java heaps what's in a basket)
   coop/                       the chicken coop: the Nesting Box hens lay in (mixin/ChickenMixin.java) and the
                               Incubator, with its reikosfarming:hatches_into data map
-  breed/                      animal breeds of cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo and yaks
-                              (AnimalBreed.java),
+  breed/                      animal breeds of cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo, yaks,
+                              alpacas, camels and turkeys (AnimalBreed.java),
                               Blue and Brown Eggs, Angora mohair (Mohair.java, mixin/GoatMixin.java), and what each
-                              breed is good at (client/BreedTextures.java and mixin/client pick their skins)
+                              breed is good at (client/BreedTextures.java and mixin/client pick their skins;
+                              client/CamelBreedLayer.java draws camel coats and a Bactrian's two humps)
   genetics/                   animal genes (Yield, Hardiness, Growth, Temper stars), how young inherit them, and their
                               lineage (parents, generation, birthday)
   herd/                       Ear Tags, Name Collars and the Herd Book: the per-player herd book saved data, the book's
@@ -2967,8 +2968,8 @@ hatches, unlike a thrown egg's one in eight.
 
 ### Animal breeds
 
-Cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo and yaks come in breeds, each with its own look and
-something it's good at. Half of those that spawn in the world (or from a spawn egg) are of a breed (`breedChance`, 0.5), and
+Cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo, yaks, alpacas, camels and turkeys come in breeds, each
+with its own look and something it's good at. Half of those that spawn in the world (or from a spawn egg) are of a breed (`breedChance`, 0.5), and
 animals already in a world get theirs the first time they're loaded after the update; the rest are
 of no particular breed and work as in vanilla. Sneak and right-click one with an empty hand to see
 its breed and what it's good at.
@@ -3010,6 +3011,17 @@ its breed and what it's good at.
 | Jiulong yak | big and black, white blaze | 3 hearts more health, and 1 or 2 more beef |
 | Maiwa yak | black with white face, legs and skirt | milk a quality step richer, so more Yak Butter |
 | Datong yak | dark brown, pale muzzle, no horns | calves grow up twice as fast, and crowding never upsets it |
+| Huacaya alpaca | the fluffiest fleece, dense and crimped, in its own shade | 1 more Alpaca Fiber at every shearing |
+| Suri alpaca | long, silky locks hanging past its belly, in its own shade | its fleece grows back in half of `alpacaFleeceRegrowTime` |
+| Paco-Vicuña | vicuña fawn with a white belly, bib and legs | always fawn (natural fiber), hardy, and content with a single companion |
+| Bactrian camel | two humps, dark brown and shaggy | 1 more Camel Hair at every shearing, and the cold never makes it miserable |
+| Majaheem camel | black | her milk comes back twice as fast (half of `camelMilkRefillTime`, by hand or by machine) |
+| Mahari camel | pale cream and sleek | 15% faster, ridden and in a dash |
+| Bikaneri camel | big and red-brown | 4 hearts more health, a size bigger, and hardy |
+| Broad Breasted White turkey | big and white, a broad breast | 1 or 2 more raw turkey, a size bigger, and poults grow up twice as fast |
+| Narragansett turkey | banded black, steel grey and white | lays half again as often |
+| Royal Palm turkey | white, each feather edged in black | drops feathers twice as often, and crowding never upsets it |
+| Black Spanish turkey | glossy greenish black | grazing fills it twice as fast, and it's hardy |
 
 - Babies take after their parents: two of a breed always have another, and a mixed pair (or a
   breed and a common animal) has a baby of either parent's breed.
@@ -3023,6 +3035,13 @@ its breed and what it's good at.
   markings.
 - A yak of a breed wears its breed's coat whatever coat it was born with, and is sheared for fiber in that colour: white for a
   Tianzhu White, black for a Jiulong, grey for a Maiwa and brown for a Datong. Calves of no breed take a parent's coat.
+- Alpacas keep their shade as a Huacaya or a Suri (a Suri's fleece hangs in locks of it); a Paco-Vicuña is always vicuña fawn
+  and its fiber fawn, and its crias take after that. Real alpacas come in two breeds, Huacaya and Suri; the Paco-Vicuña is a
+  cross with the wild vicuña, bred for its fine fawn fleece.
+- Camels keep vanilla's saddle, bridle and reins, like horses: a breed's coat is drawn over the vanilla skin. A Bactrian's two
+  humps sit under a saddle's blanket, and its shaggy winter hair caps both. Each breed's hair grows in its own colour, though it
+  all shears into the same tawny Camel Hair.
+- A turkey of a breed wears its breed's plumage whatever colour it was born; its poults are fluffy and pale like any other's.
 - **Mohair**: an Angora goat grows 1 to 3 Mohair (more when it's happy), sheared with shears or by a Shearing Station.
   Its coat grows back in `mohairRegrowTime` (12000 ticks), or at once when it grazes (Animal Feed from a trough or by
   hand). Two spin into two Mohair Yarn on the Spinning Wheel (a fuzzy knit, in its own colour), two weave into a

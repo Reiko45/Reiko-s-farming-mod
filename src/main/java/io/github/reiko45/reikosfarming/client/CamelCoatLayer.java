@@ -3,6 +3,8 @@ package io.github.reiko45.reikosfarming.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.breed.AnimalBreed;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.camel.Camels;
 import net.minecraft.client.model.CamelModel;
 import net.minecraft.client.model.geom.EntityModelSet;
@@ -19,20 +21,19 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.animal.camel.Camel;
 
 /**
  * Draws a camel's soft winter hair, which shears off into Camel Hair: a shaggy cap over its hump (left off under a saddle), a
  * beard down the front of its neck, a mane along its top, a tuft on its crown and woolly tops to its front legs. A shorn camel
- * (see {@link Camels#looksShorn}) is vanilla's sleek camel until its hair grows back.
+ * (see {@link Camels#looksShorn}) is vanilla's sleek camel until its hair grows back. A camel of a breed grows hair in its breed's
+ * colour ({@link BreedTextures#camelHair}), and a Bactrian a cap on each of its two humps.
  */
 public class CamelCoatLayer extends RenderLayer<Camel, CamelModel<Camel>> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("camel_coat"), "main");
-    private static final ResourceLocation TEXTURE = ReikosFarming.id("textures/entity/camel_coat.png");
-
     private final ModelPart body;
     private final ModelPart hump;
+    private final ModelPart humps;
     private final ModelPart head;
     private final ModelPart rightFrontLeg;
     private final ModelPart leftFrontLeg;
@@ -42,6 +43,7 @@ public class CamelCoatLayer extends RenderLayer<Camel, CamelModel<Camel>> {
         ModelPart root = models.bakeLayer(LAYER);
         this.body = root.getChild("body");
         this.hump = body.getChild("hump");
+        this.humps = body.getChild("humps");
         this.head = body.getChild("head");
         this.rightFrontLeg = root.getChild("right_front_leg");
         this.leftFrontLeg = root.getChild("left_front_leg");
@@ -55,6 +57,14 @@ public class CamelCoatLayer extends RenderLayer<Camel, CamelModel<Camel>> {
         // A shaggy cap all over the hump.
         body.addOrReplaceChild("hump", CubeListBuilder.create().texOffs(0, 0)
                 .addBox(-4.5F, -5.0F, -5.5F, 9.0F, 5.0F, 11.0F, new CubeDeformation(0.6F)), PartPose.offset(0.0F, -12.0F, -10.0F));
+        // A Bactrian's: a cap on each of its two humps (as CamelBreedLayer draws them).
+        CubeDeformation shag = new CubeDeformation(0.6F);
+        body.addOrReplaceChild("humps", CubeListBuilder.create()
+                        .texOffs(0, 36).addBox(-4.0F, -4.0F, -5.5F, 8.0F, 4.0F, 4.0F, shag)
+                        .texOffs(0, 44).addBox(-3.0F, -6.0F, -5.0F, 6.0F, 2.0F, 3.0F, shag)
+                        .texOffs(0, 36).addBox(-4.0F, -4.0F, 1.5F, 8.0F, 4.0F, 4.0F, shag)
+                        .texOffs(0, 44).addBox(-3.0F, -6.0F, 2.0F, 6.0F, 2.0F, 3.0F, shag),
+                PartPose.offset(0.0F, -12.0F, -10.0F));
         body.addOrReplaceChild("head", CubeListBuilder.create()
                         // The beard down the front of the upright neck, the mane along the top of its base, and the crown tuft.
                         .texOffs(40, 0).addBox(-3.0F, -16.0F, -16.5F, 6.0F, 9.0F, 2.0F)
@@ -79,12 +89,15 @@ public class CamelCoatLayer extends RenderLayer<Camel, CamelModel<Camel>> {
         ModelPart camelBody = camelRoot.getChild("body");
         body.copyFrom(camelBody);
         hump.copyFrom(camelBody.getChild("hump"));
+        humps.copyFrom(camelBody.getChild("hump"));
         head.copyFrom(camelBody.getChild("head"));
         rightFrontLeg.copyFrom(camelRoot.getChild("right_front_leg"));
         leftFrontLeg.copyFrom(camelRoot.getChild("left_front_leg"));
-        // The saddle sits where the hump's cap would.
-        hump.visible = !camel.isSaddled();
-        VertexConsumer buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
+        // The saddle sits where the hump's cap would (or the caps on a Bactrian's two).
+        boolean bactrian = Breeds.is(camel, AnimalBreed.BACTRIAN);
+        hump.visible = !camel.isSaddled() && !bactrian;
+        humps.visible = !camel.isSaddled() && bactrian;
+        VertexConsumer buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(BreedTextures.camelHair(camel)));
         int overlay = LivingEntityRenderer.getOverlayCoords(camel, 0.0F);
         body.render(pose, buffer, packedLight, overlay);
         rightFrontLeg.render(pose, buffer, packedLight, overlay);

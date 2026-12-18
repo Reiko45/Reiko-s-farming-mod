@@ -1,8 +1,10 @@
 package io.github.reiko45.reikosfarming.breed;
 
 import com.mojang.serialization.Codec;
+import io.github.reiko45.reikosfarming.alpaca.Alpacas;
 import io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes;
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.turkey.Turkeys;
 import io.github.reiko45.reikosfarming.yak.Yaks;
 import io.netty.buffer.ByteBuf;
 import java.util.Arrays;
@@ -16,7 +18,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
 /**
- * The breeds of cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo and yaks, and what each is good at. {@link #COMMON} is an animal
+ * The breeds of cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo, yaks, alpacas, camels and turkeys, and what
+ * each is good at. {@link #COMMON} is an animal
  * of no particular breed, which looks and works as in vanilla.
  *
  * <p>Dairy cows give more milk (Holstein) or richer milk (Jersey); beef cows give more beef and either grow up fast
@@ -34,6 +37,12 @@ import net.minecraft.world.entity.EntityType;
  * is the swamp buffalo that ploughs the paddies, and the Jafarabadi is the heaviest buffalo of all. The Tianzhu White is a
  * pure white yak prized for its fiber, the Jiulong a big, tall yak, the Maiwa a dairy yak, and the Datong a hornless yak bred
  * to grow fast.
+ *
+ * <p>A Huacaya alpaca grows a dense, crimpy fleece that shears into more fiber, and a Suri long, silky locks that grow back fast;
+ * the Paco-Vicuña, a cross with the wild vicuña, is always vicuña fawn and hardy. The two-humped Bactrian camel grows the most
+ * hair and doesn't mind the cold, the black Majaheem is a dairy camel, the pale Mahari a fast riding camel and the Bikaneri a
+ * big, hardy draft camel. A Broad Breasted White turkey is a heavy table bird that grows up fast, a Narragansett lays more
+ * often, a Royal Palm sheds more feathers and is calm, and a Black Spanish is a hardy forager.
  */
 public enum AnimalBreed implements StringRepresentable {
     COMMON(null),
@@ -80,7 +89,21 @@ public enum AnimalBreed implements StringRepresentable {
     TIANZHU_WHITE(Kind.YAK),
     JIULONG(Kind.YAK),
     MAIWA(Kind.YAK),
-    DATONG(Kind.YAK);
+    DATONG(Kind.YAK),
+
+    HUACAYA(Kind.ALPACA),
+    SURI(Kind.ALPACA),
+    PACO_VICUNA(Kind.ALPACA),
+
+    BACTRIAN(Kind.CAMEL),
+    MAJAHEEM(Kind.CAMEL),
+    MAHARI(Kind.CAMEL),
+    BIKANERI(Kind.CAMEL),
+
+    BROAD_BREASTED_WHITE(Kind.TURKEY),
+    NARRAGANSETT(Kind.TURKEY),
+    ROYAL_PALM(Kind.TURKEY),
+    BLACK_SPANISH(Kind.TURKEY);
 
     /** Saved by name, so the order above can change; a name the mod no longer knows loads as {@link #COMMON}. */
     public static final Codec<AnimalBreed> CODEC = Codec.STRING.xmap(AnimalBreed::byName, AnimalBreed::getSerializedName);
@@ -136,7 +159,10 @@ public enum AnimalBreed implements StringRepresentable {
         HORSE,
         DUCK,
         BUFFALO,
-        YAK;
+        YAK,
+        ALPACA,
+        CAMEL,
+        TURKEY;
 
         /** This kind's breeds, not counting {@link #COMMON}. */
         public List<AnimalBreed> breeds() {
@@ -176,6 +202,15 @@ public enum AnimalBreed implements StringRepresentable {
             }
             if (type == Yaks.ENTITY.get()) {
                 return YAK;
+            }
+            if (type == Alpacas.ENTITY.get()) {
+                return ALPACA;
+            }
+            if (type == EntityType.CAMEL) {
+                return CAMEL;
+            }
+            if (type == Turkeys.ENTITY.get()) {
+                return TURKEY;
             }
             return null;
         }
