@@ -25,5 +25,6 @@ public final class ModDamageTypeTagsProvider extends TagsProvider<DamageType> {
         // What a Leather Apron takes the worst of: flames, a campfire, burning and a magma floor.
         tag(io.github.reiko45.reikosfarming.leather.Leatherwork.APRON_GUARDS).add(DamageTypes.IN_FIRE, DamageTypes.ON_FIRE,
                 DamageTypes.CAMPFIRE, DamageTypes.HOT_FLOOR);
+        VetData.damageTypes(this::tag);
     }
 }

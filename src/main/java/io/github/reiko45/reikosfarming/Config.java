@@ -2232,6 +2232,40 @@ public final class Config {
                     "Harness makes up harnessBoost of it. 0 means it doesn't slow down.")
             .defineInRange("horseSeederDrag", 0.1, 0.0, 0.9);
 
+    public static final ModConfigSpec.BooleanValue ANIMAL_INJURIES = BUILDER
+            .comment("Whether farm animals get wounded when they're bitten, struck or shot hard enough, and go lame from a bad fall.",
+                    "A wound sours an animal's mood, can fester (it falls sick more easily) and keeps it from healing; a lame",
+                    "animal limps. Both mend by themselves, sooner with a Bandage or a Splint. Needs animalCare.")
+            .define("animalInjuries", true);
+
+    public static final ModConfigSpec.IntValue WOUND_HEAL_TIME = BUILDER
+            .comment("Ticks a farm animal's wound takes to close by itself. A Bandage closes it four times sooner. 24000 is a",
+                    "Minecraft day.")
+            .defineInRange("woundHealTime", 24000, 1200, 480000);
+
+    public static final ModConfigSpec.IntValue LAME_HEAL_TIME = BUILDER
+            .comment("Ticks a lame farm animal takes to mend by itself. A Splint, set at a Vet Bench, mends it four times sooner.",
+                    "48000 is two days.")
+            .defineInRange("lameHealTime", 48000, 1200, 480000);
+
+    public static final ModConfigSpec.IntValue ANIMAL_HEAL_TIME = BUILDER
+            .comment("Ticks a hurt farm animal that isn't hungry, sick or nursing an open wound takes to heal one health (half a",
+                    "heart) by itself. 1200 is a minute. 0 turns it off: animals heal only with a Bandage or a Herbal Remedy, as",
+                    "in vanilla. Needs animalInjuries.")
+            .defineInRange("animalHealTime", 1200, 0, 240000);
+
+    public static final ModConfigSpec.IntValue VACCINE_TIME = BUILDER
+            .comment("Ticks an Animal Vaccine keeps a farm animal from falling sick. 120000 is five days.")
+            .defineInRange("vaccineTime", 120000, 1200, 2400000);
+
+    public static final ModConfigSpec.IntValue DEWORMER_TIME = BUILDER
+            .comment("Ticks a Dewormer keeps worms off a farm animal grazing a paddock too long. 72000 is three days.")
+            .defineInRange("dewormerTime", 72000, 1200, 2400000);
+
+    public static final ModConfigSpec.IntValue VET_BENCH_RADIUS = BUILDER
+            .comment("How far round a Vet Bench its herd health board shows farm animals, in blocks.")
+            .defineInRange("vetBenchRadius", 16, 4, 48);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

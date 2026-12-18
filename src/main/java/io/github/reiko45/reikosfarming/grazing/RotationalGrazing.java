@@ -227,7 +227,8 @@ public final class RotationalGrazing {
     /** Whether {@code animal} has picked up worms from grazing one paddock too long: it may fall sick even when it's content. */
     public static boolean hasWorms(Animal animal) {
         PaddockMark mark = markOf(animal);
-        return mark != null && mark.worms();
+        // A Dewormer keeps them off it a while.
+        return mark != null && mark.worms() && !io.github.reiko45.reikosfarming.vet.Injuries.isDewormed(animal);
     }
 
     /** What {@code animal}'s paddock does to its chance of falling sick: half on fresh pasture, twice with worms. */
@@ -236,7 +237,7 @@ public final class RotationalGrazing {
         if (mark == null) {
             return 1.0;
         }
-        return (mark.worms() ? WORMS_SICKNESS : 1.0) * (mark.condition() == Paddock.Condition.FRESH ? FRESH_SICKNESS : 1.0);
+        return (hasWorms(animal) ? WORMS_SICKNESS : 1.0) * (mark.condition() == Paddock.Condition.FRESH ? FRESH_SICKNESS : 1.0);
     }
 
     /** Why {@code animal}'s paddock makes it feel the way it does, for its status, or null. */
@@ -246,7 +247,7 @@ public final class RotationalGrazing {
         if (mark == null) {
             return null;
         }
-        if (mark.worms()) {
+        if (hasWorms(animal)) {
             return Component.translatable("care.reikosfarming.reason.worms");
         }
         return switch (mark.condition()) {

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_animal_tonic": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:animal_tonic"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:animal_vaccine"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_animal_tonic"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:animal_vaccine"
+    ]
+  }
+}

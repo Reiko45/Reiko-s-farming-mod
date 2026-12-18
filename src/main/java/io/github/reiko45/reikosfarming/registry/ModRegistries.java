@@ -1060,6 +1060,10 @@ public final class ModRegistries {
         // The Horse Harrow and Horse Seeder right after the plough: what follows it over the field.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.plough.HorsePloughs.ITEM) + 1,
                 List.of(io.github.reiko45.reikosfarming.plough.HorseHarrows.ITEM, io.github.reiko45.reikosfarming.plough.HorseSeeders.ITEM));
+        // The Stethoscope and the vet's supplies right after the Animal Tonic, and the Vet Bench right after the Horse Stall, with
+        // the other blocks for farm animals.
+        items.addAll(items.indexOf(AnimalCare.ANIMAL_TONIC) + 1, io.github.reiko45.reikosfarming.vet.Vet.ITEMS);
+        items.addAll(items.indexOf(Stables.HORSE_STALL_ITEM) + 1, io.github.reiko45.reikosfarming.vet.Vet.BLOCK_ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1262,6 +1266,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.curing.Curing.register(modEventBus);
         io.github.reiko45.reikosfarming.potato.Potatoes.register(modEventBus);
         io.github.reiko45.reikosfarming.peafowl.Peafowl.register(modEventBus);
+        io.github.reiko45.reikosfarming.vet.Vet.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
