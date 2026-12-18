@@ -737,12 +737,13 @@ public final class Config {
             .defineInRange("animalCrowdLimit", 5, 1, 64);
 
     public static final ModConfigSpec.DoubleValue BREED_CHANCE = BUILDER
-            .comment("Chance that a cow, chicken, sheep, pig, goat, horse or duck spawning in the world is of a breed (Holstein,",
-                    "Jersey, Angus or Hereford cows; Leghorn, Araucana, Marans or Orpington hens; Merino, Suffolk or Jacob sheep;",
-                    "Berkshire, Tamworth, Large White or Old Spot pigs; Saanen, Nubian, Angora or Boer goats; Clydesdale, Arabian,",
-                    "Appaloosa or Fjord horses; Khaki Campbell, Pekin, Indian Runner or Muscovy ducks), each good at something. The",
-                    "rest are of no particular breed and work as in vanilla. Babies take after their parents either way. 0: no new",
-                    "breeds turn up in the world.")
+            .comment("Chance that a cow, chicken, sheep, pig, goat, horse, duck, water buffalo or yak spawning in the world is of",
+                    "a breed (Holstein, Jersey, Angus or Hereford cows; Leghorn, Araucana, Marans or Orpington hens; Merino, Suffolk",
+                    "or Jacob sheep; Berkshire, Tamworth, Large White or Old Spot pigs; Saanen, Nubian, Angora or Boer goats;",
+                    "Clydesdale, Arabian, Appaloosa or Fjord horses; Khaki Campbell, Pekin, Indian Runner or Muscovy ducks; Murrah,",
+                    "Mediterranean, Carabao or Jafarabadi buffalo; Tianzhu White, Jiulong, Maiwa or Datong yaks), each good at",
+                    "something. The rest are of no particular breed and work as in vanilla. Babies take after their parents either",
+                    "way. 0: no new breeds turn up in the world.")
             .defineInRange("breedChance", 0.5, 0.0, 1.0);
 
     public static final ModConfigSpec.IntValue DUCK_HOUSE_RADIUS = BUILDER

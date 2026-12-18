@@ -1,7 +1,9 @@
 package io.github.reiko45.reikosfarming.breed;
 
 import com.mojang.serialization.Codec;
+import io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes;
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.yak.Yaks;
 import io.netty.buffer.ByteBuf;
 import java.util.Arrays;
 import java.util.List;
@@ -14,7 +16,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
 /**
- * The breeds of cows, chickens, sheep, pigs, goats, horses and ducks, and what each is good at. {@link #COMMON} is an animal
+ * The breeds of cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo and yaks, and what each is good at. {@link #COMMON} is an animal
  * of no particular breed, which looks and works as in vanilla.
  *
  * <p>Dairy cows give more milk (Holstein) or richer milk (Jersey); beef cows give more beef and either grow up fast
@@ -27,6 +29,11 @@ import net.minecraft.world.entity.EntityType;
  * shear and Boers are meat goats that often have twins. Clydesdales are draft horses that work hard without tiring,
  * Arabians are fast, Appaloosas jump high and Fjords are thrifty, hardy ponies. Khaki Campbell ducks lay the most eggs,
  * Pekins are big, calm table ducks, Indian Runners hunt bugs far and fast, and Muscovies don't need a swim.
+ *
+ * <p>Murrah buffalo are India's great milkers, Mediterranean buffalo give the rich milk of buffalo mozzarella, the Carabao
+ * is the swamp buffalo that ploughs the paddies, and the Jafarabadi is the heaviest buffalo of all. The Tianzhu White is a
+ * pure white yak prized for its fiber, the Jiulong a big, tall yak, the Maiwa a dairy yak, and the Datong a hornless yak bred
+ * to grow fast.
  */
 public enum AnimalBreed implements StringRepresentable {
     COMMON(null),
@@ -63,7 +70,17 @@ public enum AnimalBreed implements StringRepresentable {
     KHAKI_CAMPBELL(Kind.DUCK),
     PEKIN(Kind.DUCK),
     INDIAN_RUNNER(Kind.DUCK),
-    MUSCOVY(Kind.DUCK);
+    MUSCOVY(Kind.DUCK),
+
+    MURRAH(Kind.BUFFALO),
+    MEDITERRANEAN(Kind.BUFFALO),
+    CARABAO(Kind.BUFFALO),
+    JAFARABADI(Kind.BUFFALO),
+
+    TIANZHU_WHITE(Kind.YAK),
+    JIULONG(Kind.YAK),
+    MAIWA(Kind.YAK),
+    DATONG(Kind.YAK);
 
     /** Saved by name, so the order above can change; a name the mod no longer knows loads as {@link #COMMON}. */
     public static final Codec<AnimalBreed> CODEC = Codec.STRING.xmap(AnimalBreed::byName, AnimalBreed::getSerializedName);
@@ -117,7 +134,9 @@ public enum AnimalBreed implements StringRepresentable {
         PIG,
         GOAT,
         HORSE,
-        DUCK;
+        DUCK,
+        BUFFALO,
+        YAK;
 
         /** This kind's breeds, not counting {@link #COMMON}. */
         public List<AnimalBreed> breeds() {
@@ -151,6 +170,12 @@ public enum AnimalBreed implements StringRepresentable {
             }
             if (type == Ducks.ENTITY.get()) {
                 return DUCK;
+            }
+            if (type == WaterBuffaloes.ENTITY.get()) {
+                return BUFFALO;
+            }
+            if (type == Yaks.ENTITY.get()) {
+                return YAK;
             }
             return null;
         }

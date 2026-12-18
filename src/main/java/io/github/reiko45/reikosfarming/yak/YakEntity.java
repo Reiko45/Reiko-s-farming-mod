@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.yak;
 
+import io.github.reiko45.reikosfarming.breed.AnimalBreed;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.shearing.Shearing;
@@ -52,7 +54,8 @@ import net.neoforged.neoforge.common.IShearable;
  * sweep out and up, and a bushy tail. It's milked like a cow (for Yak Milk) and breeds on wheat and barley.
  *
  * <ul>
- *   <li>Its coat is black, brown, pied (black and white) or, now and then, white.</li>
+ *   <li>Its coat is black, brown, pied (black and white) or, now and then, white. A yak of a breed has its breed's coat
+ *       ({@link #coat}).</li>
  *   <li>Shears comb out its down for Yak Fiber in its colour ({@link #onSheared}). A shorn yak has lost its long skirt of hair
  *       until it grows back, by itself or on a feed from a trough.</li>
  *   <li>It loves salt: it follows anyone holding some, and a pinch by hand is a treat (once a day).</li>
@@ -176,6 +179,27 @@ public class YakEntity extends Cow implements IShearable {
         entityData.set(DATA_VARIANT, variant.ordinal());
     }
 
+    /**
+     * The coat it wears, and combs out fiber in the colour of: its breed's (a Tianzhu White is white, a Jiulong black, a Maiwa
+     * pied and a Datong brown), or its own variant if it's of no breed. Works on the client too.
+     */
+    public Variant coat() {
+        Variant breedCoat = coatOf(Breeds.breed(this));
+        return breedCoat == null ? getVariant() : breedCoat;
+    }
+
+    /** The coat every yak of {@code breed} wears, or null if it isn't a yak breed. */
+    @Nullable
+    public static Variant coatOf(AnimalBreed breed) {
+        return switch (breed) {
+            case TIANZHU_WHITE -> Variant.WHITE;
+            case JIULONG -> Variant.BLACK;
+            case MAIWA -> Variant.PIED;
+            case DATONG -> Variant.BROWN;
+            default -> null;
+        };
+    }
+
     /** Whether its down has been combed out and hasn't grown back yet. Works on the client too. */
     public boolean isShorn() {
         return entityData.get(DATA_SHORN);
@@ -204,15 +228,15 @@ public class YakEntity extends Cow implements IShearable {
 
     /**
      * Combs the down out of its coat, by {@code player} (null for a Shearing Station), for one to three Yak Fiber in its colour
-     * (more from a happy yak). On the client, or if it can't be shorn, it changes nothing and gives nothing.
+     * (more from a happy yak, and one more from a Tianzhu White). On the client, or if it can't be shorn, it changes nothing and gives nothing.
      */
     @Override
     public List<ItemStack> onSheared(@Nullable Player player, ItemStack item, Level level, BlockPos pos) {
         if (level.isClientSide() || !readyForShearing()) {
             return List.of();
         }
-        int count = MIN_FIBER + random.nextInt(EXTRA_FIBER + 1) + AnimalCare.extraWool(this);
-        ItemStack fiber = Yaks.fiberFrom(getVariant(), count);
+        int count = MIN_FIBER + random.nextInt(EXTRA_FIBER + 1) + AnimalCare.extraWool(this) + Breeds.extraFiber(this);
+        ItemStack fiber = Yaks.fiberFrom(coat(), count);
         entityData.set(DATA_SHORN, true);
         fiberBack = level.getGameTime() + Yaks.fiberRegrowTime();
         level.playSound(null, this, SoundEvents.SHEEP_SHEAR, player == null ? SoundSource.BLOCKS : SoundSource.PLAYERS, 1.0F, 0.8F);
@@ -286,8 +310,8 @@ public class YakEntity extends Cow implements IShearable {
     public YakEntity getBreedOffspring(ServerLevel level, AgeableMob otherParent) {
         YakEntity calf = Yaks.ENTITY.get().create(level);
         if (calf != null) {
-            Variant mine = getVariant();
-            Variant theirs = otherParent instanceof YakEntity other ? other.getVariant() : mine;
+            Variant mine = coat();
+            Variant theirs = otherParent instanceof YakEntity other ? other.coat() : mine;
             // A calf takes after one parent; now and then parents of two colours have a pied one.
             calf.setVariant(mine != theirs && random.nextInt(4) == 0 ? Variant.PIED : random.nextBoolean() ? mine : theirs);
         }

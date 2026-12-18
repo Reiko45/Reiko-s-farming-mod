@@ -45,8 +45,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
- * Animal breeds: cows, chickens, sheep, pigs, goats, horses and ducks come in breeds ({@link AnimalBreed}), each good at
- * something, and each with a look of its own.
+ * Animal breeds: cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo and yaks come in breeds
+ * ({@link AnimalBreed}), each good at something, and each with a look of its own.
  *
  * <ul>
  *   <li><b>Where they come from.</b> One of these animals that spawns in the world (or from a spawn egg) is of a breed
@@ -72,6 +72,13 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       half as fast and is a quarter as likely to fall sick.</li>
  *   <li><b>Ducks.</b> Khaki Campbell: lays half again as often. Pekin: more meat, and calm. Indian Runner: runs faster and
  *       spots crops with bugs on them twice as far off. Muscovy: lays and stays happy without a swim.</li>
+ *   <li><b>Water buffalo.</b> Murrah: a Milking Machine milks her twice as often. Mediterranean: her milk is a quality step
+ *       richer, so it churns more butter and stretches into more mozzarella. Carabao: a draft buffalo, ploughing a strip two
+ *       blocks wider with a Buffalo Plough and never hungrier for the work. Jafarabadi: the heaviest buffalo, with more health
+ *       and more beef.</li>
+ *   <li><b>Yaks.</b> Tianzhu White: always pure white, and combs out one more fiber. Jiulong: a big yak, with more health
+ *       and more beef. Maiwa: a dairy yak, her milk a quality step richer (more Yak Butter). Datong: hornless and calm, and
+ *       calves grow up twice as fast.</li>
  * </ul>
  */
 public final class Breeds {
@@ -97,8 +104,12 @@ public final class Breeds {
      * again as it would by eating grass, so twice as fast in all.
      */
     public static final double MERINO_REGROW_CHANCE = 0.1;
-    /** How much more health a Clydesdale has, in half hearts. */
+    /** How much more health a Clydesdale or a Jafarabadi buffalo has, in half hearts. */
     public static final double CLYDESDALE_HEALTH = 8.0;
+    /** How much more health a big Jiulong yak has, in half hearts. */
+    public static final double JIULONG_HEALTH = 6.0;
+    /** How many blocks wider a Carabao ploughs than other buffalo. */
+    public static final int CARABAO_PLOUGH = 2;
     /** How much faster an Arabian runs, as a share of its own speed. */
     public static final double ARABIAN_SPEED = 0.15;
     /** How much higher an Appaloosa jumps, as a share of its own jump. */
@@ -112,7 +123,10 @@ public final class Breeds {
     /** The chance a Boer has twins. */
     public static final double BOER_TWINS = 0.5;
 
-    /** The ids of the attribute modifiers breeds give: a Clydesdale's health, an Arabian's or Indian Runner's speed, an Appaloosa's jump. */
+    /**
+     * The ids of the attribute modifiers breeds give: a Clydesdale's, Jafarabadi's or Jiulong's health, an Arabian's or Indian
+     * Runner's speed, an Appaloosa's jump.
+     */
     private static final ResourceLocation BREED_HEALTH = ReikosFarming.id("breed_health");
     private static final ResourceLocation BREED_SPEED = ReikosFarming.id("breed_speed");
     private static final ResourceLocation BREED_JUMP = ReikosFarming.id("breed_jump");
@@ -189,18 +203,26 @@ public final class Breeds {
     }
 
     /**
-     * Gives {@code animal} its breed's health, speed or jump on top of its own: a Clydesdale more health, an Arabian or an
-     * Indian Runner more speed and an Appaloosa a higher jump. They're added to its own (which foals take after), never to
-     * its own base values, so they don't grow over generations.
+     * Gives {@code animal} its breed's health, speed or jump on top of its own: a Clydesdale, a Jafarabadi or a Jiulong more
+     * health, an Arabian or an Indian Runner more speed and an Appaloosa a higher jump. They're added to its own (which foals
+     * take after), never to its own base values, so they don't grow over generations.
      */
     public static void updateAttributes(Animal animal) {
         AnimalBreed breed = breed(animal);
-        modify(animal, Attributes.MAX_HEALTH, BREED_HEALTH, breed == AnimalBreed.CLYDESDALE ? CLYDESDALE_HEALTH : 0.0,
-                AttributeModifier.Operation.ADD_VALUE);
+        modify(animal, Attributes.MAX_HEALTH, BREED_HEALTH, extraHealth(breed), AttributeModifier.Operation.ADD_VALUE);
         double speed = breed == AnimalBreed.ARABIAN ? ARABIAN_SPEED : breed == AnimalBreed.INDIAN_RUNNER ? RUNNER_SPEED : 0.0;
         modify(animal, Attributes.MOVEMENT_SPEED, BREED_SPEED, speed, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         modify(animal, Attributes.JUMP_STRENGTH, BREED_JUMP, breed == AnimalBreed.APPALOOSA ? APPALOOSA_JUMP : 0.0,
                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+    }
+
+    /** How much more health {@code breed} has than others of its kind, in half hearts. */
+    public static double extraHealth(AnimalBreed breed) {
+        return switch (breed) {
+            case CLYDESDALE, JAFARABADI -> CLYDESDALE_HEALTH;
+            case JIULONG -> JIULONG_HEALTH;
+            default -> 0.0;
+        };
     }
 
     private static void modify(Animal animal, Holder<Attribute> attribute, ResourceLocation id, double amount,
@@ -336,19 +358,26 @@ public final class Breeds {
         return is(sheep, AnimalBreed.JACOB) && piece % 2 == 0 ? Items.BROWN_WOOL : wool;
     }
 
-    /** Whether {@code animal}'s milk is a quality step richer than its mood alone would make it: a Jersey's or a Nubian's. */
+    /**
+     * Whether {@code animal}'s milk is a quality step richer than its mood alone would make it: a Jersey's, a Nubian's, a
+     * Mediterranean buffalo's or a Maiwa yak's.
+     */
     public static boolean richMilk(Animal animal) {
-        AnimalBreed breed = breed(animal);
-        return breed == AnimalBreed.JERSEY || breed == AnimalBreed.NUBIAN;
+        return switch (breed(animal)) {
+            case JERSEY, NUBIAN, MEDITERRANEAN, MAIWA -> true;
+            default -> false;
+        };
     }
 
     /**
-     * Ticks a cow rests after a Milking Machine milks her, or a goat's milk takes to come back, from the usual {@code ticks}:
-     * half as long for a Holstein or a Saanen.
+     * Ticks a cow (or buffalo, or yak) rests after a Milking Machine milks her, or a goat's milk takes to come back, from the
+     * usual {@code ticks}: half as long for a Holstein, a Saanen or a Murrah.
      */
     public static int milkRestTime(Animal animal, int ticks) {
-        AnimalBreed breed = breed(animal);
-        return breed == AnimalBreed.HOLSTEIN || breed == AnimalBreed.SAANEN ? (int) (ticks * HOLSTEIN_REST) : ticks;
+        return switch (breed(animal)) {
+            case HOLSTEIN, SAANEN, MURRAH -> (int) (ticks * HOLSTEIN_REST);
+            default -> ticks;
+        };
     }
 
     /** How many times the usual an animal fills up when it grazes: twice for a Hereford or a foraging Tamworth. */
@@ -368,29 +397,35 @@ public final class Breeds {
         };
     }
 
-    /** Whether crowding never upsets {@code animal}: an Orpington, an Old Spot or a Pekin is too calm to mind. */
+    /**
+     * Whether crowding never upsets {@code animal}: an Orpington, an Old Spot, a Pekin or a hornless Datong yak is too calm to
+     * mind.
+     */
     public static boolean isCalm(Animal animal) {
         return switch (breed(animal)) {
-            case ORPINGTON, OLD_SPOT, PEKIN -> true;
-            default -> false;
-        };
-    }
-
-    /** Whether babies of {@code breed} grow up twice as fast: Angus calves, Suffolk lambs, Old Spot piglets and Boer kids. */
-    public static boolean growsFast(AnimalBreed breed) {
-        return switch (breed) {
-            case ANGUS, SUFFOLK, OLD_SPOT, BOER -> true;
+            case ORPINGTON, OLD_SPOT, PEKIN, DATONG -> true;
             default -> false;
         };
     }
 
     /**
-     * How much meat a grown {@code breed} gives besides the usual: 1 or 2 from Angus, Suffolk and Berkshire, 1 from Hereford,
-     * Orpington and Pekin.
+     * Whether babies of {@code breed} grow up twice as fast: Angus calves, Suffolk lambs, Old Spot piglets, Boer kids and Datong
+     * yak calves.
+     */
+    public static boolean growsFast(AnimalBreed breed) {
+        return switch (breed) {
+            case ANGUS, SUFFOLK, OLD_SPOT, BOER, DATONG -> true;
+            default -> false;
+        };
+    }
+
+    /**
+     * How much meat a grown {@code breed} gives besides the usual: 1 or 2 from Angus, Suffolk, Berkshire, Jafarabadi and
+     * Jiulong, 1 from Hereford, Orpington and Pekin.
      */
     public static int extraMeat(AnimalBreed breed, RandomSource random) {
         return switch (breed) {
-            case ANGUS, SUFFOLK, BERKSHIRE -> 1 + random.nextInt(2);
+            case ANGUS, SUFFOLK, BERKSHIRE, JAFARABADI, JIULONG -> 1 + random.nextInt(2);
             case HEREFORD, ORPINGTON, PEKIN -> 1;
             default -> 0;
         };
@@ -402,11 +437,27 @@ public final class Breeds {
     }
 
     /**
-     * Whether {@code animal} is a draft horse that hard work (a plough, harrow, seeder or Mill Sweep) makes no hungrier: a
-     * Clydesdale.
+     * Whether {@code animal} is a draft animal that hard work (a plough, harrow, seeder or Mill Sweep) makes no hungrier: a
+     * Clydesdale horse or a Carabao buffalo.
      */
     public static boolean isDraft(Animal animal) {
-        return is(animal, AnimalBreed.CLYDESDALE);
+        AnimalBreed breed = breed(animal);
+        return breed == AnimalBreed.CLYDESDALE || breed == AnimalBreed.CARABAO;
+    }
+
+    /** How many blocks wide a strip {@code buffalo} ploughs, from the usual {@code width}: two wider for a Carabao. */
+    public static int ploughWidth(Animal buffalo, int width) {
+        return is(buffalo, AnimalBreed.CARABAO) ? width + CARABAO_PLOUGH : width;
+    }
+
+    /** Fiber a yak gives besides the usual when it's combed: one more from a Tianzhu White. */
+    public static int extraFiber(Animal yak) {
+        return is(yak, AnimalBreed.TIANZHU_WHITE) ? 1 : 0;
+    }
+
+    /** Whether {@code animal} has no horns: a Datong yak. */
+    public static boolean isPolled(Entity animal) {
+        return is(animal, AnimalBreed.DATONG);
     }
 
     /** How many times as far as usual {@code duck} spots crops with bugs on them: twice for an Indian Runner. */
@@ -471,8 +522,8 @@ public final class Breeds {
     }
 
     /**
-     * Beef breeds, Suffolks, Berkshires, Orpingtons and Pekins give more meat (cooked, if they were on fire); an Orpington a
-     * feather too.
+     * Beef breeds, Suffolks, Berkshires, Orpingtons, Pekins, Jafarabadi buffalo and Jiulong yaks give more meat (cooked, if
+     * they were on fire); an Orpington a feather too.
      */
     public static void onLivingDrops(LivingDropsEvent event) {
         if (!(event.getEntity() instanceof Animal animal) || !(animal.level() instanceof ServerLevel level) || animal.isBaby()
@@ -485,7 +536,7 @@ public final class Breeds {
             return;
         }
         Item raw = switch (breed.kind()) {
-            case COW -> Items.BEEF;
+            case COW, BUFFALO, YAK -> Items.BEEF;
             case SHEEP -> Items.MUTTON;
             case CHICKEN -> Items.CHICKEN;
             case PIG -> Items.PORKCHOP;
@@ -493,7 +544,7 @@ public final class Breeds {
             case GOAT, HORSE -> Items.AIR;
         };
         Item cooked = switch (breed.kind()) {
-            case COW -> Items.COOKED_BEEF;
+            case COW, BUFFALO, YAK -> Items.COOKED_BEEF;
             case SHEEP -> Items.COOKED_MUTTON;
             case CHICKEN -> Items.COOKED_CHICKEN;
             case PIG -> Items.COOKED_PORKCHOP;

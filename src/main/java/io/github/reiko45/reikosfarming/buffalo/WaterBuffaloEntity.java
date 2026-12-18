@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.buffalo;
 
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.tractor.PlowEntity;
@@ -261,8 +262,8 @@ public class WaterBuffaloEntity extends Cow {
     // --- Ploughing
 
     /**
-     * Ploughs a strip {@code buffaloPloughWidth} blocks wide across the ground just behind it (see {@link #till}). Returns how
-     * many blocks it turned.
+     * Ploughs a strip {@code buffaloPloughWidth} blocks wide (two wider behind a Carabao) across the ground just behind it (see
+     * {@link #till}). Returns how many blocks it turned.
      */
     public int plough(ServerLevel level) {
         Player leader = getLeashHolder() instanceof Player player ? player : null;
@@ -270,7 +271,7 @@ public class WaterBuffaloEntity extends Cow {
         Vec3 forward = new Vec3(-Mth.sin(yaw), 0.0, Mth.cos(yaw));
         Vec3 across = new Vec3(-forward.z, 0.0, forward.x);
         Vec3 share = position().subtract(forward.scale(PLOUGH_BEHIND));
-        int width = WaterBuffaloes.ploughWidth();
+        int width = Breeds.ploughWidth(this, WaterBuffaloes.ploughWidth());
         int turned = 0;
         for (int offset = -(width - 1) / 2; offset <= width / 2; offset++) {
             BlockPos ground = BlockPos.containing(share.x + across.x * offset, getY() - 0.25, share.z + across.z * offset);
