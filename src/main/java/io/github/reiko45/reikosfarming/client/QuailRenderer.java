@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.breed.AnimalBreed;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.quail.QuailEntity;
 import java.util.EnumMap;
 import java.util.Map;
@@ -11,7 +13,10 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
-/** Draws a quail in its plumage. Chicks are half size, striped and fluffy, whatever colour they'll grow into. */
+/**
+ * Draws a quail in its plumage, or a quail of a breed in its breed's. Chicks are half size, striped and fluffy, whatever colour
+ * they'll grow into. (A Jumbo is bigger, and a King quail smaller, by their scale.)
+ */
 public class QuailRenderer extends MobRenderer<QuailEntity, QuailModel> {
     private static final Map<QuailEntity.Variant, ResourceLocation> PLUMAGES = new EnumMap<>(QuailEntity.Variant.class);
     public static final ResourceLocation CHICK = ReikosFarming.id("textures/entity/quail/chick.png");
@@ -26,14 +31,18 @@ public class QuailRenderer extends MobRenderer<QuailEntity, QuailModel> {
         super(context, new QuailModel(context.bakeLayer(QuailModel.LAYER)), 0.25F);
     }
 
-    /** The texture of a quail of {@code variant}, or of a chick. */
-    public static ResourceLocation texture(QuailEntity.Variant variant, boolean baby) {
-        return baby ? CHICK : PLUMAGES.get(variant);
+    /** The texture of a quail of {@code variant} (in its breed's plumage, if it's of one), or of a chick. */
+    public static ResourceLocation texture(QuailEntity.Variant variant, AnimalBreed breed, boolean baby) {
+        if (baby) {
+            return CHICK;
+        }
+        ResourceLocation skin = BreedTextures.skin(breed);
+        return skin != null ? skin : PLUMAGES.get(variant);
     }
 
     @Override
     public ResourceLocation getTextureLocation(QuailEntity quail) {
-        return texture(quail.getVariant(), quail.isBaby());
+        return texture(quail.getVariant(), Breeds.breed(quail), quail.isBaby());
     }
 
     @Override

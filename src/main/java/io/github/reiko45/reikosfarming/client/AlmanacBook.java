@@ -436,6 +436,9 @@ public final class AlmanacBook {
         // Alpaca, camel and turkey breeds right after them.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.buffalo_yak_breeds")) + 1,
                 Component.translatable(KEY + "tools.alpaca_camel_turkey_breeds"));
+        // Then the other farm birds' breeds: geese, guinea fowl, quail, peafowl and ostriches.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.alpaca_camel_turkey_breeds")) + 1,
+                Component.translatable(KEY + "tools.farm_bird_breeds"));
         // The vet station right after animal care, which it looks after.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.animal_care")) + 1, Component.translatable(KEY + "tools.vet_station"));
         // Beef cattle and the feedlot right before the Butchery Block, where their beef is cut.

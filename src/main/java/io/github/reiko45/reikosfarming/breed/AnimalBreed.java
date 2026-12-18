@@ -4,6 +4,11 @@ import com.mojang.serialization.Codec;
 import io.github.reiko45.reikosfarming.alpaca.Alpacas;
 import io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes;
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.goose.Geese;
+import io.github.reiko45.reikosfarming.guinea.GuineaFowl;
+import io.github.reiko45.reikosfarming.peafowl.Peafowl;
+import io.github.reiko45.reikosfarming.quail.Quails;
+import io.github.reiko45.reikosfarming.ratite.Ratites;
 import io.github.reiko45.reikosfarming.turkey.Turkeys;
 import io.github.reiko45.reikosfarming.yak.Yaks;
 import io.netty.buffer.ByteBuf;
@@ -18,8 +23,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
 /**
- * The breeds of cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo, yaks, alpacas, camels and turkeys, and what
- * each is good at. {@link #COMMON} is an animal
+ * The breeds of cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo, yaks, alpacas, camels, turkeys, geese, guinea
+ * fowl, quail, peafowl and ostriches, and what each is good at. {@link #COMMON} is an animal
  * of no particular breed, which looks and works as in vanilla.
  *
  * <p>Dairy cows give more milk (Holstein) or richer milk (Jersey); beef cows give more beef and either grow up fast
@@ -45,6 +50,14 @@ import net.minecraft.world.entity.EntityType;
  * hair and doesn't mind the cold, the black Majaheem is a dairy camel, the pale Mahari a fast riding camel and the Bikaneri a
  * big, hardy draft camel. A Broad Breasted White turkey is a heavy table bird that grows up fast, a Narragansett lays more
  * often, a Royal Palm sheds more feathers and is calm, and a Black Spanish is a hardy forager.
+ *
+ * <p>The dewlapped grey Toulouse is a big, calm table goose, the tall white Embden grows fast and sheds the most down, the knobbed
+ * Chinese goose lays the most eggs and keeps the sharpest watch, and the saddleback Pomeranian is a hardy grazer. A French guinea
+ * fowl is a big table bird, the cobalt-breasted Vulturine a sentry that sees trouble coming furthest off, and the Crested a forager
+ * that hunts ticks and bugs further afield. A Jumbo quail is a big table bird, the dark Tibetan lays the most, the Bobwhite is a
+ * hardy forager and the tiny King quail is calm and never shy. A Spalding peafowl is big and hardy, a Black-Shouldered drops its
+ * feathers twice as often, and a soft brown Cameo is calm and its chicks grow up fast. An African Black is the calm farm ostrich
+ * whose plumes come twice as often, a Red-Necked the biggest ostrich, with the hardest kick, and a Blue-Necked hen lays more often.
  */
 public enum AnimalBreed implements StringRepresentable {
     COMMON(null),
@@ -109,7 +122,29 @@ public enum AnimalBreed implements StringRepresentable {
     BROAD_BREASTED_WHITE(Kind.TURKEY),
     NARRAGANSETT(Kind.TURKEY),
     ROYAL_PALM(Kind.TURKEY),
-    BLACK_SPANISH(Kind.TURKEY);
+    BLACK_SPANISH(Kind.TURKEY),
+
+    TOULOUSE(Kind.GOOSE),
+    EMBDEN(Kind.GOOSE),
+    CHINESE(Kind.GOOSE),
+    POMERANIAN(Kind.GOOSE),
+
+    FRENCH(Kind.GUINEA_FOWL),
+    VULTURINE(Kind.GUINEA_FOWL),
+    CRESTED(Kind.GUINEA_FOWL),
+
+    JUMBO(Kind.QUAIL),
+    TIBETAN(Kind.QUAIL),
+    BOBWHITE(Kind.QUAIL),
+    KING(Kind.QUAIL),
+
+    SPALDING(Kind.PEAFOWL),
+    BLACK_SHOULDERED(Kind.PEAFOWL),
+    CAMEO(Kind.PEAFOWL),
+
+    AFRICAN_BLACK(Kind.OSTRICH),
+    RED_NECKED(Kind.OSTRICH),
+    BLUE_NECKED(Kind.OSTRICH);
 
     /** Saved by name, so the order above can change; a name the mod no longer knows loads as {@link #COMMON}. */
     public static final Codec<AnimalBreed> CODEC = Codec.STRING.xmap(AnimalBreed::byName, AnimalBreed::getSerializedName);
@@ -168,7 +203,12 @@ public enum AnimalBreed implements StringRepresentable {
         YAK,
         ALPACA,
         CAMEL,
-        TURKEY;
+        TURKEY,
+        GOOSE,
+        GUINEA_FOWL,
+        QUAIL,
+        PEAFOWL,
+        OSTRICH;
 
         /** This kind's breeds, not counting {@link #COMMON}. */
         public List<AnimalBreed> breeds() {
@@ -217,6 +257,21 @@ public enum AnimalBreed implements StringRepresentable {
             }
             if (type == Turkeys.ENTITY.get()) {
                 return TURKEY;
+            }
+            if (type == Geese.ENTITY.get()) {
+                return GOOSE;
+            }
+            if (type == GuineaFowl.ENTITY.get()) {
+                return GUINEA_FOWL;
+            }
+            if (type == Quails.ENTITY.get()) {
+                return QUAIL;
+            }
+            if (type == Peafowl.ENTITY.get()) {
+                return PEAFOWL;
+            }
+            if (type == Ratites.OSTRICH.get()) {
+                return OSTRICH;
             }
             return null;
         }

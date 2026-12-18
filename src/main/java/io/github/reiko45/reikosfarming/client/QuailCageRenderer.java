@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.quail.QuailCageBlock;
 import io.github.reiko45.reikosfarming.quail.QuailCageBlockEntity;
 import io.github.reiko45.reikosfarming.quail.Quails;
@@ -101,7 +102,7 @@ public class QuailCageRenderer implements BlockEntityRenderer<QuailCageBlockEnti
         float cycle = (time + index * 37.0F + (seed & 63)) % 90.0F;
         float peck = cycle < 12.0F ? Mth.sin(cycle / 12.0F * Mth.PI) : 0.0F;
         float look = Mth.sin((time + index * 53.0F) / 40.0F) * 0.6F;
-        float scale = quail.baby() ? CHICK_SCALE : ADULT_SCALE;
+        float scale = (quail.baby() ? CHICK_SCALE : ADULT_SCALE) * (float) (1.0 + Breeds.size(quail.breed()));
         pose.pushPose();
         pose.translate(SPOTS[index][0] / 16.0F, FLOOR / 16.0F, SPOTS[index][1] / 16.0F);
         pose.mulPose(Axis.YP.rotationDegrees(YAWS[index]));
@@ -110,7 +111,7 @@ public class QuailCageRenderer implements BlockEntityRenderer<QuailCageBlockEnti
         pose.scale(-1.0F, -1.0F, 1.0F);
         pose.translate(0.0F, -1.501F, 0.0F);
         model.poseResting(peck, look);
-        model.renderToBuffer(pose, buffers.getBuffer(model.renderType(QuailRenderer.texture(quail.variant(), quail.baby()))), light,
+        model.renderToBuffer(pose, buffers.getBuffer(model.renderType(QuailRenderer.texture(quail.variant(), quail.breed(), quail.baby()))), light,
                 OverlayTexture.NO_OVERLAY);
         pose.popPose();
     }

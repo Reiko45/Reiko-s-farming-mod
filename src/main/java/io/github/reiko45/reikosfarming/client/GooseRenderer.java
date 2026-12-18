@@ -11,7 +11,10 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
-/** Draws a goose in its breed's plumage. Goslings are half size and fluffy, whatever breed they'll grow into. */
+/**
+ * Draws a goose in its plumage, or a goose of a breed in its breed's (a Toulouse with its dewlap and paunch). Goslings are half
+ * size and fluffy, whatever they'll grow into. (A Toulouse or an Embden is bigger by its scale.)
+ */
 public class GooseRenderer extends MobRenderer<GooseEntity, GooseModel> {
     private static final Map<GooseEntity.Variant, ResourceLocation> PLUMAGES = new EnumMap<>(GooseEntity.Variant.class);
     private static final ResourceLocation GOSLING = ReikosFarming.id("textures/entity/goose/gosling.png");
@@ -28,7 +31,11 @@ public class GooseRenderer extends MobRenderer<GooseEntity, GooseModel> {
 
     @Override
     public ResourceLocation getTextureLocation(GooseEntity goose) {
-        return goose.isBaby() ? GOSLING : PLUMAGES.get(goose.getVariant());
+        if (goose.isBaby()) {
+            return GOSLING;
+        }
+        ResourceLocation breed = BreedTextures.skin(goose);
+        return breed != null ? breed : PLUMAGES.get(goose.getVariant());
     }
 
     @Override

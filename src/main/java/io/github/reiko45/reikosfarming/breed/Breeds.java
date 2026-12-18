@@ -4,11 +4,16 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.duck.Ducks;
+import io.github.reiko45.reikosfarming.goose.Geese;
+import io.github.reiko45.reikosfarming.guinea.GuineaFowl;
+import io.github.reiko45.reikosfarming.quail.Quails;
+import io.github.reiko45.reikosfarming.ratite.Ratites;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.turkey.Turkeys;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.Holder;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -46,8 +51,9 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
- * Animal breeds: cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo, yaks, alpacas, camels and turkeys come in
- * breeds ({@link AnimalBreed}), each good at something, and each with a look of its own.
+ * Animal breeds: cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo, yaks, alpacas, camels, turkeys, geese, guinea
+ * fowl, quail, peafowl and ostriches come in breeds ({@link AnimalBreed}), each good at something, and each with a look of its
+ * own.
  *
  * <ul>
  *   <li><b>Where they come from.</b> One of these animals that spawns in the world (or from a spawn egg) is of a breed
@@ -94,6 +100,18 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *   <li><b>Turkeys.</b> Broad Breasted White: a heavy table bird, with more meat, whose poults grow up twice as fast. Narragansett:
  *       lays half again as often. Royal Palm: sheds feathers twice as often, and calm. Black Spanish: a hardy forager, filling up
  *       twice as fast grazing.</li>
+ *   <li><b>Geese.</b> Toulouse: a big, dewlapped table goose, with more meat, and calm. Embden: a tall white goose whose goslings
+ *       grow up twice as fast and which sheds its down twice as often. Chinese: lays half again as often, and keeps the sharpest
+ *       watch, guarding half again as far round. Pomeranian: a hardy grazer, filling up twice as fast on pasture.</li>
+ *   <li><b>Guinea fowl.</b> French: a big table bird, with more meat, whose keets grow up twice as fast. Vulturine: a sentry that
+ *       sees trouble coming half again as far off. Crested: a forager that hunts ticks and bugs twice as far afield.</li>
+ *   <li><b>Quail.</b> Jumbo: a big table quail, with more meat, whose chicks grow up twice as fast. Tibetan: lays half again as
+ *       often, in a Quail Cage too. Bobwhite: a hardy forager, filling up twice as fast grazing. King: tiny, calm, and never
+ *       shy, even wild.</li>
+ *   <li><b>Peafowl.</b> Spalding: big and hardy. Black-Shouldered: drops its feathers twice as often. Cameo: calm, and its chicks
+ *       grow up twice as fast.</li>
+ *   <li><b>Ostriches.</b> African Black: the calm farm ostrich, shedding plumes twice as often. Red-Necked: the biggest ostrich,
+ *       with more health and a harder kick. Blue-Necked: a hen lays half again as often.</li>
  * </ul>
  */
 public final class Breeds {
@@ -153,15 +171,36 @@ public final class Breeds {
     public static final int RUNNER_PEST_REACH = 2;
     /** The chance a Boer has twins. */
     public static final double BOER_TWINS = 0.5;
+    /** How much bigger (or, if less than 0, smaller) than others of its kind a bird of these breeds is, as a share of its size. */
+    public static final double TOULOUSE_SIZE = 0.15;
+    public static final double EMBDEN_SIZE = 0.1;
+    public static final double FRENCH_SIZE = 0.15;
+    public static final double JUMBO_SIZE = 0.25;
+    public static final double KING_SIZE = -0.3;
+    public static final double SPALDING_SIZE = 0.1;
+    public static final double RED_NECKED_SIZE = 0.1;
+    /** How much more health a Red-Necked ostrich has, in half hearts. */
+    public static final double RED_NECKED_HEALTH = 8.0;
+    /** How much harder a Red-Necked ostrich kicks, as a share of its own kick. */
+    public static final double RED_NECKED_KICK = 0.5;
+    /**
+     * How many times as far as others of its kind a Chinese goose guards round itself, a Vulturine guinea fowl sees trouble coming
+     * and a Crested guinea fowl forages.
+     */
+    public static final double CHINESE_GUARD = 1.5;
+    public static final double VULTURINE_WATCH = 1.5;
+    public static final double CRESTED_FORAGE = 2.0;
 
     /**
-     * The ids of the attribute modifiers breeds give: a Clydesdale's, Jafarabadi's, Jiulong's or Bikaneri's health, an Arabian's,
-     * Indian Runner's or Mahari's speed, an Appaloosa's jump.
+     * The ids of the attribute modifiers breeds give: a Clydesdale's, Jafarabadi's, Jiulong's, Bikaneri's or Red-Necked ostrich's
+     * health, an Arabian's, Indian Runner's or Mahari's speed, an Appaloosa's jump, a big (or small) breed's size, and a Red-Necked
+     * ostrich's kick.
      */
     private static final ResourceLocation BREED_HEALTH = ReikosFarming.id("breed_health");
     private static final ResourceLocation BREED_SPEED = ReikosFarming.id("breed_speed");
     private static final ResourceLocation BREED_JUMP = ReikosFarming.id("breed_jump");
     private static final ResourceLocation BREED_SCALE = ReikosFarming.id("breed_scale");
+    private static final ResourceLocation BREED_ATTACK = ReikosFarming.id("breed_attack");
 
     // ---- registry entries
 
@@ -235,10 +274,11 @@ public final class Breeds {
     }
 
     /**
-     * Gives {@code animal} its breed's health, speed, jump or size on top of its own: a Clydesdale, a Jafarabadi, a Jiulong, a
-     * Bikaneri or a Charolais more health, an Arabian, an Indian Runner or a Mahari more speed, an Appaloosa a higher jump, and a
-     * Bikaneri, a Broad Breasted White or a Charolais a bigger build. They're added to its own (which foals take after), never to
-     * its own base values, so they don't grow over generations.
+     * Gives {@code animal} its breed's health, speed, jump, size or kick on top of its own: a Clydesdale, a Jafarabadi, a Jiulong,
+     * a Bikaneri, a Charolais or a Red-Necked ostrich more health, an Arabian, an Indian Runner or a Mahari more speed, an
+     * Appaloosa a higher jump, the big breeds ({@link #size}) a bigger build and a King quail a smaller one, and a Red-Necked
+     * ostrich a harder kick. They're added to its own (which foals take after), never to its own base values, so they don't grow
+     * over generations.
      */
     public static void updateAttributes(Animal animal) {
         AnimalBreed breed = breed(animal);
@@ -252,13 +292,26 @@ public final class Breeds {
         modify(animal, Attributes.MOVEMENT_SPEED, BREED_SPEED, speed, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         modify(animal, Attributes.JUMP_STRENGTH, BREED_JUMP, breed == AnimalBreed.APPALOOSA ? APPALOOSA_JUMP : 0.0,
                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        double size = switch (breed) {
+        modify(animal, Attributes.SCALE, BREED_SCALE, size(breed), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        modify(animal, Attributes.ATTACK_DAMAGE, BREED_ATTACK, breed == AnimalBreed.RED_NECKED ? RED_NECKED_KICK : 0.0,
+                AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+    }
+
+    /** How much bigger {@code breed} is than others of its kind, as a share of their size: less than 0 for a smaller breed. */
+    public static double size(AnimalBreed breed) {
+        return switch (breed) {
             case BIKANERI -> BIKANERI_SIZE;
             case BROAD_BREASTED_WHITE -> BROAD_BREASTED_SIZE;
+            case TOULOUSE -> TOULOUSE_SIZE;
+            case EMBDEN -> EMBDEN_SIZE;
+            case FRENCH -> FRENCH_SIZE;
+            case JUMBO -> JUMBO_SIZE;
+            case KING -> KING_SIZE;
+            case SPALDING -> SPALDING_SIZE;
+            case RED_NECKED -> RED_NECKED_SIZE;
             case CHAROLAIS -> CHAROLAIS_SIZE;
             default -> 0.0;
         };
-        modify(animal, Attributes.SCALE, BREED_SCALE, size, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
     }
 
     /** How much more health {@code breed} has than others of its kind, in half hearts. */
@@ -267,6 +320,7 @@ public final class Breeds {
             case CLYDESDALE, JAFARABADI -> CLYDESDALE_HEALTH;
             case JIULONG -> JIULONG_HEALTH;
             case BIKANERI -> BIKANERI_HEALTH;
+            case RED_NECKED -> RED_NECKED_HEALTH;
             case CHAROLAIS -> CHAROLAIS_HEALTH;
             default -> 0.0;
         };
@@ -298,6 +352,16 @@ public final class Breeds {
     /** A baby's breed: its parents' when they're of the same one, else either parent's at random. */
     public static AnimalBreed inherit(AnimalBreed mother, AnimalBreed father, RandomSource random) {
         return mother == father || random.nextBoolean() ? mother : father;
+    }
+
+    /**
+     * The breed of the animal saved as {@code data} (with {@code saveWithoutId}): a quail in a Quail Cage, say. {@link
+     * AnimalBreed#COMMON} if it has none.
+     */
+    public static AnimalBreed breedOf(CompoundTag data) {
+        CompoundTag attachments = data.getCompound("neoforge:attachments");
+        String key = ReikosFarming.id("breed").toString();
+        return attachments.contains(key) ? AnimalBreed.byName(attachments.getString(key)) : AnimalBreed.COMMON;
     }
 
     /** "Holstein Cow", or the animal's own name if it has one or is of no breed. */
@@ -384,19 +448,30 @@ public final class Breeds {
     }
 
     /**
-     * Ticks until {@code layer} lays again, from the usual {@code ticks}: a Leghorn hen, a Khaki Campbell duck or a Narragansett
-     * turkey lays half again as often.
+     * Ticks until {@code layer} lays again, from the usual {@code ticks}: a Leghorn hen, a Khaki Campbell duck, a Narragansett
+     * turkey, a Chinese goose, a Tibetan quail or a Blue-Necked ostrich lays half again as often.
      */
     public static int layingTime(Animal layer, int ticks) {
-        return switch (breed(layer)) {
-            case LEGHORN, KHAKI_CAMPBELL, NARRAGANSETT -> Math.max(1, (int) (ticks * LEGHORN_LAYING));
+        return layingTime(breed(layer), ticks);
+    }
+
+    /** Ticks until a bird of {@code breed} lays again, from the usual {@code ticks} (see {@link #layingTime(Animal, int)}). */
+    public static int layingTime(AnimalBreed breed, int ticks) {
+        return switch (breed) {
+            case LEGHORN, KHAKI_CAMPBELL, NARRAGANSETT, CHINESE, TIBETAN, BLUE_NECKED -> Math.max(1, (int) (ticks * LEGHORN_LAYING));
             default -> ticks;
         };
     }
 
-    /** Ticks until {@code turkey} drops a feather again, from the usual {@code ticks}: half as long for a Royal Palm. */
-    public static int featherTime(Animal turkey, int ticks) {
-        return is(turkey, AnimalBreed.ROYAL_PALM) ? Math.max(1, (int) (ticks * SURI_REGROW)) : ticks;
+    /**
+     * Ticks until {@code bird} drops a feather (or down, or a plume) again, from the usual {@code ticks}: half as long for a Royal
+     * Palm turkey, an Embden goose, a Black-Shouldered peafowl or an African Black ostrich.
+     */
+    public static int featherTime(Animal bird, int ticks) {
+        return switch (breed(bird)) {
+            case ROYAL_PALM, EMBDEN, BLACK_SHOULDERED, AFRICAN_BLACK -> Math.max(1, (int) (ticks * SURI_REGROW));
+            default -> ticks;
+        };
     }
 
     /** Ticks a shorn alpaca's fleece takes to grow back by itself, from the usual {@code ticks}: half as long for a Suri. */
@@ -440,58 +515,62 @@ public final class Breeds {
     }
 
     /**
-     * How many times the usual an animal fills up when it grazes: twice for a Hereford, a foraging Tamworth or a Black Spanish
-     * turkey.
+     * How many times the usual an animal fills up when it grazes: twice for a Hereford, a foraging Tamworth, a Black Spanish turkey,
+     * a Pomeranian goose or a Bobwhite quail.
      */
     public static float grazing(Animal animal) {
         return switch (breed(animal)) {
-            case HEREFORD, TAMWORTH, BLACK_SPANISH -> HEREFORD_GRAZING;
+            case HEREFORD, TAMWORTH, BLACK_SPANISH, POMERANIAN, BOBWHITE -> HEREFORD_GRAZING;
             default -> 1.0F;
         };
     }
 
     /**
      * How many times the usual chance an unhappy animal has of falling sick: a quarter for a hardy Araucana, Tamworth, Fjord,
-     * Paco-Vicuña, Bikaneri, Black Spanish or Highland.
+     * Paco-Vicuña, Bikaneri, Black Spanish, Pomeranian, Bobwhite, Spalding or
+     * Highland.
      */
     public static double sickness(Animal animal) {
         return switch (breed(animal)) {
-            case ARAUCANA, TAMWORTH, FJORD, PACO_VICUNA, BIKANERI, BLACK_SPANISH, HIGHLAND -> HARDY_SICKNESS;
+            case ARAUCANA, TAMWORTH, FJORD, PACO_VICUNA, BIKANERI, BLACK_SPANISH, POMERANIAN, BOBWHITE, SPALDING, HIGHLAND
+                    -> HARDY_SICKNESS;
             default -> 1.0;
         };
     }
 
     /**
-     * Whether crowding never upsets {@code animal}: an Orpington, an Old Spot, a Pekin, a hornless Datong yak, a Royal Palm turkey or
-     * a Wagyu is too calm to mind.
+     * Whether crowding never upsets {@code animal}: an Orpington, an Old Spot, a Pekin, a hornless Datong yak, a Royal Palm turkey,
+     * a Toulouse goose, a King quail, a Cameo peafowl, an African Black ostrich or a Wagyu is too calm to
+     * mind.
      */
     public static boolean isCalm(Animal animal) {
         return switch (breed(animal)) {
-            case ORPINGTON, OLD_SPOT, PEKIN, DATONG, ROYAL_PALM, WAGYU -> true;
+            case ORPINGTON, OLD_SPOT, PEKIN, DATONG, ROYAL_PALM, TOULOUSE, KING, CAMEO, AFRICAN_BLACK, WAGYU -> true;
             default -> false;
         };
     }
 
     /**
      * Whether babies of {@code breed} grow up twice as fast: Angus calves, Suffolk lambs, Old Spot piglets, Boer kids, Datong yak
-     * calves and Broad Breasted White poults.
+     * calves, Broad Breasted White poults, Embden goslings, French keets, Jumbo quail chicks and Cameo peachicks.
      */
     public static boolean growsFast(AnimalBreed breed) {
         return switch (breed) {
-            case ANGUS, SUFFOLK, OLD_SPOT, BOER, DATONG, BROAD_BREASTED_WHITE -> true;
+            case ANGUS, SUFFOLK, OLD_SPOT, BOER, DATONG, BROAD_BREASTED_WHITE, EMBDEN, FRENCH, JUMBO, CAMEO -> true;
             default -> false;
         };
     }
 
     /**
      * How much meat a grown {@code breed} gives besides the usual: 1 to 3 from a Charolais, 1 or 2 from Angus, Limousin, Suffolk,
-     * Berkshire, Jafarabadi, Jiulong and Broad Breasted White, 1 from Hereford, Highland, Orpington and Pekin.
+     * Berkshire, Jafarabadi, Jiulong, Broad Breasted White, Toulouse and French guinea fowl, 1 from Hereford, Highland, Orpington,
+     * Pekin and Jumbo quail.
      */
     public static int extraMeat(AnimalBreed breed, RandomSource random) {
         return switch (breed) {
             case CHAROLAIS -> 1 + random.nextInt(3);
-            case ANGUS, LIMOUSIN, SUFFOLK, BERKSHIRE, JAFARABADI, JIULONG, BROAD_BREASTED_WHITE -> 1 + random.nextInt(2);
-            case HEREFORD, HIGHLAND, ORPINGTON, PEKIN -> 1;
+            case ANGUS, LIMOUSIN, SUFFOLK, BERKSHIRE, JAFARABADI, JIULONG, BROAD_BREASTED_WHITE, TOULOUSE, FRENCH -> 1 + random.nextInt(2);
+            case HEREFORD, HIGHLAND, ORPINGTON, PEKIN, JUMBO -> 1;
             default -> 0;
         };
     }
@@ -575,6 +654,26 @@ public final class Breeds {
         return is(duck, AnimalBreed.MUSCOVY);
     }
 
+    /** How many times as far round as usual {@code goose} guards: half again for a Chinese goose. */
+    public static double guardReach(Animal goose) {
+        return is(goose, AnimalBreed.CHINESE) ? CHINESE_GUARD : 1.0;
+    }
+
+    /** How many times as far off as usual {@code guinea} sees trouble coming: half again for a Vulturine. */
+    public static double watchReach(Animal guinea) {
+        return is(guinea, AnimalBreed.VULTURINE) ? VULTURINE_WATCH : 1.0;
+    }
+
+    /** How many times as far afield as usual {@code guinea} forages for ticks and bugs: twice for a Crested. */
+    public static double forageReach(Animal guinea) {
+        return is(guinea, AnimalBreed.CRESTED) ? CRESTED_FORAGE : 1.0;
+    }
+
+    /** Whether {@code quail} is never shy, even wild: a King quail. */
+    public static boolean neverShy(Animal quail) {
+        return is(quail, AnimalBreed.KING);
+    }
+
     /**
      * How many more babies than one a pair of these parents have, for their breeds: a litter with a Large White parent has a
      * piglet more, and a Boer pair (or a Boer and another goat) twins {@value #BOER_TWINS} of the time.
@@ -627,8 +726,9 @@ public final class Breeds {
     }
 
     /**
-     * Beef breeds (but the Wagyu), Suffolks, Berkshires, Orpingtons, Pekins, Jafarabadi buffalo, Jiulong yaks and Broad Breasted
-     * White turkeys give more meat (cooked, if they were on fire); an Orpington a feather too.
+     * Beef breeds (but the Wagyu), Suffolks, Berkshires, Orpingtons, Pekins, Jafarabadi buffalo, Jiulong yaks, Broad Breasted White
+     * turkeys, Toulouse geese, French guinea fowl and Jumbo quail give more meat (cooked, if they were on fire); an Orpington a
+     * feather too.
      */
     public static void onLivingDrops(LivingDropsEvent event) {
         if (!(event.getEntity() instanceof Animal animal) || !(animal.level() instanceof ServerLevel level) || animal.isBaby()
@@ -647,7 +747,11 @@ public final class Breeds {
             case PIG -> Items.PORKCHOP;
             case DUCK -> Ducks.RAW_DUCK.get();
             case TURKEY -> Turkeys.RAW_TURKEY.get();
-            case GOAT, HORSE, ALPACA, CAMEL -> Items.AIR;
+            case GOOSE -> Geese.RAW_GOOSE.get();
+            case GUINEA_FOWL -> GuineaFowl.RAW_GUINEA_FOWL.get();
+            case QUAIL -> Quails.RAW_QUAIL.get();
+            case OSTRICH -> Ratites.RAW_OSTRICH.get();
+            case GOAT, HORSE, ALPACA, CAMEL, PEAFOWL -> Items.AIR;
         };
         Item cooked = switch (breed.kind()) {
             case COW, BUFFALO, YAK -> Items.COOKED_BEEF;
@@ -656,7 +760,11 @@ public final class Breeds {
             case PIG -> Items.COOKED_PORKCHOP;
             case DUCK -> Ducks.ROAST_DUCK.get();
             case TURKEY -> Turkeys.ROAST_TURKEY.get();
-            case GOAT, HORSE, ALPACA, CAMEL -> Items.AIR;
+            case GOOSE -> Geese.ROAST_GOOSE.get();
+            case GUINEA_FOWL -> GuineaFowl.ROAST_GUINEA_FOWL.get();
+            case QUAIL -> Quails.ROAST_QUAIL.get();
+            case OSTRICH -> Ratites.OSTRICH_STEAK.get();
+            case GOAT, HORSE, ALPACA, CAMEL, PEAFOWL -> Items.AIR;
         };
         if (raw == Items.AIR) {
             return;

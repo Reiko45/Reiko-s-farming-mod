@@ -14,8 +14,9 @@ import net.minecraft.util.Mth;
 
 /**
  * A goose: a big, deep body with a short upturned tail, a long neck held upright, a smallish head with a long bill (and, on a
- * brown goose, a knob at its base: the cube is cut out of the other breeds' textures), wings folded along its sides, and orange
- * legs with webbed feet.
+ * brown goose or a Chinese, a knob at its base: the cube is cut out of the other textures), wings folded along its sides, and
+ * orange legs with webbed feet. A Toulouse has a dewlap of loose skin under its bill and a deep paunch hanging between its legs,
+ * cubes the other textures leave out too.
  *
  * <p>The usual mob model space: -y up, the feet at y 24, facing -z. The bill opens on a hinge. When it honks the alarm, it
  * stretches its neck out low in front, opens its bill and half raises its wings; when it pecks, its neck darts forward. It
@@ -61,7 +62,9 @@ public class GooseModel extends HierarchicalModel<GooseEntity> {
                         .texOffs(36, 0).addBox(-1.0F, -9.0F, -1.0F, 2.0F, 9.0F, 2.0F)
                         .texOffs(44, 0).addBox(-1.5F, -12.0F, -2.5F, 3.0F, 3.0F, 4.0F)
                         .texOffs(44, 7).addBox(-1.0F, -11.0F, -5.5F, 2.0F, 1.0F, 3.0F)
-                        .texOffs(54, 7).addBox(-0.5F, -12.0F, -3.5F, 1.0F, 1.0F, 1.0F),
+                        .texOffs(54, 7).addBox(-0.5F, -12.0F, -3.5F, 1.0F, 1.0F, 1.0F)
+                        // A Toulouse's dewlap, under the bill and down the throat.
+                        .texOffs(54, 11).addBox(-0.5F, -9.0F, -2.5F, 1.0F, 2.0F, 2.0F),
                 PartPose.offset(0.0F, NECK_Y, NECK_Z));
         neck.addOrReplaceChild("jaw", CubeListBuilder.create()
                         .texOffs(44, 11).addBox(-1.0F, 0.0F, -3.0F, 2.0F, 1.0F, 3.0F, new net.minecraft.client.model.geom.builders.CubeDeformation(-0.05F)),
@@ -69,7 +72,9 @@ public class GooseModel extends HierarchicalModel<GooseEntity> {
         root.addOrReplaceChild("body", CubeListBuilder.create()
                         // The body, and the short tail turned up at the back.
                         .texOffs(0, 0).addBox(-3.5F, -3.0F, -5.5F, 7.0F, 6.0F, 11.0F)
-                        .texOffs(20, 17).addBox(-2.5F, -4.0F, 4.5F, 5.0F, 2.0F, 2.0F),
+                        .texOffs(20, 17).addBox(-2.5F, -4.0F, 4.5F, 5.0F, 2.0F, 2.0F)
+                        // A Toulouse's paunch, hanging low behind its legs.
+                        .texOffs(40, 25).addBox(-2.5F, 3.0F, 1.5F, 5.0F, 2.0F, 4.0F),
                 PartPose.offset(0.0F, BODY_Y, 0.0F));
         root.addOrReplaceChild("right_wing", CubeListBuilder.create()
                         .texOffs(0, 17).addBox(-1.0F, 0.0F, 0.0F, 1.0F, 5.0F, 9.0F),

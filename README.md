@@ -175,7 +175,7 @@ src/main/java/io/github/reiko45/reikosfarming/
   coop/                       the chicken coop: the Nesting Box hens lay in (mixin/ChickenMixin.java) and the
                               Incubator, with its reikosfarming:hatches_into data map
   breed/                      animal breeds of cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo, yaks,
-                              alpacas, camels and turkeys (AnimalBreed.java),
+                              alpacas, camels, turkeys, geese, guinea fowl, quail, peafowl and ostriches (AnimalBreed.java),
                               Blue and Brown Eggs, Angora mohair (Mohair.java, mixin/GoatMixin.java), and what each
                               breed is good at (client/BreedTextures.java and mixin/client pick their skins;
                               client/CamelBreedLayer.java draws camel coats and a Bactrian's two humps)
@@ -2968,8 +2968,8 @@ hatches, unlike a thrown egg's one in eight.
 
 ### Animal breeds
 
-Cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo, yaks, alpacas, camels and turkeys come in breeds, each
-with its own look and something it's good at. Half of those that spawn in the world (or from a spawn egg) are of a breed (`breedChance`, 0.5), and
+Cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo, yaks, alpacas, camels, turkeys, geese, guinea fowl, quail,
+peafowl and ostriches come in breeds, each with its own look and something it's good at. Half of those that spawn in the world (or from a spawn egg) are of a breed (`breedChance`, 0.5), and
 animals already in a world get theirs the first time they're loaded after the update; the rest are
 of no particular breed and work as in vanilla. Sneak and right-click one with an empty hand to see
 its breed and what it's good at.
@@ -3022,6 +3022,23 @@ its breed and what it's good at.
 | Narragansett turkey | banded black, steel grey and white | lays half again as often |
 | Royal Palm turkey | white, each feather edged in black | drops feathers twice as often, and crowding never upsets it |
 | Black Spanish turkey | glossy greenish black | grazing fills it twice as fast, and it's hardy |
+| Toulouse goose | dark grey, barred, with a dewlap under its bill and a deep paunch | 1 or 2 more raw goose, a size bigger, and crowding never upsets it |
+| Embden goose | tall and pure white, bright orange bill | sheds Goose Down twice as often, and goslings grow up twice as fast |
+| Chinese goose | slim and brown, a dark stripe down its neck, a great black knob | lays half again as often, and guards half again as far round (`gooseGuardRadius`) |
+| Pomeranian goose | white with a grey head, neck and saddle | grazing fills it twice as fast, and it's hardy |
+| French guinea fowl | big and dark, thick with fine pearl spots | 1 or 2 more raw guinea fowl, a size bigger, and keets grow up twice as fast |
+| Vulturine guinea fowl | bare blue head, no casque, cobalt breast, long black-and-white striped cape | sees trouble coming half again as far off (`guineaAlarmRadius`) |
+| Crested guinea fowl | black, finely dotted blue, a curly black tuft for a casque | forages for ticks and crop bugs twice as far afield, and keeps ticks off twice as wide a ring (`guineaForageRadius`) |
+| Jumbo quail | big and sandy, boldly streaked | 1 more raw quail, a size bigger, and chicks grow up twice as fast |
+| Tibetan quail | dark chocolate brown | lays half again as often, in a Quail Cage too |
+| Bobwhite quail | chestnut, white eyebrow and throat edged in black | grazing fills it twice as fast, and it's hardy |
+| King quail | tiny, slate blue breast, chestnut belly, black-and-white bib | never shy (picked up without taming), crowding never upsets it, and a size smaller |
+| Spalding peafowl | blue and green at once; the peahen bronze-green | a size bigger, and hardy |
+| Black-Shouldered peafowl | dark, unbarred wings; the peahen pale cream, dark-flecked | drops feathers twice as often |
+| Cameo peafowl | soft milk-chocolate brown; the peahen pale fawn | chicks grow up twice as fast, and crowding never upsets it |
+| African Black ostrich | glossy black, snow-white plumes, grey neck; the hen dark grey-brown | sheds plumes twice as often, and crowding never upsets it |
+| Red-Necked ostrich | pink-red neck and thighs | 4 hearts more health, a size bigger, and kicks half again as hard |
+| Blue-Necked ostrich | blue-grey neck and thighs | a hen lays half again as often |
 
 - Babies take after their parents: two of a breed always have another, and a mixed pair (or a
   breed and a common animal) has a baby of either parent's breed.
@@ -3042,6 +3059,10 @@ its breed and what it's good at.
   humps sit under a saddle's blanket, and its shaggy winter hair caps both. Each breed's hair grows in its own colour, though it
   all shears into the same tawny Camel Hair.
 - A turkey of a breed wears its breed's plumage whatever colour it was born; its poults are fluffy and pale like any other's.
+  So do geese, guinea fowl, quail, peafowl and ostriches of a breed, and their young look like any other's. A white peacock of
+  a breed wears its breed's colours, so it drops ordinary Peacock Feathers. Emus come in no breeds.
+- A quail in a Quail Cage keeps its breed: a Tibetan lays sooner there too, and each one is drawn in its breed's plumage and
+  size.
 - **Mohair**: an Angora goat grows 1 to 3 Mohair (more when it's happy), sheared with shears or by a Shearing Station.
   Its coat grows back in `mohairRegrowTime` (12000 ticks), or at once when it grazes (Animal Feed from a trough or by
   hand). Two spin into two Mohair Yarn on the Spinning Wheel (a fuzzy knit, in its own colour), two weave into a
