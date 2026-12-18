@@ -402,6 +402,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         CuringData.items(this::tag);
         GuineaCamelData.items(this::tag);
         PotatoPeafowlData.items(this::tag);
+        HerdData.items(this::tag);
     }
 
     /**

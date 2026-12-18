@@ -163,6 +163,8 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.BaleWrappingClient.register(modEventBus);
         // Peafowl, their plumes in worn hats, and the potatoes in a Chitting Tray.
         io.github.reiko45.reikosfarming.client.PotatoPeafowlClient.register(modEventBus);
+        // Ear tags and Name Collars on the animals that wear them, and in their colour in the hand.
+        io.github.reiko45.reikosfarming.client.HerdClient.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
         // The rain sounds quieter from inside a Tractor Cab (it stops at the cab's roof by a mixin).
         NeoForge.EVENT_BUS.addListener(CabWeather::onPlaySound);
