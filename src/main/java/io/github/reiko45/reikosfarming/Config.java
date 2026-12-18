@@ -2235,8 +2235,9 @@ public final class Config {
             .defineInRange("horseSeederDrag", 0.1, 0.0, 0.9);
 
     public static final ModConfigSpec.DoubleValue MINI_BABY_CHANCE = BUILDER
-            .comment("The chance that two cows, goats or pigs bred on the farm have a mini calf, kid or piglet instead of a full-size",
-                    "one. Mini cows, goats and pigs always have minis. 0 turns it off.")
+            .comment("The chance that two cows, goats or pigs of no breed, bred on the farm, have a mini calf, kid or piglet instead",
+                    "of a full-size one (a breed's young always take after it). Mini cows, goats and pigs always have minis. 0 turns",
+                    "it off.")
             .defineInRange("miniBabyChance", 0.04, 0.0, 1.0);
 
     public static final ModConfigSpec.BooleanValue MINI_PIG_ROOTING = BUILDER

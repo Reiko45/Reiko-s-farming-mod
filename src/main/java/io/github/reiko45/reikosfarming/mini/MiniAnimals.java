@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.mini;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.breed.AnimalBreed;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.List;
@@ -263,8 +265,8 @@ public final class MiniAnimals {
     }
 
     /**
-     * Two plain cows, goats or pigs bred together have a mini baby {@code miniBabyChance} of the time (and minis always have
-     * minis: see their own {@code getBreedOffspring}).
+     * Two plain cows, goats or pigs (of no breed: a breed's young always take after it) bred together have a mini baby
+     * {@code miniBabyChance} of the time (and minis always have minis: see their own {@code getBreedOffspring}).
      */
     private static void onBabySpawn(BabyEntitySpawnEvent event) {
         if (event.isCanceled() || event.getChild() == null || !(event.getParentA().level() instanceof ServerLevel level)) {
@@ -272,6 +274,7 @@ public final class MiniAnimals {
         }
         MiniKind kind = MiniKind.ofFullSize(event.getParentA());
         if (kind == null || MiniKind.ofFullSize(event.getParentB()) != kind || MiniKind.ofFullSize(event.getChild()) != kind
+                || Breeds.breed(event.getParentA()) != AnimalBreed.COMMON || Breeds.breed(event.getParentB()) != AnimalBreed.COMMON
                 || level.getRandom().nextDouble() >= miniBabyChance()) {
             return;
         }

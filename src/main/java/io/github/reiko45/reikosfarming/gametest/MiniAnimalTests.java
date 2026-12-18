@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.gametest;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.breed.AnimalBreed;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.genetics.Genetics;
 import io.github.reiko45.reikosfarming.mini.MiniAnimals;
@@ -218,6 +220,8 @@ public final class MiniAnimalTests {
         ServerLevel level = helper.getLevel();
         Cow mother = helper.spawnWithNoFreeWill(EntityType.COW, ANIMAL);
         Cow father = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(0, 1, 0));
+        Breeds.setBreed(mother, AnimalBreed.COMMON);
+        Breeds.setBreed(father, AnimalBreed.COMMON);
         double chance = Config.MINI_BABY_CHANCE.get();
         try {
             Config.MINI_BABY_CHANCE.set(1.0);
@@ -228,6 +232,18 @@ public final class MiniAnimalTests {
             helper.assertTrue(calves.size() == 1 && calves.get(0).isBaby(), "with the chance at 1, two cows have a mini calf");
             helper.assertTrue(Genetics.lineage(calves.get(0)).parentA().equals(Optional.of(mother.getUUID())),
                     "the mini calf, not the calf it took the place of, is the one entered as the cows' young");
+            // A breed's young always take after it: two Jerseys never have a mini.
+            Cow jersey = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 1, 2));
+            Cow bull = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(3, 1, 2));
+            Breeds.setBreed(jersey, AnimalBreed.JERSEY);
+            Breeds.setBreed(bull, AnimalBreed.JERSEY);
+            for (int i = 0; i < 3; i++) {
+                jersey.setInLove(null);
+                bull.setInLove(null);
+                jersey.spawnChildFromBreeding(level, bull);
+            }
+            helper.assertTrue(level.getEntitiesOfClass(MiniCowEntity.class, helper.getBounds()).size() == 1,
+                    "two Jersey cows have only Jersey calves, never a mini");
             AgeableMob kid = MiniAnimals.newBaby(level, MiniKind.GOAT);
             helper.assertTrue(kid instanceof MiniGoatEntity && kid.isBaby(), "a mini baby of each kind can be made");
         } finally {
