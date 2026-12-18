@@ -874,6 +874,12 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         add(io.github.reiko45.reikosfarming.fieldstone.FieldStones.FIELDSTONE_SLAB.get(),
                 createSlabItemTable(io.github.reiko45.reikosfarming.fieldstone.FieldStones.FIELDSTONE_SLAB.get()));
         dropSelf(io.github.reiko45.reikosfarming.fieldstone.FieldStones.FIELDSTONE_WALL.get());
+        // Russet, red and purple potatoes: more of themselves when ripe, and back what was planted when not, like potatoes. The
+        // Chitting Tray drops itself and spills its potatoes (see its onRemove).
+        for (var variety : io.github.reiko45.reikosfarming.potato.PotatoVariety.values()) {
+            beanCrop(variety.crop(), variety.potato());
+        }
+        dropSelf(io.github.reiko45.reikosfarming.potato.Potatoes.CHITTING_TRAY.get());
     }
     @Override
     protected Iterable<Block> getKnownBlocks() {

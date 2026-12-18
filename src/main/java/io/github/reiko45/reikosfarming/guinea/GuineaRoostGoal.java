@@ -4,8 +4,11 @@ import java.util.EnumSet;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -17,8 +20,18 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * it, walks to the foot of it, and flutters up. There it settles for the night, feathers fluffed up, watching for trouble
  * further than it can from the ground ({@link GuineaFowlEntity#watchRadius}). In the morning, or if it's knocked off, it
  * flutters back down.
+ *
+ * <p>Peafowl roost the same way, up on their own perches ({@code reikosfarming:peafowl_perches}): any bird that can say whether it's
+ * roosting ({@link Roosting}) can use it.
  */
 public class GuineaRoostGoal extends Goal {
+    /** A bird that roosts at night, and shows it. */
+    public interface Roosting {
+        boolean isRoosting();
+
+        void setRoosting(boolean roosting);
+    }
+
     /** How far round it looks for a perch, in blocks. */
     public static final int SEARCH_RADIUS = 8;
     /** How far above and below its feet it looks. */
@@ -50,7 +63,9 @@ public class GuineaRoostGoal extends Goal {
         ROOST
     }
 
-    private final GuineaFowlEntity guinea;
+    private final PathfinderMob guinea;
+    private final Roosting bird;
+    private final TagKey<Block> perches;
     @Nullable
     private Perch perch;
     private Phase phase = Phase.GO;
@@ -60,7 +75,14 @@ public class GuineaRoostGoal extends Goal {
     private boolean done;
 
     public GuineaRoostGoal(GuineaFowlEntity guinea) {
-        this.guinea = guinea;
+        this(guinea, GuineaFowl.PERCHES);
+    }
+
+    /** The goal for {@code bird}, which roosts on the blocks in {@code perches}. */
+    public <T extends PathfinderMob & Roosting> GuineaRoostGoal(T bird, TagKey<Block> perches) {
+        this.guinea = bird;
+        this.bird = bird;
+        this.perches = perches;
         setFlags(EnumSet.of(Flag.MOVE, Flag.JUMP));
     }
 
@@ -93,7 +115,7 @@ public class GuineaRoostGoal extends Goal {
         }
         BlockPos on = guinea.getOnPos();
         BlockState state = guinea.level().getBlockState(on);
-        if (!state.is(GuineaFowl.PERCHES)) {
+        if (!state.is(perches)) {
             return null;
         }
         return new Perch(on, on, topOf(guinea.level(), on));
@@ -112,7 +134,7 @@ public class GuineaRoostGoal extends Goal {
         double bestDistance = Double.MAX_VALUE;
         for (BlockPos pos : BlockPos.betweenClosed(from.offset(-SEARCH_RADIUS, -SEARCH_DOWN, -SEARCH_RADIUS),
                 from.offset(SEARCH_RADIUS, SEARCH_UP, SEARCH_RADIUS))) {
-            if (!level.getBlockState(pos).is(GuineaFowl.PERCHES)) {
+            if (!level.getBlockState(pos).is(perches)) {
                 continue;
             }
             double top = topOf(level, pos);
@@ -256,7 +278,7 @@ public class GuineaRoostGoal extends Goal {
             if (onAPerch() != null) {
                 perch = onAPerch();
                 phase = Phase.ROOST;
-                guinea.setRoosting(true);
+                bird.setRoosting(true);
             } else if (tries < TRIES) {
                 phase = Phase.GO; // fell short: try again from the foot of it
                 ticks = 0;
@@ -276,7 +298,7 @@ public class GuineaRoostGoal extends Goal {
             done = true; // knocked off, or the perch is gone
             return;
         }
-        guinea.setRoosting(true);
+        bird.setRoosting(true);
         guinea.getNavigation().stop();
         guinea.getMoveControl().setWantedPosition(guinea.getX(), guinea.getY(), guinea.getZ(), 0.0);
     }
@@ -294,8 +316,8 @@ public class GuineaRoostGoal extends Goal {
 
     @Override
     public void stop() {
-        boolean wasRoosting = guinea.isRoosting();
-        guinea.setRoosting(false);
+        boolean wasRoosting = bird.isRoosting();
+        bird.setRoosting(false);
         if (wasRoosting && guinea.onGround() && onAPerch() != null) {
             // Morning: a hop off the roost, out into the open, and a flutter down.
             Vec3 look = Vec3.directionFromRotation(0.0F, guinea.getYRot());

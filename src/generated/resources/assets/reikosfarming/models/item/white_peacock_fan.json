@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "reikosfarming:item/white_peacock_fan"
+  }
+}

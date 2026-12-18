@@ -24,6 +24,9 @@
     "reikosfarming:oats",
     "reikosfarming:spelt",
     "reikosfarming:rice",
-    "reikosfarming:soybeans"
+    "reikosfarming:soybeans",
+    "reikosfarming:russet_potato",
+    "reikosfarming:red_potato",
+    "reikosfarming:purple_potato"
   ]
 }

@@ -163,6 +163,10 @@
     "reikosfarming:salami_slices",
     "reikosfarming:pepperoni",
     "reikosfarming:pepperoni_slices",
-    "reikosfarming:charcuterie_board"
+    "reikosfarming:charcuterie_board",
+    "reikosfarming:mashed_potatoes",
+    "reikosfarming:potato_salad",
+    "reikosfarming:roast_potatoes",
+    "reikosfarming:potato_chips"
   ]
 }

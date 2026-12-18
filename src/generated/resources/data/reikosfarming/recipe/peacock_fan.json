@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": {
+      "item": "reikosfarming:peacock_feather"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "FFF",
+    "FSF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:peacock_fan"
+  }
+}

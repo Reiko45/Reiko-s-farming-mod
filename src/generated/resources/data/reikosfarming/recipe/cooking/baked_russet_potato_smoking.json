@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "group": "baked_potato",
+  "ingredient": {
+    "item": "reikosfarming:russet_potato"
+  },
+  "result": {
+    "components": {
+      "minecraft:food": {
+        "nutrition": 7,
+        "saturation": 7.5
+      },
+      "reikosfarming:potato_variety": "russet",
+      "reikosfarming:quality": "silver"
+    },
+    "count": 1,
+    "id": "minecraft:baked_potato"
+  }
+}

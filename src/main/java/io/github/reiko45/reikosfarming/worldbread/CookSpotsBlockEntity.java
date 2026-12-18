@@ -138,8 +138,8 @@ public abstract class CookSpotsBlockEntity<R extends AbstractCookingRecipe> exte
         }
         SingleRecipeInput input = new SingleRecipeInput(stack.copyWithCount(1));
         ItemStack result = recipeFor(stack).map(recipe -> recipe.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
-        // Something that cooked into itself would never be done.
-        return result.is(stack.getItem()) ? ItemStack.EMPTY : result;
+        // Something that cooked into itself would never be done. Fries from russets come out silver.
+        return result.is(stack.getItem()) ? ItemStack.EMPTY : io.github.reiko45.reikosfarming.potato.PotatoDishes.cooked(result, List.of(stack));
     }
 
     /** Whether {@code stack} cooks here. */

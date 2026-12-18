@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "group": "baked_potato",
+  "ingredient": {
+    "item": "reikosfarming:red_potato"
+  },
+  "result": {
+    "components": {
+      "reikosfarming:potato_variety": "red"
+    },
+    "count": 1,
+    "id": "minecraft:baked_potato"
+  }
+}

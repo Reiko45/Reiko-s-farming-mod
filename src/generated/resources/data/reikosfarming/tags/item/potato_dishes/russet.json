@@ -1,0 +1,48 @@
+{
+  "values": [
+    "minecraft:baked_potato",
+    "reikosfarming:mashed_potatoes",
+    "reikosfarming:fries",
+    "reikosfarming:loaded_baked_potato",
+    {
+      "id": "pamhc2foodcore:friesitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:mashedpotatoesitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:butteredbakedpotatoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:fishandchipsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:garlicmashedpotatoesitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:bangersandmashitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:potatoskinsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:loadedbakedpotatoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:scallionbakedpotatoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:steakandchipsitem",
+      "required": false
+    }
+  ]
+}

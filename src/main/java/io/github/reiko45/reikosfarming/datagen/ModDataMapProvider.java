@@ -183,6 +183,9 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(io.github.reiko45.reikosfarming.rootcrop.SugarBeets.SUGAR_BEET_SEEDS, new Compostable(0.3F), false);
         compostables.add(io.github.reiko45.reikosfarming.rootcrop.SugarBeets.SUGAR_BEET, new Compostable(0.65F), false);
         compostables.add(io.github.reiko45.reikosfarming.rootcrop.SugarBeets.BEET_PULP, new Compostable(0.85F), false);
+        // Russet, red and purple potatoes, and chitted seed potatoes, like potatoes.
+        io.github.reiko45.reikosfarming.potato.Potatoes.POTATOES.forEach(potato -> compostables.add(potato, new Compostable(0.65F), false));
+        io.github.reiko45.reikosfarming.potato.Potatoes.CHITTED.forEach(potato -> compostables.add(potato, new Compostable(0.65F), false));
         compostables.add(Peanuts.ROASTED_PEANUTS, new Compostable(0.65F), false);
         compostables.add(Peanuts.TRAIL_MIX, new Compostable(0.85F), false);
         // Wildflowers like vanilla flowers, seed mixes like seeds; strawberries and citrus like berries and apples, a

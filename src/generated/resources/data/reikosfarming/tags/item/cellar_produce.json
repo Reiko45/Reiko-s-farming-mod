@@ -80,6 +80,9 @@
     {
       "id": "#c:crops/beet",
       "required": false
-    }
+    },
+    "reikosfarming:russet_potato",
+    "reikosfarming:red_potato",
+    "reikosfarming:purple_potato"
   ]
 }

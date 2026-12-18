@@ -13,6 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -72,9 +73,9 @@ public class GuineaFowlRenderer extends MobRenderer<GuineaFowlEntity, GuineaFowl
 
     /**
      * How far below where it stands to draw a guinea fowl standing on a block whose top is drawn lower than it stops you: a
-     * fence, a wall or a fence gate, half a block taller to stand on than it looks. 0 anywhere else.
+     * fence, a wall or a fence gate, half a block taller to stand on than it looks. 0 anywhere else. Peafowl on a fence too.
      */
-    static double perchDrop(GuineaFowlEntity guinea) {
+    static double perchDrop(Entity guinea) {
         Level level = guinea.level();
         BlockPos below = BlockPos.containing(guinea.getX(), guinea.getY() - 0.6, guinea.getZ());
         BlockState state = level.getBlockState(below);

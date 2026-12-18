@@ -1756,6 +1756,32 @@ A cool-country sugar crop, pressed and boiled down into Beet Sugar.
   Boiler boils the syrup on into two **Beet Sugar**, which crafts into sugar. Beet sugar and syrup
   are in `c:sugar`, and the syrup sweetens gingerbread. Beet Pulp makes two Animal Feed.
 
+### Potato varieties
+
+Russet, red and purple potatoes, each best for different dishes, and seed potatoes chitted for a head start.
+
+- Lifting a ripe plant of plain potatoes now and then turns up a **Russet**, **Red** or **Purple Potato**
+  (1 time in 25, `potatoVarietyChance`), and wandering traders sell them four for an emerald. Plant
+  them like potatoes; they flower white, pink and violet, and are in `c:crops/potato`, so every
+  potato recipe takes them.
+- Each is best for its own dishes (item tags `reikosfarming:potato_dishes/russet`, `/red`, `/purple`):
+  a floury russet for baked potatoes, fries and mash; a waxy red for salads, soups and stews; a
+  purple for roast potatoes and chips. A dish made with only the potato best for it comes out
+  silver (`potatoDishBonus`), whether it's crafted, fried, griddled or baked in the Stone Hearth Oven
+  or Bakery Oven, and HarvestCraft 2's potato dishes count too. A baked potato remembers what it was
+  baked from (furnace, smoker, campfire or hearth), and a baked russet is silver already.
+- New dishes: **Mashed Potatoes** (bowl, two baked potatoes, butter, milk), **Potato Salad** (bowl,
+  two potatoes, an egg, cooking oil), **Potato Chips** (a potato, oil and salt, two of them) and
+  **Roast Potatoes** (two potatoes, oil and herbs in the Bakery Oven, three of them). With
+  HarvestCraft 2 Food Core or Food Extended loaded the recipes make its own mashed potatoes, potato
+  salad, chips and roast potatoes instead.
+- **Chitting Tray** (wooden slabs around a sheet of paper): an egg-box of six cups. Right-click with
+  potatoes to set one in (sneak to fill every cup), plain or a variety. Somewhere light
+  (`chittingLight`, 9: a windowsill or under a lamp) and not out in the snow, each sprouts in half a
+  day (`chittingTime`) into a **Chitted Potato**, which comes up two steps grown (`chittedHeadStart`)
+  when planted. Right-click with an empty hand to take the chitted ones out (sneak for all), or to
+  see how they're coming on. Hoppers fill the tray and take out the chitted ones.
+
 ### Flax and cotton
 
 Two fibre crops to grow for cloth and rope.
@@ -3046,6 +3072,28 @@ Quail are small game birds kept in cages for lots of tiny eggs.
   pickle the boiled ones in brine in a Fermentation Crock, or devil three with parsley. Raw Quail
   roasts into Roast Quail, and roast quail with rosemary and thyme makes Herb-Roasted Quail.
   HarvestCraft 2 has no quail, so raw quail is in `c:rawmeats` for its recipes.
+
+### Peafowl
+
+Showy birds that display their tails and drop feathers for hat plumes and fans.
+
+- Peafowl live in jungles (biome tag `reikosfarming:spawns_peafowl`), Indian blue, green and now and
+  then white. A peacock trails a long train of eyed feathers; a peahen is a plainer bird, and a
+  peachick downy buff. They eat and breed on seeds and corn kernels (`reikosfarming:peafowl_food`), a
+  peacock with a peahen, and roost on fences, walls and trees at dusk (`reikosfarming:peafowl_perches`).
+- Now and then, and far more often with a peahen nearby or when he's in love, a peacock raises his
+  train in a shimmering fan, rattles it and turns slowly to show it off, calling loudly. Peahens
+  turn to watch.
+- A peacock drops a **Peacock Feather** (a **White Peacock Feather** from a white bird) about every
+  ten minutes (`peacockFeatherTime`), and a peahen a plain feather. Animal care applies (happy birds
+  drop two, sick ones none); they're fed at troughs, herded by the Farm Dog and ride in the Livestock
+  Trailer.
+- **Hat plumes**: craft a hat from `reikosfarming:plumed_hats` (Felt Hat, Knit Cap, the helmets)
+  with one feather from `reikosfarming:hat_plumes` (peacock feathers, an ostrich plume, a plain
+  feather) and it stands up from the band, drawn on players and armor stands. Craft the hat alone to
+  take the feather out again.
+- **Peacock Fan** (five train feathers around a stick): right-click a lit Stone Hearth Oven or Bakery
+  Oven to fan its fire hotter, by 4% of all it can hold a wave (`fanHeat`), or the air for a flourish.
 
 ### Crossbreeding and hybrid crops
 

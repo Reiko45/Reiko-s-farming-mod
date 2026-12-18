@@ -4,6 +4,9 @@
     "minecraft:potato",
     "minecraft:beetroot",
     "#c:vegetables",
-    "#c:foods/vegetable"
+    "#c:foods/vegetable",
+    "reikosfarming:russet_potato",
+    "reikosfarming:red_potato",
+    "reikosfarming:purple_potato"
   ]
 }

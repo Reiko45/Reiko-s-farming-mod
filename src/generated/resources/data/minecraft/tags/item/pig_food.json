@@ -1,5 +1,8 @@
 {
   "values": [
-    "reikosfarming:corn_kernels"
+    "reikosfarming:corn_kernels",
+    "reikosfarming:russet_potato",
+    "reikosfarming:red_potato",
+    "reikosfarming:purple_potato"
   ]
 }

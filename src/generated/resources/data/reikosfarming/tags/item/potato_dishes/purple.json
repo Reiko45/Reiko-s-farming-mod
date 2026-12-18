@@ -1,0 +1,26 @@
+{
+  "values": [
+    "reikosfarming:roast_potatoes",
+    "reikosfarming:potato_chips",
+    {
+      "id": "pamhc2foodcore:potatochipsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:roastpotatoesitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:bbqpotatochipsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cheddarandsourcreampotatochipsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:sourcreamandonionpotatochipsitem",
+      "required": false
+    }
+  ]
+}

@@ -38,6 +38,10 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
     @Override
     protected void start() {
         // No loot conditions: the modifier itself checks for a ripe crop in reikosfarming:quality_crops.
+        // Now and then a russet, red or purple potato among plain ones lifted when ripe (the modifier checks it's ripe). Before
+        // crop quality, so the find can come out silver or gold too.
+        add("potato_varieties", new io.github.reiko45.reikosfarming.potato.PotatoVarietyModifier(new LootItemCondition[] {
+                LootTableIdCondition.builder(Blocks.POTATOES.getLootTable().location()).build()}));
         add("crop_quality", new CropQualityModifier(new LootItemCondition[0]));
         // Wild grapes now and then from vines, however they're broken.
         // Earthworms now and then from digging up dirt, grass and mud (the modifier checks the block).

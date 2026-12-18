@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_peacock_feather": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:peacock_feather"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:peacock_fan"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_peacock_feather"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:peacock_fan"
+    ]
+  }
+}

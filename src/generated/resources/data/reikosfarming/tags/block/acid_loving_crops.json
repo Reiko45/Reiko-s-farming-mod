@@ -46,6 +46,9 @@
       "required": false
     },
     "reikosfarming:ginger_crop",
-    "reikosfarming:turmeric_crop"
+    "reikosfarming:turmeric_crop",
+    "reikosfarming:russet_potato_crop",
+    "reikosfarming:red_potato_crop",
+    "reikosfarming:purple_potato_crop"
   ]
 }

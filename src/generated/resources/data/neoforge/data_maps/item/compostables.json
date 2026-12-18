@@ -99,6 +99,18 @@
     "reikosfarming:chili_pepper_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:chitted_potato": {
+      "chance": 0.65
+    },
+    "reikosfarming:chitted_purple_potato": {
+      "chance": 0.65
+    },
+    "reikosfarming:chitted_red_potato": {
+      "chance": 0.65
+    },
+    "reikosfarming:chitted_russet_potato": {
+      "chance": 0.65
+    },
     "reikosfarming:ciabatta": {
       "chance": 0.85
     },
@@ -462,8 +474,14 @@
     "reikosfarming:pumpernickel": {
       "chance": 0.85
     },
+    "reikosfarming:purple_potato": {
+      "chance": 0.65
+    },
     "reikosfarming:qu_cake": {
       "chance": 0.85
+    },
+    "reikosfarming:red_potato": {
+      "chance": 0.65
     },
     "reikosfarming:rice": {
       "chance": 0.3
@@ -500,6 +518,9 @@
     },
     "reikosfarming:rotten_egg": {
       "chance": 0.5
+    },
+    "reikosfarming:russet_potato": {
+      "chance": 0.65
     },
     "reikosfarming:rye": {
       "chance": 0.3

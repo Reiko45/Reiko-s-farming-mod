@@ -293,6 +293,8 @@ public class HearthOvenBlockEntity extends BlockEntity {
                 // Loaves from proofed dough come out bronze, silver or gold like the Bakery Oven's, with searing counting as roaring.
                 float heatFraction = Math.min(1.0F, heat / (float) HeatLevel.SEARING.min());
                 result = BreadQuality.bake(result, BreadQuality.judge(List.of(stack), heatFraction));
+                // A potato dish of the potato best for it comes out silver.
+                result = io.github.reiko45.reikosfarming.potato.PotatoDishes.cooked(result, List.of(stack));
                 Staleness.stampFresh(result, level);
                 // Set straight in, so the change doesn't clear what's just been marked done.
                 items.setStackInSlot(spot, result);

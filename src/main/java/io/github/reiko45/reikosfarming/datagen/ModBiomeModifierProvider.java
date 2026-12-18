@@ -102,6 +102,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Wild camels in the desert: a weight of 2, alone or two or three together. */
     public static final ResourceKey<BiomeModifier> CAMEL_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("camel_spawns"));
+    /** Peafowl in the jungle: a weight of 5, in parties of two to four. */
+    public static final ResourceKey<BiomeModifier> PEAFOWL_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("peafowl_spawns"));
     /** Shoals of carp in rivers and swamps, and of trout in rivers and taiga lakes. */
     public static final ResourceKey<BiomeModifier> CARP_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("carp_spawns"));
@@ -300,6 +303,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(CAMEL_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.camel.Camels.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.CAMEL, 2, 1, 3)));
+                context.register(PEAFOWL_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.peafowl.Peafowl.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.peafowl.Peafowl.ENTITY.get(), 5, 2, 4)));
                 context.register(CARP_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(FishFarming.SPAWNS_CARP), new MobSpawnSettings.SpawnerData(FishFarming.CARP.get(), 4, 1, 3)));
                 context.register(TROUT_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(

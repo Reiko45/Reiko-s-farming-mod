@@ -403,8 +403,10 @@ public class BakeryOvenBlockEntity extends BlockEntity implements MenuProvider {
             return;
         }
         // A raw pie bakes into a pie of its filling (or the pie that's already of that filling), and cut cookies keep their shape.
-        ItemStack result = BreadQuality.bake(io.github.reiko45.reikosfarming.cookie.Cookies.baked(
-                io.github.reiko45.reikosfarming.pie.PieFillings.baked(match.bake().result(), slots), slots), judge(match, slots));
+        // A potato dish of only the potato best for it comes out silver.
+        ItemStack result = io.github.reiko45.reikosfarming.potato.PotatoDishes.cooked(BreadQuality.bake(
+                io.github.reiko45.reikosfarming.cookie.Cookies.baked(io.github.reiko45.reikosfarming.pie.PieFillings.baked(match.bake().result(),
+                        slots), slots), judge(match, slots)), slots);
         // The most batches whose baked goods (and the buckets they leave) fit on the shelves.
         int batches = match.batches();
         List<ItemStack> goods = goods(match, result, slots, batches);
