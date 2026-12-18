@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-17T23:33:12.425777036	Loot Tables
+// 1.21.1	2026-12-18T03:12:38.496982442	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -345,6 +345,7 @@ a9608b1afa8149eb7429c87784633e8eb95debc5 data/reikosfarming/loot_table/blocks/to
 deef12469deb89e0bb4977e40b06b2a718748f8a data/reikosfarming/loot_table/blocks/turmeric_crop.json
 87b39afac0d9d77373c84782311ac96edfc3c603 data/reikosfarming/loot_table/blocks/turning_bin.json
 2c15edc3afa6c66da1d5f37d06906e155c4b9e00 data/reikosfarming/loot_table/blocks/vanilla_orchid.json
+cc8bbb14b10534f121c9914860577809be859c6e data/reikosfarming/loot_table/blocks/vet_bench.json
 474f38fc79555b61cf4505390bd040236ec6f1d6 data/reikosfarming/loot_table/blocks/warped_bakery_counter.json
 9f775cb58c35320762edac71c1bc0031fc975dc5 data/reikosfarming/loot_table/blocks/warped_bread_box.json
 da7b64e940ff2099e4e7bff90a1985d14c8677da data/reikosfarming/loot_table/blocks/warped_bread_shelf.json

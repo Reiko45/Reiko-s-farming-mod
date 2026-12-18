@@ -424,6 +424,8 @@ public final class AlmanacBook {
         // Potato varieties right after the root spices, the other roots dug from the field; peafowl right after guinea fowl.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.root_spices")) + 1, Component.translatable(KEY + "tools.potato_varieties"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.guinea_fowl")) + 1, Component.translatable(KEY + "tools.peafowl"));
+        // The vet station right after animal care, which it looks after.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.animal_care")) + 1, Component.translatable(KEY + "tools.vet_station"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
