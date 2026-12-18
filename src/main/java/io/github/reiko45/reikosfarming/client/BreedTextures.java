@@ -12,10 +12,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.goat.Goat;
 
 /**
- * The look of each breed: its own skin for the vanilla cow, chicken, sheep, pig and goat models and the duck's, for sheep
- * its own fleece, for a shorn Angora goat its trim coat, and for horses a coat drawn over vanilla's (so its saddle and
- * bridle, which share the horse's texture, stay vanilla's), in {@code textures/entity/breed/<breed>.png},
- * {@code <breed>_fur.png} and {@code angora_shorn.png}. Animals of no breed keep vanilla's (or, for ducks, their plumage).
+ * The look of each breed: its own skin for the vanilla cow, chicken, sheep, pig and goat models and the duck's, water
+ * buffalo's and yak's, for sheep its own fleece, for a shorn Angora goat its trim coat, and for horses a coat drawn over
+ * vanilla's (so its saddle and bridle, which share the horse's texture, stay vanilla's), in
+ * {@code textures/entity/breed/<breed>.png}, {@code <breed>_fur.png} and {@code angora_shorn.png}. Animals of no breed keep
+ * vanilla's (or, for ducks, their plumage; for yaks, their coat).
  */
 public final class BreedTextures {
     private static final Map<AnimalBreed, ResourceLocation> SKINS = new EnumMap<>(AnimalBreed.class);

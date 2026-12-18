@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.client;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.yak.YakEntity;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -18,7 +19,7 @@ import net.minecraft.util.Mth;
  * that sweep out from the sides of its head and curve up, small ears, an udder, and a long bushy tail like a horse's.
  *
  * <p>The usual mob model space: -y up, the feet at y 24, facing -z. A shorn yak has lost its skirt and chest fringe until they
- * grow back. Calves are this model drawn half size, without horns.
+ * grow back. Calves are this model drawn half size, without horns, and a Datong yak has none either.
  */
 public class YakModel extends HierarchicalModel<YakEntity> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("yak"), "main");
@@ -130,8 +131,9 @@ public class YakModel extends HierarchicalModel<YakEntity> {
         // The tail swishes lazily, and more as it walks; the long hair sways a little with each stride.
         tail.zRot = Mth.sin(ageInTicks * 0.07F) * 0.15F + Mth.cos(stride) * 0.3F * limbSwingAmount;
         skirt.zRot = Mth.sin(stride) * 0.02F * limbSwingAmount;
-        rightHorn.visible = !young;
-        leftHorn.visible = !young;
+        boolean horned = !young && !Breeds.isPolled(yak); // a Datong has no horns
+        rightHorn.visible = horned;
+        leftHorn.visible = horned;
         udder.visible = !young;
         boolean shorn = yak.isShorn() && !young;
         skirt.visible = !shorn;

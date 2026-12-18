@@ -174,7 +174,8 @@ src/main/java/io/github/reiko45/reikosfarming/
                               Rotten Eggs (client/WickerBasketRenderer.java heaps what's in a basket)
   coop/                       the chicken coop: the Nesting Box hens lay in (mixin/ChickenMixin.java) and the
                               Incubator, with its reikosfarming:hatches_into data map
-  breed/                      animal breeds of cows, chickens, sheep, pigs, goats, horses and ducks (AnimalBreed.java),
+  breed/                      animal breeds of cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo and yaks
+                              (AnimalBreed.java),
                               Blue and Brown Eggs, Angora mohair (Mohair.java, mixin/GoatMixin.java), and what each
                               breed is good at (client/BreedTextures.java and mixin/client pick their skins)
   genetics/                   animal genes (Yield, Hardiness, Growth, Temper stars), how young inherit them, and their
@@ -2966,8 +2967,8 @@ hatches, unlike a thrown egg's one in eight.
 
 ### Animal breeds
 
-Cows, chickens, sheep, pigs, goats, horses and ducks come in breeds, each with its own look and something it's good at. Half of
-those that spawn in the world (or from a spawn egg) are of a breed (`breedChance`, 0.5), and
+Cows, chickens, sheep, pigs, goats, horses, ducks, water buffalo and yaks come in breeds, each with its own look and
+something it's good at. Half of those that spawn in the world (or from a spawn egg) are of a breed (`breedChance`, 0.5), and
 animals already in a world get theirs the first time they're loaded after the update; the rest are
 of no particular breed and work as in vanilla. Sneak and right-click one with an empty hand to see
 its breed and what it's good at.
@@ -3001,6 +3002,14 @@ its breed and what it's good at.
 | Pekin duck | big and creamy, orange bill | 1 more duck meat, and crowding never upsets it |
 | Indian Runner duck | stands tall, fawn and white | 30% faster, and hunts crop bugs twice as far off |
 | Muscovy duck | black with a white head and red face | lays without a swim, and is content without one |
+| Murrah buffalo | jet black, short horns curled tight | a Milking Machine milks her twice as often |
+| Mediterranean buffalo | dark grey, horns sweeping back and up | milk a quality step richer: more butter, and a ball more mozzarella from gold milk |
+| Carabao buffalo | pale grey, great crescent horns, white chevrons on the throat | a Buffalo Plough ploughs a strip 2 wider behind it, and ploughing never makes it hungrier |
+| Jafarabadi buffalo | big and black, heavy horns drooping beside the neck | 4 hearts more health, and 1 or 2 more beef |
+| Tianzhu White yak | pure white, pink muzzle | always white (natural fiber), and 1 more Yak Fiber at every combing |
+| Jiulong yak | big and black, white blaze | 3 hearts more health, and 1 or 2 more beef |
+| Maiwa yak | black with white face, legs and skirt | milk a quality step richer, so more Yak Butter |
+| Datong yak | dark brown, pale muzzle, no horns | calves grow up twice as fast, and crowding never upsets it |
 
 - Babies take after their parents: two of a breed always have another, and a mixed pair (or a
   breed and a common animal) has a baby of either parent's breed.
@@ -3012,6 +3021,8 @@ its breed and what it's good at.
   sickness, crowding).
 - Horses keep vanilla's saddle and bridle: a breed's coat is drawn over the vanilla skin, in place of vanilla's white
   markings.
+- A yak of a breed wears its breed's coat whatever coat it was born with, and combs out fiber in that colour: white for a
+  Tianzhu White, black for a Jiulong, grey for a Maiwa and brown for a Datong. Calves of no breed take a parent's coat.
 - **Mohair**: an Angora goat grows 1 to 3 Mohair (more when it's happy), sheared with shears or by a Shearing Station.
   Its coat grows back in `mohairRegrowTime` (12000 ticks), or at once when it grazes (Animal Feed from a trough or by
   hand). Two spin into two Mohair Yarn on the Spinning Wheel (a fuzzy knit, in its own colour), two weave into a
