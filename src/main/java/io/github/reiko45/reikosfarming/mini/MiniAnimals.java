@@ -155,8 +155,9 @@ public final class MiniAnimals {
                         RegisterSpawnPlacementsEvent.Operation.REPLACE);
             }
         });
-        // After Breeds has given the baby its parents' breed: a mini baby is of no breed.
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, MiniAnimals::onBabySpawn);
+        // Before Breeds and Genetics (both LOW), so the mini baby swapped in is the one that gets its parents' genes and lineage
+        // (and stays of no breed: breeds are only for full-size cows, chickens and sheep).
+        NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, MiniAnimals::onBabySpawn);
         NeoForge.EVENT_BUS.addListener(MiniAnimals::onWandererTrades);
     }
 

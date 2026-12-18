@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.mini.MiniCowEntity;
 import io.github.reiko45.reikosfarming.mini.MiniGoatEntity;
 import io.github.reiko45.reikosfarming.mini.MiniPigEntity;
 import net.minecraft.client.model.CowModel;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.GoatModel;
 import net.minecraft.client.model.PigModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -30,16 +31,34 @@ final class MiniModels {
         }
     }
 
-    /** Draws the model {@code drop} pixels lower (half that for a young one, drawn half size). */
-    private static void lowered(PoseStack pose, boolean young, float drop, Runnable draw) {
+    /** A mini's model, drawn lower than its parts' places by what its legs lost. */
+    interface Lowered {
+        /** How many pixels lower the model is drawn: half as many for a young one, drawn half size. */
+        float drop();
+    }
+
+    /**
+     * How many pixels lower {@code model} is drawn than its parts say, so a layer that draws on a part by itself (an ear tag
+     * on the head) can follow: 0 for any model but a mini's.
+     */
+    static float dropOf(EntityModel<?> model) {
+        return model instanceof Lowered lowered ? lowered.drop() : 0.0F;
+    }
+
+    private static float drop(boolean young, float drop) {
+        return young ? drop * 0.5F : drop;
+    }
+
+    /** Draws the model {@code drop} pixels lower. */
+    private static void lowered(PoseStack pose, float drop, Runnable draw) {
         pose.pushPose();
-        pose.translate(0.0F, (young ? drop * 0.5F : drop) / 16.0F, 0.0F);
+        pose.translate(0.0F, drop / 16.0F, 0.0F);
         draw.run();
         pose.popPose();
     }
 
     /** A mini cow: a Dexter-like little cow on short legs, with a broad head and a deep body. */
-    static final class Cow extends CowModel<MiniCowEntity> {
+    static final class Cow extends CowModel<MiniCowEntity> implements Lowered {
         private static final float LEGS = 0.55F;
         /** The cow's legs are 12 pixels long. */
         private static final float DROP = 12.0F * (1.0F - LEGS);
@@ -57,12 +76,17 @@ final class MiniModels {
 
         @Override
         public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, int color) {
-            lowered(pose, young, DROP, () -> super.renderToBuffer(pose, buffer, light, overlay, color));
+            lowered(pose, drop(), () -> super.renderToBuffer(pose, buffer, light, overlay, color));
+        }
+
+        @Override
+        public float drop() {
+            return MiniModels.drop(young, DROP);
         }
     }
 
     /** A mini goat: a pygmy goat, stocky and round-bellied on short legs. */
-    static final class Goat extends GoatModel<MiniGoatEntity> {
+    static final class Goat extends GoatModel<MiniGoatEntity> implements Lowered {
         private static final float LEGS = 0.7F;
         /** The goat's legs reach 10 pixels below their pivot. */
         private static final float DROP = 10.0F * (1.0F - LEGS);
@@ -79,12 +103,17 @@ final class MiniModels {
 
         @Override
         public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, int color) {
-            lowered(pose, young, DROP, () -> super.renderToBuffer(pose, buffer, light, overlay, color));
+            lowered(pose, drop(), () -> super.renderToBuffer(pose, buffer, light, overlay, color));
+        }
+
+        @Override
+        public float drop() {
+            return MiniModels.drop(young, DROP);
         }
     }
 
     /** A mini pig: a pot-bellied little pig on short legs, with a big round head. */
-    static final class Pig extends PigModel<MiniPigEntity> {
+    static final class Pig extends PigModel<MiniPigEntity> implements Lowered {
         private static final float LEGS = 0.7F;
         /** The pig's legs are 6 pixels long. */
         private static final float DROP = 6.0F * (1.0F - LEGS);
@@ -101,7 +130,12 @@ final class MiniModels {
 
         @Override
         public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, int color) {
-            lowered(pose, young, DROP, () -> super.renderToBuffer(pose, buffer, light, overlay, color));
+            lowered(pose, drop(), () -> super.renderToBuffer(pose, buffer, light, overlay, color));
+        }
+
+        @Override
+        public float drop() {
+            return MiniModels.drop(young, DROP);
         }
     }
 }

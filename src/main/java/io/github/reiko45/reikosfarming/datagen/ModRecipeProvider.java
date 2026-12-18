@@ -240,6 +240,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         GuineaCamelData.recipes(output);
         MiniAlpacaData.recipes(output);
         PotatoPeafowlData.recipes(output);
+        HerdData.recipes(output);
         AugerConveyorData.recipes(output);
         BaleWrappingData.recipes(output);
         VetData.recipes(output);

@@ -380,6 +380,11 @@ public final class ModItemModelProvider extends ItemModelProvider {
         // Firewood (flat in the hand, though it stacks into a pile when put down) and Wood Ash.
         basicItem(io.github.reiko45.reikosfarming.woodlot.Woodlot.FIREWOOD.get());
         basicItem(io.github.reiko45.reikosfarming.woodlot.Woodlot.WOOD_ASH.get());
+        // The Herd Book, and Ear Tags and Name Collars: their colour (layer 0, tinted by HerdClient) under the stud, number,
+        // buckle and bell.
+        basicItem(io.github.reiko45.reikosfarming.herd.HerdBooks.HERD_BOOK.get());
+        layered("ear_tag");
+        layered("name_collar");
     }
 
     /** The Seed Packet's model: drawn by its item renderer, held and shown like a flat item (left hands mirror the right). */

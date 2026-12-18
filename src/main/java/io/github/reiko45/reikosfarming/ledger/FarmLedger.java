@@ -182,6 +182,8 @@ public final class FarmLedger {
 
     /** Writes animal goods down that {@code animal} gave, by itself or to {@code actor}. Server only; does nothing on the client. */
     public static void recordGoods(Entity animal, @Nullable Entity actor, ItemStack stack) {
+        // Written on the animal's page in its Herd Book too, if it's tagged (whether or not the ledger is kept).
+        io.github.reiko45.reikosfarming.herd.HerdBooks.recordOutput(animal, stack);
         if (animal.level() instanceof ServerLevel level) {
             recordGoods(level, animal.position(), actor, stack);
         }

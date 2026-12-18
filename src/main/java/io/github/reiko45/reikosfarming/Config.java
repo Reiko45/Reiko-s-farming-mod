@@ -2251,6 +2251,23 @@ public final class Config {
                     "grows it back at once. 24000 is twenty minutes, a whole day.")
             .defineInRange("alpacaFleeceRegrowTime", 24000, 1, 480000);
 
+    public static final ModConfigSpec.BooleanValue ANIMAL_GENETICS = BUILDER
+            .comment("Whether farm animals' genes count: stars in Yield (now and then an extra egg, wool or fiber, or richer milk),",
+                    "Hardiness (less sickness), Growth (young grow up faster) and Temper (a happier animal), passed from parents to",
+                    "their young. Off, animals keep their genes but they do nothing.")
+            .define("animalGenetics", true);
+
+    public static final ModConfigSpec.DoubleValue GENE_IMPROVE_CHANCE = BUILDER
+            .comment("The chance that a young animal comes out a star better in a trait than the parent it takes it from (a tenth",
+                    "more when both parents are happy). It comes out a star worse a tenth of the time. Higher breeds a better herd in",
+                    "fewer generations.")
+            .defineInRange("geneImproveChance", 0.25, 0.0, 0.8);
+
+    public static final ModConfigSpec.BooleanValue HERD_BOOK_TAGS_YOUNG = BUILDER
+            .comment("Whether young animals born to a tagged parent are tagged into the same Herd Book when they're born, in the",
+                    "same colour, without needing an Ear Tag of their own.")
+            .define("herdBookTagsYoung", true);
+
     public static final ModConfigSpec.BooleanValue ANIMAL_INJURIES = BUILDER
             .comment("Whether farm animals get wounded when they're bitten, struck or shot hard enough, and go lame from a bad fall.",
                     "A wound sours an animal's mood, can fester (it falls sick more easily) and keeps it from healing; a lame",

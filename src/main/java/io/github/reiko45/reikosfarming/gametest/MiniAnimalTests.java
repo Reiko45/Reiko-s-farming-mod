@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.gametest;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
+import io.github.reiko45.reikosfarming.genetics.Genetics;
 import io.github.reiko45.reikosfarming.mini.MiniAnimals;
 import io.github.reiko45.reikosfarming.mini.MiniCowEntity;
 import io.github.reiko45.reikosfarming.mini.MiniGoatEntity;
@@ -11,6 +12,7 @@ import io.github.reiko45.reikosfarming.mini.MiniPigEntity;
 import io.github.reiko45.reikosfarming.mini.WickerCarrierItem;
 import io.github.reiko45.reikosfarming.parlor.MilkingParlor;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -224,6 +226,8 @@ public final class MiniAnimalTests {
             mother.spawnChildFromBreeding(level, father);
             List<MiniCowEntity> calves = level.getEntitiesOfClass(MiniCowEntity.class, helper.getBounds());
             helper.assertTrue(calves.size() == 1 && calves.get(0).isBaby(), "with the chance at 1, two cows have a mini calf");
+            helper.assertTrue(Genetics.lineage(calves.get(0)).parentA().equals(Optional.of(mother.getUUID())),
+                    "the mini calf, not the calf it took the place of, is the one entered as the cows' young");
             AgeableMob kid = MiniAnimals.newBaby(level, MiniKind.GOAT);
             helper.assertTrue(kid instanceof MiniGoatEntity && kid.isBaby(), "a mini baby of each kind can be made");
         } finally {
