@@ -316,5 +316,80 @@
       "reikosfarming:entity/alpaca/hum2",
       "reikosfarming:entity/alpaca/hum3"
     ]
+  },
+  "entity.elk.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.elk.ambient",
+    "sounds": [
+      "reikosfarming:entity/elk/mew1",
+      "reikosfarming:entity/elk/mew2"
+    ]
+  },
+  "entity.elk.bugle": {
+    "subtitle": "subtitles.reikosfarming.entity.elk.bugle",
+    "sounds": [
+      "reikosfarming:entity/elk/bugle1",
+      "reikosfarming:entity/elk/bugle2"
+    ]
+  },
+  "entity.elk.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.elk.hurt",
+    "sounds": [
+      "reikosfarming:entity/elk/hurt1",
+      "reikosfarming:entity/elk/hurt2"
+    ]
+  },
+  "entity.elk.death": {
+    "subtitle": "subtitles.reikosfarming.entity.elk.death",
+    "sounds": [
+      "reikosfarming:entity/elk/death"
+    ]
+  },
+  "entity.moose.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.moose.ambient",
+    "sounds": [
+      "reikosfarming:entity/moose/moan1",
+      "reikosfarming:entity/moose/moan2"
+    ]
+  },
+  "entity.moose.grunt": {
+    "subtitle": "subtitles.reikosfarming.entity.moose.grunt",
+    "sounds": [
+      "reikosfarming:entity/moose/grunt1",
+      "reikosfarming:entity/moose/grunt2"
+    ]
+  },
+  "entity.moose.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.moose.hurt",
+    "sounds": [
+      "reikosfarming:entity/moose/hurt1",
+      "reikosfarming:entity/moose/hurt2"
+    ]
+  },
+  "entity.moose.death": {
+    "subtitle": "subtitles.reikosfarming.entity.moose.death",
+    "sounds": [
+      "reikosfarming:entity/moose/death"
+    ]
+  },
+  "entity.ferret.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.ferret.ambient",
+    "sounds": [
+      "reikosfarming:entity/ferret/dook1",
+      "reikosfarming:entity/ferret/dook2",
+      "reikosfarming:entity/ferret/dook3"
+    ]
+  },
+  "entity.ferret.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.ferret.hurt",
+    "sounds": [
+      "reikosfarming:entity/ferret/hiss1",
+      "reikosfarming:entity/ferret/hiss2"
+    ]
+  },
+  "entity.ferret.death": {
+    "subtitle": "subtitles.reikosfarming.entity.ferret.death",
+    "sounds": [
+      "reikosfarming:entity/ferret/death"
+    ]
   }
 }
