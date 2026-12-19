@@ -403,6 +403,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         GuineaCamelData.items(this::tag);
         MiniAlpacaData.items(this::tag);
         PotatoPeafowlData.items(this::tag);
+        PigeonGameBirdData.items(this::tag);
         PigFarmData.items(this::tag);
         BeefData.items(this::tag);
         HerdData.items(this::tag);

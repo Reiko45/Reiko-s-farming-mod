@@ -188,6 +188,10 @@ src/main/java/io/github/reiko45/reikosfarming/
                               of piglets and twin kids (Litters.java); client/PigFarmClient.java draws the mud
   quail/                      quail, Live Quail, Quail Eggs and the Quail Cage (client/QuailCageRenderer.java draws the
                               birds, eggs and seeds inside)
+  pigeon/                     pigeons that fly and home (PigeonEntity.java), the Dovecote they roost in, Pigeon Eggs,
+                              squabs and Pigeon Guano (client/PigeonModel.java, PigeonRenderer.java)
+  gamebird/                   pheasants and partridges that flush (GameBirdEntity.java) and the Release Pen that rears
+                              them (client/GameBirdModel.java; client/ReleasePenRenderer.java draws poults, eggs, seeds)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -3243,6 +3247,63 @@ Showy birds that display their tails and drop feathers for hat plumes and fans.
   take the feather out again.
 - **Peacock Fan** (five train feathers around a stick): right-click a lit Stone Hearth Oven or Bakery
   Oven to fan its fire hotter, by 4% of all it can hold a wave (`fanHeat`), or the air for a flourish.
+
+### Pigeons and the Dovecote
+
+Pigeons that fly out to forage, home to a dovecote and leave guano you spread as fertilizer.
+
+- Pigeons live wild on stony shores, windswept hills and round the plains and meadows (biome tag
+  `reikosfarming:spawns_pigeons`), in blue bar, chequer, red and now and then white. They walk about
+  bobbing their heads and pecking, take off with a clatter of wings and fly about their patch. Squabs
+  take after a parent (1 in 20 comes out another colour).
+- **Dovecote** (three wooden slabs over planks, a feather and planks, two planks for legs): set it on
+  a post or a wall. A pigeon with no home moves into one with room (`dovecoteCapacity`, 6) within 32
+  blocks, a spawn-egg or bred pigeon too, and an empty place loaded near a player draws a wild pigeon
+  in now and then by day (`pigeonArrivalChance`).
+- A dovecote's pigeons fly out to forage within `dovecoteRadius` (32) of it, peck up seeds spilled on
+  the ground, and breed on seeds and corn kernels (`reikosfarming:pigeon_food`). At dusk and in the
+  rain they fly home and go in to roost, their heads showing in the holes; in the morning they come
+  out one at a time by a hole whose ledge is clear. Carry one off further than that and it flies home
+  by itself, however far: once no player is near it for half a minute it's back in its dovecote.
+- Every grown pigeon that roosts the night leaves **Pigeon Guano** (two, if it's happy) and may lay a
+  **Pigeon Egg** (`pigeonLayChance`, 0.4; animal care applies). The morning after, eggs in a dovecote
+  with room may hatch into squabs (`dovecoteHatchChance`), which stay in the nest until they're grown.
+  Take the eggs out with an empty hand and scrape the guano out with a shovel, or let a hopper
+  underneath take both (16 eggs, 32 guano at most).
+- **Pigeon Guano** works Growth fertilizer into the 3x3 of farmland round where you use it, like a
+  bag of Growth Fertilizer. Dispensers spread it, the Rotary Tiller mixes it in, and it composts.
+- Pigeon Eggs cook and bake like eggs (`c:eggs`, `c:egg`) and hatch in an Incubator. Raw Squab roasts
+  into Roast Squab. Pigeons are cared for, fed at troughs and ride in the Livestock Trailer.
+
+### Pheasants, partridges and the Release Pen
+
+Game birds that burst up from under your feet, and a pen to rear and let out your own.
+
+- Pheasants live in woods and on plains and meadows (`reikosfarming:spawns_pheasants`), partridges in
+  coveys on plains, meadows and savanna (`reikosfarming:spawns_partridges`). A ring-necked cock is
+  copper and gold with a green head, red wattles, a white collar and a long barred tail; there are
+  melanistic, golden and white ones too, and hens are mottled buff. Partridges come grey,
+  red-legged and chukar. A flock or covey shares its colour.
+- Both are shy. Come within `gameBirdFlushRadius` (6) on foot, not sneaking and with no seeds in
+  hand, or let a dog, fox or cat near (`reikosfarming:flushes_game_birds`), and up they burst with a
+  whirr of wings, fly off low and fast and glide down a good way off. A whole covey of partridges
+  goes up at once. A hurt bird flushes too.
+- **Release Pen** (fences round wheat, on planks): fill its feeder with seeds, corn or berries
+  (`reikosfarming:game_bird_food`) and set pheasant or partridge eggs in its nest box. They hatch in
+  `releasePenHatchTime` (4 minutes) while there's room (`releasePenCapacity`, 6), and the poults grow
+  up on the straw in `releasePenGrowTime` (10 minutes), eating a seed each a minute; with the feeder
+  empty they stop growing. Grown, they're let out over the side to live within `releasePenRadius`
+  (24) of the pen.
+- Pen-reared birds let you come twice as near, come back to the feeder when they're hungry, and the
+  hens lay in the pen's tray. Wild birds move in round a pen with seeds in it too. Right-click with an
+  empty hand to take the laid eggs, or sneak to take back the eggs setting in the nest; a hopper
+  under it takes laid eggs, and one above fills the feeder and the nest. A wild hen with no pen lays
+  only in a Nesting Box.
+- They breed on their food, a cock with a hen, and they're cared for, fed at troughs, make manure and
+  ride in the Livestock Trailer. Every bird drops a feather now and then, and a cock pheasant now and
+  then a **Pheasant Tail Feather**, which goes on a hat as a plume (`reikosfarming:hat_plumes`).
+- Pheasant and Partridge Eggs cook and bake like eggs and hatch in an Incubator. Raw pheasant and
+  partridge roast. HarvestCraft 2 has neither, so the meats are in `c:rawmeats` for its recipes.
 
 ### Crossbreeding and hybrid crops
 

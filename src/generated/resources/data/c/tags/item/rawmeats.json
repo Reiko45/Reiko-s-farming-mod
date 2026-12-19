@@ -7,6 +7,9 @@
     "#c:rawmeats/rawemu",
     "#c:rawmeats/rawvenison",
     "#c:rawmeats/rawbison",
-    "#c:rawmeats/rawguineafowl"
+    "#c:rawmeats/rawguineafowl",
+    "#c:rawmeats/rawsquab",
+    "#c:rawmeats/rawpheasant",
+    "#c:rawmeats/rawpartridge"
   ]
 }

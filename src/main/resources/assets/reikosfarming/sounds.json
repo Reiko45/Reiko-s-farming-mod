@@ -309,6 +309,66 @@
       "reikosfarming:item/peacock_fan/swish2"
     ]
   },
+  "entity.pigeon.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.pigeon.ambient",
+    "sounds": [
+      "reikosfarming:entity/pigeon/coo1",
+      "reikosfarming:entity/pigeon/coo2",
+      "reikosfarming:entity/pigeon/coo3"
+    ]
+  },
+  "entity.pigeon.takeoff": {
+    "subtitle": "subtitles.reikosfarming.entity.pigeon.takeoff",
+    "sounds": [
+      "reikosfarming:entity/pigeon/takeoff1",
+      "reikosfarming:entity/pigeon/takeoff2"
+    ]
+  },
+  "entity.pigeon.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.pigeon.hurt",
+    "sounds": [
+      "reikosfarming:entity/pigeon/hurt"
+    ]
+  },
+  "entity.pigeon.death": {
+    "subtitle": "subtitles.reikosfarming.entity.pigeon.death",
+    "sounds": [
+      "reikosfarming:entity/pigeon/death"
+    ]
+  },
+  "entity.pheasant.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.pheasant.ambient",
+    "sounds": [
+      "reikosfarming:entity/pheasant/call1",
+      "reikosfarming:entity/pheasant/call2"
+    ]
+  },
+  "entity.partridge.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.partridge.ambient",
+    "sounds": [
+      "reikosfarming:entity/partridge/call1",
+      "reikosfarming:entity/partridge/call2"
+    ]
+  },
+  "entity.game_bird.flush": {
+    "subtitle": "subtitles.reikosfarming.entity.game_bird.flush",
+    "sounds": [
+      "reikosfarming:entity/game_bird/flush1",
+      "reikosfarming:entity/game_bird/flush2"
+    ]
+  },
+  "entity.game_bird.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.game_bird.hurt",
+    "sounds": [
+      "reikosfarming:entity/game_bird/hurt"
+    ]
+  },
+  "entity.game_bird.death": {
+    "subtitle": "subtitles.reikosfarming.entity.game_bird.death",
+    "sounds": [
+      "reikosfarming:entity/game_bird/death"
+    ]
+  },
   "entity.alpaca.ambient": {
     "subtitle": "subtitles.reikosfarming.entity.alpaca.ambient",
     "sounds": [

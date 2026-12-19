@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/release_pen",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/release_pen"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/release_pen",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/release_pen",
+      "y": 270
+    }
+  }
+}
