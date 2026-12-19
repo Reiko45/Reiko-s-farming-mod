@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "BBB",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:qiviut_comb"
+  }
+}

@@ -2,6 +2,12 @@
   "parent": "minecraft:item/generated",
   "overrides": [
     {
+      "model": "reikosfarming:item/socks_qiviut",
+      "predicate": {
+        "reikosfarming:yarn": 0.25
+      }
+    },
+    {
       "model": "reikosfarming:item/socks_alpaca",
       "predicate": {
         "reikosfarming:yarn": 0.375

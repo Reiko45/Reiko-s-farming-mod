@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_qiviut": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:qiviut"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:green_wool_from_green_qiviut"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_qiviut"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:green_wool_from_green_qiviut"
+    ]
+  }
+}

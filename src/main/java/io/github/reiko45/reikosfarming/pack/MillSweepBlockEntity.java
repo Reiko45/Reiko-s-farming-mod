@@ -237,9 +237,13 @@ public class MillSweepBlockEntity extends BlockEntity {
         return new Turn(Status.TURNING, speedOf(animal));
     }
 
-    /** How fast {@code animal} walks a sweep round: a mule at full speed, a donkey or horse at three quarters, half that hungry. */
+    /**
+     * How fast {@code animal} walks a sweep round: a mule or an ox at full speed, a donkey or horse at three quarters, half that
+     * hungry.
+     */
     public static float speedOf(Mob animal) {
-        float speed = animal.getType() == EntityType.MULE ? MULE_SPEED : DONKEY_SPEED;
+        // A mule, or a slow but strong ox, turns it at full speed.
+        float speed = animal.getType() == EntityType.MULE || io.github.reiko45.reikosfarming.ox.Oxen.isOx(animal) ? MULE_SPEED : DONKEY_SPEED;
         if (animal instanceof Animal farmAnimal && AnimalCare.enabled() && AnimalCare.isCaredFor(farmAnimal)
                 && AnimalCare.state(farmAnimal).fullness() < AnimalCare.HUNGRY) {
             speed *= 0.5F;

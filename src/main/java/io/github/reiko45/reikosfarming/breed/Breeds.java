@@ -606,11 +606,11 @@ public final class Breeds {
 
     /**
      * Whether {@code animal} is a draft animal that hard work (a plough, harrow, seeder or Mill Sweep) makes no hungrier: a
-     * Clydesdale horse or a Carabao buffalo.
+     * Clydesdale horse, a Carabao buffalo, or an ox.
      */
     public static boolean isDraft(Animal animal) {
         AnimalBreed breed = breed(animal);
-        return breed == AnimalBreed.CLYDESDALE || breed == AnimalBreed.CARABAO;
+        return breed == AnimalBreed.CLYDESDALE || breed == AnimalBreed.CARABAO || io.github.reiko45.reikosfarming.ox.Oxen.isOx(animal);
     }
 
     /** How many blocks wide a strip {@code buffalo} ploughs, from the usual {@code width}: two wider for a Carabao. */

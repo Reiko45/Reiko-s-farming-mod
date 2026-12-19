@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": {
+      "tag": "c:nuggets/iron"
+    },
+    "R": {
+      "item": "reikosfarming:rope"
+    }
+  },
+  "pattern": [
+    "RNR",
+    "R R"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:ox_halter"
+  }
+}

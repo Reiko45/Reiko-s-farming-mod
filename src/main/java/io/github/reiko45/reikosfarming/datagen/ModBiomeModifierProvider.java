@@ -111,6 +111,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Alpacas in meadows, on windswept hills and savanna plateaus: a weight of 5, in herds of two to four. */
     public static final ResourceKey<BiomeModifier> ALPACA_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("alpaca_spawns"));
+    /** Musk oxen on the snowy plains, the ice spikes and in the snowy taiga: a weight of 4, in herds of three to six. */
+    public static final ResourceKey<BiomeModifier> MUSK_OX_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("musk_ox_spawns"));
     /** Shoals of carp in rivers and swamps, and of trout in rivers and taiga lakes. */
     public static final ResourceKey<BiomeModifier> CARP_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("carp_spawns"));
@@ -320,6 +323,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(ALPACA_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.alpaca.Alpacas.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.alpaca.Alpacas.ENTITY.get(), 5, 2, 4)));
+                context.register(MUSK_OX_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.muskox.MuskOxen.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.muskox.MuskOxen.ENTITY.get(), 4, 3, 6)));
                 context.register(CARP_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(FishFarming.SPAWNS_CARP), new MobSpawnSettings.SpawnerData(FishFarming.CARP.get(), 4, 1, 3)));
                 context.register(TROUT_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(

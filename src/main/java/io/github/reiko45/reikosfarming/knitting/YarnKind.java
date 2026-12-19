@@ -11,13 +11,13 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The seven yarns a Spinning Wheel spins, and what each brings to the clothes knitted from it.
+ * The nine yarns a Spinning Wheel spins, and what each brings to the clothes knitted from it.
  *
  * <ul>
  *   <li>Wool yarn, from wool in any of its sixteen colours (and rabbit fur): the everyday yarn.</li>
  *   <li>Llama yarn, from Llama Fiber in the llama's own colour: warm, one more warmth for every piece.</li>
  *   <li>Silk yarn, from Silk Cocoons or Silk Thread: smooth and strong, so silk clothes last twice as long.</li>
- *   <li>Yak yarn, from Yak Fiber in the yak's own colour: the warmest of all, two more warmth for every piece.</li>
+ *   <li>Yak yarn, from Yak Fiber in the yak's own colour: very warm, two more warmth for every piece.</li>
  *   <li>Bison yarn, from Bison Wool, dark brown: as warm as yak yarn and hard-wearing, so bison clothes last twice as long.</li>
  *   <li>Camel yarn, from Camel Hair, tawny: soft and light, one more warmth for every piece, and camel clothes last twice as
  *       long.</li>
@@ -25,6 +25,8 @@ import net.minecraft.world.item.ItemStack;
  *       mohair clothes last twice as long.</li>
  *   <li>Alpaca yarn, from Alpaca Fiber in the alpaca's natural shade (eight of them, from white through fawn and browns to
  *       black, and two greys): fine and soft, one more warmth for every piece, and alpaca clothes last twice as long.</li>
+ *   <li>Qiviut yarn, from a musk ox's Qiviut, a soft greyish brown: the finest and warmest yarn there is, three more warmth
+ *       for every piece.</li>
  * </ul>
  */
 public enum YarnKind implements StringRepresentable {
@@ -35,7 +37,8 @@ public enum YarnKind implements StringRepresentable {
     BISON(4, "bison", io.github.reiko45.reikosfarming.bison.Bison.NATURAL_WOOL_COLOR, 2, 2),
     CAMEL(5, "camel", 0xC9A578, 1, 2),
     MOHAIR(6, "mohair", 0xF4F0E6, 1, 2),
-    ALPACA(7, "alpaca", 0xF2EEE4, 1, 2);
+    ALPACA(7, "alpaca", 0xF2EEE4, 1, 2),
+    QIVIUT(8, "qiviut", io.github.reiko45.reikosfarming.muskox.MuskOxen.NATURAL_QIVIUT_COLOR, 3, 1);
 
     public static final Codec<YarnKind> CODEC = StringRepresentable.fromEnum(YarnKind::values);
     public static final StreamCodec<ByteBuf, YarnKind> STREAM_CODEC =
@@ -66,7 +69,7 @@ public enum YarnKind implements StringRepresentable {
 
     /**
      * The yarn's colour before it's dyed: white wool, creamy llama, ivory silk, oatmeal yak, dark brown bison, tawny camel, white
-     * alpaca (alpaca yarn in another natural shade carries it: see {@link SpinningWheelBlockEntity#colorOf}).
+     * mohair, greyish brown qiviut, white alpaca (alpaca yarn in another natural shade carries it: see {@link SpinningWheelBlockEntity#colorOf}).
      */
     public int naturalColor() {
         return naturalColor;
@@ -82,12 +85,12 @@ public enum YarnKind implements StringRepresentable {
         return durabilityMultiplier;
     }
 
-    /** "Wool", "Llama", "Silk", "Yak", "Bison", "Camel" or "Alpaca", to put in front of a knitted piece's name. */
+    /** "Wool", "Llama", "Silk", "Yak", "Bison", "Camel", "Mohair", "Alpaca" or "Qiviut", to put in front of a knitted piece's name. */
     public Component displayName() {
         return Component.translatable("yarn.reikosfarming." + name);
     }
 
-    /** The kind of yarn {@code stack} is, or null if it isn't one of the seven yarns. */
+    /** The kind of yarn {@code stack} is, or null if it isn't one of the yarns. */
     @Nullable
     public static YarnKind of(ItemStack stack) {
         if (stack.is(Knitting.WOOL_YARN.get())) {
@@ -106,6 +109,8 @@ public enum YarnKind implements StringRepresentable {
             return MOHAIR;
         } else if (stack.is(Knitting.ALPACA_YARN.get())) {
             return ALPACA;
+        } else if (stack.is(Knitting.QIVIUT_YARN.get())) {
+            return QIVIUT;
         }
         return null;
     }

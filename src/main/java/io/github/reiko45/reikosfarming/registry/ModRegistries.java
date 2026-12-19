@@ -1083,6 +1083,15 @@ public final class ModRegistries {
         // The Feed Bunk and Finishing Ration right after the Swill Trough and the Pigsty: the beef cattle's own trough, and its feed.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.pigfarm.PigFarming.PIGSTY_ITEM) + 1,
                 io.github.reiko45.reikosfarming.beef.Feedlots.ITEMS);
+        // The ox's and musk ox's spawn eggs right after the alpaca's, the Ox Halter right after the Harness, and Qiviut and the
+        // Qiviut Comb right after the Alpaca Fiber, with the other fibers.
+        var alpacaEggs = io.github.reiko45.reikosfarming.alpaca.Alpacas.SPAWN_EGGS;
+        items.addAll(items.indexOf(alpacaEggs.get(alpacaEggs.size() - 1)) + 1,
+                List.of(io.github.reiko45.reikosfarming.ox.Oxen.SPAWN_EGG, io.github.reiko45.reikosfarming.muskox.MuskOxen.SPAWN_EGG));
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.leather.Leatherwork.HARNESS) + 1,
+                io.github.reiko45.reikosfarming.ox.Oxen.ITEMS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.alpaca.Alpacas.ALPACA_FIBER) + 1,
+                io.github.reiko45.reikosfarming.muskox.MuskOxen.GOODS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1293,6 +1302,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.herd.HerdBooks.register(modEventBus);
         io.github.reiko45.reikosfarming.vet.Vet.register(modEventBus);
         io.github.reiko45.reikosfarming.beef.Feedlots.register(modEventBus);
+        io.github.reiko45.reikosfarming.ox.Oxen.register(modEventBus);
+        io.github.reiko45.reikosfarming.muskox.MuskOxen.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

@@ -177,7 +177,8 @@ public abstract class HorseImplementEntity extends Entity {
 
     /** Whether {@code entity} can pull one: a grown horse, donkey, mule or camel, or whatever else the tag holds. */
     public static boolean canPull(@Nullable Entity entity) {
-        return entity instanceof Mob mob && mob.isAlive() && mob.getType().is(HorseImplements.PULLERS) && !mob.isBaby();
+        return entity instanceof Mob mob && mob.isAlive() && mob.getType().is(HorseImplements.PULLERS) && !mob.isBaby()
+                && io.github.reiko45.reikosfarming.ox.Oxen.mayWork(mob);
     }
 
     /**
@@ -186,8 +187,11 @@ public abstract class HorseImplementEntity extends Entity {
      */
     @Nullable
     public static Component whyNot(Mob animal, @Nullable HorseImplementEntity tool, Component name) {
+        Component untrained = io.github.reiko45.reikosfarming.ox.Oxen.whyNot(animal); // an ox that isn't trained to pull yet
         if (animal.getType().is(HorseImplements.PULLERS) && animal.isBaby()) {
             return Component.translatable("implement.reikosfarming.too_young", animal.getName(), name);
+        } else if (untrained != null) {
+            return untrained;
         } else if (!canPull(animal)) {
             return Component.translatable("implement.reikosfarming.not_a_puller", animal.getName(), name);
         }
@@ -482,7 +486,7 @@ public abstract class HorseImplementEntity extends Entity {
         if (speed == null) {
             return;
         }
-        double drag = drag();
+        double drag = drag() * io.github.reiko45.reikosfarming.ox.Oxen.dragShare(puller); // an ox hardly feels it
         if (!isLowered() || drag <= 0.0) {
             if (speed.hasModifier(HorseImplements.DRAG)) {
                 speed.removeModifier(HorseImplements.DRAG);
@@ -541,7 +545,7 @@ public abstract class HorseImplementEntity extends Entity {
         toldNotReady = false;
         ServerLevel level = (ServerLevel) level();
         Vec3 right = right(getYRot());
-        int width = width();
+        int width = width() + io.github.reiko45.reikosfarming.ox.Oxen.extraRows(puller); // an ox pulls a wider rig
         int steps = Math.max(1, Mth.ceil(distance / 0.5));
         LongSet seen = new LongOpenHashSet();
         int done = 0;
