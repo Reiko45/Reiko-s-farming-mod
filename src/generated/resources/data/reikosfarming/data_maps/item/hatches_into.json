@@ -24,6 +24,15 @@
     "reikosfarming:ostrich_egg": {
       "entity": "reikosfarming:ostrich"
     },
+    "reikosfarming:partridge_egg": {
+      "entity": "reikosfarming:partridge"
+    },
+    "reikosfarming:pheasant_egg": {
+      "entity": "reikosfarming:pheasant"
+    },
+    "reikosfarming:pigeon_egg": {
+      "entity": "reikosfarming:pigeon"
+    },
     "reikosfarming:quail_egg": {
       "entity": "reikosfarming:quail"
     },

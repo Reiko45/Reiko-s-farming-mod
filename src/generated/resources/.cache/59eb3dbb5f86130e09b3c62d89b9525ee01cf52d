@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-18T23:10:58.111139882	Loot Tables
+// 1.21.1	2026-12-19T01:48:28.136676365	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -122,6 +122,7 @@ aebf89632dd8de91f77b0c5b4b8129d2194fba61 data/reikosfarming/loot_table/blocks/da
 dc4b7717c8d5c36c8e1ee141d4daf03d1852b1f3 data/reikosfarming/loot_table/blocks/dark_oak_spirit_cask.json
 7a93c70ee8e0ad1eea99c1c23e47a38d7dbc2b49 data/reikosfarming/loot_table/blocks/dark_oak_window_box.json
 9f99b5da4d3b55ec77eca843971e99ec8ee2e924 data/reikosfarming/loot_table/blocks/delphinium_crop.json
+424b4d679f52d421cc1380031ca60838d6403340 data/reikosfarming/loot_table/blocks/dovecote.json
 cf83fb7ccf38ca75776a457af1f31f1035f284a1 data/reikosfarming/loot_table/blocks/down_pillow.json
 ba8a7cb27e50561a5085be16e1e28e3dcd7ab103 data/reikosfarming/loot_table/blocks/drinkware.json
 8f831e870ebf98898728277870621633c8a18b4d data/reikosfarming/loot_table/blocks/drip_line.json
@@ -278,6 +279,7 @@ f813a76c98349bd37e2561549abd2b2bf3c5fd95 data/reikosfarming/loot_table/blocks/qu
 aced0c9ee980932d07977527ace7462995f53efa data/reikosfarming/loot_table/blocks/rain_collector.json
 93d8067a89f02abbb4bd8c0cff5e12828dbfad0f data/reikosfarming/loot_table/blocks/red_mushroom_crop.json
 0e32da64a4c27c1a868afe3349986e35244708c8 data/reikosfarming/loot_table/blocks/red_potato_crop.json
+c9e3987703c47c7b6cb46005443f72e6339d40e0 data/reikosfarming/loot_table/blocks/release_pen.json
 e6f9de8f1be0bc8b148169c5730858af376dc6c0 data/reikosfarming/loot_table/blocks/rice_crop.json
 c69ada9d2850f91b0da560d416ee3a8373e2a45b data/reikosfarming/loot_table/blocks/rope.json
 7d0cd134c185efa2084942dca73d084fe0f23a67 data/reikosfarming/loot_table/blocks/rosemary_crop.json
@@ -395,7 +397,10 @@ ada504bb69c4433a4bf5b03b8384c53e1561f5d4 data/reikosfarming/loot_table/entities/
 c1391b7b88e288e938312bced0aeb13a25acc231 data/reikosfarming/loot_table/entities/mini_pig.json
 b3436208813b79661d1f728de2a46941bea93475 data/reikosfarming/loot_table/entities/mouse.json
 a0a7b9d3bfce93007e0fb18e3a738618c9ef3ea7 data/reikosfarming/loot_table/entities/ostrich.json
+a6f3944c25011d92d9fb9a62e8b0f1124616a7c0 data/reikosfarming/loot_table/entities/partridge.json
 050df8e4500859f0f69aa7af9a5a4304be46b459 data/reikosfarming/loot_table/entities/peafowl.json
+8d5d0be72a5b0ce6642d3d489827151cf0e56ce3 data/reikosfarming/loot_table/entities/pheasant.json
+b1d5ee4a3057095a32a1d513cb8b43685077affb data/reikosfarming/loot_table/entities/pigeon.json
 60ab90db6f2401ef6e45804c64b613b1b7d80878 data/reikosfarming/loot_table/entities/quail.json
 e3fd08ae612c8b5ead418f406b5380680222dd5c data/reikosfarming/loot_table/entities/reindeer.json
 1381c2e1305fc2ed5ffb8855301b3e3a6c42cf98 data/reikosfarming/loot_table/entities/trout.json
