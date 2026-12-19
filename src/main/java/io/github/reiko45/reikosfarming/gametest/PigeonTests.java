@@ -109,8 +109,9 @@ public final class PigeonTests {
         helper.assertTrue(dovecote.guanoCount() >= 1, "it left its guano after a night in, " + dovecote.guanoCount());
         helper.assertBlockProperty(DOVECOTE, DovecoteBlock.OCCUPIED, false);
 
-        // Nights in: now and then an egg too.
+        // Nights in: now and then an egg too. (That first night may have laid one already, so start from empty nests.)
         PigeonEntity again = out.get(0);
+        dovecote.setEggs(0);
         int eggs = 0;
         for (int night = 0; night < 40; night++) {
             eggs += dovecote.roosted(again, level.random);
