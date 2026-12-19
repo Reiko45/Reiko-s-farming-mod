@@ -514,6 +514,8 @@ public class MuskOxEntity extends Animal {
     private final class RingUpGoal extends Goal {
         /** Within this of its spot, it stands. */
         private static final double CLOSE_ENOUGH = 0.6;
+        /** Within this of its spot, it steps straight there instead of finding a path. */
+        private static final double STEP_IN = 2.0;
         @Nullable
         private Vec3 spot;
         private int replan;
@@ -551,9 +553,16 @@ public class MuskOxEntity extends Animal {
             }
             double dx = spot.x - getX();
             double dz = spot.z - getZ();
-            if (dx * dx + dz * dz > CLOSE_ENOUGH * CLOSE_ENOUGH) {
-                if (replan == 10 || getNavigation().isDone()) {
-                    getNavigation().moveTo(spot.x, spot.y, spot.z, 1.3);
+            double away = dx * dx + dz * dz;
+            if (away > CLOSE_ENOUGH * CLOSE_ENOUGH) {
+                if (away > STEP_IN * STEP_IN) {
+                    if (replan == 10 || getNavigation().isDone()) {
+                        getNavigation().moveTo(spot.x, spot.y, spot.z, 1.3);
+                    }
+                } else {
+                    // Close by: it shuffles straight to the very spot (a path would only reach the middle of its block).
+                    getNavigation().stop();
+                    getMoveControl().setWantedPosition(spot.x, spot.y, spot.z, 0.8);
                 }
                 return;
             }

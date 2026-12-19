@@ -168,12 +168,13 @@ public final class MuskOxTests {
             return;
         }
         List<MuskOxEntity> grown = new ArrayList<>();
-        for (BlockPos pos : List.of(new BlockPos(0, 1, 0), new BlockPos(4, 1, 0), new BlockPos(0, 1, 4))) {
+        for (BlockPos pos : List.of(new BlockPos(1, 1, 1), new BlockPos(3, 1, 1), new BlockPos(1, 1, 3))) {
             grown.add(helper.spawn(MuskOxen.ENTITY.get(), pos));
         }
         MuskOxEntity calf = helper.spawn(MuskOxen.ENTITY.get(), ANIMAL);
         calf.setAge(-24000);
-        IronGolem golem = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(4, 1, 4));
+        // The one that hurts them stands off outside the ring, so it isn't in the way of a place in it.
+        IronGolem golem = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(2, 1, 9));
         // Hurt a little after they're spawned (a hurt in a mob's first tick has the same timestamp its goals start from).
         helper.runAfterDelay(10, () -> grown.get(0).hurt(helper.getLevel().damageSources().mobAttack(golem), 1.0F));
         helper.succeedWhen(() -> {
