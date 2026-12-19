@@ -67,6 +67,8 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // Alpacas graze the high grassland, as they do the Andes: meadows, windswept hills and savanna plateaus.
         tag(io.github.reiko45.reikosfarming.alpaca.Alpacas.SPAWNS_IN).add(Biomes.MEADOW, Biomes.WINDSWEPT_HILLS,
                 Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.SAVANNA_PLATEAU);
+        // Musk oxen graze the frozen tundra: the snowy plains, the ice spikes and the edges of the snowy taiga.
+        tag(io.github.reiko45.reikosfarming.muskox.MuskOxen.SPAWNS_IN).add(Biomes.SNOWY_PLAINS, Biomes.ICE_SPIKES, Biomes.SNOWY_TAIGA);
         // Shellfish grow in salt water: the sea, beaches and shores, and mangroves. Oysters like it warm, mussels cold.
         tag(io.github.reiko45.reikosfarming.shellfish.Shellfish.SALT_WATER).addTag(BiomeTags.IS_OCEAN).addTag(BiomeTags.IS_BEACH)
                 .add(Biomes.MANGROVE_SWAMP, Biomes.STONY_SHORE);

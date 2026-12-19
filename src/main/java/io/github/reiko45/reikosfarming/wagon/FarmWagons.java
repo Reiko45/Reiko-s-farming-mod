@@ -69,8 +69,14 @@ public final class FarmWagons {
         }
     }
 
-    /** Hitches the wagon in {@code stack} to {@code animal}, if it isn't pulling one already. */
+    /** Hitches the wagon in {@code stack} to {@code animal}, if it can pull one and isn't pulling one already. */
     public static boolean hitch(Mob animal, Player player, ItemStack stack) {
+        if (!FarmWagonEntity.canPull(animal)) {
+            Component untrained = io.github.reiko45.reikosfarming.ox.Oxen.whyNot(animal); // an ox that isn't trained to pull yet
+            player.displayClientMessage(untrained != null ? untrained
+                    : Component.translatable("wagon.reikosfarming.not_a_puller", animal.getName()), true);
+            return false;
+        }
         FarmWagonEntity already = FarmWagonEntity.of(animal);
         if (already != null) {
             player.displayClientMessage(Component.translatable("wagon.reikosfarming.already", animal.getName()), true);

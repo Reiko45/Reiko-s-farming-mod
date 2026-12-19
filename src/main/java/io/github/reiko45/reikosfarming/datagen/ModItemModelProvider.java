@@ -303,13 +303,14 @@ public final class ModItemModelProvider extends ItemModelProvider {
                     .texture("layer1", modLoc("item/" + kind.getSerializedName() + "_overlay"));
         }
         // Yarn (tinted its colour on layer 0), the Knitting Needles held like a tool, and the knitted clothes: tinted their
-        // colour on layer 0, with a texture for each yarn they can be knitted from (reikosfarming:yarn 0.375 alpaca, 0.5 llama,
-        // 0.625 bison, 0.75 yak, 0.875 camel, 0.9375 mohair, 1 silk).
+        // colour on layer 0, with a texture for each yarn they can be knitted from (reikosfarming:yarn 0.25 qiviut, 0.375 alpaca,
+        // 0.5 llama, 0.625 bison, 0.75 yak, 0.875 camel, 0.9375 mohair, 1 silk).
         Knitting.YARNS.forEach(item -> basicItem(item.get()));
         handheldItem(Knitting.KNITTING_NEEDLES.get());
         for (var piece : Knitting.CLOTHES) {
             String name = piece.getId().getPath();
             var model = basicItem(piece.get());
+            model.override().predicate(ReikosFarming.id("yarn"), 0.25F).model(flat(name + "_qiviut")).end();
             model.override().predicate(ReikosFarming.id("yarn"), 0.375F).model(flat(name + "_alpaca")).end();
             model.override().predicate(ReikosFarming.id("yarn"), 0.5F).model(flat(name + "_llama")).end();
             model.override().predicate(ReikosFarming.id("yarn"), 0.625F).model(flat(name + "_bison")).end();

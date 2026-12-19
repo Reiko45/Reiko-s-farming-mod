@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-18T03:29:26.775833941	Tags for minecraft:worldgen/biome mod id reikosfarming
+// 1.21.1	2026-12-19T01:35:05.7580809	Tags for minecraft:worldgen/biome mod id reikosfarming
 be64e3aba8c1911b84377956aefb659613be4f6b data/reikosfarming/tags/worldgen/biome/acidic_soil_biomes.json
 5b9802adc739b1848a48ad480d17f9d7104579a9 data/reikosfarming/tags/worldgen/biome/alkaline_soil_biomes.json
 b98e0629f3453eda3cd9e50acdbe6a2577d6c170 data/reikosfarming/tags/worldgen/biome/cold_seas.json
@@ -37,6 +37,7 @@ ffc28d20587312cc9d128740ef6efcfbd2c0e109 data/reikosfarming/tags/worldgen/biome/
 11bdfa4d6093458573d0483a5294670b6a66910b data/reikosfarming/tags/worldgen/biome/spawns_geese.json
 562853abe345ceeddc3931331c8cdb3aa0fbe085 data/reikosfarming/tags/worldgen/biome/spawns_guinea_fowl.json
 6c39937729019e8dbb943864b6593cd9f336902f data/reikosfarming/tags/worldgen/biome/spawns_mini_animals.json
+efd7ed41f6a3214bf9c5d799996767b09a3ca4c7 data/reikosfarming/tags/worldgen/biome/spawns_musk_oxen.json
 5d9519f191f21af13ae367c9c51f6bcff58c9fb3 data/reikosfarming/tags/worldgen/biome/spawns_ostriches.json
 7a6207cbf7b61e7823ff557ca7e8e46deca64eab data/reikosfarming/tags/worldgen/biome/spawns_peafowl.json
 d260899f6f219ae5b8c7e22f65812c3340e2ece9 data/reikosfarming/tags/worldgen/biome/spawns_quail.json
