@@ -328,6 +328,7 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(io.github.reiko45.reikosfarming.yak.Yaks.YAK_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
                 .add(io.github.reiko45.reikosfarming.reindeer.Reindeer.REINDEER_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
                 .add(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
+                .add(io.github.reiko45.reikosfarming.dairysheep.DairySheep.SHEEP_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
                 // Shubat, camel milk fermented in the crock, is about as strong as kvass.
                 .add(io.github.reiko45.reikosfarming.camel.Camels.SHUBAT.getId(), new Drinks.Alcohol(1), false);
         // How warm clothes keep you against the cold: a Knit Cap, Scarf or Socks 1, a Sweater 2 (and 1 more for each knitted from
@@ -442,6 +443,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.CHEESE_IRON.get(), 40);
         // Hams and sausages from the curing cellar: a whole prosciutto, two days in the making, fetches the most.
         CuringData.marketValues(item);
+        // Sheep's milk cheeses: Pecorino Wheels, Fresh Feta and Roquefort.
+        ZebuSheepData.marketValues(item);
         // Thread, cloth and what's made from it.
         item.accept(Items.STRING, 2);
         item.accept(io.github.reiko45.reikosfarming.silk.Sericulture.SILK_THREAD.get(), 15);

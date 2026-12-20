@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0,pierced=false": {
+      "model": "reikosfarming:block/fresh_roquefort_stage0"
+    },
+    "age=0,pierced=true": {
+      "model": "reikosfarming:block/fresh_roquefort_stage0_pierced"
+    },
+    "age=1,pierced=false": {
+      "model": "reikosfarming:block/fresh_roquefort_stage1"
+    },
+    "age=1,pierced=true": {
+      "model": "reikosfarming:block/fresh_roquefort_stage1_pierced"
+    },
+    "age=2,pierced=false": {
+      "model": "reikosfarming:block/fresh_roquefort_stage2"
+    },
+    "age=2,pierced=true": {
+      "model": "reikosfarming:block/fresh_roquefort_stage2_pierced"
+    },
+    "age=3,pierced=false": {
+      "model": "reikosfarming:block/fresh_roquefort_stage3"
+    },
+    "age=3,pierced=true": {
+      "model": "reikosfarming:block/fresh_roquefort_stage3_pierced"
+    }
+  }
+}

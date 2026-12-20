@@ -591,6 +591,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         PigFarmData.models(this);
         BeefData.models(this);
         OxMuskOxData.models(this);
+        ZebuSheepData.models(this);
         AugerConveyorData.models(this);
         BaleWrappingData.models(this);
         VetData.models(this);
@@ -1070,6 +1071,9 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         cheeseWheels(Dairy.CHEESE_WHEEL.get(), Dairy.AGED_CHEESE_WHEEL.get(), "cheese_wheel");
         // Goat cheese: a chalk-white wheel that ages under a grey, bloomy rind.
         cheeseWheels(Dairy.GOAT_CHEESE_WHEEL.get(), Dairy.AGED_GOAT_CHEESE_WHEEL.get(), "goat_cheese_wheel");
+        // Pecorino: a straw-white wheel with a basket-marked rind, that ages hard under a dark, oiled one.
+        cheeseWheels(io.github.reiko45.reikosfarming.dairysheep.DairySheep.PECORINO_WHEEL.get(),
+                io.github.reiko45.reikosfarming.dairysheep.DairySheep.AGED_PECORINO_WHEEL.get(), "pecorino_wheel");
     }
 
     /** A fresh wheel ({@code <name>}, waxed or not) and its aged wheel ({@code aged_<name>}, whole or cut). */

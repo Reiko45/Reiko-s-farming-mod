@@ -36,6 +36,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.LevelReader;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -69,11 +70,19 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       only beef that grades A5, and calm (a crowded feedlot never upsets it). Highland: a shaggy, long-horned hardy cow that
  *       finishes further on grass alone, as a Hereford does. Charolais: a big, heavy white cow, with more health and the most
  *       beef. Limousin: a lean, golden cow with more beef, that finishes half as fast again on Finishing Ration.</li>
+ *   <li><b>Zebu and Watusi.</b> Cattle of hot lands, at home in deserts and savannas where other cows suffer in the sun
+ *       ({@link io.github.reiko45.reikosfarming.zebu.HeatStress}), though they feel the cold; cows that spawn somewhere hot are of
+ *       these breeds, and cows anywhere else never are. The humped zebu shrug off ticks. Brahman: a big grey zebu, with more health
+ *       and more beef. Gir: a red dairy zebu, her milk a quality step richer. Nelore: a white zebu, hardy, that finishes further on
+ *       grass alone. Ankole-Watusi: enormous horns that cool it, and it gets by on little, getting hungry half as fast.</li>
  *   <li><b>Chickens.</b> Leghorn: lays half again as often. Araucana: lays Blue Eggs, and is hardy (a quarter as likely to
  *       fall sick). Marans: lays dark Brown Eggs, which villagers pay the most for. Orpington: more meat and a feather, and
  *       calm (crowding never upsets it).</li>
  *   <li><b>Sheep.</b> Merino: one more wool every shearing, and it grows back twice as fast on pasture. Suffolk: more
  *       mutton, and lambs grow up twice as fast. Jacob: its spotted fleece shears into brown wool as well as white.</li>
+ *   <li><b>Dairy sheep.</b> The only sheep a bucket milks ({@link io.github.reiko45.reikosfarming.dairysheep.SheepMilking}).
+ *       East Friesian: her milk comes back in half the time. Lacaune: her milk is a quality step richer. Awassi: a hardy,
+ *       fat-tailed desert sheep, happiest in the heat.</li>
  *   <li><b>Pigs.</b> Berkshire: more pork. Tamworth: a hardy forager, filling up twice as fast grazing and a quarter as likely
  *       to fall sick. Large White: a piglet more in every litter ({@link io.github.reiko45.reikosfarming.pigfarm.Litters}).
  *       Old Spot: piglets grow up twice as fast, and calm.</li>
@@ -153,6 +162,8 @@ public final class Breeds {
     public static final double BIKANERI_HEALTH = 8.0;
     /** How much more health a big Charolais has, in half hearts. */
     public static final double CHAROLAIS_HEALTH = 6.0;
+    /** How much more health a big Brahman has, in half hearts. */
+    public static final double BRAHMAN_HEALTH = 6.0;
     /** How much bigger a Charolais is than other cows, as a share of its size. */
     public static final double CHAROLAIS_SIZE = 0.1;
     /** How many times the usual finish a Limousin puts on from a Feed Bunk's ration. */
@@ -322,6 +333,7 @@ public final class Breeds {
             case BIKANERI -> BIKANERI_HEALTH;
             case RED_NECKED -> RED_NECKED_HEALTH;
             case CHAROLAIS -> CHAROLAIS_HEALTH;
+            case BRAHMAN -> BRAHMAN_HEALTH;
             default -> 0.0;
         };
     }
@@ -346,6 +358,33 @@ public final class Breeds {
             return AnimalBreed.COMMON;
         }
         List<AnimalBreed> breeds = kind.breeds();
+        return breeds.get(random.nextInt(breeds.size()));
+    }
+
+    /**
+     * A breed for {@code animal}, newly spawned where it stands: as {@link #roll}, but a cow somewhere hot (a savanna, say) is
+     * of a breed at home in the heat (a zebu or an Ankole-Watusi) and a cow anywhere else of one of the others.
+     */
+    public static AnimalBreed rollFor(Animal animal, LevelReader level) {
+        AnimalBreed.Kind kind = AnimalBreed.Kind.of(animal);
+        if (kind == null) {
+            return AnimalBreed.COMMON;
+        }
+        if (kind != AnimalBreed.Kind.COW) {
+            return roll(kind, animal.getRandom());
+        }
+        // The spawn's own level: while the world is being generated, that's the region being generated, not the server level.
+        return rollCow(io.github.reiko45.reikosfarming.yak.Yaks.climate(level, animal.blockPosition())
+                == io.github.reiko45.reikosfarming.yak.Yaks.Climate.HOT, animal.getRandom());
+    }
+
+    /** A breed for a newly spawned cow: one of the breeds at home in the heat if it's {@code hot} there, else one of the others. */
+    public static AnimalBreed rollCow(boolean hot, RandomSource random) {
+        double chance = Config.SPEC.isLoaded() ? Config.BREED_CHANCE.get() : Config.BREED_CHANCE.getDefault();
+        if (random.nextDouble() >= chance) {
+            return AnimalBreed.COMMON;
+        }
+        List<AnimalBreed> breeds = AnimalBreed.Kind.COW.breeds().stream().filter(breed -> heatTolerant(breed) == hot).toList();
         return breeds.get(random.nextInt(breeds.size()));
     }
 
@@ -381,9 +420,8 @@ public final class Breeds {
         if (type == MobSpawnType.BREEDING || type == MobSpawnType.CONVERSION || !(event.getEntity() instanceof Animal animal)) {
             return; // (Incubator chicks hatch as BREEDING: their egg decides.)
         }
-        AnimalBreed.Kind kind = AnimalBreed.Kind.of(animal);
-        if (kind != null) {
-            setBreed(animal, roll(kind, animal.getRandom()));
+        if (AnimalBreed.Kind.of(animal) != null) {
+            setBreed(animal, rollFor(animal, event.getLevel()));
         }
     }
 
@@ -403,7 +441,7 @@ public final class Breeds {
         }
         AnimalBreed.Kind kind = AnimalBreed.Kind.of(animal);
         if (kind != null) {
-            setBreed(animal, event.loadedFromDisk() ? roll(kind, animal.getRandom()) : AnimalBreed.COMMON);
+            setBreed(animal, event.loadedFromDisk() ? rollFor(animal, event.getLevel()) : AnimalBreed.COMMON);
         }
     }
 
@@ -494,22 +532,22 @@ public final class Breeds {
 
     /**
      * Whether {@code animal}'s milk is a quality step richer than its mood alone would make it: a Jersey's, a Nubian's, a
-     * Mediterranean buffalo's or a Maiwa yak's.
+     * Mediterranean buffalo's, a Maiwa yak's, a Gir's or a Lacaune ewe's.
      */
     public static boolean richMilk(Animal animal) {
         return switch (breed(animal)) {
-            case JERSEY, NUBIAN, MEDITERRANEAN, MAIWA -> true;
+            case JERSEY, NUBIAN, MEDITERRANEAN, MAIWA, GIR, LACAUNE -> true;
             default -> false;
         };
     }
 
     /**
-     * Ticks a cow (or buffalo, or yak) rests after a Milking Machine milks her, or a goat's or camel's milk takes to come back,
-     * from the usual {@code ticks}: half as long for a Holstein, a Saanen, a Murrah or a Majaheem.
+     * Ticks a cow (or buffalo, or yak) rests after a Milking Machine milks her, or a goat's, camel's or dairy sheep's milk takes to
+     * come back, from the usual {@code ticks}: half as long for a Holstein, a Saanen, a Murrah, a Majaheem or an East Friesian.
      */
     public static int milkRestTime(Animal animal, int ticks) {
         return switch (breed(animal)) {
-            case HOLSTEIN, SAANEN, MURRAH, MAJAHEEM -> (int) (ticks * HOLSTEIN_REST);
+            case HOLSTEIN, SAANEN, MURRAH, MAJAHEEM, EAST_FRIESIAN -> (int) (ticks * HOLSTEIN_REST);
             default -> ticks;
         };
     }
@@ -527,13 +565,12 @@ public final class Breeds {
 
     /**
      * How many times the usual chance an unhappy animal has of falling sick: a quarter for a hardy Araucana, Tamworth, Fjord,
-     * Paco-Vicuña, Bikaneri, Black Spanish, Pomeranian, Bobwhite, Spalding or
-     * Highland.
+     * Paco-Vicuña, Bikaneri, Black Spanish, Pomeranian, Bobwhite, Spalding, Highland, Nelore or Awassi.
      */
     public static double sickness(Animal animal) {
         return switch (breed(animal)) {
-            case ARAUCANA, TAMWORTH, FJORD, PACO_VICUNA, BIKANERI, BLACK_SPANISH, POMERANIAN, BOBWHITE, SPALDING, HIGHLAND
-                    -> HARDY_SICKNESS;
+            case ARAUCANA, TAMWORTH, FJORD, PACO_VICUNA, BIKANERI, BLACK_SPANISH, POMERANIAN, BOBWHITE, SPALDING, HIGHLAND, NELORE,
+                    AWASSI -> HARDY_SICKNESS;
             default -> 1.0;
         };
     }
@@ -562,14 +599,14 @@ public final class Breeds {
     }
 
     /**
-     * How much meat a grown {@code breed} gives besides the usual: 1 to 3 from a Charolais, 1 or 2 from Angus, Limousin, Suffolk,
-     * Berkshire, Jafarabadi, Jiulong, Broad Breasted White, Toulouse and French guinea fowl, 1 from Hereford, Highland, Orpington,
-     * Pekin and Jumbo quail.
+     * How much meat a grown {@code breed} gives besides the usual: 1 to 3 from a Charolais, 1 or 2 from Angus, Limousin, Brahman,
+     * Suffolk, Berkshire, Jafarabadi, Jiulong, Broad Breasted White, Toulouse and French guinea fowl, 1 from Hereford, Highland,
+     * Orpington, Pekin and Jumbo quail.
      */
     public static int extraMeat(AnimalBreed breed, RandomSource random) {
         return switch (breed) {
             case CHAROLAIS -> 1 + random.nextInt(3);
-            case ANGUS, LIMOUSIN, SUFFOLK, BERKSHIRE, JAFARABADI, JIULONG, BROAD_BREASTED_WHITE, TOULOUSE, FRENCH -> 1 + random.nextInt(2);
+            case ANGUS, LIMOUSIN, BRAHMAN, SUFFOLK, BERKSHIRE, JAFARABADI, JIULONG, BROAD_BREASTED_WHITE, TOULOUSE, FRENCH -> 1 + random.nextInt(2);
             case HEREFORD, HIGHLAND, ORPINGTON, PEKIN, JUMBO -> 1;
             default -> 0;
         };
@@ -588,10 +625,10 @@ public final class Breeds {
         };
     }
 
-    /** Whether {@code animal} finishes further on grass alone than other cattle: a Highland or a Hereford. */
+    /** Whether {@code animal} finishes further on grass alone than other cattle: a Highland, a Hereford or a Nelore. */
     public static boolean finishesOnGrass(Animal animal) {
         AnimalBreed breed = breed(animal);
-        return breed == AnimalBreed.HIGHLAND || breed == AnimalBreed.HEREFORD;
+        return breed == AnimalBreed.HIGHLAND || breed == AnimalBreed.HEREFORD || breed == AnimalBreed.NELORE;
     }
 
     /** How many times the usual finish {@code animal} puts on from a Feed Bunk's ration: half as much again for a Limousin. */
@@ -599,9 +636,48 @@ public final class Breeds {
         return is(animal, AnimalBreed.LIMOUSIN) ? LIMOUSIN_FINISH : 1.0;
     }
 
-    /** How many times as hungry as usual {@code animal} gets: half for a thrifty Fjord. */
+    /** How many times as hungry as usual {@code animal} gets: half for a thrifty Fjord or Ankole-Watusi. */
     public static float appetite(Animal animal) {
-        return is(animal, AnimalBreed.FJORD) ? FJORD_APPETITE : 1.0F;
+        AnimalBreed breed = breed(animal);
+        return breed == AnimalBreed.FJORD || breed == AnimalBreed.ANKOLE_WATUSI ? FJORD_APPETITE : 1.0F;
+    }
+
+    /**
+     * Whether animals of {@code breed} are at home in the heat ({@link io.github.reiko45.reikosfarming.zebu.HeatStress}): the zebu
+     * (Brahman, Gir, Nelore), the Ankole-Watusi and the Awassi sheep.
+     */
+    public static boolean heatTolerant(AnimalBreed breed) {
+        return switch (breed) {
+            case BRAHMAN, GIR, NELORE, ANKOLE_WATUSI, AWASSI -> true;
+            default -> false;
+        };
+    }
+
+    /** Whether {@code animal} is at home in the heat (see {@link #heatTolerant(AnimalBreed)}). */
+    public static boolean heatTolerant(Animal animal) {
+        return heatTolerant(breed(animal));
+    }
+
+    /** Whether {@code animal} is a cow of the hot lands that feels the cold: a zebu or an Ankole-Watusi. */
+    public static boolean feelsTheCold(Animal animal) {
+        AnimalBreed breed = breed(animal);
+        return breed.kind() == AnimalBreed.Kind.COW && heatTolerant(breed);
+    }
+
+    /** Whether {@code animal} shrugs off ticks, which never take hold on it: a zebu (Brahman, Gir or Nelore). */
+    public static boolean shrugsOffTicks(Animal animal) {
+        return switch (breed(animal)) {
+            case BRAHMAN, GIR, NELORE -> true;
+            default -> false;
+        };
+    }
+
+    /** Whether sheep of {@code breed} are dairy sheep, the only ones that give milk: East Friesian, Lacaune and Awassi. */
+    public static boolean isDairySheep(AnimalBreed breed) {
+        return switch (breed) {
+            case EAST_FRIESIAN, LACAUNE, AWASSI -> true;
+            default -> false;
+        };
     }
 
     /**

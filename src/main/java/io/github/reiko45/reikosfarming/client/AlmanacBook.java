@@ -452,6 +452,10 @@ public final class AlmanacBook {
         // Elk and moose right after the fallow deer, the other deer of the woods; ferrets right after barn owls, the other mousers.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fallow_deer")) + 1, Component.translatable(KEY + "tools.elk_moose"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.barn_owls")) + 1, Component.translatable(KEY + "tools.ferrets"));
+        // Zebu and Watusi cattle right after beef cattle, the other cattle breeds; dairy sheep right after the soft cheeses, which
+        // their Roquefort joins.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.beef_cattle")) + 1, Component.translatable(KEY + "tools.zebu_cattle"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.soft_cheeses")) + 1, Component.translatable(KEY + "tools.dairy_sheep"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

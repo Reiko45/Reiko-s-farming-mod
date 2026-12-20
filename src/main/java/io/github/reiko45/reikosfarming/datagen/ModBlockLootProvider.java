@@ -497,6 +497,9 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
     private void cheeseWheels() {
         cheeseWheels(Dairy.CHEESE_WHEEL.get(), Dairy.AGED_CHEESE_WHEEL.get(), Dairy.AGED_CHEESE.get());
         cheeseWheels(Dairy.GOAT_CHEESE_WHEEL.get(), Dairy.AGED_GOAT_CHEESE_WHEEL.get(), Dairy.GOAT_CHEESE.get());
+        cheeseWheels(io.github.reiko45.reikosfarming.dairysheep.DairySheep.PECORINO_WHEEL.get(),
+                io.github.reiko45.reikosfarming.dairysheep.DairySheep.AGED_PECORINO_WHEEL.get(),
+                io.github.reiko45.reikosfarming.dairysheep.DairySheep.PECORINO.get());
     }
 
     private void cheeseWheels(Block fresh, Block aged, Item slice) {

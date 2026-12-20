@@ -167,6 +167,12 @@
     "reikosfarming:mashed_potatoes",
     "reikosfarming:potato_salad",
     "reikosfarming:roast_potatoes",
-    "reikosfarming:potato_chips"
+    "reikosfarming:potato_chips",
+    "reikosfarming:sheep_milk_curds",
+    "reikosfarming:feta",
+    "reikosfarming:pecorino",
+    "reikosfarming:roquefort",
+    "reikosfarming:greek_salad",
+    "reikosfarming:cacio_e_pepe"
   ]
 }

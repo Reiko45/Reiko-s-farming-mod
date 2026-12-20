@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:sheep_milk_curds"
+    },
+    {
+      "item": "reikosfarming:sheep_milk_curds"
+    },
+    {
+      "tag": "c:salt"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:fresh_feta"
+  }
+}

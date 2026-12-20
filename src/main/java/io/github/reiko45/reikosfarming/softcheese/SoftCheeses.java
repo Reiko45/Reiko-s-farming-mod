@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.softcheese;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.List;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.npc.VillagerProfession;
@@ -11,6 +12,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -38,6 +40,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *   <li>Fresh cheeses ripen in the dark ({@link SoftCheeseBlock}); a blue one has to be pierced with a Cheese Iron partway for
  *       the blue to spread. Ripe, they're cut into wedges ({@link RipeSoftCheeseBlock}). A whole Camembert bakes in a furnace,
  *       smoker or over a campfire into a gooey Baked Camembert, and wedges of all three make a Cheese Board with bread.</li>
+ *   <li>Sheep's Milk Curds (from a kettle of sheep milk, see {@link io.github.reiko45.reikosfarming.dairysheep.DairySheep}) and
+ *       Blue Mold make a Fresh Roquefort, which ripens only in a cave: on natural stone, somewhere dark.</li>
  * </ul>
  */
 public final class SoftCheeses {
@@ -63,6 +67,8 @@ public final class SoftCheeses {
     public static final DeferredItem<Item> BRIE = food("brie", 4, 0.6F);
     public static final DeferredItem<Item> CAMEMBERT = food("camembert", 4, 0.6F);
     public static final DeferredItem<Item> BLUE_CHEESE = food("blue_cheese", 4, 0.8F);
+    /** Sheep's milk blue cheese, ripened in a cave: the sharpest and richest of the blues. */
+    public static final DeferredItem<Item> ROQUEFORT = food("roquefort", 4, 0.9F);
     /** A whole Camembert baked till it runs. */
     public static final DeferredItem<Item> BAKED_CAMEMBERT = food("baked_camembert", 8, 0.8F);
     /** Wedges of all three and bread, to share. */
@@ -79,6 +85,9 @@ public final class SoftCheeses {
     public static final DeferredBlock<RipeSoftCheeseBlock> BLUE_CHEESE_WHEEL = ModRegistries.BLOCKS.register("blue_cheese_wheel",
             () -> new RipeSoftCheeseBlock(cheeseProperties(MapColor.TERRACOTTA_WHITE), () -> BLUE_CHEESE.get(), CheeseShape.BLUE));
     public static final DeferredItem<BlockItem> BLUE_CHEESE_WHEEL_ITEM = blockItem(BLUE_CHEESE_WHEEL);
+    public static final DeferredBlock<RipeSoftCheeseBlock> ROQUEFORT_WHEEL = ModRegistries.BLOCKS.register("roquefort_wheel",
+            () -> new RipeSoftCheeseBlock(cheeseProperties(MapColor.TERRACOTTA_WHITE), () -> ROQUEFORT.get(), CheeseShape.BLUE));
+    public static final DeferredItem<BlockItem> ROQUEFORT_WHEEL_ITEM = blockItem(ROQUEFORT_WHEEL);
 
     // --- Fresh cheeses, ripening
 
@@ -91,6 +100,10 @@ public final class SoftCheeses {
     public static final DeferredBlock<SoftCheeseBlock> FRESH_BLUE_CHEESE = ModRegistries.BLOCKS.register("fresh_blue_cheese",
             () -> new SoftCheeseBlock(cheeseProperties(MapColor.TERRACOTTA_WHITE), () -> BLUE_CHEESE_WHEEL.get(), CheeseShape.BLUE, true));
     public static final DeferredItem<BlockItem> FRESH_BLUE_CHEESE_ITEM = blockItem(FRESH_BLUE_CHEESE);
+    /** Two Sheep's Milk Curds and Blue Mold: a blue cheese that ripens only in a cave. */
+    public static final DeferredBlock<SoftCheeseBlock> FRESH_ROQUEFORT = ModRegistries.BLOCKS.register("fresh_roquefort",
+            () -> new SoftCheeseBlock(cheeseProperties(MapColor.TERRACOTTA_WHITE), () -> ROQUEFORT_WHEEL.get(), CheeseShape.BLUE, true, true));
+    public static final DeferredItem<BlockItem> FRESH_ROQUEFORT_ITEM = blockItem(FRESH_ROQUEFORT);
 
     // --- The Mold Jar
 
@@ -115,15 +128,18 @@ public final class SoftCheeses {
     public static final TagKey<Item> QUICK_MOLDING_BREADS = ItemTags.create(ReikosFarming.id("quick_molding_breads"));
     /** What makes a Mold Jar's bread grow white mold: White Mold, and wedges of Brie and Camembert with their rind. */
     public static final TagKey<Item> WHITE_MOLD_STARTERS = ItemTags.create(ReikosFarming.id("white_mold_starters"));
+    /** The natural stone a cave is made of, which a Roquefort has to sit on to ripen. */
+    public static final TagKey<Block> CAVE_STONES = BlockTags.create(ReikosFarming.id("cheese_cave_stones"));
 
     /** Everything, in the creative tab right after the goat cheese. */
     public static final List<DeferredItem<? extends Item>> GOODS = List.of(CHEESE_CURDS, MOLD_JAR_ITEM, BLUE_MOLD, WHITE_MOLD,
             CHEESE_IRON, FRESH_BRIE_ITEM, BRIE_WHEEL_ITEM, BRIE, FRESH_CAMEMBERT_ITEM, WHOLE_CAMEMBERT_ITEM, CAMEMBERT,
-            BAKED_CAMEMBERT, FRESH_BLUE_CHEESE_ITEM, BLUE_CHEESE_WHEEL_ITEM, BLUE_CHEESE, CHEESE_BOARD);
+            BAKED_CAMEMBERT, FRESH_BLUE_CHEESE_ITEM, BLUE_CHEESE_WHEEL_ITEM, BLUE_CHEESE, FRESH_ROQUEFORT_ITEM, ROQUEFORT_WHEEL_ITEM, ROQUEFORT,
+            CHEESE_BOARD);
     /** The wedges. */
-    public static final List<DeferredItem<Item>> WEDGES = List.of(BRIE, CAMEMBERT, BLUE_CHEESE);
-    public static final List<DeferredBlock<SoftCheeseBlock>> FRESH = List.of(FRESH_BRIE, FRESH_CAMEMBERT, FRESH_BLUE_CHEESE);
-    public static final List<DeferredBlock<RipeSoftCheeseBlock>> RIPE = List.of(BRIE_WHEEL, WHOLE_CAMEMBERT, BLUE_CHEESE_WHEEL);
+    public static final List<DeferredItem<Item>> WEDGES = List.of(BRIE, CAMEMBERT, BLUE_CHEESE, ROQUEFORT);
+    public static final List<DeferredBlock<SoftCheeseBlock>> FRESH = List.of(FRESH_BRIE, FRESH_CAMEMBERT, FRESH_BLUE_CHEESE, FRESH_ROQUEFORT);
+    public static final List<DeferredBlock<RipeSoftCheeseBlock>> RIPE = List.of(BRIE_WHEEL, WHOLE_CAMEMBERT, BLUE_CHEESE_WHEEL, ROQUEFORT_WHEEL);
 
     private SoftCheeses() {
     }

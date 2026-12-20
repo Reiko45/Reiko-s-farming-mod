@@ -30,9 +30,13 @@ import net.minecraft.world.entity.EntityType;
  * <p>Dairy cows give more milk (Holstein) or richer milk (Jersey); beef cows give more beef and either grow up fast
  * (Angus) or graze well (Hereford). The Wagyu's beef is the most finely marbled of all, the shaggy, long-horned Highland is hardy
  * and finishes on grass, the big white Charolais gives the most beef, and the lean, golden Limousin finishes fast on rations
- * (see {@link io.github.reiko45.reikosfarming.beef.Feedlots}). Hens lay more often (Leghorn) or lay coloured eggs (Araucana's
- * blue, Marans' dark brown); the Orpington is a big, calm table bird. Merino sheep grow more, finer wool, Suffolks are meat
- * sheep, and a Jacob's spotted fleece shears into brown wool as well as white.
+ * (see {@link io.github.reiko45.reikosfarming.beef.Feedlots}). The humped zebu and the great-horned Ankole-Watusi are cattle of hot
+ * lands, which never feel the heat that wears other cows down ({@link io.github.reiko45.reikosfarming.zebu.HeatStress}): the big
+ * grey Brahman gives more beef, the red Gir is a dairy zebu with rich milk, the white Nelore is a hardy grazier that finishes on
+ * grass, and the Watusi gets by on little. Hens lay more often (Leghorn) or lay coloured eggs (Araucana's blue, Marans' dark
+ * brown); the Orpington is a big, calm table bird. Merino sheep grow more, finer wool, Suffolks are meat sheep, and a Jacob's
+ * spotted fleece shears into brown wool as well as white. East Friesian, Lacaune and Awassi are dairy sheep, the only sheep that
+ * give milk ({@link io.github.reiko45.reikosfarming.dairysheep.SheepMilking}).
  *
  * <p>Berkshire pigs give more pork, Tamworths are hardy foragers, Large Whites have big litters and Old Spots are calm,
  * motherly pigs whose piglets grow up fast. Saanen goats give milk more often, Nubians richer milk, Angoras grow Mohair to
@@ -70,6 +74,10 @@ public enum AnimalBreed implements StringRepresentable {
     HIGHLAND(Kind.COW),
     CHAROLAIS(Kind.COW),
     LIMOUSIN(Kind.COW),
+    BRAHMAN(Kind.COW),
+    GIR(Kind.COW),
+    NELORE(Kind.COW),
+    ANKOLE_WATUSI(Kind.COW),
 
     LEGHORN(Kind.CHICKEN),
     ARAUCANA(Kind.CHICKEN),
@@ -79,6 +87,9 @@ public enum AnimalBreed implements StringRepresentable {
     MERINO(Kind.SHEEP),
     SUFFOLK(Kind.SHEEP),
     JACOB(Kind.SHEEP),
+    EAST_FRIESIAN(Kind.SHEEP),
+    LACAUNE(Kind.SHEEP),
+    AWASSI(Kind.SHEEP),
 
     BERKSHIRE(Kind.PIG),
     TAMWORTH(Kind.PIG),

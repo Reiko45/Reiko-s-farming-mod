@@ -10,6 +10,8 @@ import io.github.reiko45.reikosfarming.camel.Camels;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.dairy.GoatMilking;
+import io.github.reiko45.reikosfarming.dairysheep.DairySheep;
+import io.github.reiko45.reikosfarming.dairysheep.SheepMilking;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.yak.YakEntity;
 import io.github.reiko45.reikosfarming.yak.Yaks;
@@ -20,6 +22,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.camel.Camel;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.item.BlockItem;
@@ -81,7 +84,10 @@ public final class MilkingParlor {
             ModRegistries.ATTACHMENT_TYPES.register("cow_milk_back",
                     () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG, time -> time != 0L).build());
 
-    /** The animals a Milking Machine milks: cows, mooshrooms, goats, water buffalo and yaks. Packs can add other mods' cows. */
+    /**
+     * The animals a Milking Machine milks: cows, mooshrooms, goats, water buffalo and yaks (and, without being in it, dairy sheep).
+     * Packs can add other mods' cows.
+     */
     public static final TagKey<EntityType<?>> MILKS = TagKey.create(Registries.ENTITY_TYPE, ReikosFarming.id("milking_machine_milks"));
 
     /** Bottles of milk a bucket's worth fills, and pours from. */
@@ -110,7 +116,7 @@ public final class MilkingParlor {
 
     /** Whether a Milking Machine milks animals of {@code animal}'s kind. */
     public static boolean isMilkable(Animal animal) {
-        return animal.getType().is(MILKS);
+        return animal.getType().is(MILKS) || SheepMilking.isDairy(animal);
     }
 
     /** Whether a Milking Machine could milk {@code animal} now: a grown, healthy one of a kind it milks, with milk to give. */
@@ -126,6 +132,9 @@ public final class MilkingParlor {
         if (animal instanceof Camel camel) {
             return Camels.hasMilk(camel);
         }
+        if (animal instanceof Sheep sheep) {
+            return SheepMilking.hasMilk(sheep);
+        }
         return ticksUntilMilk(animal) <= 0;
     }
 
@@ -137,13 +146,17 @@ public final class MilkingParlor {
         if (animal instanceof Camel camel) {
             return Camels.hasMilk(camel) ? 0L : Camels.ticksUntilMilk(camel);
         }
+        if (animal instanceof Sheep sheep) {
+            return SheepMilking.hasMilk(sheep) ? 0L : SheepMilking.ticksUntilMilk(sheep);
+        }
         long back = animal.getData(COW_MILK_BACK);
         return back == 0L ? 0L : Math.max(0L, back - animal.level().getGameTime());
     }
 
     /** Whether {@code animal} is a cow resting after the machine milked her, which grazing ends. */
     public static boolean isResting(Animal animal) {
-        return !(animal instanceof Goat) && !(animal instanceof Camel) && animal.hasData(COW_MILK_BACK) && ticksUntilMilk(animal) > 0;
+        return !(animal instanceof Goat) && !(animal instanceof Camel) && !(animal instanceof Sheep) && animal.hasData(COW_MILK_BACK)
+                && ticksUntilMilk(animal) > 0;
     }
 
     /**
@@ -157,6 +170,10 @@ public final class MilkingParlor {
         }
         if (animal instanceof Camel camel) {
             Camels.milk(camel);
+            return;
+        }
+        if (animal instanceof Sheep sheep) {
+            SheepMilking.milk(sheep);
             return;
         }
         int rest = Breeds.milkRestTime(animal, Config.COW_MILK_REST_TIME.get());
@@ -180,9 +197,12 @@ public final class MilkingParlor {
         boolean buffalo = animal instanceof WaterBuffaloEntity;
         ItemStack milk;
         if (bottles <= 0) {
-            milk = goat ? new ItemStack(Dairy.GOAT_MILK_BUCKET.get()) : WaterBuffaloes.milkBucketFor(animal);
+            milk = goat ? new ItemStack(Dairy.GOAT_MILK_BUCKET.get())
+                    : animal instanceof Sheep ? new ItemStack(DairySheep.SHEEP_MILK_BUCKET.get())
+                    : WaterBuffaloes.milkBucketFor(animal);
         } else {
             Item bottle = goat ? GOAT_MILK_BOTTLE.get() : buffalo ? WaterBuffaloes.BUFFALO_MILK_BOTTLE.get()
+                    : animal instanceof Sheep ? DairySheep.SHEEP_MILK_BOTTLE.get()
                     : animal instanceof YakEntity ? Yaks.YAK_MILK_BOTTLE.get()
                     : animal instanceof Camel ? Camels.CAMEL_MILK_BOTTLE.get()
                     : animal instanceof io.github.reiko45.reikosfarming.reindeer.ReindeerEntity

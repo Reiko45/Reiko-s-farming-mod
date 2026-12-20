@@ -49,7 +49,7 @@ public final class SoftCheeseTests {
         }
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty")
     public static void kettleCurdsLadleIntoBowlsOfCheeseCurds(GameTestHelper helper) {
         BlockPos kettlePos = new BlockPos(1, 2, 1);
         helper.setBlock(kettlePos.below(), Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, true));
@@ -63,20 +63,23 @@ public final class SoftCheeseTests {
         helper.useBlock(kettlePos, player);
         helper.assertTrue(player.getMainHandItem().is(Items.BOWL), "a bowl doesn't scoop milk before it sets");
 
-        int curdTime = Config.CHEESE_KETTLE_CURD_TIME.get();
-        Config.CHEESE_KETTLE_CURD_TIME.set(20);
-        helper.succeedWhen(() -> {
-            helper.assertTrue(kettle.hasCurds(), "waiting for the curds to set, " + kettle.setPercent() + "%");
-            Config.CHEESE_KETTLE_CURD_TIME.set(curdTime);
-            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOWL));
-            helper.useBlock(kettlePos, player);
-            helper.assertTrue(player.getMainHandItem().is(SoftCheeses.CHEESE_CURDS.get()), "a bowl ladles out Cheese Curds");
-            helper.assertTrue(kettle.hasCurds() && kettle.balls() == 1, "with curds left for one more bowl");
-            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOWL));
-            helper.useBlock(kettlePos, player);
-            helper.assertTrue(player.getMainHandItem().is(SoftCheeses.CHEESE_CURDS.get()), "two buckets of cow's milk, two bowls");
-            helper.assertTrue(!kettle.hasCurds() && kettle.buckets() == 0, "and the kettle is empty again");
-        });
+        // Warm it over the fire tick by tick until it sets, here and now: changing the curd time for the test would hurry along (or,
+        // set back, hold up) the other tests' kettles running beside it.
+        ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(kettlePos);
+        for (int tick = 0; tick <= WaterBuffaloes.curdTime() * 2 && !kettle.hasCurds(); tick++) {
+            CheeseKettleBlockEntity.serverTick(level, at, level.getBlockState(at), kettle);
+        }
+        helper.assertTrue(kettle.hasCurds(), "over the fire the curds set, " + kettle.setPercent() + "%");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOWL));
+        helper.useBlock(kettlePos, player);
+        helper.assertTrue(player.getMainHandItem().is(SoftCheeses.CHEESE_CURDS.get()), "a bowl ladles out Cheese Curds");
+        helper.assertTrue(kettle.hasCurds() && kettle.balls() == 1, "with curds left for one more bowl");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOWL));
+        helper.useBlock(kettlePos, player);
+        helper.assertTrue(player.getMainHandItem().is(SoftCheeses.CHEESE_CURDS.get()), "two buckets of cow's milk, two bowls");
+        helper.assertTrue(!kettle.hasCurds() && kettle.buckets() == 0, "and the kettle is empty again");
+        helper.succeed();
     }
 
     @GameTest(template = "empty")

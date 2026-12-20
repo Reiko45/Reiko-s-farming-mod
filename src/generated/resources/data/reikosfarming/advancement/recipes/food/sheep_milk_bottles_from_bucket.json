@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sheep_milk_bucket": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:sheep_milk_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:sheep_milk_bottles_from_bucket"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sheep_milk_bucket"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:sheep_milk_bottles_from_bucket"
+    ]
+  }
+}
