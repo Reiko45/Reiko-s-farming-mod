@@ -83,6 +83,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         GuineaCamelData.entities(this::tag);
         MiniAlpacaData.entities(this::tag);
         PotatoPeafowlData.entities(this::tag);
+        PigeonGameBirdData.entities(this::tag);
         PigFarmData.entities(this::tag);
         BeefData.entities(this::tag);
         OxMuskOxData.entities(this::tag);

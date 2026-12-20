@@ -78,6 +78,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         }
         // Seed Screenings like seeds; Cotton Lint like the boll it came from.
         compostables.add(io.github.reiko45.reikosfarming.seedgrade.SeedGrading.SEED_SCREENINGS, new Compostable(0.3F), false);
+        // Pigeon Guano rots down as well as anything.
+        compostables.add(io.github.reiko45.reikosfarming.pigeon.Pigeons.PIGEON_GUANO, new Compostable(0.85F), false);
         compostables.add(io.github.reiko45.reikosfarming.denim.Denim.COTTON_LINT, new Compostable(0.65F), false);
         // Dye plants' seeds like any seeds; their leaves, roots and flowers like wheat.
         for (DyePlant plant : DyePlant.values()) {
@@ -265,6 +267,12 @@ public final class ModDataMapProvider extends DataMapProvider {
                         new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.ratite.Ratites.EMU.get()), false)
                 .add(io.github.reiko45.reikosfarming.guinea.GuineaFowl.GUINEA_EGG.getId(),
                         new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.guinea.GuineaFowl.ENTITY.get()), false)
+                .add(io.github.reiko45.reikosfarming.pigeon.Pigeons.PIGEON_EGG.getId(),
+                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.pigeon.Pigeons.ENTITY.get()), false)
+                .add(io.github.reiko45.reikosfarming.gamebird.GameBirds.PHEASANT_EGG.getId(),
+                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.gamebird.GameBirds.PHEASANT.get()), false)
+                .add(io.github.reiko45.reikosfarming.gamebird.GameBirds.PARTRIDGE_EGG.getId(),
+                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.gamebird.GameBirds.PARTRIDGE.get()), false)
                 // Blue and Brown Eggs hatch into chicks too, of the breed that lays them (see Breeds.hatchedFrom).
                 .add(io.github.reiko45.reikosfarming.breed.Breeds.BLUE_EGG.getId(), new ChickenCoop.Hatching(EntityType.CHICKEN), false)
                 .add(io.github.reiko45.reikosfarming.breed.Breeds.BROWN_EGG.getId(), new ChickenCoop.Hatching(EntityType.CHICKEN), false);

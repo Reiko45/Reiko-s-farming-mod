@@ -114,6 +114,15 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Peafowl in the jungle: a weight of 5, in parties of two to four. */
     public static final ResourceKey<BiomeModifier> PEAFOWL_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("peafowl_spawns"));
+    /** Pigeons on stony shores, windswept hills, meadows and the plains: a weight of 6, in flocks of two to five. */
+    public static final ResourceKey<BiomeModifier> PIGEON_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("pigeon_spawns"));
+    /** Pheasants in the woods, on the plains and in meadows: a weight of 5, a cock and a hen or two. */
+    public static final ResourceKey<BiomeModifier> PHEASANT_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("pheasant_spawns"));
+    /** Partridges on the plains, in meadows and on the savanna: a weight of 5, in coveys of three to six. */
+    public static final ResourceKey<BiomeModifier> PARTRIDGE_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("partridge_spawns"));
     /** Mini cows, goats and pigs in meadows, flower forests, sunflower plains and cherry groves: rare, alone or a few together. */
     public static final ResourceKey<BiomeModifier> MINI_ANIMAL_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("mini_animal_spawns"));
@@ -333,6 +342,15 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(PEAFOWL_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.peafowl.Peafowl.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.peafowl.Peafowl.ENTITY.get(), 5, 2, 4)));
+                context.register(PIGEON_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.pigeon.Pigeons.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.pigeon.Pigeons.ENTITY.get(), 6, 2, 5)));
+                context.register(PHEASANT_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.gamebird.GameBirds.SPAWNS_PHEASANTS),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.gamebird.GameBirds.PHEASANT.get(), 5, 2, 3)));
+                context.register(PARTRIDGE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.gamebird.GameBirds.SPAWNS_PARTRIDGES),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.gamebird.GameBirds.PARTRIDGE.get(), 5, 3, 6)));
                 context.register(MINI_ANIMAL_SPAWNS, new BiomeModifiers.AddSpawnsBiomeModifier(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.mini.MiniAnimals.SPAWNS_IN), java.util.List.of(
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_COW.get(), 2, 1, 3),

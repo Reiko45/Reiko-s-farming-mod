@@ -2216,6 +2216,54 @@ public final class Config {
                     "of all it can hold, in hundredths: 4 is a twenty-fifth. 0 turns it off.")
             .defineInRange("fanHeat", 4, 0, 50);
 
+    public static final ModConfigSpec.IntValue DOVECOTE_CAPACITY = BUILDER
+            .comment("How many pigeons can live in one Dovecote, squabs in the nest included.")
+            .defineInRange("dovecoteCapacity", 6, 1, 24);
+
+    public static final ModConfigSpec.IntValue DOVECOTE_RADIUS = BUILDER
+            .comment("How far from its Dovecote a pigeon flies out to forage by day, in blocks. One carried further off than this",
+                    "flies home by itself, however far it has to go.")
+            .defineInRange("dovecoteRadius", 32, 8, 96);
+
+    public static final ModConfigSpec.DoubleValue PIGEON_ARRIVAL_CHANCE = BUILDER
+            .comment("Chance, once a minute by day, that a wild pigeon flies in to live in each Dovecote near a player that has room",
+                    "for one. 0 means only pigeons you bring (or breed) ever move in.")
+            .defineInRange("pigeonArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PIGEON_LAY_CHANCE = BUILDER
+            .comment("Chance that a grown pigeon that roosts the night in its Dovecote lays there by morning (a happy one may lay",
+                    "two, a sick one none). Every pigeon that roosts leaves Pigeon Guano, eggs or no.")
+            .defineInRange("pigeonLayChance", 0.4, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue DOVECOTE_HATCH_CHANCE = BUILDER
+            .comment("Chance, each morning, that each Pigeon Egg left in a Dovecote with room hatches into a squab, which stays in",
+                    "the nest until it's grown. 0 means eggs never hatch there (they still do in an Incubator).")
+            .defineInRange("dovecoteHatchChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue GAME_BIRD_FLUSH_RADIUS = BUILDER
+            .comment("How close a pheasant or partridge lets a player (or a fox, cat or dog) come before it flushes: bursts up off the",
+                    "ground with a whirr of wings and glides off low. Sneak, or hold seeds, to come closer. Birds reared in a",
+                    "Release Pen let you come twice as close. 0 means they never flush.")
+            .defineInRange("gameBirdFlushRadius", 6, 0, 16);
+
+    public static final ModConfigSpec.IntValue RELEASE_PEN_CAPACITY = BUILDER
+            .comment("How many poults a Release Pen rears at once. Eggs past that wait in the nest until there's room.")
+            .defineInRange("releasePenCapacity", 6, 1, 12);
+
+    public static final ModConfigSpec.IntValue RELEASE_PEN_HATCH_TIME = BUILDER
+            .comment("Ticks a pheasant or partridge egg set in a Release Pen takes to hatch. 4800 is four minutes.")
+            .defineInRange("releasePenHatchTime", 4800, 20, 240000);
+
+    public static final ModConfigSpec.IntValue RELEASE_PEN_GROW_TIME = BUILDER
+            .comment("Ticks a poult in a Release Pen takes to grow up and be let out, while the feeder has seeds (it doesn't grow",
+                    "without). 12000 is ten minutes, half as long as a chick takes outside.")
+            .defineInRange("releasePenGrowTime", 12000, 20, 240000);
+
+    public static final ModConfigSpec.IntValue RELEASE_PEN_RADIUS = BUILDER
+            .comment("How far from their Release Pen the game birds reared (or fed) there roam, in blocks. Their hens lay into the",
+                    "pen from anywhere this close.")
+            .defineInRange("releasePenRadius", 24, 4, 64);
+
     public static final ModConfigSpec.IntValue HORSE_HARROW_WIDTH = BUILDER
             .comment("How many rows a Horse Harrow harrows at once: the row it's in, then the rows to its right and left, and so on.")
             .defineInRange("horseHarrowWidth", 3, 1, 5);

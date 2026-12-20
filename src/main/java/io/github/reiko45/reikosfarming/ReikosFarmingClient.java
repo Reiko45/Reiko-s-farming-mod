@@ -163,6 +163,8 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.BaleWrappingClient.register(modEventBus);
         // Peafowl, their plumes in worn hats, and the potatoes in a Chitting Tray.
         io.github.reiko45.reikosfarming.client.PotatoPeafowlClient.register(modEventBus);
+        // Pigeons, pheasants and partridges, and the poults in a Release Pen.
+        io.github.reiko45.reikosfarming.client.PigeonGameBirdClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.PigFarmClient.register(modEventBus);
         // Ear tags and Name Collars on the animals that wear them, and in their colour in the hand.
         io.github.reiko45.reikosfarming.client.HerdClient.register(modEventBus);
