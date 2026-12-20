@@ -210,6 +210,13 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                         .add(LootItem.lootTableItem(Items.FEATHER)
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
                                 .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        // A pigeon drops a feather and its meat (roasted, if it died on fire); a pheasant a feather or two and its meat, a
+        // partridge a feather and its meat.
+        add(io.github.reiko45.reikosfarming.pigeon.Pigeons.ENTITY.get(), birdLoot(1.0F, io.github.reiko45.reikosfarming.pigeon.Pigeons.RAW_SQUAB.get()));
+        add(io.github.reiko45.reikosfarming.gamebird.GameBirds.PHEASANT.get(),
+                birdLoot(2.0F, io.github.reiko45.reikosfarming.gamebird.GameBirds.RAW_PHEASANT.get()));
+        add(io.github.reiko45.reikosfarming.gamebird.GameBirds.PARTRIDGE.get(),
+                birdLoot(1.0F, io.github.reiko45.reikosfarming.gamebird.GameBirds.RAW_PARTRIDGE.get()));
         // A mouse drops nothing.
         add(Mice.ENTITY.get(), LootTable.lootTable());
         // Mini animals give less than full-size ones: a mini cow a bit of beef and maybe leather, a mini pig a porkchop (both
@@ -259,7 +266,22 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.peafowl.Peafowl.ENTITY.get(), io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_COW.get(),
                 io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_GOAT.get(), io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_PIG.get(),
                 io.github.reiko45.reikosfarming.alpaca.Alpacas.ENTITY.get(), io.github.reiko45.reikosfarming.elk.ElkMoose.ELK.get(),
-                io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE.get(), io.github.reiko45.reikosfarming.ferret.Ferrets.ENTITY.get());
+                io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE.get(), io.github.reiko45.reikosfarming.ferret.Ferrets.ENTITY.get(),
+                io.github.reiko45.reikosfarming.pigeon.Pigeons.ENTITY.get(),
+                io.github.reiko45.reikosfarming.gamebird.GameBirds.PHEASANT.get(), io.github.reiko45.reikosfarming.gamebird.GameBirds.PARTRIDGE.get());
+    }
+
+    /** Up to {@code feathers} feathers, and one {@code meat} (cooked, if it died on fire). */
+    private LootTable.Builder birdLoot(float feathers, net.minecraft.world.item.Item meat) {
+        return LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.FEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, feathers)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(meat)
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))));
     }
 
     /** Golems are "misc" mobs, which vanilla expects to have no loot table unless it knows them. */

@@ -1057,6 +1057,21 @@ public final class ModRegistries {
         items.addAll(items.indexOf(guineaEggs.get(guineaEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.peafowl.Peafowl.SPAWN_EGGS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.ratite.Ratites.FEATHER_DUSTER) + 1,
                 io.github.reiko45.reikosfarming.peafowl.Peafowl.GOODS);
+        // The pigeon's and then the pheasant's and partridge's spawn eggs right after the peafowl's; the Dovecote and the Release
+        // Pen right after the Quail Cage; their eggs, meat, guano and feathers right after the peafowl's goods.
+        var peafowlEggs = io.github.reiko45.reikosfarming.peafowl.Peafowl.SPAWN_EGGS;
+        items.addAll(items.indexOf(peafowlEggs.get(peafowlEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.pigeon.Pigeons.SPAWN_EGGS);
+        items.addAll(items.indexOf(Quails.BLOCK_ITEMS.get(Quails.BLOCK_ITEMS.size() - 1)) + 1,
+                io.github.reiko45.reikosfarming.pigeon.Pigeons.BLOCK_ITEMS);
+        var peafowlGoods = io.github.reiko45.reikosfarming.peafowl.Peafowl.GOODS;
+        items.addAll(items.indexOf(peafowlGoods.get(peafowlGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.pigeon.Pigeons.GOODS);
+        var pigeonEggs = io.github.reiko45.reikosfarming.pigeon.Pigeons.SPAWN_EGGS;
+        items.addAll(items.indexOf(pigeonEggs.get(pigeonEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.gamebird.GameBirds.SPAWN_EGGS);
+        var pigeonBlocks = io.github.reiko45.reikosfarming.pigeon.Pigeons.BLOCK_ITEMS;
+        items.addAll(items.indexOf(pigeonBlocks.get(pigeonBlocks.size() - 1)) + 1,
+                io.github.reiko45.reikosfarming.gamebird.GameBirds.BLOCK_ITEMS);
+        var pigeonGoods = io.github.reiko45.reikosfarming.pigeon.Pigeons.GOODS;
+        items.addAll(items.indexOf(pigeonGoods.get(pigeonGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.gamebird.GameBirds.GOODS);
         // The Horse Harrow and Horse Seeder right after the plough: what follows it over the field.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.plough.HorsePloughs.ITEM) + 1,
                 List.of(io.github.reiko45.reikosfarming.plough.HorseHarrows.ITEM, io.github.reiko45.reikosfarming.plough.HorseSeeders.ITEM));
@@ -1298,6 +1313,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.curing.Curing.register(modEventBus);
         io.github.reiko45.reikosfarming.potato.Potatoes.register(modEventBus);
         io.github.reiko45.reikosfarming.peafowl.Peafowl.register(modEventBus);
+        io.github.reiko45.reikosfarming.pigeon.Pigeons.register(modEventBus);
+        io.github.reiko45.reikosfarming.gamebird.GameBirds.register(modEventBus);
         io.github.reiko45.reikosfarming.mini.MiniAnimals.register(modEventBus);
         io.github.reiko45.reikosfarming.alpaca.Alpacas.register(modEventBus);
         io.github.reiko45.reikosfarming.pigfarm.PigFarming.register(modEventBus);

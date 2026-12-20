@@ -34,6 +34,12 @@
     "reikosfarming:bison_steak",
     "reikosfarming:bison_jerky",
     "reikosfarming:raw_guinea_fowl",
-    "reikosfarming:roast_guinea_fowl"
+    "reikosfarming:roast_guinea_fowl",
+    "reikosfarming:raw_squab",
+    "reikosfarming:roast_squab",
+    "reikosfarming:raw_pheasant",
+    "reikosfarming:roast_pheasant",
+    "reikosfarming:raw_partridge",
+    "reikosfarming:roast_partridge"
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_partridges",
+  "spawners": {
+    "type": "reikosfarming:partridge",
+    "maxCount": 6,
+    "minCount": 3,
+    "weight": 5
+  }
+}

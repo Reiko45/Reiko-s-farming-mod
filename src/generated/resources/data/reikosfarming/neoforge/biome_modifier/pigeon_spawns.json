@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_pigeons",
+  "spawners": {
+    "type": "reikosfarming:pigeon",
+    "maxCount": 5,
+    "minCount": 2,
+    "weight": 6
+  }
+}

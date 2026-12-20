@@ -69,6 +69,14 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(io.github.reiko45.reikosfarming.camel.Camels.SPAWNS_IN).add(Biomes.DESERT);
         // Peafowl strut about the jungle, as they do the forests of India and Java.
         tag(io.github.reiko45.reikosfarming.peafowl.Peafowl.SPAWNS_IN).add(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
+        // Rock doves nest on sea cliffs and crags, and feed out over the fields.
+        tag(io.github.reiko45.reikosfarming.pigeon.Pigeons.SPAWNS_IN).add(Biomes.STONY_SHORE, Biomes.WINDSWEPT_HILLS,
+                Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.MEADOW, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+        // Pheasants keep to woodland edges and the fields beside them; partridges to open grassland and scrub.
+        tag(io.github.reiko45.reikosfarming.gamebird.GameBirds.SPAWNS_PHEASANTS).add(Biomes.FOREST, Biomes.BIRCH_FOREST,
+                Biomes.FLOWER_FOREST, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW);
+        tag(io.github.reiko45.reikosfarming.gamebird.GameBirds.SPAWNS_PARTRIDGES).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS,
+                Biomes.MEADOW, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA);
         // Now and then a few mini cows, goats or pigs in the gentlest, flowery country.
         tag(io.github.reiko45.reikosfarming.mini.MiniAnimals.SPAWNS_IN).add(Biomes.MEADOW, Biomes.FLOWER_FOREST, Biomes.SUNFLOWER_PLAINS,
                 Biomes.CHERRY_GROVE);

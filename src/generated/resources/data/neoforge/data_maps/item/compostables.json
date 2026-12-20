@@ -462,6 +462,9 @@
     "reikosfarming:peppercorns": {
       "chance": 0.3
     },
+    "reikosfarming:pigeon_guano": {
+      "chance": 0.85
+    },
     "reikosfarming:pita": {
       "chance": 0.85
     },

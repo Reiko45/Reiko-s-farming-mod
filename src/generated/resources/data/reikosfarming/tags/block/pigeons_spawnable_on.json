@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#minecraft:animals_spawnable_on",
+    "#minecraft:base_stone_overworld",
+    "minecraft:gravel",
+    "minecraft:cobblestone",
+    "minecraft:calcite"
+  ]
+}

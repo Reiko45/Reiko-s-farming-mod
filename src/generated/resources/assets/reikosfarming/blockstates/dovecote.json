@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "occupied=false": {
+      "model": "reikosfarming:block/dovecote"
+    },
+    "occupied=true": {
+      "model": "reikosfarming:block/dovecote_occupied"
+    }
+  }
+}

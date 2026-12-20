@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-19T01:35:20.190071825	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-20T20:32:42.703148456	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -33,8 +33,11 @@ b9d9618b30294d07d44b33abb6e04266ad7db16e data/c/tags/item/cookedfish.json
 ffb50dd89deef8b9b8e92108814185ab64443840 data/c/tags/item/cookedguineafowl.json
 7344854d5ff129f7d17d377134b699f8d3e624c2 data/c/tags/item/cookedmutton.json
 403f5492a47f5d865a9938eae19febc018b496f6 data/c/tags/item/cookedostrich.json
+5e8d240c4b09b80276f347d6798f0c02403cb5b8 data/c/tags/item/cookedpartridge.json
+9eb5c08ac6944b34209cc86f33cb0303858319d5 data/c/tags/item/cookedpheasant.json
 fcdd96ff66386fafb6d91a5e4b71731092676f4f data/c/tags/item/cookedpork.json
 c4fa3fdf5bae9081ade639cdda91c41a20ba78ef data/c/tags/item/cookedquail.json
+6be4990641ab3cbac0dc7166dca28652719e8ab5 data/c/tags/item/cookedsquab.json
 1f57221f5c6469a7e19aa76574aeeb2bd6841280 data/c/tags/item/cookedturkey.json
 0255fe78332d33ba526dec7e0398602a290ac1b4 data/c/tags/item/cookedvenison.json
 84413c3679884cbb8b499a95b8d432392a6e0270 data/c/tags/item/cookingoil.json
@@ -139,9 +142,9 @@ b1d0024d1603129e93bebb26fd57d8fbd890bfbb data/c/tags/item/drinks/vermouth.json
 5c8ad95f9b11b0989af511a4b5da3b9782a08c08 data/c/tags/item/drinks/wheat_beer.json
 946cfcc1afcfe109d97078ba361bff133c36f659 data/c/tags/item/drinks/whiskey.json
 b36d69ba0a59967c218d05b68b66e33f92d87e64 data/c/tags/item/drinks/wine.json
-1b5576f76e08dce0a4249d80541a8ee49e48a180 data/c/tags/item/egg.json
-1b5576f76e08dce0a4249d80541a8ee49e48a180 data/c/tags/item/eggs.json
-e8fa0a4f884bcc398096cc9dd04eb9e20048a733 data/c/tags/item/feathers.json
+1a2f054ee3b88343be1a07e93534869a214aae23 data/c/tags/item/egg.json
+1a2f054ee3b88343be1a07e93534869a214aae23 data/c/tags/item/eggs.json
+4de85e22e1aa2d43b861b615eaf18e5d1578fa4c data/c/tags/item/feathers.json
 2712c6ad84b5a1574b383217a899f18a0977dfc5 data/c/tags/item/fiber.json
 fe36220159f44b784c47a2e02123fff463ea0cdd data/c/tags/item/fiber/cotton.json
 311f515981bb5a8a34c88959ce9b546acf42fc79 data/c/tags/item/fiber/flax.json
@@ -164,12 +167,12 @@ ab9496130b5fce2016599c9df47bbb535d8253ef data/c/tags/item/flour_plants/spelt.jso
 24ea717042fdce6ef857f37a3ec5f69d79902f3a data/c/tags/item/foods/bread.json
 16638c424d367540fa7f4a45493b31ce0b09d8f4 data/c/tags/item/foods/candy.json
 05fd99684bae0dc080b68bd95c5e3ec12988567d data/c/tags/item/foods/cooked_fish.json
-e5a5e98946b6ab88fa10c3bbcec00dce19539094 data/c/tags/item/foods/cooked_meat.json
+3a677f650c70e0e3d58b7618b414d78fd6686e0a data/c/tags/item/foods/cooked_meat.json
 58461d6b2cdd4548556c1ec70456f78b40517101 data/c/tags/item/foods/cookie.json
 555783f8150a63eb0b8760c78f3f2fe999d0ab81 data/c/tags/item/foods/fruit.json
 d8f006e33fabb362793957a74d1b5300b219d24c data/c/tags/item/foods/pie.json
 491a98d6b9eb818b1d0f2ef5b177db3d7d21a1a6 data/c/tags/item/foods/raw_fish.json
-8962ef126588daa09e27b6d4220201efabda1303 data/c/tags/item/foods/raw_meat.json
+cd30933c3f60a2e0578a49682cf96cafa7e8e66d data/c/tags/item/foods/raw_meat.json
 40ea66528cd981f564a2fbe9c35bf8ffcc94569b data/c/tags/item/foods/soup.json
 99884bec3ee69f2fa849868d6f1e4d00e70483ef data/c/tags/item/foods/vegetable.json
 c2a60ca7e7e6f27d3a866556b4c85c97c8d126ef data/c/tags/item/fruits.json
@@ -257,7 +260,7 @@ b66d922d6afe0b8f32e22f3154b4ee402d1b69ad data/c/tags/item/rawemu.json
 d1ccc59401651d9548372a081adb5be04acd6f51 data/c/tags/item/rawfish.json
 28cea22be6b3f022c4062a29f361255c56a337d8 data/c/tags/item/rawgoose.json
 b9b54d3e2c7d14657492ac2d4be491019510e2e2 data/c/tags/item/rawguineafowl.json
-e6b28f2d7f855dbab034b82eac9dbb50a6d7eb81 data/c/tags/item/rawmeats.json
+dd96ad8a816b032c4fda6b2a22b36906f54bcc19 data/c/tags/item/rawmeats.json
 b2051442759008c83c154146d7a9856a91df3ce1 data/c/tags/item/rawmeats/rawbeef.json
 5ea876773939ed69cd66f0f9d0792281583a4382 data/c/tags/item/rawmeats/rawbison.json
 b66d922d6afe0b8f32e22f3154b4ee402d1b69ad data/c/tags/item/rawmeats/rawemu.json
@@ -265,14 +268,20 @@ b66d922d6afe0b8f32e22f3154b4ee402d1b69ad data/c/tags/item/rawmeats/rawemu.json
 b9b54d3e2c7d14657492ac2d4be491019510e2e2 data/c/tags/item/rawmeats/rawguineafowl.json
 d78f4ecde16d1a8440a48f80c6657750605f7521 data/c/tags/item/rawmeats/rawmutton.json
 270ae0e11663869a843417a24adb6d12e2407505 data/c/tags/item/rawmeats/rawostrich.json
+3256ea8f1ed9e0050269924ee58d5be10385b9f7 data/c/tags/item/rawmeats/rawpartridge.json
+33f66a3b621af6d2d7d37f04905857614f279f96 data/c/tags/item/rawmeats/rawpheasant.json
 b07ba72fe62cafff893dd34359b55b9f73d85699 data/c/tags/item/rawmeats/rawpork.json
 4455121d29d8fb9a140c77ff15aa729e012fd635 data/c/tags/item/rawmeats/rawquail.json
+ae3a78834eb6ebe2088fec198ce04cfe6a9e53f3 data/c/tags/item/rawmeats/rawsquab.json
 45c83b9d72d9c2e2687230358999b56371bd5977 data/c/tags/item/rawmeats/rawturkey.json
 0eb664407747c2fa1fb1468b36851f7c00043cd9 data/c/tags/item/rawmeats/rawvenison.json
 d78f4ecde16d1a8440a48f80c6657750605f7521 data/c/tags/item/rawmutton.json
 270ae0e11663869a843417a24adb6d12e2407505 data/c/tags/item/rawostrich.json
+3256ea8f1ed9e0050269924ee58d5be10385b9f7 data/c/tags/item/rawpartridge.json
+33f66a3b621af6d2d7d37f04905857614f279f96 data/c/tags/item/rawpheasant.json
 b07ba72fe62cafff893dd34359b55b9f73d85699 data/c/tags/item/rawpork.json
 4455121d29d8fb9a140c77ff15aa729e012fd635 data/c/tags/item/rawquail.json
+ae3a78834eb6ebe2088fec198ce04cfe6a9e53f3 data/c/tags/item/rawsquab.json
 45c83b9d72d9c2e2687230358999b56371bd5977 data/c/tags/item/rawturkey.json
 0eb664407747c2fa1fb1468b36851f7c00043cd9 data/c/tags/item/rawvenison.json
 ebca470dc802b20a8788dca631955ba5f678a5e8 data/c/tags/item/salt.json
@@ -345,7 +354,7 @@ ab0a16c49843750c5dea20e2d352438403118f02 data/minecraft/tags/item/chest_armor.js
 263d9b4665c91ab13f7e41fca92f73f4b2785701 data/minecraft/tags/item/freeze_immune_wearables.json
 390dc187875b051023cadf6c8a718e06edc49ba3 data/minecraft/tags/item/head_armor.json
 eb16cfb09dae8937f86eb1c887803de24c6a73cd data/minecraft/tags/item/leg_armor.json
-ca1dbcb9e996ec0e638de1177a4768763c4a8111 data/minecraft/tags/item/meat.json
+fe17f8bd19754a453fb3aa63cc64b717d1e045eb data/minecraft/tags/item/meat.json
 d1ccc59401651d9548372a081adb5be04acd6f51 data/minecraft/tags/item/ocelot_food.json
 010918b33c602110793f298ad5e1dc79804eb18a data/minecraft/tags/item/pig_food.json
 887f6f7597c3567251a607bc7fe63c31e67b4ccf data/minecraft/tags/item/piglin_loved.json
@@ -493,6 +502,7 @@ c0f98cb7e8e3e5447e5ac676feb05f56d199a023 data/reikosfarming/tags/item/fritter_co
 44f8dde612760d34e3af8f9c6449a804ba690ee5 data/reikosfarming/tags/item/fruit_sojus.json
 cf880f37b1d97565d8436d0ddd1fe4fb466b3bb6 data/reikosfarming/tags/item/fruit_wines.json
 60a117aa4ddf9a4b1cd748db64431a0c70149d8b data/reikosfarming/tags/item/fry_food.json
+12337c43e50c5d5d319c272094ac9d4afaa8d9d5 data/reikosfarming/tags/item/game_bird_food.json
 1a1e445d597264183a96c366792558a48220f2ba data/reikosfarming/tags/item/giant_eggs.json
 9d6528af4d7103cd37ff734d9caacf737c767114 data/reikosfarming/tags/item/gin_herbs.json
 c4ebbe610b9c03df3a299cce8a6e8de88fdae7d8 data/reikosfarming/tags/item/gingerbread_spices.json
@@ -511,7 +521,7 @@ f38bb3187e3bfa7ff2d5f481552a7579f89f48d7 data/reikosfarming/tags/item/grocer_buy
 5615443d71f173a98f837f326f5d8a9a61030d57 data/reikosfarming/tags/item/hanging_herbs.json
 d3e627703ff868be8a5fb876bc9bfd1118622efb data/reikosfarming/tags/item/hangover_cures.json
 adb3bc566891401b52dffd88961f70dc455f6141 data/reikosfarming/tags/item/harvest_sack_produce.json
-471961c08d455f7ceef26155592f381b9ecaab7b data/reikosfarming/tags/item/hat_plumes.json
+c8f5b5b36fff00507c5efc13112ebed618e24cb5 data/reikosfarming/tags/item/hat_plumes.json
 04a0e1ee8c820ac8b9718f543894654a20fb3844 data/reikosfarming/tags/item/hay_bales.json
 c52a838d5eec2742a40abdc80e7c27bb7d69fc7c data/reikosfarming/tags/item/haylage_bales.json
 41dee96c37ed23a4fbb184687b1d06bd3b824298 data/reikosfarming/tags/item/hearth_fuels.json
@@ -585,6 +595,7 @@ f18ee2675ee43bfca3e17da1dbf40c71407521b3 data/reikosfarming/tags/item/pie_fruits
 9d3f0edd04ae3268090d00fab8c9afb971ca9ca0 data/reikosfarming/tags/item/pie_meats.json
 2b3f3f0d2b187a1c14f02c9c2ca74912f38a0475 data/reikosfarming/tags/item/pie_vegetables.json
 9d19085dbb097c1e367777a9680fae75e0a90feb data/reikosfarming/tags/item/pies.json
+1b9ba3f00d255974e8c5d3fee9d90b45cd4c4292 data/reikosfarming/tags/item/pigeon_food.json
 6cf71f4a1cef15ebf129a02a1e4b9baa4a8ed4ba data/reikosfarming/tags/item/pigsty_bedding.json
 f988f2c35f30032642704c0d5a65602dc47438d0 data/reikosfarming/tags/item/pizza_meats.json
 b0af18aa8f64e9aaffa479e27b7c5849fcb8824a data/reikosfarming/tags/item/pizzas.json
@@ -621,6 +632,7 @@ b6ee65c1514b32c0a5bf228e9d0684332fe8f229 data/reikosfarming/tags/item/ration_gra
 8bea6981ec64df10b1bb7a19c607eb73e0473160 data/reikosfarming/tags/item/reindeer_food.json
 c7fccf5ea72d20bf26667f3e11ec016c2a476956 data/reikosfarming/tags/item/reindeer_milk.json
 fed7155e84da3897e3af699b800171dc380b3668 data/reikosfarming/tags/item/reindeer_treats.json
+417f2a620232cfbf2b9c12a705132b94333418fe data/reikosfarming/tags/item/release_pen_eggs.json
 b842dd836b53c45ea2c5ed0120cd7bffac47f8b3 data/reikosfarming/tags/item/roastable_agave.json
 aa729c3f079ed78a31ce3d4c97856488354fa7bb data/reikosfarming/tags/item/roastable_cocoa.json
 a3a11e6cd7b21ab92c87c065611029752625575f data/reikosfarming/tags/item/roasted_cocoa.json
