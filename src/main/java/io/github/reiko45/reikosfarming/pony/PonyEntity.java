@@ -276,10 +276,19 @@ public class PonyEntity extends AbstractHorse {
         }
     }
 
+    /** It doesn't put its head down to graze while it's in the shafts. */
+    @Override
+    public boolean canEatGrass() {
+        return !isHitched() && super.canEatGrass();
+    }
+
     @Override
     public void rideTick() {
         super.rideTick();
         if (isHitched()) {
+            if (isEating() && !level().isClientSide()) {
+                setEating(false); // hitched with its head down: up it comes
+            }
             float stride = (float) Mth.length(getX() - xo, 0.0, getZ() - zo);
             walkAnimation.update(Math.min(stride * 4.0F, 1.5F), 0.4F);
         }
