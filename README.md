@@ -164,6 +164,10 @@ src/main/java/io/github/reiko45/reikosfarming/
                               and villagers who come by for tea (TeaGuests.java)
   pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
   fishfarm/                   carp and trout, their fry and fry buckets, and Fish Food
+  crayfish/                   crayfish that walk pond beds (CrayfishEntity.java), the Crayfish Hide they shelter in and
+                              breed by, and Fish Traps catching a pond's own crayfish (client/CrayfishModel.java)
+  frog/                       frog legs, frogs eating crop pests (FrogHunting.java) and the Pond Lamp that feeds frogs
+                              and tadpoles at night (mixin/TadpoleAccessor.java)
   butchery/                   the Butchery Block, the Cleaver, the butchering recipe type and the cuts of meat
   smokehouse/                 the Smokehouse, its smokehouse recipe type and the smoked meat and fish
                               (client/SmokehouseRenderer.java draws what hangs inside)
@@ -2911,6 +2915,42 @@ Two farm fish to stock a pond with, raised from fry.
 - Raw Carp and Raw Trout cook like cod and salmon, and raw trout smokes into Smoked Trout in the
   Smokehouse. They're in `minecraft:fishes`, `c:foods/raw_fish`, `c:rawfish` and `c:fishes`, so
   cats, ocelots and HarvestCraft's fish recipes take them.
+
+### Crayfish and frog ponds
+
+Wetland farming beside the fish ponds: crayfish raised on the pond bed, and frogs kept for their
+legs and to eat the bugs on your crops.
+
+- **Crayfish** live wild on the beds of rivers and swamps (`reikosfarming:spawns_crayfish` biome
+  tag): red swamp crayfish in warm country, signal crayfish (with a white spot at each claw's hinge)
+  where it's cool, and a rare blue one. They walk along the bottom rather than swim, and scuttle
+  off when hurt. Scoop one up in a water bucket (a Bucket of Crayfish names its colour), or buy one
+  from a fisherman (level 2, 2 emeralds and a bucket) or a wandering trader.
+- **Crayfish Hide**: a short clay pipe laid on the pond bed. By day the crayfish within 6 blocks
+  creep in and rest there. Each hide shelters 4 crayfish, young ones included (`crayfishPerHide`),
+  and crayfish only breed while the hides around them have room, so more hides make a bigger pond.
+  Right-click one to count the crayfish and places. Recipe: five bricks make two (`BBB` / `B B`).
+- Crayfish breed on `reikosfarming:crayfish_food` (Fish Food, Earthworms, wheat, kelp, dried kelp
+  and rice) by hand, or with a Fish Feeder by the pond, which breeds them with its fish (they're in
+  `reikosfarming:pond_fish`). Their young take a parent's colour; one in fifty comes out blue.
+- **Fish Traps** within 5 blocks of a crayfish pond catch the pond's own crayfish (their loot: Raw
+  Crayfish, now and then bone meal), always leaving a breeding pair. Without spare crayfish a trap
+  catches what the water gives as before.
+- Crayfish Étouffée: a bowl, two Cooked Crayfish, butter (`c:butter`) and rice (`c:crops/rice`).
+- **Frog legs**: frogs drop Raw Frog Legs (cooked if they died on fire, more with Looting), added
+  to vanilla's frog loot by the `reikosfarming:frog_legs` loot modifier. Cook them in a furnace,
+  smoker or on a campfire, fry them in the Fryer, or make Frog Legs Provençale from two cooked legs,
+  Garlic Butter and parsley. They're in `minecraft:meat`, `c:foods/raw_meat` and
+  `c:rawmeats/rawfroglegs`.
+- Frogs breed, and tadpoles grow, on Earthworms as well as slime balls (`minecraft:frog_food`).
+- **Frogs eat pests**: with crop diseases on, a frog goes after the bugs on crops within 6 blocks
+  (`frogPestRadius`, 0 to turn it off) and snaps them up with its tongue, clearing the crop.
+- **Pond Lamp**: a lantern hung from a post, lit from dusk to dawn, drawing moths down to the water.
+  Every 30 seconds of darkness (`pondLampFeedTime`) the frogs and tadpoles within 6 blocks
+  (`pondLampRadius`) feed: tadpoles grow faster, and each grown frog has a 1 in 4 chance
+  (`pondLampBreedChance`) of coming into breeding condition, until there are 8 frogs and tadpoles
+  (`pondLampMaxFrogs`). Right-click it to count them. Recipe: two sticks, two wooden fences and a
+  lantern (`SS` / `FL` / `F `).
 
 ### Shellfish farming: oysters and mussels
 

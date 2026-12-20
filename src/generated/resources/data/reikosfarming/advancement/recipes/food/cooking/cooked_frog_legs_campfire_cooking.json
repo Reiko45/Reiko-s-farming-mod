@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_frog_legs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:raw_frog_legs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:cooking/cooked_frog_legs_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_frog_legs"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:cooking/cooked_frog_legs_campfire_cooking"
+    ]
+  }
+}

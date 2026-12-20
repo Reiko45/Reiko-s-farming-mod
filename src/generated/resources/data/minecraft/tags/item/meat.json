@@ -40,6 +40,8 @@
     "reikosfarming:raw_pheasant",
     "reikosfarming:roast_pheasant",
     "reikosfarming:raw_partridge",
-    "reikosfarming:roast_partridge"
+    "reikosfarming:roast_partridge",
+    "reikosfarming:raw_frog_legs",
+    "reikosfarming:cooked_frog_legs"
   ]
 }

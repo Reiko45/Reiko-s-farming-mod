@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#reikosfarming:fry_food",
+    "reikosfarming:earthworm",
+    "minecraft:wheat",
+    "minecraft:kelp",
+    "minecraft:dried_kelp",
+    {
+      "id": "#c:crops/rice",
+      "required": false
+    }
+  ]
+}

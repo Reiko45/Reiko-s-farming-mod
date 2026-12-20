@@ -1,0 +1,340 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#post_end",
+          "uv": [
+            7.0,
+            7.0,
+            9.0,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#post",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#post_end",
+          "uv": [
+            7.0,
+            7.0,
+            9.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#post",
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        7,
+        0,
+        12
+      ],
+      "to": [
+        9,
+        16,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#post",
+          "uv": [
+            6.0,
+            1.0,
+            12.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#post",
+          "uv": [
+            6.0,
+            1.0,
+            12.0,
+            2.0
+          ]
+        },
+        "north": {
+          "texture": "#post_end",
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ]
+        },
+        "south": {
+          "texture": "#post_end",
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ]
+        },
+        "up": {
+          "texture": "#post",
+          "uv": [
+            6.0,
+            1.0,
+            12.0,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#post"
+        }
+      },
+      "from": [
+        7.5,
+        14,
+        6
+      ],
+      "to": [
+        8.5,
+        15,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lantern",
+          "uv": [
+            0.0,
+            9.0,
+            6.0,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#lantern",
+          "uv": [
+            0.0,
+            2.0,
+            6.0,
+            9.0
+          ]
+        },
+        "north": {
+          "texture": "#lantern",
+          "uv": [
+            0.0,
+            2.0,
+            6.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#lantern",
+          "uv": [
+            0.0,
+            2.0,
+            6.0,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#lantern",
+          "uv": [
+            0.0,
+            9.0,
+            6.0,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#lantern",
+          "uv": [
+            0.0,
+            2.0,
+            6.0,
+            9.0
+          ]
+        }
+      },
+      "from": [
+        5,
+        4,
+        5
+      ],
+      "to": [
+        11,
+        11,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#lantern",
+          "uv": [
+            1.0,
+            0.0,
+            5.0,
+            2.0
+          ]
+        },
+        "north": {
+          "texture": "#lantern",
+          "uv": [
+            1.0,
+            0.0,
+            5.0,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#lantern",
+          "uv": [
+            1.0,
+            0.0,
+            5.0,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#lantern",
+          "uv": [
+            1.0,
+            10.0,
+            5.0,
+            14.0
+          ]
+        },
+        "west": {
+          "texture": "#lantern",
+          "uv": [
+            1.0,
+            0.0,
+            5.0,
+            2.0
+          ]
+        }
+      },
+      "from": [
+        6,
+        11,
+        6
+      ],
+      "to": [
+        10,
+        13,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#lantern",
+          "uv": [
+            14.0,
+            1.0,
+            11.0,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#lantern",
+          "uv": [
+            11.0,
+            1.0,
+            14.0,
+            3.0
+          ]
+        }
+      },
+      "from": [
+        6.5,
+        13,
+        8
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "shade": false,
+      "to": [
+        9.5,
+        15,
+        8
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#lantern",
+          "uv": [
+            11.0,
+            10.0,
+            14.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#lantern",
+          "uv": [
+            14.0,
+            10.0,
+            11.0,
+            12.0
+          ]
+        }
+      },
+      "from": [
+        8,
+        13,
+        6.5
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "shade": false,
+      "to": [
+        8,
+        15,
+        9.5
+      ]
+    }
+  ],
+  "textures": {
+    "lantern": "reikosfarming:block/pond_lamp_lantern",
+    "particle": "minecraft:block/spruce_log",
+    "post": "minecraft:block/spruce_log",
+    "post_end": "minecraft:block/spruce_log_top"
+  }
+}

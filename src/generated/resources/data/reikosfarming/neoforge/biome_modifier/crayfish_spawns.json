@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_crayfish",
+  "spawners": {
+    "type": "reikosfarming:crayfish",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 5
+  }
+}

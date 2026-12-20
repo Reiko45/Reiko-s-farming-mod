@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.pond;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.crayfish.CrayfishEntity;
 import io.github.reiko45.reikosfarming.fishfarm.FarmFishEntity;
 import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
 import java.util.ArrayList;
@@ -219,7 +220,8 @@ public class FishFeederBlockEntity extends BlockEntity {
 
     /**
      * Feeds the pond in {@code area} once: if a kind of fish there can breed and the pond has room,
-     * a new fish hatches and one food is used. Returns the new fish, or null if none hatched.
+     * a new fish hatches and one food is used. Crayfish breed only with room under a Crayfish Hide.
+     * Returns the new fish, or null if none hatched.
      */
     @Nullable
     public Mob feedPond(ServerLevel level, AABB area) {
@@ -231,7 +233,9 @@ public class FishFeederBlockEntity extends BlockEntity {
         if (fish.size() >= capacity(level, area)) {
             return null;
         }
-        List<Mob> parents = PondFishing.choosePair(fish, center);
+        // Crayfish only breed where there's room under a Crayfish Hide for their young.
+        List<Mob> breeders = fish.stream().filter(mob -> !(mob instanceof CrayfishEntity crayfish) || crayfish.hasShelterRoom()).toList();
+        List<Mob> parents = PondFishing.choosePair(breeders, center);
         if (parents.isEmpty()) {
             return null;
         }
