@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_ponies",
+  "spawners": {
+    "type": "reikosfarming:pony",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 3
+  }
+}

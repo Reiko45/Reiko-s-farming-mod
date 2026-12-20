@@ -2445,6 +2445,16 @@ public final class Config {
                     "food store in its field.")
             .defineInRange("ferretRadius", 12, 4, 32);
 
+    public static final ModConfigSpec.DoubleValue PONY_CART_SPEED = BUILDER
+            .comment("How fast a Pony Cart goes behind a pony of average speed, flat out, in blocks a second. A quicker pony pulls it",
+                    "up to a third faster, a slower one a quarter slower, and a Shetland a quarter faster again.")
+            .defineInRange("ponyCartSpeed", 6.0, 1.0, 20.0);
+
+    public static final ModConfigSpec.IntValue SALT_LICK_REACH = BUILDER
+            .comment("How far a Salt Lick draws animals from, in blocks: deer, elk, moose, pronghorn, bison, yaks, cattle, sheep, horses",
+                    "and ponies within it walk over for a lick once a day.")
+            .defineInRange("saltLickReach", 24, 4, 64);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

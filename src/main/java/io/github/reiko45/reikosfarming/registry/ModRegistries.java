@@ -1120,6 +1120,20 @@ public final class ModRegistries {
         items.addAll(items.indexOf(owlEggs.get(owlEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.ferret.Ferrets.SPAWN_EGGS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.mini.MiniAnimals.WICKER_CARRIER) + 1,
                 io.github.reiko45.reikosfarming.ferret.Ferrets.ITEMS);
+        // The pony's spawn egg right after the musk ox's, and the Pony Cart right after the Reindeer Sled and its bells, the other
+        // small thing an animal pulls.
+        items.add(items.indexOf(io.github.reiko45.reikosfarming.muskox.MuskOxen.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.pony.Ponies.SPAWN_EGG);
+        var sledding = io.github.reiko45.reikosfarming.reindeer.Reindeer.SLEDDING;
+        items.addAll(items.indexOf(sledding.get(sledding.size() - 1)) + 1, io.github.reiko45.reikosfarming.pony.Ponies.ITEMS);
+        // The mule deer's and pronghorn's spawn eggs right after the moose's, their antler and horn right after the Moose Antler,
+        // and their mounts and the Salt Lick right after the Moose Antler Mount.
+        var bigDeerEggs = io.github.reiko45.reikosfarming.elk.ElkMoose.SPAWN_EGGS;
+        items.addAll(items.indexOf(bigDeerEggs.get(bigDeerEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.ranch.RangeGame.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE_ANTLER) + 1,
+                io.github.reiko45.reikosfarming.ranch.RangeGame.ANTLERS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE_ANTLER_MOUNT_ITEM) + 1,
+                io.github.reiko45.reikosfarming.ranch.RangeGame.BLOCK_ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1336,6 +1350,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.muskox.MuskOxen.register(modEventBus);
         io.github.reiko45.reikosfarming.elk.ElkMoose.register(modEventBus);
         io.github.reiko45.reikosfarming.ferret.Ferrets.register(modEventBus);
+        io.github.reiko45.reikosfarming.pony.Ponies.register(modEventBus);
+        io.github.reiko45.reikosfarming.ranch.RangeGame.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

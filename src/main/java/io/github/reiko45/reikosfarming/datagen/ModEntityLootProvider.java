@@ -242,10 +242,34 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         // beef. Both cooked, if they died on fire. Qiviut comes only from the comb, or as it sheds.
         add(io.github.reiko45.reikosfarming.ox.Oxen.ENTITY.get(), hideAndBeef(0.0F, 2.0F, 2.0F, 4.0F));
         add(io.github.reiko45.reikosfarming.muskox.MuskOxen.ENTITY.get(), hideAndBeef(0.0F, 2.0F, 1.0F, 3.0F));
+        // A pony drops leather, as a horse does (a Raw Hide, when grown: see Tanning). A mule deer drops leather and venison; a
+        // pronghorn, slighter, a little less of each. The venison comes cooked if it died on fire; antlers and horns come only as
+        // they shed them.
+        add(io.github.reiko45.reikosfarming.pony.Ponies.PONY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.LEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        add(io.github.reiko45.reikosfarming.ranch.RangeGame.MULE_DEER.get(), hideAndVenison(2.0F, 1.0F, 3.0F));
+        add(io.github.reiko45.reikosfarming.ranch.RangeGame.PRONGHORN.get(), hideAndVenison(1.0F, 1.0F, 2.0F));
         // A grown carp or trout drops its meat (cooked, if it died on fire) and now and then a bit of bone meal, like cod and
         // salmon. A fry drops nothing (in the entity).
         add(FishFarming.CARP.get(), fish(FishFarming.RAW_CARP.get()));
         add(FishFarming.TROUT.get(), fish(FishFarming.RAW_TROUT.get()));
+    }
+
+    /** Up to {@code maxLeather} leather and venison in the given range, the venison cooked if it died on fire, more with Looting. */
+    private LootTable.Builder hideAndVenison(float maxLeather, float minVenison, float maxVenison) {
+        return LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.LEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, maxLeather)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.deer.Deer.RAW_VENISON.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(minVenison, maxVenison)))
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))));
     }
 
     /** Leather and beef in the given ranges, the beef cooked if it died on fire, and more of each with Looting. */
@@ -287,7 +311,9 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.muskox.MuskOxen.ENTITY.get(), io.github.reiko45.reikosfarming.elk.ElkMoose.ELK.get(),
                 io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE.get(), io.github.reiko45.reikosfarming.ferret.Ferrets.ENTITY.get(),
                 io.github.reiko45.reikosfarming.pigeon.Pigeons.ENTITY.get(),
-                io.github.reiko45.reikosfarming.gamebird.GameBirds.PHEASANT.get(), io.github.reiko45.reikosfarming.gamebird.GameBirds.PARTRIDGE.get());
+                io.github.reiko45.reikosfarming.gamebird.GameBirds.PHEASANT.get(), io.github.reiko45.reikosfarming.gamebird.GameBirds.PARTRIDGE.get(),
+                io.github.reiko45.reikosfarming.pony.Ponies.PONY.get(), io.github.reiko45.reikosfarming.ranch.RangeGame.MULE_DEER.get(),
+                io.github.reiko45.reikosfarming.ranch.RangeGame.PRONGHORN.get());
     }
 
     /** Up to {@code feathers} feathers, and one {@code meat} (cooked, if it died on fire). */

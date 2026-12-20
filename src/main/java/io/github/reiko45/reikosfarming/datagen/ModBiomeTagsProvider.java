@@ -85,6 +85,14 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.SAVANNA_PLATEAU);
         // Musk oxen graze the frozen tundra: the snowy plains, the ice spikes and the edges of the snowy taiga.
         tag(io.github.reiko45.reikosfarming.muskox.MuskOxen.SPAWNS_IN).add(Biomes.SNOWY_PLAINS, Biomes.ICE_SPIKES, Biomes.SNOWY_TAIGA);
+        // Ponies run wild in meadows and on the windswept hills; mule deer on the dry plateaus and in the wooded badlands, and
+        // pronghorn on the open savanna.
+        tag(io.github.reiko45.reikosfarming.pony.Ponies.SPAWNS_IN).add(Biomes.MEADOW, Biomes.WINDSWEPT_HILLS,
+                Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST);
+        tag(io.github.reiko45.reikosfarming.ranch.RangeGame.MULE_DEER_SPAWNS_IN).add(Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA,
+                Biomes.WOODED_BADLANDS);
+        tag(io.github.reiko45.reikosfarming.ranch.RangeGame.PRONGHORN_SPAWNS_IN).add(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU,
+                Biomes.WINDSWEPT_SAVANNA);
         // Shellfish grow in salt water: the sea, beaches and shores, and mangroves. Oysters like it warm, mussels cold.
         tag(io.github.reiko45.reikosfarming.shellfish.Shellfish.SALT_WATER).addTag(BiomeTags.IS_OCEAN).addTag(BiomeTags.IS_BEACH)
                 .add(Biomes.MANGROVE_SWAMP, Biomes.STONY_SHORE);

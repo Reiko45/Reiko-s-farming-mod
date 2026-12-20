@@ -452,6 +452,9 @@ public final class AlmanacBook {
         // Elk and moose right after the fallow deer, the other deer of the woods; ferrets right after barn owls, the other mousers.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fallow_deer")) + 1, Component.translatable(KEY + "tools.elk_moose"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.barn_owls")) + 1, Component.translatable(KEY + "tools.ferrets"));
+        // Ponies and the Pony Cart right after the Horse Stall; mule deer, pronghorn and the Salt Lick right after elk and moose.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.horse_stall")) + 1, Component.translatable(KEY + "tools.ponies"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.elk_moose")) + 1, Component.translatable(KEY + "tools.mule_deer_pronghorn"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
