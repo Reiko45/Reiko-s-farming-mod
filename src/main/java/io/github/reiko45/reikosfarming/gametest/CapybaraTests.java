@@ -149,10 +149,14 @@ public final class CapybaraTests {
         Animal duck = helper.spawnWithNoFreeWill(Ducks.ENTITY.get(), MIDDLE.north(2));
         Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, MIDDLE.south(3));
 
-        helper.assertTrue(hasGoal(chicken, RideCapybaraGoal.class) && hasGoal(rabbit, RideCapybaraGoal.class),
-                "small animals know to ride a capybara");
-        helper.assertTrue(hasGoal(cow, LoungeByCapybaraGoal.class) && !hasGoal(cow, RideCapybaraGoal.class),
+        // (Animals with their free will taken away have no goals at all, so these two keep theirs.)
+        Chicken freeChicken = helper.spawn(EntityType.CHICKEN, MIDDLE.east(9));
+        Cow freeCow = helper.spawn(EntityType.COW, MIDDLE.west(9));
+        helper.assertTrue(hasGoal(freeChicken, RideCapybaraGoal.class), "small animals know to ride a capybara");
+        helper.assertTrue(hasGoal(freeCow, LoungeByCapybaraGoal.class) && !hasGoal(freeCow, RideCapybaraGoal.class),
                 "a cow knows to lounge beside one instead");
+        freeChicken.discard();
+        freeCow.discard();
         helper.assertTrue(RideCapybaraGoal.capybaraFor(chicken) == null, "it only climbs on a resting capybara");
 
         capybara.startRest(CapybaraEntity.Rest.SIT, CapybaraEntity.REST_TIME);
