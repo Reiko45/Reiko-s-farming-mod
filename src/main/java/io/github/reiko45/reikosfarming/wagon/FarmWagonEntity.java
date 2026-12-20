@@ -124,7 +124,8 @@ public class FarmWagonEntity extends Entity {
 
     /** Whether {@code entity} can pull a wagon: a horse, donkey, mule or camel, or whatever else the tag holds. */
     public static boolean canPull(@Nullable Entity entity) {
-        return entity instanceof Mob mob && mob.isAlive() && mob.getType().is(FarmWagons.PULLERS);
+        return entity instanceof Mob mob && mob.isAlive() && mob.getType().is(FarmWagons.PULLERS)
+                && io.github.reiko45.reikosfarming.ox.Oxen.mayWork(mob);
     }
 
     // ---- where it goes

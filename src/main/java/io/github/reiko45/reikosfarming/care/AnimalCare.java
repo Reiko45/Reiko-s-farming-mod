@@ -548,8 +548,9 @@ public final class AnimalCare {
                 case MILD -> 0.0F;
             };
         }
-        if (animal instanceof YakEntity || animal instanceof io.github.reiko45.reikosfarming.reindeer.ReindeerEntity) {
-            // A yak (or a reindeer) is happiest where it's cold enough to snow, and sulks in the heat under all that hair.
+        if (animal instanceof YakEntity || animal instanceof io.github.reiko45.reikosfarming.reindeer.ReindeerEntity
+                || animal instanceof io.github.reiko45.reikosfarming.muskox.MuskOxEntity) {
+            // A yak (or a reindeer, or a musk ox) is happiest where it's cold enough to snow, and sulks in the heat under all that hair.
             target += switch (Yaks.climate(level, animal.blockPosition())) {
                 case COLD -> MOOD_COLD_AIR;
                 case HOT -> MOOD_HEAT;
@@ -927,7 +928,8 @@ public final class AnimalCare {
         if (io.github.reiko45.reikosfarming.pigfarm.PigFarming.isSwillFed(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.swill"));
         }
-        if (animal instanceof YakEntity || animal instanceof io.github.reiko45.reikosfarming.reindeer.ReindeerEntity) {
+        if (animal instanceof YakEntity || animal instanceof io.github.reiko45.reikosfarming.reindeer.ReindeerEntity
+                || animal instanceof io.github.reiko45.reikosfarming.muskox.MuskOxEntity) {
             Yaks.Climate climate = Yaks.climate(level, animal.blockPosition());
             if (climate != Yaks.Climate.MILD) {
                 reasons.add(Component.translatable(climate == Yaks.Climate.COLD ? "care.reikosfarming.reason.cold_air"
@@ -991,7 +993,8 @@ public final class AnimalCare {
                 reasons.add(Component.translatable("care.reikosfarming.reason.milk" + best));
             } else if (animal instanceof Rabbit) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.fur" + best));
-            } else if (animal instanceof Llama || animal instanceof io.github.reiko45.reikosfarming.alpaca.AlpacaEntity) {
+            } else if (animal instanceof Llama || animal instanceof io.github.reiko45.reikosfarming.alpaca.AlpacaEntity
+                    || animal instanceof io.github.reiko45.reikosfarming.muskox.MuskOxEntity) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.fiber" + best));
             } else if (animal instanceof Camel) {
                 reasons.add(Component.translatable("care.reikosfarming.reason.camel" + best));

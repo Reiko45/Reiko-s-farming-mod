@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "wool_from_qiviut",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:qiviut",
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:qiviut",
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:qiviut",
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "components": {},
+      "items": "reikosfarming:qiviut",
+      "strict": true
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:brown_wool"
+  }
+}

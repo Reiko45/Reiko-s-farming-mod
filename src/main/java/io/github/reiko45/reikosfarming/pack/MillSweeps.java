@@ -69,7 +69,7 @@ public final class MillSweeps {
 
     /** Whether {@code entity} can walk a Mill Sweep round. */
     public static boolean isWalker(Entity entity) {
-        return entity instanceof PathfinderMob && entity.getType().is(MILL_WALKERS);
+        return entity instanceof PathfinderMob && entity.getType().is(MILL_WALKERS) && io.github.reiko45.reikosfarming.ox.Oxen.mayWork(entity);
     }
 
     /** The sweep {@code entity} is hitched to, or null. */

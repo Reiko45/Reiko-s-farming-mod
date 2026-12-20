@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_musk_oxen",
+  "spawners": {
+    "type": "reikosfarming:musk_ox",
+    "maxCount": 6,
+    "minCount": 3,
+    "weight": 4
+  }
+}

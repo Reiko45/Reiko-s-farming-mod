@@ -244,6 +244,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         PigeonGameBirdData.recipes(output);
         PigFarmData.recipes(output);
         BeefData.recipes(output);
+        OxMuskOxData.recipes(output);
         HerdData.recipes(output);
         AugerConveyorData.recipes(output);
         BaleWrappingData.recipes(output);

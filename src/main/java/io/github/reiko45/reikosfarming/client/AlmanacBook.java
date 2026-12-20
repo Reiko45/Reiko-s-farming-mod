@@ -445,6 +445,10 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.animal_care")) + 1, Component.translatable(KEY + "tools.vet_station"));
         // Beef cattle and the feedlot right before the Butchery Block, where their beef is cut.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.butchery_block")), Component.translatable(KEY + "tools.beef_cattle"));
+        // Oxen right after the Horse Seeder, the last of the horse tools they pull; musk oxen right after reindeer, from the same
+        // snowy north.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.horse_seeder")) + 1, Component.translatable(KEY + "tools.oxen"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.reindeer")) + 1, Component.translatable(KEY + "tools.musk_oxen"));
         // Elk and moose right after the fallow deer, the other deer of the woods; ferrets right after barn owls, the other mousers.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fallow_deer")) + 1, Component.translatable(KEY + "tools.elk_moose"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.barn_owls")) + 1, Component.translatable(KEY + "tools.ferrets"));

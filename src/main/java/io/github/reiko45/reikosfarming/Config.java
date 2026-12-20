@@ -2410,6 +2410,31 @@ public final class Config {
                     "Herefords, which finish on grass, go to 70 whatever this is. Beyond it takes Finishing Ration from a Feed Bunk.")
             .defineInRange("grassFinishCap", 40.0, 0.0, 100.0);
 
+    public static final ModConfigSpec.IntValue OX_TRAINING_TIME = BUILDER
+            .comment("How many seconds of walking on a lead a haltered ox needs before it's trained to pull. A calf learns twice as",
+                    "fast as a grown ox.")
+            .defineInRange("oxTrainingTime", 300, 1, 72000);
+
+    public static final ModConfigSpec.IntValue OX_EXTRA_ROWS = BUILDER
+            .comment("How many rows wider a Horse Plough, Harrow or Seeder works behind a trained ox than behind a horse: an ox leans",
+                    "into a heavier rig.")
+            .defineInRange("oxExtraRows", 1, 0, 2);
+
+    public static final ModConfigSpec.DoubleValue OX_DRAG_SHARE = BUILDER
+            .comment("How much of a horse-drawn tool's drag an ox feels: 0.25 slows it a quarter as much as a horse, 0 not at all.")
+            .defineInRange("oxDragShare", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue MUSK_OX_RING = BUILDER
+            .comment("Whether musk oxen ring up when threatened: hurt one, or let a wolf or polar bear near the herd, and the grown",
+                    "ones stand shoulder to shoulder in a ring round their calves, horns out, butting whatever comes close. Off, they",
+                    "run like cows.")
+            .define("muskOxRing", true);
+
+    public static final ModConfigSpec.IntValue MUSK_OX_QIVIUT_REGROW_TIME = BUILDER
+            .comment("Ticks a combed (or shed) musk ox's qiviut takes to grow back where it's mild. It grows twice as fast where it's",
+                    "cold enough to snow, and not at all where it's hot. 24000 is a day.")
+            .defineInRange("muskOxQiviutRegrowTime", 24000, 1, 480000);
+
     public static final ModConfigSpec.BooleanValue MOOSE_CHARGE = BUILDER
             .comment("Whether a wild moose charges whoever hurts it, and a moose cow whoever comes too close to her calf. Off, moose",
                     "only ever walk away.")

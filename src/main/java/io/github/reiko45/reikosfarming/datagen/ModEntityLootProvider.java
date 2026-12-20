@@ -238,10 +238,28 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                                 .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         add(io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_GOAT.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.alpaca.Alpacas.ENTITY.get(), LootTable.lootTable());
+        // An ox drops leather (two Raw Hides, when grown: see Tanning) and plenty of beef; a musk ox leather and a little less
+        // beef. Both cooked, if they died on fire. Qiviut comes only from the comb, or as it sheds.
+        add(io.github.reiko45.reikosfarming.ox.Oxen.ENTITY.get(), hideAndBeef(0.0F, 2.0F, 2.0F, 4.0F));
+        add(io.github.reiko45.reikosfarming.muskox.MuskOxen.ENTITY.get(), hideAndBeef(0.0F, 2.0F, 1.0F, 3.0F));
         // A grown carp or trout drops its meat (cooked, if it died on fire) and now and then a bit of bone meal, like cod and
         // salmon. A fry drops nothing (in the entity).
         add(FishFarming.CARP.get(), fish(FishFarming.RAW_CARP.get()));
         add(FishFarming.TROUT.get(), fish(FishFarming.RAW_TROUT.get()));
+    }
+
+    /** Leather and beef in the given ranges, the beef cooked if it died on fire, and more of each with Looting. */
+    private LootTable.Builder hideAndBeef(float minLeather, float maxLeather, float minBeef, float maxBeef) {
+        return LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.LEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(minLeather, maxLeather)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.BEEF)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(minBeef, maxBeef)))
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))));
     }
 
     /** A fish's loot: its meat, smelted if it died on fire, and a 5% chance of bone meal. */
@@ -265,7 +283,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.guinea.GuineaFowl.ENTITY.get(), io.github.reiko45.reikosfarming.reindeer.Reindeer.ENTITY.get(),
                 io.github.reiko45.reikosfarming.peafowl.Peafowl.ENTITY.get(), io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_COW.get(),
                 io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_GOAT.get(), io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_PIG.get(),
-                io.github.reiko45.reikosfarming.alpaca.Alpacas.ENTITY.get(), io.github.reiko45.reikosfarming.elk.ElkMoose.ELK.get(),
+                io.github.reiko45.reikosfarming.alpaca.Alpacas.ENTITY.get(), io.github.reiko45.reikosfarming.ox.Oxen.ENTITY.get(),
+                io.github.reiko45.reikosfarming.muskox.MuskOxen.ENTITY.get(), io.github.reiko45.reikosfarming.elk.ElkMoose.ELK.get(),
                 io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE.get(), io.github.reiko45.reikosfarming.ferret.Ferrets.ENTITY.get(),
                 io.github.reiko45.reikosfarming.pigeon.Pigeons.ENTITY.get(),
                 io.github.reiko45.reikosfarming.gamebird.GameBirds.PHEASANT.get(), io.github.reiko45.reikosfarming.gamebird.GameBirds.PARTRIDGE.get());

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-20T20:32:42.708966256	Registries
+// 1.21.1	2026-12-20T21:23:44.28692864	Registries
 0f3e48c6728d4b5210c50a3a5deeaab82b4724fb data/reikosfarming/damage_type/hedge_thorns.json
 5a40fa8ce7fdc4ca7fa56634cff644675947a2c2 data/reikosfarming/neoforge/biome_modifier/alpaca_spawns.json
 7c09056ffcbaaba6c2921a12f80c32cac008226f data/reikosfarming/neoforge/biome_modifier/bison_spawns.json
@@ -14,6 +14,7 @@ c6653320d3e1259995ce7a92ff63d2c424337dc3 data/reikosfarming/neoforge/biome_modif
 81689eb8573a64597ceb51b37ba75b6853ef9613 data/reikosfarming/neoforge/biome_modifier/guinea_fowl_spawns.json
 10d5a801070f40b4de195273b2ec8d2b3ad934c9 data/reikosfarming/neoforge/biome_modifier/mini_animal_spawns.json
 ca71ccada3b990b94ad6edab38cef3ff3c6cde89 data/reikosfarming/neoforge/biome_modifier/moose_spawns.json
+10f141b71867c05aca5690d241e205108c8ad82f data/reikosfarming/neoforge/biome_modifier/musk_ox_spawns.json
 5fda9899b10b7eaea641ffc34d6345bb70cdd824 data/reikosfarming/neoforge/biome_modifier/ostrich_spawns.json
 60983a3bd4ce6e9f52f357bd1cff6a2797eccfa7 data/reikosfarming/neoforge/biome_modifier/partridge_spawns.json
 55a3644b35e1451264a4a17eefa80b68474a4556 data/reikosfarming/neoforge/biome_modifier/peafowl_spawns.json

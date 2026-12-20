@@ -250,6 +250,8 @@ public final class ReikosFarmingClient {
                         io.github.reiko45.reikosfarming.client.YakRenderer::new));
         // Bison, with the winter cape they lose to the shears, and barn owls; Bison Wool in its colour.
         io.github.reiko45.reikosfarming.client.BisonOwlClient.register(modEventBus);
+        // Oxen in their coats, with the yoke on while they work, and musk oxen in their qiviut.
+        io.github.reiko45.reikosfarming.client.OxMuskOxClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.GuineaCamelClient.register(modEventBus);
         // Mini cows, goats and pigs on short legs, and alpacas in their fleece.
         io.github.reiko45.reikosfarming.client.MiniAlpacaClient.register(modEventBus);
