@@ -242,6 +242,13 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         // beef. Both cooked, if they died on fire. Qiviut comes only from the comb, or as it sheds.
         add(io.github.reiko45.reikosfarming.ox.Oxen.ENTITY.get(), hideAndBeef(0.0F, 2.0F, 2.0F, 4.0F));
         add(io.github.reiko45.reikosfarming.muskox.MuskOxen.ENTITY.get(), hideAndBeef(0.0F, 2.0F, 1.0F, 3.0F));
+        // A guinea pig is a pet and drops nothing; a capybara now and then its leather (a Raw Hide: see Tanning).
+        add(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.ENTITY.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.capybara.Capybaras.ENTITY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.LEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         // A grown carp or trout drops its meat (cooked, if it died on fire) and now and then a bit of bone meal, like cod and
         // salmon. A fry drops nothing (in the entity).
         add(FishFarming.CARP.get(), fish(FishFarming.RAW_CARP.get()));
@@ -287,7 +294,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.muskox.MuskOxen.ENTITY.get(), io.github.reiko45.reikosfarming.elk.ElkMoose.ELK.get(),
                 io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE.get(), io.github.reiko45.reikosfarming.ferret.Ferrets.ENTITY.get(),
                 io.github.reiko45.reikosfarming.pigeon.Pigeons.ENTITY.get(),
-                io.github.reiko45.reikosfarming.gamebird.GameBirds.PHEASANT.get(), io.github.reiko45.reikosfarming.gamebird.GameBirds.PARTRIDGE.get());
+                io.github.reiko45.reikosfarming.gamebird.GameBirds.PHEASANT.get(), io.github.reiko45.reikosfarming.gamebird.GameBirds.PARTRIDGE.get(),
+                io.github.reiko45.reikosfarming.guineapig.GuineaPigs.ENTITY.get(), io.github.reiko45.reikosfarming.capybara.Capybaras.ENTITY.get());
     }
 
     /** Up to {@code feathers} feathers, and one {@code meat} (cooked, if it died on fire). */

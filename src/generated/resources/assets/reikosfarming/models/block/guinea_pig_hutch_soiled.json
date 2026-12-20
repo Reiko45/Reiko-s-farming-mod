@@ -1,0 +1,151 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            2.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            2.0,
+            7.0,
+            16.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        16,
+        9,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#roof",
+          "uv": [
+            0.0,
+            1.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#roof",
+          "uv": [
+            1.0,
+            5.0,
+            16.0,
+            7.0
+          ]
+        },
+        "north": {
+          "texture": "#roof"
+        },
+        "south": {
+          "texture": "#roof"
+        },
+        "up": {
+          "texture": "#roof"
+        },
+        "west": {
+          "texture": "#roof"
+        }
+      },
+      "from": [
+        0,
+        9,
+        1
+      ],
+      "to": [
+        16,
+        11,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rack",
+          "uv": [
+            9.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#rack",
+          "uv": [
+            0.0,
+            9.0,
+            2.0,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#rack",
+          "uv": [
+            9.0,
+            9.0,
+            15.0,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#rack"
+        },
+        "up": {
+          "texture": "#rack"
+        },
+        "west": {
+          "texture": "#rack"
+        }
+      },
+      "from": [
+        9,
+        3,
+        0
+      ],
+      "to": [
+        15,
+        7,
+        2
+      ]
+    }
+  ],
+  "textures": {
+    "front": "reikosfarming:block/guinea_pig_hutch_front_soiled",
+    "particle": "minecraft:block/birch_planks",
+    "rack": "reikosfarming:block/guinea_pig_hutch_rack",
+    "roof": "reikosfarming:block/guinea_pig_hutch_roof",
+    "side": "reikosfarming:block/guinea_pig_hutch_side_soiled",
+    "wood": "minecraft:block/birch_planks"
+  }
+}

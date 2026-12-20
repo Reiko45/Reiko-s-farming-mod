@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-20T21:23:44.281425252	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-20T23:12:23.740610896	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -430,6 +430,7 @@ eee2802b2190709e7f61f0232582fdbc55c172b9 data/reikosfarming/tags/item/candy_choc
 2ebb0006dda669e51482927701b4f8fef45914f8 data/reikosfarming/tags/item/canning_mushrooms.json
 b55e529a8afd4b7680a933d8a75167ad8c5e80ed data/reikosfarming/tags/item/canning_sweeteners.json
 0baec1af7d62de1624acf8897afdb70c42075afc data/reikosfarming/tags/item/canning_vegetables.json
+56617d04f8cb6ea859510e344153eca8fa9cfbbc data/reikosfarming/tags/item/capybara_food.json
 77023a44ff2d56fa187ee2ec1012b0f9559b95c2 data/reikosfarming/tags/item/cellar_produce.json
 0a5428c21b099aab5136e577b75f616c79c060df data/reikosfarming/tags/item/cheese_kettle_milk.json
 6805f5306c5ef489be0f2d6d372c162c67667119 data/reikosfarming/tags/item/chillable_drinks.json
@@ -518,6 +519,8 @@ a1767effdc66b5b7f70ee51f443ded3744ae1bcd data/reikosfarming/tags/item/grain_flou
 2df81673a85528befbabfd9c2995c69168362c7e data/reikosfarming/tags/item/grain_goods.json
 f38bb3187e3bfa7ff2d5f481552a7579f89f48d7 data/reikosfarming/tags/item/grocer_buys.json
 1b9ba3f00d255974e8c5d3fee9d90b45cd4c4292 data/reikosfarming/tags/item/guinea_fowl_food.json
+e3de9df7ebcc016a5c6c32f8cb08e5a4fb013005 data/reikosfarming/tags/item/guinea_pig_bedding.json
+c72a6a8a1305a6b0c6f5e57c78e9eb4034025114 data/reikosfarming/tags/item/guinea_pig_food.json
 5615443d71f173a98f837f326f5d8a9a61030d57 data/reikosfarming/tags/item/hanging_herbs.json
 d3e627703ff868be8a5fb876bc9bfd1118622efb data/reikosfarming/tags/item/hangover_cures.json
 adb3bc566891401b52dffd88961f70dc455f6141 data/reikosfarming/tags/item/harvest_sack_produce.json
@@ -568,6 +571,7 @@ a682fe74a5a3e2d4bd73e192d31ab97bd7322872 data/reikosfarming/tags/item/liqueurs.j
 de628fbd53dfb57a41b438fe426a97f03016e4ac data/reikosfarming/tags/item/low_alcohol_drinks.json
 68894731e441e14844afc352796a85d16271dab2 data/reikosfarming/tags/item/malting_grains.json
 10beacf3c85c4c374f6575113f04bf10c8db5b1c data/reikosfarming/tags/item/manger_food.json
+9bbf4ac5d1db56b0a2c581dacd89ad47d4fd8535 data/reikosfarming/tags/item/manures.json
 c6a509092882b6b3e98294a004c2cb8cdf29fd30 data/reikosfarming/tags/item/maple_syrups.json
 784c4ae3a381a21c1ae0400332f49ffd83ea9e0e data/reikosfarming/tags/item/masa_corn.json
 93d88c1d0a550c26dcb4c3e3d8fc31f1e1d22660 data/reikosfarming/tags/item/mash_fruits.json

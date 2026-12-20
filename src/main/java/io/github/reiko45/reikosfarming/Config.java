@@ -2445,6 +2445,41 @@ public final class Config {
                     "food store in its field.")
             .defineInRange("ferretRadius", 12, 4, 32);
 
+    public static final ModConfigSpec.IntValue GUINEA_PIG_HUTCH_RADIUS = BUILDER
+            .comment("How far from a Guinea Pig Hutch guinea pigs live at it, in blocks. Guinea pigs that live at a hutch stay this",
+                    "close to it.")
+            .defineInRange("guineaPigHutchRadius", 6, 2, 16);
+
+    public static final ModConfigSpec.IntValue GUINEA_PIG_HUTCH_TIME = BUILDER
+            .comment("How often the grown guinea pigs living at a bedded Guinea Pig Hutch leave their manure in its straw, in ticks,",
+                    "using up one straw of bedding each time. 6000 is five minutes.")
+            .defineInRange("guineaPigHutchTime", 6000, 100, 240000);
+
+    public static final ModConfigSpec.IntValue GUINEA_PIGS_PER_HUTCH = BUILDER
+            .comment("How many of the grown guinea pigs living at a Guinea Pig Hutch leave manure in it (the nearest ones). More can",
+                    "live there.")
+            .defineInRange("guineaPigsPerHutch", 4, 1, 16);
+
+    public static final ModConfigSpec.BooleanValue GUINEA_PIG_NIBBLING = BUILDER
+            .comment("Whether guinea pigs nibble down the grass, ferns and dandelions they stand in (only where mobs may change",
+                    "blocks: the mobGriefing game rule). The grass block itself is left be.")
+            .define("guineaPigNibbling", true);
+
+    public static final ModConfigSpec.DoubleValue CAPYBARA_CALM_RADIUS = BUILDER
+            .comment("How close to a capybara a farm animal has to be to feel calmer and happier for its company, in blocks. A lone",
+                    "alpaca or guinea pig this close to one isn't lonely.")
+            .defineInRange("capybaraCalmRadius", 8.0, 1.0, 32.0);
+
+    public static final ModConfigSpec.BooleanValue CAPYBARA_RIDERS = BUILDER
+            .comment("Whether small animals (the entity tag reikosfarming:capybara_riders: chickens, ducks, quail, rabbits, guinea",
+                    "pigs and frogs) climb up and ride on a resting capybara's back.")
+            .define("capybaraRiders", true);
+
+    public static final ModConfigSpec.IntValue CAPYBARA_RIDE_TIME = BUILDER
+            .comment("About how long a small animal rides on a capybara's back, in ticks: anywhere from half this to half again as",
+                    "long. 1200 is a minute.")
+            .defineInRange("capybaraRideTime", 1200, 20, 24000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

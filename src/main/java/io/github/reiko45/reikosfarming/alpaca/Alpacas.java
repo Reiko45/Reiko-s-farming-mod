@@ -152,10 +152,11 @@ public final class Alpacas {
 
     /**
      * How {@code animal}'s company moves its mood, if it's an alpaca: {@value #MOOD_ALONE} on its own, {@value #MOOD_PAIR} with
-     * only one other (a Paco-Vicuña is content with one), nothing with two or more about. 0 for any other animal.
+     * only one other (a Paco-Vicuña is content with one), nothing with two or more about, or with a capybara for company. 0 for
+     * any other animal.
      */
     public static float herdMood(Animal animal) {
-        if (!(animal instanceof AlpacaEntity alpaca)) {
+        if (!(animal instanceof AlpacaEntity alpaca) || io.github.reiko45.reikosfarming.capybara.Capybaras.keepsCompany(alpaca)) {
             return 0.0F;
         }
         int others = companions(alpaca);

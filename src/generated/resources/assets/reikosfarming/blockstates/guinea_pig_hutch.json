@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,litter=0": {
+      "model": "reikosfarming:block/guinea_pig_hutch",
+      "y": 90
+    },
+    "facing=east,litter=1": {
+      "model": "reikosfarming:block/guinea_pig_hutch_bedded",
+      "y": 90
+    },
+    "facing=east,litter=2": {
+      "model": "reikosfarming:block/guinea_pig_hutch_soiled",
+      "y": 90
+    },
+    "facing=north,litter=0": {
+      "model": "reikosfarming:block/guinea_pig_hutch"
+    },
+    "facing=north,litter=1": {
+      "model": "reikosfarming:block/guinea_pig_hutch_bedded"
+    },
+    "facing=north,litter=2": {
+      "model": "reikosfarming:block/guinea_pig_hutch_soiled"
+    },
+    "facing=south,litter=0": {
+      "model": "reikosfarming:block/guinea_pig_hutch",
+      "y": 180
+    },
+    "facing=south,litter=1": {
+      "model": "reikosfarming:block/guinea_pig_hutch_bedded",
+      "y": 180
+    },
+    "facing=south,litter=2": {
+      "model": "reikosfarming:block/guinea_pig_hutch_soiled",
+      "y": 180
+    },
+    "facing=west,litter=0": {
+      "model": "reikosfarming:block/guinea_pig_hutch",
+      "y": 270
+    },
+    "facing=west,litter=1": {
+      "model": "reikosfarming:block/guinea_pig_hutch_bedded",
+      "y": 270
+    },
+    "facing=west,litter=2": {
+      "model": "reikosfarming:block/guinea_pig_hutch_soiled",
+      "y": 270
+    }
+  }
+}

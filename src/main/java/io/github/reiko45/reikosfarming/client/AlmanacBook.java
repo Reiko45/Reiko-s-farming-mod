@@ -452,6 +452,9 @@ public final class AlmanacBook {
         // Elk and moose right after the fallow deer, the other deer of the woods; ferrets right after barn owls, the other mousers.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fallow_deer")) + 1, Component.translatable(KEY + "tools.elk_moose"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.barn_owls")) + 1, Component.translatable(KEY + "tools.ferrets"));
+        // Guinea pigs right after the Rabbit Hutch, the other hutch animals; capybaras right after them, their giant cousins.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.rabbit_hutch")) + 1, Component.translatable(KEY + "tools.guinea_pigs"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.guinea_pigs")) + 1, Component.translatable(KEY + "tools.capybaras"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

@@ -1120,6 +1120,13 @@ public final class ModRegistries {
         items.addAll(items.indexOf(owlEggs.get(owlEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.ferret.Ferrets.SPAWN_EGGS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.mini.MiniAnimals.WICKER_CARRIER) + 1,
                 io.github.reiko45.reikosfarming.ferret.Ferrets.ITEMS);
+        // The guinea pig's and capybara's spawn eggs right after the ferret's, the Guinea Pig Hutch right after the Rabbit Hutch,
+        // and Guinea Pig Manure right after Manure.
+        var ferretEggs = io.github.reiko45.reikosfarming.ferret.Ferrets.SPAWN_EGGS;
+        items.addAll(items.indexOf(ferretEggs.get(ferretEggs.size() - 1)) + 1,
+                List.of(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.SPAWN_EGG, io.github.reiko45.reikosfarming.capybara.Capybaras.SPAWN_EGG));
+        items.addAll(items.indexOf(RabbitHutches.RABBIT_HUTCH_ITEM) + 1, io.github.reiko45.reikosfarming.guineapig.GuineaPigs.BLOCK_ITEMS);
+        items.add(items.indexOf(Composting.MANURE) + 1, io.github.reiko45.reikosfarming.guineapig.GuineaPigs.MANURE);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1336,6 +1343,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.muskox.MuskOxen.register(modEventBus);
         io.github.reiko45.reikosfarming.elk.ElkMoose.register(modEventBus);
         io.github.reiko45.reikosfarming.ferret.Ferrets.register(modEventBus);
+        io.github.reiko45.reikosfarming.guineapig.GuineaPigs.register(modEventBus);
+        io.github.reiko45.reikosfarming.capybara.Capybaras.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

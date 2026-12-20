@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.List;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
@@ -50,6 +51,12 @@ public final class Composting {
 
     /** Grown farm animals that leave Manure round a Feeding Trough: cows, pigs, sheep, goats, horses, chickens and so on. */
     public static final TagKey<EntityType<?>> MAKES_MANURE = TagKey.create(Registries.ENTITY_TYPE, ReikosFarming.id("makes_manure"));
+
+    /**
+     * What a Turning Bin counts as Manure, making its batch hot: Manure, and Guinea Pig Manure from a Guinea Pig Hutch. Tag
+     * {@code reikosfarming:manures}.
+     */
+    public static final TagKey<Item> MANURES = ItemTags.create(ReikosFarming.id("manures"));
 
     /** The Turning Bin and Manure, in the order they go in the creative tab (after the Compost Bin). */
     public static final List<DeferredItem<? extends Item>> ITEMS = List.of(TURNING_BIN_ITEM, MANURE);

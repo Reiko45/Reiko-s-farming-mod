@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:sugar_cane",
+    "minecraft:melon_slice",
+    "minecraft:wheat",
+    "minecraft:lily_pad",
+    {
+      "id": "#c:crops/corn",
+      "required": false
+    },
+    {
+      "id": "#c:crops/rice",
+      "required": false
+    }
+  ]
+}

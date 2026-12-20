@@ -129,7 +129,7 @@ public class TurningBinBlockEntity extends BlockEntity {
         if (stack.isEmpty()) {
             return 0;
         }
-        if (stack.is(Composting.MANURE.get())) {
+        if (stack.is(Composting.MANURES)) {
             return POINTS_PER_ITEM;
         }
         return Math.round(CompostBinBlock.compostChance(stack) * POINTS_PER_ITEM);
@@ -146,7 +146,7 @@ public class TurningBinBlockEntity extends BlockEntity {
             return 0;
         }
         int fits = Math.min(stack.getCount(), (MAX_MATTER - matter) / points);
-        if (stack.is(Composting.MANURE.get())) {
+        if (stack.is(Composting.MANURES)) {
             fits = Math.min(fits, MAX_MANURE - manure);
         }
         return Math.max(0, fits);
@@ -159,7 +159,7 @@ public class TurningBinBlockEntity extends BlockEntity {
             return fits;
         }
         matter += fits * pointsFor(stack);
-        if (stack.is(Composting.MANURE.get())) {
+        if (stack.is(Composting.MANURES)) {
             manure += fits;
         }
         setChanged();
