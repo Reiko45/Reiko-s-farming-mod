@@ -3,6 +3,8 @@ package io.github.reiko45.reikosfarming.gametest;
 import com.mojang.authlib.GameProfile;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.breed.AnimalBreed;
+import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.dairy.Dairy;
 import io.github.reiko45.reikosfarming.feature.RightClickHarvest;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
@@ -201,6 +203,9 @@ public final class FarmLedgerTests {
         sheep.shear(SoundSource.PLAYERS);
         Cow mother = helper.spawn(EntityType.COW, CROP.south());
         Cow father = helper.spawn(EntityType.COW, CROP.south().east());
+        // Of a breed, so the calf is a cow: two plain cows now and then have a mini calf instead.
+        Breeds.setBreed(mother, AnimalBreed.JERSEY);
+        Breeds.setBreed(father, AnimalBreed.JERSEY);
         mother.spawnChildFromBreeding(level, father);
 
         helper.runAfterDelay(5, () -> {
