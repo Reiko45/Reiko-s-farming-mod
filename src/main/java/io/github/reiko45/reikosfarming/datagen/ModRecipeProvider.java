@@ -235,6 +235,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         ReindeerData.recipes(output);
         HorsePloughData.recipes(output);
         BisonOwlData.recipes(output);
+        ElkFerretData.recipes(output);
         FeltCheeseData.recipes(output);
         CuringData.recipes(output);
         GuineaCamelData.recipes(output);

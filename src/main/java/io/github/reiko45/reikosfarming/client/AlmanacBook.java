@@ -447,6 +447,9 @@ public final class AlmanacBook {
         // snowy north.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.horse_seeder")) + 1, Component.translatable(KEY + "tools.oxen"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.reindeer")) + 1, Component.translatable(KEY + "tools.musk_oxen"));
+        // Elk and moose right after the fallow deer, the other deer of the woods; ferrets right after barn owls, the other mousers.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.fallow_deer")) + 1, Component.translatable(KEY + "tools.elk_moose"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.barn_owls")) + 1, Component.translatable(KEY + "tools.ferrets"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

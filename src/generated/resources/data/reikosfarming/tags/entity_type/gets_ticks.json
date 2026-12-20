@@ -1,6 +1,8 @@
 {
   "values": [
     "reikosfarming:reindeer",
+    "reikosfarming:elk",
+    "reikosfarming:moose",
     "minecraft:cow",
     "minecraft:mooshroom",
     "minecraft:sheep",

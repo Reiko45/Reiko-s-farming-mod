@@ -2016,18 +2016,18 @@ public final class Config {
             .defineInRange("giantEggTime", 24000, 1200, 240000);
 
     public static final ModConfigSpec.BooleanValue FENCE_LEAPING = BUILDER
-            .comment("Whether ostriches, emus and fallow deer (the entity tag reikosfarming:leaps_fences) leap an ordinary fence, wall",
-                    "or shut gate when they're spooked or unhappy. A Game Fence, or two fences stacked, is too tall for them. Off, they",
+            .comment("Whether ostriches, emus, fallow deer and elk (the entity tag reikosfarming:leaps_fences) leap an ordinary fence,",
+                    "wall or shut gate when they're spooked or unhappy. A Game Fence, or two fences stacked, is too tall for them. Off, they",
                     "keep to any fence.")
             .define("fenceLeaping", true);
 
     public static final ModConfigSpec.IntValue ANTLER_YEAR = BUILDER
-            .comment("How many days long a fallow buck's year is: in it he grows antlers in velvet, carries them hard, and sheds",
-                    "them for Shed Antlers to pick up.")
+            .comment("How many days long a fallow buck's year is (and an elk or moose bull's, and a reindeer's): in it he grows antlers",
+                    "in velvet, carries them hard, and sheds them to pick up.")
             .defineInRange("antlerYear", 5, 1, 100);
 
     public static final ModConfigSpec.DoubleValue DEER_TAME_CHANCE = BUILDER
-            .comment("The chance each apple, carrot or berry fed by hand wins a wild fallow deer's trust for good.")
+            .comment("The chance each treat fed by hand wins a wild fallow deer's, elk's or moose's trust for good.")
             .defineInRange("deerTameChance", 0.34, 0.0, 1.0);
 
     public static final ModConfigSpec.DoubleValue ANTLER_HANDLE_BONUS = BUILDER
@@ -2386,6 +2386,16 @@ public final class Config {
             .comment("Ticks a combed (or shed) musk ox's qiviut takes to grow back where it's mild. It grows twice as fast where it's",
                     "cold enough to snow, and not at all where it's hot. 24000 is a day.")
             .defineInRange("muskOxQiviutRegrowTime", 24000, 1, 480000);
+
+    public static final ModConfigSpec.BooleanValue MOOSE_CHARGE = BUILDER
+            .comment("Whether a wild moose charges whoever hurts it, and a moose cow whoever comes too close to her calf. Off, moose",
+                    "only ever walk away.")
+            .define("mooseCharge", true);
+
+    public static final ModConfigSpec.IntValue FERRET_RADIUS = BUILDER
+            .comment("How far to each side of its spot a working ferret hunts mice and wild rabbits, in blocks. No mouse moves in at a",
+                    "food store in its field.")
+            .defineInRange("ferretRadius", 12, 4, 32);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

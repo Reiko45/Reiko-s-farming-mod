@@ -78,6 +78,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         ReindeerData.entities(this::tag);
         HorsePloughData.entities(this::tag);
         BisonOwlData.entities(this::tag);
+        ElkFerretData.entities(this::tag);
         FeltCheeseData.entities(this::tag);
         GuineaCamelData.entities(this::tag);
         MiniAlpacaData.entities(this::tag);

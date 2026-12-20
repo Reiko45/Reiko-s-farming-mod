@@ -93,6 +93,15 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Reindeer in snowy taiga, snowy plains, groves and ice spikes: a weight of 5, in herds of three to six. */
     public static final ResourceKey<BiomeModifier> REINDEER_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("reindeer_spawns"));
+    /** Elk in taiga and meadows: a weight of 4, in herds of three to six. */
+    public static final ResourceKey<BiomeModifier> ELK_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("elk_spawns"));
+    /** Moose in taiga, snowy taiga and swamps: a weight of 2, alone or a cow and calf. */
+    public static final ResourceKey<BiomeModifier> MOOSE_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("moose_spawns"));
+    /** Wild ferrets in woods and meadows: a weight of 2, alone or in pairs. */
+    public static final ResourceKey<BiomeModifier> FERRET_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("ferret_spawns"));
     /** Bison on the plains and snowy plains: a weight of 4, in herds of three to six. */
     public static final ResourceKey<BiomeModifier> BISON_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("bison_spawns"));
@@ -306,6 +315,15 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(BISON_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.bison.Bison.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.bison.Bison.ENTITY.get(), 4, 3, 6)));
+                context.register(ELK_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.elk.ElkMoose.ELK_SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.elk.ElkMoose.ELK.get(), 4, 3, 6)));
+                context.register(MOOSE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE_SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE.get(), 2, 1, 2)));
+                context.register(FERRET_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.ferret.Ferrets.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.ferret.Ferrets.ENTITY.get(), 2, 1, 2)));
                 context.register(GUINEA_FOWL_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.guinea.GuineaFowl.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.guinea.GuineaFowl.ENTITY.get(), 6, 3, 6)));

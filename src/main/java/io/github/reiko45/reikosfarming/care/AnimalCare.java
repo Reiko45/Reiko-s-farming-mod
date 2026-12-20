@@ -537,6 +537,17 @@ public final class AnimalCare {
         if (animal instanceof WaterBuffaloEntity buffalo) {
             target += buffalo.hadAWallowToday() ? MOOD_SWIM : MOOD_NO_SWIM;
         }
+        if (animal instanceof io.github.reiko45.reikosfarming.elk.MooseEntity moose) {
+            // A moose loves a wade in a pond, and the cold of the north woods; it suffers in the heat.
+            if (moose.hadAWadeToday()) {
+                target += MOOD_SWIM;
+            }
+            target += switch (Yaks.climate(level, animal.blockPosition())) {
+                case COLD -> MOOD_COLD_AIR;
+                case HOT -> MOOD_HEAT;
+                case MILD -> 0.0F;
+            };
+        }
         if (animal instanceof YakEntity || animal instanceof io.github.reiko45.reikosfarming.reindeer.ReindeerEntity
                 || animal instanceof io.github.reiko45.reikosfarming.muskox.MuskOxEntity) {
             // A yak (or a reindeer, or a musk ox) is happiest where it's cold enough to snow, and sulks in the heat under all that hair.
@@ -581,9 +592,12 @@ public final class AnimalCare {
         return CareState.clamp(target);
     }
 
-    /** Whether {@code animal} stands on pasture, or is a duck out on the water. */
+    /** Whether {@code animal} stands on pasture, or is a duck out on the water, or a moose wading in it (browsing water plants). */
     public static boolean isGrazing(Animal animal) {
         if (animal instanceof DuckEntity && animal.isInWater()) {
+            return true;
+        }
+        if (animal instanceof io.github.reiko45.reikosfarming.elk.MooseEntity && animal.isInWater()) {
             return true;
         }
         return animal.getBlockStateOn().is(PASTURE);
@@ -916,6 +930,16 @@ public final class AnimalCare {
         }
         if (animal instanceof YakEntity || animal instanceof io.github.reiko45.reikosfarming.reindeer.ReindeerEntity
                 || animal instanceof io.github.reiko45.reikosfarming.muskox.MuskOxEntity) {
+            Yaks.Climate climate = Yaks.climate(level, animal.blockPosition());
+            if (climate != Yaks.Climate.MILD) {
+                reasons.add(Component.translatable(climate == Yaks.Climate.COLD ? "care.reikosfarming.reason.cold_air"
+                        : "care.reikosfarming.reason.too_hot"));
+            }
+        }
+        if (animal instanceof io.github.reiko45.reikosfarming.elk.MooseEntity moose) {
+            if (moose.hadAWadeToday()) {
+                reasons.add(Component.translatable("care.reikosfarming.reason.waded"));
+            }
             Yaks.Climate climate = Yaks.climate(level, animal.blockPosition());
             if (climate != Yaks.Climate.MILD) {
                 reasons.add(Component.translatable(climate == Yaks.Climate.COLD ? "care.reikosfarming.reason.cold_air"
