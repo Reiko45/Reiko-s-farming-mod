@@ -1083,6 +1083,19 @@ public final class ModRegistries {
         // The Feed Bunk and Finishing Ration right after the Swill Trough and the Pigsty: the beef cattle's own trough, and its feed.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.pigfarm.PigFarming.PIGSTY_ITEM) + 1,
                 io.github.reiko45.reikosfarming.beef.Feedlots.ITEMS);
+        // The elk's and moose's spawn eggs right after the fallow deer's, their antlers right after the Reindeer Antler, and their
+        // Antler Mounts right after the fallow deer's; the ferret's spawn egg right after the barn owl's, and the Ferret Box right
+        // after the Wicker Carrier, the other box to carry a small animal in.
+        var fallowEggs = io.github.reiko45.reikosfarming.deer.Deer.SPAWN_EGGS;
+        items.addAll(items.indexOf(fallowEggs.get(fallowEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.elk.ElkMoose.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.reindeer.Reindeer.REINDEER_ANTLER) + 1,
+                io.github.reiko45.reikosfarming.elk.ElkMoose.ANTLERS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.deer.Deer.ANTLER_MOUNT_ITEM) + 1,
+                io.github.reiko45.reikosfarming.elk.ElkMoose.BLOCK_ITEMS);
+        var owlEggs = io.github.reiko45.reikosfarming.owl.BarnOwls.SPAWN_EGGS;
+        items.addAll(items.indexOf(owlEggs.get(owlEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.ferret.Ferrets.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.mini.MiniAnimals.WICKER_CARRIER) + 1,
+                io.github.reiko45.reikosfarming.ferret.Ferrets.ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1293,6 +1306,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.herd.HerdBooks.register(modEventBus);
         io.github.reiko45.reikosfarming.vet.Vet.register(modEventBus);
         io.github.reiko45.reikosfarming.beef.Feedlots.register(modEventBus);
+        io.github.reiko45.reikosfarming.elk.ElkMoose.register(modEventBus);
+        io.github.reiko45.reikosfarming.ferret.Ferrets.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

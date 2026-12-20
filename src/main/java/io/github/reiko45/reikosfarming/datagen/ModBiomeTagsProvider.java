@@ -54,6 +54,14 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // Reindeer roam the snowy north: snowy taiga and snowy plains, groves and the ice spikes.
         tag(io.github.reiko45.reikosfarming.reindeer.Reindeer.SPAWNS_IN).add(Biomes.SNOWY_TAIGA, Biomes.SNOWY_PLAINS, Biomes.GROVE,
                 Biomes.ICE_SPIKES);
+        // Elk roam the taiga and the mountain meadows; moose the northern woods, the snowy taiga and the swamps, where they wade.
+        // A few wild ferrets hunt the rabbits of the woods and meadows.
+        tag(io.github.reiko45.reikosfarming.elk.ElkMoose.ELK_SPAWNS_IN).add(Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA,
+                Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.MEADOW);
+        tag(io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE_SPAWNS_IN).add(Biomes.TAIGA, Biomes.SNOWY_TAIGA,
+                Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.SWAMP);
+        tag(io.github.reiko45.reikosfarming.ferret.Ferrets.SPAWNS_IN).add(Biomes.FOREST, Biomes.BIRCH_FOREST,
+                Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.FLOWER_FOREST, Biomes.MEADOW, Biomes.TAIGA);
         // Bison roam the open plains, the snowy plains too: their thick winter coats keep out the cold.
         tag(io.github.reiko45.reikosfarming.bison.Bison.SPAWNS_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SNOWY_PLAINS);
         // Flocks of guinea fowl scratch about the savanna; a few wild camels wander the desert.

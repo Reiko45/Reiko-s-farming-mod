@@ -144,11 +144,12 @@ final class RatiteDeerData extends RecipeProvider {
         // An Antler Handle fitted to a tool (in the crafting grid, the handle and the tool) makes it last longer.
         SpecialRecipeBuilder.special(AntlerHaftingRecipe::new).save(output, ReikosFarming.id("antler_hafting"));
 
-        // A pair of antlers on a wooden shield, for the wall.
+        // A pair of antlers on a wooden shield, for the wall (elk and moose antlers make mounts of their own: see ElkFerretData).
+        TagKey<Item> mountAntlers = io.github.reiko45.reikosfarming.elk.ElkMoose.MOUNT_ANTLERS;
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Deer.ANTLER_MOUNT_ITEM.get())
                 .pattern("A A")
                 .pattern(" S ")
-                .define('A', antlers)
+                .define('A', mountAntlers)
                 .define('S', ItemTags.WOODEN_SLABS)
                 .unlockedBy("has_shed_antler", has(antlers))
                 .save(output);

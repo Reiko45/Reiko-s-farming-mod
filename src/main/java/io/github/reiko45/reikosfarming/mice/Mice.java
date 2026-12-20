@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.mice;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.ferret.Ferrets;
 import io.github.reiko45.reikosfarming.owl.BarnOwls;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -118,9 +119,9 @@ public final class Mice {
                 cat -> cat.isAlive() && cat.distanceToSqr(Vec3.atCenterOf(pos)) <= reach * reach);
     }
 
-    /** Whether a cat keeps watch over {@code pos}. */
+    /** Whether a cat keeps watch over {@code pos}, or a working ferret hunts the field round it. */
     public static boolean isGuarded(Level level, BlockPos pos) {
-        return !guards(level, pos).isEmpty();
+        return !guards(level, pos).isEmpty() || Ferrets.watchesOver(level, pos);
     }
 
     /** The mice within {@value #CROWD_RADIUS} blocks of {@code pos}. */
@@ -241,8 +242,11 @@ public final class Mice {
         if (mice > 0) {
             return Component.translatable("mice.reikosfarming.nibbling", mice).withStyle(ChatFormatting.GOLD);
         }
-        if (isGuarded(level, pos)) {
+        if (!guards(level, pos).isEmpty()) {
             return Component.translatable("mice.reikosfarming.guarded").withStyle(ChatFormatting.GREEN);
+        }
+        if (Ferrets.watchesOver(level, pos)) {
+            return Component.translatable("mice.reikosfarming.ferret_guarded").withStyle(ChatFormatting.GREEN);
         }
         return BarnOwls.livedInBoxNear(level, pos)
                 ? Component.translatable("mice.reikosfarming.owl_watch").withStyle(ChatFormatting.GREEN) : null;
