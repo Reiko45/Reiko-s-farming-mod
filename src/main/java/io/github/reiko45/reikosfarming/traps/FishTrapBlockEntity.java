@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.traps;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.crayfish.CrayfishPonds;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -224,19 +225,25 @@ public class FishTrapBlockEntity extends BlockEntity {
     }
 
     /**
-     * Catches one roll of the loot table for the water the trap is in and uses up a bait, if there's room. Returns what it
-     * caught (nothing when it's full or out of water).
+     * Catches one roll of the loot table for the water the trap is in and uses up a bait, if there's room: or, in a pond
+     * stocked with crayfish, one of the pond's own (see {@link CrayfishPonds#trapFromPond}). Returns what it caught (nothing
+     * when it's full or out of water).
      */
     public List<ItemStack> catchSomething() {
         if (!(level instanceof ServerLevel serverLevel) || isFull()) {
             return List.of();
         }
-        LootTable table = serverLevel.getServer().reloadableRegistries().getLootTable(waterKind().lootTable());
-        LootParams params = new LootParams.Builder(serverLevel)
-                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition))
-                .create(LootContextParamSets.CHEST);
+        // A pond stocked with crayfish: one of its own walks in, before anything the water holds.
+        List<ItemStack> rolled = CrayfishPonds.trapFromPond(serverLevel, worldPosition);
+        if (rolled.isEmpty()) {
+            LootTable table = serverLevel.getServer().reloadableRegistries().getLootTable(waterKind().lootTable());
+            LootParams params = new LootParams.Builder(serverLevel)
+                    .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition))
+                    .create(LootContextParamSets.CHEST);
+            rolled = table.getRandomItems(params);
+        }
         List<ItemStack> caught = new ArrayList<>();
-        for (ItemStack stack : table.getRandomItems(params)) {
+        for (ItemStack stack : rolled) {
             ItemStack left = stack.copy();
             store(left);
             if (left.getCount() < stack.getCount()) {
