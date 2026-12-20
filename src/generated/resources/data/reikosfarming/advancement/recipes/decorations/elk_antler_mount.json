@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_elk_antler": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:elk_antler"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:elk_antler_mount"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_elk_antler"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:elk_antler_mount"
+    ]
+  }
+}

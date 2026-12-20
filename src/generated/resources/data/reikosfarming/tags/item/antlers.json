@@ -1,6 +1,8 @@
 {
   "values": [
     "reikosfarming:shed_antler",
-    "reikosfarming:reindeer_antler"
+    "reikosfarming:reindeer_antler",
+    "reikosfarming:elk_antler",
+    "reikosfarming:moose_antler"
   ]
 }

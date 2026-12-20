@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_moose_antler": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:moose_antler"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:moose_antler_mount"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_moose_antler"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:moose_antler_mount"
+    ]
+  }
+}

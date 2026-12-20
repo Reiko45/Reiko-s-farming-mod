@@ -165,6 +165,29 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 4.0F)))
                                 .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
                                 .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        // An elk drops leather (a Raw Hide, when grown: see Tanning) and venison; a moose two Raw Hides and plenty of venison. The
+        // meat comes cooked if it died on fire. Their antlers come only as they shed them. A ferret drops nothing.
+        add(io.github.reiko45.reikosfarming.elk.ElkMoose.ELK.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.LEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.deer.Deer.RAW_VENISON.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        add(io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.LEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.deer.Deer.RAW_VENISON.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 4.0F)))
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        add(io.github.reiko45.reikosfarming.ferret.Ferrets.ENTITY.get(), LootTable.lootTable());
         // A barn owl drops a feather or two.
         add(io.github.reiko45.reikosfarming.owl.BarnOwls.ENTITY.get(), LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
@@ -242,7 +265,9 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.guinea.GuineaFowl.ENTITY.get(), io.github.reiko45.reikosfarming.reindeer.Reindeer.ENTITY.get(),
                 io.github.reiko45.reikosfarming.peafowl.Peafowl.ENTITY.get(), io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_COW.get(),
                 io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_GOAT.get(), io.github.reiko45.reikosfarming.mini.MiniAnimals.MINI_PIG.get(),
-                io.github.reiko45.reikosfarming.alpaca.Alpacas.ENTITY.get(), io.github.reiko45.reikosfarming.pigeon.Pigeons.ENTITY.get(),
+                io.github.reiko45.reikosfarming.alpaca.Alpacas.ENTITY.get(), io.github.reiko45.reikosfarming.elk.ElkMoose.ELK.get(),
+                io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE.get(), io.github.reiko45.reikosfarming.ferret.Ferrets.ENTITY.get(),
+                io.github.reiko45.reikosfarming.pigeon.Pigeons.ENTITY.get(),
                 io.github.reiko45.reikosfarming.gamebird.GameBirds.PHEASANT.get(), io.github.reiko45.reikosfarming.gamebird.GameBirds.PARTRIDGE.get());
     }
 
