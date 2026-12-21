@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "half=lower,occupied=false": {
+      "model": "reikosfarming:block/beaver_lodge_lower"
+    },
+    "half=lower,occupied=true": {
+      "model": "reikosfarming:block/beaver_lodge_lower"
+    },
+    "half=upper,occupied=false": {
+      "model": "reikosfarming:block/beaver_lodge_upper"
+    },
+    "half=upper,occupied=true": {
+      "model": "reikosfarming:block/beaver_lodge_upper_occupied"
+    }
+  }
+}

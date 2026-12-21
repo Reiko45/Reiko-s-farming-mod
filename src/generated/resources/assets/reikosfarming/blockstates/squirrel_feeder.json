@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,stocked=false": {
+      "model": "reikosfarming:block/squirrel_feeder",
+      "y": 90
+    },
+    "facing=east,stocked=true": {
+      "model": "reikosfarming:block/squirrel_feeder_stocked",
+      "y": 90
+    },
+    "facing=north,stocked=false": {
+      "model": "reikosfarming:block/squirrel_feeder"
+    },
+    "facing=north,stocked=true": {
+      "model": "reikosfarming:block/squirrel_feeder_stocked"
+    },
+    "facing=south,stocked=false": {
+      "model": "reikosfarming:block/squirrel_feeder",
+      "y": 180
+    },
+    "facing=south,stocked=true": {
+      "model": "reikosfarming:block/squirrel_feeder_stocked",
+      "y": 180
+    },
+    "facing=west,stocked=false": {
+      "model": "reikosfarming:block/squirrel_feeder",
+      "y": 270
+    },
+    "facing=west,stocked=true": {
+      "model": "reikosfarming:block/squirrel_feeder_stocked",
+      "y": 270
+    }
+  }
+}
