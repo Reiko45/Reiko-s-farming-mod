@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.crayfish.CrayfishEntity;
 import io.github.reiko45.reikosfarming.fishfarm.FarmFishEntity;
 import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
+import io.github.reiko45.reikosfarming.swan.PondAlgae;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -40,6 +41,9 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * <p>A pond holds one fish for every {@link #WATER_PER_FISH} water blocks in reach, up to
  * {@code fishPondMaxFish}, fry included. Carp and trout hatch as fry, which grow up on Fish Food: each time the feeder
  * feeds the pond, all the fry in it share one Fish Food (see {@link #feedFry}).
+ *
+ * <p>Feeding a pond feeds the algae in it too: each feeding may start a patch of Pond Algae on the water, and while algae covers
+ * half the pond no more fish hatch, until swans or call ducks graze it off (see {@link PondAlgae}).
  */
 public class FishFeederBlockEntity extends BlockEntity {
     /** How many stacks of food fit: four, of any crops or seeds. */
@@ -184,10 +188,14 @@ public class FishFeederBlockEntity extends BlockEntity {
             return;
         }
         feeder.cooldown = Config.FISH_BREED_TIME.get();
-        if (feeder.food() > 0) {
+        int food = feeder.food();
+        if (food > 0) {
             AABB pond = feeder.reach();
             feeder.feedFry((ServerLevel) level, pond);
             feeder.feedPond((ServerLevel) level, pond);
+            if (feeder.food() < food) {
+                PondAlgae.afterFeeding((ServerLevel) level, pond, level.getRandom()); // what the fish leave feeds the algae
+            }
         }
     }
 
@@ -220,12 +228,12 @@ public class FishFeederBlockEntity extends BlockEntity {
 
     /**
      * Feeds the pond in {@code area} once: if a kind of fish there can breed and the pond has room,
-     * a new fish hatches and one food is used. Crayfish breed only with room under a Crayfish Hide.
-     * Returns the new fish, or null if none hatched.
+     * a new fish hatches and one food is used. Crayfish breed only with room under a Crayfish Hide, and nothing breeds in a pond
+     * choked with algae. Returns the new fish, or null if none hatched.
      */
     @Nullable
     public Mob feedPond(ServerLevel level, AABB area) {
-        if (food() <= 0) {
+        if (food() <= 0 || PondAlgae.isChoked(level, area)) {
             return null;
         }
         Vec3 center = Vec3.atCenterOf(worldPosition);

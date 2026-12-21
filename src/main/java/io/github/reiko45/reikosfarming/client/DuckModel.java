@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.client;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.duck.DuckEntity;
+import io.github.reiko45.reikosfarming.swan.CallDucks;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -18,7 +19,8 @@ import net.minecraft.util.Mth;
  *
  * <p>The usual mob model space: -y up, the feet at y 24, facing -z. It waddles (the body rocks from side to side as it
  * walks), flaps when it's in the air, and dips its head right down to peck the bugs off a crop. Ducklings are the same
- * model drawn half size.
+ * model drawn half size. A call duck has a big round head, a short stubby bill and a short, compact body, and throws its head
+ * up when it calls the alarm.
  */
 public class DuckModel extends HierarchicalModel<DuckEntity> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("duck"), "main");
@@ -33,6 +35,7 @@ public class DuckModel extends HierarchicalModel<DuckEntity> {
 
     private final ModelPart root;
     private final ModelPart head;
+    private final ModelPart bill;
     private final ModelPart body;
     private final ModelPart rightWing;
     private final ModelPart leftWing;
@@ -43,6 +46,7 @@ public class DuckModel extends HierarchicalModel<DuckEntity> {
     public DuckModel(ModelPart root) {
         this.root = root;
         this.head = root.getChild("head");
+        this.bill = head.getChild("bill");
         this.body = root.getChild("body");
         this.rightWing = root.getChild("right_wing");
         this.leftWing = root.getChild("left_wing");
@@ -53,12 +57,15 @@ public class DuckModel extends HierarchicalModel<DuckEntity> {
     public static LayerDefinition createBodyLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
-        root.addOrReplaceChild("head", CubeListBuilder.create()
-                        // The head, the neck under it, and the bill sticking out in front low down.
+        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create()
+                        // The head, and the neck under it.
                         .texOffs(32, 0).addBox(-2.0F, -6.5F, -2.5F, 4.0F, 4.0F, 4.0F)
-                        .texOffs(32, 8).addBox(-1.0F, -3.0F, -1.0F, 2.0F, 4.0F, 2.0F)
-                        .texOffs(48, 0).addBox(-1.5F, -4.5F, -5.5F, 3.0F, 1.0F, 3.0F),
+                        .texOffs(32, 8).addBox(-1.0F, -3.0F, -1.0F, 2.0F, 4.0F, 2.0F),
                 PartPose.offset(0.0F, HEAD_Y, HEAD_Z));
+        // The bill sticking out in front low down, from the face, so a call duck's can be drawn short.
+        head.addOrReplaceChild("bill", CubeListBuilder.create()
+                        .texOffs(48, 0).addBox(-1.5F, -0.5F, -3.0F, 3.0F, 1.0F, 3.0F),
+                PartPose.offset(0.0F, -4.0F, -2.5F));
         root.addOrReplaceChild("body", CubeListBuilder.create()
                         // The body, and the tail turned up at the back.
                         .texOffs(0, 0).addBox(-3.0F, -2.5F, -4.5F, 6.0F, 5.0F, 9.0F)
@@ -108,6 +115,22 @@ public class DuckModel extends HierarchicalModel<DuckEntity> {
 
         head.xRot = headPitch * Mth.DEG_TO_RAD;
         head.yRot = netHeadYaw * Mth.DEG_TO_RAD;
+        if (CallDucks.isCallDuck(duck) && !duck.isBaby()) {
+            // A big round head on a short body, and a stubby little bill.
+            head.xScale = head.yScale = head.zScale = 1.3F;
+            head.y += 0.6F;
+            head.z += 0.8F;
+            bill.zScale = 0.55F;
+            body.zScale = 0.82F;
+            rightWing.zScale = leftWing.zScale = 0.82F;
+            rightWing.z += 0.6F;
+            leftWing.z += 0.6F;
+        }
+        float call = duck.callAmount(partialTick);
+        if (call > 0.0F) {
+            // Head thrown up and back, calling.
+            head.xRot -= call * 0.8F;
+        }
         float peck = duck.peckAmount(partialTick);
         if (peck > 0.0F) {
             // Bill right down to the crop, and back up.

@@ -1164,6 +1164,9 @@ public final class ModRegistries {
         items.addAll(items.indexOf(FishTraps.CRAYFISH_BOIL) + 1, io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.GOODS);
         var shellfishGoods = io.github.reiko45.reikosfarming.shellfish.Shellfish.GOODS;
         items.addAll(items.indexOf(shellfishGoods.get(shellfishGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.frog.FrogPonds.GOODS);
+        // The swan's spawn egg right after the goose's, and Pond Algae right after the Fish Feeder, whose ponds it grows on.
+        items.addAll(items.indexOf(Geese.SPAWN_EGG) + 1, io.github.reiko45.reikosfarming.swan.Swans.SPAWN_EGGS);
+        items.add(items.indexOf(FishPonds.FISH_FEEDER_ITEM) + 1, io.github.reiko45.reikosfarming.swan.Swans.POND_ALGAE_ITEM);
         // The rhea's spawn egg right after the emu's, and its egg, feather and meat right after the emu steak. The alligator's spawn
         // egg right after the capybara's, the other warm-swamp animal; the Nest Mound right after the Pond Lamp, alligator eggs and
         // meat right after the frog legs, and the alligator hide and leather right after the tanned pelt, its boots last.
@@ -1406,6 +1409,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.ranch.RangeGame.register(modEventBus);
         io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.frog.FrogPonds.register(modEventBus);
+        io.github.reiko45.reikosfarming.swan.Swans.register(modEventBus);
         io.github.reiko45.reikosfarming.ratite.Rheas.register(modEventBus);
         io.github.reiko45.reikosfarming.alligator.Alligators.register(modEventBus);
         io.github.reiko45.reikosfarming.dog.HerdingDogs.register(modEventBus);

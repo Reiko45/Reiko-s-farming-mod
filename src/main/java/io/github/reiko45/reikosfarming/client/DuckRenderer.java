@@ -5,6 +5,7 @@ import com.mojang.math.Axis;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.duck.DuckEntity;
+import io.github.reiko45.reikosfarming.swan.CallDucks;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -14,18 +15,24 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 /**
- * Draws a duck in its plumage, or its breed's. Ducklings are half size and fluffy yellow, whatever they'll grow into.
+ * Draws a duck in its plumage, or its breed's. Ducklings are half size and fluffy yellow, whatever they'll grow into. A call duck
+ * comes in its own colours by plumage: a grey call where a duck would be a mallard, an apricot call for a brown, and a white call.
+ * (It's small by its scale.)
  */
 public class DuckRenderer extends MobRenderer<DuckEntity, DuckModel> {
     /** How far an Indian Runner tips back to stand tall, in degrees. */
     private static final float RUNNER_STANCE = 35.0F;
     private static final Map<DuckEntity.Variant, ResourceLocation> PLUMAGES = new EnumMap<>(DuckEntity.Variant.class);
+    private static final Map<DuckEntity.Variant, ResourceLocation> CALL_PLUMAGES = new EnumMap<>(DuckEntity.Variant.class);
     private static final ResourceLocation DUCKLING = ReikosFarming.id("textures/entity/duck/duckling.png");
 
     static {
         for (DuckEntity.Variant variant : DuckEntity.Variant.values()) {
             PLUMAGES.put(variant, ReikosFarming.id("textures/entity/duck/" + variant.getSerializedName() + ".png"));
         }
+        CALL_PLUMAGES.put(DuckEntity.Variant.MALLARD, ReikosFarming.id("textures/entity/breed/call_grey.png"));
+        CALL_PLUMAGES.put(DuckEntity.Variant.BROWN, ReikosFarming.id("textures/entity/breed/call_apricot.png"));
+        CALL_PLUMAGES.put(DuckEntity.Variant.WHITE, ReikosFarming.id("textures/entity/breed/call_white.png"));
     }
 
     public DuckRenderer(EntityRendererProvider.Context context) {
@@ -37,6 +44,9 @@ public class DuckRenderer extends MobRenderer<DuckEntity, DuckModel> {
     public ResourceLocation getTextureLocation(DuckEntity duck) {
         if (duck.isBaby()) {
             return DUCKLING;
+        }
+        if (CallDucks.isCallDuck(duck)) {
+            return CALL_PLUMAGES.get(duck.getVariant());
         }
         ResourceLocation breed = BreedTextures.skin(duck);
         return breed != null ? breed : PLUMAGES.get(duck.getVariant());

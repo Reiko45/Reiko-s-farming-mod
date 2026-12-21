@@ -78,6 +78,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         }
         // Seed Screenings like seeds; Cotton Lint like the boll it came from.
         compostables.add(io.github.reiko45.reikosfarming.seedgrade.SeedGrading.SEED_SCREENINGS, new Compostable(0.3F), false);
+        // Pond Algae like seagrass.
+        compostables.add(io.github.reiko45.reikosfarming.swan.Swans.POND_ALGAE_ITEM, new Compostable(0.3F), false);
         // Pigeon Guano rots down as well as anything.
         compostables.add(io.github.reiko45.reikosfarming.pigeon.Pigeons.PIGEON_GUANO, new Compostable(0.85F), false);
         compostables.add(io.github.reiko45.reikosfarming.denim.Denim.COTTON_LINT, new Compostable(0.65F), false);

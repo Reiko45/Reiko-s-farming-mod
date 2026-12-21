@@ -32,7 +32,8 @@ public final class BreedTextures {
 
     static {
         for (AnimalBreed breed : AnimalBreed.values()) {
-            if (breed == AnimalBreed.COMMON || breed == AnimalBreed.HUACAYA || breed == AnimalBreed.SURI) {
+            // (A call duck's colours go by its plumage: see DuckRenderer.)
+            if (breed == AnimalBreed.COMMON || breed == AnimalBreed.HUACAYA || breed == AnimalBreed.SURI || breed == AnimalBreed.CALL) {
                 continue;
             }
             String name = breed.getSerializedName();

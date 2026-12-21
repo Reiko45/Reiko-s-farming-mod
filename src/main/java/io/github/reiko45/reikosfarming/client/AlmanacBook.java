@@ -468,6 +468,11 @@ public final class AlmanacBook {
         // Crayfish ponds right after the Fish Trap, which catches crayfish, and frog ponds after them.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_trap")) + 1, Component.translatable(KEY + "tools.frog_ponds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_trap")) + 1, Component.translatable(KEY + "tools.crayfish_ponds"));
+        // Swans and call ducks right after geese, the other watchful pond birds; Pond Algae right after the Fish Feeder, whose
+        // ponds it grows on.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.geese")) + 1, Component.translatable(KEY + "tools.swans"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.swans")) + 1, Component.translatable(KEY + "tools.call_ducks"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_feeder")) + 1, Component.translatable(KEY + "tools.pond_algae"));
         // Rheas right after ostriches and emus, the other big birds; alligators right after the capybaras, the other swamp animals.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.ostriches_emus")) + 1, Component.translatable(KEY + "tools.rheas"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.capybaras")) + 1, Component.translatable(KEY + "tools.alligators"));

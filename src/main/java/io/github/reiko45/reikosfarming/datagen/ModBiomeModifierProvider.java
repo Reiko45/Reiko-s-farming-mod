@@ -147,6 +147,17 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Capybaras in swamps, mangrove swamps and sparse jungle: a weight of 4, in groups of two to five. */
     public static final ResourceKey<BiomeModifier> CAPYBARA_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("capybara_spawns"));
+    /** Swans on rivers and in swamps: a weight of 3, in pairs. */
+    public static final ResourceKey<BiomeModifier> SWAN_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("swan_spawns"));
+    /** Patches of Pond Algae on the still water of swamps. */
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_POND_ALGAE =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("wild_pond_algae"));
+    public static final ResourceKey<PlacedFeature> WILD_POND_ALGAE_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, ReikosFarming.id("wild_pond_algae"));
+    /** Wild Pond Algae in {@code #reikosfarming:has_wild_pond_algae}. */
+    public static final ResourceKey<BiomeModifier> WILD_POND_ALGAE_MODIFIER =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_pond_algae"));
     /** Rheas on the plains and windswept hills: a weight of 3, in flocks of two to five. */
     public static final ResourceKey<BiomeModifier> RHEA_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("rhea_spawns"));
@@ -291,6 +302,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 for (WildflowerKind kind : WildflowerKind.values()) {
                     context.register(wildFlower(kind), ripePatch(Meadows.flower(kind).defaultBlockState(), Blocks.GRASS_BLOCK));
                 }
+                context.register(WILD_POND_ALGAE, SwanCallDuckData.wildAlgae());
                 context.register(WILD_STRAWBERRIES, ripePatch(GreenhouseFruits.STRAWBERRY_PLANT.get().defaultBlockState()
                         .setValue(StrawberryPlantBlock.AGE, StrawberryPlantBlock.MAX_AGE), Blocks.GRASS_BLOCK));
                 // A run of three to seven grown hedges, in fruit.
@@ -314,6 +326,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                     context.register(wildFlowerPlaced(kind), wildPatch(configured.getOrThrow(wildFlower(kind)), WILDFLOWER_RARITY));
                 }
                 context.register(WILD_STRAWBERRIES_PLACED, wildPatch(configured.getOrThrow(WILD_STRAWBERRIES)));
+                context.register(WILD_POND_ALGAE_PLACED, SwanCallDuckData.wildAlgaePlaced(configured.getOrThrow(WILD_POND_ALGAE)));
                 for (HedgeKind kind : HedgeKind.values()) {
                     context.register(wildHedgerowPlaced(kind), wildPatch(configured.getOrThrow(wildHedgerow(kind))));
                 }
@@ -407,6 +420,12 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(CAPYBARA_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.capybara.Capybaras.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.capybara.Capybaras.ENTITY.get(), 4, 2, 5)));
+                context.register(SWAN_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.swan.Swans.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.swan.Swans.ENTITY.get(), 3, 2, 2)));
+                context.register(WILD_POND_ALGAE_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.swan.Swans.HAS_WILD_ALGAE),
+                        HolderSet.direct(placed.getOrThrow(WILD_POND_ALGAE_PLACED)), GenerationStep.Decoration.VEGETAL_DECORATION));
                 context.register(RHEA_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.ratite.Rheas.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.ratite.Rheas.RHEA.get(), 3, 2, 5)));

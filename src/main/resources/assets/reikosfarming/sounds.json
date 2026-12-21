@@ -630,5 +630,47 @@
       "reikosfarming:block/salt_lick/lick1",
       "reikosfarming:block/salt_lick/lick2"
     ]
+  },
+  "entity.swan.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.swan.ambient",
+    "sounds": [
+      "reikosfarming:entity/swan/snort1",
+      "reikosfarming:entity/swan/snort2",
+      "reikosfarming:entity/swan/trumpet1"
+    ]
+  },
+  "entity.swan.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.swan.hiss",
+    "sounds": [
+      "reikosfarming:entity/swan/hiss1",
+      "reikosfarming:entity/swan/hiss2"
+    ]
+  },
+  "entity.swan.wings": {
+    "subtitle": "subtitles.reikosfarming.entity.swan.wings",
+    "sounds": [
+      "reikosfarming:entity/swan/wings1",
+      "reikosfarming:entity/swan/wings2"
+    ]
+  },
+  "entity.swan.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.swan.hurt",
+    "sounds": [
+      "reikosfarming:entity/swan/hurt1",
+      "reikosfarming:entity/swan/hurt2"
+    ]
+  },
+  "entity.swan.death": {
+    "subtitle": "subtitles.reikosfarming.entity.swan.death",
+    "sounds": [
+      "reikosfarming:entity/swan/death"
+    ]
+  },
+  "entity.call_duck.alarm": {
+    "subtitle": "subtitles.reikosfarming.entity.call_duck.alarm",
+    "sounds": [
+      "reikosfarming:entity/call_duck/alarm1",
+      "reikosfarming:entity/call_duck/alarm2"
+    ]
   }
 }

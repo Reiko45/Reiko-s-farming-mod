@@ -393,6 +393,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(FishTraps.FISH_TRAP.get());
         dropSelf(io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.CRAYFISH_HIDE.get());
         dropSelf(io.github.reiko45.reikosfarming.frog.FrogPonds.POND_LAMP.get());
+        dropSelf(io.github.reiko45.reikosfarming.swan.Swans.POND_ALGAE.get());
         // A Bumblebee Box keeps its colony, so it can be moved, bees and all; a Mason Bee House drops itself and spills its tubes and
         // cocoons (see MasonBeeHouseBlock.onRemove).
         Block bumblebeeBox = io.github.reiko45.reikosfarming.wildbee.WildBees.BUMBLEBEE_BOX.get();

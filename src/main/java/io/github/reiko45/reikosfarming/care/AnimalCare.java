@@ -118,6 +118,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * ({@link io.github.reiko45.reikosfarming.capybara.Capybaras#moodShift}). An alligator is happier for a bask in the sun that day
  * and miserable in the snow, and finds its own food in the water ({@link io.github.reiko45.reikosfarming.alligator.Alligators}).
  *
+ * <p>Swans graze the water plants as they glide, and a swan is happier with its mate near
+ * ({@link io.github.reiko45.reikosfarming.swan.Swans#moodShift}).
+ *
  * <p>Mini cows, goats and pigs ({@link io.github.reiko45.reikosfarming.mini.MiniAnimals}) get hungry half as fast, take half the
  * room in a crowd and never mind one, and are happier for being petted today. Alpacas are herd animals: on its own an alpaca
  * is unhappy, and with only one other a little low ({@link io.github.reiko45.reikosfarming.alpaca.Alpacas#herdMood}).
@@ -602,17 +605,21 @@ public final class AnimalCare {
         target += io.github.reiko45.reikosfarming.guineapig.GuineaPigs.moodShift(animal);
         target += io.github.reiko45.reikosfarming.capybara.Capybaras.moodShift(level, animal);
         target += io.github.reiko45.reikosfarming.ranch.RangeGame.moodShift(level, animal);
+        target += io.github.reiko45.reikosfarming.swan.Swans.moodShift(animal);
         target += io.github.reiko45.reikosfarming.alligator.Alligators.moodShift(level, animal);
         return CareState.clamp(target);
     }
 
     /**
-     * Whether {@code animal} stands on pasture, or is a duck out on the water, or a moose wading in it, a capybara swimming in it
-     * (browsing water plants) or an alligator hunting in it.
+     * Whether {@code animal} stands on pasture, or is a duck or swan out on the water, or a moose wading in it, a capybara
+     * swimming in it (browsing water plants) or an alligator hunting in it.
      */
     public static boolean isGrazing(Animal animal) {
         if (animal instanceof DuckEntity && animal.isInWater()) {
             return true;
+        }
+        if (animal instanceof io.github.reiko45.reikosfarming.swan.SwanEntity && animal.isInWater()) {
+            return true; // a swan grazes the water plants as it glides
         }
         if (animal instanceof io.github.reiko45.reikosfarming.elk.MooseEntity && animal.isInWater()) {
             return true;
@@ -990,6 +997,7 @@ public final class AnimalCare {
         io.github.reiko45.reikosfarming.guineapig.GuineaPigs.addReasons(animal, reasons);
         io.github.reiko45.reikosfarming.capybara.Capybaras.addReasons(animal, reasons);
         io.github.reiko45.reikosfarming.ranch.RangeGame.addReasons(level, animal, reasons);
+        io.github.reiko45.reikosfarming.swan.Swans.addReasons(animal, reasons);
         io.github.reiko45.reikosfarming.alligator.Alligators.addReasons(animal, reasons);
         if (RabbitHutches.isKept(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.hutch"));
