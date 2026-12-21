@@ -1,5 +1,8 @@
 {
   "values": {
+    "reikosfarming:acorn": {
+      "chance": 0.3
+    },
     "reikosfarming:agave_heart": {
       "chance": 0.65
     },

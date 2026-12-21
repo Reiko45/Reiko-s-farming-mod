@@ -256,6 +256,10 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         add(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.ENTITY.get(), LootTable.lootTable());
         // Nor does a hedgehog: it's the garden's friend, not a farm animal.
         add(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.ENTITY.get(), LootTable.lootTable());
+        // Nor do the wild neighbours: squirrels, beavers and otters are there to watch, not to hunt.
+        add(io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.beaver.Beavers.ENTITY.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.otter.Otters.ENTITY.get(), LootTable.lootTable());
         // A songbird leaves a feather or none, and a pond turtle nothing: they're the garden's wildlife, not farm stock. (A turtle
         // sheds a scute now and then as it basks.)
         for (var bird : java.util.List.of(io.github.reiko45.reikosfarming.songbird.Songbirds.ROBIN,
@@ -394,6 +398,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.ratite.Rheas.RHEA.get(), io.github.reiko45.reikosfarming.alligator.Alligators.ENTITY.get(),
                 io.github.reiko45.reikosfarming.bat.BatHouses.ENTITY.get(), io.github.reiko45.reikosfarming.swallow.BarnSwallows.ENTITY.get(),
                 io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.ENTITY.get(),
+                io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), io.github.reiko45.reikosfarming.beaver.Beavers.ENTITY.get(),
+                io.github.reiko45.reikosfarming.otter.Otters.ENTITY.get(),
                 io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.CATFISH.get(), io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.TILAPIA.get(),
                 io.github.reiko45.reikosfarming.koi.KoiPonds.KOI.get(),
                 io.github.reiko45.reikosfarming.songbird.Songbirds.ROBIN.get(), io.github.reiko45.reikosfarming.songbird.Songbirds.CARDINAL.get(),

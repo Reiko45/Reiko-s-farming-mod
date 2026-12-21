@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "reikosfarming:block/otter_holt_front",
+    "side": "reikosfarming:block/otter_holt_side",
+    "top": "reikosfarming:block/otter_holt_top"
+  }
+}

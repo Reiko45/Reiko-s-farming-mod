@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "M": {
+      "item": "minecraft:mud"
+    },
+    "T": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "TMT",
+    "MTM",
+    "TMT"
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:beaver_dam"
+  }
+}

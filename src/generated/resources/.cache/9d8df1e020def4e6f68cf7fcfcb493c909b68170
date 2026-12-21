@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T14:51:54.594172193	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-21T22:28:59.338331415	Tags for minecraft:block mod id reikosfarming
 73bae42133158f8d9f2238c767eeef34f9fdb39d data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
@@ -12,10 +12,10 @@ c6d531544106c3143238c23a0e9a493287f4fa2e data/minecraft/tags/block/flower_pots.j
 00137d81dec6f96dd4e4f7a7c07ecb111d877613 data/minecraft/tags/block/flowers.json
 99083122522174cd8eb5dcba9713fa3fffc6a728 data/minecraft/tags/block/impermeable.json
 ec347ec6f78a13cd16ccd35de149feb18a4aba0e data/minecraft/tags/block/maintains_farmland.json
-1393369a14ffb888ac57219eebb6895a484afd77 data/minecraft/tags/block/mineable/axe.json
+c7fb9aac74be7c0d0e42f00c6154ebe7783ac573 data/minecraft/tags/block/mineable/axe.json
 1e081f720d1ff5cf59736bc8355544dba80e73e2 data/minecraft/tags/block/mineable/hoe.json
 a4bcd7e772163a2221b6ad663d0e274d07bdbf1d data/minecraft/tags/block/mineable/pickaxe.json
-c1a818853cede2f8ee96437343cb47423eeba001 data/minecraft/tags/block/mineable/shovel.json
+3598e4f010eb0895a7f6e1dc4ccca6a937fbb276 data/minecraft/tags/block/mineable/shovel.json
 d6e56fead8ffd68490fa36c502cc0c9ca84458f8 data/minecraft/tags/block/slabs.json
 634e6a4856faf5b7da37737d6f4e9e44f13c4e59 data/minecraft/tags/block/small_flowers.json
 52506c845965c2c9dcd273f55dbde2cfc825e297 data/minecraft/tags/block/stairs.json
@@ -28,6 +28,8 @@ d43deb9b0e5668ca2095d505d33968e45e6e5d1b data/reikosfarming/tags/block/acid_lovi
 dab14582e05403defcaf126e34e2985ef4035436 data/reikosfarming/tags/block/alligators_spawnable_on.json
 5f8b0ea9e98842ccad6623e9adbe854ed9e3f125 data/reikosfarming/tags/block/baler_crops.json
 aa3f45a2b63092c7414f468979a4e4080571be8b data/reikosfarming/tags/block/baler_cuts.json
+dc512e491dc8c3908e5f3d63213ea40554744ebb data/reikosfarming/tags/block/beaver_fellable.json
+71d6f9a665d9909036f2cc4457ced76bf26b6f4d data/reikosfarming/tags/block/beaver_floodable.json
 e28ed6175dfc518dfdb7ba018deeb1ec56bb39ca data/reikosfarming/tags/block/bison_spawnable_on.json
 339596a787046ed7048fcd3d64ba12874d7d0ded data/reikosfarming/tags/block/brew_kettle_heat_sources.json
 6cef71ec11d6d489b9d863dea37c9bcf61f54cee data/reikosfarming/tags/block/buffalo_wallows.json
@@ -131,6 +133,7 @@ ee5ac00190e70bc47b2a393250866f9577f1e977 data/reikosfarming/tags/block/shiitake_
 b2419ce7f9ae82f33fcf136b18688c95cc044c05 data/reikosfarming/tags/block/snow_plow_clears.json
 098de68b8d9e48214ecaa7ed0fa90a0a3dcdb156 data/reikosfarming/tags/block/spreader_pasture.json
 0515b567baab42e11219c8a7d2c54ef4b9e2db78 data/reikosfarming/tags/block/spreading_flowers.json
+69c396cb051bbe9a130e6979b67065e5041b179d data/reikosfarming/tags/block/squirrel_cache_ground.json
 6dbfbd19b76447fad766bc0364f882024d3413ec data/reikosfarming/tags/block/stacker_bales.json
 ecc11c78541159de45755d05e7e5bd23aab3da68 data/reikosfarming/tags/block/stakeable_crops.json
 b58fa4cf053446190444b16c43ae6a5091b5ce33 data/reikosfarming/tags/block/steamer_heat_sources.json
