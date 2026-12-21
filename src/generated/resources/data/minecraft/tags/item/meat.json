@@ -42,6 +42,11 @@
     "reikosfarming:raw_partridge",
     "reikosfarming:roast_partridge",
     "reikosfarming:raw_frog_legs",
-    "reikosfarming:cooked_frog_legs"
+    "reikosfarming:cooked_frog_legs",
+    "reikosfarming:raw_rhea",
+    "reikosfarming:rhea_steak",
+    "reikosfarming:raw_alligator",
+    "reikosfarming:alligator_steak",
+    "reikosfarming:gator_bites"
   ]
 }

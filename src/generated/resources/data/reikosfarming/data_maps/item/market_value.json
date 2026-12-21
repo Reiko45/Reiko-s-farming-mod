@@ -114,6 +114,15 @@
     "reikosfarming:aged_pecorino_wheel": {
       "price": 300
     },
+    "reikosfarming:alligator_egg": {
+      "price": 25
+    },
+    "reikosfarming:alligator_leather": {
+      "price": 40
+    },
+    "reikosfarming:alligator_leather_boots": {
+      "price": 180
+    },
     "reikosfarming:beeswax": {
       "price": 12
     },
@@ -257,6 +266,12 @@
     },
     "reikosfarming:reindeer_antler": {
       "price": 25
+    },
+    "reikosfarming:rhea_egg": {
+      "price": 30
+    },
+    "reikosfarming:rhea_feather": {
+      "price": 5
     },
     "reikosfarming:roquefort_wheel": {
       "price": 320

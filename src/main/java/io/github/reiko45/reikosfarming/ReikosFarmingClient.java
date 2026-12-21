@@ -178,6 +178,8 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.GuineaPigCapybaraClient.register(modEventBus);
         // Crayfish walking the bottom of the pond, claws out and antennae feeling about.
         io.github.reiko45.reikosfarming.client.FrogCrayfishClient.register(modEventBus);
+        // Alligators sprawled out basking with their jaws open or swimming with their tails, and rheas, the cocks sat on their nests.
+        io.github.reiko45.reikosfarming.client.AlligatorRheaClient.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
         // The rain sounds quieter from inside a Tractor Cab (it stops at the cab's roof by a mixin).
         NeoForge.EVENT_BUS.addListener(CabWeather::onPlaySound);

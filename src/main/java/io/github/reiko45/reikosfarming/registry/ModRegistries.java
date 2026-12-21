@@ -1159,6 +1159,22 @@ public final class ModRegistries {
         items.addAll(items.indexOf(FishTraps.CRAYFISH_BOIL) + 1, io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.GOODS);
         var shellfishGoods = io.github.reiko45.reikosfarming.shellfish.Shellfish.GOODS;
         items.addAll(items.indexOf(shellfishGoods.get(shellfishGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.frog.FrogPonds.GOODS);
+        // The rhea's spawn egg right after the emu's, and its egg, feather and meat right after the emu steak. The alligator's spawn
+        // egg right after the capybara's, the other warm-swamp animal; the Nest Mound right after the Pond Lamp, alligator eggs and
+        // meat right after the frog legs, and the alligator hide and leather right after the tanned pelt, its boots last.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.ratite.Ratites.EMU_SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.ratite.Rheas.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.ratite.Ratites.EMU_STEAK) + 1,
+                io.github.reiko45.reikosfarming.ratite.Rheas.GOODS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.capybara.Capybaras.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.alligator.Alligators.SPAWN_EGGS);
+        var pondLamps = io.github.reiko45.reikosfarming.frog.FrogPonds.BLOCK_ITEMS;
+        items.addAll(items.indexOf(pondLamps.get(pondLamps.size() - 1)) + 1,
+                io.github.reiko45.reikosfarming.alligator.Alligators.BLOCK_ITEMS);
+        var frogLegs = io.github.reiko45.reikosfarming.frog.FrogPonds.GOODS;
+        items.addAll(items.indexOf(frogLegs.get(frogLegs.size() - 1)) + 1, io.github.reiko45.reikosfarming.alligator.Alligators.GOODS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.leather.Tanning.TANNED_PELT) + 1,
+                io.github.reiko45.reikosfarming.alligator.Alligators.LEATHER_GOODS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1382,6 +1398,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.ranch.RangeGame.register(modEventBus);
         io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.frog.FrogPonds.register(modEventBus);
+        io.github.reiko45.reikosfarming.ratite.Rheas.register(modEventBus);
+        io.github.reiko45.reikosfarming.alligator.Alligators.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

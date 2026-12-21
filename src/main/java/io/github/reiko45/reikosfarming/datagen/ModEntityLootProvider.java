@@ -249,6 +249,27 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                         .add(LootItem.lootTableItem(Items.LEATHER)
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F)))
                                 .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        // A rhea drops a few Rhea Feathers and one to three raw rhea; an alligator one to three raw alligator and its hide (a Raw
+        // Alligator Hide, for the Tanning Vat), and now and then another with Looting. Meat cooked if it died on fire.
+        add(io.github.reiko45.reikosfarming.ratite.Rheas.RHEA.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.ratite.Rheas.RHEA_FEATHER.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.ratite.Rheas.RAW_RHEA.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        add(io.github.reiko45.reikosfarming.alligator.Alligators.ENTITY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.alligator.Alligators.RAW_ALLIGATOR_HIDE.get())
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 0.5F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.alligator.Alligators.RAW_ALLIGATOR.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         // A pony drops leather, as a horse does (a Raw Hide, when grown: see Tanning). A mule deer drops leather and venison; a
         // pronghorn, slighter, a little less of each. The venison comes cooked if it died on fire; antlers and horns come only as
         // they shed them.
@@ -324,7 +345,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.guineapig.GuineaPigs.ENTITY.get(), io.github.reiko45.reikosfarming.capybara.Capybaras.ENTITY.get(),
                 io.github.reiko45.reikosfarming.pony.Ponies.PONY.get(), io.github.reiko45.reikosfarming.ranch.RangeGame.MULE_DEER.get(),
                 io.github.reiko45.reikosfarming.ranch.RangeGame.PRONGHORN.get(),
-                io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.ENTITY.get());
+                io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.ENTITY.get(),
+                io.github.reiko45.reikosfarming.ratite.Rheas.RHEA.get(), io.github.reiko45.reikosfarming.alligator.Alligators.ENTITY.get());
     }
 
     /** Up to {@code feathers} feathers, and one {@code meat} (cooked, if it died on fire). */

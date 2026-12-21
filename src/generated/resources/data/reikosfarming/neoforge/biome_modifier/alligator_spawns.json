@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_alligators",
+  "spawners": {
+    "type": "reikosfarming:alligator",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 3
+  }
+}

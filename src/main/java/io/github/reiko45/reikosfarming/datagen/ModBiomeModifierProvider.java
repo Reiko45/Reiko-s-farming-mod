@@ -141,6 +141,12 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Capybaras in swamps, mangrove swamps and sparse jungle: a weight of 4, in groups of two to five. */
     public static final ResourceKey<BiomeModifier> CAPYBARA_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("capybara_spawns"));
+    /** Rheas on the plains and windswept hills: a weight of 3, in flocks of two to five. */
+    public static final ResourceKey<BiomeModifier> RHEA_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("rhea_spawns"));
+    /** Alligators in swamps and mangrove swamps: a weight of 3, one or two at a time. */
+    public static final ResourceKey<BiomeModifier> ALLIGATOR_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("alligator_spawns"));
     /** Ponies in meadows and on windswept hills: a weight of 3, in bands of two to four. */
     public static final ResourceKey<BiomeModifier> PONY_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("pony_spawns"));
@@ -389,6 +395,12 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(CAPYBARA_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.capybara.Capybaras.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.capybara.Capybaras.ENTITY.get(), 4, 2, 5)));
+                context.register(RHEA_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.ratite.Rheas.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.ratite.Rheas.RHEA.get(), 3, 2, 5)));
+                context.register(ALLIGATOR_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.alligator.Alligators.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.alligator.Alligators.ENTITY.get(), 3, 1, 2)));
                 context.register(PONY_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.pony.Ponies.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.pony.Ponies.PONY.get(), 3, 2, 4)));

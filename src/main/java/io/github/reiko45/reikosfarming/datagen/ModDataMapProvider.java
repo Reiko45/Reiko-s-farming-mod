@@ -266,6 +266,8 @@ public final class ModDataMapProvider extends DataMapProvider {
                         new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH.get()), false)
                 .add(io.github.reiko45.reikosfarming.ratite.Ratites.EMU_EGG.getId(),
                         new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.ratite.Ratites.EMU.get()), false)
+                .add(io.github.reiko45.reikosfarming.ratite.Rheas.RHEA_EGG.getId(),
+                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.ratite.Rheas.RHEA.get()), false)
                 .add(io.github.reiko45.reikosfarming.guinea.GuineaFowl.GUINEA_EGG.getId(),
                         new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.guinea.GuineaFowl.ENTITY.get()), false)
                 .add(io.github.reiko45.reikosfarming.pigeon.Pigeons.PIGEON_EGG.getId(),
@@ -405,6 +407,12 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH_EGG.get(), 40);
         item.accept(io.github.reiko45.reikosfarming.ratite.Ratites.EMU_EGG.get(), 30);
         item.accept(io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH_PLUME.get(), 12);
+        item.accept(io.github.reiko45.reikosfarming.ratite.Rheas.RHEA_EGG.get(), 30);
+        item.accept(io.github.reiko45.reikosfarming.ratite.Rheas.RHEA_FEATHER.get(), 5);
+        // Alligator leather is the dearest leather there is, its boots dearer again; an egg sells to another alligator farmer.
+        item.accept(io.github.reiko45.reikosfarming.alligator.Alligators.ALLIGATOR_LEATHER.get(), 40);
+        item.accept(io.github.reiko45.reikosfarming.alligator.Alligators.ALLIGATOR_LEATHER_BOOTS.get(), 180);
+        item.accept(io.github.reiko45.reikosfarming.alligator.Alligators.ALLIGATOR_EGG.get(), 25);
         item.accept(io.github.reiko45.reikosfarming.deer.Deer.SHED_ANTLER.get(), 25);
         item.accept(io.github.reiko45.reikosfarming.reindeer.Reindeer.REINDEER_ANTLER.get(), 25);
         // Bread Cheese, baked from reindeer curds, is a northern treat.

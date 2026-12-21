@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "eggs=false,fresh=false": {
+      "model": "reikosfarming:block/nest_mound_spent"
+    },
+    "eggs=false,fresh=true": {
+      "model": "reikosfarming:block/nest_mound"
+    },
+    "eggs=true,fresh=false": {
+      "model": "reikosfarming:block/nest_mound_spent_eggs"
+    },
+    "eggs=true,fresh=true": {
+      "model": "reikosfarming:block/nest_mound_eggs"
+    }
+  }
+}
