@@ -33,7 +33,9 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -94,6 +96,10 @@ import net.neoforged.neoforge.event.EventHooks;
  * With nothing to do it potters about where it was told to work. On a lead it stops work, and where the lead comes off
  * becomes its new spot. A Farm Bell calls it home to sit at its spot, and sends it back to work there. Like wolves, it
  * heals on meat, breeds with meat, and wears a collar its owner can dye.
+ *
+ * <p>The Farm Dog herds every kind alike. The herding breeds built on it ({@link BorderCollieEntity} and
+ * {@link CorgiEntity}) each work their own kind of livestock better (see {@link #herderFor}), and are the same dog in
+ * everything else. Any two of them breed, and a puppy takes after one parent: its breed and its coat.
  */
 public class FarmDogEntity extends TamableAnimal {
     /** How far up and down from its spot its field reaches. */
@@ -110,7 +116,15 @@ public class FarmDogEntity extends TamableAnimal {
     public static final byte ACTION_NONE = 0;
     public static final byte ACTION_SNIFFING = 1;
     public static final byte ACTION_ON_THE_JOB = 2;
+    /** Driving a flock into a pen (a Border Collie crouches and stares at them as it does). */
+    public static final byte ACTION_HERDING = 3;
     private static final byte BARK_EVENT = 120;
+    private static final byte NIP_EVENT = 121;
+    /** Ticks a nip at an animal's heels takes, darting in and back. */
+    public static final int NIP_ANIMATION = 6;
+
+    /** The coats a Farm Dog comes in. */
+    private static final List<DogCoat> COATS = List.of(DogCoat.BLACK_AND_WHITE, DogCoat.RED_AND_WHITE, DogCoat.TRICOLOUR);
 
     private static final EntityDataAccessor<Integer> DATA_COAT = SynchedEntityData.defineId(FarmDogEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_COLLAR = SynchedEntityData.defineId(FarmDogEntity.class, EntityDataSerializers.INT);
@@ -168,12 +182,70 @@ public class FarmDogEntity extends TamableAnimal {
     private final Map<Long, Long> ignoredCrops = new HashMap<>();
     private int barkAnimation;
 
+    private int nipAnimation;
+
     private record GateToShut(BlockPos trough, long giveUpAt) {
+    }
+
+    /**
+     * How well a dog herds one kind of animal.
+     *
+     * @param flockSize   the most of that kind it drives into a pen at once
+     * @param gatherRange how near the animal it's bringing in others of its kind must be to join the flock, in blocks
+     * @param drivenSpeed how fast the animals it drives walk, as a share of their own speed
+     */
+    public record Herder(int flockSize, double gatherRange, double drivenSpeed) {
+        /** A Farm Dog's, with every kind of animal; and a herding breed's, outside its own kind. */
+        public static final Herder FARM_DOG = new Herder(6, 4.0, Herding.DRIVEN_SPEED);
     }
 
     public FarmDogEntity(EntityType<? extends FarmDogEntity> type, Level level) {
         super(type, level);
         setTame(false, false);
+    }
+
+    // ---- what kind of dog it is
+
+    /** The kinds of farm animal this breed is best at herding, or null for a Farm Dog, which herds every kind alike. */
+    @Nullable
+    public TagKey<EntityType<?>> specialty() {
+        return null;
+    }
+
+    /** True if {@code animal} is the kind this breed is best at herding. */
+    public boolean isBestWith(Entity animal) {
+        TagKey<EntityType<?>> specialty = specialty();
+        return specialty != null && animal.getType().is(specialty);
+    }
+
+    /** How well it herds {@code animal}: a herding breed does better with its own kind. */
+    public Herder herderFor(Entity animal) {
+        return Herder.FARM_DOG;
+    }
+
+    /** True if it nips at the heels of {@code animal} to hurry it along as it drives it (a Corgi does, with cattle). */
+    public boolean nipsHeelsOf(Entity animal) {
+        return false;
+    }
+
+    /** How far its field reaches from its spot, to each side. */
+    public int fieldRadius() {
+        return FarmDogs.fieldRadius();
+    }
+
+    /** The coats this breed comes in; the first is the one it falls back on. */
+    public List<DogCoat> coats() {
+        return COATS;
+    }
+
+    /** A coat for one born in the wild. */
+    protected DogCoat randomCoat(RandomSource random) {
+        return DogCoat.random(random);
+    }
+
+    /** The message it gives when told to work, with its field's radius after its name. */
+    protected String workMessageKey() {
+        return "dog.reikosfarming.mode.work";
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -318,7 +390,7 @@ public class FarmDogEntity extends TamableAnimal {
         if (home == null) {
             return new AABB(blockPosition());
         }
-        int radius = FarmDogs.fieldRadius();
+        int radius = fieldRadius();
         AABB field = new AABB(home).inflate(radius, FIELD_HEIGHT, radius);
         return fieldLimit == null ? field : field.intersect(fieldLimit);
     }
@@ -334,13 +406,16 @@ public class FarmDogEntity extends TamableAnimal {
         return level() instanceof ServerLevel level && home != null ? Pens.pensIn(level, field(), position()) : List.of();
     }
 
-    /** Farm animals in its field that aren't in a pen or shut in anywhere else, nearest it first. */
+    /**
+     * Farm animals in its field that aren't in a pen or shut in anywhere else, nearest it first; a herding breed's own kind
+     * before the rest.
+     */
     public List<PathfinderMob> strays(List<Pens.Pen> pens) {
         List<PathfinderMob> strays = new ArrayList<>(level().getEntitiesOfClass(PathfinderMob.class, field(),
                 mob -> mob.isAlive() && mob.getType().is(FarmDogs.HERDS) && Herding.canBeDriven(mob) && !isIgnored(mob)
                         && !(mob instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null)));
         strays.removeIf(mob -> isPenned(mob, pens));
-        strays.sort(Comparator.comparingDouble(this::distanceToSqr));
+        strays.sort(Comparator.comparing((PathfinderMob mob) -> !isBestWith(mob)).thenComparingDouble(this::distanceToSqr));
         return strays;
     }
 
@@ -476,7 +551,7 @@ public class FarmDogEntity extends TamableAnimal {
 
     /** Barks: a pest runs from it, and its head jerks up. */
     public void bark() {
-        playSound(SoundEvents.WOLF_AMBIENT, 1.0F, 1.1F + random.nextFloat() * 0.2F);
+        playSound(SoundEvents.WOLF_AMBIENT, 1.0F, (1.1F + random.nextFloat() * 0.2F) * pitchScale());
         barkAnimation = BARK_ANIMATION;
         level().broadcastEntityEvent(this, BARK_EVENT);
     }
@@ -486,8 +561,37 @@ public class FarmDogEntity extends TamableAnimal {
         return barkAnimation > 0 ? Math.max(0.0F, barkAnimation - partialTick) / BARK_ANIMATION : 0.0F;
     }
 
+    /** Nips at the heels of {@code animal}: it jumps and hurries on towards where it's being driven. */
+    public void nip(PathfinderMob animal) {
+        playSound(SoundEvents.FOX_BITE, 0.6F, 1.4F + random.nextFloat() * 0.2F);
+        nipAnimation = NIP_ANIMATION;
+        level().broadcastEntityEvent(this, NIP_EVENT);
+        Herding.hurry(animal);
+        Vec3 away = new Vec3(animal.getX() - getX(), 0.0, animal.getZ() - getZ());
+        away = away.lengthSqr() < 1.0E-4 ? Vec3.ZERO : away.normalize();
+        if (onGround()) {
+            setDeltaMovement(getDeltaMovement().add(away.scale(0.35))); // the dart in
+        }
+        if (animal.onGround()) {
+            // A start and a skip forward, away from the dog at its heels.
+            animal.setDeltaMovement(animal.getDeltaMovement().add(away.x * 0.25, 0.3, away.z * 0.25));
+            animal.hasImpulse = true;
+        }
+    }
+
+    /** How far through a nip it is, 0 to 1, for drawing it. */
+    public float getNipAnimation(float partialTick) {
+        return nipAnimation > 0 ? Math.max(0.0F, nipAnimation - partialTick) / NIP_ANIMATION : 0.0F;
+    }
+
     public byte getAction() {
         return entityData.get(DATA_ACTION);
+    }
+
+    /** True while it's chasing, shooing or herding (not while sniffing at a crop). */
+    public boolean isOnTheJob() {
+        byte action = getAction();
+        return action == ACTION_ON_THE_JOB || action == ACTION_HERDING;
     }
 
     void setAction(byte action) {
@@ -496,12 +600,15 @@ public class FarmDogEntity extends TamableAnimal {
         }
     }
 
+    /** Its coat: one its breed comes in. */
     public DogCoat getCoat() {
-        return DogCoat.byId(entityData.get(DATA_COAT));
+        DogCoat coat = DogCoat.byId(entityData.get(DATA_COAT));
+        return coats().contains(coat) ? coat : coats().getFirst();
     }
 
+    /** Puts it in {@code coat}, or its breed's usual coat if its breed doesn't come in that one. */
     public void setCoat(DogCoat coat) {
-        entityData.set(DATA_COAT, coat.ordinal());
+        entityData.set(DATA_COAT, (coats().contains(coat) ? coat : coats().getFirst()).ordinal());
     }
 
     public DyeColor getCollarColor() {
@@ -516,6 +623,8 @@ public class FarmDogEntity extends TamableAnimal {
     public void handleEntityEvent(byte id) {
         if (id == BARK_EVENT) {
             barkAnimation = BARK_ANIMATION;
+        } else if (id == NIP_EVENT) {
+            nipAnimation = NIP_ANIMATION;
         } else {
             super.handleEntityEvent(id);
         }
@@ -526,6 +635,9 @@ public class FarmDogEntity extends TamableAnimal {
         super.aiStep();
         if (barkAnimation > 0) {
             barkAnimation--;
+        }
+        if (nipAnimation > 0) {
+            nipAnimation--;
         }
         if (!level().isClientSide) {
             if (mode == Mode.WORK && home == null) {
@@ -606,7 +718,7 @@ public class FarmDogEntity extends TamableAnimal {
             case SIT -> Component.translatable("dog.reikosfarming.mode.sit", getDisplayName());
             case FOLLOW -> Component.translatable("dog.reikosfarming.mode.follow", getDisplayName());
             case WORK -> isBaby() ? Component.translatable("dog.reikosfarming.mode.work_puppy", getDisplayName())
-                    : Component.translatable("dog.reikosfarming.mode.work", getDisplayName(), FarmDogs.fieldRadius());
+                    : Component.translatable(workMessageKey(), getDisplayName(), fieldRadius());
             case HOME -> Component.translatable("dog.reikosfarming.mode.home", getDisplayName());
         };
     }
@@ -667,12 +779,14 @@ public class FarmDogEntity extends TamableAnimal {
                 && isInLove() && dog.isInLove();
     }
 
+    /** A puppy takes after one of its parents, its breed and its coat both: a Corgi and a Farm Dog have one or the other. */
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob otherParent) {
-        FarmDogEntity puppy = FarmDogs.ENTITY.get().create(level);
+        FarmDogEntity like = otherParent instanceof FarmDogEntity other && random.nextBoolean() ? other : this;
+        FarmDogEntity puppy = like.getType().create(level) instanceof FarmDogEntity dog ? dog : null;
         if (puppy != null && otherParent instanceof FarmDogEntity other) {
-            puppy.setCoat(random.nextBoolean() ? getCoat() : other.getCoat());
+            puppy.setCoat(like.getCoat());
             if (isTame()) {
                 puppy.setOwnerUUID(getOwnerUUID());
                 puppy.setTame(true, true);
@@ -686,7 +800,7 @@ public class FarmDogEntity extends TamableAnimal {
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType,
             @Nullable SpawnGroupData groupData) {
-        setCoat(DogCoat.random(level.getRandom()));
+        setCoat(randomCoat(level.getRandom()));
         return super.finalizeSpawn(level, difficulty, spawnType, groupData);
     }
 
@@ -730,6 +844,16 @@ public class FarmDogEntity extends TamableAnimal {
     @Override
     protected float getSoundVolume() {
         return 0.4F;
+    }
+
+    /** How much higher than a Farm Dog's its voice is. */
+    protected float pitchScale() {
+        return 1.0F;
+    }
+
+    @Override
+    public float getVoicePitch() {
+        return super.getVoicePitch() * pitchScale();
     }
 
     @Override

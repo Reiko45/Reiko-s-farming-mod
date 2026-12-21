@@ -1175,6 +1175,8 @@ public final class ModRegistries {
         items.addAll(items.indexOf(frogLegs.get(frogLegs.size() - 1)) + 1, io.github.reiko45.reikosfarming.alligator.Alligators.GOODS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.leather.Tanning.TANNED_PELT) + 1,
                 io.github.reiko45.reikosfarming.alligator.Alligators.LEATHER_GOODS);
+        // The Border Collie's and Corgi's spawn eggs right after the Farm Dog's.
+        items.addAll(items.indexOf(FarmDogs.SPAWN_EGG) + 1, io.github.reiko45.reikosfarming.dog.HerdingDogs.SPAWN_EGGS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1400,6 +1402,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.frog.FrogPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.ratite.Rheas.register(modEventBus);
         io.github.reiko45.reikosfarming.alligator.Alligators.register(modEventBus);
+        io.github.reiko45.reikosfarming.dog.HerdingDogs.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

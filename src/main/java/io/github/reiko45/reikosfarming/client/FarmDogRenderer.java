@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.dog.DogCoat;
 import io.github.reiko45.reikosfarming.dog.FarmDogEntity;
 import java.util.EnumMap;
 import java.util.Map;
+import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -13,43 +14,56 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
 
-/** Draws a Farm Dog in its coat, and a tame one's collar in the colour its owner dyed it. Puppies are half size. */
-public class FarmDogRenderer extends MobRenderer<FarmDogEntity, FarmDogModel> {
-    private static final Map<DogCoat, ResourceLocation> COATS = new EnumMap<>(DogCoat.class);
-    private static final ResourceLocation COLLAR = ReikosFarming.id("textures/entity/farm_dog/collar.png");
+/**
+ * Draws a Farm Dog, Border Collie or Corgi in its coat, and a tame one's collar in the colour its owner dyed it. Each breed
+ * has its own model and its own folder of textures: a coat for each {@link DogCoat} it comes in, and its collar. Puppies are
+ * half size, give or take.
+ */
+public class FarmDogRenderer extends MobRenderer<FarmDogEntity, HierarchicalModel<FarmDogEntity>> {
+    private final Map<DogCoat, ResourceLocation> coats = new EnumMap<>(DogCoat.class);
+    private final ResourceLocation collar;
+    private final float shadow;
+    private final float puppyScale;
 
-    static {
-        for (DogCoat coat : DogCoat.values()) {
-            COATS.put(coat, ReikosFarming.id("textures/entity/farm_dog/" + coat.getSerializedName() + ".png"));
-        }
+    /** A Farm Dog. */
+    public FarmDogRenderer(EntityRendererProvider.Context context) {
+        this(context, new FarmDogModel(context.bakeLayer(FarmDogModel.LAYER)), "farm_dog", 0.45F, 0.55F);
     }
 
-    public FarmDogRenderer(EntityRendererProvider.Context context) {
-        super(context, new FarmDogModel(context.bakeLayer(FarmDogModel.LAYER)), 0.45F);
+    /** A dog drawn with {@code model}, its textures in {@code textures/entity/<folder>/}. */
+    public FarmDogRenderer(EntityRendererProvider.Context context, HierarchicalModel<FarmDogEntity> model, String folder, float shadow,
+            float puppyScale) {
+        super(context, model, shadow);
+        for (DogCoat coat : DogCoat.values()) {
+            coats.put(coat, ReikosFarming.id("textures/entity/" + folder + "/" + coat.getSerializedName() + ".png"));
+        }
+        this.collar = ReikosFarming.id("textures/entity/" + folder + "/collar.png");
+        this.shadow = shadow;
+        this.puppyScale = puppyScale;
         addLayer(new CollarLayer(this));
     }
 
     @Override
     public ResourceLocation getTextureLocation(FarmDogEntity dog) {
-        return COATS.get(dog.getCoat());
+        return coats.get(dog.getCoat());
     }
 
     @Override
     protected void scale(FarmDogEntity dog, PoseStack pose, float partialTick) {
         if (dog.isBaby()) {
-            pose.scale(0.55F, 0.55F, 0.55F);
+            pose.scale(puppyScale, puppyScale, puppyScale);
         }
     }
 
     @Override
     public void render(FarmDogEntity dog, float entityYaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
-        shadowRadius = dog.isBaby() ? 0.25F : 0.45F;
+        shadowRadius = dog.isBaby() ? shadow * 0.55F : shadow;
         super.render(dog, entityYaw, partialTick, pose, buffers, light);
     }
 
-    /** The collar on a tame dog's ruff, tinted its dye colour. */
-    private static final class CollarLayer extends RenderLayer<FarmDogEntity, FarmDogModel> {
-        CollarLayer(RenderLayerParent<FarmDogEntity, FarmDogModel> parent) {
+    /** The collar on a tame dog's neck, tinted its dye colour. */
+    private final class CollarLayer extends RenderLayer<FarmDogEntity, HierarchicalModel<FarmDogEntity>> {
+        CollarLayer(RenderLayerParent<FarmDogEntity, HierarchicalModel<FarmDogEntity>> parent) {
             super(parent);
         }
 
@@ -57,7 +71,7 @@ public class FarmDogRenderer extends MobRenderer<FarmDogEntity, FarmDogModel> {
         public void render(PoseStack pose, MultiBufferSource buffers, int light, FarmDogEntity dog, float limbSwing,
                 float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
             if (dog.isTame() && !dog.isInvisible()) {
-                renderColoredCutoutModel(getParentModel(), COLLAR, pose, buffers, light, dog, dog.getCollarColor().getTextureDiffuseColor());
+                renderColoredCutoutModel(getParentModel(), collar, pose, buffers, light, dog, dog.getCollarColor().getTextureDiffuseColor());
             }
         }
     }

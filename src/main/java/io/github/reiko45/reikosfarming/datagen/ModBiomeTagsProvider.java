@@ -113,6 +113,7 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN, Biomes.SNOWY_BEACH);
         // Farm Dogs live wild in open grassland, where farms are.
         tag(FarmDogs.SPAWNS_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW);
+        HerdingDogData.biomes(this::tag);
         // Ducks live by rivers and in swamps, and in the plains and woods round about.
         tag(Ducks.SPAWNS_IN).addTag(BiomeTags.IS_RIVER).add(Biomes.SWAMP, Biomes.PLAINS, Biomes.FOREST, Biomes.BIRCH_FOREST);
         // Wild turkeys live in open woods and the meadows and plains at their edges.

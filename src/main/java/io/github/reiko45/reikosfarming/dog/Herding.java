@@ -25,6 +25,10 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 public final class Herding {
     /** How fast a driven animal walks, as a share of its own speed. */
     public static final double DRIVEN_SPEED = 1.15;
+    /** How fast an animal hurries for a while after a dog nips at its heels, as a share of its own speed. */
+    public static final double HURRIED_SPEED = 1.7;
+    /** How long an animal hurries after a nip, in ticks. */
+    public static final int HURRY_TIME = 40;
     /** How far a scared pest runs, at most. */
     private static final int SCARE_DISTANCE = 12;
     /** How far a driven animal walks towards its pen at a time when the pen's too far off to find a path to. */
@@ -32,6 +36,7 @@ public final class Herding {
 
     private static final Map<Entity, DrivenGoal> DRIVEN = new WeakHashMap<>();
     private static final Map<Entity, Long> SCARED = new WeakHashMap<>();
+    private static final Map<Entity, Long> NIPPED = new WeakHashMap<>();
 
     private Herding() {
     }
@@ -61,12 +66,38 @@ public final class Herding {
 
     /** Drives {@code mob} towards {@code target} for the next {@code ticks} ticks. Returns false if it can't be driven. */
     public static boolean drive(PathfinderMob mob, BlockPos target, int ticks) {
+        return drive(mob, target, ticks, DRIVEN_SPEED);
+    }
+
+    /**
+     * Drives {@code mob} towards {@code target} for the next {@code ticks} ticks, walking at {@code speed} times its own
+     * speed. Returns false if it can't be driven.
+     */
+    public static boolean drive(PathfinderMob mob, BlockPos target, int ticks, double speed) {
         DrivenGoal goal = DRIVEN.get(mob);
         if (goal == null || !canBeDriven(mob)) {
             return false;
         }
-        goal.drive(target, mob.level().getGameTime() + ticks);
+        goal.drive(target, mob.level().getGameTime() + ticks, speed);
         return true;
+    }
+
+    /** A dog nipped at {@code mob}'s heels: for a little while it hurries wherever it's driven. */
+    public static void hurry(PathfinderMob mob) {
+        long now = mob.level().getGameTime();
+        NIPPED.put(mob, now);
+        DrivenGoal goal = DRIVEN.get(mob);
+        if (goal != null) {
+            goal.hurryUntil = now + HURRY_TIME;
+            if (goal.isActive()) {
+                mob.getNavigation().setSpeedModifier(HURRIED_SPEED);
+            }
+        }
+    }
+
+    /** The game time a dog last nipped at {@code mob}'s heels, or {@link Long#MIN_VALUE} if one never has. */
+    public static long lastNipped(Entity mob) {
+        return NIPPED.getOrDefault(mob, Long.MIN_VALUE);
     }
 
     /** True while {@code mob} is being driven. */
@@ -101,6 +132,8 @@ public final class Herding {
         @Nullable
         private BlockPos target;
         private long until;
+        private double speed = DRIVEN_SPEED;
+        private long hurryUntil = Long.MIN_VALUE;
         private boolean blocked;
         private int repath;
 
@@ -109,12 +142,18 @@ public final class Herding {
             setFlags(EnumSet.of(Flag.MOVE));
         }
 
-        void drive(BlockPos target, long until) {
+        void drive(BlockPos target, long until, double speed) {
             if (!target.equals(this.target)) {
                 repath = 0;
             }
             this.target = target.immutable();
             this.until = until;
+            this.speed = speed;
+        }
+
+        /** How fast it walks now: hurrying after a nip, or as fast as the dog drives it. */
+        private double speed() {
+            return mob.level().getGameTime() < hurryUntil ? Math.max(speed, HURRIED_SPEED) : speed;
         }
 
         boolean isActive() {
@@ -145,6 +184,8 @@ public final class Herding {
         public void tick() {
             if (--repath <= 0 || mob.getNavigation().isDone()) {
                 findWay();
+            } else if (repath % 5 == 0) {
+                mob.getNavigation().setSpeedModifier(speed()); // a hurry wears off
             }
         }
 
@@ -156,13 +197,13 @@ public final class Herding {
                 blocked = false;
                 Vec3 toward = DefaultRandomPos.getPosTowards(mob, FAR - 2, 4, goal, Math.PI / 2);
                 if (toward != null) {
-                    mob.getNavigation().moveTo(toward.x, toward.y, toward.z, DRIVEN_SPEED);
+                    mob.getNavigation().moveTo(toward.x, toward.y, toward.z, speed());
                 }
                 return;
             }
             Path path = mob.getNavigation().createPath(target, 1);
             blocked = path == null || !path.canReach();
-            mob.getNavigation().moveTo(path, DRIVEN_SPEED);
+            mob.getNavigation().moveTo(path, speed());
         }
 
         @Override
