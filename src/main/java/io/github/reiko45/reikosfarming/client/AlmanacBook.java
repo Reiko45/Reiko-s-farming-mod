@@ -484,6 +484,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bat_houses")) + 1, Component.translatable(KEY + "tools.barn_swallows"));
         // Hedgehogs right after the garden insects, the other small helpers in the vegetable beds.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.garden_insects")) + 1, Component.translatable(KEY + "tools.hedgehogs"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgehogs")) + 1, Component.translatable(KEY + "tools.badgers"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.badgers")) + 1, Component.translatable(KEY + "tools.moles"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.moles")) + 1, Component.translatable(KEY + "tools.wild_boar"));
         // Warm-water fish and koi ponds right after fish farming: more fish raised from fry.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.koi_ponds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.warm_water_fish"));

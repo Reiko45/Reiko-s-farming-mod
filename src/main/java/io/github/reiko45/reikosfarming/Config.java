@@ -2798,6 +2798,85 @@ public final class Config {
                     "came from carp. 0 and koi only come from traders.")
             .defineInRange("koiFromCarpChance", 0.04, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue BADGER_RADIUS = BUILDER
+            .comment("How far from its sett a badger forages at night, eating the slugs and beetles (pests) off the crops. A",
+                    "homeless badger forages this far round itself.")
+            .defineInRange("badgerRadius", 16, 4, 32);
+
+    public static final ModConfigSpec.IntValue BADGER_APPETITE = BUILDER
+            .comment("How many crops' worth of slugs and beetles a badger eats in a night before it's full.")
+            .defineInRange("badgerAppetite", 8, 1, 64);
+
+    public static final ModConfigSpec.BooleanValue BADGER_SCRAPES = BUILDER
+            .comment("Whether badgers out at night dig little snuffle holes in the grass after worms and grubs, turning a grass",
+                    "block here and there to dirt (the grass grows back). Only where mobs may change blocks (mobGriefing).")
+            .define("badgerScrapes", true);
+
+    public static final ModConfigSpec.BooleanValue BADGER_DIGS_SETTS = BUILDER
+            .comment("Whether a homeless badger digs itself a new sett at dawn, where the ground's soft enough, when there's no",
+                    "sett with room nearby. Only where mobs may change blocks (mobGriefing). Off, homeless badgers sleep out.")
+            .define("badgerDigsSetts", true);
+
+    public static final ModConfigSpec.DoubleValue BADGER_CUB_CHANCE = BUILDER
+            .comment("The chance, each morning, that a sett with two or more grown badgers asleep inside has a cub, while the clan",
+                    "has room. 0 and badgers only have cubs when they're bred.")
+            .defineInRange("badgerCubChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue MOLE_TERRITORY = BUILDER
+            .comment("How far from the middle of its patch a mole tunnels, in blocks. Crops in a mole's patch have the grubs eaten",
+                    "out of their roots (see moleGuardChance) and may lose a seedling now and then (see moleUprootChance).")
+            .defineInRange("moleTerritory", 8, 3, 24);
+
+    public static final ModConfigSpec.IntValue MOLE_TUNNEL_TIME = BUILDER
+            .comment("How long a mole takes to tunnel one block, in ticks.")
+            .defineInRange("moleTunnelTime", 40, 5, 400);
+
+    public static final ModConfigSpec.IntValue MOLE_MOLEHILLS = BUILDER
+            .comment("The most molehills a mole has pushed up at once. Flatten one and it pushes up another in time. 0 and moles",
+                    "never push up molehills.")
+            .defineInRange("moleMolehills", 6, 0, 24);
+
+    public static final ModConfigSpec.DoubleValue MOLE_UPROOT_CHANCE = BUILDER
+            .comment("The chance that a mole tunnelling under a young crop (less than half grown) uproots it, the seedling popping",
+                    "out of the ground. Only where mobs may change blocks (mobGriefing). 0 and moles never harm crops.")
+            .defineInRange("moleUprootChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue MOLE_GUARD_CHANCE = BUILDER
+            .comment("The chance that a mole whose patch takes in a crop eats the grubs about to settle on it first, day or night.",
+                    "0 and moles don't keep pests off.")
+            .defineInRange("moleGuardChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue MOLE_CHASER_RADIUS = BUILDER
+            .comment("How far round a Mole Chaser the rattle of its sails through its stake keeps moles from tunnelling, in blocks.")
+            .defineInRange("moleChaserRadius", 8, 2, 24);
+
+    public static final ModConfigSpec.BooleanValue WILD_BOAR_RAIDS = BUILDER
+            .comment("Whether wild boar come out of the woods at night to eat ripe crops they can get at (up to wildBoarAppetite a",
+                    "night each). Fences, a Farm Dog and taming keep them off. Only where mobs may change blocks (mobGriefing).")
+            .define("wildBoarRaids", true);
+
+    public static final ModConfigSpec.IntValue WILD_BOAR_APPETITE = BUILDER
+            .comment("How many ripe crops a wild boar eats in a night's raid before it's had its fill.")
+            .defineInRange("wildBoarAppetite", 4, 1, 32);
+
+    public static final ModConfigSpec.BooleanValue WILD_BOAR_CHARGE = BUILDER
+            .comment("Whether a grown wild boar charges whoever hurts it, and a sow anyone who comes too close to her piglets. A",
+                    "tame boar never charges.")
+            .define("wildBoarCharge", true);
+
+    public static final ModConfigSpec.BooleanValue WILD_BOAR_ROOTING = BUILDER
+            .comment("Whether wild boar root about in the grass they stand on now and then, turning it over to dirt and sometimes",
+                    "digging something up. Only where mobs may change blocks (mobGriefing).")
+            .define("wildBoarRooting", true);
+
+    public static final ModConfigSpec.IntValue WILD_BOAR_ROOT_TIME = BUILDER
+            .comment("About how often a wild boar roots about, in ticks.")
+            .defineInRange("wildBoarRootTime", 2400, 200, 24000);
+
+    public static final ModConfigSpec.DoubleValue WILD_BOAR_TAME_CHANCE = BUILDER
+            .comment("The chance a wild piglet fed from your hand is won over and tames. Grown wild boar can't be tamed.")
+            .defineInRange("wildBoarTameChance", 0.34, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

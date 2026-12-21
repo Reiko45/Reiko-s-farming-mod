@@ -47,6 +47,8 @@
     "reikosfarming:rhea_steak",
     "reikosfarming:raw_alligator",
     "reikosfarming:alligator_steak",
-    "reikosfarming:gator_bites"
+    "reikosfarming:gator_bites",
+    "reikosfarming:raw_wild_boar",
+    "reikosfarming:cooked_wild_boar"
   ]
 }

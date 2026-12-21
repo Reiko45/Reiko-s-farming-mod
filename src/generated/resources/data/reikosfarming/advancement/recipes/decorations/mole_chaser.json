@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_molehill_soil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:molehill_soil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:mole_chaser"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_molehill_soil"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:mole_chaser"
+    ]
+  }
+}

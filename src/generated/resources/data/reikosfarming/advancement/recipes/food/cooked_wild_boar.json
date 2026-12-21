@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_wild_boar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:raw_wild_boar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:cooked_wild_boar"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_wild_boar"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:cooked_wild_boar"
+    ]
+  }
+}

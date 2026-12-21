@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "caught=false,facing=east": {
+      "model": "reikosfarming:block/mole_trap",
+      "y": 90
+    },
+    "caught=false,facing=north": {
+      "model": "reikosfarming:block/mole_trap"
+    },
+    "caught=false,facing=south": {
+      "model": "reikosfarming:block/mole_trap",
+      "y": 180
+    },
+    "caught=false,facing=west": {
+      "model": "reikosfarming:block/mole_trap",
+      "y": 270
+    },
+    "caught=true,facing=east": {
+      "model": "reikosfarming:block/mole_trap_caught",
+      "y": 90
+    },
+    "caught=true,facing=north": {
+      "model": "reikosfarming:block/mole_trap_caught"
+    },
+    "caught=true,facing=south": {
+      "model": "reikosfarming:block/mole_trap_caught",
+      "y": 180
+    },
+    "caught=true,facing=west": {
+      "model": "reikosfarming:block/mole_trap_caught",
+      "y": 270
+    }
+  }
+}

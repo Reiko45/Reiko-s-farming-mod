@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_wild_boar",
+  "spawners": {
+    "type": "reikosfarming:wild_boar",
+    "maxCount": 4,
+    "minCount": 1,
+    "weight": 6
+  }
+}

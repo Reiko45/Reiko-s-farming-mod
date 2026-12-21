@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,spoil=0": {
+      "model": "reikosfarming:block/badger_sett",
+      "y": 90
+    },
+    "facing=east,spoil=1": {
+      "model": "reikosfarming:block/badger_sett_spoil_1",
+      "y": 90
+    },
+    "facing=east,spoil=2": {
+      "model": "reikosfarming:block/badger_sett_spoil_2",
+      "y": 90
+    },
+    "facing=north,spoil=0": {
+      "model": "reikosfarming:block/badger_sett"
+    },
+    "facing=north,spoil=1": {
+      "model": "reikosfarming:block/badger_sett_spoil_1"
+    },
+    "facing=north,spoil=2": {
+      "model": "reikosfarming:block/badger_sett_spoil_2"
+    },
+    "facing=south,spoil=0": {
+      "model": "reikosfarming:block/badger_sett",
+      "y": 180
+    },
+    "facing=south,spoil=1": {
+      "model": "reikosfarming:block/badger_sett_spoil_1",
+      "y": 180
+    },
+    "facing=south,spoil=2": {
+      "model": "reikosfarming:block/badger_sett_spoil_2",
+      "y": 180
+    },
+    "facing=west,spoil=0": {
+      "model": "reikosfarming:block/badger_sett",
+      "y": 270
+    },
+    "facing=west,spoil=1": {
+      "model": "reikosfarming:block/badger_sett_spoil_1",
+      "y": 270
+    },
+    "facing=west,spoil=2": {
+      "model": "reikosfarming:block/badger_sett_spoil_2",
+      "y": 270
+    }
+  }
+}

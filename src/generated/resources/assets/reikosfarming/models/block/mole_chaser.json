@@ -1,0 +1,143 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#stake"
+        },
+        "east": {
+          "texture": "#stake"
+        },
+        "north": {
+          "texture": "#stake"
+        },
+        "south": {
+          "texture": "#stake"
+        },
+        "up": {
+          "texture": "#stake"
+        },
+        "west": {
+          "texture": "#stake"
+        }
+      },
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        12,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#box"
+        },
+        "east": {
+          "texture": "#box"
+        },
+        "north": {
+          "texture": "#box"
+        },
+        "south": {
+          "texture": "#box"
+        },
+        "up": {
+          "texture": "#box"
+        },
+        "west": {
+          "texture": "#box"
+        }
+      },
+      "from": [
+        6,
+        12,
+        5
+      ],
+      "to": [
+        10,
+        15,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#sail",
+          "uv": [
+            0.0,
+            12.0,
+            4.0,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#sail",
+          "uv": [
+            0.0,
+            12.0,
+            4.0,
+            15.0
+          ]
+        },
+        "north": {
+          "texture": "#sail",
+          "uv": [
+            0.0,
+            12.0,
+            4.0,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#sail",
+          "uv": [
+            0.0,
+            12.0,
+            4.0,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#sail",
+          "uv": [
+            0.0,
+            12.0,
+            4.0,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#sail",
+          "uv": [
+            0.0,
+            12.0,
+            4.0,
+            15.0
+          ]
+        }
+      },
+      "from": [
+        7.75,
+        12.5,
+        11
+      ],
+      "to": [
+        8.25,
+        15.5,
+        15
+      ]
+    }
+  ],
+  "textures": {
+    "box": "minecraft:block/oak_planks",
+    "particle": "minecraft:block/stripped_oak_log",
+    "sail": "reikosfarming:block/mole_chaser_sail",
+    "stake": "minecraft:block/stripped_oak_log"
+  }
+}

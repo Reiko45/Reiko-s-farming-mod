@@ -256,6 +256,20 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         add(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.ENTITY.get(), LootTable.lootTable());
         // Nor does a hedgehog: it's the garden's friend, not a farm animal.
         add(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.ENTITY.get(), LootTable.lootTable());
+        // Nor do badgers and moles. A wild boar drops its meat (cooked, if it died on fire) and some of its bristles; a boar's
+        // tusks come apart from this (see WildBoarEntity).
+        add(io.github.reiko45.reikosfarming.badger.Badgers.ENTITY.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.mole.Moles.ENTITY.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.boar.WildBoars.ENTITY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.boar.WildBoars.RAW_WILD_BOAR.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.boar.WildBoars.BOAR_BRISTLES.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         add(io.github.reiko45.reikosfarming.capybara.Capybaras.ENTITY.get(), LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
                         .add(LootItem.lootTableItem(Items.LEATHER)
@@ -384,6 +398,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.ratite.Rheas.RHEA.get(), io.github.reiko45.reikosfarming.alligator.Alligators.ENTITY.get(),
                 io.github.reiko45.reikosfarming.bat.BatHouses.ENTITY.get(), io.github.reiko45.reikosfarming.swallow.BarnSwallows.ENTITY.get(),
                 io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.ENTITY.get(),
+                io.github.reiko45.reikosfarming.badger.Badgers.ENTITY.get(), io.github.reiko45.reikosfarming.mole.Moles.ENTITY.get(),
+                io.github.reiko45.reikosfarming.boar.WildBoars.ENTITY.get(),
                 io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.CATFISH.get(), io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.TILAPIA.get(),
                 io.github.reiko45.reikosfarming.koi.KoiPonds.KOI.get());
     }

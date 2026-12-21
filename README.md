@@ -222,6 +222,12 @@ src/main/java/io/github/reiko45/reikosfarming/
   hedgehog/                   hedgehogs that sleep by day, roll up when threatened and eat the pests off crops at night
                               (HedgehogEntity.java, HedgehogForageGoal.java), and the Hedgehog House they live in
                               (HedgehogHouseBlockEntity.java; client/HedgehogModel.java, HedgehogRenderer.java)
+  badger/                     badger clans that dig setts, forage crop pests at night and pile up spoil to sift
+                              (BadgerEntity.java, BadgerForageGoal.java, BadgerSettBlockEntity.java; client/BadgerModel.java)
+  mole/                       moles tunnelling under fields: molehills, grubs eaten, seedlings uprooted (MoleEntity.java),
+                              the Mole Trap and Mole Chaser (client/MoleModel.java, MoleChaserRenderer.java)
+  boar/                       wild boar sounders that root up the ground, raid ripe crops at night (BoarRaidGoal.java) and
+                              charge, tameable piglets, tusks and bristles (WildBoarEntity.java; client/WildBoarModel.java)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -3696,6 +3702,81 @@ The garden's night shift: small, shy and prickly, they eat the slugs and beetles
   Litters are two or three hoglets, three or four when a parent has a bedded house, and the hoglets
   sleep in their mother's house until they're grown and leave to find their own. A Wicker Carrier
   carries one home to the garden. Hedgehogs drop nothing.
+
+### Badgers and the Badger Sett
+
+Night foragers that live in clans under the ground, and dig out whatever's buried there.
+
+- Badgers live wild, one or two at a time, in the broadleaf and dark woods and in meadows
+  (`reikosfarming:spawns_badgers`): grizzled grey with the black-and-white striped face, now and then a
+  ginger or a dark one. By day they sleep down in a **Badger Sett**, a low mound of earth with a tunnel in
+  it. A homeless badger moves into a sett within 16 blocks with room (a clan is six at most), or at dawn
+  digs a new one into soft earth (`reikosfarming:badger_diggable`; `badgerDigsSetts`, mobGriefing); with
+  nowhere to dig it sleeps out, curled up.
+- **They eat pests, not crops.** At dusk the clan comes out and forages within `badgerRadius` (16) blocks
+  of the sett, eating the slugs and beetles off up to `badgerAppetite` (8) crops each a night. They leave
+  the crops and blight alone, but now and then scrape a snuffle hole in the grass after worms, turning a
+  grass block to dirt (`badgerScrapes`, at most three a night each).
+- **The spoil heap.** Each night a badger comes home it digs out more earth in front of the sett (up to
+  8): right-click the sett with a shovel or a brush (`reikosfarming:sett_sifters`) to sift one lot, for
+  flint, clay, bones, iron or gold nuggets, an earthworm or an arrow, and now and then an old pottery
+  sherd (`reikosfarming:gameplay/badger_sett_spoil`). Right-click with an empty hand to see who's home.
+  Break the sett and its badgers come out; it gives dirt.
+- A sett with two or more grown badgers asleep in it has a cub some mornings (`badgerCubChance`, 0.1),
+  and badgers breed on earthworms and berries (`reikosfarming:badger_food`). A badger growls at a hand
+  held out, bites back when it's hurt, and is the one animal that frightens a hedgehog into a ball. It
+  drops nothing. The Badger Sett is in the creative tab, with no recipe.
+
+### Moles, the Mole Trap and the Mole Chaser
+
+The gardener's mixed blessing: they eat the grubs, and push up molehills in the lawn.
+
+- Moles live underground under the plains, meadows and broadleaf woods (`reikosfarming:spawns_moles`):
+  velvety black, one in forty cream. Each tunnels about its own patch, `moleTerritory` (8) blocks across
+  from the middle, through the soil (`reikosfarming:mole_diggable`), a block every `moleTunnelTime` (40)
+  ticks: you see the earth stir where it goes, never the mole. Now and then at night it comes up for a
+  look about, and burrows again after a while.
+- **Grubs and seedlings.** Crops in a mole's patch often never get pests: when pests would settle on one,
+  the mole has eaten the grubs first (`moleGuardChance`, 0.25, day or night). But a mole tunnelling under
+  a crop less than half grown sometimes uproots it, the seedling popping out (`moleUprootChance`, 0.2;
+  mobGriefing).
+- **Molehills.** It pushes up molehills as it goes, up to `moleMolehills` (6) at once, two blocks apart.
+  They wear away in time; break one for 1 to 2 **Molehill Soil**, which rakes into farmland as a fine
+  seedbed (as the Horse Harrow leaves), so the next crop sown there grows faster.
+- **Mole Trap** (two iron nuggets, iron, a tripwire hook and iron): set it on the soil over a mole's
+  runs. A mole in the patch tends to head for it, and one that tunnels under it is caught alive, with a
+  snap and the flag going up. Right-click the sprung trap to lift it with the mole inside; right-click
+  the ground somewhere else with it to let the mole go, and it starts a new patch there. Breaking a full
+  trap lets the mole out where it stands. A mole caught above ground also goes in a Wicker Carrier.
+- **Mole Chaser** (paper, an iron nugget and paper over two sticks): a little windmill on a stake. Its
+  sails turn in the wind, faster in the rain and in storms, and moles won't tunnel within
+  `moleChaserRadius` (8) blocks of it: one that comes near moves its patch away. Moles drop nothing.
+
+### Wild boar
+
+The farmer's old enemy from the woods: they root up the pasture and raid the fields at night.
+
+- Wild boar roam the woods and the taiga (`reikosfarming:spawns_wild_boar`) in sounders of one to four,
+  bristly brown, some dark and a few blond, the piglets striped. Sows and piglets keep together; boars,
+  with their tusks, often go about alone.
+- **Rooting.** About every `wildBoarRootTime` (2400) ticks a boar roots in the grass it stands on
+  (`reikosfarming:mini_pig_rootable`), turning it to dirt, and one time in four digs something up:
+  mushrooms, seeds, a potato or carrot, an earthworm, a stick, flint or a bone
+  (`reikosfarming:gameplay/wild_boar_rooting`; `wildBoarRooting`, mobGriefing).
+- **Raids.** At night a grown wild boar smells out ripe crops within 12 blocks it can walk to, noses at
+  one and eats it, roots and all, up to `wildBoarAppetite` (4) a night (`wildBoarRaids`, mobGriefing).
+  A fenced field is safe, and the Farm Dog chases them off.
+- **Charging.** A grown boar charges whoever hurts it, and a sow anyone who comes near her piglets
+  (`wildBoarCharge`); they calm down after a while. Otherwise they keep their distance from you, and
+  won't take food from your hand.
+- **Taming.** A wild piglet will: feed it carrots, potatoes, beetroot, apples or sweet berries
+  (`reikosfarming:wild_boar_food`), and each time it may be won over (`wildBoarTameChance`, 0.34). Tame
+  boar follow food, never charge or raid, and breed, their piglets tame too.
+- **What they give.** 1 to 3 **Raw Wild Boar** (cooked if it died on fire), which roasts to **Roast Wild
+  Boar** in a furnace, smoker or over a campfire, and is tagged as pork for other mods; 0 to 2 **Boar
+  Bristles**; and a boar 1 or 2 **Boar Tusks**. Bristles over planks and a stick make a **Bristle
+  Brush**, a Grooming Brush that lasts three times as long; two tusks over a wooden slab make a **Boar
+  Tusk Mount** for the wall.
 
 ### Crossbreeding and hybrid crops
 

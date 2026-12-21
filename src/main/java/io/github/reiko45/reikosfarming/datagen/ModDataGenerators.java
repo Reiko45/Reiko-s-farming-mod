@@ -57,6 +57,7 @@ public final class ModDataGenerators {
                         new LootTableProvider.SubProviderEntry(ModCoppiceLootProvider::new, LootContextParamSets.BLOCK),
                         new LootTableProvider.SubProviderEntry(HedgeCutterData.Loot::new, LootContextParamSets.BLOCK),
                         new LootTableProvider.SubProviderEntry(MiniAlpacaData.Loot::new, LootContextParamSets.GIFT),
+                        new LootTableProvider.SubProviderEntry(BadgerMoleBoarData.Loot::new, LootContextParamSets.GIFT),
                         new LootTableProvider.SubProviderEntry(FrogCrayfishData.Loot::new, LootContextParamSets.ENTITY)), lookup));
         generator.addProvider(event.includeServer(), new ModLootModifierProvider(output, lookup));
         generator.addProvider(event.includeServer(), new ModDataMapProvider(output, lookup));

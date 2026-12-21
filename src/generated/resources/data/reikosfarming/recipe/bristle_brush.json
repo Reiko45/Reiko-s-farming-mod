@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "reikosfarming:boar_bristles"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "B",
+    "P",
+    "S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:bristle_brush"
+  }
+}
