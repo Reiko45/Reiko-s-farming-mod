@@ -222,7 +222,8 @@ public final class OtterTests {
         OtterEntity.Slide slide = onBank.findSlide();
         helper.assertTrue(slide != null, "the otter finds a bank to slide down");
         helper.assertTrue(slide.top().equals(helper.absolutePos(new BlockPos(12, 2, 7))) && slide.toWater() == Direction.SOUTH,
-                "the nearest: the edge of the pool, sliding south into it: " + helper.relativePos(slide.top()) + " " + slide.toWater());
+                "the nearest: the edge of the pool, sliding south into it: " + slide.top().subtract(helper.absolutePos(BlockPos.ZERO)) + " "
+                        + slide.toWater());
         helper.assertFalse(onBank.isOverDeepWater(), "there's no diving on the bank");
 
         OtterEntity swimming = helper.spawnWithNoFreeWill(Otters.ENTITY.get(), new BlockPos(12, 1, 12));
@@ -295,7 +296,7 @@ public final class OtterTests {
                         + AnimalWatch.whatItIsDoing(helper, otter)))
                 .thenExecute(() -> {
                     helper.assertTrue(otter.blockPosition().closerThan(helper.absolutePos(new BlockPos(12, 2, 7)), 3.0),
-                            "by its holt's door: " + helper.relativePos(otter.blockPosition()));
+                            "by its holt's door: " + AnimalWatch.whatItIsDoing(helper, otter));
                     otter.hurt(helper.getLevel().damageSources().generic(), 1.0F);
                     helper.assertFalse(otter.isAsleep(), "hurt, it wakes");
                     cleanUp(helper);

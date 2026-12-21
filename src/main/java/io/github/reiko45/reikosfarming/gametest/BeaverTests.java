@@ -90,7 +90,7 @@ public final class BeaverTests {
         helper.assertTrue(lodge.fillPond(level) == 0, "nothing fills before the dams are built");
 
         for (BlockPos dam : plan.dams()) {
-            helper.assertTrue(BeaverPonds.buildDam(level, dam) > 0, "a dam goes up at " + helper.relativePos(dam));
+            helper.assertTrue(BeaverPonds.buildDam(level, dam) > 0, "a dam goes up at " + dam.subtract(helper.absolutePos(BlockPos.ZERO)));
         }
         helper.assertBlockState(DAM, state -> state.is(Beavers.DAM.get()), () -> "the dam at the gap");
         helper.assertBlockState(DAM.below(), state -> state.is(Beavers.DAM.get()), () -> "built down to the ground");

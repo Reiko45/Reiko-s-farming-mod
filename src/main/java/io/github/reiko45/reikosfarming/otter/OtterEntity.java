@@ -818,6 +818,8 @@ public class OtterEntity extends Animal {
     private final class RestGoal extends Goal {
         @Nullable
         private BlockPos spot;
+        /** Whether it got a path to its spot. One asked for before it has landed (just put down, say) comes back empty. */
+        private boolean pathed;
         private int ticks;
 
         RestGoal() {
@@ -837,28 +839,32 @@ public class OtterEntity extends Animal {
         @Override
         public void start() {
             ticks = 0;
+            pathed = false;
             OtterHoltBlockEntity holt = homeHolt();
             spot = holt != null && home != null ? BlockPos.containing(Otters.doorOf(home, holt.facing())) : null;
-            if (spot != null) {
-                getNavigation().moveTo(getNavigation().createPath(spot, 0), 1.0);
-            } else if (isInWater()) {
+            if (spot == null && isInWater()) {
                 Slide bank = findSlide();
-                if (bank != null) {
-                    spot = bank.top();
-                    getNavigation().moveTo(getNavigation().createPath(spot, 0), 1.0);
-                }
+                spot = bank == null ? null : bank.top();
+            }
+            if (spot != null) {
+                walkToSpot();
             }
         }
 
         @Override
         public void tick() {
             ticks++;
-            boolean there = spot == null || getNavigation().isDone() || blockPosition().closerThan(spot, 1.5);
+            // Where its path ends is as near as it can get; with no path yet, it hasn't set off.
+            boolean there = spot == null || pathed && getNavigation().isDone() || blockPosition().closerThan(spot, 1.5);
             if (onGround() && !isInWater() && there) {
                 setAsleep(true);
-            } else if (spot != null && ticks % 40 == 0) {
-                getNavigation().moveTo(getNavigation().createPath(spot, 0), 1.0);
+            } else if (spot != null && (!pathed || ticks % 40 == 0)) {
+                walkToSpot();
             }
+        }
+
+        private void walkToSpot() {
+            pathed |= getNavigation().moveTo(getNavigation().createPath(spot, 0), 1.0);
         }
     }
 
