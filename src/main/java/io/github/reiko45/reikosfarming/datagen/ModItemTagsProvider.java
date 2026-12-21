@@ -409,6 +409,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         BeefData.items(this::tag);
         OxMuskOxData.items(this::tag);
         GuineaPigCapybaraData.items(this::tag);
+        FrogCrayfishData.items(this::tag);
         HerdData.items(this::tag);
         VetData.items(this::tag);
     }

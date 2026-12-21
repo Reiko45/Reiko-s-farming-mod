@@ -1127,6 +1127,17 @@ public final class ModRegistries {
                 List.of(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.SPAWN_EGG, io.github.reiko45.reikosfarming.capybara.Capybaras.SPAWN_EGG));
         items.addAll(items.indexOf(RabbitHutches.RABBIT_HUTCH_ITEM) + 1, io.github.reiko45.reikosfarming.guineapig.GuineaPigs.BLOCK_ITEMS);
         items.add(items.indexOf(Composting.MANURE) + 1, io.github.reiko45.reikosfarming.guineapig.GuineaPigs.MANURE);
+        // The Crayfish Hide and the Pond Lamp right after the Fish Trap, the other blocks set in or by a pond; the Bucket of Crayfish
+        // right after the buckets of trout, and its spawn egg after the trout's; the Crayfish Étouffée right after the Crayfish
+        // Boil, and frog legs right after the shellfish.
+        items.addAll(items.indexOf(FishTraps.FISH_TRAP_ITEM) + 1, io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.BLOCK_ITEMS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.CRAYFISH_HIDE_ITEM) + 1,
+                io.github.reiko45.reikosfarming.frog.FrogPonds.BLOCK_ITEMS);
+        items.addAll(items.indexOf(FishFarming.TROUT_BUCKET) + 1, io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.STOCK);
+        items.addAll(items.indexOf(FishFarming.TROUT_SPAWN_EGG) + 1, io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.SPAWN_EGGS);
+        items.addAll(items.indexOf(FishTraps.CRAYFISH_BOIL) + 1, io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.GOODS);
+        var shellfishGoods = io.github.reiko45.reikosfarming.shellfish.Shellfish.GOODS;
+        items.addAll(items.indexOf(shellfishGoods.get(shellfishGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.frog.FrogPonds.GOODS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1345,6 +1356,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.ferret.Ferrets.register(modEventBus);
         io.github.reiko45.reikosfarming.guineapig.GuineaPigs.register(modEventBus);
         io.github.reiko45.reikosfarming.capybara.Capybaras.register(modEventBus);
+        io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.register(modEventBus);
+        io.github.reiko45.reikosfarming.frog.FrogPonds.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

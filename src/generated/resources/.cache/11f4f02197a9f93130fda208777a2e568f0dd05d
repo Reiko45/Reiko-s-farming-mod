@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-20T23:12:23.743606888	Tags for minecraft:worldgen/biome mod id reikosfarming
+// 1.21.1	2026-12-21T00:00:39.632313532	Tags for minecraft:worldgen/biome mod id reikosfarming
 be64e3aba8c1911b84377956aefb659613be4f6b data/reikosfarming/tags/worldgen/biome/acidic_soil_biomes.json
 5b9802adc739b1848a48ad480d17f9d7104579a9 data/reikosfarming/tags/worldgen/biome/alkaline_soil_biomes.json
 b98e0629f3453eda3cd9e50acdbe6a2577d6c170 data/reikosfarming/tags/worldgen/biome/cold_seas.json
@@ -31,6 +31,7 @@ e54c023d05710f2f365f432b2d0075a5230297b2 data/reikosfarming/tags/worldgen/biome/
 f3ef2895c49e29111297e950661e5bc71a79989e data/reikosfarming/tags/worldgen/biome/spawns_camels.json
 46f0ff530e090df6d7ff0fd12b849ecef393e8dc data/reikosfarming/tags/worldgen/biome/spawns_capybaras.json
 e54987ba2ef879d93073dd7e315d4bb2f3ca6ad3 data/reikosfarming/tags/worldgen/biome/spawns_carp.json
+e54987ba2ef879d93073dd7e315d4bb2f3ca6ad3 data/reikosfarming/tags/worldgen/biome/spawns_crayfish.json
 ffc28d20587312cc9d128740ef6efcfbd2c0e109 data/reikosfarming/tags/worldgen/biome/spawns_ducks.json
 2b2bfec1067b6003454eee8e19223b4513ebeb01 data/reikosfarming/tags/worldgen/biome/spawns_elk.json
 677983aa6aa2df504c79bca7e35ba1c25e4c6465 data/reikosfarming/tags/worldgen/biome/spawns_emus.json

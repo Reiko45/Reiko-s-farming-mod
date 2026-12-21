@@ -26,6 +26,9 @@
     "reikosfarming:roast_guinea_fowl",
     "reikosfarming:roast_squab",
     "reikosfarming:roast_pheasant",
-    "reikosfarming:roast_partridge"
+    "reikosfarming:roast_partridge",
+    "reikosfarming:cooked_frog_legs",
+    "reikosfarming:fried_frog_legs",
+    "reikosfarming:frog_legs_provencale"
   ]
 }

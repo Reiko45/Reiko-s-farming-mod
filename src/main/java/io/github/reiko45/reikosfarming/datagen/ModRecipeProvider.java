@@ -246,6 +246,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         BeefData.recipes(output);
         OxMuskOxData.recipes(output);
         GuineaPigCapybaraData.recipes(output);
+        FrogCrayfishData.recipes(output);
         HerdData.recipes(output);
         AugerConveyorData.recipes(output);
         BaleWrappingData.recipes(output);

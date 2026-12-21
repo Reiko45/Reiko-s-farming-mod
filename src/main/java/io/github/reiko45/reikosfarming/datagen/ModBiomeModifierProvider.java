@@ -102,6 +102,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Wild ferrets in woods and meadows: a weight of 2, alone or in pairs. */
     public static final ResourceKey<BiomeModifier> FERRET_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("ferret_spawns"));
+    /** Crayfish in rivers and swamps: a weight of 5, one to three together. */
+    public static final ResourceKey<BiomeModifier> CRAYFISH_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("crayfish_spawns"));
     /** Bison on the plains and snowy plains: a weight of 4, in herds of three to six. */
     public static final ResourceKey<BiomeModifier> BISON_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("bison_spawns"));
@@ -339,6 +342,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(FERRET_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.ferret.Ferrets.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.ferret.Ferrets.ENTITY.get(), 2, 1, 2)));
+                context.register(CRAYFISH_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.ENTITY.get(), 5, 1, 3)));
                 context.register(GUINEA_FOWL_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.guinea.GuineaFowl.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.guinea.GuineaFowl.ENTITY.get(), 6, 3, 6)));

@@ -1,0 +1,13 @@
+{
+  "type": "reikosfarming:frying",
+  "category": "food",
+  "cookingtime": 120,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "reikosfarming:raw_frog_legs"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:fried_frog_legs"
+  }
+}

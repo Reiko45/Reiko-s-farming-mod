@@ -1,10 +1,11 @@
-// 1.21.1	2026-12-20T23:12:23.74408074	Registries
+// 1.21.1	2026-12-21T00:00:39.632793755	Registries
 0f3e48c6728d4b5210c50a3a5deeaab82b4724fb data/reikosfarming/damage_type/hedge_thorns.json
 5a40fa8ce7fdc4ca7fa56634cff644675947a2c2 data/reikosfarming/neoforge/biome_modifier/alpaca_spawns.json
 7c09056ffcbaaba6c2921a12f80c32cac008226f data/reikosfarming/neoforge/biome_modifier/bison_spawns.json
 89e08d06697d8441a8345f998c07c3ad3ec8697e data/reikosfarming/neoforge/biome_modifier/camel_spawns.json
 401f53ff506f8e507aae59853dabbdfecb82c3d0 data/reikosfarming/neoforge/biome_modifier/capybara_spawns.json
 c141b156ff4c94a884992de2bacf9a3b9980ae46 data/reikosfarming/neoforge/biome_modifier/carp_spawns.json
+b113e54ed896b9c0554f0d575fc837361780369a data/reikosfarming/neoforge/biome_modifier/crayfish_spawns.json
 8d90d757ed42cffb6584ca40be3d0add8e4bc4f3 data/reikosfarming/neoforge/biome_modifier/duck_spawns.json
 0db29168dbad5de0b28e4b5c8c79e641654f950f data/reikosfarming/neoforge/biome_modifier/elk_spawns.json
 b892145a49e1da090582e60cfc652718bfab4e9d data/reikosfarming/neoforge/biome_modifier/emu_spawns.json

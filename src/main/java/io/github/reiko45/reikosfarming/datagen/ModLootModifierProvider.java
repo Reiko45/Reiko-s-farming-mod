@@ -182,5 +182,9 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
         // Heirloom seed saved from crops grown from it, after crop quality (which adds what Size and Flavor give). The modifier
         // checks for a heirloom crop itself.
         add("heirloom_seeds", new io.github.reiko45.reikosfarming.heirloom.HeirloomModifier(new LootItemCondition[0]));
+        // Frog legs from a frog, rolled from their own table (cooked, if it died on fire).
+        add("frog_legs", new net.neoforged.neoforge.common.loot.AddTableLootModifier(new LootItemCondition[] {
+                LootTableIdCondition.builder(net.minecraft.world.entity.EntityType.FROG.getDefaultLootTable().location()).build()},
+                io.github.reiko45.reikosfarming.frog.FrogPonds.FROG_LEGS));
     }
 }
