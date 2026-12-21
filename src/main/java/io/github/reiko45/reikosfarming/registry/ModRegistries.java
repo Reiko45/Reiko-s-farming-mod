@@ -1198,6 +1198,12 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGGS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_BOX_ITEM) + 1,
                 io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.BLOCK_ITEMS);
+        // The raccoon's, skunk's and opossum's spawn eggs right after the hedgehog's, the other wild animals about at night, and
+        // the Live Trap and Skunk Wash right after the Hedgehog House.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.critter.NightCritters.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.HOUSE_ITEM) + 1,
+                io.github.reiko45.reikosfarming.critter.NightCritters.ITEMS);
         // The squirrel's, beaver's and otter's spawn eggs right after the hedgehog's, and the Squirrel Feeder (with acorns), Beaver
         // Lodge, Beaver Dam, Gnawed Stump and Otter Holt right after the Hedgehog House: wild neighbours you put up a home for.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGG) + 1, List.of(
@@ -1467,6 +1473,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.bat.BatHouses.register(modEventBus);
         io.github.reiko45.reikosfarming.swallow.BarnSwallows.register(modEventBus);
         io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.register(modEventBus);
+        io.github.reiko45.reikosfarming.critter.NightCritters.register(modEventBus);
         io.github.reiko45.reikosfarming.squirrel.Squirrels.register(modEventBus);
         io.github.reiko45.reikosfarming.beaver.Beavers.register(modEventBus);
         io.github.reiko45.reikosfarming.otter.Otters.register(modEventBus);

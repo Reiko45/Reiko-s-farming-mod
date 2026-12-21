@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T22:28:59.298473877	Tags for minecraft:entity_type mod id reikosfarming
+// 1.21.1	2026-12-21T22:34:23.775804472	Tags for minecraft:entity_type mod id reikosfarming
 795bbff98f9fcc9cdabe717292cd118645fa4e27 data/minecraft/tags/entity_type/aquatic.json
 49376fc16e467353c1b18a44a9b1cb877460de39 data/minecraft/tags/entity_type/axolotl_hunt_targets.json
 7a56b0d441dfdda2e3f12fd01a06ad12e9a55ab0 data/minecraft/tags/entity_type/can_breathe_under_water.json
@@ -14,7 +14,7 @@ cdd35264dc281ac53d7e89f12555ac5cbaff3c9e data/reikosfarming/tags/entity_type/big
 6c3b00d07dcde65137255be3780fc2a9e29fcdf6 data/reikosfarming/tags/entity_type/cared_for.json
 9337f8e4f686b1ee48fd20c01f92069b9da97964 data/reikosfarming/tags/entity_type/corgi_herds.json
 8a0272bb67667bb03338119eb4ca1b1808a1f765 data/reikosfarming/tags/entity_type/eats_animal_feed.json
-3075ebd9a1597352beb4887c04a5a709ad27cfc6 data/reikosfarming/tags/entity_type/farm_dog_chases.json
+42f021c492748c323f0a10c9ab2f6c1fa675405f data/reikosfarming/tags/entity_type/farm_dog_chases.json
 664e26fcf626a5cac0cf56c1242cab64da483150 data/reikosfarming/tags/entity_type/farm_dog_herds.json
 f4a1a1b7238d9094eed269d1557d8ff7d41935fc data/reikosfarming/tags/entity_type/fleecy_llamas.json
 270918a5ab03cbff233a3d9c46ec615e0aef70a6 data/reikosfarming/tags/entity_type/flushes_game_birds.json
@@ -22,10 +22,10 @@ f4a1a1b7238d9094eed269d1557d8ff7d41935fc data/reikosfarming/tags/entity_type/fle
 5bedd4614f5a975dc424c09fccd621ab085f149a data/reikosfarming/tags/entity_type/geese_keep_clear_of.json
 42064627c81a3766bb70a50dc02c88e8bf0f242d data/reikosfarming/tags/entity_type/gets_flies.json
 2f01362947579ab9d6c937a1220e07b9e83047aa data/reikosfarming/tags/entity_type/gets_ticks.json
-571f2ee447ba05f8dcf8dcac936cc8f2d9a78f4f data/reikosfarming/tags/entity_type/goose_intruders.json
+d8de823d0a0fd7141608fa8024971cd0e1a0acbf data/reikosfarming/tags/entity_type/goose_intruders.json
 5f039166675aeb72739a4dc353cfc5aea75c2f5d data/reikosfarming/tags/entity_type/grazers.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/entity_type/guinea_fowl_ignore.json
-67bcf5fb6e4f49e249b752ab733407c9f62f1c47 data/reikosfarming/tags/entity_type/guinea_fowl_intruders.json
+6710982d7c636a2a3eb255424eecb14fb29dc471 data/reikosfarming/tags/entity_type/guinea_fowl_intruders.json
 6e96a4a3ce4ac5b760128d8e0c6815b320d83f81 data/reikosfarming/tags/entity_type/harness_animals.json
 6f9c357f8908fed3f4c7d515e49eda815beeaac0 data/reikosfarming/tags/entity_type/hedgehog_threats.json
 9550bf0e74b36d603cf7613957130706ea64e1d9 data/reikosfarming/tags/entity_type/hide_animals.json
@@ -34,6 +34,7 @@ a70ff6aed71460d3d1e2c5b0783e37d83d4412ce data/reikosfarming/tags/entity_type/mak
 8a70d724fb7ae6a1f09e18268f3cb36ad62ea57f data/reikosfarming/tags/entity_type/milking_machine_milks.json
 4fa6d7c5d74232c06964e983f00cb556e3b51cb6 data/reikosfarming/tags/entity_type/mill_walkers.json
 6d3c05803d02b281514ac466a3b809bd336f3156 data/reikosfarming/tags/entity_type/musk_ox_predators.json
+6f9c357f8908fed3f4c7d515e49eda815beeaac0 data/reikosfarming/tags/entity_type/night_critter_threats.json
 0376994714507e3f9d8e85e2b23efed33c7c7851 data/reikosfarming/tags/entity_type/ornamental_fish.json
 67582afba54a4f63fd68a1816c156085c7997d48 data/reikosfarming/tags/entity_type/otter_prey.json
 5a4fda97b850c4da6cc8f62b36800dd60db1696f data/reikosfarming/tags/entity_type/otter_threats.json

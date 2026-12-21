@@ -2,6 +2,9 @@
   "values": [
     "minecraft:rabbit",
     "minecraft:fox",
-    "reikosfarming:mouse"
+    "reikosfarming:mouse",
+    "reikosfarming:raccoon",
+    "reikosfarming:skunk",
+    "reikosfarming:opossum"
   ]
 }

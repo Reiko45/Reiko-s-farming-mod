@@ -256,6 +256,10 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         add(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.ENTITY.get(), LootTable.lootTable());
         // Nor does a hedgehog: it's the garden's friend, not a farm animal.
         add(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.ENTITY.get(), LootTable.lootTable());
+        // Nor do raccoons, skunks and opossums: they're wild visitors to move on, not game (a raccoon drops what it stole).
+        add(io.github.reiko45.reikosfarming.critter.NightCritters.RACCOON.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.critter.NightCritters.SKUNK.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUM.get(), LootTable.lootTable());
         // Nor do the wild neighbours: squirrels, beavers and otters are there to watch, not to hunt.
         add(io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.beaver.Beavers.ENTITY.get(), LootTable.lootTable());
@@ -398,6 +402,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.ratite.Rheas.RHEA.get(), io.github.reiko45.reikosfarming.alligator.Alligators.ENTITY.get(),
                 io.github.reiko45.reikosfarming.bat.BatHouses.ENTITY.get(), io.github.reiko45.reikosfarming.swallow.BarnSwallows.ENTITY.get(),
                 io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.ENTITY.get(),
+                io.github.reiko45.reikosfarming.critter.NightCritters.RACCOON.get(), io.github.reiko45.reikosfarming.critter.NightCritters.SKUNK.get(),
+                io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUM.get(),
                 io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), io.github.reiko45.reikosfarming.beaver.Beavers.ENTITY.get(),
                 io.github.reiko45.reikosfarming.otter.Otters.ENTITY.get(),
                 io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.CATFISH.get(), io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.TILAPIA.get(),

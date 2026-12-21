@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_raccoons",
+  "spawners": {
+    "type": "reikosfarming:raccoon",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 3
+  }
+}

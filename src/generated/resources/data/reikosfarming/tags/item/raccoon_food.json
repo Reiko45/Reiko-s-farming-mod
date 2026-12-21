@@ -1,0 +1,16 @@
+{
+  "values": [
+    "#reikosfarming:mouse_food",
+    "#c:eggs",
+    {
+      "id": "#c:egg",
+      "required": false
+    },
+    "#c:foods/raw_meat",
+    "#c:foods/cooked_meat",
+    "#c:foods/raw_fish",
+    "#c:foods/cooked_fish",
+    "#c:foods/cookie",
+    "#c:foods/candy"
+  ]
+}

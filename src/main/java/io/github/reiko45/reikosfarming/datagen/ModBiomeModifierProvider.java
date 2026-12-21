@@ -170,6 +170,15 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Pond turtles in rivers and swamps: a weight of 3, one or two at a time. */
     public static final ResourceKey<BiomeModifier> POND_TURTLE_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("pond_turtle_spawns"));
+    /** Raccoons in the woods, swamps and by rivers: a weight of 3, one or two at a time. */
+    public static final ResourceKey<BiomeModifier> RACCOON_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("raccoon_spawns"));
+    /** Skunks on the plains, in meadows and the broadleaf woods: a weight of 2, one or two at a time. */
+    public static final ResourceKey<BiomeModifier> SKUNK_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("skunk_spawns"));
+    /** Opossums in the woods, swamps and on the plains: a weight of 3, one or two at a time. */
+    public static final ResourceKey<BiomeModifier> OPOSSUM_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("opossum_spawns"));
     /** Squirrels in the broadleaf and pine woods: a weight of 5, one to three at a time. */
     public static final ResourceKey<BiomeModifier> SQUIRREL_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("squirrel_spawns"));
@@ -458,6 +467,15 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(POND_TURTLE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.ENTITY.get(), 3, 1, 2)));
+                context.register(RACCOON_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.critter.NightCritters.RACCOONS_SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.critter.NightCritters.RACCOON.get(), 3, 1, 2)));
+                context.register(SKUNK_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.critter.NightCritters.SKUNKS_SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.critter.NightCritters.SKUNK.get(), 2, 1, 2)));
+                context.register(OPOSSUM_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUMS_SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUM.get(), 3, 1, 2)));
                 context.register(SQUIRREL_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), 5, 1, 3)));
