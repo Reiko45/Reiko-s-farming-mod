@@ -1193,6 +1193,11 @@ public final class ModRegistries {
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_PELLET) + 1, io.github.reiko45.reikosfarming.bat.BatHouses.ITEMS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.bat.BatHouses.BAT_GUANO) + 1,
                 io.github.reiko45.reikosfarming.swallow.BarnSwallows.ITEMS);
+        // The hedgehog's spawn egg right after the barn owl's, the other night hunter, and the Hedgehog House right after the Owl Box.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.owl.BarnOwls.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_BOX_ITEM) + 1,
+                io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.BLOCK_ITEMS);
         // Catfish, tilapia and koi with the carp and trout: their buckets right after the buckets of trout, their spawn eggs right
         // after the trout's, and the catfish and tilapia to eat right after Smoked Trout.
         items.addAll(items.indexOf(FishFarming.TROUT_BUCKET) + 1, io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.STOCK);
@@ -1436,6 +1441,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.dog.HerdingDogs.register(modEventBus);
         io.github.reiko45.reikosfarming.bat.BatHouses.register(modEventBus);
         io.github.reiko45.reikosfarming.swallow.BarnSwallows.register(modEventBus);
+        io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.register(modEventBus);
         io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.register(modEventBus);
         io.github.reiko45.reikosfarming.koi.KoiPonds.register(modEventBus);
         BLOCKS.register(modEventBus);

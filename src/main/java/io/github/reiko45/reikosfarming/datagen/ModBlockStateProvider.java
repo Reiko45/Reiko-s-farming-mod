@@ -600,6 +600,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         WarmFishKoiData.models(this);
         AlligatorRheaData.models(this);
         BatSwallowData.models(this);
+        HedgehogData.models(this);
         HerdingDogData.models(this);
         AugerConveyorData.models(this);
         BaleWrappingData.models(this);

@@ -691,5 +691,41 @@
     "sounds": [
       "reikosfarming:entity/barn_swallow/death"
     ]
+  },
+  "entity.hedgehog.snuffle": {
+    "subtitle": "subtitles.reikosfarming.entity.hedgehog.snuffle",
+    "sounds": [
+      "reikosfarming:entity/hedgehog/snuffle1",
+      "reikosfarming:entity/hedgehog/snuffle2",
+      "reikosfarming:entity/hedgehog/snuffle3"
+    ]
+  },
+  "entity.hedgehog.huff": {
+    "subtitle": "subtitles.reikosfarming.entity.hedgehog.huff",
+    "sounds": [
+      "reikosfarming:entity/hedgehog/huff1",
+      "reikosfarming:entity/hedgehog/huff2"
+    ]
+  },
+  "entity.hedgehog.crunch": {
+    "subtitle": "subtitles.reikosfarming.entity.hedgehog.crunch",
+    "sounds": [
+      "reikosfarming:entity/hedgehog/crunch1",
+      "reikosfarming:entity/hedgehog/crunch2",
+      "reikosfarming:entity/hedgehog/crunch3"
+    ]
+  },
+  "entity.hedgehog.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.hedgehog.hurt",
+    "sounds": [
+      "reikosfarming:entity/hedgehog/hurt1",
+      "reikosfarming:entity/hedgehog/hurt2"
+    ]
+  },
+  "entity.hedgehog.death": {
+    "subtitle": "subtitles.reikosfarming.entity.hedgehog.death",
+    "sounds": [
+      "reikosfarming:entity/hedgehog/death"
+    ]
   }
 }

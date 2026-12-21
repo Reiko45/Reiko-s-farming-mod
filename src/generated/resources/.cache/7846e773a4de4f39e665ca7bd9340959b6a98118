@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T13:06:05.471703691	Block States: reikosfarming
+// 1.21.1	2026-12-21T13:11:38.869387709	Block States: reikosfarming
 bdcd652110aad279484ca8599c87375c4b7d1112 assets/reikosfarming/blockstates/acacia_bakery_counter.json
 437707b995512c825f3d51bd29bf01e5088bd639 assets/reikosfarming/blockstates/acacia_bread_box.json
 1ba92c36f02a603d4f21cd3c0128b72877b501e6 assets/reikosfarming/blockstates/acacia_bread_shelf.json
@@ -195,6 +195,7 @@ b7783f505753091e909213ba987aa229e2c79b67 assets/reikosfarming/blockstates/hawtho
 bf4e7bc70ed915ed5aef82ec4af032751cb12541 assets/reikosfarming/blockstates/hay_row.json
 556e4b9355ffe61abc78d8ef001e90c39713d351 assets/reikosfarming/blockstates/haylage_bale.json
 7ae97798032730154301ddcf70c1c717557ec165 assets/reikosfarming/blockstates/heather.json
+619b9dbd9fa1aa15c51b8079f936d87c8c633d32 assets/reikosfarming/blockstates/hedgehog_house.json
 140287fa691141c8952f7c02cbf4bebfdd8393b6 assets/reikosfarming/blockstates/hemp_crop.json
 fe72175ec71385181611051dec2e566015734d56 assets/reikosfarming/blockstates/hide_rug.json
 81f8b4b6597d0ca2eb1bc4d99bc61d027abc1e7a assets/reikosfarming/blockstates/honey_cake.json
@@ -1147,6 +1148,9 @@ e58a620ac7bcdc20eb2203df1ac6e811ca84c9a7 assets/reikosfarming/models/block/hay_r
 c6987aa9b041570ef93b11de4029e6f455a9501e assets/reikosfarming/models/block/hay_row_wilted_8_tedded.json
 af75fc994873114947995a4ab9af1b46faa3b8e8 assets/reikosfarming/models/block/haylage_bale.json
 37542adda5519e1200c9f30b26a376084de9d498 assets/reikosfarming/models/block/heather.json
+6ea18c46423daaf2dc30096da8db173e6ccd69fd assets/reikosfarming/models/block/hedgehog_house.json
+a24f1567e126008b24e5a9763ab747ba272f34b6 assets/reikosfarming/models/block/hedgehog_house_bedded.json
+aa82f8b8f7f9fded0b75383a28fc6a0763169b78 assets/reikosfarming/models/block/hedgehog_house_occupied.json
 4c529453de1adce2df2e8a37d56f036666285888 assets/reikosfarming/models/block/hemp_stage0.json
 6fc3389945c5570c20d818fe76c338ac07ddfb31 assets/reikosfarming/models/block/hemp_stage1.json
 7cff72f9491d7e08d6e941a5f26def8b010deb9d assets/reikosfarming/models/block/hemp_stage2.json
@@ -2221,6 +2225,8 @@ ba3ba6ca973beef2319901c8d875f1b92be8029b assets/reikosfarming/models/item/guinea
 0adfb08b900ffa9dbab8f56ced6e5a765ab1a45c assets/reikosfarming/models/item/hawthorn_hedge.json
 127058aeeb59e9ffa5c89e23589ce50831312060 assets/reikosfarming/models/item/haylage_bale.json
 ffb84fc28c05dd2628f84a4cec338534adffa5f2 assets/reikosfarming/models/item/hedge_cutter.json
+e071ee7d7c29ad606be79a139499b3ea45c7db74 assets/reikosfarming/models/item/hedgehog_house.json
+63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/reikosfarming/models/item/hedgehog_spawn_egg.json
 53e053249c1c42345d2c5e554480327900d8938e assets/reikosfarming/models/item/herb_dough.json
 b0233c3e833ff927e7722b807635f36c60d36546 assets/reikosfarming/models/item/herb_fougasse.json
 16b6f157afb26d74c6240d1367043fc612ace9c4 assets/reikosfarming/models/item/herb_salt.json

@@ -186,6 +186,8 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.AlligatorRheaClient.register(modEventBus);
         // Brown bats in their warm brown coats, barn swallows on the wing, and the flies they catch off the livestock.
         io.github.reiko45.reikosfarming.client.BatSwallowClient.register(modEventBus);
+        // Hedgehogs trundling and snuffling about, rolled up tight in a ball of spines, or asleep.
+        io.github.reiko45.reikosfarming.client.HedgehogClient.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
         // The rain sounds quieter from inside a Tractor Cab (it stops at the cab's roof by a mixin).
         NeoForge.EVENT_BUS.addListener(CabWeather::onPlaySound);

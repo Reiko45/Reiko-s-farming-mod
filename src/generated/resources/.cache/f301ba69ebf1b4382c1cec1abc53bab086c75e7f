@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T04:59:45.593984875	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-21T13:04:33.902187697	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -548,6 +548,8 @@ c8f5b5b36fff00507c5efc13112ebed618e24cb5 data/reikosfarming/tags/item/hat_plumes
 c52a838d5eec2742a40abdc80e7c27bb7d69fc7c data/reikosfarming/tags/item/haylage_bales.json
 41dee96c37ed23a4fbb184687b1d06bd3b824298 data/reikosfarming/tags/item/hearth_fuels.json
 0bd624398a94ed0b3f263d0368577fea412f05e1 data/reikosfarming/tags/item/hedge_whips.json
+11f97e0ddb0a78700bf21c6832fa486e7db9f41b data/reikosfarming/tags/item/hedgehog_bedding.json
+995e82dd5c95f06dd1281771a2744f71e442bcae data/reikosfarming/tags/item/hedgehog_food.json
 6c6e0f9cdd6bd2f07141c65bbab794123505c56f data/reikosfarming/tags/item/holiday_bakes/carnival.json
 e9863c471cdc1740fe8e7d9bf840f5a182efe491 data/reikosfarming/tags/item/holiday_bakes/christmas.json
 0d645d19609eb1248edeb84306d842f645df4f4e data/reikosfarming/tags/item/holiday_bakes/easter.json

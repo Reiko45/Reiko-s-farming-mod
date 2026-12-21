@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.disease;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.feature.Scarecrows;
 import io.github.reiko45.reikosfarming.hedge.HedgeBirds;
+import io.github.reiko45.reikosfarming.hedgehog.Hedgehogs;
 import io.github.reiko45.reikosfarming.heirloom.Heirlooms;
 import io.github.reiko45.reikosfarming.irrigation.DripIrrigation;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
@@ -123,8 +124,8 @@ public final class CropDiseases {
     /**
      * Makes the crop at {@code pos} sick, unless it is protected, grows on rich soil, can't get
      * sick or is a hardy heirloom crop that shrugs it off. Pests can't settle near a scarecrow in a Pest Poncho, birds from a hedgerow
-     * or (at night) bats from a Bat House may eat them first, and blight can't take hold on a crop watered by a drip line, whose leaves
-     * stay dry. Returns whether it did.
+     * or (at night) bats from a Bat House or a hedgehog from a Hedgehog House nearby may eat them first, and blight can't take
+     * hold on a crop watered by a drip line, whose leaves stay dry. Returns whether it did.
      */
     public static boolean infect(ServerLevel level, BlockPos pos, Affliction affliction) {
         if (!canGetSick(level.getBlockState(pos)) || isProtected(level, pos) || getAffliction(level, pos) != null
@@ -134,7 +135,8 @@ public final class CropDiseases {
         if (affliction == Affliction.BLIGHT && DripIrrigation.keepsLeavesDry(level, pos)) {
             return false;
         }
-        if (affliction == Affliction.PESTS && (Scarecrows.keepsPestsAway(level, pos) || HedgeBirds.eatBugs(level, pos, level.getRandom()))) {
+        if (affliction == Affliction.PESTS && (Scarecrows.keepsPestsAway(level, pos) || HedgeBirds.eatBugs(level, pos, level.getRandom())
+                || Hedgehogs.eatBugs(level, pos, level.getRandom()))) {
             return false;
         }
         if (affliction == Affliction.PESTS && io.github.reiko45.reikosfarming.bat.BatHouses.eatBugs(level, pos, level.getRandom())) {

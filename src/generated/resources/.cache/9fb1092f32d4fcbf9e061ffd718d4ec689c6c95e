@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T13:06:05.459039783	Recipes
+// 1.21.1	2026-12-21T13:11:38.854447414	Recipes
 f1e0270b52131c83595c100284cc62bfd58871b3 data/reikosfarming/advancement/recipes/building_blocks/black_wool_from_black_bison_wool.json
 bfba0e6336f8aba453abdb63788a15a1436c82bc data/reikosfarming/advancement/recipes/building_blocks/black_wool_from_black_camel_hair.json
 5aa2768f65f331554e61b1449b6ef91cad3cc515 data/reikosfarming/advancement/recipes/building_blocks/black_wool_from_black_llama_fiber.json
@@ -245,6 +245,7 @@ dcf2a35c85a9d4dfe6dac0d815a4328b9d4688b3 data/reikosfarming/advancement/recipes/
 4d03140ca985ba79e9d44b2e91181111abc26467 data/reikosfarming/advancement/recipes/decorations/griddle.json
 47e4c8fe239eb8a2a01f606917732e8e4884de92 data/reikosfarming/advancement/recipes/decorations/guinea_pig_hutch.json
 1014bd48b5d14e2c643b0571a1ba188c40b26cf4 data/reikosfarming/advancement/recipes/decorations/hand_pump.json
+cda10d189bd7a76e2598105e09a5de68bc844d10 data/reikosfarming/advancement/recipes/decorations/hedgehog_house.json
 3b91a9e2e33c66209c301d5eb2a6766b329d5495 data/reikosfarming/advancement/recipes/decorations/horse_stall.json
 cf6cece4f9ae60a7bdd893be8237109120e2ba98 data/reikosfarming/advancement/recipes/decorations/hydroponic_tray.json
 1e98d41e437a220d027820ff7f43e0133d161a51 data/reikosfarming/advancement/recipes/decorations/ice_box.json
@@ -2020,6 +2021,7 @@ e69bf097cd68a014e8825af93faa992269dc9d65 data/reikosfarming/recipe/hearth_baking
 2cb726b32beb7a4209b683aa589e3b57afaea423 data/reikosfarming/recipe/heather_honey_from_honey_frame.json
 bfe26f3ea9a7cc39c2b95ac599da2437f786b799 data/reikosfarming/recipe/heather_seed_mix.json
 5144beab41db31df6b2291bda096c28d11e4eda4 data/reikosfarming/recipe/hedge_cutter.json
+6fb41c250620a744a77f62c4a02d756995f47f38 data/reikosfarming/recipe/hedgehog_house.json
 dbd62bef8b0730dae2d5f0f313272bf4ea93e228 data/reikosfarming/recipe/herb_butter.json
 5061a0e5a31b508b5d1dc89029871e3215ae5f94 data/reikosfarming/recipe/herb_dough.json
 22b72b424ac34d3a24b21a0c60b7f031010499a5 data/reikosfarming/recipe/herb_roasted_quail.json

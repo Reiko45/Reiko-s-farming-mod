@@ -219,6 +219,9 @@ src/main/java/io/github/reiko45/reikosfarming/
   swallow/                    barn swallows that nest under a roof, catch the flies off livestock and raise broods
                               (BarnSwallowEntity.java, SwallowNestBlockEntity.java), and the flies (Flies.java;
                               client/BarnSwallowModel.java, BarnSwallowRenderer.java)
+  hedgehog/                   hedgehogs that sleep by day, roll up when threatened and eat the pests off crops at night
+                              (HedgehogEntity.java, HedgehogForageGoal.java), and the Hedgehog House they live in
+                              (HedgehogHouseBlockEntity.java; client/HedgehogModel.java, HedgehogRenderer.java)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -3665,6 +3668,34 @@ Barn swallows nesting under the barn roof that keep the flies off the livestock.
   insects they take in the air: once fed 8 beakfuls a chick, the brood fledges as young swallows
   (duller, with short streamers), which look for an empty nest and fly off after a day if they find
   none with no player near.
+
+### Hedgehogs and the Hedgehog House
+
+The garden's night shift: small, shy and prickly, they eat the slugs and beetles off the vegetable beds.
+
+- Hedgehogs live wild, one or two at a time, on the plains, in meadows and in the broadleaf woods
+  (`reikosfarming:spawns_hedgehogs`): mostly brown, some darker, and one in thirty a pale blonde. By day
+  they sleep, curled up under or beside leaves, a hedge, a bush, ferns, long grass or a bale
+  (`reikosfarming:hedgehog_cover`); at dusk they wake and go snuffling about.
+- **They eat pests, not crops.** At night a hedgehog makes for crops with pests on them within
+  `hedgehogRadius` (12) blocks of its home, snuffles at each and eats the slugs and beetles off it, up to
+  `hedgehogAppetite` (12) crops a night. It leaves blight alone, and never tramples farmland.
+- **Hedgehog House** (three wooden slabs over planks, leaves and planks, with a gap in the bottom row):
+  bed it with leaves, wheat or a hay bale (`reikosfarming:hedgehog_bedding`; a bale is worth nine and
+  fills it). A homeless hedgehog within 24 blocks moves in, or a wild one wanders in some night where it
+  rains (`hedgehogArrivalChance`, each minute of the night, for an empty house near a player). Its
+  hedgehog sleeps inside by day, using up one handful of bedding a day, comes out at dusk and forages
+  round the house; while it lives there, at night it often eats the pests about to settle on a crop
+  within reach before they can (`hedgehogGuardChance`, 0.5). Right-click the house to see who's in,
+  its bedding and how many crops it has cleared. Break it and whoever's inside comes out.
+- **They roll up.** A dog, cat, fox, wolf, ferret, bear or alligator within 3 blocks
+  (`reikosfarming:hedgehog_threats`), a player sprinting past, a blow or a grabbing hand makes one huff
+  and curl into a ball of spines: curled, it takes a quarter of the harm and pricks whoever hits it.
+  Crouch and hold out an empty hand and it snuffles at it instead.
+- They eat and breed on earthworms and eggs (`reikosfarming:hedgehog_food`); never give one milk.
+  Litters are two or three hoglets, three or four when a parent has a bedded house, and the hoglets
+  sleep in their mother's house until they're grown and leave to find their own. A Wicker Carrier
+  carries one home to the garden. Hedgehogs drop nothing.
 
 ### Crossbreeding and hybrid crops
 

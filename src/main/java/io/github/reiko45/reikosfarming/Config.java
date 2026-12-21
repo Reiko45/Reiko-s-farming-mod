@@ -2743,6 +2743,26 @@ public final class Config {
                     "nest) live in them.")
             .defineInRange("swallowArrivalChance", 0.25, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue HEDGEHOG_RADIUS = BUILDER
+            .comment("How far from its Hedgehog House a hedgehog forages at night, eating the slugs and beetles (pests) off the crops,",
+                    "and how far round a lived-in house it finds them before they settle. A homeless hedgehog forages this far round",
+                    "itself.")
+            .defineInRange("hedgehogRadius", 12, 2, 32);
+
+    public static final ModConfigSpec.IntValue HEDGEHOG_APPETITE = BUILDER
+            .comment("How many crops' worth of slugs and beetles a hedgehog eats in a night before it's full and stops foraging.")
+            .defineInRange("hedgehogAppetite", 12, 1, 64);
+
+    public static final ModConfigSpec.DoubleValue HEDGEHOG_GUARD_CHANCE = BUILDER
+            .comment("Chance that, at night, a hedgehog living in a Hedgehog House within hedgehogRadius of a crop eats the pests about",
+                    "to settle on it first. 0 and only the pests it forages for are eaten.")
+            .defineInRange("hedgehogGuardChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue HEDGEHOG_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the night, that a wild hedgehog wanders in to live in an empty, bedded Hedgehog House",
+                    "near a player, where it rains (not in deserts or snow). 0 means only hedgehogs that find a house themselves move in.")
+            .defineInRange("hedgehogArrivalChance", 0.1, 0.0, 1.0);
+
     public static final ModConfigSpec.DoubleValue WARM_WATER_TEMPERATURE = BUILDER
             .comment("The lowest biome temperature (plains are 0.8, forests 0.7, rivers 0.5) at which a pond is warm enough for catfish",
                     "and tilapia by itself. In a cooler biome their fry don't grow and they don't breed unless the pond is heated.")

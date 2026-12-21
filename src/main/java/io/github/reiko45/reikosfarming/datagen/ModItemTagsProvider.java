@@ -416,6 +416,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         SwanCallDuckData.items(this::tag);
         AlligatorRheaData.items(this::tag);
         BatSwallowData.items(this::tag);
+        HedgehogData.items(this::tag);
         HerdData.items(this::tag);
         VetData.items(this::tag);
         WarmFishKoiData.items(this::tag);
