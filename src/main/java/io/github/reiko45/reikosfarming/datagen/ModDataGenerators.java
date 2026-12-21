@@ -13,17 +13,23 @@ import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.metadata.PackMetadataGenerator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 /**
  * Registers the data generators run by {@code ./gradlew runData}. Output goes to
  * {@code src/generated/resources}, which is committed to the repository.
+ *
+ * <p>It listens for itself, so the mod class never names it: the data generators are left out of the mod's jar.
  */
+@EventBusSubscriber(modid = ReikosFarming.MOD_ID)
 public final class ModDataGenerators {
     private ModDataGenerators() {
     }
 
+    @SubscribeEvent
     public static void gatherData(GatherDataEvent event) {
         DataGenerator generator = event.getGenerator();
         CompletableFuture<HolderLookup.Provider> lookup = event.getLookupProvider();
