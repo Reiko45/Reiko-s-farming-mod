@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:cheese/feta"
+    },
+    {
+      "tag": "c:crops/olive"
+    },
+    {
+      "tag": "reikosfarming:greek_salad_vegetables"
+    },
+    {
+      "tag": "reikosfarming:greek_salad_vegetables"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:greek_salad"
+  }
+}

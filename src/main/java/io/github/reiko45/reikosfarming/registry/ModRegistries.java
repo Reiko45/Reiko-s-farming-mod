@@ -1120,6 +1120,13 @@ public final class ModRegistries {
         items.addAll(items.indexOf(owlEggs.get(owlEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.ferret.Ferrets.SPAWN_EGGS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.mini.MiniAnimals.WICKER_CARRIER) + 1,
                 io.github.reiko45.reikosfarming.ferret.Ferrets.ITEMS);
+        // Sheep milk right after the reindeer's, and the sheep's milk cheeses and their dishes right after the soft cheeses.
+        var reindeerDairy = io.github.reiko45.reikosfarming.reindeer.Reindeer.DAIRY;
+        items.addAll(items.indexOf(reindeerDairy.get(reindeerDairy.size() - 1)) + 1,
+                io.github.reiko45.reikosfarming.dairysheep.DairySheep.MILK);
+        var softCheeses = io.github.reiko45.reikosfarming.softcheese.SoftCheeses.GOODS;
+        items.addAll(items.indexOf(softCheeses.get(softCheeses.size() - 1)) + 1,
+                io.github.reiko45.reikosfarming.dairysheep.DairySheep.CHEESES);
         // The guinea pig's and capybara's spawn eggs right after the ferret's, the Guinea Pig Hutch right after the Rabbit Hutch,
         // and Guinea Pig Manure right after Manure.
         var ferretEggs = io.github.reiko45.reikosfarming.ferret.Ferrets.SPAWN_EGGS;
@@ -1368,6 +1375,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.muskox.MuskOxen.register(modEventBus);
         io.github.reiko45.reikosfarming.elk.ElkMoose.register(modEventBus);
         io.github.reiko45.reikosfarming.ferret.Ferrets.register(modEventBus);
+        io.github.reiko45.reikosfarming.dairysheep.DairySheep.register(modEventBus);
         io.github.reiko45.reikosfarming.guineapig.GuineaPigs.register(modEventBus);
         io.github.reiko45.reikosfarming.capybara.Capybaras.register(modEventBus);
         io.github.reiko45.reikosfarming.pony.Ponies.register(modEventBus);

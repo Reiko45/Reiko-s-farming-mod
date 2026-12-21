@@ -175,11 +175,11 @@ final class FeltCheeseData extends RecipeProvider {
         SimpleCookingRecipeBuilder.campfireCooking(camembert, RecipeCategory.FOOD, baked, 0.35F, 600)
                 .unlockedBy(has, has(SoftCheeses.WHOLE_CAMEMBERT_ITEM.get()))
                 .save(output, ReikosFarming.id("baked_camembert_from_campfire_cooking"));
-        // A Cheese Board: a wedge of each on a board, with bread.
+        // A Cheese Board: a wedge of each on a board (any blue: Blue Cheese or Roquefort), with bread.
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, SoftCheeses.CHEESE_BOARD.get())
                 .requires(SoftCheeses.BRIE.get())
                 .requires(SoftCheeses.CAMEMBERT.get())
-                .requires(SoftCheeses.BLUE_CHEESE.get())
+                .requires(common("cheese/blue"))
                 .requires(Tags.Items.FOODS_BREAD)
                 .requires(ItemTags.WOODEN_SLABS)
                 .unlockedBy("has_blue_cheese", has(SoftCheeses.BLUE_CHEESE.get()))

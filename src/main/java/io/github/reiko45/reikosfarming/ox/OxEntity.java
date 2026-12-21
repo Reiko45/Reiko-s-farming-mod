@@ -109,7 +109,8 @@ public class OxEntity extends Animal {
                 case JERSEY -> FAWN;
                 case ANGUS, WAGYU -> BLACK;
                 case HEREFORD, HIGHLAND, LIMOUSIN -> RED;
-                case CHAROLAIS -> WHITE;
+                case CHAROLAIS, BRAHMAN, NELORE -> WHITE;
+                case GIR, ANKOLE_WATUSI -> RED;
                 default -> BROWN;
             };
         }

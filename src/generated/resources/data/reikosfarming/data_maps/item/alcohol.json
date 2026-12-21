@@ -63,6 +63,9 @@
     "reikosfarming:reindeer_milk_bucket": {
       "units": -24
     },
+    "reikosfarming:sheep_milk_bucket": {
+      "units": -24
+    },
     "reikosfarming:shubat": {
       "units": 1
     },

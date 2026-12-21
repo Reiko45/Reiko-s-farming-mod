@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Animal care for sheep: a happy sheep gives one more wool when it's sheared (two when very happy), by hand or by a
  * Shearing Station, and a sick sheep's wool doesn't grow back when it grazes until it's better. The wool it gives goes in
  * the Farm Ledger of the nearest farmer (by hand, that's whoever sheared it). Breeds: a Merino gives one more wool, and a
- * Jacob's spotted fleece comes off brown as well as white.
+ * Jacob's spotted fleece comes off brown as well as white. A dairy sheep that grazes has her milk back.
  */
 @Mixin(Sheep.class)
 public abstract class SheepMixin {
@@ -53,5 +53,11 @@ public abstract class SheepMixin {
         if (!sheep.isBaby() && AnimalCare.isSick(sheep)) {
             ci.cancel();
         }
+    }
+
+    /** A dairy sheep that grazes has her milk back. */
+    @Inject(method = "ate", at = @At("TAIL"))
+    private void reikosfarming$milkBack(CallbackInfo ci) {
+        io.github.reiko45.reikosfarming.dairysheep.SheepMilking.refill((Sheep) (Object) this);
     }
 }

@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code cheesePressTime} ticks into one fresh Cheese Wheel, which waits in the mould until it is
  * taken out. The press doesn't start on the next wheel while one is waiting.
  *
- * <p>Four buckets of goat milk make a Goat Cheese Wheel instead; any mix with cow's milk makes a
- * Cheese Wheel. Creamy milk from happy animals presses faster (see {@link #pressTimeHere}).
+ * <p>Four buckets of goat milk make a Goat Cheese Wheel instead, and four of sheep milk a Pecorino Wheel; any mix
+ * makes a Cheese Wheel. Creamy milk from happy animals presses faster (see {@link #pressTimeHere}).
  */
 public class CheesePressBlockEntity extends MilkMachineBlockEntity {
     /** Ticks pressed so far. */
@@ -84,7 +84,9 @@ public class CheesePressBlockEntity extends MilkMachineBlockEntity {
         pressed += ticks;
         if (pressed >= pressTimeHere()) {
             pressed = 0;
-            ItemStack wheel = new ItemStack(isAllGoatMilk() ? Dairy.GOAT_CHEESE_WHEEL_ITEM.get() : Dairy.CHEESE_WHEEL_ITEM.get());
+            ItemStack wheel = new ItemStack(isAllGoatMilk() ? Dairy.GOAT_CHEESE_WHEEL_ITEM.get()
+                    : isAllSheepMilk() ? io.github.reiko45.reikosfarming.dairysheep.DairySheep.PECORINO_WHEEL_ITEM.get()
+                    : Dairy.CHEESE_WHEEL_ITEM.get());
             useAllMilk();
             addOutput(wheel);
             changed();
@@ -95,9 +97,18 @@ public class CheesePressBlockEntity extends MilkMachineBlockEntity {
 
     /** Whether every bucket in the mould is goat milk, so it presses into Goat Cheese. */
     public boolean isAllGoatMilk() {
+        return isAll(Dairy.GOAT_MILK);
+    }
+
+    /** Whether every bucket in the mould is sheep milk, so it presses into Pecorino. */
+    public boolean isAllSheepMilk() {
+        return isAll(io.github.reiko45.reikosfarming.dairysheep.DairySheep.SHEEP_MILK);
+    }
+
+    private boolean isAll(net.minecraft.tags.TagKey<net.minecraft.world.item.Item> milk) {
         int count = milkCount();
         for (int slot = 0; slot < count; slot++) {
-            if (!slots.get(slot).is(Dairy.GOAT_MILK)) {
+            if (!slots.get(slot).is(milk)) {
                 return false;
             }
         }

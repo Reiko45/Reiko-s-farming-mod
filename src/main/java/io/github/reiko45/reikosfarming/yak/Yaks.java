@@ -22,7 +22,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MilkBucketItem;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -173,7 +173,7 @@ public final class Yaks {
     public static final float HOT_BIOME = 1.0F;
 
     /** How the air at {@code pos} feels to a yak: cold enough to snow there (high up, it gets colder), hot, or mild. */
-    public static Climate climate(Level level, BlockPos pos) {
+    public static Climate climate(LevelReader level, BlockPos pos) {
         Biome biome = level.getBiome(pos).value();
         if (biome.coldEnoughToSnow(pos)) {
             return Climate.COLD;

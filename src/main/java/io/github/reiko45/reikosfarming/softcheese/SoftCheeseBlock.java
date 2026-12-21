@@ -58,8 +58,9 @@ public class SoftCheeseBlock extends Block {
             BuiltInRegistries.BLOCK.byNameCodec().fieldOf("ripe").forGetter(cheese -> cheese.ripe.get()),
             CheeseShape.CODEC.fieldOf("shape").forGetter(cheese -> cheese.shape),
             Codec.BOOL.optionalFieldOf("blue", false).forGetter(cheese -> cheese.blue),
+            Codec.BOOL.optionalFieldOf("cave", false).forGetter(cheese -> cheese.cave),
             propertiesCodec()
-    ).apply(instance, (ripe, shape, blue, properties) -> new SoftCheeseBlock(properties, () -> ripe, shape, blue)));
+    ).apply(instance, (ripe, shape, blue, cave, properties) -> new SoftCheeseBlock(properties, () -> ripe, shape, blue, cave)));
     /** Stages it goes through before it's ripe. */
     public static final int MAX_AGE = 3;
     public static final IntegerProperty AGE = IntegerProperty.create("age", 0, MAX_AGE);
@@ -71,13 +72,20 @@ public class SoftCheeseBlock extends Block {
     private final Supplier<? extends Block> ripe;
     private final CheeseShape shape;
     private final boolean blue;
+    private final boolean cave;
     private final VoxelShape outline;
 
     public SoftCheeseBlock(Properties properties, Supplier<? extends Block> ripe, CheeseShape shape, boolean blue) {
+        this(properties, ripe, shape, blue, false);
+    }
+
+    /** With {@code cave}, it ripens only in a cave: on natural stone ({@link SoftCheeses#CAVE_STONES}) somewhere dark. */
+    public SoftCheeseBlock(Properties properties, Supplier<? extends Block> ripe, CheeseShape shape, boolean blue, boolean cave) {
         super(properties);
         this.ripe = ripe;
         this.shape = shape;
         this.blue = blue;
+        this.cave = cave;
         this.outline = shape.shape(0, 1);
         registerDefaultState(stateDefinition.any().setValue(AGE, 0).setValue(PIERCED, false));
     }
@@ -99,6 +107,21 @@ public class SoftCheeseBlock extends Block {
     /** Whether it's a blue cheese, which has to be pierced. */
     public boolean isBlue() {
         return blue;
+    }
+
+    /** Whether it only ripens in a cave, as Roquefort does. */
+    public boolean needsACave() {
+        return cave;
+    }
+
+    /** Whether the cheese at {@code pos} is in a cave: somewhere dark, sitting on natural stone. */
+    public static boolean isInACave(LevelReader level, BlockPos pos) {
+        return CheeseWheelBlock.isInCellar(level, pos) && level.getBlockState(pos.below()).is(SoftCheeses.CAVE_STONES);
+    }
+
+    /** Whether the cheese at {@code pos} is one that only ripens in a cave, and isn't in one. */
+    public static boolean wantsACave(LevelReader level, BlockPos pos, BlockState state) {
+        return state.getBlock() instanceof SoftCheeseBlock cheese && cheese.cave && !isInACave(level, pos);
     }
 
     /** What it becomes once it's ripe. */
@@ -158,7 +181,7 @@ public class SoftCheeseBlock extends Block {
 
     /** The chance that a random tick ripens the cheese at {@code pos} a stage: none in the light, or while a blue waits for air. */
     public static double ripeningChance(LevelReader level, BlockPos pos, BlockState state) {
-        if (!CheeseWheelBlock.isInCellar(level, pos) || needsPiercing(state)) {
+        if (!CheeseWheelBlock.isInCellar(level, pos) || needsPiercing(state) || wantsACave(level, pos, state)) {
             return 0.0;
         }
         return Math.min(1.0, Config.SOFT_CHEESE_RIPENING_CHANCE.get() * RootCellars.agingSpeed(level, pos));
@@ -194,6 +217,9 @@ public class SoftCheeseBlock extends Block {
     /** How far along the cheese is, about how long it has left here, or what it's waiting for. */
     public static Component status(Level level, BlockPos pos, BlockState state) {
         int stage = state.getValue(AGE) + 1;
+        if (wantsACave(level, pos, state)) {
+            return Component.translatable("block.reikosfarming.soft_cheese.needs_cave", stage, MAX_AGE + 1);
+        }
         if (!CheeseWheelBlock.isInCellar(level, pos)) {
             return Component.translatable("block.reikosfarming.soft_cheese.needs_dark", stage, MAX_AGE + 1);
         }

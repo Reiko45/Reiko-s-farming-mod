@@ -83,9 +83,12 @@ public final class Ticks {
         return enabled() && getsTicks(animal) && animal.getData(TICKS) != 0L;
     }
 
-    /** Gives {@code animal} ticks, as long grass does. Returns false if it can't get them or has them already. */
+    /**
+     * Gives {@code animal} ticks, as long grass does. Returns false if it can't get them (a zebu shrugs them off) or has them
+     * already.
+     */
     public static boolean infest(Animal animal) {
-        if (!enabled() || !getsTicks(animal) || hasTicks(animal)) {
+        if (!enabled() || !getsTicks(animal) || hasTicks(animal) || Breeds.shrugsOffTicks(animal)) {
             return false;
         }
         animal.setData(TICKS, Math.max(1L, animal.level().getGameTime()));

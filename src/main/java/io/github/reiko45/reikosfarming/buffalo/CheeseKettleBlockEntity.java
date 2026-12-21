@@ -19,13 +19,16 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * What's in a Cheese Kettle: the milk poured in (up to {@value #CAPACITY} buckets), whether something sour has gone in to set
  * it, how long it's been warming on the fire, and how far the curds have been stretched.
  *
- * <p>Each bucket makes one Mozzarella, or two of buffalo milk; gold quality milk (from a very happy animal) makes one more.
+ * <p>Each bucket makes one Mozzarella, or two of buffalo milk; gold quality milk (from a very happy animal) makes one more. Curds
+ * of nothing but sheep milk ladle out as Sheep's Milk Curds, for feta and Roquefort.
  */
 public class CheeseKettleBlockEntity extends BlockEntity {
     /** Buckets of milk it holds. */
     public static final int CAPACITY = 4;
 
     private int buckets;
+    /** How many of the buckets were sheep milk: when all of them were, the curds ladle out as Sheep's Milk Curds. */
+    private int sheepBuckets;
     private int balls;
     private boolean soured;
     private int warmed;
@@ -79,6 +82,9 @@ public class CheeseKettleBlockEntity extends BlockEntity {
             return false;
         }
         buckets++;
+        if (milk.is(io.github.reiko45.reikosfarming.dairysheep.DairySheep.SHEEP_MILK)) {
+            sheepBuckets++;
+        }
         balls += ballsFrom(milk);
         changed();
         return true;
@@ -135,6 +141,7 @@ public class CheeseKettleBlockEntity extends BlockEntity {
         }
         ItemStack mozzarella = new ItemStack(WaterBuffaloes.MOZZARELLA.get(), balls);
         buckets = 0;
+        sheepBuckets = 0;
         balls = 0;
         soured = false;
         warmed = 0;
@@ -155,6 +162,7 @@ public class CheeseKettleBlockEntity extends BlockEntity {
         balls--;
         if (balls <= 0) {
             buckets = 0;
+            sheepBuckets = 0;
             soured = false;
             warmed = 0;
             curds = false;
@@ -162,6 +170,12 @@ public class CheeseKettleBlockEntity extends BlockEntity {
         }
         changed();
         return true;
+    }
+
+    /** What a bowl ladles out of the curds: Sheep's Milk Curds when all the milk was sheep milk, else Cheese Curds. */
+    public ItemStack curdsItem() {
+        return new ItemStack(buckets > 0 && sheepBuckets >= buckets ? io.github.reiko45.reikosfarming.dairysheep.DairySheep.SHEEP_MILK_CURDS.get()
+                : io.github.reiko45.reikosfarming.softcheese.SoftCheeses.CHEESE_CURDS.get());
     }
 
     /** What the kettle's doing, for a right-click that has nothing else to do. */
@@ -198,6 +212,7 @@ public class CheeseKettleBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putInt("Buckets", buckets);
+        tag.putInt("SheepBuckets", sheepBuckets);
         tag.putInt("Balls", balls);
         tag.putBoolean("Soured", soured);
         tag.putInt("Warmed", warmed);
@@ -209,6 +224,7 @@ public class CheeseKettleBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         buckets = tag.getInt("Buckets");
+        sheepBuckets = tag.getInt("SheepBuckets");
         balls = tag.getInt("Balls");
         soured = tag.getBoolean("Soured");
         warmed = tag.getInt("Warmed");

@@ -739,8 +739,8 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue BREED_CHANCE = BUILDER
             .comment("Chance that a cow, chicken, sheep, pig, goat, horse, duck, water buffalo, yak, alpaca, camel, turkey, goose, guinea",
                     "fowl, quail, peafowl or ostrich spawning in the world is of a breed (Holstein, Jersey, Angus, Hereford, Wagyu,",
-                    "Highland, Charolais or Limousin cows; Leghorn, Araucana, Marans or Orpington hens; Merino, Suffolk or Jacob sheep;",
-                    "Berkshire, Tamworth, Large White or Old Spot pigs; Saanen, Nubian, Angora or Boer goats; Clydesdale, Arabian,",
+                    "Highland, Charolais or Limousin cows, or where it's hot Brahman, Gir, Nelore or Ankole-Watusi; Leghorn, Araucana,",
+                    "Marans or Orpington hens; Merino, Suffolk, Jacob, East Friesian, Lacaune or Awassi sheep; Berkshire, Tamworth, Large White or Old Spot pigs; Saanen, Nubian, Angora or Boer goats; Clydesdale, Arabian,",
                     "Appaloosa or Fjord horses; Khaki Campbell, Pekin, Indian Runner or Muscovy ducks; Murrah, Mediterranean, Carabao or",
                     "Jafarabadi buffalo; Tianzhu White, Jiulong, Maiwa or Datong yaks; Huacaya, Suri or Paco-Vicuna alpacas; Bactrian,",
                     "Majaheem, Mahari or Bikaneri camels; Broad Breasted White, Narragansett, Royal Palm or Black Spanish turkeys;",
@@ -2444,6 +2444,17 @@ public final class Config {
             .comment("How far to each side of its spot a working ferret hunts mice and wild rabbits, in blocks. No mouse moves in at a",
                     "food store in its field.")
             .defineInRange("ferretRadius", 12, 4, 32);
+
+    public static final ModConfigSpec.BooleanValue CATTLE_HEAT_STRESS = BUILDER
+            .comment("Whether cows feel the heat: out in the sun by day somewhere hot (a desert, savanna or badlands), with no shade or",
+                    "water to stand in, a cow is unhappy. Zebu (Brahman, Gir, Nelore) and Ankole-Watusi never mind it. Needs animalCare.")
+            .define("cattleHeatStress", true);
+
+    public static final ModConfigSpec.IntValue SHEEP_MILK_REFILL_TIME = BUILDER
+            .comment("Ticks a milked dairy sheep (East Friesian, Lacaune or Awassi) takes to have milk again by itself. Grazing (grass,",
+                    "or one Animal Feed from a Feeding Trough or by hand) fills it at once. 0 lets them be milked any time. 6000 is",
+                    "five minutes.")
+            .defineInRange("sheepMilkRefillTime", 6000, 0, 240000);
 
     public static final ModConfigSpec.IntValue GUINEA_PIG_HUTCH_RADIUS = BUILDER
             .comment("How far from a Guinea Pig Hutch guinea pigs live at it, in blocks. Guinea pigs that live at a hutch stay this",

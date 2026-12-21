@@ -34,7 +34,8 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
  * Beef cattle on the client: graded beef's grade stamp (a small shield in the grade's colour) on the item and a line in its
- * tooltip, raw beef and ribeye looking more marbled the better they grade, and a Highland cow's shaggy coat and long horns.
+ * tooltip, raw beef and ribeye looking more marbled the better they grade, a Highland cow's shaggy coat and long horns, and the
+ * humps, dewlaps, ears and horns of the zebu and the Ankole-Watusi ({@link ZebuFeaturesModel}).
  */
 public final class BeefClient {
     private static final int STAMP_SIZE = 8;
@@ -54,8 +55,10 @@ public final class BeefClient {
                 });
             }
         }));
-        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
-                event.registerLayerDefinition(HighlandCoatModel.LAYER, HighlandCoatModel::createLayer));
+        modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> {
+            event.registerLayerDefinition(HighlandCoatModel.LAYER, HighlandCoatModel::createLayer);
+            event.registerLayerDefinition(ZebuFeaturesModel.LAYER, ZebuFeaturesModel::createLayer);
+        });
         modEventBus.addListener(BeefClient::addHighlandLayer);
     }
 
@@ -93,6 +96,39 @@ public final class BeefClient {
         LivingEntityRenderer<Cow, CowModel<Cow>> renderer = event.getRenderer(EntityType.COW);
         if (renderer != null) {
             renderer.addLayer(new HighlandCoatLayer(renderer, event.getEntityModels()));
+            renderer.addLayer(new ZebuFeaturesLayer(renderer, event.getEntityModels()));
+        }
+    }
+
+    /** The humps, dewlaps, ears and horns of a zebu (Brahman, Gir, Nelore) or an Ankole-Watusi, over its skin. */
+    public static final class ZebuFeaturesLayer extends RenderLayer<Cow, CowModel<Cow>> {
+        private static final java.util.Map<AnimalBreed, ResourceLocation> TEXTURES = new java.util.EnumMap<>(AnimalBreed.class);
+        private final ZebuFeaturesModel model;
+
+        static {
+            for (AnimalBreed breed : AnimalBreed.values()) {
+                if (ZebuFeaturesModel.hasFeatures(breed)) {
+                    TEXTURES.put(breed, ReikosFarming.id("textures/entity/breed/" + breed.getSerializedName() + "_features.png"));
+                }
+            }
+        }
+
+        public ZebuFeaturesLayer(RenderLayerParent<Cow, CowModel<Cow>> parent, EntityModelSet models) {
+            super(parent);
+            this.model = new ZebuFeaturesModel(models.bakeLayer(ZebuFeaturesModel.LAYER));
+        }
+
+        @Override
+        public void render(PoseStack pose, MultiBufferSource buffers, int light, Cow cow, float limbSwing, float limbSwingAmount,
+                float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
+            AnimalBreed breed = Breeds.breed(cow);
+            ResourceLocation texture = TEXTURES.get(breed);
+            if (texture == null || cow.getType() != EntityType.COW) {
+                return;
+            }
+            model.showBreed(breed);
+            coloredCutoutModelCopyLayerRender(getParentModel(), model, texture, pose, buffers, light, cow, limbSwing, limbSwingAmount,
+                    ageInTicks, netHeadYaw, headPitch, partialTick, -1);
         }
     }
 

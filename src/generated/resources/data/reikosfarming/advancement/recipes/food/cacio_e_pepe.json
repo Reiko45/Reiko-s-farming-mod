@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pecorino": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:pecorino"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:cacio_e_pepe"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pecorino"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:cacio_e_pepe"
+    ]
+  }
+}

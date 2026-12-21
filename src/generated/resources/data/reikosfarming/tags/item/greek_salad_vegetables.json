@@ -1,0 +1,29 @@
+{
+  "values": [
+    {
+      "id": "#c:crops/tomato",
+      "required": false
+    },
+    {
+      "id": "#c:crops/cucumber",
+      "required": false
+    },
+    {
+      "id": "#c:crops/onion",
+      "required": false
+    },
+    {
+      "id": "#c:crops/lettuce",
+      "required": false
+    },
+    {
+      "id": "#c:crops/bellpepper",
+      "required": false
+    },
+    {
+      "id": "#c:crops/jalapeno",
+      "required": false
+    },
+    "#c:foods/vegetable"
+  ]
+}

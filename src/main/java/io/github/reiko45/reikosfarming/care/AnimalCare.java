@@ -82,7 +82,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *   <li><b>Mood</b> drifts towards how its life is going: up for being well fed, brushed with a Grooming Brush today
  *       and fed a treat today (a meal or snack from someone, or bugs for a duck), a drink from a Water Trough today,
  *       for ducks a swim today, for water buffalo a wallow today, for yaks and reindeer cold air (where it's cold enough to snow), for
- *       rabbits a Rabbit Hutch to live at, and for horses a Horse Stall; down for hunger, a yak's being somewhere hot,
+ *       rabbits a Rabbit Hutch to live at, and for horses a Horse Stall; down for hunger, a yak's being somewhere hot, a cow's
+ *       standing out in the sun somewhere hot (but for zebu and Watusi: {@link io.github.reiko45.reikosfarming.zebu.HeatStress}),
  *       crowding ({@code animalCrowdLimit} or more animals pressed round it), being hurt, a wound or a lame leg (see
  *       {@link io.github.reiko45.reikosfarming.vet.Injuries}), and sickness.</li>
  *   <li><b>Paddocks.</b> In a paddock behind a Pasture Gate ({@link RotationalGrazing}), fresh pasture cheers an animal up
@@ -572,6 +573,8 @@ public final class AnimalCare {
                 case MILD -> 0.0F;
             };
         }
+        // An ordinary cow suffers out in the sun somewhere hot; zebu and Watusi are at home there, and feel the cold instead.
+        target += io.github.reiko45.reikosfarming.zebu.HeatStress.moodShift(level, animal);
         if (RabbitHutches.isKept(animal)) {
             target += MOOD_HUTCH;
         }
@@ -968,6 +971,7 @@ public final class AnimalCare {
                         : "care.reikosfarming.reason.too_cold"));
             }
         }
+        io.github.reiko45.reikosfarming.zebu.HeatStress.addReasons(level, animal, reasons);
         if (Ticks.hasTicks(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.ticks"));
         }

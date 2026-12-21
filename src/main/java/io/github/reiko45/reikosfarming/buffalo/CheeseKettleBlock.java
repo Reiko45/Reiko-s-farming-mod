@@ -1,7 +1,6 @@
 package io.github.reiko45.reikosfarming.buffalo;
 
 import com.mojang.serialization.MapCodec;
-import io.github.reiko45.reikosfarming.softcheese.SoftCheeses;
 import java.util.List;
 import java.util.Locale;
 import javax.annotation.Nullable;
@@ -116,8 +115,9 @@ public class CheeseKettleBlock extends BaseEntityBlock {
         }
         if (stack.is(Items.BOWL) && kettle.hasCurds()) {
             // A bowl ladles the curds out as Cheese Curds, for soft cheeses, instead of stretching them.
+            ItemStack curds = kettle.curdsItem();
             if (!level.isClientSide() && kettle.ladle()) {
-                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(SoftCheeses.CHEESE_CURDS.get())));
+                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, curds));
                 level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 0.6F, 1.5F);
                 level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
             }

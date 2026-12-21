@@ -67,8 +67,13 @@
     "reikosfarming:fresh_brie",
     "reikosfarming:fresh_camembert",
     "reikosfarming:fresh_blue_cheese",
+    "reikosfarming:fresh_roquefort",
     "reikosfarming:brie_wheel",
     "reikosfarming:whole_camembert",
-    "reikosfarming:blue_cheese_wheel"
+    "reikosfarming:blue_cheese_wheel",
+    "reikosfarming:roquefort_wheel",
+    "reikosfarming:pecorino_wheel",
+    "reikosfarming:aged_pecorino_wheel",
+    "reikosfarming:fresh_feta"
   ]
 }
