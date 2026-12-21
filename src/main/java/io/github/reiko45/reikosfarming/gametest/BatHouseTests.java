@@ -23,6 +23,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -31,6 +32,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.levelgen.SingleThreadedRandomSource;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -48,6 +50,13 @@ public final class BatHouseTests {
     private static final BlockPos HOUSE = new BlockPos(2, 2, 2);
     private static final BlockPos BAT = new BlockPos(3, 1, 1);
     private static final BlockPos CROP = new BlockPos(0, 1, 0);
+    /** Dice that never come up, for a morning without a pup. */
+    private static final RandomSource NO_PUP = new SingleThreadedRandomSource(0L) {
+        @Override
+        public double nextDouble() {
+            return 1.0;
+        }
+    };
 
     private BatHouseTests() {
     }
@@ -126,6 +135,9 @@ public final class BatHouseTests {
         long time = level.getDayTime();
         try {
             atTime(level, 6000L);
+            // A colony of two may have a pup by day (a quarter of the time), which would throw the count off: this morning's try
+            // is used up first with dice that never come up. Pups have their own test.
+            helper.assertFalse(house.morning(level, NO_PUP), "no pup this morning");
             house.tick(level, false);
             helper.assertTrue(house.insideCount() == 2, "by day they stay in");
             atTime(level, 18000L);
