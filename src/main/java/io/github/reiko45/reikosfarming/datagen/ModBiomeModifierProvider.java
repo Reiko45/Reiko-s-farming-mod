@@ -167,6 +167,15 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Hedgehogs in plains, meadows and the broadleaf woods: a weight of 3, one or two at a time. */
     public static final ResourceKey<BiomeModifier> HEDGEHOG_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("hedgehog_spawns"));
+    /** Badgers in the broadleaf and dark woods and meadows: a weight of 2, one or two at a time. */
+    public static final ResourceKey<BiomeModifier> BADGER_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("badger_spawns"));
+    /** Moles under the plains, meadows and broadleaf woods: a weight of 3, one at a time. */
+    public static final ResourceKey<BiomeModifier> MOLE_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("mole_spawns"));
+    /** Wild boar in the woods and the taiga: a weight of 6, in sounders of one to four. */
+    public static final ResourceKey<BiomeModifier> WILD_BOAR_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_boar_spawns"));
     /** Pond turtles in rivers and swamps: a weight of 3, one or two at a time. */
     public static final ResourceKey<BiomeModifier> POND_TURTLE_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("pond_turtle_spawns"));
@@ -464,6 +473,15 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(HEDGEHOG_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.ENTITY.get(), 3, 1, 2)));
+                context.register(BADGER_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.badger.Badgers.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.badger.Badgers.ENTITY.get(), 2, 1, 2)));
+                context.register(MOLE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.mole.Moles.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.mole.Moles.ENTITY.get(), 3, 1, 1)));
+                context.register(WILD_BOAR_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.boar.WildBoars.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.boar.WildBoars.ENTITY.get(), 6, 1, 4)));
                 context.register(POND_TURTLE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.ENTITY.get(), 3, 1, 2)));

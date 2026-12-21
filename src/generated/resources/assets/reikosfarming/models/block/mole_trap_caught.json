@@ -1,0 +1,215 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "rotation": 90,
+          "texture": "#trap",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            6.0
+          ]
+        },
+        "east": {
+          "texture": "#trap",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            5.0
+          ]
+        },
+        "north": {
+          "texture": "#trap",
+          "uv": [
+            0.0,
+            6.0,
+            6.0,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#trap",
+          "uv": [
+            0.0,
+            6.0,
+            6.0,
+            11.0
+          ]
+        },
+        "up": {
+          "rotation": 90,
+          "texture": "#trap",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            6.0
+          ]
+        },
+        "west": {
+          "texture": "#trap",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            5.0
+          ]
+        }
+      },
+      "from": [
+        5,
+        0,
+        1
+      ],
+      "to": [
+        11,
+        5,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#trap",
+          "uv": [
+            8.0,
+            6.0,
+            9.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#trap",
+          "uv": [
+            8.0,
+            6.0,
+            9.0,
+            12.0
+          ]
+        },
+        "north": {
+          "texture": "#trap",
+          "uv": [
+            8.0,
+            6.0,
+            9.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#trap",
+          "uv": [
+            8.0,
+            6.0,
+            9.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#trap",
+          "uv": [
+            8.0,
+            6.0,
+            9.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#trap",
+          "uv": [
+            8.0,
+            6.0,
+            9.0,
+            12.0
+          ]
+        }
+      },
+      "from": [
+        7.5,
+        5,
+        7.5
+      ],
+      "to": [
+        8.5,
+        11,
+        8.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#trap",
+          "uv": [
+            10.0,
+            6.0,
+            14.0,
+            8.5
+          ]
+        },
+        "east": {
+          "texture": "#trap",
+          "uv": [
+            10.0,
+            6.0,
+            14.0,
+            8.5
+          ]
+        },
+        "north": {
+          "texture": "#trap",
+          "uv": [
+            10.0,
+            6.0,
+            14.0,
+            8.5
+          ]
+        },
+        "south": {
+          "texture": "#trap",
+          "uv": [
+            10.0,
+            6.0,
+            14.0,
+            8.5
+          ]
+        },
+        "up": {
+          "texture": "#trap",
+          "uv": [
+            10.0,
+            6.0,
+            14.0,
+            8.5
+          ]
+        },
+        "west": {
+          "texture": "#trap",
+          "uv": [
+            10.0,
+            6.0,
+            14.0,
+            8.5
+          ]
+        }
+      },
+      "from": [
+        8.5,
+        8.5,
+        7.75
+      ],
+      "to": [
+        12.5,
+        11,
+        8.25
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "reikosfarming:block/mole_trap",
+    "trap": "reikosfarming:block/mole_trap"
+  }
+}

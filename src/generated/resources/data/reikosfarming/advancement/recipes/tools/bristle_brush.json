@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_boar_bristles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:boar_bristles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:bristle_brush"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_boar_bristles"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:bristle_brush"
+    ]
+  }
+}

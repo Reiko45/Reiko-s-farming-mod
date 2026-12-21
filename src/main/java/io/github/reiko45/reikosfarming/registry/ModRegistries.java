@@ -1198,6 +1198,17 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGGS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_BOX_ITEM) + 1,
                 io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.BLOCK_ITEMS);
+        // The badger's, mole's and wild boar's spawn eggs right after the hedgehog's, the Badger Sett and the mole's things right
+        // after the Hedgehog House, and the wild boar's meat, bristles and tusks right after the bison's goods.
+        var hedgehogEggs = io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGGS;
+        items.addAll(items.indexOf(hedgehogEggs.get(hedgehogEggs.size() - 1)) + 1, List.of(
+                io.github.reiko45.reikosfarming.badger.Badgers.SPAWN_EGG, io.github.reiko45.reikosfarming.mole.Moles.SPAWN_EGG,
+                io.github.reiko45.reikosfarming.boar.WildBoars.SPAWN_EGG));
+        var hedgehogHouse = io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.BLOCK_ITEMS;
+        items.addAll(items.indexOf(hedgehogHouse.get(hedgehogHouse.size() - 1)) + 1, io.github.reiko45.reikosfarming.badger.Badgers.BLOCK_ITEMS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.badger.Badgers.SETT_ITEM) + 1, io.github.reiko45.reikosfarming.mole.Moles.ITEMS);
+        var bisonGoods = io.github.reiko45.reikosfarming.bison.Bison.GOODS;
+        items.addAll(items.indexOf(bisonGoods.get(bisonGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.boar.WildBoars.GOODS);
         // The raccoon's, skunk's and opossum's spawn eggs right after the hedgehog's, the other wild animals about at night, and
         // the Live Trap and Skunk Wash right after the Hedgehog House.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGG) + 1,
@@ -1473,6 +1484,9 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.bat.BatHouses.register(modEventBus);
         io.github.reiko45.reikosfarming.swallow.BarnSwallows.register(modEventBus);
         io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.register(modEventBus);
+        io.github.reiko45.reikosfarming.badger.Badgers.register(modEventBus);
+        io.github.reiko45.reikosfarming.mole.Moles.register(modEventBus);
+        io.github.reiko45.reikosfarming.boar.WildBoars.register(modEventBus);
         io.github.reiko45.reikosfarming.critter.NightCritters.register(modEventBus);
         io.github.reiko45.reikosfarming.squirrel.Squirrels.register(modEventBus);
         io.github.reiko45.reikosfarming.beaver.Beavers.register(modEventBus);

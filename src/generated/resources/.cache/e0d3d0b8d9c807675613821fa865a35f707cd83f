@@ -1,5 +1,5 @@
-// 1.21.1	2026-12-21T22:28:59.308902533	Data Maps
-598b6682d2cd599abbab682c3b79a68cee1bc1e0 data/neoforge/data_maps/item/compostables.json
+// 1.21.1	2026-12-21T23:21:07.380018365	Data Maps
+59c3ca6d4f2a3d3642e0c0b39d330e579aa4f9d9 data/neoforge/data_maps/item/compostables.json
 0252d303048feaa64f8f9ee3249d0a4c07f170fb data/neoforge/data_maps/item/furnace_fuels.json
 539814c824bf90b7064f01e3232154e763c825b2 data/reikosfarming/data_maps/item/ages_into.json
 f9b2ae481aa5af659bd187b48ac6aaa7be21f220 data/reikosfarming/data_maps/item/alcohol.json
@@ -7,7 +7,7 @@ f9b2ae481aa5af659bd187b48ac6aaa7be21f220 data/reikosfarming/data_maps/item/alcoh
 1e587482491261684115c836b50c2b2ce91ca7f6 data/reikosfarming/data_maps/item/hatches_into.json
 cf0d6ee5285ce9b407a40c414190019342356331 data/reikosfarming/data_maps/item/heat.json
 2dd2df26336abe7587a3e42139ff15dac44ba5b9 data/reikosfarming/data_maps/item/ice_values.json
-8be9d625fec14356f8140838c976c97de051ce56 data/reikosfarming/data_maps/item/market_value.json
+9caa3a8e8277542740d1e0e903e75cc669b12cc9 data/reikosfarming/data_maps/item/market_value.json
 4db87fea1ea8d2efae7f37f01c868b31adbb9168 data/reikosfarming/data_maps/item/sprouts_into.json
 fb917762f9fd6a2f83e67b947751f0045305f0d3 data/reikosfarming/data_maps/item/vat_dyes.json
 355c0abd0faf55e182a7c7b0212ac15d039756ea data/reikosfarming/data_maps/item/warmth.json

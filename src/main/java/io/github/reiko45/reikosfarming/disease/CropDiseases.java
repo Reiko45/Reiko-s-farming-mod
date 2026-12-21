@@ -143,6 +143,10 @@ public final class CropDiseases {
             // Bats from a Bat House nearby are out hunting: they snap the bugs up before they settle.
             return false;
         }
+        if (affliction == Affliction.PESTS && io.github.reiko45.reikosfarming.mole.Moles.eatGrubs(level, pos, level.getRandom())) {
+            // A mole tunnelling under the field eats the grubs in the soil before they get at the roots.
+            return false;
+        }
         if (affliction == Affliction.PESTS && io.github.reiko45.reikosfarming.songbird.Songbirds.eatBugs(level, pos, level.getRandom())) {
             // Songbirds from a Bird Feeder nearby are about by day: they pick the bugs off before they settle.
             return false;

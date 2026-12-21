@@ -156,6 +156,12 @@
     "reikosfarming:blue_mold": {
       "price": 60
     },
+    "reikosfarming:boar_bristles": {
+      "price": 3
+    },
+    "reikosfarming:boar_tusk": {
+      "price": 8
+    },
     "reikosfarming:bouquet": {
       "price": 40
     },

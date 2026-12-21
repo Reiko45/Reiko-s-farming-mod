@@ -399,6 +399,9 @@
     "reikosfarming:molasses_wash": {
       "chance": 0.5
     },
+    "reikosfarming:molehill_soil": {
+      "chance": 0.3
+    },
     "reikosfarming:moonberry": {
       "chance": 0.65
     },

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "T": {
+      "item": "reikosfarming:boar_tusk"
+    }
+  },
+  "pattern": [
+    "T T",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:boar_tusk_mount"
+  }
+}

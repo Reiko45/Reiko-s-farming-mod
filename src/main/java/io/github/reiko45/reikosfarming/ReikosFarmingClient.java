@@ -188,6 +188,9 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.BatSwallowClient.register(modEventBus);
         // Hedgehogs trundling and snuffling about, rolled up tight in a ball of spines, or asleep.
         io.github.reiko45.reikosfarming.client.HedgehogClient.register(modEventBus);
+        // Badgers shuffling and snuffling or curled up asleep, moles swimming along the ground, wild boar rooting with their
+        // snouts, and the Mole Chaser's sails turning in the wind.
+        io.github.reiko45.reikosfarming.client.BadgerMoleBoarClient.register(modEventBus);
         // Robins, cardinals and blue jays pecking at the feeder, singing and asleep on their roosts, and pond turtles basking.
         io.github.reiko45.reikosfarming.client.SongbirdTurtleClient.register(modEventBus);
         // Raccoons sat up washing their loot, skunks with their tails up, opossums keeled over, and what's in a Live Trap.

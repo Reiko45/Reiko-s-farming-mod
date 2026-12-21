@@ -406,6 +406,15 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.wildbee.WildBees.MASON_BEE_HOUSE.get());
         dropSelf(io.github.reiko45.reikosfarming.alligator.Alligators.NEST_MOUND.get());
         dropSelf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.HOUSE.get());
+        // A Badger Sett dug up is just earth; a molehill gives its fine soil. The Mole Trap, Mole Chaser and Tusk Mount drop
+        // themselves (a trap with a mole in it lets the mole go first).
+        dropOther(io.github.reiko45.reikosfarming.badger.Badgers.SETT.get(), Blocks.DIRT);
+        add(io.github.reiko45.reikosfarming.mole.Moles.MOLEHILL.get(), createSingleItemTable(
+                io.github.reiko45.reikosfarming.mole.Moles.MOLEHILL_SOIL.get(),
+                net.minecraft.world.level.storage.loot.providers.number.UniformGenerator.between(1.0F, 2.0F)));
+        dropSelf(io.github.reiko45.reikosfarming.mole.Moles.MOLE_TRAP.get());
+        dropSelf(io.github.reiko45.reikosfarming.mole.Moles.MOLE_CHASER.get());
+        dropSelf(io.github.reiko45.reikosfarming.boar.WildBoars.TUSK_MOUNT.get());
         dropSelf(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_FEEDER.get());
         dropSelf(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.BASKING_LOG.get());
         // A turtle nest is only dug-over earth with eggs buried in it: break it and they're lost.

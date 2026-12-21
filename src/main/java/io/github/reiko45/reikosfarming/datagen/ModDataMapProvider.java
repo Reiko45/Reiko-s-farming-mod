@@ -362,6 +362,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_PELLET, new Compostable(0.65F), false);
         // Bat Guano is as rich as Pigeon Guano.
         compostables.add(io.github.reiko45.reikosfarming.bat.BatHouses.BAT_GUANO, new Compostable(0.85F), false);
+        // Molehill Soil is fine earth: it rots down a little.
+        compostables.add(io.github.reiko45.reikosfarming.mole.Moles.MOLEHILL_SOIL, new Compostable(0.3F), false);
         // Bird Seed rots down like the seeds it's mixed from.
         compostables.add(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_SEED, new Compostable(0.3F), false);
         // Acorns compost like seeds; a squirrel's buried nuts sprout into their trees.
@@ -433,6 +435,9 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_PELLET.get(), 3);
         // Bat guano is sold by the sack to gardeners as the best fertilizer there is.
         item.accept(io.github.reiko45.reikosfarming.bat.BatHouses.BAT_GUANO.get(), 4);
+        // Boar tusks are a hunter's curio; the bristles go to the brush makers.
+        item.accept(io.github.reiko45.reikosfarming.boar.WildBoars.BOAR_TUSK.get(), 8);
+        item.accept(io.github.reiko45.reikosfarming.boar.WildBoars.BOAR_BRISTLES.get(), 3);
         // Bird Seed sells cheap, by the bag.
         item.accept(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_SEED.get(), 2);
         // Camel hair is soft and fine, a little dearer than llama fiber.

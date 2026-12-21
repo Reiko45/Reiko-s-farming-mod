@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/mole_chaser",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/mole_chaser"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/mole_chaser",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/mole_chaser",
+      "y": 270
+    }
+  }
+}
