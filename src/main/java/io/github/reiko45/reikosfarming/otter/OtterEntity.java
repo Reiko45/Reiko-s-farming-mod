@@ -195,9 +195,10 @@ public class OtterEntity extends Animal {
         goalSelector.addGoal(4, new TemptGoal(this, 1.1, stack -> stack.is(Otters.FOOD), false));
         goalSelector.addGoal(5, new CatchGoal());
         goalSelector.addGoal(6, new HuntGoal());
-        goalSelector.addGoal(7, new DiveGoal());
-        goalSelector.addGoal(8, new RestGoal());
-        goalSelector.addGoal(9, new PlayGoal());
+        // A game is played out before any dive for fun. Only a fed otter plays, so a hungry one still dives for its supper.
+        goalSelector.addGoal(7, new PlayGoal());
+        goalSelector.addGoal(8, new DiveGoal());
+        goalSelector.addGoal(9, new RestGoal());
         goalSelector.addGoal(10, new FollowParentGoal(this, 1.2));
         goalSelector.addGoal(11, new RandomStrollGoal(this, 1.0, 60) {
             @Override
@@ -877,7 +878,9 @@ public class OtterEntity extends Animal {
         private int slideTicks;
 
         PlayGoal() {
-            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+            // Not JUMP, which is for staying afloat: an otter swimming over to its slide, or romping in the water, keeps at its
+            // game while it floats.
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
         }
 
         @Override

@@ -34,7 +34,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * stocked feeder (but not to a crowd), coats, and saving one with a nut in its mouth.
  *
  * <p>They run on the 25 by 25 dog yard with a grass floor, by day. Each test removes its squirrels, feeders and caches, so none
- * are left for another test's squirrel to find.
+ * are left for another test's squirrel to find. When one that watches a squirrel at its business fails, it says what the
+ * squirrel was doing and what was about ({@link AnimalWatch}).
  */
 @GameTestHolder(ReikosFarming.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -112,12 +113,16 @@ public final class SquirrelTests {
         BlockPos feederAt = helper.absolutePos(FEEDER);
 
         helper.succeedWhen(() -> {
-            helper.assertTrue(feeder.taken() == 1 && !feeder.hasNuts(), "the squirrel takes the acorn from the feeder");
+            helper.assertTrue(feeder.taken() == 1 && !feeder.hasNuts(), "the squirrel takes the acorn from the feeder: "
+                    + AnimalWatch.whatItIsDoing(helper, squirrel));
             helper.assertTrue(squirrel.buried() >= 1, "and, not hungry, buries it: buried "
                     + squirrel.buried() + ", eaten " + squirrel.eaten() + ", carrying " + squirrel.getCarried() + ", " + squirrel.getAction()
-                    + " at " + helper.relativePos(squirrel.blockPosition()));
-            BlockPos cache = NutCaches.get(level).nearestOf(id, feederAt, Squirrels.cacheRadius() + 2);
-            helper.assertTrue(cache != null, "its cache is near the feeder");
+                    + ", " + AnimalWatch.whatItIsDoing(helper, squirrel));
+            // Squirrels bury within a square round where they found the nut: its corners are further off than its radius.
+            int radius = Squirrels.cacheRadius();
+            BlockPos cache = NutCaches.get(level).nearestOf(id, feederAt, radius * 2);
+            helper.assertTrue(cache != null && Math.abs(cache.getX() - feederAt.getX()) <= radius
+                    && Math.abs(cache.getZ() - feederAt.getZ()) <= radius, "its cache is near the feeder: " + cache);
             helper.assertTrue(NutCaches.get(level).at(cache).nut() == Squirrels.ACORN.get(), "with the acorn in it");
             helper.assertFalse(Math.abs(cache.getX() - feederAt.getX()) <= 1 && Math.abs(cache.getZ() - feederAt.getZ()) <= 1,
                     "and not right under the feeder");
@@ -133,7 +138,8 @@ public final class SquirrelTests {
         helper.assertTrue(squirrel.isHungry(), "a squirrel that hasn't eaten is hungry");
 
         helper.succeedWhen(() -> {
-            helper.assertFalse(acorn.isAlive(), "it picks the acorn up");
+            helper.assertFalse(acorn.isAlive(), "it picks the acorn up: the acorn is at " + helper.relativeVec(acorn.position())
+                    + (acorn.onGround() ? " on the ground" : "") + ", the squirrel " + AnimalWatch.whatItIsDoing(helper, squirrel));
             helper.assertTrue(squirrel.eaten() == 1 && squirrel.buried() == 0, "and eats it rather than burying it");
             helper.assertFalse(squirrel.isHungry(), "and isn't hungry now");
             cleanUp(helper);
@@ -150,7 +156,8 @@ public final class SquirrelTests {
         helper.assertTrue(NutCaches.get(level).countOf(squirrel.getUUID()) == 1, "the cache is the squirrel's");
 
         helper.succeedWhen(() -> {
-            helper.assertTrue(squirrel.dugUp() == 1, "the hungry squirrel digs its acorn up");
+            helper.assertTrue(squirrel.dugUp() == 1, "the hungry squirrel digs its acorn up: "
+                    + AnimalWatch.whatItIsDoing(helper, squirrel));
             helper.assertTrue(NutCaches.get(level).at(cache) == null, "the cache is empty");
             helper.assertTrue(squirrel.eaten() == 1, "and it eats the acorn");
             cleanUp(helper);
