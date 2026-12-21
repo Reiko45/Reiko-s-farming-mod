@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "covered=false,facing=east,set=false": {
+      "model": "reikosfarming:block/live_trap_shut",
+      "y": 90
+    },
+    "covered=false,facing=east,set=true": {
+      "model": "reikosfarming:block/live_trap",
+      "y": 90
+    },
+    "covered=false,facing=north,set=false": {
+      "model": "reikosfarming:block/live_trap_shut"
+    },
+    "covered=false,facing=north,set=true": {
+      "model": "reikosfarming:block/live_trap"
+    },
+    "covered=false,facing=south,set=false": {
+      "model": "reikosfarming:block/live_trap_shut",
+      "y": 180
+    },
+    "covered=false,facing=south,set=true": {
+      "model": "reikosfarming:block/live_trap",
+      "y": 180
+    },
+    "covered=false,facing=west,set=false": {
+      "model": "reikosfarming:block/live_trap_shut",
+      "y": 270
+    },
+    "covered=false,facing=west,set=true": {
+      "model": "reikosfarming:block/live_trap",
+      "y": 270
+    },
+    "covered=true,facing=east,set=false": {
+      "model": "reikosfarming:block/live_trap_shut_covered",
+      "y": 90
+    },
+    "covered=true,facing=east,set=true": {
+      "model": "reikosfarming:block/live_trap_covered",
+      "y": 90
+    },
+    "covered=true,facing=north,set=false": {
+      "model": "reikosfarming:block/live_trap_shut_covered"
+    },
+    "covered=true,facing=north,set=true": {
+      "model": "reikosfarming:block/live_trap_covered"
+    },
+    "covered=true,facing=south,set=false": {
+      "model": "reikosfarming:block/live_trap_shut_covered",
+      "y": 180
+    },
+    "covered=true,facing=south,set=true": {
+      "model": "reikosfarming:block/live_trap_covered",
+      "y": 180
+    },
+    "covered=true,facing=west,set=false": {
+      "model": "reikosfarming:block/live_trap_shut_covered",
+      "y": 270
+    },
+    "covered=true,facing=west,set=true": {
+      "model": "reikosfarming:block/live_trap_covered",
+      "y": 270
+    }
+  }
+}

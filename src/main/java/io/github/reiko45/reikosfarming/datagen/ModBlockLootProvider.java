@@ -406,6 +406,14 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.wildbee.WildBees.MASON_BEE_HOUSE.get());
         dropSelf(io.github.reiko45.reikosfarming.alligator.Alligators.NEST_MOUND.get());
         dropSelf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.HOUSE.get());
+        // A Live Trap drops itself with whatever it caught still in it, to carry off and let go far from the farm; its bait
+        // and cover come out (see its onRemove).
+        Block liveTrap = io.github.reiko45.reikosfarming.critter.NightCritters.LIVE_TRAP.get();
+        add(liveTrap, LootTable.lootTable().withPool(applyExplosionCondition(liveTrap, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(liveTrap)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(io.github.reiko45.reikosfarming.critter.NightCritters.TRAPPED_ANIMAL.get()))))));
         cheeseWheels();
         // A Shiitake or Oyster Log drops itself, keeping its wood, and its mushrooms when it's ready to pick. Sunflowers give a
         // seed back, or a headful of seeds when ripe; peanuts give peanuts back, like potatoes.

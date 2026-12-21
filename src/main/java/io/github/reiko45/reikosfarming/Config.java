@@ -2798,6 +2798,34 @@ public final class Config {
                     "came from carp. 0 and koi only come from traders.")
             .defineInRange("koiFromCarpChance", 0.04, 0.0, 1.0);
 
+    public static final ModConfigSpec.BooleanValue RACCOON_RAIDS = BUILDER
+            .comment("Whether raccoons raid the farm's stores at night: a Produce Crate with nothing weighing its lid down, a Nesting",
+                    "Box's eggs, a Pantry, Cellar or Bread Shelf, a Drying Rack or a Corn Crib they can get to on foot. Off, and they",
+                    "only wander about.")
+            .define("raccoonRaids", true);
+
+    public static final ModConfigSpec.IntValue RACCOON_RAID_RADIUS = BUILDER
+            .comment("How far a raccoon looks round itself for an open store with food in it, in blocks.")
+            .defineInRange("raccoonRaidRadius", 16, 4, 48);
+
+    public static final ModConfigSpec.IntValue RACCOON_RAIDS_PER_NIGHT = BUILDER
+            .comment("How many times a night a raccoon makes off with something from the stores, at the most.")
+            .defineInRange("raccoonRaidsPerNight", 3, 0, 32);
+
+    public static final ModConfigSpec.BooleanValue SKUNKS_SPRAY = BUILDER
+            .comment("Whether a startled skunk sprays. Off, and it only stamps and runs.")
+            .define("skunksSpray", true);
+
+    public static final ModConfigSpec.IntValue SKUNK_SMELL_TIME = BUILDER
+            .comment("How long a skunk's spray hangs about whoever it hits (the Skunked effect), in seconds, unless a Skunk Wash",
+                    "takes it off. A swim wears it off three times as fast.")
+            .defineInRange("skunkSmellTime", 180, 5, 1200);
+
+    public static final ModConfigSpec.IntValue NIGHT_CRITTER_FORAGE_RADIUS = BUILDER
+            .comment("How far round itself, in blocks, a skunk digs the grubs out from crops with pests at night, and an opossum",
+                    "picks the ticks off livestock and eats carrion and rotten eggs.")
+            .defineInRange("nightCritterRadius", 12, 2, 32);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

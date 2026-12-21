@@ -1,5 +1,8 @@
 {
   "values": [
+    "reikosfarming:raccoon",
+    "reikosfarming:skunk",
+    "reikosfarming:opossum",
     "minecraft:fox",
     "minecraft:wolf"
   ]
