@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_border_collies",
+  "spawners": {
+    "type": "reikosfarming:border_collie",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 3
+  }
+}
