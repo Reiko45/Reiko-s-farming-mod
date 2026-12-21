@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T04:59:45.590597439	Loot Tables
+// 1.21.1	2026-12-21T13:04:33.897874501	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -192,6 +192,7 @@ f98bf960cd6490fc71a744fde921bd66e2cb03c4 data/reikosfarming/loot_table/blocks/ha
 f71e9e08850b2b3d79140b2c32e50ebf1d507048 data/reikosfarming/loot_table/blocks/hay_row.json
 520a2297b377cd437b2f4a4b4f146fff49b37c24 data/reikosfarming/loot_table/blocks/haylage_bale.json
 7412766d0929c255f5639a4e492ff9489b94bfae data/reikosfarming/loot_table/blocks/heather.json
+7d29c9214c2d9d36ed8648bfcbc4110a6421868a data/reikosfarming/loot_table/blocks/hedgehog_house.json
 4f409ad463fdd2aebf23a5e7f1ba86d2aaf28915 data/reikosfarming/loot_table/blocks/hemp_crop.json
 571b8c3faa04c533b3b29c8265034f20040d624b data/reikosfarming/loot_table/blocks/hide_rug.json
 a27bff7a4cff193c5f1a38b8c3ab7eb1fe59b6c9 data/reikosfarming/loot_table/blocks/honey_cake.json
@@ -418,6 +419,7 @@ d64d52e944d3db0480a4d0a8e51ed060db0cc2cb data/reikosfarming/loot_table/entities/
 079410f3e261f5c85968e3695cedc22a92a6f42c data/reikosfarming/loot_table/entities/goose.json
 fc5165f6364506c2d1448d212463b5bbb3ddecca data/reikosfarming/loot_table/entities/guinea_fowl.json
 a8e54db8ba4e7c7ddcf20857f091ce81d08f6216 data/reikosfarming/loot_table/entities/guinea_pig.json
+f29a82813fa60779f110fac025f42411b59381d6 data/reikosfarming/loot_table/entities/hedgehog.json
 2b0b3a62975b7992d42ca3d5170e3afe37d7c228 data/reikosfarming/loot_table/entities/koi.json
 ada504bb69c4433a4bf5b03b8384c53e1561f5d4 data/reikosfarming/loot_table/entities/mini_cow.json
 75588a1b5f37df7ad227965b9bdfc3235b3df507 data/reikosfarming/loot_table/entities/mini_goat.json
