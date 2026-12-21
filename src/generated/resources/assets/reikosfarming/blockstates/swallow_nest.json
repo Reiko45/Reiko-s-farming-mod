@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "birds=false,brood=chicks,facing=east": {
+      "model": "reikosfarming:block/swallow_nest_chicks",
+      "y": 90
+    },
+    "birds=false,brood=chicks,facing=north": {
+      "model": "reikosfarming:block/swallow_nest_chicks"
+    },
+    "birds=false,brood=chicks,facing=south": {
+      "model": "reikosfarming:block/swallow_nest_chicks",
+      "y": 180
+    },
+    "birds=false,brood=chicks,facing=west": {
+      "model": "reikosfarming:block/swallow_nest_chicks",
+      "y": 270
+    },
+    "birds=false,brood=eggs,facing=east": {
+      "model": "reikosfarming:block/swallow_nest_eggs",
+      "y": 90
+    },
+    "birds=false,brood=eggs,facing=north": {
+      "model": "reikosfarming:block/swallow_nest_eggs"
+    },
+    "birds=false,brood=eggs,facing=south": {
+      "model": "reikosfarming:block/swallow_nest_eggs",
+      "y": 180
+    },
+    "birds=false,brood=eggs,facing=west": {
+      "model": "reikosfarming:block/swallow_nest_eggs",
+      "y": 270
+    },
+    "birds=false,brood=none,facing=east": {
+      "model": "reikosfarming:block/swallow_nest",
+      "y": 90
+    },
+    "birds=false,brood=none,facing=north": {
+      "model": "reikosfarming:block/swallow_nest"
+    },
+    "birds=false,brood=none,facing=south": {
+      "model": "reikosfarming:block/swallow_nest",
+      "y": 180
+    },
+    "birds=false,brood=none,facing=west": {
+      "model": "reikosfarming:block/swallow_nest",
+      "y": 270
+    },
+    "birds=true,brood=chicks,facing=east": {
+      "model": "reikosfarming:block/swallow_nest_chicks",
+      "y": 90
+    },
+    "birds=true,brood=chicks,facing=north": {
+      "model": "reikosfarming:block/swallow_nest_chicks"
+    },
+    "birds=true,brood=chicks,facing=south": {
+      "model": "reikosfarming:block/swallow_nest_chicks",
+      "y": 180
+    },
+    "birds=true,brood=chicks,facing=west": {
+      "model": "reikosfarming:block/swallow_nest_chicks",
+      "y": 270
+    },
+    "birds=true,brood=eggs,facing=east": {
+      "model": "reikosfarming:block/swallow_nest_bird",
+      "y": 90
+    },
+    "birds=true,brood=eggs,facing=north": {
+      "model": "reikosfarming:block/swallow_nest_bird"
+    },
+    "birds=true,brood=eggs,facing=south": {
+      "model": "reikosfarming:block/swallow_nest_bird",
+      "y": 180
+    },
+    "birds=true,brood=eggs,facing=west": {
+      "model": "reikosfarming:block/swallow_nest_bird",
+      "y": 270
+    },
+    "birds=true,brood=none,facing=east": {
+      "model": "reikosfarming:block/swallow_nest_bird",
+      "y": 90
+    },
+    "birds=true,brood=none,facing=north": {
+      "model": "reikosfarming:block/swallow_nest_bird"
+    },
+    "birds=true,brood=none,facing=south": {
+      "model": "reikosfarming:block/swallow_nest_bird",
+      "y": 180
+    },
+    "birds=true,brood=none,facing=west": {
+      "model": "reikosfarming:block/swallow_nest_bird",
+      "y": 270
+    }
+  }
+}

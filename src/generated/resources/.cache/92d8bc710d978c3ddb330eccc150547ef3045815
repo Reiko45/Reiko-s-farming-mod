@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T13:04:33.892977833	Tags for minecraft:entity_type mod id reikosfarming
+// 1.21.1	2026-12-21T13:11:38.847674818	Tags for minecraft:entity_type mod id reikosfarming
 795bbff98f9fcc9cdabe717292cd118645fa4e27 data/minecraft/tags/entity_type/aquatic.json
 49376fc16e467353c1b18a44a9b1cb877460de39 data/minecraft/tags/entity_type/axolotl_hunt_targets.json
 4331d1b7c0728a2e44b79b034b6bc5c473171ed2 data/minecraft/tags/entity_type/can_breathe_under_water.json
@@ -19,6 +19,7 @@ f4a1a1b7238d9094eed269d1557d8ff7d41935fc data/reikosfarming/tags/entity_type/fle
 270918a5ab03cbff233a3d9c46ec615e0aef70a6 data/reikosfarming/tags/entity_type/flushes_game_birds.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/entity_type/geese_ignore.json
 5bedd4614f5a975dc424c09fccd621ab085f149a data/reikosfarming/tags/entity_type/geese_keep_clear_of.json
+42064627c81a3766bb70a50dc02c88e8bf0f242d data/reikosfarming/tags/entity_type/gets_flies.json
 2f01362947579ab9d6c937a1220e07b9e83047aa data/reikosfarming/tags/entity_type/gets_ticks.json
 571f2ee447ba05f8dcf8dcac936cc8f2d9a78f4f data/reikosfarming/tags/entity_type/goose_intruders.json
 5f039166675aeb72739a4dc353cfc5aea75c2f5d data/reikosfarming/tags/entity_type/grazers.json

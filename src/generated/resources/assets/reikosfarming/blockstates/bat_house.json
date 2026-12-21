@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "bats=false,facing=east": {
+      "model": "reikosfarming:block/bat_house",
+      "y": 90
+    },
+    "bats=false,facing=north": {
+      "model": "reikosfarming:block/bat_house"
+    },
+    "bats=false,facing=south": {
+      "model": "reikosfarming:block/bat_house",
+      "y": 180
+    },
+    "bats=false,facing=west": {
+      "model": "reikosfarming:block/bat_house",
+      "y": 270
+    },
+    "bats=true,facing=east": {
+      "model": "reikosfarming:block/bat_house_bats",
+      "y": 90
+    },
+    "bats=true,facing=north": {
+      "model": "reikosfarming:block/bat_house_bats"
+    },
+    "bats=true,facing=south": {
+      "model": "reikosfarming:block/bat_house_bats",
+      "y": 180
+    },
+    "bats=true,facing=west": {
+      "model": "reikosfarming:block/bat_house_bats",
+      "y": 270
+    }
+  }
+}

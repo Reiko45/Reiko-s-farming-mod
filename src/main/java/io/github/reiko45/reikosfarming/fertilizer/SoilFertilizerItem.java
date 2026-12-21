@@ -33,6 +33,11 @@ public class SoilFertilizerItem extends Item {
         return type;
     }
 
+    /** How far round where it's used it reaches: 1 for the usual 3×3 of farmland. */
+    public int radius() {
+        return SoilFertilizers.RADIUS;
+    }
+
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
@@ -43,7 +48,7 @@ public class SoilFertilizerItem extends Item {
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }
-        if (!SoilFertilizers.fertilize((ServerLevel) level, soil, type, context.getPlayer())) {
+        if (!SoilFertilizers.fertilize((ServerLevel) level, soil, type, context.getPlayer(), radius())) {
             return InteractionResult.PASS;
         }
         if (context.getPlayer() == null || !context.getPlayer().hasInfiniteMaterials()) {
@@ -65,7 +70,7 @@ public class SoilFertilizerItem extends Item {
             protected ItemStack execute(BlockSource source, ItemStack stack) {
                 BlockPos front = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
                 BlockPos soil = SoilFertilizers.soilFor(source.level(), front);
-                setSuccess(soil != null && SoilFertilizers.fertilize(source.level(), soil, fertilizer.type(), null));
+                setSuccess(soil != null && SoilFertilizers.fertilize(source.level(), soil, fertilizer.type(), null, fertilizer.radius()));
                 if (isSuccess()) {
                     stack.shrink(1);
                 }

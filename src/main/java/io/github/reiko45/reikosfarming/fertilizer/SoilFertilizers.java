@@ -79,8 +79,16 @@ public final class SoilFertilizers {
      * the fertilizer should be used up).
      */
     public static boolean fertilize(ServerLevel level, BlockPos center, FertilizerType type, @Nullable Player player) {
+        return fertilize(level, center, type, player, RADIUS);
+    }
+
+    /**
+     * Works {@code type} into the farmland within {@code radius} of {@code center} (1 for the usual 3×3, 2 for a 5×5), as
+     * {@link #fertilize(ServerLevel, BlockPos, FertilizerType, Player)} does. Returns whether any farmland changed.
+     */
+    public static boolean fertilize(ServerLevel level, BlockPos center, FertilizerType type, @Nullable Player player, int radius) {
         boolean any = false;
-        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-RADIUS, 0, -RADIUS), center.offset(RADIUS, 0, RADIUS))) {
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, 0, -radius), center.offset(radius, 0, radius))) {
             BlockPos soil = pos.immutable();
             if (player != null && !level.mayInteract(player, soil)) {
                 continue;

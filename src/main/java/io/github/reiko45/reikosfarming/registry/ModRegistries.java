@@ -1185,6 +1185,14 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.alligator.Alligators.LEATHER_GOODS);
         // The Border Collie's and Corgi's spawn eggs right after the Farm Dog's.
         items.addAll(items.indexOf(FarmDogs.SPAWN_EGG) + 1, io.github.reiko45.reikosfarming.dog.HerdingDogs.SPAWN_EGGS);
+        // The brown bat's and barn swallow's spawn eggs right after the barn owl's, and the Bat House, its guano and the Swallow
+        // Nest right after the Owl Box and its pellets: the farm's other wild helpers that you put up a home for.
+        var barnOwlEggs = io.github.reiko45.reikosfarming.owl.BarnOwls.SPAWN_EGGS;
+        items.addAll(items.indexOf(barnOwlEggs.get(barnOwlEggs.size() - 1)) + 1, List.of(
+                io.github.reiko45.reikosfarming.bat.BatHouses.SPAWN_EGG, io.github.reiko45.reikosfarming.swallow.BarnSwallows.SPAWN_EGG));
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_PELLET) + 1, io.github.reiko45.reikosfarming.bat.BatHouses.ITEMS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.bat.BatHouses.BAT_GUANO) + 1,
+                io.github.reiko45.reikosfarming.swallow.BarnSwallows.ITEMS);
         // The hedgehog's spawn egg right after the barn owl's, the other night hunter, and the Hedgehog House right after the Owl Box.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.owl.BarnOwls.SPAWN_EGG) + 1,
                 io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGGS);
@@ -1431,6 +1439,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.ratite.Rheas.register(modEventBus);
         io.github.reiko45.reikosfarming.alligator.Alligators.register(modEventBus);
         io.github.reiko45.reikosfarming.dog.HerdingDogs.register(modEventBus);
+        io.github.reiko45.reikosfarming.bat.BatHouses.register(modEventBus);
+        io.github.reiko45.reikosfarming.swallow.BarnSwallows.register(modEventBus);
         io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.register(modEventBus);
         io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.register(modEventBus);
         io.github.reiko45.reikosfarming.koi.KoiPonds.register(modEventBus);

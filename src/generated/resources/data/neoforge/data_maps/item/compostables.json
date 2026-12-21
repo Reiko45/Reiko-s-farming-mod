@@ -36,6 +36,9 @@
     "reikosfarming:basil_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:bat_guano": {
+      "chance": 0.85
+    },
     "reikosfarming:beet_pulp": {
       "chance": 0.85
     },
