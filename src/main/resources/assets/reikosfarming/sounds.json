@@ -727,5 +727,63 @@
     "sounds": [
       "reikosfarming:entity/hedgehog/death"
     ]
+  },
+  "entity.robin.song": {
+    "subtitle": "subtitles.reikosfarming.entity.robin.song",
+    "sounds": [
+      "reikosfarming:entity/robin/song1",
+      "reikosfarming:entity/robin/song2",
+      "reikosfarming:entity/robin/song3"
+    ]
+  },
+  "entity.cardinal.song": {
+    "subtitle": "subtitles.reikosfarming.entity.cardinal.song",
+    "sounds": [
+      "reikosfarming:entity/cardinal/song1",
+      "reikosfarming:entity/cardinal/song2",
+      "reikosfarming:entity/cardinal/song3"
+    ]
+  },
+  "entity.blue_jay.call": {
+    "subtitle": "subtitles.reikosfarming.entity.blue_jay.call",
+    "sounds": [
+      "reikosfarming:entity/blue_jay/call1",
+      "reikosfarming:entity/blue_jay/call2"
+    ]
+  },
+  "entity.blue_jay.alarm": {
+    "subtitle": "subtitles.reikosfarming.entity.blue_jay.alarm",
+    "sounds": [
+      "reikosfarming:entity/blue_jay/alarm1",
+      "reikosfarming:entity/blue_jay/alarm2"
+    ]
+  },
+  "entity.songbird.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.songbird.hurt",
+    "sounds": [
+      "reikosfarming:entity/songbird/hurt1",
+      "reikosfarming:entity/songbird/hurt2"
+    ]
+  },
+  "entity.songbird.death": {
+    "subtitle": "subtitles.reikosfarming.entity.songbird.death",
+    "sounds": [
+      "reikosfarming:entity/songbird/death"
+    ]
+  },
+  "entity.pond_turtle.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.pond_turtle.hiss",
+    "sounds": [
+      "reikosfarming:entity/pond_turtle/hiss1",
+      "reikosfarming:entity/pond_turtle/hiss2"
+    ]
+  },
+  "entity.pond_turtle.plop": {
+    "subtitle": "subtitles.reikosfarming.entity.pond_turtle.plop",
+    "sounds": [
+      "reikosfarming:entity/pond_turtle/plop1",
+      "reikosfarming:entity/pond_turtle/plop2",
+      "reikosfarming:entity/pond_turtle/plop3"
+    ]
   }
 }

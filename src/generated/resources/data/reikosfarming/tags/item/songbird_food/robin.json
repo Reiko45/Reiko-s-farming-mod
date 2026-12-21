@@ -1,0 +1,15 @@
+{
+  "values": [
+    "reikosfarming:earthworm",
+    "#c:foods/berry",
+    "#c:foods/fruit",
+    {
+      "id": "#c:berries",
+      "required": false
+    },
+    {
+      "id": "#c:fruits",
+      "required": false
+    }
+  ]
+}

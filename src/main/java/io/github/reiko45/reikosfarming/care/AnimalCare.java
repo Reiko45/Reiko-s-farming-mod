@@ -608,6 +608,7 @@ public final class AnimalCare {
         target += io.github.reiko45.reikosfarming.ranch.RangeGame.moodShift(level, animal);
         target += io.github.reiko45.reikosfarming.swan.Swans.moodShift(animal);
         target += io.github.reiko45.reikosfarming.alligator.Alligators.moodShift(level, animal);
+        target += io.github.reiko45.reikosfarming.songbird.Songbirds.moodShift(level, animal);
         return CareState.clamp(target);
     }
 
@@ -1001,6 +1002,7 @@ public final class AnimalCare {
         io.github.reiko45.reikosfarming.ranch.RangeGame.addReasons(level, animal, reasons);
         io.github.reiko45.reikosfarming.swan.Swans.addReasons(animal, reasons);
         io.github.reiko45.reikosfarming.alligator.Alligators.addReasons(animal, reasons);
+        io.github.reiko45.reikosfarming.songbird.Songbirds.addReasons(animal, reasons);
         if (RabbitHutches.isKept(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.hutch"));
         }

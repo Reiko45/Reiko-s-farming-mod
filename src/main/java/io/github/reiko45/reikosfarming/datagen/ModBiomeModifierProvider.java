@@ -167,6 +167,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Hedgehogs in plains, meadows and the broadleaf woods: a weight of 3, one or two at a time. */
     public static final ResourceKey<BiomeModifier> HEDGEHOG_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("hedgehog_spawns"));
+    /** Pond turtles in rivers and swamps: a weight of 3, one or two at a time. */
+    public static final ResourceKey<BiomeModifier> POND_TURTLE_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("pond_turtle_spawns"));
     /** Ponies in meadows and on windswept hills: a weight of 3, in bands of two to four. */
     public static final ResourceKey<BiomeModifier> PONY_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("pony_spawns"));
@@ -443,6 +446,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(HEDGEHOG_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.ENTITY.get(), 3, 1, 2)));
+                context.register(POND_TURTLE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.ENTITY.get(), 3, 1, 2)));
                 context.register(PONY_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.pony.Ponies.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.pony.Ponies.PONY.get(), 3, 2, 4)));

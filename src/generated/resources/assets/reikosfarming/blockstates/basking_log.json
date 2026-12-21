@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "reikosfarming:block/basking_log"
+    },
+    "axis=z": {
+      "model": "reikosfarming:block/basking_log",
+      "y": 90
+    }
+  }
+}

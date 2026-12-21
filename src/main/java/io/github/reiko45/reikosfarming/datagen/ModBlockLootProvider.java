@@ -406,6 +406,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.wildbee.WildBees.MASON_BEE_HOUSE.get());
         dropSelf(io.github.reiko45.reikosfarming.alligator.Alligators.NEST_MOUND.get());
         dropSelf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.HOUSE.get());
+        dropSelf(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_FEEDER.get());
+        dropSelf(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.BASKING_LOG.get());
+        // A turtle nest is only dug-over earth with eggs buried in it: break it and they're lost.
+        add(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.NEST.get(), noDrop());
         cheeseWheels();
         // A Shiitake or Oyster Log drops itself, keeping its wood, and its mushrooms when it's ready to pick. Sunflowers give a
         // seed back, or a headful of seeds when ripe; peanuts give peanuts back, like potatoes.
