@@ -38,8 +38,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * cubs, biting back, breaking a sett, the hedgehog's fear of them, and saving it all.
  *
  * <p>They run on the 25 by 25 dog yard with a dirt floor. A badger with no home moves into any sett within 32 blocks, so the
- * tests that leave one homeless with its wits about it run in batches of their own: foraging at night, and digging by day.
- * Each test removes its badgers and setts.
+ * tests that leave one homeless with its wits about it run in batches of their own: foraging at night, digging by day, and
+ * biting back (at night, as by day a homeless badger beds down and digs itself a sett). Each test removes its badgers and
+ * setts.
  */
 @GameTestHolder(ReikosFarming.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -49,6 +50,7 @@ public final class BadgerTests {
     private static final String DAY = "badgers";
     private static final String NIGHT = "badgers_night";
     private static final String DIGGING = "badgers_digging";
+    private static final String BITING = "badgers_biting";
     private static final BlockPos SETT = new BlockPos(12, 1, 12);
     private static final long NOON = 6000L;
     private static final long MIDNIGHT = 18000L;
@@ -87,6 +89,17 @@ public final class BadgerTests {
 
     @AfterBatch(batch = NIGHT)
     public static void afterTheNight(ServerLevel level) {
+        atTime(level, timeBefore);
+    }
+
+    @BeforeBatch(batch = BITING)
+    public static void atNightToBite(ServerLevel level) {
+        timeBefore = level.getDayTime();
+        atTime(level, MIDNIGHT);
+    }
+
+    @AfterBatch(batch = BITING)
+    public static void afterBiting(ServerLevel level) {
         atTime(level, timeBefore);
     }
 
@@ -278,7 +291,7 @@ public final class BadgerTests {
         helper.succeed();
     }
 
-    @GameTest(template = YARD, batch = DAY, timeoutTicks = 200)
+    @GameTest(template = YARD, batch = BITING, timeoutTicks = 200)
     public static void aGrownBadgerBitesBackAndACubDoesNot(GameTestHelper helper) {
         ground(helper);
         BadgerEntity badger = helper.spawn(Badgers.ENTITY.get(), new BlockPos(10, 1, 10));
