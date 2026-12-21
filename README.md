@@ -227,6 +227,11 @@ src/main/java/io/github/reiko45/reikosfarming/
   hedgehog/                   hedgehogs that sleep by day, roll up when threatened and eat the pests off crops at night
                               (HedgehogEntity.java, HedgehogForageGoal.java), and the Hedgehog House they live in
                               (HedgehogHouseBlockEntity.java; client/HedgehogModel.java, HedgehogRenderer.java)
+  critter/                    raccoons that raid open stores at night and wash their loot (RaccoonEntity.java,
+                              OpenStores.java), skunks that stamp and spray (SkunkEntity.java, SkunkedEffect.java, Skunk
+                              Wash), opossums that play dead and carry joeys (OpossumEntity.java), and the Live Trap
+                              (LiveTrapBlockEntity.java; client/RaccoonModel.java, SkunkModel.java, OpossumModel.java,
+                              NightCritterRenderer.java, LiveTrapRenderer.java)
   squirrel/                   squirrels that bury nuts and forget them (SquirrelEntity.java), the nut caches that come up
                               as saplings (NutCaches.java), acorns and the Squirrel Feeder (client/SquirrelModel.java,
                               SquirrelRenderer.java)
@@ -3709,6 +3714,55 @@ The garden's night shift: small, shy and prickly, they eat the slugs and beetles
   Litters are two or three hoglets, three or four when a parent has a bedded house, and the hoglets
   sleep in their mother's house until they're grown and leave to find their own. A Wicker Carrier
   carries one home to the garden. Hedgehogs drop nothing.
+
+### Raccoons, skunks and opossums
+
+The night's other visitors: a raccoon after your stores, a skunk you'd best not startle, and an opossum
+that tidies up and plays dead.
+
+- All three live wild, one or two at a time: raccoons in the woods, swamps and by rivers
+  (`reikosfarming:spawns_raccoons`; grey, some darker, a few cinnamon), skunks on the plains, in meadows
+  and the broadleaf woods (`reikosfarming:spawns_skunks`; striped, broad-striped or narrow-striped), and
+  opossums in the woods, swamps and on the plains (`reikosfarming:spawns_opossums`; grey, dark or pale).
+  By day they sleep under a bush, the leaves, long grass, a bale or by a log
+  (`reikosfarming:night_critter_cover`); at dusk they wake and wander.
+- **Raccoons raid open stores.** At night a raccoon looks within `raccoonRaidRadius` (16) blocks for a
+  store with food in it (`reikosfarming:raccoon_raids`): a Produce Crate, a Nesting Box, a Pantry,
+  Cellar or Bread Shelf, a Drying Rack or a Corn Crib. If it can walk there, it rummages a moment and
+  makes off with one thing (`reikosfarming:raccoon_food`: crops, seeds, fruit, bread, cheese, corn, eggs,
+  meat, fish, sweets), carries it to water within 8 blocks, washes it and eats it (no water, it just
+  eats it); up to `raccoonRaidsPerNight` (3) a night. Keep stores behind a shut door or gate, or fenced
+  in, and a crate's lid shut with anything solid on top (`reikosfarming:raccoon_lidded_stores`). A
+  raccoon that's startled (a dog, a sprinting player, a blow, a grabbing hand) drops what it's carrying.
+  Crouch and hold out an empty hand and it chitters at you instead. Off with `raccoonRaids`.
+- **Skunks spray.** A skunk digs the grubs out of crops with pests within `nightCritterRadius` (12)
+  blocks at night, eight crops a night. A threat within 4 blocks (`reikosfarming:night_critter_threats`:
+  dogs, cats, foxes, wolves, ferrets, bears, alligators; a player sprinting, or walking up within 2
+  without crouching) makes it stamp and raise its tail for two seconds, then turn and spray: a cone
+  4.5 blocks long, and a cloud that hangs a few seconds. A blow or a grabbing hand gets sprayed at once.
+  It then needs two minutes to spray again, and runs instead. Crouch and creep past and it lets you be.
+  Off with `skunksSpray` (it only stamps and runs).
+- **Skunked** lasts `skunkSmellTime` (180) seconds: a spell of nausea, animals within 6 blocks shy away
+  from you, and villagers won't trade. Milk doesn't cure it; swimming wears it off three times as fast,
+  and **Skunk Wash** (vinegar, wood ash and a glass bottle make two) takes it off at once: use it on yourself, or
+  right-click an animal with it. The bottle comes back.
+- **Opossums play dead.** A threat within 3 blocks, a blow or a grabbing hand and an opossum hisses,
+  keels over and lies still for ten to twenty seconds, and anything hunting it loses interest; it gets
+  up once all's been quiet for three seconds. It picks the ticks off livestock within
+  `nightCritterRadius` and eats rotten flesh and rotten eggs lying about
+  (`reikosfarming:opossum_scavenges`). Its joeys ride on its back, up to four, until they're grown.
+- **Live Trap** (iron bars round a heavy weighted pressure plate, an iron nugget on top): bait it with
+  something from `reikosfarming:raccoon_treats` (sweet berries, glow berries, corn, eggs, fish),
+  `reikosfarming:skunk_food` (earthworms, sweet berries, eggs) or `reikosfarming:opossum_food` (apples,
+  berries, eggs). At night a raccoon, skunk or opossum within 16 blocks that likes the bait walks in,
+  eats it and the door drops. Right-click the trap to see what's in it; throw wool, a carpet or canvas
+  over it (`reikosfarming:live_trap_covers`) to keep a skunk calm. Break it and it keeps its animal, to
+  carry far from the farm; sneak and right-click an empty hand on it to let the animal go (a skunk in an
+  uncovered trap sprays you), to set the door again, or to take off the cover. A skunk in an uncovered
+  trap sprays whoever breaks it, too.
+- They eat and breed on what baits a trap for them: raccoon kits come three to five, skunk kits and
+  opossum joeys four to six. The Farm Dog chases them off its fields, and guinea fowl and geese raise the
+  alarm. None of them drop anything.
 
 ### Squirrels and the Squirrel Feeder
 

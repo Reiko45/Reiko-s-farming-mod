@@ -100,6 +100,14 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // Hedgehogs live wild where there's grass and leaf litter: the plains and meadows, and the broadleaf woods.
         tag(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWNS_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW,
                 Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST);
+        // Raccoons live in the woods and by the water, skunks on the plains and woodland edges, and opossums in the woods,
+        // swamps and plains.
+        tag(io.github.reiko45.reikosfarming.critter.NightCritters.RACCOONS_SPAWN_IN).add(Biomes.FOREST, Biomes.FLOWER_FOREST,
+                Biomes.BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.SWAMP, Biomes.RIVER);
+        tag(io.github.reiko45.reikosfarming.critter.NightCritters.SKUNKS_SPAWN_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS,
+                Biomes.MEADOW, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST);
+        tag(io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUMS_SPAWN_IN).add(Biomes.FOREST, Biomes.BIRCH_FOREST,
+                Biomes.DARK_FOREST, Biomes.SWAMP, Biomes.PLAINS);
         // Squirrels live in the woods, broadleaf and pine; in the pine and spruce woods they're red squirrels. Beavers and
         // otters live along rivers and in swamps.
         tag(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPAWNS_IN).add(Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST,

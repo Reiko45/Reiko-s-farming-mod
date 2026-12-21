@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T15:05:30.027691184	Recipes
+// 1.21.1	2026-12-21T22:26:39.995499858	Recipes
 3be8ecd94c0e94e8ac149452f0dd867b67873ec0 data/reikosfarming/advancement/recipes/building_blocks/beaver_dam.json
 f1e0270b52131c83595c100284cc62bfd58871b3 data/reikosfarming/advancement/recipes/building_blocks/black_wool_from_black_bison_wool.json
 bfba0e6336f8aba453abdb63788a15a1436c82bc data/reikosfarming/advancement/recipes/building_blocks/black_wool_from_black_camel_hair.json
@@ -907,6 +907,7 @@ e4ff6244b5107dcfcd7702ea9ccb8adcaccf7b33 data/reikosfarming/advancement/recipes/
 5e25ce6e29c07a6e1a7a5c7f637da1d74e85a8d0 data/reikosfarming/advancement/recipes/misc/salt_lick.json
 acfa078b129a83d8159eb1d16b99ebe65f6bf7e8 data/reikosfarming/advancement/recipes/misc/shot_glass.json
 8b8f688b87162a51498b523f66fb01177f595ec6 data/reikosfarming/advancement/recipes/misc/silk_thread.json
+db0492308fb86dc816bd64fa0b8ac5759d50cdb9 data/reikosfarming/advancement/recipes/misc/skunk_wash.json
 ebb95f2bb788f81b6de719f367eb4b99e7373155 data/reikosfarming/advancement/recipes/misc/splint.json
 6cf96ba2f76482416023ccd87b774644078c68f5 data/reikosfarming/advancement/recipes/misc/sprinkler.json
 c01413f9c12dcdd4c8859503b405335a3f8ed5f6 data/reikosfarming/advancement/recipes/misc/sprouted_grain.json
@@ -976,6 +977,7 @@ d2e74bf51737669fb66f5d8b57d5a4600016a863 data/reikosfarming/advancement/recipes/
 286fad26d5395f18c45862c55b4cd185b41dd1f4 data/reikosfarming/advancement/recipes/tools/iron_sickle.json
 484e0e4777c235eaa7d0ff4c8c446eea2450deb5 data/reikosfarming/advancement/recipes/tools/knitting_needles.json
 8b002e20ac2a8c21e1a8c764683410319e057394 data/reikosfarming/advancement/recipes/tools/lead_from_rope.json
+b609c69a775e4e406387db4f65fa7979aaafc98d data/reikosfarming/advancement/recipes/tools/live_trap.json
 b2de3d1954e516784ce6b0a6415be3a0ecbfa0de data/reikosfarming/advancement/recipes/tools/manure_spreader.json
 47c79d1fe38b5ad01736f841a794a49b33f9e2ba data/reikosfarming/advancement/recipes/tools/mower.json
 f3286213a35b30cccd66c18cada044c2c94c3abc data/reikosfarming/advancement/recipes/tools/name_collar.json
@@ -2136,6 +2138,7 @@ ee70eb22effdb6ed85a4a2da7df82f7a7ce2892e data/reikosfarming/recipe/lime_wool_fro
 f1d0fb723c62c75eeff5533f531f539f8bb30d61 data/reikosfarming/recipe/lime_wool_from_lime_mohair.json
 63b3181edf627a394f8d7ef1b52b50070a4c2925 data/reikosfarming/recipe/lime_wool_from_lime_qiviut.json
 ef69f1e8f1e4205ab73bb35cf547b1e8f42457fc data/reikosfarming/recipe/lime_wool_from_lime_yak_fiber.json
+14ac86c3bc1801dd1c576d9ae39ff88f26cfacaf data/reikosfarming/recipe/live_trap.json
 3b0b8fe5e8710e8d11b0c5eded6ddd0d92b1e2f9 data/reikosfarming/recipe/loaded_baked_potato.json
 efab896f5b5f454ce8cb7ec6683ce63f650e3371 data/reikosfarming/recipe/loading_chute.json
 f6127084ecf86a098a100e675d19647efbdc8d74 data/reikosfarming/recipe/magenta_banner_from_cloth.json
@@ -2493,6 +2496,7 @@ a32cf504e4be2898b86165a1328f8ce05446610b data/reikosfarming/recipe/shot_glass.js
 51e9bd8182528eb576f3c983cb0717a3ce47f77f data/reikosfarming/recipe/silk_thread.json
 0be40cccef446da73a6882b9ff5d29d1001a9b62 data/reikosfarming/recipe/silkworm_tray.json
 2477f7c87a57e8f047a0488146884dc964faeda4 data/reikosfarming/recipe/silo.json
+1af562a33fd906869c69969aa9c4b372992b6c28 data/reikosfarming/recipe/skunk_wash.json
 bb6244c277ea9cef4d98837762199d5da008bc4b data/reikosfarming/recipe/sleigh_bells.json
 43af8607d68b48cdbb65a86beb2aaf069d569154 data/reikosfarming/recipe/smoked_salmon_bagel.json
 4a1b1e628252ecd87c12a5ec6814c015f3c149c1 data/reikosfarming/recipe/smokehouse.json

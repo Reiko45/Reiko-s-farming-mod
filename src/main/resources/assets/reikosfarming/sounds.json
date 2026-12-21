@@ -852,5 +852,93 @@
     "sounds": [
       "reikosfarming:entity/otter/death"
     ]
+  },
+  "entity.raccoon.chitter": {
+    "subtitle": "subtitles.reikosfarming.entity.raccoon.chitter",
+    "sounds": [
+      "reikosfarming:entity/raccoon/chitter1",
+      "reikosfarming:entity/raccoon/chitter2",
+      "reikosfarming:entity/raccoon/chitter3"
+    ]
+  },
+  "entity.raccoon.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.raccoon.hiss",
+    "sounds": [
+      "reikosfarming:entity/raccoon/hiss1",
+      "reikosfarming:entity/raccoon/hiss2"
+    ]
+  },
+  "entity.raccoon.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.raccoon.hurt",
+    "sounds": [
+      "reikosfarming:entity/raccoon/hurt1",
+      "reikosfarming:entity/raccoon/hurt2"
+    ]
+  },
+  "entity.raccoon.death": {
+    "subtitle": "subtitles.reikosfarming.entity.raccoon.death",
+    "sounds": [
+      "reikosfarming:entity/raccoon/death"
+    ]
+  },
+  "entity.skunk.sniff": {
+    "subtitle": "subtitles.reikosfarming.entity.skunk.sniff",
+    "sounds": [
+      "reikosfarming:entity/skunk/sniff1",
+      "reikosfarming:entity/skunk/sniff2"
+    ]
+  },
+  "entity.skunk.stamp": {
+    "subtitle": "subtitles.reikosfarming.entity.skunk.stamp",
+    "sounds": [
+      "reikosfarming:entity/skunk/stamp1",
+      "reikosfarming:entity/skunk/stamp2"
+    ]
+  },
+  "entity.skunk.spray": {
+    "subtitle": "subtitles.reikosfarming.entity.skunk.spray",
+    "sounds": [
+      "reikosfarming:entity/skunk/spray"
+    ]
+  },
+  "entity.skunk.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.skunk.hurt",
+    "sounds": [
+      "reikosfarming:entity/skunk/hurt1",
+      "reikosfarming:entity/skunk/hurt2"
+    ]
+  },
+  "entity.skunk.death": {
+    "subtitle": "subtitles.reikosfarming.entity.skunk.death",
+    "sounds": [
+      "reikosfarming:entity/skunk/death"
+    ]
+  },
+  "entity.opossum.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.opossum.hiss",
+    "sounds": [
+      "reikosfarming:entity/opossum/hiss1",
+      "reikosfarming:entity/opossum/hiss2"
+    ]
+  },
+  "entity.opossum.click": {
+    "subtitle": "subtitles.reikosfarming.entity.opossum.click",
+    "sounds": [
+      "reikosfarming:entity/opossum/click1",
+      "reikosfarming:entity/opossum/click2"
+    ]
+  },
+  "entity.opossum.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.opossum.hurt",
+    "sounds": [
+      "reikosfarming:entity/opossum/hurt1",
+      "reikosfarming:entity/opossum/hurt2"
+    ]
+  },
+  "entity.opossum.death": {
+    "subtitle": "subtitles.reikosfarming.entity.opossum.death",
+    "sounds": [
+      "reikosfarming:entity/opossum/death"
+    ]
   }
 }

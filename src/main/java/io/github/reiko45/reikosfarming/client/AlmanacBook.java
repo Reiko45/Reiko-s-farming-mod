@@ -484,6 +484,8 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bat_houses")) + 1, Component.translatable(KEY + "tools.barn_swallows"));
         // Hedgehogs right after the garden insects, the other small helpers in the vegetable beds.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.garden_insects")) + 1, Component.translatable(KEY + "tools.hedgehogs"));
+        // Raccoons, skunks and opossums right after hedgehogs, the other night wanderers about the garden.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgehogs")) + 1, Component.translatable(KEY + "tools.night_critters"));
         // Squirrels, beavers and otters right after hedgehogs: the other wild neighbours you put up a home for.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgehogs")) + 1, Component.translatable(KEY + "tools.squirrels"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.squirrels")) + 1, Component.translatable(KEY + "tools.beavers"));
