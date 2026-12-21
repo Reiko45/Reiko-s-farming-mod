@@ -1,0 +1,119 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        10,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lid"
+        },
+        "east": {
+          "texture": "#lid"
+        },
+        "north": {
+          "texture": "#lid"
+        },
+        "south": {
+          "texture": "#lid"
+        },
+        "up": {
+          "texture": "#lid"
+        },
+        "west": {
+          "texture": "#lid"
+        }
+      },
+      "from": [
+        1,
+        10,
+        1
+      ],
+      "to": [
+        15,
+        12,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lid",
+          "uv": [
+            5.0,
+            0.0,
+            11.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#lid",
+          "uv": [
+            0.0,
+            13.0,
+            2.0,
+            14.0
+          ]
+        },
+        "north": {
+          "texture": "#lid"
+        },
+        "south": {
+          "texture": "#lid"
+        },
+        "up": {
+          "texture": "#lid"
+        },
+        "west": {
+          "texture": "#lid"
+        }
+      },
+      "from": [
+        5,
+        2,
+        0
+      ],
+      "to": [
+        11,
+        3,
+        2
+      ]
+    }
+  ],
+  "textures": {
+    "front": "reikosfarming:block/bumblebee_box_front",
+    "lid": "reikosfarming:block/bumblebee_box_lid",
+    "particle": "reikosfarming:block/bumblebee_box_side",
+    "side": "reikosfarming:block/bumblebee_box_side"
+  }
+}

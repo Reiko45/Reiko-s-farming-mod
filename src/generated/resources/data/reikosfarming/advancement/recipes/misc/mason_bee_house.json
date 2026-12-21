@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mason_bee": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:mason_bee"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_mason_bee_cocoons": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:mason_bee_cocoons"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:mason_bee_house"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mason_bee",
+      "has_mason_bee_cocoons"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:mason_bee_house"
+    ]
+  }
+}

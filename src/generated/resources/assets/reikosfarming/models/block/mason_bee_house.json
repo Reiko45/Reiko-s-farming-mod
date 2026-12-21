@@ -1,0 +1,475 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            2.0,
+            14.0,
+            14.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            14.0,
+            6.0,
+            16.0,
+            15.0
+          ]
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        2,
+        1,
+        14
+      ],
+      "to": [
+        14,
+        10,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#inside",
+          "uv": [
+            3.5,
+            13.5,
+            12.5,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#inside",
+          "uv": [
+            13.5,
+            7.0,
+            14.0,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#inside"
+        },
+        "south": {
+          "texture": "#inside"
+        },
+        "up": {
+          "texture": "#inside"
+        },
+        "west": {
+          "texture": "#inside"
+        }
+      },
+      "from": [
+        3.5,
+        3,
+        13.5
+      ],
+      "to": [
+        12.5,
+        9,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            2.0,
+            7.0,
+            14.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            7.0,
+            13.0,
+            14.0,
+            15.0
+          ]
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        2,
+        1,
+        7
+      ],
+      "to": [
+        14,
+        3,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            2.0,
+            8.0,
+            3.5,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            8.0,
+            7.0,
+            14.0,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            2.0,
+            7.0,
+            3.5,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            12.5,
+            7.0,
+            14.0,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        2,
+        3,
+        8
+      ],
+      "to": [
+        3.5,
+        9,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            12.5,
+            8.0,
+            14.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            8.0,
+            7.0,
+            14.0,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            12.5,
+            7.0,
+            14.0,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            2.0,
+            7.0,
+            3.5,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        12.5,
+        3,
+        8
+      ],
+      "to": [
+        14,
+        9,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            2.0,
+            8.0,
+            14.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            8.0,
+            6.0,
+            14.0,
+            7.0
+          ]
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        2,
+        9,
+        8
+      ],
+      "to": [
+        14,
+        10,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#roof",
+          "uv": [
+            1.0,
+            7.0,
+            15.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#roof",
+          "uv": [
+            7.0,
+            5.0,
+            16.0,
+            6.0
+          ]
+        },
+        "north": {
+          "texture": "#roof"
+        },
+        "south": {
+          "texture": "#roof"
+        },
+        "up": {
+          "texture": "#roof"
+        },
+        "west": {
+          "texture": "#roof"
+        }
+      },
+      "from": [
+        1,
+        10,
+        7
+      ],
+      "to": [
+        15,
+        11,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#roof",
+          "uv": [
+            2.5,
+            7.0,
+            13.5,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#roof",
+          "uv": [
+            7.0,
+            4.0,
+            16.0,
+            5.0
+          ]
+        },
+        "north": {
+          "texture": "#roof"
+        },
+        "south": {
+          "texture": "#roof"
+        },
+        "up": {
+          "texture": "#roof"
+        },
+        "west": {
+          "texture": "#roof"
+        }
+      },
+      "from": [
+        2.5,
+        11,
+        7
+      ],
+      "to": [
+        13.5,
+        12,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#roof",
+          "uv": [
+            4.0,
+            7.0,
+            12.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#roof",
+          "uv": [
+            7.0,
+            3.0,
+            16.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#roof"
+        },
+        "south": {
+          "texture": "#roof"
+        },
+        "up": {
+          "texture": "#roof"
+        },
+        "west": {
+          "texture": "#roof"
+        }
+      },
+      "from": [
+        4,
+        12,
+        7
+      ],
+      "to": [
+        12,
+        13,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#roof",
+          "uv": [
+            6.0,
+            7.0,
+            10.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#roof",
+          "uv": [
+            7.0,
+            2.0,
+            16.0,
+            3.0
+          ]
+        },
+        "north": {
+          "texture": "#roof"
+        },
+        "south": {
+          "texture": "#roof"
+        },
+        "up": {
+          "texture": "#roof"
+        },
+        "west": {
+          "texture": "#roof"
+        }
+      },
+      "from": [
+        6,
+        13,
+        7
+      ],
+      "to": [
+        10,
+        14,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "inside": "reikosfarming:block/mason_bee_house_inside",
+    "particle": "reikosfarming:block/mason_bee_house_wood",
+    "roof": "reikosfarming:block/mason_bee_house_roof",
+    "wood": "reikosfarming:block/mason_bee_house_wood"
+  }
+}
