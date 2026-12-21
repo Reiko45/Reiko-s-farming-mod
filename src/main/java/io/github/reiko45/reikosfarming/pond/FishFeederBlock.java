@@ -2,6 +2,8 @@ package io.github.reiko45.reikosfarming.pond;
 
 import com.mojang.serialization.MapCodec;
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.fishfarm.FarmFishEntity;
+import io.github.reiko45.reikosfarming.warmfish.WarmWater;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
@@ -163,17 +165,25 @@ public class FishFeederBlock extends BaseEntityBlock implements SimpleWaterlogge
     }
 
     /**
-     * The food and the pond, shown above the hotbar, with what's holding breeding up if anything is, and how the carp and
-     * trout fry in it are getting on.
+     * The food and the pond, shown above the hotbar, with what's holding breeding up if anything is, how the fry in it are
+     * getting on, and whether it's too cold for its catfish and tilapia.
      */
     static Component status(ServerLevel level, FishFeederBlockEntity feeder) {
         Component pond = pondStatus(level, feeder);
-        long fry = PondFishing.fishIn(level, feeder.reach()).stream().filter(PondFishing::isFry).count();
-        if (fry == 0) {
-            return pond;
+        List<Mob> fish = PondFishing.fishIn(level, feeder.reach());
+        long fry = fish.stream().filter(PondFishing::isFry).count();
+        if (fry > 0) {
+            pond = Component.translatable(feeder.fryFood() > 0 ? "block.reikosfarming.fish_feeder.fry_growing"
+                    : "block.reikosfarming.fish_feeder.fry_hungry", pond, fry);
         }
-        return Component.translatable(feeder.fryFood() > 0 ? "block.reikosfarming.fish_feeder.fry_growing"
-                : "block.reikosfarming.fish_feeder.fry_hungry", pond, fry);
+        // Catfish and tilapia in a cold pond: say how many heaters it has and needs.
+        boolean warmWaterFish = fish.stream().anyMatch(mob -> mob instanceof FarmFishEntity farmed && farmed.needsWarmWater());
+        AABB reach = feeder.reach();
+        if (warmWaterFish && !WarmWater.isWarm(level, reach, feeder.getBlockPos())) {
+            int needed = WarmWater.heatersNeeded(FishFeederBlockEntity.waterBlocks(level, reach));
+            pond = Component.translatable("block.reikosfarming.fish_feeder.too_cold", pond, WarmWater.heaters(level, reach), needed);
+        }
+        return pond;
     }
 
     /** The food and the pond's fish, with what's holding breeding up if anything is. */

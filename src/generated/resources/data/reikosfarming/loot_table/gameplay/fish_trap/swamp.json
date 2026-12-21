@@ -16,6 +16,11 @@
         },
         {
           "type": "minecraft:item",
+          "name": "reikosfarming:raw_catfish",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:salmon",
           "weight": 15
         },

@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.fishfarm;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.warmfish.WarmWater;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -9,9 +10,11 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -32,6 +35,11 @@ import net.minecraft.world.level.storage.loot.LootTable;
  *
  * <p>A bucket scoops one up like any fish: a Bucket of Carp for a grown one, a Bucket of Carp Fry for a fry (see
  * {@link FryBucketItem}).
+ *
+ * <p>Kinds differ in a few ways, which they override: warm-water fish (catfish and tilapia) only grow and breed in a warm pond
+ * ({@link #needsWarmWater}, see {@link WarmWater}), some need fewer meals ({@link #fryMeals}) or eat more than Fish Food
+ * ({@link #isFryFood}), some hatch more than one fry at a time ({@link #clutch}), and a pair can hatch another kind or pass
+ * something on to its fry ({@link #fryType}, {@link #passOn}): koi pass on their colours.
  */
 public abstract class FarmFishEntity extends AbstractSchoolingFish {
     private static final EntityDataAccessor<Boolean> DATA_FRY = SynchedEntityData.defineId(FarmFishEntity.class, EntityDataSerializers.BOOLEAN);
@@ -87,6 +95,42 @@ public abstract class FarmFishEntity extends AbstractSchoolingFish {
         }
     }
 
+    // --- What sets kinds apart
+
+    /** Whether this kind only grows and breeds in warm water: catfish and tilapia do (see {@link WarmWater}). */
+    public boolean needsWarmWater() {
+        return false;
+    }
+
+    /** Whether the water it's in is warm enough for it to grow and breed: always, unless it {@link #needsWarmWater needs warm water}. */
+    public boolean canGrowHere() {
+        return !needsWarmWater() || !(level() instanceof ServerLevel server) || WarmWater.isWarmAround(server, blockPosition());
+    }
+
+    /** How many meals a fry of this kind eats before it's grown: {@code fryMeals}, unless it grows faster. */
+    public int fryMeals() {
+        return Config.FRY_MEALS.get();
+    }
+
+    /** Whether a fry of this kind eats {@code stack} from the hand: Fish Food, and for some kinds more. */
+    public boolean isFryFood(ItemStack stack) {
+        return stack.is(FishFarming.FRY_FOOD);
+    }
+
+    /** How many fry a pair of this kind hatches at a time at a Fish Feeder, room allowing. */
+    public int clutch() {
+        return 1;
+    }
+
+    /** The kind of fish this one and {@code mate} hatch: their own, unless now and then something else. */
+    public EntityType<?> fryType(FarmFishEntity mate, RandomSource random) {
+        return getType();
+    }
+
+    /** Passes on what a {@code fry} this one hatched with {@code mate} takes from its parents, such as a koi's colours. */
+    public void passOn(FarmFishEntity fry, FarmFishEntity mate, RandomSource random) {
+    }
+
     /**
      * Feeds a fry {@code count} meals of Fish Food. Returns whether that grew it up; a grown fish doesn't eat them.
      */
@@ -95,7 +139,7 @@ public abstract class FarmFishEntity extends AbstractSchoolingFish {
             return false;
         }
         meals += count;
-        if (meals < Config.FRY_MEALS.get()) {
+        if (meals < fryMeals()) {
             return false;
         }
         setFry(false);
@@ -105,12 +149,18 @@ public abstract class FarmFishEntity extends AbstractSchoolingFish {
         return true;
     }
 
-    /** A fry eats Fish Food from the hand: one meal, the way it eats at a feeder. */
+    /**
+     * A fry eats Fish Food from the hand: one meal, the way it eats at a feeder. A warm-water fry in cold water won't eat.
+     */
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (isFry() && stack.is(FishFarming.FRY_FOOD)) {
+        if (isFry() && isFryFood(stack)) {
             if (!level().isClientSide()) {
+                if (!canGrowHere()) {
+                    player.displayClientMessage(Component.translatable("entity.reikosfarming.fry.too_cold", getType().getDescription()), true);
+                    return InteractionResult.CONSUME;
+                }
                 ItemStack crumbs = stack.copyWithCount(1);
                 stack.consume(1, player);
                 feed(1);

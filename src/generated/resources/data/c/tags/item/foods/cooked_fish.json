@@ -9,6 +9,10 @@
     "reikosfarming:smoked_trout",
     "reikosfarming:smoked_oyster",
     "reikosfarming:fried_oysters",
-    "reikosfarming:cooked_mussels"
+    "reikosfarming:cooked_mussels",
+    "reikosfarming:cooked_catfish",
+    "reikosfarming:cooked_tilapia",
+    "reikosfarming:fried_catfish",
+    "reikosfarming:blackened_tilapia"
   ]
 }

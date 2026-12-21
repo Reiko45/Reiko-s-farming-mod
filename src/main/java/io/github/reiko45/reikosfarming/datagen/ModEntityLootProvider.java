@@ -295,6 +295,22 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         add(FishFarming.TROUT.get(), fish(FishFarming.RAW_TROUT.get()));
         // A crayfish drops a Raw Crayfish (cooked, if it died on fire), the catch a Fish Trap gives, and now and then bone meal.
         add(io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.ENTITY.get(), fish(io.github.reiko45.reikosfarming.traps.FishTraps.RAW_CRAYFISH.get()));
+        // A grown catfish is a big fish, and gives one or two fillets (more with Looting); a tilapia one, like a carp. A koi gives
+        // no meat, nobody eats their koi, only now and then a little bone meal. Fry drop nothing (in the entity).
+        add(io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.CATFISH.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.RAW_CATFISH.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.BONE_MEAL))
+                        .when(LootItemRandomChanceCondition.randomChance(0.05F))));
+        add(io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.TILAPIA.get(), fish(io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.RAW_TILAPIA.get()));
+        add(io.github.reiko45.reikosfarming.koi.KoiPonds.KOI.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.BONE_MEAL))
+                        .when(LootItemRandomChanceCondition.randomChance(0.05F))));
     }
 
     /** Up to {@code maxLeather} leather and venison in the given range, the venison cooked if it died on fire, more with Looting. */
@@ -356,7 +372,9 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.pony.Ponies.PONY.get(), io.github.reiko45.reikosfarming.ranch.RangeGame.MULE_DEER.get(),
                 io.github.reiko45.reikosfarming.ranch.RangeGame.PRONGHORN.get(),
                 io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.ENTITY.get(), io.github.reiko45.reikosfarming.swan.Swans.ENTITY.get(),
-                io.github.reiko45.reikosfarming.ratite.Rheas.RHEA.get(), io.github.reiko45.reikosfarming.alligator.Alligators.ENTITY.get());
+                io.github.reiko45.reikosfarming.ratite.Rheas.RHEA.get(), io.github.reiko45.reikosfarming.alligator.Alligators.ENTITY.get(),
+                io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.CATFISH.get(), io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.TILAPIA.get(),
+                io.github.reiko45.reikosfarming.koi.KoiPonds.KOI.get());
     }
 
     /** Up to {@code feathers} feathers, and one {@code meat} (cooked, if it died on fire). */

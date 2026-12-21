@@ -1,6 +1,8 @@
 {
   "values": [
     "reikosfarming:carp",
-    "reikosfarming:trout"
+    "reikosfarming:trout",
+    "reikosfarming:catfish",
+    "reikosfarming:tilapia"
   ]
 }

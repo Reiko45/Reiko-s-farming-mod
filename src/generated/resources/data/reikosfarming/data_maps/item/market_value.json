@@ -222,6 +222,9 @@
     "reikosfarming:jeans": {
       "price": 120
     },
+    "reikosfarming:koi_bucket": {
+      "price": 200
+    },
     "reikosfarming:llama_fiber": {
       "price": 10
     },

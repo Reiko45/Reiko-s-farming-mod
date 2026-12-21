@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_tilapia",
+  "spawners": {
+    "type": "reikosfarming:tilapia",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 4
+  }
+}
