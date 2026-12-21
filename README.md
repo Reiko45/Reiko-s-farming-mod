@@ -34,6 +34,11 @@ two). To move to a newer car mod, build it, copy `reikocars-<version>.jar` into 
 `reikocars_version` (and `reikocars_version_range`, the oldest version players may use) in
 `gradle.properties`.
 
+Players never run the game tests or the data generators, so `build` leaves their code (`gametest/`
+and `datagen/`) out of the jar, and fails if any code left in the jar uses it. The dev runs still
+have it. Data generators register themselves with `@EventBusSubscriber`, so the mod class doesn't
+name them.
+
 On Windows use `gradlew.bat` instead of `./gradlew`. In IntelliJ IDEA, open the folder as a
 Gradle project and the run configurations above appear automatically.
 
@@ -270,8 +275,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   baker/                      the Baker villager: job site, profession and offers
   bakeshop/                   Bread Shelves, the Bakery Counter and the villagers who buy from it
   market/                     the Market Stall: prices, market day and the villagers who come to buy
-  datagen/                    data generators (./gradlew runData)
-  gametest/                   in-game tests
+  datagen/                    data generators (./gradlew runData); left out of the mod's jar
+  gametest/                   in-game tests; left out of the mod's jar
 src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
 libs/                         Reiko's Car Mod and the two mods it needs, to build and test against
 src/main/resources/           textures, models, lang files, recipes, tags

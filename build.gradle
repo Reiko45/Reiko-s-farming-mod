@@ -116,6 +116,39 @@ sourceSets.main.resources {
     exclude '.cache/**'
 }
 
+// Players never run the game tests or the data generators, so their code is left out of the mod's jar (about 3 MB of it).
+// The dev runs (runGameTestServer, runData) load the compiled classes, not the jar, so they still have them.
+var devOnlyCode = ['io/github/reiko45/reikosfarming/gametest/', 'io/github/reiko45/reikosfarming/datagen/']
+tasks.named('jar', Jar).configure {
+    devOnlyCode.each { exclude "${it}**" }
+}
+
+// The code left in the jar must never use the left-out classes: it would crash for players while every dev run passes.
+// So `build` fails if a class in the jar names one of them. Listeners for data generation register themselves with
+// @EventBusSubscriber, so the mod class never names them.
+var checkJarCode = tasks.register('checkJarCode') {
+    var jarFile = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    var leftOut = devOnlyCode
+    inputs.file(jarFile)
+    doLast {
+        var using = []
+        new java.util.zip.ZipFile(jarFile.get().asFile).withCloseable { zip ->
+            zip.entries().each { entry ->
+                if (entry.name.endsWith('.class')) {
+                    var text = new String(zip.getInputStream(entry).readAllBytes(), 'ISO-8859-1')
+                    if (leftOut.any { text.contains(it) }) {
+                        using << entry.name
+                    }
+                }
+            }
+        }
+        if (using) {
+            throw new GradleException("These classes in the jar use game test or datagen code, which isn't in the jar: ${using}")
+        }
+    }
+}
+tasks.named('check').configure { dependsOn checkJarCode }
+
 // Sets up a dependency configuration called 'localRuntime'.
 // This configuration should be used instead of 'runtimeOnly' to declare
 // a dependency that will be present for runtime testing but that is

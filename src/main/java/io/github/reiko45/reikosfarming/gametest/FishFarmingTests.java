@@ -95,7 +95,15 @@ public final class FishFarmingTests {
         helper.spawn(FishFarming.CARP.get(), new BlockPos(1, 1, 1));
         helper.spawn(FishFarming.CARP.get(), new BlockPos(3, 1, 3));
 
-        Mob child = feeder.feedPond(helper.getLevel(), helper.getBounds());
+        // Now and then a pair of carp hatches a koi instead (KoiPondTests checks that), so that's turned off here.
+        double koiChance = Config.KOI_FROM_CARP_CHANCE.get();
+        Mob child;
+        try {
+            Config.KOI_FROM_CARP_CHANCE.set(0.0);
+            child = feeder.feedPond(helper.getLevel(), helper.getBounds());
+        } finally {
+            Config.KOI_FROM_CARP_CHANCE.set(koiChance);
+        }
         helper.assertTrue(child instanceof CarpEntity carp && carp.isFry(), "a pair of carp should hatch a carp fry, got " + child);
         helper.assertTrue(child.getBbWidth() < FishFarming.CARP.get().getWidth(), "a fry should be smaller than a grown carp");
         cleanUp(helper);
