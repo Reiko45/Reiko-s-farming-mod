@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "reikosfarming:block/crayfish_hide",
+      "y": 90
+    },
+    "axis=z": {
+      "model": "reikosfarming:block/crayfish_hide"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "minecraft:wooden_fences"
+    },
+    "L": [
+      {
+        "item": "minecraft:lantern"
+      },
+      {
+        "item": "minecraft:soul_lantern"
+      }
+    ],
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "SS",
+    "FL",
+    "F "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:pond_lamp"
+  }
+}

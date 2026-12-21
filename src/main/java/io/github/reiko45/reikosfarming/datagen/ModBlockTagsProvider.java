@@ -139,6 +139,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         BeefData.blocks(this::tag);
         OxMuskOxData.blocks(this::tag);
         ZebuSheepData.blocks(this::tag);
+        FrogCrayfishData.blocks(this::tag);
         AugerConveyorData.blocks(this::tag);
         BaleWrappingData.blocks(this::tag);
         VetData.blocks(this::tag);

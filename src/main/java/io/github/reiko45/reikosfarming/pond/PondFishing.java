@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.pond;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.crayfish.CrayfishEntity;
 import io.github.reiko45.reikosfarming.fishfarm.FarmFishEntity;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -19,6 +20,7 @@ import net.minecraft.stats.Stats;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -65,9 +67,9 @@ public final class PondFishing {
         return level.getEntitiesOfClass(Mob.class, area, PondFishing::isPondFish);
     }
 
-    /** Whether {@code fish} is a carp or trout fry, too young to breed or to be caught. */
+    /** Whether {@code fish} is a carp or trout fry (or a young crayfish), too young to breed or to be caught. */
     public static boolean isFry(Mob fish) {
-        return fish instanceof FarmFishEntity farmed && farmed.isFry();
+        return fish instanceof FarmFishEntity farmed ? farmed.isFry() : fish.isBaby();
     }
 
     /** The grown fish among {@code fish}: the ones that breed and can be caught. */
@@ -118,8 +120,9 @@ public final class PondFishing {
 
     /**
      * Hatches a new fish of {@code first}'s kind next to it, kept from despawning. A tropical fish
-     * takes its pattern and each of its two colours from one parent or the other, and carp and trout
-     * hatch as fry. Returns it, or null if it couldn't be made.
+     * takes its pattern and each of its two colours from one parent or the other, carp and trout
+     * hatch as fry, and a crayfish hatches young, in one parent's colour or the other's. Returns it,
+     * or null if it couldn't be made.
      */
     @Nullable
     public static Mob breed(ServerLevel level, Mob first, Mob second) {
@@ -137,6 +140,10 @@ public final class PondFishing {
         }
         if (child instanceof FarmFishEntity fry) {
             fry.setFry(true);
+        }
+        if (child instanceof CrayfishEntity young && first instanceof CrayfishEntity mother && second instanceof CrayfishEntity father) {
+            young.setAge(AgeableMob.BABY_START_AGE);
+            young.inheritVariant(mother, father, level.random);
         }
         child.setPersistenceRequired();
         level.addFreshEntityWithPassengers(child);

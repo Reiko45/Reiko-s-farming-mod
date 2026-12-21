@@ -456,6 +456,9 @@ public final class AlmanacBook {
         // their Roquefort joins.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.beef_cattle")) + 1, Component.translatable(KEY + "tools.zebu_cattle"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.soft_cheeses")) + 1, Component.translatable(KEY + "tools.dairy_sheep"));
+        // Crayfish ponds right after the Fish Trap, which catches crayfish, and frog ponds after them.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_trap")) + 1, Component.translatable(KEY + "tools.frog_ponds"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_trap")) + 1, Component.translatable(KEY + "tools.crayfish_ponds"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
