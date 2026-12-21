@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T02:49:15.879370573	Tags for minecraft:entity_type mod id reikosfarming
+// 1.21.1	2026-12-21T04:58:42.967007992	Tags for minecraft:entity_type mod id reikosfarming
 b76a0dab3555b0623cdc0d7e0595210e419d0518 data/minecraft/tags/entity_type/aquatic.json
 780737d3d152fe369b8a2d77163152e05ad4703d data/minecraft/tags/entity_type/axolotl_hunt_targets.json
 4331d1b7c0728a2e44b79b034b6bc5c473171ed2 data/minecraft/tags/entity_type/can_breathe_under_water.json
@@ -25,6 +25,7 @@ f4a1a1b7238d9094eed269d1557d8ff7d41935fc data/reikosfarming/tags/entity_type/fle
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/entity_type/guinea_fowl_ignore.json
 67bcf5fb6e4f49e249b752ab733407c9f62f1c47 data/reikosfarming/tags/entity_type/guinea_fowl_intruders.json
 6e96a4a3ce4ac5b760128d8e0c6815b320d83f81 data/reikosfarming/tags/entity_type/harness_animals.json
+6f9c357f8908fed3f4c7d515e49eda815beeaac0 data/reikosfarming/tags/entity_type/hedgehog_threats.json
 9550bf0e74b36d603cf7613957130706ea64e1d9 data/reikosfarming/tags/entity_type/hide_animals.json
 17e9486de50af9a445749c34a9b98523dd24fdcb data/reikosfarming/tags/entity_type/leaps_fences.json
 a70ff6aed71460d3d1e2c5b0783e37d83d4412ce data/reikosfarming/tags/entity_type/makes_manure.json
@@ -44,5 +45,5 @@ d18033cd2322697564e690f520a8728844bc58cf data/reikosfarming/tags/entity_type/sal
 6fd0d49783f4b5ea2362c1ab12f404e430115e8e data/reikosfarming/tags/entity_type/sty_pigs.json
 1fdc5dfd46017a8548444840c1979c204876aeb5 data/reikosfarming/tags/entity_type/takes_loads.json
 bca816f47b0215f249f6f45558a6342718a5c044 data/reikosfarming/tags/entity_type/wagon_pullers.json
-25d7a92c249d7f17e76b64aede8aedab2e444ba4 data/reikosfarming/tags/entity_type/wicker_carrier_animals.json
+0887c70469f902c1403120b877301bce6b1dd9fb data/reikosfarming/tags/entity_type/wicker_carrier_animals.json
 fec93cedb7357bd32609bff1c234608e11e1eeb3 data/reikosfarming/tags/entity_type/young_pond_birds.json

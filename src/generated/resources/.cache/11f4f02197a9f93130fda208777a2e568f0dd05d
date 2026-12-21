@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T02:49:15.886303507	Tags for minecraft:worldgen/biome mod id reikosfarming
+// 1.21.1	2026-12-21T04:58:42.980404427	Tags for minecraft:worldgen/biome mod id reikosfarming
 be64e3aba8c1911b84377956aefb659613be4f6b data/reikosfarming/tags/worldgen/biome/acidic_soil_biomes.json
 5b9802adc739b1848a48ad480d17f9d7104579a9 data/reikosfarming/tags/worldgen/biome/alkaline_soil_biomes.json
 b98e0629f3453eda3cd9e50acdbe6a2577d6c170 data/reikosfarming/tags/worldgen/biome/cold_seas.json
@@ -45,6 +45,7 @@ ffc28d20587312cc9d128740ef6efcfbd2c0e109 data/reikosfarming/tags/worldgen/biome/
 11bdfa4d6093458573d0483a5294670b6a66910b data/reikosfarming/tags/worldgen/biome/spawns_geese.json
 562853abe345ceeddc3931331c8cdb3aa0fbe085 data/reikosfarming/tags/worldgen/biome/spawns_guinea_fowl.json
 16dfca77d41410ad3960e69224e12ad440179896 data/reikosfarming/tags/worldgen/biome/spawns_guinea_pigs.json
+7a1859e5a5dbdbb286a1e0acff9c89a64e03d1bb data/reikosfarming/tags/worldgen/biome/spawns_hedgehogs.json
 6c39937729019e8dbb943864b6593cd9f336902f data/reikosfarming/tags/worldgen/biome/spawns_mini_animals.json
 9700c3fb22f8eee8aba381d75def0fa09b09ce4c data/reikosfarming/tags/worldgen/biome/spawns_moose.json
 9504052f997648c0b232977967c2baf30a58917f data/reikosfarming/tags/worldgen/biome/spawns_mule_deer.json

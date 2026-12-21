@@ -247,6 +247,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         add(io.github.reiko45.reikosfarming.muskox.MuskOxen.ENTITY.get(), hideAndBeef(0.0F, 2.0F, 1.0F, 3.0F));
         // A guinea pig is a pet and drops nothing; a capybara now and then its leather (a Raw Hide: see Tanning).
         add(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.ENTITY.get(), LootTable.lootTable());
+        // Nor does a hedgehog: it's the garden's friend, not a farm animal.
+        add(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.ENTITY.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.capybara.Capybaras.ENTITY.get(), LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
                         .add(LootItem.lootTableItem(Items.LEATHER)
@@ -356,7 +358,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.pony.Ponies.PONY.get(), io.github.reiko45.reikosfarming.ranch.RangeGame.MULE_DEER.get(),
                 io.github.reiko45.reikosfarming.ranch.RangeGame.PRONGHORN.get(),
                 io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.ENTITY.get(), io.github.reiko45.reikosfarming.swan.Swans.ENTITY.get(),
-                io.github.reiko45.reikosfarming.ratite.Rheas.RHEA.get(), io.github.reiko45.reikosfarming.alligator.Alligators.ENTITY.get());
+                io.github.reiko45.reikosfarming.ratite.Rheas.RHEA.get(), io.github.reiko45.reikosfarming.alligator.Alligators.ENTITY.get(),
+                io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.ENTITY.get());
     }
 
     /** Up to {@code feathers} feathers, and one {@code meat} (cooked, if it died on fire). */

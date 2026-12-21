@@ -1,0 +1,189 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            1.0,
+            4.0,
+            15.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            4.0,
+            8.0,
+            16.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        1,
+        0,
+        4
+      ],
+      "to": [
+        15,
+        8,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#roof_side",
+          "uv": [
+            0.0,
+            3.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#roof_side",
+          "uv": [
+            3.0,
+            6.0,
+            16.0,
+            8.0
+          ]
+        },
+        "north": {
+          "texture": "#roof_side"
+        },
+        "south": {
+          "texture": "#roof_side"
+        },
+        "up": {
+          "texture": "#roof"
+        },
+        "west": {
+          "texture": "#roof_side"
+        }
+      },
+      "from": [
+        0,
+        8,
+        3
+      ],
+      "to": [
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#roof_side",
+          "uv": [
+            2.0,
+            5.0,
+            14.0,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#roof_side",
+          "uv": [
+            5.0,
+            5.0,
+            15.0,
+            6.0
+          ]
+        },
+        "north": {
+          "texture": "#roof_side"
+        },
+        "south": {
+          "texture": "#roof_side"
+        },
+        "up": {
+          "texture": "#roof"
+        },
+        "west": {
+          "texture": "#roof_side"
+        }
+      },
+      "from": [
+        2,
+        10,
+        5
+      ],
+      "to": [
+        14,
+        11,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            5.0,
+            0.0,
+            11.0,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            11.0,
+            4.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#tunnel"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        5,
+        0,
+        0
+      ],
+      "to": [
+        11,
+        5,
+        4
+      ]
+    }
+  ],
+  "textures": {
+    "front": "reikosfarming:block/hedgehog_house_front",
+    "particle": "minecraft:block/spruce_planks",
+    "roof": "reikosfarming:block/hedgehog_house_roof",
+    "roof_side": "reikosfarming:block/hedgehog_house_roof_side",
+    "tunnel": "reikosfarming:block/hedgehog_house_tunnel",
+    "wood": "minecraft:block/spruce_planks"
+  }
+}

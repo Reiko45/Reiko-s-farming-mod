@@ -1185,6 +1185,11 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.alligator.Alligators.LEATHER_GOODS);
         // The Border Collie's and Corgi's spawn eggs right after the Farm Dog's.
         items.addAll(items.indexOf(FarmDogs.SPAWN_EGG) + 1, io.github.reiko45.reikosfarming.dog.HerdingDogs.SPAWN_EGGS);
+        // The hedgehog's spawn egg right after the barn owl's, the other night hunter, and the Hedgehog House right after the Owl Box.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.owl.BarnOwls.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_BOX_ITEM) + 1,
+                io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.BLOCK_ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1413,6 +1418,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.ratite.Rheas.register(modEventBus);
         io.github.reiko45.reikosfarming.alligator.Alligators.register(modEventBus);
         io.github.reiko45.reikosfarming.dog.HerdingDogs.register(modEventBus);
+        io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

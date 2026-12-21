@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "bedded=false,facing=east,occupied=false": {
+      "model": "reikosfarming:block/hedgehog_house",
+      "y": 90
+    },
+    "bedded=false,facing=east,occupied=true": {
+      "model": "reikosfarming:block/hedgehog_house_occupied",
+      "y": 90
+    },
+    "bedded=false,facing=north,occupied=false": {
+      "model": "reikosfarming:block/hedgehog_house"
+    },
+    "bedded=false,facing=north,occupied=true": {
+      "model": "reikosfarming:block/hedgehog_house_occupied"
+    },
+    "bedded=false,facing=south,occupied=false": {
+      "model": "reikosfarming:block/hedgehog_house",
+      "y": 180
+    },
+    "bedded=false,facing=south,occupied=true": {
+      "model": "reikosfarming:block/hedgehog_house_occupied",
+      "y": 180
+    },
+    "bedded=false,facing=west,occupied=false": {
+      "model": "reikosfarming:block/hedgehog_house",
+      "y": 270
+    },
+    "bedded=false,facing=west,occupied=true": {
+      "model": "reikosfarming:block/hedgehog_house_occupied",
+      "y": 270
+    },
+    "bedded=true,facing=east,occupied=false": {
+      "model": "reikosfarming:block/hedgehog_house_bedded",
+      "y": 90
+    },
+    "bedded=true,facing=east,occupied=true": {
+      "model": "reikosfarming:block/hedgehog_house_occupied",
+      "y": 90
+    },
+    "bedded=true,facing=north,occupied=false": {
+      "model": "reikosfarming:block/hedgehog_house_bedded"
+    },
+    "bedded=true,facing=north,occupied=true": {
+      "model": "reikosfarming:block/hedgehog_house_occupied"
+    },
+    "bedded=true,facing=south,occupied=false": {
+      "model": "reikosfarming:block/hedgehog_house_bedded",
+      "y": 180
+    },
+    "bedded=true,facing=south,occupied=true": {
+      "model": "reikosfarming:block/hedgehog_house_occupied",
+      "y": 180
+    },
+    "bedded=true,facing=west,occupied=false": {
+      "model": "reikosfarming:block/hedgehog_house_bedded",
+      "y": 270
+    },
+    "bedded=true,facing=west,occupied=true": {
+      "model": "reikosfarming:block/hedgehog_house_occupied",
+      "y": 270
+    }
+  }
+}
