@@ -370,8 +370,10 @@ public final class Songbirds {
             if (!level.getFluidState(spot).isEmpty()) {
                 continue;
             }
+            // All of them have to fit: the second of a pair is a little way over, maybe beside something the first isn't.
+            int count = pair ? 2 : 1;
             List<SongbirdEntity> came = new ArrayList<>();
-            for (int i = 0; i < (pair ? 2 : 1); i++) {
+            for (int i = 0; i < count; i++) {
                 SongbirdEntity bird = typeOf(species).create(level);
                 if (bird == null) {
                     break;
@@ -381,17 +383,22 @@ public final class Songbirds {
                     bird.discard();
                     break;
                 }
+                came.add(bird);
+            }
+            if (came.size() < count) {
+                came.forEach(SongbirdEntity::discard);
+                continue;
+            }
+            for (int i = 0; i < count; i++) {
+                SongbirdEntity bird = came.get(i);
                 bird.finalizeSpawn(level, level.getCurrentDifficultyAt(spot), MobSpawnType.EVENT, null);
                 if (pair) {
                     bird.setFemale(i == 1); // a red male and his brown mate
                 }
                 level.addFreshEntity(bird);
                 feeder.takeIn(bird);
-                came.add(bird);
             }
-            if (!came.isEmpty()) {
-                return came;
-            }
+            return came;
         }
         return List.of();
     }
