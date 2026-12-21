@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_squirrels",
+  "spawners": {
+    "type": "reikosfarming:squirrel",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 5
+  }
+}

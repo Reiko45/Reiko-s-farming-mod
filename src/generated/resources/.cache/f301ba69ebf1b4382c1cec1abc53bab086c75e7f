@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T14:50:43.820122581	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-21T22:26:39.989356126	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -249,7 +249,8 @@ cb8a898bd415e8d36d7fd82e9e404f9d08b9e6d0 data/c/tags/item/milk/soymilk.json
 c533f31ceec05e6ce9525b1822b79e511458d719 data/c/tags/item/mushrooms/truffle.json
 8aae491f100e80e97e1f548daa5bcac41f489248 data/c/tags/item/nutbutters.json
 f0c649953ae8f8159796554fdbf0e0a8fc6fee40 data/c/tags/item/nutbutters/peanutbutter.json
-f2a9713edb72a52800ba4aab9dc734f05add1739 data/c/tags/item/nuts.json
+c38fd2d1f75d5ff3e59bb0f200818811807b2ca4 data/c/tags/item/nuts.json
+542f4ea40f0e275b3fb43d8794b3d9c6447026db data/c/tags/item/nuts/acorn.json
 4beef5404ae4c6929ca922fa92e151ecf700e157 data/c/tags/item/nuts/peanut.json
 8f5c5a034d990835d771c63b0ceb4cba8bf08ca5 data/c/tags/item/nuts/sunflowerseeds.json
 1b8b65f0e8b01d312bf450349bdb29476062f146 data/c/tags/item/paper_plants.json
@@ -418,6 +419,8 @@ e8db6c0282338a5d3b1f938fd54d71380ff264aa data/reikosfarming/tags/item/baking_swe
 68894731e441e14844afc352796a85d16271dab2 data/reikosfarming/tags/item/baled_crops.json
 e076b28149d29ee5d700b92c22c38385a7b1d7f1 data/reikosfarming/tags/item/bandages.json
 10a526c5258f3ae263eb0ad00893c35fa47d6d09 data/reikosfarming/tags/item/barkeep_buys.json
+3484c0548504292db1227b1c1bff178e7e657243 data/reikosfarming/tags/item/beaver_food.json
+cc22f1454c763ab242496ef32e401b0e76b5255b data/reikosfarming/tags/item/beaver_timber.json
 b6ed877b67c1d1e61add7e1818b1881b2597fc39 data/reikosfarming/tags/item/beers.json
 adf6f902cacef6600f02ba5e6fb96ad3d72da614 data/reikosfarming/tags/item/bison_food.json
 af663f1e5e6cb304df8b58613d7df27d07e5d7b1 data/reikosfarming/tags/item/black_malts.json
@@ -616,6 +619,7 @@ f20567cef34bcd32fe65f6dee4aa00075a497f50 data/reikosfarming/tags/item/oil_crops.
 8bde6259989f2dcc42edc89ab5433183a1483fed data/reikosfarming/tags/item/oil_seeds.json
 31a414a9f088ba8abb92338acfe7682e4ec81cec data/reikosfarming/tags/item/opossum_food.json
 cc2721f1907b7b03e1bcb7bf16c9a917eb239186 data/reikosfarming/tags/item/opossum_scavenges.json
+e8dce0967ef729f8c52e4399bc758fd9c596bcb2 data/reikosfarming/tags/item/otter_food.json
 d89cdbfa980493234de7ea57569dd2d55ebd8be1 data/reikosfarming/tags/item/own_flour_grains.json
 04346ff78e5919b94c527de4177239c2e0be5212 data/reikosfarming/tags/item/ox_food.json
 ef60ae3cba8c6b42f16546d0db86737bef2e8b8b data/reikosfarming/tags/item/paella_meats.json
@@ -715,6 +719,7 @@ e8db6c0282338a5d3b1f938fd54d71380ff264aa data/reikosfarming/tags/item/sparkling_
 9989b40cb52f0512f0132ee5fda12dbd3c8ac136 data/reikosfarming/tags/item/spirits.json
 d863fc24f418641ea6794646c80c9e54a1c33f85 data/reikosfarming/tags/item/splints.json
 89b94209d70d798a24625e85c044fc819d52c024 data/reikosfarming/tags/item/spreads.json
+d80c43d5b37d2e4a118cadc648d843524635b14e data/reikosfarming/tags/item/squirrel_food.json
 61ccfc873a326596a8782768606c27440a61671d data/reikosfarming/tags/item/starter_food.json
 53dc07e29756f2410d953b49f1193542770762fe data/reikosfarming/tags/item/steaming_rice.json
 62ff7a6a03eaf07449cecb89548b84d6ebc6f1d1 data/reikosfarming/tags/item/straw_grains.json

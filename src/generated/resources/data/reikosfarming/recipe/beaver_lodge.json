@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "M": {
+      "item": "minecraft:mud"
+    },
+    "T": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "TMT",
+    "MLM",
+    "LML"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:beaver_lodge"
+  }
+}

@@ -186,5 +186,11 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
         add("frog_legs", new net.neoforged.neoforge.common.loot.AddTableLootModifier(new LootItemCondition[] {
                 LootTableIdCondition.builder(net.minecraft.world.entity.EntityType.FROG.getDefaultLootTable().location()).build()},
                 io.github.reiko45.reikosfarming.frog.FrogPonds.FROG_LEGS));
+        // Now and then an acorn from oak and dark oak leaves, broken or fallen as they decay.
+        add("acorns_from_leaves", new net.neoforged.neoforge.common.loot.AddTableLootModifier(new LootItemCondition[] {
+                AnyOfCondition.anyOf(
+                        LootTableIdCondition.builder(Blocks.OAK_LEAVES.getLootTable().location()),
+                        LootTableIdCondition.builder(Blocks.DARK_OAK_LEAVES.getLootTable().location())).build()},
+                io.github.reiko45.reikosfarming.squirrel.Squirrels.ACORNS_FROM_LEAVES));
     }
 }

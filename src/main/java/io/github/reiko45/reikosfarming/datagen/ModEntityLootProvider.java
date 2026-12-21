@@ -260,6 +260,10 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         add(io.github.reiko45.reikosfarming.critter.NightCritters.RACCOON.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.critter.NightCritters.SKUNK.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUM.get(), LootTable.lootTable());
+        // Nor do the wild neighbours: squirrels, beavers and otters are there to watch, not to hunt.
+        add(io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.beaver.Beavers.ENTITY.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.otter.Otters.ENTITY.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.capybara.Capybaras.ENTITY.get(), LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
                         .add(LootItem.lootTableItem(Items.LEATHER)
@@ -390,6 +394,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.ENTITY.get(),
                 io.github.reiko45.reikosfarming.critter.NightCritters.RACCOON.get(), io.github.reiko45.reikosfarming.critter.NightCritters.SKUNK.get(),
                 io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUM.get(),
+                io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), io.github.reiko45.reikosfarming.beaver.Beavers.ENTITY.get(),
+                io.github.reiko45.reikosfarming.otter.Otters.ENTITY.get(),
                 io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.CATFISH.get(), io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.TILAPIA.get(),
                 io.github.reiko45.reikosfarming.koi.KoiPonds.KOI.get());
     }

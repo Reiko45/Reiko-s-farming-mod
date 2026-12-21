@@ -176,6 +176,15 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Opossums in the woods, swamps and on the plains: a weight of 3, one or two at a time. */
     public static final ResourceKey<BiomeModifier> OPOSSUM_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("opossum_spawns"));
+    /** Squirrels in the broadleaf and pine woods: a weight of 5, one to three at a time. */
+    public static final ResourceKey<BiomeModifier> SQUIRREL_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("squirrel_spawns"));
+    /** Beavers along rivers and in swamps: a weight of 2, in pairs. */
+    public static final ResourceKey<BiomeModifier> BEAVER_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("beaver_spawns"));
+    /** River otters along rivers and in swamps: a weight of 3, one or two at a time. */
+    public static final ResourceKey<BiomeModifier> OTTER_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("otter_spawns"));
     /** Ponies in meadows and on windswept hills: a weight of 3, in bands of two to four. */
     public static final ResourceKey<BiomeModifier> PONY_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("pony_spawns"));
@@ -461,6 +470,15 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(OPOSSUM_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUMS_SPAWN_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUM.get(), 3, 1, 2)));
+                context.register(SQUIRREL_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), 5, 1, 3)));
+                context.register(BEAVER_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.beaver.Beavers.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.beaver.Beavers.ENTITY.get(), 2, 2, 2)));
+                context.register(OTTER_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.otter.Otters.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.otter.Otters.ENTITY.get(), 3, 1, 2)));
                 context.register(PONY_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.pony.Ponies.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.pony.Ponies.PONY.get(), 3, 2, 4)));

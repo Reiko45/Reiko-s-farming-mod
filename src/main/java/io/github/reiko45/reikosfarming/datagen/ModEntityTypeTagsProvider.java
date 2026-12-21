@@ -96,6 +96,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         BatSwallowData.entities(this::tag);
         HedgehogData.entities(this::tag);
         NightCritterData.entities(this::tag);
+        SquirrelBeaverOtterData.entities(this::tag);
         HerdingDogData.entities(this::tag);
         // The animals that pull a Farm Wagon: ones a player can ride and steer.
         tag(FarmWagons.PULLERS).add(
