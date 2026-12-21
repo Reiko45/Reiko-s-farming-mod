@@ -29,6 +29,9 @@ import net.minecraft.util.Mth;
 public class BarnSwallowModel extends HierarchicalModel<BarnSwallowEntity> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("barn_swallow"), "main");
 
+    /** How far a perched swallow's body tips up from level, in radians. */
+    private static final float PERCH_TILT = 0.45F;
+
     private final ModelPart root;
     private final ModelPart body;
     private final ModelPart head;
@@ -90,6 +93,9 @@ public class BarnSwallowModel extends HierarchicalModel<BarnSwallowEntity> {
     @Override
     public void setupAnim(BarnSwallowEntity swallow, float limbSwing, float limbSwingAmount, float wingBeat, float netHeadYaw, float headPitch) {
         root.getAllParts().forEach(ModelPart::resetPose);
+        // (Resetting the pose leaves visibility alone, and the model is shared: show the legs again after a flier hid them.)
+        rightLeg.visible = true;
+        leftLeg.visible = true;
         head.yRot = netHeadYaw * Mth.DEG_TO_RAD;
         head.xRot = headPitch * Mth.DEG_TO_RAD * 0.5F;
         float tailLength = swallow.isYoungLooking() ? 0.55F : 1.0F;
@@ -108,23 +114,32 @@ public class BarnSwallowModel extends HierarchicalModel<BarnSwallowEntity> {
             leftLeg.visible = false;
             return;
         }
-        // Perched: sitting a little upright, wings folded along its sides with the tips crossing over the tail, which
-        // hangs a little.
-        body.xRot = -0.2F;
-        head.y -= 0.4F;
-        rightWing.xRot = 1.42F;
-        leftWing.xRot = 1.42F;
+        // Perched: sitting upright, its breast lifted and its tail dipped, the long wings folded along its sides with their
+        // tips crossing down over the tail; everything is set where the tilted body puts it.
+        body.xRot = -PERCH_TILT;
+        head.y = 18.6F;
+        head.z = -2.6F;
+        rightWing.xRot = 1.42F - PERCH_TILT;
+        leftWing.xRot = 1.42F - PERCH_TILT;
         rightWing.zRot = 0.06F;
         leftWing.zRot = -0.06F;
-        rightWing.y += 0.3F;
-        leftWing.y += 0.3F;
-        tail.y += 0.6F;
-        tail.xRot = 0.25F;
-        rightStreamer.y += 0.6F;
-        leftStreamer.y += 0.6F;
-        rightStreamer.xRot = 0.25F;
-        leftStreamer.xRot = 0.25F;
+        rightWing.y = 18.7F;
+        leftWing.y = 18.7F;
+        rightWing.z = -0.25F;
+        leftWing.z = -0.25F;
+        tail.y = 21.2F;
+        tail.xRot = 0.6F;
+        rightStreamer.y = 21.15F;
+        leftStreamer.y = 21.15F;
+        rightStreamer.z = 3.2F;
+        leftStreamer.z = 3.2F;
+        rightStreamer.xRot = 0.5F;
+        leftStreamer.xRot = 0.5F;
         rightStreamer.yRot = -0.12F;
         leftStreamer.yRot = 0.12F;
+        rightLeg.y = 21.85F;
+        leftLeg.y = 21.85F;
+        rightLeg.z = -0.65F;
+        leftLeg.z = -0.65F;
     }
 }

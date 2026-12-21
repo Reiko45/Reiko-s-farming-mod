@@ -108,6 +108,8 @@ final class BatSwallowData extends RecipeProvider {
                 items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
             }
             items.basicItem(BatHouses.BAT_GUANO.get());
+            // The nest is too small to make out as a block in a slot: it has its own picture.
+            items.basicItem(BarnSwallows.SWALLOW_NEST_ITEM.get());
         }
 
         /** A box with each face cut from its texture where it lies in the block. */
@@ -198,7 +200,6 @@ final class BatSwallowData extends RecipeProvider {
                         .rotationY(((int) state.getValue(SwallowNestBlock.FACING).toYRot() + 180) % 360)
                         .build();
             });
-            provider.simpleBlockItem(BarnSwallows.SWALLOW_NEST.get(), models.get(""));
         }
 
         private BlockModelBuilder nestModel(String shown) {
@@ -211,31 +212,31 @@ final class BatSwallowData extends RecipeProvider {
             // The cup, narrow at its foot and widening to the rim, its floor lined.
             box(model, 6, 7, 13, 10, 8, 16, "#mud");
             box(model, 5, 8, 11.5F, 11, 9, 16, "#mud");
-            model.element().from(4.5F, 9, 10.5F).to(11.5F, 10, 16).allFaces((side, face) -> {
+            model.element().from(4.5F, 9, 10.5F).to(11.5F, 10.75F, 16).allFaces((side, face) -> {
                 switch (side) {
                     case UP -> face.texture("#lining").uvs(4.5F, 10.5F, 11.5F, 16);
                     case DOWN -> face.texture("#mud").uvs(4.5F, 10.5F, 11.5F, 16);
-                    case NORTH, SOUTH -> face.texture("#mud").uvs(4.5F, 6, 11.5F, 7);
-                    default -> face.texture("#mud").uvs(10.5F, 6, 16, 7);
+                    case NORTH, SOUTH -> face.texture("#mud").uvs(4.5F, 5.25F, 11.5F, 7);
+                    default -> face.texture("#mud").uvs(10.5F, 5.25F, 16, 7);
                 }
             }).end();
-            // Its rim: a front wall and two side walls, each with its inside face lined where it shows.
-            box(model, 4, 10, 10, 12, 13, 11.5F, "#mud");
+            // Its rim: two side walls, and a lower wall at the front, so the eggs show over it from above.
+            box(model, 4, 10, 10, 12, 12, 11.5F, "#mud");
             box(model, 4, 10, 11.5F, 5.5F, 13, 16, "#mud");
             box(model, 10.5F, 10, 11.5F, 12, 13, 16, "#mud");
             switch (shown) {
                 case "eggs" -> {
-                    // Four white eggs speckled red-brown.
-                    patch(model, 6, 10, 12.5F, 7.25F, 10.75F, 14, "#birds", 0, 0, 4, 4);
-                    patch(model, 8.25F, 10, 12, 9.5F, 10.75F, 13.5F, "#birds", 0, 0, 4, 4);
-                    patch(model, 7, 10, 14.25F, 8.25F, 10.75F, 15.75F, "#birds", 0, 0, 4, 4);
-                    patch(model, 9, 10, 14, 10.25F, 10.75F, 15.5F, "#birds", 0, 0, 4, 4);
+                    // Four white eggs speckled red-brown, nestled in the lining.
+                    patch(model, 5.9F, 10.5F, 12.2F, 7.4F, 11.6F, 14, "#birds", 0, 0, 4, 4);
+                    patch(model, 8.3F, 10.5F, 11.9F, 9.8F, 11.6F, 13.7F, "#birds", 0, 0, 4, 4);
+                    patch(model, 6.9F, 10.5F, 14.2F, 8.4F, 11.6F, 16, "#birds", 0, 0, 4, 4);
+                    patch(model, 8.9F, 10.5F, 14.1F, 10.4F, 11.6F, 15.9F, "#birds", 0, 0, 4, 4);
                 }
                 case "chicks" -> {
                     // Three downy grey heads stretched up over the rim, their yellow gapes wide.
-                    chick(model, 5.75F, 12.5F);
-                    chick(model, 8, 11.75F);
-                    chick(model, 10.25F, 12.75F);
+                    chick(model, 6.4F, 13);
+                    chick(model, 8, 12.6F);
+                    chick(model, 9.6F, 13.4F);
                 }
                 case "bird" -> {
                     // A swallow sitting low in the cup: her glossy blue back and crown, rusty face to the front, and the forks
@@ -254,8 +255,8 @@ final class BatSwallowData extends RecipeProvider {
         }
 
         private static void chick(BlockModelBuilder model, float x, float z) {
-            patch(model, x - 1, 10, z - 1, x + 1, 12.5F, z + 1, "#birds", 0, 4, 4, 8);
-            patch(model, x - 0.75F, 11.75F, z - 1.75F, x + 0.75F, 12.25F, z - 1, "#birds", 4, 4, 8, 8);
+            patch(model, x - 0.8F, 10, z - 0.8F, x + 0.8F, 14, z + 0.8F, "#birds", 0, 4, 4, 8);
+            patch(model, x - 0.6F, 13, z - 1.5F, x + 0.6F, 13.75F, z - 0.8F, "#birds", 4, 4, 8, 8);
         }
     }
 }
