@@ -9,6 +9,7 @@ import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import io.github.reiko45.reikosfarming.dog.FarmDogs;
+import io.github.reiko45.reikosfarming.dog.HerdingDogs;
 import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import java.util.stream.Stream;
 import net.minecraft.core.HolderLookup;
@@ -40,6 +41,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F))))));
         // A Farm Dog drops nothing, as wolves don't.
         add(FarmDogs.ENTITY.get(), LootTable.lootTable());
+        add(HerdingDogs.BORDER_COLLIE.get(), LootTable.lootTable());
+        add(HerdingDogs.CORGI.get(), LootTable.lootTable());
         // A duck drops a feather or two, and its meat (roasted, if it died on fire).
         add(Ducks.ENTITY.get(), LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
@@ -307,7 +310,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
 
     @Override
     protected Stream<EntityType<?>> getKnownEntityTypes() {
-        return Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), Ducks.ENTITY.get(), Turkeys.ENTITY.get(), Mice.ENTITY.get(),
+        return Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
+                Ducks.ENTITY.get(), Turkeys.ENTITY.get(), Mice.ENTITY.get(),
                 io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get(), io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get(),
                 FishFarming.CARP.get(), FishFarming.TROUT.get(), io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.ENTITY.get(),
                 io.github.reiko45.reikosfarming.ratite.Ratites.OSTRICH.get(), io.github.reiko45.reikosfarming.ratite.Ratites.EMU.get(),
