@@ -222,6 +222,14 @@ src/main/java/io/github/reiko45/reikosfarming/
   hedgehog/                   hedgehogs that sleep by day, roll up when threatened and eat the pests off crops at night
                               (HedgehogEntity.java, HedgehogForageGoal.java), and the Hedgehog House they live in
                               (HedgehogHouseBlockEntity.java; client/HedgehogModel.java, HedgehogRenderer.java)
+  squirrel/                   squirrels that bury nuts and forget them (SquirrelEntity.java), the nut caches that come up
+                              as saplings (NutCaches.java), acorns and the Squirrel Feeder (client/SquirrelModel.java,
+                              SquirrelRenderer.java)
+  beaver/                     beavers that fell trees and dam the water round their lodge (BeaverEntity.java,
+                              BeaverLodgeBlockEntity.java), the pond planning (BeaverPonds.java), Beaver Dams and
+                              Gnawed Stumps (client/BeaverModel.java, BeaverRenderer.java)
+  otter/                      river otters that fish, dive and play (OtterEntity.java), and the Otter Holt larder
+                              (OtterHoltBlockEntity.java; client/OtterModel.java, OtterRenderer.java)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -3696,6 +3704,90 @@ The garden's night shift: small, shy and prickly, they eat the slugs and beetles
   Litters are two or three hoglets, three or four when a parent has a bedded house, and the hoglets
   sleep in their mother's house until they're grown and leave to find their own. A Wicker Carrier
   carries one home to the garden. Hedgehogs drop nothing.
+
+### Squirrels and the Squirrel Feeder
+
+Busy, bushy-tailed tree folk who bury nuts all over, forget most of them, and so plant the woods.
+
+- Squirrels live wild in the woods (`reikosfarming:spawns_squirrels`): grey ones and the bigger, rusty fox
+  squirrels in the broadleaf woods, now and then a black one, and small red squirrels with ear tufts in the
+  pine and spruce (`reikosfarming:red_squirrel_biomes`). A dog, cat, fox, wolf or ferret
+  (`reikosfarming:squirrel_threats`), or a player sprinting or striding up to one without a nut in hand,
+  sends it chattering up the nearest trunk. Crouch, or walk up with a nut in hand, and it lets you come close.
+- **Acorns** now drop from oak and dark oak leaves (4% of the time). Press one into the top of soil to plant
+  an oak sapling; it composts, and it counts as a nut (`c:nuts/acorn`).
+- **They bury what they can't eat.** A squirrel picks up the acorns and nuts it finds lying about
+  (`reikosfarming:squirrel_food`, which takes in `c:nuts`, so HarvestCraft's nuts too). A hungry one sits up
+  and nibbles it; otherwise it carries it off and buries it in the soil within `squirrelCacheRadius` (8)
+  blocks. Later, hungry, it digs some of its caches up again. Break the ground where one dug and you may find
+  the nut.
+- **The forgotten ones come up as trees.** A cache left for `squirrelSproutDays` (2) days comes up as its
+  nut's sapling `squirrelSproutChance` (0.35) of the time, otherwise it rots. Which sapling is the data map
+  `reikosfarming:sprouts_into`: an acorn an oak, and with HarvestCraft Trees its acorns, almonds, cashews,
+  chestnuts, hazelnuts, pecans, pine nuts, pistachios and walnuts their own trees.
+- **Squirrel Feeder** (three wooden slabs over planks, a nut and planks, then three planks): right-click it
+  with acorns or nuts to fill it (hoppers can too), or crouch with an empty hand to take them back.
+  Squirrels take from it and bury the nuts round about, so a feeder stocked with one tree's nuts plants a
+  wood of that tree. Right-click it to see how many nuts are left, how many the squirrels have taken and how
+  many have come up as saplings. A stocked feeder near a player draws in a wild squirrel now and then by day
+  where there are trees about (`squirrelArrivalChance`, 0.15 a minute; not once four are round it).
+- They breed on nuts and acorns, and a kit takes after one parent (a grey pair now and then has a black
+  kit). A Wicker Carrier carries one home to the feeder. Squirrels drop nothing.
+
+### Beavers, dams and new ponds
+
+The builders of the riverbank: they fell trees, dam the water, and make ponds and wetlands where there
+were none.
+
+- Beavers live wild in families along rivers and in swamps (`reikosfarming:spawns_beavers`): mostly
+  brown, dark ones more often in the cold, and one in forty pale. They're out from dusk till dawn and sleep the day away inside their lodge,
+  out of the world. A wolf, polar bear, dog or alligator (`reikosfarming:beaver_threats`) makes one slap its
+  tail on the water and dive.
+- **Beaver Lodge** (stick, mud, stick over mud, a log, mud, over log, mud, log): a two-block mound of sticks
+  and mud. Set it in still water at the surface. A homeless wild pair builds a lodge of its own in quiet
+  water at least 48 blocks from another (`beaverBuildLodges`), and an empty lodge near a player draws in a
+  wild pair now and then at night (`beaverArrivalChance`, 0.1 a minute). Right-click it with sticks or logs
+  to give the family timber, or with an empty hand to see who's home and how the pond is coming on.
+- **The pond.** At night the family raises the water round its lodge by one block, over the low banks within
+  `beaverRadius` (10) blocks, up to `beaverPondSize` (48) blocks of new water. First it dams every way the
+  raised water would run out, with **Beaver Dams** of sticks and mud built up from the bed; then the pond
+  fills a little at a time. The flooded grass turns to mud, and in time reeds (sugar cane) come up along the
+  new banks and lily pads on the water. Only soil, sand and grass are flooded
+  (`reikosfarming:beaver_floodable`): where the water would reach a crop, a sapling, a fence or the like,
+  they dam it off instead. Water that's already deep is left as it is.
+- **Timber.** Each dam section takes timber: a stick is one section, a log four. The family gnaws down wild
+  trees round the pond for it (`beaverFellTrees`): only real trees, with their own leaves and no more than
+  24 logs, never one with leaves a player set. The trunk goes into the dam, now and then a log is left for
+  you, and a **Gnawed Stump** stays behind (it gives sticks, or itself with Silk Touch). The leaves fall and
+  drop saplings, so the wood grows back.
+- Beaver Dams craft too, four from sticks and mud in a checkerboard, for building your own.
+- They breed on saplings, willow withies and cuttings, and apples (`reikosfarming:beaver_food`); the kits
+  live in the lodge with their family. Beavers drop nothing.
+
+### River otters and the Otter Holt
+
+Sleek, playful fishers of the rivers and lakes.
+
+- Otters live wild along rivers and in swamps (`reikosfarming:spawns_otters`): dark brown with a pale
+  throat, some nearly black, and one in forty a pale silvery fawn. They're about by day and curl up on the
+  bank at night, by their holt if they have one. A wolf, polar bear, dog or alligator
+  (`reikosfarming:otter_threats`) sends them into the water.
+- **They fish.** An otter chases down the wild fish swimming near it (`reikosfarming:otter_prey`: cod,
+  salmon, tropical fish, carp, trout, catfish and tilapia, never koi) and catches them in its jaws. It leaves
+  the fish in a Fish Feeder's pond alone unless `otterRaidFishPonds` is on. With no fish about it dives to
+  the bed, and `otterDiveCatchChance` (0.25) of the time comes up with a fish, a crayfish or a mussel (loot
+  table `reikosfarming:gameplay/otter_catch`). A hungry otter eats its catch floating on its back or sat on
+  the bank.
+- **Otter Holt** (cobblestone, dirt, cobblestone over dirt, a raw fish, dirt, over cobblestone, dirt,
+  cobblestone): set it in a bank with its mouth to the water. A homeless otter within 24 blocks moves in, up
+  to four to a holt, or a wild one comes to an empty holt by the water near a player now and then by day
+  (`otterArrivalChance`, 0.15 a minute). A fed otter that lives there brings home `otterShareChance` (0.5) of
+  the fish it catches and leaves them in the holt's larder. Right-click it with an empty hand to take the
+  fish and see who lives there; hoppers can take them out too.
+- **They play.** Fed and free by day, an otter slides down the bank on its belly into the water again and
+  again, juggles a pebble in its paws, or romps and tumbles with another otter.
+- They breed on raw fish and crayfish (`reikosfarming:otter_food`), and a pup takes after its parents and
+  lives in their holt if there's room. Otters drop nothing.
 
 ### Crossbreeding and hybrid crops
 

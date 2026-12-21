@@ -100,6 +100,15 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // Hedgehogs live wild where there's grass and leaf litter: the plains and meadows, and the broadleaf woods.
         tag(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWNS_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW,
                 Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST);
+        // Squirrels live in the woods, broadleaf and pine; in the pine and spruce woods they're red squirrels. Beavers and
+        // otters live along rivers and in swamps.
+        tag(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPAWNS_IN).add(Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST,
+                Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA,
+                Biomes.OLD_GROWTH_SPRUCE_TAIGA);
+        tag(io.github.reiko45.reikosfarming.squirrel.Squirrels.RED_SQUIRREL_BIOMES).add(Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA,
+                Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.SNOWY_TAIGA, Biomes.GROVE);
+        tag(io.github.reiko45.reikosfarming.beaver.Beavers.SPAWNS_IN).add(Biomes.RIVER, Biomes.SWAMP);
+        tag(io.github.reiko45.reikosfarming.otter.Otters.SPAWNS_IN).add(Biomes.RIVER, Biomes.SWAMP);
         // Ponies run wild in meadows and on the windswept hills; mule deer on the dry plateaus and in the wooded badlands, and
         // pronghorn on the open savanna.
         tag(io.github.reiko45.reikosfarming.pony.Ponies.SPAWNS_IN).add(Biomes.MEADOW, Biomes.WINDSWEPT_HILLS,

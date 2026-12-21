@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,stocked=false": {
+      "model": "reikosfarming:block/otter_holt",
+      "y": 90
+    },
+    "facing=east,stocked=true": {
+      "model": "reikosfarming:block/otter_holt_stocked",
+      "y": 90
+    },
+    "facing=north,stocked=false": {
+      "model": "reikosfarming:block/otter_holt"
+    },
+    "facing=north,stocked=true": {
+      "model": "reikosfarming:block/otter_holt_stocked"
+    },
+    "facing=south,stocked=false": {
+      "model": "reikosfarming:block/otter_holt",
+      "y": 180
+    },
+    "facing=south,stocked=true": {
+      "model": "reikosfarming:block/otter_holt_stocked",
+      "y": 180
+    },
+    "facing=west,stocked=false": {
+      "model": "reikosfarming:block/otter_holt",
+      "y": 270
+    },
+    "facing=west,stocked=true": {
+      "model": "reikosfarming:block/otter_holt_stocked",
+      "y": 270
+    }
+  }
+}
