@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "tag": "reikosfarming:nesting_tube_materials"
+    }
+  },
+  "pattern": [
+    "R",
+    "R",
+    "R"
+  ],
+  "result": {
+    "count": 6,
+    "id": "reikosfarming:nesting_tube"
+  }
+}

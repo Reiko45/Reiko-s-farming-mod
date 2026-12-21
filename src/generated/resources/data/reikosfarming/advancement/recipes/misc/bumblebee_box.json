@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bumblebee": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:bumblebee"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_bumblebee_queen": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:bumblebee_queen"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:bumblebee_box"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bumblebee_queen",
+      "has_bumblebee"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:bumblebee_box"
+    ]
+  }
+}

@@ -94,6 +94,10 @@ src/main/java/io/github/reiko45/reikosfarming/
                               attachment), the loot modifier that saves their seed, and the seed saving recipe
   insect/                     butterflies and fireflies: the mobs, where they spawn (InsectSpawning.java), the Bug Net,
                               caught insects and the Firefly Jar (client/ButterflyModel.java, FireflyRenderer.java)
+  wildbee/                    bumblebees and mason bees: the mobs (WildBee.java), the Bumblebee Box and its colony, the
+                              Mason Bee House and its tubes, pollination under glass and buzz pollination
+                              (WildBeePollination.java), and where wild ones come (WildBeeSpawning.java)
+                              (client/WildBeeModel.java draws both bees)
   block/AutoHarvesterBlock.java, AutoHarvesterBlockEntity.java  the auto-harvester
   golem/                      the Farm Golem: the mob, its work (FarmGolemWorkGoal.java) and its item
                               (client/FarmGolemModel.java, FarmGolemRenderer.java draw it and its basket)
@@ -1002,6 +1006,52 @@ Wildflower Seed Mixes sow meadows that feed bees, and the flowers round a hive f
   Recipe: iron, coal and leather over planks (` I ` / `ICI` / `PLP`), unlocked by honeycomb.
 - **Beekeeper's Veil, Jacket and Trousers**, sewn at the Sewing Table from cloth and thread. Each
   piece stops some stings (40%, 35% and 25%); the whole suit stops every one.
+
+### Bumblebees and mason bees
+
+Two wild bees that work where honeybees won't.
+
+- **Honeybees stay out from under glass.** A crop under Greenhouse Glass or in a shut Cold Frame is no
+  longer pollinated by honeybees, their hives or Apiary queens' colonies (`honeybeesUnderGlass`, off by
+  default, puts them back to work there). Bumblebees and butterflies still pollinate there.
+- **Bumblebees** come on cool and mild days (biomes no warmer than 1.0), drizzle or not, to open
+  ground with `insectFlowers` flowers in a 5x5 patch, up to `wildBeeLimit` (3) of each kind near each
+  player. One in five (`bumblebeeQueenChance`) is a queen, half as big again. A Bug Net catches them as
+  Bumblebees or Bumblebee Queens. A bumblebee flying about pollinates like a honeybee.
+- **Bumblebee Box** (slabs over planks round wool, `SSS` / `PWP` / `PPP`). Right-click a Bumblebee
+  Queen into it to start a colony. Every `bumblebeeBroodTime` (2 minutes) she raises a worker, up to
+  `bumblebeeMaxWorkers` (8), while something is in flower within `bumblebeeRadius` (8) blocks; when
+  nothing is, she lives on the box's sugar water: right-click Sugar (two feeds each) or a honey bottle
+  (four, and the bottle comes back) onto it, up to 16 feeds. With nothing to eat a worker dies off
+  each brood, and then the queen starves. Caught Bumblebees join a colony with room. A colony with
+  workers pollinates every crop within `bumblebeeRadius`, under glass or not, and sends up to three
+  foragers out on fine days. Right-click with an empty hand to see how it's doing.
+- After `bumblebeeColonyLife` (two days) the colony ends, leaving young queens: one for every three
+  workers, up to three (one if it has just two, none with fewer). Sneak-right-click with an empty hand, or a
+  hopper below, takes them out for new boxes; a hopper can feed it Sugar. A broken box keeps its
+  colony. A comparator reads the workers (15 with queens waiting). Wandering traders sometimes sell
+  a Bumblebee Queen.
+- **Buzz pollination.** Tomatoes, peppers, eggplants, blueberries, cranberries, kiwis and strawberries
+  (`reikosfarming:buzz_pollinated`: the mod's hot peppers and strawberries, and HarvestCraft's) set an
+  extra fruit at harvest half the time (`bumblebeeFruitSetChance`) with bumblebees about.
+- **Mason bees** are solitary spring bees for orchards and early flowers. Wild ones come on dry days
+  in mild biomes (0.3 to 1.0 warm). A **Mason Bee House** (slabs over planks round a bamboo cane,
+  `SSS` / `PBP` / `PPP`) hangs on a wall, facing out from the face you click, and holds six **Nesting
+  Tubes** (three paper or sugar cane in a column make six). Put in Mason Bees you caught or Mason Bee
+  Cocoons, which hatch after `masonBeeHatchTime` (a minute); a bee lives `masonBeeLifespan` (a day).
+- On dry days, with something in flower within `masonBeeRadius` (6) and mud, muddy mangrove roots or
+  clay within 4 blocks (`reikosfarming:mason_bee_mud`), the bees wall up a tube with mud for each
+  `masonBeeNestTime` (5 minutes) of a bee's work. A sealed tube ripens after `masonBeeCocoonTime`
+  (10 minutes): sneak-right-click with an empty hand, or a hopper below, takes a ripe one out as a
+  Sealed Nesting Tube, which opens (right-click) to three Mason Bee Cocoons
+  (`masonBeeCocoonsPerTube`). Left in twice as long, its bees hatch in the house and chew the tube up.
+  Broken, a house drops its tubes and cocoons; tubes still being filled come out empty.
+- Mason bees pollinate within `masonBeeRadius`, though not under glass, and give **orchard blossoms**
+  (citrus pots, strawberries, mulberry and sweet berry bushes, hedges, and HarvestCraft's fruit trees
+  and berry bushes: `reikosfarming:orchard_blossoms`) a much bigger boost: half their failed growth
+  rolls (`masonBeeOrchardChance`). Small flowers round a lived-in house seed themselves now and then
+  (`masonBeeFlowerTime`, a minute, up to `masonBeeFlowerLimit` 24 in reach). Wandering traders
+  sometimes sell cocoons.
 
 ### Butterflies and fireflies
 

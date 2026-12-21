@@ -1,0 +1,531 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_0"
+      },
+      "when": {
+        "facing": "north",
+        "sealed": "0",
+        "tubes": "1|2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_0"
+      },
+      "when": {
+        "facing": "north",
+        "sealed": "1|2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_1"
+      },
+      "when": {
+        "facing": "north",
+        "sealed": "0|1",
+        "tubes": "2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_1"
+      },
+      "when": {
+        "facing": "north",
+        "sealed": "2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_2"
+      },
+      "when": {
+        "facing": "north",
+        "sealed": "0|1|2",
+        "tubes": "3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_2"
+      },
+      "when": {
+        "facing": "north",
+        "sealed": "3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_3"
+      },
+      "when": {
+        "facing": "north",
+        "sealed": "0|1|2|3",
+        "tubes": "4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_3"
+      },
+      "when": {
+        "facing": "north",
+        "sealed": "4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_4"
+      },
+      "when": {
+        "facing": "north",
+        "sealed": "0|1|2|3|4",
+        "tubes": "5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_4"
+      },
+      "when": {
+        "facing": "north",
+        "sealed": "5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_5"
+      },
+      "when": {
+        "facing": "north",
+        "sealed": "0|1|2|3|4|5",
+        "tubes": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_5"
+      },
+      "when": {
+        "facing": "north",
+        "sealed": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_0",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "sealed": "0",
+        "tubes": "1|2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_0",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "sealed": "1|2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_1",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "sealed": "0|1",
+        "tubes": "2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_1",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "sealed": "2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_2",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "sealed": "0|1|2",
+        "tubes": "3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_2",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "sealed": "3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_3",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "sealed": "0|1|2|3",
+        "tubes": "4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_3",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "sealed": "4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_4",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "sealed": "0|1|2|3|4",
+        "tubes": "5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_4",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "sealed": "5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_5",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "sealed": "0|1|2|3|4|5",
+        "tubes": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_5",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "sealed": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_0",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "sealed": "0",
+        "tubes": "1|2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_0",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "sealed": "1|2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_1",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "sealed": "0|1",
+        "tubes": "2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_1",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "sealed": "2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_2",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "sealed": "0|1|2",
+        "tubes": "3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_2",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "sealed": "3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_3",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "sealed": "0|1|2|3",
+        "tubes": "4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_3",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "sealed": "4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_4",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "sealed": "0|1|2|3|4",
+        "tubes": "5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_4",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "sealed": "5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_5",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "sealed": "0|1|2|3|4|5",
+        "tubes": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_5",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "sealed": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_0",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "sealed": "0",
+        "tubes": "1|2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_0",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "sealed": "1|2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_1",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "sealed": "0|1",
+        "tubes": "2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_1",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "sealed": "2|3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_2",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "sealed": "0|1|2",
+        "tubes": "3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_2",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "sealed": "3|4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_3",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "sealed": "0|1|2|3",
+        "tubes": "4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_3",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "sealed": "4|5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_4",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "sealed": "0|1|2|3|4",
+        "tubes": "5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_4",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "sealed": "5|6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_tube_5",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "sealed": "0|1|2|3|4|5",
+        "tubes": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/mason_bee_house_sealed_5",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "sealed": "6"
+      }
+    }
+  ]
+}

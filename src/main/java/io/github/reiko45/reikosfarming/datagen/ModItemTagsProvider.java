@@ -411,6 +411,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         ZebuSheepData.items(this::tag);
         GuineaPigCapybaraData.items(this::tag);
         PonyRangeData.items(this::tag);
+        WildBeeData.items(this::tag);
         FrogCrayfishData.items(this::tag);
         AlligatorRheaData.items(this::tag);
         HerdData.items(this::tag);
