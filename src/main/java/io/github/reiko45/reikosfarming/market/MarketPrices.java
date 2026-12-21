@@ -23,7 +23,7 @@ import net.minecraft.world.item.ItemStack;
  *   <li><b>What things are worth</b> ({@link #fairValue}): food is worth {@code marketPricePerPoint} (1.5) for every point of
  *       hunger and saturation it fills, and things that aren't food what data map {@code reikosfarming:market_value} says (for
  *       food with an entry there, whichever is more). Bronze is worth half as much again, silver twice as much and gold three
- *       times. Bread gone stale on the stall is worth what Stale Bread is.</li>
+ *       times. Bread gone stale on the stall is worth what Stale Bread is. A Bucket of Koi is worth more the rarer its koi.</li>
  *   <li><b>Who buys</b> ({@link #buyChance}): at the fair price or less, every villager who comes to the stall buys; at a
  *       quarter off or more (a {@link Mood#BARGAIN bargain}) they buy two at once. Dearer than that, fewer do: half at twice
  *       the price, none at three times.</li>
@@ -115,7 +115,8 @@ public final class MarketPrices {
         if (base <= 0) {
             return 0;
         }
-        double factor = Customers.qualityFactor(CropQuality.get(sold)) * io.github.reiko45.reikosfarming.beef.BeefGrades.priceFactor(sold);
+        double factor = Customers.qualityFactor(CropQuality.get(sold)) * io.github.reiko45.reikosfarming.beef.BeefGrades.priceFactor(sold)
+                * io.github.reiko45.reikosfarming.koi.KoiBucketItem.priceFactor(sold);
         return (int) Math.clamp(Math.round(base * factor), 1, Short.MAX_VALUE);
     }
 

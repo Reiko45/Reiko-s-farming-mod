@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.pond;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.crayfish.CrayfishEntity;
 import io.github.reiko45.reikosfarming.fishfarm.FarmFishEntity;
+import io.github.reiko45.reikosfarming.koi.KoiPonds;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -105,12 +106,14 @@ public final class PondFishing {
     /**
      * The fish a rod catches at {@code from}: the nearest grown fish of the kind the pond has most of,
      * as long as more than {@link #BREEDING_PAIR} grown fish of that kind would be left behind. Null if every
-     * kind is down to its breeding pair. Fry are too small to catch.
+     * kind is down to its breeding pair. Fry are too small to catch, and koi ({@link KoiPonds#ORNAMENTAL_FISH}) are
+     * kept for their looks, never caught.
      */
     @Nullable
     public static Mob catchable(List<Mob> fish, Vec3 from) {
         List<Mob> best = null;
-        for (List<Mob> kind : byKind(grown(fish), from).values()) {
+        List<Mob> food = grown(fish).stream().filter(mob -> !mob.getType().is(KoiPonds.ORNAMENTAL_FISH)).toList();
+        for (List<Mob> kind : byKind(food, from).values()) {
             if (kind.size() > BREEDING_PAIR && (best == null || kind.size() > best.size())) {
                 best = kind;
             }
@@ -120,13 +123,16 @@ public final class PondFishing {
 
     /**
      * Hatches a new fish of {@code first}'s kind next to it, kept from despawning. A tropical fish
-     * takes its pattern and each of its two colours from one parent or the other, carp and trout
-     * hatch as fry, and a crayfish hatches young, in one parent's colour or the other's. Returns it,
-     * or null if it couldn't be made.
+     * takes its pattern and each of its two colours from one parent or the other, farmed fish (carp,
+     * trout, catfish, tilapia, koi) hatch as fry, taking what their parents pass on (a koi's variety;
+     * now and then a carp pair hatches a koi), and a crayfish hatches young, in one parent's colour or
+     * the other's. Returns it, or null if it couldn't be made.
      */
     @Nullable
     public static Mob breed(ServerLevel level, Mob first, Mob second) {
-        Entity entity = first.getType().create(level);
+        EntityType<?> type = first instanceof FarmFishEntity farmed && second instanceof FarmFishEntity mate
+                ? farmed.fryType(mate, level.random) : first.getType();
+        Entity entity = type.create(level);
         if (!(entity instanceof Mob child)) {
             if (entity != null) {
                 entity.discard();
@@ -140,6 +146,9 @@ public final class PondFishing {
         }
         if (child instanceof FarmFishEntity fry) {
             fry.setFry(true);
+            if (first instanceof FarmFishEntity farmed && second instanceof FarmFishEntity mate) {
+                farmed.passOn(fry, mate, level.random);
+            }
         }
         if (child instanceof CrayfishEntity young && first instanceof CrayfishEntity mother && second instanceof CrayfishEntity father) {
             young.setAge(AgeableMob.BABY_START_AGE);

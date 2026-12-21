@@ -3,6 +3,8 @@
     "reikosfarming:raw_crayfish",
     "reikosfarming:raw_carp",
     "reikosfarming:raw_trout",
-    "reikosfarming:shucked_oyster"
+    "reikosfarming:shucked_oyster",
+    "reikosfarming:raw_catfish",
+    "reikosfarming:raw_tilapia"
   ]
 }

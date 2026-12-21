@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_catfish",
+  "spawners": {
+    "type": "reikosfarming:catfish",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 3
+  }
+}

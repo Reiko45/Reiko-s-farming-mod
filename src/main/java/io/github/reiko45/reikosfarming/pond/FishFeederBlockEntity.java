@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.crayfish.CrayfishEntity;
 import io.github.reiko45.reikosfarming.fishfarm.FarmFishEntity;
 import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
 import io.github.reiko45.reikosfarming.swan.PondAlgae;
+import io.github.reiko45.reikosfarming.warmfish.WarmWater;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -41,6 +42,9 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * <p>A pond holds one fish for every {@link #WATER_PER_FISH} water blocks in reach, up to
  * {@code fishPondMaxFish}, fry included. Carp and trout hatch as fry, which grow up on Fish Food: each time the feeder
  * feeds the pond, all the fry in it share one Fish Food (see {@link #feedFry}).
+ *
+ * <p>Catfish and tilapia only grow and breed in a warm pond (see {@link WarmWater}): in a cold one their fry don't eat and grown
+ * ones don't breed, while the other fish go on as before. Tilapia hatch two fry at a time.
  *
  * <p>Feeding a pond feeds the algae in it too: each feeding may start a patch of Pond Algae on the water, and while algae covers
  * half the pond no more fish hatch, until swans or call ducks graze it off (see {@link PondAlgae}).
@@ -200,13 +204,23 @@ public class FishFeederBlockEntity extends BlockEntity {
     }
 
     /**
-     * Feeds the carp and trout fry in the pond in {@code area} a meal: one Fish Food scattered for all of them, and each
-     * grows a meal's worth (see {@link FarmFishEntity#feed}). Returns how many fry ate; none do without Fish Food.
+     * Feeds the farmed fish fry in the pond in {@code area} a meal: one Fish Food scattered for all of them, and each grows a
+     * meal's worth (see {@link FarmFishEntity#feed}). Catfish and tilapia fry don't eat in a cold pond. Returns how many fry
+     * ate; none do without Fish Food.
      */
     public int feedFry(ServerLevel level, AABB area) {
         List<FarmFishEntity> fry = new ArrayList<>();
+        Boolean warm = null;
         for (Mob fish : PondFishing.fishIn(level, area)) {
             if (fish instanceof FarmFishEntity farmed && farmed.isFry()) {
+                if (farmed.needsWarmWater()) {
+                    if (warm == null) {
+                        warm = WarmWater.isWarm(level, area, worldPosition);
+                    }
+                    if (!warm) {
+                        continue; // too cold for it to eat
+                    }
+                }
                 fry.add(farmed);
             }
         }
@@ -228,8 +242,9 @@ public class FishFeederBlockEntity extends BlockEntity {
 
     /**
      * Feeds the pond in {@code area} once: if a kind of fish there can breed and the pond has room,
-     * a new fish hatches and one food is used. Crayfish breed only with room under a Crayfish Hide, and nothing breeds in a pond
-     * choked with algae. Returns the new fish, or null if none hatched.
+     * a new fish hatches (two, for tilapia, if there's room) and one food is used. Crayfish breed only with room under a Crayfish Hide, catfish and
+     * tilapia only in warm water, and nothing breeds in a pond choked with algae. Returns the new fish (the first, if more
+     * hatched), or null if none hatched.
      */
     @Nullable
     public Mob feedPond(ServerLevel level, AABB area) {
@@ -241,8 +256,13 @@ public class FishFeederBlockEntity extends BlockEntity {
         if (fish.size() >= capacity(level, area)) {
             return null;
         }
-        // Crayfish only breed where there's room under a Crayfish Hide for their young.
-        List<Mob> breeders = fish.stream().filter(mob -> !(mob instanceof CrayfishEntity crayfish) || crayfish.hasShelterRoom()).toList();
+        // Crayfish only breed where there's room under a Crayfish Hide for their young, and catfish and tilapia only in warm water.
+        boolean warm = fish.stream().noneMatch(mob -> mob instanceof FarmFishEntity farmed && farmed.needsWarmWater())
+                || WarmWater.isWarm(level, area, worldPosition);
+        List<Mob> breeders = fish.stream()
+                .filter(mob -> !(mob instanceof CrayfishEntity crayfish) || crayfish.hasShelterRoom())
+                .filter(mob -> warm || !(mob instanceof FarmFishEntity farmed && farmed.needsWarmWater()))
+                .toList();
         List<Mob> parents = PondFishing.choosePair(breeders, center);
         if (parents.isEmpty()) {
             return null;
@@ -250,6 +270,15 @@ public class FishFeederBlockEntity extends BlockEntity {
         Mob child = PondFishing.breed(level, parents.get(0), parents.get(1));
         if (child == null) {
             return null;
+        }
+        // Some fish (tilapia) hatch more than one fry at a time, as long as there's room.
+        int clutch = parents.get(0) instanceof FarmFishEntity farmed ? farmed.clutch() : 1;
+        int capacity = capacity(level, area);
+        for (int extra = 1; extra < clutch && fish.size() + extra + 1 <= capacity; extra++) {
+            Mob sibling = PondFishing.breed(level, parents.get(0), parents.get(1));
+            if (sibling != null) {
+                level.sendParticles(ParticleTypes.HEART, sibling.getX(), sibling.getY() + 0.3, sibling.getZ(), 2, 0.3, 0.2, 0.3, 0.0);
+            }
         }
         ItemStack eaten = useFood();
         // Crumbs of what was eaten scattered from the feeder, and hearts where the new fish hatched.

@@ -2,6 +2,9 @@
   "values": [
     "reikosfarming:carp",
     "reikosfarming:trout",
-    "reikosfarming:crayfish"
+    "reikosfarming:crayfish",
+    "reikosfarming:catfish",
+    "reikosfarming:tilapia",
+    "reikosfarming:koi"
   ]
 }
