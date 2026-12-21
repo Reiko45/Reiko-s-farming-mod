@@ -739,7 +739,9 @@ public class SquirrelEntity extends Animal {
                         return;
                     }
                     getLookControl().setLookAt(item);
-                    if (distanceToSqr(item) < 1.44) {
+                    // A path ends a little off where it was going: within reach once there's nowhere nearer to go.
+                    double reach = distanceToSqr(item);
+                    if (reach < 1.44 || getNavigation().isDone() && reach < 2.25) {
                         ItemStack nut = item.getItem().split(1);
                         if (item.getItem().isEmpty()) {
                             item.discard();
@@ -747,7 +749,8 @@ public class SquirrelEntity extends Animal {
                         carry(nut, item.blockPosition(), null);
                         enter(Phase.DECIDE);
                     } else if (phaseTicks % 10 == 1 || getNavigation().isDone()) {
-                        getNavigation().moveTo(item, 1.2);
+                        // Right to the nut's block: a path to "next to it" can stop more than a squirrel's reach away.
+                        getNavigation().moveTo(getNavigation().createPath(item.blockPosition(), 0), 1.2);
                     }
                 }
                 case FETCH_FEEDER -> {

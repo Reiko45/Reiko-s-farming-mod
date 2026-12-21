@@ -40,7 +40,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * (and not a dry or lived-in one), a fed otter playing, sleeping on the bank at night, and coats and saving.
  *
  * <p>They run on the 25 by 25 dog yard, two blocks of dirt deep with a 9 by 9 pool two blocks deep in the middle. By day every
- * otter shares its catch with its holt, so the larder test doesn't hang on a coin toss.
+ * otter shares its catch with its holt, so the larder test doesn't hang on a coin toss. When one that watches an otter at its
+ * business fails, it says what the otter was doing and what was about ({@link AnimalWatch}).
  */
 @GameTestHolder(ReikosFarming.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -107,7 +108,7 @@ public final class OtterTests {
                     }
                 })
                 .thenWaitUntil(() -> {
-                    helper.assertFalse(cod.isAlive(), "the otter catches the cod");
+                    helper.assertFalse(cod.isAlive(), "the otter catches the cod: " + AnimalWatch.whatItIsDoing(helper, otter));
                     helper.assertTrue(otter.caught() == 1, "one fish caught");
                     helper.assertTrue(otter.eaten() == 1, "and, hungry, it eats it");
                     helper.assertTrue(otter.getCarried().isEmpty(), "every bit");
@@ -161,7 +162,8 @@ public final class OtterTests {
         otter.carry(new ItemStack(Items.SALMON));
         helper.startSequence()
                 .thenWaitUntil(() -> {
-                    helper.assertTrue(holt.fishCount() == 1, "the otter leaves its salmon in the larder");
+                    helper.assertTrue(holt.fishCount() == 1, "the otter leaves its salmon in the larder: "
+                            + AnimalWatch.whatItIsDoing(helper, otter));
                     helper.assertTrue(otter.getCarried().isEmpty() && otter.brought() == 1, "it has nothing in its mouth now");
                 })
                 .thenExecute(() -> {
@@ -245,7 +247,8 @@ public final class OtterTests {
         helper.assertTrue(first.isFreeToPlay(), "a fed otter by day is free to play");
         helper.succeedWhen(() -> {
             int games = first.slides() + first.juggles() + first.romps() + second.slides() + second.juggles() + second.romps();
-            helper.assertTrue(games > 0, "the otters slide, juggle or romp");
+            helper.assertTrue(games > 0, "the otters slide, juggle or romp: one " + atPlay(helper, first) + "; the other "
+                    + atPlay(helper, second));
             cleanUp(helper);
         });
     }
@@ -288,7 +291,8 @@ public final class OtterTests {
         otter.fed();
         helper.assertFalse(otter.isFreeToPlay(), "so it doesn't play");
         helper.startSequence()
-                .thenWaitUntil(() -> helper.assertTrue(otter.isAsleep(), "the otter curls up and sleeps"))
+                .thenWaitUntil(() -> helper.assertTrue(otter.isAsleep(), "the otter curls up and sleeps: "
+                        + AnimalWatch.whatItIsDoing(helper, otter)))
                 .thenExecute(() -> {
                     helper.assertTrue(otter.blockPosition().closerThan(helper.absolutePos(new BlockPos(12, 2, 7)), 3.0),
                             "by its holt's door: " + helper.relativePos(otter.blockPosition()));
@@ -380,6 +384,13 @@ public final class OtterTests {
         OtterEntity otter = helper.spawn(Otters.ENTITY.get(), pos);
         otter.setCoat(OtterEntity.Coat.BROWN);
         return otter;
+    }
+
+    /** For a failure message: what a playful otter is up to, and whether it's free to play. */
+    private static String atPlay(GameTestHelper helper, OtterEntity otter) {
+        return otter.getAction() + (otter.isFreeToPlay() ? ", free to play" : "") + (otter.isAsleep() ? ", asleep" : "")
+                + (otter.isHungry() ? ", hungry" : "") + (otter.isOut() ? "" : ", in for the night") + ", "
+                + AnimalWatch.whatItIsDoing(helper, otter);
     }
 
     private static void assertStatus(GameTestHelper helper, OtterHoltBlockEntity holt, int fishTaken, String key, String message) {
