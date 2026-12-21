@@ -100,7 +100,7 @@ final class RatiteDeerData extends RecipeProvider {
                 .requires(Items.BOWL)
                 .unlockedBy("has_giant_egg", has(Ratites.GIANT_EGGS))
                 .save(output);
-        // An ostrich plume pulls apart into feathers, or ties onto a stick as a Feather Duster.
+        // An ostrich plume pulls apart into feathers, or ties onto a stick as a Feather Duster (as a rhea's feathers do too).
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.FEATHER, FEATHERS_PER_PLUME)
                 .requires(Ratites.OSTRICH_PLUME.get())
                 .unlockedBy("has_ostrich_plume", has(Ratites.OSTRICH_PLUME.get()))
@@ -109,10 +109,11 @@ final class RatiteDeerData extends RecipeProvider {
                 .pattern("PPP")
                 .pattern(" T ")
                 .pattern(" S ")
-                .define('P', Ratites.OSTRICH_PLUME.get())
+                .define('P', io.github.reiko45.reikosfarming.ratite.Rheas.DUSTER_PLUMES)
                 .define('T', Tags.Items.STRINGS)
                 .define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_ostrich_plume", has(Ratites.OSTRICH_PLUME.get()))
+                .unlockedBy("has_rhea_feather", has(io.github.reiko45.reikosfarming.ratite.Rheas.RHEA_FEATHER.get()))
                 .save(output);
     }
 

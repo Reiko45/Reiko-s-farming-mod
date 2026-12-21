@@ -25,11 +25,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 /**
- * What ostriches and emus have in common: they're cocks or hens, the hens lay a giant egg every day or two (into a Nesting
- * Box nearby if there's one with room, or on the ground), they shed a feather or plume now and then, and they bound over an
- * ordinary fence when they're spooked or unhappy ({@link FenceLeaper}). Like other farm animals they get hungry, have moods
- * and can fall sick ({@link AnimalCare}): a happy hen lays two eggs now and then, and a sick bird gives nothing. Ostriches come in
- * breeds ({@link Breeds}): an African Black sheds its plumes twice as often, and a Blue-Necked hen lays half again as often.
+ * What ostriches, emus and rheas have in common: they're cocks or hens, the hens lay a giant egg every day or two (into a Nesting
+ * Box nearby if there's one with room, or on the ground; a rhea hen gives hers to a cock to sit on, see {@link RheaEntity}), they
+ * shed a feather or plume now and then, and they bound over an ordinary fence when they're spooked or unhappy
+ * ({@link FenceLeaper}). Like other farm animals they get hungry, have moods and can fall sick ({@link AnimalCare}): a happy hen
+ * lays two eggs now and then, and a sick bird gives nothing. Ostriches come in breeds ({@link Breeds}): an African Black sheds
+ * its plumes twice as often, and a Blue-Necked hen lays half again as often.
  */
 public abstract class RatiteEntity extends Animal {
     private static final EntityDataAccessor<Boolean> DATA_HEN = SynchedEntityData.defineId(RatiteEntity.class, EntityDataSerializers.BOOLEAN);
@@ -129,12 +130,25 @@ public abstract class RatiteEntity extends Animal {
         for (int i = 0; i < eggs; i++) {
             ItemStack egg = egg();
             FarmLedger.recordGoods(this, null, egg);
-            if (!ChickenCoop.layInNest(this, egg)) {
+            if (!placeEgg(egg)) {
                 spawnAtLocation(egg);
             }
         }
         gameEvent(GameEvent.ENTITY_PLACE);
         return eggs;
+    }
+
+    /**
+     * Puts a freshly laid {@code egg} somewhere safe: into a Nesting Box nearby with room (a rhea hen gives it to a cock to sit on
+     * first). Returns false if there's nowhere, and it's laid on the ground.
+     */
+    protected boolean placeEgg(ItemStack egg) {
+        return ChickenCoop.layInNest(this, egg);
+    }
+
+    /** Whether it's sitting down (a rhea cock on his eggs), for its pose. */
+    public boolean isSittingDown() {
+        return false;
     }
 
     /** Drops a feather or plume (two, sometimes, if it's happy; none if it's sick). Returns how many. */

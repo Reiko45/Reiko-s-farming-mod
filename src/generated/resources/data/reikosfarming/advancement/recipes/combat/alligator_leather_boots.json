@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_alligator_leather": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:alligator_leather"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:alligator_leather_boots"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_alligator_leather"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:alligator_leather_boots"
+    ]
+  }
+}

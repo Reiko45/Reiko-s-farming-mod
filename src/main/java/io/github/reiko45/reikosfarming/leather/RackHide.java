@@ -21,7 +21,11 @@ public enum RackHide implements StringRepresentable {
     /** Dry leather, ready to take down. */
     LEATHER("leather", () -> Items.LEATHER),
     /** A dry hide rug, ready to take down. */
-    RUG("rug", Tanning.HIDE_RUG_ITEM);
+    RUG("rug", Tanning.HIDE_RUG_ITEM),
+    /** A wet Tanned Alligator Hide, drying into Alligator Leather. */
+    TANNED_ALLIGATOR("tanned_alligator", io.github.reiko45.reikosfarming.alligator.Alligators.TANNED_ALLIGATOR_HIDE),
+    /** Dry Alligator Leather, ready to take down. */
+    ALLIGATOR_LEATHER("alligator_leather", io.github.reiko45.reikosfarming.alligator.Alligators.ALLIGATOR_LEATHER);
 
     private final String name;
     @Nullable
@@ -48,19 +52,34 @@ public enum RackHide implements StringRepresentable {
         return switch (this) {
             case TANNED -> LEATHER;
             case PELT -> RUG;
+            case TANNED_ALLIGATOR -> ALLIGATOR_LEATHER;
             default -> null;
         };
     }
 
-    /** Whether it's finished: dry leather or a dry rug. */
+    /** Whether it's finished: dry leather (an alligator's too) or a dry rug. */
     public boolean isFinished() {
-        return this == LEATHER || this == RUG;
+        return this == LEATHER || this == RUG || this == ALLIGATOR_LEATHER;
+    }
+
+    /** Whether it's a wet hide drying: a Tanned Hide or Pelt, or a Tanned Alligator Hide. */
+    public boolean isDrying() {
+        return driesInto() != null;
+    }
+
+    /** How many items it comes off the rack as, once it's dry: Leather {@code leatherPerHide} at a time, Alligator Leather two. */
+    public int finishedCount() {
+        return switch (this) {
+            case LEATHER -> Tanning.leatherPerHide();
+            case ALLIGATOR_LEATHER -> io.github.reiko45.reikosfarming.alligator.Alligators.LEATHER_PER_HIDE;
+            default -> 1;
+        };
     }
 
     /** What lacing {@code stack} into an empty rack puts there, or null if it doesn't go on a rack. */
     @Nullable
     public static RackHide of(ItemStack stack) {
-        for (RackHide hide : new RackHide[] {RAW, SCRAPED, TANNED, PELT}) {
+        for (RackHide hide : new RackHide[] {RAW, SCRAPED, TANNED, PELT, TANNED_ALLIGATOR}) {
             if (stack.is(hide.item.get())) {
                 return hide;
             }

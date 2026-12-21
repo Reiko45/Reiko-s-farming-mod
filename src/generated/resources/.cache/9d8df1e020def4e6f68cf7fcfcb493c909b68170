@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T00:12:16.812508222	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-21T01:06:21.878620647	Tags for minecraft:block mod id reikosfarming
 73bae42133158f8d9f2238c767eeef34f9fdb39d data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
@@ -15,7 +15,7 @@ ec347ec6f78a13cd16ccd35de149feb18a4aba0e data/minecraft/tags/block/maintains_far
 7ba343b93634b6c77c7070f89f68a48304c1f6c8 data/minecraft/tags/block/mineable/axe.json
 1e081f720d1ff5cf59736bc8355544dba80e73e2 data/minecraft/tags/block/mineable/hoe.json
 a4bcd7e772163a2221b6ad663d0e274d07bdbf1d data/minecraft/tags/block/mineable/pickaxe.json
-326aa3e35fad7819a817c7a138ad5d513586e452 data/minecraft/tags/block/mineable/shovel.json
+21e8189b6e0acefcaf515fd8a892a9caf12433cb data/minecraft/tags/block/mineable/shovel.json
 d6e56fead8ffd68490fa36c502cc0c9ca84458f8 data/minecraft/tags/block/slabs.json
 634e6a4856faf5b7da37737d6f4e9e44f13c4e59 data/minecraft/tags/block/small_flowers.json
 52506c845965c2c9dcd273f55dbde2cfc825e297 data/minecraft/tags/block/stairs.json
@@ -25,6 +25,7 @@ d6e56fead8ffd68490fa36c502cc0c9ca84458f8 data/minecraft/tags/block/slabs.json
 e4cc7384562842e67b4f718daab617776e5ed7b3 data/neoforge/tags/block/villager_farmlands.json
 d43deb9b0e5668ca2095d505d33968e45e6e5d1b data/reikosfarming/tags/block/acid_loving_crops.json
 93b082666294536f71c90abe614943d9d788302d data/reikosfarming/tags/block/acidity_soils.json
+dab14582e05403defcaf126e34e2985ef4035436 data/reikosfarming/tags/block/alligators_spawnable_on.json
 5f8b0ea9e98842ccad6623e9adbe854ed9e3f125 data/reikosfarming/tags/block/baler_crops.json
 aa3f45a2b63092c7414f468979a4e4080571be8b data/reikosfarming/tags/block/baler_cuts.json
 e28ed6175dfc518dfdb7ba018deeb1ec56bb39ca data/reikosfarming/tags/block/bison_spawnable_on.json
@@ -96,6 +97,7 @@ e2b1168a5e943d2d18a19ca71112de744017a6c7 data/reikosfarming/tags/block/legumes.j
 dcd9618a5c7ccc213ede20395054251a34052863 data/reikosfarming/tags/block/mower_cuts.json
 e28ed6175dfc518dfdb7ba018deeb1ec56bb39ca data/reikosfarming/tags/block/musk_ox_spawnable_on.json
 3b317786fef264e240a20450f4d39315730252f9 data/reikosfarming/tags/block/needs_sunlight.json
+0e33327a152099b6a80b8219f1b34bc3301d9ffa data/reikosfarming/tags/block/nest_mound_ground.json
 15d30f210872e567babc61be7908efff4bad8809 data/reikosfarming/tags/block/non_food_plants.json
 9cec48fa3b1c626ed9f0f751c117f9dcc16b5d05 data/reikosfarming/tags/block/not_for_planters.json
 0b00861f8cfaed114754f2a1384b0ea097425f00 data/reikosfarming/tags/block/oyster_trees.json

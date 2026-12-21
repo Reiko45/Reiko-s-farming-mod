@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T02:45:02.827355323	Tags for minecraft:worldgen/biome mod id reikosfarming
+// 1.21.1	2026-12-21T02:49:15.886303507	Tags for minecraft:worldgen/biome mod id reikosfarming
 be64e3aba8c1911b84377956aefb659613be4f6b data/reikosfarming/tags/worldgen/biome/acidic_soil_biomes.json
 5b9802adc739b1848a48ad480d17f9d7104579a9 data/reikosfarming/tags/worldgen/biome/alkaline_soil_biomes.json
 b98e0629f3453eda3cd9e50acdbe6a2577d6c170 data/reikosfarming/tags/worldgen/biome/cold_seas.json
@@ -27,6 +27,7 @@ e54c023d05710f2f365f432b2d0075a5230297b2 data/reikosfarming/tags/worldgen/biome/
 774dec9b35617898e86fa79f21f527306ab1b417 data/reikosfarming/tags/worldgen/biome/has_wild_wormwood.json
 771e6f28c60f4d31971badf1e0ede93f9005f12d data/reikosfarming/tags/worldgen/biome/salt_water.json
 6b82a00b8165abe532aa88c7daea6283e46c5c0b data/reikosfarming/tags/worldgen/biome/shallow_water_table.json
+6525dda69924a36f16797ed873bffc083e1f4de5 data/reikosfarming/tags/worldgen/biome/spawns_alligators.json
 06c949e7d938c179649203987f689c79faf2dc7b data/reikosfarming/tags/worldgen/biome/spawns_alpacas.json
 9062be419be5eaba03db0da50fe745b9f6bca5b6 data/reikosfarming/tags/worldgen/biome/spawns_bison.json
 bba66d31e0d8bcaff76b8e00b37b704c35eb0106 data/reikosfarming/tags/worldgen/biome/spawns_border_collies.json
@@ -57,6 +58,7 @@ bd294c5ead7e1b41226040f73dc26b807eba23ad data/reikosfarming/tags/worldgen/biome/
 562853abe345ceeddc3931331c8cdb3aa0fbe085 data/reikosfarming/tags/worldgen/biome/spawns_pronghorn.json
 d260899f6f219ae5b8c7e22f65812c3340e2ece9 data/reikosfarming/tags/worldgen/biome/spawns_quail.json
 b4f59490735b222147c2e671d450a36dc20c81bc data/reikosfarming/tags/worldgen/biome/spawns_reindeer.json
+d5a4db5533c7082628694edd5349760a46d55558 data/reikosfarming/tags/worldgen/biome/spawns_rheas.json
 607f87a761c55704f204d0e7ae6787fd1bf62b16 data/reikosfarming/tags/worldgen/biome/spawns_swans.json
 b8caa018ef23722df369f2156f989a20498b248f data/reikosfarming/tags/worldgen/biome/spawns_trout.json
 fd2d11134303390352e4f4a87b34ad1663b2ca87 data/reikosfarming/tags/worldgen/biome/spawns_turkeys.json

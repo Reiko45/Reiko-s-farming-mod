@@ -258,11 +258,13 @@ public final class HorsePloughTests {
     @GameTest(template = FIELD)
     public static void ploughFollowsRoundABendAndIsLeftWhenItsHorseIsGone(GameTestHelper helper) {
         lawn(helper);
-        Horse horse = horse(helper, 4.5);
+        // Starting by the east edge, the bend and the straight after it keep horse and plough on the field. Off its edge they can be
+        // in a chunk the test doesn't keep ticking (it depends where the test is placed), and a plough there stops following.
+        Horse horse = new HorseAt(helper, 7.5, 4.5).horse;
         HorsePloughEntity plough = hitch(helper, horse);
         helper.startSequence()
                 .thenExecuteFor(15, () -> walk(horse, 4.0F))
-                .thenExecuteFor(30, () -> walk(horse, 0.0F))
+                .thenExecuteFor(20, () -> walk(horse, 0.0F))
                 .thenExecute(() -> {
                     helper.assertTrue(Math.abs(Mth.wrapDegrees(plough.getYRot() - horse.yBodyRot)) < 5.0F,
                             "going straight on, it should straighten up behind the horse: " + plough.getYRot() + " vs " + horse.yBodyRot);

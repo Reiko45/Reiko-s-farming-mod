@@ -203,6 +203,9 @@ src/main/java/io/github/reiko45/reikosfarming/
                               Hutch and its bedding and manure (client/GuineaPigModel.java, GuineaPigRenderer.java)
   capybara/                   capybaras that soak, rest and flop (CapybaraEntity.java), calm the animals round them,
                               and carry small ones on their backs (RideCapybaraGoal.java, LoungeByCapybaraGoal.java)
+  alligator/                  alligators that bask, swim, mate and guard their nests (AlligatorEntity.java), the Nest
+                              Mound whose warmth decides the hatchlings' sex (NestMoundBlockEntity.java), and alligator
+                              leather and its boots (client/AlligatorModel.java, AlligatorRenderer.java)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -793,7 +796,8 @@ Leather the old way: a hide off the animal, scraped on a rack, soaked in a vat, 
     out what's done (sneak for every hide). An empty bucket empties a vat with no hides in it.
 - Lace a Tanned Hide or Tanned Pelt back into the rack to dry for `hideDryingMinutes` (5), out of
   the rain (rain pauses it). A Tanned Hide dries into **3 leather** (`leatherPerHide`), a Tanned
-  Pelt into a **Hide Rug**, a flat pelt to lay on the floor.
+  Pelt into a **Hide Rug**, a flat pelt to lay on the floor. A Raw Alligator Hide goes straight into tan
+  liquor and dries into 2 Alligator Leather (see [Alligators and Nest Mounds](#alligators-and-nest-mounds)).
 - Hoppers fill the vat and the rack and take finished leather, hides and rugs out of them, and both
   give a comparator signal for how much is done.
 - **Leather goods**:
@@ -3437,6 +3441,62 @@ Big, calm cavies for wet pastures that every other animal likes to be near.
   (`capybaraRiders`, `capybaraRideTime`). They hop off when their ride is over or it goes into the water.
 - Capybaras are cared for, fed at troughs, graze paddocks, make manure, are herded by the Farm Dog and
   drop leather now and then (a Raw Hide).
+
+### Rheas
+
+South America's big birds, kept beside the ostriches and emus, whose cocks do the brooding.
+
+- Greater rheas live wild on the plains, grey-brown with a black base to the neck, and now and then
+  all white; the smaller Darwin's rheas, brown spotted with white, live on the cold windswept hills
+  (`reikosfarming:spawns_rheas`). They breed on what the other big birds do (wheat, beetroot, melon,
+  sweet berries), and when they're frightened they run off in sharp zigzags and leap an ordinary fence.
+- **The cock broods.** A hen within 12 blocks of a grown, healthy cock with room gives him her Rhea
+  Egg instead of laying it, and he sits down on the clutch, up to `rheaClutchSize` (8) eggs. After
+  `rheaBroodTime` (12000 ticks, half a day) from his first egg the whole clutch hatches round him; while
+  he's sick he just sits. He hisses and pecks at players within a couple of blocks of him, and at
+  anyone who takes an egg from under him with an empty hand (`rheaGuardsNest`).
+- With no cock about a hen lays into a Nesting Box, like an ostrich (`giantEggTime`, a quarter sooner).
+  A Rhea Egg is a giant egg (`reikosfarming:giant_eggs`, `c:egg`): it makes a Giant Omelette, and it
+  hatches in an Incubator.
+- Rheas shed soft grey **Rhea Feathers**: pull one apart into two feathers, or tie three onto a stick
+  for a Feather Duster (`reikosfarming:duster_plumes`, with the ostrich plume). Raw Rhea cooks into a
+  Rhea Steak (`c:rawmeats/rawrhea`).
+- Rheas are cared for, fed at troughs, herded by the Farm Dog, make manure and ride in a livestock
+  trailer.
+
+### Alligators and Nest Mounds
+
+An alligator farm for the warm swamps: meat, the finest leather, and eggs hatched in a mound of
+rotting leaves whose warmth decides whether they hatch bulls or cows.
+
+- **Alligators** live wild in swamps and mangrove swamps (`reikosfarming:spawns_alligators`), dark
+  olive with a cream belly, one in fifty an albino. They swim as easily as they walk and never drown.
+  By day, in fine weather, one hauls out on a sunny bank to bask with its jaws open; at night, in the
+  rain and after a good bask it goes back to the water. A cared-for alligator is happier for a bask
+  that day, miserable in the snow, and finds its own food in the water.
+- Each is a bull (bigger, and he bellows) or a cow. A bull and a cow breed on raw fish, chicken,
+  rabbit or frog legs (`reikosfarming:alligator_food`), and then she's heavy with eggs: she makes for a
+  Nest Mound with room within 16 blocks and lays three to five Alligator Eggs in it. With none in reach
+  she heaps one up herself on a bank nearby (`reikosfarming:nest_mound_ground`, where mobs may change
+  blocks), or at last lays them on the ground.
+- **Nest Mound**: three leaves over three mud. Its rotting plants keep it warm: each handful of leaves,
+  grass, ferns, vines, moss or mulch (`reikosfarming:nest_mound_fillings`) keeps it rotting for
+  `nestMoundFillTime` (2400 ticks), a hay bale nine times as long, up to ten handfuls; a new one starts
+  with four, and steams while it's fresh. The sun on it and a warm climate warm it more; snow country
+  chills it. Right-click it to see its eggs, its warmth and how long it will keep rotting; put
+  Alligator Eggs in by hand (8 at most), and sneak-click with an empty hand to take one out.
+- Eggs develop for `nestMoundHatchTime` (12000 ticks) while the mound is anything but cold. Their sex
+  follows the warmth, as a real alligator's does: a **hot** mound (fresh, in the sun, somewhere warm)
+  hatches bulls, a **cool** one cows, a **warm** one either. Hatchlings are small and banded yellow, and
+  take twice as long as other animals to grow up.
+- A cow guards her mound while it has eggs in it, going for anyone within 4 blocks
+  (`alligatorsGuardNests`). Hurt a hatchling and the grown alligators near it come for you; a hurt
+  grown one bites back. Each calms down after ten seconds.
+- **Goods**: Raw Alligator (`c:rawmeats/rawalligator`), cooked into an Alligator Steak or fried into
+  Gator Bites in the Fryer, and a **Raw Alligator Hide**, which goes straight into tan liquor in a
+  Tanning Vat (no scraping, no lime) and dries on the Tanning Rack into **2 Alligator Leather**
+  (`c:leathers`). Four make **Alligator Leather Boots** (`L L` / `L L`): as tough as iron boots, and a
+  third quicker through the water.
 
 ### Crossbreeding and hybrid crops
 

@@ -470,6 +470,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.geese")) + 1, Component.translatable(KEY + "tools.swans"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.swans")) + 1, Component.translatable(KEY + "tools.call_ducks"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_feeder")) + 1, Component.translatable(KEY + "tools.pond_algae"));
+        // Rheas right after ostriches and emus, the other big birds; alligators right after the capybaras, the other swamp animals.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.ostriches_emus")) + 1, Component.translatable(KEY + "tools.rheas"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.capybaras")) + 1, Component.translatable(KEY + "tools.alligators"));
         // The herding breeds right after the Farm Dog, whose work they do.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_dog")) + 1, Component.translatable(KEY + "tools.herding_dogs"));
         front.addAll(paginate(font, tools, true));
