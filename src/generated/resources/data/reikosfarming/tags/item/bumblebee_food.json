@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:sugar",
+    {
+      "id": "#c:sugar",
+      "required": false
+    }
+  ]
+}

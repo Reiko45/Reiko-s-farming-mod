@@ -44,6 +44,8 @@ import net.neoforged.neoforge.common.loot.LootModifier;
  *   <li>A crop grown from heirloom seed gives more produce for its Size, and its Flavor raises the
  *       quality chances below (see {@link Heirlooms}).</li>
  *   <li>A crop sown from Select seed gives more produce (see {@link SeedGrading}).</li>
+ *   <li>A buzz-pollinated crop grown with bumblebees about sometimes gives one more (see
+ *       {@link io.github.reiko45.reikosfarming.wildbee.WildBeePollination#addFruitSet}).</li>
  *   <li>If the soil is at the pH the crop likes, it gives extra produce too, and each harvest wears off a little of the lime or
  *       sulfur in it (see {@link SoilAcidity}).</li>
  *   <li>For crops in {@code reikosfarming:quality_crops}, each edible item can come out silver or
@@ -91,6 +93,8 @@ public class CropQualityModifier extends LootModifier {
             loot = SoilAcidity.addBonus(loot, level, soil, state);
             SoilAcidity.useHarvest(level, soil);
             loot = GardenStakes.addBonus(loot, level, soil.above(), state);
+            // Buzz-pollinated crops grown with bumblebees about set more fruit.
+            loot = io.github.reiko45.reikosfarming.wildbee.WildBeePollination.addFruitSet(loot, level, soil.above(), state, random);
             loot = Heirlooms.addSize(loot, heirloom, random);
             // A crop sown from Select seed gives more, and the spot forgets it.
             loot = SeedGrading.harvest(loot, level, soil.above(), state, random);

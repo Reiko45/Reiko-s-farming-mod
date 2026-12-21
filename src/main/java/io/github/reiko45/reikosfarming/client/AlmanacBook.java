@@ -282,6 +282,9 @@ public final class AlmanacBook {
         // rest of the Apiary's work.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.turkeys")) + 1, Component.translatable(KEY + "tools.geese"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bee_queens")) + 1, Component.translatable(KEY + "tools.beekeeping"));
+        // Bumblebees and mason bees right after the beekeeper's smoker and suit, the last of the honeybees' work.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.beekeeping")) + 1,
+                List.of(Component.translatable(KEY + "tools.bumblebees"), Component.translatable(KEY + "tools.mason_bees")));
         // Hemp and the Paper Press right after the Weaving Loom (hemp weaves into Canvas and twists into rope), and the bamboo
         // grove right after hedgerows, the other living part of the farm's edges.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.weaving_loom")) + 1,

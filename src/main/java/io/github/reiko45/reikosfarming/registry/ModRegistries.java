@@ -945,6 +945,11 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.shellfish.Shellfish.GOODS);
         var insectEggs = io.github.reiko45.reikosfarming.insect.GardenInsects.SPAWN_EGGS;
         items.addAll(items.indexOf(insectEggs.get(insectEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.SPAWN_EGGS);
+        // The Bumblebee Box, the Mason Bee House and their bees, tubes and cocoons right after the beekeeper's smoker and suit; the
+        // bumblebee's and mason bee's spawn eggs right after the firefly's.
+        items.addAll(items.indexOf(Beekeeping.ITEMS.get(Beekeeping.ITEMS.size() - 1)) + 1, io.github.reiko45.reikosfarming.wildbee.WildBees.ITEMS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.insect.GardenInsects.FIREFLY_SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.wildbee.WildBees.SPAWN_EGGS);
         items.addAll(items.indexOf(MilkingParlor.MILKING_MACHINE_ITEM) + 1, io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.TOOLS);
         items.addAll(items.indexOf(MilkingParlor.GOAT_MILK_BOTTLE) + 1, io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.GOODS);
         // The Tanning Rack, Tanning Vat and Hide Rug right after the Butchery Block, then the knife, bark and hides; the Harness,
@@ -1348,6 +1353,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.greywater.Greywater.register(modEventBus);
         io.github.reiko45.reikosfarming.heirloom.Heirlooms.register(modEventBus);
         io.github.reiko45.reikosfarming.insect.GardenInsects.register(modEventBus);
+        io.github.reiko45.reikosfarming.wildbee.WildBees.register(modEventBus);
         io.github.reiko45.reikosfarming.soil.SoilAcidity.register(modEventBus);
         io.github.reiko45.reikosfarming.pottery.Pottery.register(modEventBus);
         io.github.reiko45.reikosfarming.candy.Candy.register(modEventBus);

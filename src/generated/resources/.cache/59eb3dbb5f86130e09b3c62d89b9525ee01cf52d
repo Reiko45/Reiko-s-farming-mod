@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T02:49:15.88099467	Loot Tables
+// 1.21.1	2026-12-21T02:53:06.101834495	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -55,6 +55,7 @@ b7440e2a80a202a8af64f844cb0ee75f32ec52f5 data/reikosfarming/loot_table/blocks/br
 fb49a58b68d5ec54728eda368793a8fc80cb2644 data/reikosfarming/loot_table/blocks/brie_wheel.json
 f293bec0e999f5cd0394abc67cc5a09516a183ed data/reikosfarming/loot_table/blocks/brown_mushroom_crop.json
 cfcc452f57be939b4419be98b3d38f4cb77c163a data/reikosfarming/loot_table/blocks/buckwheat.json
+2d9b3d2189ebbe8c1d0422b259de9356e13c7dbf data/reikosfarming/loot_table/blocks/bumblebee_box.json
 b6bf5b217a0f86ac93790d77b57af4d3631e2a57 data/reikosfarming/loot_table/blocks/butchery_block.json
 fb777ba03601f43511d9c2e0427ee1417d5414bf data/reikosfarming/loot_table/blocks/butter_churn.json
 c7ff2cdee38a73c88a568c2edd2bc849b8eb8035 data/reikosfarming/loot_table/blocks/butterspud_crop.json
@@ -233,6 +234,7 @@ e433a8e6f614c9e71b4979274603a389325e238a data/reikosfarming/loot_table/blocks/ma
 da411bd042066c8dda3173e810a2c278d18176bc data/reikosfarming/loot_table/blocks/margherita_pizza.json
 a3579344b3414cfea436ab9f7082d4518174e566 data/reikosfarming/loot_table/blocks/marigold_crop.json
 a985359669dc28e1dba8a6a4d380c5c14d895161 data/reikosfarming/loot_table/blocks/market_stall.json
+3e5d0e3ad6b00a4d971e731e5f721620135115e4 data/reikosfarming/loot_table/blocks/mason_bee_house.json
 8694d396eaea5484165b250920107795d288861a data/reikosfarming/loot_table/blocks/meat_pie.json
 98612d1ac2b5eb44d340c03f0d5a56799c54ce9f data/reikosfarming/loot_table/blocks/milking_machine.json
 a795a9b80686c270df481db954e5bdd5996debb8 data/reikosfarming/loot_table/blocks/mill_shaft.json

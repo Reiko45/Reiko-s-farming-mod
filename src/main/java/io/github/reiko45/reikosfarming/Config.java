@@ -186,6 +186,92 @@ public final class Config {
                     "With no queen this close, wild drones father her.")
             .defineInRange("queenDroneRadius", 16, 1, 64);
 
+    public static final ModConfigSpec.BooleanValue HONEYBEES_UNDER_GLASS = BUILDER
+            .comment("Whether honeybees (and mason bees) pollinate crops under Greenhouse Glass and in shut Cold Frames. Off, they lose",
+                    "their way under glass, and only bumblebees (from a Bumblebee Box) and butterflies pollinate there.")
+            .define("honeybeesUnderGlass", false);
+
+    public static final ModConfigSpec.IntValue BUMBLEBEE_RADIUS = BUILDER
+            .comment("How far from a Bumblebee Box, in blocks, its colony pollinates crops (under glass too), and finds the flowers it",
+                    "raises workers on.")
+            .defineInRange("bumblebeeRadius", 8, 2, 24);
+
+    public static final ModConfigSpec.IntValue BUMBLEBEE_MAX_WORKERS = BUILDER
+            .comment("The most workers a Bumblebee Box's queen raises.")
+            .defineInRange("bumblebeeMaxWorkers", 8, 1, 32);
+
+    public static final ModConfigSpec.IntValue BUMBLEBEE_BROOD_TIME = BUILDER
+            .comment("Ticks a bumblebee queen takes to raise each worker, while something's in flower round her box or it has sugar",
+                    "water. With neither, a worker dies off each time instead. 2400 is two minutes.")
+            .defineInRange("bumblebeeBroodTime", 2400, 20, 240000);
+
+    public static final ModConfigSpec.IntValue BUMBLEBEE_COLONY_LIFE = BUILDER
+            .comment("Ticks a bumblebee colony lives before it raises young queens (one for every three workers, one to three) and",
+                    "dies off. 48000 is two days.")
+            .defineInRange("bumblebeeColonyLife", 48000, 200, 2400000);
+
+    public static final ModConfigSpec.DoubleValue BUMBLEBEE_FRUIT_SET_CHANCE = BUILDER
+            .comment("With bumblebees about, the chance a ripe buzz-pollinated crop (tomatoes, peppers, eggplants, blueberries,",
+                    "cranberries, kiwis, strawberries: block tag reikosfarming:buzz_pollinated) gives one more of its produce.")
+            .defineInRange("bumblebeeFruitSetChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue BUMBLEBEE_QUEEN_CHANCE = BUILDER
+            .comment("The chance a wild bumblebee is a queen, who starts a colony in a Bumblebee Box.")
+            .defineInRange("bumblebeeQueenChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue WILD_BUMBLEBEES = BUILDER
+            .comment("Whether wild bumblebees come to flowers by day in cool and temperate country, even in the rain.")
+            .define("wildBumblebees", true);
+
+    public static final ModConfigSpec.BooleanValue WILD_MASON_BEES = BUILDER
+            .comment("Whether wild mason bees come to flowers on dry days in temperate country.")
+            .define("wildMasonBees", true);
+
+    public static final ModConfigSpec.IntValue WILD_BEE_LIMIT = BUILDER
+            .comment("How many wild bumblebees, and how many wild mason bees, can be about within 32 blocks of a player.")
+            .defineInRange("wildBeeLimit", 3, 0, 32);
+
+    public static final ModConfigSpec.IntValue MASON_BEE_RADIUS = BUILDER
+            .comment("How far from a Mason Bee House, in blocks, its bees pollinate, find flowers to nest on, and spread the flowers.",
+                    "Mason bees don't fly far.")
+            .defineInRange("masonBeeRadius", 6, 2, 16);
+
+    public static final ModConfigSpec.DoubleValue MASON_BEE_ORCHARD_CHANCE = BUILDER
+            .comment("With mason bees about, the chance that a fruit tree or berry bush (block tag reikosfarming:orchard_blossoms) that",
+                    "fails its normal growth roll grows anyway. Honeybees give pollinationGrowthChance.")
+            .defineInRange("masonBeeOrchardChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue MASON_BEE_LIFESPAN = BUILDER
+            .comment("Ticks a grown mason bee lives in its house. 24000 is a day.")
+            .defineInRange("masonBeeLifespan", 24000, 200, 2400000);
+
+    public static final ModConfigSpec.IntValue MASON_BEE_HATCH_TIME = BUILDER
+            .comment("Ticks Mason Bee Cocoons put in a Mason Bee House take to hatch.")
+            .defineInRange("masonBeeHatchTime", 1200, 20, 240000);
+
+    public static final ModConfigSpec.IntValue MASON_BEE_NEST_TIME = BUILDER
+            .comment("Ticks of work, on fine days with flowers about and mud near, a mason bee takes to fill a Nesting Tube and wall",
+                    "it up. Two bees take half as long.")
+            .defineInRange("masonBeeNestTime", 6000, 20, 240000);
+
+    public static final ModConfigSpec.IntValue MASON_BEE_COCOON_TIME = BUILDER
+            .comment("Ticks after a tube is sealed until its cocoons are spun and it can be taken out. Left as long again, they hatch",
+                    "in the house, two bees a tube, and the tube is spoiled.")
+            .defineInRange("masonBeeCocoonTime", 12000, 20, 240000);
+
+    public static final ModConfigSpec.IntValue MASON_BEE_COCOONS_PER_TUBE = BUILDER
+            .comment("Mason Bee Cocoons in a Sealed Nesting Tube that's opened.")
+            .defineInRange("masonBeeCocoonsPerTube", 3, 1, 16);
+
+    public static final ModConfigSpec.IntValue MASON_BEE_FLOWER_TIME = BUILDER
+            .comment("Ticks, while a Mason Bee House's bees are out, between the times a small flower round it seeds itself next to",
+                    "itself. 0 turns it off.")
+            .defineInRange("masonBeeFlowerTime", 1200, 0, 240000);
+
+    public static final ModConfigSpec.IntValue MASON_BEE_FLOWER_LIMIT = BUILDER
+            .comment("Small flowers within reach of a Mason Bee House from which they stop spreading.")
+            .defineInRange("masonBeeFlowerLimit", 24, 1, 256);
+
     public static final ModConfigSpec.IntValue MUSHROOM_MAX_LIGHT = BUILDER
             .comment("Mushrooms on a Mushroom Bed grow only at this light level or darker. Open sky counts as light 15 by day",
                     "and by night, so a bed needs a roof over it, like a cellar. Torches give 14 next to them, 1 less each block away.")
