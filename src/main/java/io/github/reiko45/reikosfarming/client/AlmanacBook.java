@@ -468,6 +468,8 @@ public final class AlmanacBook {
         // Crayfish ponds right after the Fish Trap, which catches crayfish, and frog ponds after them.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_trap")) + 1, Component.translatable(KEY + "tools.frog_ponds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_trap")) + 1, Component.translatable(KEY + "tools.crayfish_ponds"));
+        // The herding breeds right after the Farm Dog, whose work they do.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_dog")) + 1, Component.translatable(KEY + "tools.herding_dogs"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

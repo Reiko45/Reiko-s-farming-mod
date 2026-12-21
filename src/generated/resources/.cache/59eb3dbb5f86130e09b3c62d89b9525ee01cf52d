@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T00:59:59.223165101	Loot Tables
+// 1.21.1	2026-12-21T02:45:39.572985038	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -398,8 +398,10 @@ fbcd8daa9fdd569655f1d43df223e8aa77041fa8 data/reikosfarming/loot_table/blocks/wo
 9e341266d663e4218a823ec5dc6be1ee8781b89c data/reikosfarming/loot_table/entities/alpaca.json
 9e24725628f0775d360c389e50742a5d96bc4b65 data/reikosfarming/loot_table/entities/barn_owl.json
 652c44c7bfd3dcdbe4bbdf03c14e0dc08e60eb5d data/reikosfarming/loot_table/entities/bison.json
+41472a7b1aae3fceefc32fe06ecee8d1c442f931 data/reikosfarming/loot_table/entities/border_collie.json
 9763bb54f53da18b300a064229b3256bf0e97a74 data/reikosfarming/loot_table/entities/capybara.json
 d32d389776c9f616673970a5e9af1898310e6aa9 data/reikosfarming/loot_table/entities/carp.json
+88fde0ce847c96e16b021a52b74b22b56bf31835 data/reikosfarming/loot_table/entities/corgi.json
 6f911defdd61addf4e734b721046426fe3f1dd27 data/reikosfarming/loot_table/entities/crayfish.json
 2006e641d1e6bf4ed9718f8bdeb279b390b66114 data/reikosfarming/loot_table/entities/duck.json
 2799c0b8f9f4f6a54e3f12ea6c073aeb1f0859ab data/reikosfarming/loot_table/entities/elk.json
