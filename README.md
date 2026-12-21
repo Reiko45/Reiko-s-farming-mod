@@ -168,6 +168,10 @@ src/main/java/io/github/reiko45/reikosfarming/
                               and villagers who come by for tea (TeaGuests.java)
   pond/                       the Fish Feeder, breeding pond fish and fishing in a fed pond
   fishfarm/                   carp and trout, their fry and fry buckets, and Fish Food
+  warmfish/                   catfish that scavenge bait and tilapia that graze algae (CatfishEntity.java,
+                              TilapiaEntity.java), and warm water from the biome or pond heaters (WarmWater.java)
+  koi/                        koi and their ten varieties (KoiVariety.java), how varieties cross, sport and throw back
+                              (KoiBreeding.java), and Buckets of Koi named and priced by variety (client/KoiRenderer.java)
   crayfish/                   crayfish that walk pond beds (CrayfishEntity.java), the Crayfish Hide they shelter in and
                               breed by, and Fish Traps catching a pond's own crayfish (client/CrayfishModel.java)
   frog/                       frog legs, frogs eating crop pests (FrogHunting.java) and the Pond Lamp that feeds frogs
@@ -2946,12 +2950,12 @@ A feed box on a post that turns any pond into a fish farm. Put it in the water o
   first, so a mixed pond stays mixed.
 - A pond has room for one fish per 4 water blocks in reach, up to 24 (`fishPondMaxFish`).
   A full pond stops breeding and saves the food.
-- Pond fish are cod, salmon, tropical fish, pufferfish, carp and trout (`reikosfarming:pond_fish`
-  entity tag). Bring the first pair in buckets.
-- Fish Food in it also feeds the carp and trout fry in the pond (see Fish farming below). Crops and
+- Pond fish are cod, salmon, tropical fish, pufferfish, carp, trout, catfish, tilapia and koi
+  (`reikosfarming:pond_fish` entity tag). Bring the first pair in buckets.
+- Fish Food in it also feeds the fry of farmed fish in the pond (see Fish farming below). Crops and
   seeds go to breeding first, so the Fish Food is kept for the fry.
 - Fishing within a feeder's reach (`pondFishing`) catches one of the pond's own fish: one of the
-  kind with the most, nearest the hook. It always leaves a pair of each kind, and without spare fish you get the usual
+  kind with the most, nearest the hook (never koi: `reikosfarming:ornamental_fish`). It always leaves a pair of each kind, and without spare fish you get the usual
   catch. Breeding and catching together make a steady fish supply.
 - A fed pond grows **Pond Algae** (see Swans and call ducks below): once it covers half the open
   water (`pondAlgaeChokeShare`), the feeder breeds no more fish until it's cleared.
@@ -2981,6 +2985,58 @@ Two farm fish to stock a pond with, raised from fry.
 - Raw Carp and Raw Trout cook like cod and salmon, and raw trout smokes into Smoked Trout in the
   Smokehouse. They're in `minecraft:fishes`, `c:foods/raw_fish`, `c:rawfish` and `c:fishes`, so
   cats, ocelots and HarvestCraft's fish recipes take them.
+
+### Warm-water fish: catfish and tilapia
+
+Two more farm fish for the pond, for warm places or a heated pond.
+
+- Catfish (grey-brown, flat-headed, with whiskers) live wild in swamps, mangrove swamps and rivers,
+  and tilapia (silvery olive with a red-edged fin) in jungles, savannas and mangrove swamps
+  (`reikosfarming:spawns_catfish`, `reikosfarming:spawns_tilapia` biome tags). Fish Traps in swamps
+  catch catfish.
+- Fishermen sell a Bucket of Tilapia Fry (level 2, 3 emeralds and a bucket) and a Bucket of Catfish
+  Fry (level 3, 4 emeralds and a bucket); wandering traders sell both.
+- They're raised from fry on Fish Food like carp and trout, but only in **warm water**: a pond in a
+  biome at least as warm as plains (`warmWaterTemperature`, 0.8), or one with **pond heaters**
+  (`reikosfarming:pond_heaters`: a lit campfire, a magma block or a lit Charcoal Brazier) in it or
+  right beside it, one for every 16 water blocks the Fish Feeder reaches (`pondHeaterWater`). In a
+  cold pond their fry don't eat and grown fish don't breed; the feeder's status says how many heaters
+  the pond has and needs. Carp and trout don't mind the cold.
+- Catfish are scavengers: they swim to bait thrown in the water within 3 blocks
+  (`reikosfarming:catfish_bait`: earthworms, rotten flesh, spider eyes) and eat it, and a catfish fry
+  counts it as a meal. You can feed bait to a fry by hand too. They school in twos.
+- Tilapia breed fast: a pair hatches two fry at once (room permitting), and their fry grow up in 3
+  meals (`tilapiaFryMeals`). Every minute or so (`tilapiaGrazeTime`) a tilapia grazes a patch of Pond
+  Algae within 3 blocks off the water, which keeps a fed pond clear, and a tilapia fry counts it as a
+  meal. Pond Algae can be hand-fed to fry too.
+- Raw Catfish and Raw Tilapia cook in a furnace, smoker or campfire. Raw catfish fries into Fried
+  Catfish in the Fryer, and Cooked Tilapia with a hot pepper and black pepper makes Blackened
+  Tilapia. They're in the same fish tags as carp and trout.
+
+### Koi ponds
+
+Decorative fish, bred for their colours and sold to collectors.
+
+- Koi come in ten varieties. Common: Chagoi (brown), Kohaku (white with red), Bekko (white with
+  black) and Asagi (blue-grey with an orange belly). Uncommon: Sanke and Showa. Rare: Tancho (white
+  with one red spot on the head), Ogon (metallic gold) and Shusui (blue with a red stripe). Legendary:
+  Platinum Ogon.
+- Master fishermen sell a Bucket of Koi Fry (6 emeralds and a bucket), and wandering traders sell
+  it too: three fry of common varieties. There are no wild koi, but two carp a Fish Feeder breeds
+  hatch a Chagoi koi now and then (`koiFromCarpChance`, 4%).
+- Koi breed at a Fish Feeder and their fry grow on Fish Food like carp. A fry's variety comes from
+  its parents: two different varieties make a fry like one or the other, or a cross
+  (`koiCrossChance`, 25%): Kohaku and Bekko make Sanke, Sanke and Bekko make Showa. Two of the same
+  variety now and then throw a sport (`koiRareChance`, 8%): Kohaku sport Tancho, Chagoi sport Ogon,
+  Asagi sport Shusui and Ogon sport Platinum Ogon. A pair of rare koi can throw back to their plainer
+  form.
+- Koi are tame: they come to you for Fish Food, and right-clicking a grown koi with Fish Food feeds
+  it. Right-click any koi empty-handed to see its variety and rarity.
+- Koi aren't caught by pond fishing and drop no meat. Scoop them up in a water bucket instead: a
+  Bucket of Koi is named after its variety ("Bucket of Kohaku Koi") and keeps it, and so does a
+  scooped fry.
+- Sell Buckets of Koi at a Market Stall: a common koi is worth 2 emeralds there, uncommon 3 times
+  that, rare 8 times and Platinum Ogon 20 times.
 
 ### Crayfish and frog ponds
 

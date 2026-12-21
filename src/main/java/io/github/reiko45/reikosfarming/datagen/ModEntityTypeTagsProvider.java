@@ -91,6 +91,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         PonyRangeData.entities(this::tag);
         FrogCrayfishData.entities(this::tag);
         SwanCallDuckData.entities(this::tag);
+        WarmFishKoiData.entities(this::tag);
         AlligatorRheaData.entities(this::tag);
         HedgehogData.entities(this::tag);
         HerdingDogData.entities(this::tag);

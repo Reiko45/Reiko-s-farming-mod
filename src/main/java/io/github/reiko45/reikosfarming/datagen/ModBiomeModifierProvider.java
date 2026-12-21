@@ -181,6 +181,11 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("carp_spawns"));
     public static final ResourceKey<BiomeModifier> TROUT_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("trout_spawns"));
+    /** Catfish in swamps, mangrove swamps and rivers, and shoals of tilapia in jungles, savannas and mangrove swamps. */
+    public static final ResourceKey<BiomeModifier> CATFISH_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("catfish_spawns"));
+    public static final ResourceKey<BiomeModifier> TILAPIA_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("tilapia_spawns"));
 
     /** A patch of ripe wild Tea Bushes on grass. */
     public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_TEA_BUSHES =
@@ -451,6 +456,12 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                         biomes.getOrThrow(FishFarming.SPAWNS_CARP), new MobSpawnSettings.SpawnerData(FishFarming.CARP.get(), 4, 1, 3)));
                 context.register(TROUT_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(FishFarming.SPAWNS_TROUT), new MobSpawnSettings.SpawnerData(FishFarming.TROUT.get(), 4, 1, 4)));
+                context.register(CATFISH_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.SPAWNS_CATFISH),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.CATFISH.get(), 3, 1, 2)));
+                context.register(TILAPIA_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.SPAWNS_TILAPIA),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.TILAPIA.get(), 4, 2, 4)));
                 context.register(WILD_TEA_BUSHES_MODIFIER, new BiomeModifiers.AddFeaturesBiomeModifier(
                         biomes.getOrThrow(TeaAndCoffee.HAS_WILD_TEA_BUSHES), HolderSet.direct(placed.getOrThrow(WILD_TEA_BUSHES_PLACED)),
                         GenerationStep.Decoration.VEGETAL_DECORATION));

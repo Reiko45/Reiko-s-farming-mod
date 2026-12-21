@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T04:58:42.969850277	Loot Tables
+// 1.21.1	2026-12-21T13:04:33.897874501	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -405,6 +405,7 @@ fbcd8daa9fdd569655f1d43df223e8aa77041fa8 data/reikosfarming/loot_table/blocks/wo
 41472a7b1aae3fceefc32fe06ecee8d1c442f931 data/reikosfarming/loot_table/entities/border_collie.json
 9763bb54f53da18b300a064229b3256bf0e97a74 data/reikosfarming/loot_table/entities/capybara.json
 d32d389776c9f616673970a5e9af1898310e6aa9 data/reikosfarming/loot_table/entities/carp.json
+b5b62d42ff6e0312d9947c681d539759ffd94bcc data/reikosfarming/loot_table/entities/catfish.json
 88fde0ce847c96e16b021a52b74b22b56bf31835 data/reikosfarming/loot_table/entities/corgi.json
 6f911defdd61addf4e734b721046426fe3f1dd27 data/reikosfarming/loot_table/entities/crayfish.json
 2006e641d1e6bf4ed9718f8bdeb279b390b66114 data/reikosfarming/loot_table/entities/duck.json
@@ -419,6 +420,7 @@ d64d52e944d3db0480a4d0a8e51ed060db0cc2cb data/reikosfarming/loot_table/entities/
 fc5165f6364506c2d1448d212463b5bbb3ddecca data/reikosfarming/loot_table/entities/guinea_fowl.json
 a8e54db8ba4e7c7ddcf20857f091ce81d08f6216 data/reikosfarming/loot_table/entities/guinea_pig.json
 f29a82813fa60779f110fac025f42411b59381d6 data/reikosfarming/loot_table/entities/hedgehog.json
+2b0b3a62975b7992d42ca3d5170e3afe37d7c228 data/reikosfarming/loot_table/entities/koi.json
 ada504bb69c4433a4bf5b03b8384c53e1561f5d4 data/reikosfarming/loot_table/entities/mini_cow.json
 75588a1b5f37df7ad227965b9bdfc3235b3df507 data/reikosfarming/loot_table/entities/mini_goat.json
 c1391b7b88e288e938312bced0aeb13a25acc231 data/reikosfarming/loot_table/entities/mini_pig.json
@@ -438,6 +440,7 @@ c0ff676db9a7c9238b58d9428633b2b009bb6cf9 data/reikosfarming/loot_table/entities/
 e3fd08ae612c8b5ead418f406b5380680222dd5c data/reikosfarming/loot_table/entities/reindeer.json
 d9a0adac0cb4986f1673fc24aaee929611d7b8c4 data/reikosfarming/loot_table/entities/rhea.json
 ca6e9e0d7dd5c6147cbdb87199dfd3bb8a090e46 data/reikosfarming/loot_table/entities/swan.json
+e72e18ce88e4668639d51f4e849cff6d5546f51a data/reikosfarming/loot_table/entities/tilapia.json
 1381c2e1305fc2ed5ffb8855301b3e3a6c42cf98 data/reikosfarming/loot_table/entities/trout.json
 9c810885ffd96c260773c87aa737613ebaba9e7f data/reikosfarming/loot_table/entities/turkey.json
 98262c5374687d6ad406d1042a21c35825d79527 data/reikosfarming/loot_table/entities/water_buffalo.json
@@ -453,7 +456,7 @@ ed4f4ff2c9330e8085be1587680b89c5b3962c04 data/reikosfarming/loot_table/gameplay/
 2702223b9f28797e34b0696812766990e8b1ed52 data/reikosfarming/loot_table/gameplay/fish_trap/ocean.json
 b99d5a279cc3a31d928ef840b7c7d444f88426f1 data/reikosfarming/loot_table/gameplay/fish_trap/pond.json
 9d26156ba7193cbd723a66a85bf3f2a2f81d6ab5 data/reikosfarming/loot_table/gameplay/fish_trap/river.json
-433b0369040aea746158a02c955e3da622048d94 data/reikosfarming/loot_table/gameplay/fish_trap/swamp.json
+1f5323cdeb3e8b06275315f4c914d65fa78de3d1 data/reikosfarming/loot_table/gameplay/fish_trap/swamp.json
 0ee25c853d48f5cf2cf39cb4ee082c89cf0fe082 data/reikosfarming/loot_table/gameplay/fish_trap/warm_ocean.json
 62570ac2b8f14b0af0cb0ad4725b2537909289a6 data/reikosfarming/loot_table/gameplay/hedge_cutter/brush.json
 6aeed0ca2091d9ae12423349a20731e9da01341d data/reikosfarming/loot_table/gameplay/hedge_cutter/greens.json

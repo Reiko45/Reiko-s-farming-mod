@@ -1190,15 +1190,28 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGGS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_BOX_ITEM) + 1,
                 io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.BLOCK_ITEMS);
+        // Catfish, tilapia and koi with the carp and trout: their buckets right after the buckets of trout, their spawn eggs right
+        // after the trout's, and the catfish and tilapia to eat right after Smoked Trout.
+        items.addAll(items.indexOf(FishFarming.TROUT_BUCKET) + 1, io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.STOCK);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.TILAPIA_BUCKET) + 1,
+                io.github.reiko45.reikosfarming.koi.KoiPonds.STOCK);
+        items.addAll(items.indexOf(FishFarming.TROUT_SPAWN_EGG) + 1, io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.TILAPIA_SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.koi.KoiPonds.SPAWN_EGGS);
+        items.addAll(items.indexOf(FishFarming.SMOKED_TROUT) + 1, io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.GOODS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
 
     /**
      * What the tab shows for {@code item}: a filled glass as an example drink, Frosting in every colour, a layer cake of every
-     * flavour, cookies in every shape, and everything else as itself.
+     * flavour, cookies in every shape, a Bucket of Koi of every variety, and everything else as itself.
      */
     private static List<ItemStack> tabStacks(Item item) {
+        List<ItemStack> koi = io.github.reiko45.reikosfarming.koi.KoiPonds.tabStacks(item);
+        if (koi.size() > 1) {
+            return koi;
+        }
         List<ItemStack> cakes = io.github.reiko45.reikosfarming.cake.Cakes.tabStacks(item);
         if (cakes.size() > 1) {
             return cakes;
@@ -1419,6 +1432,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.alligator.Alligators.register(modEventBus);
         io.github.reiko45.reikosfarming.dog.HerdingDogs.register(modEventBus);
         io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.register(modEventBus);
+        io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.register(modEventBus);
+        io.github.reiko45.reikosfarming.koi.KoiPonds.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

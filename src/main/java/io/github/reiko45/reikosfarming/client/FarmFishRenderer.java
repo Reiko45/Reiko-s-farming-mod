@@ -11,12 +11,15 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
-/** Draws a carp or a trout. Fry are half size and paler, with their markings only just showing. */
+/**
+ * Draws a farmed fish: a carp, trout, catfish or tilapia (and koi, see {@link KoiRenderer}). Fry are half size and paler, with
+ * their markings only just showing.
+ */
 public class FarmFishRenderer extends MobRenderer<FarmFishEntity, FarmFishModel> {
     private final ResourceLocation texture;
     private final ResourceLocation fryTexture;
 
-    private FarmFishRenderer(EntityRendererProvider.Context context, ModelLayerLocation layer, String name) {
+    protected FarmFishRenderer(EntityRendererProvider.Context context, ModelLayerLocation layer, String name) {
         super(context, new FarmFishModel(context.bakeLayer(layer)), 0.3F);
         this.texture = ReikosFarming.id("textures/entity/fish/" + name + ".png");
         this.fryTexture = ReikosFarming.id("textures/entity/fish/" + name + "_fry.png");
@@ -28,6 +31,14 @@ public class FarmFishRenderer extends MobRenderer<FarmFishEntity, FarmFishModel>
 
     public static FarmFishRenderer trout(EntityRendererProvider.Context context) {
         return new FarmFishRenderer(context, FarmFishModel.TROUT_LAYER, "trout");
+    }
+
+    public static FarmFishRenderer catfish(EntityRendererProvider.Context context) {
+        return new FarmFishRenderer(context, FarmFishModel.CATFISH_LAYER, "catfish");
+    }
+
+    public static FarmFishRenderer tilapia(EntityRendererProvider.Context context) {
+        return new FarmFishRenderer(context, FarmFishModel.TILAPIA_LAYER, "tilapia");
     }
 
     @Override

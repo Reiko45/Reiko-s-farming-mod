@@ -1,6 +1,8 @@
 {
   "values": [
     "reikosfarming:raw_carp",
-    "reikosfarming:raw_trout"
+    "reikosfarming:raw_trout",
+    "reikosfarming:raw_catfish",
+    "reikosfarming:raw_tilapia"
   ]
 }

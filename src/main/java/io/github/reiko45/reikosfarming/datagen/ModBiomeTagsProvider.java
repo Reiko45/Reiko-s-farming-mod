@@ -40,6 +40,7 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // Wild carp live in rivers and swamps; wild trout in rivers (frozen ones too) and the lakes of taigas.
         tag(FishFarming.SPAWNS_CARP).addTag(BiomeTags.IS_RIVER).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
         tag(FishFarming.SPAWNS_TROUT).addTag(BiomeTags.IS_RIVER).addTag(BiomeTags.IS_TAIGA);
+        WarmFishKoiData.biomes(this::tag);
         // Water buffalo wallow in swamps and mangroves, and graze the wet edges of jungles.
         tag(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.SPAWNS_IN).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.SPARSE_JUNGLE);
         // Ostriches roam the savanna; emus the dry scrub of windswept savannas and badlands. Fallow deer browse open woods.

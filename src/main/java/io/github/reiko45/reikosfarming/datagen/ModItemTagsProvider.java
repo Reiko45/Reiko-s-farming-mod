@@ -418,6 +418,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         HedgehogData.items(this::tag);
         HerdData.items(this::tag);
         VetData.items(this::tag);
+        WarmFishKoiData.items(this::tag);
     }
 
     /**
