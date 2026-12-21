@@ -478,6 +478,10 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.capybaras")) + 1, Component.translatable(KEY + "tools.alligators"));
         // The herding breeds right after the Farm Dog, whose work they do.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_dog")) + 1, Component.translatable(KEY + "tools.herding_dogs"));
+        // Bat houses right after barn owls, the other night hunters on the farm; barn swallows right after them, their daytime
+        // counterparts.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.barn_owls")) + 1, Component.translatable(KEY + "tools.bat_houses"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.bat_houses")) + 1, Component.translatable(KEY + "tools.barn_swallows"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

@@ -672,5 +672,24 @@
       "reikosfarming:entity/call_duck/alarm1",
       "reikosfarming:entity/call_duck/alarm2"
     ]
+  },
+  "entity.barn_swallow.twitter": {
+    "subtitle": "subtitles.reikosfarming.entity.barn_swallow.twitter",
+    "sounds": [
+      "reikosfarming:entity/barn_swallow/twitter1",
+      "reikosfarming:entity/barn_swallow/twitter2"
+    ]
+  },
+  "entity.barn_swallow.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.barn_swallow.hurt",
+    "sounds": [
+      "reikosfarming:entity/barn_swallow/hurt"
+    ]
+  },
+  "entity.barn_swallow.death": {
+    "subtitle": "subtitles.reikosfarming.entity.barn_swallow.death",
+    "sounds": [
+      "reikosfarming:entity/barn_swallow/death"
+    ]
   }
 }

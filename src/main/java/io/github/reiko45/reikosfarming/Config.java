@@ -2702,6 +2702,47 @@ public final class Config {
                     "it. Grown alligators always bite back when they, or a hatchling near them, are hurt.")
             .define("alligatorsGuardNests", true);
 
+    public static final ModConfigSpec.IntValue BAT_HOUSE_RADIUS = BUILDER
+            .comment("How far from its Bat House a brown bat hunts at night: it eats the bugs off crops with pests this close, and",
+                    "pests that would settle on a crop this close at night are eaten first batPestChance of the time.")
+            .defineInRange("batHouseRadius", 24, 4, 64);
+
+    public static final ModConfigSpec.DoubleValue BAT_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the night, that a wild brown bat comes to live in a Bat House near a player that has",
+                    "room for one, hung up high with open air under it. 0 means only bats from spawn eggs (or born in a house) live in",
+                    "them.")
+            .defineInRange("batArrivalChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue BAT_PEST_CHANCE = BUILDER
+            .comment("The chance that bugs which would settle on a crop at night, within batHouseRadius of a lived-in Bat House, are",
+                    "eaten by its bats first (and that bugs already on such a crop are eaten each time it tries to grow at night).",
+                    "0 and the bats only eat the bugs they fly to.")
+            .defineInRange("batPestChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue ANIMAL_FLIES = BUILDER
+            .comment("Whether livestock out in the warm by day (cows, sheep, goats, pigs, horses and the like) get pestered by",
+                    "flies, which sour their mood until a barn swallow catches them, the rain washes them off or night falls.",
+                    "Needs animalCare.")
+            .define("animalFlies", true);
+
+    public static final ModConfigSpec.DoubleValue FLY_CHANCE = BUILDER
+            .comment("Chance, every five seconds by day, that an animal picks up flies: twice that where it's crowded or by",
+                    "manure lying on the ground, a quarter of it within swallowRadius of a lived-in Swallow Nest, and never at",
+                    "night, out in the rain or where it's cold enough to snow. At 0.01 an animal is pestered after about eight",
+                    "minutes.")
+            .defineInRange("flyChance", 0.01, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SWALLOW_RADIUS = BUILDER
+            .comment("How far from its Swallow Nest a barn swallow hunts the flies off the livestock by day, and how far round a",
+                    "lived-in nest animals pick up flies only a quarter as often.")
+            .defineInRange("swallowRadius", 16, 4, 48);
+
+    public static final ModConfigSpec.DoubleValue SWALLOW_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of a fine day, that a wild barn swallow comes to a Swallow Nest near a player that has",
+                    "room for one (a nest holds a pair) and a roof over it. 0 means only swallows from spawn eggs (or raised in a",
+                    "nest) live in them.")
+            .defineInRange("swallowArrivalChance", 0.25, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

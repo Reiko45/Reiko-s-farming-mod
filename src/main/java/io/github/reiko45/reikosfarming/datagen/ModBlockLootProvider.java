@@ -808,6 +808,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.deer.Deer.ANTLER_CHANDELIER.get());
         dropSelf(io.github.reiko45.reikosfarming.yak.Yaks.TEA_CHURN.get());
         dropSelf(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_BOX.get());
+        // The Bat House and Swallow Nest drop themselves; the house lets its bats out and spills its guano, and the nest lets its
+        // swallows out (see their onRemove).
+        dropSelf(io.github.reiko45.reikosfarming.bat.BatHouses.BAT_HOUSE.get());
+        dropSelf(io.github.reiko45.reikosfarming.swallow.BarnSwallows.SWALLOW_NEST.get());
         dropSelf(io.github.reiko45.reikosfarming.elk.ElkMoose.ELK_ANTLER_MOUNT.get());
         dropSelf(io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE_ANTLER_MOUNT.get());
         dropSelf(io.github.reiko45.reikosfarming.ranch.RangeGame.MULE_DEER_ANTLER_MOUNT.get());

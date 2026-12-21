@@ -210,6 +210,11 @@ src/main/java/io/github/reiko45/reikosfarming/
   alligator/                  alligators that bask, swim, mate and guard their nests (AlligatorEntity.java), the Nest
                               Mound whose warmth decides the hatchlings' sex (NestMoundBlockEntity.java), and alligator
                               leather and its boots (client/AlligatorModel.java, AlligatorRenderer.java)
+  bat/                        brown bats that roost in a Bat House by day and eat crop pests by night (BrownBatEntity.java,
+                              BatHouseBlockEntity.java), and Bat Guano (client/BrownBatRenderer.java)
+  swallow/                    barn swallows that nest under a roof, catch the flies off livestock and raise broods
+                              (BarnSwallowEntity.java, SwallowNestBlockEntity.java), and the flies (Flies.java;
+                              client/BarnSwallowModel.java, BarnSwallowRenderer.java)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -3547,6 +3552,63 @@ rotting leaves whose warmth decides whether they hatch bulls or cows.
   Tanning Vat (no scraping, no lime) and dries on the Tanning Rack into **2 Alligator Leather**
   (`c:leathers`). Four make **Alligator Leather Boots** (`L L` / `L L`): as tough as iron boots, and a
   third quicker through the water.
+
+### Bat houses
+
+Brown bats that sleep in a box on the barn wall by day and eat the bugs off the crops by night.
+
+- **Bat House** (`SSS` / `PCP` / `P P`: three wooden slabs, four planks and a charcoal): a tall, flat,
+  dark-stained box with a slanted roof, open at the bottom, its back board running on down as a
+  grooved landing plate. Hang it on a wall, a tree or a post (its back goes against the block you
+  click) with at least **2 blocks of open air** under it: the bats come and go through the slot at
+  the bottom. Right-click it to take the Bat Guano, or with none to see how many bats live there and
+  how many crops they've cleared of bugs. Broken, it lets its bats out (they find another house) and
+  drops its guano. It offers the guano to item pipes from other mods (an extract-only
+  `IItemHandler`); a hopper can't go under it, where the bats need the air.
+- **Brown bats** (`reikosfarming:brown_bat`) are bats with a warm brown coat. Up to **6** live in
+  a house. A bat from a spawn egg finds a house with room within 32 blocks by itself, and each
+  minute of the night there's a 25% chance (`batArrivalChance`) that a wild one moves into a house
+  with room within 48 blocks of a player. By day they roost inside, stored in the house (you can see
+  them hanging in the slot). At night they fly out one at a time and hunt within **24 blocks**
+  (`batHouseRadius`): a bat flies to a crop with pests (`CropDiseases`, `PESTS`) and eats the bugs
+  off it, and otherwise flits low over the ground. At dawn they fly home.
+- **On guard**: at night, bugs that would settle on a crop within `batHouseRadius` of a lived-in
+  house are eaten first half the time (`batPestChance`), and bugs already on such a crop are eaten
+  that often each time it tries to grow at night.
+- **Guano and pups**: a bat back from a night out (at least a minute) leaves a Bat Guano, and one
+  more if it ate bugs, up to 32 in the house. A morning with two or more bats inside has a 1 in 4
+  chance of a pup.
+- **Bat Guano** is a Yield fertilizer for a **5x5** patch (Pigeon Guano is Growth for a 3x3), for
+  `fertilizerHarvests` harvests; dispensers spread it too. It composts (85%) and sells at a Market
+  Stall.
+
+### Barn swallows and flies
+
+Barn swallows nesting under the barn roof that keep the flies off the livestock.
+
+- **Flies**: on warm, dry days, grazing stock (`reikosfarming:gets_flies`: the animals that get
+  ticks, plus oxen, musk oxen, alpacas and the mini cows, goats and pigs) pick up flies now and
+  then, a 1% chance every 5 seconds (`flyChance`), twice that where they're crowded or within 4
+  blocks of Manure lying on the ground, and a quarter of it within `swallowRadius` of a lived-in
+  Swallow Nest. Never at night, in the rain or where it snows; breeds that shrug off ticks (zebu)
+  shrug off flies too. A pestered animal has flies buzzing round it and is unhappier (mood -10,
+  "pestered by flies") until night falls, the rain washes the flies off or a swallow catches them.
+  Needs animal care (`animalFlies` turns flies off).
+- **Swallow Nest** (`M M` / `MWM`: five mud and a wheat make two): a half cup of mud pellets. Stick
+  it on the side of a wall; it needs a roof over it (no open sky straight above) for swallows to
+  nest in it. It holds a pair. Right-click it to see how it's doing and how many flies its swallows
+  have caught. Broken, its swallows leave.
+- **Barn swallows** (`reikosfarming:barn_swallow`): glossy blue backs, rusty faces and long tail
+  streamers. A swallow from a spawn egg finds an empty nest within 32 blocks, and each minute of a
+  fine day there's a 25% chance (`swallowArrivalChance`) that a wild one comes to a nest with room
+  near a player. By day they skim low over the fields within **16 blocks** of the nest
+  (`swallowRadius`); one that sees an animal with flies within 20 blocks darts in over its back and
+  snaps them up. At night and in the rain they go home and are stored in the nest.
+- **Broods**: a pair lays 3 to 5 eggs on a morning (half the mornings, from the day after they pair
+  up); they hatch the next morning. The parents bring the chicks the flies they catch, and the
+  insects they take in the air: once fed 8 beakfuls a chick, the brood fledges as young swallows
+  (duller, with short streamers), which look for an empty nest and fly off after a day if they find
+  none with no player near.
 
 ### Crossbreeding and hybrid crops
 

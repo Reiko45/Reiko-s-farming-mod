@@ -360,6 +360,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.WHITE_MOLD, new Compostable(0.3F), false);
         // An Owl Pellet (fur and little bones) rots down well.
         compostables.add(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_PELLET, new Compostable(0.65F), false);
+        // Bat Guano is as rich as Pigeon Guano.
+        compostables.add(io.github.reiko45.reikosfarming.bat.BatHouses.BAT_GUANO, new Compostable(0.85F), false);
         peppersAndFlowers(compostables);
         marketValues();
     }
@@ -425,6 +427,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         // Bison wool is as warm and as dear as yak down; owl pellets are a curiosity for the naturalist.
         item.accept(io.github.reiko45.reikosfarming.bison.Bison.BISON_WOOL.get(), 14);
         item.accept(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_PELLET.get(), 3);
+        // Bat guano is sold by the sack to gardeners as the best fertilizer there is.
+        item.accept(io.github.reiko45.reikosfarming.bat.BatHouses.BAT_GUANO.get(), 4);
         // Camel hair is soft and fine, a little dearer than llama fiber.
         item.accept(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_HAIR.get(), 12);
         // Mohair from Angora goats is lustrous and fine, a little dearer again.

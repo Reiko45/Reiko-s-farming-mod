@@ -599,6 +599,7 @@ public final class AnimalCare {
         }
         target += RotationalGrazing.moodShift(animal);
         target += Ticks.moodShift(animal);
+        target += io.github.reiko45.reikosfarming.swallow.Flies.moodShift(animal);
         target += io.github.reiko45.reikosfarming.alpaca.Alpacas.herdMood(animal);
         target += Genetics.moodShift(animal);
         target += io.github.reiko45.reikosfarming.vet.Injuries.moodShift(animal);
@@ -987,6 +988,7 @@ public final class AnimalCare {
         if (Ticks.hasTicks(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.ticks"));
         }
+        io.github.reiko45.reikosfarming.swallow.Flies.addReasons(animal, reasons);
         float herd = io.github.reiko45.reikosfarming.alpaca.Alpacas.herdMood(animal);
         if (herd != 0.0F) {
             reasons.add(Component.translatable(herd <= io.github.reiko45.reikosfarming.alpaca.Alpacas.MOOD_ALONE

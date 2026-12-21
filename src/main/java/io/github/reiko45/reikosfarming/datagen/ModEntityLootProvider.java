@@ -222,6 +222,13 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 birdLoot(1.0F, io.github.reiko45.reikosfarming.gamebird.GameBirds.RAW_PARTRIDGE.get()));
         // A mouse drops nothing.
         add(Mice.ENTITY.get(), LootTable.lootTable());
+        // A brown bat drops nothing, like a bat; a barn swallow a feather now and then.
+        add(io.github.reiko45.reikosfarming.bat.BatHouses.ENTITY.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.swallow.BarnSwallows.ENTITY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.FEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         // Mini animals give less than full-size ones: a mini cow a bit of beef and maybe leather, a mini pig a porkchop (both
         // cooked, if they died on fire), a mini goat nothing, like a goat. An alpaca drops nothing here (a fleeced one leaves a
         // little fiber: see AlpacaEntity).
@@ -356,7 +363,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.pony.Ponies.PONY.get(), io.github.reiko45.reikosfarming.ranch.RangeGame.MULE_DEER.get(),
                 io.github.reiko45.reikosfarming.ranch.RangeGame.PRONGHORN.get(),
                 io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.ENTITY.get(), io.github.reiko45.reikosfarming.swan.Swans.ENTITY.get(),
-                io.github.reiko45.reikosfarming.ratite.Rheas.RHEA.get(), io.github.reiko45.reikosfarming.alligator.Alligators.ENTITY.get());
+                io.github.reiko45.reikosfarming.ratite.Rheas.RHEA.get(), io.github.reiko45.reikosfarming.alligator.Alligators.ENTITY.get(),
+                io.github.reiko45.reikosfarming.bat.BatHouses.ENTITY.get(), io.github.reiko45.reikosfarming.swallow.BarnSwallows.ENTITY.get());
     }
 
     /** Up to {@code feathers} feathers, and one {@code meat} (cooked, if it died on fire). */
