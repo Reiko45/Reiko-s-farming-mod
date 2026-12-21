@@ -364,6 +364,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(io.github.reiko45.reikosfarming.bat.BatHouses.BAT_GUANO, new Compostable(0.85F), false);
         // Molehill Soil is fine earth: it rots down a little.
         compostables.add(io.github.reiko45.reikosfarming.mole.Moles.MOLEHILL_SOIL, new Compostable(0.3F), false);
+        // Bird Seed rots down like the seeds it's mixed from.
+        compostables.add(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_SEED, new Compostable(0.3F), false);
         // Acorns compost like seeds; a squirrel's buried nuts sprout into their trees.
         SquirrelBeaverOtterData.dataMaps(compostables, builder(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPROUTS_INTO));
         peppersAndFlowers(compostables);
@@ -436,6 +438,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         // Boar tusks are a hunter's curio; the bristles go to the brush makers.
         item.accept(io.github.reiko45.reikosfarming.boar.WildBoars.BOAR_TUSK.get(), 8);
         item.accept(io.github.reiko45.reikosfarming.boar.WildBoars.BOAR_BRISTLES.get(), 3);
+        // Bird Seed sells cheap, by the bag.
+        item.accept(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_SEED.get(), 2);
         // Camel hair is soft and fine, a little dearer than llama fiber.
         item.accept(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_HAIR.get(), 12);
         // Mohair from Angora goats is lustrous and fine, a little dearer again.

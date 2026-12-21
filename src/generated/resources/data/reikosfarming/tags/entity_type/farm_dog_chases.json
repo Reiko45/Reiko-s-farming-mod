@@ -3,6 +3,9 @@
     "minecraft:rabbit",
     "minecraft:fox",
     "reikosfarming:mouse",
-    "reikosfarming:wild_boar"
+    "reikosfarming:wild_boar",
+    "reikosfarming:raccoon",
+    "reikosfarming:skunk",
+    "reikosfarming:opossum"
   ]
 }

@@ -1,0 +1,60 @@
+{
+  "variants": {
+    "axis=x,food=0,hanging=false": {
+      "model": "reikosfarming:block/bird_feeder_0"
+    },
+    "axis=x,food=0,hanging=true": {
+      "model": "reikosfarming:block/bird_feeder_hanging_0"
+    },
+    "axis=x,food=1,hanging=false": {
+      "model": "reikosfarming:block/bird_feeder_1"
+    },
+    "axis=x,food=1,hanging=true": {
+      "model": "reikosfarming:block/bird_feeder_hanging_1"
+    },
+    "axis=x,food=2,hanging=false": {
+      "model": "reikosfarming:block/bird_feeder_2"
+    },
+    "axis=x,food=2,hanging=true": {
+      "model": "reikosfarming:block/bird_feeder_hanging_2"
+    },
+    "axis=x,food=3,hanging=false": {
+      "model": "reikosfarming:block/bird_feeder_3"
+    },
+    "axis=x,food=3,hanging=true": {
+      "model": "reikosfarming:block/bird_feeder_hanging_3"
+    },
+    "axis=z,food=0,hanging=false": {
+      "model": "reikosfarming:block/bird_feeder_0",
+      "y": 90
+    },
+    "axis=z,food=0,hanging=true": {
+      "model": "reikosfarming:block/bird_feeder_hanging_0",
+      "y": 90
+    },
+    "axis=z,food=1,hanging=false": {
+      "model": "reikosfarming:block/bird_feeder_1",
+      "y": 90
+    },
+    "axis=z,food=1,hanging=true": {
+      "model": "reikosfarming:block/bird_feeder_hanging_1",
+      "y": 90
+    },
+    "axis=z,food=2,hanging=false": {
+      "model": "reikosfarming:block/bird_feeder_2",
+      "y": 90
+    },
+    "axis=z,food=2,hanging=true": {
+      "model": "reikosfarming:block/bird_feeder_hanging_2",
+      "y": 90
+    },
+    "axis=z,food=3,hanging=false": {
+      "model": "reikosfarming:block/bird_feeder_3",
+      "y": 90
+    },
+    "axis=z,food=3,hanging=true": {
+      "model": "reikosfarming:block/bird_feeder_hanging_3",
+      "y": 90
+    }
+  }
+}

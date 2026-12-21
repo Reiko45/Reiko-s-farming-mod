@@ -254,6 +254,8 @@ public final class ModRecipeProvider extends RecipeProvider {
         BatSwallowData.recipes(output);
         HedgehogData.recipes(output);
         BadgerMoleBoarData.recipes(output);
+        SongbirdTurtleData.recipes(output);
+        NightCritterData.recipes(output);
         SquirrelBeaverOtterData.recipes(output);
         HerdData.recipes(output);
         AugerConveyorData.recipes(output);

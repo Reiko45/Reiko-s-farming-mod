@@ -415,6 +415,18 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.mole.Moles.MOLE_TRAP.get());
         dropSelf(io.github.reiko45.reikosfarming.mole.Moles.MOLE_CHASER.get());
         dropSelf(io.github.reiko45.reikosfarming.boar.WildBoars.TUSK_MOUNT.get());
+        dropSelf(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_FEEDER.get());
+        dropSelf(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.BASKING_LOG.get());
+        // A turtle nest is only dug-over earth with eggs buried in it: break it and they're lost.
+        add(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.NEST.get(), noDrop());
+        // A Live Trap drops itself with whatever it caught still in it, to carry off and let go far from the farm; its bait
+        // and cover come out (see its onRemove).
+        Block liveTrap = io.github.reiko45.reikosfarming.critter.NightCritters.LIVE_TRAP.get();
+        add(liveTrap, LootTable.lootTable().withPool(applyExplosionCondition(liveTrap, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(liveTrap)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(io.github.reiko45.reikosfarming.critter.NightCritters.TRAPPED_ANIMAL.get()))))));
         // The Squirrel Feeder, Beaver Dam and Otter Holt drop themselves (the feeder and holt spill what's in them); a Beaver Lodge
         // drops from its lower half only; a Gnawed Stump gives a few sticks.
         dropSelf(io.github.reiko45.reikosfarming.squirrel.Squirrels.FEEDER.get());

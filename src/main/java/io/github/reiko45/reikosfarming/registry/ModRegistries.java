@@ -1209,6 +1209,12 @@ public final class ModRegistries {
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.badger.Badgers.SETT_ITEM) + 1, io.github.reiko45.reikosfarming.mole.Moles.ITEMS);
         var bisonGoods = io.github.reiko45.reikosfarming.bison.Bison.GOODS;
         items.addAll(items.indexOf(bisonGoods.get(bisonGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.boar.WildBoars.GOODS);
+        // The raccoon's, skunk's and opossum's spawn eggs right after the hedgehog's, the other wild animals about at night, and
+        // the Live Trap and Skunk Wash right after the Hedgehog House.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.critter.NightCritters.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.HOUSE_ITEM) + 1,
+                io.github.reiko45.reikosfarming.critter.NightCritters.ITEMS);
         // The squirrel's, beaver's and otter's spawn eggs right after the hedgehog's, and the Squirrel Feeder (with acorns), Beaver
         // Lodge, Beaver Dam, Gnawed Stump and Otter Holt right after the Hedgehog House: wild neighbours you put up a home for.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGG) + 1, List.of(
@@ -1228,6 +1234,21 @@ public final class ModRegistries {
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.TILAPIA_SPAWN_EGG) + 1,
                 io.github.reiko45.reikosfarming.koi.KoiPonds.SPAWN_EGGS);
         items.addAll(items.indexOf(FishFarming.SMOKED_TROUT) + 1, io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.GOODS);
+        // The robin's, cardinal's and blue jay's spawn eggs right after the barn swallow's, and the Bird Feeder and Bird Seed right
+        // after the Swallow Nest: the garden birds you put food out for.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.swallow.BarnSwallows.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.songbird.Songbirds.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.swallow.BarnSwallows.SWALLOW_NEST_ITEM) + 1,
+                io.github.reiko45.reikosfarming.songbird.Songbirds.ITEMS);
+        // The pond turtle's spawn egg right after the alligator's, the other basking reptile; its bucket right after the Bucket of
+        // Crayfish, and the Basking Log right after the Crayfish Hide, the other block a pond's animals use.
+        var alligatorEggs = io.github.reiko45.reikosfarming.alligator.Alligators.SPAWN_EGGS;
+        items.addAll(items.indexOf(alligatorEggs.get(alligatorEggs.size() - 1)) + 1,
+                io.github.reiko45.reikosfarming.pondturtle.PondTurtles.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.CRAYFISH_BUCKET) + 1,
+                io.github.reiko45.reikosfarming.pondturtle.PondTurtles.STOCK);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.CRAYFISH_HIDE_ITEM) + 1,
+                io.github.reiko45.reikosfarming.pondturtle.PondTurtles.BLOCK_ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1466,11 +1487,14 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.badger.Badgers.register(modEventBus);
         io.github.reiko45.reikosfarming.mole.Moles.register(modEventBus);
         io.github.reiko45.reikosfarming.boar.WildBoars.register(modEventBus);
+        io.github.reiko45.reikosfarming.critter.NightCritters.register(modEventBus);
         io.github.reiko45.reikosfarming.squirrel.Squirrels.register(modEventBus);
         io.github.reiko45.reikosfarming.beaver.Beavers.register(modEventBus);
         io.github.reiko45.reikosfarming.otter.Otters.register(modEventBus);
         io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.register(modEventBus);
         io.github.reiko45.reikosfarming.koi.KoiPonds.register(modEventBus);
+        io.github.reiko45.reikosfarming.songbird.Songbirds.register(modEventBus);
+        io.github.reiko45.reikosfarming.pondturtle.PondTurtles.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

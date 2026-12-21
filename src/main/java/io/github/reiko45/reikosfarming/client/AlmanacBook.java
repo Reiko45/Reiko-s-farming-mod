@@ -487,6 +487,8 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgehogs")) + 1, Component.translatable(KEY + "tools.badgers"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.badgers")) + 1, Component.translatable(KEY + "tools.moles"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.moles")) + 1, Component.translatable(KEY + "tools.wild_boar"));
+        // Raccoons, skunks and opossums right after hedgehogs, the other night wanderers about the garden.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgehogs")) + 1, Component.translatable(KEY + "tools.night_critters"));
         // Squirrels, beavers and otters right after hedgehogs: the other wild neighbours you put up a home for.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgehogs")) + 1, Component.translatable(KEY + "tools.squirrels"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.squirrels")) + 1, Component.translatable(KEY + "tools.beavers"));
@@ -494,6 +496,10 @@ public final class AlmanacBook {
         // Warm-water fish and koi ponds right after fish farming: more fish raised from fry.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.koi_ponds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.warm_water_fish"));
+        // Songbirds right after barn swallows, the other small birds that eat the farm's bugs; pond turtles right after frog
+        // ponds, the other pond wildlife.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.barn_swallows")) + 1, Component.translatable(KEY + "tools.songbirds"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.frog_ponds")) + 1, Component.translatable(KEY + "tools.pond_turtles"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

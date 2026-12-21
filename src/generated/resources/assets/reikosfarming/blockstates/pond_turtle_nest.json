@@ -1,0 +1,166 @@
+{
+  "variants": {
+    "eggs=1,hatch=0,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=1,hatch=0,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=1,hatch=0,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=1,hatch=1,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=1,hatch=1,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=1,hatch=1,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=1,hatch=2,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=1,hatch=2,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=1,hatch=2,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=2,hatch=0,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=2,hatch=0,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=2,hatch=0,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=2,hatch=1,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=2,hatch=1,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=2,hatch=1,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=2,hatch=2,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=2,hatch=2,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=2,hatch=2,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=3,hatch=0,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=3,hatch=0,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=3,hatch=0,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=3,hatch=1,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=3,hatch=1,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=3,hatch=1,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=3,hatch=2,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=3,hatch=2,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=3,hatch=2,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=4,hatch=0,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=4,hatch=0,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=4,hatch=0,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=4,hatch=1,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=4,hatch=1,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=4,hatch=1,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=4,hatch=2,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=4,hatch=2,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=4,hatch=2,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=5,hatch=0,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=5,hatch=0,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=5,hatch=0,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=5,hatch=1,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=5,hatch=1,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=5,hatch=1,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=5,hatch=2,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=5,hatch=2,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=5,hatch=2,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=6,hatch=0,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=6,hatch=0,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=6,hatch=0,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=6,hatch=1,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=6,hatch=1,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=6,hatch=1,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest"
+    },
+    "eggs=6,hatch=2,kind=painted": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=6,hatch=2,kind=red_eared_slider": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    },
+    "eggs=6,hatch=2,kind=snapping": {
+      "model": "reikosfarming:block/pond_turtle_nest_hatching"
+    }
+  }
+}

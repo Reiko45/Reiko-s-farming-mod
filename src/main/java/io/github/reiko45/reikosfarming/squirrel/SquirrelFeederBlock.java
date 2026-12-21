@@ -52,6 +52,11 @@ public class SquirrelFeederBlock extends BaseEntityBlock {
     public static final BooleanProperty STOCKED = BooleanProperty.create("stocked");
 
     private static final VoxelShape SHAPE = Shapes.or(Block.box(2, 0, 2, 14, 9, 14), Block.box(1, 9, 1, 15, 11, 15));
+    /**
+     * What bumps into it: the tray's width all the way down. Paths go over a feeder (it's low enough to hop onto), and with
+     * the tray's lip sticking out over the post, a squirrel heading over it could slip under the lip and stick there.
+     */
+    private static final VoxelShape COLLISION = Block.box(1, 0, 1, 15, 11, 15);
 
     public SquirrelFeederBlock(Properties properties) {
         super(properties);
@@ -87,6 +92,11 @@ public class SquirrelFeederBlock extends BaseEntityBlock {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return COLLISION;
     }
 
     @Override

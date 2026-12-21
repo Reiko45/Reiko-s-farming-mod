@@ -2876,6 +2876,73 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue WILD_BOAR_TAME_CHANCE = BUILDER
             .comment("The chance a wild piglet fed from your hand is won over and tames. Grown wild boar can't be tamed.")
             .defineInRange("wildBoarTameChance", 0.34, 0.0, 1.0);
+    public static final ModConfigSpec.IntValue SONGBIRD_RADIUS = BUILDER
+            .comment("How far from its Bird Feeder a robin, cardinal or blue jay forages and eats the bugs (pests) off the crops, how far",
+                    "round a lived-in feeder it finds them before they settle, and how far round a feeder the birds ate at today their",
+                    "singing cheers the farm animals.")
+            .defineInRange("songbirdRadius", 16, 2, 48);
+
+    public static final ModConfigSpec.DoubleValue SONGBIRD_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a wild songbird comes to a Bird Feeder with food for it and room near a",
+                    "player. 0 means only songbirds that find a feeder themselves (from spawn eggs) come.")
+            .defineInRange("songbirdArrivalChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SONGBIRD_PEST_CHANCE = BUILDER
+            .comment("Chance that, by day, songbirds from a Bird Feeder within songbirdRadius of a crop eat the pests about to settle",
+                    "on it first. 0 and only the pests they fly down on are eaten.")
+            .defineInRange("songbirdPestChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue BLUE_JAY_ALARMS = BUILDER
+            .comment("Whether a blue jay screams at a fox, a cat, a ferret or a phantom near it, making it glow and sending the other",
+                    "songbirds scattering.")
+            .define("blueJayAlarms", true);
+
+    public static final ModConfigSpec.DoubleValue POND_TURTLE_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of a fine day, that a wild pond turtle comes up out of the water by a Basking Log near a",
+                    "player, while the log has fewer than 4 turtles round it. 0 means only turtles that find a log themselves bask there.")
+            .defineInRange("pondTurtleArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue POND_TURTLE_SCUTE_CHANCE = BUILDER
+            .comment("The chance a painted turtle or a red-eared slider sheds a Turtle Scute at the end of a full bask in the sun.")
+            .defineInRange("pondTurtleScuteChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue POND_TURTLE_HATCH_CHANCE = BUILDER
+            .comment("The chance each random tick that the sun warms a pond turtle's nest a stage on (three stages and they hatch).",
+                    "Only on a fine day with open sky over the nest.")
+            .defineInRange("pondTurtleHatchChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue SNAPPING_TURTLES_BITE = BUILDER
+            .comment("Whether a snapping turtle bites a player who stands right by it, or anything that hurts it. Off and it only hisses.")
+            .define("snappingTurtlesBite", true);
+
+    public static final ModConfigSpec.BooleanValue RACCOON_RAIDS = BUILDER
+            .comment("Whether raccoons raid the farm's stores at night: a Produce Crate with nothing weighing its lid down, a Nesting",
+                    "Box's eggs, a Pantry, Cellar or Bread Shelf, a Drying Rack or a Corn Crib they can get to on foot. Off, and they",
+                    "only wander about.")
+            .define("raccoonRaids", true);
+
+    public static final ModConfigSpec.IntValue RACCOON_RAID_RADIUS = BUILDER
+            .comment("How far a raccoon looks round itself for an open store with food in it, in blocks.")
+            .defineInRange("raccoonRaidRadius", 16, 4, 48);
+
+    public static final ModConfigSpec.IntValue RACCOON_RAIDS_PER_NIGHT = BUILDER
+            .comment("How many times a night a raccoon makes off with something from the stores, at the most.")
+            .defineInRange("raccoonRaidsPerNight", 3, 0, 32);
+
+    public static final ModConfigSpec.BooleanValue SKUNKS_SPRAY = BUILDER
+            .comment("Whether a startled skunk sprays. Off, and it only stamps and runs.")
+            .define("skunksSpray", true);
+
+    public static final ModConfigSpec.IntValue SKUNK_SMELL_TIME = BUILDER
+            .comment("How long a skunk's spray hangs about whoever it hits (the Skunked effect), in seconds, unless a Skunk Wash",
+                    "takes it off. A swim wears it off three times as fast.")
+            .defineInRange("skunkSmellTime", 180, 5, 1200);
+
+    public static final ModConfigSpec.IntValue NIGHT_CRITTER_FORAGE_RADIUS = BUILDER
+            .comment("How far round itself, in blocks, a skunk digs the grubs out from crops with pests at night, and an opossum",
+                    "picks the ticks off livestock and eats carrion and rotten eggs.")
+            .defineInRange("nightCritterRadius", 12, 2, 32);
+
     public static final ModConfigSpec.IntValue SQUIRREL_CACHE_RADIUS = BUILDER
             .comment("How far from a Squirrel Feeder (or from where it found the nut) a squirrel goes to bury the nuts and acorns it",
                     "can't eat, and so how far round the feeder the forgotten ones come up as saplings.")

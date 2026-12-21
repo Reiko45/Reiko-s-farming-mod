@@ -233,6 +233,17 @@ src/main/java/io/github/reiko45/reikosfarming/
                               the Mole Trap and Mole Chaser (client/MoleModel.java, MoleChaserRenderer.java)
   boar/                       wild boar sounders that root up the ground, raid ripe crops at night (BoarRaidGoal.java) and
                               charge, tameable piglets, tusks and bristles (WildBoarEntity.java; client/WildBoarModel.java)
+  songbird/                   robins, cardinals and blue jays that come to a Bird Feeder, eat the bugs off crops by day,
+                              sing to the farm animals and raise the alarm (SongbirdEntity.java, BirdFeederBlockEntity.java;
+                              client/SongbirdModel.java, SongbirdRenderer.java)
+  pondturtle/                 painted turtles, sliders and snappers that bask on logs, stack up, nest on the bank and shed
+                              scutes (PondTurtleEntity.java), the Basking Log and their nests (PondTurtleNestBlock.java;
+                              client/PondTurtleModel.java, PondTurtleRenderer.java)
+  critter/                    raccoons that raid open stores at night and wash their loot (RaccoonEntity.java,
+                              OpenStores.java), skunks that stamp and spray (SkunkEntity.java, SkunkedEffect.java, Skunk
+                              Wash), opossums that play dead and carry joeys (OpossumEntity.java), and the Live Trap
+                              (LiveTrapBlockEntity.java; client/RaccoonModel.java, SkunkModel.java, OpossumModel.java,
+                              NightCritterRenderer.java, LiveTrapRenderer.java)
   squirrel/                   squirrels that bury nuts and forget them (SquirrelEntity.java), the nut caches that come up
                               as saplings (NutCaches.java), acorns and the Squirrel Feeder (client/SquirrelModel.java,
                               SquirrelRenderer.java)
@@ -3790,6 +3801,116 @@ The farmer's old enemy from the woods: they root up the pasture and raid the fie
   Bristles**; and a boar 1 or 2 **Boar Tusks**. Bristles over planks and a stick make a **Bristle
   Brush**, a Grooming Brush that lasts three times as long; two tusks over a wooden slab make a **Boar
   Tusk Mount** for the wall.
+### Songbirds and the Bird Feeder
+
+Robins, cardinals and blue jays at a feeder in the yard, eating the bugs off the crops and singing to the animals.
+
+- **Bird Feeder** (`SSS` / `T T` / ` P `: wooden slabs, sticks and planks): a little tray under a
+  pitched roof. Set it on a fence post or a block, or put it up under a branch or a beam and it hangs
+  by a cord. Right-click it with bird food to fill it, up to a stack of one food; hoppers fill it too.
+  Empty-handed, right-click it to see what's in it, which birds come and how many crops they've
+  cleared; crouch and right-click to take the food back out. The seed heaped in the tray shows how full
+  it is.
+- **What each eats** (`reikosfarming:songbird_food/<bird>`): robins berries, fruit and earthworms (never
+  seed); cardinals Bird Seed, sunflower seeds and other seeds; blue jays Bird Seed, sunflower seeds,
+  peanuts, nuts and corn kernels. **Bird Seed**: sunflower seeds, wheat seeds and any seed make three.
+  Robins don't stay where it's cold enough to snow, and blue jays only come where there are trees within
+  12 blocks.
+- **Visitors**: a feeder draws up to six birds. A bird from a spawn egg finds a feeder with food for it
+  within 32 blocks, and each minute of the day there's a 25% chance (`songbirdArrivalChance`) that a wild
+  one flies in to a feeder with food and room near a player; cardinals come in pairs, the red cock and the
+  brown hen. Each bird eats a bite from the feeder every two minutes, pecks about the ground near it, and
+  a robin tugs up worms. At night they roost in the trees, or on fences and walls nearby. A feeder left
+  empty for half a day loses its birds; break it and they look for another.
+- **Pest control**: by day the birds fly down on crops with pests on them within **16 blocks**
+  (`songbirdRadius`) and eat the bugs off, and bugs that would settle on a crop within reach of a lived-in
+  feeder are eaten first 35% of the time (`songbirdPestChance`).
+- **Blue jays** are bullies at the feeder, chasing the smaller birds off while they eat, but they keep
+  watch: a cat, ocelot, fox, ferret or phantom (`reikosfarming:songbird_predators`) near the feeder makes a
+  jay scream; the other birds scatter for a while and the prowler glows for three seconds
+  (`blueJayAlarms`).
+- **Birdsong**: they sing, most of all at dawn, and cared-for farm animals within `songbirdRadius` of a
+  feeder the birds ate at today are a little happier (mood +5, "cheered by birdsong").
+- Songbirds drop a feather now and then. Bird Seed composts (30%) and sells at a Market Stall.
+
+### Pond turtles and the Basking Log
+
+Turtles hauled out in a row on a log in the sun, plopping into the water as you come near.
+
+- **Pond turtles** live wild along rivers and in swamps (`reikosfarming:spawns_pond_turtles`), one or two
+  at a time: painted turtles and red-eared sliders (more sliders where it's warm), and one in eight a
+  big snapping turtle.
+- **Basking**: on fine days a turtle hauls out every minute and a half or so to bask for a minute or more on a
+  log, rock or mangrove root by the water (`reikosfarming:pond_turtle_basking_spots`) with the sky open
+  above it, or on a **Basking Log** (a log with moss carpet on it makes two): float it on still water like
+  a lily pad, or lay it on a bank. Where the spot's taken, turtles pile up on each other's backs, up to
+  three high (snappers bask alone). Each minute of a fine day there's a 10% chance
+  (`pondTurtleArrivalChance`) that a wild turtle comes to live by a Basking Log near a player, up to four
+  within 8 blocks of it.
+- **Shy**: a basking painted turtle or slider slips off into the water when a player comes within 6
+  blocks without crouching, and any turtles on its back go with it. Feed it and it gets used to you.
+- **Warmth**: a turtle that basked in the sun today is warm. Only warm turtles breed, warm hatchlings
+  grow twice as fast, and warm turtles graze the algae off a pond.
+- **Breeding and nests**: they eat earthworms, Pond Algae, seagrass, kelp and raw cod and salmon
+  (`reikosfarming:pond_turtle_food`). Two warm turtles of a kind, a male and a female, breed; she goes
+  looking for sand or earth (`reikosfarming:pond_turtle_nesting_ground`) open to the sky within four
+  blocks of water, digs a nest and lays 3 to 6 eggs (if mob griefing is on). The eggs come along in the
+  sun (`pondTurtleHatchChance`) and hatch into hatchlings of her kind. A nest broken is lost.
+- **Scutes**: after a good bask in the sun, a painted turtle or a slider sheds a Turtle Scute 10% of the
+  time (`pondTurtleScuteChance`).
+- **Snappers** never slip away: a grown one bites a player who lingers right beside it, and bites back
+  when hit (`snappingTurtlesBite`).
+- Any pond turtle goes in a water bucket (its kind shows on the bucket). They drop nothing.
+
+### Raccoons, skunks and opossums
+
+The night's other visitors: a raccoon after your stores, a skunk you'd best not startle, and an opossum
+that tidies up and plays dead.
+
+- All three live wild, one or two at a time: raccoons in the woods, swamps and by rivers
+  (`reikosfarming:spawns_raccoons`; grey, some darker, a few cinnamon), skunks on the plains, in meadows
+  and the broadleaf woods (`reikosfarming:spawns_skunks`; striped, broad-striped or narrow-striped), and
+  opossums in the woods, swamps and on the plains (`reikosfarming:spawns_opossums`; grey, dark or pale).
+  By day they sleep under a bush, the leaves, long grass, a bale or by a log
+  (`reikosfarming:night_critter_cover`); at dusk they wake and wander.
+- **Raccoons raid open stores.** At night a raccoon looks within `raccoonRaidRadius` (16) blocks for a
+  store with food in it (`reikosfarming:raccoon_raids`): a Produce Crate, a Nesting Box, a Pantry,
+  Cellar or Bread Shelf, a Drying Rack or a Corn Crib. If it can walk there, it rummages a moment and
+  makes off with one thing (`reikosfarming:raccoon_food`: crops, seeds, fruit, bread, cheese, corn, eggs,
+  meat, fish, sweets), carries it to water within 8 blocks, washes it and eats it (no water, it just
+  eats it); up to `raccoonRaidsPerNight` (3) a night. Keep stores behind a shut door or gate, or fenced
+  in, and a crate's lid shut with anything solid on top (`reikosfarming:raccoon_lidded_stores`). A
+  raccoon that's startled (a dog, a sprinting player, a blow, a grabbing hand) drops what it's carrying.
+  Crouch and hold out an empty hand and it chitters at you instead. Off with `raccoonRaids`.
+- **Skunks spray.** A skunk digs the grubs out of crops with pests within `nightCritterRadius` (12)
+  blocks at night, eight crops a night. A threat within 4 blocks (`reikosfarming:night_critter_threats`:
+  dogs, cats, foxes, wolves, ferrets, bears, alligators; a player sprinting, or walking up within 2
+  without crouching) makes it stamp and raise its tail for two seconds, then turn and spray: a cone
+  4.5 blocks long, and a cloud that hangs a few seconds. A blow or a grabbing hand gets sprayed at once.
+  It then needs two minutes to spray again, and runs instead. Crouch and creep past and it lets you be.
+  Off with `skunksSpray` (it only stamps and runs).
+- **Skunked** lasts `skunkSmellTime` (180) seconds: a spell of nausea, animals within 6 blocks shy away
+  from you, and villagers won't trade. Milk doesn't cure it; swimming wears it off three times as fast,
+  and **Skunk Wash** (vinegar, wood ash and a glass bottle make two) takes it off at once: use it on yourself, or
+  right-click an animal with it. The bottle comes back.
+- **Opossums play dead.** A threat within 3 blocks, a blow or a grabbing hand and an opossum hisses,
+  keels over and lies still for ten to twenty seconds, and anything hunting it loses interest; it gets
+  up once all's been quiet for three seconds. It picks the ticks off livestock within
+  `nightCritterRadius` and eats rotten flesh and rotten eggs lying about
+  (`reikosfarming:opossum_scavenges`). Its joeys ride on its back, up to four, until they're grown.
+- **Live Trap** (iron bars round a heavy weighted pressure plate, an iron nugget on top): bait it with
+  something from `reikosfarming:raccoon_treats` (sweet berries, glow berries, corn, eggs, fish),
+  `reikosfarming:skunk_food` (earthworms, sweet berries, eggs) or `reikosfarming:opossum_food` (apples,
+  berries, eggs). At night a raccoon, skunk or opossum within 16 blocks that likes the bait walks in,
+  eats it and the door drops. Right-click the trap to see what's in it; throw wool, a carpet or canvas
+  over it (`reikosfarming:live_trap_covers`) to keep a skunk calm. Break it and it keeps its animal, to
+  carry far from the farm; sneak and right-click an empty hand on it to let the animal go (a skunk in an
+  uncovered trap sprays you), to set the door again, or to take off the cover. A skunk in an uncovered
+  trap sprays whoever breaks it, too.
+- They eat and breed on what baits a trap for them: raccoon kits come three to five, skunk kits and
+  opossum joeys four to six. The Farm Dog chases them off its fields, and guinea fowl and geese raise the
+  alarm. None of them drop anything.
+
 ### Squirrels and the Squirrel Feeder
 
 Busy, bushy-tailed tree folk who bury nuts all over, forget most of them, and so plant the woods.
