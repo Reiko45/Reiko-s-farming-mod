@@ -91,6 +91,11 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // Guinea pigs live wild in the grass of meadows and plains; capybaras by the water in swamps, mangroves and sparse jungle.
         tag(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.SPAWNS_IN).add(Biomes.MEADOW, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
         tag(io.github.reiko45.reikosfarming.capybara.Capybaras.SPAWNS_IN).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.SPARSE_JUNGLE);
+        // Greater rheas live on the open plains, and the smaller Darwin's rheas up on the cold, windswept hills; alligators in
+        // warm swamps and mangroves.
+        tag(io.github.reiko45.reikosfarming.ratite.Rheas.SPAWNS_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.WINDSWEPT_HILLS,
+                Biomes.WINDSWEPT_GRAVELLY_HILLS);
+        tag(io.github.reiko45.reikosfarming.alligator.Alligators.SPAWNS_IN).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
         // Ponies run wild in meadows and on the windswept hills; mule deer on the dry plateaus and in the wooded badlands, and
         // pronghorn on the open savanna.
         tag(io.github.reiko45.reikosfarming.pony.Ponies.SPAWNS_IN).add(Biomes.MEADOW, Biomes.WINDSWEPT_HILLS,

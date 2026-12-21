@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "P": {
-      "item": "reikosfarming:ostrich_plume"
+      "tag": "reikosfarming:duster_plumes"
     },
     "S": {
       "tag": "c:rods/wooden"

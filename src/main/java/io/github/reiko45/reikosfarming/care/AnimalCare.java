@@ -115,7 +115,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * <p>Guinea pigs are herd animals too, lonely on their own, and happier for a bedded Guinea Pig Hutch to live at
  * ({@link io.github.reiko45.reikosfarming.guineapig.GuineaPigs#moodShift}). A capybara calms the farm animals round it and keeps
  * a lone alpaca or guinea pig company; a capybara itself is happier for a soak and a scratch, and unhappy in the snow
- * ({@link io.github.reiko45.reikosfarming.capybara.Capybaras#moodShift}).
+ * ({@link io.github.reiko45.reikosfarming.capybara.Capybaras#moodShift}). An alligator is happier for a bask in the sun that day
+ * and miserable in the snow, and finds its own food in the water ({@link io.github.reiko45.reikosfarming.alligator.Alligators}).
  *
  * <p>Mini cows, goats and pigs ({@link io.github.reiko45.reikosfarming.mini.MiniAnimals}) get hungry half as fast, take half the
  * room in a crowd and never mind one, and are happier for being petted today. Alpacas are herd animals: on its own an alpaca
@@ -601,12 +602,13 @@ public final class AnimalCare {
         target += io.github.reiko45.reikosfarming.guineapig.GuineaPigs.moodShift(animal);
         target += io.github.reiko45.reikosfarming.capybara.Capybaras.moodShift(level, animal);
         target += io.github.reiko45.reikosfarming.ranch.RangeGame.moodShift(level, animal);
+        target += io.github.reiko45.reikosfarming.alligator.Alligators.moodShift(level, animal);
         return CareState.clamp(target);
     }
 
     /**
-     * Whether {@code animal} stands on pasture, or is a duck out on the water, or a moose wading in it or a capybara swimming in it
-     * (browsing water plants).
+     * Whether {@code animal} stands on pasture, or is a duck out on the water, or a moose wading in it, a capybara swimming in it
+     * (browsing water plants) or an alligator hunting in it.
      */
     public static boolean isGrazing(Animal animal) {
         if (animal instanceof DuckEntity && animal.isInWater()) {
@@ -617,6 +619,9 @@ public final class AnimalCare {
         }
         if (animal instanceof io.github.reiko45.reikosfarming.capybara.CapybaraEntity && animal.isInWater()) {
             return true; // a capybara grazes the water plants as it swims
+        }
+        if (animal instanceof io.github.reiko45.reikosfarming.alligator.AlligatorEntity && animal.isInWater()) {
+            return true; // an alligator finds its own fish and frogs in the water
         }
         return animal.getBlockStateOn().is(PASTURE);
     }
@@ -985,6 +990,7 @@ public final class AnimalCare {
         io.github.reiko45.reikosfarming.guineapig.GuineaPigs.addReasons(animal, reasons);
         io.github.reiko45.reikosfarming.capybara.Capybaras.addReasons(animal, reasons);
         io.github.reiko45.reikosfarming.ranch.RangeGame.addReasons(level, animal, reasons);
+        io.github.reiko45.reikosfarming.alligator.Alligators.addReasons(animal, reasons);
         if (RabbitHutches.isKept(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.hutch"));
         }
