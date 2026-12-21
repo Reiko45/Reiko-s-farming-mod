@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "wear=0": {
+      "model": "reikosfarming:block/salt_lick_0"
+    },
+    "wear=1": {
+      "model": "reikosfarming:block/salt_lick_1"
+    },
+    "wear=2": {
+      "model": "reikosfarming:block/salt_lick_2"
+    },
+    "wear=3": {
+      "model": "reikosfarming:block/salt_lick_3"
+    },
+    "wear=4": {
+      "model": "reikosfarming:block/salt_lick_4"
+    }
+  }
+}

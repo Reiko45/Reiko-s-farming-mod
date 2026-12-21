@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-20T23:10:27.447117597	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-21T00:00:09.518629087	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -379,7 +379,7 @@ aef48225647890d830e51698b1fb0e1e62ef8a66 data/reikosfarming/tags/item/ages_warm.
 909b0f2d7628212a5014bd6783de6491d83151e5 data/reikosfarming/tags/item/animal_vaccines.json
 d214d0809551c28c07d0f6dd8d1a4550a650eabd data/reikosfarming/tags/item/antler_haftable.json
 ca960c0d092e3719070449fdd3a0a13dfef20f4d data/reikosfarming/tags/item/antler_mount_antlers.json
-e4fd77caade3202551c7afaf9cb8f934eaf8d54c data/reikosfarming/tags/item/antlers.json
+ffcf11f37d66a5b48e4d48c7cdf9bcb5d0d1a77c data/reikosfarming/tags/item/antlers.json
 c2932808d3ea06bbcd8733e0cbecbf283a0f94de data/reikosfarming/tags/item/baijiu_grains.json
 32b9a12144700e9f128aa0e34f462978c24fbd46 data/reikosfarming/tags/item/baker_buys.json
 8b144afe3da5820272ef13bdf34fee9acc09a7fd data/reikosfarming/tags/item/baker_buys_hearth.json
@@ -583,6 +583,7 @@ e8db6c0282338a5d3b1f938fd54d71380ff264aa data/reikosfarming/tags/item/mash_sweet
 3ed48cf6534e332363d7adbb0bbf069af4bb75a9 data/reikosfarming/tags/item/moose_food.json
 5d98b9a8bd88bd934144fc425a93a48e9d7c77df data/reikosfarming/tags/item/mouse_food.json
 7584ff146a0c7294b3c7301555a837e624351725 data/reikosfarming/tags/item/mug_drinks.json
+1c6adda26d97169b479e44cf5897e6663ffd4b00 data/reikosfarming/tags/item/mule_deer_food.json
 a9df6507508f90c7bae41146a06e0b6393f51f6f data/reikosfarming/tags/item/musk_ox_food.json
 952020b74dfd5b200a5f8164b6860dc0528cd54b data/reikosfarming/tags/item/never_stale.json
 3e7f77a2c6eb9afcf001b87dd8ee7a8f3d816845 data/reikosfarming/tags/item/not_market_goods.json
@@ -619,6 +620,7 @@ c864a50c33c119a41cb616e34f22f3bb4bbdde3c data/reikosfarming/tags/item/potato_dis
 b9baa1a30f518a44dc2a7e75a9d6561f469f7d8b data/reikosfarming/tags/item/potato_dishes/russet.json
 23f3e5fd099ccc6b27832e23f9a9feb7149d32b9 data/reikosfarming/tags/item/preserves.json
 535719defb513eab203bae862cbeeb6078e5dfe4 data/reikosfarming/tags/item/pressable_cane.json
+880a37d36892f02740e0a60c3826702519e6ba6f data/reikosfarming/tags/item/pronghorn_food.json
 4c6ba2e94462785963fed9e014df48dc54921431 data/reikosfarming/tags/item/proofable.json
 171debb9d873556bb2dbbef700960855026f3e49 data/reikosfarming/tags/item/qu.json
 355b8243103a08e764c947b0c79185011997131b data/reikosfarming/tags/item/quail_food.json
