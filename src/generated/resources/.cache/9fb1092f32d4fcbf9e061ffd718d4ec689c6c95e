@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T00:00:09.523191642	Recipes
+// 1.21.1	2026-12-21T00:05:41.822411189	Recipes
 f1e0270b52131c83595c100284cc62bfd58871b3 data/reikosfarming/advancement/recipes/building_blocks/black_wool_from_black_bison_wool.json
 bfba0e6336f8aba453abdb63788a15a1436c82bc data/reikosfarming/advancement/recipes/building_blocks/black_wool_from_black_camel_hair.json
 5aa2768f65f331554e61b1449b6ef91cad3cc515 data/reikosfarming/advancement/recipes/building_blocks/black_wool_from_black_llama_fiber.json
@@ -242,6 +242,7 @@ dcf2a35c85a9d4dfe6dac0d815a4328b9d4688b3 data/reikosfarming/advancement/recipes/
 600adb694cd1bf45fedfb13c23c52f94ef8c1d8e data/reikosfarming/advancement/recipes/decorations/green_banner_from_cloth.json
 4de0a6f6028dafdbc3e468e871dc930d43ec49fb data/reikosfarming/advancement/recipes/decorations/green_bed_from_cloth.json
 4d03140ca985ba79e9d44b2e91181111abc26467 data/reikosfarming/advancement/recipes/decorations/griddle.json
+47e4c8fe239eb8a2a01f606917732e8e4884de92 data/reikosfarming/advancement/recipes/decorations/guinea_pig_hutch.json
 1014bd48b5d14e2c643b0571a1ba188c40b26cf4 data/reikosfarming/advancement/recipes/decorations/hand_pump.json
 3b91a9e2e33c66209c301d5eb2a6766b329d5495 data/reikosfarming/advancement/recipes/decorations/horse_stall.json
 cf6cece4f9ae60a7bdd893be8237109120e2ba98 data/reikosfarming/advancement/recipes/decorations/hydroponic_tray.json
@@ -1927,6 +1928,7 @@ e1ed1a7acb1f2d142e0b801a7b911849f09578b4 data/reikosfarming/recipe/griddle_cooki
 e2bfd3728fa53909ee97b5254f1d77d80a2592ed data/reikosfarming/recipe/grooming_brush.json
 5f10adbc64e7f1654a01a87658e8427e170fa9a8 data/reikosfarming/recipe/grow_light.json
 979dc96382ac98a1cafa5ea24e4c2ead1c725d50 data/reikosfarming/recipe/growth_fertilizer.json
+7624e50829aef3244513e1b02c48b89afedbf988 data/reikosfarming/recipe/guinea_pig_hutch.json
 76d04205958c2a0d41128f151a021f9e64376065 data/reikosfarming/recipe/habanero_sauce.json
 9310d40e0b4534bcb45d3d58ae17a12952ccdddf data/reikosfarming/recipe/habanero_seeds.json
 5a887196730716f31dda8c174fd8fbcb0ec72234 data/reikosfarming/recipe/hand_pump.json

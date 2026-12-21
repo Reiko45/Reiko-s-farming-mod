@@ -135,6 +135,12 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Musk oxen on the snowy plains, the ice spikes and in the snowy taiga: a weight of 4, in herds of three to six. */
     public static final ResourceKey<BiomeModifier> MUSK_OX_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("musk_ox_spawns"));
+    /** Guinea pigs in meadows and on the plains: a weight of 2, in little herds of two to four. */
+    public static final ResourceKey<BiomeModifier> GUINEA_PIG_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("guinea_pig_spawns"));
+    /** Capybaras in swamps, mangrove swamps and sparse jungle: a weight of 4, in groups of two to five. */
+    public static final ResourceKey<BiomeModifier> CAPYBARA_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("capybara_spawns"));
     /** Ponies in meadows and on windswept hills: a weight of 3, in bands of two to four. */
     public static final ResourceKey<BiomeModifier> PONY_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("pony_spawns"));
@@ -377,6 +383,12 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(MUSK_OX_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.muskox.MuskOxen.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.muskox.MuskOxen.ENTITY.get(), 4, 3, 6)));
+                context.register(GUINEA_PIG_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.ENTITY.get(), 2, 2, 4)));
+                context.register(CAPYBARA_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.capybara.Capybaras.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.capybara.Capybaras.ENTITY.get(), 4, 2, 5)));
                 context.register(PONY_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.pony.Ponies.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.pony.Ponies.PONY.get(), 3, 2, 4)));

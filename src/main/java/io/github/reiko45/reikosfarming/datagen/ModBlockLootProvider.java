@@ -897,6 +897,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.potato.Potatoes.CHITTING_TRAY.get());
         dropSelf(io.github.reiko45.reikosfarming.pigeon.Pigeons.DOVECOTE.get());
         dropSelf(io.github.reiko45.reikosfarming.gamebird.GameBirds.RELEASE_PEN.get());
+        dropSelf(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.HUTCH.get());
         // The Vet Bench drops itself and spills its cabinet (see its onRemove).
         dropSelf(io.github.reiko45.reikosfarming.vet.Vet.VET_BENCH.get());
     }

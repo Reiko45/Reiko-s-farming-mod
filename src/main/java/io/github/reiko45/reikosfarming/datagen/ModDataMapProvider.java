@@ -209,6 +209,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         io.github.reiko45.reikosfarming.breadstyle.BreadStyles.GOODS.forEach(bread -> compostables.add(bread, new Compostable(0.85F), false));
         // Manure always composts, like a cake. In a Turning Bin it heats the batch too.
         compostables.add(Composting.MANURE, new Compostable(1.0F), false);
+        compostables.add(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.MANURE, new Compostable(1.0F), false);
 
         // Pressed oil burns like lamp oil: a bottle smelts four items, half a coal's worth.
         var fuels = builder(NeoForgeDataMaps.FURNACE_FUELS);

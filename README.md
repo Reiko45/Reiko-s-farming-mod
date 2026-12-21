@@ -196,6 +196,10 @@ src/main/java/io/github/reiko45/reikosfarming/
                               squabs and Pigeon Guano (client/PigeonModel.java, PigeonRenderer.java)
   gamebird/                   pheasants and partridges that flush (GameBirdEntity.java) and the Release Pen that rears
                               them (client/GameBirdModel.java; client/ReleasePenRenderer.java draws poults, eggs, seeds)
+  guineapig/                  guinea pigs that wheek, popcorn and nibble grass (GuineaPigEntity.java), the Guinea Pig
+                              Hutch and its bedding and manure (client/GuineaPigModel.java, GuineaPigRenderer.java)
+  capybara/                   capybaras that soak, rest and flop (CapybaraEntity.java), calm the animals round them,
+                              and carry small ones on their backs (RideCapybaraGoal.java, LoungeByCapybaraGoal.java)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -3344,6 +3348,53 @@ Game birds that burst up from under your feet, and a pen to rear and let out you
   then a **Pheasant Tail Feather**, which goes on a hat as a plume (`reikosfarming:hat_plumes`).
 - Pheasant and Partridge Eggs cook and bake like eggs and hatch in an Incubator. Raw pheasant and
   partridge roast. HarvestCraft 2 has neither, so the meats are in `c:rawmeats` for its recipes.
+
+### Guinea pigs and the Guinea Pig Hutch
+
+Small, chatty herd animals that live at a hutch and leave a gentle manure in its straw.
+
+- Guinea pigs live wild in little herds in meadows and on the plains (`reikosfarming:spawns_guinea_pigs`),
+  in agouti, tortoiseshell and white, Dutch, Himalayan, cream and roan; a wandering trader sometimes
+  has one in a Wicker Carrier. They eat and breed on carrots, dandelions, wheat, parsley and leafy
+  greens (`reikosfarming:guinea_pig_food`, HarvestCraft's lettuce, cabbage, kale, spinach and bell
+  peppers too) and nibble down the grass, ferns and dandelions they stand in (`guineaPigNibbling`).
+- They're herd animals: a cared-for guinea pig with no other within 8 blocks is lonely, unless a
+  capybara keeps it company. Hold their food near them and they **wheek** for it, the rest joining in;
+  a happy one, a pup most of all, now and then **popcorns**, a leap straight up with a twist. Pet one
+  with an empty hand and it purrs (a better mood that day).
+- **Guinea Pig Hutch** (three wooden slabs over planks, wheat and planks): guinea pigs within
+  `guineaPigHutchRadius` (6) live at it and stay close. Bed it with wheat or a hay bale (worth nine,
+  18 straw at most) and it cheers them up, and every `guineaPigHutchTime` (6000 ticks) the nearest
+  `guineaPigsPerHutch` (4) grown ones leave their droppings in the straw as **Guinea Pig Manure** (none
+  when sick, extra when happy), using up a straw. With 16 manure in it the hutch is too dirty to cheer
+  anyone. Muck it out with a shovel, or let a hopper take the manure out and pipe bedding in;
+  comparators read the manure.
+- **Guinea Pig Manure** is gentle "cold" manure: it goes straight on the garden, working Growth
+  fertilizer into the 3x3 of farmland round where you use it (dispensers spread it), and composts like
+  Manure (`reikosfarming:manures`: a Turning Bin batch with it runs hot).
+- Litters are one or two pups, two or three at a bedded hutch, and pups grow up in half the time.
+  Guinea pigs are cared for, fed at troughs, ride in a Wicker Carrier or the Livestock Trailer, and
+  drop nothing.
+
+### Capybaras
+
+Big, calm cavies for wet pastures that every other animal likes to be near.
+
+- Capybaras live wild in groups in swamps, mangrove swamps and sparse jungle
+  (`reikosfarming:spawns_capybaras`), in brown, russet and now and then dark. They eat and breed on
+  sugar cane, melon, wheat and lily pads, and corn and rice (`reikosfarming:capybara_food`).
+- They swim well and walk into water without a care. About once a day one goes looking for water to
+  soak in and sits there a while; a cared-for capybara is happier for a soak each day, a little low
+  without one, and unhappy where it's cold enough to snow. Hurt, it makes for the water.
+- They often sit down to rest; pet one with an empty hand and it flops over on its side to be
+  scratched, purring.
+- Cared-for animals within `capybaraCalmRadius` (8) of a capybara are calmer and happier for it, and
+  a lone alpaca or guinea pig counts it as company. Farm animals now and then wander over and lounge
+  beside a resting one, and small ones (`reikosfarming:capybara_riders`: chickens, ducks, quail,
+  rabbits, guinea pigs and frogs) climb onto its back, two at a time, and ride a while
+  (`capybaraRiders`, `capybaraRideTime`). They hop off when their ride is over or it goes into the water.
+- Capybaras are cared for, fed at troughs, graze paddocks, make manure, are herded by the Farm Dog and
+  drop leather now and then (a Raw Hide).
 
 ### Crossbreeding and hybrid crops
 

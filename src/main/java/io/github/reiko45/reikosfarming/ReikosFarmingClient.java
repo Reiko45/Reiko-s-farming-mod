@@ -174,6 +174,8 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.BeefClient.register(modEventBus);
         // Elk and moose with their antlers in velvet or hard, and ferrets, flat out asleep or doing their war dance.
         io.github.reiko45.reikosfarming.client.ElkFerretClient.register(modEventBus);
+        // Guinea pigs, nibbling and popcorning, and capybaras sitting, soaking and flopped over for a scratch.
+        io.github.reiko45.reikosfarming.client.GuineaPigCapybaraClient.register(modEventBus);
         // Crayfish walking the bottom of the pond, claws out and antennae feeling about.
         io.github.reiko45.reikosfarming.client.FrogCrayfishClient.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);

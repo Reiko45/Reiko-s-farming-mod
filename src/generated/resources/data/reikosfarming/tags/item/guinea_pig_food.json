@@ -1,0 +1,25 @@
+{
+  "values": [
+    "minecraft:carrot",
+    "minecraft:dandelion",
+    "minecraft:wheat",
+    "reikosfarming:parsley",
+    "#reikosfarming:sandwich_lettuce",
+    {
+      "id": "#c:crops/cabbage",
+      "required": false
+    },
+    {
+      "id": "#c:crops/kale",
+      "required": false
+    },
+    {
+      "id": "#c:crops/spinach",
+      "required": false
+    },
+    {
+      "id": "#c:crops/bellpepper",
+      "required": false
+    }
+  ]
+}
