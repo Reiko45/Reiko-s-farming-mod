@@ -227,6 +227,12 @@ src/main/java/io/github/reiko45/reikosfarming/
   hedgehog/                   hedgehogs that sleep by day, roll up when threatened and eat the pests off crops at night
                               (HedgehogEntity.java, HedgehogForageGoal.java), and the Hedgehog House they live in
                               (HedgehogHouseBlockEntity.java; client/HedgehogModel.java, HedgehogRenderer.java)
+  songbird/                   robins, cardinals and blue jays that come to a Bird Feeder, eat the bugs off crops by day,
+                              sing to the farm animals and raise the alarm (SongbirdEntity.java, BirdFeederBlockEntity.java;
+                              client/SongbirdModel.java, SongbirdRenderer.java)
+  pondturtle/                 painted turtles, sliders and snappers that bask on logs, stack up, nest on the bank and shed
+                              scutes (PondTurtleEntity.java), the Basking Log and their nests (PondTurtleNestBlock.java;
+                              client/PondTurtleModel.java, PondTurtleRenderer.java)
   critter/                    raccoons that raid open stores at night and wash their loot (RaccoonEntity.java,
                               OpenStores.java), skunks that stamp and spray (SkunkEntity.java, SkunkedEffect.java, Skunk
                               Wash), opossums that play dead and carry joeys (OpossumEntity.java), and the Live Trap
@@ -3714,6 +3720,67 @@ The garden's night shift: small, shy and prickly, they eat the slugs and beetles
   Litters are two or three hoglets, three or four when a parent has a bedded house, and the hoglets
   sleep in their mother's house until they're grown and leave to find their own. A Wicker Carrier
   carries one home to the garden. Hedgehogs drop nothing.
+
+### Songbirds and the Bird Feeder
+
+Robins, cardinals and blue jays at a feeder in the yard, eating the bugs off the crops and singing to the animals.
+
+- **Bird Feeder** (`SSS` / `T T` / ` P `: wooden slabs, sticks and planks): a little tray under a
+  pitched roof. Set it on a fence post or a block, or put it up under a branch or a beam and it hangs
+  by a cord. Right-click it with bird food to fill it, up to a stack of one food; hoppers fill it too.
+  Empty-handed, right-click it to see what's in it, which birds come and how many crops they've
+  cleared; crouch and right-click to take the food back out. The seed heaped in the tray shows how full
+  it is.
+- **What each eats** (`reikosfarming:songbird_food/<bird>`): robins berries, fruit and earthworms (never
+  seed); cardinals Bird Seed, sunflower seeds and other seeds; blue jays Bird Seed, sunflower seeds,
+  peanuts, nuts and corn kernels. **Bird Seed**: sunflower seeds, wheat seeds and any seed make three.
+  Robins don't stay where it's cold enough to snow, and blue jays only come where there are trees within
+  12 blocks.
+- **Visitors**: a feeder draws up to six birds. A bird from a spawn egg finds a feeder with food for it
+  within 32 blocks, and each minute of the day there's a 25% chance (`songbirdArrivalChance`) that a wild
+  one flies in to a feeder with food and room near a player; cardinals come in pairs, the red cock and the
+  brown hen. Each bird eats a bite from the feeder every two minutes, pecks about the ground near it, and
+  a robin tugs up worms. At night they roost in the trees, or on fences and walls nearby. A feeder left
+  empty for half a day loses its birds; break it and they look for another.
+- **Pest control**: by day the birds fly down on crops with pests on them within **16 blocks**
+  (`songbirdRadius`) and eat the bugs off, and bugs that would settle on a crop within reach of a lived-in
+  feeder are eaten first 35% of the time (`songbirdPestChance`).
+- **Blue jays** are bullies at the feeder, chasing the smaller birds off while they eat, but they keep
+  watch: a cat, ocelot, fox, ferret or phantom (`reikosfarming:songbird_predators`) near the feeder makes a
+  jay scream; the other birds scatter for a while and the prowler glows for three seconds
+  (`blueJayAlarms`).
+- **Birdsong**: they sing, most of all at dawn, and cared-for farm animals within `songbirdRadius` of a
+  feeder the birds ate at today are a little happier (mood +5, "cheered by birdsong").
+- Songbirds drop a feather now and then. Bird Seed composts (30%) and sells at a Market Stall.
+
+### Pond turtles and the Basking Log
+
+Turtles hauled out in a row on a log in the sun, plopping into the water as you come near.
+
+- **Pond turtles** live wild along rivers and in swamps (`reikosfarming:spawns_pond_turtles`), one or two
+  at a time: painted turtles and red-eared sliders (more sliders where it's warm), and one in eight a
+  big snapping turtle.
+- **Basking**: on fine days a turtle hauls out every minute and a half or so to bask for a minute or more on a
+  log, rock or mangrove root by the water (`reikosfarming:pond_turtle_basking_spots`) with the sky open
+  above it, or on a **Basking Log** (a log with moss carpet on it makes two): float it on still water like
+  a lily pad, or lay it on a bank. Where the spot's taken, turtles pile up on each other's backs, up to
+  three high (snappers bask alone). Each minute of a fine day there's a 10% chance
+  (`pondTurtleArrivalChance`) that a wild turtle comes to live by a Basking Log near a player, up to four
+  within 8 blocks of it.
+- **Shy**: a basking painted turtle or slider slips off into the water when a player comes within 6
+  blocks without crouching, and any turtles on its back go with it. Feed it and it gets used to you.
+- **Warmth**: a turtle that basked in the sun today is warm. Only warm turtles breed, warm hatchlings
+  grow twice as fast, and warm turtles graze the algae off a pond.
+- **Breeding and nests**: they eat earthworms, Pond Algae, seagrass, kelp and raw cod and salmon
+  (`reikosfarming:pond_turtle_food`). Two warm turtles of a kind, a male and a female, breed; she goes
+  looking for sand or earth (`reikosfarming:pond_turtle_nesting_ground`) open to the sky within four
+  blocks of water, digs a nest and lays 3 to 6 eggs (if mob griefing is on). The eggs come along in the
+  sun (`pondTurtleHatchChance`) and hatch into hatchlings of her kind. A nest broken is lost.
+- **Scutes**: after a good bask in the sun, a painted turtle or a slider sheds a Turtle Scute 10% of the
+  time (`pondTurtleScuteChance`).
+- **Snappers** never slip away: a grown one bites a player who lingers right beside it, and bites back
+  when hit (`snappingTurtlesBite`).
+- Any pond turtle goes in a water bucket (its kind shows on the bucket). They drop nothing.
 
 ### Raccoons, skunks and opossums
 

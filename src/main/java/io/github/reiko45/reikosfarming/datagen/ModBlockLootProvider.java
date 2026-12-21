@@ -406,6 +406,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.wildbee.WildBees.MASON_BEE_HOUSE.get());
         dropSelf(io.github.reiko45.reikosfarming.alligator.Alligators.NEST_MOUND.get());
         dropSelf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.HOUSE.get());
+        dropSelf(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_FEEDER.get());
+        dropSelf(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.BASKING_LOG.get());
+        // A turtle nest is only dug-over earth with eggs buried in it: break it and they're lost.
+        add(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.NEST.get(), noDrop());
         // A Live Trap drops itself with whatever it caught still in it, to carry off and let go far from the farm; its bait
         // and cover come out (see its onRemove).
         Block liveTrap = io.github.reiko45.reikosfarming.critter.NightCritters.LIVE_TRAP.get();

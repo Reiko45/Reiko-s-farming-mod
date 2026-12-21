@@ -493,6 +493,10 @@ public final class AlmanacBook {
         // Warm-water fish and koi ponds right after fish farming: more fish raised from fry.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.koi_ponds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.warm_water_fish"));
+        // Songbirds right after barn swallows, the other small birds that eat the farm's bugs; pond turtles right after frog
+        // ponds, the other pond wildlife.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.barn_swallows")) + 1, Component.translatable(KEY + "tools.songbirds"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.frog_ponds")) + 1, Component.translatable(KEY + "tools.pond_turtles"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

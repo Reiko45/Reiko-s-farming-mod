@@ -1,0 +1,12 @@
+{
+  "values": [
+    "reikosfarming:bird_seed",
+    "reikosfarming:sunflower_seeds",
+    "reikosfarming:peanut",
+    "reikosfarming:corn_kernels",
+    {
+      "id": "#c:nuts",
+      "required": false
+    }
+  ]
+}

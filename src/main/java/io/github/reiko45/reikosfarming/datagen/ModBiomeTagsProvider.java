@@ -100,6 +100,8 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // Hedgehogs live wild where there's grass and leaf litter: the plains and meadows, and the broadleaf woods.
         tag(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWNS_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW,
                 Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST);
+        // Pond turtles live along rivers and in swamps, where there are logs to bask on.
+        tag(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.SPAWNS_IN).add(Biomes.RIVER, Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
         // Raccoons live in the woods and by the water, skunks on the plains and woodland edges, and opossums in the woods,
         // swamps and plains.
         tag(io.github.reiko45.reikosfarming.critter.NightCritters.RACCOONS_SPAWN_IN).add(Biomes.FOREST, Biomes.FLOWER_FOREST,

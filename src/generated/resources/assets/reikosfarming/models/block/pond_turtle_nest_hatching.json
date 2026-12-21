@@ -1,0 +1,256 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#earth"
+        },
+        "east": {
+          "texture": "#earth"
+        },
+        "north": {
+          "texture": "#earth"
+        },
+        "south": {
+          "texture": "#earth"
+        },
+        "up": {
+          "texture": "#earth"
+        },
+        "west": {
+          "texture": "#earth"
+        }
+      },
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        1,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#earth"
+        },
+        "east": {
+          "texture": "#earth"
+        },
+        "north": {
+          "texture": "#earth"
+        },
+        "south": {
+          "texture": "#earth"
+        },
+        "up": {
+          "texture": "#earth"
+        },
+        "west": {
+          "texture": "#earth"
+        }
+      },
+      "from": [
+        4.5,
+        1,
+        4.5
+      ],
+      "to": [
+        11.5,
+        2,
+        11.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#earth"
+        },
+        "east": {
+          "texture": "#earth"
+        },
+        "north": {
+          "texture": "#earth"
+        },
+        "south": {
+          "texture": "#earth"
+        },
+        "up": {
+          "texture": "#earth"
+        },
+        "west": {
+          "texture": "#earth"
+        }
+      },
+      "from": [
+        6,
+        2,
+        6
+      ],
+      "to": [
+        10,
+        2.5,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#shell",
+          "uv": [
+            6.5,
+            7.0,
+            8.0,
+            8.5
+          ]
+        },
+        "east": {
+          "texture": "#shell",
+          "uv": [
+            7.0,
+            13.0,
+            8.5,
+            13.5
+          ]
+        },
+        "north": {
+          "texture": "#shell",
+          "uv": [
+            6.5,
+            13.0,
+            8.0,
+            13.5
+          ]
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        }
+      },
+      "from": [
+        6.5,
+        2.5,
+        7
+      ],
+      "to": [
+        8,
+        3,
+        8.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#shell",
+          "uv": [
+            8.5,
+            5.5,
+            9.5,
+            6.5
+          ]
+        },
+        "east": {
+          "texture": "#shell",
+          "uv": [
+            5.5,
+            13.25,
+            6.5,
+            14.0
+          ]
+        },
+        "north": {
+          "texture": "#shell",
+          "uv": [
+            8.5,
+            13.25,
+            9.5,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        }
+      },
+      "from": [
+        8.5,
+        2,
+        5.5
+      ],
+      "to": [
+        9.5,
+        2.75,
+        6.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#shell",
+          "uv": [
+            5.0,
+            9.0,
+            6.0,
+            10.0
+          ]
+        },
+        "east": {
+          "texture": "#shell",
+          "uv": [
+            9.0,
+            13.5,
+            10.0,
+            14.0
+          ]
+        },
+        "north": {
+          "texture": "#shell",
+          "uv": [
+            5.0,
+            13.5,
+            6.0,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        }
+      },
+      "from": [
+        5,
+        2,
+        9
+      ],
+      "to": [
+        6,
+        2.5,
+        10
+      ]
+    }
+  ],
+  "textures": {
+    "earth": "reikosfarming:block/pond_turtle_nest",
+    "particle": "reikosfarming:block/pond_turtle_nest",
+    "shell": "reikosfarming:block/pond_turtle_nest_shell"
+  }
+}

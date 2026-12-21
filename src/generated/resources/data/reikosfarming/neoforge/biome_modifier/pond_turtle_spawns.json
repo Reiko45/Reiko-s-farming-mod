@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_pond_turtles",
+  "spawners": {
+    "type": "reikosfarming:pond_turtle",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 3
+  }
+}

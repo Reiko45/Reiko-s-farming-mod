@@ -141,6 +141,9 @@
     "reikosfarming:beet_syrup": {
       "price": 6
     },
+    "reikosfarming:bird_seed": {
+      "price": 2
+    },
     "reikosfarming:bison_wool": {
       "price": 14
     },

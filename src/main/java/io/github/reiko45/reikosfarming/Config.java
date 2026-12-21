@@ -2798,6 +2798,45 @@ public final class Config {
                     "came from carp. 0 and koi only come from traders.")
             .defineInRange("koiFromCarpChance", 0.04, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue SONGBIRD_RADIUS = BUILDER
+            .comment("How far from its Bird Feeder a robin, cardinal or blue jay forages and eats the bugs (pests) off the crops, how far",
+                    "round a lived-in feeder it finds them before they settle, and how far round a feeder the birds ate at today their",
+                    "singing cheers the farm animals.")
+            .defineInRange("songbirdRadius", 16, 2, 48);
+
+    public static final ModConfigSpec.DoubleValue SONGBIRD_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a wild songbird comes to a Bird Feeder with food for it and room near a",
+                    "player. 0 means only songbirds that find a feeder themselves (from spawn eggs) come.")
+            .defineInRange("songbirdArrivalChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SONGBIRD_PEST_CHANCE = BUILDER
+            .comment("Chance that, by day, songbirds from a Bird Feeder within songbirdRadius of a crop eat the pests about to settle",
+                    "on it first. 0 and only the pests they fly down on are eaten.")
+            .defineInRange("songbirdPestChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue BLUE_JAY_ALARMS = BUILDER
+            .comment("Whether a blue jay screams at a fox, a cat, a ferret or a phantom near it, making it glow and sending the other",
+                    "songbirds scattering.")
+            .define("blueJayAlarms", true);
+
+    public static final ModConfigSpec.DoubleValue POND_TURTLE_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of a fine day, that a wild pond turtle comes up out of the water by a Basking Log near a",
+                    "player, while the log has fewer than 4 turtles round it. 0 means only turtles that find a log themselves bask there.")
+            .defineInRange("pondTurtleArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue POND_TURTLE_SCUTE_CHANCE = BUILDER
+            .comment("The chance a painted turtle or a red-eared slider sheds a Turtle Scute at the end of a full bask in the sun.")
+            .defineInRange("pondTurtleScuteChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue POND_TURTLE_HATCH_CHANCE = BUILDER
+            .comment("The chance each random tick that the sun warms a pond turtle's nest a stage on (three stages and they hatch).",
+                    "Only on a fine day with open sky over the nest.")
+            .defineInRange("pondTurtleHatchChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue SNAPPING_TURTLES_BITE = BUILDER
+            .comment("Whether a snapping turtle bites a player who stands right by it, or anything that hurts it. Off and it only hisses.")
+            .define("snappingTurtlesBite", true);
+
     public static final ModConfigSpec.BooleanValue RACCOON_RAIDS = BUILDER
             .comment("Whether raccoons raid the farm's stores at night: a Produce Crate with nothing weighing its lid down, a Nesting",
                     "Box's eggs, a Pantry, Cellar or Bread Shelf, a Drying Rack or a Corn Crib they can get to on foot. Off, and they",
