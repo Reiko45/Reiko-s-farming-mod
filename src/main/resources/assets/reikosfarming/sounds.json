@@ -820,5 +820,130 @@
     "sounds": [
       "reikosfarming:entity/wild_boar/death"
     ]
+  },
+  "entity.squirrel.chatter": {
+    "subtitle": "subtitles.reikosfarming.entity.squirrel.chatter",
+    "sounds": [
+      "reikosfarming:entity/squirrel/chatter1",
+      "reikosfarming:entity/squirrel/chatter2",
+      "reikosfarming:entity/squirrel/chatter3"
+    ]
+  },
+  "entity.squirrel.alarm": {
+    "subtitle": "subtitles.reikosfarming.entity.squirrel.alarm",
+    "sounds": [
+      "reikosfarming:entity/squirrel/alarm1",
+      "reikosfarming:entity/squirrel/alarm2"
+    ]
+  },
+  "entity.squirrel.dig": {
+    "subtitle": "subtitles.reikosfarming.entity.squirrel.dig",
+    "sounds": [
+      "reikosfarming:entity/squirrel/dig1",
+      "reikosfarming:entity/squirrel/dig2"
+    ]
+  },
+  "entity.squirrel.nibble": {
+    "subtitle": "subtitles.reikosfarming.entity.squirrel.nibble",
+    "sounds": [
+      "reikosfarming:entity/squirrel/nibble1",
+      "reikosfarming:entity/squirrel/nibble2"
+    ]
+  },
+  "entity.squirrel.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.squirrel.hurt",
+    "sounds": [
+      "reikosfarming:entity/squirrel/hurt1",
+      "reikosfarming:entity/squirrel/hurt2"
+    ]
+  },
+  "entity.squirrel.death": {
+    "subtitle": "subtitles.reikosfarming.entity.squirrel.death",
+    "sounds": [
+      "reikosfarming:entity/squirrel/death"
+    ]
+  },
+  "entity.beaver.gnaw": {
+    "subtitle": "subtitles.reikosfarming.entity.beaver.gnaw",
+    "sounds": [
+      "reikosfarming:entity/beaver/gnaw1",
+      "reikosfarming:entity/beaver/gnaw2",
+      "reikosfarming:entity/beaver/gnaw3"
+    ]
+  },
+  "entity.beaver.tail_slap": {
+    "subtitle": "subtitles.reikosfarming.entity.beaver.tail_slap",
+    "sounds": [
+      "reikosfarming:entity/beaver/tail_slap1",
+      "reikosfarming:entity/beaver/tail_slap2"
+    ]
+  },
+  "entity.beaver.murmur": {
+    "subtitle": "subtitles.reikosfarming.entity.beaver.murmur",
+    "sounds": [
+      "reikosfarming:entity/beaver/murmur1",
+      "reikosfarming:entity/beaver/murmur2"
+    ]
+  },
+  "entity.beaver.timber": {
+    "subtitle": "subtitles.reikosfarming.entity.beaver.timber",
+    "sounds": [
+      "reikosfarming:entity/beaver/timber"
+    ]
+  },
+  "entity.beaver.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.beaver.hurt",
+    "sounds": [
+      "reikosfarming:entity/beaver/hurt1",
+      "reikosfarming:entity/beaver/hurt2"
+    ]
+  },
+  "entity.beaver.death": {
+    "subtitle": "subtitles.reikosfarming.entity.beaver.death",
+    "sounds": [
+      "reikosfarming:entity/beaver/death"
+    ]
+  },
+  "entity.otter.chirp": {
+    "subtitle": "subtitles.reikosfarming.entity.otter.chirp",
+    "sounds": [
+      "reikosfarming:entity/otter/chirp1",
+      "reikosfarming:entity/otter/chirp2",
+      "reikosfarming:entity/otter/chirp3"
+    ]
+  },
+  "entity.otter.chuckle": {
+    "subtitle": "subtitles.reikosfarming.entity.otter.chuckle",
+    "sounds": [
+      "reikosfarming:entity/otter/chuckle1",
+      "reikosfarming:entity/otter/chuckle2"
+    ]
+  },
+  "entity.otter.munch": {
+    "subtitle": "subtitles.reikosfarming.entity.otter.munch",
+    "sounds": [
+      "reikosfarming:entity/otter/munch1",
+      "reikosfarming:entity/otter/munch2"
+    ]
+  },
+  "entity.otter.slide": {
+    "subtitle": "subtitles.reikosfarming.entity.otter.slide",
+    "sounds": [
+      "reikosfarming:entity/otter/slide1",
+      "reikosfarming:entity/otter/slide2"
+    ]
+  },
+  "entity.otter.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.otter.hurt",
+    "sounds": [
+      "reikosfarming:entity/otter/hurt1",
+      "reikosfarming:entity/otter/hurt2"
+    ]
+  },
+  "entity.otter.death": {
+    "subtitle": "subtitles.reikosfarming.entity.otter.death",
+    "sounds": [
+      "reikosfarming:entity/otter/death"
+    ]
   }
 }

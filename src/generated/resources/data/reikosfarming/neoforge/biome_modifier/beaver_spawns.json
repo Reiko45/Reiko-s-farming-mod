@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_beavers",
+  "spawners": {
+    "type": "reikosfarming:beaver",
+    "maxCount": 2,
+    "minCount": 2,
+    "weight": 2
+  }
+}

@@ -191,6 +191,8 @@ public final class ReikosFarmingClient {
         // Badgers shuffling and snuffling or curled up asleep, moles swimming along the ground, wild boar rooting with their
         // snouts, and the Mole Chaser's sails turning in the wind.
         io.github.reiko45.reikosfarming.client.BadgerMoleBoarClient.register(modEventBus);
+        // Squirrels bounding up trunks with a nut, beavers slapping their tails and carrying sticks, otters sliding and juggling.
+        io.github.reiko45.reikosfarming.client.SquirrelBeaverOtterClient.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
         // The rain sounds quieter from inside a Tractor Cab (it stops at the cab's roof by a mixin).
         NeoForge.EVENT_BUS.addListener(CabWeather::onPlaySound);

@@ -415,6 +415,17 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.mole.Moles.MOLE_TRAP.get());
         dropSelf(io.github.reiko45.reikosfarming.mole.Moles.MOLE_CHASER.get());
         dropSelf(io.github.reiko45.reikosfarming.boar.WildBoars.TUSK_MOUNT.get());
+        // The Squirrel Feeder, Beaver Dam and Otter Holt drop themselves (the feeder and holt spill what's in them); a Beaver Lodge
+        // drops from its lower half only; a Gnawed Stump gives a few sticks.
+        dropSelf(io.github.reiko45.reikosfarming.squirrel.Squirrels.FEEDER.get());
+        dropSelf(io.github.reiko45.reikosfarming.beaver.Beavers.DAM.get());
+        dropSelf(io.github.reiko45.reikosfarming.otter.Otters.HOLT.get());
+        var lodge = io.github.reiko45.reikosfarming.beaver.Beavers.LODGE.get();
+        add(lodge, createSinglePropConditionTable(lodge, io.github.reiko45.reikosfarming.beaver.BeaverLodgeBlock.HALF,
+                net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));
+        var stump = io.github.reiko45.reikosfarming.beaver.Beavers.STUMP.get();
+        add(stump, createSilkTouchDispatchTable(stump, applyExplosionDecay(stump, LootItem.lootTableItem(Items.STICK)
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 4.0F))))));
         cheeseWheels();
         // A Shiitake or Oyster Log drops itself, keeping its wood, and its mushrooms when it's ready to pick. Sunflowers give a
         // seed back, or a headful of seeds when ripe; peanuts give peanuts back, like potatoes.

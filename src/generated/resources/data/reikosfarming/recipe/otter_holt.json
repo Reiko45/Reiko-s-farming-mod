@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:cobblestone"
+    },
+    "D": {
+      "tag": "minecraft:dirt"
+    },
+    "F": {
+      "tag": "reikosfarming:otter_food"
+    }
+  },
+  "pattern": [
+    "CDC",
+    "DFD",
+    "CDC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:otter_holt"
+  }
+}

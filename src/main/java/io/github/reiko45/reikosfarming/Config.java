@@ -2876,6 +2876,73 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue WILD_BOAR_TAME_CHANCE = BUILDER
             .comment("The chance a wild piglet fed from your hand is won over and tames. Grown wild boar can't be tamed.")
             .defineInRange("wildBoarTameChance", 0.34, 0.0, 1.0);
+    public static final ModConfigSpec.IntValue SQUIRREL_CACHE_RADIUS = BUILDER
+            .comment("How far from a Squirrel Feeder (or from where it found the nut) a squirrel goes to bury the nuts and acorns it",
+                    "can't eat, and so how far round the feeder the forgotten ones come up as saplings.")
+            .defineInRange("squirrelCacheRadius", 8, 2, 24);
+
+    public static final ModConfigSpec.DoubleValue SQUIRREL_SPROUT_CHANCE = BUILDER
+            .comment("The chance a buried acorn or nut that no squirrel came back for comes up as a sapling of its tree (an oak for an",
+                    "acorn, HarvestCraft's nut trees for theirs) once squirrelSproutDays have passed. Otherwise it rots. 0 and caches",
+                    "never sprout.")
+            .defineInRange("squirrelSproutChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SQUIRREL_SPROUT_DAYS = BUILDER
+            .comment("How many Minecraft days a squirrel's buried nut lies before it sprouts or rots, if the squirrel forgets it.")
+            .defineInRange("squirrelSproutDays", 2, 1, 10);
+
+    public static final ModConfigSpec.DoubleValue SQUIRREL_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a wild squirrel scampers in from the trees to a Squirrel Feeder with",
+                    "nuts in it near a player (there must be trees about, and at most 4 squirrels round the feeder already). 0 means",
+                    "only squirrels from the world and spawn eggs visit feeders.")
+            .defineInRange("squirrelArrivalChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue BEAVER_RADIUS = BUILDER
+            .comment("How far from its Beaver Lodge a beaver family dams the water and fells trees. A pond never spreads further",
+                    "than this from the lodge: the beavers dam it in at the edge.")
+            .defineInRange("beaverRadius", 10, 2, 16);
+
+    public static final ModConfigSpec.IntValue BEAVER_POND_SIZE = BUILDER
+            .comment("The most blocks of new water a beaver family floods round its lodge when it dams a stream or pond one block",
+                    "higher. Where the pond would grow bigger the beavers build a dam instead. 0 and beavers never flood the land",
+                    "(they still live in lodges).")
+            .defineInRange("beaverPondSize", 48, 0, 256);
+
+    public static final ModConfigSpec.BooleanValue BEAVER_FELL_TREES = BUILDER
+            .comment("Whether beavers gnaw down wild trees (up to 24 logs, with natural leaves) near their lodge for dam timber,",
+                    "leaving a Gnawed Stump. Trees with player-placed leaves are never touched. False and they only build with",
+                    "sticks and logs given to the lodge.")
+            .define("beaverFellTrees", true);
+
+    public static final ModConfigSpec.BooleanValue BEAVER_BUILD_LODGES = BUILDER
+            .comment("Whether a homeless beaver pair builds its own Beaver Lodge in quiet water at least 48 blocks from another.",
+                    "False and beavers only live in lodges players place.")
+            .define("beaverBuildLodges", true);
+
+    public static final ModConfigSpec.DoubleValue BEAVER_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the night, that a wild beaver pair swims in to an empty Beaver Lodge near a player.",
+                    "0 means only beavers that find a lodge themselves move in.")
+            .defineInRange("beaverArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue OTTER_SHARE_CHANCE = BUILDER
+            .comment("The chance a fed river otter living in an Otter Holt carries a fish it caught home to the holt's larder (where",
+                    "players can take it) instead of eating it. A hungry otter always eats its catch.")
+            .defineInRange("otterShareChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue OTTER_DIVE_CATCH_CHANCE = BUILDER
+            .comment("The chance a river otter's dive to the river bed comes up with something (a fish, a crayfish or a mussel) when",
+                    "there are no fish about to chase.")
+            .defineInRange("otterDiveCatchChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue OTTER_RAID_FISH_PONDS = BUILDER
+            .comment("Whether river otters hunt the fish in a pond with a Fish Feeder. False (the default) and they leave farmed",
+                    "fish alone and only catch wild ones.")
+            .define("otterRaidFishPonds", false);
+
+    public static final ModConfigSpec.DoubleValue OTTER_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a wild river otter comes to live in an empty Otter Holt by water",
+                    "near a player. 0 means only otters that find a holt themselves move in.")
+            .defineInRange("otterArrivalChance", 0.15, 0.0, 1.0);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

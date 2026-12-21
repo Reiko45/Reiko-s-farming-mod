@@ -1,0 +1,107 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#bark"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark"
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#rings"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        6,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#chewed"
+        },
+        "east": {
+          "texture": "#chewed"
+        },
+        "north": {
+          "texture": "#chewed"
+        },
+        "south": {
+          "texture": "#chewed"
+        },
+        "up": {
+          "texture": "#chewed"
+        },
+        "west": {
+          "texture": "#chewed"
+        }
+      },
+      "from": [
+        4,
+        6,
+        4
+      ],
+      "to": [
+        12,
+        10,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#chewed"
+        },
+        "east": {
+          "texture": "#chewed"
+        },
+        "north": {
+          "texture": "#chewed"
+        },
+        "south": {
+          "texture": "#chewed"
+        },
+        "up": {
+          "texture": "#chewed"
+        },
+        "west": {
+          "texture": "#chewed"
+        }
+      },
+      "from": [
+        6,
+        10,
+        6
+      ],
+      "to": [
+        10,
+        12,
+        10
+      ]
+    }
+  ],
+  "textures": {
+    "bark": "minecraft:block/oak_log",
+    "chewed": "reikosfarming:block/gnawed_stump_chewed",
+    "particle": "minecraft:block/oak_log",
+    "rings": "reikosfarming:block/gnawed_stump_top"
+  }
+}

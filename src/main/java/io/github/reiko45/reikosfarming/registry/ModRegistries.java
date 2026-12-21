@@ -1209,6 +1209,16 @@ public final class ModRegistries {
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.badger.Badgers.SETT_ITEM) + 1, io.github.reiko45.reikosfarming.mole.Moles.ITEMS);
         var bisonGoods = io.github.reiko45.reikosfarming.bison.Bison.GOODS;
         items.addAll(items.indexOf(bisonGoods.get(bisonGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.boar.WildBoars.GOODS);
+        // The squirrel's, beaver's and otter's spawn eggs right after the hedgehog's, and the Squirrel Feeder (with acorns), Beaver
+        // Lodge, Beaver Dam, Gnawed Stump and Otter Holt right after the Hedgehog House: wild neighbours you put up a home for.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGG) + 1, List.of(
+                io.github.reiko45.reikosfarming.squirrel.Squirrels.SPAWN_EGG, io.github.reiko45.reikosfarming.beaver.Beavers.SPAWN_EGG,
+                io.github.reiko45.reikosfarming.otter.Otters.SPAWN_EGG));
+        var wildHomes = new ArrayList<DeferredItem<? extends Item>>();
+        wildHomes.addAll(io.github.reiko45.reikosfarming.squirrel.Squirrels.ITEMS);
+        wildHomes.addAll(io.github.reiko45.reikosfarming.beaver.Beavers.BLOCK_ITEMS);
+        wildHomes.addAll(io.github.reiko45.reikosfarming.otter.Otters.BLOCK_ITEMS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.HOUSE_ITEM) + 1, wildHomes);
         // Catfish, tilapia and koi with the carp and trout: their buckets right after the buckets of trout, their spawn eggs right
         // after the trout's, and the catfish and tilapia to eat right after Smoked Trout.
         items.addAll(items.indexOf(FishFarming.TROUT_BUCKET) + 1, io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.STOCK);
@@ -1456,6 +1466,9 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.badger.Badgers.register(modEventBus);
         io.github.reiko45.reikosfarming.mole.Moles.register(modEventBus);
         io.github.reiko45.reikosfarming.boar.WildBoars.register(modEventBus);
+        io.github.reiko45.reikosfarming.squirrel.Squirrels.register(modEventBus);
+        io.github.reiko45.reikosfarming.beaver.Beavers.register(modEventBus);
+        io.github.reiko45.reikosfarming.otter.Otters.register(modEventBus);
         io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.register(modEventBus);
         io.github.reiko45.reikosfarming.koi.KoiPonds.register(modEventBus);
         BLOCKS.register(modEventBus);

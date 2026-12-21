@@ -1,0 +1,88 @@
+{
+  "values": {
+    "pamhc2trees:acornitem": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "pamhc2trees"
+        }
+      ],
+      "sapling": "pamhc2trees:acorn_sapling"
+    },
+    "pamhc2trees:almonditem": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "pamhc2trees"
+        }
+      ],
+      "sapling": "pamhc2trees:almond_sapling"
+    },
+    "pamhc2trees:cashewitem": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "pamhc2trees"
+        }
+      ],
+      "sapling": "pamhc2trees:cashew_sapling"
+    },
+    "pamhc2trees:chestnutitem": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "pamhc2trees"
+        }
+      ],
+      "sapling": "pamhc2trees:chestnut_sapling"
+    },
+    "pamhc2trees:hazelnutitem": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "pamhc2trees"
+        }
+      ],
+      "sapling": "pamhc2trees:hazelnut_sapling"
+    },
+    "pamhc2trees:pecanitem": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "pamhc2trees"
+        }
+      ],
+      "sapling": "pamhc2trees:pecan_sapling"
+    },
+    "pamhc2trees:pinenutitem": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "pamhc2trees"
+        }
+      ],
+      "sapling": "pamhc2trees:pinenut_sapling"
+    },
+    "pamhc2trees:pistachioitem": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "pamhc2trees"
+        }
+      ],
+      "sapling": "pamhc2trees:pistachio_sapling"
+    },
+    "pamhc2trees:walnutitem": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "pamhc2trees"
+        }
+      ],
+      "sapling": "pamhc2trees:walnut_sapling"
+    },
+    "reikosfarming:acorn": {
+      "sapling": "minecraft:oak_sapling"
+    }
+  }
+}
