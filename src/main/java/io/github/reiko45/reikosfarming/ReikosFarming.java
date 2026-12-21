@@ -10,7 +10,6 @@ import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftTagFixes;
 import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
 import io.github.reiko45.reikosfarming.crossbreeding.DiscoveriesPayload;
-import io.github.reiko45.reikosfarming.datagen.ModDataGenerators;
 import io.github.reiko45.reikosfarming.disease.CropDiseases;
 import io.github.reiko45.reikosfarming.disease.CropHealthPayload;
 import io.github.reiko45.reikosfarming.feature.AnimalFeeding;
@@ -62,7 +61,6 @@ public final class ReikosFarming {
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(HarvestCraftTagFixes::addPackFinders);
-        modEventBus.addListener(ModDataGenerators::gatherData);
         NeoForge.EVENT_BUS.addListener(HarvestCraftCompat::onServerStarted);
         NeoForge.EVENT_BUS.addListener(RightClickHarvest::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(ProduceCrateBlock::onRightClickBlock);
