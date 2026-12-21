@@ -13,7 +13,10 @@ public enum VatLiquor implements StringRepresentable {
     WATER("water"),
     /** Lime water: it loosens a scraped hide's hair so it comes away, leaving a Dehaired Hide. */
     LIME("lime"),
-    /** Tan liquor, steeped from Tanbark: it tans a Dehaired Hide into a Tanned Hide, or a Scraped Hide into a Tanned Pelt. */
+    /**
+     * Tan liquor, steeped from Tanbark: it tans a Dehaired Hide into a Tanned Hide, a Scraped Hide into a Tanned Pelt, and a Raw
+     * Alligator Hide into a Tanned Alligator Hide.
+     */
     TAN("tan");
 
     /** How many hides' worth of strength one Garden Lime or piece of Wood Ash gives lime water. */
@@ -54,6 +57,10 @@ public enum VatLiquor implements StringRepresentable {
         }
         if (this == TAN && hide.is(Tanning.SCRAPED_HIDE.get())) {
             return Tanning.TANNED_PELT.get();
+        }
+        // An alligator's hide has no hair to lime off: it goes straight into the tan liquor.
+        if (this == TAN && hide.is(io.github.reiko45.reikosfarming.alligator.Alligators.RAW_ALLIGATOR_HIDE.get())) {
+            return io.github.reiko45.reikosfarming.alligator.Alligators.TANNED_ALLIGATOR_HIDE.get();
         }
         return null;
     }

@@ -13,18 +13,21 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
 /**
- * An ostrich or an emu: a round feathered body on long bare legs (a thigh, and a shin that folds back at the ankle, on a
+ * An ostrich, an emu or a rhea: a round feathered body on long bare legs (a thigh, and a shin that folds back at the ankle, on a
  * two-toed foot), a long neck with a small head and a flat beak, wings at its sides, and for the ostrich a tuft of tail plumes.
- * The two birds share the parts and their movements but not their shapes: {@link #createOstrichLayer} is taller and
- * longer-necked, {@link #createEmuLayer} shaggier, with a skirt of loose feathers over its hips and wings too small to see.
+ * The birds share the parts and their movements but not their shapes: {@link #createOstrichLayer} is taller and longer-necked,
+ * {@link #createEmuLayer} shaggier, with a skirt of loose feathers over its hips and wings too small to see, and
+ * {@link #createRheaLayer} smaller, with big soft wings drooping over its sides like a cloak.
  *
  * <p>The usual mob model space: -y up, the feet at y 24, facing -z. It strides with its neck bobbing; running, it holds its
- * wings out; in the air, over a fence, it tucks its legs up; and an ostrich kicks forward with its right foot. Chicks are the
- * same model drawn small, with a shorter neck and a bigger head.
+ * wings out; in the air, over a fence, it tucks its legs up; and an ostrich kicks forward with its right foot. A rhea cock
+ * brooding a clutch sits down on it, its legs folded away under it. Chicks are the same model drawn small, with a shorter neck
+ * and a bigger head.
  */
 public class RatiteModel<T extends RatiteEntity> extends HierarchicalModel<T> {
     public static final ModelLayerLocation OSTRICH_LAYER = new ModelLayerLocation(ReikosFarming.id("ostrich"), "main");
     public static final ModelLayerLocation EMU_LAYER = new ModelLayerLocation(ReikosFarming.id("emu"), "main");
+    public static final ModelLayerLocation RHEA_LAYER = new ModelLayerLocation(ReikosFarming.id("rhea"), "main");
 
     /** How far the neck leans forward as it stands. */
     private static final float NECK_LEAN = 0.12F;
@@ -112,6 +115,35 @@ public class RatiteModel<T extends RatiteEntity> extends HierarchicalModel<T> {
         return LayerDefinition.create(mesh, 128, 64);
     }
 
+    /** The rhea: smaller than an emu, a long thin neck and big drooping wings, under two blocks to the top of its head. 128x64. */
+    public static LayerDefinition createRheaLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("body", CubeListBuilder.create()
+                        .texOffs(0, 0).addBox(-3.5F, -3.0F, -5.0F, 7.0F, 6.0F, 10.0F)
+                        // A rounder back, so it isn't a box.
+                        .texOffs(0, 40).addBox(-2.5F, -4.0F, -4.0F, 5.0F, 1.0F, 8.0F),
+                PartPose.offset(0.0F, 8.0F, 0.0F));
+        PartDefinition neck = root.addOrReplaceChild("neck", CubeListBuilder.create()
+                        .texOffs(36, 0).addBox(-1.0F, -8.0F, -1.0F, 2.0F, 9.0F, 2.0F),
+                PartPose.offsetAndRotation(0.0F, 6.0F, -4.5F, NECK_LEAN, 0.0F, 0.0F));
+        neck.addOrReplaceChild("head", CubeListBuilder.create()
+                        .texOffs(46, 0).addBox(-1.5F, -3.0F, -2.0F, 3.0F, 3.0F, 3.0F)
+                        .texOffs(46, 7).addBox(-1.0F, -1.5F, -4.0F, 2.0F, 1.0F, 3.0F),
+                PartPose.offset(0.0F, -8.0F, 0.0F));
+        root.addOrReplaceChild("tail", CubeListBuilder.create(), PartPose.offset(0.0F, 6.0F, 5.0F));
+        // The wings: long and loose, drooping over its sides down past its belly.
+        root.addOrReplaceChild("right_wing", CubeListBuilder.create()
+                        .texOffs(60, 0).addBox(-1.0F, 0.0F, -4.0F, 1.0F, 5.0F, 9.0F),
+                PartPose.offset(-3.5F, 6.0F, 0.0F));
+        root.addOrReplaceChild("left_wing", CubeListBuilder.create()
+                        .texOffs(60, 0).mirror().addBox(0.0F, 0.0F, -4.0F, 1.0F, 5.0F, 9.0F),
+                PartPose.offset(3.5F, 6.0F, 0.0F));
+        addLeg(root, "right_leg", -1.8F, 11.0F, 1.0F, false, 0, 20, 14, 20, 24, 20, 5.0F, 8.0F);
+        addLeg(root, "left_leg", 1.8F, 11.0F, 1.0F, true, 0, 20, 14, 20, 24, 20, 5.0F, 8.0F);
+        return LayerDefinition.create(mesh, 128, 64);
+    }
+
     /**
      * A leg hung from the hip at {@code x, y, z}: a feathered thigh {@code thigh} long (the top pixel tucked up into the body), and
      * at the knee a bare shin {@code shin} long ending in a foot of two toes, pointing forward.
@@ -169,6 +201,17 @@ public class RatiteModel<T extends RatiteEntity> extends HierarchicalModel<T> {
             rightLeg.xRot = -kick * 1.5F;
             rightShin.xRot = (1.0F - kick) * 0.8F;
             neck.xRot -= kick * 0.3F;
+        }
+
+        // A rhea cock on his nest: sat down on the clutch, his legs folded away under him and his belly on the ground.
+        boolean sitting = bird.isSittingDown();
+        rightLeg.visible = !sitting;
+        leftLeg.visible = !sitting;
+        if (sitting) {
+            root.y += 23.0F - rightLeg.getInitialPose().y;
+            neck.xRot = NECK_LEAN + 0.1F;
+            rightWing.zRot = 0.25F;
+            leftWing.zRot = -0.25F;
         }
 
         // A chick: a short neck and a big head.

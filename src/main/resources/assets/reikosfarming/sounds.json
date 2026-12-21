@@ -194,6 +194,67 @@
       "reikosfarming:entity/emu/death"
     ]
   },
+  "entity.rhea.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.rhea.ambient",
+    "sounds": [
+      "reikosfarming:entity/rhea/call1",
+      "reikosfarming:entity/rhea/call2"
+    ]
+  },
+  "entity.rhea.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.rhea.hiss",
+    "sounds": [
+      "reikosfarming:entity/rhea/hiss1",
+      "reikosfarming:entity/rhea/hiss2"
+    ]
+  },
+  "entity.rhea.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.rhea.hurt",
+    "sounds": [
+      "reikosfarming:entity/rhea/hurt1",
+      "reikosfarming:entity/rhea/hurt2"
+    ]
+  },
+  "entity.rhea.death": {
+    "subtitle": "subtitles.reikosfarming.entity.rhea.death",
+    "sounds": [
+      "reikosfarming:entity/rhea/death"
+    ]
+  },
+  "entity.alligator.bellow": {
+    "subtitle": "subtitles.reikosfarming.entity.alligator.bellow",
+    "sounds": [
+      "reikosfarming:entity/alligator/bellow1",
+      "reikosfarming:entity/alligator/bellow2"
+    ]
+  },
+  "entity.alligator.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.alligator.hiss",
+    "sounds": [
+      "reikosfarming:entity/alligator/hiss1",
+      "reikosfarming:entity/alligator/hiss2"
+    ]
+  },
+  "entity.alligator.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.alligator.hurt",
+    "sounds": [
+      "reikosfarming:entity/alligator/hurt1",
+      "reikosfarming:entity/alligator/hurt2"
+    ]
+  },
+  "entity.alligator.death": {
+    "subtitle": "subtitles.reikosfarming.entity.alligator.death",
+    "sounds": [
+      "reikosfarming:entity/alligator/death"
+    ]
+  },
+  "entity.alligator.chirp": {
+    "subtitle": "subtitles.reikosfarming.entity.alligator.chirp",
+    "sounds": [
+      "reikosfarming:entity/alligator/chirp1",
+      "reikosfarming:entity/alligator/chirp2"
+    ]
+  },
   "entity.fallow_deer.ambient": {
     "subtitle": "subtitles.reikosfarming.entity.fallow_deer.ambient",
     "sounds": [

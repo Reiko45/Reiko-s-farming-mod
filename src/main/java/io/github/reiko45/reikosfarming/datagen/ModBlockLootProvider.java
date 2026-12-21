@@ -403,6 +403,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                                 .include(io.github.reiko45.reikosfarming.wildbee.WildBees.BUMBLEBEE_COLONY.get())
                                 .include(DataComponents.CUSTOM_NAME))))));
         dropSelf(io.github.reiko45.reikosfarming.wildbee.WildBees.MASON_BEE_HOUSE.get());
+        dropSelf(io.github.reiko45.reikosfarming.alligator.Alligators.NEST_MOUND.get());
         cheeseWheels();
         // A Shiitake or Oyster Log drops itself, keeping its wood, and its mushrooms when it's ready to pick. Sunflowers give a
         // seed back, or a headful of seeds when ripe; peanuts give peanuts back, like potatoes.

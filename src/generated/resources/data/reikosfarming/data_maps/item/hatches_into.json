@@ -36,6 +36,9 @@
     "reikosfarming:quail_egg": {
       "entity": "reikosfarming:quail"
     },
+    "reikosfarming:rhea_egg": {
+      "entity": "reikosfarming:rhea"
+    },
     "reikosfarming:turkey_egg": {
       "entity": "reikosfarming:turkey"
     }

@@ -58,7 +58,7 @@ public class TanningRackBlockEntity extends BlockEntity {
     public void lace(RackHide hide) {
         strokes = 0;
         drying = 0;
-        leatherLeft = hide == RackHide.LEATHER ? Tanning.leatherPerHide() : 0;
+        leatherLeft = hide == RackHide.LEATHER || hide == RackHide.ALLIGATOR_LEATHER ? hide.finishedCount() : 0;
         show(hide);
     }
 
@@ -83,7 +83,7 @@ public class TanningRackBlockEntity extends BlockEntity {
             return List.of();
         }
         ItemStack stack = on.item();
-        if (on == RackHide.LEATHER) {
+        if (on == RackHide.LEATHER || on == RackHide.ALLIGATOR_LEATHER) {
             stack.setCount(Math.max(1, leatherLeft));
         }
         return List.of(stack);
@@ -101,7 +101,7 @@ public class TanningRackBlockEntity extends BlockEntity {
         RackHide on = hide();
         return switch (on) {
             case RAW -> Component.translatable("block.reikosfarming.tanning_rack.raw", strokes, TanningRackBlock.STROKES);
-            case TANNED, PELT -> {
+            case TANNED, PELT, TANNED_ALLIGATOR -> {
                 int percent = Math.min(99, drying * 100 / dryingTime());
                 boolean rainedOn = level != null && level.isRainingAt(worldPosition.above());
                 yield Component.translatable(rainedOn ? "block.reikosfarming.tanning_rack.rained_on"
@@ -166,7 +166,10 @@ public class TanningRackBlockEntity extends BlockEntity {
 
     // --- Hoppers
 
-    /** A hopper can lace a wet Tanned Hide or Pelt into an empty rack, and take the Leather or rug off once it's dry. */
+    /**
+     * A hopper can lace a wet Tanned Hide, Pelt or Tanned Alligator Hide into an empty rack, and take the Leather or rug off once
+     * it's dry.
+     */
     @Nullable
     public static IItemHandler itemHandler(TanningRackBlockEntity rack, @Nullable Direction side) {
         return rack.new RackItemHandler();
@@ -227,7 +230,7 @@ public class TanningRackBlockEntity extends BlockEntity {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             RackHide hide = RackHide.of(stack);
-            return hide == RackHide.TANNED || hide == RackHide.PELT;
+            return hide != null && hide.isDrying();
         }
     }
 }

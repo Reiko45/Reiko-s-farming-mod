@@ -2098,11 +2098,12 @@ public final class Config {
                     "Leaves a player placed are never cut.")
             .define("hedgeCutterTrimsTrees", true);
     public static final ModConfigSpec.IntValue GIANT_EGG_TIME = BUILDER
-            .comment("Ticks between an ostrich hen's giant eggs: this to twice this (an emu hen lays a quarter sooner). 24000 is a day.")
+            .comment("Ticks between an ostrich hen's giant eggs: this to twice this (an emu or rhea hen lays a quarter sooner). 24000 is",
+                    "a day.")
             .defineInRange("giantEggTime", 24000, 1200, 240000);
 
     public static final ModConfigSpec.BooleanValue FENCE_LEAPING = BUILDER
-            .comment("Whether ostriches, emus, fallow deer and elk (the entity tag reikosfarming:leaps_fences) leap an ordinary fence,",
+            .comment("Whether ostriches, emus, rheas, fallow deer and elk (the entity tag reikosfarming:leaps_fences) leap an ordinary fence,",
                     "wall or shut gate when they're spooked or unhappy. A Game Fence, or two fences stacked, is too tall for them. Off, they",
                     "keep to any fence.")
             .define("fenceLeaping", true);
@@ -2612,6 +2613,36 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue POND_LAMP_BREED_CHANCE = BUILDER
             .comment("The chance each feeding that a grown frog under a Pond Lamp comes into breeding condition, as if fed.")
             .defineInRange("pondLampBreedChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue RHEA_CLUTCH_SIZE = BUILDER
+            .comment("How many eggs a rhea cock sits on at most. Hens near a cock with room give him their eggs to brood, rather than",
+                    "lay them in a Nesting Box or on the ground.")
+            .defineInRange("rheaClutchSize", 8, 1, 32);
+
+    public static final ModConfigSpec.IntValue RHEA_BROOD_TIME = BUILDER
+            .comment("Ticks a rhea cock sits on his clutch before the eggs all hatch round him, from the first egg he's given. 24000 is",
+                    "a day.")
+            .defineInRange("rheaBroodTime", 12000, 20, 240000);
+
+    public static final ModConfigSpec.BooleanValue RHEA_GUARDS_NEST = BUILDER
+            .comment("Whether a rhea cock on his eggs hisses and pecks at players who come within a couple of blocks of him, or take an",
+                    "egg from under him.")
+            .define("rheaGuardsNest", true);
+
+    public static final ModConfigSpec.IntValue NEST_MOUND_HATCH_TIME = BUILDER
+            .comment("Ticks of warmth an alligator egg needs in a Nest Mound to hatch. It doesn't develop while the mound is cold.",
+                    "12000 is half a day.")
+            .defineInRange("nestMoundHatchTime", 12000, 20, 240000);
+
+    public static final ModConfigSpec.IntValue NEST_MOUND_FILL_TIME = BUILDER
+            .comment("Ticks each handful of leaves, grass, ferns or vines keeps a Nest Mound rotting warm (a hay bale nine times as",
+                    "long). A mound holds ten handfuls at most, and starts with four.")
+            .defineInRange("nestMoundFillTime", 2400, 20, 24000);
+
+    public static final ModConfigSpec.BooleanValue ALLIGATORS_GUARD_NESTS = BUILDER
+            .comment("Whether a female alligator goes for players who come within 4 blocks of her Nest Mound while there are eggs in",
+                    "it. Grown alligators always bite back when they, or a hatchling near them, are hurt.")
+            .define("alligatorsGuardNests", true);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

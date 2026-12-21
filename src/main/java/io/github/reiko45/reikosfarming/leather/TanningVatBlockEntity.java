@@ -55,9 +55,10 @@ public class TanningVatBlockEntity extends BlockEntity {
         return Math.max(1, Config.VAT_SOAK_MINUTES.get()) * 1200;
     }
 
-    /** Whether {@code stack} is a hide that goes in a vat at all: a scraped or dehaired one. */
+    /** Whether {@code stack} is a hide that goes in a vat at all: a scraped or dehaired one, or an alligator's. */
     public static boolean isHide(ItemStack stack) {
-        return stack.is(Tanning.SCRAPED_HIDE.get()) || stack.is(Tanning.DEHAIRED_HIDE.get()) || stack.is(Tanning.RAW_HIDE.get());
+        return stack.is(Tanning.SCRAPED_HIDE.get()) || stack.is(Tanning.DEHAIRED_HIDE.get()) || stack.is(Tanning.RAW_HIDE.get())
+                || stack.is(io.github.reiko45.reikosfarming.alligator.Alligators.RAW_ALLIGATOR_HIDE.get());
     }
 
     public VatLiquor liquor() {
