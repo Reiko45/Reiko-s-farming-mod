@@ -456,6 +456,9 @@ public final class AlmanacBook {
         // their Roquefort joins.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.beef_cattle")) + 1, Component.translatable(KEY + "tools.zebu_cattle"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.soft_cheeses")) + 1, Component.translatable(KEY + "tools.dairy_sheep"));
+        // Ponies and the Pony Cart right after the Horse Stall; mule deer, pronghorn and the Salt Lick right after elk and moose.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.horse_stall")) + 1, Component.translatable(KEY + "tools.ponies"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.elk_moose")) + 1, Component.translatable(KEY + "tools.mule_deer_pronghorn"));
         // Crayfish ponds right after the Fish Trap, which catches crayfish, and frog ponds after them.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_trap")) + 1, Component.translatable(KEY + "tools.frog_ponds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_trap")) + 1, Component.translatable(KEY + "tools.crayfish_ponds"));

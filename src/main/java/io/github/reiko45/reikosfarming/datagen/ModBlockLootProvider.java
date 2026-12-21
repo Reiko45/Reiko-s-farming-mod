@@ -798,6 +798,13 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_BOX.get());
         dropSelf(io.github.reiko45.reikosfarming.elk.ElkMoose.ELK_ANTLER_MOUNT.get());
         dropSelf(io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE_ANTLER_MOUNT.get());
+        dropSelf(io.github.reiko45.reikosfarming.ranch.RangeGame.MULE_DEER_ANTLER_MOUNT.get());
+        dropSelf(io.github.reiko45.reikosfarming.ranch.RangeGame.PRONGHORN_HORN_MOUNT.get());
+        // A Salt Lick keeps how far its salt is worn, so breaking a worn one and setting it down again doesn't make it fresh.
+        Block saltLick = io.github.reiko45.reikosfarming.ranch.RangeGame.SALT_LICK.get();
+        add(saltLick, LootTable.lootTable().withPool(applyExplosionCondition(saltLick, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(saltLick)
+                        .apply(CopyBlockState.copyState(saltLick).copy(io.github.reiko45.reikosfarming.ranch.SaltLickBlock.WEAR))))));
     }
 
     private void willowAndWells() {

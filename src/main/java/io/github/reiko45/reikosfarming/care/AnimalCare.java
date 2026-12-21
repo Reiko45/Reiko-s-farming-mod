@@ -471,7 +471,8 @@ public final class AnimalCare {
 
         float drain = CareState.MAX * CHECK_INTERVAL / Math.max(1, Config.ANIMAL_HUNGER_TIME.get());
         if ((MillSweeps.isHitched(animal) || WaterBuffaloes.isPloughing(animal)
-                || io.github.reiko45.reikosfarming.plough.HorseImplements.isHardAtWork(animal)) && !Breeds.isDraft(animal)) {
+                || io.github.reiko45.reikosfarming.plough.HorseImplements.isHardAtWork(animal)
+                || io.github.reiko45.reikosfarming.pony.Ponies.isPullingACart(animal)) && !Breeds.isDraft(animal)) {
             drain *= MillSweepBlockEntity.HUNGER_RATE; // hard work, walking a Mill Sweep round or pulling a plough or harrow
         }
         drain *= io.github.reiko45.reikosfarming.mini.MiniAnimals.hungerRate(animal); // a mini eats half as much
@@ -592,6 +593,7 @@ public final class AnimalCare {
         target += io.github.reiko45.reikosfarming.alpaca.Alpacas.herdMood(animal);
         target += Genetics.moodShift(animal);
         target += io.github.reiko45.reikosfarming.vet.Injuries.moodShift(animal);
+        target += io.github.reiko45.reikosfarming.ranch.RangeGame.moodShift(level, animal);
         return CareState.clamp(target);
     }
 
@@ -967,6 +969,7 @@ public final class AnimalCare {
         }
         io.github.reiko45.reikosfarming.vet.Injuries.addReasons(animal, reasons);
         io.github.reiko45.reikosfarming.beef.Feedlots.addReasons(animal, reasons);
+        io.github.reiko45.reikosfarming.ranch.RangeGame.addReasons(level, animal, reasons);
         if (RabbitHutches.isKept(animal)) {
             reasons.add(Component.translatable("care.reikosfarming.reason.hutch"));
         }

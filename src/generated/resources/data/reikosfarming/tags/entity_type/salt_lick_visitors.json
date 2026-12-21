@@ -1,0 +1,19 @@
+{
+  "values": [
+    "reikosfarming:fallow_deer",
+    "reikosfarming:elk",
+    "reikosfarming:moose",
+    "reikosfarming:reindeer",
+    "reikosfarming:mule_deer",
+    "reikosfarming:pronghorn",
+    "reikosfarming:bison",
+    "reikosfarming:yak",
+    "reikosfarming:pony",
+    "minecraft:cow",
+    "minecraft:mooshroom",
+    "minecraft:sheep",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "minecraft:mule"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "minecraft:wooden_fences"
+    },
+    "S": {
+      "tag": "c:salt"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SSS",
+    " F "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:salt_lick"
+  }
+}

@@ -157,8 +157,9 @@ public abstract class BigDeerEntity extends Animal {
         super.aiStep();
         if (!level().isClientSide() && isAlive() && isBull() && !isBaby()) {
             // A sick bull's velvet stops growing.
+            // A bull that's had his salt at a Salt Lick today grows his velvet twice as fast.
             if (getAntlers() != Antlers.VELVET || !AnimalCare.isSick(this)) {
-                antlerTime--;
+                antlerTime -= io.github.reiko45.reikosfarming.ranch.RangeGame.antlerGrowth(this);
             }
             if (antlerTime <= 0) {
                 nextAntlers();
@@ -202,8 +203,9 @@ public abstract class BigDeerEntity extends Animal {
     // ---- winning it over
 
     /**
-     * Food from your hand wins a wild one over, now and then ({@code deerTameChance}): hearts when it does, a puff of smoke when
-     * it takes the food and stays wild. A tame one is fed and bred as usual.
+     * Food from your hand wins a wild one over, now and then ({@code deerTameChance}, twice as often the day it's had its salt
+     * at a Salt Lick): hearts when it does, a puff of smoke when it takes the food and stays wild. A tame one is fed and bred as
+     * usual.
      */
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
@@ -211,7 +213,7 @@ public abstract class BigDeerEntity extends Animal {
         if (!tame && isFood(stack)) {
             if (!level().isClientSide()) {
                 usePlayerItem(player, hand, stack);
-                boolean won = random.nextDouble() < Deer.tameChance();
+                boolean won = random.nextDouble() < io.github.reiko45.reikosfarming.ranch.RangeGame.tameChance(this);
                 if (won) {
                     setTame(true);
                     setTarget(null);
