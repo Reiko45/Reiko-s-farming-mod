@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/pronghorn_horn_mount",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/pronghorn_horn_mount"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/pronghorn_horn_mount",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/pronghorn_horn_mount",
+      "y": 270
+    }
+  }
+}

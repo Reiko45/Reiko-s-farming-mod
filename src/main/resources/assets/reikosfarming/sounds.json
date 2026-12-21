@@ -515,5 +515,59 @@
     "sounds": [
       "reikosfarming:entity/capybara/death"
     ]
+  },
+  "entity.mule_deer.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.mule_deer.ambient",
+    "sounds": [
+      "reikosfarming:entity/mule_deer/bleat1",
+      "reikosfarming:entity/mule_deer/bleat2"
+    ]
+  },
+  "entity.mule_deer.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.mule_deer.hurt",
+    "sounds": [
+      "reikosfarming:entity/mule_deer/hurt1",
+      "reikosfarming:entity/mule_deer/hurt2"
+    ]
+  },
+  "entity.mule_deer.death": {
+    "subtitle": "subtitles.reikosfarming.entity.mule_deer.death",
+    "sounds": [
+      "reikosfarming:entity/mule_deer/death"
+    ]
+  },
+  "entity.pronghorn.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.pronghorn.ambient",
+    "sounds": [
+      "reikosfarming:entity/pronghorn/bleat1",
+      "reikosfarming:entity/pronghorn/bleat2"
+    ]
+  },
+  "entity.pronghorn.snort": {
+    "subtitle": "subtitles.reikosfarming.entity.pronghorn.snort",
+    "sounds": [
+      "reikosfarming:entity/pronghorn/snort1",
+      "reikosfarming:entity/pronghorn/snort2"
+    ]
+  },
+  "entity.pronghorn.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.pronghorn.hurt",
+    "sounds": [
+      "reikosfarming:entity/pronghorn/hurt1",
+      "reikosfarming:entity/pronghorn/hurt2"
+    ]
+  },
+  "entity.pronghorn.death": {
+    "subtitle": "subtitles.reikosfarming.entity.pronghorn.death",
+    "sounds": [
+      "reikosfarming:entity/pronghorn/death"
+    ]
+  },
+  "block.salt_lick.lick": {
+    "subtitle": "subtitles.reikosfarming.block.salt_lick.lick",
+    "sounds": [
+      "reikosfarming:block/salt_lick/lick1",
+      "reikosfarming:block/salt_lick/lick2"
+    ]
   }
 }

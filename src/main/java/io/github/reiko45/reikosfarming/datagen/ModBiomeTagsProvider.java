@@ -91,6 +91,14 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // Guinea pigs live wild in the grass of meadows and plains; capybaras by the water in swamps, mangroves and sparse jungle.
         tag(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.SPAWNS_IN).add(Biomes.MEADOW, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
         tag(io.github.reiko45.reikosfarming.capybara.Capybaras.SPAWNS_IN).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.SPARSE_JUNGLE);
+        // Ponies run wild in meadows and on the windswept hills; mule deer on the dry plateaus and in the wooded badlands, and
+        // pronghorn on the open savanna.
+        tag(io.github.reiko45.reikosfarming.pony.Ponies.SPAWNS_IN).add(Biomes.MEADOW, Biomes.WINDSWEPT_HILLS,
+                Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST);
+        tag(io.github.reiko45.reikosfarming.ranch.RangeGame.MULE_DEER_SPAWNS_IN).add(Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA,
+                Biomes.WOODED_BADLANDS);
+        tag(io.github.reiko45.reikosfarming.ranch.RangeGame.PRONGHORN_SPAWNS_IN).add(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU,
+                Biomes.WINDSWEPT_SAVANNA);
         // Shellfish grow in salt water: the sea, beaches and shores, and mangroves. Oysters like it warm, mussels cold.
         tag(io.github.reiko45.reikosfarming.shellfish.Shellfish.SALT_WATER).addTag(BiomeTags.IS_OCEAN).addTag(BiomeTags.IS_BEACH)
                 .add(Biomes.MANGROVE_SWAMP, Biomes.STONY_SHORE);

@@ -141,6 +141,15 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Capybaras in swamps, mangrove swamps and sparse jungle: a weight of 4, in groups of two to five. */
     public static final ResourceKey<BiomeModifier> CAPYBARA_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("capybara_spawns"));
+    /** Ponies in meadows and on windswept hills: a weight of 3, in bands of two to four. */
+    public static final ResourceKey<BiomeModifier> PONY_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("pony_spawns"));
+    /** Mule deer on savanna plateaus, windswept savanna and in the wooded badlands: a weight of 4, in herds of two to five. */
+    public static final ResourceKey<BiomeModifier> MULE_DEER_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("mule_deer_spawns"));
+    /** Pronghorn on the savanna, savanna plateaus and windswept savanna: a weight of 4, in bands of three to six. */
+    public static final ResourceKey<BiomeModifier> PRONGHORN_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("pronghorn_spawns"));
     /** Shoals of carp in rivers and swamps, and of trout in rivers and taiga lakes. */
     public static final ResourceKey<BiomeModifier> CARP_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("carp_spawns"));
@@ -380,6 +389,15 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(CAPYBARA_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.capybara.Capybaras.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.capybara.Capybaras.ENTITY.get(), 4, 2, 5)));
+                context.register(PONY_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.pony.Ponies.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.pony.Ponies.PONY.get(), 3, 2, 4)));
+                context.register(MULE_DEER_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.ranch.RangeGame.MULE_DEER_SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.ranch.RangeGame.MULE_DEER.get(), 4, 2, 5)));
+                context.register(PRONGHORN_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.ranch.RangeGame.PRONGHORN_SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.ranch.RangeGame.PRONGHORN.get(), 4, 3, 6)));
                 context.register(CARP_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(FishFarming.SPAWNS_CARP), new MobSpawnSettings.SpawnerData(FishFarming.CARP.get(), 4, 1, 3)));
                 context.register(TROUT_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(

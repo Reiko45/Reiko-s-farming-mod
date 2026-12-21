@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_mule_deer",
+  "spawners": {
+    "type": "reikosfarming:mule_deer",
+    "maxCount": 5,
+    "minCount": 2,
+    "weight": 4
+  }
+}

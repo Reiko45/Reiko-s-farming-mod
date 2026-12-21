@@ -1127,6 +1127,20 @@ public final class ModRegistries {
                 List.of(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.SPAWN_EGG, io.github.reiko45.reikosfarming.capybara.Capybaras.SPAWN_EGG));
         items.addAll(items.indexOf(RabbitHutches.RABBIT_HUTCH_ITEM) + 1, io.github.reiko45.reikosfarming.guineapig.GuineaPigs.BLOCK_ITEMS);
         items.add(items.indexOf(Composting.MANURE) + 1, io.github.reiko45.reikosfarming.guineapig.GuineaPigs.MANURE);
+        // The pony's spawn egg right after the musk ox's, and the Pony Cart right after the Reindeer Sled and its bells, the other
+        // small thing an animal pulls.
+        items.add(items.indexOf(io.github.reiko45.reikosfarming.muskox.MuskOxen.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.pony.Ponies.SPAWN_EGG);
+        var sledding = io.github.reiko45.reikosfarming.reindeer.Reindeer.SLEDDING;
+        items.addAll(items.indexOf(sledding.get(sledding.size() - 1)) + 1, io.github.reiko45.reikosfarming.pony.Ponies.ITEMS);
+        // The mule deer's and pronghorn's spawn eggs right after the moose's, their antler and horn right after the Moose Antler,
+        // and their mounts and the Salt Lick right after the Moose Antler Mount.
+        var bigDeerEggs = io.github.reiko45.reikosfarming.elk.ElkMoose.SPAWN_EGGS;
+        items.addAll(items.indexOf(bigDeerEggs.get(bigDeerEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.ranch.RangeGame.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE_ANTLER) + 1,
+                io.github.reiko45.reikosfarming.ranch.RangeGame.ANTLERS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.elk.ElkMoose.MOOSE_ANTLER_MOUNT_ITEM) + 1,
+                io.github.reiko45.reikosfarming.ranch.RangeGame.BLOCK_ITEMS);
         // The Crayfish Hide and the Pond Lamp right after the Fish Trap, the other blocks set in or by a pond; the Bucket of Crayfish
         // right after the buckets of trout, and its spawn egg after the trout's; the Crayfish Étouffée right after the Crayfish
         // Boil, and frog legs right after the shellfish.
@@ -1356,6 +1370,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.ferret.Ferrets.register(modEventBus);
         io.github.reiko45.reikosfarming.guineapig.GuineaPigs.register(modEventBus);
         io.github.reiko45.reikosfarming.capybara.Capybaras.register(modEventBus);
+        io.github.reiko45.reikosfarming.pony.Ponies.register(modEventBus);
+        io.github.reiko45.reikosfarming.ranch.RangeGame.register(modEventBus);
         io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.frog.FrogPonds.register(modEventBus);
         BLOCKS.register(modEventBus);

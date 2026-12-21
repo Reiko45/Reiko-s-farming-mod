@@ -58,6 +58,10 @@ import net.minecraft.world.entity.EntityType;
  * hardy forager and the tiny King quail is calm and never shy. A Spalding peafowl is big and hardy, a Black-Shouldered drops its
  * feathers twice as often, and a soft brown Cameo is calm and its chicks grow up fast. An African Black is the calm farm ostrich
  * whose plumes come twice as often, a Red-Necked the biggest ostrich, with the hardest kick, and a Blue-Necked hen lays more often.
+ *
+ * <p>Every pony is of one of the pony breeds: the tiny, shaggy Shetland is too small to ride but the strongest in a Pony Cart's
+ * shafts, the Welsh a lively riding pony that jumps high, the Connemara the biggest pony, sturdy and calm, and the Exmoor a
+ * thrifty, hardy moorland pony with a mealy muzzle.
  */
 public enum AnimalBreed implements StringRepresentable {
     COMMON(null),
@@ -144,7 +148,12 @@ public enum AnimalBreed implements StringRepresentable {
 
     AFRICAN_BLACK(Kind.OSTRICH),
     RED_NECKED(Kind.OSTRICH),
-    BLUE_NECKED(Kind.OSTRICH);
+    BLUE_NECKED(Kind.OSTRICH),
+
+    SHETLAND(Kind.PONY),
+    WELSH(Kind.PONY),
+    CONNEMARA(Kind.PONY),
+    EXMOOR(Kind.PONY);
 
     /** Saved by name, so the order above can change; a name the mod no longer knows loads as {@link #COMMON}. */
     public static final Codec<AnimalBreed> CODEC = Codec.STRING.xmap(AnimalBreed::byName, AnimalBreed::getSerializedName);
@@ -190,7 +199,7 @@ public enum AnimalBreed implements StringRepresentable {
         return COMMON;
     }
 
-    /** The animals that come in breeds. */
+    /** The animals that come in breeds. A pony is always of one of its breeds ({@link #alwaysOfABreed}). */
     public enum Kind {
         COW,
         CHICKEN,
@@ -208,7 +217,13 @@ public enum AnimalBreed implements StringRepresentable {
         GUINEA_FOWL,
         QUAIL,
         PEAFOWL,
-        OSTRICH;
+        OSTRICH,
+        PONY;
+
+        /** Whether every one of this kind is of one of its breeds, never of none: ponies. */
+        public boolean alwaysOfABreed() {
+            return this == PONY;
+        }
 
         /** This kind's breeds, not counting {@link #COMMON}. */
         public List<AnimalBreed> breeds() {
@@ -272,6 +287,9 @@ public enum AnimalBreed implements StringRepresentable {
             }
             if (type == Ratites.OSTRICH.get()) {
                 return OSTRICH;
+            }
+            if (type == io.github.reiko45.reikosfarming.pony.Ponies.PONY.get()) {
+                return PONY;
             }
             return null;
         }

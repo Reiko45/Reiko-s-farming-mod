@@ -455,6 +455,9 @@ public final class AlmanacBook {
         // Guinea pigs right after the Rabbit Hutch, the other hutch animals; capybaras right after them, their giant cousins.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.rabbit_hutch")) + 1, Component.translatable(KEY + "tools.guinea_pigs"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.guinea_pigs")) + 1, Component.translatable(KEY + "tools.capybaras"));
+        // Ponies and the Pony Cart right after the Horse Stall; mule deer, pronghorn and the Salt Lick right after elk and moose.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.horse_stall")) + 1, Component.translatable(KEY + "tools.ponies"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.elk_moose")) + 1, Component.translatable(KEY + "tools.mule_deer_pronghorn"));
         // Crayfish ponds right after the Fish Trap, which catches crayfish, and frog ponds after them.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_trap")) + 1, Component.translatable(KEY + "tools.frog_ponds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_trap")) + 1, Component.translatable(KEY + "tools.crayfish_ponds"));

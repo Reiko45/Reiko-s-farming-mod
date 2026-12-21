@@ -15,6 +15,9 @@
     "minecraft:camel",
     "reikosfarming:yak",
     "reikosfarming:bison",
-    "reikosfarming:water_buffalo"
+    "reikosfarming:water_buffalo",
+    "reikosfarming:pony",
+    "reikosfarming:mule_deer",
+    "reikosfarming:pronghorn"
   ]
 }

@@ -112,6 +112,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       grow up twice as fast.</li>
  *   <li><b>Ostriches.</b> African Black: the calm farm ostrich, shedding plumes twice as often. Red-Necked: the biggest ostrich,
  *       with more health and a harder kick. Blue-Necked: a hen lays half again as often.</li>
+ *   <li><b>Ponies</b> are always of a breed. Shetland: the smallest, too small to ride, but it pulls a Pony Cart a quarter faster
+ *       and hard work never makes it hungrier; hardy. Welsh: a lively riding pony that jumps a fifth higher. Connemara: the biggest
+ *       pony, with more health, and calm. Exmoor: a thrifty, hardy moorland pony that gets hungry half as fast.</li>
  * </ul>
  */
 public final class Breeds {
@@ -190,6 +193,14 @@ public final class Breeds {
     public static final double CHINESE_GUARD = 1.5;
     public static final double VULTURINE_WATCH = 1.5;
     public static final double CRESTED_FORAGE = 2.0;
+    /** How much smaller (less than 0) or bigger than other ponies a pony of these breeds is, as a share of its size. */
+    public static final double SHETLAND_SIZE = -0.12;
+    public static final double CONNEMARA_SIZE = 0.1;
+    public static final double EXMOOR_SIZE = -0.08;
+    /** How much higher a Welsh pony jumps, as a share of its own jump. */
+    public static final double WELSH_JUMP = 0.2;
+    /** How much more health a Connemara has, in half hearts. */
+    public static final double CONNEMARA_HEALTH = 4.0;
 
     /**
      * The ids of the attribute modifiers breeds give: a Clydesdale's, Jafarabadi's, Jiulong's, Bikaneri's or Red-Necked ostrich's
@@ -290,8 +301,12 @@ public final class Breeds {
             default -> 0.0;
         };
         modify(animal, Attributes.MOVEMENT_SPEED, BREED_SPEED, speed, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        modify(animal, Attributes.JUMP_STRENGTH, BREED_JUMP, breed == AnimalBreed.APPALOOSA ? APPALOOSA_JUMP : 0.0,
-                AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        double jump = switch (breed) {
+            case APPALOOSA -> APPALOOSA_JUMP;
+            case WELSH -> WELSH_JUMP;
+            default -> 0.0;
+        };
+        modify(animal, Attributes.JUMP_STRENGTH, BREED_JUMP, jump, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         modify(animal, Attributes.SCALE, BREED_SCALE, size(breed), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         modify(animal, Attributes.ATTACK_DAMAGE, BREED_ATTACK, breed == AnimalBreed.RED_NECKED ? RED_NECKED_KICK : 0.0,
                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
@@ -310,6 +325,9 @@ public final class Breeds {
             case SPALDING -> SPALDING_SIZE;
             case RED_NECKED -> RED_NECKED_SIZE;
             case CHAROLAIS -> CHAROLAIS_SIZE;
+            case SHETLAND -> SHETLAND_SIZE;
+            case CONNEMARA -> CONNEMARA_SIZE;
+            case EXMOOR -> EXMOOR_SIZE;
             default -> 0.0;
         };
     }
@@ -322,6 +340,7 @@ public final class Breeds {
             case BIKANERI -> BIKANERI_HEALTH;
             case RED_NECKED -> RED_NECKED_HEALTH;
             case CHAROLAIS -> CHAROLAIS_HEALTH;
+            case CONNEMARA -> CONNEMARA_HEALTH;
             default -> 0.0;
         };
     }
@@ -339,10 +358,13 @@ public final class Breeds {
         }
     }
 
-    /** A breed for a newly spawned animal of {@code kind}: one of its breeds {@code breedChance} of the time, else none. */
+    /**
+     * A breed for a newly spawned animal of {@code kind}: one of its breeds {@code breedChance} of the time, else none. A pony is
+     * always of one of its breeds.
+     */
     public static AnimalBreed roll(AnimalBreed.Kind kind, RandomSource random) {
         double chance = Config.SPEC.isLoaded() ? Config.BREED_CHANCE.get() : Config.BREED_CHANCE.getDefault();
-        if (random.nextDouble() >= chance) {
+        if (random.nextDouble() >= chance && !kind.alwaysOfABreed()) {
             return AnimalBreed.COMMON;
         }
         List<AnimalBreed> breeds = kind.breeds();
@@ -403,7 +425,8 @@ public final class Breeds {
         }
         AnimalBreed.Kind kind = AnimalBreed.Kind.of(animal);
         if (kind != null) {
-            setBreed(animal, event.loadedFromDisk() ? roll(kind, animal.getRandom()) : AnimalBreed.COMMON);
+            // (A pony is always of a pony breed, however it came about.)
+            setBreed(animal, event.loadedFromDisk() || kind.alwaysOfABreed() ? roll(kind, animal.getRandom()) : AnimalBreed.COMMON);
         }
     }
 
@@ -527,25 +550,24 @@ public final class Breeds {
 
     /**
      * How many times the usual chance an unhappy animal has of falling sick: a quarter for a hardy Araucana, Tamworth, Fjord,
-     * Paco-Vicuña, Bikaneri, Black Spanish, Pomeranian, Bobwhite, Spalding or
-     * Highland.
+     * Paco-Vicuña, Bikaneri, Black Spanish, Pomeranian, Bobwhite, Spalding, Highland, Shetland or Exmoor.
      */
     public static double sickness(Animal animal) {
         return switch (breed(animal)) {
-            case ARAUCANA, TAMWORTH, FJORD, PACO_VICUNA, BIKANERI, BLACK_SPANISH, POMERANIAN, BOBWHITE, SPALDING, HIGHLAND
-                    -> HARDY_SICKNESS;
+            case ARAUCANA, TAMWORTH, FJORD, PACO_VICUNA, BIKANERI, BLACK_SPANISH, POMERANIAN, BOBWHITE, SPALDING, HIGHLAND,
+                    SHETLAND, EXMOOR -> HARDY_SICKNESS;
             default -> 1.0;
         };
     }
 
     /**
      * Whether crowding never upsets {@code animal}: an Orpington, an Old Spot, a Pekin, a hornless Datong yak, a Royal Palm turkey,
-     * a Toulouse goose, a King quail, a Cameo peafowl, an African Black ostrich or a Wagyu is too calm to
+     * a Toulouse goose, a King quail, a Cameo peafowl, an African Black ostrich, a Wagyu or a Connemara pony is too calm to
      * mind.
      */
     public static boolean isCalm(Animal animal) {
         return switch (breed(animal)) {
-            case ORPINGTON, OLD_SPOT, PEKIN, DATONG, ROYAL_PALM, TOULOUSE, KING, CAMEO, AFRICAN_BLACK, WAGYU -> true;
+            case ORPINGTON, OLD_SPOT, PEKIN, DATONG, ROYAL_PALM, TOULOUSE, KING, CAMEO, AFRICAN_BLACK, WAGYU, CONNEMARA -> true;
             default -> false;
         };
     }
@@ -599,18 +621,19 @@ public final class Breeds {
         return is(animal, AnimalBreed.LIMOUSIN) ? LIMOUSIN_FINISH : 1.0;
     }
 
-    /** How many times as hungry as usual {@code animal} gets: half for a thrifty Fjord. */
+    /** How many times as hungry as usual {@code animal} gets: half for a thrifty Fjord or Exmoor. */
     public static float appetite(Animal animal) {
-        return is(animal, AnimalBreed.FJORD) ? FJORD_APPETITE : 1.0F;
+        return is(animal, AnimalBreed.FJORD) || is(animal, AnimalBreed.EXMOOR) ? FJORD_APPETITE : 1.0F;
     }
 
     /**
-     * Whether {@code animal} is a draft animal that hard work (a plough, harrow, seeder or Mill Sweep) makes no hungrier: a
-     * Clydesdale horse, a Carabao buffalo, or an ox.
+     * Whether {@code animal} is a draft animal that hard work (a plough, harrow, seeder, Mill Sweep or Pony Cart) makes no
+     * hungrier: a Clydesdale horse, a Carabao buffalo, an ox, or a Shetland pony.
      */
     public static boolean isDraft(Animal animal) {
         AnimalBreed breed = breed(animal);
-        return breed == AnimalBreed.CLYDESDALE || breed == AnimalBreed.CARABAO || io.github.reiko45.reikosfarming.ox.Oxen.isOx(animal);
+        return breed == AnimalBreed.CLYDESDALE || breed == AnimalBreed.CARABAO || breed == AnimalBreed.SHETLAND
+                || io.github.reiko45.reikosfarming.ox.Oxen.isOx(animal);
     }
 
     /** How many blocks wide a strip {@code buffalo} ploughs, from the usual {@code width}: two wider for a Carabao. */
@@ -751,7 +774,7 @@ public final class Breeds {
             case GUINEA_FOWL -> GuineaFowl.RAW_GUINEA_FOWL.get();
             case QUAIL -> Quails.RAW_QUAIL.get();
             case OSTRICH -> Ratites.RAW_OSTRICH.get();
-            case GOAT, HORSE, ALPACA, CAMEL, PEAFOWL -> Items.AIR;
+            case GOAT, HORSE, ALPACA, CAMEL, PEAFOWL, PONY -> Items.AIR;
         };
         Item cooked = switch (breed.kind()) {
             case COW, BUFFALO, YAK -> Items.COOKED_BEEF;
@@ -764,7 +787,7 @@ public final class Breeds {
             case GUINEA_FOWL -> GuineaFowl.ROAST_GUINEA_FOWL.get();
             case QUAIL -> Quails.ROAST_QUAIL.get();
             case OSTRICH -> Ratites.OSTRICH_STEAK.get();
-            case GOAT, HORSE, ALPACA, CAMEL, PEAFOWL -> Items.AIR;
+            case GOAT, HORSE, ALPACA, CAMEL, PEAFOWL, PONY -> Items.AIR;
         };
         if (raw == Items.AIR) {
             return;

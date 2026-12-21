@@ -256,6 +256,8 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.BisonOwlClient.register(modEventBus);
         // Oxen in their coats, with the yoke on while they work, and musk oxen in their qiviut.
         io.github.reiko45.reikosfarming.client.OxMuskOxClient.register(modEventBus);
+        // Ponies built by breed in horse coats, the Pony Cart with its turning wheels, and mule deer and pronghorn.
+        io.github.reiko45.reikosfarming.client.PonyRangeClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.GuineaCamelClient.register(modEventBus);
         // Mini cows, goats and pigs on short legs, and alpacas in their fleece.
         io.github.reiko45.reikosfarming.client.MiniAlpacaClient.register(modEventBus);

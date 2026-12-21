@@ -66,7 +66,9 @@ public final class BreedTextures {
         if (breed == AnimalBreed.ANGORA && animal instanceof Goat goat && Mohair.looksShorn(goat)) {
             return ANGORA_SHORN;
         }
-        return breed.kind() == AnimalBreed.Kind.HORSE || breed.kind() == AnimalBreed.Kind.CAMEL ? null : SKINS.get(breed);
+        // A pony's look is its own coat and build (see PonyRenderer), not a breed skin.
+        return breed.kind() == AnimalBreed.Kind.HORSE || breed.kind() == AnimalBreed.Kind.CAMEL || breed.kind() == AnimalBreed.Kind.PONY
+                ? null : SKINS.get(breed);
     }
 
     /**
