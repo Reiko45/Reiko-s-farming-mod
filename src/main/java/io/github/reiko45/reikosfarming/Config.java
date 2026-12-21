@@ -2527,6 +2527,64 @@ public final class Config {
             .comment("The chance each feeding that a grown frog under a Pond Lamp comes into breeding condition, as if fed.")
             .defineInRange("pondLampBreedChance", 0.25, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue SWAN_GUARD_RADIUS = BUILDER
+            .comment("How far round itself a grown swan guards the young pond birds (ducklings, goslings and cygnets), in blocks. A",
+                    "fox, wolf or wild cat that comes this near one of them, or anything that hurts one, gets chased off. 0 and swans",
+                    "guard nothing.")
+            .defineInRange("swanGuardRadius", 10, 0, 32);
+
+    public static final ModConfigSpec.IntValue SWAN_GRAZE_RADIUS = BUILDER
+            .comment("How far to each side a swan looks for Pond Algae to graze off the water, in blocks. 0 and swans leave it be.")
+            .defineInRange("swanGrazeRadius", 8, 0, 16);
+
+    public static final ModConfigSpec.IntValue SWAN_GRAZE_TIME = BUILDER
+            .comment("Ticks a swan waits after grazing a patch of Pond Algae before it grazes the next. A call duck waits twice as",
+                    "long. 400 is twenty seconds.")
+            .defineInRange("swanGrazeTime", 400, 20, 24000);
+
+    public static final ModConfigSpec.BooleanValue CYGNET_RIDES = BUILDER
+            .comment("Whether cygnets climb up and ride on a grown swan's back while it's out on the water.")
+            .define("cygnetRides", true);
+
+    public static final ModConfigSpec.BooleanValue FOXES_HUNT_DUCKLINGS = BUILDER
+            .comment("Whether foxes hunt the young pond birds (ducklings, goslings and cygnets: the entity tag",
+                    "reikosfarming:young_pond_birds), as they hunt chickens.")
+            .define("foxesHuntDucklings", true);
+
+    public static final ModConfigSpec.IntValue CALL_DUCK_ALARM_RADIUS = BUILDER
+            .comment("How far off a call duck spots a fox, wolf or wild cat and sounds the alarm, in blocks. The young pond birds",
+                    "near it run for the water, and the grown swans within swanAlarmRadius come to see the trouble off. 0 and call",
+                    "ducks never call the alarm.")
+            .defineInRange("callDuckAlarmRadius", 12, 0, 32);
+
+    public static final ModConfigSpec.IntValue SWAN_ALARM_RADIUS = BUILDER
+            .comment("How far off a grown swan hears a call duck's alarm and comes to drive the trouble away, in blocks.")
+            .defineInRange("swanAlarmRadius", 24, 0, 64);
+
+    public static final ModConfigSpec.IntValue CALL_DUCK_LURE_TIME = BUILDER
+            .comment("About how often a call duck out on the water calls a wild duck down to the pond, in ticks, as the old decoy",
+                    "ducks did. 0 and call ducks call none in. 24000 is a day.")
+            .defineInRange("callDuckLureTime", 24000, 0, 240000);
+
+    public static final ModConfigSpec.IntValue CALL_DUCK_LURE_MAX_DUCKS = BUILDER
+            .comment("How many ducks within 16 blocks of a call duck there can already be for it to call another wild one in.")
+            .defineInRange("callDuckLureMaxDucks", 6, 1, 32);
+
+    public static final ModConfigSpec.DoubleValue POND_ALGAE_CHANCE = BUILDER
+            .comment("The chance each time a Fish Feeder feeds its pond that a patch of Pond Algae starts on the water. 0 and fed",
+                    "ponds never go green.")
+            .defineInRange("pondAlgaeChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue POND_ALGAE_SPREAD_CHANCE = BUILDER
+            .comment("The chance each random tick that a young patch of Pond Algae in the sun spreads to the still water beside it.",
+                    "It never spreads where it's cold enough to snow, and dies back in the shade.")
+            .defineInRange("pondAlgaeSpreadChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue POND_ALGAE_CHOKE_SHARE = BUILDER
+            .comment("How much of a pond's open water Pond Algae has to cover for its Fish Feeder to breed no more fish, as a share",
+                    "of it. 1 and algae never chokes a pond.")
+            .defineInRange("pondAlgaeChokeShare", 0.5, 0.05, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

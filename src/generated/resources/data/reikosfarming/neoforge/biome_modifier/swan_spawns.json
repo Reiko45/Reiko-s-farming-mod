@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_swans",
+  "spawners": {
+    "type": "reikosfarming:swan",
+    "maxCount": 2,
+    "minCount": 2,
+    "weight": 3
+  }
+}

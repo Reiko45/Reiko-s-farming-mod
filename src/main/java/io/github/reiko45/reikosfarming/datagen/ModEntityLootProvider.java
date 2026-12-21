@@ -259,6 +259,12 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                                 .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         add(io.github.reiko45.reikosfarming.ranch.RangeGame.MULE_DEER.get(), hideAndVenison(2.0F, 1.0F, 3.0F));
         add(io.github.reiko45.reikosfarming.ranch.RangeGame.PRONGHORN.get(), hideAndVenison(1.0F, 1.0F, 2.0F));
+        // A swan drops a feather or two, and no meat: nobody eats swan.
+        add(io.github.reiko45.reikosfarming.swan.Swans.ENTITY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.FEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         // A grown carp or trout drops its meat (cooked, if it died on fire) and now and then a bit of bone meal, like cod and
         // salmon. A fry drops nothing (in the entity).
         add(FishFarming.CARP.get(), fish(FishFarming.RAW_CARP.get()));
@@ -324,7 +330,7 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.guineapig.GuineaPigs.ENTITY.get(), io.github.reiko45.reikosfarming.capybara.Capybaras.ENTITY.get(),
                 io.github.reiko45.reikosfarming.pony.Ponies.PONY.get(), io.github.reiko45.reikosfarming.ranch.RangeGame.MULE_DEER.get(),
                 io.github.reiko45.reikosfarming.ranch.RangeGame.PRONGHORN.get(),
-                io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.ENTITY.get());
+                io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.ENTITY.get(), io.github.reiko45.reikosfarming.swan.Swans.ENTITY.get());
     }
 
     /** Up to {@code feathers} feathers, and one {@code meat} (cooked, if it died on fire). */

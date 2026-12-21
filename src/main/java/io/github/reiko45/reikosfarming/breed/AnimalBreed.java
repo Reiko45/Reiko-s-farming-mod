@@ -42,7 +42,8 @@ import net.minecraft.world.entity.EntityType;
  * motherly pigs whose piglets grow up fast. Saanen goats give milk more often, Nubians richer milk, Angoras grow Mohair to
  * shear and Boers are meat goats that often have twins. Clydesdales are draft horses that work hard without tiring,
  * Arabians are fast, Appaloosas jump high and Fjords are thrifty, hardy ponies. Khaki Campbell ducks lay the most eggs,
- * Pekins are big, calm table ducks, Indian Runners hunt bugs far and fast, and Muscovies don't need a swim.
+ * Pekins are big, calm table ducks, Indian Runners hunt bugs far and fast, and Muscovies don't need a swim. Call ducks are tiny,
+ * loud bantams that sound the alarm at foxes and call wild ducks in ({@link io.github.reiko45.reikosfarming.swan.CallDucks}).
  *
  * <p>Murrah buffalo are India's great milkers, Mediterranean buffalo give the rich milk of buffalo mozzarella, the Carabao
  * is the swamp buffalo that ploughs the paddies, and the Jafarabadi is the heaviest buffalo of all. The Tianzhu White is a
@@ -114,6 +115,7 @@ public enum AnimalBreed implements StringRepresentable {
     PEKIN(Kind.DUCK),
     INDIAN_RUNNER(Kind.DUCK),
     MUSCOVY(Kind.DUCK),
+    CALL(Kind.DUCK),
 
     MURRAH(Kind.BUFFALO),
     MEDITERRANEAN(Kind.BUFFALO),

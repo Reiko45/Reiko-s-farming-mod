@@ -3,6 +3,9 @@ package io.github.reiko45.reikosfarming.duck;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
+import io.github.reiko45.reikosfarming.swan.AlgaeGrazeGoal;
+import io.github.reiko45.reikosfarming.swan.CallDucks;
+import io.github.reiko45.reikosfarming.swan.Swans;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -55,6 +58,8 @@ import net.neoforged.neoforge.common.Tags;
  *   <li>It eats the bugs off crops near it (see {@link DuckForageGoal}), never the crop itself.</li>
  *   <li>Like other farm animals it gets hungry, has moods and can fall sick (see {@link AnimalCare}): a happy duck lays
  *       extra eggs, and a sick one none. Ponds count as pasture for ducks, and a swim cheers them up.</li>
+ *   <li>A call duck (the tiny, loud bantam breed) sounds the alarm at foxes, calls wild ducks down to the pond and grazes Pond
+ *       Algae off the water (see {@link CallDucks}).</li>
  * </ul>
  */
 public class DuckEntity extends Animal {
@@ -62,7 +67,10 @@ public class DuckEntity extends Animal {
     public static final long SWIM_MEMORY = 24000L;
     /** Ticks its head takes to dip down and come back up as it pecks. */
     public static final int PECK_TICKS = 10;
+    /** Ticks a call duck holds its head up, calling. */
+    public static final int CALL_TICKS = 20;
     private static final byte PECK_EVENT = 121;
+    private static final byte CALL_EVENT = 122;
     private static final EntityDimensions BABY_DIMENSIONS = EntityDimensions.scalable(0.25F, 0.4F).withEyeHeight(0.32F);
     private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(DuckEntity.class, EntityDataSerializers.INT);
 
@@ -98,6 +106,7 @@ public class DuckEntity extends Animal {
     /** When it last swam, in game time. A new duck counts as fresh from a swim. */
     private long lastSwim = Long.MIN_VALUE;
     private int peckTicks;
+    private int callTicks;
 
     public DuckEntity(EntityType<? extends DuckEntity> type, Level level) {
         super(type, level);
@@ -123,6 +132,9 @@ public class DuckEntity extends Animal {
         goalSelector.addGoal(3, new TemptGoal(this, 1.0, stack -> stack.is(Ducks.FOOD), false));
         goalSelector.addGoal(4, new FollowParentGoal(this, 1.1));
         goalSelector.addGoal(5, new DuckForageGoal(this));
+        // A call duck dabbles the algae off the pond, half as fast as a swan grazes it.
+        goalSelector.addGoal(5, new AlgaeGrazeGoal(this, Swans::grazeRadius, () -> Swans.grazeTime() * 2,
+                mob -> CallDucks.isCallDuck((DuckEntity) mob)));
         goalSelector.addGoal(6, new DuckSwimGoal(this));
         goalSelector.addGoal(7, new RandomStrollGoal(this, 1.0));
         goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 6.0F));
@@ -173,6 +185,9 @@ public class DuckEntity extends Animal {
         if (peckTicks > 0) {
             peckTicks--;
         }
+        if (callTicks > 0) {
+            callTicks--;
+        }
 
         if (!level().isClientSide()) {
             long now = level().getGameTime();
@@ -183,6 +198,9 @@ public class DuckEntity extends Animal {
                 layEgg();
                 // A Khaki Campbell lays half again as often.
                 eggTime = Breeds.layingTime(this, nextEggTime(random));
+            }
+            if (isAlive() && !isBaby() && CallDucks.isCallDuck(this)) {
+                CallDucks.tick(this); // keeping watch, and calling wild ducks in
             }
         }
     }
@@ -234,10 +252,27 @@ public class DuckEntity extends Animal {
         peckTicks = PECK_TICKS;
     }
 
+    /** Throws its head up and calls, for everyone watching (a call duck's alarm). */
+    public void callOut() {
+        level().broadcastEntityEvent(this, CALL_EVENT);
+        callTicks = CALL_TICKS;
+    }
+
+    /** How far up its head is thrown in a call, from 0 to 1 and back, for drawing. */
+    public float callAmount(float partialTick) {
+        if (callTicks <= 0) {
+            return 0.0F;
+        }
+        float t = (callTicks - partialTick) / CALL_TICKS;
+        return Mth.sin(Mth.clamp(t, 0.0F, 1.0F) * Mth.PI);
+    }
+
     @Override
     public void handleEntityEvent(byte id) {
         if (id == PECK_EVENT) {
             peckTicks = PECK_TICKS;
+        } else if (id == CALL_EVENT) {
+            callTicks = CALL_TICKS;
         } else {
             super.handleEntityEvent(id);
         }
@@ -287,9 +322,10 @@ public class DuckEntity extends Animal {
         return Ducks.DUCK_AMBIENT.get();
     }
 
+    /** A call duck calls twice as often: it's famous for it. */
     @Override
     public int getAmbientSoundInterval() {
-        return 160;
+        return CallDucks.isCallDuck(this) ? 80 : 160;
     }
 
     @Override
@@ -302,9 +338,18 @@ public class DuckEntity extends Animal {
         return Ducks.DUCK_DEATH.get();
     }
 
+    /** Ducklings peep; a call duck's voice is high and loud for so small a duck. */
     @Override
     public float getVoicePitch() {
-        return isBaby() ? (random.nextFloat() - random.nextFloat()) * 0.2F + 1.6F : super.getVoicePitch();
+        if (isBaby()) {
+            return (random.nextFloat() - random.nextFloat()) * 0.2F + 1.6F;
+        }
+        return CallDucks.isCallDuck(this) ? (random.nextFloat() - random.nextFloat()) * 0.15F + 1.4F : super.getVoicePitch();
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return CallDucks.isCallDuck(this) ? 1.5F : super.getSoundVolume();
     }
 
     @Override

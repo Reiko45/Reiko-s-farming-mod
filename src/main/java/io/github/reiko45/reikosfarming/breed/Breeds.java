@@ -92,7 +92,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *       makes no hungrier. Arabian: runs faster. Appaloosa: jumps higher. Fjord: a thrifty, hardy horse that gets hungry
  *       half as fast and is a quarter as likely to fall sick.</li>
  *   <li><b>Ducks.</b> Khaki Campbell: lays half again as often. Pekin: more meat, and calm. Indian Runner: runs faster and
- *       spots crops with bugs on them twice as far off. Muscovy: lays and stays happy without a swim.</li>
+ *       spots crops with bugs on them twice as far off. Muscovy: lays and stays happy without a swim. Call: a tiny, loud bantam
+ *       that sounds the alarm when a fox comes near the pond, calls wild ducks down to it and grazes Pond Algae off the water
+ *       ({@link io.github.reiko45.reikosfarming.swan.CallDucks}).</li>
  *   <li><b>Water buffalo.</b> Murrah: a Milking Machine milks her twice as often. Mediterranean: her milk is a quality step
  *       richer, so it churns more butter and stretches into more mozzarella. Carabao: a draft buffalo, ploughing a strip two
  *       blocks wider with a Buffalo Plough and never hungrier for the work. Jafarabadi: the heaviest buffalo, with more health
@@ -191,6 +193,7 @@ public final class Breeds {
     public static final double FRENCH_SIZE = 0.15;
     public static final double JUMBO_SIZE = 0.25;
     public static final double KING_SIZE = -0.3;
+    public static final double CALL_SIZE = -0.35;
     public static final double SPALDING_SIZE = 0.1;
     public static final double RED_NECKED_SIZE = 0.1;
     /** How much more health a Red-Necked ostrich has, in half hearts. */
@@ -298,9 +301,9 @@ public final class Breeds {
     /**
      * Gives {@code animal} its breed's health, speed, jump, size or kick on top of its own: a Clydesdale, a Jafarabadi, a Jiulong,
      * a Bikaneri, a Charolais or a Red-Necked ostrich more health, an Arabian, an Indian Runner or a Mahari more speed, an
-     * Appaloosa a higher jump, the big breeds ({@link #size}) a bigger build and a King quail a smaller one, and a Red-Necked
-     * ostrich a harder kick. They're added to its own (which foals take after), never to its own base values, so they don't grow
-     * over generations.
+     * Appaloosa a higher jump, the big breeds ({@link #size}) a bigger build and a King quail or a call duck a smaller one, and a
+     * Red-Necked ostrich a harder kick. They're added to its own (which foals take after), never to its own base values, so they
+     * don't grow over generations.
      */
     public static void updateAttributes(Animal animal) {
         AnimalBreed breed = breed(animal);
@@ -333,6 +336,7 @@ public final class Breeds {
             case FRENCH -> FRENCH_SIZE;
             case JUMBO -> JUMBO_SIZE;
             case KING -> KING_SIZE;
+            case CALL -> CALL_SIZE;
             case SPALDING -> SPALDING_SIZE;
             case RED_NECKED -> RED_NECKED_SIZE;
             case CHAROLAIS -> CHAROLAIS_SIZE;

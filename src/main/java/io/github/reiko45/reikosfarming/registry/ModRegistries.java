@@ -1159,6 +1159,9 @@ public final class ModRegistries {
         items.addAll(items.indexOf(FishTraps.CRAYFISH_BOIL) + 1, io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.GOODS);
         var shellfishGoods = io.github.reiko45.reikosfarming.shellfish.Shellfish.GOODS;
         items.addAll(items.indexOf(shellfishGoods.get(shellfishGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.frog.FrogPonds.GOODS);
+        // The swan's spawn egg right after the goose's, and Pond Algae right after the Fish Feeder, whose ponds it grows on.
+        items.addAll(items.indexOf(Geese.SPAWN_EGG) + 1, io.github.reiko45.reikosfarming.swan.Swans.SPAWN_EGGS);
+        items.add(items.indexOf(FishPonds.FISH_FEEDER_ITEM) + 1, io.github.reiko45.reikosfarming.swan.Swans.POND_ALGAE_ITEM);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1382,6 +1385,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.ranch.RangeGame.register(modEventBus);
         io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.frog.FrogPonds.register(modEventBus);
+        io.github.reiko45.reikosfarming.swan.Swans.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

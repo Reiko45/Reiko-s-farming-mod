@@ -106,6 +106,9 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.DEEP_LUKEWARM_OCEAN, Biomes.MANGROVE_SWAMP);
         tag(io.github.reiko45.reikosfarming.shellfish.Shellfish.COLD_SEAS).add(Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN,
                 Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN, Biomes.SNOWY_BEACH);
+        // Swans live wild in pairs on rivers and in swamps (whoopers on the frozen rivers); Pond Algae grows wild in swamps.
+        tag(io.github.reiko45.reikosfarming.swan.Swans.SPAWNS_IN).add(Biomes.RIVER, Biomes.FROZEN_RIVER, Biomes.SWAMP);
+        tag(io.github.reiko45.reikosfarming.swan.Swans.HAS_WILD_ALGAE).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
         // Farm Dogs live wild in open grassland, where farms are.
         tag(FarmDogs.SPAWNS_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW);
         // Ducks live by rivers and in swamps, and in the plains and woods round about.

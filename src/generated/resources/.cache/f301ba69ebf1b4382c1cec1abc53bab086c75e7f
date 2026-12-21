@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T00:12:16.792828163	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-21T01:00:21.291333033	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -478,7 +478,7 @@ f14e97d01416ac613d337ca158643393a542b8fd data/reikosfarming/tags/item/drinkware.
 a6c23f766dd88e7c3d73302bba22df8c477aeb67 data/reikosfarming/tags/item/dryable_fruits.json
 4f6185814687318bbe9291c9428d990b31cebda6 data/reikosfarming/tags/item/dryable_grains.json
 28d4ef40fe029a23460a6f358d8307709470ebf9 data/reikosfarming/tags/item/dryable_herbs.json
-f5363cd2672f74c37848789122d7ef62d5f1a5f5 data/reikosfarming/tags/item/duck_food.json
+a4be508d647a647fe54236588bf699b6b89b7208 data/reikosfarming/tags/item/duck_food.json
 2b6c6e9a5da0d2528c9932127f517efbbe964685 data/reikosfarming/tags/item/dumpling_fillings.json
 f51acdc0b16f0b85ef0a9f43a3291c05d2059347 data/reikosfarming/tags/item/egg_basket_eggs.json
 f51acdc0b16f0b85ef0a9f43a3291c05d2059347 data/reikosfarming/tags/item/eggs_go_off.json
@@ -698,6 +698,7 @@ d863fc24f418641ea6794646c80c9e54a1c33f85 data/reikosfarming/tags/item/splints.js
 53dc07e29756f2410d953b49f1193542770762fe data/reikosfarming/tags/item/steaming_rice.json
 62ff7a6a03eaf07449cecb89548b84d6ebc6f1d1 data/reikosfarming/tags/item/straw_grains.json
 d103b6500c9108def3a588961c8518b2616c3180 data/reikosfarming/tags/item/sunflower_seeds.json
+bcdbe8c3722e93132f85a58c39d35739aa54c4e8 data/reikosfarming/tags/item/swan_food.json
 a2c4000f51737c8185ec5e0c61fc03128e484fd3 data/reikosfarming/tags/item/swill.json
 8111f664edb6bd7a1857e678d6c0c0e56fe2351a data/reikosfarming/tags/item/taco_fillings.json
 6ff46944c52823b11ed975431e6bdafdc4b5f98f data/reikosfarming/tags/item/takes_grain_quality.json

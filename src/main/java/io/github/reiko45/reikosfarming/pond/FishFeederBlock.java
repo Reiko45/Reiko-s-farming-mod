@@ -191,6 +191,10 @@ public class FishFeederBlock extends BaseEntityBlock implements SimpleWaterlogge
         if (fish.size() >= capacity) {
             return Component.translatable("block.reikosfarming.fish_feeder.pond_full", food, fish.size());
         }
+        if (io.github.reiko45.reikosfarming.swan.PondAlgae.isChoked(level, pond)) {
+            int share = (int) Math.round(io.github.reiko45.reikosfarming.swan.PondAlgae.coverage(level, pond) * 100.0);
+            return Component.translatable("block.reikosfarming.fish_feeder.algae", food, share);
+        }
         if (PondFishing.choosePair(fish, Vec3.atCenterOf(feeder.getBlockPos())).isEmpty()) {
             return Component.translatable("block.reikosfarming.fish_feeder.no_pairs", food, fish.size());
         }

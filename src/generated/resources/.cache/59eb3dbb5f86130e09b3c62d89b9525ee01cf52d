@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T00:12:16.787492123	Loot Tables
+// 1.21.1	2026-12-21T01:00:21.287715717	Loot Tables
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
 8cc7295ad2deb43be7c291974c4352ac77b36eed data/reikosfarming/loot_table/blocks/acacia_bread_box.json
 f9478046643dadb069bfcd62d1f0898f9fbf262b data/reikosfarming/loot_table/blocks/acacia_bread_shelf.json
@@ -269,6 +269,7 @@ d339ae4000b16805e4518c103c4a8e298c8c30d4 data/reikosfarming/loot_table/blocks/pa
 672822f3af0292169465330d6d34006e2260df2d data/reikosfarming/loot_table/blocks/pecorino_wheel.json
 e565bab68d746f9738a60e2ef8261e523cd6e701 data/reikosfarming/loot_table/blocks/pepper_vine.json
 69e67a2483d16dcd5cd422f6badc5bc9e60c2f6a data/reikosfarming/loot_table/blocks/pigsty.json
+a4b790128a22f58a076104e94a0debcddd589f2b data/reikosfarming/loot_table/blocks/pond_algae.json
 b1598945a3b36908d72c8fcd45c7f86750e76de6 data/reikosfarming/loot_table/blocks/pond_lamp.json
 91cbbc8839ce00874e45941fe7e9dcf4b42f7adb data/reikosfarming/loot_table/blocks/potted_banana_plant.json
 2df538d15c4c3000568fc021b381b57a276e5f92 data/reikosfarming/loot_table/blocks/potted_buckwheat.json
@@ -427,6 +428,7 @@ c0ff676db9a7c9238b58d9428633b2b009bb6cf9 data/reikosfarming/loot_table/entities/
 79867a0f50f991f0f7292e182b389f20697b84e5 data/reikosfarming/loot_table/entities/pronghorn.json
 60ab90db6f2401ef6e45804c64b613b1b7d80878 data/reikosfarming/loot_table/entities/quail.json
 e3fd08ae612c8b5ead418f406b5380680222dd5c data/reikosfarming/loot_table/entities/reindeer.json
+ca6e9e0d7dd5c6147cbdb87199dfd3bb8a090e46 data/reikosfarming/loot_table/entities/swan.json
 1381c2e1305fc2ed5ffb8855301b3e3a6c42cf98 data/reikosfarming/loot_table/entities/trout.json
 9c810885ffd96c260773c87aa737613ebaba9e7f data/reikosfarming/loot_table/entities/turkey.json
 98262c5374687d6ad406d1042a21c35825d79527 data/reikosfarming/loot_table/entities/water_buffalo.json

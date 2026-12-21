@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/lily_pad",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "reikosfarming:block/pond_algae",
+    "texture": "reikosfarming:block/pond_algae"
+  }
+}

@@ -192,6 +192,9 @@ src/main/java/io/github/reiko45/reikosfarming/
                               of piglets and twin kids (Litters.java); client/PigFarmClient.java draws the mud
   quail/                      quail, Live Quail, Quail Eggs and the Quail Cage (client/QuailCageRenderer.java draws the
                               birds, eggs and seeds inside)
+  swan/                       swans that pair for life, guard young pond birds and carry cygnets (SwanEntity.java,
+                              SwanGuardGoal.java), call ducks' alarm and decoy calls (CallDucks.java), and Pond Algae
+                              (PondAlgae.java) grazed off the water (AlgaeGrazeGoal.java; client/SwanModel.java)
   pigeon/                     pigeons that fly and home (PigeonEntity.java), the Dovecote they roost in, Pigeon Eggs,
                               squabs and Pigeon Guano (client/PigeonModel.java, PigeonRenderer.java)
   gamebird/                   pheasants and partridges that flush (GameBirdEntity.java) and the Release Pen that rears
@@ -2893,6 +2896,8 @@ A feed box on a post that turns any pond into a fish farm. Put it in the water o
 - Fishing within a feeder's reach (`pondFishing`) catches one of the pond's own fish: one of the
   kind with the most, nearest the hook. It always leaves a pair of each kind, and without spare fish you get the usual
   catch. Breeding and catching together make a steady fish supply.
+- A fed pond grows **Pond Algae** (see Swans and call ducks below): once it covers half the open
+  water (`pondAlgaeChokeShare`), the feeder breeds no more fish until it's cleared.
 - Comparators read how full it is. Broken, it drops its food.
 - Recipe: planks around a bowl on a wooden fence (`PBP` / ` F `), unlocked by catching a fish.
 
@@ -3051,6 +3056,7 @@ its breed and what it's good at.
 | Pekin duck | big and creamy, orange bill | 1 more duck meat, and crowding never upsets it |
 | Indian Runner duck | stands tall, fawn and white | 30% faster, and hunts crop bugs twice as far off |
 | Muscovy duck | black with a white head and red face | lays without a swim, and is content without one |
+| Call duck | tiny, with a big round head and a stubby bill, in grey, apricot or white | sounds the alarm at foxes, calls wild ducks down to the pond, and grazes Pond Algae (see Swans and call ducks) |
 | Murrah buffalo | jet black, short horns curled tight | a Milking Machine milks her twice as often |
 | Mediterranean buffalo | dark grey, horns sweeping back and up | milk a quality step richer: more butter, and a ball more mozzarella from gold milk |
 | Carabao buffalo | pale grey, great crescent horns, white chevrons on the throat | a Buffalo Plough ploughs a strip 2 wider behind it, and ploughing never makes it hungrier |
@@ -3245,6 +3251,42 @@ Geese are farm animals that guard their patch and give down for pillows and warm
   Right-click a bed with a pillow to put it at the head (sneak with an empty hand to take it back),
   under or over a quilt. Waking up on one in the morning gives **Well Rested** (a little faster
   digging and walking) for `pillowRestTime`. Put down on the floor, a pillow is a cushion.
+
+### Swans and call ducks
+
+Decorative pond birds that keep the water clear and look after the ducklings.
+
+- **Swans** live wild in pairs on rivers, frozen rivers and swamps (`reikosfarming:spawns_swans`):
+  mute swans (white, orange bill with a black knob), now and then a black swan (red bill), and
+  whooper swans (yellow and black bill) where it's cold enough to snow. They eat and breed on wheat,
+  seagrass and Pond Algae (`reikosfarming:swan_food`). Cygnets are grey and take after a parent.
+- A swan **pairs for life**: wild pairs spawn together, and the first swan it breeds with becomes its
+  mate. After that it only breeds with its mate, unless the mate is lost (gone, or more than 64
+  blocks away). Mates keep near each other, and a cared-for swan is happier with its mate within 16.
+- Swans glide about the pond, and **upend** to graze. **Cygnets ride** on a grown swan's back out on
+  the water, two at a time (`cygnetRides`), and get down when it comes ashore.
+- **Guarding**: a grown swan guards the young pond birds within `swanGuardRadius` (10), ducklings,
+  goslings and cygnets alike (`reikosfarming:young_pond_birds`). A fox, wolf, ocelot or wild cat
+  (`reikosfarming:pond_predators`) that comes near them is charged and beaten off with the wings, and
+  so is anything that hurts a young bird or the swan, players included. Walk up close to cygnets
+  without swan food in hand and the parents hiss and arch their wings at you as a warning. Foxes and
+  the others keep clear of grown swans (`reikosfarming:afraid_of_swans`), but foxes now hunt the
+  young pond birds they catch ashore, never in the water (`foxesHuntDucklings`).
+- Swans are cared for (the water counts as grazing), ride in the Livestock Trailer and drop 0 to 2
+  feathers.
+- **Call ducks** are a duck breed (see Animal breeds): tiny, loud bantams in grey, apricot or white.
+  A grown one keeps watch, and when it sees a pond predator within `callDuckAlarmRadius` (12) it
+  sounds the alarm: the young pond birds near it run for the water, and grown swans within
+  `swanAlarmRadius` (24) come to drive the trouble off. Out on the water it now and then calls a
+  wild duck down to the pond (about once a day, `callDuckLureTime`), while there are fewer than
+  `callDuckLureMaxDucks` (6) ducks within 16 blocks.
+- **Pond Algae** is a mat of duckweed on still water. Each time a Fish Feeder breeds a fish there's a
+  chance (`pondAlgaeChance`, 0.2) a patch starts on its pond; it spreads in the sun
+  (`pondAlgaeSpreadChance`), never where it's cold enough to snow, and dies back in the shade. Once it
+  covers half the pond the feeder stops breeding. Swans graze a patch within `swanGrazeRadius` (8)
+  every `swanGrazeTime` (400 ticks), call ducks every twice that. It breaks by hand, composts, feeds
+  ducks and swans, spreads with bone meal, and grows wild in swamps and mangrove swamps
+  (`reikosfarming:has_wild_pond_algae`).
 
 ### Quail
 

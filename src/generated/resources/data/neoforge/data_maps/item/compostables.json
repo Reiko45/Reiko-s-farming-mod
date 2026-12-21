@@ -471,6 +471,9 @@
     "reikosfarming:pita": {
       "chance": 0.85
     },
+    "reikosfarming:pond_algae": {
+      "chance": 0.3
+    },
     "reikosfarming:popcorn": {
       "chance": 0.85
     },
