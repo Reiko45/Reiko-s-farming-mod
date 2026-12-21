@@ -256,6 +256,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         // salmon. A fry drops nothing (in the entity).
         add(FishFarming.CARP.get(), fish(FishFarming.RAW_CARP.get()));
         add(FishFarming.TROUT.get(), fish(FishFarming.RAW_TROUT.get()));
+        // A crayfish drops a Raw Crayfish (cooked, if it died on fire), the catch a Fish Trap gives, and now and then bone meal.
+        add(io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.ENTITY.get(), fish(io.github.reiko45.reikosfarming.traps.FishTraps.RAW_CRAYFISH.get()));
     }
 
     /** Up to {@code maxLeather} leather and venison in the given range, the venison cooked if it died on fire, more with Looting. */
@@ -313,7 +315,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.pigeon.Pigeons.ENTITY.get(),
                 io.github.reiko45.reikosfarming.gamebird.GameBirds.PHEASANT.get(), io.github.reiko45.reikosfarming.gamebird.GameBirds.PARTRIDGE.get(),
                 io.github.reiko45.reikosfarming.pony.Ponies.PONY.get(), io.github.reiko45.reikosfarming.ranch.RangeGame.MULE_DEER.get(),
-                io.github.reiko45.reikosfarming.ranch.RangeGame.PRONGHORN.get());
+                io.github.reiko45.reikosfarming.ranch.RangeGame.PRONGHORN.get(),
+                io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.ENTITY.get());
     }
 
     /** Up to {@code feathers} feathers, and one {@code meat} (cooked, if it died on fire). */

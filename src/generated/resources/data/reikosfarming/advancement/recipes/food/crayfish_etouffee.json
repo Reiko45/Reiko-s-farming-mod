@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cooked_crayfish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:cooked_crayfish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:crayfish_etouffee"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cooked_crayfish"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:crayfish_etouffee"
+    ]
+  }
+}

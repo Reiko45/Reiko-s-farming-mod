@@ -2455,6 +2455,32 @@ public final class Config {
                     "and ponies within it walk over for a lick once a day.")
             .defineInRange("saltLickReach", 24, 4, 64);
 
+    public static final ModConfigSpec.IntValue CRAYFISH_PER_HIDE = BUILDER
+            .comment("How many crayfish, young ones included, each Crayfish Hide shelters. Crayfish only breed while the hides within 6",
+                    "blocks of them have room.")
+            .defineInRange("crayfishPerHide", 4, 1, 16);
+
+    public static final ModConfigSpec.IntValue FROG_PEST_RADIUS = BUILDER
+            .comment("How far to each side a frog looks for bugs on crops to eat, in blocks. 0 and frogs leave them be.")
+            .defineInRange("frogPestRadius", 6, 0, 16);
+
+    public static final ModConfigSpec.IntValue POND_LAMP_RADIUS = BUILDER
+            .comment("How far to each side of a Pond Lamp the moths it draws in come down, feeding the frogs and tadpoles there.")
+            .defineInRange("pondLampRadius", 6, 2, 12);
+
+    public static final ModConfigSpec.IntValue POND_LAMP_FEED_TIME = BUILDER
+            .comment("Ticks of darkness between a Pond Lamp's feedings of the frogs and tadpoles under it.")
+            .defineInRange("pondLampFeedTime", 600, 20, 24000);
+
+    public static final ModConfigSpec.IntValue POND_LAMP_MAX_FROGS = BUILDER
+            .comment("How many frogs and tadpoles the pond under a Pond Lamp holds before the lamp stops bringing its frogs into",
+                    "breeding condition.")
+            .defineInRange("pondLampMaxFrogs", 8, 2, 32);
+
+    public static final ModConfigSpec.DoubleValue POND_LAMP_BREED_CHANCE = BUILDER
+            .comment("The chance each feeding that a grown frog under a Pond Lamp comes into breeding condition, as if fed.")
+            .defineInRange("pondLampBreedChance", 0.25, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

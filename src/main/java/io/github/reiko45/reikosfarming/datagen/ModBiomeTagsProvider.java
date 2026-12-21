@@ -62,6 +62,9 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.SWAMP);
         tag(io.github.reiko45.reikosfarming.ferret.Ferrets.SPAWNS_IN).add(Biomes.FOREST, Biomes.BIRCH_FOREST,
                 Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.FLOWER_FOREST, Biomes.MEADOW, Biomes.TAIGA);
+        // Crayfish creep about the beds of rivers and swamps.
+        tag(io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.SPAWNS_IN).addTag(BiomeTags.IS_RIVER).add(Biomes.SWAMP,
+                Biomes.MANGROVE_SWAMP);
         // Bison roam the open plains, the snowy plains too: their thick winter coats keep out the cold.
         tag(io.github.reiko45.reikosfarming.bison.Bison.SPAWNS_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SNOWY_PLAINS);
         // Flocks of guinea fowl scratch about the savanna; a few wild camels wander the desert.

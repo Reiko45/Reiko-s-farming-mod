@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:cooked_frog_legs"
+    },
+    {
+      "item": "reikosfarming:cooked_frog_legs"
+    },
+    {
+      "item": "reikosfarming:garlic_butter"
+    },
+    {
+      "tag": "c:crops/parsley"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:frog_legs_provencale"
+  }
+}

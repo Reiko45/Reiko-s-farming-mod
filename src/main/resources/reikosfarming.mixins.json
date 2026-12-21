@@ -21,6 +21,7 @@
     "ItemStackMixin",
     "LlamaMixin",
     "SheepMixin",
+    "TadpoleAccessor",
     "TamableAnimalMixin"
   ],
   "client": [

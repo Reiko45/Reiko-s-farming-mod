@@ -1,6 +1,7 @@
-// 1.21.1	2026-12-20T23:20:22.571117031	Tags for minecraft:entity_type mod id reikosfarming
-780737d3d152fe369b8a2d77163152e05ad4703d data/minecraft/tags/entity_type/aquatic.json
+// 1.21.1	2026-12-21T00:00:09.513219245	Tags for minecraft:entity_type mod id reikosfarming
+b76a0dab3555b0623cdc0d7e0595210e419d0518 data/minecraft/tags/entity_type/aquatic.json
 780737d3d152fe369b8a2d77163152e05ad4703d data/minecraft/tags/entity_type/axolotl_hunt_targets.json
+bec23a1ee6d1e36e4f20c993080443c8bce23270 data/minecraft/tags/entity_type/can_breathe_under_water.json
 2e7cd9d82eecf55d251cc40fb8de0e9fb689c0c6 data/minecraft/tags/entity_type/powder_snow_walkable_mobs.json
 65957f32b7078c8966ced9d20e20806e23dfbe8d data/reikocars/tags/entity_type/livestock.json
 571f2ee447ba05f8dcf8dcac936cc8f2d9a78f4f data/reikosfarming/tags/entity_type/afraid_of_geese.json
@@ -29,7 +30,7 @@ af0f334889c0e1159396b9e69da8d5c4b13a9a73 data/reikosfarming/tags/entity_type/mak
 dd79f519e750876b485633e3e26baefd29fa6ccf data/reikosfarming/tags/entity_type/ox_trainable.json
 3e68428e4d4e6e189df7c4d5b4fe4344328d3b09 data/reikosfarming/tags/entity_type/pack_animals.json
 2e44f3f79bad4ad9f5a02cfd6bf57db2b6e1f6bc data/reikosfarming/tags/entity_type/plough_pullers.json
-5f7f23e0d43442d978b418a2997d2f812ceab1fc data/reikosfarming/tags/entity_type/pond_fish.json
+840c7ea970b12239fcda0efc7b3e5862257669cf data/reikosfarming/tags/entity_type/pond_fish.json
 6e96a4a3ce4ac5b760128d8e0c6815b320d83f81 data/reikosfarming/tags/entity_type/saddle_pad_animals.json
 d18033cd2322697564e690f520a8728844bc58cf data/reikosfarming/tags/entity_type/salt_lick_visitors.json
 8ba20fb6b62c50df7ebebb94560d87e3c29d8d97 data/reikosfarming/tags/entity_type/shearing_station_shears.json
