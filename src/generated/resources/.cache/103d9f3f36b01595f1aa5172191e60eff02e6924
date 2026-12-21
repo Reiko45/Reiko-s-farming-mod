@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T02:49:15.886616248	Registries
+// 1.21.1	2026-12-21T04:59:45.605470578	Registries
 0f3e48c6728d4b5210c50a3a5deeaab82b4724fb data/reikosfarming/damage_type/hedge_thorns.json
 f2586bf83181a5aada2c59c214ee63ab20b6e1ae data/reikosfarming/neoforge/biome_modifier/alligator_spawns.json
 5a40fa8ce7fdc4ca7fa56634cff644675947a2c2 data/reikosfarming/neoforge/biome_modifier/alpaca_spawns.json
@@ -7,6 +7,7 @@ f2586bf83181a5aada2c59c214ee63ab20b6e1ae data/reikosfarming/neoforge/biome_modif
 89e08d06697d8441a8345f998c07c3ad3ec8697e data/reikosfarming/neoforge/biome_modifier/camel_spawns.json
 401f53ff506f8e507aae59853dabbdfecb82c3d0 data/reikosfarming/neoforge/biome_modifier/capybara_spawns.json
 c141b156ff4c94a884992de2bacf9a3b9980ae46 data/reikosfarming/neoforge/biome_modifier/carp_spawns.json
+1cf3156ed6250b36335f0e28ea9a3f2bc3ed3c6c data/reikosfarming/neoforge/biome_modifier/catfish_spawns.json
 84fffc4ed9af7930d56e23ddd8ad2230353436b2 data/reikosfarming/neoforge/biome_modifier/corgi_spawns.json
 b113e54ed896b9c0554f0d575fc837361780369a data/reikosfarming/neoforge/biome_modifier/crayfish_spawns.json
 8d90d757ed42cffb6584ca40be3d0add8e4bc4f3 data/reikosfarming/neoforge/biome_modifier/duck_spawns.json
@@ -33,6 +34,7 @@ cad818044d1565f8d1c8cb8d1b6cbfe887df7615 data/reikosfarming/neoforge/biome_modif
 09fc16255fdae639919e09c3e44f0501a45f799f data/reikosfarming/neoforge/biome_modifier/reindeer_spawns.json
 62f3698b3007ef8202f5d5d6b2c14e9f96fe8c0f data/reikosfarming/neoforge/biome_modifier/rhea_spawns.json
 bb2cbb4c309b5907417b8441fe570865d672a7e2 data/reikosfarming/neoforge/biome_modifier/swan_spawns.json
+ecdb1e87a471c0c30bc6038093e16708a34f681b data/reikosfarming/neoforge/biome_modifier/tilapia_spawns.json
 364e79431e1b3fbcb96509913fa7b2d95cb66576 data/reikosfarming/neoforge/biome_modifier/trout_spawns.json
 9a5f688b4bfca233f94118ae2eb71d8fcfd64f60 data/reikosfarming/neoforge/biome_modifier/turkey_spawns.json
 f433f4dee6a9cada910ba1f6cd0e7b8235d6ea33 data/reikosfarming/neoforge/biome_modifier/water_buffalo_spawns.json

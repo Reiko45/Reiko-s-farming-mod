@@ -460,6 +460,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         CuringData.marketValues(item);
         // Sheep's milk cheeses: Pecorino Wheels, Fresh Feta and Roquefort.
         ZebuSheepData.marketValues(item);
+        // A Bucket of Koi: a common koi; rarer ones fetch more.
+        WarmFishKoiData.marketValues(item);
         // Thread, cloth and what's made from it.
         item.accept(Items.STRING, 2);
         item.accept(io.github.reiko45.reikosfarming.silk.Sericulture.SILK_THREAD.get(), 15);

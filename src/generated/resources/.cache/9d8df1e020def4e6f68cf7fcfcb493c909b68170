@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T05:07:24.591194926	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-21T13:06:05.482959386	Tags for minecraft:block mod id reikosfarming
 73bae42133158f8d9f2238c767eeef34f9fdb39d data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
@@ -114,6 +114,7 @@ fb7ecc8095ccf88dbd6519e5a63231bc3362dfeb data/reikosfarming/tags/block/pigeons_s
 602834db29733f3225c6c1448b2b4f0771f17cbe data/reikosfarming/tags/block/planter_railings.json
 be5727366a73c0e7a094ec9d7240a65e575e354a data/reikosfarming/tags/block/planters.json
 8a5cd14537a70be930af2dedcc88e38d534b0ce2 data/reikosfarming/tags/block/plowable.json
+4b5d91b5dd40e57254ec68f4ffed4df465a9e6aa data/reikosfarming/tags/block/pond_heaters.json
 44489b4fbffea244a4803d7e7cca9b4051f05eb3 data/reikosfarming/tags/block/quality_crops.json
 6be8f1fe7341e4f515840d98a0086201273a267c data/reikosfarming/tags/block/reindeer_spawnable_on.json
 308ea9b8d746c11672924a8fe6a03135f2f202d9 data/reikosfarming/tags/block/right_click_harvestable.json

@@ -143,6 +143,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         PonyRangeData.blocks(this::tag);
         WildBeeData.blocks(this::tag);
         FrogCrayfishData.blocks(this::tag);
+        WarmFishKoiData.blocks(this::tag);
         AlligatorRheaData.blocks(this::tag);
         BatSwallowData.blocks(this::tag);
         AugerConveyorData.blocks(this::tag);

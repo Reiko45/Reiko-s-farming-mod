@@ -2,6 +2,10 @@
   "values": [
     "reikosfarming:cooked_carp",
     "reikosfarming:cooked_trout",
-    "reikosfarming:smoked_trout"
+    "reikosfarming:smoked_trout",
+    "reikosfarming:cooked_catfish",
+    "reikosfarming:cooked_tilapia",
+    "reikosfarming:fried_catfish",
+    "reikosfarming:blackened_tilapia"
   ]
 }

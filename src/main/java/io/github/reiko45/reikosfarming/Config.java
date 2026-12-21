@@ -2743,6 +2743,41 @@ public final class Config {
                     "nest) live in them.")
             .defineInRange("swallowArrivalChance", 0.25, 0.0, 1.0);
 
+    public static final ModConfigSpec.DoubleValue WARM_WATER_TEMPERATURE = BUILDER
+            .comment("The lowest biome temperature (plains are 0.8, forests 0.7, rivers 0.5) at which a pond is warm enough for catfish",
+                    "and tilapia by itself. In a cooler biome their fry don't grow and they don't breed unless the pond is heated.")
+            .defineInRange("warmWaterTemperature", 0.8, 0.0, 3.0);
+
+    public static final ModConfigSpec.IntValue POND_HEATER_WATER = BUILDER
+            .comment("How many blocks of pond water each heater in or by a pond (a lit campfire, a magma block, a lit Charcoal Brazier)",
+                    "keeps warm enough for catfish and tilapia in a cool biome.")
+            .defineInRange("pondHeaterWater", 16, 1, 256);
+
+    public static final ModConfigSpec.IntValue TILAPIA_FRY_MEALS = BUILDER
+            .comment("How many meals a tilapia fry needs to grow up: fewer than other fry, as tilapia grow fast. A patch of Pond Algae",
+                    "it grazes counts as a meal.")
+            .defineInRange("tilapiaFryMeals", 3, 1, 64);
+
+    public static final ModConfigSpec.IntValue TILAPIA_GRAZE_TIME = BUILDER
+            .comment("About how often a tilapia grazes a patch of Pond Algae within 3 blocks of it, in ticks. 0 and tilapia leave",
+                    "the algae alone.")
+            .defineInRange("tilapiaGrazeTime", 1200, 0, 24000);
+
+    public static final ModConfigSpec.DoubleValue KOI_CROSS_CHANCE = BUILDER
+            .comment("The chance a pair of koi of two varieties that cross (Kohaku and Bekko, Sanke and Bekko) hatches the crossed",
+                    "variety (Sanke, Showa). Otherwise the fry takes one parent's variety.")
+            .defineInRange("koiCrossChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue KOI_RARE_CHANCE = BUILDER
+            .comment("The chance a pair of koi of one variety hatches its rare sport: Tancho from two Kohaku, Ogon from two Chagoi,",
+                    "Shusui from two Asagi and Platinum Ogon from two Ogon.")
+            .defineInRange("koiRareChance", 0.08, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue KOI_FROM_CARP_CHANCE = BUILDER
+            .comment("The chance a pair of carp at a Fish Feeder hatches a Chagoi koi fry instead of a carp fry, the way koi first",
+                    "came from carp. 0 and koi only come from traders.")
+            .defineInRange("koiFromCarpChance", 0.04, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

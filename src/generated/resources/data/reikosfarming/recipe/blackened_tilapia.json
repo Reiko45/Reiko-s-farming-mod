@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:cooked_tilapia"
+    },
+    {
+      "tag": "reikosfarming:hot_peppers"
+    },
+    {
+      "tag": "c:spices/blackpepper"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:blackened_tilapia"
+  }
+}

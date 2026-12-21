@@ -194,6 +194,12 @@
     "reikosfarming:chitted_potato",
     "reikosfarming:mohair",
     "reikosfarming:finishing_ration",
-    "reikosfarming:qiviut"
+    "reikosfarming:qiviut",
+    "reikosfarming:raw_catfish",
+    "reikosfarming:cooked_catfish",
+    "reikosfarming:fried_catfish",
+    "reikosfarming:raw_tilapia",
+    "reikosfarming:cooked_tilapia",
+    "reikosfarming:blackened_tilapia"
   ]
 }
