@@ -41,6 +41,8 @@ public class SkunkedEffect extends MobEffect {
     public static final int COLOR = 0xB9C25A;
     /** How far from someone who smells of skunk farm animals keep, in blocks. */
     public static final double STINK_RANGE = 6.0;
+    /** How far an animal shies away from someone who smells of skunk. */
+    public static final int SHY_DISTANCE = 10;
     /** How far a skunk's spray reaches, in blocks. */
     public static final double SPRAY_RANGE = 4.5;
     /** How wide the spray spreads, as the cosine of the angle off its line. */
@@ -74,18 +76,23 @@ public class SkunkedEffect extends MobEffect {
         return true;
     }
 
-    /** Sends the farm animals within {@value #STINK_RANGE} blocks of {@code smelly} away from it: not pets, or ones on a lead. */
-    public static int scareAnimals(ServerLevel level, LivingEntity smelly) {
-        int scared = 0;
+    /**
+     * Sends the farm animals within {@value #STINK_RANGE} blocks of {@code smelly} away from it: not pets, or ones on a lead.
+     * Returns the animals sent off.
+     */
+    public static List<Animal> scareAnimals(ServerLevel level, LivingEntity smelly) {
         AABB around = smelly.getBoundingBox().inflate(STINK_RANGE);
-        for (Animal animal : level.getEntitiesOfClass(Animal.class, around, animal -> animal != smelly && animal.isAlive()
+        List<Animal> scared = level.getEntitiesOfClass(Animal.class, around, animal -> animal != smelly && animal.isAlive()
                 && !(animal instanceof NightCritter) && !animal.isLeashed() && !animal.isPassenger() && !animal.isVehicle()
-                && !(animal instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null) && !animal.hasEffect(NightCritters.SKUNKED))) {
-            Vec3 away = LandRandomPos.getPosAway(animal, 10, 4, smelly.position());
-            if (away != null) {
-                animal.getNavigation().moveTo(away.x, away.y, away.z, 1.3);
-                scared++;
+                && !(animal instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null) && !animal.hasEffect(NightCritters.SKUNKED));
+        for (Animal animal : scared) {
+            Vec3 away = LandRandomPos.getPosAway(animal, SHY_DISTANCE, 4, smelly.position());
+            if (away == null) {
+                // The random search can miss, even on open ground: then it just heads straight away.
+                Vec3 off = animal.position().subtract(smelly.position()).multiply(1.0, 0.0, 1.0);
+                away = animal.position().add(off.lengthSqr() < 1.0E-4 ? new Vec3(SHY_DISTANCE, 0.0, 0.0) : off.normalize().scale(SHY_DISTANCE));
             }
+            animal.getNavigation().moveTo(away.x, away.y, away.z, 1.3);
         }
         return scared;
     }

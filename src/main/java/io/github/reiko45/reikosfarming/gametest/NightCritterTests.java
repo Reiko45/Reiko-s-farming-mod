@@ -38,6 +38,7 @@ import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Fox;
 import net.minecraft.world.entity.animal.Wolf;
@@ -344,7 +345,10 @@ public final class NightCritterTests {
         pet.setTame(true, false);
         Cow tied = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(15, 1, 18));
         tied.setLeashedTo(villager, true);
-        helper.assertTrue(SkunkedEffect.scareAnimals(helper.getLevel(), player) == 1, "only the loose cow is sent off");
+        List<Animal> sentOff = SkunkedEffect.scareAnimals(helper.getLevel(), player);
+        helper.assertTrue(sentOff.contains(cow), "the loose cow is sent off");
+        helper.assertFalse(sentOff.contains(pet), "not the pet");
+        helper.assertFalse(sentOff.contains(tied), "or the cow on a lead");
         cleanUp(helper);
         helper.succeed();
     }
