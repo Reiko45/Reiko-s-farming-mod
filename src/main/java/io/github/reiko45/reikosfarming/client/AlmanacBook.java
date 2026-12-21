@@ -456,6 +456,9 @@ public final class AlmanacBook {
         // their Roquefort joins.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.beef_cattle")) + 1, Component.translatable(KEY + "tools.zebu_cattle"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.soft_cheeses")) + 1, Component.translatable(KEY + "tools.dairy_sheep"));
+        // Guinea pigs right after the Rabbit Hutch, the other hutch animals; capybaras right after them, their giant cousins.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.rabbit_hutch")) + 1, Component.translatable(KEY + "tools.guinea_pigs"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.guinea_pigs")) + 1, Component.translatable(KEY + "tools.capybaras"));
         // Ponies and the Pony Cart right after the Horse Stall; mule deer, pronghorn and the Salt Lick right after elk and moose.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.horse_stall")) + 1, Component.translatable(KEY + "tools.ponies"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.elk_moose")) + 1, Component.translatable(KEY + "tools.mule_deer_pronghorn"));

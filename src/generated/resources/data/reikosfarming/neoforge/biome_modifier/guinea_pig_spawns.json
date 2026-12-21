@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_guinea_pigs",
+  "spawners": {
+    "type": "reikosfarming:guinea_pig",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 2
+  }
+}

@@ -264,6 +264,9 @@
     "reikosfarming:grilled_mushrooms": {
       "chance": 0.85
     },
+    "reikosfarming:guinea_pig_manure": {
+      "chance": 1.0
+    },
     "reikosfarming:habanero": {
       "chance": 0.65
     },

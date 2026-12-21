@@ -452,6 +452,70 @@
       "reikosfarming:entity/ferret/death"
     ]
   },
+  "entity.guinea_pig.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.guinea_pig.ambient",
+    "sounds": [
+      "reikosfarming:entity/guinea_pig/chut1",
+      "reikosfarming:entity/guinea_pig/chut2",
+      "reikosfarming:entity/guinea_pig/chut3"
+    ]
+  },
+  "entity.guinea_pig.wheek": {
+    "subtitle": "subtitles.reikosfarming.entity.guinea_pig.wheek",
+    "sounds": [
+      "reikosfarming:entity/guinea_pig/wheek1",
+      "reikosfarming:entity/guinea_pig/wheek2",
+      "reikosfarming:entity/guinea_pig/wheek3"
+    ]
+  },
+  "entity.guinea_pig.purr": {
+    "subtitle": "subtitles.reikosfarming.entity.guinea_pig.purr",
+    "sounds": [
+      "reikosfarming:entity/guinea_pig/purr1",
+      "reikosfarming:entity/guinea_pig/purr2"
+    ]
+  },
+  "entity.guinea_pig.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.guinea_pig.hurt",
+    "sounds": [
+      "reikosfarming:entity/guinea_pig/hurt1",
+      "reikosfarming:entity/guinea_pig/hurt2"
+    ]
+  },
+  "entity.guinea_pig.death": {
+    "subtitle": "subtitles.reikosfarming.entity.guinea_pig.death",
+    "sounds": [
+      "reikosfarming:entity/guinea_pig/death"
+    ]
+  },
+  "entity.capybara.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.capybara.ambient",
+    "sounds": [
+      "reikosfarming:entity/capybara/click1",
+      "reikosfarming:entity/capybara/click2",
+      "reikosfarming:entity/capybara/click3"
+    ]
+  },
+  "entity.capybara.purr": {
+    "subtitle": "subtitles.reikosfarming.entity.capybara.purr",
+    "sounds": [
+      "reikosfarming:entity/capybara/purr1",
+      "reikosfarming:entity/capybara/purr2"
+    ]
+  },
+  "entity.capybara.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.capybara.hurt",
+    "sounds": [
+      "reikosfarming:entity/capybara/hurt1",
+      "reikosfarming:entity/capybara/hurt2"
+    ]
+  },
+  "entity.capybara.death": {
+    "subtitle": "subtitles.reikosfarming.entity.capybara.death",
+    "sounds": [
+      "reikosfarming:entity/capybara/death"
+    ]
+  },
   "entity.mule_deer.ambient": {
     "subtitle": "subtitles.reikosfarming.entity.mule_deer.ambient",
     "sounds": [

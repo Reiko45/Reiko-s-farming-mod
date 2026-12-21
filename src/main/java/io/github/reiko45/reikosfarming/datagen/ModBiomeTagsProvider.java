@@ -88,6 +88,9 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.SAVANNA_PLATEAU);
         // Musk oxen graze the frozen tundra: the snowy plains, the ice spikes and the edges of the snowy taiga.
         tag(io.github.reiko45.reikosfarming.muskox.MuskOxen.SPAWNS_IN).add(Biomes.SNOWY_PLAINS, Biomes.ICE_SPIKES, Biomes.SNOWY_TAIGA);
+        // Guinea pigs live wild in the grass of meadows and plains; capybaras by the water in swamps, mangroves and sparse jungle.
+        tag(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.SPAWNS_IN).add(Biomes.MEADOW, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+        tag(io.github.reiko45.reikosfarming.capybara.Capybaras.SPAWNS_IN).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.SPARSE_JUNGLE);
         // Ponies run wild in meadows and on the windswept hills; mule deer on the dry plateaus and in the wooded badlands, and
         // pronghorn on the open savanna.
         tag(io.github.reiko45.reikosfarming.pony.Ponies.SPAWNS_IN).add(Biomes.MEADOW, Biomes.WINDSWEPT_HILLS,
