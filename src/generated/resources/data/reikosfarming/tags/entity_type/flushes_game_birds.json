@@ -4,6 +4,8 @@
     "minecraft:wolf",
     "minecraft:fox",
     "minecraft:cat",
-    "minecraft:ocelot"
+    "minecraft:ocelot",
+    "reikosfarming:border_collie",
+    "reikosfarming:corgi"
   ]
 }

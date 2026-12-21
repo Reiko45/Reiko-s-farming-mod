@@ -193,6 +193,8 @@ public final class ReikosFarmingClient {
                 event.registerLayerDefinition(FarmDogModel.LAYER, FarmDogModel::createBodyLayer));
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerEntityRenderer(FarmDogs.ENTITY.get(), FarmDogRenderer::new));
+        // The Border Collie and the Corgi, drawn like the Farm Dog with models of their own.
+        io.github.reiko45.reikosfarming.client.HerdingDogClient.register(modEventBus);
         // Ducks, in their plumage, and fluffy yellow ducklings.
         modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
                 event.registerLayerDefinition(DuckModel.LAYER, DuckModel::createBodyLayer));

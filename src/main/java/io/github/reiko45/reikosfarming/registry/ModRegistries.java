@@ -1162,6 +1162,8 @@ public final class ModRegistries {
         // The swan's spawn egg right after the goose's, and Pond Algae right after the Fish Feeder, whose ponds it grows on.
         items.addAll(items.indexOf(Geese.SPAWN_EGG) + 1, io.github.reiko45.reikosfarming.swan.Swans.SPAWN_EGGS);
         items.add(items.indexOf(FishPonds.FISH_FEEDER_ITEM) + 1, io.github.reiko45.reikosfarming.swan.Swans.POND_ALGAE_ITEM);
+        // The Border Collie's and Corgi's spawn eggs right after the Farm Dog's.
+        items.addAll(items.indexOf(FarmDogs.SPAWN_EGG) + 1, io.github.reiko45.reikosfarming.dog.HerdingDogs.SPAWN_EGGS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1386,6 +1388,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.frog.FrogPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.swan.Swans.register(modEventBus);
+        io.github.reiko45.reikosfarming.dog.HerdingDogs.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

@@ -470,6 +470,8 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.geese")) + 1, Component.translatable(KEY + "tools.swans"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.swans")) + 1, Component.translatable(KEY + "tools.call_ducks"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_feeder")) + 1, Component.translatable(KEY + "tools.pond_algae"));
+        // The herding breeds right after the Farm Dog, whose work they do.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_dog")) + 1, Component.translatable(KEY + "tools.herding_dogs"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

@@ -63,6 +63,12 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Farm Dogs in the plains and meadows, rarer than cows: a weight of 3, alone or in pairs. */
     public static final ResourceKey<BiomeModifier> FARM_DOG_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("farm_dog_spawns"));
+    /** Border Collies on the windswept hills: a weight of 3, alone or in pairs. */
+    public static final ResourceKey<BiomeModifier> BORDER_COLLIE_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("border_collie_spawns"));
+    /** Corgis in flower forests, forests and birch forests: a weight of 2, alone or in pairs. */
+    public static final ResourceKey<BiomeModifier> CORGI_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("corgi_spawns"));
 
     /** Ducks by rivers, in swamps, plains and woods: a weight of 6, in twos to fours. */
     public static final ResourceKey<BiomeModifier> DUCK_SPAWNS =
@@ -324,6 +330,12 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 var placed = context.lookup(Registries.PLACED_FEATURE);
                 context.register(FARM_DOG_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(FarmDogs.SPAWNS_IN), new MobSpawnSettings.SpawnerData(FarmDogs.ENTITY.get(), 3, 1, 2)));
+                context.register(BORDER_COLLIE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.dog.HerdingDogs.BORDER_COLLIES_SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.dog.HerdingDogs.BORDER_COLLIE.get(), 3, 1, 2)));
+                context.register(CORGI_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.dog.HerdingDogs.CORGIS_SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.dog.HerdingDogs.CORGI.get(), 2, 1, 2)));
                 context.register(DUCK_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(Ducks.SPAWNS_IN), new MobSpawnSettings.SpawnerData(Ducks.ENTITY.get(), 6, 2, 4)));
                 context.register(TURKEY_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(

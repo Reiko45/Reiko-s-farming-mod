@@ -97,7 +97,7 @@ public class FarmDogModel extends HierarchicalModel<FarmDogEntity> {
         head.yScale = scale;
         head.zScale = scale;
 
-        boolean working = dog.getAction() == FarmDogEntity.ACTION_ON_THE_JOB;
+        boolean working = dog.isOnTheJob();
         boolean sniffing = dog.getAction() == FarmDogEntity.ACTION_SNIFFING;
         float partialTick = ageInTicks - dog.tickCount;
 
