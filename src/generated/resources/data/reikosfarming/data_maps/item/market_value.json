@@ -276,6 +276,9 @@
     "reikosfarming:pecorino_wheel": {
       "price": 150
     },
+    "reikosfarming:penguin_guano": {
+      "price": 4
+    },
     "reikosfarming:pepperoni": {
       "price": 45
     },

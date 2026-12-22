@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T02:15:51.202512625	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-22T02:42:33.483546567	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -709,6 +709,7 @@ df8c91a66db7653462504ac38e0cccadd676b3f1 data/reikosfarming/tags/item/seed_vault
 7f4e655932b7b77115f5f9d245673a819b2caee5 data/reikosfarming/tags/item/sheds_snow.json
 2a5a270d6992ff1d4e4878e837514719b2be367b data/reikosfarming/tags/item/sheep_milk.json
 ed1bdd692c688adb1b795b7ec31a765333a011e1 data/reikosfarming/tags/item/shellfish.json
+f0de55d110dce190bef84aca99fa65fd0d7bd7c8 data/reikosfarming/tags/item/shore_animal_food.json
 df075ad58875b6fc8f8111c12f96062cea44bf6a data/reikosfarming/tags/item/shot_glass_drinks.json
 a34e80822accb2a2df70b6929fa1cf14d443cdf7 data/reikosfarming/tags/item/shubat_cultures.json
 843cee995024ac91e1a3ea8c17b636b4df400941 data/reikosfarming/tags/item/shuckable.json

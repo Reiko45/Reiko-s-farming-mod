@@ -605,6 +605,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         SongbirdTurtleData.models(this);
         NightCritterData.models(this);
         SquirrelBeaverOtterData.models(this);
+        ShorelineData.models(this);
         WildBirdData.models(this);
         HerdingDogData.models(this);
         AugerConveyorData.models(this);

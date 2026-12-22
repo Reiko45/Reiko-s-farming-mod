@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T02:15:51.196107762	Tags for minecraft:entity_type mod id reikosfarming
+// 1.21.1	2026-12-22T02:42:33.478395375	Tags for minecraft:entity_type mod id reikosfarming
 795bbff98f9fcc9cdabe717292cd118645fa4e27 data/minecraft/tags/entity_type/aquatic.json
 49376fc16e467353c1b18a44a9b1cb877460de39 data/minecraft/tags/entity_type/axolotl_hunt_targets.json
 7a56b0d441dfdda2e3f12fd01a06ad12e9a55ab0 data/minecraft/tags/entity_type/can_breathe_under_water.json
@@ -30,6 +30,7 @@ d8de823d0a0fd7141608fa8024971cd0e1a0acbf data/reikosfarming/tags/entity_type/goo
 6e96a4a3ce4ac5b760128d8e0c6815b320d83f81 data/reikosfarming/tags/entity_type/harness_animals.json
 c10874b74c568bffa202218f510cb08f623f21cd data/reikosfarming/tags/entity_type/hawk_prey.json
 4ce2f35a262a9f93bab0bc2ab2eb8084632f3bdc data/reikosfarming/tags/entity_type/hedgehog_threats.json
+d480fd24ace51cf33c1b87f857775e4fdf2a6b0a data/reikosfarming/tags/entity_type/heron_prey.json
 9550bf0e74b36d603cf7613957130706ea64e1d9 data/reikosfarming/tags/entity_type/hide_animals.json
 17e9486de50af9a445749c34a9b98523dd24fdcb data/reikosfarming/tags/entity_type/leaps_fences.json
 a70ff6aed71460d3d1e2c5b0783e37d83d4412ce data/reikosfarming/tags/entity_type/makes_manure.json
@@ -49,6 +50,8 @@ dd79f519e750876b485633e3e26baefd29fa6ccf data/reikosfarming/tags/entity_type/ox_
 d18033cd2322697564e690f520a8728844bc58cf data/reikosfarming/tags/entity_type/salt_lick_visitors.json
 8ba20fb6b62c50df7ebebb94560d87e3c29d8d97 data/reikosfarming/tags/entity_type/shearing_station_shears.json
 6e96a4a3ce4ac5b760128d8e0c6815b320d83f81 data/reikosfarming/tags/entity_type/shoeable.json
+67582afba54a4f63fd68a1816c156085c7997d48 data/reikosfarming/tags/entity_type/shore_animal_prey.json
+6ba53eb87f534ac1764e4fbc72c5d08be47114b6 data/reikosfarming/tags/entity_type/shore_animal_threats.json
 0f6628cabf627d6159a5073f6f83a710c283c557 data/reikosfarming/tags/entity_type/songbird_predators.json
 bf70d7aeae994ca799b6f074a96e8716ec828c20 data/reikosfarming/tags/entity_type/squirrel_threats.json
 6e96a4a3ce4ac5b760128d8e0c6815b320d83f81 data/reikosfarming/tags/entity_type/stabled.json

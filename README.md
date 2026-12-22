@@ -263,6 +263,13 @@ src/main/java/io/github/reiko45/reikosfarming/
                               Gnawed Stumps (client/BeaverModel.java, BeaverRenderer.java)
   otter/                      river otters that fish, dive and play (OtterEntity.java), and the Otter Holt larder
                               (OtterHoltBlockEntity.java; client/OtterModel.java, OtterRenderer.java)
+  shore/                      the water's edge: ShoreAnimal.java (swimming, breath, fish; seals and penguins share it) and Shores.java
+  heron/                      herons that wade, spear fish, fly off and visit fish ponds (HeronEntity.java), and the Heron Decoy
+  kingfisher/                 kingfishers that dive from a Kingfisher Perch (KingfisherEntity.java) and hurry a bobber's bites
+                              (mixin/FishingHookMixin.java)
+  seal/                       seals that bask, clap and bring gifts (SealEntity.java), and the floating Seal Raft
+  penguin/                    penguins that march, toboggan, huddle and mind eggs (PenguinEntity.java), the Penguin Nest Box
+                              and Penguin Guano (client/ShorelineClient.java has the models and renderers of all four)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -4075,6 +4082,70 @@ Sleek, playful fishers of the rivers and lakes.
   again, juggles a pebble in its paws, or romps and tumbles with another otter.
 - They breed on raw fish and crayfish (`reikosfarming:otter_food`), and a pup takes after its parents and
   lives in their holt if there's room. Otters drop nothing.
+
+### Herons and the Heron Decoy
+
+- Herons live wild along rivers and in swamps (`reikosfarming:spawns_herons`): great blue herons, grey herons
+  and white great egrets, more of those where it's warm.
+- **They fish.** A hungry heron wades into water one block deep (or stands on the edge of it), keeps quite
+  still, and spears whatever comes within reach of its bill (`reikosfarming:heron_prey`: the wild fish, and mice on
+  land), then tips its head back and swallows it. With nothing about for half a minute it makes do with a minnow.
+- **Fish ponds.** With `heronRaidFishPonds` on, a heron also takes fish from a Fish Feeder's pond, one a meal
+  (every five minutes at most), never leaving fewer than 4 grown fish of a kind, and never fry, koi or a fish with a name.
+  Now and then by day one flies in to a well-stocked pond near a player (`heronVisitChance`, 0.05 a minute)
+  and goes on its way again later.
+- **Heron Decoy** (two planks, two sticks and two feathers): no heron lands or fishes within
+  `heronDecoyRadius` (12) blocks of one. It stands on the bank or in the shallows.
+- **They're wary.** A heron croaks and flies off, to other water if it can, when a player comes within
+  `heronFlushRadius` (8) blocks, unless they're crouching or holding raw fish; and from a wolf, bear, fox, dog or
+  alligator (`reikosfarming:shore_animal_threats`). One fed raw fish by hand trusts people from then on.
+- At night it roosts on one leg. Herons breed on raw fish (`reikosfarming:shore_animal_food`); the grey chicks can't
+  fly. Herons drop nothing but the fish they're carrying.
+
+### Kingfishers and the Kingfisher Perch
+
+- Kingfishers live wild along rivers and in swamps (`reikosfarming:spawns_kingfishers`): belted ones, slate
+  blue with a crest (the hen has a rusty band), and common ones, bright blue and orange.
+- **Kingfisher Perch** (three sticks, two logs and a moss carpet): set it with at least 6 blocks of open water within
+  4 blocks. A homeless kingfisher within 24 blocks moves in, or a wild one flies in by day
+  (`kingfisherArrivalChance`, 0.2 a minute), up to two to a perch, one on the post and one on the branch. Right-click it to
+  see who lives there.
+- **They dive.** By day a kingfisher watches the water from its perch and every half a minute or so dives into it.
+  `kingfisherCatchChance` (0.5) of the time it comes up with a minnow, beats it on the perch and swallows it. It never
+  takes a real fish. At night it sleeps on the perch.
+- **They show you the fish.** Within 8 blocks of a perch with a kingfisher, the wait for a fish to come to a bobber runs
+  `kingfisherFishingBonus` (0.25) faster, as much as rain speeds it.
+
+### Seals and the Seal Raft
+
+- Seals live wild on beaches, stony shores and the frozen ocean (`reikosfarming:spawns_seals`): harbor seals, grey seals, and
+  in the cold harp seals, with their white pups.
+- **At sea** a seal swims in three dimensions, comes up for air, and when it's hungry chases down wild fish
+  (`reikosfarming:shore_animal_prey`; never in a Fish Feeder's pond, and never one with a name). Under the ice and short of
+  breath, it scrapes a breathing hole up through it (`sealBreathingHoles`, and the `mobGriefing` game rule).
+- **Ashore** it humps along slowly and basks for a minute or three, on a raft or on sand, gravel, stone, snow or ice
+  by the water (`reikosfarming:shore_ground`). Wolves, bears, foxes, dogs and alligators send it into the water.
+- **Gifts.** Feed one a raw fish and it claps, and `sealGiftChance` (0.6) of the time dives and brings you something off
+  the bottom (loot table `reikosfarming:gameplay/seal_gift`: kelp, shellfish, shells, prismarine, now and then a pearl or a
+  nautilus shell), once every five minutes at most. They breed on raw fish.
+- **Seal Raft** (three wooden slabs, two strings and two logs): it floats on still water like a Basking Log. On open water
+  in an ocean, beach, river or shore biome (`reikosfarming:shore_animal_coasts`) near a player, a wild seal comes to live on it
+  (`sealArrivalChance`, 0.1 a minute).
+
+### Penguins and the Penguin Nest Box
+
+- Penguins live wild in colonies: emperors and gentoos on snowy beaches, ice spikes and the frozen ocean
+  (`reikosfarming:spawns_penguins`), African penguins on warm beaches (`reikosfarming:spawns_african_penguins`).
+- They march in single file behind whoever's going somewhere, toboggan on their bellies over snow and ice
+  (`reikosfarming:penguin_slides`), go to sea by day to fish, and come ashore at night, or in a snowstorm, to huddle.
+- **Eggs.** A pair bred on raw fish doesn't have a chick at once: one of them minds an egg for `penguinBroodTime`
+  (6000 ticks), an emperor on its feet, the others sat on a pebble nest. It goes twice as fast in a huddle of three or more, or
+  at a nest box.
+- **Penguin Nest Box** (three wooden slabs over four planks and gravel): on the coast with water within 12 blocks. Homeless
+  penguins within 16 blocks move in, or a wild pair comes (`penguinArrivalChance`, 0.1 a minute). Each morning each of them
+  leaves a Penguin Guano in it with `penguinGuanoChance` (0.75), up to 4: take it with an empty hand, or with a hopper.
+- **Penguin Guano** works like Quality Fertilizer on a 3×3 of farmland (dispensers and the Rotary Tiller spread it too), and
+  composts.
 
 ### Crossbreeding and hybrid crops
 

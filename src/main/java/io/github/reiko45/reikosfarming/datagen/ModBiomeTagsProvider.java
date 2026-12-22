@@ -137,6 +137,7 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.SNOWY_TAIGA, Biomes.GROVE);
         tag(io.github.reiko45.reikosfarming.beaver.Beavers.SPAWNS_IN).add(Biomes.RIVER, Biomes.SWAMP);
         tag(io.github.reiko45.reikosfarming.otter.Otters.SPAWNS_IN).add(Biomes.RIVER, Biomes.SWAMP);
+        ShorelineData.biomes(this::tag);
         // Ponies run wild in meadows and on the windswept hills; mule deer on the dry plateaus and in the wooded badlands, and
         // pronghorn on the open savanna.
         tag(io.github.reiko45.reikosfarming.pony.Ponies.SPAWNS_IN).add(Biomes.MEADOW, Biomes.WINDSWEPT_HILLS,

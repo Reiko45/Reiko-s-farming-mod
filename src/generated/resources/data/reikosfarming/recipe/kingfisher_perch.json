@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "M": {
+      "item": "minecraft:moss_carpet"
+    },
+    "T": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "TTT",
+    " LM",
+    " L "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:kingfisher_perch"
+  }
+}

@@ -197,6 +197,16 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** River otters along rivers and in swamps: a weight of 3, one or two at a time. */
     public static final ResourceKey<BiomeModifier> OTTER_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("otter_spawns"));
+    public static final ResourceKey<BiomeModifier> HERON_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("heron_spawns"));
+    public static final ResourceKey<BiomeModifier> KINGFISHER_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("kingfisher_spawns"));
+    public static final ResourceKey<BiomeModifier> SEAL_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("seal_spawns"));
+    public static final ResourceKey<BiomeModifier> PENGUIN_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("penguin_spawns"));
+    public static final ResourceKey<BiomeModifier> AFRICAN_PENGUIN_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("african_penguin_spawns"));
     /** Red-tailed hawks over open country: a weight of 2, one or two at a time. */
     public static final ResourceKey<BiomeModifier> HAWK_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("hawk_spawns"));
@@ -515,6 +525,21 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(OTTER_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.otter.Otters.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.otter.Otters.ENTITY.get(), 3, 1, 2)));
+                context.register(HERON_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.heron.Herons.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.heron.Herons.ENTITY.get(), 4, 1, 2)));
+                context.register(KINGFISHER_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.kingfisher.Kingfishers.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.kingfisher.Kingfishers.ENTITY.get(), 4, 1, 2)));
+                context.register(SEAL_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.seal.Seals.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.seal.Seals.ENTITY.get(), 4, 2, 4)));
+                context.register(PENGUIN_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.penguin.Penguins.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.penguin.Penguins.ENTITY.get(), 6, 4, 7)));
+                context.register(AFRICAN_PENGUIN_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.penguin.Penguins.SPAWNS_AFRICAN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.penguin.Penguins.ENTITY.get(), 2, 3, 5)));
                 context.register(HAWK_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.raptor.Raptors.HAWKS_SPAWN_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.raptor.Raptors.HAWK.get(), 2, 1, 2)));
