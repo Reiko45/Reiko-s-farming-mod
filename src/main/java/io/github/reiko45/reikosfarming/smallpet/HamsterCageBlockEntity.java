@@ -140,7 +140,7 @@ public class HamsterCageBlockEntity extends BlockEntity {
         }
         HamsterEntity hamster = cage.shown();
         if (hamster != null) {
-            hamster.tickCount++;
+            hamster.poseCaged(!KeptAnimal.isNight(level));
             hamster.walkAnimation.update(running ? 1.1F : 0.0F, 0.4F);
         }
     }

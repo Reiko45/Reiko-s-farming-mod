@@ -178,6 +178,14 @@ public class HamsterEntity extends NightCritter {
         return sleep.at(partialTick);
     }
 
+    /** A tick of it in its cage, for drawing it there. Client side. */
+    public void poseCaged(boolean asleep) {
+        tickCount++;
+        sleep.tick(asleep);
+        cheeks = getCheeks().getCount() / (float) CHEEKS;
+        oldCheeks = cheeks;
+    }
+
     @Override
     public void aiStep() {
         super.aiStep();

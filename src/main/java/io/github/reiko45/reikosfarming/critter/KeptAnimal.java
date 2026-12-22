@@ -27,6 +27,12 @@ public final class KeptAnimal {
     private KeptAnimal() {
     }
 
+    /** Whether it's night, going by the clock: the client doesn't know how dark the sky is. */
+    public static boolean isNight(Level level) {
+        long time = level.getDayTime() % Level.TICKS_PER_DAY;
+        return time > 13000L && time < 23000L;
+    }
+
     /** Everything there is to know about {@code mob}, for bringing it back with {@link #unpack}. */
     public static CompoundTag pack(Mob mob) {
         CompoundTag tag = new CompoundTag();

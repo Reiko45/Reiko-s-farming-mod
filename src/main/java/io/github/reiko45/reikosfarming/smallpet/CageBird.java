@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.smallpet;
 
+import io.github.reiko45.reikosfarming.critter.KeptAnimal;
 import io.github.reiko45.reikosfarming.showybird.LandBird;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -74,7 +75,7 @@ public abstract class CageBird extends LandBird {
 
     /** A tick of it in its cage, for drawing it there: singing, asleep, or just sitting. Client side. */
     public void poseCaged(boolean singing) {
-        setAction(singing ? Action.CALLING : isOut() ? Action.NONE : Action.RESTING);
+        setAction(singing ? Action.CALLING : KeptAnimal.isNight(level()) ? Action.RESTING : Action.NONE);
         tickCount++;
         tickPose();
     }

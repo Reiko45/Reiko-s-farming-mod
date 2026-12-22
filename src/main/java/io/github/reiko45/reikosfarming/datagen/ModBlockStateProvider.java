@@ -621,6 +621,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         ArcticReefData.models(this);
         CreepyCrawlyData.models(this);
         RiverDeepData.models(this);
+        WoodPetData.models(this);
         RainforestData.models(this);
         NightForestData.models(this);
         HighlandSteppeData.models(this);
