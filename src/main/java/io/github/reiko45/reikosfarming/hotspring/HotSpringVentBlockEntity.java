@@ -48,14 +48,17 @@ public class HotSpringVentBlockEntity extends BlockEntity {
     /** Steam off the water round it, and bubbles coming up from the crack. */
     static void clientTick(Level level, BlockPos pos, BlockState state, HotSpringVentBlockEntity vent) {
         RandomSource random = level.getRandom();
-        if (random.nextInt(3) == 0) {
+        for (int puff = 0; puff < 2; puff++) {
             BlockPos water = pos.offset(random.nextInt(HotSprings.RADIUS * 2 + 1) - HotSprings.RADIUS, 0, random.nextInt(HotSprings.RADIUS * 2 + 1) - HotSprings.RADIUS);
             for (int up = -1; up <= HotSprings.HEIGHT; up++) {
                 BlockPos at = water.above(up);
                 if (level.getFluidState(at).is(FluidTags.WATER) && level.getBlockState(at.above()).isAir()) {
-                    level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, at.getX() + random.nextDouble(), at.getY() + 0.95, at.getZ() + random.nextDouble(),
-                            (random.nextDouble() - 0.5) * 0.004, 0.012 + random.nextDouble() * 0.012, (random.nextDouble() - 0.5) * 0.004);
-                    if (random.nextInt(3) == 0) {
+                    // Mostly thin white wisps, and now and then a thick puff that hangs over the pool, to be seen from far off.
+                    int kind = random.nextInt(30);
+                    level.addParticle(kind == 0 ? ParticleTypes.CAMPFIRE_COSY_SMOKE : kind < 14 ? ParticleTypes.CLOUD : ParticleTypes.WHITE_SMOKE,
+                            at.getX() + random.nextDouble(), at.getY() + 0.95, at.getZ() + random.nextDouble(),
+                            (random.nextDouble() - 0.5) * 0.01, 0.02 + random.nextDouble() * 0.02, (random.nextDouble() - 0.5) * 0.01);
+                    if (random.nextInt(8) == 0) {
                         level.addParticle(ParticleTypes.BUBBLE_POP, at.getX() + random.nextDouble(), at.getY() + 0.9, at.getZ() + random.nextDouble(), 0.0, 0.02, 0.0);
                     }
                     break;

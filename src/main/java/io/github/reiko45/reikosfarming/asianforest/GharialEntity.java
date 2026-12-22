@@ -46,6 +46,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.EventHooks;
 
 /**
@@ -104,6 +105,8 @@ public class GharialEntity extends HerdAnimal implements Basker {
                 .add(Attributes.MAX_HEALTH, 34.0)
                 .add(Attributes.ARMOR, 6.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.17)
+                .add(Attributes.WATER_MOVEMENT_EFFICIENCY, 1.0) // or it'd hang there in deep water, hardly moving
+                .add(NeoForgeMod.SWIM_SPEED, 1.7)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
                 .add(Attributes.ATTACK_DAMAGE, 5.0)
                 .add(Attributes.STEP_HEIGHT, 1.0)

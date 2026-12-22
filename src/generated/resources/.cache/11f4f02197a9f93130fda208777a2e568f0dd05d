@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T18:53:26.969060101	Tags for minecraft:worldgen/biome mod id reikosfarming
+// 1.21.1	2026-12-22T19:16:01.353475839	Tags for minecraft:worldgen/biome mod id reikosfarming
 be64e3aba8c1911b84377956aefb659613be4f6b data/reikosfarming/tags/worldgen/biome/acidic_soil_biomes.json
 5b9802adc739b1848a48ad480d17f9d7104579a9 data/reikosfarming/tags/worldgen/biome/alkaline_soil_biomes.json
 105ed3b84ce5b2b48f63246aefc031ec60f4f20b data/reikosfarming/tags/worldgen/biome/anole_biomes.json
@@ -105,7 +105,7 @@ aaf80f05e5c84dfa7a78fb9a3d54c95d311b175c data/reikosfarming/tags/worldgen/biome/
 11bdfa4d6093458573d0483a5294670b6a66910b data/reikosfarming/tags/worldgen/biome/spawns_geese.json
 c2ec45e45499dba48acedfbb6700903b53c04d2c data/reikosfarming/tags/worldgen/biome/spawns_gharials.json
 4eb2061b198eca87596da0578ea9f01b9bc76a24 data/reikosfarming/tags/worldgen/biome/spawns_giant_anteaters.json
-656c2a198d825eb673604ebc6303c8ac5625712b data/reikosfarming/tags/worldgen/biome/spawns_giant_otters.json
+007d8d47048460c0736942e2f92f552b318825d7 data/reikosfarming/tags/worldgen/biome/spawns_giant_otters.json
 ec7bbb0c9b5fc5378f8716f54862806404f04360 data/reikosfarming/tags/worldgen/biome/spawns_giant_squid.json
 4061d506cc579dd34e2cdedc939e851eca1bded2 data/reikosfarming/tags/worldgen/biome/spawns_gibbons.json
 5d9519f191f21af13ae367c9c51f6bcff58c9fb3 data/reikosfarming/tags/worldgen/biome/spawns_giraffes.json

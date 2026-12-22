@@ -118,10 +118,10 @@ public class GibbonModel extends PartsModel<GibbonEntity> {
         PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create()
                         .texOffs(28, 0).addBox(-3.5F, -6.0F, -2.8F, 7.0F, 6.0F, 6.0F, new CubeDeformation(-0.2F, 0.0F, -0.1F))
                         .texOffs(86, 13).addBox(-3.0F, -7.1F, -2.3F, 6.0F, 2.0F, 5.0F, new CubeDeformation(-0.4F, -0.3F, -0.2F))
-                        .texOffs(40, 23).addBox(-3.0F, -5.3F, 2.65F, 6.0F, 5.0F, 1.0F, new CubeDeformation(-0.3F, -0.3F, -0.05F))
-                        .texOffs(54, 23).addBox(-2.5F, -4.9F, -3.2F, 5.0F, 4.0F, 1.0F, new CubeDeformation(0.0F, -0.2F, 0.0F))
-                        .texOffs(26, 30).addBox(-2.5F, -5.05F, -3.6F, 5.0F, 1.0F, 1.0F, new CubeDeformation(-0.1F))
-                        .texOffs(66, 23).addBox(-1.5F, -3.0F, -4.2F, 3.0F, 3.0F, 2.0F, new CubeDeformation(0.0F, -0.4F, -0.2F)),
+                        .texOffs(38, 23).addBox(-3.0F, -5.3F, 2.65F, 6.0F, 5.0F, 1.0F, new CubeDeformation(-0.3F, -0.3F, -0.05F))
+                        .texOffs(52, 23).addBox(-2.5F, -4.9F, -3.2F, 5.0F, 4.0F, 1.0F, new CubeDeformation(0.0F, -0.2F, 0.0F))
+                        .texOffs(34, 30).addBox(-2.5F, -5.05F, -3.6F, 5.0F, 1.0F, 1.0F, new CubeDeformation(-0.1F))
+                        .texOffs(76, 23).addBox(-1.5F, -3.0F, -4.2F, 3.0F, 3.0F, 2.0F, new CubeDeformation(0.0F, -0.4F, -0.2F)),
                 PartPose.offset(0.0F, -11.0F, -0.5F));
         for (boolean left : new boolean[] {false, true}) {
             String side = left ? "left_" : "right_";
@@ -135,16 +135,17 @@ public class GibbonModel extends PartsModel<GibbonEntity> {
             float out = left ? 1.0F : -1.0F;
             // Golden tufts, on a yellow-cheeked gibbon's father.
             head.addOrReplaceChild(side + "cheek", CubeListBuilder.create().mirror(left)
-                            .texOffs(28, 23).addBox(left ? -1.1F : -2.9F, -2.6F, -1.0F, 4.0F, 5.0F, 2.0F, new CubeDeformation(-0.3F, -0.4F, -0.3F)),
+                            .texOffs(14, 23).addBox(left ? -1.1F : -2.9F, -2.6F, -1.0F, 4.0F, 5.0F, 2.0F, new CubeDeformation(-0.3F, -0.4F, -0.3F)),
                     PartPose.offsetAndRotation(2.5F * out, -1.9F, -1.4F, 0.0F, -0.35F * out, -0.1F * out));
         }
         head.addOrReplaceChild("jaw", CubeListBuilder.create()
-                        .texOffs(12, 30).addBox(-1.5F, -0.2F, -1.55F, 3.0F, 1.0F, 2.0F, new CubeDeformation(-0.065F, 0.035F, -0.015F)),
+                        .texOffs(20, 30).addBox(-1.5F, -0.2F, -1.55F, 3.0F, 1.0F, 2.0F, new CubeDeformation(-0.065F, 0.035F, -0.015F)),
                 PartPose.offset(0.0F, -0.8F, -2.6F));
         // A siamang's throat, that blows up like a balloon when it sings.
         head.addOrReplaceChild("sac", CubeListBuilder.create()
-                        .texOffs(14, 23).addBox(-2.0F, -1.0F, -1.8F, 4.0F, 4.0F, 3.0F, new CubeDeformation(0.0F, -0.4F, -0.2F))
-                        .texOffs(118, 23).addBox(-1.5F, -0.5F, -2.1F, 3.0F, 3.0F, 1.0F, new CubeDeformation(0.0F, -0.3F, -0.1F)),
+                        .texOffs(26, 23).addBox(-1.5F, -1.0F, -1.8F, 3.0F, 4.0F, 3.0F, new CubeDeformation(0.0F, -0.4F, -0.3F))
+                        .texOffs(64, 23).addBox(-2.0F, -0.5F, -1.3F, 4.0F, 3.0F, 2.0F, new CubeDeformation(0.0F, -0.4F, 0.0F))
+                        .texOffs(0, 30).addBox(-1.5F, -0.5F, -2.0F, 3.0F, 3.0F, 1.0F, new CubeDeformation(-0.365F, -0.365F, -0.065F)),
                 PartPose.offset(0.0F, 0.6F, -1.9F));
         for (boolean left : new boolean[] {false, true}) {
             String side = left ? "left_" : "right_";
@@ -158,17 +159,17 @@ public class GibbonModel extends PartsModel<GibbonEntity> {
                             .texOffs(12, 13).addBox(-1.5F, 5.4F, -1.5F, 3.0F, 6.0F, 3.0F, new CubeDeformation(-0.45F, 0.0F, -0.4F)),
                     PartPose.offsetAndRotation(0.0F, 10.4F, 0.0F, 0.0F, 0.0F, -0.75F * out));
             PartDefinition hand = forearm.addOrReplaceChild(side + "hand", CubeListBuilder.create().mirror(left)
-                            .texOffs(76, 23).addBox(-1.5F, -0.4F, -1.05F, 3.0F, 3.0F, 2.0F, new CubeDeformation(-0.25F, 0.0F, -0.25F)),
+                            .texOffs(86, 23).addBox(-1.5F, -0.4F, -1.05F, 3.0F, 3.0F, 2.0F, new CubeDeformation(-0.25F, 0.0F, -0.25F)),
                     PartPose.offsetAndRotation(0.0F, 11.2F, 0.0F, -1.0F, 0.0F, 0.0F));
             // Four long fingers bent into a hook, and a thumb out of the way.
             hand.addOrReplaceChild(side + "fingers", CubeListBuilder.create().mirror(left)
                             .texOffs(124, 13).addBox(left ? 0.465F : -1.465F, -0.05F, -0.6F, 1.0F, 3.0F, 1.0F, new CubeDeformation(-0.155F, 0.02F, -0.03F))
                             .texOffs(122, 0).addBox(left ? -0.155F : -0.845F, -0.3F, -0.6F, 1.0F, 4.0F, 1.0F, new CubeDeformation(-0.225F, -0.3F, -0.1F))
                             .texOffs(122, 5).addBox(left ? -0.775F : -0.225F, -0.3F, -0.6F, 1.0F, 4.0F, 1.0F, new CubeDeformation(-0.225F, -0.3F, -0.1F))
-                            .texOffs(8, 30).addBox(left ? -1.395F : 0.395F, -0.05F, -0.6F, 1.0F, 3.0F, 1.0F, new CubeDeformation(-0.225F, -0.05F, -0.1F)),
+                            .texOffs(16, 30).addBox(left ? -1.395F : 0.395F, -0.05F, -0.6F, 1.0F, 3.0F, 1.0F, new CubeDeformation(-0.225F, -0.05F, -0.1F)),
                     PartPose.offsetAndRotation(0.0F, 2.4F, 0.1F, -0.5F, 0.0F, 0.0F));
             hand.addOrReplaceChild(side + "thumb", CubeListBuilder.create().mirror(left)
-                            .texOffs(22, 30).addBox(left ? -0.55F : -0.45F, -0.05F, -0.5F, 1.0F, 2.0F, 1.0F, new CubeDeformation(-0.15F, -0.05F, -0.1F)),
+                            .texOffs(30, 30).addBox(left ? -0.55F : -0.45F, -0.05F, -0.5F, 1.0F, 2.0F, 1.0F, new CubeDeformation(-0.15F, -0.05F, -0.1F)),
                     PartPose.offsetAndRotation(-1.1F * out, 0.6F, -0.2F, 0.0F, 0.0F, 0.6F * out));
         }
         for (boolean left : new boolean[] {false, true}) {
@@ -182,13 +183,13 @@ public class GibbonModel extends PartsModel<GibbonEntity> {
                     PartPose.offsetAndRotation(0.0F, 5.0F, -0.8F, 0.75F, 0.0F, 0.0F));
             PartDefinition foot = shin.addOrReplaceChild(side + "foot", CubeListBuilder.create().mirror(left)
                             .texOffs(108, 13).addBox(-1.5F, -0.35F, -2.8F, 3.0F, 2.0F, 5.0F, new CubeDeformation(-0.2F, -0.35F, -0.2F))
-                            .texOffs(86, 23).addBox(left ? 0.475F : -1.475F, -0.25F, -4.8F, 1.0F, 2.0F, 3.0F, new CubeDeformation(-0.225F, -0.45F, -0.4F))
-                            .texOffs(94, 23).addBox(left ? -0.175F : -0.825F, -0.25F, -4.8F, 1.0F, 2.0F, 3.0F, new CubeDeformation(-0.225F, -0.45F, -0.4F))
-                            .texOffs(102, 23).addBox(left ? -0.825F : -0.175F, -0.25F, -4.8F, 1.0F, 2.0F, 3.0F, new CubeDeformation(-0.225F, -0.45F, -0.4F))
-                            .texOffs(110, 23).addBox(left ? -1.475F : 0.475F, -0.25F, -4.8F, 1.0F, 2.0F, 3.0F, new CubeDeformation(-0.225F, -0.45F, -0.4F)),
+                            .texOffs(96, 23).addBox(left ? 0.475F : -1.475F, -0.25F, -4.8F, 1.0F, 2.0F, 3.0F, new CubeDeformation(-0.225F, -0.45F, -0.4F))
+                            .texOffs(104, 23).addBox(left ? -0.175F : -0.825F, -0.25F, -4.8F, 1.0F, 2.0F, 3.0F, new CubeDeformation(-0.225F, -0.45F, -0.4F))
+                            .texOffs(112, 23).addBox(left ? -0.825F : -0.175F, -0.25F, -4.8F, 1.0F, 2.0F, 3.0F, new CubeDeformation(-0.225F, -0.45F, -0.4F))
+                            .texOffs(120, 23).addBox(left ? -1.475F : 0.475F, -0.25F, -4.8F, 1.0F, 2.0F, 3.0F, new CubeDeformation(-0.225F, -0.45F, -0.4F)),
                     PartPose.offsetAndRotation(0.0F, 5.2F, 0.2F, -0.3F, -0.18F * out, 0.0F));
             foot.addOrReplaceChild(side + "toe", CubeListBuilder.create().mirror(left)
-                            .texOffs(0, 30).addBox(left ? -0.6F : -0.4F, -0.25F, -2.5F, 1.0F, 1.0F, 3.0F, new CubeDeformation(-0.1F, -0.05F, -0.2F)),
+                            .texOffs(8, 30).addBox(left ? -0.6F : -0.4F, -0.25F, -2.5F, 1.0F, 1.0F, 3.0F, new CubeDeformation(-0.1F, -0.05F, -0.2F)),
                     PartPose.offsetAndRotation(-1.1F * out, 0.5F, -1.0F, 0.0F, 0.75F * out, 0.0F));
         }
         return LayerDefinition.create(mesh, 128, 64);

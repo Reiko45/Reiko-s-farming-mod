@@ -205,6 +205,7 @@ public final class AsianForestTests {
         boolean[] hung = new boolean[1];
         double[] far = new double[1];
         helper.onEachTick(() -> {
+            helper.assertFalse(gibbon.isInWall(), "it swings clear of the trunks: " + yard.doing(gibbon));
             if (gibbon.isHanging()) {
                 hung[0] |= yard.height(gibbon) > 2.0;
                 far[0] = Math.max(far[0], gibbon.position().subtract(start).horizontalDistance());
@@ -216,7 +217,7 @@ public final class AsianForestTests {
                 .thenWaitUntil(() -> helper.assertTrue(!gibbon.isHanging() && gibbon.onGround(), "and down again in the end: " + yard.doing(gibbon)))
                 .thenExecute(() -> {
                     helper.assertTrue(hung[0], "its feet were well clear of the ground");
-                    helper.assertTrue(!gibbon.isNoGravity() && gibbon.getHealth() == gibbon.getMaxHealth(), "it lands on its feet");
+                    helper.assertTrue(!gibbon.isNoGravity() && gibbon.getHealth() == gibbon.getMaxHealth(), "it lands on its feet: " + gibbon.getHealth() + (gibbon.isNoGravity() ? " and afloat, " : ", ") + gibbon.getLastDamageSource());
                     yard.clear();
                 })
                 .thenSucceed();
@@ -355,6 +356,7 @@ public final class AsianForestTests {
         pool(yard, Blocks.SAND, false);
         GharialEntity gharial = yard.put(AsianForests.GHARIAL, new BlockPos(10, 1, 12));
         gharial.setNextMeal(0L);
+        gharial.setBasking(0); // it has just been out in the sun, and won't go again for a while
         Mob fish = yard.still(EntityType.SALMON, new BlockPos(14, 1, 12));
         Mob cow = yard.still(EntityType.COW, new BlockPos(12, 2, 8));
         helper.succeedWhen(() -> {
@@ -430,7 +432,7 @@ public final class AsianForestTests {
                 .thenWaitUntil(() -> helper.assertTrue(monkey.isSoaking() && monkey.isInWater(), "it should get in: " + yard.doing(monkey)))
                 .thenExecute(() -> helper.assertFalse(monkey.isSnowy(), "that's the snow off its fur"))
                 .thenWaitUntil(() -> helper.assertTrue(monkey.isTrusting(), "whoever sits quietly beside it is a friend: " + monkey.bathers().size()))
-                .thenWaitUntil(() -> helper.assertTrue(monkey.soaks() == 1 && !monkey.isSoaking(), "and in the end it gets out"))
+                .thenWaitUntil(() -> helper.assertTrue(monkey.soaks() == 1 && !monkey.isSoaking(), "and in the end it gets out: " + monkey.soaks() + " baths, " + yard.doing(monkey)))
                 .thenExecute(() -> {
                     helper.assertTrue(monkey.isAlive() && monkey.getHealth() == monkey.getMaxHealth() && monkey.hasSoakedWithin(100L), "none the worse for it");
                     settings.back();

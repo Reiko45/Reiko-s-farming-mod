@@ -74,6 +74,8 @@ public class GiantOtterEntity extends HerdAnimal {
     public static final float BITE = 3.0F;
     /** How long the screaming goes on, in ticks. */
     private static final int MOB_TIME = 240;
+    /** How long they leave something alone that they've bitten, for it to get out of the water, in ticks. */
+    private static final int LEAVE_TIME = 300;
     /** How far off it sees somebody it trusts swimming, and how near it keeps to them. */
     public static final double ESCORT_RANGE = 24.0;
     private static final double ESCORT_CLOSE = 3.5;
@@ -288,9 +290,17 @@ public class GiantOtterEntity extends HerdAnimal {
     @Nullable
     public LivingEntity findIntruder() {
         return level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(MOB_RANGE, 6.0, MOB_RANGE),
-                        one -> one.isAlive() && one.getType().is(SouthWilds.GIANT_OTTERS_MOB) && one.isInWater() && !one.isBaby()
-                                && !(one instanceof SafariAnimal animal && (animal.isFleeing() || animal.isSeenOff())))
+                        one -> one.isAlive() && one.getType().is(SouthWilds.GIANT_OTTERS_MOB) && one.isInWater() && !one.isBaby() && !isLeaving(one))
                 .stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
+    }
+
+    /** Whether it's on its way out already, after the last time. */
+    private static boolean isLeaving(LivingEntity one) {
+        if (one instanceof SafariAnimal animal) {
+            return animal.isFleeing() || animal.isSeenOff();
+        }
+        long scared = Herding.lastScared(one);
+        return scared != Long.MIN_VALUE && one.level().getGameTime() - scared < LEAVE_TIME;
     }
 
     /** The whole family goes for {@code one}. */

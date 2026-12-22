@@ -62,7 +62,7 @@ public class GiantOtterModel extends PartsModel<GiantOtterEntity> {
                 .move("leg", 0.0F, 3.4F, -1.4F, 0.35F, 0.0F, 0.0F);
         this.perch = new Posture(this).move("body", 0.0F, -1.825F, 1.385F, -0.5F, 0.0F, 0.0F)
                 .move("arm", 0.0F, -5.328F, 1.667F, 0.05F, 0.0F, 0.0F).turn("neck", 0.2F, 0.0F, 0.0F).turn("head", 0.3F, 0.0F, 0.0F)
-                .move("leg", 0.0F, -0.2F, 0.0F, -0.5F, 0.0F, 0.0F).turn("tail", 0.42F, 0.0F, 0.0F);
+                .move("leg", 0.0F, 0.3F, 0.0F, -0.5F, 0.0F, 0.0F).turn("foot", 0.5F, 0.0F, 0.0F).turn("tail", 0.42F, 0.0F, 0.0F);
         this.eat = new Posture(this).turn("neck", 0.35F, 0.0F, 0.0F).turn("head", 0.35F, 0.0F, 0.0F).turn("arm", -0.85F, 0.0F, -0.35F);
         this.graze = new Posture(this).turn("neck", 0.45F, 0.0F, 0.0F).turn("head", 0.25F, 0.0F, 0.0F);
     }
@@ -82,16 +82,18 @@ public class GiantOtterModel extends PartsModel<GiantOtterEntity> {
                 PartPose.offset(0.0F, -0.5F, -9.6F));
         PartDefinition head = neck.addOrReplaceChild("head", CubeListBuilder.create()
                         .texOffs(30, 20).addBox(-4.0F, -2.7F, -3.6F, 8.0F, 5.0F, 7.0F, new CubeDeformation(-0.4F, -0.2F, -0.4F))
+                        .texOffs(120, 20).addBox(-3.55F, -2.6F, -3.7F, 2.0F, 2.0F, 1.0F, new CubeDeformation(-0.35F, -0.35F, -0.1F))
+                        .texOffs(120, 23).addBox(1.55F, -2.6F, -3.7F, 2.0F, 2.0F, 1.0F, new CubeDeformation(-0.35F, -0.35F, -0.1F))
                         .texOffs(0, 45).addBox(-3.0F, -3.05F, -2.3F, 6.0F, 1.0F, 5.0F, new CubeDeformation(-0.2F, -0.05F, -0.1F))
                         .texOffs(110, 34).addBox(-2.5F, -1.3F, -5.8F, 5.0F, 3.0F, 3.0F, new CubeDeformation(-0.1F, -0.1F, 0.0F))
-                        .texOffs(50, 45).addBox(-1.5F, -1.85F, -6.6F, 3.0F, 2.0F, 2.0F, new CubeDeformation(-0.2F, -0.35F, -0.4F)),
+                        .texOffs(106, 30).addBox(-1.0F, -1.5F, -6.15F, 2.0F, 1.0F, 1.0F, new CubeDeformation(-0.05F, 0.0F, 0.0F)),
                 PartPose.offset(0.0F, -0.6F, -5.4F));
         for (boolean left : new boolean[] {false, true}) {
             String side = left ? "left_" : "right_";
             float out = left ? 1.0F : -1.0F;
             head.addOrReplaceChild(side + "ear", CubeListBuilder.create().mirror(left)
-                            .texOffs(120, 20).addBox(left ? -0.8F : -1.2F, -1.2F, -0.5F, 2.0F, 2.0F, 1.0F, new CubeDeformation(-0.2F, -0.2F, -0.1F)),
-                    PartPose.offsetAndRotation(3.3F * out, -1.6F, 0.8F, 0.0F, -0.5F * out, 0.4F * out));
+                            .texOffs(120, 26).addBox(left ? -0.85F : -1.15F, -1.1F, -0.4F, 2.0F, 2.0F, 1.0F, new CubeDeformation(-0.15F, -0.1F, 0.0F)),
+                    PartPose.offsetAndRotation(3.3F * out, -1.8F, 0.6F, 0.0F, -0.35F * out, 0.25F * out));
         }
         for (boolean left : new boolean[] {false, true}) {
             String side = left ? "left_" : "right_";
@@ -124,10 +126,10 @@ public class GiantOtterModel extends PartsModel<GiantOtterEntity> {
                     PartPose.offset(3.4F * out, 18.8F, -7.0F));
             arm.addOrReplaceChild(side + "hand", CubeListBuilder.create().mirror(left)
                             .texOffs(90, 34).addBox(-2.5F, -0.4F, -3.4F, 5.0F, 2.0F, 5.0F, new CubeDeformation(-0.4F, -0.4F, -0.2F))
-                            .texOffs(120, 23).addBox(left ? 1.15F : -2.15F, 0.25F, -4.4F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F))
-                            .texOffs(120, 26).addBox(left ? 0.05F : -1.05F, 0.25F, -4.4F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F))
-                            .texOffs(28, 42).addBox(left ? -1.05F : 0.05F, 0.25F, -4.4F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F))
-                            .texOffs(34, 42).addBox(left ? -2.15F : 1.15F, 0.25F, -4.4F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F)),
+                            .texOffs(28, 42).addBox(left ? 1.15F : -2.15F, 0.25F, -4.4F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F))
+                            .texOffs(34, 42).addBox(left ? 0.05F : -1.05F, 0.25F, -4.4F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F))
+                            .texOffs(40, 42).addBox(left ? -1.05F : 0.05F, 0.25F, -4.4F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F))
+                            .texOffs(46, 42).addBox(left ? -2.15F : 1.15F, 0.25F, -4.4F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F)),
                     PartPose.offsetAndRotation(0.0F, 4.0F, 0.0F, 0.0F, -0.2F * out, 0.0F));
         }
         for (boolean left : new boolean[] {false, true}) {
@@ -138,10 +140,10 @@ public class GiantOtterModel extends PartsModel<GiantOtterEntity> {
                     PartPose.offset(3.4F * out, 18.6F, 7.4F));
             leg.addOrReplaceChild(side + "foot", CubeListBuilder.create().mirror(left)
                             .texOffs(50, 34).addBox(-2.5F, -0.4F, -4.0F, 5.0F, 2.0F, 6.0F, new CubeDeformation(-0.2F, -0.4F, -0.2F))
-                            .texOffs(40, 42).addBox(left ? 1.35F : -2.35F, 0.25F, -5.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F))
-                            .texOffs(46, 42).addBox(left ? 0.15F : -1.15F, 0.25F, -5.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F))
-                            .texOffs(52, 42).addBox(left ? -1.15F : 0.15F, 0.25F, -5.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F))
-                            .texOffs(58, 42).addBox(left ? -2.35F : 1.35F, 0.25F, -5.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F)),
+                            .texOffs(52, 42).addBox(left ? 1.35F : -2.35F, 0.25F, -5.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F))
+                            .texOffs(58, 42).addBox(left ? 0.15F : -1.15F, 0.25F, -5.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F))
+                            .texOffs(64, 42).addBox(left ? -1.15F : 0.15F, 0.25F, -5.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F))
+                            .texOffs(70, 42).addBox(left ? -2.35F : 1.35F, 0.25F, -5.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.4F)),
                     PartPose.offsetAndRotation(0.0F, 4.2F, 0.0F, 0.0F, -0.2F * out, 0.0F));
         }
         return LayerDefinition.create(mesh, 128, 128);
@@ -184,6 +186,12 @@ public class GiantOtterModel extends PartsModel<GiantOtterEntity> {
             tail.xRot += 0.12F + Mth.sin(stride + 1.0F) * 0.1F * moving;
             tail.yRot = Mth.sin(age * 0.07F) * 0.06F;
             tailMiddle.yRot = Mth.sin(age * 0.07F - 0.8F) * 0.08F;
+        }
+        if (!wet) {
+            // On land it carries its head high, with its throat for all to see.
+            float high = (1.0F - otter.getHeadDown(partialTick)) * (1.0F - eating) * (1.0F - up);
+            neck.xRot -= 0.38F * high;
+            head.xRot += 0.3F * high;
         }
         graze.apply(otter.getHeadDown(partialTick) * (1.0F - eating) * (1.0F - up));
         // Up out of the water like a periscope, or up on its haunches on the bank.

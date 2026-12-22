@@ -10,10 +10,12 @@ import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -201,7 +203,25 @@ public final class SouthWilds {
         var ground = level.getBlockState(pos.below());
         return (ground.is(BlockTags.DIRT) || ground.is(BlockTags.SAND) || ground.is(BlockTags.TERRACOTTA))
                 && (MobSpawnType.ignoresLightRequirements(spawnType) || level.getRawBrightness(pos, 0) > 8)
-                && (type != GIANT_OTTER.get() || MobSpawnType.isSpawner(spawnType) || Plains.isByWater(level, pos));
+                && (type != GIANT_OTTER.get() || MobSpawnType.isSpawner(spawnType) || Plains.isByWater(level, pos) && isByJungle(level, pos));
+    }
+
+    /** Whether {@code pos} is in a jungle or a mangrove swamp, or on a river that runs along one. */
+    private static boolean isByJungle(LevelAccessor level, BlockPos pos) {
+        if (!level.getBiome(pos).is(BiomeTags.IS_RIVER)) {
+            return true;
+        }
+        for (int away = 24; away <= 72; away += 24) {
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                for (BlockPos at : List.of(pos.relative(direction, away), pos.relative(direction, away).relative(direction.getClockWise(), away))) {
+                    var biome = level.getBiome(at);
+                    if (biome.is(GIANT_OTTERS_SPAWN_IN) && !biome.is(BiomeTags.IS_RIVER)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     /** Called from {@link ModRegistries#register}, so the entries above are added in time. */

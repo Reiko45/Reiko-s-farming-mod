@@ -97,7 +97,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
  */
 final class ForestWildsData extends RecipeProvider {
     /** A hot spring turns up in about one chunk in this many of the snow, less wherever the ground isn't level enough. */
-    private static final int HOT_SPRING_RARITY = 50;
+    private static final int HOT_SPRING_RARITY = 16;
 
     private static final ResourceKey<ConfiguredFeature<?, ?>> HOT_SPRING = ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("hot_spring"));
     private static final ResourceKey<PlacedFeature> HOT_SPRING_PLACED = ResourceKey.create(Registries.PLACED_FEATURE, ReikosFarming.id("hot_spring"));
@@ -247,7 +247,7 @@ final class ForestWildsData extends RecipeProvider {
         tag.apply(SouthWilds.COATIS_SPAWN_IN).addTag(BiomeTags.IS_JUNGLE).add(Biomes.WOODED_BADLANDS);
         tag.apply(SouthWilds.PECCARIES_SPAWN_IN).addTag(BiomeTags.IS_JUNGLE).add(Biomes.DESERT, Biomes.BADLANDS, Biomes.WOODED_BADLANDS);
         tag.apply(SouthWilds.MARAS_SPAWN_IN).add(Biomes.PLAINS, Biomes.WINDSWEPT_SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_HILLS);
-        tag.apply(SouthWilds.GIANT_OTTERS_SPAWN_IN).addTag(BiomeTags.IS_JUNGLE).add(Biomes.MANGROVE_SWAMP);
+        tag.apply(SouthWilds.GIANT_OTTERS_SPAWN_IN).addTag(BiomeTags.IS_JUNGLE).add(Biomes.MANGROVE_SWAMP, Biomes.RIVER);
     }
 
     // --- Loot and values
@@ -310,12 +310,12 @@ final class ForestWildsData extends RecipeProvider {
                 HolderSet.direct(placed.getOrThrow(HOT_SPRING_PLACED)), GenerationStep.Decoration.LAKES));
         SafariData.spawns(context, biomes, "gibbon_spawns", AsianForests.GIBBONS_SPAWN_IN, AsianForests.GIBBON.get(), 7, 2, 4);
         SafariData.spawns(context, biomes, "sun_bear_spawns", AsianForests.SUN_BEARS_SPAWN_IN, AsianForests.SUN_BEAR.get(), 4, 1, 1);
-        SafariData.spawns(context, biomes, "gharial_spawns", AsianForests.GHARIALS_SPAWN_IN, AsianForests.GHARIAL.get(), 4, 1, 3);
+        SafariData.spawns(context, biomes, "gharial_spawns", AsianForests.GHARIALS_SPAWN_IN, AsianForests.GHARIAL.get(), 9, 1, 3);
         SafariData.spawns(context, biomes, "snow_monkey_spawns", AsianForests.SNOW_MONKEYS_SPAWN_IN, AsianForests.SNOW_MONKEY.get(), 6, 4, 6);
         SafariData.spawns(context, biomes, "coati_spawns", SouthWilds.COATIS_SPAWN_IN, SouthWilds.COATI.get(), 6, 3, 6);
         SafariData.spawns(context, biomes, "peccary_spawns", SouthWilds.PECCARIES_SPAWN_IN, SouthWilds.PECCARY.get(), 5, 4, 6);
         SafariData.spawns(context, biomes, "mara_spawns", SouthWilds.MARAS_SPAWN_IN, SouthWilds.MARA.get(), 4, 2, 4);
-        SafariData.spawns(context, biomes, "giant_otter_spawns", SouthWilds.GIANT_OTTERS_SPAWN_IN, SouthWilds.GIANT_OTTER.get(), 5, 3, 5);
+        SafariData.spawns(context, biomes, "giant_otter_spawns", SouthWilds.GIANT_OTTERS_SPAWN_IN, SouthWilds.GIANT_OTTER.get(), 6, 3, 5);
     }
 
     // --- Models

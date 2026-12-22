@@ -204,7 +204,10 @@ public class PeccaryEntity extends HerdAnimal implements Wallower {
             return null;
         }
         SafariAnimal seen = super.seesHunter();
-        if (seen == null || isBaby()) {
+        if (seen == null || seen.isFleeing()) {
+            return null; // one that's running itself is nothing to worry about
+        }
+        if (isBaby()) {
             return seen;
         }
         List<PeccaryEntity> standers = standers();

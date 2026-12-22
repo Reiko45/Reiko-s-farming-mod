@@ -486,7 +486,7 @@ public class SnowMonkeyEntity extends PrimateEntity {
             if (soaked % SHARE_TIME == 0 && !isTrusting() && !bathers().isEmpty() && random.nextDouble() < Apes.trustChance()) {
                 winOver();
             }
-            if (soaked >= SOAK_TIME) {
+            if (soaked == SOAK_TIME) {
                 soakedAt = level.getGameTime();
                 soaks++;
             }

@@ -204,8 +204,10 @@ public class GibbonEntity extends PrimateEntity {
 
     /** Whether there's nothing in its way from {@code from} to {@code to}. */
     private boolean isClear(Vec3 from, Vec3 to) {
-        for (double part : new double[] {0.25, 0.5, 0.75, 1.0}) {
-            AABB box = getDimensions(getPose()).makeBoundingBox(along(from, to, part)).deflate(0.04);
+        // The steps are so short, and the box so much wider than it is, that it can't clip the corner of a trunk between two of them.
+        int steps = Math.max(1, Mth.ceil(from.distanceTo(to) / 0.25));
+        for (int step = 1; step <= steps; step++) {
+            AABB box = getDimensions(getPose()).makeBoundingBox(along(from, to, step / (double) steps)).inflate(0.1, -0.04, 0.1);
             if (!level().noBlockCollision(this, box)) {
                 return false;
             }

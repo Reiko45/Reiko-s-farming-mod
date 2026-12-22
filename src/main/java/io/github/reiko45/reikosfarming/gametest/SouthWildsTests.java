@@ -228,7 +228,8 @@ public final class SouthWildsTests {
         helper.onEachTick(() -> clacked[0] |= herd.stream().allMatch(PeccaryEntity::isClacking));
         helper.succeedWhen(() -> {
             helper.assertTrue(clacked[0], "bristles up and tusks going, every one: " + yard.doing(herd.getFirst()));
-            helper.assertTrue(jaguar.isFleeing() && herd.stream().allMatch(one -> one.stands() == 1), "till it's the jaguar that runs");
+            helper.assertTrue(jaguar.isFleeing() && herd.stream().allMatch(one -> one.stands() == 1), "till it's the jaguar that runs: "
+                    + (jaguar.isFleeing() ? "it does, " : "it stays, ") + herd.stream().map(one -> one.stands() + " " + yard.doing(one)).toList());
             helper.assertTrue(herd.stream().allMatch(one -> one.getHealth() == one.getMaxHealth()) && jaguar.getHealth() == jaguar.getMaxHealth(), "and nobody's hurt");
             yard.clear();
         });
@@ -398,7 +399,8 @@ public final class SouthWildsTests {
                         "three go for it together: " + PlainsYard.doing(helper, family.getFirst())))
                 .thenExecute(() -> {
                     helper.assertTrue(!drowned.isAlive() || drowned.getHealth() < drowned.getMaxHealth(), "with their teeth");
-                    helper.assertTrue(family.stream().allMatch(one -> one.isAlive() && one.intruder() == null), "and that's that");
+                    helper.assertTrue(family.stream().allMatch(one -> one.isAlive() && one.intruder() == null), "and that's that: " + drowned.getHealth() + " "
+                            + family.stream().map(one -> one.seenOff() + " " + one.getHealth() + " " + one.intruder()).toList());
                     tank.empty();
                 })
                 .thenSucceed();

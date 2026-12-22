@@ -46,6 +46,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForgeMod;
 
 /**
  * A Nile crocodile: longer and narrower in the snout than the alligator of the swamps, and a good deal worse-tempered.
@@ -119,6 +120,8 @@ public class CrocodileEntity extends SafariAnimal implements Basker {
                 .add(Attributes.MAX_HEALTH, 40.0)
                 .add(Attributes.ARMOR, 6.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.2)
+                .add(Attributes.WATER_MOVEMENT_EFFICIENCY, 1.0) // or it'd hang there in deep water, hardly moving
+                .add(NeoForgeMod.SWIM_SPEED, 1.7)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.7)
                 .add(Attributes.ATTACK_DAMAGE, 6.0)
                 .add(Attributes.STEP_HEIGHT, 1.0)
