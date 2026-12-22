@@ -263,6 +263,14 @@ src/main/java/io/github/reiko45/reikosfarming/
                               CoyoteEntity.java, BobcatEntity.java), and the llamas, donkeys and mules that stand guard
                               (GuardLivestockGoal.java; client/CoyoteModel.java, BobcatModel.java,
                               PredatorRenderer.java)
+  savanna/                    elephants, giraffes, zebras and rhinos (SafariAnimal.java and HerdAnimal.java are what they
+                              share: warnings, trust, taking fright, keeping with the herd), their twice-daily drink
+                              (WateringHoles.java, DrinkGoal.java) and the watering holes in the world
+                              (WateringHoleFeature.java; client/SavannaClient.java, SafariModel.java, ElephantModel.java,
+                              GiraffeModel.java, ZebraModel.java, RhinoModel.java)
+  bigcat/                     lions, tigers, leopards and cougars: stalking, pouncing, sharing a kill and sleeping it off
+                              (BigCatEntity.java), and the Scent Post (ScentPostBlock.java, AvoidScentGoal.java;
+                              client/BigCatModel.java)
   squirrel/                   squirrels that bury nuts and forget them (SquirrelEntity.java), the nut caches that come up
                               as saplings (NutCaches.java), acorns and the Squirrel Feeder (client/SquirrelModel.java,
                               SquirrelRenderer.java)
@@ -4085,6 +4093,62 @@ Hunters in the dark, and a real job for the llama in the sheep pen.
   isn't crouching makes one run and lie low for half a minute.
 - A bobcat goes into a Live Trap baited with raw chicken or rabbit (`reikosfarming:bobcat_bait`), to be
   carried off. Coyotes are too wary for traps. Neither can be tamed, and neither drops anything.
+
+### Savanna herds and watering holes
+
+Elephants, giraffes, zebras and rhinos, and the pools they all come down to at dusk.
+
+- They live on the savanna and the savanna plateau (`reikosfarming:spawns_elephants`, `spawns_giraffes`,
+  `spawns_zebras`, `spawns_rhinos`), each in herds that share a coat: grey or dusty red elephants;
+  reticulated, Masai and Nubian giraffes; plains, Grevy's and mountain zebras; white and black rhinos. A wild
+  herd with a male in it now and then has a calf, up to eight (`wildHerdBirthChance`, 0.1).
+- **Watering holes** (`reikosfarming:watering_hole`, in `reikosfarming:has_watering_holes`): shallow pools
+  with muddy edges, trodden ground and trails. Twice a day, round dawn and from sunset, every animal walks to
+  the water it knows, or the nearest within `wateringHoleRadius` (32), and drinks; the cats too. Any fresh
+  water under the open sky with a bank it can stand on will do. Between drinks they keep to the country
+  round it.
+- **Elephants** drink and fill their trunks: three trunkfuls that put out fires, and once one trusts you,
+  water your dry farmland. Wild ones smell out melons, pumpkins, sugar cane and ripe corn
+  (`reikosfarming:elephant_treats`) within `elephantRaidRadius` (16) blocks and eat three a day. A fence
+  stops them, and so does a beehive, bee nest or Apiary within 8 blocks of the crop (`elephantRaids`,
+  mobGriefing).
+- **Giraffes** browse high leaves (which stay on the tree, and drop what leaves drop) and splay their legs to
+  drink. They see a big cat 32 blocks off, even a creeping one, and snort: the herds near run, and the cat
+  gives up the hunt. One that trusts you makes the coyotes, bobcats and foxes it sees glow.
+- **Zebras** bolt together. Five or more on the run dazzle: half of a cat's pounces miss. They kick.
+- **Rhinos** charge dead straight and well past where you were, so step aside. Many carry an oxpecker, which sees
+  anyone who isn't crouching 12 blocks off and puts the rhino on its guard. At midday they wallow in mud
+  (`reikosfarming:rhino_wallows`).
+- **People.** Within 6 blocks of an elephant or 5 of a rhino, more with a calf by, it turns and warns you for
+  three seconds, and then it charges (`elephantsAndRhinosCharge`). A Bear Bell halves that, and Bear Spray
+  turns them. Giraffes and zebras just keep away. Food by hand (`reikosfarming:elephant_food` and so on)
+  wins one over one time in five (`safariTrustChance`): then it doesn't mind you, takes a lead, breeds and
+  isn't hunted. None of them drop anything.
+
+### Big cats and the Scent Post
+
+- **Where.** Lions in prides on the savannas (`reikosfarming:spawns_lions`), tigers alone in the jungles
+  (`spawns_tigers`; one in a hundred white), leopards in the jungles and on the high savannas
+  (`spawns_leopards`; mostly black panthers in `black_panther_country`), cougars in the windswept hills, taiga
+  and badlands (`spawns_cougars`).
+- By day they sleep: a leopard up a tree on a bough, a tiger in a shallow pool if there is one, the others in
+  the shade. Walk up to one without crouching and it wakes. Lions roar at dusk and before dawn, and the
+  pride answers; cougars scream in the night.
+- **Hunting.** From late afternoon till morning a grown cat that hasn't eaten for `bigCatHuntDays` (2) looks
+  within `bigCatHuntRadius` (24) blocks for `reikosfarming:big_cat_prey` (zebras, deer, pronghorn, wild boar,
+  rabbits, capybaras, peafowl; lions and tigers `big_cat_large_prey` too, elk and moose), creeps up, runs it
+  down and pounces. A pride hunts together and shares the kill. Kinds with fewer than
+  `bigCatsSpareHerdsUnder` (3) about are spared, and so is anything named, owned, led or won over, and any
+  farm animal unless `bigCatsHuntLivestock` is on. `bigCatsHunt` turns hunting off.
+- **People.** A lion or tiger with you within 7 blocks (10 or 11 of a cub) growls for three seconds before it
+  comes at you, and leaves off after two blows; back away and it won't (`bigCatsAttack`). Leopards and
+  cougars slip off before you're near. They all move off from a Bear Bell, and run from Bear Spray. A well-fed
+  pair may have cubs (`bigCatCubChance`, 0.15). They can't be tamed, and drop nothing.
+- **Scent Post.** A cat that has eaten leaves **Big Cat Dung**, which composts. String, dung and a fence post
+  make a Scent Post: deer, elk, moose, rabbits, boar, foxes, raccoons, skunks, opossums, badgers, prairie
+  dogs, porcupines, coyotes and bobcats (`reikosfarming:scent_post_deters`) won't stay within
+  `scentPostRadius` (12) blocks. It fades over `scentPostDays` (8), and more dung freshens it. Your own animals
+  don't mind it.
 
 ### Squirrels and the Squirrel Feeder
 

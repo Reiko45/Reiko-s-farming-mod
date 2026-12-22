@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T03:52:12.659719816	Recipes
+// 1.21.1	2026-12-22T04:33:46.198225374	Recipes
 3be8ecd94c0e94e8ac149452f0dd867b67873ec0 data/reikosfarming/advancement/recipes/building_blocks/beaver_dam.json
 f1e0270b52131c83595c100284cc62bfd58871b3 data/reikosfarming/advancement/recipes/building_blocks/black_wool_from_black_bison_wool.json
 bfba0e6336f8aba453abdb63788a15a1436c82bc data/reikosfarming/advancement/recipes/building_blocks/black_wool_from_black_camel_hair.json
@@ -361,6 +361,7 @@ b4d0885397305c8e80884dd3635745c2fe25ad8c data/reikosfarming/advancement/recipes/
 89036dbd59f0594d2830986cedfb33331c165836 data/reikosfarming/advancement/recipes/decorations/sandwich_board.json
 6ba8bb91c3ad3ce6be9d4dfba3045b67ef8aa9fc data/reikosfarming/advancement/recipes/decorations/sap_boiler.json
 659f07a18a8884ef899fc5f6d6d3c14d11ad19e9 data/reikosfarming/advancement/recipes/decorations/scarecrow.json
+598fc72439149abd552bdb6d051b1868bb996968 data/reikosfarming/advancement/recipes/decorations/scent_post.json
 f425d0e792bdf867c607b98a1a1ff6be431faf47 data/reikosfarming/advancement/recipes/decorations/seahorse_hotel.json
 962c2af4895ff7feb4f60b3a008e254408d9341f data/reikosfarming/advancement/recipes/decorations/seal_raft.json
 9777f225b85827c2c96582fb2b4aa33eaf2f1b27 data/reikosfarming/advancement/recipes/decorations/seed_cleaner.json
@@ -2538,6 +2539,7 @@ e246e3506987f5f1791552dbc35410d5f164b0ba data/reikosfarming/recipe/saffron_rice.
 cccae2e65565bc4461cd6397367331d6f973c0a0 data/reikosfarming/recipe/sashimi.json
 762d9dedd0b8b74cfe58730e3870943528f1b527 data/reikosfarming/recipe/scarecrow.json
 8393c26b704856011ffc7d14a40bb6e6bc48be84 data/reikosfarming/recipe/scarf.json
+c03212d26b6351fefe04c612dc001528e42319f6 data/reikosfarming/recipe/scent_post.json
 39bfbd4c72677f2466adc839a2d9f96d9782042b data/reikosfarming/recipe/seahorse_hotel.json
 7bdac64c0646ca08b91939038e3b0e4321f739f9 data/reikosfarming/recipe/seal_raft.json
 ce5469e495a38a0f82bd5326a3b53c39b1241779 data/reikosfarming/recipe/seasoning.json

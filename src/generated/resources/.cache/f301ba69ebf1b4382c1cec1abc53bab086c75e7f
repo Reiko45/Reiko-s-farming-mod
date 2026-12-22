@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T03:52:12.643347741	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-22T04:33:46.18506344	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -501,6 +501,7 @@ a4be508d647a647fe54236588bf699b6b89b7208 data/reikosfarming/tags/item/duck_food.
 f51acdc0b16f0b85ef0a9f43a3291c05d2059347 data/reikosfarming/tags/item/egg_basket_eggs.json
 f51acdc0b16f0b85ef0a9f43a3291c05d2059347 data/reikosfarming/tags/item/eggs_go_off.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/item/eggs_never_go_off.json
+e1bdeb449df5d12c5d33082313de039d94832cfb data/reikosfarming/tags/item/elephant_food.json
 0ac46efba83c2301c8b526c53968bb55396eb5c5 data/reikosfarming/tags/item/elk_food.json
 1df2b714140d871e368e251c04882b830d417ccd data/reikosfarming/tags/item/farm_dog_food.json
 2334dc5ac2923587480e8b82477d7b188cfb8e47 data/reikosfarming/tags/item/felt.json
@@ -534,6 +535,7 @@ cf880f37b1d97565d8436d0ddd1fe4fb466b3bb6 data/reikosfarming/tags/item/fruit_wine
 9d6528af4d7103cd37ff734d9caacf737c767114 data/reikosfarming/tags/item/gin_herbs.json
 c4ebbe610b9c03df3a299cce8a6e8de88fdae7d8 data/reikosfarming/tags/item/gingerbread_spices.json
 982b90eb2b2710df3bf7ba9dc4e42d0f4efdb9be data/reikosfarming/tags/item/gingerbread_syrups.json
+618a4fbb121013ba991f80fde488c934d908d044 data/reikosfarming/tags/item/giraffe_food.json
 1aba681f1c330722a2748cedc5e20693a18fabd4 data/reikosfarming/tags/item/goat_milk.json
 7c9259fa257aef96c7b36565cb7eb14f38c5ec8c data/reikosfarming/tags/item/goes_stale.json
 5485133b6589b40f1904509cbb0a3dd8fa088d20 data/reikosfarming/tags/item/goose_food.json
@@ -685,6 +687,7 @@ b6ee65c1514b32c0a5bf228e9d0684332fe8f229 data/reikosfarming/tags/item/ration_gra
 c7fccf5ea72d20bf26667f3e11ec016c2a476956 data/reikosfarming/tags/item/reindeer_milk.json
 fed7155e84da3897e3af699b800171dc380b3668 data/reikosfarming/tags/item/reindeer_treats.json
 417f2a620232cfbf2b9c12a705132b94333418fe data/reikosfarming/tags/item/release_pen_eggs.json
+a9e6b98961bbbe994f690e5c2cf910054dbd0cbb data/reikosfarming/tags/item/rhino_food.json
 b842dd836b53c45ea2c5ed0120cd7bffac47f8b3 data/reikosfarming/tags/item/roastable_agave.json
 aa729c3f079ed78a31ce3d4c97856488354fa7bb data/reikosfarming/tags/item/roastable_cocoa.json
 a3a11e6cd7b21ab92c87c065611029752625575f data/reikosfarming/tags/item/roasted_cocoa.json
@@ -787,3 +790,4 @@ a9df6507508f90c7bae41146a06e0b6393f51f6f data/reikosfarming/tags/item/yak_food.j
 fb1a4542ad1541412112f0c66e690105d92431cb data/reikosfarming/tags/item/yak_salt_licks.json
 d9305f28475f52647a5836b4ebea187c23280e24 data/reikosfarming/tags/item/yarn.json
 6e235a53b9408b315efaa95f1c923d4056022184 data/reikosfarming/tags/item/yeasts.json
+875c84fdd68b81ccf2d383a645a6c476b56ec6f4 data/reikosfarming/tags/item/zebra_food.json

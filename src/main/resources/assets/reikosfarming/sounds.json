@@ -1766,5 +1766,209 @@
       "reikosfarming:entity/shorebird/hurt1",
       "reikosfarming:entity/shorebird/hurt2"
     ]
+  },
+  "entity.elephant.rumble": {
+    "subtitle": "subtitles.reikosfarming.entity.elephant.rumble",
+    "sounds": [
+      "reikosfarming:entity/elephant/rumble1",
+      "reikosfarming:entity/elephant/rumble2"
+    ]
+  },
+  "entity.elephant.trumpet": {
+    "subtitle": "subtitles.reikosfarming.entity.elephant.trumpet",
+    "sounds": [
+      "reikosfarming:entity/elephant/trumpet1",
+      "reikosfarming:entity/elephant/trumpet2"
+    ]
+  },
+  "entity.elephant.spray": {
+    "subtitle": "subtitles.reikosfarming.entity.elephant.spray",
+    "sounds": [
+      "reikosfarming:entity/elephant/spray"
+    ]
+  },
+  "entity.elephant.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.elephant.hurt",
+    "sounds": [
+      "reikosfarming:entity/elephant/hurt1",
+      "reikosfarming:entity/elephant/hurt2"
+    ]
+  },
+  "entity.elephant.death": {
+    "subtitle": "subtitles.reikosfarming.entity.elephant.death",
+    "sounds": [
+      "reikosfarming:entity/elephant/death"
+    ]
+  },
+  "entity.giraffe.hum": {
+    "subtitle": "subtitles.reikosfarming.entity.giraffe.hum",
+    "sounds": [
+      "reikosfarming:entity/giraffe/hum1",
+      "reikosfarming:entity/giraffe/hum2"
+    ]
+  },
+  "entity.giraffe.snort": {
+    "subtitle": "subtitles.reikosfarming.entity.giraffe.snort",
+    "sounds": [
+      "reikosfarming:entity/giraffe/snort1",
+      "reikosfarming:entity/giraffe/snort2"
+    ]
+  },
+  "entity.giraffe.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.giraffe.hurt",
+    "sounds": [
+      "reikosfarming:entity/giraffe/hurt1",
+      "reikosfarming:entity/giraffe/hurt2"
+    ]
+  },
+  "entity.giraffe.death": {
+    "subtitle": "subtitles.reikosfarming.entity.giraffe.death",
+    "sounds": [
+      "reikosfarming:entity/giraffe/death"
+    ]
+  },
+  "entity.zebra.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.zebra.ambient",
+    "sounds": [
+      "reikosfarming:entity/zebra/ambient1",
+      "reikosfarming:entity/zebra/ambient2"
+    ]
+  },
+  "entity.zebra.alarm": {
+    "subtitle": "subtitles.reikosfarming.entity.zebra.alarm",
+    "sounds": [
+      "reikosfarming:entity/zebra/alarm1",
+      "reikosfarming:entity/zebra/alarm2"
+    ]
+  },
+  "entity.zebra.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.zebra.hurt",
+    "sounds": [
+      "reikosfarming:entity/zebra/hurt1",
+      "reikosfarming:entity/zebra/hurt2"
+    ]
+  },
+  "entity.zebra.death": {
+    "subtitle": "subtitles.reikosfarming.entity.zebra.death",
+    "sounds": [
+      "reikosfarming:entity/zebra/death"
+    ]
+  },
+  "entity.rhino.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.rhino.ambient",
+    "sounds": [
+      "reikosfarming:entity/rhino/ambient1",
+      "reikosfarming:entity/rhino/ambient2"
+    ]
+  },
+  "entity.rhino.snort": {
+    "subtitle": "subtitles.reikosfarming.entity.rhino.snort",
+    "sounds": [
+      "reikosfarming:entity/rhino/snort1",
+      "reikosfarming:entity/rhino/snort2"
+    ]
+  },
+  "entity.rhino.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.rhino.hurt",
+    "sounds": [
+      "reikosfarming:entity/rhino/hurt1",
+      "reikosfarming:entity/rhino/hurt2"
+    ]
+  },
+  "entity.rhino.death": {
+    "subtitle": "subtitles.reikosfarming.entity.rhino.death",
+    "sounds": [
+      "reikosfarming:entity/rhino/death"
+    ]
+  },
+  "entity.oxpecker.call": {
+    "subtitle": "subtitles.reikosfarming.entity.oxpecker.call",
+    "sounds": [
+      "reikosfarming:entity/oxpecker/call1",
+      "reikosfarming:entity/oxpecker/call2"
+    ]
+  },
+  "entity.lion.roar": {
+    "subtitle": "subtitles.reikosfarming.entity.lion.roar",
+    "sounds": [
+      "reikosfarming:entity/lion/roar1",
+      "reikosfarming:entity/lion/roar2"
+    ]
+  },
+  "entity.lion.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.lion.ambient",
+    "sounds": [
+      "reikosfarming:entity/lion/ambient1",
+      "reikosfarming:entity/lion/ambient2"
+    ]
+  },
+  "entity.tiger.roar": {
+    "subtitle": "subtitles.reikosfarming.entity.tiger.roar",
+    "sounds": [
+      "reikosfarming:entity/tiger/roar1",
+      "reikosfarming:entity/tiger/roar2"
+    ]
+  },
+  "entity.tiger.chuff": {
+    "subtitle": "subtitles.reikosfarming.entity.tiger.chuff",
+    "sounds": [
+      "reikosfarming:entity/tiger/chuff1",
+      "reikosfarming:entity/tiger/chuff2"
+    ]
+  },
+  "entity.leopard.saw": {
+    "subtitle": "subtitles.reikosfarming.entity.leopard.saw",
+    "sounds": [
+      "reikosfarming:entity/leopard/saw1",
+      "reikosfarming:entity/leopard/saw2"
+    ]
+  },
+  "entity.cougar.scream": {
+    "subtitle": "subtitles.reikosfarming.entity.cougar.scream",
+    "sounds": [
+      "reikosfarming:entity/cougar/scream1",
+      "reikosfarming:entity/cougar/scream2"
+    ]
+  },
+  "entity.cougar.purr": {
+    "subtitle": "subtitles.reikosfarming.entity.cougar.purr",
+    "sounds": [
+      "reikosfarming:entity/cougar/purr1",
+      "reikosfarming:entity/cougar/purr2"
+    ]
+  },
+  "entity.big_cat.growl": {
+    "subtitle": "subtitles.reikosfarming.entity.big_cat.growl",
+    "sounds": [
+      "reikosfarming:entity/big_cat/growl1",
+      "reikosfarming:entity/big_cat/growl2"
+    ]
+  },
+  "entity.big_cat.snarl": {
+    "subtitle": "subtitles.reikosfarming.entity.big_cat.snarl",
+    "sounds": [
+      "reikosfarming:entity/big_cat/snarl1",
+      "reikosfarming:entity/big_cat/snarl2"
+    ]
+  },
+  "entity.big_cat.sleep": {
+    "subtitle": "subtitles.reikosfarming.entity.big_cat.sleep",
+    "sounds": [
+      "reikosfarming:entity/big_cat/sleep1",
+      "reikosfarming:entity/big_cat/sleep2"
+    ]
+  },
+  "entity.big_cat.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.big_cat.hurt",
+    "sounds": [
+      "reikosfarming:entity/big_cat/hurt1",
+      "reikosfarming:entity/big_cat/hurt2"
+    ]
+  },
+  "entity.big_cat.death": {
+    "subtitle": "subtitles.reikosfarming.entity.big_cat.death",
+    "sounds": [
+      "reikosfarming:entity/big_cat/death"
+    ]
   }
 }

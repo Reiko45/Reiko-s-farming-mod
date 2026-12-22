@@ -490,6 +490,11 @@ public final class AlmanacBook {
         // Bears right after wild boar, the other big raiders from the woods, and coyotes and bobcats after them.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.wild_boar")) + 1, Component.translatable(KEY + "tools.bears"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bears")) + 1, Component.translatable(KEY + "tools.predators"));
+        // The savanna's herds right after coyotes and bobcats, and the big cats that hunt them after them.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.predators")) + 1, Component.translatable(KEY + "tools.savanna_herds"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.savanna_herds")) + 1, Component.translatable(KEY + "tools.watering_holes"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.watering_holes")) + 1, Component.translatable(KEY + "tools.big_cats"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.big_cats")) + 1, Component.translatable(KEY + "tools.scent_post"));
         // Raccoons, skunks and opossums right after hedgehogs, the other night wanderers about the garden.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgehogs")) + 1, Component.translatable(KEY + "tools.night_critters"));
         // Squirrels, beavers and otters right after hedgehogs: the other wild neighbours you put up a home for.

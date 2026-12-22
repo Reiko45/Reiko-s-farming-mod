@@ -3357,6 +3357,72 @@ public final class Config {
             .comment("The chance, each morning, that a flamingo sheds a Flamingo Feather. Bright and scarlet ones do twice as often.")
             .defineInRange("flamingoFeatherChance", 0.2, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue WATERING_HOLE_RADIUS = BUILDER
+            .comment("How far from it a thirsty elephant, giraffe, zebra, rhino or big cat that doesn't know of a watering hole looks for",
+                    "water, in blocks. 0 and they don't go looking for a drink.")
+            .defineInRange("wateringHoleRadius", 32, 0, 64);
+
+    public static final ModConfigSpec.DoubleValue SAFARI_TRUST_CHANCE = BUILDER
+            .comment("The chance that food from your hand wins over a wild elephant, giraffe, zebra or rhino.")
+            .defineInRange("safariTrustChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WILD_HERD_BIRTH_CHANCE = BUILDER
+            .comment("The chance, each day, that a grown female in a wild herd of elephants, giraffes, zebras or rhinos with a male about",
+                    "has a calf or a foal, while there are fewer than 8 of them. 0 and wild herds don't grow by themselves.")
+            .defineInRange("wildHerdBirthChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue ELEPHANT_RAIDS = BUILDER
+            .comment("Whether wild elephants raid gardens for melons, pumpkins, sugar cane and ripe corn. Fences keep them out, and so",
+                    "does a beehive close by.")
+            .define("elephantRaids", true);
+
+    public static final ModConfigSpec.IntValue ELEPHANT_RAID_RADIUS = BUILDER
+            .comment("How far off a wild elephant smells out melons and the like, in blocks.")
+            .defineInRange("elephantRaidRadius", 16, 4, 32);
+
+    public static final ModConfigSpec.BooleanValue ELEPHANTS_AND_RHINOS_CHARGE = BUILDER
+            .comment("Whether elephants and rhinos charge someone who comes too close and doesn't back off when they're warned. Off, and",
+                    "they only bluff.")
+            .define("elephantsAndRhinosCharge", true);
+
+    public static final ModConfigSpec.BooleanValue BIG_CATS_HUNT = BUILDER
+            .comment("Whether lions, tigers, leopards and cougars hunt the wild herds and other game.")
+            .define("bigCatsHunt", true);
+
+    public static final ModConfigSpec.IntValue BIG_CAT_HUNT_RADIUS = BUILDER
+            .comment("How far a big cat looks round itself for prey, in blocks.")
+            .defineInRange("bigCatHuntRadius", 24, 8, 48);
+
+    public static final ModConfigSpec.IntValue BIG_CAT_HUNT_DAYS = BUILDER
+            .comment("How many days a big cat, or a pride of lions, goes on one kill before it hunts again.")
+            .defineInRange("bigCatHuntDays", 2, 1, 14);
+
+    public static final ModConfigSpec.IntValue BIG_CATS_SPARE_HERDS_UNDER = BUILDER
+            .comment("Big cats leave a kind alone while there are fewer than this many of it about, so they never hunt a herd out. 0 and",
+                    "they take whatever they find.")
+            .defineInRange("bigCatsSpareHerdsUnder", 3, 0, 16);
+
+    public static final ModConfigSpec.BooleanValue BIG_CATS_HUNT_LIVESTOCK = BUILDER
+            .comment("Whether big cats hunt farm animals as well as wild ones. (Never one with a name, on a lead, or that's somebody's.)")
+            .define("bigCatsHuntLivestock", false);
+
+    public static final ModConfigSpec.BooleanValue BIG_CATS_ATTACK = BUILDER
+            .comment("Whether lions and tigers attack someone who comes too close and doesn't back off when they growl. Off, and they only",
+                    "growl. (Leopards and cougars keep out of people's way.)")
+            .define("bigCatsAttack", true);
+
+    public static final ModConfigSpec.DoubleValue BIG_CAT_CUB_CHANCE = BUILDER
+            .comment("The chance, each day, that a well-fed female big cat with a male about has cubs. 0 for never.")
+            .defineInRange("bigCatCubChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SCENT_POST_RADIUS = BUILDER
+            .comment("How far round a Scent Post deer, rabbits, boar, foxes, raccoons and the like keep away, in blocks. 0 and it does nothing.")
+            .defineInRange("scentPostRadius", 12, 0, 32);
+
+    public static final ModConfigSpec.IntValue SCENT_POST_DAYS = BUILDER
+            .comment("How many days the scent on a Scent Post lasts before it has to be renewed.")
+            .defineInRange("scentPostDays", 8, 1, 100);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

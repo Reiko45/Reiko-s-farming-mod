@@ -45,6 +45,9 @@
     "reikosfarming:beet_pulp": {
       "chance": 0.85
     },
+    "reikosfarming:big_cat_dung": {
+      "chance": 0.65
+    },
     "reikosfarming:bird_seed": {
       "chance": 0.3
     },

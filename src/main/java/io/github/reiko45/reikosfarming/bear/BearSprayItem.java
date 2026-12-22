@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.bear;
 
 import io.github.reiko45.reikosfarming.critter.NightCritter;
 import io.github.reiko45.reikosfarming.dog.Herding;
+import io.github.reiko45.reikosfarming.savanna.SafariAnimal;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -95,6 +96,8 @@ public class BearSprayItem extends Item {
         mob.setTarget(null);
         if (mob instanceof BearEntity bear) {
             bear.spray(from);
+        } else if (mob instanceof SafariAnimal animal) {
+            animal.spray(from);
         } else if (mob instanceof NightCritter critter) {
             critter.repel(from, RUN_TIME);
         } else if (mob instanceof PathfinderMob other) {
