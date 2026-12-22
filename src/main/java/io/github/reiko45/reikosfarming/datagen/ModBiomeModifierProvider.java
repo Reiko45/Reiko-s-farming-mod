@@ -21,6 +21,8 @@ import io.github.reiko45.reikosfarming.fruit.StrawberryPlantBlock;
 import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
 import io.github.reiko45.reikosfarming.meadow.Meadows;
 import io.github.reiko45.reikosfarming.meadow.WildflowerKind;
+import io.github.reiko45.reikosfarming.wildlife.CommonAnimalsModifier;
+import io.github.reiko45.reikosfarming.wildlife.Wildlife;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -682,6 +684,9 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(AFRICAN_PENGUIN_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.penguin.Penguins.SPAWNS_AFRICAN_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.penguin.Penguins.ENTITY.get(), 2, 3, 5)));
+                // Runs after all the others, whatever its place here: it keeps the farm animals from being crowded out.
+                context.register(ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("common_animals")),
+                        new CommonAnimalsModifier(context.lookup(Registries.ENTITY_TYPE).getOrThrow(Wildlife.COMMON_ANIMALS)));
                 MountainDesertData.spawns(context, biomes);
                 SeaLifeData.spawns(context, biomes);
                 ArcticReefData.spawns(context, biomes);
