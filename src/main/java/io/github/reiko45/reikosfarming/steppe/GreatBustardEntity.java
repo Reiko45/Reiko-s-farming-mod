@@ -52,7 +52,7 @@ import net.neoforged.neoforge.event.EventHooks;
  *   <li>By day it walks the fields and picks the bugs off the crops ({@code bustardPestRadius}).</li>
  *   <li>Every so often ({@code bustardDisplayTime}) he turns himself inside out for a hen: his wings and tail go over, and there's nothing
  *       left of him but a great ball of white feathers. It works: she lays an egg in a {@link BustardNestBlock Bustard Nest}, or scrapes one
- *       in the grass, and sits on it till it hatches ({@code bustardHatchTime}).</li>
+ *       in the grass, and sits on it till it hatches ({@code bustardHatchTime}). While he's at it she stays and watches.</li>
  * </ul>
  */
 public class GreatBustardEntity extends ShoreBird {
@@ -74,6 +74,8 @@ public class GreatBustardEntity extends ShoreBird {
     /** How long the eggs have been sat on, in ticks. */
     private int brooded;
     private int peckTicks;
+    /** How much longer she stands and watches a cock show off, in ticks. Not saved. */
+    private int watching;
     /** What it's running from, or null. Not saved, nor are the rest. */
     @Nullable
     private Vec3 trouble;
@@ -107,6 +109,11 @@ public class GreatBustardEntity extends ShoreBird {
         goalSelector.addGoal(7, new PestGoal(this, Steppes::bustardPestRadius, () -> isOut() && !isBaby() && !isFlying() && !isInLove() && !isLeashed(), this::peck, this::pecked));
         goalSelector.addGoal(8, new FollowParentGoal(this, 1.1));
         goalSelector.addGoal(9, new RoamGoal(6000) {
+            @Override
+            public boolean canUse() {
+                return watching == 0 && super.canUse();
+            }
+
             @Nullable
             @Override
             protected Vec3 homeSpot() {
@@ -121,7 +128,12 @@ public class GreatBustardEntity extends ShoreBird {
         goalSelector.addGoal(10, new WaterAvoidingRandomStrollGoal(this, 0.8) {
             @Override
             public boolean canUse() {
-                return getAction() == Action.NONE && !isFlying() && super.canUse();
+                return getAction() == Action.NONE && watching == 0 && !isFlying() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return watching == 0 && super.canContinueToUse();
             }
         });
         goalSelector.addGoal(11, new LookAtPlayerGoal(this, Player.class, 12.0F));
@@ -233,6 +245,9 @@ public class GreatBustardEntity extends ShoreBird {
         if (foamIn > 0) {
             foamIn--;
         }
+        if (watching > 0) {
+            watching--;
+        }
         if (peckTicks > 0 && --peckTicks == 0 && getAction() == Action.PECKING) {
             setAction(Action.NONE);
         }
@@ -306,6 +321,9 @@ public class GreatBustardEntity extends ShoreBird {
             level.setBlockAndUpdate(home, nest.setValue(BustardNestBlock.EGGS, eggs + 1));
         } else {
             BlockPos here = blockPosition();
+            if (!level.getBlockState(here.below()).is(BlockTags.DIRT)) {
+                here = getOnPos().above(); // she's on the edge of something, with her middle past it
+            }
             if (!EventHooks.canEntityGrief(level, this) || !level.getBlockState(here.below()).is(BlockTags.DIRT) || !level.getBlockState(here).canBeReplaced()
                     || !level.getFluidState(here).isEmpty() || level.getEntitiesOfClass(GreatBustardEntity.class, round).size() >= BustardNestBlock.CROWD) {
                 return false;
@@ -483,7 +501,7 @@ public class GreatBustardEntity extends ShoreBird {
 
         @Override
         public boolean canContinueToUse() {
-            return !done && hen != null && hen.isAlive() && upForIt() && hen.distanceToSqr(GreatBustardEntity.this) < 400.0;
+            return !done && hen != null && hen.isAlive() && !hen.isFlying() && upForIt() && hen.distanceToSqr(GreatBustardEntity.this) < 400.0;
         }
 
         @Override
@@ -508,6 +526,7 @@ public class GreatBustardEntity extends ShoreBird {
             setYRot(getYRot() + 2.5F);
             yBodyRot = getYRot();
             yHeadRot = getYRot();
+            hen.watching = 10;
             hen.getLookControl().setLookAt(GreatBustardEntity.this);
             if (ticks % 40 == 20) {
                 playSound(Steppes.BUSTARD_BOOM.get(), 1.4F, getVoicePitch());
