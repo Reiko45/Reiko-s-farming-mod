@@ -4820,6 +4820,34 @@ public final class Config {
             .comment("The chance that a giant otter that trusts you brings you the fish it has caught.")
             .defineInRange("giantOtterGiftChance", 0.35, 0.0, 1.0);
 
+    public static final ModConfigSpec.DoubleValue FRESHWATER_CATCH_CHANCE = BUILDER
+            .comment("The chance that a rod catches a freshwater fish in a river, swamp or pond where it would have caught a cod or another fish of the sea.")
+            .defineInRange("freshwaterCatchChance", 0.75, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue GAME_FISH_LURE_RANGE = BUILDER
+            .comment("How far off bass, pike, perch and walleye see a bobber and may go for it, in blocks. 0 and they take no notice.")
+            .defineInRange("gameFishLureRange", 7, 0, 16);
+
+    public static final ModConfigSpec.BooleanValue WEIGH_FISH = BUILDER
+            .comment("Whether fish caught on a rod are weighed: without it there are no trophy fish and no fishing records.")
+            .define("weighFish", true);
+
+    public static final ModConfigSpec.BooleanValue FISH_RECORD_MESSAGES = BUILDER
+            .comment("Whether everybody is told in chat when somebody beats another player's fishing record, or beats any with a trophy fish.")
+            .define("fishRecordMessages", true);
+
+    public static final ModConfigSpec.BooleanValue FISH_WEIGHTS_IN_POUNDS = BUILDER
+            .comment("Whether fish are weighed in pounds and ounces first, on Fishing Record Boards and everywhere else. Each player sets their own.")
+            .define("fishWeightsInPounds", false);
+
+    public static final ModConfigSpec.BooleanValue PIKES_HUNT = BUILDER
+            .comment("Whether pike eat perch, tadpoles and the fry of other fish.")
+            .define("pikesHunt", true);
+
+    public static final ModConfigSpec.IntValue PIKE_HUNGER_TIME = BUILDER
+            .comment("How many ticks it is before a pike that has eaten is hungry again.")
+            .defineInRange("pikeHungerTime", 12000, 200, 1200000);
+
     public static final ModConfigSpec.DoubleValue PET_BREED_CHANCE = BUILDER
             .comment("The chance that a puppy of two tame wolves is born a pet breed of dog, or a kitten of two tame cats a pet breed of",
                     "cat, after the parents' colours. 0 turns it off.")

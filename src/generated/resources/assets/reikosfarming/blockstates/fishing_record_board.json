@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,quarter=lower_left": {
+      "model": "reikosfarming:block/fishing_record_board_lower_left",
+      "y": 90
+    },
+    "facing=east,quarter=lower_right": {
+      "model": "reikosfarming:block/fishing_record_board_lower_right",
+      "y": 90
+    },
+    "facing=east,quarter=upper_left": {
+      "model": "reikosfarming:block/fishing_record_board_upper_left",
+      "y": 90
+    },
+    "facing=east,quarter=upper_right": {
+      "model": "reikosfarming:block/fishing_record_board_upper_right",
+      "y": 90
+    },
+    "facing=north,quarter=lower_left": {
+      "model": "reikosfarming:block/fishing_record_board_lower_left"
+    },
+    "facing=north,quarter=lower_right": {
+      "model": "reikosfarming:block/fishing_record_board_lower_right"
+    },
+    "facing=north,quarter=upper_left": {
+      "model": "reikosfarming:block/fishing_record_board_upper_left"
+    },
+    "facing=north,quarter=upper_right": {
+      "model": "reikosfarming:block/fishing_record_board_upper_right"
+    },
+    "facing=south,quarter=lower_left": {
+      "model": "reikosfarming:block/fishing_record_board_lower_left",
+      "y": 180
+    },
+    "facing=south,quarter=lower_right": {
+      "model": "reikosfarming:block/fishing_record_board_lower_right",
+      "y": 180
+    },
+    "facing=south,quarter=upper_left": {
+      "model": "reikosfarming:block/fishing_record_board_upper_left",
+      "y": 180
+    },
+    "facing=south,quarter=upper_right": {
+      "model": "reikosfarming:block/fishing_record_board_upper_right",
+      "y": 180
+    },
+    "facing=west,quarter=lower_left": {
+      "model": "reikosfarming:block/fishing_record_board_lower_left",
+      "y": 270
+    },
+    "facing=west,quarter=lower_right": {
+      "model": "reikosfarming:block/fishing_record_board_lower_right",
+      "y": 270
+    },
+    "facing=west,quarter=upper_left": {
+      "model": "reikosfarming:block/fishing_record_board_upper_left",
+      "y": 270
+    },
+    "facing=west,quarter=upper_right": {
+      "model": "reikosfarming:block/fishing_record_board_upper_right",
+      "y": 270
+    }
+  }
+}

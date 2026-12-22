@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_northern_pike": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:raw_northern_pike"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:cooked_northern_pike_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_northern_pike"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:cooked_northern_pike_from_smoking"
+    ]
+  }
+}

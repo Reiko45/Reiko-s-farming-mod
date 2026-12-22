@@ -35,6 +35,10 @@
     "reikosfarming:sunfish",
     "reikosfarming:clownfish",
     "reikosfarming:lionfish",
-    "reikosfarming:parrotfish"
+    "reikosfarming:parrotfish",
+    "reikosfarming:largemouth_bass",
+    "reikosfarming:northern_pike",
+    "reikosfarming:yellow_perch",
+    "reikosfarming:walleye"
   ]
 }

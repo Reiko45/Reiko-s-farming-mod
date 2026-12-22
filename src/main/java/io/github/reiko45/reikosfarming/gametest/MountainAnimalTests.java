@@ -42,6 +42,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Sheep;
@@ -221,17 +222,32 @@ public final class MountainAnimalTests {
         HighAndDryYard.ground(helper, Blocks.GRASS_BLOCK);
         BighornEntity one = ram(helper, new BlockPos(9, 1, 12));
         BighornEntity two = ram(helper, new BlockPos(15, 1, 12));
+        // Nothing on their minds but the fight.
+        one.goalSelector.removeAllGoals(goal -> !(goal instanceof RamBoutGoal));
+        two.goalSelector.removeAllGoals(goal -> !(goal instanceof RamBoutGoal));
         RamBoutGoal.begin(one, two);
+        int[] bouts = {1};
+        String[] upset = {"by nothing"};
         boolean[] seen = new boolean[BighornEntity.Action.values().length];
-        helper.onEachTick(() -> seen[one.getAction().ordinal()] = true);
+        helper.onEachTick(() -> {
+            seen[one.getAction().ordinal()] = true;
+            if (one.isBolting() || two.isBolting()) {
+                upset[0] = "by a fright from " + (one.isBolting() ? one : two).boltingFrom() + " at " + helper.getTick();
+            }
+            // A fright calls a bout off, and the other animals' yards aren't far away: then they start over.
+            if (helper.getTick() % 100 == 99 && one.clashes() < 2 && one.getAction() == BighornEntity.Action.NONE && two.getAction() == BighornEntity.Action.NONE) {
+                RamBoutGoal.begin(one, two);
+                bouts[0]++;
+            }
+        });
         helper.succeedWhen(() -> {
             helper.assertTrue(one.clashes() >= 2 && one.clashes() == two.clashes(), "they crack heads two to four times, " + one.clashes()
-                    + " so far: " + AnimalWatch.whatItIsDoing(helper, one) + "; the other " + AnimalWatch.whatItIsDoing(helper, two));
+                    + " so far in " + bouts[0] + " bouts, upset " + upset[0] + ": " + AnimalWatch.whatItIsDoing(helper, one) + "; the other " + AnimalWatch.whatItIsDoing(helper, two));
             helper.assertTrue(one.getAction() == BighornEntity.Action.NONE && two.getAction() == BighornEntity.Action.NONE, "and then they're done");
             for (BighornEntity.Action action : BighornEntity.Action.values()) {
                 helper.assertTrue(seen[action.ordinal()], "with everything that goes with it, but no " + action);
             }
-            helper.assertTrue(one.clashes() <= 4, "four times at the most");
+            helper.assertTrue(one.clashes() <= 4 * bouts[0], "four times at the most");
             helper.assertTrue(one.getHealth() == one.getMaxHealth() && two.getHealth() == two.getMaxHealth(), "it does neither any harm");
             helper.assertTrue(one.isBroomed() && two.isBroomed() && lying(helper, CragAnimals.BIGHORN_HORN.get()) == 2,
                     "each loses the tip of a horn, and only once");
@@ -425,6 +441,8 @@ public final class MountainAnimalTests {
     public static void aHomelessMarmotDigsABurrow(GameTestHelper helper) {
         HighAndDryYard.ground(helper, Blocks.GRASS_BLOCK);
         MarmotEntity marmot = helper.spawn(CragAnimals.MARMOT.get(), MIDDLE);
+        // Strolling about, it finds the burrow in the next yard, and moves in there.
+        marmot.goalSelector.removeAllGoals(goal -> goal instanceof WaterAvoidingRandomStrollGoal);
         helper.succeedWhen(() -> {
             List<BurrowBlockEntity> burrows = HighAndDryYard.burrowsHere(helper);
             helper.assertTrue(burrows.size() == 1, "it digs one burrow, there are " + burrows.size() + ": " + AnimalWatch.whatItIsDoing(helper, marmot));

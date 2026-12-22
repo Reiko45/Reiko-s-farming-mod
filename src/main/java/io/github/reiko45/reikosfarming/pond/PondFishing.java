@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.pond;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.crayfish.CrayfishEntity;
 import io.github.reiko45.reikosfarming.fishfarm.FarmFishEntity;
+import io.github.reiko45.reikosfarming.gamefish.GameFishing;
 import io.github.reiko45.reikosfarming.koi.KoiPonds;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -188,7 +189,11 @@ public final class PondFishing {
             return;
         }
         event.setCanceled(true);
-        // Reel it in the way vanilla does: the catch flies to the player, with a little experience.
+        reelIn(level, hook, player, caught);
+    }
+
+    /** Reels {@code caught} in the way vanilla does: it flies to the player, with a little experience. */
+    public static void reelIn(ServerLevel level, FishingHook hook, Player player, List<ItemStack> caught) {
         for (ItemStack stack : caught) {
             ItemEntity item = new ItemEntity(level, hook.getX(), hook.getY(), hook.getZ(), stack);
             double dx = player.getX() - hook.getX();
@@ -238,6 +243,7 @@ public final class PondFishing {
             return List.of();
         }
         level.sendParticles(ParticleTypes.BUBBLE, fish.getX(), fish.getY() + 0.2, fish.getZ(), 6, 0.2, 0.1, 0.2, 0.05);
+        GameFishing.weigh(level, player, drops, fish);
         fish.discard();
         return drops;
     }

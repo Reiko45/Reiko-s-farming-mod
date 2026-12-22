@@ -1,0 +1,15 @@
+{
+  "values": [
+    "reikosfarming:raw_largemouth_bass",
+    "reikosfarming:raw_northern_pike",
+    "reikosfarming:raw_yellow_perch",
+    "reikosfarming:raw_walleye",
+    "reikosfarming:raw_trout",
+    "reikosfarming:raw_carp",
+    "reikosfarming:raw_catfish",
+    "reikosfarming:raw_tilapia",
+    "reikosfarming:raw_sturgeon",
+    "minecraft:salmon",
+    "minecraft:cod"
+  ]
+}

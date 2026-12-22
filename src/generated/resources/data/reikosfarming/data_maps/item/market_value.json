@@ -270,17 +270,29 @@
     "reikosfarming:condor_plume": {
       "price": 30
     },
+    "reikosfarming:cooked_largemouth_bass": {
+      "price": 16
+    },
     "reikosfarming:cooked_lionfish": {
       "price": 40
     },
     "reikosfarming:cooked_lobster": {
       "price": 55
     },
+    "reikosfarming:cooked_northern_pike": {
+      "price": 20
+    },
     "reikosfarming:cooked_piranha": {
       "price": 14
     },
     "reikosfarming:cooked_sturgeon": {
       "price": 36
+    },
+    "reikosfarming:cooked_walleye": {
+      "price": 20
+    },
+    "reikosfarming:cooked_yellow_perch": {
+      "price": 10
     },
     "reikosfarming:cotton_lint": {
       "price": 3
@@ -369,6 +381,9 @@
     "reikosfarming:fried_calamari": {
       "price": 22
     },
+    "reikosfarming:fried_perch": {
+      "price": 16
+    },
     "reikosfarming:fur_earmuffs": {
       "price": 120
     },
@@ -452,6 +467,9 @@
     },
     "reikosfarming:leafcutter_queen": {
       "price": 100
+    },
+    "reikosfarming:lemon_butter_bass": {
+      "price": 40
     },
     "reikosfarming:lionfish_spine": {
       "price": 25
@@ -576,8 +594,14 @@
     "reikosfarming:raw_calamari": {
       "price": 10
     },
+    "reikosfarming:raw_largemouth_bass": {
+      "price": 10
+    },
     "reikosfarming:raw_lionfish": {
       "price": 25
+    },
+    "reikosfarming:raw_northern_pike": {
+      "price": 14
     },
     "reikosfarming:raw_pepperoni": {
       "price": 10
@@ -590,6 +614,12 @@
     },
     "reikosfarming:raw_sturgeon": {
       "price": 25
+    },
+    "reikosfarming:raw_walleye": {
+      "price": 12
+    },
+    "reikosfarming:raw_yellow_perch": {
+      "price": 6
     },
     "reikosfarming:red_knee_tarantula": {
       "price": 60
@@ -669,11 +699,17 @@
     "reikosfarming:shepherds_horn": {
       "price": 45
     },
+    "reikosfarming:shore_lunch": {
+      "price": 48
+    },
     "reikosfarming:silk_cloth": {
       "price": 60
     },
     "reikosfarming:silk_thread": {
       "price": 15
+    },
+    "reikosfarming:smoked_northern_pike": {
+      "price": 34
     },
     "reikosfarming:smoked_sturgeon": {
       "price": 60
