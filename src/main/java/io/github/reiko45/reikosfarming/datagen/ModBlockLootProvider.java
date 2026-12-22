@@ -556,6 +556,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.river.RiverLife.EEL_TANK.get());
         dropSelf(io.github.reiko45.reikosfarming.deepsea.DeepSea.LOBSTER_POT.get());
         dropSelf(io.github.reiko45.reikosfarming.deepsea.DeepSea.MORAY_DEN.get());
+        io.github.reiko45.reikosfarming.coralreef.CoralReef.ANEMONES.forEach(anemone -> dropSelf(anemone.get()));
         var lamp = io.github.reiko45.reikosfarming.reef.ReefLife.JELLYFISH_LAMP.get();
         var guest = io.github.reiko45.reikosfarming.reef.JellyfishLampBlock.GUEST;
         add(lamp, LootTable.lootTable().withPool(applyExplosionCondition(lamp, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))

@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "waterlogged=false": [
+      {
+        "model": "reikosfarming:block/white_sea_anemone_shut"
+      },
+      {
+        "model": "reikosfarming:block/white_sea_anemone_shut",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/white_sea_anemone_shut",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/white_sea_anemone_shut",
+        "y": 270
+      }
+    ],
+    "waterlogged=true": [
+      {
+        "model": "reikosfarming:block/white_sea_anemone"
+      },
+      {
+        "model": "reikosfarming:block/white_sea_anemone",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/white_sea_anemone",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/white_sea_anemone",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -124,6 +124,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         ArcticReefData.entities(this::tag);
         CreepyCrawlyData.entities(this::tag);
         RiverDeepData.entities(this::tag);
+        KelpReefData.entities(this::tag);
         RainforestData.entities(this::tag);
         NightForestData.entities(this::tag);
         HighlandSteppeData.entities(this::tag);

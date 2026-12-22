@@ -3970,5 +3970,75 @@
       "reikosfarming:block/lobster_buoy/bell2",
       "reikosfarming:block/lobster_buoy/bell3"
     ]
+  },
+  "entity.sea_otter.squeak": {
+    "subtitle": "subtitles.reikosfarming.entity.sea_otter.squeak",
+    "sounds": [
+      "reikosfarming:entity/sea_otter/squeak1",
+      "reikosfarming:entity/sea_otter/squeak2",
+      "reikosfarming:entity/sea_otter/squeak3"
+    ]
+  },
+  "entity.sea_otter.crack": {
+    "subtitle": "subtitles.reikosfarming.entity.sea_otter.crack",
+    "sounds": [
+      "reikosfarming:entity/sea_otter/crack1",
+      "reikosfarming:entity/sea_otter/crack2"
+    ]
+  },
+  "entity.sea_lion.bark": {
+    "subtitle": "subtitles.reikosfarming.entity.sea_lion.bark",
+    "sounds": [
+      "reikosfarming:entity/sea_lion/bark1",
+      "reikosfarming:entity/sea_lion/bark2",
+      "reikosfarming:entity/sea_lion/bark3"
+    ]
+  },
+  "entity.cuttlefish.strike": {
+    "subtitle": "subtitles.reikosfarming.entity.cuttlefish.strike",
+    "sounds": [
+      "reikosfarming:entity/cuttlefish/strike1",
+      "reikosfarming:entity/cuttlefish/strike2"
+    ]
+  },
+  "entity.sea_urchin.prick": {
+    "subtitle": "subtitles.reikosfarming.entity.sea_urchin.prick",
+    "sounds": [
+      "reikosfarming:entity/sea_urchin/prick"
+    ]
+  },
+  "entity.sunfish.slap": {
+    "subtitle": "subtitles.reikosfarming.entity.sunfish.slap",
+    "sounds": [
+      "reikosfarming:entity/sunfish/slap"
+    ]
+  },
+  "entity.clownfish.pop": {
+    "subtitle": "subtitles.reikosfarming.entity.clownfish.pop",
+    "sounds": [
+      "reikosfarming:entity/clownfish/pop1",
+      "reikosfarming:entity/clownfish/pop2",
+      "reikosfarming:entity/clownfish/pop3"
+    ]
+  },
+  "entity.parrotfish.crunch": {
+    "subtitle": "subtitles.reikosfarming.entity.parrotfish.crunch",
+    "sounds": [
+      "reikosfarming:entity/parrotfish/crunch1",
+      "reikosfarming:entity/parrotfish/crunch2"
+    ]
+  },
+  "entity.cleaner_shrimp.click": {
+    "subtitle": "subtitles.reikosfarming.entity.cleaner_shrimp.click",
+    "sounds": [
+      "reikosfarming:entity/cleaner_shrimp/click1",
+      "reikosfarming:entity/cleaner_shrimp/click2"
+    ]
+  },
+  "item.beach_ball.bounce": {
+    "subtitle": "subtitles.reikosfarming.item.beach_ball.bounce",
+    "sounds": [
+      "reikosfarming:item/beach_ball/bounce"
+    ]
   }
 }

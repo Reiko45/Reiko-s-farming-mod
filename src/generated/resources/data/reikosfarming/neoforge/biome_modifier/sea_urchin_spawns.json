@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_sea_urchins",
+  "spawners": {
+    "type": "reikosfarming:sea_urchin",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 4
+  }
+}

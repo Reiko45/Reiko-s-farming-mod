@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_sea_otters",
+  "spawners": {
+    "type": "reikosfarming:sea_otter",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 1
+  }
+}

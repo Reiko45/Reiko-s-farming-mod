@@ -4444,6 +4444,86 @@ public final class Config {
             .comment("How long the rope of a Lobster Pot is: how deep the sea may be under its buoy, in blocks.")
             .defineInRange("lobsterPotRope", 40, 2, 128);
 
+    public static final ModConfigSpec.IntValue SEA_OTTER_KELP_RADIUS = BUILDER
+            .comment("How far round a sea otter the kelp grows faster for its living there, in blocks. 0 turns it off.")
+            .defineInRange("seaOtterKelpRadius", 8, 0, 16);
+
+    public static final ModConfigSpec.DoubleValue SEA_OTTER_SHARE_CHANCE = BUILDER
+            .comment("The chance that a sea otter that trusts someone close by lets them have what it brought up from a dive.")
+            .defineInRange("seaOtterShareChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SEA_LION_TIP_CHANCE = BUILDER
+            .comment("The chance that each villager watching tips an emerald when a sea lion has balanced a Beach Ball.")
+            .defineInRange("seaLionTipChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SEPIA_TIME = BUILDER
+            .comment("How many ticks it takes a cuttlefish to have enough ink again after a bottle of sepia.")
+            .defineInRange("sepiaTime", 6000, 20, 2400000);
+
+    public static final ModConfigSpec.BooleanValue SEA_URCHINS_GRAZE = BUILDER
+            .comment("Whether sea urchins eat kelp and seagrass.")
+            .define("seaUrchinsGraze", true);
+
+    public static final ModConfigSpec.IntValue SEA_URCHIN_GRAZE_TIME = BUILDER
+            .comment("How many ticks a sea urchin takes over a piece of kelp, on average.")
+            .defineInRange("seaUrchinGrazeTime", 2400, 20, 1200000);
+
+    public static final ModConfigSpec.BooleanValue SEA_URCHINS_PRICK = BUILDER
+            .comment("Whether treading on a sea urchin with bare feet hurts.")
+            .define("seaUrchinsPrick", true);
+
+    public static final ModConfigSpec.IntValue SUNFISH_ITCH_TIME = BUILDER
+            .comment("How many ticks a sunfish that has been brushed clean stays that way.")
+            .defineInRange("sunfishItchTime", 24000, 20, 2400000);
+
+    public static final ModConfigSpec.IntValue SUNFISH_LUCK_TIME = BUILDER
+            .comment("How many ticks of Luck brushing a sunfish clean brings. 0 turns it off.")
+            .defineInRange("sunfishLuckTime", 6000, 0, 2400000);
+
+    public static final ModConfigSpec.DoubleValue CLOWNFISH_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance each minute that clownfish move into a sea anemone with room for them, in a warm sea near a player.")
+            .defineInRange("clownfishArrivalChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue ANEMONES_STING = BUILDER
+            .comment("Whether sea anemones sting whoever swims into them.")
+            .define("anemonesSting", true);
+
+    public static final ModConfigSpec.DoubleValue ANEMONE_SPLIT_CHANCE = BUILDER
+            .comment("The chance that a sea anemone with clownfish in it splits in two on a random tick. One without them splits a tenth as often.")
+            .defineInRange("anemoneSplitChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue LIONFISH_STING = BUILDER
+            .comment("Whether the spines of a lionfish sting.")
+            .define("lionfishSting", true);
+
+    public static final ModConfigSpec.DoubleValue LIONFISH_SPINE_CHANCE = BUILDER
+            .comment("The chance a lionfish leaves a Lionfish Spine.")
+            .defineInRange("lionfishSpineChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PARROTFISH_SAND_CHANCE = BUILDER
+            .comment("The chance that a parrotfish that has been at the coral leaves a block of Sand to pick up.")
+            .defineInRange("parrotfishSandChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PARROTFISH_WEAR_CHANCE = BUILDER
+            .comment("The chance that a bite wears a block of dead coral down to sand.")
+            .defineInRange("parrotfishWearChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PARROTFISH_RESTORE_CHANCE = BUILDER
+            .comment("The chance that a bite cleans a block of dead coral so well that living coral next to it grows back over it.")
+            .defineInRange("parrotfishRestoreChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PARROTFISH_SLIME_CHANCE = BUILDER
+            .comment("The chance that a parrotfish leaves a Slimeball of its sleeping bubble in the morning.")
+            .defineInRange("parrotfishSlimeChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue CLEANER_SHRIMP_HEAL = BUILDER
+            .comment("How much health a cleaner shrimp gives back to whoever it has cleaned: 2 is one heart.")
+            .defineInRange("cleanerShrimpHeal", 2.0, 0.0, 100.0);
+
+    public static final ModConfigSpec.IntValue CLEANER_SHRIMP_REST_TIME = BUILDER
+            .comment("How many ticks a cleaner shrimp rests before it cleans anyone again.")
+            .defineInRange("cleanerShrimpRestTime", 1200, 0, 1200000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {
