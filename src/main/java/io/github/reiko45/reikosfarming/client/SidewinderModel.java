@@ -96,8 +96,8 @@ public class SidewinderModel extends RattlesnakeModel {
             float out = left ? 1.0F : -1.0F;
             // The scale over each eye stands up like a little horn, and keeps the sand out.
             head.addOrReplaceChild(side + "horn", CubeListBuilder.create().mirror(left)
-                            .texOffs(54, 18).addBox(-1.0F, -2.7F, -1.0F, 2.0F, 3.0F, 2.0F, new CubeDeformation(-0.3F, -0.1F, -0.3F)),
-                    PartPose.offsetAndRotation(1.9F * out, -1.7F, -2.6F, -0.35F, 0.0F, 0.55F * out));
+                            .texOffs(54, 18).addBox(-1.0F, -2.1F, -1.0F, 2.0F, 3.0F, 2.0F, new CubeDeformation(-0.45F, -0.1F, -0.45F)),
+                    PartPose.offsetAndRotation(1.9F * out, -1.7F, -2.6F, -0.35F, 0.0F, 0.35F * out));
         }
         head.addOrReplaceChild("tongue", CubeListBuilder.create()
                         .texOffs(32, 34).addBox(-1.5F, 0.6F, -10.0F, 3.0F, 0.0F, 4.0F, ONE_FACE),
