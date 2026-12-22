@@ -366,6 +366,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(io.github.reiko45.reikosfarming.mole.Moles.MOLEHILL_SOIL, new Compostable(0.3F), false);
         // Bird Seed rots down like the seeds it's mixed from.
         compostables.add(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_SEED, new Compostable(0.3F), false);
+        compostables.add(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.SUET_CAKE, new Compostable(0.3F), false);
         // Acorns compost like seeds; a squirrel's buried nuts sprout into their trees.
         SquirrelBeaverOtterData.dataMaps(compostables, builder(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPROUTS_INTO));
         peppersAndFlowers(compostables);
@@ -440,6 +441,11 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(io.github.reiko45.reikosfarming.boar.WildBoars.BOAR_BRISTLES.get(), 3);
         // Bird Seed sells cheap, by the bag.
         item.accept(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_SEED.get(), 2);
+        // Suet Cakes and Nectar for the garden's birds sell to bird lovers; a hawk's or an eagle's feather to a hatter or a fletcher.
+        item.accept(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.SUET_CAKE.get(), 4);
+        item.accept(io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.NECTAR.get(), 3);
+        item.accept(io.github.reiko45.reikosfarming.raptor.Raptors.HAWK_FEATHER.get(), 6);
+        item.accept(io.github.reiko45.reikosfarming.raptor.Raptors.EAGLE_FEATHER.get(), 12);
         // Camel hair is soft and fine, a little dearer than llama fiber.
         item.accept(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_HAIR.get(), 12);
         // Mohair from Angora goats is lustrous and fine, a little dearer again.

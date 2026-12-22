@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bird_seed": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:bird_seed"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_suet_feeder": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:suet_feeder"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:suet_cake"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bird_seed",
+      "has_suet_feeder"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:suet_cake"
+    ]
+  }
+}

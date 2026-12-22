@@ -1,0 +1,252 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            0.0,
+            2.0,
+            16.0,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            2.0,
+            14.5,
+            4.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#beam"
+        },
+        "south": {
+          "texture": "#beam"
+        },
+        "up": {
+          "texture": "#beam"
+        },
+        "west": {
+          "texture": "#beam"
+        }
+      },
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        16,
+        1.5,
+        4
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#beam",
+          "uv": [
+            0.0,
+            12.0,
+            16.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#beam",
+          "uv": [
+            12.0,
+            14.5,
+            14.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#beam"
+        },
+        "south": {
+          "texture": "#beam"
+        },
+        "up": {
+          "texture": "#beam"
+        },
+        "west": {
+          "texture": "#beam"
+        }
+      },
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        16,
+        1.5,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#boards"
+        },
+        "east": {
+          "texture": "#boards"
+        },
+        "north": {
+          "texture": "#boards",
+          "uv": [
+            0.25,
+            13.0,
+            3.75,
+            14.5
+          ]
+        },
+        "south": {
+          "texture": "#boards"
+        },
+        "up": {
+          "texture": "#boards"
+        },
+        "west": {
+          "texture": "#boards"
+        }
+      },
+      "from": [
+        0.25,
+        1.5,
+        0
+      ],
+      "to": [
+        3.75,
+        3,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#boards"
+        },
+        "east": {
+          "texture": "#boards"
+        },
+        "north": {
+          "texture": "#boards",
+          "uv": [
+            4.25,
+            13.0,
+            7.75,
+            14.5
+          ]
+        },
+        "south": {
+          "texture": "#boards"
+        },
+        "up": {
+          "texture": "#boards"
+        },
+        "west": {
+          "texture": "#boards"
+        }
+      },
+      "from": [
+        4.25,
+        1.5,
+        0
+      ],
+      "to": [
+        7.75,
+        3,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#boards"
+        },
+        "east": {
+          "texture": "#boards"
+        },
+        "north": {
+          "texture": "#boards",
+          "uv": [
+            8.25,
+            13.0,
+            11.75,
+            14.5
+          ]
+        },
+        "south": {
+          "texture": "#boards"
+        },
+        "up": {
+          "texture": "#boards"
+        },
+        "west": {
+          "texture": "#boards"
+        }
+      },
+      "from": [
+        8.25,
+        1.5,
+        0
+      ],
+      "to": [
+        11.75,
+        3,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#boards"
+        },
+        "east": {
+          "texture": "#boards"
+        },
+        "north": {
+          "texture": "#boards",
+          "uv": [
+            12.25,
+            13.0,
+            15.75,
+            14.5
+          ]
+        },
+        "south": {
+          "texture": "#boards"
+        },
+        "up": {
+          "texture": "#boards"
+        },
+        "west": {
+          "texture": "#boards"
+        }
+      },
+      "from": [
+        12.25,
+        1.5,
+        0
+      ],
+      "to": [
+        15.75,
+        3,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "beam": "minecraft:block/stripped_spruce_log",
+    "boards": "minecraft:block/spruce_planks",
+    "lining": "reikosfarming:block/raptor_nest_lining",
+    "particle": "minecraft:block/spruce_planks",
+    "sticks": "reikosfarming:block/raptor_nest_sticks"
+  }
+}

@@ -236,6 +236,17 @@ src/main/java/io/github/reiko45/reikosfarming/
   songbird/                   robins, cardinals and blue jays that come to a Bird Feeder, eat the bugs off crops by day,
                               sing to the farm animals and raise the alarm (SongbirdEntity.java, BirdFeederBlockEntity.java;
                               client/SongbirdModel.java, SongbirdRenderer.java)
+  wildbird/                   what the wild birds below share: flying, perching, calling and going hungry (WildBird.java), and
+                              the feeders they live at (FeederBird.java, FeederBlockEntity.java; client/WildBirdClient.java)
+  raptor/                     red-tailed hawks, bald and golden eagles that circle over the fields and stoop on mice and moles
+                              (RaptorEntity.java), and the Nesting Platform they build on and raise chicks in
+                              (NestingPlatformBlockEntity.java; client/RaptorModel.java, RaptorRenderer.java)
+  hummingbird/                four kinds of hummingbird that hover at flowers, pollinate trumpet-shaped blossoms and squabble
+                              over the Nectar Feeder (HummingbirdEntity.java, NectarFeederBlockEntity.java;
+                              client/HummingbirdModel.java, HummingbirdRenderer.java)
+  woodpecker/                 downy, red-headed and pileated woodpeckers that cling to trunks, drum, and eat the bugs off crops
+                              and fruit trees (WoodpeckerEntity.java), and the Suet Feeder (SuetFeederBlockEntity.java;
+                              client/WoodpeckerModel.java, WoodpeckerRenderer.java)
   pondturtle/                 painted turtles, sliders and snappers that bask on logs, stack up, nest on the bank and shed
                               scutes (PondTurtleEntity.java), the Basking Log and their nests (PondTurtleNestBlock.java;
                               client/PondTurtleModel.java, PondTurtleRenderer.java)
@@ -3832,6 +3843,76 @@ Robins, cardinals and blue jays at a feeder in the yard, eating the bugs off the
 - **Birdsong**: they sing, most of all at dawn, and cared-for farm animals within `songbirdRadius` of a
   feeder the birds ate at today are a little happier (mood +5, "cheered by birdsong").
 - Songbirds drop a feather now and then. Bird Seed composts (30%) and sells at a Market Stall.
+
+### Hawks, eagles and the Nesting Platform
+
+A hawk circling over the wheat on still wings, then folding them and dropping on a mouse.
+
+- **Nesting Platform** (`S S` / `PPP` / ` L `: sticks, planks and a log): a deck for the top of a tall
+  post under the open sky. **4 blocks** above the ground round it, it suits a **red-tailed hawk**; **8
+  blocks** up, an eagle: a **bald eagle** with water within 24 blocks, a **golden eagle** in the mountains.
+  Right-click it empty-handed to see who would come or who lives there, what they've caught and how the
+  nest and chicks are doing, and to take what's lying in it.
+- **Moving in**: each minute of the day there's a 10% chance (`raptorArrivalChance`) that a wild one flies
+  in to a platform near a player, and later its mate. Hawks and eagles also live wild
+  (`reikosfarming:spawns_hawks`, `spawns_eagles`), and one with no home looks for a platform. A pair keeps
+  others off for 32 blocks round.
+- **The hunt**: by day a hungry one gets up over a mouse or a mole (`reikosfarming:hawk_prey`,
+  `eagle_prey`) within **32 blocks** of its nest (`raptorRadius`) and stoops on it. A mole tunnelling under
+  the turf is pulled out 35% of the time (`raptorMoleChance`). By day no new mouse moves in at a store that
+  stands in the open within `raptorRadius` of a lived-in platform; barn owls and cats still see to the
+  night and to the barn.
+- **Fishing**: a bald eagle snatches wild fish out of the water, and with no chicks to feed it leaves one on
+  the nest for you 40% of the time (`eagleShareChance`). It leaves ponds with a Fish Feeder alone unless
+  `eaglesRaidFishPonds` is on.
+- **The nest**: they carry nine sticks home, or you add some by right-clicking with them. A pair with a
+  finished nest lays (hawks two or three eggs, eagles one or two), the eggs hatch the next day, every catch
+  goes to the chicks, and after four meals each they fledge: brown young birds that go off to find a
+  platform of their own. The parents dive at anyone who comes within 5 blocks of eggs or chicks; a hat
+  takes the blow (`raptorsDefendNest`).
+- **Hawk and Eagle Feathers** moult into the nest now and then. One makes **eight arrows** where a chicken's
+  makes four, and goes on a hat as a plume.
+
+### Hummingbirds and the Nectar Feeder
+
+A whirr of wings, a flash of ruby, and a long bill in every pumpkin blossom.
+
+- **Nectar Feeder** (` S ` / ` G ` / `IRI`: string, a glass bottle, iron nuggets and red dye): hang it under a
+  branch or a beam or set it on a post, and fill it with up to four bottles of **Nectar** (a water bucket,
+  two sugar and four glass bottles make four). The nectar shows in the glass; hoppers fill it too. Empty-handed,
+  right-click it to see how full it is, who comes and how many blossoms they've set.
+- **Visitors**: each minute of the day there's a 20% chance (`hummingbirdArrivalChance`) that a wild one finds
+  a feeder with nectar near a player, twice that with flowers within 8 blocks. **Ruby-throated**, **rufous**
+  and **Anna's** hummingbirds live in most places (only Anna's where it's cold enough to snow) and
+  **violet sabrewings** in the jungle. A feeder holds four, and a male chases others off it. Left empty for
+  half a day, it loses its birds.
+- **Pollination**: they hover from flower to flower within **12 blocks** (`hummingbirdRadius`) and pollinate
+  the plants there as bees do, glass roof or not. Crops with blossoms too deep for a bee
+  (`reikosfarming:hummingbird_blossoms`: pumpkins, melons, peppers, beans, HarvestCraft's cucumbers, squashes
+  and more) grow an extra stage 35% of the time a bird visits them (`hummingbirdBlossomChance`), and have the
+  same chance of help each time they'd grow. `hummingbirdPollination` turns it off.
+- Hold a flower or Nectar (`reikosfarming:hummingbird_lures`) and one may come to look at you. A male's throat
+  is dark until he turns to face you and it flashes. At night they sleep on a twig in torpor, too deep to
+  wake. Drinking Nectar gives ten seconds of Speed.
+
+### Woodpeckers and the Suet Feeder
+
+A drum roll across the farm at sunrise, and a red crest hitching up the old oak.
+
+- **Suet Feeder** (`NBN` / `NPN`: iron nuggets, iron bars and a plank): hang it on a log, a post or a wall and
+  fill it with up to four **Suet Cakes** (raw beef, mutton, pork, butter or peanut butter with two Bird Seed
+  makes two; `reikosfarming:suet_fat`). Hoppers fill it too. Empty-handed, right-click it to see how full it
+  is, who comes and how many bugs they've eaten.
+- **Visitors**: each minute of the day there's a 20% chance (`woodpeckerArrivalChance`) that a wild one finds a
+  stocked feeder near a player with trees within 12 blocks: a little **downy**, a **red-headed**, or in the
+  big old woods a crow-sized **pileated**. A feeder holds three, and loses them after half a day empty.
+- **On the trees**: they fly from trunk to trunk within **16 blocks** (`woodpeckerRadius`), cling to the bark
+  propped on their tails, hitch up it and tap for grubs, now and then knocking some Mulch loose (15%,
+  `woodpeckerChipChance`). They drum most of all in the morning, and at night sleep clinging to a trunk.
+- **Pest control**: by day they fly down on crops with pests on them and eat the bugs off, and pests that would
+  settle on a crop in reach of a lived-in feeder are eaten first 25% of the time (`woodpeckerPestChance`).
+  Fruit trees and berry bushes there (`reikosfarming:woodpecker_orchard`), rid of borers, have a 15% better
+  chance to grow (`woodpeckerOrchardChance`).
 
 ### Pond turtles and the Basking Log
 

@@ -1249,6 +1249,18 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.pondturtle.PondTurtles.STOCK);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.crayfish.CrayfishPonds.CRAYFISH_HIDE_ITEM) + 1,
                 io.github.reiko45.reikosfarming.pondturtle.PondTurtles.BLOCK_ITEMS);
+        // The hummingbird's and woodpecker's spawn eggs right after the songbirds', and their feeders right after the Bird Feeder and
+        // Bird Seed: more birds you put food out for. The hawk's and eagle's spawn eggs right after the barn owl's, and the Nesting
+        // Platform and its feathers right after the Owl Box's pellets: the farm's other mousers.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.songbird.Songbirds.BLUE_JAY_SPAWN_EGG) + 1, List.of(
+                io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.SPAWN_EGG, io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.SPAWN_EGG));
+        var feeders = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.ITEMS);
+        feeders.addAll(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.ITEMS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_SEED) + 1, feeders);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.owl.BarnOwls.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.raptor.Raptors.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_PELLET) + 1,
+                io.github.reiko45.reikosfarming.raptor.Raptors.ITEMS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1495,6 +1507,9 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.koi.KoiPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.songbird.Songbirds.register(modEventBus);
         io.github.reiko45.reikosfarming.pondturtle.PondTurtles.register(modEventBus);
+        io.github.reiko45.reikosfarming.raptor.Raptors.register(modEventBus);
+        io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.register(modEventBus);
+        io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
