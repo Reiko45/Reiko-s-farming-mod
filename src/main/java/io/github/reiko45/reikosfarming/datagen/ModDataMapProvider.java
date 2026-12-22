@@ -259,6 +259,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         // A hen's egg hatches into a chick in an Incubator.
         builder(ChickenCoop.HATCHES_INTO)
                 .add(Items.EGG.builtInRegistryHolder(), new ChickenCoop.Hatching(EntityType.CHICKEN), false)
+                .add(io.github.reiko45.reikosfarming.woodland.Woodlands.CUCKOO_EGG.getId(),
+                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.woodland.Woodlands.CUCKOO.get()), false)
                 .add(Ducks.DUCK_EGG.getId(), new ChickenCoop.Hatching(Ducks.ENTITY.get()), false)
                 .add(Turkeys.TURKEY_EGG.getId(), new ChickenCoop.Hatching(Turkeys.ENTITY.get()), false)
                 .add(io.github.reiko45.reikosfarming.goose.Geese.GOOSE_EGG.getId(),
@@ -524,6 +526,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         CreepyCrawlyData.marketValues(item);
         RiverDeepData.marketValues(item);
         KelpReefData.marketValues(item);
+        WoodPetData.market(item);
         RainforestData.market(item);
         NightForestData.market(item);
         HighlandSteppeData.market(item);

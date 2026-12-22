@@ -1,0 +1,33 @@
+{
+  "values": [
+    "minecraft:chicken",
+    {
+      "id": "reikosfarming:duck",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:goose",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:turkey",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:quail",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:guinea_fowl",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:peafowl",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:pigeon",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_roe_antler": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:roe_antler"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:deer_call"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_roe_antler"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:deer_call"
+    ]
+  }
+}

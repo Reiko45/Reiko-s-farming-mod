@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:carrot",
+    "minecraft:golden_carrot",
+    {
+      "id": "#reikosfarming:hot_peppers",
+      "required": false
+    },
+    {
+      "id": "#c:crops/bellpepper",
+      "required": false
+    }
+  ]
+}

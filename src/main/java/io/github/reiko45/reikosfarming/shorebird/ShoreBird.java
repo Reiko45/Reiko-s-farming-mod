@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.shorebird;
 
 import io.github.reiko45.reikosfarming.shore.Shores;
+import io.github.reiko45.reikosfarming.smallpet.Aviaries;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.function.Predicate;
@@ -275,6 +276,10 @@ public abstract class ShoreBird extends Animal implements FlyingAnimal {
     /** Somewhere to come down {@value #FLUSH_NEAR} to {@value #FLUSH_FAR} blocks off, on the far side from {@code from}. */
     @Nullable
     protected Vec3 landingAwayFrom(Vec3 from) {
+        Aviaries.Enclosure aviary = Aviaries.around(this);
+        if (aviary != null) {
+            return aviary.landing(this, random, pos -> pos.distToCenterSqr(from) > 9.0);
+        }
         Vec3 away = position().subtract(from).multiply(1.0, 0.0, 1.0);
         double heading = away.lengthSqr() < 0.01 ? random.nextDouble() * Mth.TWO_PI : Math.atan2(away.z, away.x);
         for (int tries = 0; tries < 40; tries++) {
@@ -316,6 +321,10 @@ public abstract class ShoreBird extends Animal implements FlyingAnimal {
     /** Somewhere to come down within {@code near} to {@code far} blocks of {@code centre} that {@code suits}, or null. */
     @Nullable
     protected Vec3 landingNear(Vec3 centre, double near, double far, Predicate<BlockPos> suits) {
+        Aviaries.Enclosure aviary = Aviaries.around(this);
+        if (aviary != null) {
+            return aviary.landing(this, random, pos -> true);
+        }
         for (int tries = 0; tries < 30; tries++) {
             float angle = random.nextFloat() * Mth.TWO_PI;
             double distance = Mth.lerp(random.nextDouble(), near, far);
@@ -364,6 +373,10 @@ public abstract class ShoreBird extends Animal implements FlyingAnimal {
         piloted = false;
         landing = to;
         cruiseHeight = Math.max(getY(), to.y) + height;
+        Aviaries.Enclosure aviary = Aviaries.around(this);
+        if (aviary != null) {
+            cruiseHeight = Math.min(cruiseHeight, Math.max(Math.max(getY(), to.y), aviary.top() - getBbHeight() - 0.4)); // there's a roof on it
+        }
         flightTicks = 0;
         lift();
         return true;
@@ -513,14 +526,7 @@ public abstract class ShoreBird extends Animal implements FlyingAnimal {
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide()) {
-            oldSpread = spread;
-            spread = Mth.clamp(spread + (isFlying() ? 0.25F : -0.2F), 0.0F, 1.0F);
-            if (actionId() != shownAction) {
-                shownAction = actionId();
-                actionTicks = 0;
-            } else {
-                actionTicks++;
-            }
+            tickPose();
             return;
         }
         if (isFlying()) {
@@ -573,6 +579,18 @@ public abstract class ShoreBird extends Animal implements FlyingAnimal {
     }
 
     // --- For drawing
+
+    /** A tick of whatever it's in the middle of, for drawing it. Client side; also for one that's in a cage, and not ticked otherwise. */
+    public void tickPose() {
+        oldSpread = spread;
+        spread = Mth.clamp(spread + (isFlying() ? 0.25F : -0.2F), 0.0F, 1.0F);
+        if (actionId() != shownAction) {
+            shownAction = actionId();
+            actionTicks = 0;
+        } else {
+            actionTicks++;
+        }
+    }
 
     /** How far its wings are open, from 0 (folded) to 1. */
     public float spread(float partialTick) {
@@ -771,7 +789,7 @@ public abstract class ShoreBird extends Animal implements FlyingAnimal {
         @Override
         public boolean canUse() {
             return canFly() && isOut() && !isFlying() && !isInLove() && !level().isRaining() && random.nextInt(reducedTickDelay(interval)) == 0
-                    && level().canSeeSky(blockPosition().above());
+                    && level().canSeeSky(blockPosition().above()) && Aviaries.around(ShoreBird.this) == null;
         }
 
         @Override

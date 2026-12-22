@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,occupied=false": {
+      "model": "reikosfarming:block/dormouse_box",
+      "y": 90
+    },
+    "facing=east,occupied=true": {
+      "model": "reikosfarming:block/dormouse_box_occupied",
+      "y": 90
+    },
+    "facing=north,occupied=false": {
+      "model": "reikosfarming:block/dormouse_box"
+    },
+    "facing=north,occupied=true": {
+      "model": "reikosfarming:block/dormouse_box_occupied"
+    },
+    "facing=south,occupied=false": {
+      "model": "reikosfarming:block/dormouse_box",
+      "y": 180
+    },
+    "facing=south,occupied=true": {
+      "model": "reikosfarming:block/dormouse_box_occupied",
+      "y": 180
+    },
+    "facing=west,occupied=false": {
+      "model": "reikosfarming:block/dormouse_box",
+      "y": 270
+    },
+    "facing=west,occupied=true": {
+      "model": "reikosfarming:block/dormouse_box_occupied",
+      "y": 270
+    }
+  }
+}

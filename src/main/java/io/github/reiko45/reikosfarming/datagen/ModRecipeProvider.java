@@ -274,6 +274,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         CreepyCrawlyData.recipes(output);
         RiverDeepData.recipes(output);
         KelpReefData.recipes(output);
+        WoodPetData.recipes(output);
         RainforestData.recipes(output);
         NightForestData.recipes(output);
         HighlandSteppeData.recipes(output);

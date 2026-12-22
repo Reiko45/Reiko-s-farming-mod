@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.growlight;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.mill.MillPower;
 import io.github.reiko45.reikosfarming.river.EelTankBlock;
+import io.github.reiko45.reikosfarming.smallpet.HamsterCageBlock;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -79,17 +80,19 @@ public final class GrowLightNetwork {
                 }
             }
         }
-        // An electric eel keeps as many going as a mill does, whichever of them its tank is beside.
+        // An electric eel keeps as many going as a mill does, and a hamster in its wheel half as many, whichever of them they're beside.
         Set<BlockPos> tanks = new HashSet<>();
         for (BlockPos light : lights) {
             for (Direction side : Direction.values()) {
                 BlockPos tank = light.relative(side);
-                if (EelTankBlock.isPowering(level, tank) && tanks.add(tank)) {
-                    power += 1.0F;
+                boolean eel = EelTankBlock.isPowering(level, tank);
+                if ((eel || HamsterCageBlock.isPowering(level, tank)) && tanks.add(tank)) {
+                    float strength = eel ? 1.0F : HamsterCageBlock.WHEEL_POWER;
+                    power += strength;
                     fed.add(light);
-                    if (strongest < 1.0F) {
-                        strongest = 1.0F;
-                        source = MillPower.Source.EEL;
+                    if (strongest < strength) {
+                        strongest = strength;
+                        source = eel ? MillPower.Source.EEL : MillPower.Source.HAMSTER;
                     }
                 }
             }
