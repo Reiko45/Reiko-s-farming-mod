@@ -49,6 +49,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
@@ -346,10 +348,10 @@ public final class Woodlands {
         }
     }
 
-    /** Waking up in the morning, not getting up in the night. */
+    /** Waking up in the morning, not getting up in the night. (Only when the night's been slept through is nobody else asked.) */
     private static void onWakeUp(PlayerWakeUpEvent event) {
         Player player = event.getEntity();
-        if (!event.wakeImmediately() && player.level() instanceof ServerLevel level) {
+        if (player.level() instanceof ServerLevel level && !event.wakeImmediately() && (!event.updateLevel() || level.isDay())) {
             player.getSleepingPos().filter(bed -> DormouseEntity.isOneAsleepNear(level, bed, player)).ifPresent(bed -> DormouseEntity.rest(player));
         }
     }
@@ -374,6 +376,8 @@ public final class Woodlands {
             ShowyBirds.placement(event, CUCKOO.get(), true);
             ShowyBirds.placement(event, NIGHTINGALE.get(), false);
         });
+        modEventBus.addListener((RegisterCapabilitiesEvent event) ->
+                event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SLEEP_BOX_BLOCK_ENTITY.get(), (box, side) -> box.handler()));
         NeoForge.EVENT_BUS.addListener(Woodlands::onLevelTick);
         NeoForge.EVENT_BUS.addListener(Woodlands::onPhantoms);
         NeoForge.EVENT_BUS.addListener(Woodlands::onWakeUp);

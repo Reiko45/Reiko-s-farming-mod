@@ -51,6 +51,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.EventHooks;
 
 /**
  * A pine marten: chocolate brown, long and quick, with a custard yellow bib and a tail like a bottle brush.
@@ -295,7 +296,7 @@ public class PineMartenEntity extends BoxSleeper {
         super.aiStep();
         if (level() instanceof ServerLevel level) {
             if (sowAt >= 0 && level.getGameTime() >= sowAt && onGround() && !isAsleep() && level.getBlockState(blockPosition().below()).is(BlockTags.DIRT)) {
-                sow(level, Woodlands.pineMartenSowChance());
+                sow(level, EventHooks.canEntityGrief(level, this) ? Woodlands.pineMartenSowChance() : 0.0);
             }
         } else {
             hunting.tick(isHunting());
@@ -457,7 +458,7 @@ public class PineMartenEntity extends BoxSleeper {
         }
 
         private boolean isUpForIt() {
-            return !isBaby() && !isAsleep() && !isOrderedToSit() && !isLeashed() && !isInLove() && alarm <= 0 && level().getGameTime() >= nextBerries;
+            return EventHooks.canEntityGrief(level(), PineMartenEntity.this) && !isBaby() && !isAsleep() && !isOrderedToSit() && !isLeashed() && !isInLove() && alarm <= 0 && level().getGameTime() >= nextBerries;
         }
 
         @Override

@@ -5220,13 +5220,13 @@ The animals of a European wood.
     (`reikosfarming:comes_to_deer_call`: roe, fallow and mule deer, elk, moose and reindeer).
 - **Dormice** sleep all day, and day and night where it's cold enough for snow (`dormiceHibernate`). An empty hand picks up a sleeping one.
   Won over with berries or acorns (`reikosfarming:dormouse_food`), one drops off when its owner goes to bed near by. Wake up in the morning
-  within 8 blocks of a sleeping dormouse, or with one in your pocket, and you have Absorption for `dormouseRestTime` (6000 ticks).
+  within 8 blocks of a sleeping dormouse, or with one in your pocket, and you have Absorption and Haste for `dormouseRestTime` (6000 ticks).
   - **Dormouse Box** (three wooden slabs, five planks, leaves): on a trunk or a wall. One sleeps there by day, and `sleepBoxLarderChance`
     (0.6) of the time brings something home from its night out (`reikosfarming:gameplay/dormouse_larder`). Take it with an empty hand, or
     with a hopper. In the woods a wild one moves into an empty box `sleepBoxArrivalChance` (0.15) of the time each minute.
 - **Pine martens** hunt mice and grey squirrels through the treetops (`pineMartensHunt`, `reikosfarming:pine_marten_prey`), never red
   ones, and where a grey one went a red one may come (`redSquirrelReturnChance`, 0.5). They eat sweet berries off the bush, and
-  `pineMartenSowChance` (0.35) of the time plant a new one. Jam, honey, eggs and berries win them over (`reikosfarming:pine_marten_food`).
+  `pineMartenSowChance` (0.35) of the time plant a new one (mobGriefing). Jam, honey, eggs and berries win them over (`reikosfarming:pine_marten_food`).
   - **Marten Den Box** (three slabs, two planks, wool, three logs): like a Dormouse Box, for a pine marten, that sleeps there at noon
     (`reikosfarming:gameplay/marten_larder`).
 - **Cuckoos**: the first one you hear in a day brings Luck for `cuckooLuckTime` (6000 ticks) if you have an emerald or gold on you
@@ -5253,7 +5253,7 @@ The animals of a European wood.
   hand learns the tune it hears from a note block within 12 blocks, up to 12 notes, and whistles it back. Wild ones are green; yellow,
   blue, white and violet ones come from breeding, by the rules real budgies follow.
 - **Canaries** live in flower forests and cherry groves (`reikosfarming:spawns_canaries`) and sing by day. Three carrots or peppers
-  (`reikosfarming:canary_color_food`) turn any but a white one orange for `canaryColorTime` (48000 ticks).
+  (`reikosfarming:canary_color_food`) turn a yellow or variegated one orange for `canaryColorTime` (48000 ticks).
 - **Birdcage** (four gold nuggets, two iron bars, a stick and paper): use it on a budgie or canary that knows you. It stands or hangs. Use it, or
   give it a redstone signal, and the bird sings or whistles its tune. Sneak with an empty hand to open the door.
   - A canary in one, on the wall or in your inventory, warns of monsters within `canaryAlarmRadius` (16) blocks through any wall, and of lava

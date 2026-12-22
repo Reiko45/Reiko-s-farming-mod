@@ -18,12 +18,14 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.items.IItemHandler;
 
 /** Who's asleep in a {@link SleepBoxBlock Dormouse Box or Marten Den Box}, and what it has laid up in there. */
 public class SleepBoxBlockEntity extends BlockEntity {
@@ -42,9 +44,14 @@ public class SleepBoxBlockEntity extends BlockEntity {
     /** When somebody last slept in it, as a game time, or -1; and the last day it brought anything. */
     private long lastSlept = -1;
     private long lastGift = -1;
+    private final IItemHandler handler = new LarderHandler();
 
     public SleepBoxBlockEntity(BlockPos pos, BlockState state) {
         super(Woodlands.SLEEP_BOX_BLOCK_ENTITY.get(), pos, state);
+    }
+
+    public IItemHandler handler() {
+        return handler;
     }
 
     private SleepBoxBlock.Kind kind() {
@@ -228,5 +235,52 @@ public class SleepBoxBlockEntity extends BlockEntity {
         }
         lastSlept = tag.contains("LastSlept") ? tag.getLong("LastSlept") : -1;
         lastGift = tag.contains("LastGift") ? tag.getLong("LastGift") : -1;
+    }
+
+    /** Hoppers take out what's been laid up. Nothing goes in but by whoever lives there. */
+    private final class LarderHandler implements IItemHandler {
+        @Override
+        public int getSlots() {
+            return LARDER;
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            return slot < larder.size() ? larder.get(slot) : ItemStack.EMPTY;
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return stack;
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            ItemStack there = getStackInSlot(slot);
+            if (there.isEmpty() || amount <= 0) {
+                return ItemStack.EMPTY;
+            }
+            int taken = Math.min(amount, there.getCount());
+            ItemStack out = there.copyWithCount(taken);
+            if (!simulate) {
+                if (taken == there.getCount()) {
+                    larder.remove(slot);
+                } else {
+                    larder.set(slot, there.copyWithCount(there.getCount() - taken));
+                }
+                changed();
+            }
+            return out;
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return Item.DEFAULT_MAX_STACK_SIZE;
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return false;
+        }
     }
 }

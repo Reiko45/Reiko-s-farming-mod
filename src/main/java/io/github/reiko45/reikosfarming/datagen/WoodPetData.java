@@ -74,7 +74,7 @@ final class WoodPetData extends RecipeProvider {
     static final List<Supplier<? extends EntityType<?>>> EMPTY_HANDED = List.of(Woodlands.DORMOUSE, Woodlands.PINE_MARTEN, Woodlands.CUCKOO, Woodlands.NIGHTINGALE,
             SmallPets.HAMSTER, SmallPets.BUDGIE, SmallPets.CANARY);
     static final List<Supplier<? extends Block>> DROP_THEMSELVES = List.of(Woodlands.DORMOUSE_BOX, Woodlands.MARTEN_DEN_BOX, Woodlands.CUCKOO_CLOCK, SmallPets.HAMSTER_CAGE,
-            SmallPets.BIRDCAGE, SmallPets.AVIARY_MESH, SmallPets.AVIARY_FEEDER);
+            SmallPets.AVIARY_MESH, SmallPets.AVIARY_FEEDER);
 
     private WoodPetData() {
         super(null, null);

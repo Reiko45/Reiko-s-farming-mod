@@ -533,6 +533,9 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         ShowyCleanupData.DROP_THEMSELVES.forEach(home -> dropSelf(home.get()));
         WoodPetData.DROP_THEMSELVES.forEach(home -> dropSelf(home.get()));
         add(io.github.reiko45.reikosfarming.smallpet.SmallPets.AVIARY_DOOR.get(), this::createDoorTable);
+        // Blown up, the cage still drops every time: there may be somebody's bird in it.
+        add(io.github.reiko45.reikosfarming.smallpet.SmallPets.BIRDCAGE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.smallpet.SmallPets.BIRDCAGE_ITEM.get()))));
         HighlandSteppeData.DROP_THEMSELVES.forEach(block -> dropSelf(block.get()));
         var glowworms = io.github.reiko45.reikosfarming.cave.CaveAnimals.GLOWWORMS.get();
         add(glowworms, createSilkTouchOrShearsDispatchTable(glowworms, applyExplosionCondition(glowworms,

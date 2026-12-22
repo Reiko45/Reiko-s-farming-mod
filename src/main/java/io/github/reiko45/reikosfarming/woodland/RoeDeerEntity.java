@@ -15,8 +15,8 @@ import java.util.Locale;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -50,6 +50,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.EventHooks;
 
 /**
  * A roe deer: the small neat deer of the woods at home, foxy red in summer and grey-brown in winter, with no tail to speak of and a white
@@ -596,7 +597,9 @@ public class RoeDeerEntity extends ForestGrazer {
             }
             if (!leads && ring.ticks == RING_TIME - 1 && level() instanceof ServerLevel level) {
                 rings++;
-                sowRing(level, ring.middle, random);
+                if (EventHooks.canEntityGrief(level, RoeDeerEntity.this)) {
+                    sowRing(level, ring.middle, random);
+                }
             }
         }
 

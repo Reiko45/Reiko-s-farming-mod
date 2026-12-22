@@ -134,7 +134,6 @@ public class BirdcageBlock extends BaseEntityBlock {
             for (ItemStack drop : drops) {
                 if (drop.getItem() instanceof BirdcageItem) {
                     BirdcageItem.putIn(drop, cage.birdTag());
-                    cage.emptied();
                     break;
                 }
             }
@@ -142,7 +141,6 @@ public class BirdcageBlock extends BaseEntityBlock {
         return drops;
     }
 
-    /** Broken without its cage dropping (blown up, or by somebody in creative mode), it lets the bird out. */
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock())) {
@@ -151,6 +149,7 @@ public class BirdcageBlock extends BaseEntityBlock {
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
+    /** Somebody in creative mode gets no cage for it, so the bird goes free. */
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (player.isCreative() && level.getBlockEntity(pos) instanceof BirdcageBlockEntity cage) {
