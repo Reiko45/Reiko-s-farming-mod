@@ -123,6 +123,9 @@
     "reikosfarming:alligator_leather_boots": {
       "price": 180
     },
+    "reikosfarming:ambergris": {
+      "price": 600
+    },
     "reikosfarming:antivenom": {
       "price": 45
     },
@@ -225,6 +228,9 @@
     "reikosfarming:emu_egg": {
       "price": 30
     },
+    "reikosfarming:flamingo_feather": {
+      "price": 8
+    },
     "reikosfarming:fresh_blue_cheese": {
       "price": 100
     },
@@ -263,6 +269,9 @@
     },
     "reikosfarming:koi_bucket": {
       "price": 200
+    },
+    "reikosfarming:krill": {
+      "price": 2
     },
     "reikosfarming:llama_fiber": {
       "price": 10
@@ -309,6 +318,9 @@
     "reikosfarming:pepperoni": {
       "price": 45
     },
+    "reikosfarming:perfume": {
+      "price": 700
+    },
     "reikosfarming:prosciutto": {
       "price": 120
     },
@@ -350,6 +362,12 @@
     },
     "reikosfarming:scent_post": {
       "price": 14
+    },
+    "reikosfarming:shark_tooth": {
+      "price": 15
+    },
+    "reikosfarming:shark_tooth_necklace": {
+      "price": 55
     },
     "reikosfarming:shed_antler": {
       "price": 25

@@ -262,6 +262,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         PricklyBurrowerReptileData.recipes(output);
         ShorelineData.recipes(output);
         MountainDesertData.recipes(output);
+        SeaLifeData.recipes(output);
         WildBirdData.recipes(output);
         JungleHunterData.recipes(output);
         HerdData.recipes(output);

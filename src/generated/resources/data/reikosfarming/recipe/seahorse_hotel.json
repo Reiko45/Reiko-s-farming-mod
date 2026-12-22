@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:strings"
+    },
+    "T": {
+      "tag": "c:rods/wooden"
+    },
+    "W": {
+      "item": "minecraft:seagrass"
+    }
+  },
+  "pattern": [
+    "TST",
+    "SWS",
+    "TST"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:seahorse_hotel"
+  }
+}

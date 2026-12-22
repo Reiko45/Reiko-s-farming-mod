@@ -1,0 +1,238 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#end"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        5,
+        0,
+        4
+      ],
+      "to": [
+        11,
+        16,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#end"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        4,
+        0,
+        5
+      ],
+      "to": [
+        12,
+        16,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rope",
+          "uv": [
+            4.6000004,
+            3.6000004,
+            11.4,
+            12.4
+          ]
+        },
+        "east": {
+          "texture": "#rope"
+        },
+        "north": {
+          "texture": "#rope"
+        },
+        "south": {
+          "texture": "#rope",
+          "uv": [
+            4.6000004,
+            3.0,
+            11.4,
+            6.0
+          ]
+        },
+        "up": {
+          "texture": "#rope",
+          "uv": [
+            4.6000004,
+            3.6000004,
+            11.4,
+            12.4
+          ]
+        },
+        "west": {
+          "texture": "#rope",
+          "uv": [
+            3.6000004,
+            3.0,
+            12.4,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        4.6,
+        10,
+        3.6
+      ],
+      "to": [
+        11.4,
+        13,
+        12.4
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rope",
+          "uv": [
+            3.6000004,
+            4.6000004,
+            12.4,
+            11.4
+          ]
+        },
+        "east": {
+          "texture": "#rope"
+        },
+        "north": {
+          "texture": "#rope"
+        },
+        "south": {
+          "texture": "#rope",
+          "uv": [
+            3.6000004,
+            3.0,
+            12.4,
+            6.0
+          ]
+        },
+        "up": {
+          "texture": "#rope",
+          "uv": [
+            3.6000004,
+            4.6000004,
+            12.4,
+            11.4
+          ]
+        },
+        "west": {
+          "texture": "#rope",
+          "uv": [
+            4.6000004,
+            3.0,
+            11.4,
+            6.0
+          ]
+        }
+      },
+      "from": [
+        3.6,
+        10,
+        4.6
+      ],
+      "to": [
+        12.4,
+        13,
+        11.4
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rope",
+          "uv": [
+            11.5,
+            6.0,
+            13.0,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#rope",
+          "uv": [
+            6.0,
+            6.0,
+            7.5,
+            10.0
+          ]
+        },
+        "north": {
+          "texture": "#rope",
+          "uv": [
+            11.5,
+            6.0,
+            13.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#rope"
+        },
+        "up": {
+          "texture": "#rope"
+        },
+        "west": {
+          "texture": "#rope"
+        }
+      },
+      "from": [
+        11.5,
+        6,
+        6
+      ],
+      "to": [
+        13,
+        10,
+        7.5
+      ]
+    }
+  ],
+  "textures": {
+    "end": "reikosfarming:block/dock_piling_top",
+    "particle": "reikosfarming:block/dock_piling",
+    "rope": "reikosfarming:block/shore_rope",
+    "weed": "reikosfarming:block/dock_piling_band",
+    "wood": "reikosfarming:block/dock_piling"
+  }
+}

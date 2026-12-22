@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:foods/raw_fish",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "minecraft:bread",
+    "reikosfarming:raw_carp",
+    "reikosfarming:raw_trout",
+    "reikosfarming:raw_catfish",
+    "reikosfarming:raw_tilapia"
+  ]
+}

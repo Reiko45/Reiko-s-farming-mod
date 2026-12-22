@@ -5,6 +5,14 @@
     "reikosfarming:crayfish",
     "reikosfarming:catfish",
     "reikosfarming:tilapia",
-    "reikosfarming:koi"
+    "reikosfarming:koi",
+    "reikosfarming:humpback_whale",
+    "reikosfarming:sperm_whale",
+    "reikosfarming:orca",
+    "reikosfarming:great_white_shark",
+    "reikosfarming:hammerhead_shark",
+    "reikosfarming:reef_shark",
+    "reikosfarming:manta_ray",
+    "reikosfarming:seahorse"
   ]
 }

@@ -2,6 +2,14 @@
   "values": [
     "reikosfarming:crayfish",
     "reikosfarming:alligator",
-    "reikosfarming:pond_turtle"
+    "reikosfarming:pond_turtle",
+    "reikosfarming:humpback_whale",
+    "reikosfarming:sperm_whale",
+    "reikosfarming:orca",
+    "reikosfarming:great_white_shark",
+    "reikosfarming:hammerhead_shark",
+    "reikosfarming:reef_shark",
+    "reikosfarming:manta_ray",
+    "reikosfarming:seahorse"
   ]
 }

@@ -206,6 +206,8 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.HighAndDryRenderer.register(modEventBus);
         // Herons wading, striking and flapping off, kingfishers diving, seals basking, and penguins waddling and tobogganing.
         io.github.reiko45.reikosfarming.client.ShorelineClient.register(modEventBus);
+        // Whales, sharks, manta rays, seahorses, seagulls, pelicans, puffins and flamingos.
+        io.github.reiko45.reikosfarming.client.SeaLifeClient.register(modEventBus);
         // Hawks and eagles soaring and stooping, hummingbirds hovering on a blur of wings, and woodpeckers clinging and drumming.
         io.github.reiko45.reikosfarming.client.WildBirdClient.register(modEventBus);
         // Monkeys up trunks with your fruit, toucans tossing theirs, macaws on your shoulder and sloths hanging about, weasels at their war

@@ -519,6 +519,15 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.herons")) + 1, Component.translatable(KEY + "tools.kingfishers"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.kingfishers")) + 1, Component.translatable(KEY + "tools.seals"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seals")) + 1, Component.translatable(KEY + "tools.penguins"));
+        // Whales, sharks, manta rays and seahorses out at sea after them, then the birds of the shore.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.penguins")) + 1, Component.translatable(KEY + "tools.whales"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.whales")) + 1, Component.translatable(KEY + "tools.sharks"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.sharks")) + 1, Component.translatable(KEY + "tools.manta_rays"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.manta_rays")) + 1, Component.translatable(KEY + "tools.seahorses"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.seahorses")) + 1, Component.translatable(KEY + "tools.seagulls"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.seagulls")) + 1, Component.translatable(KEY + "tools.pelicans"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.pelicans")) + 1, Component.translatable(KEY + "tools.puffins"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.puffins")) + 1, Component.translatable(KEY + "tools.flamingos"));
         // Warm-water fish and koi ponds right after fish farming: more fish raised from fry.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.koi_ponds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.warm_water_fish"));
