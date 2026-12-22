@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.mini;
 
+import io.github.reiko45.reikosfarming.petcat.PetBreeding;
 import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -119,6 +120,9 @@ public class WickerCarrierItem extends Item {
             mob.setPersistenceRequired();
         }
         level.addFreshEntity(entity);
+        if (data.size() <= 1) {
+            PetBreeding.welcome(entity, player);
+        }
         stack.remove(MiniAnimals.CARRIED_ANIMAL.get());
         level.playSound(null, BlockPos.containing(at), SoundEvents.BUNDLE_DROP_CONTENTS, SoundSource.PLAYERS, 0.8F, 1.1F);
         level.gameEvent(player, GameEvent.ENTITY_PLACE, at);
