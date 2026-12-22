@@ -168,6 +168,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         CreepyCrawlyData.blocks(this::tag);
         RiverDeepData.blocks(this::tag);
         KelpReefData.blocks(this::tag);
+        WoodPetData.blocks(this::tag);
         RainforestData.blocks(this::tag);
         NightForestData.blocks(this::tag);
         HighlandSteppeData.blocks(this::tag);

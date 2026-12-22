@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:emerald",
+    "minecraft:gold_ingot",
+    "minecraft:gold_nugget",
+    {
+      "id": "#c:coins",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/cuckoo_clock",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/cuckoo_clock"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/cuckoo_clock",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/cuckoo_clock",
+      "y": 270
+    }
+  }
+}

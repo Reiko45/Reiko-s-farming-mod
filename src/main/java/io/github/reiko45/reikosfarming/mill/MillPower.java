@@ -34,7 +34,9 @@ public final class MillPower {
         /** A Mill Sweep, walked round by a donkey, mule or horse. */
         SWEEP,
         /** An electric eel in an Eel Tank. It turns nothing, but lights the Grow Lights beside it. */
-        EEL
+        EEL,
+        /** A hamster in its wheel in a Hamster Cage: half as good as an eel. */
+        HAMSTER
     }
 
     /** What turns a machine, and how fast: 1 is full speed. */
@@ -55,6 +57,7 @@ public final class MillPower {
                 case WATER_WHEEL -> "water";
                 case SWEEP -> "sweep";
                 case EEL -> "eel";
+                case HAMSTER -> "hamster";
                 default -> "wind";
             };
         }
