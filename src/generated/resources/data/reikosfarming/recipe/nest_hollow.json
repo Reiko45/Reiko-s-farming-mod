@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "c:feathers"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    "L L",
+    "LFL",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:nest_hollow"
+  }
+}

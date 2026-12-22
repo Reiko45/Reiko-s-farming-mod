@@ -530,6 +530,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // And everything put up for the wetland birds, and the Salamander Log. Glowworms are let go of unless they're taken whole; their
         // threads leave a little silk.
         WetlandCaveData.DROP_THEMSELVES.forEach(home -> dropSelf(home.get()));
+        ShowyCleanupData.DROP_THEMSELVES.forEach(home -> dropSelf(home.get()));
         var glowworms = io.github.reiko45.reikosfarming.cave.CaveAnimals.GLOWWORMS.get();
         add(glowworms, createSilkTouchOrShearsDispatchTable(glowworms, applyExplosionCondition(glowworms,
                 LootItem.lootTableItem(io.github.reiko45.reikosfarming.cave.CaveAnimals.GLOW_SILK.get()))));

@@ -1,0 +1,10 @@
+{
+  "values": [
+    "reikosfarming:earthworm",
+    "#c:foods/raw_meat",
+    {
+      "id": "#c:rawmeats",
+      "required": false
+    }
+  ]
+}

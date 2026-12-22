@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.wetland;
 
+import io.github.reiko45.reikosfarming.shorebird.ShoreBird;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
@@ -32,8 +33,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * Something put up for the birds of the wetlands: Paper Cranes, a Stork Nest, a Cormorant Perch or a Loon Raft (see
- * {@link WetlandBirds}). It faces the way it was put, can stand in water, and says how it's doing when it's right-clicked.
+ * Something put up for birds: Paper Cranes, a Stork Nest, a Cormorant Perch or a Loon Raft for the birds of the wetlands (see
+ * {@link WetlandBirds}), a Nest Hollow or a Bird Stage for the showy ones, or a Thorn Nest or a Carrion Slab for the cleanup crew. It
+ * faces the way it was put, can stand in water, and says how it's doing when it's right-clicked.
  */
 public abstract class BirdHomeBlock extends Block implements SimpleWaterloggedBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -88,8 +90,8 @@ public abstract class BirdHomeBlock extends Block implements SimpleWaterloggedBl
     public abstract Component statusOf(ServerLevel level, BlockPos pos);
 
     /** The birds of class {@code type} that live at {@code pos}. */
-    protected static <T extends MarshBird> List<T> residents(ServerLevel level, BlockPos pos, Class<T> type) {
-        return level.getEntitiesOfClass(type, new AABB(pos).inflate(MarshBird.RANGE + 20.0), bird -> bird.isAlive() && pos.equals(bird.getHome()));
+    protected static <T extends ShoreBird> List<T> residents(ServerLevel level, BlockPos pos, Class<T> type) {
+        return level.getEntitiesOfClass(type, new AABB(pos).inflate(ShoreBird.RANGE + 20.0), bird -> bird.isAlive() && pos.equals(bird.getHome()));
     }
 
     @Override

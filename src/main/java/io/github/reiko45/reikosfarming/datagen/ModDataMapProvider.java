@@ -470,6 +470,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(io.github.reiko45.reikosfarming.bear.Bears.BEAR_BELL.get(), 30);
         SafariData.market(item);
         WetlandCaveData.market(item);
+        ShowyCleanupData.market(item);
         PlainsData.market(item);
         // Bird Seed sells cheap, by the bag.
         item.accept(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_SEED.get(), 2);
