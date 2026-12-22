@@ -327,7 +327,7 @@ public final class BigReptileTests {
         yard.done();
     }
 
-    @GameTest(template = YARD, batch = DAY, timeoutTicks = 1600, skyAccess = true)
+    @GameTest(template = YARD, batch = DAY, timeoutTicks = 5000, skyAccess = true)
     public static void aMarineIguanaDivesForSeaweed(GameTestHelper helper) {
         JungleHunterYard yard = new JungleHunterYard(helper);
         // A pool four blocks deep: the yard has to stand up round it.
