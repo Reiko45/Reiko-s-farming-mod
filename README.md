@@ -373,6 +373,11 @@ src/main/java/io/github/reiko45/reikosfarming/
   reef/                       octopuses that take the colour of what they sit on (OctopusEntity.java) and their pot, jellyfish
                               (JellyfishEntity.java) and the lamp, stingrays, starfish that climb (StarfishEntity.java), hermit
                               crabs that swap shells (HermitCrabEntity.java), Tide Pools, the Conch and the Shell Wind Chime
+  crawly/                     tarantulas (TarantulaEntity.java), scorpions (ScorpionEntity.java) and stick insects
+                              (StickInsectEntity.java) on a shared base of dens, warnings and trust (CrawlyEntity.java),
+                              leafcutter ants and their colonies (LeafcutterAntEntity.java, AntColonyBlockEntity.java) with ways
+                              over walls and leaves (Surfaces.java), the Flat Stone, Ant Farm and Terrarium, and Climbing Boots
+                              (client/CreepyCrawlyClient.java has the renderers)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -5087,6 +5092,48 @@ Octopuses, jellyfish, stingrays, starfish and hermit crabs, and the shells they 
   kelp make four **Tide Pool** blocks, and pools side by side join up. By the sea (`reikosfarming:tide_pool_shores`) and under the
   open sky, starfish and hermit crabs come to them (`tidePoolArrivalChance`, 0.1 a minute, up to four), and at dawn and at dusk
   the tide leaves shells and other things in them (`tidePoolFindChance`, 0.4).
+
+### Creepy-crawlies
+
+Tarantulas, scorpions, leafcutter ants and stick insects, and glass tanks to keep them in.
+
+- Each kind lives in its own country (`reikosfarming:spawns_tarantulas`, `spawns_scorpions`, `spawns_stick_insects`,
+  `has_leafcutter_nests`, `has_flat_stones`).
+- **Tarantulas** (red-kneed, rose hair, goliath, cobalt blue and pink-toed) dig a burrow ringed with silk
+  (`reikosfarming:tarantulas_dig_in`, setting `tarantulasDig`), sit in the mouth of it by day, and hunt at night. Come too near and one
+  rears up; stay there and it kicks itchy hairs at you (`tarantulaHairs`), or, if it's a cobalt blue, bites. **Itchy** wears off, or
+  washes off in water. Every four meals it lies on its back and sheds a **Tarantula Molt**.
+  - **Tarantula Burrow** (four string round coarse dirt): put one by a field, and a tarantula will take it.
+  - Spiders won't attack anyone with a tarantula in their hand.
+  - A pair makes an egg sac, which hatches in `tarantulaEggTime` (6000 ticks).
+  - **Climbing Boots** (four molts, two string and leather boots): walk into a wall and climb it, crouch to stay put, and slide down
+    slowly.
+- **Scorpions** (emperor, deathstalker and bark) lie under a stone by day. The emperor pinches and the other two sting
+  (`scorpionsSting`), once their tail has been up for two seconds. They glow in the moonlight and under a lit Grow Light. A pair
+  dances, and the young ride on their mother's back for `scorpionYoungTime` (6000 ticks).
+  - One that trusts you gives a drop of **Scorpion Venom** to a glass bottle every `scorpionVenomTime` (6000 ticks): it poisons eight
+    arrows, makes Antivenom with a Honey Bottle (`reikosfarming:venoms`), or Crop Spray with a Water Bottle.
+  - **Flat Stone** (two cobblestone slabs, or lying about in warm country): click it to turn it over. Something moves in again once
+    it's been laid back (`flatStoneRestockChance`, 0.05 a random tick), and where scorpions live it's a scorpion
+    `flatStoneScorpionChance` (0.2) of the time. If not, it's a cricket, a worm or the like.
+- Both eat silverfish, mice, and at night the pests off up to `crawlyAppetite` (6) crops within `crawlyPestRadius` (10) blocks. Feed one
+  crickets, worms or raw chicken (`reikosfarming:crawly_food`), and `crawlyTrustChance` (0.34) of the time it trusts you. Then an empty
+  hand picks it up. Creep, and they don't mind you. A Bug Net catches any of them.
+- **Leafcutter ants** live in **Leafcutter Nests** in the jungle and the savanna. By day, when it's dry, up to `leafcutterWorkers` (10) of
+  them walk out in file to leaves and flowers (`reikosfarming:leafcutters_cut`) within `leafcutterReach` (16) blocks, over the ground,
+  up trunks and along the undersides of leaves, and carry pieces home. Trees come to no harm. With nothing else to cut they set crops
+  back (`leafcuttersCutCrops`). Four pieces and `antFungusTime` (1200 ticks) make an **Ant Fungus**, and every other time a Humus.
+  - Take the fungus crouching. Otherwise three soldiers come out and bite (`soldierAntsBite`), but not through boots.
+  - Dig up a nest for its **Leafcutter Queen**, who starts another on any earth, or lives in an **Ant Farm** (six planks, two glass panes
+    and dirt). Feed that by hand or hopper: a block of leaves or a flower is two pieces.
+- **Stick insects** (twig, green, leaf and spectre) cling to leaves and trunks, sway in a breeze no one else feels, and drop and play
+  dead when they're knocked. Out in a tree they drop **Frass** every `stickInsectFrassTime` (6000 ticks), which works like Growth
+  Fertilizer, and now and then a **Stick Insect Egg**. An Incubator hatches those, and so does a Leafcutter Nest: the ants take a dropped
+  egg for a seed, carry it in and mind it for `stickInsectHatchTime` (2400 ticks).
+- **Terrarium** (three iron bars, two glass, two planks and sand): room for one of them. It eats a meal every `terrariumMealTime` (4800
+  ticks), by hand or from a hopper above, and a hopper below takes what it makes. A tarantula spins String, sheds a molt every three
+  meals, and gives a comparator a stronger signal the nearer someone walks within `terrariumSenseRadius` (8) blocks. A scorpion has a
+  drop of venom after each meal, and is a lamp when it glows. A stick insect makes Frass and eggs.
 
 ### Kangaroos
 

@@ -431,6 +431,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(WILD_POND_ALGAE, SwanCallDuckData.wildAlgae());
                 AustralianBugData.configuredFeatures(context);
                 ArcticReefData.configuredFeatures(context);
+                CreepyCrawlyData.configuredFeatures(context);
                 RainforestData.configured(context);
                 NightForestData.configured(context);
                 HighlandSteppeData.configured(context);
@@ -461,6 +462,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 }
                 AustralianBugData.placedFeatures(context);
                 ArcticReefData.placedFeatures(context);
+                CreepyCrawlyData.placedFeatures(context);
                 RainforestData.placed(context, configured);
                 NightForestData.placed(context, configured);
                 HighlandSteppeData.placed(context, configured);
@@ -672,6 +674,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 MountainDesertData.spawns(context, biomes);
                 SeaLifeData.spawns(context, biomes);
                 ArcticReefData.spawns(context, biomes);
+                CreepyCrawlyData.spawns(context, biomes);
                 context.register(HAWK_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.raptor.Raptors.HAWKS_SPAWN_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.raptor.Raptors.HAWK.get(), 2, 1, 2)));
@@ -762,6 +765,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
             // A thorny hedge's scratch: tired a little, like a sweet berry bush's, and "<player> was pricked to death by a hedge".
             .add(Registries.DAMAGE_TYPE, context -> {
                 context.register(Hedgerows.HEDGE_THORNS, new net.minecraft.world.damagesource.DamageType("reikosfarming.hedgeThorns", 0.1F));
+                CreepyCrawlyData.damageTypes(context);
             });
 
     public ModBiomeModifierProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {

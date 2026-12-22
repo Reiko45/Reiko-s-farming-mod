@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "colony=false,facing=east,fungus=0": {
+      "model": "reikosfarming:block/ant_farm",
+      "y": 90
+    },
+    "colony=false,facing=east,fungus=1": {
+      "model": "reikosfarming:block/ant_farm",
+      "y": 90
+    },
+    "colony=false,facing=east,fungus=2": {
+      "model": "reikosfarming:block/ant_farm",
+      "y": 90
+    },
+    "colony=false,facing=east,fungus=3": {
+      "model": "reikosfarming:block/ant_farm",
+      "y": 90
+    },
+    "colony=false,facing=north,fungus=0": {
+      "model": "reikosfarming:block/ant_farm"
+    },
+    "colony=false,facing=north,fungus=1": {
+      "model": "reikosfarming:block/ant_farm"
+    },
+    "colony=false,facing=north,fungus=2": {
+      "model": "reikosfarming:block/ant_farm"
+    },
+    "colony=false,facing=north,fungus=3": {
+      "model": "reikosfarming:block/ant_farm"
+    },
+    "colony=false,facing=south,fungus=0": {
+      "model": "reikosfarming:block/ant_farm",
+      "y": 180
+    },
+    "colony=false,facing=south,fungus=1": {
+      "model": "reikosfarming:block/ant_farm",
+      "y": 180
+    },
+    "colony=false,facing=south,fungus=2": {
+      "model": "reikosfarming:block/ant_farm",
+      "y": 180
+    },
+    "colony=false,facing=south,fungus=3": {
+      "model": "reikosfarming:block/ant_farm",
+      "y": 180
+    },
+    "colony=false,facing=west,fungus=0": {
+      "model": "reikosfarming:block/ant_farm",
+      "y": 270
+    },
+    "colony=false,facing=west,fungus=1": {
+      "model": "reikosfarming:block/ant_farm",
+      "y": 270
+    },
+    "colony=false,facing=west,fungus=2": {
+      "model": "reikosfarming:block/ant_farm",
+      "y": 270
+    },
+    "colony=false,facing=west,fungus=3": {
+      "model": "reikosfarming:block/ant_farm",
+      "y": 270
+    },
+    "colony=true,facing=east,fungus=0": {
+      "model": "reikosfarming:block/ant_farm_colony",
+      "y": 90
+    },
+    "colony=true,facing=east,fungus=1": {
+      "model": "reikosfarming:block/ant_farm_colony_1",
+      "y": 90
+    },
+    "colony=true,facing=east,fungus=2": {
+      "model": "reikosfarming:block/ant_farm_colony_2",
+      "y": 90
+    },
+    "colony=true,facing=east,fungus=3": {
+      "model": "reikosfarming:block/ant_farm_colony_3",
+      "y": 90
+    },
+    "colony=true,facing=north,fungus=0": {
+      "model": "reikosfarming:block/ant_farm_colony"
+    },
+    "colony=true,facing=north,fungus=1": {
+      "model": "reikosfarming:block/ant_farm_colony_1"
+    },
+    "colony=true,facing=north,fungus=2": {
+      "model": "reikosfarming:block/ant_farm_colony_2"
+    },
+    "colony=true,facing=north,fungus=3": {
+      "model": "reikosfarming:block/ant_farm_colony_3"
+    },
+    "colony=true,facing=south,fungus=0": {
+      "model": "reikosfarming:block/ant_farm_colony",
+      "y": 180
+    },
+    "colony=true,facing=south,fungus=1": {
+      "model": "reikosfarming:block/ant_farm_colony_1",
+      "y": 180
+    },
+    "colony=true,facing=south,fungus=2": {
+      "model": "reikosfarming:block/ant_farm_colony_2",
+      "y": 180
+    },
+    "colony=true,facing=south,fungus=3": {
+      "model": "reikosfarming:block/ant_farm_colony_3",
+      "y": 180
+    },
+    "colony=true,facing=west,fungus=0": {
+      "model": "reikosfarming:block/ant_farm_colony",
+      "y": 270
+    },
+    "colony=true,facing=west,fungus=1": {
+      "model": "reikosfarming:block/ant_farm_colony_1",
+      "y": 270
+    },
+    "colony=true,facing=west,fungus=2": {
+      "model": "reikosfarming:block/ant_farm_colony_2",
+      "y": 270
+    },
+    "colony=true,facing=west,fungus=3": {
+      "model": "reikosfarming:block/ant_farm_colony_3",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#reikosfarming:has_flat_stones",
+  "features": "reikosfarming:flat_stones",
+  "step": "vegetal_decoration"
+}

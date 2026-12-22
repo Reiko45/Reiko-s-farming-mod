@@ -45,6 +45,9 @@
     "reikosfarming:rhea_egg": {
       "entity": "reikosfarming:rhea"
     },
+    "reikosfarming:stick_insect_egg": {
+      "entity": "reikosfarming:stick_insect"
+    },
     "reikosfarming:turkey_egg": {
       "entity": "reikosfarming:turkey"
     }

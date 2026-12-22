@@ -1,6 +1,6 @@
-// 1.21.1	2026-12-22T17:25:34.99289511	Tags for minecraft:entity_type mod id reikosfarming
+// 1.21.1	2026-12-22T17:27:52.193688145	Tags for minecraft:entity_type mod id reikosfarming
 dc72d4a0c2929dbe3875a84cd3924cc3140a499d data/minecraft/tags/entity_type/aquatic.json
-c6273447df01995d89be24b36ea5509eef462604 data/minecraft/tags/entity_type/arthropod.json
+5e82d28c54e09bdeb2283f634ff338e7e7bef9bb data/minecraft/tags/entity_type/arthropod.json
 f1ec8ed96239485307dc62194f3ca4ebaf05421b data/minecraft/tags/entity_type/axolotl_hunt_targets.json
 26784c7cfe77c9e71b690a7d8df2b688682afbde data/minecraft/tags/entity_type/can_breathe_under_water.json
 1f64df59de20d8b39195ad18d480be6c34cfc29b data/minecraft/tags/entity_type/fall_damage_immune.json
@@ -26,6 +26,7 @@ f4fecc23299d4174359d1090b4e07706f2a8b34b data/reikosfarming/tags/entity_type/big
 c6b4bc34922e16e1b745bd7ebd03d2c76b751c35 data/reikosfarming/tags/entity_type/cared_for.json
 3f0a46fabeb76cb5169979fe49ef2cfc6cbac1e3 data/reikosfarming/tags/entity_type/chipmunk_threats.json
 9337f8e4f686b1ee48fd20c01f92069b9da97964 data/reikosfarming/tags/entity_type/corgi_herds.json
+e5f675e39f944a723bb8a5b6e42c16cd60349e72 data/reikosfarming/tags/entity_type/crawly_prey.json
 550aaea5ed422ef2c42597a8f29defe259446bfd data/reikosfarming/tags/entity_type/crocodile_prey.json
 d438e232c7577efa17dc3bce74b93f143d593353 data/reikosfarming/tags/entity_type/dingo_sees_off.json
 96a329aa6f3b31e8e6524cca68026b74dd213dff data/reikosfarming/tags/entity_type/dingo_young_prey.json

@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=east,glowing=false,guest=empty": {
+      "model": "reikosfarming:block/terrarium",
+      "y": 90
+    },
+    "facing=east,glowing=false,guest=scorpion": {
+      "model": "reikosfarming:block/terrarium_scorpion",
+      "y": 90
+    },
+    "facing=east,glowing=false,guest=stick_insect": {
+      "model": "reikosfarming:block/terrarium_stick_insect",
+      "y": 90
+    },
+    "facing=east,glowing=false,guest=tarantula": {
+      "model": "reikosfarming:block/terrarium_tarantula",
+      "y": 90
+    },
+    "facing=east,glowing=true,guest=empty": {
+      "model": "reikosfarming:block/terrarium",
+      "y": 90
+    },
+    "facing=east,glowing=true,guest=scorpion": {
+      "model": "reikosfarming:block/terrarium_scorpion",
+      "y": 90
+    },
+    "facing=east,glowing=true,guest=stick_insect": {
+      "model": "reikosfarming:block/terrarium_stick_insect",
+      "y": 90
+    },
+    "facing=east,glowing=true,guest=tarantula": {
+      "model": "reikosfarming:block/terrarium_tarantula",
+      "y": 90
+    },
+    "facing=north,glowing=false,guest=empty": {
+      "model": "reikosfarming:block/terrarium"
+    },
+    "facing=north,glowing=false,guest=scorpion": {
+      "model": "reikosfarming:block/terrarium_scorpion"
+    },
+    "facing=north,glowing=false,guest=stick_insect": {
+      "model": "reikosfarming:block/terrarium_stick_insect"
+    },
+    "facing=north,glowing=false,guest=tarantula": {
+      "model": "reikosfarming:block/terrarium_tarantula"
+    },
+    "facing=north,glowing=true,guest=empty": {
+      "model": "reikosfarming:block/terrarium"
+    },
+    "facing=north,glowing=true,guest=scorpion": {
+      "model": "reikosfarming:block/terrarium_scorpion"
+    },
+    "facing=north,glowing=true,guest=stick_insect": {
+      "model": "reikosfarming:block/terrarium_stick_insect"
+    },
+    "facing=north,glowing=true,guest=tarantula": {
+      "model": "reikosfarming:block/terrarium_tarantula"
+    },
+    "facing=south,glowing=false,guest=empty": {
+      "model": "reikosfarming:block/terrarium",
+      "y": 180
+    },
+    "facing=south,glowing=false,guest=scorpion": {
+      "model": "reikosfarming:block/terrarium_scorpion",
+      "y": 180
+    },
+    "facing=south,glowing=false,guest=stick_insect": {
+      "model": "reikosfarming:block/terrarium_stick_insect",
+      "y": 180
+    },
+    "facing=south,glowing=false,guest=tarantula": {
+      "model": "reikosfarming:block/terrarium_tarantula",
+      "y": 180
+    },
+    "facing=south,glowing=true,guest=empty": {
+      "model": "reikosfarming:block/terrarium",
+      "y": 180
+    },
+    "facing=south,glowing=true,guest=scorpion": {
+      "model": "reikosfarming:block/terrarium_scorpion",
+      "y": 180
+    },
+    "facing=south,glowing=true,guest=stick_insect": {
+      "model": "reikosfarming:block/terrarium_stick_insect",
+      "y": 180
+    },
+    "facing=south,glowing=true,guest=tarantula": {
+      "model": "reikosfarming:block/terrarium_tarantula",
+      "y": 180
+    },
+    "facing=west,glowing=false,guest=empty": {
+      "model": "reikosfarming:block/terrarium",
+      "y": 270
+    },
+    "facing=west,glowing=false,guest=scorpion": {
+      "model": "reikosfarming:block/terrarium_scorpion",
+      "y": 270
+    },
+    "facing=west,glowing=false,guest=stick_insect": {
+      "model": "reikosfarming:block/terrarium_stick_insect",
+      "y": 270
+    },
+    "facing=west,glowing=false,guest=tarantula": {
+      "model": "reikosfarming:block/terrarium_tarantula",
+      "y": 270
+    },
+    "facing=west,glowing=true,guest=empty": {
+      "model": "reikosfarming:block/terrarium",
+      "y": 270
+    },
+    "facing=west,glowing=true,guest=scorpion": {
+      "model": "reikosfarming:block/terrarium_scorpion",
+      "y": 270
+    },
+    "facing=west,glowing=true,guest=stick_insect": {
+      "model": "reikosfarming:block/terrarium_stick_insect",
+      "y": 270
+    },
+    "facing=west,glowing=true,guest=tarantula": {
+      "model": "reikosfarming:block/terrarium_tarantula",
+      "y": 270
+    }
+  }
+}

@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.coop;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.breed.Breeds;
+import io.github.reiko45.reikosfarming.crawly.StickInsectEggItem;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -209,6 +210,8 @@ public class IncubatorBlockEntity extends BlockEntity {
         }
         // A Blue or Brown Egg hatches into a chick of the breed that lays them.
         Breeds.hatchedFrom(egg, baby);
+        // And a stick insect's into one like the one that laid it.
+        StickInsectEggItem.hatchedFrom(egg, baby);
         if (baby instanceof AgeableMob ageable) {
             ageable.setAge(AgeableMob.BABY_START_AGE);
         }

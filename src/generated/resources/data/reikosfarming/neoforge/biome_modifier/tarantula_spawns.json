@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_tarantulas",
+  "spawners": {
+    "type": "reikosfarming:tarantula",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 3
+  }
+}

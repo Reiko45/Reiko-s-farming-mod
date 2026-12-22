@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T17:25:35.033486911	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-22T17:27:52.288997392	Tags for minecraft:block mod id reikosfarming
 e2000ce82d52f192a36ba586e92797e592f6f2df data/c/tags/block/fence_gates/wooden.json
 c8b63336efbcf747a5bf16e58967b62941d32a9f data/c/tags/block/fences/wooden.json
 d20712dd4a36db29afe9303d537d7430e456f102 data/minecraft/tags/block/bee_growables.json
@@ -16,10 +16,10 @@ fa5eb78e58373d2a50001e53fecdaf59aac1c935 data/minecraft/tags/block/fence_gates.j
 4ad20541878d21a731c4e83f12774b81ff962980 data/minecraft/tags/block/leaves.json
 7b68d26951c81040e57755138f72806cfc669de4 data/minecraft/tags/block/logs_that_burn.json
 ec347ec6f78a13cd16ccd35de149feb18a4aba0e data/minecraft/tags/block/maintains_farmland.json
-1a83ae7e4eac4963d8aca7dd0888f90520a32397 data/minecraft/tags/block/mineable/axe.json
+4c1c8b85d204bf513b1d7f34dab94edd752c49e8 data/minecraft/tags/block/mineable/axe.json
 1970499fa07cd2288797ed3f2d01e2299734d2f8 data/minecraft/tags/block/mineable/hoe.json
-00d1d6c16a91ce9c9bcaa121216896aef73cb7a2 data/minecraft/tags/block/mineable/pickaxe.json
-f21f25783ade86e63bf952d980d8b10e8e6813c3 data/minecraft/tags/block/mineable/shovel.json
+150401a6b9146050e42f6d1fdafd25d0245bf657 data/minecraft/tags/block/mineable/pickaxe.json
+22f69997b1109529b1cbf55ba832e9c64524ee58 data/minecraft/tags/block/mineable/shovel.json
 9addeefe48840b28d04b561b5d6000961d169d9f data/minecraft/tags/block/overworld_natural_logs.json
 1a5da9bc6d84db0ccd05409e34b6e7ece062459b data/minecraft/tags/block/planks.json
 e5d8840f30974540f41925b6d98f3e9562839ca4 data/minecraft/tags/block/saplings.json
@@ -69,6 +69,7 @@ b48ac09ccfa946bb95260b963ed71ccc6b0be140 data/reikosfarming/tags/block/cold_fram
 1361bf5aad5f3320cfeebdeea7cc4f14a513f4b1 data/reikosfarming/tags/block/combine_crops.json
 0dcd9c3bbcdfbcced1f469c537ee0e8609a78dde data/reikosfarming/tags/block/coppice_stools.json
 3e19770e72a983efc25419e290f56bae1c330fed data/reikosfarming/tags/block/corn_stalk_crops.json
+120b8f91e8cc16620450371947fd4fc537d9f866 data/reikosfarming/tags/block/crawlies_spawnable_on.json
 aa3f45a2b63092c7414f468979a4e4080571be8b data/reikosfarming/tags/block/cricket_plants.json
 4f9b98f9da95c196851870dff3c7261325b4d98e data/reikosfarming/tags/block/desert_animals_spawnable_on.json
 a800a24634163a0c6335901ec64b0d4d0d88bc99 data/reikosfarming/tags/block/disease_prone.json
@@ -124,6 +125,8 @@ b58fa4cf053446190444b16c43ae6a5091b5ce33 data/reikosfarming/tags/block/kettle_he
 7b68d26951c81040e57755138f72806cfc669de4 data/reikosfarming/tags/block/koala_trees.json
 3a9526a57e4a6b1eb073d979f59077dd2e1baa37 data/reikosfarming/tags/block/ladybug_plants.json
 9f27fc9a53d5a83762387433787f6c29f8dc5b3f data/reikosfarming/tags/block/lager_chillers.json
+a72c613d8786fc7756573ffec9c22f7ed2973d9e data/reikosfarming/tags/block/leafcutters_cut.json
+e4d28099b3557b120274c2ef7593e202019c4d65 data/reikosfarming/tags/block/leafcutters_dig_in.json
 d1e1c7c669da57708d135e3d6d33976b565286f4 data/reikosfarming/tags/block/leap_proof.json
 5f33bb6d28234a5321c54432a52e06ceb0603bc9 data/reikosfarming/tags/block/leapable.json
 c4dbca2c449b81a6b16ded3fcf367dae63654b8f data/reikosfarming/tags/block/ledger_crops.json
@@ -201,6 +204,7 @@ b58fa4cf053446190444b16c43ae6a5091b5ce33 data/reikosfarming/tags/block/steamer_h
 fbf81abcb4b747a3df5ddf831df828ddf97e4195 data/reikosfarming/tags/block/stingray_digs.json
 715f493299bee13e98419d85d3e0c80a68e85fb3 data/reikosfarming/tags/block/tanbark_logs.json
 6341eda2c776c84b8b68785b54a14e2d89411178 data/reikosfarming/tags/block/tappable_logs.json
+7943aa8fe5e6acae2bc10f092af61794688da12d data/reikosfarming/tags/block/tarantulas_dig_in.json
 6c1f8db90ce17745d1453e1105313993ee9990e6 data/reikosfarming/tags/block/termite_ground.json
 aa3f45a2b63092c7414f468979a4e4080571be8b data/reikosfarming/tags/block/tick_grass.json
 f45b550c248f7b9884fe3c7cad4f9419556ec8ec data/reikosfarming/tags/block/tide_pools_replace.json

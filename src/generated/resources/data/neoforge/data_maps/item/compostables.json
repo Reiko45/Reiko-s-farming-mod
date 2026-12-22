@@ -15,6 +15,9 @@
     "reikosfarming:agave_wash": {
       "chance": 0.5
     },
+    "reikosfarming:ant_fungus": {
+      "chance": 0.65
+    },
     "reikosfarming:ape_nest": {
       "chance": 0.85
     },
@@ -263,6 +266,9 @@
     },
     "reikosfarming:focaccia": {
       "chance": 0.85
+    },
+    "reikosfarming:frass": {
+      "chance": 0.5
     },
     "reikosfarming:fried_tofu": {
       "chance": 0.85

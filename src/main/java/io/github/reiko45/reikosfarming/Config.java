@@ -4264,6 +4264,88 @@ public final class Config {
             .comment("How long a great bustard has to sit on her eggs before they hatch, in ticks.")
             .defineInRange("bustardHatchTime", 12000, 20, 2400000);
 
+    // Tarantulas, scorpions, leafcutter ants and stick insects.
+
+    public static final ModConfigSpec.DoubleValue CRAWLY_TRUST_CHANCE = BUILDER
+            .comment("The chance that a tarantula, scorpion or stick insect comes to trust whoever feeds it, each time.")
+            .defineInRange("crawlyTrustChance", 0.34, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue CRAWLY_PEST_RADIUS = BUILDER
+            .comment("How far off a tarantula or a scorpion goes to eat the pests off a crop at night, in blocks. 0 if they should leave crops alone.")
+            .defineInRange("crawlyPestRadius", 10, 0, 32);
+
+    public static final ModConfigSpec.IntValue CRAWLY_APPETITE = BUILDER
+            .comment("How many crops a tarantula or a scorpion clears of pests in a night.")
+            .defineInRange("crawlyAppetite", 6, 0, 1000);
+
+    public static final ModConfigSpec.BooleanValue TARANTULAS_DIG = BUILDER
+            .comment("Whether a tarantula without a burrow digs one. (It only makes a hole on top of the ground, and doesn't take any blocks.)")
+            .define("tarantulasDig", true);
+
+    public static final ModConfigSpec.BooleanValue TARANTULA_HAIRS = BUILDER
+            .comment("Whether a tarantula kicks itchy hairs at whoever won't leave it alone.")
+            .define("tarantulaHairs", true);
+
+    public static final ModConfigSpec.IntValue TARANTULA_EGG_TIME = BUILDER
+            .comment("How long a tarantula carries her egg sac till the spiderlings come out, in ticks.")
+            .defineInRange("tarantulaEggTime", 6000, 20, 1000000);
+
+    public static final ModConfigSpec.BooleanValue SCORPIONS_STING = BUILDER
+            .comment("Whether a scorpion stings people who take no notice when it raises its tail at them.")
+            .define("scorpionsSting", true);
+
+    public static final ModConfigSpec.IntValue SCORPION_VENOM_TIME = BUILDER
+            .comment("How long it takes a scorpion that's been milked to have venom again, in ticks.")
+            .defineInRange("scorpionVenomTime", 6000, 20, 1000000);
+
+    public static final ModConfigSpec.IntValue SCORPION_YOUNG_TIME = BUILDER
+            .comment("How long young scorpions ride on their mother's back, in ticks.")
+            .defineInRange("scorpionYoungTime", 6000, 20, 1000000);
+
+    public static final ModConfigSpec.DoubleValue FLAT_STONE_RESTOCK_CHANCE = BUILDER
+            .comment("The chance, each random tick, that something moves in under a Flat Stone that's lying undisturbed.")
+            .defineInRange("flatStoneRestockChance", 0.05, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue FLAT_STONE_SCORPION_CHANCE = BUILDER
+            .comment("The chance that it's a scorpion, where there are any.")
+            .defineInRange("flatStoneScorpionChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue LEAFCUTTER_REACH = BUILDER
+            .comment("How far leafcutter ants go from their nest for leaves and flowers, in blocks. 0 if they should stay in.")
+            .defineInRange("leafcutterReach", 16, 0, 32);
+
+    public static final ModConfigSpec.IntValue LEAFCUTTER_WORKERS = BUILDER
+            .comment("How many workers a leafcutter colony grows to, which is as many as are out at once.")
+            .defineInRange("leafcutterWorkers", 10, 1, 40);
+
+    public static final ModConfigSpec.BooleanValue LEAFCUTTERS_CUT_CROPS = BUILDER
+            .comment("Whether leafcutter ants cut crops when there's nothing else for them in reach. Each cut sets the crop back a stage.")
+            .define("leafcuttersCutCrops", true);
+
+    public static final ModConfigSpec.BooleanValue SOLDIER_ANTS_BITE = BUILDER
+            .comment("Whether soldiers come out and bite whoever disturbs a Leafcutter Nest. (Boots keep them out.)")
+            .define("soldierAntsBite", true);
+
+    public static final ModConfigSpec.IntValue ANT_FUNGUS_TIME = BUILDER
+            .comment("How long leafcutter ants take to grow an Ant Fungus on the leaves they've brought in, in ticks.")
+            .defineInRange("antFungusTime", 1200, 20, 1000000);
+
+    public static final ModConfigSpec.IntValue STICK_INSECT_FRASS_TIME = BUILDER
+            .comment("How often a stick insect up in a tree drops Frass, with someone about, in ticks (roughly).")
+            .defineInRange("stickInsectFrassTime", 6000, 20, 1000000);
+
+    public static final ModConfigSpec.IntValue STICK_INSECT_HATCH_TIME = BUILDER
+            .comment("How long a Stick Insect Egg takes to hatch in an ants' nest, in ticks.")
+            .defineInRange("stickInsectHatchTime", 2400, 20, 1000000);
+
+    public static final ModConfigSpec.IntValue TERRARIUM_MEAL_TIME = BUILDER
+            .comment("How long a meal lasts whoever lives in a Terrarium, in ticks. What comes of it, comes at the end of it.")
+            .defineInRange("terrariumMealTime", 4800, 20, 1000000);
+
+    public static final ModConfigSpec.IntValue TERRARIUM_SENSE_RADIUS = BUILDER
+            .comment("How far off a tarantula in a Terrarium feels footsteps, in blocks, for a comparator to tell.")
+            .defineInRange("terrariumSenseRadius", 8, 1, 32);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

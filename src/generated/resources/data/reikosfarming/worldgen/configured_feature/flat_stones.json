@@ -1,0 +1,90 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "data": {
+                  "Name": "reikosfarming:flat_stone",
+                  "Properties": {
+                    "facing": "north",
+                    "stocked": "true",
+                    "turned": "false"
+                  }
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "reikosfarming:flat_stone",
+                  "Properties": {
+                    "facing": "east",
+                    "stocked": "true",
+                    "turned": "false"
+                  }
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "reikosfarming:flat_stone",
+                  "Properties": {
+                    "facing": "south",
+                    "stocked": "true",
+                    "turned": "false"
+                  }
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "reikosfarming:flat_stone",
+                  "Properties": {
+                    "facing": "west",
+                    "stocked": "true",
+                    "turned": "false"
+                  }
+                },
+                "weight": 1
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:replaceable"
+              },
+              {
+                "type": "minecraft:matching_fluids",
+                "fluids": "minecraft:empty"
+              },
+              {
+                "type": "minecraft:matching_block_tag",
+                "offset": [
+                  0,
+                  -1,
+                  0
+                ],
+                "tag": "reikosfarming:crawlies_spawnable_on"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "tries": 6,
+    "xz_spread": 4,
+    "y_spread": 2
+  }
+}
