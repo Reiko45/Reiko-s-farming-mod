@@ -438,6 +438,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         CreepyCrawlyData.items(this::tag);
         RiverDeepData.items(this::tag);
         KelpReefData.items(this::tag);
+        GameFishData.items(this::tag);
         WoodPetData.items(this::tag);
         ForestWildsData.items(this::tag);
         RainforestData.items(this::tag);

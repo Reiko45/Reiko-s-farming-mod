@@ -317,6 +317,7 @@ public final class ModDataMapProvider extends DataMapProvider {
 
         // Units of alcohol a drink puts on the drinker (any other #alcoholic_drinks counts as two). Tea, coffee and milk take
         // them off again; a bucket of milk sobers you right up.
+        GameFishData.sizes(builder(io.github.reiko45.reikosfarming.gamefish.FishSize.DATA));
         builder(Drinks.ALCOHOL)
                 .add(Brewing.ALES, new Drinks.Alcohol(1), false)
                 .add(Drinks.CIDERS, new Drinks.Alcohol(1), false)
@@ -528,6 +529,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         CreepyCrawlyData.marketValues(item);
         RiverDeepData.marketValues(item);
         KelpReefData.marketValues(item);
+        GameFishData.marketValues(item);
         WoodPetData.market(item);
         ForestWildsData.market(item);
         RainforestData.market(item);

@@ -1,0 +1,70 @@
+{
+  "values": {
+    "minecraft:cod": {
+      "biggest_kg": 47.0,
+      "entity": "minecraft:cod",
+      "length_cm": 75.0,
+      "typical_kg": 4.0
+    },
+    "minecraft:salmon": {
+      "biggest_kg": 44.0,
+      "entity": "minecraft:salmon",
+      "length_cm": 76.0,
+      "typical_kg": 5.0
+    },
+    "reikosfarming:raw_carp": {
+      "biggest_kg": 51.0,
+      "entity": "reikosfarming:carp",
+      "length_cm": 55.0,
+      "typical_kg": 3.0
+    },
+    "reikosfarming:raw_catfish": {
+      "biggest_kg": 26.3,
+      "entity": "reikosfarming:catfish",
+      "length_cm": 52.0,
+      "typical_kg": 1.5
+    },
+    "reikosfarming:raw_largemouth_bass": {
+      "biggest_kg": 10.1,
+      "entity": "reikosfarming:largemouth_bass",
+      "length_cm": 40.0,
+      "typical_kg": 1.0
+    },
+    "reikosfarming:raw_northern_pike": {
+      "biggest_kg": 25.0,
+      "entity": "reikosfarming:northern_pike",
+      "length_cm": 70.0,
+      "typical_kg": 2.5
+    },
+    "reikosfarming:raw_sturgeon": {
+      "biggest_kg": 212.0,
+      "entity": "reikosfarming:sturgeon",
+      "length_cm": 160.0,
+      "typical_kg": 30.0
+    },
+    "reikosfarming:raw_tilapia": {
+      "biggest_kg": 6.0,
+      "entity": "reikosfarming:tilapia",
+      "length_cm": 30.0,
+      "typical_kg": 0.6
+    },
+    "reikosfarming:raw_trout": {
+      "biggest_kg": 21.8,
+      "entity": "reikosfarming:trout",
+      "length_cm": 42.0,
+      "typical_kg": 1.0
+    },
+    "reikosfarming:raw_walleye": {
+      "biggest_kg": 11.3,
+      "entity": "reikosfarming:walleye",
+      "length_cm": 47.0,
+      "typical_kg": 1.0
+    },
+    "reikosfarming:raw_yellow_perch": {
+      "biggest_kg": 1.9,
+      "entity": "reikosfarming:yellow_perch",
+      "length_cm": 24.0,
+      "typical_kg": 0.2
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:cooked_largemouth_bass"
+    },
+    {
+      "tag": "c:crops/lemon"
+    },
+    {
+      "tag": "c:butter"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:lemon_butter_bass"
+  }
+}

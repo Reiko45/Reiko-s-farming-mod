@@ -192,6 +192,7 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         CreepyCrawlyData.biomes(this::tag);
         RiverDeepData.biomes(this::tag);
         KelpReefData.biomes(this::tag);
+        GameFishData.biomes(this::tag);
         WoodPetData.biomes(this::tag);
         ForestWildsData.biomes(this::tag);
         RainforestData.biomes(this::tag);

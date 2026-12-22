@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T19:31:08.227907558	Tags for minecraft:worldgen/biome mod id reikosfarming
+// 1.21.1	2026-12-22T21:00:46.695552037	Tags for minecraft:worldgen/biome mod id reikosfarming
 be64e3aba8c1911b84377956aefb659613be4f6b data/reikosfarming/tags/worldgen/biome/acidic_soil_biomes.json
 5b9802adc739b1848a48ad480d17f9d7104579a9 data/reikosfarming/tags/worldgen/biome/alkaline_soil_biomes.json
 105ed3b84ce5b2b48f63246aefc031ec60f4f20b data/reikosfarming/tags/worldgen/biome/anole_biomes.json
@@ -156,6 +156,7 @@ f66e1f7dfde6740489f8d51339abf2ec7910b9ad data/reikosfarming/tags/worldgen/biome/
 07ffb5f9ad3d0713116ee28748b2be2df5776863 data/reikosfarming/tags/worldgen/biome/spawns_koalas.json
 52dd65604be30c7c61e74bcaf463cf59cb482165 data/reikosfarming/tags/worldgen/biome/spawns_komodo_dragons.json
 2333959e2c39c7e2c56811d5efbcd07f7f97b190 data/reikosfarming/tags/worldgen/biome/spawns_kookaburras.json
+bc6b83f796d66ecf9dca98449a9a463f773be834 data/reikosfarming/tags/worldgen/biome/spawns_largemouth_bass.json
 52dd65604be30c7c61e74bcaf463cf59cb482165 data/reikosfarming/tags/worldgen/biome/spawns_lemurs.json
 c001612c2634843c847f36601acacbde61ff8833 data/reikosfarming/tags/worldgen/biome/spawns_leopards.json
 562853abe345ceeddc3931331c8cdb3aa0fbe085 data/reikosfarming/tags/worldgen/biome/spawns_lions.json
@@ -181,6 +182,7 @@ e605dab3c1e818816508d6b4cc1279b8b24aec39 data/reikosfarming/tags/worldgen/biome/
 efd7ed41f6a3214bf9c5d799996767b09a3ca4c7 data/reikosfarming/tags/worldgen/biome/spawns_musk_oxen.json
 7ab168754d6e78ecef39a6d1baa046622304b683 data/reikosfarming/tags/worldgen/biome/spawns_narwhals.json
 ac0b026bda1b5d4ecc7a40db27fbd5e0bebb1c4a data/reikosfarming/tags/worldgen/biome/spawns_nightingales.json
+f5a15292abc18504257b22ce6fac2403ae2a9b89 data/reikosfarming/tags/worldgen/biome/spawns_northern_pike.json
 ae036589e996d700fa4fbe4b12b0710ebefe03b5 data/reikosfarming/tags/worldgen/biome/spawns_octopuses.json
 a6c8f196eb7a0e02e4f8b5500fbd332a3c3dd5aa data/reikosfarming/tags/worldgen/biome/spawns_okapis.json
 b020f6cdcd2d955793278b2f89a178a1d31e599a data/reikosfarming/tags/worldgen/biome/spawns_olms.json
@@ -263,6 +265,7 @@ b8caa018ef23722df369f2156f989a20498b248f data/reikosfarming/tags/worldgen/biome/
 fd2d11134303390352e4f4a87b34ad1663b2ca87 data/reikosfarming/tags/worldgen/biome/spawns_turkeys.json
 b81e2652206842d7534096bfee357a7c506593dd data/reikosfarming/tags/worldgen/biome/spawns_vicunas.json
 79193c13edcdb3d595f862aab4f164a1c0c42423 data/reikosfarming/tags/worldgen/biome/spawns_vultures.json
+b8caa018ef23722df369f2156f989a20498b248f data/reikosfarming/tags/worldgen/biome/spawns_walleye.json
 a1c69b06d43a8a5863986b38a76744c9a934ae5a data/reikosfarming/tags/worldgen/biome/spawns_walruses.json
 562853abe345ceeddc3931331c8cdb3aa0fbe085 data/reikosfarming/tags/worldgen/biome/spawns_warthogs.json
 46f0ff530e090df6d7ff0fd12b849ecef393e8dc data/reikosfarming/tags/worldgen/biome/spawns_water_buffalo.json
@@ -274,6 +277,7 @@ d332d71744210fe7d84990ab224907a151a82b83 data/reikosfarming/tags/worldgen/biome/
 cfbd521c2fb1414506da12083ff4def38d81b447 data/reikosfarming/tags/worldgen/biome/spawns_wombats.json
 ef157857d38aaf7af8ff01d1f676584edbd783f4 data/reikosfarming/tags/worldgen/biome/spawns_woodpeckers.json
 f2e6b5cbd206745b0c9da810c10207a32f392f65 data/reikosfarming/tags/worldgen/biome/spawns_yaks.json
+deb5afca089ac1636553c204bb80fe2fc5037a29 data/reikosfarming/tags/worldgen/biome/spawns_yellow_perch.json
 5d9519f191f21af13ae367c9c51f6bcff58c9fb3 data/reikosfarming/tags/worldgen/biome/spawns_zebras.json
 6da7190ccb8f6b1e65242c7ea5834a1a69fd5db2 data/reikosfarming/tags/worldgen/biome/spiny_lobster_waters.json
 cb0e06fcd5e28c1079a295617ccbabad13b4686e data/reikosfarming/tags/worldgen/biome/stony_ground.json

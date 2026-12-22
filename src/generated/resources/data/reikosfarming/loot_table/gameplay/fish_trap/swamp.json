@@ -21,13 +21,28 @@
         },
         {
           "type": "minecraft:item",
+          "name": "reikosfarming:raw_largemouth_bass",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_yellow_perch",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_northern_pike",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:salmon",
-          "weight": 15
+          "weight": 8
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:cod",
-          "weight": 15
+          "weight": 8
         }
       ],
       "rolls": 1.0

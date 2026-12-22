@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_yellow_perch",
+  "spawners": {
+    "type": "reikosfarming:yellow_perch",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 2
+  }
+}
