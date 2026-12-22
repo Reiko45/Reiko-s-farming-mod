@@ -12,6 +12,9 @@
     "reikosfarming:agave_wash": {
       "chance": 0.5
     },
+    "reikosfarming:ape_nest": {
+      "chance": 0.85
+    },
     "reikosfarming:baguette": {
       "chance": 0.85
     },
@@ -74,6 +77,9 @@
     },
     "reikosfarming:brioche": {
       "chance": 0.85
+    },
+    "reikosfarming:bromeliad": {
+      "chance": 0.65
     },
     "reikosfarming:buckwheat": {
       "chance": 0.65
@@ -679,6 +685,9 @@
       "chance": 0.3
     },
     "reikosfarming:tea_leaves": {
+      "chance": 0.3
+    },
+    "reikosfarming:termites": {
       "chance": 0.3
     },
     "reikosfarming:thyme": {

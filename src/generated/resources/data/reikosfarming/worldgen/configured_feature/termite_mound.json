@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:block_column",
+  "config": {
+    "allowed_placement": {
+      "type": "minecraft:replaceable"
+    },
+    "direction": "up",
+    "layers": [
+      {
+        "height": {
+          "type": "minecraft:uniform",
+          "max_inclusive": 3,
+          "min_inclusive": 0
+        },
+        "provider": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "reikosfarming:termite_mound",
+            "Properties": {
+              "termites": "3",
+              "tip": "false"
+            }
+          }
+        }
+      },
+      {
+        "height": 1,
+        "provider": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "reikosfarming:termite_mound",
+            "Properties": {
+              "termites": "3",
+              "tip": "true"
+            }
+          }
+        }
+      }
+    ],
+    "prioritize_tip": true
+  }
+}

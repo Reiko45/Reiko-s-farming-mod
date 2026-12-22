@@ -3645,6 +3645,68 @@ public final class Config {
                     "blocks.")
             .defineInRange("cricketCageRadius", 8, 1, 24);
 
+    public static final ModConfigSpec.DoubleValue APE_TRUST_CHANCE = BUILDER
+            .comment("The chance that a gorilla, chimpanzee, orangutan or ring-tailed lemur fed by hand comes to trust people, and its whole",
+                    "troop with it.")
+            .defineInRange("apeTrustChance", 0.34, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue GORILLAS_CHARGE = BUILDER
+            .comment("Whether a silverback gorilla charges in earnest at someone who still doesn't back off after he has beaten his chest and",
+                    "made a mock charge. If not, it stays at mock charges.")
+            .define("gorillasCharge", true);
+
+    public static final ModConfigSpec.IntValue SILVERBACK_GUARD_RADIUS = BUILDER
+            .comment("How far round him a silverback gorilla sees off wolves, foxes and big cats, in blocks. 0 and he doesn't.")
+            .defineInRange("silverbackGuardRadius", 20, 0, 48);
+
+    public static final ModConfigSpec.BooleanValue APES_BUILD_NESTS = BUILDER
+            .comment("Whether gorillas, chimpanzees and orangutans make themselves a leaf nest to sleep in each evening.")
+            .define("apesBuildNests", true);
+
+    public static final ModConfigSpec.DoubleValue APE_NEST_SPROUT_CHANCE = BUILDER
+            .comment("The chance that a jungle plant comes up from the seeds in an ape's nest as it rots away.")
+            .defineInRange("apeNestSproutChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue ORANGUTAN_COPIES = BUILDER
+            .comment("How many ripe crops an orangutan that trusts you picks for you each time it sees you harvest one. 0 and it doesn't.")
+            .defineInRange("orangutanCopies", 1, 0, 8);
+
+    public static final ModConfigSpec.IntValue LEMUR_POLLINATION_RADIUS = BUILDER
+            .comment("How near a ring-tailed lemur has to be to a crop to pollinate it by day, in blocks. 0 and they don't.")
+            .defineInRange("lemurPollinationRadius", 5, 0, 16);
+
+    public static final ModConfigSpec.DoubleValue TERMITE_REGROW_CHANCE = BUILDER
+            .comment("The chance on each random tick that a Termite Mound has another helping of termites in it, up to 3.")
+            .defineInRange("termiteRegrowChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue TAPIR_SEED_TIME = BUILDER
+            .comment("How long after eating fruit a tapir leaves its manure, and a sapling of the tree it came from, in ticks.")
+            .defineInRange("tapirSeedTime", 2400, 20, 72000);
+
+    public static final ModConfigSpec.BooleanValue ANTEATERS_SWIPE = BUILDER
+            .comment("Whether a giant anteater goes for someone who doesn't heed its warning, or hurts it.")
+            .define("anteatersSwipe", true);
+
+    public static final ModConfigSpec.IntValue ANTEATER_PEST_RADIUS = BUILDER
+            .comment("How far off a giant anteater goes to lick pests off crops, in blocks. 0 and it doesn't.")
+            .defineInRange("anteaterPestRadius", 10, 0, 32);
+
+    public static final ModConfigSpec.BooleanValue DART_FROGS_POISON = BUILDER
+            .comment("Whether touching a poison dart frog with your bare hands poisons you.")
+            .define("dartFrogsPoison", true);
+
+    public static final ModConfigSpec.IntValue DART_FROG_ARROW_TIME = BUILDER
+            .comment("How long before there's poison enough on a poison dart frog's back to rub arrows in again, in ticks.")
+            .defineInRange("dartFrogArrowTime", 6000, 20, 240000);
+
+    public static final ModConfigSpec.IntValue DART_FROG_PEST_RADIUS = BUILDER
+            .comment("How far off a poison dart frog goes to lick pests off crops, in blocks. 0 and it doesn't.")
+            .defineInRange("dartFrogPestRadius", 6, 0, 16);
+
+    public static final ModConfigSpec.IntValue DART_FROG_TADPOLE_TIME = BUILDER
+            .comment("How long a poison dart frog's tadpole lives in a Bromeliad before a froglet climbs out, in ticks (24000 is a day).")
+            .defineInRange("dartFrogTadpoleTime", 6000, 20, 240000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

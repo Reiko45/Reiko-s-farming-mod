@@ -1326,6 +1326,16 @@ public final class ModRegistries {
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.SPAWN_EGG) + 1, jungleEggs);
         var suetFeeder = io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.ITEMS;
         items.addAll(items.indexOf(suetFeeder.get(suetFeeder.size() - 1)) + 1, io.github.reiko45.reikosfarming.jungle.Jungles.GOODS);
+        // The apes', lemur's and rainforest floor's spawn eggs right after the sloth's and the rest of the jungle's; the Termite Mound,
+        // termites, Bromeliad and Ape Nest right after the macaw feathers.
+        var jungleAnimals = io.github.reiko45.reikosfarming.jungle.Jungles.SPAWN_EGGS;
+        var rainforestEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.ape.Apes.SPAWN_EGGS);
+        rainforestEggs.addAll(io.github.reiko45.reikosfarming.rainforest.Rainforest.SPAWN_EGGS);
+        items.addAll(items.indexOf(jungleAnimals.get(jungleAnimals.size() - 1)) + 1, rainforestEggs);
+        var jungleGoods = io.github.reiko45.reikosfarming.jungle.Jungles.GOODS;
+        var rainforestGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.rainforest.Rainforest.GOODS);
+        rainforestGoods.add(io.github.reiko45.reikosfarming.ape.Apes.NEST_ITEM);
+        items.addAll(items.indexOf(jungleGoods.get(jungleGoods.size() - 1)) + 1, rainforestGoods);
         // The kangaroo's, koala's, wombat's and platypus's spawn eggs right after the prairie dog's and the rest of the small wild
         // animals', and the kangaroo's meat, the wombat's and platypus's burrows and the eucalyptus right after the Rock Pile.
         var australianEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.kangaroo.Kangaroos.SPAWN_EGGS);
@@ -1614,6 +1624,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.register(modEventBus);
         io.github.reiko45.reikosfarming.jungle.Jungles.register(modEventBus);
         io.github.reiko45.reikosfarming.smallhunter.SmallHunters.register(modEventBus);
+        io.github.reiko45.reikosfarming.ape.Apes.register(modEventBus);
+        io.github.reiko45.reikosfarming.rainforest.Rainforest.register(modEventBus);
         io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.register(modEventBus);
         io.github.reiko45.reikosfarming.kangaroo.Kangaroos.register(modEventBus);
         io.github.reiko45.reikosfarming.koala.Koalas.register(modEventBus);

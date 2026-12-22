@@ -547,9 +547,10 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.songbirds")) + 1, Component.translatable(KEY + "tools.hummingbirds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hummingbirds")) + 1, Component.translatable(KEY + "tools.woodpeckers"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.woodpeckers")) + 1, Component.translatable(KEY + "tools.raptors"));
-        // The jungle's animals right after hawks and eagles, and the small hunters after them.
+        // The jungle's animals right after hawks and eagles, up in the trees and then down on the ground, and the small hunters after them.
         int jungle = tools.indexOf(Component.translatable(KEY + "tools.raptors")) + 1;
-        for (String page : List.of("monkeys", "jungle_birds", "sloths", "weasels", "wolverines", "red_pandas")) {
+        for (String page : List.of("monkeys", "gorillas", "chimpanzees", "orangutans", "lemurs", "jungle_birds", "sloths", "jaguars", "tapirs",
+                "giant_anteaters", "termites", "poison_dart_frogs", "weasels", "wolverines", "red_pandas")) {
             tools.add(jungle++, Component.translatable(KEY + "tools." + page));
         }
         front.addAll(paginate(font, tools, true));

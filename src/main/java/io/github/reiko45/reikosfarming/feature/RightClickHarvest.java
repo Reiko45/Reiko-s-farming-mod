@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.feature;
 
+import io.github.reiko45.reikosfarming.ape.OrangutanEntity;
 import io.github.reiko45.reikosfarming.florist.CutFlowerCropBlock;
 import io.github.reiko45.reikosfarming.fruit.BananaPlantBlock;
 import io.github.reiko45.reikosfarming.fruit.CitrusPotBlock;
@@ -87,6 +88,7 @@ public final class RightClickHarvest {
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (level instanceof ServerLevel serverLevel) {
             harvest(serverLevel, pos, state, player, player.getMainHandItem());
+            OrangutanEntity.watch(serverLevel, pos, player); // one that trusts them picks another for them
         }
     }
 

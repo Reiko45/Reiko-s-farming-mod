@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.bigcat;
 import com.google.common.collect.ImmutableSet;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.ape.PrimateEntity;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.deer.FallowDeerEntity;
 import io.github.reiko45.reikosfarming.elk.BigDeerEntity;
@@ -222,6 +223,7 @@ public final class BigCats {
                 || animal instanceof Mob mob && mob.isLeashed()
                 || animal instanceof OwnableEntity pet && pet.getOwnerUUID() != null
                 || animal instanceof HerdAnimal herd && herd.isTrusting()
+                || animal instanceof PrimateEntity ape && ape.isTrusting()
                 || animal instanceof BigDeerEntity deer && deer.isTame()
                 || animal instanceof FallowDeerEntity fallow && fallow.isTame()
                 || animal instanceof AbstractHorse horse && horse.isTamed()
@@ -237,11 +239,12 @@ public final class BigCats {
         if (huntLivestock() && type.is(LIVESTOCK_PREY)) {
             return true;
         }
-        // Wild ones only: capybaras, peafowl and the like that somebody feeds are farm animals, and so may their young be.
-        if (type.is(AnimalCare.CARED_FOR) && entity instanceof Animal animal && (animal.isBaby() || AnimalCare.isLookedAfter(animal))) {
-            return false;
-        }
-        return type.is(PREY) || cat.huntsLargePrey() && type.is(LARGE_PREY);
+        return !isFarmed(entity) && (type.is(PREY) || cat.huntsLargePrey() && type.is(LARGE_PREY));
+    }
+
+    /** Wild ones only: capybaras, peafowl and the like that somebody feeds are farm animals, and so may their young be. */
+    public static boolean isFarmed(LivingEntity entity) {
+        return entity.getType().is(AnimalCare.CARED_FOR) && entity instanceof Animal animal && (animal.isBaby() || AnimalCare.isLookedAfter(animal));
     }
 
     // --- Scent Posts

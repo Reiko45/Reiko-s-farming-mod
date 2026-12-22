@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bromeliad": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:bromeliad"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:red_dye_from_bromeliad"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bromeliad"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:red_dye_from_bromeliad"
+    ]
+  }
+}

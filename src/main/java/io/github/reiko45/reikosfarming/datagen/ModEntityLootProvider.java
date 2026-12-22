@@ -279,6 +279,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         add(io.github.reiko45.reikosfarming.predator.Predators.BOBCAT.get(), LootTable.lootTable());
         // The herds of the savanna and the big cats aren't game either: they give nothing.
         SafariData.animals().forEach(animal -> add(animal, LootTable.lootTable()));
+        // Nor are the apes and the rainforest's animals.
+        RainforestData.animals().forEach(animal -> add(animal, LootTable.lootTable()));
         for (var bear : java.util.List.of(io.github.reiko45.reikosfarming.bear.Bears.BLACK_BEAR,
                 io.github.reiko45.reikosfarming.bear.Bears.GRIZZLY_BEAR)) {
             add(bear.get(), LootTable.lootTable()
@@ -503,7 +505,7 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
 
     @Override
     protected Stream<EntityType<?>> getKnownEntityTypes() {
-        return Stream.concat(SeaLifeData.types(), Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
+        return Stream.concat(Stream.concat(SeaLifeData.types(), RainforestData.animals().stream()), Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
                 Ducks.ENTITY.get(), Turkeys.ENTITY.get(), Mice.ENTITY.get(),
                 io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get(), io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get(),
                 FishFarming.CARP.get(), FishFarming.TROUT.get(), io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.ENTITY.get(),

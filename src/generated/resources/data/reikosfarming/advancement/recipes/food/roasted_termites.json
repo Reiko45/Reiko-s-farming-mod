@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_termites": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:termites"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:roasted_termites"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_termites"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:roasted_termites"
+    ]
+  }
+}

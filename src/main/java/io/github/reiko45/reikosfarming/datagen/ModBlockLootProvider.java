@@ -456,6 +456,23 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                     .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(io.github.reiko45.reikosfarming.wombat.WombatCubesBlock.CUBES, i))));
         }
         add(wombatCubes, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(applyExplosionDecay(wombatCubes, cubes))));
+        // A Termite Mound falls to bits: clay, and whatever termites were at home. Silk Touch takes it whole.
+        Block mound = io.github.reiko45.reikosfarming.rainforest.Rainforest.TERMITE_MOUND.get();
+        var termites = LootItem.lootTableItem(io.github.reiko45.reikosfarming.rainforest.Rainforest.TERMITES.get());
+        for (int i = 2; i <= io.github.reiko45.reikosfarming.rainforest.TermiteMoundBlock.FULL; i++) {
+            termites.apply(SetItemCountFunction.setCount(ConstantValue.exactly(i)).when(moundWith(mound, i)));
+        }
+        add(mound, createSilkTouchDispatchTable(mound, applyExplosionDecay(mound, LootItem.lootTableItem(Items.CLAY_BALL)
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .when(hasSilkTouch().invert())
+                        .when(moundWith(mound, 0).invert())
+                        .add(applyExplosionDecay(mound, termites))));
+        dropSelf(io.github.reiko45.reikosfarming.rainforest.Rainforest.BROMELIAD.get());
+        // An Ape Nest comes up whole with shears or Silk Touch, and otherwise as a few sticks.
+        Block nest = io.github.reiko45.reikosfarming.ape.Apes.NEST.get();
+        add(nest, createSilkTouchOrShearsDispatchTable(nest, applyExplosionDecay(nest, LootItem.lootTableItem(Items.STICK)
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F))))));
         // A Bear Den dug up is just earth.
         dropOther(io.github.reiko45.reikosfarming.bear.Bears.DEN.get(), Blocks.DIRT);
         dropSelf(io.github.reiko45.reikosfarming.bigcat.BigCats.SCENT_POST.get());
@@ -1171,5 +1188,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                 .add(applyExplosionDecay(pile, pieces))));
         dropSelf(io.github.reiko45.reikosfarming.woodlot.Woodlot.CHARCOAL_KILN.get());
         dropSelf(io.github.reiko45.reikosfarming.woodlot.Woodlot.CHARCOAL_BRAZIER.get());
+    }
+
+    private static LootItemCondition.Builder moundWith(Block mound, int termites) {
+        return LootItemBlockStatePropertyCondition.hasBlockStateProperties(mound).setProperties(StatePropertiesPredicate.Builder.properties()
+                .hasProperty(io.github.reiko45.reikosfarming.rainforest.TermiteMoundBlock.TERMITES, termites));
     }
 }

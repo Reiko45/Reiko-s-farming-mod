@@ -13,8 +13,10 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -26,6 +28,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
@@ -87,6 +90,8 @@ public abstract class BigCatEntity extends SafariAnimal {
     public static final double BELL_DISTANCE = 16.0;
     /** How many of its kind live near each other before there are no more cubs. */
     public static final int FAMILY_FULL = 6;
+    /** How many blocks of shallow water one that likes them looks at, at most. */
+    private static final int MOST_SHALLOWS = 24;
     private static final double FAMILY_SEARCH = 32.0;
 
     private static final EntityDataAccessor<Boolean> DATA_ASLEEP = SynchedEntityData.defineId(BigCatEntity.class, EntityDataSerializers.BOOLEAN);
@@ -232,6 +237,30 @@ public abstract class BigCatEntity extends SafariAnimal {
             }
         }
         return at;
+    }
+
+    /** Whether {@code pos} is water just deep enough to lie in. */
+    protected static boolean isShallows(Level level, BlockPos pos) {
+        return level.getFluidState(pos).is(FluidTags.WATER) && level.getBlockState(pos.above()).isAir() && level.getBlockState(pos.below()).isSolid();
+    }
+
+    /**
+     * Shallow water within {@code radius} blocks (and {@code height} up or down) that it can get to, for those that like to lie in it, or
+     * null. Not always the nearest: it's too big to lie right up against some banks.
+     */
+    @Nullable
+    protected BlockPos poolNearby(int radius, int height) {
+        Set<BlockPos> shallows = new HashSet<>();
+        for (BlockPos pos : BlockPos.withinManhattan(blockPosition(), radius, height, radius)) {
+            if (isShallows(level(), pos)) {
+                shallows.add(pos.immutable()); // they come nearest first
+                if (shallows.size() >= MOST_SHALLOWS) {
+                    break;
+                }
+            }
+        }
+        Path way = WayThere.planToAny(this, shallows, 0);
+        return way != null && way.canReach() ? way.getTarget() : null;
     }
 
     /** Whether it can sleep where it is. */
@@ -709,7 +738,13 @@ public abstract class BigCatEntity extends SafariAnimal {
 
         @Override
         public void tick() {
-            if (++ticks > 5 && getNavigation().isDone() && canSleepHere()) {
+            if (++ticks <= 5 || !getNavigation().isDone()) {
+                return;
+            }
+            if (place != null && !isInWater() && ticks < 200 && isShallows(level(), place) && closeIn(Vec3.atBottomCenterOf(place))) {
+                return; // it's on the bank, a step short of its pool
+            }
+            if (canSleepHere()) {
                 setAsleep(true);
                 place = null;
             }

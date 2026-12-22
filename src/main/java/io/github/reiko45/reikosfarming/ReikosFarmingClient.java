@@ -213,6 +213,7 @@ public final class ReikosFarmingClient {
         // Monkeys up trunks with your fruit, toucans tossing theirs, macaws on your shoulder and sloths hanging about, weasels at their war
         // dance, wolverines baring their teeth and red pandas with their arms in the air, and the fruit on a Fruit Table.
         io.github.reiko45.reikosfarming.client.JungleHunterClient.register(modEventBus);
+        io.github.reiko45.reikosfarming.client.RainforestClient.register(modEventBus);
         // Kangaroos bounding and boxing, koalas hugging their trees, wombats, platypuses, and the bugs in the garden.
         io.github.reiko45.reikosfarming.client.AustralianBugClient.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);

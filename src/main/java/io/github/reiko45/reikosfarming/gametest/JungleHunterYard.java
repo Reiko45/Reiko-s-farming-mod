@@ -135,6 +135,11 @@ final class JungleHunterYard {
         about.add(entity);
     }
 
+    /** A block that got there by itself, to be cleared away with the rest. */
+    void mind(BlockPos pos) {
+        built.add(pos.immutable());
+    }
+
     /** Somebody at {@code pos} with {@code held} in their hand, whom the animals of this world can find. */
     FakePlayer person(BlockPos pos, ItemStack held) {
         FakePlayer player = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "jungle-visitor"));

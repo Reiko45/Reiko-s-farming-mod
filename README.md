@@ -276,6 +276,16 @@ src/main/java/io/github/reiko45/reikosfarming/
                               MacawTalk.java), sloths that hang upside down and grow moss (SlothEntity.java), and the Fruit
                               Table (FruitTableBlockEntity.java; client/MonkeyModel.java, ToucanModel.java, MacawModel.java,
                               SlothModel.java, WildAnimalRenderer.java, FruitTableRenderer.java)
+  ape/                        what apes and lemurs share: troops, trust, grooming and eating sat down (PrimateEntity.java),
+                              gorillas (GorillaEntity.java), chimpanzees that fish for termites (ChimpanzeeEntity.java),
+                              orangutans that copy you (OrangutanEntity.java), ring-tailed lemurs (LemurEntity.java), and Ape
+                              Nests (ApeNestBlock.java, NestGoal.java; client/PrimateModel.java, GorillaModel.java,
+                              ChimpanzeeModel.java, OrangutanModel.java, LemurModel.java, Posture.java)
+  rainforest/                 the rainforest floor: jaguars that hunt in the water (JaguarEntity.java), tapirs that plant
+                              trees (TapirEntity.java), giant anteaters (AnteaterEntity.java), poison dart frogs
+                              (DartFrogEntity.java), Bromeliads (BromeliadBlock.java) and Termite Mounds
+                              (TermiteMoundBlock.java, MoundGoal.java; client/RainforestClient.java, RainforestLayers.java,
+                              TapirModel.java, AnteaterModel.java, DartFrogModel.java)
   smallhunter/                weasels that live in woodpiles and hunt mice (WeaselEntity.java), wolverines that raid meat racks
                               or, fed, see predators off (WolverineEntity.java), and red pandas that keep bamboo groves
                               growing (RedPandaEntity.java; client/WeaselModel.java, WolverineModel.java, RedPandaModel.java)
@@ -4222,6 +4232,60 @@ Somebody's been at the bananas, and somebody else is laughing about it in the tr
   Manure at the foot of its tree (`slothManure`). Moss grows in its coat, two layers at the most
   (`slothMossTime`): brush or shear it for Moss Carpet. Crouch and right-click one with an empty hand to carry
   it on your back; crouch and right-click under a branch, or the ground, to put it down.
+
+### Gorillas, chimpanzees, orangutans and ring-tailed lemurs
+
+A silver back in the bamboo, and somebody sunbathing on the plateau.
+
+- **Where.** **Gorillas** and **orangutans** in the deep jungles (`reikosfarming:spawns_gorillas`,
+  `spawns_orangutans`), **chimpanzees** at the edges too (`spawns_chimpanzees`), **ring-tailed lemurs** in the sparse jungle
+  and on the high savannas (`spawns_lemurs`). All but orangutans live in troops: they keep together, groom each other, and
+  take fright together. A small baby rides on its mother's back. None of them drop anything.
+- **Trust.** They aren't pets, but one fed by hand (`reikosfarming:gorilla_food`, `chimpanzee_food`, `orangutan_food`,
+  `lemur_food`) has a 34% chance (`apeTrustChance`) of coming to trust people, and its whole troop does with it. Crouch and
+  hold food out and they come to you. Trusting ones take a lead, and two of them fed have a baby. A wild troop has babies by
+  itself, up to eight animals.
+- **Gorillas.** Come within 6 blocks of the silverback, or 7 of a baby, and he roars and beats his chest. Back off, crouch, or
+  hold food, and that's that. Otherwise he charges and stops just short; if he has to do it again within a minute he hits you,
+  once (`gorillasCharge`). Hurt one of the family and he goes for you. A silverback that trusts you sees off wolves, foxes,
+  coyotes, bobcats, raccoons and big cats (`reikosfarming:gorillas_see_off`) within 20 blocks (`silverbackGuardRadius`).
+- **Chimpanzees** pant-hoot at sunrise. One with a twig fishes in a Termite Mound within 16 blocks. Give a trusting one a stick
+  and it tosses you what it catches, 12 Termites to a stick. It also picks the ticks off farm animals within 12 blocks.
+- **Orangutans** sit out the rain under a big leaf. One that trusts you copies you: for every ripe crop you harvest within 14
+  blocks of it, it picks another within 7 blocks of yours, replants it and tosses you the harvest (`orangutanCopies`, 1).
+- **Lemurs** sunbathe in the early morning, and males have stink fights with their tails. By day crops within 5 blocks of one
+  are pollinated (`lemurPollinationRadius`). A trusting troop yaps at anything dangerous, and it glows for 10 seconds.
+- **Ape Nests.** Each evening a grown gorilla, chimpanzee or orangutan bends itself a nest of leaves on dirt or logs
+  (`reikosfarming:apes_nest_on`, never on a field; `apesBuildNests`). It goes brown and rots away over a few days, and 35% of
+  the time (`apeNestSproutChance`) a jungle plant comes up in it (`reikosfarming:ape_nest_sprouts`). Shears take one whole.
+
+### Jaguars, tapirs, giant anteaters, poison dart frogs and Termite Mounds
+
+What goes on under the trees.
+
+- **Jaguars** (`reikosfarming:spawns_jaguars`; one in ten black) live like the other big cats, and by the same settings: they
+  sleep by day, in the shallows if there are any, hunt at night, growl before they come at you (within 6 blocks, 10 of a cub)
+  and leave farm animals and anybody's animals alone. They also hunt in the water (`reikosfarming:jaguar_prey`: tapirs,
+  capybaras, alligators, turtles and wild fish), and bite twice as hard there.
+- **Tapirs** (`reikosfarming:spawns_tapirs`), black and white or brown, are shy, and nap at noon. A frightened one runs for
+  water two blocks deep within 14 blocks and hides in it with its nose out. One that eats fruit, off the ground or out of your
+  hand (`reikosfarming:tapir_food`), leaves Manure 2400 ticks later (`tapirSeedTime`), and if a tree grows from that fruit
+  (the `reikosfarming:sprouts_into` data map), its sapling comes up on the spot.
+- **Giant anteaters** (`reikosfarming:spawns_giant_anteaters`) lick Termite Mounds out, clean the pests off crops within 10
+  blocks (`anteaterPestRadius`) and eat silverfish and endermites (`reikosfarming:anteaters_eat`). Within 4 blocks one rears
+  up and hisses, and if you stay it swipes (`anteatersSwipe`). They eat Termites and Earthworms out of your hand
+  (`reikosfarming:anteater_food`).
+- Tapirs and anteaters come to trust you the way the savanna's herds do (`safariTrustChance`).
+- **Termite Mounds** stand in the savannas and the sparse jungle (`reikosfarming:has_termite_mounds`), up to four blocks tall.
+  Use a stick on one for **Termites**: up to three helpings a block, that come back with time (`termiteRegrowChance`). Broken,
+  one gives clay and its termites, or itself with Silk Touch. Make one from four clay balls, four dirt and a helping of
+  Termites (`CDC` / `DTD` / `CDC`). Termites are chicken food, and roast in a furnace, a smoker or on a campfire.
+- **Poison dart frogs** (`reikosfarming:spawns_poison_dart_frogs`): blue, golden, strawberry, green and bumblebee. Touching one
+  bare-handed poisons you, for 4 to 12 seconds (`dartFrogsPoison`). Use arrows on one and up to four come back as Arrows of
+  Poison, once every 6000 ticks (`dartFrogArrowTime`). They lick pests off crops within 6 blocks (`dartFrogPestRadius`).
+- Two frogs fed Termites have a tadpole. It rides on its parent's back to a **Bromeliad** within 14 blocks, and a froglet
+  climbs out of the pool there after 6000 ticks (`dartFrogTadpoleTime`). It isn't poisonous until it has eaten Termites or
+  bugs. Bromeliads grow wild in the jungles (`reikosfarming:has_bromeliads`), stand on dirt or logs, and make red dye.
 
 ### Weasels, wolverines and red pandas
 
