@@ -128,6 +128,11 @@ public abstract class FarmFishEntity extends AbstractSchoolingFish {
         return Config.FRY_MEALS.get();
     }
 
+    /** Whether it would eat Fish Food now: fry do, and of some kinds grown ones too (a sturgeon makes roe of it). */
+    public boolean wantsFishFood() {
+        return isFry();
+    }
+
     /** Whether a fry of this kind eats {@code stack} from the hand: Fish Food, and for some kinds more. */
     public boolean isFryFood(ItemStack stack) {
         return stack.is(FishFarming.FRY_FOOD);
@@ -172,7 +177,7 @@ public abstract class FarmFishEntity extends AbstractSchoolingFish {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (isFry() && isFryFood(stack)) {
+        if (wantsFishFood() && isFryFood(stack)) {
             if (!level().isClientSide()) {
                 if (!canGrowHere()) {
                     player.displayClientMessage(Component.translatable(

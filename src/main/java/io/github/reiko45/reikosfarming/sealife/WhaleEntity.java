@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.sealife;
 
+import io.github.reiko45.reikosfarming.deepsea.DeepSea;
+import io.github.reiko45.reikosfarming.deepsea.GiantSquidEntity;
 import io.github.reiko45.reikosfarming.shore.Shores;
 import java.util.EnumSet;
 import javax.annotation.Nullable;
@@ -45,7 +47,8 @@ import net.minecraft.world.phys.Vec3;
  *   <li>Now and then it leaps right out of the water and comes down with a great splash ({@link BreachGoal}).</li>
  *   <li>A humpback sings, and lunges up through krill with its mouth wide open ({@link LungeGoal}). What it leaves behind feeds the sea
  *       round it: kelp, seagrass and Shellfish Rafts nearby grow ({@link SeaLife#feedSea}).</li>
- *   <li>A sperm whale dives deep for squid and comes to chum, and after a meal it may leave a lump of ambergris floating.</li>
+ *   <li>A sperm whale dives deep for squid and comes to chum, and after a meal it may leave a lump of ambergris floating. A giant squid it
+ *       has to fight first, but that always makes some; and so does a Squid Beak from the hand of someone it trusts.</li>
  *   <li>An orca hunts fish, scares sharks off, and one that's been fed swims along with you and lends you its grace in the water.</li>
  *   <li>Fed what they like by hand, two of them have a calf, which keeps by its mother.</li>
  * </ul>
@@ -59,6 +62,10 @@ public class WhaleEntity extends SeaAnimal {
     public static final int BREATHS = 3;
     /** How deep the water has to be for it to leap out of it, in blocks. */
     public static final int BREACH_DEPTH = 7;
+    /** What a sperm whale's bite takes from a giant squid, how far apart they are, in ticks, and how little health beats one. */
+    public static final float SQUID_BITE = 9.0F;
+    public static final int SQUID_BITE_TIME = 30;
+    public static final float SQUID_BEATEN = 16.0F;
     /** Servings of bait in one mouthful of a humpback's. */
     public static final int MOUTHFUL = 4;
     /** How far off a swimmer an orca that's been fed lends its grace, in blocks. */
@@ -100,6 +107,7 @@ public class WhaleEntity extends SeaAnimal {
     private int blows;
     private int breaches;
     private int lunges;
+    private int lastBite;
     /** Set to have it leap as soon as it can. */
     private boolean eager;
 
@@ -118,7 +126,14 @@ public class WhaleEntity extends SeaAnimal {
 
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(0, new FleeGoal());
+        goalSelector.addGoal(0, new FleeGoal() {
+            /** A sperm whale doesn't run from its dinner, however much of a fight that puts up. */
+            @Nullable
+            @Override
+            protected Vec3 danger() {
+                return getKind() == Kind.SPERM && getLastHurtByMob() instanceof GiantSquidEntity ? null : super.danger();
+            }
+        });
         goalSelector.addGoal(1, new BreatheGoal());
         goalSelector.addGoal(2, new BreedGoal(this, 1.2));
         if (getKind() == Kind.HUMPBACK) {
@@ -185,14 +200,35 @@ public class WhaleEntity extends SeaAnimal {
     protected boolean isPrey(Entity prey) {
         return switch (getKind()) {
             case ORCA -> Shores.isWildFish(prey);
-            case SPERM -> prey instanceof Squid squid && squid.isAlive() && !squid.hasCustomName() && !squid.isPersistenceRequired();
+            case SPERM -> prey instanceof Squid squid && squid.isAlive() && !squid.hasCustomName() && !squid.isPersistenceRequired()
+                    || prey instanceof GiantSquidEntity giant && giant.isAlive() && giant.isInWater() && !giant.hasCustomName();
             case HUMPBACK -> false;
         };
     }
 
+    /** A giant squid isn't swallowed until there's not much fight left in it. */
+    @Override
+    protected boolean overpower(Entity prey) {
+        if (!(prey instanceof GiantSquidEntity giant)) {
+            return true;
+        }
+        if (tickCount - lastBite < SQUID_BITE_TIME) {
+            return false;
+        }
+        lastBite = tickCount;
+        giant.hurt(damageSources().mobAttack(this), SQUID_BITE);
+        playSound(SeaLife.GULP.get(), 1.2F, 0.9F);
+        return giant.isAlive() && giant.getHealth() <= SQUID_BEATEN;
+    }
+
+    /** Beaks and all: a giant squid always makes a lump of ambergris. */
     @Override
     protected void caught(Entity prey) {
-        digest();
+        if (prey instanceof GiantSquidEntity) {
+            leaveAmbergris();
+        } else {
+            digest();
+        }
     }
 
     /** After a meal a sperm whale may leave a lump of ambergris ({@code ambergrisChance}). */
@@ -290,6 +326,15 @@ public class WhaleEntity extends SeaAnimal {
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (getKind() == Kind.SPERM && isTrusting() && !isBaby() && stack.is(DeepSea.SQUID_BEAK.get())) {
+            // What ambergris is made round: the beaks of the squid it has eaten.
+            if (!level().isClientSide()) {
+                usePlayerItem(player, hand, stack);
+                playSound(SeaLife.GULP.get(), 1.0F, 1.0F);
+                leaveAmbergris();
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide());
+        }
         if (!isFood(stack)) {
             return super.mobInteract(player, hand);
         }
