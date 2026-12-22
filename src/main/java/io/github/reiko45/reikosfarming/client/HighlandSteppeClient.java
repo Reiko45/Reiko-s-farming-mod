@@ -32,6 +32,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -55,6 +56,8 @@ public final class HighlandSteppeClient {
             (IArmPoseTransformer) HighlandSteppeClient::hang);
     /** How big young ones are next to grown ones. */
     private static final double YOUNG = 0.52;
+    /** What Fur Earmuffs look like on someone's head. Made again whenever the resources are loaded. */
+    private static FurEarmuffsModel earmuffs;
 
     private HighlandSteppeClient() {
     }
@@ -70,6 +73,7 @@ public final class HighlandSteppeClient {
             event.registerLayerDefinition(MarbledPolecatModel.LAYER, MarbledPolecatModel::createBodyLayer);
             event.registerLayerDefinition(GreatBustardModel.LAYER, GreatBustardModel::createBodyLayer);
             event.registerLayerDefinition(CondorGliderModel.LAYER, CondorGliderModel::createBodyLayer);
+            event.registerLayerDefinition(FurEarmuffsModel.LAYER, FurEarmuffsModel::createBodyLayer);
         });
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             event.registerEntityRenderer(Highlands.CONDOR.get(),
@@ -99,18 +103,27 @@ public final class HighlandSteppeClient {
                     new GreatBustardModel(context.bakeLayer(GreatBustardModel.LAYER)), 0.5F, GreatBustardEntity::coat, GreatBustardModel.SCALE));
         });
         modEventBus.addListener((EntityRenderersEvent.AddLayers event) -> {
+            earmuffs = new FurEarmuffsModel(event.getEntityModels().bakeLayer(FurEarmuffsModel.LAYER));
             for (PlayerSkin.Model skin : event.getSkins()) {
                 if (event.getSkin(skin) instanceof PlayerRenderer renderer) {
                     renderer.addLayer(new GliderLayer(renderer, new CondorGliderModel(event.getEntityModels().bakeLayer(CondorGliderModel.LAYER))));
                 }
             }
         });
-        modEventBus.addListener((RegisterClientExtensionsEvent event) -> event.registerItem(new IClientItemExtensions() {
-            @Override
-            public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
-                return entity instanceof Player player && CondorGliderItem.isGliding(player) ? GLIDING.getValue() : null;
-            }
-        }, Highlands.CONDOR_GLIDER.get()));
+        modEventBus.addListener((RegisterClientExtensionsEvent event) -> {
+            event.registerItem(new IClientItemExtensions() {
+                @Override
+                public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
+                    return entity instanceof Player player && CondorGliderItem.isGliding(player) ? GLIDING.getValue() : null;
+                }
+            }, Highlands.CONDOR_GLIDER.get());
+            event.registerItem(new IClientItemExtensions() {
+                @Override
+                public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
+                    return earmuffs == null ? original : earmuffs;
+                }
+            }, Highlands.FUR_EARMUFFS.get());
+        });
         modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> ItemProperties.register(Highlands.CONDOR_GLIDER.get(),
                 ReikosFarming.id("open"), (stack, level, entity, seed) -> entity instanceof Player player && CondorGliderItem.isGliding(player)
                         && (stack == player.getMainHandItem() || stack == player.getOffhandItem()) ? 1.0F : 0.0F)));

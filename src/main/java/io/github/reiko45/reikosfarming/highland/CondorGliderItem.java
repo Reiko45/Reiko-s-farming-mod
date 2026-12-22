@@ -7,7 +7,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -80,8 +79,9 @@ public class CondorGliderItem extends Item {
             x *= PACE / pace;
             z *= PACE / pace;
         }
+        // The wings catch a fall within a few ticks. Gravity pulls again after this, so what's left of the fall each time is less than half of it.
         // The warm air's lift is an effect of its own; nothing to add to it here.
-        double y = player.hasEffect(MobEffects.LEVITATION) ? motion.y : Math.max(motion.y, Mth.lerp(0.35, motion.y, SINK));
+        double y = player.hasEffect(MobEffects.LEVITATION) || motion.y >= SINK ? motion.y : Math.min(SINK, motion.y * 0.6);
         player.setDeltaMovement(x, y, z);
         player.resetFallDistance();
     }

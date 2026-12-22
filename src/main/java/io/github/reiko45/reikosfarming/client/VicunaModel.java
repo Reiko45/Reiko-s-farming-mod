@@ -77,24 +77,25 @@ public class VicunaModel extends HierarchicalModel<VicunaEntity> {
                 PartPose.offsetAndRotation(0.0F, -1.6F, -6.6F, 0.28F, 0.0F, 0.0F));
         PartDefinition head = neck.addOrReplaceChild("head", CubeListBuilder.create()
                         .texOffs(100, 25).addBox(-2.5F, -3.9F, -3.5F, 5.0F, 5.0F, 6.0F, new CubeDeformation(-0.1F))
-                        .texOffs(90, 40).addBox(-2.0F, -4.9F, -2.8F, 4.0F, 2.0F, 5.0F, new CubeDeformation(-0.1F, -0.4F, -0.4F))
+                        .texOffs(88, 40).addBox(-2.0F, -4.9F, -2.8F, 4.0F, 2.0F, 5.0F, new CubeDeformation(-0.1F, -0.4F, -0.4F))
                         .texOffs(0, 51).addBox(-1.5F, -1.8F, -6.8F, 3.0F, 3.0F, 4.0F, new CubeDeformation(0.0F, 0.0F, -0.2F)),
                 PartPose.offsetAndRotation(0.0F, -13.2F, -0.4F, 0.02F, 0.0F, 0.0F));
         for (boolean left : new boolean[] {false, true}) {
             String side = left ? "left_" : "right_";
             float out = left ? 1.0F : -1.0F;
             head.addOrReplaceChild(side + "ear", CubeListBuilder.create().mirror(left)
-                            .texOffs(120, 9).addBox(-1.0F, -4.3F, -0.5F, 2.0F, 5.0F, 1.0F, new CubeDeformation(0.0F, -0.3F, 0.0F))
-                            .texOffs(120, 15).addBox(-1.0F, -5.6F, -0.5F, 2.0F, 2.0F, 1.0F, new CubeDeformation(-0.4F, -0.2F, -0.1F)),
-                    PartPose.offsetAndRotation(1.7F * out, -3.2F, 0.8F, -0.12F, -0.35F * out, 0.16F * out));
+                            .texOffs(120, 9).addBox(-1.5F, -3.8F, -0.5F, 3.0F, 4.0F, 1.0F, new CubeDeformation(-0.3F, -0.4F, 0.0F))
+                            .texOffs(76, 19).addBox(-1.0F, -0.4F, -0.5F, 2.0F, 1.0F, 1.0F, new CubeDeformation(-0.2F, 0.0F, -0.05F))
+                            .texOffs(120, 14).addBox(-1.0F, -4.8F, -0.5F, 2.0F, 2.0F, 1.0F, new CubeDeformation(-0.3F, -0.3F, -0.1F)),
+                    PartPose.offsetAndRotation(1.8F * out, -3.4F, 0.8F, -0.15F, -0.4F * out, 0.42F * out));
         }
         head.addOrReplaceChild("jaw", CubeListBuilder.create()
-                        .texOffs(108, 40).addBox(-1.5F, -0.6F, -3.6F, 3.0F, 2.0F, 5.0F, new CubeDeformation(-0.2F, -0.4F, -0.4F)),
+                        .texOffs(106, 40).addBox(-1.5F, -0.6F, -3.6F, 3.0F, 2.0F, 5.0F, new CubeDeformation(-0.2F, -0.4F, -0.4F)),
                 PartPose.offset(0.0F, 1.0F, -3.0F));
         // The long white hair on its chest.
         body.addOrReplaceChild("bib", CubeListBuilder.create()
                         .texOffs(0, 40).addBox(-3.0F, -2.8F, -1.6F, 6.0F, 8.0F, 3.0F, new CubeDeformation(0.0F, -0.2F, -0.2F))
-                        .texOffs(48, 40).addBox(-2.5F, 2.3F, -2.3F, 5.0F, 6.0F, 3.0F, new CubeDeformation(-0.3F, -0.1F, -0.4F))
+                        .texOffs(74, 40).addBox(-2.5F, 2.3F, -1.3F, 5.0F, 6.0F, 2.0F, new CubeDeformation(-0.2F, -0.1F, 0.0F))
                         .texOffs(14, 51).addBox(-1.5F, 5.0F, -1.7F, 3.0F, 5.0F, 2.0F, new CubeDeformation(-0.2F, 0.0F, -0.3F)),
                 PartPose.offsetAndRotation(0.0F, 0.8F, -8.6F, 0.12F, 0.0F, 0.0F));
         // Its fleece: gone for a while once it's shorn.
@@ -103,13 +104,13 @@ public class VicunaModel extends HierarchicalModel<VicunaEntity> {
                         .texOffs(0, 25).addBox(-4.0F, -6.4F, -6.3F, 8.0F, 2.0F, 13.0F, new CubeDeformation(0.0F, -0.3F, -0.1F)),
                 PartPose.offset(0.0F, 0.0F, 0.0F));
         body.addOrReplaceChild("tail", CubeListBuilder.create()
-                        .texOffs(78, 40).addBox(-2.0F, -1.0F, -0.6F, 4.0F, 7.0F, 2.0F, new CubeDeformation(-0.4F, -0.4F, 0.0F)),
+                        .texOffs(62, 40).addBox(-2.0F, -1.0F, -0.6F, 4.0F, 7.0F, 2.0F, new CubeDeformation(-0.4F, -0.4F, 0.0F)),
                 PartPose.offsetAndRotation(0.0F, -3.6F, 7.8F, 0.35F, 0.0F, 0.0F));
         for (boolean left : new boolean[] {false, true}) {
             String side = left ? "left_" : "right_";
             float out = left ? 1.0F : -1.0F;
             PartDefinition frontLeg = parts.addOrReplaceChild(side + "front_leg", CubeListBuilder.create().mirror(left)
-                            .texOffs(64, 40).addBox(left ? -1.45F : -1.55F, -2.1F, -1.9F, 3.0F, 5.0F, 4.0F, new CubeDeformation(-0.05F, -0.1F, -0.3F))
+                            .texOffs(48, 40).addBox(left ? -1.45F : -1.55F, -2.1F, -1.9F, 3.0F, 5.0F, 4.0F, new CubeDeformation(-0.05F, -0.1F, -0.3F))
                             .texOffs(120, 0).addBox(-1.0F, 2.4F, -1.0F, 2.0F, 7.0F, 2.0F),
                     PartPose.offset(2.4F * out, 13.6F, -5.0F));
             frontLeg.addOrReplaceChild(side + "front_foot", CubeListBuilder.create().mirror(left)

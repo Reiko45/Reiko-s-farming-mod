@@ -68,6 +68,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -405,7 +406,10 @@ final class HighlandSteppeData extends RecipeProvider {
                 items.basicItem(item.get());
             }
             // Up over your head you only hold the bar: the wings are drawn above it.
-            items.withExistingParent("condor_glider_bar", provider.mcLoc("item/generated")).texture("layer0", provider.modLoc("item/condor_glider_bar"));
+            // The wings over the bearer's head have a bar of their own, so others don't see the one that they see themselves.
+            items.withExistingParent("condor_glider_bar", provider.mcLoc("item/generated")).texture("layer0", provider.modLoc("item/condor_glider_bar"))
+                    .transforms().transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).scale(0.001F).end()
+                    .transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND).scale(0.001F).end().end();
             items.basicItem(Highlands.CONDOR_GLIDER.get()).override().predicate(ReikosFarming.id("open"), 1.0F)
                     .model(items.getExistingFile(provider.modLoc("item/condor_glider_bar"))).end();
             Stream.concat(Highlands.SPAWN_EGGS.stream(), Steppes.SPAWN_EGGS.stream()).forEach(egg ->
@@ -474,7 +478,10 @@ final class HighlandSteppeData extends RecipeProvider {
                         if (side.getAxis().isVertical()) {
                             face.texture("#rim").uvs(x, z, x + 2, z + 2);
                         } else {
-                            face.texture("#side").uvs(side.getAxis() == Direction.Axis.Z ? x : z, 8, (side.getAxis() == Direction.Axis.Z ? x : z) + 2, 14);
+                            // Painted on the two sides that face out, plain clay on the two over the dust.
+                            boolean out = side.getAxis() == Direction.Axis.Z ? z < 8 == (side == Direction.NORTH) : x < 8 == (side == Direction.WEST);
+                            float along = side.getAxis() == Direction.Axis.Z ? x : z;
+                            face.texture(out ? "#side" : "#inside").uvs(along, 8, along + 2, 14);
                         }
                     });
                 }
@@ -483,8 +490,8 @@ final class HighlandSteppeData extends RecipeProvider {
                     float top = 1 + dust * 0.75F;
                     box(model, 3.05F, 1, 3.05F, 12.95F, top, 12.95F, "#dust", "#dust");
                     // Heaped up a little where nobody has rolled yet.
-                    box(model, 5, top, 4.5F, 11, top + 0.5F, 9.5F, "#dust", "#dust");
-                    box(model, 6.5F, top + 0.5F, 5.5F, 9.5F, top + 0.9F, 8.5F, "#dust", "#dust");
+                    box(model, 5, top, 4.5F, 11, top + 0.5F, 9.5F, "#dust", "#dust").shade(false);
+                    box(model, 6.5F, top + 0.5F, 5.5F, 9.5F, top + 0.9F, 8.5F, "#dust", "#dust").shade(false);
                 }
                 models[dust] = model;
             }
