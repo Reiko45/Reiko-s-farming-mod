@@ -146,6 +146,9 @@ public abstract class DivingBird extends MarshBird {
         @Override
         public void tick() {
             ticks++;
+            if (done) {
+                return; // it has what it came for
+            }
             if (prey != null && !Shores.isWildFish(prey)) {
                 prey = null;
             }
@@ -177,7 +180,7 @@ public abstract class DivingBird extends MarshBird {
                     }
                     return;
                 }
-                if (under >= SEARCH_TIME && isFishable(level, blockPosition())) {
+                if (under >= SEARCH_TIME && (isFishable(level, blockPosition()) || isFishable(level, blockPosition().above()))) {
                     come(level, turnUp(level));
                     return;
                 }

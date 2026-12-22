@@ -56,7 +56,7 @@ public class CormorantPerchBlock extends BirdHomeBlock {
     }
 
     @Override
-    protected Component statusOf(ServerLevel level, BlockPos pos) {
+    public Component statusOf(ServerLevel level, BlockPos pos) {
         List<CormorantEntity> birds = residents(level, pos);
         return !birds.isEmpty() ? Component.translatable("block.reikosfarming.cormorant_perch.lived_in", birds.getFirst().brought())
                 : Component.translatable("block.reikosfarming.cormorant_perch." + (isGoodSpot(level, pos) ? "empty" : "no_water"));

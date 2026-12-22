@@ -83,7 +83,7 @@ public class LoonRaftBlock extends BirdHomeBlock {
     }
 
     @Override
-    protected Component statusOf(ServerLevel level, BlockPos pos) {
+    public Component statusOf(ServerLevel level, BlockPos pos) {
         int loons = residents(level, pos).size();
         return loons > 0 ? Component.translatable("block.reikosfarming.loon_raft.lived_in", loons)
                 : Component.translatable("block.reikosfarming.loon_raft." + (isGoodSpot(level, pos) ? "empty" : "small_water"));

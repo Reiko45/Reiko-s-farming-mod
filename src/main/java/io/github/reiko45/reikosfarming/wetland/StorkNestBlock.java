@@ -71,7 +71,7 @@ public class StorkNestBlock extends BirdHomeBlock {
     }
 
     @Override
-    protected Component statusOf(ServerLevel level, BlockPos pos) {
+    public Component statusOf(ServerLevel level, BlockPos pos) {
         int storks = residents(level, pos).size();
         return storks > 0 ? Component.translatable("block.reikosfarming.stork_nest.lived_in", storks)
                 : Component.translatable("block.reikosfarming.stork_nest." + (isGoodSpot(level, pos) ? "empty" : "too_low"));

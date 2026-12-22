@@ -85,7 +85,7 @@ public abstract class BirdHomeBlock extends Block implements SimpleWaterloggedBl
     }
 
     /** What it says when it's looked at. */
-    protected abstract Component statusOf(ServerLevel level, BlockPos pos);
+    public abstract Component statusOf(ServerLevel level, BlockPos pos);
 
     /** The birds of class {@code type} that live at {@code pos}. */
     protected static <T extends MarshBird> List<T> residents(ServerLevel level, BlockPos pos, Class<T> type) {

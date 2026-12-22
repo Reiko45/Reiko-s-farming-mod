@@ -46,7 +46,7 @@ public class PaperCranesBlock extends BirdHomeBlock {
     }
 
     @Override
-    protected Component statusOf(ServerLevel level, BlockPos pos) {
+    public Component statusOf(ServerLevel level, BlockPos pos) {
         int cranes = residents(level, pos).size();
         return cranes > 0 ? Component.translatable("block.reikosfarming.paper_cranes.company", cranes)
                 : Component.translatable("block.reikosfarming.paper_cranes." + (isGoodSpot(level, pos) ? "waiting" : "no_water"));
