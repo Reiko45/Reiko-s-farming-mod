@@ -283,7 +283,7 @@ public abstract class LandBird extends TrustingBird {
     // --- Goals they share
 
     /** Now and then it flies to another perch, or comes down somewhere else; home, if it's strayed or it's getting dark. */
-    protected class FlitGoal extends RoamGoal {
+    public class FlitGoal extends RoamGoal {
         public FlitGoal(int interval) {
             super(interval);
         }

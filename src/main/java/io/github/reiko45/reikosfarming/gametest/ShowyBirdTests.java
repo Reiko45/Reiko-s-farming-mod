@@ -137,8 +137,8 @@ public final class ShowyBirdTests {
         helper.setBlock(table, Jungles.FRUIT_TABLE.get());
         FruitTableBlockEntity fruit = helper.getBlockEntity(table);
         fruit.add(new ItemStack(Items.APPLE, 8));
-        HornbillEntity hen = helper.spawn(ShowyBirds.HORNBILL.get(), new BlockPos(12, 5, 12));
-        HornbillEntity cock = helper.spawn(ShowyBirds.HORNBILL.get(), new BlockPos(12, 5, 11));
+        HornbillEntity hen = spawnHere(helper, ShowyBirds.HORNBILL.get(), new BlockPos(12, 5, 12));
+        HornbillEntity cock = spawnHere(helper, ShowyBirds.HORNBILL.get(), new BlockPos(12, 5, 11));
         hen.setKind(HornbillEntity.GREAT);
         cock.setKind(HornbillEntity.GREAT);
         hen.setFemale(true);
@@ -206,7 +206,7 @@ public final class ShowyBirdTests {
         ServerLevel level = helper.getLevel();
         long before = ShoreYard.setTime(level, ShoreYard.NOON);
         ShoreYard.land(helper, Blocks.GRASS_BLOCK);
-        CockatooEntity cockatoo = helper.spawn(ShowyBirds.COCKATOO.get(), new BlockPos(12, 2, 12));
+        CockatooEntity cockatoo = spawnHere(helper, ShowyBirds.COCKATOO.get(), new BlockPos(12, 2, 12));
         cockatoo.setKind(CockatooEntity.SULPHUR_CRESTED);
         Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(16, 2, 12));
         AnimalCare.setMood(cow, 20.0F);
@@ -242,7 +242,7 @@ public final class ShowyBirdTests {
         ShoreYard.land(helper, Blocks.GRASS_BLOCK);
         BlockState leaves = Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
         BlockPos.betweenClosed(2, 2, 2, 22, 2, 22).forEach(pos -> helper.setBlock(pos, leaves));
-        CockatooEntity cockatoo = helper.spawn(ShowyBirds.COCKATOO.get(), new BlockPos(12, 3, 12));
+        CockatooEntity cockatoo = spawnHere(helper, ShowyBirds.COCKATOO.get(), new BlockPos(12, 3, 12));
         helper.startSequence()
                 .thenWaitUntil(() -> helper.assertFalse(level.getEntitiesOfClass(ItemEntity.class, helper.getBounds()).isEmpty(), "down comes a twig: " + doing(helper, cockatoo)))
                 .thenExecute(() -> {
@@ -325,7 +325,7 @@ public final class ShowyBirdTests {
         ServerLevel level = helper.getLevel();
         long before = ShoreYard.setTime(level, ShoreYard.NOON);
         ShoreYard.land(helper, Blocks.STONE);
-        KookaburraEntity bird = helper.spawn(ShowyBirds.KOOKABURRA.get(), new BlockPos(9, 2, 12));
+        KookaburraEntity bird = spawnHere(helper, ShowyBirds.KOOKABURRA.get(), new BlockPos(9, 2, 12));
         bird.setOnGround(true);
         Player player = playerAt(helper, 9.5, 10.5);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.CHICKEN, 2));
@@ -339,7 +339,7 @@ public final class ShowyBirdTests {
                 .thenExecute(() -> {
                     helper.assertFalse(bird.isHungry(), "that'll keep it for a while");
                     pest[0] = helper.spawnWithNoFreeWill(EntityType.SILVERFISH, new BlockPos(14, 2, 14));
-                    hunter[0] = helper.spawn(ShowyBirds.KOOKABURRA.get(), new BlockPos(18, 2, 18));
+                    hunter[0] = spawnHere(helper, ShowyBirds.KOOKABURRA.get(), new BlockPos(18, 2, 18));
                 })
                 .thenWaitUntil(() -> helper.assertTrue(!pest[0].isAlive() && hunter[0].kills() == 1, "one nobody feeds drops on a silverfish: " + doing(helper, hunter[0])))
                 .thenExecute(() -> {
@@ -359,7 +359,7 @@ public final class ShowyBirdTests {
         CampfireBlockEntity campfire = helper.getBlockEntity(fire);
         campfire.placeFood(null, new ItemStack(Items.PORKCHOP), 100000);
         campfire.placeFood(null, new ItemStack(Items.POTATO), 100000);
-        KookaburraEntity thief = helper.spawn(ShowyBirds.KOOKABURRA.get(), new BlockPos(8, 2, 8));
+        KookaburraEntity thief = spawnHere(helper, ShowyBirds.KOOKABURRA.get(), new BlockPos(8, 2, 8));
         helper.succeedWhen(() -> {
             helper.assertTrue(campfire.getItems().stream().noneMatch(stack -> stack.is(Items.PORKCHOP)), "there goes the pork chop: " + doing(helper, thief));
             helper.assertTrue(campfire.getItems().stream().anyMatch(stack -> stack.is(Items.POTATO)), "it has no use for a potato");
@@ -434,6 +434,7 @@ public final class ShowyBirdTests {
         says(helper, stage, "bird_stage.lived_in");
         StageBird cock = party.stream().filter(bird -> !bird.isFemale()).findFirst().orElseThrow();
         helper.assertTrue(cock instanceof LyrebirdEntity, "lyrebirds, out of the jungle: " + cock);
+        party.forEach(ShowyBirdTests::stays);
         cock.callToStage();
         helper.startSequence()
                 .thenWaitUntil(() -> helper.assertTrue(cock.getAction() == LandBird.Action.DISPLAYING, "up goes his tail: " + doing(helper, cock)))
@@ -588,6 +589,20 @@ public final class ShowyBirdTests {
         player.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
         helper.getLevel().addNewPlayer(player);
         return player;
+    }
+
+    /**
+     * One that gets about as it likes, but doesn't take it into its head to fly off to somewhere else: past the edge of the yard the
+     * world stands still, and it with it.
+     */
+    static <T extends LandBird> T spawnHere(GameTestHelper helper, EntityType<T> type, BlockPos pos) {
+        T bird = helper.spawn(type, pos);
+        stays(bird);
+        return bird;
+    }
+
+    static void stays(LandBird bird) {
+        bird.goalSelector.removeAllGoals(goal -> goal instanceof LandBird.FlitGoal);
     }
 
     static void gone(ServerLevel level, ServerPlayer player) {

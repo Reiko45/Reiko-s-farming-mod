@@ -2,7 +2,6 @@ package io.github.reiko45.reikosfarming.client;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;

@@ -4,6 +4,7 @@ import static io.github.reiko45.reikosfarming.gametest.ShoreYard.YARD;
 import static io.github.reiko45.reikosfarming.gametest.ShowyBirdTests.doing;
 import static io.github.reiko45.reikosfarming.gametest.ShowyBirdTests.lying;
 import static io.github.reiko45.reikosfarming.gametest.ShowyBirdTests.says;
+import static io.github.reiko45.reikosfarming.gametest.ShowyBirdTests.spawnHere;
 
 import com.mojang.authlib.GameProfile;
 import io.github.reiko45.reikosfarming.Config;
@@ -117,7 +118,7 @@ public final class CleanupCrewTests {
         helper.setBlock(slab, CleanupCrew.CARRION_SLAB.get().defaultBlockState().setValue(CarrionSlabBlock.MEAT, 1));
         ItemEntity flesh = drop(helper, new ItemStack(Items.ROTTEN_FLESH), 16.5, 16.5);
         ItemEntity fresh = drop(helper, new ItemStack(Items.BEEF), 18.5, 6.5);
-        VultureEntity vulture = helper.spawn(CleanupCrew.VULTURE.get(), new BlockPos(12, 2, 12));
+        VultureEntity vulture = spawnHere(helper, CleanupCrew.VULTURE.get(), new BlockPos(12, 2, 12));
         vulture.setHome(helper.absolutePos(slab));
         vulture.fed();
         helper.startSequence()
@@ -149,7 +150,7 @@ public final class CleanupCrewTests {
         long before = ShoreYard.setTime(level, ShoreYard.NOON);
         ShoreYard.land(helper, Blocks.STONE);
         BlockPos spot = helper.absolutePos(new BlockPos(16, 2, 16));
-        VultureEntity vulture = helper.spawn(CleanupCrew.VULTURE.get(), new BlockPos(8, 2, 8));
+        VultureEntity vulture = spawnHere(helper, CleanupCrew.VULTURE.get(), new BlockPos(8, 2, 8));
         vulture.fed();
         ItemEntity sword = drop(helper, new ItemStack(Items.IRON_SWORD), 16.5, 16.5);
         CleanupCrew.someoneDied(level, spot);
@@ -246,7 +247,7 @@ public final class CleanupCrewTests {
         ServerLevel level = helper.getLevel();
         long before = ShoreYard.setTime(level, ShoreYard.NOON);
         ShoreYard.land(helper, Blocks.GRASS_BLOCK);
-        SecretaryBirdEntity bird = helper.spawn(CleanupCrew.SECRETARY_BIRD.get(), new BlockPos(7, 2, 12));
+        SecretaryBirdEntity bird = spawnHere(helper, CleanupCrew.SECRETARY_BIRD.get(), new BlockPos(7, 2, 12));
         LivingEntity snake = helper.spawn(DesertAnimals.RATTLESNAKE.get(), new BlockPos(15, 2, 12));
         helper.assertFalse(bird.addEffect(new MobEffectInstance(MobEffects.POISON, 200)), "venom does nothing to it");
         helper.succeedWhen(() -> {
