@@ -5,6 +5,10 @@
     "minecraft:ocelot",
     "minecraft:cat",
     "reikosfarming:coyote",
-    "reikosfarming:bobcat"
+    "reikosfarming:bobcat",
+    "reikosfarming:lion",
+    "reikosfarming:tiger",
+    "reikosfarming:leopard",
+    "reikosfarming:cougar"
   ]
 }

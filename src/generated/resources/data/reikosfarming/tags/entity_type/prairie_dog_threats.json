@@ -1,5 +1,9 @@
 {
   "values": [
+    "reikosfarming:lion",
+    "reikosfarming:tiger",
+    "reikosfarming:leopard",
+    "reikosfarming:cougar",
     "minecraft:wolf",
     "minecraft:cat",
     "minecraft:ocelot",

@@ -228,7 +228,7 @@ public class RedPandaEntity extends ClimbingAnimal {
         }
         canes.sort(Comparator.comparingDouble(pos -> pos.distSqr(at)));
         for (BlockPos cane : canes.subList(0, Math.min(5, canes.size()))) {
-            Path way = WayThere.beside(this, cane, 0);
+            Path way = WayThere.planBeside(this, cane, 0);
             if (way != null && way.canReach()) {
                 return cane;
             }
@@ -497,7 +497,7 @@ public class RedPandaEntity extends ClimbingAnimal {
 
         private void walk() {
             if (cane != null) {
-                getNavigation().moveTo(WayThere.beside(RedPandaEntity.this, cane, 0), 1.0);
+                getNavigation().moveTo(WayThere.planBeside(RedPandaEntity.this, cane, 0), 1.0);
             }
         }
 

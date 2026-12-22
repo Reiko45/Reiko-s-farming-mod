@@ -373,6 +373,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         // And the fruit a toucan swallows whole, into its own.
         JungleHunterData.dataMaps(builder(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPROUTS_INTO));
         PricklyBurrowerReptileData.dataMaps(compostables);
+        SafariData.dataMaps(compostables);
         peppersAndFlowers(compostables);
         marketValues();
     }
@@ -447,6 +448,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         // Bear Spray and Bear Bells sell well to anyone who walks in the woods.
         item.accept(io.github.reiko45.reikosfarming.bear.Bears.BEAR_SPRAY.get(), 40);
         item.accept(io.github.reiko45.reikosfarming.bear.Bears.BEAR_BELL.get(), 30);
+        SafariData.market(item);
         // Bird Seed sells cheap, by the bag.
         item.accept(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_SEED.get(), 2);
         // Suet Cakes and Nectar for the garden's birds sell to bird lovers; a hawk's or an eagle's feather to a hatter or a fletcher.

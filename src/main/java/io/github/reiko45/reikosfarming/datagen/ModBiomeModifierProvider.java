@@ -399,6 +399,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
 
     private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
             .add(Registries.CONFIGURED_FEATURE, context -> {
+                SafariData.configured(context);
                 context.register(WILD_TEA_BUSHES, bushPatch(TeaAndCoffee.TEA_BUSH.get()));
                 context.register(WILD_COFFEE_BUSHES, bushPatch(TeaAndCoffee.COFFEE_BUSH.get()));
                 for (SpiceKind kind : SpiceKind.values()) {
@@ -426,6 +427,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
             })
             .add(Registries.PLACED_FEATURE, context -> {
                 var configured = context.lookup(Registries.CONFIGURED_FEATURE);
+                SafariData.placed(context, configured);
                 context.register(WILD_TEA_BUSHES_PLACED, wildPatch(configured.getOrThrow(WILD_TEA_BUSHES)));
                 context.register(WILD_COFFEE_BUSHES_PLACED, wildPatch(configured.getOrThrow(WILD_COFFEE_BUSHES)));
                 for (SpiceKind kind : SpiceKind.values()) {
@@ -447,6 +449,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
             .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, context -> {
                 var biomes = context.lookup(Registries.BIOME);
                 var placed = context.lookup(Registries.PLACED_FEATURE);
+                SafariData.biomeModifiers(context, biomes, placed);
                 context.register(FARM_DOG_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(FarmDogs.SPAWNS_IN), new MobSpawnSettings.SpawnerData(FarmDogs.ENTITY.get(), 3, 1, 2)));
                 context.register(BORDER_COLLIE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(

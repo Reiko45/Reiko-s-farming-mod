@@ -147,6 +147,9 @@
     "reikosfarming:beet_syrup": {
       "price": 6
     },
+    "reikosfarming:big_cat_dung": {
+      "price": 8
+    },
     "reikosfarming:bird_seed": {
       "price": 2
     },
@@ -334,6 +337,9 @@
       "price": 20
     },
     "reikosfarming:scarlet_macaw_feather": {
+      "price": 14
+    },
+    "reikosfarming:scent_post": {
       "price": 14
     },
     "reikosfarming:shed_antler": {

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_big_cat_dung": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:big_cat_dung"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:scent_post"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_big_cat_dung"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:scent_post"
+    ]
+  }
+}

@@ -902,7 +902,7 @@ public class MonkeyEntity extends ClimbingAnimal {
 
         /** Finds the way to where it can reach {@code pos} from, beside it and down to {@value #REACH_UP} blocks under. Returns whether it can. */
         private boolean reach(BlockPos pos) {
-            Path way = WayThere.beside(MonkeyEntity.this, pos, REACH_UP);
+            Path way = WayThere.planBeside(MonkeyEntity.this, pos, REACH_UP);
             if (way == null) {
                 return false; // none could be planned just now: it may be fine later
             }

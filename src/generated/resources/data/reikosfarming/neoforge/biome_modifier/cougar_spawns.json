@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_cougars",
+  "spawners": {
+    "type": "reikosfarming:cougar",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 2
+  }
+}

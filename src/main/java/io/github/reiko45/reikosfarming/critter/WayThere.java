@@ -2,10 +2,13 @@ package io.github.reiko45.reikosfarming.critter;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.Path;
 
 /**
@@ -33,23 +36,40 @@ public final class WayThere {
     }
 
     /**
-     * The way for {@code mob} to right beside {@code pos} (or into it), or down to {@code down} blocks below that, or null if none can
-     * be planned just now. For a block it can't stand in: asked the way to one of those, a mob's navigation looks for a way onto the top
-     * of it, however high that is.
+     * The same to within {@code accuracy} blocks of whichever of {@code spots} is easiest to get to. For going up to something
+     * solid: ask the way to the places beside it, since asked the way into a block, an animal looks for one on top of it.
      */
     @Nullable
-    public static Path beside(Mob mob, BlockPos pos, int down) {
+    public static Path planToAny(Mob mob, Set<BlockPos> spots, int accuracy) {
+        if (spots.isEmpty()) {
+            return null;
+        }
+        PathNavigation navigation = mob.getNavigation();
+        Path walking = navigation.getPath();
+        Path way = navigation.createPath(spots, accuracy);
+        if (way != null && way == walking) {
+            navigation.stop();
+            way = navigation.createPath(spots, accuracy);
+        }
+        return way;
+    }
+
+    /** The places beside {@code pos}, on its level, with nothing solid in them. */
+    public static Set<BlockPos> beside(Level level, BlockPos pos) {
+        return Direction.Plane.HORIZONTAL.stream().map(pos::relative)
+                .filter(side -> level.getBlockState(side).getCollisionShape(level, side).isEmpty()).collect(Collectors.toSet());
+    }
+
+    /**
+     * The way for {@code mob} to right beside {@code pos} (or into it), corners and all, or down to {@code down} blocks below that, or
+     * null if none can be planned just now. For something it reaches for, such as a cane or a fruit up on a bush.
+     */
+    @Nullable
+    public static Path planBeside(Mob mob, BlockPos pos, int down) {
         Set<BlockPos> spots = new HashSet<>();
         for (BlockPos spot : BlockPos.betweenClosed(pos.offset(-1, -down, -1), pos.offset(1, 0, 1))) {
             spots.add(spot.immutable());
         }
-        PathNavigation navigation = mob.getNavigation();
-        Path walking = navigation.getPath();
-        Path way = navigation.createPath(spots, 0);
-        if (way != null && way == walking) {
-            navigation.stop();
-            way = navigation.createPath(spots, 0);
-        }
-        return way;
+        return planToAny(mob, spots, 0);
     }
 }

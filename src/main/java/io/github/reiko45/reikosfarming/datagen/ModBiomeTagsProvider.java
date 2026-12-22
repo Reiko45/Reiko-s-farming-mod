@@ -147,6 +147,7 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.SAVANNA_PLATEAU, Biomes.DESERT, Biomes.BADLANDS, Biomes.WINDSWEPT_HILLS);
         tag(io.github.reiko45.reikosfarming.predator.Predators.BOBCATS_SPAWN_IN).add(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.TAIGA,
                 Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.SWAMP, Biomes.WOODED_BADLANDS);
+        SafariData.biomes(this::tag);
         // Squirrels live in the woods, broadleaf and pine; in the pine and spruce woods they're red squirrels. Beavers and
         // otters live along rivers and in swamps.
         tag(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPAWNS_IN).add(Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST,
