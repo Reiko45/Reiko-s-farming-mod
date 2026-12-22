@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#reikosfarming:has_tide_pools",
+  "features": "reikosfarming:tide_pool",
+  "step": "local_modifications"
+}

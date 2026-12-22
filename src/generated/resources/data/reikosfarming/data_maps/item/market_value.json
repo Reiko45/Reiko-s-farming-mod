@@ -177,6 +177,9 @@
     "reikosfarming:blue_mold": {
       "price": 60
     },
+    "reikosfarming:blue_starfish": {
+      "price": 10
+    },
     "reikosfarming:boar_bristles": {
       "price": 3
     },
@@ -213,11 +216,17 @@
     "reikosfarming:cheese_wheel": {
       "price": 120
     },
+    "reikosfarming:conch_shell": {
+      "price": 60
+    },
     "reikosfarming:cotton_lint": {
       "price": 3
     },
     "reikosfarming:cotton_thread": {
       "price": 3
+    },
+    "reikosfarming:crimson_starfish": {
+      "price": 10
     },
     "reikosfarming:curing_rack": {
       "price": 20
@@ -276,6 +285,9 @@
     "reikosfarming:gold_ringed_dragonfly": {
       "price": 8
     },
+    "reikosfarming:golden_starfish": {
+      "price": 10
+    },
     "reikosfarming:green_mantis": {
       "price": 8
     },
@@ -315,14 +327,23 @@
     "reikosfarming:mohair": {
       "price": 13
     },
+    "reikosfarming:moon_shell": {
+      "price": 6
+    },
     "reikosfarming:mountain_goat_wool": {
       "price": 16
     },
     "reikosfarming:mussel": {
       "price": 4
     },
+    "reikosfarming:narwhal_tusk_tip": {
+      "price": 350
+    },
     "reikosfarming:nectar": {
       "price": 3
+    },
+    "reikosfarming:orange_starfish": {
+      "price": 10
     },
     "reikosfarming:orchid_mantis": {
       "price": 8
@@ -362,6 +383,9 @@
     },
     "reikosfarming:prosciutto": {
       "price": 120
+    },
+    "reikosfarming:purple_starfish": {
+      "price": 10
     },
     "reikosfarming:raw_pepperoni": {
       "price": 10
@@ -432,11 +456,17 @@
     "reikosfarming:snake_venom": {
       "price": 25
     },
+    "reikosfarming:stingray_spine": {
+      "price": 25
+    },
     "reikosfarming:suet_cake": {
       "price": 4
     },
     "reikosfarming:sugar_beet": {
       "price": 3
+    },
+    "reikosfarming:turban_shell": {
+      "price": 6
     },
     "reikosfarming:turmeric": {
       "price": 5
@@ -445,6 +475,9 @@
       "price": 10
     },
     "reikosfarming:wasabi_paste": {
+      "price": 6
+    },
+    "reikosfarming:whelk_shell": {
       "price": 6
     },
     "reikosfarming:white_mold": {

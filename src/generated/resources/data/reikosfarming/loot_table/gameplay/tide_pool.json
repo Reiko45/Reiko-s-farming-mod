@@ -1,0 +1,123 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:turban_shell",
+          "weight": 14
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:whelk_shell",
+          "weight": 14
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:moon_shell",
+          "weight": 14
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "reikosfarming:mussel",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 2.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:kelp",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 2.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:stick",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:sea_pickle",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glass_bottle",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:conch_shell",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:nautilus_shell"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:orange_starfish",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:crimson_starfish",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:purple_starfish",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:blue_starfish",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:golden_starfish",
+          "weight": 2
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:uniform",
+        "max": 2.0,
+        "min": 1.0
+      }
+    }
+  ],
+  "random_sequence": "reikosfarming:gameplay/tide_pool"
+}

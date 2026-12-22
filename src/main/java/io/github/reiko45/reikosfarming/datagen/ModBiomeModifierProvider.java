@@ -428,6 +428,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 }
                 context.register(WILD_POND_ALGAE, SwanCallDuckData.wildAlgae());
                 AustralianBugData.configuredFeatures(context);
+                ArcticReefData.configuredFeatures(context);
                 context.register(WILD_STRAWBERRIES, ripePatch(GreenhouseFruits.STRAWBERRY_PLANT.get().defaultBlockState()
                         .setValue(StrawberryPlantBlock.AGE, StrawberryPlantBlock.MAX_AGE), Blocks.GRASS_BLOCK));
                 // A run of three to seven grown hedges, in fruit.
@@ -452,6 +453,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                     context.register(wildFlowerPlaced(kind), wildPatch(configured.getOrThrow(wildFlower(kind)), WILDFLOWER_RARITY));
                 }
                 AustralianBugData.placedFeatures(context);
+                ArcticReefData.placedFeatures(context);
                 context.register(WILD_STRAWBERRIES_PLACED, wildPatch(configured.getOrThrow(WILD_STRAWBERRIES)));
                 context.register(WILD_POND_ALGAE_PLACED, SwanCallDuckData.wildAlgaePlaced(configured.getOrThrow(WILD_POND_ALGAE)));
                 for (HedgeKind kind : HedgeKind.values()) {
@@ -652,6 +654,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.penguin.Penguins.ENTITY.get(), 2, 3, 5)));
                 MountainDesertData.spawns(context, biomes);
                 SeaLifeData.spawns(context, biomes);
+                ArcticReefData.spawns(context, biomes);
                 context.register(HAWK_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.raptor.Raptors.HAWKS_SPAWN_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.raptor.Raptors.HAWK.get(), 2, 1, 2)));

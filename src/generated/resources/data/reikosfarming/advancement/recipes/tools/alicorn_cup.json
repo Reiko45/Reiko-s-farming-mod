@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_narwhal_tusk_tip": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:narwhal_tusk_tip"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:alicorn_cup"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_narwhal_tusk_tip"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:alicorn_cup"
+    ]
+  }
+}

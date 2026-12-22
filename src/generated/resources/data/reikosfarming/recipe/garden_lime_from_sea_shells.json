@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "reikosfarming:sea_shells"
+    },
+    {
+      "tag": "reikosfarming:sea_shells"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:garden_lime"
+  }
+}
