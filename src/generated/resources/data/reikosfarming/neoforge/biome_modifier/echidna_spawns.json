@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_echidnas",
+  "spawners": {
+    "type": "reikosfarming:echidna",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 4
+  }
+}

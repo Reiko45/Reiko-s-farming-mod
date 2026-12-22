@@ -4716,6 +4716,107 @@ Mobs of them, hopping across the savanna and the red desert, with joeys looking 
 - Near a Grow Light or soul light (`reikosfarming:platypus_glows_by`) its fur glows blue-green, as a real one's does under
   ultraviolet light.
 
+### Big reptiles and the Heat Lamp
+
+Pythons, iguanas, chameleons and Komodo dragons. All four live by warmth.
+
+- **Warmth**: lying in the sun, or under a lit Heat Lamp, a reptile warms through in 10 seconds and stays warm for 8000 ticks. A
+  cold one is slower. They look for a warm spot by themselves.
+- **Heat Lamp** (a chain over copper, redstone, copper, over glass): hang it from a ceiling. Lit, it warms the floor within two
+  blocks of under it, up to five blocks down, whatever the hour or the weather, and gives light. Right-click it to turn it off
+  or on.
+- **Eggs**: a female lays her clutch in earth, sand or gravel (`reikosfarming:reptile_nesting_ground`). It hatches once it has
+  been warm for `reptileEggTime` (12000 ticks) in all, in the sun or under a lamp. In the cold it waits. Right-click it to see how
+  far along it is. Dug up and set down again somewhere warmer, it keeps that.
+- **Trust**: each time one is fed by hand while it's hungry there's a 34% chance it trusts people for good. With
+  `bigReptilesHunt` on, wild pythons and Komodo dragons hunt; ones that trust people leave everything but mice alone.
+- **Carrying them**: crouch and right-click a python, an iguana or a chameleon that trusts you with an empty hand. A python lies
+  round your shoulders, an iguana sits on one, and a chameleon on your head. Crouch and right-click a block to set it down.
+
+**Pythons** (`reikosfarming:spawns_pythons`: jungles and mangrove swamps) are royal, Burmese or green tree pythons, and one in 30
+is an albino.
+
+- They have no venom. A hungry one slides up to something small (`reikosfarming:python_prey`), coils round it and swallows it
+  whole. The bulge moves down it for 12000 ticks, faster while it's warm, and then it sheds a Snakeskin half the time
+  (`pythonShedChance`).
+- They eat raw chicken and rabbit (`reikosfarming:python_food`). No mouse moves in at a store within 10 blocks of one that trusts
+  people. A female coils round her own eggs and keeps them warm.
+
+**Iguanas** (`reikosfarming:spawns_iguanas`: jungles, mangrove swamps, and beaches and stony shores) are green, blue or red, and by
+the sea black marine iguanas.
+
+- Hit one from close by and it cracks its tail at you.
+- **Stiff with cold**: a cold one in a snowy place, or out in the open at night or in the rain, goes stiff and falls over
+  (`iguanasStiffen`). Crouch, pick it up with an empty hand, and take it somewhere warm: it thaws, and trusts whoever did that.
+- They eat melon, apples, berries, flowers and seaweed (`reikosfarming:iguana_food`). Every third meal from the hand leaves Manure.
+- **Marine iguanas** dive for seagrass and kelp, warm up again in the sun, and sneeze out a pinch of **Salt** 60% of the time
+  (`iguanaSaltChance`).
+
+**Chameleons** (`reikosfarming:spawns_chameleons`: jungles) are veiled, panther or Jackson's chameleons.
+
+- One takes on the colour of the block it's on. It goes dark when it's cold or scared, bright when it's courting, and pale while
+  it sleeps at night.
+- **Pest control**: it clears the pests off up to `chameleonAppetite` (8) crops a day within `chameleonRadius` (10) blocks, with a
+  tongue that reaches 4.5 blocks. From your head it does the same for the crops you walk past.
+- They eat crickets and earthworms (`reikosfarming:chameleon_food`).
+
+**Komodo dragons** (`reikosfarming:spawns_komodo_dragons`: sparse jungle and high savanna) are the biggest lizards there are.
+
+- Come within 5 blocks of a wild one and it blows up its throat and hisses. Stay for 3 seconds without crouching and it comes
+  for you (`komodoDragonsBite`). Its bite is venomous: Poison, Weakness and Slowness.
+- It smells meat on the ground (`reikosfarming:komodo_dragon_food`, rotten flesh too) from 24 blocks off and clears it up, and
+  hunts `reikosfarming:komodo_dragon_prey` when there's none.
+- `komodoTrustMeals` (3) meals, each when it's hungry again after two minutes, win it over. Other predators keep away from it.
+- A female with no other Komodo dragon within 16 blocks can lay by herself.
+
+### Tasmanian devils
+
+- They live in dark forests, old birch woods and windswept forests (`reikosfarming:spawns_tasmanian_devils`). By day one sleeps in
+  a Wombat Burrow with room for it, if there's one within reach. At night it clears up meat and bones off the ground.
+- **Bones**: give it one, or leave one lying about, and it crunches it up into `tasmanianDevilBoneMeal` (5) Bone Meal.
+- **Scream**: at whatever hurts it, and at any fox, coyote or wild dingo within `tasmanianDevilScreamRadius` (10) blocks, which
+  runs for it.
+- Something sweet (`reikosfarming:tasmanian_devil_sweets`: sugar, cookies, candy) sends it whirling round and round for 6 seconds.
+- Raw meat (`reikosfarming:tasmanian_devil_food`) wins it over 34% of the time, and breeds it. The joey rides in the pouch.
+
+### Echidnas
+
+- They live in the savanna, the wooded badlands and the windswept forest (`reikosfarming:spawns_echidnas`). One in 40 is white.
+- Frightened, one digs in and rolls up: only 15% of any blow gets through, and whoever hits it by hand is pricked for it.
+- **Pest control**: it noses out the pests on crops within `echidnaRadius` (10) blocks. 25% of the time (`echidnaTillChance`) it
+  leaves the farmland there rich, as Vermicompost does.
+- Earthworms and crickets (`reikosfarming:echidna_food`) breed them. The puggle stays in the pouch till its spines come through.
+- Now and then up to six of them walk in a train, nose to tail.
+
+### Cassowaries
+
+- They live in jungles (`reikosfarming:spawns_cassowaries`): southern, dwarf and northern ones.
+- Come within 5 blocks of a wild one and it lowers its head and booms. Stay for 3 seconds without crouching or holding fruit and
+  it leaps up and kicks (`cassowariesKick`).
+- **Fruit** (`reikosfarming:cassowary_food`) keeps it calm for a day. A minute after it has swallowed some, a sapling of the tree
+  it came from comes up nearby 60% of the time (`cassowarySeedChance`), and otherwise it leaves Manure.
+- Two fed ones breed. Hens lay **Cassowary Eggs**, big ones for any giant egg recipe or the Incubator, or for a cock to sit on, as a
+  rhea does. The striped chicks follow him about.
+- Their **Cassowary Plumes** make a Feather Duster.
+
+### Kiwis
+
+- They live in dark forests, old birch woods and old taiga (`reikosfarming:spawns_kiwis`), brown, spotted or, one in 30, white. By
+  day they sleep. At night they whistle to each other and probe the ground.
+- A probing kiwi takes the pests off the crop it's by, and 12% of the time (`kiwiWormChance`) turns up an **Earthworm** for you.
+- Earthworms, crickets and sweet berries (`reikosfarming:kiwi_food`) win one over 34% of the time. Crouch, or it runs.
+- Two fed ones have one egg between them, and the father sits on it for `kiwiEggTime` (12000 ticks). Take the **Kiwi Egg** out from
+  under him with an empty hand to hatch it in an Incubator.
+
+### Dingoes
+
+- They live in the desert, the badlands and the savanna (`reikosfarming:spawns_dingoes`), up to three together. They hunt at night,
+  as coyotes do, the young of sheep, goats and kangaroos among others, and howl to one another.
+- Grown ones can't be won over. A **pup** can: each piece of raw meat (`reikosfarming:dingo_food`) has a 40% chance.
+- One you've raised leaves your animals alone. Right-click it with an empty hand to make its home where it stands. It sees off
+  whatever preys on livestock, and what comes after the crops (`reikosfarming:dingo_sees_off`), within `dingoWatchRadius` (24)
+  blocks of there. Its own pups trust people from birth.
+
 ### Crossbreeding and hybrid crops
 
 Six brand-new crops that only come from crossing two others.

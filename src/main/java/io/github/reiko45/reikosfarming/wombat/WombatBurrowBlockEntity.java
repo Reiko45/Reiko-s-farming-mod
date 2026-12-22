@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.wombat;
 
 import io.github.reiko45.reikosfarming.den.DenBlockEntity;
 import io.github.reiko45.reikosfarming.den.Dens;
+import io.github.reiko45.reikosfarming.downunder.TasmanianDevilEntity;
 import io.github.reiko45.reikosfarming.marsupial.Marsupials;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,9 +36,10 @@ public class WombatBurrowBlockEntity extends DenBlockEntity {
         return CROWD;
     }
 
+    /** Any wombat, and a Tasmanian devil that needs somewhere to sleep. */
     @Override
     protected boolean takesGuests(Animal animal) {
-        return animal instanceof WombatEntity;
+        return animal instanceof WombatEntity || animal instanceof TasmanianDevilEntity;
     }
 
     @Override
@@ -73,11 +75,12 @@ public class WombatBurrowBlockEntity extends DenBlockEntity {
         if (insideCount() == 0 || !level.isNight() || !doorIsClear(level) || Dens.isScaryNear(level, doorway(), Marsupials.THREATS)) {
             return;
         }
-        if (releaseNext(level, doorway()) instanceof WombatEntity wombat) {
+        Animal out = releaseNext(level, doorway());
+        if (out != null) {
             float yaw = facing().toYRot();
-            wombat.setYRot(yaw);
-            wombat.setYBodyRot(yaw);
-            wombat.setYHeadRot(yaw);
+            out.setYRot(yaw);
+            out.setYBodyRot(yaw);
+            out.setYHeadRot(yaw);
         }
     }
 }

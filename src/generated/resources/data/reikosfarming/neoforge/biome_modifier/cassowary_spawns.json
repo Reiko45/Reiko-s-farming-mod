@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_cassowaries",
+  "spawners": {
+    "type": "reikosfarming:cassowary",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 4
+  }
+}

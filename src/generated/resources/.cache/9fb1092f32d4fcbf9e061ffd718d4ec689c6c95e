@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T06:01:47.698457316	Recipes
+// 1.21.1	2026-12-22T06:59:41.603455104	Recipes
 0ce86d5aa69df7345f6cb3e05d02be494ea98c15 data/reikosfarming/advancement/recipes/brewing/antivenom.json
 3be8ecd94c0e94e8ac149452f0dd867b67873ec0 data/reikosfarming/advancement/recipes/building_blocks/beaver_dam.json
 f1e0270b52131c83595c100284cc62bfd58871b3 data/reikosfarming/advancement/recipes/building_blocks/black_wool_from_black_bison_wool.json
@@ -267,6 +267,7 @@ dcf2a35c85a9d4dfe6dac0d815a4328b9d4688b3 data/reikosfarming/advancement/recipes/
 47e4c8fe239eb8a2a01f606917732e8e4884de92 data/reikosfarming/advancement/recipes/decorations/guinea_pig_hutch.json
 1014bd48b5d14e2c643b0571a1ba188c40b26cf4 data/reikosfarming/advancement/recipes/decorations/hand_pump.json
 214b81f72459fc8bee50476ef3ca12e6c0ed5e67 data/reikosfarming/advancement/recipes/decorations/hawk_kite.json
+178b88003a167c7d60bcdc30ffda60ac0cdecfaa data/reikosfarming/advancement/recipes/decorations/heat_lamp.json
 cda10d189bd7a76e2598105e09a5de68bc844d10 data/reikosfarming/advancement/recipes/decorations/hedgehog_house.json
 591895df2a73eae635a194d32c22c6f206d07c27 data/reikosfarming/advancement/recipes/decorations/heron_decoy.json
 3b91a9e2e33c66209c301d5eb2a6766b329d5495 data/reikosfarming/advancement/recipes/decorations/horse_stall.json
@@ -2123,6 +2124,7 @@ ec103f402efda6a2b5268d6a0d654eccbc27ca9d data/reikosfarming/recipe/hearth_baking
 365317c398464cf2a32e99cde01b3294004d2227 data/reikosfarming/recipe/hearth_baking/shortbread.json
 90cb0b3f9f4b06812bc9593d4cb3ba7d0c8a7b32 data/reikosfarming/recipe/hearth_baking/soda_bread.json
 e69bf097cd68a014e8825af93faa992269dc9d65 data/reikosfarming/recipe/hearth_baking/sourdough_boule.json
+f1741af9bf67fcc9fc15f30b28304b9d02f77dd4 data/reikosfarming/recipe/heat_lamp.json
 2cb726b32beb7a4209b683aa589e3b57afaea423 data/reikosfarming/recipe/heather_honey_from_honey_frame.json
 bfe26f3ea9a7cc39c2b95ac599da2437f786b799 data/reikosfarming/recipe/heather_seed_mix.json
 5144beab41db31df6b2291bda096c28d11e4eda4 data/reikosfarming/recipe/hedge_cutter.json

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "reikosfarming:block/heat_lamp"
+    },
+    "lit=true": {
+      "model": "reikosfarming:block/heat_lamp_lit"
+    }
+  }
+}

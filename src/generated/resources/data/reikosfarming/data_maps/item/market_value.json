@@ -204,6 +204,12 @@
     "reikosfarming:camel_hair": {
       "price": 12
     },
+    "reikosfarming:cassowary_egg": {
+      "price": 40
+    },
+    "reikosfarming:cassowary_plume": {
+      "price": 12
+    },
     "reikosfarming:charcuterie_board": {
       "price": 80
     },

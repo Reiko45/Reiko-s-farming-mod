@@ -593,6 +593,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(COYOTE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.predator.Predators.COYOTES_SPAWN_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.predator.Predators.COYOTE.get(), 2, 1, 3)));
+                BigReptileDownUnderData.spawns(context, biomes);
                 context.register(KANGAROO_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.kangaroo.Kangaroos.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.kangaroo.Kangaroos.ENTITY.get(), 7, 2, 5)));

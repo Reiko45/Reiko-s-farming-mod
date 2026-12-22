@@ -215,6 +215,7 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.JungleHunterClient.register(modEventBus);
         // Kangaroos bounding and boxing, koalas hugging their trees, wombats, platypuses, and the bugs in the garden.
         io.github.reiko45.reikosfarming.client.AustralianBugClient.register(modEventBus);
+        io.github.reiko45.reikosfarming.client.BigReptileDownUnderClient.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
         // The rain sounds quieter from inside a Tractor Cab (it stops at the cab's roof by a mixin).
         NeoForge.EVENT_BUS.addListener(CabWeather::onPlaySound);

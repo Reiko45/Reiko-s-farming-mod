@@ -534,6 +534,13 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.koalas")) + 1, Component.translatable(KEY + "tools.eucalyptus"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.eucalyptus")) + 1, Component.translatable(KEY + "tools.wombats"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.wombats")) + 1, Component.translatable(KEY + "tools.platypuses"));
+        // The rest of the Australian animals after them, and then the big reptiles, with the lamp that keeps them warm.
+        before = "platypuses";
+        for (String animal : List.of("tasmanian_devils", "echidnas", "cassowaries", "kiwis", "dingoes", "heat_lamps", "pythons", "iguanas",
+                "chameleons", "komodo_dragons")) {
+            tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));
+            before = animal;
+        }
         // Ladybugs, dragonflies, mantises and crickets right after the butterflies and fireflies.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.garden_insects")) + 1, Component.translatable(KEY + "tools.garden_bugs"));
         // Warm-water fish and koi ponds right after fish farming: more fish raised from fry.
