@@ -1422,14 +1422,21 @@ public final class ModRegistries {
         riverDeepGoods.add(io.github.reiko45.reikosfarming.deepsea.DeepSea.LOBSTER_ITEM);
         riverDeepGoods.addAll(io.github.reiko45.reikosfarming.deepsea.DeepSea.GOODS);
         items.addAll(items.indexOf(wetlandCaveGoods.get(wetlandCaveGoods.size() - 1)) + 1, riverDeepGoods);
+        // Then what lives in the kelp and out past it (sea otters, sea lions, cuttlefish, sea urchins, sunfish), and on the coral reef.
+        var kelpReefEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.kelpcoast.KelpCoast.SPAWN_EGGS);
+        kelpReefEggs.addAll(io.github.reiko45.reikosfarming.coralreef.CoralReef.SPAWN_EGGS);
+        items.addAll(items.indexOf(riverDeepEggs.get(riverDeepEggs.size() - 1)) + 1, kelpReefEggs);
+        var kelpReefGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.kelpcoast.KelpCoast.GOODS);
+        kelpReefGoods.addAll(io.github.reiko45.reikosfarming.coralreef.CoralReef.GOODS);
+        items.addAll(items.indexOf(riverDeepGoods.get(riverDeepGoods.size() - 1)) + 1, kelpReefGoods);
         // Then the roe deer, dormice, pine martens, cuckoos and nightingales of the woods, with their boxes, and the hamsters, budgies and
         // canaries, with their cages and the aviary.
         var woodAndPetEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.woodland.Woodlands.SPAWN_EGGS);
         woodAndPetEggs.addAll(io.github.reiko45.reikosfarming.smallpet.SmallPets.SPAWN_EGGS);
-        items.addAll(items.indexOf(riverDeepEggs.get(riverDeepEggs.size() - 1)) + 1, woodAndPetEggs);
+        items.addAll(items.indexOf(kelpReefEggs.get(kelpReefEggs.size() - 1)) + 1, woodAndPetEggs);
         var woodAndPetGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.woodland.Woodlands.GOODS);
         woodAndPetGoods.addAll(io.github.reiko45.reikosfarming.smallpet.SmallPets.GOODS);
-        items.addAll(items.indexOf(riverDeepGoods.get(riverDeepGoods.size() - 1)) + 1, woodAndPetGoods);
+        items.addAll(items.indexOf(kelpReefGoods.get(kelpReefGoods.size() - 1)) + 1, woodAndPetGoods);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1700,6 +1707,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.reef.ReefLife.register(modEventBus);
         io.github.reiko45.reikosfarming.river.RiverLife.register(modEventBus);
         io.github.reiko45.reikosfarming.deepsea.DeepSea.register(modEventBus);
+        io.github.reiko45.reikosfarming.kelpcoast.KelpCoast.register(modEventBus);
+        io.github.reiko45.reikosfarming.coralreef.CoralReef.register(modEventBus);
         io.github.reiko45.reikosfarming.woodland.Woodlands.register(modEventBus);
         io.github.reiko45.reikosfarming.smallpet.SmallPets.register(modEventBus);
         io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.register(modEventBus);

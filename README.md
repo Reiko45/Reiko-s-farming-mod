@@ -384,6 +384,12 @@ src/main/java/io/github/reiko45/reikosfarming/
   deepsea/                    anglerfish and the Angler Cap, giant squid (GiantSquidEntity.java), morays and their den, lobsters
                               (LobsterEntity.java) and the Lobster Pot on a rope from its buoy (LobsterPotBlockEntity.java,
                               LobsterBuoyBlock.java); DeepSea.java has what they share
+  kelpcoast/                  sea otters (SeaOtterEntity.java), sea lions and their ball (SeaLionEntity.java), cuttlefish that take
+                              any colour (CuttlefishEntity.java), sea urchins that cling and graze (SeaUrchinEntity.java, on
+                              reef/ClingingAnimal.java, as the starfish are) and sunfish; KelpCoast.java has what they share
+  coralreef/                  sea anemones (SeaAnemoneBlock.java) and the families of clownfish in them (ClownfishEntity.java),
+                              lionfish, parrotfish and cleaner shrimp; CoralReef.java has what they share (client/KelpReefClient.java
+                              has the renderers of both)
   woodland/                   the woods at home (Woodlands.java): roe deer that bark at monsters (RoeDeerEntity.java) and the
                               Deer Call, dormice and pine martens on a shared base (BoxSleeper.java) with the boxes they sleep
                               in (SleepBoxBlockEntity.java), cuckoos that lay in other birds' nests (CuckooEntity.java), the
@@ -5204,6 +5210,48 @@ Manatees, river dolphins, piranhas, electric eels, and sturgeon you raise for ca
     quicker, and other pots close by slower. Take the catch at the buoy with an empty hand. Some of it isn't lobster
     (`reikosfarming:gameplay/lobster_pot`). A dye paints the buoy, breaking it hauls the pot up, and hoppers and comparators work on the pot.
   - Cooked, it's for a **Lobster Roll** (with bread and butter) or a **Lobster Bisque** (with milk, a carrot and a bowl).
+
+### The kelp coast: sea otters, sea lions, cuttlefish, sea urchins and sunfish
+
+- They live wild in the sea (`reikosfarming:spawns_sea_otters`, `spawns_cuttlefish`, `spawns_sea_urchins`, `spawns_sunfish`), sea otters
+  in cool water and sunfish away from the coast; sea lions lie on beaches and stony shores (`spawns_sea_lions`).
+- **Sea otters** float on their backs. A hungry one dives for a sea urchin, or digs on the bottom
+  (`reikosfarming:gameplay/sea_otter_dive`), and hammers what it finds open on a stone on its belly. Give one a shellfish or an urchin
+  (`reikosfarming:sea_otter_food`) and it trusts you: `seaOtterShareChance` (0.5) of the time it throws you what's inside. At night they
+  wrap themselves in kelp and hold paws; a pup rides on its mother. Kelp within `seaOtterKelpRadius` (8) blocks grows faster.
+- **Sea lions** come in two kinds: California and Steller's. One you've fed raw fish takes a **Beach Ball** (three leather, a slimeball,
+  and red, yellow and blue dye), balances it on its nose and tosses it back, and each villager within ten blocks who sees it tips an
+  emerald `seaLionTipChance` (0.5) of the time, once a day at most. They race boats, leaping, and haul out on a Seal Raft too.
+- **Cuttlefish** turn the colour of what they hover over, and one you've fed shellfish turns the colour of the block or dye you hold up.
+  They hypnotize small fish with moving stripes. A Glass Bottle takes a **Bottle of Sepia** from one that trusts you, every `sepiaTime` (6000 ticks):
+  it's three Brown Dye, or **Black Pasta** with pasta, garlic and a bowl. Hurt, it shoots off in a cloud of ink.
+  - **Cuttlebone**: used on a hen it has her lay within ten seconds, and it does other birds good (`reikosfarming:cuttlebone_birds`). It
+    makes three Bone Meal, or two Garden Lime in the Grain Mill.
+- **Sea urchins** (purple, red, green, and long-spined ones in warm water) cling to any side of a block and eat the kelp and seagrass near
+  them (`reikosfarming:sea_urchins_graze`, `seaUrchinsGraze`, mobGriefing), a piece every `seaUrchinGrazeTime` (2400 ticks). They prick bare
+  feet and hands (`seaUrchinsPrick`); crouch, and an empty hand picks one up. A Shucking Knife opens it for one **Uni**, or three if it has
+  had three meals of kelp, from you or by itself. Two full ones side by side make a third. Uni, rice and dried kelp make two **Uni Nigiri**.
+- **Sunfish** bask on their sides at the top of the water, eat jellyfish, and itch. A Grooming Brush gets the lice off, for `sunfishItchTime`
+  (24000 ticks), and brings you Luck for `sunfishLuckTime` (6000 ticks). Two fed krill (`reikosfarming:sunfish_food`) have five fry.
+
+### The coral reef: clownfish, lionfish, parrotfish and cleaner shrimp
+
+- They live wild in warm and lukewarm oceans (`reikosfarming:spawns_reef_fish`), and all of them go in a water bucket.
+- **Sea anemones** (green, purple, pink, golden and white) grow in beds there (`reikosfarming:has_sea_anemones`), and wandering traders sell
+  them. Under water one opens and stings what doesn't belong in the sea (`anemonesSting`); out of it it stays shut. It splits in two now and
+  then with clownfish in it (`anemoneSplitChance`), or one time in three when it's fed raw fish, up to six close together. One makes two dye.
+- **Clownfish** (four kinds) live up to four to an anemone, the mother the biggest, then the father, then the rest. If she goes, the next in
+  line takes her place. The pair bump the mask of whoever comes close, till they've been fed (`reikosfarming:reef_fish_food`). Feed both, and
+  they have two or three young. In a warm sea wild ones move into an empty anemone (`clownfishArrivalChance`, 0.15 a minute).
+- **Lionfish** turn their spines on you when you come close. Swim into one, or hit it with a bare hand, and it hurts and poisons
+  (`lionfishSting`), unless you crouch or have fed it. They corner little fish and swallow them. Cooked Lionfish is good food, and a
+  **Lionfish Spine** (`lionfishSpineChance`, 0.5) poisons eight arrows or makes Antivenom.
+- **Parrotfish** crunch coral, and `parrotfishSandChance` (0.5) of the time it comes out as a block of Sand. Living coral isn't harmed. Dead coral
+  blocks they wear down to sand (`parrotfishWearChance`, 0.1 a bite, mobGriefing) or clean, so that living coral beside it grows back over
+  it (`parrotfishRestoreChance`, 0.15). Drab ones turn bright after eight bites. They sleep in a bubble, and leave a Slimeball of it
+  `parrotfishSlimeChance` (0.25) of the time.
+- **Cleaner shrimp** wave hurt fish over and heal them, and rid sunfish of their lice. Keep still beside one under water and it gives you
+  back a heart (`cleanerShrimpHeal`) and takes away one bad effect, then rests for `cleanerShrimpRestTime` (1200 ticks).
 
 ### Roe deer, dormice, pine martens, cuckoos and nightingales
 

@@ -141,7 +141,7 @@ public final class RiverDeepClient {
     }
 
     /** A fish: out of the water it lies on its side and flops, like a cod. */
-    private static final class FishRenderer<T extends Mob, M extends EntityModel<T>> extends ScaledMobRenderer<T, M> {
+    static final class FishRenderer<T extends Mob, M extends EntityModel<T>> extends ScaledMobRenderer<T, M> {
         FishRenderer(EntityRendererProvider.Context context, M model, float shadow, Function<T, String> texture, ToDoubleFunction<T> scale) {
             super(context, model, shadow, texture, scale);
         }

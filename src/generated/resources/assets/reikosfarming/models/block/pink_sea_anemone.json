@@ -1,0 +1,6 @@
+{
+  "parent": "reikosfarming:block/sea_anemone_open",
+  "textures": {
+    "sheet": "reikosfarming:block/pink_sea_anemone"
+  }
+}

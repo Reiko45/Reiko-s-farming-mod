@@ -357,7 +357,7 @@ public final class ReefLife {
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
             event.register(STINGRAY.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SeaAnimal::checkSeaSpawnRules,
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
-            event.register(STARFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, StarfishEntity::checkStarfishSpawnRules,
+            event.register(STARFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, ClingingAnimal::checkClingingSpawnRules,
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
             event.register(HERMIT_CRAB.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HermitCrabEntity::checkHermitCrabSpawnRules,
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);

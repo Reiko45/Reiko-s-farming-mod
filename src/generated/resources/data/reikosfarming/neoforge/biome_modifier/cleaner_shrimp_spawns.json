@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_reef_fish",
+  "spawners": {
+    "type": "reikosfarming:cleaner_shrimp",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 3
+  }
+}
