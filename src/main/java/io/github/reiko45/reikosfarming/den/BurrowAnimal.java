@@ -638,7 +638,7 @@ public abstract class BurrowAnimal extends Animal implements DenDweller {
         public void stop() {
             endAction(Action.SUNNING);
             spot = null;
-            cooldown = 300 + random.nextInt(600);
+            cooldown = sunned > 0 ? 300 + random.nextInt(600) : 20 + random.nextInt(20); // called away on its way there, it tries again soon
             getNavigation().stop();
         }
 
