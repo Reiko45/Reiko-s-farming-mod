@@ -481,6 +481,8 @@ public class ChipmunkEntity extends Animal implements DenDweller {
 
     /** By day, with room in its cheeks: it fetches seeds lying about, and now and then rummages in the grass for more. */
     private final class GatherGoal extends Goal {
+        private static final int GIVE_UP_TIME = 300;
+
         @Nullable
         private ItemEntity seeds;
         @Nullable
@@ -537,7 +539,7 @@ public class ChipmunkEntity extends Animal implements DenDweller {
 
         @Override
         public boolean canContinueToUse() {
-            return ticks < 400 && !isInLove() && (stuffing > 0 || seeds != null && seeds.isAlive() || plant != null);
+            return ticks < GIVE_UP_TIME && !isInLove() && (stuffing > 0 || seeds != null && seeds.isAlive() || plant != null);
         }
 
         @Override
@@ -552,6 +554,10 @@ public class ChipmunkEntity extends Animal implements DenDweller {
         public void stop() {
             if (plant != null) {
                 forageTime = 200;
+            }
+            if (ticks >= GIVE_UP_TIME) {
+                // It can't get to them, over a fence maybe: leave them be for a while.
+                cooldown = 600;
             }
             seeds = null;
             plant = null;

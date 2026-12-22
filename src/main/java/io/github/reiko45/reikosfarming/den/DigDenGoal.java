@@ -12,6 +12,7 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.Path;
 import net.neoforged.neoforge.event.EventHooks;
 
 /**
@@ -85,6 +86,14 @@ public abstract class DigDenGoal<T extends Animal & DenDweller> extends Goal {
             return false;
         }
         spot = findSpot(level);
+        if (spot != null) {
+            // Not over a fence or behind a wall: it would stand there wanting it.
+            Path path = animal.getNavigation().createPath(spot, 0);
+            if (path == null || !path.canReach()) {
+                spot = null;
+                cooldown = 20;
+            }
+        }
         return spot != null;
     }
 

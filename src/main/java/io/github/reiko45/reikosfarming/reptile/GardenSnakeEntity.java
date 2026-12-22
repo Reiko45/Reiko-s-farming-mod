@@ -289,7 +289,8 @@ public class GardenSnakeEntity extends ReptileEntity {
         @Override
         public void stop() {
             mouse = null;
-            nextLook = 40;
+            // One it couldn't get to it leaves be for a while.
+            nextLook = ticks >= 400 ? 600 : 40;
             getNavigation().stop();
         }
 
