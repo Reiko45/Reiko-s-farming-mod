@@ -105,7 +105,6 @@ public final class MountainAnimalTests {
         HighAndDryYard.atTime(level, HighAndDryYard.NOON);
         ServerLevelData weather = (ServerLevelData) level.getLevelData();
         weatherBefore = new int[] {weather.getClearWeatherTime(), weather.getRainTime()};
-        HighAndDryYard.weather(level, 0, RAIN_IN);
         level.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE).set(true, level.getServer());
     }
 
@@ -390,6 +389,8 @@ public final class MountainAnimalTests {
     @GameTest(template = YARD, batch = RAIN, timeoutTicks = 400)
     public static void marmotsGoInBeforeTheRain(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
+        // Not before the batch: hundreds of ticks can fly by while the yard's chunks load, and it would be raining already.
+        HighAndDryYard.weather(level, 0, RAIN_IN);
         HighAndDryYard.ground(helper, Blocks.GRASS_BLOCK);
         BurrowBlockEntity burrow = HighAndDryYard.burrow(helper, MIDDLE, CragAnimals.MARMOT_BURROW.get());
         MarmotEntity marmot = helper.spawn(CragAnimals.MARMOT.get(), new BlockPos(9, 1, 13));
