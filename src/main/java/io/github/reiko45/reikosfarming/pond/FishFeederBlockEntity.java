@@ -205,8 +205,8 @@ public class FishFeederBlockEntity extends BlockEntity {
 
     /**
      * Feeds the farmed fish fry in the pond in {@code area} a meal: one Fish Food scattered for all of them, and each grows a
-     * meal's worth (see {@link FarmFishEntity#feed}). Catfish and tilapia fry don't eat in a cold pond. Returns how many fry
-     * ate; none do without Fish Food.
+     * meal's worth (see {@link FarmFishEntity#feed}). Catfish and tilapia fry don't eat in a cold pond, nor blind cave fish fry in a bright one.
+     * Returns how many fry ate; none do without Fish Food.
      */
     public int feedFry(ServerLevel level, AABB area) {
         List<FarmFishEntity> fry = new ArrayList<>();
@@ -220,6 +220,9 @@ public class FishFeederBlockEntity extends BlockEntity {
                     if (!warm) {
                         continue; // too cold for it to eat
                     }
+                }
+                if (farmed.isTooBright()) {
+                    continue; // a cave fish only eats in the dark
                 }
                 fry.add(farmed);
             }
@@ -243,7 +246,7 @@ public class FishFeederBlockEntity extends BlockEntity {
     /**
      * Feeds the pond in {@code area} once: if a kind of fish there can breed and the pond has room,
      * a new fish hatches (two, for tilapia, if there's room) and one food is used. Crayfish breed only with room under a Crayfish Hide, catfish and
-     * tilapia only in warm water, and nothing breeds in a pond choked with algae. Returns the new fish (the first, if more
+     * tilapia only in warm water, blind cave fish only in the dark, and nothing breeds in a pond choked with algae. Returns the new fish (the first, if more
      * hatched), or null if none hatched.
      */
     @Nullable
@@ -262,6 +265,7 @@ public class FishFeederBlockEntity extends BlockEntity {
         List<Mob> breeders = fish.stream()
                 .filter(mob -> !(mob instanceof CrayfishEntity crayfish) || crayfish.hasShelterRoom())
                 .filter(mob -> warm || !(mob instanceof FarmFishEntity farmed && farmed.needsWarmWater()))
+                .filter(mob -> !(mob instanceof FarmFishEntity farmed && farmed.isTooBright()))
                 .toList();
         List<Mob> parents = PondFishing.choosePair(breeders, center);
         if (parents.isEmpty()) {

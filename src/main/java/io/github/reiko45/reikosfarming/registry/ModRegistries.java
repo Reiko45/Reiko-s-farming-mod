@@ -1346,6 +1346,16 @@ public final class ModRegistries {
         items.addAll(items.indexOf(insectItems.get(insectItems.size() - 1)) + 1, io.github.reiko45.reikosfarming.gardenbug.GardenBugs.tabItems());
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.insect.GardenInsects.FIREFLY_SPAWN_EGG) + 1,
                 io.github.reiko45.reikosfarming.gardenbug.GardenBugs.SPAWN_EGGS);
+        // The cranes, storks, shoebill, cormorants and loons right after the shorebirds, then the salamanders, olms, blind cave fish and
+        // glowworms out of the caves.
+        var shorebirdEggs = io.github.reiko45.reikosfarming.shorebird.Shorebirds.SPAWN_EGGS;
+        var wetlandCaveEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.wetland.WetlandBirds.SPAWN_EGGS);
+        wetlandCaveEggs.addAll(io.github.reiko45.reikosfarming.cave.CaveAnimals.SPAWN_EGGS);
+        items.addAll(items.indexOf(shorebirdEggs.get(shorebirdEggs.size() - 1)) + 1, wetlandCaveEggs);
+        var shorebirdGoods = io.github.reiko45.reikosfarming.shorebird.Shorebirds.GOODS;
+        var wetlandCaveGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.wetland.WetlandBirds.GOODS);
+        wetlandCaveGoods.addAll(io.github.reiko45.reikosfarming.cave.CaveAnimals.GOODS);
+        items.addAll(items.indexOf(shorebirdGoods.get(shorebirdGoods.size() - 1)) + 1, wetlandCaveGoods);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1620,6 +1630,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.wombat.Wombats.register(modEventBus);
         io.github.reiko45.reikosfarming.platypus.Platypuses.register(modEventBus);
         io.github.reiko45.reikosfarming.gardenbug.GardenBugs.register(modEventBus);
+        io.github.reiko45.reikosfarming.wetland.WetlandBirds.register(modEventBus);
+        io.github.reiko45.reikosfarming.cave.CaveAnimals.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

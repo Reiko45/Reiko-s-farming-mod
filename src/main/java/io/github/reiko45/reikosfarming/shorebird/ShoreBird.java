@@ -135,6 +135,11 @@ public abstract class ShoreBird extends Animal implements FlyingAnimal {
     /** Its voice. */
     protected abstract SoundEvent call();
 
+    /** How fast it climbs once it's off, in blocks a tick. */
+    protected double climb() {
+        return 0.3;
+    }
+
     /** Whether it floats on the water, rather than wading in it. */
     protected boolean floats() {
         return true;
@@ -330,6 +335,11 @@ public abstract class ShoreBird extends Animal implements FlyingAnimal {
         return entityData.get(DATA_FLYING);
     }
 
+    /** How long it's been in the air, in ticks. */
+    protected int flightTicks() {
+        return flightTicks;
+    }
+
     /** Whether it's swimming under water. Only the server knows. */
     public boolean isDiving() {
         return diving;
@@ -463,7 +473,7 @@ public abstract class ShoreBird extends Animal implements FlyingAnimal {
                 return;
             }
             double height = Math.min(cruiseHeight, landing.y + flat * 0.7);
-            double climb = Mth.clamp((height - getY()) * 0.2, -0.28, 0.3);
+            double climb = Mth.clamp((height - getY()) * 0.2, -0.28, climb());
             double pace = flat < 0.05 ? 0.0 : Math.min(cruise(), Math.max(0.06, flat * 0.14));
             if (horizontalCollision) {
                 cruiseHeight = Math.max(cruiseHeight, getY() + 2.0);
