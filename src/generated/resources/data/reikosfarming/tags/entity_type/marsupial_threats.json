@@ -14,6 +14,14 @@
     "reikosfarming:dingo",
     "reikosfarming:great_pyrenees",
     "reikosfarming:jack_russell_terrier",
-    "reikosfarming:bloodhound"
+    "reikosfarming:bloodhound",
+    "reikosfarming:husky",
+    "reikosfarming:dalmatian",
+    "reikosfarming:golden_retriever",
+    "reikosfarming:german_shepherd",
+    "reikosfarming:dachshund",
+    "reikosfarming:poodle",
+    "reikosfarming:pug",
+    "reikosfarming:saint_bernard"
   ]
 }

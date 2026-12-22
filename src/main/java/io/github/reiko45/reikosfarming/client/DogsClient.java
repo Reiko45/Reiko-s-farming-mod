@@ -50,9 +50,9 @@ public final class DogsClient {
         });
     }
 
-    private static void working(EntityRenderersEvent.RegisterRenderers event, EntityType<? extends FarmDogEntity> type,
+    static void working(EntityRenderersEvent.RegisterRenderers event, EntityType<? extends FarmDogEntity> type,
             Function<ModelPart, CanineModel<FarmDogEntity>> model, ModelLayerLocation layer, String folder, float shadow, float scale) {
-        event.registerEntityRenderer(type, context -> new FarmDogRenderer(context, model.apply(context.bakeLayer(layer)), folder, shadow, scale, scale * YOUNG));
+        event.registerEntityRenderer(type, context -> new FarmDogRenderer<>(context, model.apply(context.bakeLayer(layer)), folder, shadow, scale, scale * YOUNG));
     }
 
     /** One that sleeps with its eyes shut: each coat comes with a second texture for that. */

@@ -1,6 +1,12 @@
 {
   "values": [
     "minecraft:cat",
-    "minecraft:ocelot"
+    "minecraft:ocelot",
+    "reikosfarming:maine_coon",
+    "reikosfarming:siamese",
+    "reikosfarming:persian",
+    "reikosfarming:sphynx",
+    "reikosfarming:bengal",
+    "reikosfarming:scottish_fold"
   ]
 }

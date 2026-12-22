@@ -10,6 +10,12 @@
     "reikosfarming:cougar",
     "reikosfarming:hawk",
     "reikosfarming:eagle",
-    "reikosfarming:weasel"
+    "reikosfarming:weasel",
+    "reikosfarming:maine_coon",
+    "reikosfarming:siamese",
+    "reikosfarming:persian",
+    "reikosfarming:sphynx",
+    "reikosfarming:bengal",
+    "reikosfarming:scottish_fold"
   ]
 }

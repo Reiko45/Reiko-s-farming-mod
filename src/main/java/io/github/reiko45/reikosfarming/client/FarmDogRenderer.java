@@ -4,56 +4,62 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.DogCoat;
 import io.github.reiko45.reikosfarming.dog.FarmDogEntity;
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
 
 /**
- * Draws a Farm Dog, a herding dog or a working dog in its coat, and a tame one's collar in the colour its owner dyed it. Each breed
- * has its own model and its own folder of textures: a coat for each {@link DogCoat} it comes in, and its collar. Puppies are
- * half size, give or take.
+ * Draws a Farm Dog, a herding dog, a working dog or a pet dog in its coat, a tame one's collar in the colour its owner dyed it, its
+ * harness while it's in a Dog Sled's traces, and whatever it's carrying in its mouth. Each breed has its own model and its own folder of
+ * textures: one for each {@link DogCoat} it comes in, and its collar. Puppies are half size, give or take.
  */
-public class FarmDogRenderer extends MobRenderer<FarmDogEntity, HierarchicalModel<FarmDogEntity>> {
-    private final Map<DogCoat, ResourceLocation> coats = new EnumMap<>(DogCoat.class);
-    private final ResourceLocation collar;
+public class FarmDogRenderer<M extends HierarchicalModel<FarmDogEntity> & MouthItemLayer.Mouth<FarmDogEntity>> extends MobRenderer<FarmDogEntity, M> {
+    /** The breeds with a texture for their harness. Any others that pull a sled do it in their collar. */
+    private static final Set<String> HARNESSED = Set.of("husky", "german_shepherd", "saint_bernard", "great_pyrenees");
+
+    private final Map<String, ResourceLocation> skins = new HashMap<>();
+    private final String folder;
     private final float shadow;
     private final float grownScale;
     private final float puppyScale;
 
-    /** A Farm Dog. */
-    public FarmDogRenderer(EntityRendererProvider.Context context) {
-        this(context, new FarmDogModel(context.bakeLayer(FarmDogModel.LAYER)), "farm_dog", 0.45F, 0.55F);
-    }
-
     /** A dog drawn with {@code model} as it is, its textures in {@code textures/entity/<folder>/}. */
-    public FarmDogRenderer(EntityRendererProvider.Context context, HierarchicalModel<FarmDogEntity> model, String folder, float shadow,
-            float puppyScale) {
+    public FarmDogRenderer(EntityRendererProvider.Context context, M model, String folder, float shadow, float puppyScale) {
         this(context, model, folder, shadow, 1.0F, puppyScale);
     }
 
     /** A dog drawn with {@code model} at {@code grownScale}, or at {@code puppyScale} when it's a puppy. */
-    public FarmDogRenderer(EntityRendererProvider.Context context, HierarchicalModel<FarmDogEntity> model, String folder, float shadow,
-            float grownScale, float puppyScale) {
+    public FarmDogRenderer(EntityRendererProvider.Context context, M model, String folder, float shadow, float grownScale, float puppyScale) {
         super(context, model, shadow);
-        for (DogCoat coat : DogCoat.values()) {
-            coats.put(coat, ReikosFarming.id("textures/entity/" + folder + "/" + coat.getSerializedName() + ".png"));
-        }
-        this.collar = ReikosFarming.id("textures/entity/" + folder + "/collar.png");
+        this.folder = folder;
         this.shadow = shadow;
         this.grownScale = grownScale;
         this.puppyScale = puppyScale;
-        addLayer(new CollarLayer(this));
+        if (HARNESSED.contains(folder)) {
+            addLayer(new TintedLayer<>(this, texture("harness"), FarmDogEntity::isHitched, dog -> -1));
+        }
+        addLayer(new TintedLayer<>(this, texture("collar"), FarmDogEntity::isTame, dog -> dog.getCollarColor().getTextureDiffuseColor()));
+        addLayer(new BallModel.InMouth<>(this, context, LivingEntity::getMainHandItem, 1.0F / grownScale));
+    }
+
+    /** A Farm Dog's. */
+    public static FarmDogRenderer<FarmDogModel> farmDog(EntityRendererProvider.Context context) {
+        return new FarmDogRenderer<>(context, new FarmDogModel(context.bakeLayer(FarmDogModel.LAYER)), "farm_dog", 0.45F, 0.55F);
+    }
+
+    private ResourceLocation texture(String name) {
+        return ReikosFarming.id("textures/entity/" + folder + "/" + name + ".png");
     }
 
     @Override
     public ResourceLocation getTextureLocation(FarmDogEntity dog) {
-        return coats.get(dog.getCoat());
+        return skins.computeIfAbsent(dog.skin(), this::texture);
     }
 
     @Override
@@ -66,20 +72,5 @@ public class FarmDogRenderer extends MobRenderer<FarmDogEntity, HierarchicalMode
     public void render(FarmDogEntity dog, float entityYaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
         shadowRadius = dog.isBaby() ? shadow * 0.55F : shadow;
         super.render(dog, entityYaw, partialTick, pose, buffers, light);
-    }
-
-    /** The collar on a tame dog's neck, tinted its dye colour. */
-    private final class CollarLayer extends RenderLayer<FarmDogEntity, HierarchicalModel<FarmDogEntity>> {
-        CollarLayer(RenderLayerParent<FarmDogEntity, HierarchicalModel<FarmDogEntity>> parent) {
-            super(parent);
-        }
-
-        @Override
-        public void render(PoseStack pose, MultiBufferSource buffers, int light, FarmDogEntity dog, float limbSwing,
-                float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-            if (dog.isTame() && !dog.isInvisible()) {
-                renderColoredCutoutModel(getParentModel(), collar, pose, buffers, light, dog, dog.getCollarColor().getTextureDiffuseColor());
-            }
-        }
     }
 }

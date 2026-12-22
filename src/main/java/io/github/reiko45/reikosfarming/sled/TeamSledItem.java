@@ -1,13 +1,17 @@
-package io.github.reiko45.reikosfarming.reindeer;
+package io.github.reiko45.reikosfarming.sled;
 
 import io.github.reiko45.reikosfarming.tractor.AttachmentItem;
 import java.util.List;
+import java.util.function.Supplier;
+import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -18,12 +22,15 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * A Reindeer Sled, ready to use: right-click the ground to set it down there, facing the way you look, or a grown reindeer to put
- * it in the sled's traces. One that was picked up keeps its load, and shows it in the tooltip.
+ * A sled, ready to use: right-click the ground to set it down there, facing the way you look, or an animal that pulls it to put
+ * that in the sled's traces. One that was picked up keeps its load, and shows it in the tooltip.
  */
-public class ReindeerSledItem extends Item {
-    public ReindeerSledItem(Properties properties) {
+public class TeamSledItem<T extends Animal> extends Item {
+    private final Supplier<? extends EntityType<? extends TeamSledEntity<T>>> type;
+
+    public TeamSledItem(Supplier<? extends EntityType<? extends TeamSledEntity<T>>> type, Properties properties) {
         super(properties);
+        this.type = type;
     }
 
     /** Sets a sled down on the block clicked, facing the way the player looks. */
@@ -36,7 +43,7 @@ public class ReindeerSledItem extends Item {
             return InteractionResult.SUCCESS;
         }
         Player player = context.getPlayer();
-        ReindeerSledEntity sled = Reindeer.SLED.get().create(level);
+        TeamSledEntity<T> sled = type.get().create(level);
         if (sled == null) {
             return InteractionResult.FAIL;
         }
@@ -57,30 +64,31 @@ public class ReindeerSledItem extends Item {
     }
 
     /**
-     * Sets the sled in {@code stack} down behind {@code reindeer} and hitches it in, for {@code player}. Tells the player if it
+     * Sets the sled in {@code stack} down behind {@code animal} and hitches it in, for {@code player}. Tells the player if it
      * can't. Returns the new sled, or null.
      */
-    public static ReindeerSledEntity hitchNew(ReindeerEntity reindeer, Player player, ItemStack stack) {
-        Level level = reindeer.level();
-        if (!ReindeerEntity.canPull(reindeer)) {
-            String why = reindeer.isBaby() ? "sled.reikosfarming.too_young" : "sled.reikosfarming.already";
-            player.displayClientMessage(Component.translatable(why, reindeer.getName()), true);
-            return null;
-        }
-        ReindeerSledEntity sled = Reindeer.SLED.get().create(level);
+    @Nullable
+    public TeamSledEntity<T> hitchNew(T animal, Player player, ItemStack stack) {
+        Level level = animal.level();
+        TeamSledEntity<T> sled = type.get().create(level);
         if (sled == null) {
             return null;
         }
-        float yaw = reindeer.yBodyRot;
-        Vec3 at = reindeer.position().subtract(ReindeerSledEntity.forward(yaw).scale(ReindeerSledEntity.TEAM_AHEAD));
-        sled.moveTo(at.x, reindeer.getY(), at.z, yaw, 0.0F);
-        if (!level.noCollision(sled, sled.getBoundingBox())) {
-            player.displayClientMessage(Component.translatable("sled.reikosfarming.no_room", stack.getHoverName()), true);
+        Component refusal = TeamSledEntity.isHitched(animal) || animal.isPassenger()
+                ? Component.translatable("sled.reikosfarming.already", animal.getName()) : sled.whyNot(animal);
+        float yaw = animal.yBodyRot;
+        Vec3 at = animal.position().subtract(sled.spotFor(0, 1, Vec3.ZERO, yaw));
+        sled.moveTo(at.x, animal.getY(), at.z, yaw, 0.0F);
+        if (refusal == null && !level.noCollision(sled, sled.getBoundingBox())) {
+            refusal = Component.translatable("sled.reikosfarming.no_room", stack.getHoverName());
+        }
+        if (refusal != null) {
+            player.displayClientMessage(refusal, true);
             return null;
         }
         sled.loadFromItem(stack);
         level.addFreshEntity(sled);
-        if (!sled.hitch(reindeer, player)) {
+        if (!sled.hitch(animal, player)) {
             sled.discard();
             return null;
         }

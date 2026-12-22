@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogEntity;
 import net.minecraft.client.model.HierarchicalModel;
@@ -19,7 +20,7 @@ import net.minecraft.util.Mth;
  * <p>The usual mob model space: -y up, the feet at y 24, facing -z. It stands about 16 pixels tall to the tops of its
  * ears, and sits back on its haunches when told to stay.
  */
-public class FarmDogModel extends HierarchicalModel<FarmDogEntity> {
+public class FarmDogModel extends HierarchicalModel<FarmDogEntity> implements MouthItemLayer.Mouth<FarmDogEntity> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("farm_dog"), "main");
 
     private static final float BODY_Y = 15.0F;
@@ -86,6 +87,12 @@ public class FarmDogModel extends HierarchicalModel<FarmDogEntity> {
     @Override
     public ModelPart root() {
         return root;
+    }
+
+    @Override
+    public void translateToMouth(FarmDogEntity dog, PoseStack pose) {
+        head.translateAndRotate(pose);
+        pose.translate(0.0F, 2.0F / 16.0F, -7.0F / 16.0F);
     }
 
     @Override

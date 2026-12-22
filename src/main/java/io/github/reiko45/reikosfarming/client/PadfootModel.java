@@ -1,18 +1,19 @@
 package io.github.reiko45.reikosfarming.client;
 
 import io.github.reiko45.reikosfarming.critter.Lounger;
-import io.github.reiko45.reikosfarming.critter.NightCritter;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Mob;
 
 /**
- * Moves the small wild cats and the fennec fox, which are built from the same parts ({@link PadfootLayers}). They pad along on jointed legs;
+ * Moves the small wild cats, the fennec fox and the pet breeds of cat, which are built from the same parts ({@link PadfootLayers},
+ * {@link PetCatLayers}). They pad along on jointed legs;
  * creep with their bellies to the ground; spring at full stretch; sit up straight with their tail round their feet; dig; blink and twitch
  * their ears; and sleep curled up nose to tail.
  */
-public class PadfootModel<T extends NightCritter & Lounger> extends HierarchicalModel<T> {
+public class PadfootModel<T extends Mob & Lounger> extends HierarchicalModel<T> {
     /**
      * How one is built: how far its body reaches before and behind its middle, how deep it is, and how big it's drawn (it's built finer than its
      * size in the world, for the detail in its coat).
@@ -26,20 +27,20 @@ public class PadfootModel<T extends NightCritter & Lounger> extends Hierarchical
 
     private final Build build;
     private final ModelPart root;
-    private final ModelPart body;
-    private final ModelPart neck;
-    private final ModelPart head;
-    private final ModelPart lids;
+    protected final ModelPart body;
+    protected final ModelPart neck;
+    protected final ModelPart head;
+    protected final ModelPart lids;
     private final ModelPart rightEar;
     private final ModelPart leftEar;
-    private final ModelPart tail;
-    private final ModelPart tailMiddle;
+    protected final ModelPart tail;
+    protected final ModelPart tailMiddle;
     /** The end of its tail, or the middle again on a bobtail. */
-    private final ModelPart tailTip;
-    private final JointedLeg rightFront;
-    private final JointedLeg leftFront;
-    private final JointedLeg rightHind;
-    private final JointedLeg leftHind;
+    protected final ModelPart tailTip;
+    protected final JointedLeg rightFront;
+    protected final JointedLeg leftFront;
+    protected final JointedLeg rightHind;
+    protected final JointedLeg leftHind;
     /** Sitting: how far back it leans, and how far down its middle goes. Creeping, how low; asleep, how far down the ground is. */
     private final float sitTilt;
     private final float sitDrop;
@@ -90,7 +91,7 @@ public class PadfootModel<T extends NightCritter & Lounger> extends Hierarchical
         float sleep = animal.getSleep(partial);
         float awake = 1.0F - sleep;
         float leap = animal.getSpring(partial) * awake;
-        float sit = animal.getSitting(partial) * awake * (1.0F - leap);
+        float sit = sitting(animal, partial) * awake * (1.0F - leap);
         float low = animal.getCrouch(partial) * awake * (1.0F - sit) * (1.0F - leap);
         float listen = animal.getListening(partial) * awake;
         float dig = animal.getDigging(partial) * awake * (1.0F - sit) * (1.0F - leap);
@@ -144,6 +145,11 @@ public class PadfootModel<T extends NightCritter & Lounger> extends Hierarchical
             rightHind.stretch(leap, 1.0F, 0.25F, 0.5F);
             leftHind.stretch(leap, 1.1F, 0.25F, 0.5F);
         }
+    }
+
+    /** How far into sitting up straight, its tail round its feet, it is. */
+    protected float sitting(T animal, float partial) {
+        return animal.getSitting(partial);
     }
 
     /** Never quite still: one or the other turns to a sound; pricked to listen, back as it creeps, flat out when it hides, folded to sleep. */

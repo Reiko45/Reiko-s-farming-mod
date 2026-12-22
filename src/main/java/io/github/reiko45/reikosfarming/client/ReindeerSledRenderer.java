@@ -25,8 +25,8 @@ public class ReindeerSledRenderer extends EntityRenderer<ReindeerSledEntity> {
     private static final double GIRTH_AHEAD = 0.28;
     private static final double GIRTH_SIDE = 0.31;
     private static final double GIRTH_HEIGHT = 0.9;
-    /** How wide a trace is, in blocks. */
-    private static final float STRAP = 0.08F;
+    private static final Strap TRACE = new Strap(ReindeerSledModel.STRAP_U, ReindeerSledModel.STRAP_V, 8, 4, ReindeerSledModel.TEXTURE_WIDTH,
+            ReindeerSledModel.TEXTURE_HEIGHT, 0.08F);
 
     private final ReindeerSledModel model;
 
@@ -65,43 +65,9 @@ public class ReindeerSledRenderer extends EntityRenderer<ReindeerSledEntity> {
             for (int side = -1; side <= 1; side += 2) {
                 Vec3 from = dash.add(left.scale(side * ReindeerSledModel.TRACE_SIDE));
                 Vec3 to = girth.add(across.scale(side * GIRTH_SIDE));
-                strap(pose, buffer, light, from, to);
+                TRACE.draw(pose, buffer, light, from, to);
             }
         }
-    }
-
-    /** A strap from {@code from} to {@code to}: one strip edge-up, and one lying flat. */
-    private static void strap(PoseStack pose, VertexConsumer buffer, int light, Vec3 from, Vec3 to) {
-        Vec3 along = to.subtract(from);
-        if (along.lengthSqr() < 1.0E-4) {
-            return;
-        }
-        Vec3 up = new Vec3(0.0, STRAP / 2.0, 0.0);
-        Vec3 flat = along.cross(new Vec3(0.0, 1.0, 0.0));
-        flat = flat.lengthSqr() < 1.0E-6 ? new Vec3(STRAP / 2.0, 0.0, 0.0) : flat.normalize().scale(STRAP / 2.0);
-        strip(pose, buffer, light, from, to, up, flat.normalize());
-        strip(pose, buffer, light, from, to, flat, new Vec3(0.0, 1.0, 0.0));
-    }
-
-    private static void strip(PoseStack pose, VertexConsumer buffer, int light, Vec3 from, Vec3 to, Vec3 half, Vec3 normal) {
-        float u0 = (float) ReindeerSledModel.STRAP_U / ReindeerSledModel.TEXTURE_WIDTH;
-        float u1 = (float) (ReindeerSledModel.STRAP_U + 8) / ReindeerSledModel.TEXTURE_WIDTH;
-        float v0 = (float) ReindeerSledModel.STRAP_V / ReindeerSledModel.TEXTURE_HEIGHT;
-        float v1 = (float) (ReindeerSledModel.STRAP_V + 4) / ReindeerSledModel.TEXTURE_HEIGHT;
-        PoseStack.Pose last = pose.last();
-        vertex(buffer, last, from.add(half), u0, v0, light, normal);
-        vertex(buffer, last, from.subtract(half), u0, v1, light, normal);
-        vertex(buffer, last, to.subtract(half), u1, v1, light, normal);
-        vertex(buffer, last, to.add(half), u1, v0, light, normal);
-    }
-
-    private static void vertex(VertexConsumer buffer, PoseStack.Pose pose, Vec3 at, float u, float v, int light, Vec3 normal) {
-        buffer.addVertex(pose, (float) at.x, (float) at.y, (float) at.z)
-                .setColor(255, 255, 255, 255)
-                .setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(light)
-                .setNormal(pose, (float) normal.x, (float) normal.y, (float) normal.z);
     }
 
     @Override
