@@ -89,18 +89,18 @@ public class CattleFeaturesModel extends QuadrupedModel<Cow> {
                 PartPose.ZERO);
         // A dairy cow's full udder.
         body.addOrReplaceChild("bag", CubeListBuilder.create()
-                        .texOffs(21, 17).addBox(-2.5F, 0.6F, -9.2F, 5.0F, 6.0F, 2.5F)
-                        .texOffs(25, 14).addBox(-2.0F, 1.2F, -10.1F, 1.0F, 1.0F, 1.0F)
-                        .texOffs(25, 14).addBox(-2.0F, 4.6F, -10.1F, 1.0F, 1.0F, 1.0F)
-                        .texOffs(25, 14).addBox(1.0F, 1.2F, -10.1F, 1.0F, 1.0F, 1.0F)
-                        .texOffs(25, 14).addBox(1.0F, 4.6F, -10.1F, 1.0F, 1.0F, 1.0F),
+                        .texOffs(21, 17).addBox(-2.5F, -0.9F, -9.8F, 5.0F, 6.5F, 3.0F)
+                        .texOffs(25, 14).addBox(-2.0F, -0.3F, -10.7F, 1.0F, 1.0F, 1.0F)
+                        .texOffs(25, 14).addBox(-2.0F, 3.4F, -10.7F, 1.0F, 1.0F, 1.0F)
+                        .texOffs(25, 14).addBox(1.0F, -0.3F, -10.7F, 1.0F, 1.0F, 1.0F)
+                        .texOffs(25, 14).addBox(1.0F, 3.4F, -10.7F, 1.0F, 1.0F, 1.0F),
                 PartPose.ZERO);
         // A long tail with a tuft at the end.
         PartDefinition tail = body.addOrReplaceChild("tail", CubeListBuilder.create()
                         .texOffs(42, 0).addBox(-0.5F, 0.0F, -9.5F, 1.0F, 1.0F, 10.0F),
                 PartPose.offsetAndRotation(0.0F, 7.8F, 2.2F, 0.07F, 0.0F, 0.0F));
         tail.addOrReplaceChild("switch", CubeListBuilder.create()
-                        .texOffs(36, 17).addBox(-1.0F, -1.0F, -5.5F, 2.0F, 2.0F, 5.5F),
+                        .texOffs(37, 17).addBox(-1.0F, -1.0F, -5.5F, 2.0F, 2.0F, 5.5F),
                 PartPose.offsetAndRotation(0.0F, 0.5F, -9.1F, -0.05F, 0.0F, 0.0F));
         parts.addOrReplaceChild("right_hind_leg", CubeListBuilder.create()
                         .texOffs(19, 0).addBox(-2.5F, -3.0F, -3.125F, 5.0F, 7.0F, 6.5F, new CubeDeformation(-0.2F, 0.0F, -0.225F)),
