@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.predator;
 
+import io.github.reiko45.reikosfarming.critter.WayThere;
 import io.github.reiko45.reikosfarming.gamefence.FenceLeaper;
 import io.github.reiko45.reikosfarming.gamefence.GameFences;
 import java.util.ArrayList;
@@ -176,7 +177,7 @@ public class BobcatEntity extends PredatorEntity {
         }
         ways.sort(Comparator.comparingDouble(Way::length));
         for (Way way : ways.subList(0, Math.min(FENCE_TRIES, ways.size()))) {
-            Path path = getNavigation().createPath(way.leap().approach(), 0);
+            Path path = WayThere.plan(this, way.leap().approach(), 0);
             if (path != null && path.canReach()) {
                 return way.leap();
             }
@@ -243,7 +244,7 @@ public class BobcatEntity extends PredatorEntity {
             if (wayOut == null || leaper.isBusy() || leaper.leaptWithin(20) || !onGround() || hasKill() || !isFleeing() && hunts()) {
                 return false;
             }
-            Path walk = getNavigation().createPath(wayOut.landing(), 0);
+            Path walk = WayThere.plan(BobcatEntity.this, wayOut.landing(), 0);
             if (walk != null && walk.canReach()) {
                 wayOut = null; // someone left the gate open
                 return false;

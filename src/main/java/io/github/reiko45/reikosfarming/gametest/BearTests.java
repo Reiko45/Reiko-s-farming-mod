@@ -38,6 +38,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.IronGolem;
@@ -154,6 +155,9 @@ public final class BearTests {
         helper.startSequence()
                 .thenExecuteAfter(10, () -> {
                     helper.assertFalse(new BearRaidGoal(bear).findFood(level), "fenced in, the hive's out of a bear's reach");
+                    PathNavigation walk = bear.getNavigation();
+                    helper.assertTrue(walk.moveTo(walk.createPath(helper.absolutePos(new BlockPos(18, 1, 20)), 0), 1.0), "it ambles off");
+                    helper.assertFalse(new BearRaidGoal(bear).findFood(level), "and doesn't take its stroll for a way to the hive");
                     helper.setBlock(new BlockPos(12, 1, 15), Blocks.AIR);
                     helper.setBlock(new BlockPos(11, 1, 15), Blocks.AIR);
                     helper.setBlock(new BlockPos(13, 1, 15), Blocks.AIR);

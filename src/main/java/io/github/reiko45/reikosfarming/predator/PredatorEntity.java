@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.predator;
 
 import io.github.reiko45.reikosfarming.critter.NightCritter;
 import io.github.reiko45.reikosfarming.critter.RaccoonEntity;
+import io.github.reiko45.reikosfarming.critter.WayThere;
 import io.github.reiko45.reikosfarming.dog.Herding;
 import java.util.Comparator;
 import java.util.EnumSet;
@@ -235,7 +236,7 @@ public abstract class PredatorEntity extends NightCritter {
 
     /** Whether there's a way on foot all the way to {@code prey}. */
     protected boolean canWalkTo(LivingEntity prey) {
-        Path way = getNavigation().createPath(prey, 0);
+        Path way = WayThere.plan(this, prey.blockPosition(), 0);
         return way != null && way.canReach();
     }
 

@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.bear;
 
+import io.github.reiko45.reikosfarming.critter.WayThere;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
@@ -87,7 +88,7 @@ public class BearRaidGoal extends Goal {
             boolean planned = false;
             // A nest up on a tree or a hive on a post: it's the ground under it the bear has to get to.
             for (int down = 0; down < REACH_UP; down++) {
-                Path way = bear.getNavigation().createPath(pos.below(down), 1);
+                Path way = WayThere.plan(bear, pos.below(down), 1);
                 if (way == null) {
                     continue; // no way could be planned just now: it may be fine later
                 }
