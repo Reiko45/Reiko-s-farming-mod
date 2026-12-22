@@ -16,6 +16,8 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -25,6 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.IShearable;
+import net.neoforged.neoforge.common.Tags;
 
 /**
  * A Poodle: a dancer under a cloud of curls. Shears give it a {@link Clip clip}, and you the wool, white, black or orange after its
@@ -127,6 +130,13 @@ public class PoodleEntity extends PetDogEntity implements IShearable {
             case APRICOT -> Items.ORANGE_WOOL;
             default -> Items.WHITE_WOOL;
         });
+    }
+
+    /** Shears are for clipping it, not for telling it what to do. */
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack held = player.getItemInHand(hand);
+        return held.is(Tags.Items.TOOLS_SHEAR) && isShearable(player, held, level(), blockPosition()) ? InteractionResult.PASS : super.mobInteract(player, hand);
     }
 
     @Override

@@ -219,7 +219,9 @@ public class SphynxEntity extends PetCatEntity {
             Vec3 at = Vec3.atBottomCenterOf(bed);
             if (distanceToSqr(at) > 0.7) {
                 setLying(false);
-                if (ticks % 20 == 2 || getNavigation().isDone()) {
+                if (distanceToSqr(at) < 4.0) {
+                    getMoveControl().setWantedPosition(at.x, at.y, at.z, 0.8); // a path may stop a step short of it
+                } else if (ticks % 20 == 2 || getNavigation().isDone()) {
                     getNavigation().moveTo(at.x, at.y, at.z, 1.0);
                 }
                 if (ticks > 300 && !isLying()) {
