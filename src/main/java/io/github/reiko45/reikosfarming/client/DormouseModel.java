@@ -31,9 +31,9 @@ class DormouseModel extends BoxSleeperModel<DormouseEntity> {
 
     @Override
     protected Posture sleeping() {
-        return new Posture(this).move("body", 0.0F, 0.6F, 0.0F, 0.0F, 0.0F, 0.0F).move("head", 0.0F, 1.0F, 1.0F, 0.55F, 0.35F, 0.0F)
-                .move("tail", -0.6F, 0.6F, -1.0F, -0.1F, -1.45F, 0.0F).turn("tail_middle", 0.0F, -1.2F, 0.0F).turn("tail_end", 0.0F, -1.0F, 0.0F)
-                .move("arm", 0.0F, -0.6F, 0.0F, -1.0F, 0.0F, 0.0F).move("leg", 0.0F, -0.6F, 0.0F, 0.0F, 0.0F, 0.0F).turn("ear", -0.4F, 0.0F, 0.0F);
+        return new Posture(this).move("body", 0.0F, 0.6F, 0.0F, 0.0F, 0.0F, 0.0F).move("head", 0.0F, 0.1F, 3.0F, 0.55F, 0.0F, 0.0F)
+                .move("tail", -1.4F, 0.1F, -4.8F, -0.12F, -2.2F, 0.0F).turn("tail_middle", 0.0F, -1.15F, 0.0F).turn("tail_end", 0.0F, -1.35F, 0.0F)
+                .move("arm", 0.0F, -0.6F, 1.0F, -1.0F, 0.0F, 0.0F).move("leg", 0.0F, -0.6F, 0.0F, 0.0F, 0.0F, 0.0F).turn("ear", -1.3F, 0.0F, 0.0F);
     }
 
     @Override

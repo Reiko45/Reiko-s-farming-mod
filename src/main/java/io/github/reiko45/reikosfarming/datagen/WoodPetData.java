@@ -20,6 +20,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
+import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
@@ -41,6 +42,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.biome.Biome;
@@ -391,14 +393,16 @@ final class WoodPetData extends RecipeProvider {
                 BlockModelBuilder model = start(in == 1 ? "dormouse_box_occupied" : "dormouse_box", "boards", "sleep_box_boards", "bark", "sleep_box_bark", "dark", "sleep_box_dark", "moss",
                         "sleep_box_moss", "tail", "dormouse_tail");
                 box(model, 7.0F, 1.0F, 15.0F, 9.0F, 15.5F, 16.0F, "#bark");
-                box(model, 4.4F, 2.4F, 9.0F, 11.6F, 11.8F, 15.2F, "#boards");
+                // As high as the lid over it: each step's corners are hidden in the lid.
+                box(model, 4.4F, 2.4F, 9.0F, 11.6F, 12.0F, 11.2F, "#boards");
+                box(model, 4.4F, 2.4F, 11.2F, 11.6F, 12.9F, 13.2F, "#boards");
+                box(model, 4.4F, 2.4F, 13.2F, 11.6F, 13.7F, 15.2F, "#boards");
                 box(model, 4.0F, 2.0F, 8.6F, 12.0F, 3.0F, 15.4F, "#bark");
-                box(model, 4.0F, 3.0F, 8.7F, 4.9F, 11.8F, 9.6F, "#bark");
-                box(model, 11.1F, 3.0F, 8.7F, 12.0F, 11.8F, 9.6F, "#bark");
+                box(model, 4.0F, 3.0F, 8.7F, 4.9F, 11.7F, 9.6F, "#bark");
+                box(model, 11.1F, 3.0F, 8.7F, 12.0F, 11.7F, 9.6F, "#bark");
                 // The lid, sloping to the front, with moss on it.
-                turn(box(model, 3.4F, 12.2F, 7.4F, 12.6F, 13.2F, 15.6F, "#bark"), 8, 12.6F, 15.5F, Direction.Axis.X, -22.5F);
-                turn(box(model, 4.4F, 13.1F, 9.0F, 9.0F, 13.6F, 15.0F, "#moss"), 8, 12.6F, 15.5F, Direction.Axis.X, -22.5F);
-                box(model, 4.4F, 11.5F, 12.0F, 11.6F, 13.0F, 15.2F, "#boards");
+                turn(box(model, 3.4F, 13.7F, 7.4F, 12.6F, 14.7F, 15.6F, "#bark"), 8, 14.1F, 15.5F, Direction.Axis.X, -22.5F);
+                turn(box(model, 4.4F, 14.6F, 9.0F, 9.0F, 15.1F, 15.0F, "#moss"), 8, 14.1F, 15.5F, Direction.Axis.X, -22.5F);
                 // The hole, and a twig under it.
                 box(model, 6.4F, 6.4F, 8.85F, 9.6F, 9.6F, 9.1F, "#dark");
                 box(model, 6.8F, 6.0F, 8.8F, 9.2F, 10.0F, 9.1F, "#dark");
@@ -419,21 +423,23 @@ final class WoodPetData extends RecipeProvider {
             for (int in = 0; in < 2; in++) {
                 BlockModelBuilder model = start(in == 1 ? "marten_den_box_occupied" : "marten_den_box", "boards", "marten_den_box_boards", "bark", "sleep_box_bark", "dark", "sleep_box_dark",
                         "moss", "sleep_box_moss", "tail", "marten_tail");
-                box(model, 2.4F, 1.4F, 5.0F, 13.6F, 13.4F, 16.0F, "#boards");
+                float[] steps = {5.0F, 11.4F, 7.8F, 12.6F, 10.6F, 13.7F, 13.4F, 14.8F, 16.0F};
+                for (int i = 0; i + 2 < steps.length; i += 2) {
+                    box(model, 2.4F, 1.4F, steps[i], 13.6F, steps[i + 1], steps[i + 2], "#boards");
+                }
                 box(model, 2.0F, 0.0F, 4.6F, 14.0F, 1.6F, 16.0F, "#bark");
                 for (float x : new float[] {2.0F, 12.6F}) {
-                    box(model, x, 1.6F, 4.6F, x + 1.4F, 13.2F, 6.0F, "#bark");
+                    box(model, x, 1.6F, 4.6F, x + 1.4F, 10.9F, 6.0F, "#bark");
                 }
-                turn(box(model, 1.2F, 13.6F, 3.0F, 14.8F, 15.0F, 16.0F, "#bark"), 8, 14.2F, 16.0F, Direction.Axis.X, -22.5F);
-                turn(box(model, 6.0F, 14.9F, 6.0F, 13.4F, 15.4F, 15.0F, "#moss"), 8, 14.2F, 16.0F, Direction.Axis.X, -22.5F);
-                box(model, 2.4F, 13.2F, 10.0F, 13.6F, 15.2F, 16.0F, "#boards");
-                box(model, 4.2F, 7.6F, 4.85F, 7.8F, 11.2F, 5.1F, "#dark");
-                box(model, 4.7F, 7.2F, 4.8F, 7.3F, 11.6F, 5.1F, "#dark");
-                box(model, 9.4F, 3.2F, 4.85F, 12.2F, 6.0F, 5.1F, "#dark");
-                box(model, 3.6F, 5.6F, 2.6F, 8.6F, 6.6F, 5.1F, "#bark");
+                turn(box(model, 1.2F, 14.6F, 2.0F, 14.8F, 16.0F, 16.0F, "#bark"), 8, 15.2F, 16.0F, Direction.Axis.X, -22.5F);
+                turn(box(model, 6.0F, 15.9F, 6.0F, 13.4F, 16.4F, 15.0F, "#moss"), 8, 15.2F, 16.0F, Direction.Axis.X, -22.5F);
+                box(model, 4.2F, 5.4F, 4.85F, 7.8F, 8.6F, 5.1F, "#dark");
+                box(model, 4.7F, 5.0F, 4.8F, 7.3F, 9.0F, 5.1F, "#dark");
+                box(model, 9.4F, 2.6F, 4.85F, 12.0F, 5.2F, 5.1F, "#dark");
+                box(model, 3.6F, 3.4F, 2.6F, 8.6F, 4.4F, 5.1F, "#bark");
                 if (in == 1) {
-                    box(model, 4.9F, 6.4F, 3.0F, 7.1F, 9.6F, 5.0F, "#tail");
-                    box(model, 5.0F, 2.6F, 2.4F, 7.0F, 7.0F, 4.2F, "#tail");
+                    box(model, 4.9F, 4.3F, 3.0F, 7.1F, 7.2F, 5.0F, "#tail");
+                    box(model, 5.0F, 0.6F, 2.2F, 7.0F, 4.9F, 4.0F, "#tail");
                 }
                 models[in] = model;
             }
@@ -475,7 +481,9 @@ final class WoodPetData extends RecipeProvider {
             box(model, 7.3F, 14.8F, 8.5F, 8.7F, 16.4F, 9.4F, "#leaf");
             provider.getVariantBuilder(Woodlands.CUCKOO_CLOCK.get()).forAllStatesExcept(state -> facing(state.getValue(CuckooClockBlock.FACING), model), CuckooClockBlock.POWERED,
                     CuckooClockBlock.SILENT);
-            provider.simpleBlockItem(Woodlands.CUCKOO_CLOCK.get(), model);
+            // In a slot it's seen from the front: its face is all there is to it.
+            provider.itemModels().withExistingParent("cuckoo_clock", provider.modLoc("block/cuckoo_clock")).guiLight(BlockModel.GuiLight.FRONT)
+                    .transforms().transform(ItemDisplayContext.GUI).rotation(12, 200, 0).translation(0, 0.5F, 0).scale(1.0F).end().end();
         }
 
         /** A deep tray of shavings under a cage of bars, with a little red house and a bowl. The wheel and the hamster are drawn apart. */
@@ -542,14 +550,19 @@ final class WoodPetData extends RecipeProvider {
                     box(model, a, y, a + 0.5F, a + 0.5F, y + t, b - 0.5F, "#brass");
                     box(model, b - 0.5F, y, a + 0.5F, b, y + t, b - 0.5F, "#brass");
                 }
-                // The bars bend in over the shoulders, two and two.
+                // The bars bend in over the shoulders, and again up to the crown.
                 for (float at : new float[] {5.6F, 8.0F, 10.4F}) {
                     turn(box(model, at - 0.2F, up + 10.6F, 3.0F, at + 0.2F, up + 12.6F, 3.4F, "#brass"), at, up + 10.6F, 3.2F, Direction.Axis.X, 45.0F);
                     turn(box(model, at - 0.2F, up + 10.6F, 12.6F, at + 0.2F, up + 12.6F, 13.0F, "#brass"), at, up + 10.6F, 12.8F, Direction.Axis.X, -45.0F);
                     turn(box(model, 3.0F, up + 10.6F, at - 0.2F, 3.4F, up + 12.6F, at + 0.2F, "#brass"), 3.2F, up + 10.6F, at, Direction.Axis.Z, -45.0F);
                     turn(box(model, 12.6F, up + 10.6F, at - 0.2F, 13.0F, up + 12.6F, at + 0.2F, "#brass"), 12.8F, up + 10.6F, at, Direction.Axis.Z, 45.0F);
                 }
-                box(model, 4.6F, up + 12.2F, 4.6F, 11.4F, up + 12.6F, 11.4F, "#wires");
+                for (float at : new float[] {6.4F, 8.0F, 9.6F}) {
+                    turn(box(model, at - 0.2F, up + 12.2F, 4.4F, at + 0.2F, up + 14.2F, 4.8F, "#brass"), at, up + 12.2F, 4.6F, Direction.Axis.X, 45.0F);
+                    turn(box(model, at - 0.2F, up + 12.2F, 11.2F, at + 0.2F, up + 14.2F, 11.6F, "#brass"), at, up + 12.2F, 11.4F, Direction.Axis.X, -45.0F);
+                    turn(box(model, 4.4F, up + 12.2F, at - 0.2F, 4.8F, up + 14.2F, at + 0.2F, "#brass"), 4.6F, up + 12.2F, at, Direction.Axis.Z, -45.0F);
+                    turn(box(model, 11.2F, up + 12.2F, at - 0.2F, 11.6F, up + 14.2F, at + 0.2F, "#brass"), 11.4F, up + 12.2F, at, Direction.Axis.Z, 45.0F);
+                }
                 box(model, 6.2F, up + 13.4F, 6.2F, 9.8F, up + 13.9F, 9.8F, "#brass");
                 // The ring it hangs by.
                 box(model, 7.7F, up + 13.9F, 7.7F, 8.3F, hung == 1 ? 16.0F : 14.8F, 8.3F, "#brass");

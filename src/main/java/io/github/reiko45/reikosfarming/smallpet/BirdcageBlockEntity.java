@@ -138,7 +138,7 @@ public class BirdcageBlockEntity extends BlockEntity {
 
     /** It hears {@code note} from a note block near by. */
     public void hear(int note) {
-        if (level != null && performing < 0 && guest() instanceof BudgieEntity) {
+        if (level != null && guest() instanceof BudgieEntity) {
             ear.hear(note, level.getGameTime());
         }
     }
@@ -164,6 +164,7 @@ public class BirdcageBlockEntity extends BlockEntity {
                 bird = KeptAnimal.pack(budgie);
                 level.sendParticles(ParticleTypes.HAPPY_VILLAGER, worldPosition.getX() + 0.5, worldPosition.getY() + 0.9, worldPosition.getZ() + 0.5, 4, 0.2, 0.1, 0.2, 0.0);
                 changed();
+                performing = -1;
                 perform();
             }
         } else if (singer instanceof CanaryEntity && Math.floorMod(now + worldPosition.asLong(), LISTEN_INTERVAL) == 0) {
@@ -178,7 +179,7 @@ public class BirdcageBlockEntity extends BlockEntity {
             if (++performing > singer.performanceTime()) {
                 performing = -1;
             }
-        } else if (singer.isOut() && level.random.nextInt(SONG_INTERVAL) == 0) {
+        } else if (singer.isOut() && !ear.isListening(now) && level.random.nextInt(SONG_INTERVAL) == 0) {
             perform();
         }
     }

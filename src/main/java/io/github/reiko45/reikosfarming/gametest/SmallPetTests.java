@@ -242,7 +242,7 @@ public final class SmallPetTests {
                 .thenWaitUntil(() -> helper.assertTrue(bird.tune().notes().equals(List.of(1, 2, 3)) && bird.whistles() > 0, "it should have the tune: " + bird.tune().notes() + ", " + yard.doing(bird)))
                 .thenExecute(() -> {
                     helper.assertTrue(bird.tune().noteAt(0) == 1 && bird.tune().length() >= 30 && bird.tune().length() <= 42, "in time, too: " + bird.tune().length());
-                    helper.assertTrue(cage.guest() instanceof BudgieEntity caged && caged.tune().notes().equals(List.of(1, 2, 3)) && cage.performances() == 1, "so has the one in the cage");
+                    helper.assertTrue(cage.guest() instanceof BudgieEntity caged && caged.tune().notes().equals(List.of(1, 2, 3)) && cage.performances() >= 1, "so has the one in the cage");
                     helper.assertTrue(wild.tune().isEmpty(), "a wild one isn't interested");
                     ItemStack full = new ItemStack(SmallPets.BIRDCAGE_ITEM.get());
                     BirdcageItem.putIn(full, cage.birdTag());

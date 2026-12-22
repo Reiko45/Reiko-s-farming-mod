@@ -86,7 +86,7 @@ public final class SmallPets {
     public static final DeferredHolder<EntityType<?>, EntityType<CanaryEntity>> CANARY = ModRegistries.ENTITY_TYPES.register("canary",
             () -> EntityType.Builder.of(CanaryEntity::new, MobCategory.CREATURE).sized(0.3F, 0.4F).eyeHeight(0.32F).clientTrackingRange(8).build("canary"));
 
-    public static final DeferredItem<DeferredSpawnEggItem> HAMSTER_SPAWN_EGG = egg("hamster", HAMSTER, 0xD28C3C, 0xF7EFE2);
+    public static final DeferredItem<DeferredSpawnEggItem> HAMSTER_SPAWN_EGG = egg("hamster", HAMSTER, 0xF4E6CE, 0xCF7F35);
     public static final DeferredItem<DeferredSpawnEggItem> BUDGIE_SPAWN_EGG = egg("budgie", BUDGIE, 0x58B533, 0xF6E04B);
     public static final DeferredItem<DeferredSpawnEggItem> CANARY_SPAWN_EGG = egg("canary", CANARY, 0xFBD32B, 0xEFA41E);
 

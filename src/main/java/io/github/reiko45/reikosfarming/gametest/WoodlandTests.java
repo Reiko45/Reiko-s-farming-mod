@@ -340,12 +340,12 @@ public final class WoodlandTests {
         somebodys.setCoat(SquirrelEntity.Coat.GREY);
         somebodys.setCustomName(Component.literal("Nutkin"));
         helper.assertTrue(PineMartenEntity.isPrey(grey) && !PineMartenEntity.isPrey(red) && !PineMartenEntity.isPrey(somebodys), "it knows what it wants");
-        helper.assertTrue(PineMartenEntity.isPrey(yard.still(Mice.ENTITY.get(), new BlockPos(2, 1, 22))), "mice too");
+        var mouse = yard.still(Mice.ENTITY.get(), new BlockPos(2, 1, 22));
+        helper.assertTrue(PineMartenEntity.isPrey(mouse), "mice too");
+        // Or it goes after that one, and no red squirrel comes of it.
+        mouse.discard();
         helper.succeedWhen(() -> {
-            helper.assertTrue(marten.greysCaught() + marten.miceCaught() == 1, "it should catch something, " + yard.doing(marten));
-            if (marten.greysCaught() == 0) {
-                helper.assertTrue(marten.redComesBack(yard.level, marten.blockPosition()) != null, "a red one comes back when it's asked to");
-            }
+            helper.assertTrue(marten.greysCaught() == 1, "it should catch the grey one, " + yard.doing(marten));
             helper.assertTrue(red.isAlive() && somebodys.isAlive(), "but not those");
             helper.assertFalse(marten.wantsToHunt(), "and that'll do for now");
             long reds = yard.level.getEntitiesOfClass(SquirrelEntity.class, helper.getBounds().inflate(16.0), squirrel -> squirrel.getCoat() == SquirrelEntity.Coat.RED).stream().peek(yard::mind).count();

@@ -111,7 +111,7 @@ public final class Woodlands {
             () -> EntityType.Builder.of(NightingaleEntity::new, MobCategory.CREATURE).sized(0.3F, 0.4F).eyeHeight(0.32F).clientTrackingRange(8).build("nightingale"));
 
     public static final DeferredItem<DeferredSpawnEggItem> ROE_DEER_SPAWN_EGG = egg("roe_deer", ROE_DEER, 0xB4602C, 0xF6EEDF);
-    public static final DeferredItem<DeferredSpawnEggItem> DORMOUSE_SPAWN_EGG = egg("dormouse", DORMOUSE, 0xD9943F, 0xF8E3BB);
+    public static final DeferredItem<DeferredSpawnEggItem> DORMOUSE_SPAWN_EGG = egg("dormouse", DORMOUSE, 0xE09A3C, 0x2A1A12);
     public static final DeferredItem<DeferredSpawnEggItem> PINE_MARTEN_SPAWN_EGG = egg("pine_marten", PINE_MARTEN, 0x4B2E1F, 0xF1CF7B);
     public static final DeferredItem<DeferredSpawnEggItem> CUCKOO_SPAWN_EGG = egg("cuckoo", CUCKOO, 0x7E8A97, 0xF1F1EE);
     public static final DeferredItem<DeferredSpawnEggItem> NIGHTINGALE_SPAWN_EGG = egg("nightingale", NIGHTINGALE, 0x8A6240, 0xB5552B);

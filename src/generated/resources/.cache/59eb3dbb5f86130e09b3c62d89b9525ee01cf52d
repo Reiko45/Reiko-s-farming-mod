@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T18:44:51.485302347	Loot Tables
+// 1.21.1	2026-12-22T19:05:11.599835785	Loot Tables
 952b165e21daa1f8305be337e8d206a078f5e5ac data/reikosfarming/loot_table/blocks/aardvark_burrow.json
 46987b1689d9a2e21eceb64b32f55764fe2f2912 data/reikosfarming/loot_table/blocks/aardvark_cucumber_vine.json
 e48c4e43817ccd6c816dfa044219c52bf47396be data/reikosfarming/loot_table/blocks/acacia_bakery_counter.json
@@ -58,7 +58,7 @@ f2abf69620c4c083f2ad279e18bdee7a867e708d data/reikosfarming/loot_table/blocks/bi
 8a673c324c7331205174d1606f23acddfa7a24ef data/reikosfarming/loot_table/blocks/birch_window_box.json
 8057cc1c41ef1899af89d920554e5c6ccf2ea17f data/reikosfarming/loot_table/blocks/bird_feeder.json
 bde1556683262c52563281c10d2d14da2b92e703 data/reikosfarming/loot_table/blocks/bird_stage.json
-3715f7e2b6680c20d1ac34514c4f1dd7bd9d55d7 data/reikosfarming/loot_table/blocks/birdcage.json
+aa9881557ddd3049606cec68f9b345a241d0e114 data/reikosfarming/loot_table/blocks/birdcage.json
 2b2427a9ea8a15b8735cbfb5a10a08c1ddb63036 data/reikosfarming/loot_table/blocks/birthday_cake.json
 67ed777e87892cd56b638982b64ee84861bf1c3b data/reikosfarming/loot_table/blocks/black_truffle_crop.json
 e4ea38813717394efff13a3b1d33e4f4b09d0d32 data/reikosfarming/loot_table/blocks/blacksmith_forge.json

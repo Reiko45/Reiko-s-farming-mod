@@ -1,3 +1,18 @@
 {
-  "parent": "reikosfarming:block/cuckoo_clock"
+  "parent": "reikosfarming:block/cuckoo_clock",
+  "display": {
+    "gui": {
+      "rotation": [
+        12,
+        200,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        0
+      ]
+    }
+  },
+  "gui_light": "front"
 }
