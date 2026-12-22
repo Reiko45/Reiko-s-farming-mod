@@ -365,6 +365,10 @@ public class HamsterEntity extends NightCritter {
             if (ticks++ % 10 == 0) {
                 getNavigation().moveTo(seeds, 1.2);
             }
+            if (getNavigation().isDone()) {
+                // A path ends in the middle of a block, which can be just out of reach of seeds in its corner: the last step it takes without one.
+                getMoveControl().setWantedPosition(seeds.getX(), seeds.getY(), seeds.getZ(), 1.2);
+            }
             if (distanceToSqr(seeds) < 1.1) {
                 ItemStack stack = seeds.getItem();
                 int taken = stuff(stack);
