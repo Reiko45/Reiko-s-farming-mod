@@ -274,6 +274,22 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         add(io.github.reiko45.reikosfarming.critter.NightCritters.RACCOON.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.critter.NightCritters.SKUNK.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUM.get(), LootTable.lootTable());
+        // Nor do coyotes and bobcats. A bear drops its meat (cooked, if it died on fire) and leather (Raw Hides: see Tanning).
+        add(io.github.reiko45.reikosfarming.predator.Predators.COYOTE.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.predator.Predators.BOBCAT.get(), LootTable.lootTable());
+        for (var bear : java.util.List.of(io.github.reiko45.reikosfarming.bear.Bears.BLACK_BEAR,
+                io.github.reiko45.reikosfarming.bear.Bears.GRIZZLY_BEAR)) {
+            add(bear.get(), LootTable.lootTable()
+                    .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                            .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.bear.Bears.RAW_BEAR.get())
+                                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 4.0F)))
+                                    .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                    .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                    .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                            .add(LootItem.lootTableItem(Items.LEATHER)
+                                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                                    .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        }
         // Nor do the wild neighbours: squirrels, beavers and otters are there to watch, not to hunt.
         add(io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), LootTable.lootTable());
         // Chipmunks (but for what's in their cheeks), prairie dogs, lizards and garden snakes neither; a porcupine leaves some quills.
@@ -446,6 +462,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.boar.WildBoars.ENTITY.get(),
                 io.github.reiko45.reikosfarming.critter.NightCritters.RACCOON.get(), io.github.reiko45.reikosfarming.critter.NightCritters.SKUNK.get(),
                 io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUM.get(),
+                io.github.reiko45.reikosfarming.bear.Bears.BLACK_BEAR.get(), io.github.reiko45.reikosfarming.bear.Bears.GRIZZLY_BEAR.get(),
+                io.github.reiko45.reikosfarming.predator.Predators.COYOTE.get(), io.github.reiko45.reikosfarming.predator.Predators.BOBCAT.get(),
                 io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), io.github.reiko45.reikosfarming.beaver.Beavers.ENTITY.get(),
                 io.github.reiko45.reikosfarming.otter.Otters.ENTITY.get(),
                 io.github.reiko45.reikosfarming.porcupine.Porcupines.ENTITY.get(), io.github.reiko45.reikosfarming.chipmunk.Chipmunks.ENTITY.get(),

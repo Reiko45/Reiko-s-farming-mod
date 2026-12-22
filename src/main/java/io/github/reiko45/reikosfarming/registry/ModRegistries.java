@@ -1215,6 +1215,14 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.critter.NightCritters.SPAWN_EGGS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.HOUSE_ITEM) + 1,
                 io.github.reiko45.reikosfarming.critter.NightCritters.ITEMS);
+        // The bears' spawn eggs right after the wild boar's, the other big animal of the woods, and the coyote's and bobcat's after
+        // them; the bears' meat, Bear Spray, Bear Bell and den right after the wild boar's goods.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.boar.WildBoars.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.predator.Predators.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.boar.WildBoars.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.bear.Bears.SPAWN_EGGS);
+        var boarGoods = io.github.reiko45.reikosfarming.boar.WildBoars.GOODS;
+        items.addAll(items.indexOf(boarGoods.get(boarGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.bear.Bears.GOODS);
         // The squirrel's, beaver's and otter's spawn eggs right after the hedgehog's, and the Squirrel Feeder (with acorns), Beaver
         // Lodge, Beaver Dam, Gnawed Stump and Otter Holt right after the Hedgehog House: wild neighbours you put up a home for.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGG) + 1, List.of(
@@ -1523,6 +1531,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.mole.Moles.register(modEventBus);
         io.github.reiko45.reikosfarming.boar.WildBoars.register(modEventBus);
         io.github.reiko45.reikosfarming.critter.NightCritters.register(modEventBus);
+        io.github.reiko45.reikosfarming.bear.Bears.register(modEventBus);
+        io.github.reiko45.reikosfarming.predator.Predators.register(modEventBus);
         io.github.reiko45.reikosfarming.squirrel.Squirrels.register(modEventBus);
         io.github.reiko45.reikosfarming.den.Dens.register();
         io.github.reiko45.reikosfarming.porcupine.Porcupines.register(modEventBus);

@@ -3223,6 +3223,59 @@ public final class Config {
             .comment("The chance a woodpecker working over a trunk knocks some wood chips loose: they fall as Mulch.")
             .defineInRange("woodpeckerChipChance", 0.15, 0.0, 1.0);
 
+    public static final ModConfigSpec.BooleanValue BEAR_RAIDS = BUILDER
+            .comment("Whether black and grizzly bears clean the honey out of beehives, bee nests and Apiaries, and strip ripe berry",
+                    "plants, that they can walk up to (a fence keeps them out). It only happens where mobGriefing is on. Off, and they",
+                    "only fish.")
+            .define("bearRaids", true);
+
+    public static final ModConfigSpec.IntValue BEAR_RAID_RADIUS = BUILDER
+            .comment("How far a hungry bear smells honey and ripe berries, in blocks.")
+            .defineInRange("bearRaidRadius", 16, 4, 32);
+
+    public static final ModConfigSpec.IntValue BEAR_APPETITE = BUILDER
+            .comment("How many meals a bear eats a day (a hive's honey, a plant's berries or a fish each) before it's full.")
+            .defineInRange("bearAppetite", 4, 0, 64);
+
+    public static final ModConfigSpec.DoubleValue BEAR_CATCH_CHANCE = BUILDER
+            .comment("The chance a bear watching the water, with no fish in sight, comes up with one.")
+            .defineInRange("bearCatchChance", 0.4, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue BEARS_CHARGE = BUILDER
+            .comment("Whether bears charge: a grizzly, or a sow with cubs, at someone who comes too close and doesn't back off when it",
+                    "stands up and huffs, and any grown bear at whoever hurts it. Off, and they only huff, or run.")
+            .define("bearsCharge", true);
+
+    public static final ModConfigSpec.IntValue BEAR_WINTER_DAYS = BUILDER
+            .comment("How many days a bear sleeps in its den, somewhere snowy, once it's fat enough. 0 and bears never den up.")
+            .defineInRange("bearWinterDays", 3, 0, 60);
+
+    public static final ModConfigSpec.DoubleValue BEAR_CUB_CHANCE = BUILDER
+            .comment("The chance a sow with no cubs comes out of her den with one or two.")
+            .defineInRange("bearCubChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue PREDATORS_HUNT = BUILDER
+            .comment("Whether coyotes and bobcats hunt small livestock (and mice and wild rabbits) at night. Off, and they only pass",
+                    "through.")
+            .define("predatorsHunt", true);
+
+    public static final ModConfigSpec.IntValue PREDATOR_HUNT_RADIUS = BUILDER
+            .comment("How far a coyote or a bobcat looks round itself for prey, in blocks.")
+            .defineInRange("predatorHuntRadius", 16, 4, 48);
+
+    public static final ModConfigSpec.IntValue PREDATOR_KILLS_PER_NIGHT = BUILDER
+            .comment("How many animals a bobcat, or a pack of coyotes between them, takes in a night, at the most.")
+            .defineInRange("predatorKillsPerNight", 1, 0, 16);
+
+    public static final ModConfigSpec.BooleanValue PREDATORS_SPARE_NAMED = BUILDER
+            .comment("Whether coyotes and bobcats leave animals with a name (from a name tag) alone.")
+            .define("predatorsSpareNamed", true);
+
+    public static final ModConfigSpec.IntValue LIVESTOCK_GUARD_RADIUS = BUILDER
+            .comment("How far off a llama, donkey or mule spots a coyote, bobcat or fox and runs at it to see it off, in blocks. 0 and",
+                    "they don't stand guard.")
+            .defineInRange("livestockGuardRadius", 12, 0, 32);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

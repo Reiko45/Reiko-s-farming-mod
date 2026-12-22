@@ -150,6 +150,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         BadgerMoleBoarData.blocks(this::tag);
         SongbirdTurtleData.blocks(this::tag);
         NightCritterData.blocks(this::tag);
+        BearPredatorData.blocks(this::tag);
         SquirrelBeaverOtterData.blocks(this::tag);
         PricklyBurrowerReptileData.blocks(this::tag);
         ShorelineData.blocks(this::tag);

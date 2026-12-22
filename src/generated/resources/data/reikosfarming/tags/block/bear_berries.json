@@ -1,0 +1,38 @@
+{
+  "values": [
+    "minecraft:sweet_berry_bush",
+    "reikosfarming:strawberry_plant",
+    "reikosfarming:mulberry_bush",
+    "reikosfarming:grape_trellis",
+    "reikosfarming:bamboo_trellis",
+    "#reikosfarming:hedges",
+    {
+      "id": "pamhc2crops:pamblackberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamraspberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamblueberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamelderberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamhuckleberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pammulberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamstrawberrycrop",
+      "required": false
+    }
+  ]
+}

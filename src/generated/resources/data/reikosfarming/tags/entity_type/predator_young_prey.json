@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:sheep",
+    "minecraft:goat",
+    "minecraft:pig",
+    "reikosfarming:mini_goat",
+    "reikosfarming:mini_pig",
+    "reikosfarming:fallow_deer"
+  ]
+}

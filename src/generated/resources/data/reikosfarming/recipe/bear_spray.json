@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:glass_bottle"
+    },
+    "N": {
+      "tag": "c:nuggets/iron"
+    },
+    "P": {
+      "tag": "reikosfarming:hot_peppers"
+    }
+  },
+  "pattern": [
+    " N ",
+    "PBP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:bear_spray"
+  }
+}

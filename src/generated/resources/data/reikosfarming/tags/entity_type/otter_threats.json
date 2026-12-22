@@ -1,5 +1,9 @@
 {
   "values": [
+    "reikosfarming:black_bear",
+    "reikosfarming:grizzly_bear",
+    "reikosfarming:coyote",
+    "reikosfarming:bobcat",
     "minecraft:wolf",
     "minecraft:polar_bear",
     "reikosfarming:farm_dog",

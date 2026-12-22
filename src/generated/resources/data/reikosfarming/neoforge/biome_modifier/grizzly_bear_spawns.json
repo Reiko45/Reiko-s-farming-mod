@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_grizzly_bears",
+  "spawners": {
+    "type": "reikosfarming:grizzly_bear",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 2
+  }
+}

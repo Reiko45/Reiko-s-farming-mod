@@ -98,6 +98,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         BadgerMoleBoarData.entities(this::tag);
         SongbirdTurtleData.entities(this::tag);
         NightCritterData.entities(this::tag);
+        BearPredatorData.entities(this::tag);
         SquirrelBeaverOtterData.entities(this::tag);
         PricklyBurrowerReptileData.entities(this::tag);
         ShorelineData.entities(this::tag);
