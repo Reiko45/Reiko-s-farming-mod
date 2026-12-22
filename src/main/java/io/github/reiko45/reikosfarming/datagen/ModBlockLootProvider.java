@@ -548,6 +548,13 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         add(io.github.reiko45.reikosfarming.smallpet.SmallPets.BIRDCAGE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
                 .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.smallpet.SmallPets.BIRDCAGE_ITEM.get()))));
         HighlandSteppeData.DROP_THEMSELVES.forEach(block -> dropSelf(block.get()));
+        // A hot spring can be moved, stone by stone. A gharial's eggs can't.
+        for (Block block : java.util.List.of(io.github.reiko45.reikosfarming.hotspring.HotSprings.VENT.get(), io.github.reiko45.reikosfarming.hotspring.HotSprings.SINTER.get(),
+                io.github.reiko45.reikosfarming.hotspring.HotSprings.SINTER_STAIRS.get(), io.github.reiko45.reikosfarming.southwilds.SouthWilds.MARA_DEN.get())) {
+            dropSelf(block);
+        }
+        add(io.github.reiko45.reikosfarming.hotspring.HotSprings.SINTER_SLAB.get(), this::createSlabItemTable);
+        add(io.github.reiko45.reikosfarming.asianforest.AsianForests.GHARIAL_NEST.get(), noDrop());
         var glowworms = io.github.reiko45.reikosfarming.cave.CaveAnimals.GLOWWORMS.get();
         add(glowworms, createSilkTouchOrShearsDispatchTable(glowworms, applyExplosionCondition(glowworms,
                 LootItem.lootTableItem(io.github.reiko45.reikosfarming.cave.CaveAnimals.GLOW_SILK.get()))));

@@ -438,6 +438,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 HighlandSteppeData.configured(context);
                 WorkingWildDogData.configured(context);
                 DuneCatData.configured(context);
+                ForestWildsData.configured(context);
                 context.register(WILD_STRAWBERRIES, ripePatch(GreenhouseFruits.STRAWBERRY_PLANT.get().defaultBlockState()
                         .setValue(StrawberryPlantBlock.AGE, StrawberryPlantBlock.MAX_AGE), Blocks.GRASS_BLOCK));
                 // A run of three to seven grown hedges, in fruit.
@@ -472,6 +473,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 HighlandSteppeData.placed(context, configured);
                 WorkingWildDogData.placed(context, configured);
                 DuneCatData.placed(context, configured);
+                ForestWildsData.placed(context, configured);
                 context.register(WILD_STRAWBERRIES_PLACED, wildPatch(configured.getOrThrow(WILD_STRAWBERRIES)));
                 context.register(WILD_POND_ALGAE_PLACED, SwanCallDuckData.wildAlgaePlaced(configured.getOrThrow(WILD_POND_ALGAE)));
                 for (HedgeKind kind : HedgeKind.values()) {
@@ -490,6 +492,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 HighlandSteppeData.biomeModifiers(context, biomes, placed);
                 WorkingWildDogData.biomeModifiers(context, biomes, placed);
                 DuneCatData.biomeModifiers(context, biomes, placed);
+                ForestWildsData.biomeModifiers(context, biomes, placed);
                 context.register(FARM_DOG_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(FarmDogs.SPAWNS_IN), new MobSpawnSettings.SpawnerData(FarmDogs.ENTITY.get(), 3, 1, 2)));
                 context.register(BORDER_COLLIE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(

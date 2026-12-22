@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_peccaries",
+  "spawners": {
+    "type": "reikosfarming:peccary",
+    "maxCount": 6,
+    "minCount": 4,
+    "weight": 5
+  }
+}

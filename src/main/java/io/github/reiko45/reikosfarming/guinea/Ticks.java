@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.southwilds.SouthWilds;
 import io.github.reiko45.reikosfarming.yak.Yaks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -124,9 +125,12 @@ public final class Ticks {
 
     /**
      * Whether a grown guinea fowl is near enough {@code pos} ({@code guineaForageRadius} blocks, twice that for a Crested) to keep
-     * the ticks down.
+     * the ticks down, or a coati with mint in its fur.
      */
     public static boolean guarded(ServerLevel level, BlockPos pos) {
+        if (SouthWilds.keepsTicksOff(level, pos)) {
+            return true;
+        }
         double radius = GuineaFowl.forageRadius() * Breeds.CRESTED_FORAGE;
         AABB near = new AABB(pos);
         return !level.getEntitiesOfClass(GuineaFowlEntity.class, near.inflate(radius, 4.0, radius), guinea -> {

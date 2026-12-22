@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_gibbons",
+  "spawners": {
+    "type": "reikosfarming:gibbon",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 7
+  }
+}

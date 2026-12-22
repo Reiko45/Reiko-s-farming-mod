@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "reikosfarming:block/spring_sinter",
+    "side": "reikosfarming:block/spring_sinter",
+    "top": "reikosfarming:block/spring_sinter"
+  }
+}

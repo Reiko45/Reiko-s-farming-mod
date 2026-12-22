@@ -498,6 +498,9 @@
     "reikosfarming:nectar": {
       "price": 3
     },
+    "reikosfarming:onsen_egg": {
+      "price": 14
+    },
     "reikosfarming:orange_starfish": {
       "price": 10
     },

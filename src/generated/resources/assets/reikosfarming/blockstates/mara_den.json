@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/mara_den",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/mara_den"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/mara_den",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/mara_den",
+      "y": 270
+    }
+  }
+}

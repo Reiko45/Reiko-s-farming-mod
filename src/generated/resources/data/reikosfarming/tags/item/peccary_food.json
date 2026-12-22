@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#c:crops/potato",
+    "#c:crops/carrot",
+    "#c:crops/beetroot",
+    "#reikosfarming:squirrel_food",
+    "minecraft:cactus",
+    "minecraft:apple",
+    "minecraft:melon_slice"
+  ]
+}

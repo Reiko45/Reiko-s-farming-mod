@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#minecraft:leaves",
+    "#minecraft:logs",
+    "#minecraft:wooden_fences",
+    "#minecraft:wooden_slabs",
+    "minecraft:chain",
+    "minecraft:iron_bars",
+    "minecraft:bamboo_block",
+    "minecraft:stripped_bamboo_block"
+  ]
+}

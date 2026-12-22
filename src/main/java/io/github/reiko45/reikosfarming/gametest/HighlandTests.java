@@ -140,6 +140,7 @@ public final class HighlandTests {
         ShoreYard.land(helper, Blocks.GRASS_BLOCK);
         ServerPlayer farmer = present(helper, 21.5, 21.5);
         CondorEntity condor = helper.spawn(Highlands.CONDOR.get(), new BlockPos(3, 2, 3));
+        ShoreYard.keepsToTheYard(condor); // it only looks for meat once a second, and could be gone by then
         ItemEntity meat = helper.spawnItem(Items.ROTTEN_FLESH, new Vec3(10.5, 2.0, 7.5));
         meat.setItem(new ItemStack(Items.ROTTEN_FLESH, 3));
         meat.setThrower(farmer);

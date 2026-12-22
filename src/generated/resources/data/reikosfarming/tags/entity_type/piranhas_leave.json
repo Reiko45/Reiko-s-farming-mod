@@ -16,6 +16,8 @@
     "reikosfarming:sturgeon",
     "reikosfarming:lobster",
     "reikosfarming:hermit_crab",
-    "#minecraft:skeletons"
+    "#minecraft:skeletons",
+    "reikosfarming:gharial",
+    "reikosfarming:giant_otter"
   ]
 }

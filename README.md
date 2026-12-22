@@ -310,6 +310,16 @@ src/main/java/io/github/reiko45/reikosfarming/
                               (DartFrogEntity.java), Bromeliads (BromeliadBlock.java) and what eats out of Termite Mounds
                               (MoundGoal.java; client/RainforestClient.java, RainforestLayers.java, TapirModel.java,
                               AnteaterModel.java, DartFrogModel.java)
+  asianforest/                the Asian forests (AsianForests.java): gibbons that swing hand over hand and sing
+                              (GibbonEntity.java), sun bears that lead you to honey (SunBearEntity.java), gharials that drive
+                              fish into traps (GharialEntity.java, GharialNestBlock.java) and snow monkeys that bathe and
+                              wash their food (SnowMonkeyEntity.java)
+  hotspring/                  hot springs (HotSprings.java): the Hot Spring Vent that heats the water round it
+                              (HotSpringVentBlock.java), the pools in the snow (HotSpringFeature.java) and Onsen Eggs
+  southwilds/                 the South American wilds (SouthWilds.java): coatis that clean crops and dig things up
+                              (CoatiEntity.java), peccaries that stand together (PeccaryEntity.java), maras and their nursery
+                              (MaraEntity.java, MaraDenBlockEntity.java) and giant otters that keep the water safe
+                              (GiantOtterEntity.java; client/ForestWildsClient.java has the renderers of both)
   nocturnal/                  what's up at night: aardvarks and their burrows and cucumbers (AardvarkEntity.java,
                               AardvarkBurrowBlock.java, CucumberVineBlock.java), pangolins that roll up (PangolinEntity.java),
                               sugar gliders that glide, pollinate and keep watch (SugarGliderEntity.java, GliderWatch.java),
@@ -5431,6 +5441,48 @@ The animals of a European wood.
     `aviaryBreedChance` (0.15) of the time (`reikosfarming:nests_in_aviaries`: budgies, canaries and nightingales).
   - With three kinds of bird they sing the sun up, and everybody within 24 blocks has Haste for `aviaryChorusTime` (3600 ticks).
 - Wandering traders sell hamsters, and budgies and canaries in their cages.
+
+### Asian forests and hot springs: gibbons, sun bears, gharials and snow monkeys
+
+Each lives in its own biomes (`reikosfarming:spawns_gibbons`, `spawns_sun_bears`, `spawns_gharials`, `spawns_snow_monkeys`).
+
+- **Gibbons** (white-handed, yellow-cheeked and siamang) swing hand over hand from anything in `reikosfarming:gibbon_holds`: leaves, logs,
+  wooden fences and slabs, chains and iron bars. On the ground they walk upright. Fruit wins them over.
+  - At first light a family sings. If they trust you, monkeys keep off the crops within `gibbonSongRadius` (24) blocks for a day, and farm
+    animals that heard it are in a better mood.
+  - Every `gibbonFruitTime` (6000 ticks) one that trusts you brings something down from the treetops
+    (`reikosfarming:gameplay/gibbon_fruit`), onto a Fruit Table or into your hands.
+- **Sun bears** lick the honey out of full wild bee nests (`sunBearsRaidNests`; hives they leave alone) and drop a Honeycomb for whoever's
+  near. Give a tame one honey (`reikosfarming:sun_bear_honey`) and it leads you to the nearest wild bee nest within 64 blocks. Clawing at a
+  tree it leaves a Nest Hollow `sunBearHollowChance` (0.35) of the time.
+- **Gharials** eat fish and never go for anyone. Up to three in the water within `gharialTrapRadius` (16) blocks make Fish Traps fill 12%
+  sooner each. A pair buries its eggs in sand, gravel, clay or mud by the water (`reikosfarming:gharial_nest_ground`). In the sun they hatch
+  over a few stages (`gharialHatchChance`, 0.3 a random tick), and the hatchlings ride on their father's back.
+- **Snow monkeys** sit in hot springs, throw snowballs, and get snow on their fur. Sit still in the water beside one and it may come to
+  trust you. Then hand it up to eight roots (`reikosfarming:snow_monkey_washes`): it washes them and brings them back, each a step better in
+  quality `snowMonkeyWashChance` (0.5) of the time.
+- **Hot springs** steam in the snowy biomes and the cherry groves (`reikosfarming:has_hot_springs`). The **Hot Spring Vent** on the bottom
+  makes all the water within four blocks hot: it never freezes, warms you through, and heals half a heart every `hotSpringHealTime` (100
+  ticks). Dig one up, or make it from a Magma Block and four **Spring Sinter** (which also comes as stairs and slabs).
+  - Eggs dropped in (`reikosfarming:cooks_in_hot_springs`) are **Onsen Eggs** thirty seconds later.
+  - A vent keeps warm-water fish warm, too.
+
+### South American wilds: coatis, peccaries, maras and giant otters
+
+Each lives in its own biomes (`reikosfarming:spawns_coatis`, `spawns_peccaries`, `spawns_maras`, `spawns_giant_otters`).
+
+- **Coatis** go about in a band, tails in the air, and are tamed with fruit, eggs, worms or termites (`reikosfarming:coati_food`). A tame
+  one has the pests off crops within `coatiPestRadius` (10) blocks, and digs something up every `coatiDigTime` (4000 ticks;
+  `reikosfarming:gameplay/coati_dig`). Rubbed with mint (`reikosfarming:coati_rubs`), it keeps ticks off every animal within 8 blocks for a
+  day.
+- **Peccaries** (collared, white-lipped and Chacoan) eat the tops off cactuses (`peccariesEatCactus`), and `peccaryCactusChance` (0.35) of
+  the time a new one comes up nearby. Three or more grown ones face down a big cat, and a herd that trusts you sees coyotes, foxes and
+  wolves off your livestock. They drop Raw Wild Boar and leather.
+- **Maras** pair for life and share a nursery, the **Mara Den** (five dirt and Short Grass, or dug by a mother: `marasDig`). They graze the
+  grass down and leave Manure `maraManureChance` (0.15) of the time.
+- **Giant otters** live in families. Three or more together go for whatever is dangerous in the water (`giantOttersMob`,
+  `reikosfarming:giant_otters_mob`). A family that trusts you swims with you, keeps biters off, and shares its catch
+  `giantOtterGiftChance` (0.35) of the time.
 
 ### Kangaroos
 

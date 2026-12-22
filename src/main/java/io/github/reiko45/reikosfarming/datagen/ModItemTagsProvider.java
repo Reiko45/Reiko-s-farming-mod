@@ -439,6 +439,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         RiverDeepData.items(this::tag);
         KelpReefData.items(this::tag);
         WoodPetData.items(this::tag);
+        ForestWildsData.items(this::tag);
         RainforestData.items(this::tag);
         NightForestData.items(this::tag);
         HighlandSteppeData.items(this::tag);

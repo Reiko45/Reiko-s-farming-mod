@@ -275,6 +275,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         RiverDeepData.recipes(output);
         KelpReefData.recipes(output);
         WoodPetData.recipes(output);
+        ForestWildsData.recipes(output);
         RainforestData.recipes(output);
         NightForestData.recipes(output);
         HighlandSteppeData.recipes(output);

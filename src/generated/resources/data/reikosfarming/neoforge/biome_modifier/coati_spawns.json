@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_coatis",
+  "spawners": {
+    "type": "reikosfarming:coati",
+    "maxCount": 6,
+    "minCount": 3,
+    "weight": 6
+  }
+}

@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.jungle;
 
+import io.github.reiko45.reikosfarming.asianforest.AsianForests;
 import io.github.reiko45.reikosfarming.critter.WayThere;
 import io.github.reiko45.reikosfarming.feature.Scarecrows;
 import io.github.reiko45.reikosfarming.feature.SeedMaking;
@@ -889,7 +890,7 @@ public class MonkeyEntity extends ClimbingAnimal {
                 if (tries >= PATH_TRIES) {
                     break;
                 }
-                if (stealing && Scarecrows.isGuarded(level, pos)) {
+                if (stealing && (Scarecrows.isGuarded(level, pos) || AsianForests.isGibbonGround(level, pos))) {
                     continue;
                 }
                 tries++;

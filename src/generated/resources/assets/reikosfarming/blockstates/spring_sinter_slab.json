@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "reikosfarming:block/spring_sinter_slab"
+    },
+    "type=double": {
+      "model": "reikosfarming:block/spring_sinter"
+    },
+    "type=top": {
+      "model": "reikosfarming:block/spring_sinter_slab_top"
+    }
+  }
+}

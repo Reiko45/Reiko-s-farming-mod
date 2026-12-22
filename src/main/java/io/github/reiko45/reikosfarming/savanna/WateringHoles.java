@@ -168,4 +168,52 @@ public final class WateringHoles {
         }
         return true;
     }
+
+    // --- Lying in it
+
+    /** On how many sides there's more water round the open water at {@code pos}; none if there's no water there. */
+    private static int waterSides(Level level, BlockPos pos) {
+        if (!isOpenWater(level, pos)) {
+            return 0;
+        }
+        int sides = 0;
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            if (isOpenWater(level, pos.relative(side))) {
+                sides++;
+            }
+        }
+        return sides;
+    }
+
+    /** Some water near {@code animal} for it to lie in, or null if there's none it can get to. */
+    @Nullable
+    public static BlockPos waterToLieIn(SafariAnimal animal) {
+        Level level = animal.level();
+        BlockPos known = animal.wateringHole();
+        BlockPos pool = known != null && level.isLoaded(known) && isOpenWater(level, known)
+                && known.distSqr(animal.blockPosition()) < SafariAnimal.ROAM * SafariAnimal.ROAM ? known : nearest(level, animal.blockPosition(), 32);
+        if (pool == null) {
+            return null;
+        }
+        // Away from the edge if it can: right by the bank half of it would be left lying on that.
+        List<BlockPos> spots = new ArrayList<>();
+        List<BlockPos> edge = new ArrayList<>();
+        for (BlockPos pos : BlockPos.betweenClosed(pool.offset(-6, -1, -6), pool.offset(6, 1, 6))) {
+            int sides = level.isLoaded(pos) ? waterSides(level, pos) : 0;
+            if (sides >= 2) {
+                (sides == 4 ? spots : edge).add(pos.immutable());
+            }
+        }
+        if (spots.isEmpty()) {
+            spots = edge;
+        }
+        for (int i = 0; i < 5 && !spots.isEmpty(); i++) {
+            BlockPos pos = spots.remove(animal.getRandom().nextInt(spots.size()));
+            Path way = animal.getNavigation().createPath(pos, 1);
+            if (way != null && way.canReach()) {
+                return pos;
+            }
+        }
+        return null;
+    }
 }
