@@ -501,6 +501,9 @@
     "reikosfarming:oyster_mushroom": {
       "chance": 0.65
     },
+    "reikosfarming:pallas_fluff": {
+      "chance": 0.3
+    },
     "reikosfarming:parsley": {
       "chance": 0.3
     },
@@ -716,6 +719,12 @@
     },
     "reikosfarming:trail_mix": {
       "chance": 0.85
+    },
+    "reikosfarming:tsamma_melon": {
+      "chance": 0.65
+    },
+    "reikosfarming:tsamma_seeds": {
+      "chance": 0.3
     },
     "reikosfarming:turban_gourd": {
       "chance": 0.65

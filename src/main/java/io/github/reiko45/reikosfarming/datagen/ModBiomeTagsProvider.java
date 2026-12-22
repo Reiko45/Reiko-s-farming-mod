@@ -197,6 +197,7 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         NightForestData.biomes(this::tag);
         HighlandSteppeData.biomes(this::tag);
         WorkingWildDogData.biomes(this::tag);
+        DuneCatData.biomes(this::tag);
         // Ponies run wild in meadows and on the windswept hills; mule deer on the dry plateaus and in the wooded badlands, and
         // pronghorn on the open savanna.
         tag(io.github.reiko45.reikosfarming.pony.Ponies.SPAWNS_IN).add(Biomes.MEADOW, Biomes.WINDSWEPT_HILLS,

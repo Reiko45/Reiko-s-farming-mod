@@ -12,6 +12,7 @@ import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.reptile.Reptiles;
 import io.github.reiko45.reikosfarming.smallhunter.SmallHunters;
 import io.github.reiko45.reikosfarming.steppe.Steppes;
+import io.github.reiko45.reikosfarming.wildcat.WildCats;
 import io.github.reiko45.reikosfarming.wilddog.WildDogs;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
@@ -191,7 +192,7 @@ public final class Mice {
      * With {@code chance}, a mouse moves in at the store at {@code store}: if mice are on, it has food a mouse would eat, no
      * cat keeps watch over it (nor, at night, a barn owl: see {@link BarnOwls}; nor, by day and out in the open, a hawk or an
      * eagle: see {@link Raptors}; nor snowy owls nesting nearby: see {@link ArcticLife}; nor a garden snake in a Rock Pile nearby, or its shed skin: see {@link Reptiles}; nor a weasel in
-     * a woodpile: see {@link SmallHunters}; nor a python that's used to people: see {@link BigReptiles}; nor, at night, a marbled polecat: see {@link Steppes}; nor a maned wolf that comes
+     * a woodpile: see {@link SmallHunters}; nor a python that's used to people: see {@link BigReptiles}; nor, at night, a marbled polecat: see {@link Steppes}, or a small wild cat: see {@link WildCats}; nor a maned wolf that comes
      * for your fruit: see {@link WildDogs}) and fewer than {@code miceLimit} mice are about. Returns the mouse, or null.
      */
     @Nullable
@@ -202,7 +203,7 @@ public final class Mice {
         store = Larders.entrance(level, store);
         if (isGuarded(level, store) || BarnOwls.watchesOver(level, store) || Raptors.watchesOver(level, store)
                 || ArcticLife.owlsWatchOver(level, store) || Reptiles.snakeWatches(level, store) || Reptiles.snakeskinNear(level, store) || SmallHunters.weaselWatches(level, store)
-                || BigReptiles.pythonWatches(level, store) || Steppes.polecatWatches(level, store)
+                || BigReptiles.pythonWatches(level, store) || Steppes.polecatWatches(level, store) || WildCats.catWatches(level, store)
                 || WildDogs.manedWolfWatches(level, store) || miceNear(level, store).size() >= limit()) {
             return null;
         }
@@ -278,6 +279,9 @@ public final class Mice {
         }
         if (WildDogs.manedWolfWatches(level, pos)) {
             return Component.translatable("mice.reikosfarming.maned_wolf_watch").withStyle(ChatFormatting.GREEN);
+        }
+        if (level instanceof ServerLevel server && WildCats.catWatches(server, pos)) {
+            return Component.translatable("mice.reikosfarming.wild_cat_watch").withStyle(ChatFormatting.GREEN);
         }
         if (Reptiles.snakeskinNear(level, pos)) {
             return Component.translatable("mice.reikosfarming.snakeskin").withStyle(ChatFormatting.GREEN);

@@ -482,6 +482,16 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                         .hasProperty(io.github.reiko45.reikosfarming.nocturnal.CucumberVineBlock.AGE, io.github.reiko45.reikosfarming.nocturnal.CucumberVineBlock.RIPE)))
                 .add(applyExplosionDecay(cucumberVine, LootItem.lootTableItem(io.github.reiko45.reikosfarming.nocturnal.Nocturnals.AARDVARK_CUCUMBER.get())
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 3.0F)))))));
+        // A Tsamma Melon's vine gives its melons up if they're ripe, and otherwise just the seed it grew from.
+        Block tsammaVine = io.github.reiko45.reikosfarming.dune.Dunes.TSAMMA_VINE.get();
+        var ripeTsamma = LootItemBlockStatePropertyCondition.hasBlockStateProperties(tsammaVine).setProperties(StatePropertiesPredicate.Builder.properties()
+                .hasProperty(io.github.reiko45.reikosfarming.dune.TsammaVineBlock.AGE, io.github.reiko45.reikosfarming.dune.TsammaVineBlock.RIPE));
+        add(tsammaVine, applyExplosionDecay(tsammaVine, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.dune.Dunes.TSAMMA_SEEDS.get())))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).when(ripeTsamma)
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.dune.Dunes.TSAMMA_MELON.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))))));
         // A Termite Mound crumbles to its soil and whatever termites were at home, unless it's lifted whole with Silk Touch.
         Block termiteMound = io.github.reiko45.reikosfarming.plains.Plains.TERMITE_MOUND.get();
         var termites = LootItem.lootTableItem(io.github.reiko45.reikosfarming.rainforest.Rainforest.TERMITES.get());

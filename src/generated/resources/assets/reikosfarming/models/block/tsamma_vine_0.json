@@ -1,0 +1,54 @@
+{
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#leaves",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#leaves",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        3,
+        0.3,
+        3
+      ],
+      "rotation": {
+        "angle": 0.0,
+        "axis": "y",
+        "origin": [
+          8,
+          0.3,
+          8
+        ]
+      },
+      "to": [
+        13,
+        0.3,
+        13
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "leaves": "reikosfarming:block/tsamma_vine_0",
+    "melon": "reikosfarming:block/tsamma_melon_side",
+    "particle": "reikosfarming:block/tsamma_vine_0",
+    "top": "reikosfarming:block/tsamma_melon_top",
+    "upright": "reikosfarming:block/tsamma_vine_upright"
+  }
+}

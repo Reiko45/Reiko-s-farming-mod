@@ -279,6 +279,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         NightForestData.recipes(output);
         HighlandSteppeData.recipes(output);
         WorkingWildDogData.recipes(output);
+        DuneCatData.recipes(output);
         HerdData.recipes(output);
         AugerConveyorData.recipes(output);
         BaleWrappingData.recipes(output);
