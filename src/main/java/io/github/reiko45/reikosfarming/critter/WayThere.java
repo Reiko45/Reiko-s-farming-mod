@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.critter;
 
+import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
 import javax.annotation.Nullable;
@@ -57,5 +58,18 @@ public final class WayThere {
     public static Set<BlockPos> beside(Level level, BlockPos pos) {
         return Direction.Plane.HORIZONTAL.stream().map(pos::relative)
                 .filter(side -> level.getBlockState(side).getCollisionShape(level, side).isEmpty()).collect(Collectors.toSet());
+    }
+
+    /**
+     * The way for {@code mob} to right beside {@code pos} (or into it), corners and all, or down to {@code down} blocks below that, or
+     * null if none can be planned just now. For something it reaches for, such as a cane or a fruit up on a bush.
+     */
+    @Nullable
+    public static Path planBeside(Mob mob, BlockPos pos, int down) {
+        Set<BlockPos> spots = new HashSet<>();
+        for (BlockPos spot : BlockPos.betweenClosed(pos.offset(-1, -down, -1), pos.offset(1, 0, 1))) {
+            spots.add(spot.immutable());
+        }
+        return planToAny(mob, spots, 0);
     }
 }

@@ -120,6 +120,15 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.MEADOW, Biomes.CHERRY_GROVE, Biomes.SUNFLOWER_PLAINS);
         tag(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.SPAWNS_IN).add(Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST,
                 Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.SWAMP);
+        // Monkeys, toucans, macaws and sloths live in the jungles. Weasels live anywhere with cover and mice, up into the snow (where
+        // they're white), wolverines in the cold north, and red pandas in the bamboo and the mountain woods.
+        tag(io.github.reiko45.reikosfarming.jungle.Jungles.SPAWN_IN).addTag(BiomeTags.IS_JUNGLE);
+        tag(io.github.reiko45.reikosfarming.smallhunter.SmallHunters.WEASELS_SPAWN_IN).add(Biomes.PLAINS, Biomes.MEADOW, Biomes.FOREST,
+                Biomes.BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA, Biomes.SNOWY_TAIGA, Biomes.SNOWY_PLAINS);
+        tag(io.github.reiko45.reikosfarming.smallhunter.SmallHunters.WOLVERINES_SPAWN_IN).add(Biomes.TAIGA, Biomes.SNOWY_TAIGA,
+                Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.GROVE, Biomes.SNOWY_PLAINS, Biomes.SNOWY_SLOPES);
+        tag(io.github.reiko45.reikosfarming.smallhunter.SmallHunters.RED_PANDAS_SPAWN_IN).add(Biomes.BAMBOO_JUNGLE, Biomes.CHERRY_GROVE,
+                Biomes.GROVE);
         // Raccoons live in the woods and by the water, skunks on the plains and woodland edges, and opossums in the woods,
         // swamps and plains.
         tag(io.github.reiko45.reikosfarming.critter.NightCritters.RACCOONS_SPAWN_IN).add(Biomes.FOREST, Biomes.FLOWER_FOREST,

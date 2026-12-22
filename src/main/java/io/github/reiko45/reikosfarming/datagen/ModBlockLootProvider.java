@@ -420,6 +420,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.raptor.Raptors.NESTING_PLATFORM.get());
         dropSelf(io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.NECTAR_FEEDER.get());
         dropSelf(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.SUET_FEEDER.get());
+        // The Fruit Table drops itself, and spills what's on it (see its onRemove).
+        dropSelf(io.github.reiko45.reikosfarming.jungle.Jungles.FRUIT_TABLE.get());
         // A turtle nest is only dug-over earth with eggs buried in it: break it and they're lost.
         add(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.NEST.get(), noDrop());
         // A Bear Den dug up is just earth.

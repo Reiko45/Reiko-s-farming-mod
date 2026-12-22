@@ -1310,6 +1310,13 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.raptor.Raptors.SPAWN_EGGS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_PELLET) + 1,
                 io.github.reiko45.reikosfarming.raptor.Raptors.ITEMS);
+        // The jungle's animals (monkey, toucan, macaw, sloth) right after the woodpecker's spawn egg, and the weasel, wolverine and red
+        // panda after them; the Fruit Table and macaw feathers right after the Suet Feeder: one more thing to put food out on.
+        var jungleEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.jungle.Jungles.SPAWN_EGGS);
+        jungleEggs.addAll(io.github.reiko45.reikosfarming.smallhunter.SmallHunters.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.SPAWN_EGG) + 1, jungleEggs);
+        var suetFeeder = io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.ITEMS;
+        items.addAll(items.indexOf(suetFeeder.get(suetFeeder.size() - 1)) + 1, io.github.reiko45.reikosfarming.jungle.Jungles.GOODS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1574,6 +1581,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.raptor.Raptors.register(modEventBus);
         io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.register(modEventBus);
         io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.register(modEventBus);
+        io.github.reiko45.reikosfarming.jungle.Jungles.register(modEventBus);
+        io.github.reiko45.reikosfarming.smallhunter.SmallHunters.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

@@ -342,6 +342,19 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                                     .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F))))));
         }
         add(io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.ENTITY.get(), LootTable.lootTable());
+        // Nor are the jungle's animals or the small hunters game: monkeys, sloths, weasels, wolverines and red pandas leave only what
+        // they were carrying, toucans and macaws a plain feather or none (a macaw's bright ones are moulted, never taken).
+        for (var animal : java.util.List.of(io.github.reiko45.reikosfarming.jungle.Jungles.MONKEY, io.github.reiko45.reikosfarming.jungle.Jungles.SLOTH,
+                io.github.reiko45.reikosfarming.smallhunter.SmallHunters.WEASEL, io.github.reiko45.reikosfarming.smallhunter.SmallHunters.WOLVERINE,
+                io.github.reiko45.reikosfarming.smallhunter.SmallHunters.RED_PANDA)) {
+            add(animal.get(), LootTable.lootTable());
+        }
+        for (var bird : java.util.List.of(io.github.reiko45.reikosfarming.jungle.Jungles.TOUCAN, io.github.reiko45.reikosfarming.jungle.Jungles.MACAW)) {
+            add(bird.get(), LootTable.lootTable()
+                    .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                            .add(LootItem.lootTableItem(Items.FEATHER)
+                                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F))))));
+        }
         add(io.github.reiko45.reikosfarming.capybara.Capybaras.ENTITY.get(), LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
                         .add(LootItem.lootTableItem(Items.LEATHER)
@@ -493,7 +506,12 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.songbird.Songbirds.BLUE_JAY.get(),
                 io.github.reiko45.reikosfarming.pondturtle.PondTurtles.ENTITY.get(),
                 io.github.reiko45.reikosfarming.raptor.Raptors.HAWK.get(), io.github.reiko45.reikosfarming.raptor.Raptors.EAGLE.get(),
-                io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.ENTITY.get(), io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.ENTITY.get()));
+                io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.ENTITY.get(), io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.ENTITY.get(),
+                io.github.reiko45.reikosfarming.jungle.Jungles.MONKEY.get(), io.github.reiko45.reikosfarming.jungle.Jungles.TOUCAN.get(),
+                io.github.reiko45.reikosfarming.jungle.Jungles.MACAW.get(), io.github.reiko45.reikosfarming.jungle.Jungles.SLOTH.get(),
+                io.github.reiko45.reikosfarming.smallhunter.SmallHunters.WEASEL.get(),
+                io.github.reiko45.reikosfarming.smallhunter.SmallHunters.WOLVERINE.get(),
+                io.github.reiko45.reikosfarming.smallhunter.SmallHunters.RED_PANDA.get()));
     }
 
     /** Up to {@code feathers} feathers, and one {@code meat} (cooked, if it died on fire). */

@@ -427,6 +427,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         ShorelineData.items(this::tag);
         SeaLifeData.items(this::tag);
         WildBirdData.items(this::tag);
+        JungleHunterData.items(this::tag);
         HerdData.items(this::tag);
         VetData.items(this::tag);
         WarmFishKoiData.items(this::tag);

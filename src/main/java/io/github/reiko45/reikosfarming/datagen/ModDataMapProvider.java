@@ -373,6 +373,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.SUET_CAKE, new Compostable(0.3F), false);
         // Acorns compost like seeds; a squirrel's buried nuts sprout into their trees.
         SquirrelBeaverOtterData.dataMaps(compostables, builder(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPROUTS_INTO));
+        // And the fruit a toucan swallows whole, into its own.
+        JungleHunterData.dataMaps(builder(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPROUTS_INTO));
         PricklyBurrowerReptileData.dataMaps(compostables);
         SafariData.dataMaps(compostables);
         peppersAndFlowers(compostables);
@@ -465,6 +467,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.NECTAR.get(), 3);
         item.accept(io.github.reiko45.reikosfarming.raptor.Raptors.HAWK_FEATHER.get(), 6);
         item.accept(io.github.reiko45.reikosfarming.raptor.Raptors.EAGLE_FEATHER.get(), 12);
+        // A macaw's bright feathers are worth more to a hatter still.
+        io.github.reiko45.reikosfarming.jungle.Jungles.MACAW_FEATHERS.values().forEach(feather -> item.accept(feather.get(), 14));
         // Camel hair is soft and fine, a little dearer than llama fiber.
         item.accept(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_HAIR.get(), 12);
         // Mohair from Angora goats is lustrous and fine, a little dearer again.

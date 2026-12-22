@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_jungle_animals",
+  "spawners": {
+    "type": "reikosfarming:toucan",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 12
+  }
+}

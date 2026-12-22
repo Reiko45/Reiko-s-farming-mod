@@ -105,6 +105,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         ShorelineData.entities(this::tag);
         SeaLifeData.entities(this::tag);
         WildBirdData.entities(this::tag);
+        JungleHunterData.entities(this::tag);
         HerdingDogData.entities(this::tag);
         // The animals that pull a Farm Wagon: ones a player can ride and steer.
         tag(FarmWagons.PULLERS).add(

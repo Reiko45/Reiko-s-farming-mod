@@ -3423,6 +3423,77 @@ public final class Config {
             .comment("How many days the scent on a Scent Post lasts before it has to be renewed.")
             .defineInRange("scentPostDays", 8, 1, 100);
 
+    public static final ModConfigSpec.BooleanValue MONKEYS_RAID = BUILDER
+            .comment("Whether wild monkeys take ripe fruit off crops, bushes and fruit trees. Off, and they only have what's laid out on a",
+                    "Fruit Table, lying about, or in somebody's hand (see monkeysSnatch).")
+            .define("monkeysRaid", true);
+
+    public static final ModConfigSpec.IntValue MONKEY_RAID_RADIUS = BUILDER
+            .comment("How far a hungry monkey looks round itself for ripe fruit, in blocks.")
+            .defineInRange("monkeyRaidRadius", 14, 4, 32);
+
+    public static final ModConfigSpec.IntValue MONKEY_APPETITE = BUILDER
+            .comment("How many pieces of fruit a monkey wants in a day. What it's fed, or finds on a Fruit Table, counts.")
+            .defineInRange("monkeyAppetite", 3, 0, 64);
+
+    public static final ModConfigSpec.BooleanValue MONKEYS_SNATCH = BUILDER
+            .comment("Whether a hungry monkey snatches a piece of fruit out of the hand of somebody who isn't crouching.")
+            .define("monkeysSnatch", true);
+
+    public static final ModConfigSpec.DoubleValue MONKEY_SEED_CHANCE = BUILDER
+            .comment("The chance a monkey spits out a seed when it's eaten a fruit that has one.")
+            .defineInRange("monkeySeedChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue TOUCAN_SPROUT_CHANCE = BUILDER
+            .comment("The chance a fruit a toucan has eaten comes up as a sapling of its tree somewhere near.")
+            .defineInRange("toucanSproutChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue MACAWS_TALK = BUILDER
+            .comment("Whether a tame macaw talks to its owner: of rain on the way, night coming on, and thieves about.")
+            .define("macawsTalk", true);
+
+    public static final ModConfigSpec.IntValue MACAW_FEATHER_TIME = BUILDER
+            .comment("About how long between the tail feathers a macaw moults, in ticks. 0 and it doesn't moult.")
+            .defineInRange("macawFeatherTime", 24000, 0, 10000000);
+
+    public static final ModConfigSpec.IntValue SLOTH_MOSS_TIME = BUILDER
+            .comment("About how long each layer of moss takes to grow in a sloth's coat (two at most), in ticks. 0 and none grows.")
+            .defineInRange("slothMossTime", 24000, 0, 10000000);
+
+    public static final ModConfigSpec.BooleanValue SLOTH_MANURE = BUILDER
+            .comment("Whether a sloth leaves Manure at the foot of its tree on its daily trip to the ground.")
+            .define("slothManure", true);
+
+    public static final ModConfigSpec.DoubleValue JUNGLE_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute by day, that monkeys, a toucan or a pair of macaws come to a stocked Fruit Table in or near a",
+                    "jungle.")
+            .defineInRange("jungleArrivalChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue WEASEL_RADIUS = BUILDER
+            .comment("How far round its woodpile a weasel keeps mice away, and hunts, in blocks. 0 and it doesn't keep watch.")
+            .defineInRange("weaselRadius", 12, 0, 32);
+
+    public static final ModConfigSpec.DoubleValue WEASEL_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute, that a wild weasel moves into a woodpile with a food store near it.")
+            .defineInRange("weaselArrivalChance", 0.08, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue WEASELS_TAKE_EGGS = BUILDER
+            .comment("Whether a weasel takes an egg from a Nesting Box it can get at, one a night at the most.")
+            .define("weaselsTakeEggs", true);
+
+    public static final ModConfigSpec.BooleanValue WOLVERINES_RAID_MEAT = BUILDER
+            .comment("Whether a wolverine takes meat from drying and curing racks, two pieces a night at the most, unless it's been fed.")
+            .define("wolverinesRaidMeat", true);
+
+    public static final ModConfigSpec.IntValue WOLVERINE_TRUST_DAYS = BUILDER
+            .comment("How many days a wolverine fed by hand stays round the farm, sees off predators and digs things up. 0 and it takes the",
+                    "meat and goes.")
+            .defineInRange("wolverineTrustDays", 3, 0, 100);
+
+    public static final ModConfigSpec.DoubleValue RED_PANDA_SHOOT_CHANCE = BUILDER
+            .comment("The chance a bamboo shoot comes up near a cane when a red panda has eaten its leaves (in a grove, as they do).")
+            .defineInRange("redPandaShootChance", 0.35, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {
