@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "S S",
+    "L L"
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:cormorant_perch"
+  }
+}

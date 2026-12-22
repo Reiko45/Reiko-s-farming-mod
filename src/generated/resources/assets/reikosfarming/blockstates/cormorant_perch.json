@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/cormorant_perch",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/cormorant_perch"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/cormorant_perch",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/cormorant_perch",
+      "y": 270
+    }
+  }
+}

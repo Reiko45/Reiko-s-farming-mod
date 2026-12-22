@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_cranes",
+  "spawners": {
+    "type": "reikosfarming:crane",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 5
+  }
+}

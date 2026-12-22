@@ -184,6 +184,7 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         ShorelineData.biomes(this::tag);
         MountainDesertData.biomes(this::tag);
         SeaLifeData.biomes(this::tag);
+        WetlandCaveData.biomes(this::tag);
         AustralianBugData.biomes(this::tag);
         BigReptileDownUnderData.biomes(this::tag);
         ArcticReefData.biomes(this::tag);

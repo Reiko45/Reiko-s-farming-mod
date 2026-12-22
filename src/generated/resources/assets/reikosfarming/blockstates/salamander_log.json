@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "reikosfarming:block/salamander_log",
+      "y": 90
+    },
+    "axis=z": {
+      "model": "reikosfarming:block/salamander_log"
+    }
+  }
+}

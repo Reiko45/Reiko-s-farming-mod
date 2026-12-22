@@ -1,0 +1,106 @@
+{
+  "variants": {
+    "lit=false,threads=1": [
+      {
+        "model": "reikosfarming:block/glowworms_dark_1"
+      },
+      {
+        "model": "reikosfarming:block/glowworms_dark_1",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/glowworms_dark_1",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/glowworms_dark_1",
+        "y": 270
+      }
+    ],
+    "lit=false,threads=2": [
+      {
+        "model": "reikosfarming:block/glowworms_dark_2"
+      },
+      {
+        "model": "reikosfarming:block/glowworms_dark_2",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/glowworms_dark_2",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/glowworms_dark_2",
+        "y": 270
+      }
+    ],
+    "lit=false,threads=3": [
+      {
+        "model": "reikosfarming:block/glowworms_dark_3"
+      },
+      {
+        "model": "reikosfarming:block/glowworms_dark_3",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/glowworms_dark_3",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/glowworms_dark_3",
+        "y": 270
+      }
+    ],
+    "lit=true,threads=1": [
+      {
+        "model": "reikosfarming:block/glowworms_lit_1"
+      },
+      {
+        "model": "reikosfarming:block/glowworms_lit_1",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/glowworms_lit_1",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/glowworms_lit_1",
+        "y": 270
+      }
+    ],
+    "lit=true,threads=2": [
+      {
+        "model": "reikosfarming:block/glowworms_lit_2"
+      },
+      {
+        "model": "reikosfarming:block/glowworms_lit_2",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/glowworms_lit_2",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/glowworms_lit_2",
+        "y": 270
+      }
+    ],
+    "lit=true,threads=3": [
+      {
+        "model": "reikosfarming:block/glowworms_lit_3"
+      },
+      {
+        "model": "reikosfarming:block/glowworms_lit_3",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/glowworms_lit_3",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/glowworms_lit_3",
+        "y": 270
+      }
+    ]
+  }
+}

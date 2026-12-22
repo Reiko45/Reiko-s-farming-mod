@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_cormorants",
+  "spawners": {
+    "type": "reikosfarming:cormorant",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 4
+  }
+}

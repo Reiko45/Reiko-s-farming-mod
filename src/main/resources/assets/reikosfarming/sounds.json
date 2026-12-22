@@ -2539,6 +2539,77 @@
       "reikosfarming:entity/garden_bug/wings2"
     ]
   },
+  "entity.crane.call": {
+    "subtitle": "subtitles.reikosfarming.entity.crane.call",
+    "sounds": [
+      "reikosfarming:entity/crane/call1",
+      "reikosfarming:entity/crane/call2",
+      "reikosfarming:entity/crane/call3"
+    ]
+  },
+  "entity.stork.clatter": {
+    "subtitle": "subtitles.reikosfarming.entity.stork.clatter",
+    "sounds": [
+      "reikosfarming:entity/stork/clatter1",
+      "reikosfarming:entity/stork/clatter2"
+    ]
+  },
+  "entity.shoebill.clatter": {
+    "subtitle": "subtitles.reikosfarming.entity.shoebill.clatter",
+    "sounds": [
+      "reikosfarming:entity/shoebill/clatter1",
+      "reikosfarming:entity/shoebill/clatter2"
+    ]
+  },
+  "entity.shoebill.snap": {
+    "subtitle": "subtitles.reikosfarming.entity.shoebill.snap",
+    "sounds": [
+      "reikosfarming:entity/shoebill/snap"
+    ]
+  },
+  "entity.cormorant.grunt": {
+    "subtitle": "subtitles.reikosfarming.entity.cormorant.grunt",
+    "sounds": [
+      "reikosfarming:entity/cormorant/grunt1",
+      "reikosfarming:entity/cormorant/grunt2",
+      "reikosfarming:entity/cormorant/grunt3"
+    ]
+  },
+  "entity.loon.wail": {
+    "subtitle": "subtitles.reikosfarming.entity.loon.wail",
+    "sounds": [
+      "reikosfarming:entity/loon/wail1",
+      "reikosfarming:entity/loon/wail2"
+    ]
+  },
+  "entity.loon.tremolo": {
+    "subtitle": "subtitles.reikosfarming.entity.loon.tremolo",
+    "sounds": [
+      "reikosfarming:entity/loon/tremolo1",
+      "reikosfarming:entity/loon/tremolo2"
+    ]
+  },
+  "entity.salamander.squeak": {
+    "subtitle": "subtitles.reikosfarming.entity.salamander.squeak",
+    "sounds": [
+      "reikosfarming:entity/salamander/squeak1",
+      "reikosfarming:entity/salamander/squeak2"
+    ]
+  },
+  "entity.olm.stir": {
+    "subtitle": "subtitles.reikosfarming.entity.olm.stir",
+    "sounds": [
+      "reikosfarming:entity/olm/stir1",
+      "reikosfarming:entity/olm/stir2"
+    ]
+  },
+  "block.glowworms.dim": {
+    "subtitle": "subtitles.reikosfarming.block.glowworms.dim",
+    "sounds": [
+      "reikosfarming:block/glowworms/dim1",
+      "reikosfarming:block/glowworms/dim2"
+    ]
+  },
   "entity.python.hiss": {
     "subtitle": "subtitles.reikosfarming.entity.python.hiss",
     "sounds": [

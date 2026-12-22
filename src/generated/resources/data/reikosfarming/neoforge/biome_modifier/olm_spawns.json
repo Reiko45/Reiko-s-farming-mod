@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_olms",
+  "spawners": {
+    "type": "reikosfarming:olm",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 3
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#reikosfarming:has_glowworms",
+  "features": "reikosfarming:glowworm_ceiling",
+  "step": "underground_decoration"
+}

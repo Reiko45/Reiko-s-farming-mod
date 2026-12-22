@@ -3647,6 +3647,83 @@ public final class Config {
                     "blocks.")
             .defineInRange("cricketCageRadius", 8, 1, 24);
 
+    public static final ModConfigSpec.DoubleValue CRANE_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a pair of cranes flies in to Paper Cranes by shallow water where",
+                    "none live yet.")
+            .defineInRange("craneArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue CRANE_RICE_BONUS = BUILDER
+            .comment("The chance rice in a Paddy Field with a crane near it grows whenever it might.")
+            .defineInRange("craneRiceBonus", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue CRANE_BLESSING_TIME = BUILDER
+            .comment("How long whoever has watched cranes dance keeps the extra hearts it brings, in ticks. 0 for none.")
+            .defineInRange("craneBlessingTime", 6000, 0, 72000);
+
+    public static final ModConfigSpec.DoubleValue STORK_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a pair of storks flies in to an empty Stork Nest up high.")
+            .defineInRange("storkArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue STORK_TWIN_CHANCE = BUILDER
+            .comment("The chance a farm animal has twins with storks nesting near it.")
+            .defineInRange("storkTwinChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue STORK_RADIUS = BUILDER
+            .comment("How far from a Stork Nest animals have twins, in blocks.")
+            .defineInRange("storkRadius", 32, 1, 64);
+
+    public static final ModConfigSpec.BooleanValue SHOEBILL_STARES = BUILDER
+            .comment("Whether a shoebill's stare slows and weakens the monsters near it.")
+            .define("shoebillStares", true);
+
+    public static final ModConfigSpec.DoubleValue CORMORANT_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a cormorant flies in to an empty Cormorant Perch in the water.")
+            .defineInRange("cormorantArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue CORMORANT_CATCH_TIME = BUILDER
+            .comment("How long, about, between one of a cormorant's fishing trips for its keeper and the next, in ticks.")
+            .defineInRange("cormorantCatchTime", 2400, 200, 72000);
+
+    public static final ModConfigSpec.DoubleValue LOON_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a pair of loons comes down by an empty Loon Raft on open water.")
+            .defineInRange("loonArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue LOONS_CALM_PHANTOMS = BUILDER
+            .comment("Whether a loon's wail at night keeps phantoms away from whoever hears it, as if they'd slept.")
+            .define("loonsCalmPhantoms", true);
+
+    public static final ModConfigSpec.DoubleValue SALAMANDER_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute, that a salamander creeps into a damp Salamander Log with room for it.")
+            .defineInRange("salamanderArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SALAMANDER_MUSHROOM_BONUS = BUILDER
+            .comment("The chance mushrooms on a Mushroom Bed with a salamander near them grow whenever they might.")
+            .defineInRange("salamanderMushroomBonus", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SALAMANDER_FIRE_TIME = BUILDER
+            .comment("How long fire can't hurt whoever has fed a fire salamander, in ticks. 0 for not at all.")
+            .defineInRange("salamanderFireTime", 1200, 0, 72000);
+
+    public static final ModConfigSpec.IntValue OLM_SENSE_RADIUS = BUILDER
+            .comment("How far off an olm feels a monster, in blocks.")
+            .defineInRange("olmSenseRadius", 16, 1, 48);
+
+    public static final ModConfigSpec.IntValue CAVE_FISH_MAX_LIGHT = BUILDER
+            .comment("The brightest water blind cave fish still grow and breed in, from 0 to 15.")
+            .defineInRange("caveFishMaxLight", 7, 0, 15);
+
+    public static final ModConfigSpec.IntValue CAVE_FISH_SENSE_TIME = BUILDER
+            .comment("How long everything alive near you glows once you eat Cooked Cave Fish, in ticks. 0 for not at all.")
+            .defineInRange("caveFishSenseTime", 200, 0, 12000);
+
+    public static final ModConfigSpec.IntValue GLOWWORM_HEARING = BUILDER
+            .comment("How near a noise has to be to make glowworms go dark, in blocks. 0 for never.")
+            .defineInRange("glowwormHearing", 8, 0, 32);
+
+    public static final ModConfigSpec.DoubleValue GLOWWORM_SPREAD_CHANCE = BUILDER
+            .comment("The chance damp glowworms in the dark let down longer threads, or spread, each time they might.")
+            .defineInRange("glowwormSpreadChance", 0.1, 0.0, 1.0);
+
     public static final ModConfigSpec.IntValue REPTILE_EGG_TIME = BUILDER
             .comment("How long a python's, iguana's, chameleon's or Komodo dragon's eggs have to be kept warm before they hatch, in ticks",
                     "(24000 is a day). In the cold they wait.")

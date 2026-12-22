@@ -166,7 +166,7 @@ public class FishFeederBlock extends BaseEntityBlock implements SimpleWaterlogge
 
     /**
      * The food and the pond, shown above the hotbar, with what's holding breeding up if anything is, how the fry in it are
-     * getting on, and whether it's too cold for its catfish and tilapia.
+     * getting on, and whether it's too cold for its catfish and tilapia or too bright for its cave fish.
      */
     static Component status(ServerLevel level, FishFeederBlockEntity feeder) {
         Component pond = pondStatus(level, feeder);
@@ -182,6 +182,9 @@ public class FishFeederBlock extends BaseEntityBlock implements SimpleWaterlogge
         if (warmWaterFish && !WarmWater.isWarm(level, reach, feeder.getBlockPos())) {
             int needed = WarmWater.heatersNeeded(FishFeederBlockEntity.waterBlocks(level, reach));
             pond = Component.translatable("block.reikosfarming.fish_feeder.too_cold", pond, WarmWater.heaters(level, reach), needed);
+        }
+        if (fish.stream().anyMatch(mob -> mob instanceof FarmFishEntity farmed && farmed.isTooBright())) {
+            pond = Component.translatable("block.reikosfarming.fish_feeder.too_bright", pond);
         }
         return pond;
     }

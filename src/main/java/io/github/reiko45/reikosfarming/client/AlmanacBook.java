@@ -534,8 +534,18 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seagulls")) + 1, Component.translatable(KEY + "tools.pelicans"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.pelicans")) + 1, Component.translatable(KEY + "tools.puffins"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.puffins")) + 1, Component.translatable(KEY + "tools.flamingos"));
+        // The birds of the wetlands after those of the shore, then what lives down in the caves.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.flamingos")) + 1, Component.translatable(KEY + "tools.cranes"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.cranes")) + 1, Component.translatable(KEY + "tools.storks"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.storks")) + 1, Component.translatable(KEY + "tools.shoebills"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.shoebills")) + 1, Component.translatable(KEY + "tools.cormorants"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.cormorants")) + 1, Component.translatable(KEY + "tools.loons"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.loons")) + 1, Component.translatable(KEY + "tools.salamanders"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.salamanders")) + 1, Component.translatable(KEY + "tools.olms"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.olms")) + 1, Component.translatable(KEY + "tools.cave_fish"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.cave_fish")) + 1, Component.translatable(KEY + "tools.glowworms"));
         // Then the reef and the tide pools, and the animals of the ice.
-        tools.add(tools.indexOf(Component.translatable(KEY + "tools.flamingos")) + 1, Component.translatable(KEY + "tools.octopuses"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.glowworms")) + 1, Component.translatable(KEY + "tools.octopuses"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.octopuses")) + 1, Component.translatable(KEY + "tools.jellyfish"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.jellyfish")) + 1, Component.translatable(KEY + "tools.stingrays"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.stingrays")) + 1, Component.translatable(KEY + "tools.tide_pools"));

@@ -288,6 +288,12 @@
     "reikosfarming:ginger": {
       "price": 5
     },
+    "reikosfarming:glow_silk": {
+      "price": 6
+    },
+    "reikosfarming:glowworms": {
+      "price": 12
+    },
     "reikosfarming:goat_cheese_wheel": {
       "price": 140
     },
@@ -371,6 +377,9 @@
     },
     "reikosfarming:oyster_shell": {
       "price": 1
+    },
+    "reikosfarming:paper_cranes": {
+      "price": 10
     },
     "reikosfarming:pearl": {
       "price": 150

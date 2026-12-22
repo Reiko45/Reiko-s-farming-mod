@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.fishfarm;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.cave.CaveAnimals;
 import io.github.reiko45.reikosfarming.warmfish.WarmWater;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -24,6 +25,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootTable;
 
@@ -37,7 +39,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
  * {@link FryBucketItem}).
  *
  * <p>Kinds differ in a few ways, which they override: warm-water fish (catfish and tilapia) only grow and breed in a warm pond
- * ({@link #needsWarmWater}, see {@link WarmWater}), some need fewer meals ({@link #fryMeals}) or eat more than Fish Food
+ * ({@link #needsWarmWater}, see {@link WarmWater}), blind cave fish only in the dark ({@link #needsDarkWater}), some need fewer meals ({@link #fryMeals}) or eat more than Fish Food
  * ({@link #isFryFood}), some hatch more than one fry at a time ({@link #clutch}), and a pair can hatch another kind or pass
  * something on to its fry ({@link #fryType}, {@link #passOn}): koi pass on their colours.
  */
@@ -102,9 +104,23 @@ public abstract class FarmFishEntity extends AbstractSchoolingFish {
         return false;
     }
 
-    /** Whether the water it's in is warm enough for it to grow and breed: always, unless it {@link #needsWarmWater needs warm water}. */
+    /** Whether this kind only grows and breeds in the dark: blind cave fish do. */
+    public boolean needsDarkWater() {
+        return false;
+    }
+
+    /** Whether the water it's in is too bright for it: never, unless it {@link #needsDarkWater needs the dark}. */
+    public boolean isTooBright() {
+        return needsDarkWater() && Math.max(level().getBrightness(LightLayer.SKY, blockPosition()), level().getBrightness(LightLayer.BLOCK, blockPosition()))
+                > CaveAnimals.caveFishMaxLight();
+    }
+
+    /**
+     * Whether the water it's in is warm enough for it to grow and breed, and dark enough: always, unless it
+     * {@link #needsWarmWater needs warm water} or {@link #needsDarkWater the dark}.
+     */
     public boolean canGrowHere() {
-        return !needsWarmWater() || !(level() instanceof ServerLevel server) || WarmWater.isWarmAround(server, blockPosition());
+        return !isTooBright() && (!needsWarmWater() || !(level() instanceof ServerLevel server) || WarmWater.isWarmAround(server, blockPosition()));
     }
 
     /** How many meals a fry of this kind eats before it's grown: {@code fryMeals}, unless it grows faster. */
@@ -150,7 +166,8 @@ public abstract class FarmFishEntity extends AbstractSchoolingFish {
     }
 
     /**
-     * A fry eats Fish Food from the hand: one meal, the way it eats at a feeder. A warm-water fry in cold water won't eat.
+     * A fry eats Fish Food from the hand: one meal, the way it eats at a feeder. A warm-water fry in cold water won't eat,
+     * nor a cave fish's in the light.
      */
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
@@ -158,7 +175,8 @@ public abstract class FarmFishEntity extends AbstractSchoolingFish {
         if (isFry() && isFryFood(stack)) {
             if (!level().isClientSide()) {
                 if (!canGrowHere()) {
-                    player.displayClientMessage(Component.translatable("entity.reikosfarming.fry.too_cold", getType().getDescription()), true);
+                    player.displayClientMessage(Component.translatable(
+                            isTooBright() ? "entity.reikosfarming.fry.too_bright" : "entity.reikosfarming.fry.too_cold", getType().getDescription()), true);
                     return InteractionResult.CONSUME;
                 }
                 ItemStack crumbs = stack.copyWithCount(1);

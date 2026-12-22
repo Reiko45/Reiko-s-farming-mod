@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_blind_cave_fish",
+  "spawners": {
+    "type": "reikosfarming:blind_cave_fish",
+    "maxCount": 5,
+    "minCount": 3,
+    "weight": 5
+  }
+}
