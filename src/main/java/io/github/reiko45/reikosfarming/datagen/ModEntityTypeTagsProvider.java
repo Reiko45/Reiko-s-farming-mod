@@ -133,6 +133,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         GameFishData.entities(this::tag);
         WoodPetData.entities(this::tag);
         ForestWildsData.entities(this::tag);
+        IslandData.entities(this::tag);
         RainforestData.entities(this::tag);
         NightForestData.entities(this::tag);
         HighlandSteppeData.entities(this::tag);

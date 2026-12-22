@@ -62,6 +62,10 @@ public class AnglerfishEntity extends SeaAnimal implements Bucketable, IShearabl
     public static final int SNAP_TIME = 12;
     public static final int BROOD_REST = 6000;
 
+    /** How near her light a fish is drawn straight to it, in blocks, and how hard, in blocks a tick each tick. */
+    private static final double LAST_BIT = 2.5;
+    private static final double DRAW = 0.012;
+
     /** What she's doing: nothing in particular, dangling her light, or snapping. */
     public enum Action {
         NONE, LURING, SNAPPING
@@ -442,6 +446,11 @@ public class AnglerfishEntity extends SeaAnimal implements Bucketable, IShearabl
             setYRot(Mth.approachDegrees(getYRot(), (float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90.0F, 3.0F));
             yBodyRot = getYRot();
             yHeadRot = getYRot();
+            Vec3 off = light.subtract(coming.position());
+            if (off.lengthSqr() < Mth.square(LAST_BIT)) {
+                // A path is good to a block or so, and a fish at the end of one just hangs there out of her reach.
+                coming.setDeltaMovement(coming.getDeltaMovement().add(off.normalize().scale(DRAW)));
+            }
             if (coming.distanceToSqr(light) < Mth.square(1.3) || getBoundingBox().inflate(0.6).intersects(coming.getBoundingBox())) {
                 Entity prey = coming;
                 coming = null;

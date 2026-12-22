@@ -85,7 +85,7 @@ public final class HighlandTests {
     // ---- Condors
 
     /** Keeps the country round the yard loaded too, so that what flies out over it doesn't hang there. Returns what it added. */
-    private static List<ChunkPos> keepLoadedAround(GameTestHelper helper) {
+    static List<ChunkPos> keepLoadedAround(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ChunkPos middle = new ChunkPos(helper.absolutePos(MIDDLE));
         List<ChunkPos> kept = ChunkPos.rangeClosed(middle, 3).filter(chunk -> !level.getForcedChunks().contains(chunk.toLong())).toList();

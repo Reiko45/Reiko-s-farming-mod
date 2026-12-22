@@ -4918,6 +4918,66 @@ public final class Config {
             .comment("The chance that a Scottish Fold beside you when you wake up has a present for you.")
             .defineInRange("foldGiftChance", 0.7, 0.0, 1.0);
 
+    public static final ModConfigSpec.DoubleValue GIANT_TORTOISE_SEED_CHANCE = BUILDER
+            .comment("The chance that something comes up where a giant tortoise has left its Manure: a flower on earth, a cactus on sand.")
+            .defineInRange("giantTortoiseSeedChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue GIANT_TORTOISE_YEARS_PER_DAY = BUILDER
+            .comment("How many years older a giant tortoise gets in a day. They grow until they're a hundred. 0 keeps them as they are.")
+            .defineInRange("giantTortoiseYearsPerDay", 1.0, 0.0, 100.0);
+
+    public static final ModConfigSpec.DoubleValue COCONUT_CRAB_TAME_CHANCE = BUILDER
+            .comment("The chance that a coconut tames a coconut crab.")
+            .defineInRange("coconutCrabTameChance", 0.34, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue COCONUT_CRABS_TAKE_THINGS = BUILDER
+            .comment("Whether wild coconut crabs carry off shiny things and tools lying about.")
+            .define("coconutCrabsTakeThings", true);
+
+    public static final ModConfigSpec.IntValue COCONUT_CRAB_TIDY_RADIUS = BUILDER
+            .comment("How far from its home a tame coconut crab picks up what's lying about for the chest or barrel next to it, in blocks. 0 turns it off.")
+            .defineInRange("coconutCrabTidyRadius", 12, 0, 32);
+
+    public static final ModConfigSpec.DoubleValue COCONUT_CRAB_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance that a random tick at night brings a coconut crab to a coconut palm by a warm sea, if there are none there yet.")
+            .defineInRange("coconutCrabArrivalChance", 0.05, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue BOOBY_PRESENT_CHANCE = BUILDER
+            .comment("The chance that a blue-footed booby you've danced with gives you a present.")
+            .defineInRange("boobyPresentChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue BOOBY_GUANO_CHANCE = BUILDER
+            .comment("The chance that a random tick makes the ring of guano round a booby nest thicker, with boobies about.")
+            .defineInRange("boobyGuanoChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue BOOBY_HATCH_CHANCE = BUILDER
+            .comment("The chance that a random tick hatches an egg in a booby nest, with a booby right by it.")
+            .defineInRange("boobyHatchChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue FRIGATEBIRDS_ROB = BUILDER
+            .comment("Whether frigatebirds chase other birds for their fish, and bring back what gulls have stolen from you.")
+            .define("frigatebirdsRob", true);
+
+    public static final ModConfigSpec.IntValue FRIGATEBIRD_GULL_RADIUS = BUILDER
+            .comment("How far round a frigatebird that trusts people seagulls don't dare steal anything, in blocks. 0 turns it off.")
+            .defineInRange("frigatebirdGullRadius", 32, 0, 64);
+
+    public static final ModConfigSpec.BooleanValue FRIGATEBIRDS_LEAD_TO_ISLANDS = BUILDER
+            .comment("Whether a frigatebird that's fed out on a warm sea leads the way to the nearest tropical island.")
+            .define("frigatebirdsLeadToIslands", true);
+
+    public static final ModConfigSpec.DoubleValue FRIGATEBIRD_VISIT_CHANCE = BUILDER
+            .comment("The chance every minute that a frigatebird passes over someone out on a warm sea by day, and leads the way to an island.")
+            .defineInRange("frigatebirdVisitChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue COCONUT_GROWTH_CHANCE = BUILDER
+            .comment("The chance that a random tick brings a sprouting coconut, or the coconuts on a palm, a stage further.")
+            .defineInRange("coconutGrowthChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue COCONUTS_FALL = BUILDER
+            .comment("Whether ripe coconuts drop off a palm by themselves.")
+            .define("coconutsFall", true);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

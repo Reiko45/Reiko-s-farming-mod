@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "stage=0": [
+      {
+        "model": "reikosfarming:block/sprouting_coconut_0"
+      },
+      {
+        "model": "reikosfarming:block/sprouting_coconut_0",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/sprouting_coconut_0",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/sprouting_coconut_0",
+        "y": 270
+      }
+    ],
+    "stage=1": [
+      {
+        "model": "reikosfarming:block/sprouting_coconut_1"
+      },
+      {
+        "model": "reikosfarming:block/sprouting_coconut_1",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/sprouting_coconut_1",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/sprouting_coconut_1",
+        "y": 270
+      }
+    ]
+  }
+}

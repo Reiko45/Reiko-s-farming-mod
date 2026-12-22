@@ -195,6 +195,7 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         GameFishData.biomes(this::tag);
         WoodPetData.biomes(this::tag);
         ForestWildsData.biomes(this::tag);
+        IslandData.biomes(this::tag);
         RainforestData.biomes(this::tag);
         NightForestData.biomes(this::tag);
         HighlandSteppeData.biomes(this::tag);

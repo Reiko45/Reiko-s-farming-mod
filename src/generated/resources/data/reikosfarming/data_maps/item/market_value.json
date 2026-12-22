@@ -264,6 +264,15 @@
     "reikosfarming:cobalt_blue_tarantula": {
       "price": 60
     },
+    "reikosfarming:coconut": {
+      "price": 20
+    },
+    "reikosfarming:coconut_half": {
+      "price": 9
+    },
+    "reikosfarming:coir": {
+      "price": 4
+    },
     "reikosfarming:conch_shell": {
       "price": 60
     },
@@ -677,6 +686,9 @@
     },
     "reikosfarming:scorpion_venom": {
       "price": 25
+    },
+    "reikosfarming:seabird_guano": {
+      "price": 6
     },
     "reikosfarming:secretary_quill": {
       "price": 6

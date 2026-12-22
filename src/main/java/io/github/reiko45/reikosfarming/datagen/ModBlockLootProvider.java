@@ -555,6 +555,21 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         }
         add(io.github.reiko45.reikosfarming.hotspring.HotSprings.SINTER_SLAB.get(), this::createSlabItemTable);
         add(io.github.reiko45.reikosfarming.asianforest.AsianForests.GHARIAL_NEST.get(), noDrop());
+        // A coconut palm: the trunk drops itself, a frond a stick now and then (itself, if it's cut off), and coconuts once they're brown.
+        Block palmFrond = io.github.reiko45.reikosfarming.island.CoconutPalms.FROND.get();
+        dropSelf(io.github.reiko45.reikosfarming.island.CoconutPalms.TRUNK.get());
+        add(palmFrond, createSilkTouchOrShearsDispatchTable(palmFrond, applyExplosionCondition(palmFrond, LootItem.lootTableItem(Items.STICK))
+                .when(net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.randomChance(0.1F))));
+        Block coconuts = io.github.reiko45.reikosfarming.island.CoconutPalms.COCONUTS.get();
+        add(coconuts, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .when(net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition.hasBlockStateProperties(coconuts)
+                        .setProperties(net.minecraft.advancements.critereon.StatePropertiesPredicate.Builder.properties()
+                                .hasProperty(io.github.reiko45.reikosfarming.island.CoconutsBlock.AGE, 2)))
+                .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.island.CoconutPalms.COCONUT.get())
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F))))));
+        dropOther(io.github.reiko45.reikosfarming.island.CoconutPalms.SPROUTING_COCONUT.get(), io.github.reiko45.reikosfarming.island.CoconutPalms.COCONUT.get());
+        // Dig a booby's nest out and you have what it's made of.
+        dropSelf(io.github.reiko45.reikosfarming.island.Islands.BOOBY_NEST.get());
         var glowworms = io.github.reiko45.reikosfarming.cave.CaveAnimals.GLOWWORMS.get();
         add(glowworms, createSilkTouchOrShearsDispatchTable(glowworms, applyExplosionCondition(glowworms,
                 LootItem.lootTableItem(io.github.reiko45.reikosfarming.cave.CaveAnimals.GLOW_SILK.get()))));

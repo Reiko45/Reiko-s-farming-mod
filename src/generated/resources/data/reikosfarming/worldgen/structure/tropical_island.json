@@ -1,0 +1,36 @@
+{
+  "type": "reikosfarming:tropical_island",
+  "biomes": "#reikosfarming:has_structure/tropical_island",
+  "spawn_overrides": {
+    "creature": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "reikosfarming:giant_tortoise",
+          "maxCount": 2,
+          "minCount": 1,
+          "weight": 3
+        },
+        {
+          "type": "reikosfarming:coconut_crab",
+          "maxCount": 2,
+          "minCount": 1,
+          "weight": 4
+        },
+        {
+          "type": "reikosfarming:blue_footed_booby",
+          "maxCount": 4,
+          "minCount": 2,
+          "weight": 5
+        },
+        {
+          "type": "reikosfarming:frigatebird",
+          "maxCount": 2,
+          "minCount": 1,
+          "weight": 2
+        }
+      ]
+    }
+  },
+  "step": "surface_structures"
+}

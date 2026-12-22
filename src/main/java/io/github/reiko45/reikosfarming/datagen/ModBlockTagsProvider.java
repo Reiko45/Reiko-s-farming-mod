@@ -171,6 +171,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         GameFishData.blocks(this::tag);
         WoodPetData.blocks(this::tag);
         ForestWildsData.blocks(this::tag);
+        IslandData.blocks(this::tag);
         RainforestData.blocks(this::tag);
         NightForestData.blocks(this::tag);
         HighlandSteppeData.blocks(this::tag);

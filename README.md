@@ -329,6 +329,12 @@ src/main/java/io/github/reiko45/reikosfarming/
                               (CoatiEntity.java), peccaries that stand together (PeccaryEntity.java), maras and their nursery
                               (MaraEntity.java, MaraDenBlockEntity.java) and giant otters that keep the water safe
                               (GiantOtterEntity.java; client/ForestWildsClient.java has the renderers of both)
+  island/                     the tropical islands (Islands.java, TropicalIslandPiece.java, IslandShape.java), coconut palms
+                              (CoconutPalms.java and its blocks), giant tortoises that grow, sow and carry you
+                              (GiantTortoiseEntity.java), coconut crabs that climb, steal and tidy up
+                              (CoconutCrabEntity.java), blue-footed boobies and their nests (BoobyEntity.java,
+                              BoobyNestBlock.java) and frigatebirds that lead you to land (FrigatebirdEntity.java;
+                              client/IslandClient.java has the renderers)
   nocturnal/                  what's up at night: aardvarks and their burrows and cucumbers (AardvarkEntity.java,
                               AardvarkBurrowBlock.java, CucumberVineBlock.java), pangolins that roll up (PangolinEntity.java),
                               sugar gliders that glide, pollinate and keep watch (SugarGliderEntity.java, GliderWatch.java),
@@ -5604,6 +5610,41 @@ Each lives in its own biomes (`reikosfarming:spawns_coatis`, `spawns_peccaries`,
 - **Giant otters** live in families. Three or more together go for whatever is dangerous in the water (`giantOttersMob`,
   `reikosfarming:giant_otters_mob`). A family that trusts you swims with you, keeps biters off, and shares its catch
   `giantOtterGiftChance` (0.35) of the time.
+
+### Tropical islands: coconut palms, giant tortoises, coconut crabs, boobies and frigatebirds
+
+- **Tropical islands** (`reikosfarming:tropical_island`) lie in the warm and lukewarm oceans (`reikosfarming:has_structure/tropical_island`),
+  about one to every 26 by 26 chunks of open sea: an old lava hill, sand, a mud hole, palms, cactus and flowers, with shallow water all round.
+  The animals below come with the island and don't turn up in any biome, so the beaches are no more crowded than before. Each island
+  has a hoard (`reikosfarming:chests/robber_crab_hoard`) buried in the sand by a palm.
+- **Coconut palms** are five to eight logs tall with fronds that lean out from the top. The coconuts ripen a stage at a time
+  (`coconutGrowthChance`, 0.2 a random tick). Pick the brown ones by hand, or wait till they drop (`coconutsFall`). A coconut planted on
+  sand or earth comes up as a palm. The wandering trader sells them.
+  - A coconut splits into two **Coconut Halves** and leaves **Coir**: three make two Rope, two make String. An eaten half leaves its
+    shell, which burns. The Oil Press gets Cooking Oil out of coconuts, and the trunk saws up into jungle planks.
+- **Giant tortoises** (domed, dark and saddlebacked) get a year older each day (`giantTortoiseYearsPerDay`) and grow for a hundred of them.
+  They eat grass, flowers, fallen fruit and the tops off cactuses (`reikosfarming:giant_tortoise_grazes`, `giant_tortoise_food`); a
+  saddleback reaches a block higher. Every third meal leaves Manure, and `giantTortoiseSeedChance` (0.35) of the time a flower comes up
+  there, or a cactus on sand (`reikosfarming:giant_tortoise_sows`).
+  - Sneak and use an empty hand to scratch its neck: it stretches up and shuts its eyes, and you see how old it is. Fed or scratched three
+    times it trusts you. One of twenty or more carries you, slowly, where it likes, or where you look while you hold its food.
+  - Frightened, it shuts itself up in its shell, and hardly anything gets through. Two males settle who's right by who reaches higher.
+- **Coconut crabs** are up at night. They climb palms, snip off the coconuts and hammer them open. A wild one carries off
+  `reikosfarming:coconut_crab_treasures` lying about (`coconutCrabsTakeThings`). A coconut tames one `coconutCrabTameChance` (0.34) of the
+  time. With a chest or barrel by the spot you set it down at (`reikosfarming:coconut_crab_chests`), it picks up everything lying within
+  `coconutCrabTidyRadius` (12) blocks each night and puts it in.
+  - One may move in by your own palms on a warm shore (`reikosfarming:coconut_crabs_come_in`, `coconutCrabArrivalChance` 0.05).
+- **Blue-footed boobies** have bluer feet the more fish they've had. They drop on fish from ten blocks up, and one that trusts you brings
+  you its catch. He dances for her, and if his feet are blue enough she lays an egg, which hatches with one of them on it
+  (`boobyHatchChance`, 0.15 a random tick). Sneak three times while he dances for you, and he trusts you and may have a present
+  (`boobyPresentChance` 0.5, `reikosfarming:gameplay/booby_present`).
+  - The **Booby Nest** gets a ring of guano with boobies about (`boobyGuanoChance`). Scrape it off with a shovel: **Seabird Guano** works
+    Growth fertilizer into a 5x5 of farmland.
+- **Frigatebirds** chase birds that are carrying fish till they let go (`frigatebirdsRob`, `reikosfarming:frigatebird_victims`). Hold up a
+  fish under the open sky and one takes it out of your hand, and trusts you. Gulls steal nothing within `frigatebirdGullRadius` (32) blocks
+  of it, and what a gull has got away with it brings back.
+  - Fed out on a warm sea it leads you to the nearest island (`frigatebirdsLeadToIslands`), and by day one may come over by itself
+    (`frigatebirdVisitChance`, 0.25 a minute; `reikosfarming:frigatebirds_visit`).
 
 ### Kangaroos
 

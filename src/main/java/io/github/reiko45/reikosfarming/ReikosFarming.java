@@ -136,6 +136,7 @@ public final class ReikosFarming {
             SoilFertilizerItem.registerDispenserBehavior(io.github.reiko45.reikosfarming.plains.Plains.TERMITE_SOIL.get());
             SoilFertilizerItem.registerDispenserBehavior(io.github.reiko45.reikosfarming.forest.ForestGrazers.DARK_EARTH.get());
             SoilFertilizerItem.registerDispenserBehavior(io.github.reiko45.reikosfarming.crawly.Crawlies.FRASS.get());
+            SoilFertilizerItem.registerDispenserBehavior(io.github.reiko45.reikosfarming.island.Islands.SEABIRD_GUANO.get());
             VermicompostItem.registerDispenserBehavior(Soils.VERMICOMPOST.get());
             io.github.reiko45.reikosfarming.soil.SoilAmendmentItem.registerDispenserBehavior(
                     io.github.reiko45.reikosfarming.soil.SoilAcidity.GARDEN_LIME.get());

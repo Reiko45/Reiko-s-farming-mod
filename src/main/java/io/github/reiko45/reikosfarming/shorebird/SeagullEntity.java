@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.shorebird;
 
+import io.github.reiko45.reikosfarming.island.Islands;
 import io.github.reiko45.reikosfarming.shellfish.Shellfish;
 import io.github.reiko45.reikosfarming.shore.Shores;
 import java.util.EnumSet;
@@ -196,7 +197,8 @@ public class SeagullEntity extends ShoreBird {
                 || level() instanceof ServerLevel level && Shorebirds.isKiteNear(level, player.blockPosition())) {
             return null;
         }
-        return isTempting(player.getMainHandItem()) ? InteractionHand.MAIN_HAND : isTempting(player.getOffhandItem()) ? InteractionHand.OFF_HAND : null;
+        InteractionHand hand = isTempting(player.getMainHandItem()) ? InteractionHand.MAIN_HAND : isTempting(player.getOffhandItem()) ? InteractionHand.OFF_HAND : null;
+        return hand == null || Islands.keepsGullsOff(level(), player.blockPosition()) ? null : hand;
     }
 
     /** It takes one piece of what {@code player} has in {@code hand}, laughs about it, and makes off. */

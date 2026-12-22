@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_coir": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:coir"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:rope_from_coir"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_coir"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:rope_from_coir"
+    ]
+  }
+}

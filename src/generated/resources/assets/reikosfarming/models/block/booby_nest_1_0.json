@@ -1,0 +1,179 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "up": {
+          "texture": "#ground"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        0.35,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#guano",
+          "uv": [
+            2.0,
+            6.2,
+            3.8,
+            9.6
+          ]
+        },
+        "east": {
+          "texture": "#guano",
+          "uv": [
+            6.2,
+            15.15,
+            9.6,
+            15.7
+          ]
+        },
+        "north": {
+          "texture": "#guano",
+          "uv": [
+            2.0,
+            15.15,
+            3.8,
+            15.7
+          ]
+        },
+        "south": {
+          "texture": "#guano"
+        },
+        "up": {
+          "texture": "#guano"
+        },
+        "west": {
+          "texture": "#guano"
+        }
+      },
+      "from": [
+        2,
+        0.3,
+        6.2
+      ],
+      "to": [
+        3.8,
+        0.85,
+        9.6
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#guano",
+          "uv": [
+            12.6,
+            5.0,
+            14.200001,
+            8.8
+          ]
+        },
+        "east": {
+          "texture": "#guano",
+          "uv": [
+            5.0,
+            14.95,
+            8.8,
+            15.7
+          ]
+        },
+        "north": {
+          "texture": "#guano",
+          "uv": [
+            12.6,
+            14.95,
+            14.200001,
+            15.7
+          ]
+        },
+        "south": {
+          "texture": "#guano"
+        },
+        "up": {
+          "texture": "#guano"
+        },
+        "west": {
+          "texture": "#guano"
+        }
+      },
+      "from": [
+        12.6,
+        0.3,
+        5
+      ],
+      "to": [
+        14.200001,
+        1.0500001,
+        8.8
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#guano",
+          "uv": [
+            5.6,
+            12.8,
+            9.6,
+            14.400001
+          ]
+        },
+        "east": {
+          "texture": "#guano",
+          "uv": [
+            12.8,
+            14.75,
+            14.400001,
+            15.7
+          ]
+        },
+        "north": {
+          "texture": "#guano",
+          "uv": [
+            5.6,
+            14.75,
+            9.6,
+            15.7
+          ]
+        },
+        "south": {
+          "texture": "#guano"
+        },
+        "up": {
+          "texture": "#guano"
+        },
+        "west": {
+          "texture": "#guano"
+        }
+      },
+      "from": [
+        5.6,
+        0.3,
+        12.8
+      ],
+      "to": [
+        9.6,
+        1.25,
+        14.400001
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "egg": "reikosfarming:block/booby_nest_egg",
+    "ground": "reikosfarming:block/booby_nest_1",
+    "guano": "reikosfarming:block/booby_nest_guano",
+    "particle": "reikosfarming:block/booby_nest_0"
+  }
+}

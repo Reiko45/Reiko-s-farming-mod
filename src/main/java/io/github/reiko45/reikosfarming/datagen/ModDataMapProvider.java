@@ -212,12 +212,21 @@ public final class ModDataMapProvider extends DataMapProvider {
         // Manure always composts, like a cake. In a Turning Bin it heats the batch too.
         compostables.add(Composting.MANURE, new Compostable(1.0F), false);
         compostables.add(io.github.reiko45.reikosfarming.guineapig.GuineaPigs.MANURE, new Compostable(1.0F), false);
+        // Seabird guano nearly always, and all of a palm but its trunk.
+        compostables.add(io.github.reiko45.reikosfarming.island.Islands.SEABIRD_GUANO, new Compostable(0.85F), false);
+        compostables.add(io.github.reiko45.reikosfarming.island.CoconutPalms.COCONUT, new Compostable(0.65F), false);
+        compostables.add(io.github.reiko45.reikosfarming.island.CoconutPalms.COCONUT_HALF, new Compostable(0.5F), false);
+        compostables.add(io.github.reiko45.reikosfarming.island.CoconutPalms.COIR, new Compostable(0.5F), false);
+        compostables.add(io.github.reiko45.reikosfarming.island.CoconutPalms.FROND_ITEM, new Compostable(0.3F), false);
 
         // Pressed oil burns like lamp oil: a bottle smelts four items, half a coal's worth.
         var fuels = builder(NeoForgeDataMaps.FURNACE_FUELS);
         fuels.add(OilPressing.COOKING_OIL, new FurnaceFuel(800), false);
         fuels.add(OilPressing.OLIVE_OIL, new FurnaceFuel(800), false);
         fuels.add(Sunflowers.SUNFLOWER_OIL, new FurnaceFuel(800), false);
+        // A coconut's shell burns nearly as well as charcoal, and its husk like wool.
+        fuels.add(io.github.reiko45.reikosfarming.island.CoconutPalms.COCONUT_SHELL, new FurnaceFuel(800), false);
+        fuels.add(io.github.reiko45.reikosfarming.island.CoconutPalms.COIR, new FurnaceFuel(100), false);
         // Bamboo burns like bamboo: a pole is a cane and a half, the fence and gate burn like wooden ones.
         fuels.add(io.github.reiko45.reikosfarming.bamboo.BambooGrove.BAMBOO_POLE, new FurnaceFuel(75), false);
         fuels.add(io.github.reiko45.reikosfarming.bamboo.BambooGrove.GARDEN_STAKE_ITEM, new FurnaceFuel(25), false);
@@ -533,6 +542,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         GameFishData.marketValues(item);
         WoodPetData.market(item);
         ForestWildsData.market(item);
+        IslandData.market(item);
         RainforestData.market(item);
         NightForestData.market(item);
         HighlandSteppeData.market(item);

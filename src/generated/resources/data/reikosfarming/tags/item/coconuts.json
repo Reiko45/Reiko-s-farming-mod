@@ -1,0 +1,11 @@
+{
+  "values": [
+    "reikosfarming:coconut",
+    "#c:crops/coconut",
+    "#c:fruits/coconut",
+    {
+      "id": "pamhc2trees:coconutitem",
+      "required": false
+    }
+  ]
+}

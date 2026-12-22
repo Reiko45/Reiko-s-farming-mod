@@ -4644,5 +4644,74 @@
       "reikosfarming:entity/giant_otter/scream1",
       "reikosfarming:entity/giant_otter/scream2"
     ]
+  },
+  "entity.giant_tortoise.groan": {
+    "subtitle": "subtitles.reikosfarming.entity.giant_tortoise.groan",
+    "sounds": [
+      "reikosfarming:entity/giant_tortoise/groan1",
+      "reikosfarming:entity/giant_tortoise/groan2",
+      "reikosfarming:entity/giant_tortoise/groan3"
+    ]
+  },
+  "entity.giant_tortoise.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.giant_tortoise.hiss",
+    "sounds": [
+      "reikosfarming:entity/giant_tortoise/hiss1",
+      "reikosfarming:entity/giant_tortoise/hiss2"
+    ]
+  },
+  "entity.coconut_crab.click": {
+    "subtitle": "subtitles.reikosfarming.entity.coconut_crab.click",
+    "sounds": [
+      "reikosfarming:entity/coconut_crab/click1",
+      "reikosfarming:entity/coconut_crab/click2",
+      "reikosfarming:entity/coconut_crab/click3"
+    ]
+  },
+  "entity.coconut_crab.crack": {
+    "subtitle": "subtitles.reikosfarming.entity.coconut_crab.crack",
+    "sounds": [
+      "reikosfarming:entity/coconut_crab/crack1",
+      "reikosfarming:entity/coconut_crab/crack2",
+      "reikosfarming:entity/coconut_crab/crack3"
+    ]
+  },
+  "entity.coconut_crab.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.coconut_crab.hurt",
+    "sounds": [
+      "reikosfarming:entity/coconut_crab/hurt1",
+      "reikosfarming:entity/coconut_crab/hurt2"
+    ]
+  },
+  "entity.booby.whistle": {
+    "subtitle": "subtitles.reikosfarming.entity.booby.whistle",
+    "sounds": [
+      "reikosfarming:entity/booby/whistle1",
+      "reikosfarming:entity/booby/whistle2",
+      "reikosfarming:entity/booby/whistle3"
+    ]
+  },
+  "entity.booby.honk": {
+    "subtitle": "subtitles.reikosfarming.entity.booby.honk",
+    "sounds": [
+      "reikosfarming:entity/booby/honk1",
+      "reikosfarming:entity/booby/honk2",
+      "reikosfarming:entity/booby/honk3"
+    ]
+  },
+  "entity.frigatebird.rattle": {
+    "subtitle": "subtitles.reikosfarming.entity.frigatebird.rattle",
+    "sounds": [
+      "reikosfarming:entity/frigatebird/rattle1",
+      "reikosfarming:entity/frigatebird/rattle2",
+      "reikosfarming:entity/frigatebird/rattle3"
+    ]
+  },
+  "entity.frigatebird.drum": {
+    "subtitle": "subtitles.reikosfarming.entity.frigatebird.drum",
+    "sounds": [
+      "reikosfarming:entity/frigatebird/drum1",
+      "reikosfarming:entity/frigatebird/drum2"
+    ]
   }
 }

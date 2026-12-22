@@ -1,0 +1,19 @@
+{
+  "values": [
+    "#c:ingots",
+    "#c:nuggets",
+    "#c:gems",
+    "#c:tools",
+    "#c:music_discs",
+    "minecraft:clock",
+    "minecraft:compass",
+    "minecraft:recovery_compass",
+    "minecraft:spyglass",
+    "minecraft:glass_bottle",
+    "minecraft:lantern",
+    "minecraft:bell",
+    "minecraft:golden_apple",
+    "minecraft:golden_carrot",
+    "reikosfarming:pearl"
+  ]
+}
