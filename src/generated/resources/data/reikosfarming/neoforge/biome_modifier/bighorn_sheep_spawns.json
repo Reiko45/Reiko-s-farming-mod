@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_bighorn_sheep",
+  "spawners": {
+    "type": "reikosfarming:bighorn_sheep",
+    "maxCount": 5,
+    "minCount": 3,
+    "weight": 5
+  }
+}

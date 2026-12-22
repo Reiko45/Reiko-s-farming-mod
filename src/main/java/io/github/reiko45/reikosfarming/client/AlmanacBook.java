@@ -490,6 +490,13 @@ public final class AlmanacBook {
         // Bears right after wild boar, the other big raiders from the woods, and coyotes and bobcats after them.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.wild_boar")) + 1, Component.translatable(KEY + "tools.bears"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bears")) + 1, Component.translatable(KEY + "tools.predators"));
+        // The animals of the mountains, then the desert's, right after coyotes and bobcats: the rest of the wild country.
+        String before = "predators";
+        for (String animal : List.of("bighorn_sheep", "mountain_goats", "marmots", "snow_leopards", "meerkats", "roadrunners", "tortoises",
+                "rattlesnakes")) {
+            tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));
+            before = animal;
+        }
         // Raccoons, skunks and opossums right after hedgehogs, the other night wanderers about the garden.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgehogs")) + 1, Component.translatable(KEY + "tools.night_critters"));
         // Squirrels, beavers and otters right after hedgehogs: the other wild neighbours you put up a home for.

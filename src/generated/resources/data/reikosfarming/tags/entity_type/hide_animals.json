@@ -22,6 +22,8 @@
     "reikosfarming:mule_deer",
     "reikosfarming:pronghorn",
     "reikosfarming:black_bear",
-    "reikosfarming:grizzly_bear"
+    "reikosfarming:grizzly_bear",
+    "reikosfarming:bighorn_sheep",
+    "reikosfarming:mountain_goat"
   ]
 }

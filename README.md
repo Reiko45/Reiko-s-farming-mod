@@ -282,6 +282,14 @@ src/main/java/io/github/reiko45/reikosfarming/
   reptile/                    lizards that eat crop pests (LizardEntity.java) and garden snakes that keep mice off
                               (GardenSnakeEntity.java), the Rock Pile they bask on and live in (RockPileBlockEntity.java)
                               and the Shed Snakeskin (client/LizardModel.java, GardenSnakeModel.java)
+  crag/                       bighorn sheep whose rams crack horns (BighornEntity.java, RamBoutGoal.java), mountain goats
+                              that rub their wool off on the bushes (MountainGoatEntity.java), both springing up ledges
+                              (LedgeLeapGoal.java, Leaps.java), marmots that whistle and tell the weather
+                              (MarmotEntity.java), snow leopards (SnowLeopardEntity.java) and the Shepherd's Horn
+  desert/                     meerkats that keep watch, dig things up and mob snakes (MeerkatEntity.java), roadrunners that
+                              race and bring presents (RoadrunnerEntity.java), tortoises (TortoiseEntity.java), and
+                              rattlesnakes (RattlesnakeEntity.java) with the Snake Rattle, venom and Antivenom
+                              (client/HighAndDryRenderer.java draws both packages' animals; their models are beside it)
   shore/                      the water's edge: ShoreAnimal.java (swimming, breath, fish; seals and penguins share it) and Shores.java
   heron/                      herons that wade, spear fish, fly off and visit fish ponds (HeronEntity.java), and the Heron Decoy
   kingfisher/                 kingfishers that dive from a Kingfisher Perch (KingfisherEntity.java) and hurry a bobber's bites
@@ -4320,6 +4328,103 @@ The cold-blooded help: they want the sun first, and then they go to work.
   leaves a Penguin Guano in it with `penguinGuanoChance` (0.75), up to 4: take it with an empty hand, or with a hopper.
 - **Penguin Guano** works like Quality Fertilizer on a 3×3 of farmland (dispensers and the Rotary Tiller spread it too), and
   composts.
+
+### Bighorn sheep, mountain goats and the Shepherd's Horn
+
+Up where the grass gives out, and no ledge is too high.
+
+- **Bighorn sheep** live on the windswept hills, stony peaks and in the badlands
+  (`reikosfarming:spawns_bighorn_sheep`), three to five together, brown, tan or dark; rams have great curled
+  horns, ewes short spikes. **Mountain goats** live on the snowy slopes and the peaks
+  (`reikosfarming:spawns_mountain_goats`), white and shaggy, and powder snow doesn't freeze them.
+- **They're wary, and they leap.** A wild one keeps 9 blocks from you (half that if you crouch), and a wolf,
+  coyote, bobcat, bear or snow leopard (`reikosfarming:mountain_animal_threats`) sends the whole herd bolting
+  for the highest ground about. They spring up ledges two and three blocks high and up to four off
+  (`mountainAnimalsLeap`), and step down eight; but never over a fence, a wall or a gate.
+- **Winning one over.** Hold out food (`reikosfarming:bighorn_sheep_food`: wheat, grass, ferns;
+  `reikosfarming:mountain_goat_food`: wheat, ferns, moss, leaves) and it lets you come near. Each mouthful wins
+  it over `mountainTameChance` (0.33) of the time. From then on it's farm stock like a deer: fed at troughs,
+  herded by the Farm Dog, cared for, grazing paddocks, leaving Manure, and it breeds.
+- **Rams clash.** Two grown rams near one another settle it once a day at most (`bighornRamsClash`): they draw
+  apart, glare, rear up and charge, two to four times. It does them no harm, but `bighornHornChance` (0.35) of
+  the time a clash knocks the tip off a horn, a **Bighorn Horn**. It grows back in three days.
+- **Shepherd's Horn** (a copper ingot beside a Bighorn Horn, leather under it): blow it and the grazing stock within
+  `shepherdsHornRadius` (32) blocks (`reikosfarming:answers_shepherds_horn`: sheep, cattle, yaks, bison,
+  buffalo, oxen, musk oxen, reindeer, alpacas, mini cows and goats, and any bighorn or mountain goat that trusts you)
+  comes to you and keeps with you for half a minute. (Vanilla goats think for themselves, and won't.)
+- **Mountain Goat Wool.** When its winter coat is ready to come away (`mountainGoatWoolTime`, 18000 ticks;
+  twice as fast on a day it has been to a Salt Lick) a mountain goat rubs against a tree, bush or fence
+  (`reikosfarming:mountain_goats_rub_on`) and leaves a tuft or two there. One that trusts you can be brushed with a
+  Grooming Brush instead. A tuft spins into two **Mountain Goat Yarn** (very warm, and knits last three times
+  as long); two weave into Woolen Cloth, four make white wool.
+- They drop leather (a Raw Hide with the Tanning Rack's rules) and one or two mutton.
+
+### Marmots and snow leopards
+
+The mountain's watchman, and what it watches for.
+
+- **Marmots** live in meadows, cherry groves, windswept hills and stony peaks (`reikosfarming:spawns_marmots`):
+  yellow-bellied, hoary or chocolate brown. A family of up to five lives in a **Marmot Burrow** (a flower
+  between two cobblestones over three dirt), which one with no home within 24 blocks digs for itself
+  (`marmotsDig`). By day they graze, sunbathe and box, and one stands sentry on the burrow.
+- **The whistle.** The sentry sees danger 15 blocks off (`reikosfarming:marmot_threats`: eagles, hawks, wolves,
+  foxes, cats, dogs, bears and the rest, and monsters) and whistles: the marmots dive down their holes, bighorn sheep
+  and mountain goats in earshot bolt, and a snow leopard that's been given away gives up for the night.
+- **The forecast.** Marmots go in half a minute before it rains. Right-click a burrow they live in and they
+  tell you: rain any minute, rain before nightfall, rain tonight, or fair till tomorrow.
+- **Snow leopards** live alone in the groves, snowy slopes and frozen and jagged peaks
+  (`reikosfarming:spawns_snow_leopards`), and are rare. They hunt at night like a bobcat, and leap a fence
+  one block high as easily; but it's bighorns, mountain goats, marmots, deer, sheep and goats they're after
+  (`reikosfarming:snow_leopard_prey`), and once they've crept near enough they spring up to 7 blocks. One kill
+  lasts `snowLeopardHuntDays` (3) days. Guard llamas and donkeys, the Farm Dog, geese, guinea fowl, Bear Spray and a
+  Snake Rattle all see one off; `predatorsHunt` and `predatorsSpareNamed` go for them too. They never harm people, can't be
+  tamed, and drop nothing.
+- Marmots breed on flowers and carrots (`reikosfarming:marmot_food`), which also win the family's trust for a day,
+  and go in a Wicker Carrier. An empty burrow near you, where they'd live wild, draws a pair in by day
+  (`burrowArrivalChance`, 0.1 a minute), and a pair that slept in one may have young in the morning
+  (`marmotPupChance`, 0.15).
+
+### Meerkats, roadrunners and tortoises
+
+Good company in a dry place.
+
+- **Meerkats** live in the desert and on the savanna (`reikosfarming:spawns_meerkats`), tan, grey or red, up to six
+  in a **Meerkat Burrow** (a worm, spider eye, egg or melon slice between two sand over three sandstone). It works as a
+  Marmot Burrow does (`meerkatsDig`, `meerkatPupChance`, `burrowArrivalChance`). Of a morning they stand in a
+  row and sun themselves; one always keeps watch, and barks (`reikosfarming:meerkat_threats`).
+- They dig for grubs in sand, dirt and gravel (`reikosfarming:meerkat_diggable`; the ground isn't harmed), and
+  `meerkatFindChance` (0.3) of the time something else turns up: flint, bones, clay, seeds, gold nuggets, now and then
+  a pottery sherd or an emerald (loot table `reikosfarming:gameplay/meerkat_digging`).
+- One by itself hides from a rattlesnake. Two or more grown ones gang up on it, or on a silverfish, endermite or cave spider
+  (`reikosfarming:meerkats_mob`) and nip it till it's gone. Venom does nothing to them.
+- **Roadrunners** live in the desert and the badlands (`reikosfarming:spawns_roadrunners`). One races anybody who
+  sprints, rides or drives by. It hunts rattlesnakes, mice, silverfish and endermites
+  (`reikosfarming:roadrunner_prey`), and runs from coyotes and other hunters. Feed one raw chicken, rabbit or beef, a worm
+  or a spider eye and for a day it brings you presents (`roadrunnerGiftChance`, 0.5 every two minutes it's
+  near you; loot table `reikosfarming:gameplay/roadrunner_gift`).
+- **Tortoises** live in the desert and on the savanna (`reikosfarming:spawns_tortoises`): desert tortoises, big sandy
+  sulcatas and a few star tortoises. Frightened or hit, one shuts itself in its shell for six seconds, where only a fifth
+  of a blow gets through and nothing pushes it about. It crops grass, ferns, dandelions and dead bushes
+  (`reikosfarming:tortoise_grazes`, mobGriefing) and never a crop, and leaves a Manure every `tortoiseDroppingMeals`
+  (3) meals. A young one sheds a Turtle Scute when it's grown.
+- All three breed on what they eat, go in a Wicker Carrier, and drop nothing.
+
+### Rattlesnakes, the Snake Rattle and Antivenom
+
+It would much rather be left alone, and it says so.
+
+- Rattlesnakes live in the desert and the badlands (`reikosfarming:spawns_rattlesnakes`): diamondbacks, red ones
+  and sidewinders. Within 4.5 blocks of you one coils up and rattles. Back off or crouch and that's all. Stay
+  within 2.5 blocks for `rattlesnakeWarningTime` (50 ticks), or hit it, and it strikes: one heart, and six seconds of
+  poison. `rattlesnakesStrike` off and it only rattles.
+- It swallows mice, one every quarter of a day. Roadrunners hunt it, and meerkats drive it off.
+- **Snake Venom:** crouch and use a glass bottle on a calm one. It has more in a quarter of a day, and till then
+  its bite has no poison in it.
+- **Antivenom** (Snake Venom and a honey bottle; the honey's bottle comes back): ends poison at once and lets
+  none take hold for five minutes, whoever's it is. Use it on an animal to dose that instead.
+- **Snake Rattle:** half the snakes that die leave one, and roadrunners bring them. Shake it (64 times) and the wild
+  raiders within 10 blocks (`reikosfarming:snake_rattle_scares`: whatever Bear Spray repels, and rabbits) leave
+  what they're at and run.
 
 ### Crossbreeding and hybrid crops
 

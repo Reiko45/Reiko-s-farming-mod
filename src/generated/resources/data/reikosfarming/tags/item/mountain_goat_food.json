@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:wheat",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "minecraft:moss_block",
+    "minecraft:moss_carpet",
+    "#minecraft:leaves"
+  ]
+}

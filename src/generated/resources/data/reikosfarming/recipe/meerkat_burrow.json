@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "reikosfarming:meerkat_food"
+    },
+    "R": {
+      "tag": "c:sandstone/blocks"
+    },
+    "S": {
+      "tag": "c:sands"
+    }
+  },
+  "pattern": [
+    "SFS",
+    "RRR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:meerkat_burrow"
+  }
+}

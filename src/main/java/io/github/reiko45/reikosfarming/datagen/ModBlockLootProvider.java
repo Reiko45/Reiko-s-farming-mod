@@ -443,6 +443,9 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.reptile.Reptiles.SNAKESKIN.get());
         dropSelf(io.github.reiko45.reikosfarming.beaver.Beavers.DAM.get());
         dropSelf(io.github.reiko45.reikosfarming.otter.Otters.HOLT.get());
+        // Marmot and Meerkat Burrows (the family gets out).
+        dropSelf(io.github.reiko45.reikosfarming.crag.CragAnimals.MARMOT_BURROW.get());
+        dropSelf(io.github.reiko45.reikosfarming.desert.DesertAnimals.MEERKAT_BURROW.get());
         // The Heron Decoy, Kingfisher Perch, Seal Raft and Penguin Nest Box drop themselves (the box spills its guano).
         dropSelf(io.github.reiko45.reikosfarming.heron.Herons.DECOY.get());
         dropSelf(io.github.reiko45.reikosfarming.kingfisher.Kingfishers.PERCH.get());

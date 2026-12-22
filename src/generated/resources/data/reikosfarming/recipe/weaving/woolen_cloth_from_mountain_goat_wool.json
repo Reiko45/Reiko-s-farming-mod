@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:weaving",
+  "count": 2,
+  "ingredient": {
+    "item": "reikosfarming:mountain_goat_wool"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:woolen_cloth"
+  }
+}

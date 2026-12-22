@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_meerkats",
+  "spawners": {
+    "type": "reikosfarming:meerkat",
+    "maxCount": 6,
+    "minCount": 3,
+    "weight": 3
+  }
+}
