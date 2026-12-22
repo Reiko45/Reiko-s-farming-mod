@@ -471,6 +471,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 var placed = context.lookup(Registries.PLACED_FEATURE);
                 SafariData.biomeModifiers(context, biomes, placed);
                 WetlandCaveData.biomeModifiers(context, biomes, placed);
+                ShowyCleanupData.biomeModifiers(context, biomes);
                 RainforestData.biomeModifiers(context, biomes, placed);
                 PlainsData.biomeModifiers(context, biomes, placed);
                 context.register(FARM_DOG_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(

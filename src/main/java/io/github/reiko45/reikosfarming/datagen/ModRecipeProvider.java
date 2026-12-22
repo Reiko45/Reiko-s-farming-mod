@@ -265,6 +265,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         MountainDesertData.recipes(output);
         SeaLifeData.recipes(output);
         WetlandCaveData.recipes(output);
+        ShowyCleanupData.recipes(output);
         WildBirdData.recipes(output);
         JungleHunterData.recipes(output);
         AustralianBugData.recipes(output);

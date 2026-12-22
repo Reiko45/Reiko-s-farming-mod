@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=east,meat=0": {
+      "model": "reikosfarming:block/carrion_slab",
+      "y": 90
+    },
+    "facing=east,meat=1": {
+      "model": "reikosfarming:block/carrion_slab_1",
+      "y": 90
+    },
+    "facing=east,meat=2": {
+      "model": "reikosfarming:block/carrion_slab_2",
+      "y": 90
+    },
+    "facing=east,meat=3": {
+      "model": "reikosfarming:block/carrion_slab_3",
+      "y": 90
+    },
+    "facing=east,meat=4": {
+      "model": "reikosfarming:block/carrion_slab_4",
+      "y": 90
+    },
+    "facing=north,meat=0": {
+      "model": "reikosfarming:block/carrion_slab"
+    },
+    "facing=north,meat=1": {
+      "model": "reikosfarming:block/carrion_slab_1"
+    },
+    "facing=north,meat=2": {
+      "model": "reikosfarming:block/carrion_slab_2"
+    },
+    "facing=north,meat=3": {
+      "model": "reikosfarming:block/carrion_slab_3"
+    },
+    "facing=north,meat=4": {
+      "model": "reikosfarming:block/carrion_slab_4"
+    },
+    "facing=south,meat=0": {
+      "model": "reikosfarming:block/carrion_slab",
+      "y": 180
+    },
+    "facing=south,meat=1": {
+      "model": "reikosfarming:block/carrion_slab_1",
+      "y": 180
+    },
+    "facing=south,meat=2": {
+      "model": "reikosfarming:block/carrion_slab_2",
+      "y": 180
+    },
+    "facing=south,meat=3": {
+      "model": "reikosfarming:block/carrion_slab_3",
+      "y": 180
+    },
+    "facing=south,meat=4": {
+      "model": "reikosfarming:block/carrion_slab_4",
+      "y": 180
+    },
+    "facing=west,meat=0": {
+      "model": "reikosfarming:block/carrion_slab",
+      "y": 270
+    },
+    "facing=west,meat=1": {
+      "model": "reikosfarming:block/carrion_slab_1",
+      "y": 270
+    },
+    "facing=west,meat=2": {
+      "model": "reikosfarming:block/carrion_slab_2",
+      "y": 270
+    },
+    "facing=west,meat=3": {
+      "model": "reikosfarming:block/carrion_slab_3",
+      "y": 270
+    },
+    "facing=west,meat=4": {
+      "model": "reikosfarming:block/carrion_slab_4",
+      "y": 270
+    }
+  }
+}

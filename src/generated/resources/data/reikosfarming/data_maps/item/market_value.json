@@ -375,6 +375,12 @@
     "reikosfarming:lobster_roll": {
       "price": 80
     },
+    "reikosfarming:lyre": {
+      "price": 40
+    },
+    "reikosfarming:lyre_plume": {
+      "price": 14
+    },
     "reikosfarming:military_macaw_feather": {
       "price": 14
     },
@@ -419,6 +425,9 @@
     },
     "reikosfarming:paper_cranes": {
       "price": 10
+    },
+    "reikosfarming:paradise_plume": {
+      "price": 16
     },
     "reikosfarming:pearl": {
       "price": 150
@@ -500,6 +509,9 @@
     },
     "reikosfarming:scent_post": {
       "price": 14
+    },
+    "reikosfarming:secretary_quill": {
+      "price": 6
     },
     "reikosfarming:seven_spot_ladybug": {
       "price": 8

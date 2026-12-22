@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T16:44:46.210382213	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-22T17:24:52.21527253	Tags for minecraft:block mod id reikosfarming
 e2000ce82d52f192a36ba586e92797e592f6f2df data/c/tags/block/fence_gates/wooden.json
 c8b63336efbcf747a5bf16e58967b62941d32a9f data/c/tags/block/fences/wooden.json
 73bae42133158f8d9f2238c767eeef34f9fdb39d data/minecraft/tags/block/bee_growables.json
@@ -16,10 +16,10 @@ fa5eb78e58373d2a50001e53fecdaf59aac1c935 data/minecraft/tags/block/fence_gates.j
 4ad20541878d21a731c4e83f12774b81ff962980 data/minecraft/tags/block/leaves.json
 7b68d26951c81040e57755138f72806cfc669de4 data/minecraft/tags/block/logs_that_burn.json
 ec347ec6f78a13cd16ccd35de149feb18a4aba0e data/minecraft/tags/block/maintains_farmland.json
-2c3debc8d5b1ef0f42021b54ec719e241962d1a4 data/minecraft/tags/block/mineable/axe.json
+8cdbeb729b6926843030b65e630dd0daf745571a data/minecraft/tags/block/mineable/axe.json
 1007192b55e3f33b71ff806e6f35494b8054dc5f data/minecraft/tags/block/mineable/hoe.json
-0e1036732dca69914c5fff3de52b03e7f3d05d25 data/minecraft/tags/block/mineable/pickaxe.json
-cdccdbaf4e65d1bdf31515cf5e29d61ded306239 data/minecraft/tags/block/mineable/shovel.json
+2e455f88cead927fd212572f1f48f14f6707cc5a data/minecraft/tags/block/mineable/pickaxe.json
+08d3debb38340fbb9a114e4719cd7997326fc5ff data/minecraft/tags/block/mineable/shovel.json
 9addeefe48840b28d04b561b5d6000961d169d9f data/minecraft/tags/block/overworld_natural_logs.json
 1a5da9bc6d84db0ccd05409e34b6e7ece062459b data/minecraft/tags/block/planks.json
 e5d8840f30974540f41925b6d98f3e9562839ca4 data/minecraft/tags/block/saplings.json
@@ -47,6 +47,7 @@ c9fe7e82dfdc143f46cfa4e82566984d863abd63 data/reikosfarming/tags/block/bear_den_
 dc512e491dc8c3908e5f3d63213ea40554744ebb data/reikosfarming/tags/block/beaver_fellable.json
 71d6f9a665d9909036f2cc4457ced76bf26b6f4d data/reikosfarming/tags/block/beaver_floodable.json
 70160d36a73ba58e7e3c645b6ea6eb94b5aecd5b data/reikosfarming/tags/block/big_reptiles_spawnable_on.json
+2050ffe51d984d98797f92536a5603a1ebf58efa data/reikosfarming/tags/block/bird_perches.json
 e28ed6175dfc518dfdb7ba018deeb1ec56bb39ca data/reikosfarming/tags/block/bison_spawnable_on.json
 339596a787046ed7048fcd3d64ba12874d7d0ded data/reikosfarming/tags/block/brew_kettle_heat_sources.json
 6cef71ec11d6d489b9d863dea37c9bcf61f54cee data/reikosfarming/tags/block/buffalo_wallows.json

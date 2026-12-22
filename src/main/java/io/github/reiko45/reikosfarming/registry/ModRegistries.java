@@ -1385,6 +1385,13 @@ public final class ModRegistries {
         var wetlandCaveGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.wetland.WetlandBirds.GOODS);
         wetlandCaveGoods.addAll(io.github.reiko45.reikosfarming.cave.CaveAnimals.GOODS);
         items.addAll(items.indexOf(shorebirdGoods.get(shorebirdGoods.size() - 1)) + 1, wetlandCaveGoods);
+        // The showy birds and the cleanup crew right after the wetland birds and the cave animals.
+        var showyEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.showybird.ShowyBirds.SPAWN_EGGS);
+        showyEggs.addAll(io.github.reiko45.reikosfarming.cleanup.CleanupCrew.SPAWN_EGGS);
+        items.addAll(items.indexOf(wetlandCaveEggs.get(wetlandCaveEggs.size() - 1)) + 1, showyEggs);
+        var showyGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.showybird.ShowyBirds.GOODS);
+        showyGoods.addAll(io.github.reiko45.reikosfarming.cleanup.CleanupCrew.GOODS);
+        items.addAll(items.indexOf(wetlandCaveGoods.get(wetlandCaveGoods.size() - 1)) + 1, showyGoods);
         // Then the manatees, river dolphins, piranhas, electric eels and sturgeon of the rivers, and what's down in the deep: anglerfish,
         // giant squid, morays and lobsters, with their pots.
         var riverDeepEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.river.RiverLife.SPAWN_EGGS);
@@ -1683,6 +1690,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.cave.CaveAnimals.register(modEventBus);
         io.github.reiko45.reikosfarming.bigreptile.BigReptiles.register(modEventBus);
         io.github.reiko45.reikosfarming.downunder.DownUnder.register(modEventBus);
+        io.github.reiko45.reikosfarming.showybird.ShowyBirds.register(modEventBus);
+        io.github.reiko45.reikosfarming.cleanup.CleanupCrew.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
