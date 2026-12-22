@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=east,suet=0": {
+      "model": "reikosfarming:block/suet_feeder_0",
+      "y": 90
+    },
+    "facing=east,suet=1": {
+      "model": "reikosfarming:block/suet_feeder_1",
+      "y": 90
+    },
+    "facing=east,suet=2": {
+      "model": "reikosfarming:block/suet_feeder_2",
+      "y": 90
+    },
+    "facing=east,suet=3": {
+      "model": "reikosfarming:block/suet_feeder_3",
+      "y": 90
+    },
+    "facing=east,suet=4": {
+      "model": "reikosfarming:block/suet_feeder_4",
+      "y": 90
+    },
+    "facing=north,suet=0": {
+      "model": "reikosfarming:block/suet_feeder_0"
+    },
+    "facing=north,suet=1": {
+      "model": "reikosfarming:block/suet_feeder_1"
+    },
+    "facing=north,suet=2": {
+      "model": "reikosfarming:block/suet_feeder_2"
+    },
+    "facing=north,suet=3": {
+      "model": "reikosfarming:block/suet_feeder_3"
+    },
+    "facing=north,suet=4": {
+      "model": "reikosfarming:block/suet_feeder_4"
+    },
+    "facing=south,suet=0": {
+      "model": "reikosfarming:block/suet_feeder_0",
+      "y": 180
+    },
+    "facing=south,suet=1": {
+      "model": "reikosfarming:block/suet_feeder_1",
+      "y": 180
+    },
+    "facing=south,suet=2": {
+      "model": "reikosfarming:block/suet_feeder_2",
+      "y": 180
+    },
+    "facing=south,suet=3": {
+      "model": "reikosfarming:block/suet_feeder_3",
+      "y": 180
+    },
+    "facing=south,suet=4": {
+      "model": "reikosfarming:block/suet_feeder_4",
+      "y": 180
+    },
+    "facing=west,suet=0": {
+      "model": "reikosfarming:block/suet_feeder_0",
+      "y": 270
+    },
+    "facing=west,suet=1": {
+      "model": "reikosfarming:block/suet_feeder_1",
+      "y": 270
+    },
+    "facing=west,suet=2": {
+      "model": "reikosfarming:block/suet_feeder_2",
+      "y": 270
+    },
+    "facing=west,suet=3": {
+      "model": "reikosfarming:block/suet_feeder_3",
+      "y": 270
+    },
+    "facing=west,suet=4": {
+      "model": "reikosfarming:block/suet_feeder_4",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_kingfishers",
+  "spawners": {
+    "type": "reikosfarming:kingfisher",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 4
+  }
+}

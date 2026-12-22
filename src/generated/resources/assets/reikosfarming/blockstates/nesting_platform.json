@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "brood=chicks,nest=0": {
+      "model": "reikosfarming:block/nesting_platform_chicks"
+    },
+    "brood=chicks,nest=1": {
+      "model": "reikosfarming:block/nesting_platform_chicks"
+    },
+    "brood=chicks,nest=2": {
+      "model": "reikosfarming:block/nesting_platform_chicks"
+    },
+    "brood=chicks,nest=3": {
+      "model": "reikosfarming:block/nesting_platform_chicks"
+    },
+    "brood=eggs,nest=0": {
+      "model": "reikosfarming:block/nesting_platform_eggs"
+    },
+    "brood=eggs,nest=1": {
+      "model": "reikosfarming:block/nesting_platform_eggs"
+    },
+    "brood=eggs,nest=2": {
+      "model": "reikosfarming:block/nesting_platform_eggs"
+    },
+    "brood=eggs,nest=3": {
+      "model": "reikosfarming:block/nesting_platform_eggs"
+    },
+    "brood=none,nest=0": {
+      "model": "reikosfarming:block/nesting_platform_0"
+    },
+    "brood=none,nest=1": {
+      "model": "reikosfarming:block/nesting_platform_1"
+    },
+    "brood=none,nest=2": {
+      "model": "reikosfarming:block/nesting_platform_2"
+    },
+    "brood=none,nest=3": {
+      "model": "reikosfarming:block/nesting_platform_3"
+    }
+  }
+}

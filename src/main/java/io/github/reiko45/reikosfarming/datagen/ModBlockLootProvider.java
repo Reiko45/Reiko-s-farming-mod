@@ -417,6 +417,9 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.boar.WildBoars.TUSK_MOUNT.get());
         dropSelf(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_FEEDER.get());
         dropSelf(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.BASKING_LOG.get());
+        dropSelf(io.github.reiko45.reikosfarming.raptor.Raptors.NESTING_PLATFORM.get());
+        dropSelf(io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.NECTAR_FEEDER.get());
+        dropSelf(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.SUET_FEEDER.get());
         // A turtle nest is only dug-over earth with eggs buried in it: break it and they're lost.
         add(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.NEST.get(), noDrop());
         // A Live Trap drops itself with whatever it caught still in it, to carry off and let go far from the farm; its bait
@@ -438,6 +441,11 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.reptile.Reptiles.SNAKESKIN.get());
         dropSelf(io.github.reiko45.reikosfarming.beaver.Beavers.DAM.get());
         dropSelf(io.github.reiko45.reikosfarming.otter.Otters.HOLT.get());
+        // The Heron Decoy, Kingfisher Perch, Seal Raft and Penguin Nest Box drop themselves (the box spills its guano).
+        dropSelf(io.github.reiko45.reikosfarming.heron.Herons.DECOY.get());
+        dropSelf(io.github.reiko45.reikosfarming.kingfisher.Kingfishers.PERCH.get());
+        dropSelf(io.github.reiko45.reikosfarming.seal.Seals.RAFT.get());
+        dropSelf(io.github.reiko45.reikosfarming.penguin.Penguins.NEST_BOX.get());
         var lodge = io.github.reiko45.reikosfarming.beaver.Beavers.LODGE.get();
         add(lodge, createSinglePropConditionTable(lodge, io.github.reiko45.reikosfarming.beaver.BeaverLodgeBlock.HALF,
                 net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));

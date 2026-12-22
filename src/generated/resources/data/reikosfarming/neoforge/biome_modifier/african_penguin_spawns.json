@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_african_penguins",
+  "spawners": {
+    "type": "reikosfarming:penguin",
+    "maxCount": 5,
+    "minCount": 3,
+    "weight": 2
+  }
+}

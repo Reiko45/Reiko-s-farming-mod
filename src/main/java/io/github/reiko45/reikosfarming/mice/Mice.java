@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.ferret.Ferrets;
 import io.github.reiko45.reikosfarming.owl.BarnOwls;
+import io.github.reiko45.reikosfarming.raptor.Raptors;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.reptile.Reptiles;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -182,8 +183,9 @@ public final class Mice {
 
     /**
      * With {@code chance}, a mouse moves in at the store at {@code store}: if mice are on, it has food a mouse would eat, no
-     * cat keeps watch over it (nor, at night, a barn owl: see {@link BarnOwls}; nor a garden snake in a Rock Pile nearby, or its
-     * shed skin: see {@link Reptiles}) and fewer than {@code miceLimit} mice are
+     * cat keeps watch over it (nor, at night, a barn owl: see {@link BarnOwls}; nor, by day and out in the open, a hawk or an
+     * eagle: see {@link Raptors}; nor a garden snake in a Rock Pile nearby, or its shed skin: see {@link Reptiles}) and fewer than
+     * {@code miceLimit} mice are
      * about. Returns the mouse, or null.
      */
     @Nullable
@@ -192,8 +194,8 @@ public final class Mice {
             return null;
         }
         store = Larders.entrance(level, store);
-        if (isGuarded(level, store) || BarnOwls.watchesOver(level, store) || Reptiles.snakeWatches(level, store)
-                || Reptiles.snakeskinNear(level, store) || miceNear(level, store).size() >= limit()) {
+        if (isGuarded(level, store) || BarnOwls.watchesOver(level, store) || Raptors.watchesOver(level, store)
+                || Reptiles.snakeWatches(level, store) || Reptiles.snakeskinNear(level, store) || miceNear(level, store).size() >= limit()) {
             return null;
         }
         BlockPos spot = findSpot(level, store, random);
@@ -234,7 +236,7 @@ public final class Mice {
 
     /**
      * A note on mice for a store's status: how many are nibbling there, or that a cat keeps them away, or a garden snake (or its
-     * skin), or a barn owl at night. Null when there's none of that to tell (or mice are off).
+     * skin), or a barn owl at night, or a hawk or an eagle by day. Null when there's none of that to tell (or mice are off).
      */
     @Nullable
     public static Component statusNote(Level level, BlockPos pos) {
@@ -257,8 +259,12 @@ public final class Mice {
         if (Reptiles.snakeskinNear(level, pos)) {
             return Component.translatable("mice.reikosfarming.snakeskin").withStyle(ChatFormatting.GREEN);
         }
-        return BarnOwls.livedInBoxNear(level, pos)
-                ? Component.translatable("mice.reikosfarming.owl_watch").withStyle(ChatFormatting.GREEN) : null;
+        boolean owl = BarnOwls.livedInBoxNear(level, pos);
+        if (Raptors.livedInNestOver(level, pos)) {
+            return Component.translatable(owl ? "mice.reikosfarming.owl_and_raptor_watch" : "mice.reikosfarming.raptor_watch")
+                    .withStyle(ChatFormatting.GREEN);
+        }
+        return owl ? Component.translatable("mice.reikosfarming.owl_watch").withStyle(ChatFormatting.GREEN) : null;
     }
 
     /** Called from {@link ModRegistries#register}, so the entries above are added in time. */
