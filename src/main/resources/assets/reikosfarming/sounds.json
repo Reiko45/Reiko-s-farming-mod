@@ -1091,5 +1091,114 @@
     "sounds": [
       "reikosfarming:entity/opossum/death"
     ]
+  },
+  "entity.hawk.scream": {
+    "subtitle": "subtitles.reikosfarming.entity.hawk.scream",
+    "sounds": [
+      "reikosfarming:entity/hawk/scream1",
+      "reikosfarming:entity/hawk/scream2",
+      "reikosfarming:entity/hawk/scream3"
+    ]
+  },
+  "entity.eagle.call": {
+    "subtitle": "subtitles.reikosfarming.entity.eagle.call",
+    "sounds": [
+      "reikosfarming:entity/eagle/call1",
+      "reikosfarming:entity/eagle/call2",
+      "reikosfarming:entity/eagle/call3"
+    ]
+  },
+  "entity.raptor.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.raptor.hurt",
+    "sounds": [
+      "reikosfarming:entity/raptor/hurt1",
+      "reikosfarming:entity/raptor/hurt2"
+    ]
+  },
+  "entity.raptor.death": {
+    "subtitle": "subtitles.reikosfarming.entity.raptor.death",
+    "sounds": [
+      "reikosfarming:entity/raptor/death"
+    ]
+  },
+  "entity.raptor.chick": {
+    "subtitle": "subtitles.reikosfarming.entity.raptor.chick",
+    "sounds": [
+      "reikosfarming:entity/raptor/chick1",
+      "reikosfarming:entity/raptor/chick2"
+    ]
+  },
+  "entity.hummingbird.hum": {
+    "subtitle": "subtitles.reikosfarming.entity.hummingbird.hum",
+    "sounds": [
+      "reikosfarming:entity/hummingbird/hum1",
+      "reikosfarming:entity/hummingbird/hum2",
+      "reikosfarming:entity/hummingbird/hum3"
+    ]
+  },
+  "entity.hummingbird.chirp": {
+    "subtitle": "subtitles.reikosfarming.entity.hummingbird.chirp",
+    "sounds": [
+      "reikosfarming:entity/hummingbird/chirp1",
+      "reikosfarming:entity/hummingbird/chirp2",
+      "reikosfarming:entity/hummingbird/chirp3"
+    ]
+  },
+  "entity.hummingbird.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.hummingbird.hurt",
+    "sounds": [
+      "reikosfarming:entity/hummingbird/hurt1",
+      "reikosfarming:entity/hummingbird/hurt2"
+    ]
+  },
+  "entity.hummingbird.death": {
+    "subtitle": "subtitles.reikosfarming.entity.hummingbird.death",
+    "sounds": [
+      "reikosfarming:entity/hummingbird/death"
+    ]
+  },
+  "entity.woodpecker.drum": {
+    "subtitle": "subtitles.reikosfarming.entity.woodpecker.drum",
+    "sounds": [
+      "reikosfarming:entity/woodpecker/drum1",
+      "reikosfarming:entity/woodpecker/drum2",
+      "reikosfarming:entity/woodpecker/drum3"
+    ]
+  },
+  "entity.woodpecker.tap": {
+    "subtitle": "subtitles.reikosfarming.entity.woodpecker.tap",
+    "sounds": [
+      "reikosfarming:entity/woodpecker/tap1",
+      "reikosfarming:entity/woodpecker/tap2",
+      "reikosfarming:entity/woodpecker/tap3"
+    ]
+  },
+  "entity.woodpecker.call": {
+    "subtitle": "subtitles.reikosfarming.entity.woodpecker.call",
+    "sounds": [
+      "reikosfarming:entity/woodpecker/call1",
+      "reikosfarming:entity/woodpecker/call2",
+      "reikosfarming:entity/woodpecker/call3"
+    ]
+  },
+  "entity.woodpecker.pileated_call": {
+    "subtitle": "subtitles.reikosfarming.entity.woodpecker.pileated_call",
+    "sounds": [
+      "reikosfarming:entity/woodpecker/pileated_call1",
+      "reikosfarming:entity/woodpecker/pileated_call2"
+    ]
+  },
+  "entity.woodpecker.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.woodpecker.hurt",
+    "sounds": [
+      "reikosfarming:entity/woodpecker/hurt1",
+      "reikosfarming:entity/woodpecker/hurt2"
+    ]
+  },
+  "entity.woodpecker.death": {
+    "subtitle": "subtitles.reikosfarming.entity.woodpecker.death",
+    "sounds": [
+      "reikosfarming:entity/woodpecker/death"
+    ]
   }
 }

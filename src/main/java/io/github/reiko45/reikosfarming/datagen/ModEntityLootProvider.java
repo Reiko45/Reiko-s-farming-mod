@@ -288,6 +288,17 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                                     .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F))))));
         }
         add(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.ENTITY.get(), LootTable.lootTable());
+        // A hawk or an eagle leaves one of its own feathers or none, a woodpecker a plain feather or none, a hummingbird nothing.
+        for (var bird : java.util.Map.of(io.github.reiko45.reikosfarming.raptor.Raptors.HAWK, io.github.reiko45.reikosfarming.raptor.Raptors.HAWK_FEATHER,
+                io.github.reiko45.reikosfarming.raptor.Raptors.EAGLE, io.github.reiko45.reikosfarming.raptor.Raptors.EAGLE_FEATHER,
+                io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.ENTITY, net.minecraft.core.registries.BuiltInRegistries.ITEM.wrapAsHolder(Items.FEATHER))
+                .entrySet()) {
+            add(bird.getKey().get(), LootTable.lootTable()
+                    .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                            .add(LootItem.lootTableItem(bird.getValue().value())
+                                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F))))));
+        }
+        add(io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.ENTITY.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.capybara.Capybaras.ENTITY.get(), LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
                         .add(LootItem.lootTableItem(Items.LEATHER)
@@ -426,7 +437,9 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.koi.KoiPonds.KOI.get(),
                 io.github.reiko45.reikosfarming.songbird.Songbirds.ROBIN.get(), io.github.reiko45.reikosfarming.songbird.Songbirds.CARDINAL.get(),
                 io.github.reiko45.reikosfarming.songbird.Songbirds.BLUE_JAY.get(),
-                io.github.reiko45.reikosfarming.pondturtle.PondTurtles.ENTITY.get());
+                io.github.reiko45.reikosfarming.pondturtle.PondTurtles.ENTITY.get(),
+                io.github.reiko45.reikosfarming.raptor.Raptors.HAWK.get(), io.github.reiko45.reikosfarming.raptor.Raptors.EAGLE.get(),
+                io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.ENTITY.get(), io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.ENTITY.get());
     }
 
     /** Up to {@code feathers} feathers, and one {@code meat} (cooked, if it died on fire). */

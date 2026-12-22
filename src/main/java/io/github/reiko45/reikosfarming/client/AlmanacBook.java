@@ -500,6 +500,10 @@ public final class AlmanacBook {
         // ponds, the other pond wildlife.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.barn_swallows")) + 1, Component.translatable(KEY + "tools.songbirds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.frog_ponds")) + 1, Component.translatable(KEY + "tools.pond_turtles"));
+        // Hummingbirds and woodpeckers right after songbirds, the other birds that come to a feeder; hawks and eagles after them.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.songbirds")) + 1, Component.translatable(KEY + "tools.hummingbirds"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hummingbirds")) + 1, Component.translatable(KEY + "tools.woodpeckers"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.woodpeckers")) + 1, Component.translatable(KEY + "tools.raptors"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

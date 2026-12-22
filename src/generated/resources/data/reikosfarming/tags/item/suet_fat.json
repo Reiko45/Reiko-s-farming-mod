@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:beef",
+    "minecraft:mutton",
+    "minecraft:porkchop",
+    "reikosfarming:butter",
+    "reikosfarming:peanut_butter",
+    {
+      "id": "#c:butter",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_eagles",
+  "spawners": {
+    "type": "reikosfarming:eagle",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 1
+  }
+}

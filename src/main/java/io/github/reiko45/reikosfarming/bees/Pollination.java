@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.bees;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.hummingbird.Hummingbirds;
 import io.github.reiko45.reikosfarming.insect.GardenInsects;
 import io.github.reiko45.reikosfarming.wildbee.WildBeePollination;
 import io.github.reiko45.reikosfarming.wildbee.WildBees;
@@ -33,9 +34,10 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
  *
  * <p>Honeybees lose their way under glass: a plant under Greenhouse Glass or in a shut Cold Frame
  * isn't pollinated by them (or by Apiary queens' colonies) unless {@code honeybeesUnderGlass} is on.
- * Bumblebees work there, and butterflies too. Bumblebees and mason bees pollinate as bees do (see
+ * Bumblebees work there, and butterflies and hummingbirds too. Bumblebees and mason bees pollinate as bees do (see
  * {@link WildBeePollination}), and mason bees give orchard blossoms they reach the bigger
- * {@code masonBeeOrchardChance}.
+ * {@code masonBeeOrchardChance}. Hummingbirds living at a Nectar Feeder nearby give trumpet-shaped
+ * blossoms the bigger {@code hummingbirdBlossomChance} (see {@link Hummingbirds}).
  *
  * <p>This comes on top of what vanilla bees already do: a bee carrying nectar sometimes grows a
  * crop it flies over.
@@ -52,13 +54,17 @@ public final class Pollination {
         BlockState state = event.getState();
         double chance = Config.POLLINATION_GROWTH_CHANCE.get();
         boolean orchard = state.is(WildBees.ORCHARD_BLOSSOMS);
-        if (!state.is(BlockTags.BEE_GROWABLES) && !orchard) {
+        if (!state.is(BlockTags.BEE_GROWABLES) && !orchard && !state.is(Hummingbirds.BLOSSOMS)) {
             return;
         }
         // Roll first: looking for bees is only worth it when the roll would grow the plant. Only a
         // queen's colony, or mason bees at an orchard blossom, can make the most of a roll above the
         // plain chance.
         double best = Math.max(chance * BeeQueens.MAX_POLLINATION_BOOST, orchard ? Config.MASON_BEE_ORCHARD_CHANCE.get() : 0.0);
+        boolean trumpets = state.is(Hummingbirds.BLOSSOMS);
+        if (trumpets) {
+            best = Math.max(best, Hummingbirds.blossomChance());
+        }
         double roll = level.getRandom().nextDouble();
         if (best <= 0 || roll >= best) {
             return;
@@ -67,7 +73,8 @@ public final class Pollination {
         boolean grows = roll < chance && isPollinated(level, pos)
                 || roll < chance * BeeQueens.MAX_POLLINATION_BOOST && WildBeePollination.honeybeesWorkAt(level, pos)
                         && roll < BeeQueens.queenPollination(level, pos, chance, Config.POLLINATION_RADIUS.get())
-                || orchard && roll < WildBeePollination.orchardChance(level, pos, state);
+                || orchard && roll < WildBeePollination.orchardChance(level, pos, state)
+                || trumpets && roll < Hummingbirds.blossomChance(level, pos, state);
         if (grows) {
             event.setResult(CropGrowEvent.Pre.Result.GROW);
             level.sendParticles(ParticleTypes.FALLING_NECTAR, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5,
@@ -76,13 +83,17 @@ public final class Pollination {
     }
 
     /**
-     * Whether bees (or butterflies) are near enough to the plant at {@code pos} to pollinate it. Honeybees don't count under
-     * Greenhouse Glass or in a shut Cold Frame (unless {@code honeybeesUnderGlass} is on); bumblebees and butterflies do.
+     * Whether bees (or butterflies, or hummingbirds) are near enough to the plant at {@code pos} to pollinate it. Honeybees don't count under
+     * Greenhouse Glass or in a shut Cold Frame (unless {@code honeybeesUnderGlass} is on); bumblebees, butterflies and hummingbirds do.
      */
     public static boolean isPollinated(ServerLevel level, BlockPos pos) {
         int radius = Config.POLLINATION_RADIUS.get();
         // Butterflies from a flower bed nearby pollinate too, under glass or not.
         if (GardenInsects.butterflyNear(level, pos, radius)) {
+            return true;
+        }
+        // So do hummingbirds, at a flower near it or from a Nectar Feeder nearby, by day.
+        if (Hummingbirds.isPollinated(level, pos, radius)) {
             return true;
         }
         // Bumblebees and mason bees.
