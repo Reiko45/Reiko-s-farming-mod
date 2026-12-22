@@ -90,8 +90,6 @@ public final class DeepSea {
     public static final int DEN_REACH = 8;
     /** How far down the deep starts, in blocks under the surface. */
     public static final int DEEP = 18;
-    /** Giant squid are a rare sight: this many times out of so many, there's just the glow squid there always were. */
-    private static final int RARITY = 4;
     /** Lobsters a fisherman wants for an emerald, and emeralds for a blue one. */
     public static final int LOBSTERS_FOR_EMERALD = 2;
     public static final int BLUE_LOBSTER_PRICE = 9;
@@ -290,9 +288,6 @@ public final class DeepSea {
 
     /** Deep down in the open sea, with room to swim. */
     public static boolean checkDeepSpawnRules(EntityType<? extends SeaAnimal> type, LevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        if (spawnType == MobSpawnType.NATURAL && type == GIANT_SQUID.get() && random.nextInt(RARITY) != 0) {
-            return false;
-        }
         return pos.getY() <= level.getSeaLevel() - DEEP && SeaAnimal.hasRoom(level, pos, 3, 1) && isOpenSea(level, pos);
     }
 

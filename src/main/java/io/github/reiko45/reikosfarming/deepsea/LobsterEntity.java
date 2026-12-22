@@ -69,6 +69,8 @@ public class LobsterEntity extends Animal {
     private static final EntityDataAccessor<Byte> DATA_ACTION = SynchedEntityData.defineId(LobsterEntity.class, EntityDataSerializers.BYTE);
     /** How much faster it sinks in water than a walking mob would. */
     private static final double SINK = 0.02;
+    /** How far over the bottom a wild one may turn up. */
+    private static final int BOTTOM_REACH = 7;
     /** How long she carries her eggs, in ticks. */
     public static final int BROOD_TIME = 6000;
     /** How close anyone can come before it puts its claws up, in blocks. */
@@ -267,11 +269,19 @@ public class LobsterEntity extends Animal {
         }
     }
 
-    /** On the bottom of the sea, a good way down. */
+    /** On the bottom of the sea, a good way down, or not far over it: it sinks the rest of the way. */
     public static boolean checkLobsterSpawnRules(EntityType<LobsterEntity> type, LevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        BlockPos below = pos.below();
-        return pos.getY() <= level.getSeaLevel() - 6 && Shores.isWater(level, pos) && level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)
-                && DeepSea.isOpenSea(level, pos);
+        if (pos.getY() > level.getSeaLevel() - 6 || !DeepSea.isOpenSea(level, pos)) {
+            return false;
+        }
+        BlockPos.MutableBlockPos at = pos.mutable();
+        for (int down = 0; down <= BOTTOM_REACH; down++) {
+            if (!Shores.isWater(level, at)) {
+                return level.getBlockState(at).isFaceSturdy(level, at, Direction.UP);
+            }
+            at.move(Direction.DOWN);
+        }
+        return false;
     }
 
     @Override

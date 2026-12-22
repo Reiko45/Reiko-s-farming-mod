@@ -305,8 +305,9 @@ final class RiverDeepData extends RecipeProvider {
         spawn(context, biomes, RiverLife.PIRANHAS_SPAWN_IN, RiverLife.PIRANHA, 4, 4, 7);
         spawn(context, biomes, RiverLife.ELECTRIC_EELS_SPAWN_IN, RiverLife.ELECTRIC_EEL, 2, 1, 1);
         spawn(context, biomes, RiverLife.STURGEON_SPAWN_IN, RiverLife.STURGEON, 2, 1, 2);
-        spawn(context, biomes, DeepSea.ANGLERFISH_SPAWN_IN, DeepSea.ANGLERFISH, 3, 1, 1);
-        spawn(context, biomes, DeepSea.GIANT_SQUID_SPAWN_IN, DeepSea.GIANT_SQUID, 1, 1, 1);
+        // These two have to share the dark with glow squid and everything that lives in flooded caves.
+        spawn(context, biomes, DeepSea.ANGLERFISH_SPAWN_IN, DeepSea.ANGLERFISH, 10, 1, 1);
+        spawn(context, biomes, DeepSea.GIANT_SQUID_SPAWN_IN, DeepSea.GIANT_SQUID, 2, 1, 1);
         spawn(context, biomes, DeepSea.LOBSTER_WATERS, DeepSea.LOBSTER, 3, 1, 2);
         spawn(context, biomes, DeepSea.MORAYS.biomes(), DeepSea.MORAY, 2, 1, 1);
     }
