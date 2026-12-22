@@ -388,21 +388,23 @@ public final class ShorebirdTests {
         FlamingoEntity first = helper.spawn(Shorebirds.FLAMINGO.get(), new BlockPos(10, 1, 12));
         FlamingoEntity second = helper.spawn(Shorebirds.FLAMINGO.get(), new BlockPos(12, 1, 12));
         helper.assertTrue(first.isHungry() && first.startDance() == 0, "two flamingos aren't enough for a dance");
-        FlamingoEntity[] third = {null};
+        FlamingoEntity[] others = {null, null};
         helper.startSequence()
                 .thenWaitUntil(() -> helper.assertTrue(first.getAction() == FlamingoEntity.Action.FILTERING, "a hungry flamingo sifts the shallows: " + doing(helper, first)))
-                .thenWaitUntil(() -> helper.assertFalse(first.isHungry(), "till it has had enough: " + doing(helper, first)))
+                .thenWaitUntil(() -> helper.assertFalse(first.isHungry() || first.isFlying(), "till it has had enough: " + doing(helper, first)))
                 .thenExecute(() -> {
-                    third[0] = helper.spawn(Shorebirds.FLAMINGO.get(), new BlockPos(14, 1, 12));
+                    second.discard(); // it may be out flying by now
+                    others[0] = helper.spawn(Shorebirds.FLAMINGO.get(), new BlockPos(12, 1, 12));
+                    others[1] = helper.spawn(Shorebirds.FLAMINGO.get(), new BlockPos(14, 1, 12));
                     helper.assertTrue(first.startDance() == FlamingoEntity.DANCERS, "three will do for a dance");
                     helper.assertTrue(first.startDance() == 0, "once it's going no one starts another");
                 })
                 .thenWaitUntil(() -> {
-                    for (FlamingoEntity bird : List.of(first, second, third[0])) {
+                    for (FlamingoEntity bird : List.of(first, others[0], others[1])) {
                         helper.assertTrue(bird.getAction() == FlamingoEntity.Action.DANCING, "they all dance: " + doing(helper, bird));
                     }
                 })
-                .thenWaitUntil(() -> helper.assertTrue(!first.isDancing() && !second.isDancing() && !third[0].isDancing(), "for a while"))
+                .thenWaitUntil(() -> helper.assertTrue(!first.isDancing() && !others[0].isDancing() && !others[1].isDancing(), "for a while"))
                 .thenExecute(() -> {
                     ShoreYard.setTime(level, before);
                     ShoreYard.cleanUp(helper);

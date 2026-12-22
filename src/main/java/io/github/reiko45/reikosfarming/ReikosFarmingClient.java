@@ -79,6 +79,7 @@ import io.github.reiko45.reikosfarming.client.ProofingClient;
 import io.github.reiko45.reikosfarming.client.QualityClient;
 import io.github.reiko45.reikosfarming.client.SeedVaultScreen;
 import io.github.reiko45.reikosfarming.catalog.ClientCatalog;
+import io.github.reiko45.reikosfarming.checklist.ClientAnimalChecklist;
 import io.github.reiko45.reikosfarming.crossbreeding.ClientDiscoveries;
 import io.github.reiko45.reikosfarming.drying.Drying;
 import io.github.reiko45.reikosfarming.smokehouse.Smokehouse;
@@ -372,6 +373,7 @@ public final class ReikosFarmingClient {
         // Forget the last world's discovered crosses when leaving it.
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> ClientDiscoveries.clear());
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> ClientCatalog.clear());
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> ClientAnimalChecklist.clear());
         // A Harvest Sack shows a knot when it's tied shut.
         modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> ItemProperties.register(Textiles.HARVEST_SACK.get(),
                 ReikosFarming.id("tied"), (stack, level, entity, seed) -> HarvestSackItem.isOpen(stack) ? 0.0F : 1.0F)));

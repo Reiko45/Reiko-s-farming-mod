@@ -531,6 +531,20 @@ public final class Config {
                     "are left out.")
             .define("seedCatalog", true);
 
+    public static final ModConfigSpec.BooleanValue ANIMAL_CHECKLIST = BUILDER
+            .comment("Keep an Animal Checklist of the animals each player has found, in the Farmer's Almanac. An animal counts the",
+                    "first time they get a good look at it. Animals in the reikosfarming:animal_checklist_ignored entity type tag",
+                    "are left out.")
+            .define("animalChecklist", true);
+
+    public static final ModConfigSpec.IntValue ANIMAL_CHECKLIST_RANGE = BUILDER
+            .comment("How close you have to be to an animal, in blocks, for seeing it to tick it off the Animal Checklist.")
+            .defineInRange("animalChecklistRange", 16, 1, 64);
+
+    public static final ModConfigSpec.IntValue ANIMAL_CHECKLIST_SPYGLASS_RANGE = BUILDER
+            .comment("The same for an animal you're looking at through a spyglass.")
+            .defineInRange("animalChecklistSpyglassRange", 96, 1, 128);
+
     public static final ModConfigSpec.IntValue CORNUCOPIA_RADIUS = BUILDER
             .comment("How far the Cornucopia reaches from the crop you click: 2 grows a 5x5 square, 3 a 7x7.")
             .defineInRange("cornucopiaRadius", 2, 1, 4);

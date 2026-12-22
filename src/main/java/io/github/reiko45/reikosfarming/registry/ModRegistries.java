@@ -89,6 +89,7 @@ import io.github.reiko45.reikosfarming.block.SeedMakerBlock;
 import io.github.reiko45.reikosfarming.block.SeedMakerBlockEntity;
 import io.github.reiko45.reikosfarming.block.SprinklerBlock;
 import io.github.reiko45.reikosfarming.catalog.SeedCatalog;
+import io.github.reiko45.reikosfarming.checklist.AnimalChecklist;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.crossbreeding.CropSticksBlock;
 import io.github.reiko45.reikosfarming.crossbreeding.CrossbreedingRecipe;
@@ -1513,6 +1514,7 @@ public final class ModRegistries {
         FarmDogs.register(modEventBus);
         FarmSigns.bootstrap();
         SeedCatalog.bootstrap();
+        AnimalChecklist.bootstrap();
         Livestock.register(modEventBus);
         io.github.reiko45.reikosfarming.chute.LoadingChutes.register(modEventBus);
         Drying.register(modEventBus);

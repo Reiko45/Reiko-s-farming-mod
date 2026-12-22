@@ -47,8 +47,9 @@ import net.minecraft.world.level.block.Block;
  * <p>Pages: a title page, the basics, this mod's tools, crossbreeding and the crosses this player
  * has found, shiny mutations and the shiny hybrids this player has seen, the brewing chapter (every
  * drink and how it's made, see {@link BrewingBook}), the baking chapter (every bread, pastry, pie and
- * pizza and how it's made, see {@link BakingBook}), the Seed Catalog of the crops this player has
- * found, a clickable index, then one page for each crop (more if the text runs long).
+ * pizza and how it's made, see {@link BakingBook}), the Animal Checklist of the animals this player has
+ * found (see {@link AnimalChecklistPages}), the Seed Catalog of the crops they have found, a clickable
+ * index, then one page for each crop (more if the text runs long).
  */
 public final class AlmanacBook {
     /** The book screen's text area: 114 pixels wide, 14 lines tall. */
@@ -657,6 +658,10 @@ public final class AlmanacBook {
         List<BakingBook.Section> baking = BakingBook.sections(level);
         int bakingStart = front.size() + 2;
         front.addAll(chapterPages(font, "baking", bakingChapter(baking), bakingStart));
+        // The Animal Checklist right before the Seed Catalog: the animals this player has found, then the crops.
+        int animalsStart = front.size() + 2;
+        List<Component> animalPages = AnimalChecklistPages.pages(font, animalsStart);
+        front.addAll(animalPages);
         Map<Block, List<RecipeHolder<CrossbreedingRecipe>>> crossesByHybrid = new HashMap<>();
         for (RecipeHolder<CrossbreedingRecipe> cross : crosses) {
             crossesByHybrid.computeIfAbsent(cross.value().result(), block -> new ArrayList<>()).add(cross);
@@ -692,6 +697,9 @@ public final class AlmanacBook {
             links.add(Component.translatable(KEY + "catalog.link", catalog.found(found), catalog.size()).withStyle(Style.EMPTY
                     .withColor(ChatFormatting.DARK_BLUE)
                     .withClickEvent(new ClickEvent(ClickEvent.Action.CHANGE_PAGE, String.valueOf(catalogStart)))));
+        }
+        if (!animalPages.isEmpty()) {
+            links.add(AnimalChecklistPages.link(animalsStart));
         }
         if (!brewing.isEmpty()) {
             links.add(Component.translatable(KEY + "brewing.link", BrewingBook.count(brewing)).withStyle(Style.EMPTY

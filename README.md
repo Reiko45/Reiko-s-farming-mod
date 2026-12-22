@@ -78,6 +78,8 @@ src/main/java/io/github/reiko45/reikosfarming/
   feature/Almanac.java        the almanac's list of crops, built from the registries
   client/AlmanacBook.java     lays the almanac out as book pages, with the Seed Catalog's pages
   catalog/                    the Seed Catalog: which crops a player has found, its gifts, the Cornucopia
+  checklist/                  the Animal Checklist: every kind of animal, where it lives, which a player has found
+                              (client/AnimalChecklistPages.java lays out its pages)
   ledger/                     the Farm Ledger: what each player harvested, gathered and bred, day by day
                               (client/LedgerBook.java lays out its pages)
   block/CompostBinBlock.java  the compost bin
@@ -2489,6 +2491,27 @@ it to go to its page.
   `reikosfarming:seed_catalog_ignored` (their seed or their produce).
 - Turn it off with `seedCatalog = false` in `config/reikosfarming-common.toml`;
   `cornucopiaRadius` (2, so 5x5) and `cornucopiaCooldown` (100 ticks) are there too.
+
+#### Animal Checklist
+
+The Almanac's **Animal Checklist** ticks off every kind of animal you have found: vanilla's, this mod's
+and those of any other mod. The title page shows how far along you are ("Animals: 87 of 237"); click it
+to jump to the checklist, then click a kind of country (Savanna, Wetlands, Ocean...) for its animals.
+
+- An animal is **found** the first time you get a good look at it: in front of you, in plain sight and
+  within 16 blocks (behind glass counts). Through a **spyglass** it can be 96 blocks away. A line over the
+  hotbar says when one is added, and finishing a kind of country is told in chat. Each player has their own
+  checklist, kept through death.
+- Point at an animal's name in the book to see **where it lives**: the biomes that spawn it, or for one
+  that isn't found wild, how to get it ("Comes to a Bird Feeder filled with seeds").
+- Nothing is written out by hand: the animals and their biomes are read from the game, so a new animal is
+  on the checklist from the start. An animal at home in five or more kinds of country is under "All Over",
+  and one that no biome spawns is under "On the Farm".
+- For data packs: the entity type tag `reikosfarming:animal_checklist_ignored` leaves an animal out, and
+  `animal_checklist_extra` puts one on that the game doesn't count as an animal. The language key
+  `animal_checklist.reikosfarming.hint.<namespace>.<path>` says where to look for one in place of its biomes.
+- Turn it off with `animalChecklist = false`; `animalChecklistRange` (16) and
+  `animalChecklistSpyglassRange` (96) set how near an animal has to be.
 
 #### Brewing
 

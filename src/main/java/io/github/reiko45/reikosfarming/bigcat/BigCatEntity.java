@@ -327,6 +327,11 @@ public abstract class BigCatEntity extends SafariAnimal {
         return onGround() && !isInWater();
     }
 
+    /** Whether it's happy to go to sleep where it's lying down, or knows of somewhere it would rather be. */
+    protected boolean settlesHere() {
+        return true;
+    }
+
     /** Which of {@code players} has come close enough to wake it, not creeping, or null. */
     @Nullable
     public Player wakerAmong(List<? extends Player> players) {
@@ -841,7 +846,9 @@ public abstract class BigCatEntity extends SafariAnimal {
                 return; // it's on the bank, a step short of its pool
             }
             if (canSleepHere()) {
-                setAsleep(true);
+                if (settlesHere()) {
+                    setAsleep(true);
+                }
                 place = null;
             }
         }

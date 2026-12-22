@@ -92,6 +92,8 @@ public final class KangarooTests {
         ShoreYard.land(helper, Blocks.GRASS_BLOCK);
         KangarooEntity buck = kangaroo(helper, 10, 12, false);
         KangarooEntity doe = kangaroo(helper, 14, 12, true);
+        buck.removeFreeWill(); // or it may be in the middle of a hop
+        doe.removeFreeWill();
         helper.startSequence()
                 .thenExecuteAfter(3, () -> {
                     for (KangarooEntity kangaroo : List.of(buck, doe)) {

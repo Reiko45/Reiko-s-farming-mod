@@ -34,6 +34,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Rabbit;
@@ -257,6 +258,7 @@ public final class BigCatTests {
             helper.setBlock(MIDDLE.above(up), Blocks.OAK_LOG);
         }
         LeopardEntity leopard = helper.spawn(BigCats.LEOPARD.get(), new BlockPos(12, 1, 18));
+        leopard.goalSelector.removeAllGoals(goal -> goal instanceof RandomStrollGoal); // or it may be too far off when it looks for a tree
         helper.startSequence()
                 .thenWaitUntil(() -> helper.assertTrue(leopard.isAsleep() && leopard.isUpATree(),
                         "it should go to sleep up the tree, " + AnimalWatch.whatItIsDoing(helper, leopard)))
