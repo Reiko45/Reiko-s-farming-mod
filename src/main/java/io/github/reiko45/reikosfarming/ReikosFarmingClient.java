@@ -231,6 +231,7 @@ public final class ReikosFarmingClient {
         // Sea otters on their backs, sea lions with a ball on their nose, cuttlefish, sunfish and sea urchins; and clownfish, lionfish,
         // parrotfish (asleep in a bubble) and cleaner shrimp on the reef.
         io.github.reiko45.reikosfarming.client.KelpReefClient.register(modEventBus);
+        io.github.reiko45.reikosfarming.client.WoodPetClient.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
         // The rain sounds quieter from inside a Tractor Cab (it stops at the cab's roof by a mixin).
         NeoForge.EVENT_BUS.addListener(CabWeather::onPlaySound);

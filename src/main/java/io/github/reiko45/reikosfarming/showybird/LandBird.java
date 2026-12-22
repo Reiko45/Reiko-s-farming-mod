@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.showybird;
 
 import io.github.reiko45.reikosfarming.shore.Shores;
 import io.github.reiko45.reikosfarming.shorebird.TrustingBird;
+import io.github.reiko45.reikosfarming.smallpet.Aviaries;
 import java.util.EnumSet;
 import java.util.function.Predicate;
 import javax.annotation.Nullable;
@@ -210,7 +211,7 @@ public abstract class LandBird extends TrustingBird {
     @Nullable
     @Override
     protected Vec3 landingNear(Vec3 centre, double near, double far, Predicate<BlockPos> suits) {
-        Vec3 perch = random.nextFloat() < perchShare() ? findPerch(centre, near, far) : null;
+        Vec3 perch = random.nextFloat() < perchShare() && Aviaries.around(this) == null ? findPerch(centre, near, far) : null;
         return perch != null ? perch : super.landingNear(centre, near, far, suits);
     }
 

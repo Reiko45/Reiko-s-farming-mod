@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "seed=0": {
+      "model": "reikosfarming:block/aviary_feeder"
+    },
+    "seed=1": {
+      "model": "reikosfarming:block/aviary_feeder_1"
+    },
+    "seed=2": {
+      "model": "reikosfarming:block/aviary_feeder_2"
+    }
+  }
+}

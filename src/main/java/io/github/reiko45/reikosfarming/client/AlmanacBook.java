@@ -622,6 +622,14 @@ public final class AlmanacBook {
                 "aardvarks", "pangolins", "weasels", "wolverines", "red_pandas")) {
             tools.add(jungle++, Component.translatable(KEY + "tools." + page));
         }
+        // The woods at home: each beside whoever's most like it. The small pets go right after the guinea pigs.
+        for (List<String> pages : List.of(List.of("fallow_deer", "roe_deer"), List.of("squirrels", "dormice", "pine_martens"), List.of("songbirds", "cuckoos", "nightingales"),
+                List.of("guinea_pigs", "hamsters", "budgies", "canaries", "aviaries"))) {
+            int page = tools.indexOf(Component.translatable(KEY + "tools." + pages.getFirst())) + 1;
+            for (String animal : pages.subList(1, pages.size())) {
+                tools.add(page++, Component.translatable(KEY + "tools." + animal));
+            }
+        }
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

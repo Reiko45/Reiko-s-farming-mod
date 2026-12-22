@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_cuckoos",
+  "spawners": {
+    "type": "reikosfarming:cuckoo",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 3
+  }
+}
