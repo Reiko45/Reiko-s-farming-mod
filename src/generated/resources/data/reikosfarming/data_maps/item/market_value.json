@@ -147,6 +147,9 @@
     "reikosfarming:bat_guano": {
       "price": 4
     },
+    "reikosfarming:beach_ball": {
+      "price": 40
+    },
     "reikosfarming:bear_bell": {
       "price": 30
     },
@@ -179,6 +182,9 @@
     },
     "reikosfarming:bison_wool": {
       "price": 14
+    },
+    "reikosfarming:black_pasta": {
+      "price": 75
     },
     "reikosfarming:blini": {
       "price": 6
@@ -261,6 +267,9 @@
     "reikosfarming:condor_plume": {
       "price": 30
     },
+    "reikosfarming:cooked_lionfish": {
+      "price": 40
+    },
     "reikosfarming:cooked_lobster": {
       "price": 55
     },
@@ -279,11 +288,20 @@
     "reikosfarming:crimson_starfish": {
       "price": 10
     },
+    "reikosfarming:cuckoo_clock": {
+      "price": 40
+    },
+    "reikosfarming:cuckoo_feather": {
+      "price": 4
+    },
     "reikosfarming:curing_rack": {
       "price": 20
     },
     "reikosfarming:curry_powder": {
       "price": 10
+    },
+    "reikosfarming:cuttlebone": {
+      "price": 12
     },
     "reikosfarming:dark_earth": {
       "price": 20
@@ -369,6 +387,9 @@
     "reikosfarming:gold_ringed_dragonfly": {
       "price": 8
     },
+    "reikosfarming:golden_sea_anemone": {
+      "price": 60
+    },
     "reikosfarming:golden_starfish": {
       "price": 10
     },
@@ -377,6 +398,12 @@
     },
     "reikosfarming:green_mantis": {
       "price": 8
+    },
+    "reikosfarming:green_sea_anemone": {
+      "price": 60
+    },
+    "reikosfarming:green_sea_urchin": {
+      "price": 12
     },
     "reikosfarming:green_stick_insect": {
       "price": 40
@@ -423,6 +450,9 @@
     "reikosfarming:leafcutter_queen": {
       "price": 100
     },
+    "reikosfarming:lionfish_spine": {
+      "price": 25
+    },
     "reikosfarming:llama_fiber": {
       "price": 10
     },
@@ -434,6 +464,9 @@
     },
     "reikosfarming:lobster_roll": {
       "price": 80
+    },
+    "reikosfarming:long_spined_sea_urchin": {
+      "price": 12
     },
     "reikosfarming:lyre": {
       "price": 40
@@ -513,6 +546,9 @@
     "reikosfarming:pine_ladybug": {
       "price": 8
     },
+    "reikosfarming:pink_sea_anemone": {
+      "price": 60
+    },
     "reikosfarming:pink_toe_tarantula": {
       "price": 60
     },
@@ -522,11 +558,20 @@
     "reikosfarming:prosciutto": {
       "price": 120
     },
+    "reikosfarming:purple_sea_anemone": {
+      "price": 60
+    },
+    "reikosfarming:purple_sea_urchin": {
+      "price": 12
+    },
     "reikosfarming:purple_starfish": {
       "price": 10
     },
     "reikosfarming:raw_calamari": {
       "price": 10
+    },
+    "reikosfarming:raw_lionfish": {
+      "price": 25
     },
     "reikosfarming:raw_pepperoni": {
       "price": 10
@@ -543,6 +588,9 @@
     "reikosfarming:red_knee_tarantula": {
       "price": 60
     },
+    "reikosfarming:red_sea_urchin": {
+      "price": 12
+    },
     "reikosfarming:reindeer_antler": {
       "price": 25
     },
@@ -557,6 +605,9 @@
     },
     "reikosfarming:roasted_tsamma_seeds": {
       "price": 4
+    },
+    "reikosfarming:roe_antler": {
+      "price": 6
     },
     "reikosfarming:roquefort_wheel": {
       "price": 320
@@ -593,6 +644,9 @@
     },
     "reikosfarming:secretary_quill": {
       "price": 6
+    },
+    "reikosfarming:sepia": {
+      "price": 35
     },
     "reikosfarming:seven_spot_ladybug": {
       "price": 8
@@ -666,6 +720,12 @@
     "reikosfarming:twig_stick_insect": {
       "price": 40
     },
+    "reikosfarming:uni": {
+      "price": 30
+    },
+    "reikosfarming:uni_nigiri": {
+      "price": 28
+    },
     "reikosfarming:vicuna_fiber": {
       "price": 60
     },
@@ -684,8 +744,14 @@
     "reikosfarming:white_mold": {
       "price": 100
     },
+    "reikosfarming:white_sea_anemone": {
+      "price": 60
+    },
     "reikosfarming:whole_camembert": {
       "price": 220
+    },
+    "reikosfarming:wolf_apple": {
+      "price": 6
     },
     "reikosfarming:wombat_cubes": {
       "price": 6

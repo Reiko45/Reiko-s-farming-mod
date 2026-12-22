@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.songbird.SongbirdEntity.Species;
+import io.github.reiko45.reikosfarming.woodland.Birdsong;
 import io.github.reiko45.reikosfarming.yak.Yaks;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
@@ -253,9 +254,9 @@ public final class Songbirds {
         return feederNear(level, pos, feeder -> feeder.visitorCount() > 0);
     }
 
-    /** Whether birds have eaten at a feeder within {@code songbirdRadius} blocks of {@code pos} today: they sing round there. */
+    /** Whether birds have eaten at a feeder within {@code songbirdRadius} blocks of {@code pos} today: they sing round there. (Or some other bird has, see {@link Birdsong}.) */
     public static boolean birdsongNear(Level level, BlockPos pos) {
-        return feederNear(level, pos, feeder -> feeder.visitedToday(level));
+        return Birdsong.heardNear(level, pos) || feederNear(level, pos, feeder -> feeder.visitedToday(level));
     }
 
     /**

@@ -478,6 +478,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.capybaras")) + 1, Component.translatable(KEY + "tools.alligators"));
         // The herding breeds right after the Farm Dog, whose work they do.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_dog")) + 1, Component.translatable(KEY + "tools.herding_dogs"));
+        // The working dogs after them, each with a job of its own.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.herding_dogs")) + 1, List.of(Component.translatable(KEY + "tools.great_pyrenees"),
+                Component.translatable(KEY + "tools.jack_russells"), Component.translatable(KEY + "tools.bloodhounds")));
         // Bat houses right after barn owls, the other night hunters on the farm; barn swallows right after them, their daytime
         // counterparts.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.barn_owls")) + 1, Component.translatable(KEY + "tools.bat_houses"));
@@ -492,6 +495,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bears")) + 1, Component.translatable(KEY + "tools.predators"));
         // The savanna's herds right after coyotes and bobcats, and the big cats that hunt them after them.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.predators")) + 1, Component.translatable(KEY + "tools.savanna_herds"));
+        // The wild dogs between the two.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.predators")) + 1, List.of(Component.translatable(KEY + "tools.jackals"),
+                Component.translatable(KEY + "tools.dholes"), Component.translatable(KEY + "tools.african_wild_dogs"), Component.translatable(KEY + "tools.maned_wolves")));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.savanna_herds")) + 1, Component.translatable(KEY + "tools.watering_holes"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.watering_holes")) + 1, Component.translatable(KEY + "tools.big_cats"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.big_cats")) + 1, Component.translatable(KEY + "tools.scent_post"));
@@ -592,6 +598,12 @@ public final class AlmanacBook {
             tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));
             before = animal;
         }
+        // The kelp coast, and then the coral reef, between those and the tide pools.
+        before = "hermit_crabs";
+        for (String animal : List.of("sea_otters", "sea_urchins", "sea_lions", "cuttlefish", "sunfish", "clownfish", "lionfish", "parrotfish", "cleaner_shrimp")) {
+            tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));
+            before = animal;
+        }
         // Ladybugs, dragonflies, mantises and crickets right after the butterflies and fireflies.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.garden_insects")) + 1, Component.translatable(KEY + "tools.garden_bugs"));
         // And after those the bigger ones, with more legs, and where to keep them.
@@ -617,6 +629,14 @@ public final class AlmanacBook {
                 "giant_anteaters", "termites", "poison_dart_frogs", "okapis", "bongos", "duikers", "fruit_bats", "sugar_gliders", "bushbabies",
                 "aardvarks", "pangolins", "weasels", "wolverines", "red_pandas")) {
             tools.add(jungle++, Component.translatable(KEY + "tools." + page));
+        }
+        // The woods at home: each beside whoever's most like it. The small pets go right after the guinea pigs.
+        for (List<String> pages : List.of(List.of("fallow_deer", "roe_deer"), List.of("squirrels", "dormice", "pine_martens"), List.of("songbirds", "cuckoos", "nightingales"),
+                List.of("guinea_pigs", "hamsters", "budgies", "canaries", "aviaries"))) {
+            int page = tools.indexOf(Component.translatable(KEY + "tools." + pages.getFirst())) + 1;
+            for (String animal : pages.subList(1, pages.size())) {
+                tools.add(page++, Component.translatable(KEY + "tools." + animal));
+            }
         }
         front.addAll(paginate(font, tools, true));
 

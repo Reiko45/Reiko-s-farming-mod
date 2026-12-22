@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_jack_russell_terriers",
+  "spawners": {
+    "type": "reikosfarming:jack_russell_terrier",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 2
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:foods/raw_meat",
+    "#c:foods/cooked_meat",
+    "#c:foods/raw_fish",
+    "minecraft:rotten_flesh",
+    "minecraft:bone"
+  ]
+}

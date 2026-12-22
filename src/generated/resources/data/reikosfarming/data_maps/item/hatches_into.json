@@ -12,6 +12,9 @@
     "reikosfarming:cassowary_egg": {
       "entity": "reikosfarming:cassowary"
     },
+    "reikosfarming:cuckoo_egg": {
+      "entity": "reikosfarming:cuckoo"
+    },
     "reikosfarming:duck_egg": {
       "entity": "reikosfarming:duck"
     },

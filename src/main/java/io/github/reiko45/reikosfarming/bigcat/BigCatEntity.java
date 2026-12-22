@@ -549,6 +549,25 @@ public abstract class BigCatEntity extends SafariAnimal {
         }
     }
 
+    /**
+     * Its pack drives {@code victim}, and its family with it, off their kill, and has it instead.
+     *
+     * @param time how long they run for, in ticks
+     */
+    protected void takeKill(BigCatEntity victim, int time) {
+        Vec3 spot = victim.killSpot();
+        if (spot == null) {
+            return;
+        }
+        for (BigCatEntity other : victim.family()) {
+            if (spot.equals(other.killSpot())) {
+                other.startle(position(), time);
+            }
+        }
+        victim.startle(position(), time);
+        shareKill(spot);
+    }
+
     // --- Families
 
     /** The others of its kind within {@value #FAMILY_SEARCH} blocks. */
@@ -562,13 +581,18 @@ public abstract class BigCatEntity extends SafariAnimal {
         return 2;
     }
 
+    /** How many of its kind live near each other before there are no more young. */
+    protected int familyFull() {
+        return FAMILY_FULL;
+    }
+
     /** A new day: a well-fed female with a male about, and no cubs yet, may have a litter. Returns how many cubs. */
     public int newDay(ServerLevel level) {
         if (isBaby() || isMale() || isHungry() || random.nextDouble() >= BigCats.cubChance()) {
             return 0;
         }
         List<BigCatEntity> family = family();
-        if (family.size() + 1 >= FAMILY_FULL || family.stream().anyMatch(BigCatEntity::isBaby)) {
+        if (family.size() + 1 >= familyFull() || family.stream().anyMatch(BigCatEntity::isBaby)) {
             return 0;
         }
         BigCatEntity father = family.stream().filter(BigCatEntity::isMale).findFirst().orElse(null);

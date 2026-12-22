@@ -9,6 +9,7 @@ import io.github.reiko45.reikosfarming.irrigation.DripIrrigation;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.soil.RichSoil;
 import io.github.reiko45.reikosfarming.tags.ModTags;
+import io.github.reiko45.reikosfarming.woodland.Woodlands;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import java.util.ArrayList;
 import java.util.List;
@@ -165,6 +166,10 @@ public final class CropDiseases {
             return false;
         }
         if (affliction == Affliction.PESTS && io.github.reiko45.reikosfarming.showybird.ShowyBirds.kookaburraEats(level, pos)) {
+            // Cuckoos like the hairy ones nobody else will touch.
+            return false;
+        }
+        if (affliction == Affliction.PESTS && Woodlands.cuckooEats(level, pos)) {
             // A kookaburra on a perch nearby drops down on them.
             return false;
         }

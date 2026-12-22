@@ -1185,6 +1185,10 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.alligator.Alligators.LEATHER_GOODS);
         // The Border Collie's and Corgi's spawn eggs right after the Farm Dog's.
         items.addAll(items.indexOf(FarmDogs.SPAWN_EGG) + 1, io.github.reiko45.reikosfarming.dog.HerdingDogs.SPAWN_EGGS);
+        // The working dogs' right after those, and what they work with right after the Farm Bell.
+        var herdingDogEggs = io.github.reiko45.reikosfarming.dog.HerdingDogs.SPAWN_EGGS;
+        items.addAll(items.indexOf(herdingDogEggs.get(herdingDogEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.dog.WorkingDogs.SPAWN_EGGS);
+        items.addAll(items.indexOf(FarmBells.FARM_BELL_ITEM) + 1, io.github.reiko45.reikosfarming.dog.WorkingDogs.GOODS);
         // The brown bat's and barn swallow's spawn eggs right after the barn owl's, and the Bat House, its guano and the Swallow
         // Nest right after the Owl Box and its pellets: the farm's other wild helpers that you put up a home for.
         var barnOwlEggs = io.github.reiko45.reikosfarming.owl.BarnOwls.SPAWN_EGGS;
@@ -1255,6 +1259,9 @@ public final class ModRegistries {
         var highlandSteppeGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.highland.Highlands.GOODS);
         highlandSteppeGoods.addAll(io.github.reiko45.reikosfarming.steppe.Steppes.GOODS);
         items.addAll(items.indexOf(plainsGoods.get(plainsGoods.size() - 1)) + 1, highlandSteppeGoods);
+        // The wild dogs right after the predators, and their Wolf Apples after the Termite Mound and its soil.
+        items.addAll(items.indexOf(predatorEggs.get(predatorEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.wilddog.WildDogs.SPAWN_EGGS);
+        items.addAll(items.indexOf(plainsGoods.get(plainsGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.wilddog.WildDogs.GOODS);
         // The squirrel's, beaver's and otter's spawn eggs right after the hedgehog's, and the Squirrel Feeder (with acorns), Beaver
         // Lodge, Beaver Dam, Gnawed Stump and Otter Holt right after the Hedgehog House: wild neighbours you put up a home for.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGG) + 1, List.of(
@@ -1422,6 +1429,21 @@ public final class ModRegistries {
         riverDeepGoods.add(io.github.reiko45.reikosfarming.deepsea.DeepSea.LOBSTER_ITEM);
         riverDeepGoods.addAll(io.github.reiko45.reikosfarming.deepsea.DeepSea.GOODS);
         items.addAll(items.indexOf(wetlandCaveGoods.get(wetlandCaveGoods.size() - 1)) + 1, riverDeepGoods);
+        // Then what lives in the kelp and out past it (sea otters, sea lions, cuttlefish, sea urchins, sunfish), and on the coral reef.
+        var kelpReefEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.kelpcoast.KelpCoast.SPAWN_EGGS);
+        kelpReefEggs.addAll(io.github.reiko45.reikosfarming.coralreef.CoralReef.SPAWN_EGGS);
+        items.addAll(items.indexOf(riverDeepEggs.get(riverDeepEggs.size() - 1)) + 1, kelpReefEggs);
+        var kelpReefGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.kelpcoast.KelpCoast.GOODS);
+        kelpReefGoods.addAll(io.github.reiko45.reikosfarming.coralreef.CoralReef.GOODS);
+        items.addAll(items.indexOf(riverDeepGoods.get(riverDeepGoods.size() - 1)) + 1, kelpReefGoods);
+        // Then the roe deer, dormice, pine martens, cuckoos and nightingales of the woods, with their boxes, and the hamsters, budgies and
+        // canaries, with their cages and the aviary.
+        var woodAndPetEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.woodland.Woodlands.SPAWN_EGGS);
+        woodAndPetEggs.addAll(io.github.reiko45.reikosfarming.smallpet.SmallPets.SPAWN_EGGS);
+        items.addAll(items.indexOf(kelpReefEggs.get(kelpReefEggs.size() - 1)) + 1, woodAndPetEggs);
+        var woodAndPetGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.woodland.Woodlands.GOODS);
+        woodAndPetGoods.addAll(io.github.reiko45.reikosfarming.smallpet.SmallPets.GOODS);
+        items.addAll(items.indexOf(kelpReefGoods.get(kelpReefGoods.size() - 1)) + 1, woodAndPetGoods);
         // The fennec foxes, jerboas, oryx and sidewinders of the dunes, and the small wild cats, right after the desert's other animals.
         var desertEggs = io.github.reiko45.reikosfarming.desert.DesertAnimals.SPAWN_EGGS;
         var duneCatEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.dune.Dunes.SPAWN_EGGS);
@@ -1667,6 +1689,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.ratite.Rheas.register(modEventBus);
         io.github.reiko45.reikosfarming.alligator.Alligators.register(modEventBus);
         io.github.reiko45.reikosfarming.dog.HerdingDogs.register(modEventBus);
+        io.github.reiko45.reikosfarming.dog.WorkingDogs.register(modEventBus);
         io.github.reiko45.reikosfarming.bat.BatHouses.register(modEventBus);
         io.github.reiko45.reikosfarming.swallow.BarnSwallows.register(modEventBus);
         io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.register(modEventBus);
@@ -1685,6 +1708,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.plains.Plains.register(modEventBus);
         io.github.reiko45.reikosfarming.highland.Highlands.register(modEventBus);
         io.github.reiko45.reikosfarming.steppe.Steppes.register(modEventBus);
+        io.github.reiko45.reikosfarming.wilddog.WildDogs.register(modEventBus);
         io.github.reiko45.reikosfarming.squirrel.Squirrels.register(modEventBus);
         io.github.reiko45.reikosfarming.den.Dens.register();
         io.github.reiko45.reikosfarming.porcupine.Porcupines.register(modEventBus);
@@ -1703,6 +1727,10 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.reef.ReefLife.register(modEventBus);
         io.github.reiko45.reikosfarming.river.RiverLife.register(modEventBus);
         io.github.reiko45.reikosfarming.deepsea.DeepSea.register(modEventBus);
+        io.github.reiko45.reikosfarming.kelpcoast.KelpCoast.register(modEventBus);
+        io.github.reiko45.reikosfarming.coralreef.CoralReef.register(modEventBus);
+        io.github.reiko45.reikosfarming.woodland.Woodlands.register(modEventBus);
+        io.github.reiko45.reikosfarming.smallpet.SmallPets.register(modEventBus);
         io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.register(modEventBus);
         io.github.reiko45.reikosfarming.koi.KoiPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.songbird.Songbirds.register(modEventBus);

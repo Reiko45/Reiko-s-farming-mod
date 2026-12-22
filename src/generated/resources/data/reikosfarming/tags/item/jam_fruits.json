@@ -2,6 +2,7 @@
   "values": [
     "minecraft:apple",
     "minecraft:melon_slice",
-    "#c:fruits"
+    "#c:fruits",
+    "reikosfarming:wolf_apple"
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_sea_lions",
+  "spawners": {
+    "type": "reikosfarming:sea_lion",
+    "maxCount": 6,
+    "minCount": 3,
+    "weight": 4
+  }
+}

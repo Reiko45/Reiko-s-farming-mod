@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_budgies",
+  "spawners": {
+    "type": "reikosfarming:budgie",
+    "maxCount": 7,
+    "minCount": 4,
+    "weight": 4
+  }
+}

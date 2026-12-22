@@ -13,6 +13,8 @@ final class ModelPoses {
     static final Set<Direction> ONE_FACE = Set.of(Direction.NORTH);
     /** The same for a sheet lying flat. */
     static final Set<Direction> FLAT_FACE = Set.of(Direction.DOWN);
+    /** And for one standing along an animal's side. */
+    static final Set<Direction> SIDE_FACE = Set.of(Direction.WEST);
     /** All round, with no top or bottom. */
     static final Set<Direction> AROUND = Set.of(Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST);
 

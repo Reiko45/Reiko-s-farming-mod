@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "reikosfarming:acorn",
+    {
+      "id": "#c:nuts",
+      "required": false
+    }
+  ]
+}

@@ -244,6 +244,11 @@ public abstract class PredatorEntity extends NightCritter {
         return false;
     }
 
+    /** How near it creeps before it runs the rest of the way. */
+    protected double rushDistance() {
+        return RUSH_DISTANCE;
+    }
+
     /** Whether there's a way on foot all the way to {@code prey}. */
     protected boolean canWalkTo(LivingEntity prey) {
         Path way = WayThere.plan(this, prey.blockPosition(), 0);
@@ -368,7 +373,7 @@ public abstract class PredatorEntity extends NightCritter {
             }
             getLookControl().setLookAt(prey, 30.0F, 30.0F);
             double distance = distanceToSqr(prey);
-            if (!rushing && distance <= RUSH_DISTANCE * RUSH_DISTANCE && within) {
+            if (!rushing && distance <= rushDistance() * rushDistance() && within) {
                 rushing = true;
                 setStalking(false);
                 ticks = Math.max(ticks, GIVE_UP_TIME - 300);

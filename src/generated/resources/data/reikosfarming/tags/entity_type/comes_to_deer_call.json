@@ -1,0 +1,25 @@
+{
+  "values": [
+    "reikosfarming:roe_deer",
+    {
+      "id": "reikosfarming:fallow_deer",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:mule_deer",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:elk",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:moose",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:reindeer",
+      "required": false
+    }
+  ]
+}

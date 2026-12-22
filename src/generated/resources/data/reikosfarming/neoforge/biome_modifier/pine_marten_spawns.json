@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_pine_martens",
+  "spawners": {
+    "type": "reikosfarming:pine_marten",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 3
+  }
+}

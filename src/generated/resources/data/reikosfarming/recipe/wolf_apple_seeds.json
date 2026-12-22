@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:wolf_apple"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "reikosfarming:wolf_apple_seeds"
+  }
+}

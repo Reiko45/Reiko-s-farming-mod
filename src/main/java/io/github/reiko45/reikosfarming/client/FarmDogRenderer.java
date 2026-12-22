@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * Draws a Farm Dog, Border Collie or Corgi in its coat, and a tame one's collar in the colour its owner dyed it. Each breed
+ * Draws a Farm Dog, a herding dog or a working dog in its coat, and a tame one's collar in the colour its owner dyed it. Each breed
  * has its own model and its own folder of textures: a coat for each {@link DogCoat} it comes in, and its collar. Puppies are
  * half size, give or take.
  */
@@ -23,6 +23,7 @@ public class FarmDogRenderer extends MobRenderer<FarmDogEntity, HierarchicalMode
     private final Map<DogCoat, ResourceLocation> coats = new EnumMap<>(DogCoat.class);
     private final ResourceLocation collar;
     private final float shadow;
+    private final float grownScale;
     private final float puppyScale;
 
     /** A Farm Dog. */
@@ -30,15 +31,22 @@ public class FarmDogRenderer extends MobRenderer<FarmDogEntity, HierarchicalMode
         this(context, new FarmDogModel(context.bakeLayer(FarmDogModel.LAYER)), "farm_dog", 0.45F, 0.55F);
     }
 
-    /** A dog drawn with {@code model}, its textures in {@code textures/entity/<folder>/}. */
+    /** A dog drawn with {@code model} as it is, its textures in {@code textures/entity/<folder>/}. */
     public FarmDogRenderer(EntityRendererProvider.Context context, HierarchicalModel<FarmDogEntity> model, String folder, float shadow,
             float puppyScale) {
+        this(context, model, folder, shadow, 1.0F, puppyScale);
+    }
+
+    /** A dog drawn with {@code model} at {@code grownScale}, or at {@code puppyScale} when it's a puppy. */
+    public FarmDogRenderer(EntityRendererProvider.Context context, HierarchicalModel<FarmDogEntity> model, String folder, float shadow,
+            float grownScale, float puppyScale) {
         super(context, model, shadow);
         for (DogCoat coat : DogCoat.values()) {
             coats.put(coat, ReikosFarming.id("textures/entity/" + folder + "/" + coat.getSerializedName() + ".png"));
         }
         this.collar = ReikosFarming.id("textures/entity/" + folder + "/collar.png");
         this.shadow = shadow;
+        this.grownScale = grownScale;
         this.puppyScale = puppyScale;
         addLayer(new CollarLayer(this));
     }
@@ -50,9 +58,8 @@ public class FarmDogRenderer extends MobRenderer<FarmDogEntity, HierarchicalMode
 
     @Override
     protected void scale(FarmDogEntity dog, PoseStack pose, float partialTick) {
-        if (dog.isBaby()) {
-            pose.scale(puppyScale, puppyScale, puppyScale);
-        }
+        float scale = dog.isBaby() ? puppyScale : grownScale;
+        pose.scale(scale, scale, scale);
     }
 
     @Override

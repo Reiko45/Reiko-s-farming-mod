@@ -167,6 +167,8 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         ArcticReefData.blocks(this::tag);
         CreepyCrawlyData.blocks(this::tag);
         RiverDeepData.blocks(this::tag);
+        KelpReefData.blocks(this::tag);
+        WoodPetData.blocks(this::tag);
         RainforestData.blocks(this::tag);
         NightForestData.blocks(this::tag);
         HighlandSteppeData.blocks(this::tag);
@@ -410,6 +412,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         waterable.add(juniper);
         tag(BlockTags.BEE_GROWABLES).add(juniper);
         tag(BlockTags.SWORD_EFFICIENT).add(juniper, Spirits.AGAVE.get());
+        WorkingWildDogData.blocks(this::tag, harvestable, waterable);
         // Wormwood is cut like a juniper bush is picked, and grows the same ways.
         Block wormwood = FortifiedWines.WORMWOOD_PLANT.get();
         harvestable.add(wormwood);
