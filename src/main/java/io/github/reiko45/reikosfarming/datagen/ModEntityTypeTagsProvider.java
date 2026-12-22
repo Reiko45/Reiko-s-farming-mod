@@ -4,6 +4,9 @@ import io.github.reiko45.reikosfarming.duck.Ducks;
 import io.github.reiko45.reikosfarming.mice.Mice;
 import io.github.reiko45.reikosfarming.turkey.Turkeys;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
+import io.github.reiko45.reikosfarming.checklist.AnimalChecklist;
+import io.github.reiko45.reikosfarming.crawly.Crawlies;
+import io.github.reiko45.reikosfarming.golem.FarmGolems;
 import io.github.reiko45.reikosfarming.wagon.FarmWagons;
 import io.github.reiko45.reikosfarming.cart.Tipping;
 import io.github.reiko45.reikosfarming.tractor.ManureSpreaders;
@@ -40,6 +43,12 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
                 EntityType.COW, EntityType.MOOSHROOM, EntityType.PIG, EntityType.SHEEP, EntityType.CHICKEN,
                 EntityType.RABBIT, EntityType.GOAT, EntityType.HORSE, EntityType.DONKEY, EntityType.LLAMA,
                 EntityType.CAMEL, Ducks.ENTITY.get(), Turkeys.ENTITY.get());
+        // Creatures that aren't on the Animal Checklist: people, spirits and the undead, the Farm Golem, and animals that are
+        // another one on the list (a tadpole is a young frog).
+        tag(AnimalChecklist.IGNORED).add(EntityType.WANDERING_TRADER, EntityType.ALLAY, EntityType.SKELETON_HORSE, EntityType.ZOMBIE_HORSE,
+                EntityType.TADPOLE, EntityType.TRADER_LLAMA, FarmGolems.ENTITY.get());
+        // Leafcutter ants aren't living things to the game, but they are to anyone looking.
+        tag(AnimalChecklist.EXTRA).add(Crawlies.LEAFCUTTER_ANT.get());
         // Fish that breed in a pond with a Fish Feeder.
         tag(FishPonds.POND_FISH).add(EntityType.COD, EntityType.SALMON, EntityType.TROPICAL_FISH, EntityType.PUFFERFISH,
                 FishFarming.CARP.get(), FishFarming.TROUT.get());

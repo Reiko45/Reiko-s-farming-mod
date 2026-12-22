@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:wandering_trader",
+    "minecraft:allay",
+    "minecraft:skeleton_horse",
+    "minecraft:zombie_horse",
+    "minecraft:tadpole",
+    "minecraft:trader_llama",
+    "reikosfarming:farm_golem"
+  ]
+}

@@ -6,6 +6,8 @@ import io.github.reiko45.reikosfarming.bees.Pollination;
 import io.github.reiko45.reikosfarming.block.ProduceCrateBlock;
 import io.github.reiko45.reikosfarming.catalog.CatalogPayload;
 import io.github.reiko45.reikosfarming.catalog.SeedCatalog;
+import io.github.reiko45.reikosfarming.checklist.AnimalChecklist;
+import io.github.reiko45.reikosfarming.checklist.AnimalChecklistPayload;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftCompat;
 import io.github.reiko45.reikosfarming.compat.HarvestCraftTagFixes;
 import io.github.reiko45.reikosfarming.crossbreeding.Discoveries;
@@ -90,6 +92,13 @@ public final class ReikosFarming {
         NeoForge.EVENT_BUS.addListener(SeedCatalog::onTagsUpdated);
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> SeedCatalog.forget());
         modEventBus.addListener(CatalogPayload::register);
+        // The Animal Checklist: the animals each player has found, and its copy on their client for the almanac.
+        NeoForge.EVENT_BUS.addListener(AnimalChecklist::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(AnimalChecklist::onPlayerLoggedIn);
+        NeoForge.EVENT_BUS.addListener(AnimalChecklist::onTagsUpdated);
+        NeoForge.EVENT_BUS.addListener(AnimalChecklist::onDatapackSync);
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> AnimalChecklist.forget());
+        modEventBus.addListener(AnimalChecklistPayload::register);
         // The plow, seeder and harvester for Reiko's Car Mod's Farm Tractor.
         NeoForge.EVENT_BUS.addListener(AttachmentHitching::onEntityInteract);
         NeoForge.EVENT_BUS.addListener(AttachmentHitching::onEntityMount);
