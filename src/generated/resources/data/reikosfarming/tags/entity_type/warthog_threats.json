@@ -1,0 +1,16 @@
+{
+  "values": [
+    "reikosfarming:hyena",
+    "reikosfarming:cheetah",
+    "reikosfarming:crocodile",
+    "reikosfarming:lion",
+    "reikosfarming:tiger",
+    "reikosfarming:leopard",
+    "reikosfarming:cougar",
+    "minecraft:wolf",
+    "reikosfarming:coyote",
+    "minecraft:spider",
+    "minecraft:creeper",
+    "#minecraft:undead"
+  ]
+}

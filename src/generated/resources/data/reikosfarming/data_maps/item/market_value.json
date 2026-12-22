@@ -444,6 +444,9 @@
     "reikosfarming:sugar_beet": {
       "price": 3
     },
+    "reikosfarming:termite_soil": {
+      "price": 6
+    },
     "reikosfarming:turmeric": {
       "price": 5
     },

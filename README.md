@@ -271,6 +271,14 @@ src/main/java/io/github/reiko45/reikosfarming/
   bigcat/                     lions, tigers, leopards and cougars: stalking, pouncing, sharing a kill and sleeping it off
                               (BigCatEntity.java), and the Scent Post (ScentPostBlock.java, AvoidScentGoal.java;
                               client/BigCatModel.java)
+  plains/                     the rest of the savanna (Plains.java): hippos that soak and tip boats (HippoEntity.java),
+                              crocodiles that bask, lurk and drag things in (CrocodileEntity.java), warthogs and their
+                              burrow (WarthogEntity.java, WarthogBurrowBlockEntity.java), wildebeest that stampede and move
+                              on (WildebeestEntity.java), gazelles (GazelleEntity.java), hyenas and cheetahs
+                              (HyenaEntity.java, CheetahEntity.java, both big cats underneath), and Termite Mounds
+                              (TermiteMoundBlock.java; client/PlainsClient.java, PlainsLayers.java, HippoModel.java,
+                              CrocodileModel.java, WarthogModel.java, WildebeestModel.java, GazelleModel.java,
+                              CheetahModel.java)
   jungle/                     monkeys that steal fruit (MonkeyEntity.java, FruitPicking.java), toucans that plant trees
                               (ToucanEntity.java), macaws that ride on your shoulder and talk (MacawEntity.java,
                               MacawTalk.java), sloths that hang upside down and grow moss (SlothEntity.java), and the Fruit
@@ -4186,6 +4194,48 @@ Elephants, giraffes, zebras and rhinos, and the pools they all come down to at d
   dogs, porcupines, coyotes and bobcats (`reikosfarming:scent_post_deters`) won't stay within
   `scentPostRadius` (12) blocks. It fades over `scentPostDays` (8), and more dung freshens it. Your own animals
   don't mind it.
+
+### Hippos, crocodiles, warthogs, wildebeest, gazelles, hyenas and cheetahs
+
+The rest of the savanna: who's in the water, who's running, and who's laughing about it.
+
+- They live on the savanna and the savanna plateau, warthogs and hyenas on the windswept savanna as well
+  (`reikosfarming:spawns_hippos`, `spawns_crocodiles`, `spawns_warthogs`, `spawns_wildebeest`,
+  `spawns_gazelles`, `spawns_hyenas`, `spawns_cheetahs`). Hippos and crocodiles only turn up near water.
+- **Hippos** spend the day in the water with only eyes, ears and nostrils out, and graze at night. Come within 5
+  blocks of one (6.5 in the water, 9 of a calf) and it gapes for three seconds, and then it charges
+  (`hipposCharge`); a boat it tips over (`hipposTipBoats`). They're won over by hand like the other herds, and a
+  whole melon (`reikosfarming:hippo_treats`) works three times as well as anything else they eat. Most
+  mornings one leaves Manure (`hippoManureChance`, 0.5).
+- **Crocodiles** bask on the bank with their jaws open on sunny days. After a while a plover hops in to pick its
+  teeth; it sees anyone who isn't crouching 10 blocks off and flies up scolding, and the crocodile goes into the
+  water. One that hasn't eaten for `crocodileHuntDays` (4) days takes a wild animal that comes to drink
+  (`reikosfarming:crocodile_prey`) within 8 blocks: a lunge, a drag, and a roll (`crocodilesHunt`). People get
+  hissed at for three seconds first (`crocodilesAttackPeople`); sneak to wrench loose, or hit it for 2 or
+  more. The same animals are spared as with the big cats. A female looks after two or three hatchlings.
+- **Wildebeest**: every `wildebeestMigrationDays` (4) days a wild herd walks to another watering hole at least 40
+  blocks off, if there's one in loaded country, and the zebras and gazelles near it move there too. Five or more
+  running within 16 blocks of each other are a stampede that tramples people, monsters and big cats, but no
+  farm animals or fences (`wildebeestStampedes`).
+- **Gazelles** stot at a hunter they've seen, and half the time it gives up (`gazelleStotChance`). On the run they
+  jump clear of 45 in 100 strikes (20 of a cheetah's). They leap a fence, but not a Game Fence.
+- **Warthogs** graze and dig on their knees, wallow at midday, and live up to five to a **Warthog Burrow**, which they
+  dig (`warthogsDig`) or you make from five dirt round a Termite Soil. Frightened, up to seven bolt into the
+  nearest within 24 blocks, and whatever comes to the hole (`reikosfarming:warthog_threats`) is gored and
+  runs.
+- **Cheetahs** hunt by day: they stalk to 16 blocks, sprint for five and a half seconds, and then pant for a
+  minute. They take gazelles, warthogs and young animals, keep 12 blocks from lions, leopards and hyenas, and
+  like to climb a Termite Mound, from where they see 12 blocks farther. One in twenty is a king cheetah.
+- **Hyenas** live in clans led by a female, whoop and laugh at night, and run their prey down for up to 25
+  seconds. Three or more drive a big cat off its kill, unless there are three lions on it (`hyenasStealKills`),
+  and stand up to people; one alone runs. A hyena cracks a bone lying on the ground into five Bone Meal
+  (`hyenaBoneMeal`).
+- **Termite Mounds** stand about the savannas (`reikosfarming:has_termite_mounds`), two to four blocks high, and
+  grow back from the bottom block as long as it stands on earth (`termiteMoundGrowthChance`,
+  `reikosfarming:termite_ground`). Each block breaks into one or two **Termite Soil**, which rubs into farmland
+  like Yield Fertilizer, or composts. Silk Touch takes a piece whole.
+- Wildebeest and gazelles drop Venison and leather, warthogs Raw Wild Boar and now and then a Boar Tusk. The
+  others drop nothing, and cheetahs, hyenas and crocodiles can't be tamed.
 
 ### Monkeys, toucans, macaws, sloths and the Fruit Table
 

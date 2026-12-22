@@ -564,7 +564,7 @@ public abstract class SafariAnimal extends Animal {
 
         private void run() {
             Vec3 from = fleeFrom != null ? fleeFrom : position();
-            Vec3 away = LandRandomPos.getPosAway(SafariAnimal.this, 16, 6, from);
+            Vec3 away = wayOut(from);
             if (away == null) {
                 Vec3 off = position().subtract(from).multiply(1.0, 0.0, 1.0);
                 away = position().add(off.lengthSqr() < 1.0E-4 ? new Vec3(10.0, 0.0, 0.0) : off.normalize().scale(10.0));
@@ -576,6 +576,12 @@ public abstract class SafariAnimal extends Animal {
         public void stop() {
             getNavigation().stop();
         }
+    }
+
+    /** Where it runs to next, to get away from {@code from}; null if there's no telling. */
+    @Nullable
+    protected Vec3 wayOut(Vec3 from) {
+        return LandRandomPos.getPosAway(this, 16, 6, from);
     }
 
     /** How fast it runs for its life, as a share of its walk. */

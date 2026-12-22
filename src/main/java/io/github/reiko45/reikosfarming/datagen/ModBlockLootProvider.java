@@ -467,6 +467,12 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // A Bear Den dug up is just earth.
         dropOther(io.github.reiko45.reikosfarming.bear.Bears.DEN.get(), Blocks.DIRT);
         dropSelf(io.github.reiko45.reikosfarming.bigcat.BigCats.SCENT_POST.get());
+        dropSelf(io.github.reiko45.reikosfarming.plains.Plains.WARTHOG_BURROW.get());
+        // A Termite Mound crumbles to its soil, unless it's lifted whole with Silk Touch.
+        Block termiteMound = io.github.reiko45.reikosfarming.plains.Plains.TERMITE_MOUND.get();
+        add(termiteMound, createSilkTouchDispatchTable(termiteMound, applyExplosionDecay(termiteMound,
+                LootItem.lootTableItem(io.github.reiko45.reikosfarming.plains.Plains.TERMITE_SOIL.get())
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))));
         // A Live Trap drops itself with whatever it caught still in it, to carry off and let go far from the farm; its bait
         // and cover come out (see its onRemove).
         Block liveTrap = io.github.reiko45.reikosfarming.critter.NightCritters.LIVE_TRAP.get();

@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.savanna;
 
+import io.github.reiko45.reikosfarming.bigcat.BigCatEntity;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -91,6 +92,12 @@ public class ZebraEntity extends HerdAnimal {
     /** Whether it's one of a herd on the run, a blur of stripes that's hard to pounce on. */
     public boolean dazzles() {
         return isFleeing() && 1 + herd().stream().filter(HerdAnimal::isFleeing).count() >= DAZZLING_HERD;
+    }
+
+    /** Half the time a cat can't tell which of the blur to land on. */
+    @Override
+    public boolean slips(SafariAnimal hunter) {
+        return dazzles() && random.nextFloat() < BigCatEntity.DAZZLED_CHANCE;
     }
 
     @Override

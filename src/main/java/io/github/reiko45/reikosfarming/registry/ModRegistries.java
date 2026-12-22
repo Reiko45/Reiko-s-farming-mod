@@ -1219,7 +1219,9 @@ public final class ModRegistries {
         // them; the bears' meat, Bear Spray, Bear Bell and den right after the wild boar's goods.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.boar.WildBoars.SPAWN_EGG) + 1,
                 io.github.reiko45.reikosfarming.predator.Predators.SPAWN_EGGS);
-        // The big cats' after those, then the savanna's herds'.
+        // The big cats' after those, then the savanna's herds', and the rest of the plains' animals'.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.predator.Predators.BOBCAT_SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.plains.Plains.SPAWN_EGGS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.predator.Predators.BOBCAT_SPAWN_EGG) + 1,
                 io.github.reiko45.reikosfarming.savanna.Savanna.SPAWN_EGGS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.predator.Predators.BOBCAT_SPAWN_EGG) + 1,
@@ -1241,6 +1243,9 @@ public final class ModRegistries {
         var bearGoods = io.github.reiko45.reikosfarming.bear.Bears.GOODS;
         items.addAll(items.indexOf(bearGoods.get(bearGoods.size() - 1)) + 1,
                 io.github.reiko45.reikosfarming.bigcat.BigCats.GOODS);
+        // The Warthog Burrow, the Termite Mound and its soil after those.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.bigcat.BigCats.SCENT_POST_ITEM) + 1,
+                io.github.reiko45.reikosfarming.plains.Plains.GOODS);
         // The squirrel's, beaver's and otter's spawn eggs right after the hedgehog's, and the Squirrel Feeder (with acorns), Beaver
         // Lodge, Beaver Dam, Gnawed Stump and Otter Holt right after the Hedgehog House: wild neighbours you put up a home for.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGG) + 1, List.of(
@@ -1596,6 +1601,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.desert.DesertAnimals.register(modEventBus);
         io.github.reiko45.reikosfarming.savanna.Savanna.register(modEventBus);
         io.github.reiko45.reikosfarming.bigcat.BigCats.register(modEventBus);
+        io.github.reiko45.reikosfarming.plains.Plains.register(modEventBus);
         io.github.reiko45.reikosfarming.squirrel.Squirrels.register(modEventBus);
         io.github.reiko45.reikosfarming.den.Dens.register();
         io.github.reiko45.reikosfarming.porcupine.Porcupines.register(modEventBus);
