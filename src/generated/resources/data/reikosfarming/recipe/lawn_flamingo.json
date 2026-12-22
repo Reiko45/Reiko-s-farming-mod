@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:nuggets/iron"
+    },
+    "K": {
+      "tag": "c:dyes/pink"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    " K",
+    "PP",
+    "II"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:lawn_flamingo"
+  }
+}

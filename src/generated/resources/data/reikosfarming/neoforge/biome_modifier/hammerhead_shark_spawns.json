@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_hammerhead_sharks",
+  "spawners": {
+    "type": "reikosfarming:hammerhead_shark",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 4
+  }
+}

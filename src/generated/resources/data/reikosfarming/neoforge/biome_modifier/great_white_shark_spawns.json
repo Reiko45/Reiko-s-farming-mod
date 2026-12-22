@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_great_white_sharks",
+  "spawners": {
+    "type": "reikosfarming:great_white_shark",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 1
+  }
+}

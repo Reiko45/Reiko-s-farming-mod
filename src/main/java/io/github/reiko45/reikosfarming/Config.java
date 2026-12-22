@@ -3276,6 +3276,87 @@ public final class Config {
                     "they don't stand guard.")
             .defineInRange("livestockGuardRadius", 12, 0, 32);
 
+    // --- Sea life
+
+    public static final ModConfigSpec.DoubleValue SEA_BAIT_LURE_CHANCE = BUILDER
+            .comment("The chance, every 5 seconds a cloud of krill or chum hangs in deep enough water, that it brings a whale or a shark",
+                    "of the kind that lives there.")
+            .defineInRange("seaBaitLureChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WHALE_BREACH_CHANCE = BUILDER
+            .comment("The chance, every minute, that a whale leaps out of the water.")
+            .defineInRange("whaleBreachChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue WHALE_FEEDS_SEA_RADIUS = BUILDER
+            .comment("How far round a whale that has just eaten kelp and seagrass grow, in blocks. 0 and they don't.")
+            .defineInRange("whaleFeedsSeaRadius", 8, 0, 24);
+
+    public static final ModConfigSpec.DoubleValue AMBERGRIS_CHANCE = BUILDER
+            .comment("The chance a sperm whale leaves a lump of ambergris after a meal of squid or chum.")
+            .defineInRange("ambergrisChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue SHARKS_BITE = BUILDER
+            .comment("Whether a great white bites a swimmer who's below half their health. Off, and sharks only ever bite back.")
+            .define("sharksBite", true);
+
+    public static final ModConfigSpec.DoubleValue SHARK_TOOTH_CHANCE = BUILDER
+            .comment("The chance a shark sheds a tooth when it's fed by hand, once every five minutes at most.")
+            .defineInRange("sharkToothChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SEAHORSE_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, every minute, that a pair of wild seahorses comes to live on an empty Seahorse Hotel.")
+            .defineInRange("seahorseArrivalChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SEAHORSE_BROOD_TIME = BUILDER
+            .comment("How long a father seahorse carries his young in his pouch, in ticks (24000 is a day).")
+            .defineInRange("seahorseBroodTime", 2400, 20, 240000);
+
+    public static final ModConfigSpec.DoubleValue SEAHORSE_BROOD_CHANCE = BUILDER
+            .comment("The chance a pair of seahorses that has danced at dawn has young without being fed.")
+            .defineInRange("seahorseBroodChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SEAHORSE_TRAP_BONUS = BUILDER
+            .comment("How much sooner a Fish Trap near a lived-in Seahorse Hotel makes a catch: 0.25 is a quarter sooner, 0 is no sooner.")
+            .defineInRange("seahorseTrapBonus", 0.25, 0.0, 0.9);
+
+    // --- Shorebirds
+
+    public static final ModConfigSpec.BooleanValue GULLS_STEAL_FOOD = BUILDER
+            .comment("Whether seagulls snatch food out of players' hands and off the ground.")
+            .define("gullsStealFood", true);
+
+    public static final ModConfigSpec.IntValue HAWK_KITE_RADIUS = BUILDER
+            .comment("How far a Hawk Kite keeps seagulls away, in blocks.")
+            .defineInRange("hawkKiteRadius", 16, 1, 48);
+
+    public static final ModConfigSpec.DoubleValue GULL_PEARL_CHANCE = BUILDER
+            .comment("The chance there's a pearl in an oyster a seagull cracks open.")
+            .defineInRange("gullPearlChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PELICAN_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, every minute by day, that a wild pelican comes to live on an empty Dock Piling by open water.")
+            .defineInRange("pelicanArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PUFFIN_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, every minute by day, that a pair of wild puffins comes to live in an empty Puffin Burrow on the coast.")
+            .defineInRange("puffinArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PUFFIN_EGG_CHANCE = BUILDER
+            .comment("The chance, each morning, that the pair in a Puffin Burrow lays an egg. It hatches the next morning.")
+            .defineInRange("puffinEggChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PUFFIN_GREEN_CHANCE = BUILDER
+            .comment("The chance, each morning, that a crop or a patch of grass by a lived-in Puffin Burrow grows (up to 3 of them).")
+            .defineInRange("puffinGreenChance", 0.6, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue FLAMINGO_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, every minute by day, that a flock of wild flamingos comes to the shallows by a Lawn Flamingo.")
+            .defineInRange("flamingoArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue FLAMINGO_FEATHER_CHANCE = BUILDER
+            .comment("The chance, each morning, that a flamingo sheds a Flamingo Feather. Bright and scarlet ones do twice as often.")
+            .defineInRange("flamingoFeatherChance", 0.2, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

@@ -309,6 +309,16 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         add(io.github.reiko45.reikosfarming.kingfisher.Kingfishers.ENTITY.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.seal.Seals.ENTITY.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.penguin.Penguins.ENTITY.get(), LootTable.lootTable());
+        // Whales, rays and seahorses leave nothing worth killing them for. A shark leaves a tooth or two, or none.
+        for (var type : SeaLifeData.EMPTY_HANDED) {
+            add(type.get(), LootTable.lootTable());
+        }
+        for (var shark : SeaLifeData.SHARKS) {
+            add(shark.get(), LootTable.lootTable()
+                    .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                            .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.sealife.SeaLife.SHARK_TOOTH.get())
+                                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F))))));
+        }
         // A songbird leaves a feather or none, and a pond turtle nothing: they're the garden's wildlife, not farm stock. (A turtle
         // sheds a scute now and then as it basks.)
         for (var bird : java.util.List.of(io.github.reiko45.reikosfarming.songbird.Songbirds.ROBIN,
@@ -436,7 +446,7 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
 
     @Override
     protected Stream<EntityType<?>> getKnownEntityTypes() {
-        return Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
+        return Stream.concat(SeaLifeData.types(), Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
                 Ducks.ENTITY.get(), Turkeys.ENTITY.get(), Mice.ENTITY.get(),
                 io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get(), io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get(),
                 FishFarming.CARP.get(), FishFarming.TROUT.get(), io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.ENTITY.get(),
@@ -477,7 +487,7 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.songbird.Songbirds.BLUE_JAY.get(),
                 io.github.reiko45.reikosfarming.pondturtle.PondTurtles.ENTITY.get(),
                 io.github.reiko45.reikosfarming.raptor.Raptors.HAWK.get(), io.github.reiko45.reikosfarming.raptor.Raptors.EAGLE.get(),
-                io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.ENTITY.get(), io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.ENTITY.get());
+                io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.ENTITY.get(), io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.ENTITY.get()));
     }
 
     /** Up to {@code feathers} feathers, and one {@code meat} (cooked, if it died on fire). */
