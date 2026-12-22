@@ -33,7 +33,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Pig;
@@ -385,11 +384,6 @@ public final class SteppeTests {
         });
     }
 
-    /** Whether {@code goal} is what has a shore bird fly off somewhere else now and then. */
-    private static boolean isRoaming(Goal goal) {
-        return goal.getClass().getSuperclass().getSimpleName().equals("RoamGoal");
-    }
-
     @GameTest(template = YARD, batch = "steppe_bustard_foam", timeoutTicks = 1800, skyAccess = true)
     public static void theHenThatSeesHimShowOffLaysAndHatches(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
@@ -403,8 +397,9 @@ public final class SteppeTests {
         hen.setMale(false);
         cock.setFoamIn(0);
         // Neither flies off to somewhere else first, nor does he stroll out of her sight: past the yard nothing moves any more.
-        cock.goalSelector.removeAllGoals(goal -> goal instanceof RandomStrollGoal || isRoaming(goal));
-        hen.goalSelector.removeAllGoals(SteppeTests::isRoaming);
+        ShoreYard.keepsToTheYard(cock);
+        ShoreYard.keepsToTheYard(hen);
+        cock.goalSelector.removeAllGoals(goal -> goal instanceof RandomStrollGoal);
         boolean[] seen = {false, false};
         Vec3[] watchedFrom = {null};
         helper.onEachTick(() -> {

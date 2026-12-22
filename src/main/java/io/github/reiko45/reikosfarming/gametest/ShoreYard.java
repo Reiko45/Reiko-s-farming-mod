@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.gametest;
 
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
@@ -7,6 +8,8 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
@@ -22,8 +25,27 @@ final class ShoreYard {
     static final int SIZE = 25;
     static final long NOON = 6000L;
     static final long MIDNIGHT = 18000L;
+    /** The goals that have a bird fly off by itself now and then. */
+    private static final Set<String> FLIES_OFF = Set.of("RoamGoal", "SoarGoal", "CircleGoal");
 
     private ShoreYard() {
+    }
+
+    /**
+     * {@code bird} doesn't fly off by itself any more: past the yard nothing moves, so a bird that goes there before it has done what a test
+     * waits for never does it. It still flies for any other reason.
+     */
+    static void keepsToTheYard(Mob bird) {
+        bird.goalSelector.removeAllGoals(ShoreYard::fliesOff);
+    }
+
+    private static boolean fliesOff(Goal goal) {
+        for (Class<?> type = goal.getClass(); type != null; type = type.getSuperclass()) {
+            if (FLIES_OFF.contains(type.getSimpleName())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** {@code ground} two blocks deep over the whole yard. */
