@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "reikosfarming:feather_grass"
+    },
+    "W": {
+      "item": "minecraft:wheat"
+    }
+  },
+  "pattern": [
+    "GWG",
+    "GGG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:bustard_nest"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "eggs=0": {
+      "model": "reikosfarming:block/bustard_nest"
+    },
+    "eggs=1": {
+      "model": "reikosfarming:block/bustard_nest_1"
+    },
+    "eggs=2": {
+      "model": "reikosfarming:block/bustard_nest_2"
+    },
+    "eggs=3": {
+      "model": "reikosfarming:block/bustard_nest_3"
+    }
+  }
+}

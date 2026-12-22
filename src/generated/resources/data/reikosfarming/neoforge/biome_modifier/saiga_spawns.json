@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_saigas",
+  "spawners": {
+    "type": "reikosfarming:saiga",
+    "maxCount": 8,
+    "minCount": 5,
+    "weight": 4
+  }
+}

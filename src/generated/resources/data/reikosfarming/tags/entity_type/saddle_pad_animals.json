@@ -3,6 +3,7 @@
     "minecraft:horse",
     "minecraft:donkey",
     "minecraft:mule",
-    "reikosfarming:pony"
+    "reikosfarming:pony",
+    "reikosfarming:wild_horse"
   ]
 }

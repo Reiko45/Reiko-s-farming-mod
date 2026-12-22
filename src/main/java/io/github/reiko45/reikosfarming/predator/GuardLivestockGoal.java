@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.predator;
 
 import io.github.reiko45.reikosfarming.dog.Herding;
 import io.github.reiko45.reikosfarming.downunder.DingoEntity;
+import io.github.reiko45.reikosfarming.steppe.WildHorseEntity;
 import java.util.Comparator;
 import java.util.EnumSet;
 import javax.annotation.Nullable;
@@ -21,7 +22,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
  * {@code livestockGuardRadius} blocks sounds the alarm, runs at it and kicks, and it's off for the night. One on a lead or
  * under a rider can't.
  *
- * <p>Each such animal gets this goal when it joins the world.
+ * <p>Each such animal gets this goal when it joins the world. A wild stallion has it from the start ({@link WildHorseEntity}).
  */
 public class GuardLivestockGoal extends Goal {
     /** How often it looks round, in ticks. */
@@ -121,7 +122,8 @@ public class GuardLivestockGoal extends Goal {
 
     /** It brays, or whistles its alarm, for everyone to hear. */
     public static void soundAlarm(PathfinderMob guard) {
-        SoundEvent call = guard instanceof Llama ? SoundEvents.LLAMA_ANGRY : SoundEvents.DONKEY_ANGRY;
+        SoundEvent call = guard instanceof Llama ? SoundEvents.LLAMA_ANGRY
+                : guard instanceof WildHorseEntity ? SoundEvents.HORSE_ANGRY : SoundEvents.DONKEY_ANGRY;
         guard.playSound(call, 1.6F, guard.getVoicePitch());
         if (guard.level() instanceof ServerLevel level) {
             level.sendParticles(ParticleTypes.ANGRY_VILLAGER, guard.getX(), guard.getY() + guard.getBbHeight() + 0.3, guard.getZ(), 1,

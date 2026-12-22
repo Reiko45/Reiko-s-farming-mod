@@ -8,6 +8,15 @@
         "class": "io/github/reiko45/reikosfarming/client/ScytheClient",
         "field": "POSE"
       }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "REIKOSFARMING_GLIDING",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "io/github/reiko45/reikosfarming/client/HighlandSteppeClient",
+        "field": "GLIDING"
+      }
     }
   ]
 }

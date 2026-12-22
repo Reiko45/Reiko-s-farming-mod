@@ -3999,6 +3999,86 @@ public final class Config {
             .comment("The chance, each random tick, that a Termite Mound that isn't at its full height grows by a block.")
             .defineInRange("termiteMoundGrowthChance", 0.1, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue CONDOR_WATCH_RADIUS = BUILDER
+            .comment("How far off a condor sees a farm animal that's sick or badly hurt, in blocks, and comes to circle over it. 0 is not at all.")
+            .defineInRange("condorWatchRadius", 48, 0, 128);
+
+    public static final ModConfigSpec.DoubleValue CONDOR_PLUME_CHANCE = BUILDER
+            .comment("The chance that a condor leaves a Condor Plume after a meal.")
+            .defineInRange("condorPlumeChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue VICUNA_WOOL_TIME = BUILDER
+            .comment("How long a shorn vicuña's fleece takes to grow back, in ticks (48000 is two days).")
+            .defineInRange("vicunaWoolTime", 48000, 20, 2400000);
+
+    public static final ModConfigSpec.DoubleValue VICUNA_CALM_CHANCE = BUILDER
+            .comment("The chance that a wild vicuña shorn inside a ring of Chaccu Rope takes it so well that it's tame from then on.")
+            .defineInRange("vicunaCalmChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue CHINCHILLAS_SLIP_FUR = BUILDER
+            .comment("Whether a chinchilla that's grabbed or hit slips out of its fur and gets away with its life.")
+            .define("chinchillasSlipFur", true);
+
+    public static final ModConfigSpec.IntValue CHINCHILLA_FUR_TIME = BUILDER
+            .comment("How long a brushed chinchilla's fur takes to grow back, in ticks.")
+            .defineInRange("chinchillaFurTime", 12000, 20, 2400000);
+
+    public static final ModConfigSpec.IntValue SPECTACLED_BEAR_SHAKE_TIME = BUILDER
+            .comment("How long between the trees a spectacled bear shakes fruit out of, in ticks. 0 if they should leave trees alone.")
+            .defineInRange("spectacledBearShakeTime", 6000, 0, 240000);
+
+    public static final ModConfigSpec.DoubleValue SPECTACLED_BEAR_SEED_CHANCE = BUILDER
+            .comment("The chance that a sapling comes up where a spectacled bear has eaten fruit from under a tree.")
+            .defineInRange("spectacledBearSeedChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SAIGA_MIGRATION_DAYS = BUILDER
+            .comment("How many days a wild herd of saigas stays in one place before it moves on to other grass. 0 is for good.")
+            .defineInRange("saigaMigrationDays", 3, 0, 1000);
+
+    public static final ModConfigSpec.DoubleValue SAIGA_TWIN_CHANCE = BUILDER
+            .comment("The chance that a saiga has twins.")
+            .defineInRange("saigaTwinChance", 0.65, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SAIGA_SOW_CHANCE = BUILDER
+            .comment("The chance, every two seconds that a saiga grazes, that a tuft of Feather Grass comes up near it.")
+            .defineInRange("saigaSowChance", 0.06, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue WILD_HORSE_GENTLE_MEALS = BUILDER
+            .comment("How many times a wild horse has to eat out of somebody's hand before it lets anyone on its back.")
+            .defineInRange("wildHorseGentleMeals", 5, 0, 100);
+
+    public static final ModConfigSpec.BooleanValue WILD_HORSES_PAW_SNOW = BUILDER
+            .comment("Whether wild horses scrape thin snow off the grass to get at it (only if mobs may change blocks).")
+            .define("wildHorsesPawSnow", true);
+
+    public static final ModConfigSpec.IntValue MARE_MILK_TIME = BUILDER
+            .comment("How long after she's milked a wild horse mare with a foal has milk again, in ticks.")
+            .defineInRange("mareMilkTime", 6000, 20, 240000);
+
+    public static final ModConfigSpec.BooleanValue POLECATS_SPRAY = BUILDER
+            .comment("Whether a marbled polecat sprays like a skunk at whoever doesn't back away. If not, it only bristles, and runs.")
+            .define("polecatsSpray", true);
+
+    public static final ModConfigSpec.IntValue POLECAT_RADIUS = BUILDER
+            .comment("How far round it a marbled polecat hunts mice, and keeps new ones from moving in at night, in blocks. 0 is not at all.")
+            .defineInRange("polecatRadius", 12, 0, 48);
+
+    public static final ModConfigSpec.IntValue BUSTARD_PEST_RADIUS = BUILDER
+            .comment("How far off a great bustard sees bugs on a crop, in blocks, and goes over to eat them. 0 is not at all.")
+            .defineInRange("bustardPestRadius", 12, 0, 48);
+
+    public static final ModConfigSpec.DoubleValue BUSTARD_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute by day, that a pair of wild great bustards comes to an empty Bustard Nest out in open grass.")
+            .defineInRange("bustardArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue BUSTARD_DISPLAY_TIME = BUILDER
+            .comment("How long between a great bustard's displays, in ticks. The hen that sees one lays an egg.")
+            .defineInRange("bustardDisplayTime", 8000, 200, 2400000);
+
+    public static final ModConfigSpec.IntValue BUSTARD_HATCH_TIME = BUILDER
+            .comment("How long a great bustard has to sit on her eggs before they hatch, in ticks.")
+            .defineInRange("bustardHatchTime", 12000, 20, 2400000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

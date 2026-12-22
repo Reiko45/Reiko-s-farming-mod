@@ -35,7 +35,7 @@ public class LedgeLeapGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (!CragAnimals.leap() || !animal.onGround() || animal.isInWater() || animal.isBaby() || animal.isLeashed() || animal.isPassenger()
+        if (!CragAnimals.leap() || !animal.leapsLedges() || !animal.onGround() || animal.isInWater() || animal.isBaby() || animal.isLeashed() || animal.isPassenger()
                 || animal.isVehicle() || animal.isInLove()
                 || animal.getRandom().nextInt(reducedTickDelay(animal.isBolting() ? RUNNING_CHANCE : CHANCE)) != 0) {
             return false;

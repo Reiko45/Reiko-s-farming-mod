@@ -1,0 +1,106 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#stake"
+        },
+        "east": {
+          "texture": "#stake"
+        },
+        "north": {
+          "texture": "#stake"
+        },
+        "south": {
+          "texture": "#stake"
+        },
+        "up": {
+          "texture": "#stake"
+        },
+        "west": {
+          "texture": "#stake"
+        }
+      },
+      "from": [
+        7.3,
+        0,
+        7.3
+      ],
+      "to": [
+        8.7,
+        15.5,
+        8.7
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cord"
+        },
+        "east": {
+          "texture": "#cord"
+        },
+        "north": {
+          "texture": "#cord"
+        },
+        "south": {
+          "texture": "#cord"
+        },
+        "up": {
+          "texture": "#cord"
+        },
+        "west": {
+          "texture": "#cord"
+        }
+      },
+      "from": [
+        7,
+        12.4,
+        7
+      ],
+      "to": [
+        9,
+        13.6,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#cord"
+        },
+        "east": {
+          "texture": "#cord"
+        },
+        "north": {
+          "texture": "#cord"
+        },
+        "south": {
+          "texture": "#cord"
+        },
+        "up": {
+          "texture": "#cord"
+        },
+        "west": {
+          "texture": "#cord"
+        }
+      },
+      "from": [
+        7,
+        6.4,
+        7
+      ],
+      "to": [
+        9,
+        7.6,
+        9
+      ]
+    }
+  ],
+  "textures": {
+    "cord": "reikosfarming:block/chaccu_rope_cord",
+    "particle": "reikosfarming:block/chaccu_rope_stake",
+    "stake": "reikosfarming:block/chaccu_rope_stake"
+  }
+}

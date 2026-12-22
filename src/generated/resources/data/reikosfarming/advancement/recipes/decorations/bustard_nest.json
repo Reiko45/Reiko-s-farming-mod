@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_feather_grass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:feather_grass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:bustard_nest"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_feather_grass"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:bustard_nest"
+    ]
+  }
+}

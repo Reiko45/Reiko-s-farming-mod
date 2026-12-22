@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_marbled_polecats",
+  "spawners": {
+    "type": "reikosfarming:marbled_polecat",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 2
+  }
+}

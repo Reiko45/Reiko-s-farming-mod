@@ -339,7 +339,9 @@ public final class ModDataMapProvider extends DataMapProvider {
                 .add(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
                 .add(io.github.reiko45.reikosfarming.dairysheep.DairySheep.SHEEP_MILK_BUCKET.getId(), new Drinks.Alcohol(-24), false)
                 // Shubat, camel milk fermented in the crock, is about as strong as kvass.
-                .add(io.github.reiko45.reikosfarming.camel.Camels.SHUBAT.getId(), new Drinks.Alcohol(1), false);
+                .add(io.github.reiko45.reikosfarming.camel.Camels.SHUBAT.getId(), new Drinks.Alcohol(1), false)
+                // So is Kumis, from mare's milk.
+                .add(io.github.reiko45.reikosfarming.steppe.Steppes.KUMIS.getId(), new Drinks.Alcohol(1), false);
         // How warm clothes keep you against the cold: a Knit Cap, Scarf or Socks 1, a Sweater 2 (and 1 more for each knitted from
         // llama yarn, 2 more from yak yarn), Farm Overalls, Jeans and a Work Jacket 1, and leather, which keeps out powder snow, 1 a piece.
         builder(ColdWeather.WARMTH_MAP)
@@ -358,7 +360,9 @@ public final class ModDataMapProvider extends DataMapProvider {
                 // Felt: a Felt Hat or Slippers 1, Felt Boots 2 (and more for llama, yak or bison felt, like knitwear).
                 .add(io.github.reiko45.reikosfarming.felt.Felting.FELT_HAT, new ColdWeather.Warmth(1), false)
                 .add(io.github.reiko45.reikosfarming.felt.Felting.FELT_SLIPPERS, new ColdWeather.Warmth(1), false)
-                .add(io.github.reiko45.reikosfarming.felt.Felting.FELT_BOOTS, new ColdWeather.Warmth(2), false);
+                .add(io.github.reiko45.reikosfarming.felt.Felting.FELT_BOOTS, new ColdWeather.Warmth(2), false)
+                // Nothing keeps a head as warm as chinchilla fur.
+                .add(io.github.reiko45.reikosfarming.highland.Highlands.FUR_EARMUFFS, new ColdWeather.Warmth(3), false);
         // Bread gone moldy in a Mold Jar rots down like bread.
         compostables.add(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.BLUE_MOLD, new Compostable(0.3F), false);
         compostables.add(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.WHITE_MOLD, new Compostable(0.3F), false);
@@ -385,6 +389,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         PlainsData.dataMaps(compostables);
         AustralianBugData.dataMaps(compostables, fuels, builder(NeoForgeDataMaps.STRIPPABLES));
         RainforestData.dataMaps(compostables);
+        HighlandSteppeData.dataMaps(compostables);
         peppersAndFlowers(compostables);
         marketValues();
     }
@@ -512,6 +517,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         BigReptileDownUnderData.marketValues(item);
         ArcticReefData.marketValues(item);
         RainforestData.market(item);
+        HighlandSteppeData.market(item);
         // Sheep's milk cheeses: Pecorino Wheels, Fresh Feta and Roquefort.
         ZebuSheepData.marketValues(item);
         // From the mountains and the desert: wool, horns, venom and rattles.
