@@ -18,6 +18,12 @@
     "reikosfarming:cherry_coppice_stool": {
       "burn_time": 300
     },
+    "reikosfarming:coconut_shell": {
+      "burn_time": 800
+    },
+    "reikosfarming:coir": {
+      "burn_time": 100
+    },
     "reikosfarming:cooking_oil": {
       "burn_time": 800
     },

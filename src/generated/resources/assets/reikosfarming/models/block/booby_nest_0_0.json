@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "up": {
+          "texture": "#ground"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        0.35,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "egg": "reikosfarming:block/booby_nest_egg",
+    "ground": "reikosfarming:block/booby_nest_0",
+    "guano": "reikosfarming:block/booby_nest_guano",
+    "particle": "reikosfarming:block/booby_nest_0"
+  }
+}

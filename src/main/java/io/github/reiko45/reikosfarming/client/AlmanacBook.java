@@ -643,6 +643,11 @@ public final class AlmanacBook {
         for (String page : List.of("gibbons", "sun_bears", "gharials", "snow_monkeys", "hot_springs", "coatis", "peccaries", "maras", "giant_otters")) {
             tools.add(jungle++, Component.translatable(KEY + "tools." + page));
         }
+        // The tropical islands and everything on them right after the hermit crabs: out past the beach.
+        int sea = tools.indexOf(Component.translatable(KEY + "tools.hermit_crabs")) + 1;
+        for (String page : List.of("tropical_islands", "coconut_palms", "giant_tortoises", "coconut_crabs", "blue_footed_boobies", "frigatebirds")) {
+            tools.add(sea++, Component.translatable(KEY + "tools." + page));
+        }
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

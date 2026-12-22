@@ -302,6 +302,11 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                         .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.desert.DesertAnimals.SNAKE_RATTLE.get()))));
         // Nor are those of the Asian forests and the South American wilds, but for the peccary: it's as good to eat as a wild boar.
         ForestWildsData.EMPTY_HANDED.forEach(type -> add(type.get(), LootTable.lootTable()));
+        // Nor are the animals of the tropical islands: a tortoise and a crab leave nothing, and a sea bird a feather or two.
+        IslandData.EMPTY_HANDED.forEach(type -> add(type.get(), LootTable.lootTable()));
+        IslandData.FEATHERED.forEach(type -> add(type.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.FEATHER).apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))))));
         add(io.github.reiko45.reikosfarming.southwilds.SouthWilds.PECCARY.get(), LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
                         .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.boar.WildBoars.RAW_WILD_BOAR.get())
@@ -645,7 +650,7 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
 
     @Override
     protected Stream<EntityType<?>> getKnownEntityTypes() {
-        return Stream.concat(Stream.of(SeaLifeData.types(), ArcticReefData.types(), RiverDeepData.types(), KelpReefData.types(), CreepyCrawlyData.types(), PlainsData.animals(), HighlandSteppeData.animals(), ForestWildsData.animals(), DuneCatData.animals(), WorkingWildDogData.animals(), RainforestData.animals().stream(), NightForestData.animals().stream(), WetlandCaveData.types(), ShowyCleanupData.types(), WoodPetData.types()).flatMap(types -> types), Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
+        return Stream.concat(Stream.of(SeaLifeData.types(), ArcticReefData.types(), RiverDeepData.types(), KelpReefData.types(), CreepyCrawlyData.types(), PlainsData.animals(), HighlandSteppeData.animals(), ForestWildsData.animals(), IslandData.animals(), DuneCatData.animals(), WorkingWildDogData.animals(), RainforestData.animals().stream(), NightForestData.animals().stream(), WetlandCaveData.types(), ShowyCleanupData.types(), WoodPetData.types()).flatMap(types -> types), Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
                 Ducks.ENTITY.get(), Turkeys.ENTITY.get(), Mice.ENTITY.get(),
                 io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get(), io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get(),
                 FishFarming.CARP.get(), FishFarming.TROUT.get(), io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.ENTITY.get(),

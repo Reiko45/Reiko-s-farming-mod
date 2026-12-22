@@ -276,6 +276,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         KelpReefData.recipes(output);
         WoodPetData.recipes(output);
         ForestWildsData.recipes(output);
+        IslandData.recipes(output);
         RainforestData.recipes(output);
         NightForestData.recipes(output);
         HighlandSteppeData.recipes(output);
@@ -2506,7 +2507,7 @@ public final class ModRecipeProvider extends RecipeProvider {
     }
 
     /** One of HarvestCraft's items. Data generation runs with HarvestCraft loaded, so it must be there. */
-    private static Item harvestCraftItem(String modId, String name) {
+    static Item harvestCraftItem(String modId, String name) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(modId, name);
         Item item = BuiltInRegistries.ITEM.get(id);
         if (item == Items.AIR) {

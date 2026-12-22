@@ -1,0 +1,228 @@
+{
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#leaf",
+          "uv": [
+            0.0,
+            16.0,
+            16.0,
+            0.0
+          ]
+        },
+        "up": {
+          "texture": "#leaf"
+        }
+      },
+      "from": [
+        0,
+        16.1,
+        0
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          16.1,
+          16
+        ],
+        "rescale": true
+      },
+      "shade": false,
+      "to": [
+        16,
+        16.1,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#leaf",
+          "uv": [
+            1.5,
+            16.0,
+            14.5,
+            0.0
+          ]
+        },
+        "up": {
+          "texture": "#leaf"
+        }
+      },
+      "from": [
+        1.5,
+        14.900001,
+        0
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          14.900001,
+          16
+        ],
+        "rescale": true
+      },
+      "shade": false,
+      "to": [
+        14.5,
+        14.900001,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#fringe",
+          "uv": [
+            16.0,
+            0.0,
+            0.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#fringe",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        8,
+        7.1000004,
+        0
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          16.1,
+          16
+        ],
+        "rescale": true
+      },
+      "shade": false,
+      "to": [
+        8,
+        16.1,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#fringe",
+          "uv": [
+            16.0,
+            0.0,
+            0.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#fringe",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        4.4,
+        10.1,
+        0
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          16.1,
+          16
+        ],
+        "rescale": true
+      },
+      "shade": false,
+      "to": [
+        4.4,
+        16.1,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#fringe",
+          "uv": [
+            16.0,
+            0.0,
+            0.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#fringe",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        11.6,
+        10.1,
+        0
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          16.1,
+          16
+        ],
+        "rescale": true
+      },
+      "shade": false,
+      "to": [
+        11.6,
+        16.1,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "fringe": "reikosfarming:block/palm_frond_middle_fringe",
+    "leaf": "reikosfarming:block/palm_frond_middle",
+    "particle": "reikosfarming:block/palm_frond_middle"
+  },
+  "transform": {
+    "origin": "center",
+    "rotation": [
+      0.0,
+      -0.38268346,
+      0.0,
+      0.9238795
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.4142
+    ]
+  }
+}

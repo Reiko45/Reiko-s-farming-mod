@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T20:09:45.495214413	Tags for minecraft:entity_type mod id reikosfarming
+// 1.21.1	2026-12-22T21:08:14.688000012	Tags for minecraft:entity_type mod id reikosfarming
 6ea426d06117f8bc3d754cc50859469bef13af4e data/minecraft/tags/entity_type/aquatic.json
 e0c5ccc3912da0ebbf30ad91f053214a7e37143d data/minecraft/tags/entity_type/arthropod.json
 f1ec8ed96239485307dc62194f3ca4ebaf05421b data/minecraft/tags/entity_type/axolotl_hunt_targets.json
@@ -51,6 +51,7 @@ f18cc7dc92e1546f26ea03f9f864a0924f20b918 data/reikosfarming/tags/entity_type/far
 f4a1a1b7238d9094eed269d1557d8ff7d41935fc data/reikosfarming/tags/entity_type/fleecy_llamas.json
 6234182ff1743082388b7fc4305c4d693126e1f3 data/reikosfarming/tags/entity_type/flushes_game_birds.json
 6fb593b3f58a4867108d26ef8c8218dc59bfa699 data/reikosfarming/tags/entity_type/fosters_cuckoos.json
+818c2baeeeb4f0f005e130c9a904f7d6ea254406 data/reikosfarming/tags/entity_type/frigatebird_victims.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/entity_type/geese_ignore.json
 5bedd4614f5a975dc424c09fccd621ab085f149a data/reikosfarming/tags/entity_type/geese_keep_clear_of.json
 42064627c81a3766bb70a50dc02c88e8bf0f242d data/reikosfarming/tags/entity_type/gets_flies.json
@@ -150,6 +151,6 @@ fdce1f31654932d085c6ceb502ffcb6e44f0d780 data/reikosfarming/tags/entity_type/spe
 bca816f47b0215f249f6f45558a6342718a5c044 data/reikosfarming/tags/entity_type/wagon_pullers.json
 0d34ec0484c6dcb3c877eff94d56dc1988ece60d data/reikosfarming/tags/entity_type/warthog_threats.json
 a59a3a82db19353b816d0d9dc2abd7a86def0c10 data/reikosfarming/tags/entity_type/weasel_prey.json
-416e8ccaa4a68ad8e7438ce87b46291d28d9d70b data/reikosfarming/tags/entity_type/wicker_carrier_animals.json
+e8a986a2231c15c0de9730a88268275155a6ebf8 data/reikosfarming/tags/entity_type/wicker_carrier_animals.json
 a315085fa491b57e0c7b71baaabd4b976507764a data/reikosfarming/tags/entity_type/wolverine_sees_off.json
 fec93cedb7357bd32609bff1c234608e11e1eeb3 data/reikosfarming/tags/entity_type/young_pond_birds.json

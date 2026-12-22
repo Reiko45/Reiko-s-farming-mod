@@ -159,6 +159,12 @@
     "reikosfarming:clover_seed_mix": {
       "chance": 0.3
     },
+    "reikosfarming:coconut": {
+      "chance": 0.65
+    },
+    "reikosfarming:coconut_half": {
+      "chance": 0.5
+    },
     "reikosfarming:coffee_beans": {
       "chance": 0.3
     },
@@ -167,6 +173,9 @@
     },
     "reikosfarming:coffee_cutting": {
       "chance": 0.3
+    },
+    "reikosfarming:coir": {
+      "chance": 0.5
     },
     "reikosfarming:corn": {
       "chance": 0.65
@@ -504,6 +513,9 @@
     "reikosfarming:pallas_fluff": {
       "chance": 0.3
     },
+    "reikosfarming:palm_frond": {
+      "chance": 0.3
+    },
     "reikosfarming:parsley": {
       "chance": 0.3
     },
@@ -608,6 +620,9 @@
     },
     "reikosfarming:saffron_corm": {
       "chance": 0.65
+    },
+    "reikosfarming:seabird_guano": {
+      "chance": 0.85
     },
     "reikosfarming:seed_screenings": {
       "chance": 0.3

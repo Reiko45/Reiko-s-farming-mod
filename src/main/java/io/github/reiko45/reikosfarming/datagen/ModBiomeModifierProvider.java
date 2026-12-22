@@ -410,6 +410,8 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     public static final int WILD_BUSH_RARITY = 8;
 
     private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
+            .add(Registries.STRUCTURE, IslandData::structures)
+            .add(Registries.STRUCTURE_SET, IslandData::structureSets)
             .add(Registries.CONFIGURED_FEATURE, context -> {
                 SafariData.configured(context);
                 WetlandCaveData.configured(context);

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "reikosfarming:block/coconut_palm_trunk",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "reikosfarming:block/coconut_palm_trunk"
+    },
+    "axis=z": {
+      "model": "reikosfarming:block/coconut_palm_trunk",
+      "x": 90
+    }
+  }
+}

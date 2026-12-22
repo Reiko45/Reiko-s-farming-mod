@@ -52,6 +52,7 @@ public final class ModDataGenerators {
         generator.addProvider(event.includeServer(), new ModBiomeTagsProvider(output, lookup, existingFiles));
         var datapackEntries = generator.addProvider(event.includeServer(), new ModBiomeModifierProvider(output, lookup));
         generator.addProvider(event.includeServer(), new ModDamageTypeTagsProvider(output, datapackEntries.getRegistryProvider(), existingFiles));
+        generator.addProvider(event.includeServer(), new IslandData.StructureTags(output, datapackEntries.getRegistryProvider(), existingFiles));
         generator.addProvider(event.includeServer(), new ModRecipeProvider(output, lookup));
         generator.addProvider(event.includeClient(), new ModItemModelProvider(output, existingFiles));
         generator.addProvider(event.includeClient(), new ModBlockStateProvider(output, existingFiles));
@@ -78,6 +79,8 @@ public final class ModDataGenerators {
                         new LootTableProvider.SubProviderEntry(RiverDeepData.GiftLoot::new, LootContextParamSets.GIFT),
                         new LootTableProvider.SubProviderEntry(WoodPetData.GiftLoot::new, LootContextParamSets.GIFT),
                         new LootTableProvider.SubProviderEntry(ForestWildsData.GiftLoot::new, LootContextParamSets.GIFT),
+                        new LootTableProvider.SubProviderEntry(IslandData.GiftLoot::new, LootContextParamSets.GIFT),
+                        new LootTableProvider.SubProviderEntry(IslandData.HoardLoot::new, LootContextParamSets.CHEST),
                         new LootTableProvider.SubProviderEntry(RiverDeepData.PotLoot::new, LootContextParamSets.CHEST),
                         new LootTableProvider.SubProviderEntry(KelpReefData.DiveLoot::new, LootContextParamSets.GIFT),
                         new LootTableProvider.SubProviderEntry(ArcticReefData.TideLoot::new, LootContextParamSets.CHEST),

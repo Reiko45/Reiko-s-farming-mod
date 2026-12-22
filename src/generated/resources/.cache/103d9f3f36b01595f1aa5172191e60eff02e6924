@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T20:09:45.502704076	Registries
+// 1.21.1	2026-12-22T21:08:14.70633673	Registries
 4b809b3014f141ab66e66edd3df8c80b6bc2e110 data/reikosfarming/damage_type/ant_bite.json
 85e3ff36a1422a050ed2752e66b6b6266459cf71 data/reikosfarming/damage_type/electric_shock.json
 0f3e48c6728d4b5210c50a3a5deeaab82b4724fb data/reikosfarming/damage_type/hedge_thorns.json
@@ -332,3 +332,5 @@ b728b08b59992d707746799b49482256b1a2178e data/reikosfarming/worldgen/placed_feat
 3fd5dbcc7441b12cee2fd867c2d389a208db77cc data/reikosfarming/worldgen/placed_feature/wild_vanilla.json
 277b78f7b57e2e11a03dc86afe8370b750ae7d6d data/reikosfarming/worldgen/placed_feature/wild_wolf_apples.json
 e358e20e85ead5769cc6b5559e1dee9166ceaa04 data/reikosfarming/worldgen/placed_feature/wild_wormwood.json
+5bdda83b066a42a64ff0f4cca0d26a937a4d4c91 data/reikosfarming/worldgen/structure/tropical_island.json
+876b050145fed74cf7b26eb29915e8e6c54edcf5 data/reikosfarming/worldgen/structure_set/tropical_islands.json

@@ -1462,6 +1462,11 @@ public final class ModRegistries {
         var forestWildsGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.hotspring.HotSprings.GOODS);
         forestWildsGoods.addAll(io.github.reiko45.reikosfarming.southwilds.SouthWilds.GOODS);
         items.addAll(items.indexOf(riverDeepGoods.get(riverDeepGoods.size() - 1)) + 1, forestWildsGoods);
+        // Then those of the tropical islands, with the palms that grow there.
+        items.addAll(items.indexOf(forestWildsEggs.get(forestWildsEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.island.Islands.SPAWN_EGGS);
+        var islandGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.island.CoconutPalms.GOODS);
+        islandGoods.addAll(io.github.reiko45.reikosfarming.island.Islands.GOODS);
+        items.addAll(items.indexOf(forestWildsGoods.get(forestWildsGoods.size() - 1)) + 1, islandGoods);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1745,6 +1750,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.hotspring.HotSprings.register(modEventBus);
         io.github.reiko45.reikosfarming.asianforest.AsianForests.register(modEventBus);
         io.github.reiko45.reikosfarming.southwilds.SouthWilds.register(modEventBus);
+        io.github.reiko45.reikosfarming.island.Islands.register(modEventBus);
         io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.register(modEventBus);
         io.github.reiko45.reikosfarming.koi.KoiPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.songbird.Songbirds.register(modEventBus);
