@@ -3971,6 +3971,133 @@
       "reikosfarming:block/lobster_buoy/bell3"
     ]
   },
+  "entity.great_pyrenees.bark": {
+    "subtitle": "subtitles.reikosfarming.entity.great_pyrenees.bark",
+    "sounds": [
+      "reikosfarming:entity/great_pyrenees/bark1",
+      "reikosfarming:entity/great_pyrenees/bark2",
+      "reikosfarming:entity/great_pyrenees/bark3"
+    ]
+  },
+  "entity.jack_russell_terrier.yap": {
+    "subtitle": "subtitles.reikosfarming.entity.jack_russell_terrier.yap",
+    "sounds": [
+      "reikosfarming:entity/jack_russell_terrier/yap1",
+      "reikosfarming:entity/jack_russell_terrier/yap2",
+      "reikosfarming:entity/jack_russell_terrier/yap3"
+    ]
+  },
+  "entity.bloodhound.bay": {
+    "subtitle": "subtitles.reikosfarming.entity.bloodhound.bay",
+    "sounds": [
+      "reikosfarming:entity/bloodhound/bay1",
+      "reikosfarming:entity/bloodhound/bay2",
+      "reikosfarming:entity/bloodhound/bay3"
+    ]
+  },
+  "entity.african_wild_dog.hoo": {
+    "subtitle": "subtitles.reikosfarming.entity.african_wild_dog.hoo",
+    "sounds": [
+      "reikosfarming:entity/african_wild_dog/hoo1",
+      "reikosfarming:entity/african_wild_dog/hoo2",
+      "reikosfarming:entity/african_wild_dog/hoo3"
+    ]
+  },
+  "entity.african_wild_dog.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.african_wild_dog.hurt",
+    "sounds": [
+      "reikosfarming:entity/african_wild_dog/hurt1",
+      "reikosfarming:entity/african_wild_dog/hurt2"
+    ]
+  },
+  "entity.african_wild_dog.sneeze": {
+    "subtitle": "subtitles.reikosfarming.entity.african_wild_dog.sneeze",
+    "sounds": [
+      "reikosfarming:entity/african_wild_dog/sneeze1",
+      "reikosfarming:entity/african_wild_dog/sneeze2"
+    ]
+  },
+  "entity.african_wild_dog.twitter": {
+    "subtitle": "subtitles.reikosfarming.entity.african_wild_dog.twitter",
+    "sounds": [
+      "reikosfarming:entity/african_wild_dog/twitter1",
+      "reikosfarming:entity/african_wild_dog/twitter2",
+      "reikosfarming:entity/african_wild_dog/twitter3"
+    ]
+  },
+  "entity.dhole.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.dhole.hurt",
+    "sounds": [
+      "reikosfarming:entity/dhole/hurt1",
+      "reikosfarming:entity/dhole/hurt2"
+    ]
+  },
+  "entity.dhole.whistle": {
+    "subtitle": "subtitles.reikosfarming.entity.dhole.whistle",
+    "sounds": [
+      "reikosfarming:entity/dhole/whistle1",
+      "reikosfarming:entity/dhole/whistle2",
+      "reikosfarming:entity/dhole/whistle3"
+    ]
+  },
+  "entity.dhole.yap": {
+    "subtitle": "subtitles.reikosfarming.entity.dhole.yap",
+    "sounds": [
+      "reikosfarming:entity/dhole/yap1",
+      "reikosfarming:entity/dhole/yap2"
+    ]
+  },
+  "entity.jackal.howl": {
+    "subtitle": "subtitles.reikosfarming.entity.jackal.howl",
+    "sounds": [
+      "reikosfarming:entity/jackal/howl1",
+      "reikosfarming:entity/jackal/howl2",
+      "reikosfarming:entity/jackal/howl3"
+    ]
+  },
+  "entity.jackal.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.jackal.hurt",
+    "sounds": [
+      "reikosfarming:entity/jackal/hurt1",
+      "reikosfarming:entity/jackal/hurt2"
+    ]
+  },
+  "entity.jackal.yip": {
+    "subtitle": "subtitles.reikosfarming.entity.jackal.yip",
+    "sounds": [
+      "reikosfarming:entity/jackal/yip1",
+      "reikosfarming:entity/jackal/yip2",
+      "reikosfarming:entity/jackal/yip3"
+    ]
+  },
+  "entity.maned_wolf.growl": {
+    "subtitle": "subtitles.reikosfarming.entity.maned_wolf.growl",
+    "sounds": [
+      "reikosfarming:entity/maned_wolf/growl1",
+      "reikosfarming:entity/maned_wolf/growl2"
+    ]
+  },
+  "entity.maned_wolf.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.maned_wolf.hurt",
+    "sounds": [
+      "reikosfarming:entity/maned_wolf/hurt1",
+      "reikosfarming:entity/maned_wolf/hurt2"
+    ]
+  },
+  "entity.maned_wolf.roar": {
+    "subtitle": "subtitles.reikosfarming.entity.maned_wolf.roar",
+    "sounds": [
+      "reikosfarming:entity/maned_wolf/roar1",
+      "reikosfarming:entity/maned_wolf/roar2",
+      "reikosfarming:entity/maned_wolf/roar3"
+    ]
+  },
+  "item.dog_whistle.blow": {
+    "subtitle": "subtitles.reikosfarming.item.dog_whistle.blow",
+    "sounds": [
+      "reikosfarming:item/dog_whistle/blow1"
+    ]
+  },
   "entity.sea_otter.squeak": {
     "subtitle": "subtitles.reikosfarming.entity.sea_otter.squeak",
     "sounds": [

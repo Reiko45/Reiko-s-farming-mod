@@ -17,6 +17,12 @@
     "reikosfarming:leopard",
     "reikosfarming:lion",
     "reikosfarming:cougar",
-    "minecraft:fox"
+    "minecraft:fox",
+    "reikosfarming:great_pyrenees",
+    "reikosfarming:jack_russell_terrier",
+    "reikosfarming:bloodhound",
+    "reikosfarming:african_wild_dog",
+    "reikosfarming:dhole",
+    "reikosfarming:jackal"
   ]
 }

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T19:25:39.791530173	Recipes
+// 1.21.1	2026-12-22T19:27:44.625157151	Recipes
 e632be0667a7ebefce3b6b54e459eb7cd0dec443 data/reikosfarming/advancement/recipes/brewing/antivenom.json
 5b501c20f9b5820a19c15af145bd5d5b0a6cd916 data/reikosfarming/advancement/recipes/building_blocks/aviary_mesh.json
 3be8ecd94c0e94e8ac149452f0dd867b67873ec0 data/reikosfarming/advancement/recipes/building_blocks/beaver_dam.json
@@ -1060,6 +1060,7 @@ ca00f71778f59b5eff9d7bf0de78b938f48f701b data/reikosfarming/advancement/recipes/
 f0871435913414da9a795d078f277d7b29e24147 data/reikosfarming/advancement/recipes/misc/white_dye_from_lily.json
 4cf84244c33df87377afb352421ece2ef512ef85 data/reikosfarming/advancement/recipes/misc/white_dye_from_sea_anemone.json
 c1267aa80cd42e28c1a7d53e68dd54893116938d data/reikosfarming/advancement/recipes/misc/wine_glass.json
+db0b0d9b839fb342113df210cb23c41f1772ad50 data/reikosfarming/advancement/recipes/misc/wolf_apple_seeds.json
 19d2b735c8653d4df9c60b50be53d1fafed5a07d data/reikosfarming/advancement/recipes/misc/writable_book_from_porcupine_quill.json
 6e7295e24819bfb0185f0e0ae45267f2b7e443cd data/reikosfarming/advancement/recipes/misc/writable_book_from_secretary_quill.json
 34bea2fba7f88408a83786f5f62bb8a9382da321 data/reikosfarming/advancement/recipes/misc/yellow_dye_from_sea_anemone.json
@@ -1103,6 +1104,7 @@ fe7a98dbdbef8e15288ad761753f809e327eb229 data/reikosfarming/advancement/recipes/
 d578bfc9b504d71b0af2d8e71c94dcb7efdbeef0 data/reikosfarming/advancement/recipes/tools/deer_call.json
 8e995b82ac47c9d0d506fed6816c86eae316a981 data/reikosfarming/advancement/recipes/tools/diamond_scythe.json
 764b0f0aabfbfde569bf949759107ce7edf30e96 data/reikosfarming/advancement/recipes/tools/diamond_sickle.json
+6d0cb53052566196b90bfe8b787f4e817ad59f78 data/reikosfarming/advancement/recipes/tools/dog_whistle.json
 d2e5631e817ecef44f81f8c0b6aa6f777ab02bc0 data/reikosfarming/advancement/recipes/tools/ear_tag.json
 531bf4969d80030dd42a4f43af877a19fd1c6789 data/reikosfarming/advancement/recipes/tools/egg_basket.json
 f79812e5b0e98497107247fb56397557ce006c5a data/reikosfarming/advancement/recipes/tools/feather_duster.json
@@ -1143,6 +1145,7 @@ fe9ae030fec2cd989081ab658111de688aa913e9 data/reikosfarming/advancement/recipes/
 69cebc9d37d4aebb336c14b18f157712f6bef975 data/reikosfarming/advancement/recipes/tools/plow.json
 0cbdb46c799941c7807f3143235afcdbabf28d8e data/reikosfarming/advancement/recipes/tools/qiviut_comb.json
 4293b932748b529222b26d71b483925c7b181e61 data/reikosfarming/advancement/recipes/tools/rotary_tiller.json
+37df8461d3ea1aec22011439fdda0267d10128fc data/reikosfarming/advancement/recipes/tools/scent_rag.json
 74181a37223590365ffa955b0c1c71db60d09701 data/reikosfarming/advancement/recipes/tools/seed_bag.json
 7e7dba4e9808c0679c5c374ee101b7c7ae257a69 data/reikosfarming/advancement/recipes/tools/seed_drill.json
 f11994d67be0d5aad9697b5022f81a46430fb81b data/reikosfarming/advancement/recipes/tools/seeder.json
@@ -1881,6 +1884,7 @@ fd7cd6d043fd48dc0b3fc09175a4f51d843499b6 data/reikosfarming/recipe/distilling/sp
 2c825a41c87148638e42bdb7b7b158c1add9bc29 data/reikosfarming/recipe/distilling/vodka_from_grain_mash.json
 09ac900e89455a5facfd1c6aa9948be6bb5df4d2 data/reikosfarming/recipe/distilling/white_rum.json
 eba8d5726335d66a5f5f29cc626eadc12d35ef9b data/reikosfarming/recipe/dock_piling.json
+b7a0497bd7b5352346bc77d70176c4fcdde89970 data/reikosfarming/recipe/dog_whistle.json
 6f89424612d5c3a204858ea2f621b57e46c1ed23 data/reikosfarming/recipe/dormouse_box.json
 39e42275321d797ea29a33b3da4d2938a7c089b2 data/reikosfarming/recipe/dough.json
 80fa8a2e026b550024d2203caf720f521badd7a7 data/reikosfarming/recipe/dovecote.json
@@ -2762,6 +2766,7 @@ cccae2e65565bc4461cd6397367331d6f973c0a0 data/reikosfarming/recipe/sashimi.json
 762d9dedd0b8b74cfe58730e3870943528f1b527 data/reikosfarming/recipe/scarecrow.json
 8393c26b704856011ffc7d14a40bb6e6bc48be84 data/reikosfarming/recipe/scarf.json
 c03212d26b6351fefe04c612dc001528e42319f6 data/reikosfarming/recipe/scent_post.json
+04d5ba3c27086daf20f50e95405b2d8a3f723794 data/reikosfarming/recipe/scent_rag.json
 39bfbd4c72677f2466adc839a2d9f96d9782042b data/reikosfarming/recipe/seahorse_hotel.json
 7bdac64c0646ca08b91939038e3b0e4321f739f9 data/reikosfarming/recipe/seal_raft.json
 ce5469e495a38a0f82bd5326a3b53c39b1241779 data/reikosfarming/recipe/seasoning.json
@@ -3013,6 +3018,7 @@ ef54d1a9ae1a981bc9ee03b92e1d3be18408d242 data/reikosfarming/recipe/windpump.json
 fdefeb212acfebd829055108b13171568a26de09 data/reikosfarming/recipe/wine_glass.json
 737f87dbdcbef17026c6200de03269d51ca2b802 data/reikosfarming/recipe/wine_press.json
 3384920a7e9c715f43d9dcc2eb235e7bb49ce2c6 data/reikosfarming/recipe/wing_kit.json
+fde588b4777635ff0d21ffe2b8d6e03c6754613c data/reikosfarming/recipe/wolf_apple_seeds.json
 cd68863522f519acd6d60d4ed44691d9d114f125 data/reikosfarming/recipe/wombat_burrow.json
 f4431aa0da6b8bc89d238aa8ef7a1fe06f121232 data/reikosfarming/recipe/work_lights.json
 c0531a40881d2b796cdab138b2f10b058e3ddf1a data/reikosfarming/recipe/worm_composter.json

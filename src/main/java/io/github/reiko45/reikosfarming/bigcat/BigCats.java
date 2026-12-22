@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.ape.PrimateEntity;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.deer.FallowDeerEntity;
+import io.github.reiko45.reikosfarming.dog.WorkingDogs;
 import io.github.reiko45.reikosfarming.elk.BigDeerEntity;
 import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
@@ -240,7 +241,8 @@ public final class BigCats {
     }
 
     private static boolean isUpForGrabs(LivingEntity entity) {
-        return entity.isAlive() && !entity.isInvulnerable() && !entity.isPassenger() && !isSomebodys(entity) && !isHidden(entity);
+        return entity.isAlive() && !entity.isInvulnerable() && !entity.isPassenger() && !isSomebodys(entity) && !isHidden(entity)
+                && !WorkingDogs.isGuarded(entity);
     }
 
     /** Whether {@code entity} is lying low where a hunter can't find it. */

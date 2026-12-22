@@ -478,6 +478,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.capybaras")) + 1, Component.translatable(KEY + "tools.alligators"));
         // The herding breeds right after the Farm Dog, whose work they do.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.farm_dog")) + 1, Component.translatable(KEY + "tools.herding_dogs"));
+        // The working dogs after them, each with a job of its own.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.herding_dogs")) + 1, List.of(Component.translatable(KEY + "tools.great_pyrenees"),
+                Component.translatable(KEY + "tools.jack_russells"), Component.translatable(KEY + "tools.bloodhounds")));
         // Bat houses right after barn owls, the other night hunters on the farm; barn swallows right after them, their daytime
         // counterparts.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.barn_owls")) + 1, Component.translatable(KEY + "tools.bat_houses"));
@@ -492,6 +495,9 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bears")) + 1, Component.translatable(KEY + "tools.predators"));
         // The savanna's herds right after coyotes and bobcats, and the big cats that hunt them after them.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.predators")) + 1, Component.translatable(KEY + "tools.savanna_herds"));
+        // The wild dogs between the two.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.predators")) + 1, List.of(Component.translatable(KEY + "tools.jackals"),
+                Component.translatable(KEY + "tools.dholes"), Component.translatable(KEY + "tools.african_wild_dogs"), Component.translatable(KEY + "tools.maned_wolves")));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.savanna_herds")) + 1, Component.translatable(KEY + "tools.watering_holes"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.watering_holes")) + 1, Component.translatable(KEY + "tools.big_cats"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.big_cats")) + 1, Component.translatable(KEY + "tools.scent_post"));

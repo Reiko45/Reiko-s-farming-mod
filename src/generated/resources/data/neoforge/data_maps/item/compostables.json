@@ -759,6 +759,12 @@
     "reikosfarming:willow_withy": {
       "chance": 0.3
     },
+    "reikosfarming:wolf_apple": {
+      "chance": 0.65
+    },
+    "reikosfarming:wolf_apple_seeds": {
+      "chance": 0.3
+    },
     "reikosfarming:wombat_cubes": {
       "chance": 0.65
     },

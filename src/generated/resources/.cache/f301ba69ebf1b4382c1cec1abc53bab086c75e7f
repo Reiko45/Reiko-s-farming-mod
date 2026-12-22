@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T19:25:39.778695017	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-22T19:27:44.611557802	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -177,7 +177,7 @@ ab9496130b5fce2016599c9df47bbb535d8253ef data/c/tags/item/flour_plants/spelt.jso
 043c5b5ff155e376d2ddc4f191b2277ae4e2c583 data/c/tags/item/foods/cooked_fish.json
 50046e9438704dbea870f464520cd550b5ea0a18 data/c/tags/item/foods/cooked_meat.json
 58461d6b2cdd4548556c1ec70456f78b40517101 data/c/tags/item/foods/cookie.json
-555783f8150a63eb0b8760c78f3f2fe999d0ab81 data/c/tags/item/foods/fruit.json
+c3a40e418f8ca023f33088d7bcc3e67492a676ed data/c/tags/item/foods/fruit.json
 d8f006e33fabb362793957a74d1b5300b219d24c data/c/tags/item/foods/pie.json
 a941ac8d469b312312bd18fed3fd85b8fdcbbad6 data/c/tags/item/foods/raw_fish.json
 071e15b3242be4b1bea7b89dc53a5a7e07cfaefb data/c/tags/item/foods/raw_meat.json
@@ -303,7 +303,7 @@ ae3a78834eb6ebe2088fec198ce04cfe6a9e53f3 data/c/tags/item/rawsquab.json
 0eb664407747c2fa1fb1468b36851f7c00043cd9 data/c/tags/item/rawvenison.json
 ebca470dc802b20a8788dca631955ba5f678a5e8 data/c/tags/item/salt.json
 b538d5c07126137b7c0e6a7039fb68e13103bd61 data/c/tags/item/sausage.json
-183fbac249b5c920043501873f7bfe181a33e7ac data/c/tags/item/seeds.json
+5b5f0b24e498ddc0cd2104f951f0cc1638564473 data/c/tags/item/seeds.json
 f70bb02e2d02a931ae1d4fea78cc3a5fdeaa3dcd data/c/tags/item/seeds/basil.json
 d5822399f74e7f95547e33443baa9736eccf67c0 data/c/tags/item/seeds/butterspud.json
 b5092923c23fa0508d1815dfa966018eefbfcd83 data/c/tags/item/seeds/cantaloupe.json
@@ -626,10 +626,11 @@ c3d0ba57428316b8606dd225c3514fc0b26cc538 data/reikosfarming/tags/item/ice_creams
 4115c59f7159107d823936eb1c394a9b70882bc6 data/reikosfarming/tags/item/infusing_oils.json
 8f7adda830ece1a48bb65b66ddd9e2b7a84d283e data/reikosfarming/tags/item/infusing_vinegars.json
 112ea178bb7f19ea0d4652be3427ec08ff7f1570 data/reikosfarming/tags/item/insulated_footwear.json
+9929c155ad3d927a2d533ff43cd941b11611bdd1 data/reikosfarming/tags/item/jackal_scraps.json
 3e75bafd0ce75b0cd9d8d086cec75fc3f4d748a9 data/reikosfarming/tags/item/jam_berries.json
-726345a709e241e784c6e1830ca413aa551440f7 data/reikosfarming/tags/item/jam_fruits.json
+f7e96c2f9232e6f34820b58577feb85b8a753030 data/reikosfarming/tags/item/jam_fruits.json
 286681cbe4402811555c671695bd30067376c26a data/reikosfarming/tags/item/jams.json
-dca6e393155dd08204b8f738f3e2542c3391b8f9 data/reikosfarming/tags/item/jungle_fruit.json
+347a93e04502225a2dc342ddbfbc5679b789e9dd data/reikosfarming/tags/item/jungle_fruit.json
 05a54ec6fca16da9839eac8b33967bd693f20fd9 data/reikosfarming/tags/item/kangaroo_food.json
 0c20d2e39cfda817349584c89cd2e4e78c2444db data/reikosfarming/tags/item/keeps_roe_quality.json
 cac48febd3757e88138d6183f89840946d2b70bb data/reikosfarming/tags/item/kefir_cultures.json
@@ -670,6 +671,7 @@ de628fbd53dfb57a41b438fe426a97f03016e4ac data/reikosfarming/tags/item/low_alcoho
 07d01cd47eb45cedc851c04b086aa7a256472638 data/reikosfarming/tags/item/macaw_feathers.json
 68894731e441e14844afc352796a85d16271dab2 data/reikosfarming/tags/item/malting_grains.json
 ea90111678a8148c88caeade8d28297835089e92 data/reikosfarming/tags/item/manatee_food.json
+6964e27fcf53d81c624850b838557925a6f3e24c data/reikosfarming/tags/item/maned_wolf_fruit.json
 10beacf3c85c4c374f6575113f04bf10c8db5b1c data/reikosfarming/tags/item/manger_food.json
 9bbf4ac5d1db56b0a2c581dacd89ad47d4fd8535 data/reikosfarming/tags/item/manures.json
 c6a509092882b6b3e98294a004c2cb8cdf29fd30 data/reikosfarming/tags/item/maple_syrups.json
