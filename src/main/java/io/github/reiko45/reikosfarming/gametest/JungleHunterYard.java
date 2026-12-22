@@ -54,7 +54,10 @@ final class JungleHunterYard {
         }
     }
 
+    /** Sets the time of day, and clears away any rain an earlier test left. */
     static void atTime(ServerLevel level, long time) {
+        level.setWeatherParameters(6000, 0, false, false);
+        level.setRainLevel(0.0F); // it takes four seconds to clear up by itself
         level.setDayTime(time);
         level.updateSkyBrightness();
     }
