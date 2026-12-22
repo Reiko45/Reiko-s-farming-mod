@@ -4,6 +4,7 @@ import java.util.EnumSet;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -51,7 +52,11 @@ public abstract class ShoreAnimal extends Animal {
 
     private static final EntityDataAccessor<ItemStack> DATA_CARRIED = SynchedEntityData.defineId(ShoreAnimal.class, EntityDataSerializers.ITEM_STACK);
 
+    /** How long it pushes on forward once it's hopped out of the water, in ticks. */
+    private static final int HOP_TIME = 12;
+
     private long lastMeal = NEVER;
+    private int hopTicks;
     private boolean threatened;
     /** How long it's been in the water, in ticks. Not saved. */
     private int swimTicks;
@@ -213,12 +218,19 @@ public abstract class ShoreAnimal extends Animal {
             if (horizontalCollision && isHeadedAshore()) {
                 if (isFree(motion.x, 0.6, motion.z)) {
                     motion = new Vec3(motion.x, 0.3, motion.z); // up onto the bank
+                    hopTicks = HOP_TIME;
                 } else if (isFree(motion.x, 1.1, motion.z)) {
                     motion = new Vec3(motion.x, 0.42, motion.z); // up onto something standing a little out of the water
+                    hopTicks = HOP_TIME;
                 }
             }
             setDeltaMovement(motion);
         } else {
+            if (hopTicks > 0) { // out of the water and not down yet: on over the edge
+                hopTicks = onGround() ? 0 : hopTicks - 1;
+                Vec3 ahead = Vec3.directionFromRotation(0.0F, getYRot()).scale(hopTicks > 0 ? 0.05 : 0.0);
+                setDeltaMovement(getDeltaMovement().add(ahead.x, 0.0, ahead.z));
+            }
             super.travel(travelVector);
         }
     }
@@ -321,6 +333,8 @@ public abstract class ShoreAnimal extends Animal {
                 animal.setYRot(rotlerp(animal.getYRot(), yaw, 20.0F));
                 animal.yBodyRot = animal.getYRot();
                 animal.yHeadRot = animal.getYRot();
+                float off = Mth.wrapDegrees(yaw - animal.getYRot()) * Mth.DEG_TO_RAD;
+                speed *= Mth.clamp(Mth.cos(off), 0.15F, 1.0F); // it turns before it swims on, rather than going round and round what it's after
             }
             float pitch = Mth.clamp(-(float) (Mth.atan2(dy, flat) * Mth.RAD_TO_DEG), -80.0F, 80.0F);
             animal.setXRot(rotlerp(animal.getXRot(), pitch, 10.0F));
@@ -608,12 +622,48 @@ public abstract class ShoreAnimal extends Animal {
                 arrived(there);
             } else if (flat < 3.0) {
                 getNavigation().stop();
-                getMoveControl().setWantedPosition(place.x, place.y + 0.2, place.z, speed);
+                Vec3 to = !isInWater() ? place : isTooDeep(place) ? wayUpTo(place)
+                        : flat > 1.3 ? new Vec3(place.x, floatingHeight(place), place.z) // along the surface till it's right by it, then up
+                        : place.add(0.0, 0.2, 0.0);
+                getMoveControl().setWantedPosition(to.x, to.y, to.z, speed);
             } else if (getNavigation().isDone()) {
                 if (ticks % 20 != 1 || !getNavigation().moveTo(place.x, place.y, place.z, speed)) {
                     getMoveControl().setWantedPosition(place.x, place.y + 0.2, place.z, speed);
                 }
             }
+        }
+
+        /** Whether it's too deep to climb out onto {@code at}: it would only bump its head under the raft or the ice. */
+        private boolean isTooDeep(Vec3 at) {
+            BlockPos standing = BlockPos.containing(at);
+            double underside = level().getBlockState(standing).getCollisionShape(level(), standing).isEmpty() ? standing.getY() - 1.0 : standing.getY();
+            return getBoundingBox().maxY < underside + 0.1;
+        }
+
+        /** How high it is with its back out of the water, beside {@code at}. */
+        private static double floatingHeight(Vec3 at) {
+            return Math.floor(at.y) - 0.4;
+        }
+
+        /** Straight up to the surface; or if it's under {@code at}, out into the open water on the nearest side of it first. */
+        private Vec3 wayUpTo(Vec3 at) {
+            BlockPos standing = BlockPos.containing(at);
+            AABB box = getBoundingBox();
+            if (!box.intersects(standing.getX(), box.minY, standing.getZ(), standing.getX() + 1.0, box.maxY, standing.getZ() + 1.0)) {
+                return new Vec3(getX(), floatingHeight(at), getZ());
+            }
+            Vec3 best = at;
+            double nearest = Double.MAX_VALUE;
+            for (Direction side : Direction.Plane.HORIZONTAL) {
+                BlockPos water = standing.relative(side).below();
+                Vec3 beside = new Vec3(at.x + side.getStepX() * 1.4, floatingHeight(at), at.z + side.getStepZ() * 1.4);
+                double distance = beside.distanceToSqr(position());
+                if (Shores.isSurface(level(), water) && distance < nearest) {
+                    best = beside;
+                    nearest = distance;
+                }
+            }
+            return best;
         }
 
         @Override

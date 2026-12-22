@@ -230,6 +230,7 @@ public final class HeronTests {
                     helper.assertFalse(HeronEntity.isFishingSpot(level, shallows), "so no heron fishes there");
                     helper.assertTrue(Herons.visit(level, helper.absolutePos(FEEDER), RandomSource.create(7L)) == null, "and none flies in");
                     heron[0] = heron(helper, new BlockPos(10, 2, 5));
+                    heron[0].fed(); // so it isn't off to fish out of the decoy's reach by itself
                 })
                 .thenWaitUntil(() -> helper.assertTrue(heron[0].flushes() == 1 && heron[0].isFlying(), "one that's by it flies off: " + doing(helper, heron[0])))
                 .thenExecute(() -> {

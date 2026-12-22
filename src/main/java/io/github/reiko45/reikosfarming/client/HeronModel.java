@@ -63,7 +63,7 @@ public class HeronModel extends HierarchicalModel<HeronEntity> implements MouthI
         PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
                         .texOffs(0, 0).addBox(-2.5F, -2.0F, -4.5F, 5.0F, 4.0F, 9.0F)
                         .texOffs(30, 0).addBox(-2.0F, -1.5F, 4.5F, 4.0F, 1.0F, 4.0F),
-                PartPose.offset(0.0F, 9.0F, 0.0F));
+                PartPose.offset(0.0F, 6.0F, 0.0F));
         PartDefinition lowerNeck = body.addOrReplaceChild("lower_neck", CubeListBuilder.create()
                         .texOffs(0, 15).addBox(-1.0F, -6.0F, -1.0F, 2.0F, 6.0F, 2.0F),
                 PartPose.offsetAndRotation(0.0F, -0.3F, -4.0F, 0.45F, 0.0F, 0.0F));
@@ -89,13 +89,13 @@ public class HeronModel extends HierarchicalModel<HeronEntity> implements MouthI
         leftWing.addOrReplaceChild("tip", CubeListBuilder.create()
                 .texOffs(0, 52).mirror().addBox(0.0F, 0.0F, 0.0F, 9.0F, 0.0F, 7.0F), PartPose.offset(10.0F, 0.0F, 0.0F));
         root.addOrReplaceChild("right_leg", CubeListBuilder.create()
-                        .texOffs(44, 22).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 14.0F, 1.0F)
-                        .texOffs(48, 22).addBox(-1.5F, 13.9F, -2.5F, 3.0F, 0.0F, 4.0F),
-                PartPose.offset(-1.3F, 10.0F, 0.8F));
+                        .texOffs(44, 22).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 17.0F, 1.0F)
+                        .texOffs(48, 22).addBox(-1.5F, 16.9F, -2.5F, 3.0F, 0.0F, 4.0F),
+                PartPose.offset(-1.3F, 7.0F, 0.8F));
         root.addOrReplaceChild("left_leg", CubeListBuilder.create()
-                        .texOffs(44, 22).mirror().addBox(-0.5F, 0.0F, -0.5F, 1.0F, 14.0F, 1.0F)
-                        .texOffs(48, 22).mirror().addBox(-1.5F, 13.9F, -2.5F, 3.0F, 0.0F, 4.0F),
-                PartPose.offset(1.3F, 10.0F, 0.8F));
+                        .texOffs(44, 22).mirror().addBox(-0.5F, 0.0F, -0.5F, 1.0F, 17.0F, 1.0F)
+                        .texOffs(48, 22).mirror().addBox(-1.5F, 16.9F, -2.5F, 3.0F, 0.0F, 4.0F),
+                PartPose.offset(1.3F, 7.0F, 0.8F));
         return LayerDefinition.create(mesh, 64, 64);
     }
 

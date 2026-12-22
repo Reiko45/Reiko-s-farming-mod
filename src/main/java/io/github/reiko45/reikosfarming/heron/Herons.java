@@ -87,8 +87,8 @@ public final class Herons {
 
     public static final DeferredHolder<EntityType<?>, EntityType<HeronEntity>> ENTITY =
             ModRegistries.ENTITY_TYPES.register("heron", () -> EntityType.Builder.of(HeronEntity::new, MobCategory.CREATURE)
-                    .sized(0.6F, 1.5F)
-                    .eyeHeight(1.35F)
+                    .sized(0.6F, 1.8F)
+                    .eyeHeight(1.7F)
                     .clientTrackingRange(10)
                     .build("heron"));
 

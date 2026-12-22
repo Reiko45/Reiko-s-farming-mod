@@ -409,8 +409,8 @@ public class HeronEntity extends Animal implements FlyingAnimal {
         Vec3 away = position().subtract(from).multiply(1.0, 0.0, 1.0);
         double heading = away.lengthSqr() < 0.01 ? random.nextDouble() * Mth.TWO_PI : Math.atan2(away.z, away.x);
         Vec3 dry = null;
-        for (int tries = 0; tries < 24; tries++) {
-            double angle = heading + (random.nextDouble() - 0.5) * Math.PI;
+        for (int tries = 0; tries < 40 && (dry == null || tries < 24); tries++) {
+            double angle = heading + (random.nextDouble() - 0.5) * (tries < 24 ? Math.PI : Mth.TWO_PI); // any way out, if there's none ahead
             double distance = FLUSH_NEAR + random.nextDouble() * (FLUSH_FAR - FLUSH_NEAR);
             Vec3 spot = landingAt(Mth.floor(getX() + Math.cos(angle) * distance), Mth.floor(getZ() + Math.sin(angle) * distance));
             if (spot == null || level() instanceof ServerLevel level && Herons.isDecoyNear(level, BlockPos.containing(spot))) {

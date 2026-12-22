@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Draws a heron: great blue, grey or a white egret, or a grey, downy chick. */
 public class HeronRenderer extends MobRenderer<HeronEntity, HeronModel> {
-    private static final float SCALE = 0.9F;
+    private static final float SCALE = 1.0F;
     private static final float YOUNG_SCALE = 0.5F;
     private static final float SHADOW = 0.35F;
 
