@@ -184,6 +184,12 @@ public class ManedWolfEntity extends PredatorEntity {
         return true;
     }
 
+    /** It doesn't run at a mouse: it steals up till it can spring. */
+    @Override
+    protected double rushDistance() {
+        return TOO_NEAR;
+    }
+
     @Override
     protected boolean isBusy() {
         return leaping > 0;

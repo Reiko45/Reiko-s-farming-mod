@@ -332,7 +332,8 @@ public final class WildDogTests {
         helper.onEachTick(() -> sprang[0] |= wolf.isPouncing());
         helper.succeedWhen(() -> {
             helper.assertTrue(wolf.kills() == 1 && !mouse.isAlive(), "it should have the mouse: " + PlainsYard.doing(helper, wolf));
-            helper.assertTrue(sprang[0] && PlainsYard.unhurt(hen), "it sprang on it, past the hen");
+            helper.assertTrue(sprang[0], "it steals up on a mouse and springs, it doesn't run it down");
+            helper.assertTrue(PlainsYard.unhurt(hen), "it went straight past the hen");
             helper.assertTrue(wolf.killsLeft() == Predators.killsPerNight(), "one mouse is no dinner");
             ShoreYard.setTime(level, before);
             ShoreYard.cleanUp(helper);
