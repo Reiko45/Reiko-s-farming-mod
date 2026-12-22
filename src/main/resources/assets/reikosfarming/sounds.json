@@ -3390,5 +3390,84 @@
       "reikosfarming:entity/cheetah/purr1",
       "reikosfarming:entity/cheetah/purr2"
     ]
+  },
+  "entity.manatee.squeak": {
+    "subtitle": "subtitles.reikosfarming.entity.manatee.squeak",
+    "sounds": [
+      "reikosfarming:entity/manatee/squeak1",
+      "reikosfarming:entity/manatee/squeak2",
+      "reikosfarming:entity/manatee/squeak3"
+    ]
+  },
+  "entity.river_dolphin.call": {
+    "subtitle": "subtitles.reikosfarming.entity.river_dolphin.call",
+    "sounds": [
+      "reikosfarming:entity/river_dolphin/call1",
+      "reikosfarming:entity/river_dolphin/call2",
+      "reikosfarming:entity/river_dolphin/call3"
+    ]
+  },
+  "entity.piranha.frenzy": {
+    "subtitle": "subtitles.reikosfarming.entity.piranha.frenzy",
+    "sounds": [
+      "reikosfarming:entity/piranha/frenzy1",
+      "reikosfarming:entity/piranha/frenzy2"
+    ]
+  },
+  "entity.electric_eel.hum": {
+    "subtitle": "subtitles.reikosfarming.entity.electric_eel.hum",
+    "sounds": [
+      "reikosfarming:entity/electric_eel/hum"
+    ]
+  },
+  "entity.electric_eel.zap": {
+    "subtitle": "subtitles.reikosfarming.entity.electric_eel.zap",
+    "sounds": [
+      "reikosfarming:entity/electric_eel/zap1",
+      "reikosfarming:entity/electric_eel/zap2"
+    ]
+  },
+  "entity.anglerfish.snap": {
+    "subtitle": "subtitles.reikosfarming.entity.anglerfish.snap",
+    "sounds": [
+      "reikosfarming:entity/anglerfish/snap1",
+      "reikosfarming:entity/anglerfish/snap2"
+    ]
+  },
+  "entity.giant_squid.grab": {
+    "subtitle": "subtitles.reikosfarming.entity.giant_squid.grab",
+    "sounds": [
+      "reikosfarming:entity/giant_squid/grab1",
+      "reikosfarming:entity/giant_squid/grab2"
+    ]
+  },
+  "entity.moray.snap": {
+    "subtitle": "subtitles.reikosfarming.entity.moray.snap",
+    "sounds": [
+      "reikosfarming:entity/moray/snap1",
+      "reikosfarming:entity/moray/snap2"
+    ]
+  },
+  "entity.lobster.click": {
+    "subtitle": "subtitles.reikosfarming.entity.lobster.click",
+    "sounds": [
+      "reikosfarming:entity/lobster/click1",
+      "reikosfarming:entity/lobster/click2",
+      "reikosfarming:entity/lobster/click3"
+    ]
+  },
+  "block.lobster_pot.haul": {
+    "subtitle": "subtitles.reikosfarming.block.lobster_pot.haul",
+    "sounds": [
+      "reikosfarming:block/lobster_pot/haul"
+    ]
+  },
+  "block.lobster_buoy.bell": {
+    "subtitle": "subtitles.reikosfarming.block.lobster_buoy.bell",
+    "sounds": [
+      "reikosfarming:block/lobster_buoy/bell1",
+      "reikosfarming:block/lobster_buoy/bell2",
+      "reikosfarming:block/lobster_buoy/bell3"
+    ]
   }
 }

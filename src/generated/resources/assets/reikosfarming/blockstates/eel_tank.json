@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "charged=false,eel=false,facing=east": {
+      "model": "reikosfarming:block/eel_tank",
+      "y": 90
+    },
+    "charged=false,eel=false,facing=north": {
+      "model": "reikosfarming:block/eel_tank"
+    },
+    "charged=false,eel=false,facing=south": {
+      "model": "reikosfarming:block/eel_tank",
+      "y": 180
+    },
+    "charged=false,eel=false,facing=west": {
+      "model": "reikosfarming:block/eel_tank",
+      "y": 270
+    },
+    "charged=false,eel=true,facing=east": {
+      "model": "reikosfarming:block/eel_tank",
+      "y": 90
+    },
+    "charged=false,eel=true,facing=north": {
+      "model": "reikosfarming:block/eel_tank"
+    },
+    "charged=false,eel=true,facing=south": {
+      "model": "reikosfarming:block/eel_tank",
+      "y": 180
+    },
+    "charged=false,eel=true,facing=west": {
+      "model": "reikosfarming:block/eel_tank",
+      "y": 270
+    },
+    "charged=true,eel=false,facing=east": {
+      "model": "reikosfarming:block/eel_tank_charged",
+      "y": 90
+    },
+    "charged=true,eel=false,facing=north": {
+      "model": "reikosfarming:block/eel_tank_charged"
+    },
+    "charged=true,eel=false,facing=south": {
+      "model": "reikosfarming:block/eel_tank_charged",
+      "y": 180
+    },
+    "charged=true,eel=false,facing=west": {
+      "model": "reikosfarming:block/eel_tank_charged",
+      "y": 270
+    },
+    "charged=true,eel=true,facing=east": {
+      "model": "reikosfarming:block/eel_tank_charged",
+      "y": 90
+    },
+    "charged=true,eel=true,facing=north": {
+      "model": "reikosfarming:block/eel_tank_charged"
+    },
+    "charged=true,eel=true,facing=south": {
+      "model": "reikosfarming:block/eel_tank_charged",
+      "y": 180
+    },
+    "charged=true,eel=true,facing=west": {
+      "model": "reikosfarming:block/eel_tank_charged",
+      "y": 270
+    }
+  }
+}

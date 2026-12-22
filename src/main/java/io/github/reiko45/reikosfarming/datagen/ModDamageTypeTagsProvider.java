@@ -26,5 +26,7 @@ public final class ModDamageTypeTagsProvider extends TagsProvider<DamageType> {
         tag(io.github.reiko45.reikosfarming.leather.Leatherwork.APRON_GUARDS).add(DamageTypes.IN_FIRE, DamageTypes.ON_FIRE,
                 DamageTypes.CAMPFIRE, DamageTypes.HOT_FLOOR);
         VetData.damageTypes(this::tag);
+        // An electric eel's shock doesn't shove anyone about: it stuns.
+        tag(net.minecraft.tags.DamageTypeTags.NO_KNOCKBACK).add(io.github.reiko45.reikosfarming.river.RiverLife.SHOCK);
     }
 }

@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": [
+      {
+        "item": "minecraft:stone"
+      },
+      {
+        "item": "minecraft:andesite"
+      },
+      {
+        "item": "minecraft:diorite"
+      },
+      {
+        "item": "minecraft:granite"
+      },
+      {
+        "item": "minecraft:tuff"
+      }
+    ],
+    "W": [
+      {
+        "item": "minecraft:seagrass"
+      },
+      {
+        "item": "minecraft:kelp"
+      }
+    ]
+  },
+  "pattern": [
+    "CWC",
+    "C C",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:moray_den"
+  }
+}

@@ -327,6 +327,13 @@ public class LobsterEntity extends Animal {
         return stack.is(DeepSea.LOBSTER_FOOD);
     }
 
+    /** It leaves itself, in its own colour, or cooked in its shell. */
+    @Override
+    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
+        super.dropCustomDeathLoot(level, source, recentlyHit);
+        spawnAtLocation(isOnFire() ? new ItemStack(DeepSea.COOKED_LOBSTER.get()) : LobsterItem.of(this));
+    }
+
     /** Picks it up with an empty hand: from behind, if you know what you're about. */
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {

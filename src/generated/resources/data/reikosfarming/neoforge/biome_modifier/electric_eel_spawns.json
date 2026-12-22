@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_electric_eels",
+  "spawners": {
+    "type": "reikosfarming:electric_eel",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 2
+  }
+}

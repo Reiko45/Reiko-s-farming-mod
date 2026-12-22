@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_calamari": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:raw_calamari"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:grilled_calamari_from_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_calamari"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:grilled_calamari_from_campfire_cooking"
+    ]
+  }
+}

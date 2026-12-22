@@ -413,6 +413,28 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
                         .when(LootItemRandomChanceCondition.randomChance(0.3F))
                         .add(LootItem.lootTableItem(Items.SLIME_BALL))));
+        // Manatees, river dolphins, electric eels and morays leave nothing either. Piranhas and sturgeon are fish, and now and then a piranha's
+        // jaw is worth keeping; an anglerfish leaves its light, a giant squid a boatload of meat (its beak is seen to by GiantSquidEntity).
+        for (var type : RiverDeepData.EMPTY_HANDED) {
+            add(type.get(), LootTable.lootTable());
+        }
+        add(io.github.reiko45.reikosfarming.river.RiverLife.PIRANHA.get(), fish(io.github.reiko45.reikosfarming.river.RiverLife.RAW_PIRANHA.get())
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .when(LootItemRandomChanceCondition.randomChance(0.2F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.river.RiverLife.PIRANHA_JAW.get()))));
+        add(io.github.reiko45.reikosfarming.river.RiverLife.STURGEON.get(), fish(io.github.reiko45.reikosfarming.river.RiverLife.RAW_STURGEON.get()));
+        add(io.github.reiko45.reikosfarming.deepsea.DeepSea.ANGLERFISH.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.deepsea.DeepSea.GLOWING_LURE.get())))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.BONE).apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F))))));
+        add(io.github.reiko45.reikosfarming.deepsea.DeepSea.GIANT_SQUID.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.deepsea.DeepSea.RAW_CALAMARI.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(6.0F, 12.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 2.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.INK_SAC).apply(SetItemCountFunction.setCount(UniformGenerator.between(3.0F, 8.0F))))));
         for (var shark : SeaLifeData.SHARKS) {
             add(shark.get(), LootTable.lootTable()
                     .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
@@ -573,7 +595,7 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
 
     @Override
     protected Stream<EntityType<?>> getKnownEntityTypes() {
-        return Stream.concat(Stream.of(SeaLifeData.types(), ArcticReefData.types(), PlainsData.animals(), RainforestData.animals().stream(), WetlandCaveData.types()).flatMap(types -> types), Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
+        return Stream.concat(Stream.of(SeaLifeData.types(), ArcticReefData.types(), RiverDeepData.types(), PlainsData.animals(), RainforestData.animals().stream(), WetlandCaveData.types()).flatMap(types -> types), Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
                 Ducks.ENTITY.get(), Turkeys.ENTITY.get(), Mice.ENTITY.get(),
                 io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get(), io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get(),
                 FishFarming.CARP.get(), FishFarming.TROUT.get(), io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.ENTITY.get(),

@@ -112,6 +112,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         AustralianBugData.entities(this::tag);
         BigReptileDownUnderData.entities(this::tag);
         ArcticReefData.entities(this::tag);
+        RiverDeepData.entities(this::tag);
         RainforestData.entities(this::tag);
         HerdingDogData.entities(this::tag);
         // The animals that pull a Farm Wagon: ones a player can ride and steer.

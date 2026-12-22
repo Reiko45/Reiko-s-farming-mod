@@ -511,6 +511,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         AustralianBugData.marketValues(item);
         BigReptileDownUnderData.marketValues(item);
         ArcticReefData.marketValues(item);
+        RiverDeepData.marketValues(item);
         RainforestData.market(item);
         // Sheep's milk cheeses: Pecorino Wheels, Fresh Feta and Roquefort.
         ZebuSheepData.marketValues(item);

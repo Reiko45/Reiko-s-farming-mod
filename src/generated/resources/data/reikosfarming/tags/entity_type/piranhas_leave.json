@@ -1,0 +1,21 @@
+{
+  "values": [
+    "minecraft:turtle",
+    "minecraft:axolotl",
+    "minecraft:guardian",
+    "minecraft:elder_guardian",
+    "minecraft:iron_golem",
+    "minecraft:snow_golem",
+    "reikosfarming:farm_golem",
+    "reikosfarming:alligator",
+    "reikosfarming:crocodile",
+    "reikosfarming:manatee",
+    "reikosfarming:river_dolphin",
+    "reikosfarming:electric_eel",
+    "reikosfarming:piranha",
+    "reikosfarming:sturgeon",
+    "reikosfarming:lobster",
+    "reikosfarming:hermit_crab",
+    "#minecraft:skeletons"
+  ]
+}

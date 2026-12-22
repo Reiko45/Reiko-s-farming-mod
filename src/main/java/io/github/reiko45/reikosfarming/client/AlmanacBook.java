@@ -568,6 +568,12 @@ public final class AlmanacBook {
             tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));
             before = animal;
         }
+        // What lives deeper down right after the tide pools, and then what lives in the rivers.
+        before = "hermit_crabs";
+        for (String animal : List.of("lobsters", "morays", "anglerfish", "giant_squids", "manatees", "river_dolphins", "piranhas", "electric_eels", "sturgeon")) {
+            tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));
+            before = animal;
+        }
         // Ladybugs, dragonflies, mantises and crickets right after the butterflies and fireflies.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.garden_insects")) + 1, Component.translatable(KEY + "tools.garden_bugs"));
         // Warm-water fish and koi ponds right after fish farming: more fish raised from fry.
