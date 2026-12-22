@@ -312,7 +312,7 @@ public final class Shorebirds {
 
     /** {@code bird} comes flying in from {@value #ARRIVE_NEAR} to {@value #ARRIVE_FAR} blocks off to land at {@code to}. Null if it can't. */
     @Nullable
-    private static SpawnGroupData flyIn(ServerLevel level, ShoreBird bird, Vec3 to, @Nullable SpawnGroupData group, RandomSource random) {
+    public static SpawnGroupData flyIn(ServerLevel level, ShoreBird bird, Vec3 to, @Nullable SpawnGroupData group, RandomSource random) {
         for (int tries = 0; tries < 20; tries++) {
             float angle = random.nextFloat() * Mth.TWO_PI;
             double distance = Mth.lerp(random.nextDouble(), ARRIVE_NEAR, ARRIVE_FAR) * (tries < 10 ? 1.0 : 0.4);

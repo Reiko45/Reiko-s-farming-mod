@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_starfish",
+  "spawners": {
+    "type": "reikosfarming:starfish",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 4
+  }
+}

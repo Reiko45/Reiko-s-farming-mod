@@ -193,13 +193,14 @@ final class PlainsData extends RecipeProvider {
     }
 
     private static BlockState mound(TermiteMoundBlock.Part part) {
-        return Plains.TERMITE_MOUND.get().defaultBlockState().setValue(TermiteMoundBlock.PART, part);
+        return Plains.TERMITE_MOUND.get().defaultBlockState().setValue(TermiteMoundBlock.PART, part)
+                .setValue(TermiteMoundBlock.TERMITES, TermiteMoundBlock.FULL);
     }
 
     static void placed(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configured) {
         context.register(TERMITE_MOUND_PLACED, new PlacedFeature(configured.getOrThrow(TERMITE_MOUND), List.of(
                 RarityFilter.onAverageOnceEvery(TERMITE_MOUND_RARITY), InSquarePlacement.spread(),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING),
+                HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Direction.DOWN.getNormal(), Plains.TERMITE_GROUND),
                         BlockPredicate.ONLY_IN_AIR_PREDICATE)),
                 BiomeFilter.biome())));
@@ -232,12 +233,18 @@ final class PlainsData extends RecipeProvider {
         ModelFile base = moundBase(provider);
         ModelFile middle = moundMiddle(provider);
         ModelFile tip = moundTip(provider);
-        provider.getVariantBuilder(Plains.TERMITE_MOUND.get()).forAllStates(state -> ConfiguredModel.allYRotations(
-                switch (state.getValue(TermiteMoundBlock.PART)) {
-                    case BASE -> base;
-                    case MIDDLE -> middle;
-                    case TIP -> tip;
-                }, 0, false));
+        // One that's full of termites is crawling with them.
+        ModelFile busyBase = busy(provider, base);
+        ModelFile busyMiddle = busy(provider, middle);
+        ModelFile busyTip = busy(provider, tip);
+        provider.getVariantBuilder(Plains.TERMITE_MOUND.get()).forAllStates(state -> {
+            boolean full = state.getValue(TermiteMoundBlock.TERMITES) == TermiteMoundBlock.FULL;
+            return ConfiguredModel.allYRotations(switch (state.getValue(TermiteMoundBlock.PART)) {
+                case BASE -> full ? busyBase : base;
+                case MIDDLE -> full ? busyMiddle : middle;
+                case TIP -> full ? busyTip : tip;
+            }, 0, false);
+        });
         provider.simpleBlockItem(Plains.TERMITE_MOUND.get(), tip);
 
         var items = provider.itemModels();
@@ -276,6 +283,12 @@ final class PlainsData extends RecipeProvider {
 
     private static BlockModelBuilder mound(net.neoforged.neoforge.client.model.generators.BlockStateProvider provider, String name) {
         return model(provider, name, "termite_mound", "termite_mound_top");
+    }
+
+    /** The same part of a mound, with termites out on it. */
+    private static ModelFile busy(net.neoforged.neoforge.client.model.generators.BlockStateProvider provider, ModelFile part) {
+        return provider.models().getBuilder(part.getLocation().getPath() + "_busy").parent(part)
+                .texture("earth", provider.modLoc("block/termite_mound_busy"));
     }
 
     private static ModelFile moundBase(net.neoforged.neoforge.client.model.generators.BlockStateProvider provider) {

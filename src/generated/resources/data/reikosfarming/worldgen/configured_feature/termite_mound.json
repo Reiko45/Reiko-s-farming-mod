@@ -14,7 +14,8 @@
           "state": {
             "Name": "reikosfarming:termite_mound",
             "Properties": {
-              "part": "base"
+              "part": "base",
+              "termites": "3"
             }
           }
         }
@@ -30,7 +31,8 @@
           "state": {
             "Name": "reikosfarming:termite_mound",
             "Properties": {
-              "part": "middle"
+              "part": "middle",
+              "termites": "3"
             }
           }
         }
@@ -42,7 +44,8 @@
           "state": {
             "Name": "reikosfarming:termite_mound",
             "Properties": {
-              "part": "tip"
+              "part": "tip",
+              "termites": "3"
             }
           }
         }

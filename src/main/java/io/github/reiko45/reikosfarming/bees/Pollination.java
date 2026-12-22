@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.bees;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.ape.Apes;
 import io.github.reiko45.reikosfarming.hummingbird.Hummingbirds;
 import io.github.reiko45.reikosfarming.insect.GardenInsects;
 import io.github.reiko45.reikosfarming.wildbee.WildBeePollination;
@@ -94,6 +95,10 @@ public final class Pollination {
         }
         // So do hummingbirds, at a flower near it or from a Nectar Feeder nearby, by day.
         if (Hummingbirds.isPollinated(level, pos, radius)) {
+            return true;
+        }
+        // So do ring-tailed lemurs, with their whole faces in the flowers.
+        if (Apes.isPollinated(level, pos)) {
             return true;
         }
         // Bumblebees and mason bees.

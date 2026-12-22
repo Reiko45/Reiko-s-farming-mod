@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "N": {
+      "tag": "c:nuggets/gold"
+    },
+    "T": {
+      "item": "reikosfarming:narwhal_tusk_tip"
+    }
+  },
+  "pattern": [
+    "NTN",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:alicorn_cup"
+  }
+}

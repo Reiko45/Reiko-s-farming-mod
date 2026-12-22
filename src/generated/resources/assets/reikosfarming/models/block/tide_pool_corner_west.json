@@ -1,0 +1,68 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#rock",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#rock",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            12.0
+          ]
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#rock",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#rock"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#rock"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#rock"
+        }
+      },
+      "from": [
+        0,
+        4,
+        0
+      ],
+      "to": [
+        2,
+        16,
+        2
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "floor": "reikosfarming:block/tide_pool_floor",
+    "green": "reikosfarming:block/tide_pool_anemone_green",
+    "mussels": "reikosfarming:block/tide_pool_mussels",
+    "particle": "reikosfarming:block/tide_pool_rock",
+    "pink": "reikosfarming:block/tide_pool_anemone_pink",
+    "rock": "reikosfarming:block/tide_pool_rock",
+    "weed": "reikosfarming:block/tide_pool_weed"
+  }
+}

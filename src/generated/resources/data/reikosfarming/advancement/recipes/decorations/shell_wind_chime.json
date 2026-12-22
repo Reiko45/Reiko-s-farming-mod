@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sea_shell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:sea_shells"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:shell_wind_chime"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sea_shell"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:shell_wind_chime"
+    ]
+  }
+}

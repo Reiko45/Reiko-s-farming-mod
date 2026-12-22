@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#reikosfarming:has_bromeliads",
+  "features": "reikosfarming:wild_bromeliads",
+  "step": "vegetal_decoration"
+}

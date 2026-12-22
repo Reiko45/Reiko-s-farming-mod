@@ -214,9 +214,13 @@ public final class ReikosFarmingClient {
         // Monkeys up trunks with your fruit, toucans tossing theirs, macaws on your shoulder and sloths hanging about, weasels at their war
         // dance, wolverines baring their teeth and red pandas with their arms in the air, and the fruit on a Fruit Table.
         io.github.reiko45.reikosfarming.client.JungleHunterClient.register(modEventBus);
+        io.github.reiko45.reikosfarming.client.RainforestClient.register(modEventBus);
         // Kangaroos bounding and boxing, koalas hugging their trees, wombats, platypuses, and the bugs in the garden.
         io.github.reiko45.reikosfarming.client.AustralianBugClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.BigReptileDownUnderClient.register(modEventBus);
+        // Walruses sprawled in the sun, narwhals and belugas, arctic hares and snowy owls; octopuses, jellyfish, stingrays, starfish and
+        // hermit crabs, the jellyfish in a Jellyfish Lamp and the shells on a Shell Wind Chime.
+        io.github.reiko45.reikosfarming.client.ArcticReefClient.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
         // The rain sounds quieter from inside a Tractor Cab (it stops at the cab's roof by a mixin).
         NeoForge.EVENT_BUS.addListener(CabWeather::onPlaySound);

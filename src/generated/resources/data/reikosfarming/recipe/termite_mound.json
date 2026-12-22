@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:clay_ball"
+    },
+    "D": {
+      "item": "minecraft:dirt"
+    },
+    "T": {
+      "item": "reikosfarming:termites"
+    }
+  },
+  "pattern": [
+    "CDC",
+    "DTD",
+    "CDC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:termite_mound"
+  }
+}

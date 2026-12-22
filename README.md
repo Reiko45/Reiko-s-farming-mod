@@ -284,6 +284,16 @@ src/main/java/io/github/reiko45/reikosfarming/
                               MacawTalk.java), sloths that hang upside down and grow moss (SlothEntity.java), and the Fruit
                               Table (FruitTableBlockEntity.java; client/MonkeyModel.java, ToucanModel.java, MacawModel.java,
                               SlothModel.java, WildAnimalRenderer.java, FruitTableRenderer.java)
+  ape/                        what apes and lemurs share: troops, trust, grooming and eating sat down (PrimateEntity.java),
+                              gorillas (GorillaEntity.java), chimpanzees that fish for termites (ChimpanzeeEntity.java),
+                              orangutans that copy you (OrangutanEntity.java), ring-tailed lemurs (LemurEntity.java), and Ape
+                              Nests (ApeNestBlock.java, NestGoal.java; client/PrimateModel.java, GorillaModel.java,
+                              ChimpanzeeModel.java, OrangutanModel.java, LemurModel.java, Posture.java)
+  rainforest/                 the rainforest floor: jaguars that hunt in the water (JaguarEntity.java), tapirs that plant
+                              trees (TapirEntity.java), giant anteaters (AnteaterEntity.java), poison dart frogs
+                              (DartFrogEntity.java), Bromeliads (BromeliadBlock.java) and what eats out of Termite Mounds
+                              (MoundGoal.java; client/RainforestClient.java, RainforestLayers.java, TapirModel.java,
+                              AnteaterModel.java, DartFrogModel.java)
   smallhunter/                weasels that live in woodpiles and hunt mice (WeaselEntity.java), wolverines that raid meat racks
                               or, fed, see predators off (WolverineEntity.java), and red pandas that keep bamboo groves
                               growing (RedPandaEntity.java; client/WeaselModel.java, WolverineModel.java, RedPandaModel.java)
@@ -328,6 +338,12 @@ src/main/java/io/github/reiko45/reikosfarming/
   shorebird/                  seagulls that snatch food (SeagullEntity.java), pelicans, puffins and flamingos on a shared base of
                               flying and wariness (ShoreBird.java), and what's set out for them: the Hawk Kite, Dock Piling,
                               Puffin Burrow and Lawn Flamingo (client/ShoreBirdModel.java, HawkKiteRenderer.java)
+  arctic/                     walruses (WalrusEntity.java), narwhals and belugas on a shared base that breathes at holes in the
+                              ice (IceWhale.java), arctic hares (ArcticHareEntity.java), snowy owls (SnowyOwlEntity.java) and
+                              their Owl Hummock, and the Alicorn Cup; ArcticLife.java has what they share
+  reef/                       octopuses that take the colour of what they sit on (OctopusEntity.java) and their pot, jellyfish
+                              (JellyfishEntity.java) and the lamp, stingrays, starfish that climb (StarfishEntity.java), hermit
+                              crabs that swap shells (HermitCrabEntity.java), Tide Pools, the Conch and the Shell Wind Chime
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -4230,7 +4246,7 @@ The rest of the savanna: who's in the water, who's running, and who's laughing a
   seconds. Three or more drive a big cat off its kill, unless there are three lions on it (`hyenasStealKills`),
   and stand up to people; one alone runs. A hyena cracks a bone lying on the ground into five Bone Meal
   (`hyenaBoneMeal`).
-- **Termite Mounds** stand about the savannas (`reikosfarming:has_termite_mounds`), two to four blocks high, and
+- **Termite Mounds** stand about the savannas (`reikosfarming:has_termite_mounds`), two to four blocks high, full of termites, and
   grow back from the bottom block as long as it stands on earth (`termiteMoundGrowthChance`,
   `reikosfarming:termite_ground`). Each block breaks into one or two **Termite Soil**, which rubs into farmland
   like Yield Fertilizer, or composts. Silk Touch takes a piece whole.
@@ -4272,6 +4288,60 @@ Somebody's been at the bananas, and somebody else is laughing about it in the tr
   Manure at the foot of its tree (`slothManure`). Moss grows in its coat, two layers at the most
   (`slothMossTime`): brush or shear it for Moss Carpet. Crouch and right-click one with an empty hand to carry
   it on your back; crouch and right-click under a branch, or the ground, to put it down.
+
+### Gorillas, chimpanzees, orangutans and ring-tailed lemurs
+
+A silver back in the bamboo, and somebody sunbathing on the plateau.
+
+- **Where.** **Gorillas** and **orangutans** in the deep jungles (`reikosfarming:spawns_gorillas`,
+  `spawns_orangutans`), **chimpanzees** at the edges too (`spawns_chimpanzees`), **ring-tailed lemurs** in the sparse jungle
+  and on the high savannas (`spawns_lemurs`). All but orangutans live in troops: they keep together, groom each other, and
+  take fright together. A small baby rides on its mother's back. None of them drop anything.
+- **Trust.** They aren't pets, but one fed by hand (`reikosfarming:gorilla_food`, `chimpanzee_food`, `orangutan_food`,
+  `lemur_food`) has a 34% chance (`apeTrustChance`) of coming to trust people, and its whole troop does with it. Crouch and
+  hold food out and they come to you. Trusting ones take a lead, and two of them fed have a baby. A wild troop has babies by
+  itself, up to eight animals.
+- **Gorillas.** Come within 6 blocks of the silverback, or 7 of a baby, and he roars and beats his chest. Back off, crouch, or
+  hold food, and that's that. Otherwise he charges and stops just short; if he has to do it again within a minute he hits you,
+  once (`gorillasCharge`). Hurt one of the family and he goes for you. A silverback that trusts you sees off wolves, foxes,
+  coyotes, bobcats, raccoons and big cats (`reikosfarming:gorillas_see_off`) within 20 blocks (`silverbackGuardRadius`).
+- **Chimpanzees** pant-hoot at sunrise. One with a twig fishes in a Termite Mound within 16 blocks. Give a trusting one a stick
+  and it tosses you what it catches, 12 Termites to a stick. It also picks the ticks off farm animals within 12 blocks.
+- **Orangutans** sit out the rain under a big leaf. One that trusts you copies you: for every ripe crop you harvest within 14
+  blocks of it, it picks another within 7 blocks of yours, replants it and tosses you the harvest (`orangutanCopies`, 1).
+- **Lemurs** sunbathe in the early morning, and males have stink fights with their tails. By day crops within 5 blocks of one
+  are pollinated (`lemurPollinationRadius`). A trusting troop yaps at anything dangerous, and it glows for 10 seconds.
+- **Ape Nests.** Each evening a grown gorilla, chimpanzee or orangutan bends itself a nest of leaves on dirt or logs
+  (`reikosfarming:apes_nest_on`, never on a field; `apesBuildNests`). It goes brown and rots away over a few days, and 35% of
+  the time (`apeNestSproutChance`) a jungle plant comes up in it (`reikosfarming:ape_nest_sprouts`). Shears take one whole.
+
+### Jaguars, tapirs, giant anteaters, poison dart frogs and termites
+
+What goes on under the trees.
+
+- **Jaguars** (`reikosfarming:spawns_jaguars`; one in ten black) live like the other big cats, and by the same settings: they
+  sleep by day, in the shallows if there are any, hunt at night, growl before they come at you (within 6 blocks, 10 of a cub)
+  and leave farm animals and anybody's animals alone. They also hunt in the water (`reikosfarming:jaguar_prey`: tapirs,
+  capybaras, alligators, turtles and wild fish), and bite twice as hard there.
+- **Tapirs** (`reikosfarming:spawns_tapirs`), black and white or brown, are shy, and nap at noon. A frightened one runs for
+  water two blocks deep within 14 blocks and hides in it with its nose out. One that eats fruit, off the ground or out of your
+  hand (`reikosfarming:tapir_food`), leaves Manure 2400 ticks later (`tapirSeedTime`), and if a tree grows from that fruit
+  (the `reikosfarming:sprouts_into` data map), its sapling comes up on the spot.
+- **Giant anteaters** (`reikosfarming:spawns_giant_anteaters`) lick Termite Mounds out, clean the pests off crops within 10
+  blocks (`anteaterPestRadius`) and eat silverfish and endermites (`reikosfarming:anteaters_eat`). Within 4 blocks one rears
+  up and hisses, and if you stay it swipes (`anteatersSwipe`). They eat Termites and Earthworms out of your hand
+  (`reikosfarming:anteater_food`).
+- Tapirs and anteaters come to trust you the way the savanna's herds do (`safariTrustChance`).
+- **Termite Mounds** (see the plains' animals) stand where the jungle opens out as well. Use a stick on one for **Termites**: up
+  to three helpings a block, that come back with time (`termiteRegrowChance`); break it, and you get the ones in it along with
+  the soil. Make a mound from four clay balls, four dirt and a helping of Termites (`CDC` / `DTD` / `CDC`). Termites are chicken
+  food, and roast in a furnace, a smoker or on a campfire.
+- **Poison dart frogs** (`reikosfarming:spawns_poison_dart_frogs`): blue, golden, strawberry, green and bumblebee. Touching one
+  bare-handed poisons you, for 4 to 12 seconds (`dartFrogsPoison`). Use arrows on one and up to four come back as Arrows of
+  Poison, once every 6000 ticks (`dartFrogArrowTime`). They lick pests off crops within 6 blocks (`dartFrogPestRadius`).
+- Two frogs fed Termites have a tadpole. It rides on its parent's back to a **Bromeliad** within 14 blocks, and a froglet
+  climbs out of the pool there after 6000 ticks (`dartFrogTadpoleTime`). It isn't poisonous until it has eaten Termites or
+  bugs. Bromeliads grow wild in the jungles (`reikosfarming:has_bromeliads`), stand on dirt or logs, and make red dye.
 
 ### Weasels, wolverines and red pandas
 
@@ -4702,6 +4772,66 @@ It would much rather be left alone, and it says so.
   a feather in any recipe, or makes pink dye.
   - **Lawn Flamingo** (pink dye, two planks and two iron nuggets): somewhere warm, by water one block deep, a flock of three
     flies in to keep it company (`flamingoArrivalChance`, 0.1 a minute by day).
+
+### Walruses, narwhals, belugas, arctic hares and snowy owls
+
+They live wild where it's frozen, each in its own biomes (`reikosfarming:spawns_walruses`, `spawns_narwhals`, `spawns_belugas`,
+`spawns_arctic_hares`, `spawns_snowy_owls`).
+
+- **Walruses** lie in heaps on the frozen shore and the sea ice, pale when they come out of the water and pink once they've been in
+  the sun. Hungry, one dives and roots in the sea bed (`reikosfarming:walrus_digs`) for shellfish and shells, and
+  `walrusShareChance` (0.35) of the time some of it floats up to the top. Bulls square up to each other and nobody's hurt; hurt
+  one yourself and the herd stands by it (`walrusesFight`). Feed one shellfish or raw fish by hand (`reikosfarming:walrus_food`),
+  then use an empty hand on it, and it whistles.
+- **Narwhals and belugas** swim under the ice, and break a hole in it with their heads when they need to breathe, as walruses do
+  (`arcticAnimalsBreakIce`, mobGriefing). Chum brings them in, and one fed raw fish by hand trusts you from then on.
+  - Two tusked **narwhals** cross tusks, and `narwhalTuskChance` (0.3) of the time a **Narwhal Tusk Tip** snaps off and floats up. A
+    narwhal that trusts you swims ahead of your boat and breaks the ice for it.
+  - **Alicorn Cup** (a tusk tip, a gold ingot and two gold nuggets): fill it with water and drink, 64 times, and everything bad
+    that ails you goes. What does you good stays.
+  - **Belugas** sing. One that trusts you fetches what you drop in the sea and brings it to you (`belugasFetch`), and the bubble
+    rings they blow are a breath of air to a diver. Calves are grey, and grow up white.
+- **Arctic hares** are white in the snow and grey away from it, and take `arcticHareMoultTime` (12000 ticks) to change. Each time
+  they do, they leave a tuft of Rabbit Fur; brush more out of one that trusts you (`reikosfarming:arctic_hare_food`). They dig in
+  the snow for food, and `arcticHareFindChance` (0.3) of the time turn something else up. One that sees a hunter
+  (`reikosfarming:arctic_hare_threats`) thumps, and they all bolt.
+- **Snowy owls** hunt mice (`reikosfarming:snowy_owl_prey`) by day, and leave an Owl Pellet `snowyOwlPelletChance` (0.5) of the time.
+  - **Owl Hummock** (two moss carpets, a feather and three dirt): in the open where it's cold, a wild pair comes to live on it
+    (`snowyOwlArrivalChance`, 0.1 a minute by day). He's white, she's barred. While they live there no mouse comes near your stores
+    within `snowyOwlGuardRadius` (32) blocks by day; barn owls have the nights. She lays up to three eggs
+    (`snowyOwlEggChance`, 0.35 a morning) and sits on them, he brings her mice, and they hatch on a morning she doesn't lay.
+
+### Reefs and tide pools
+
+Octopuses, jellyfish, stingrays, starfish and hermit crabs, and the shells they leave about.
+
+- They live wild in the sea and along it (`reikosfarming:spawns_octopuses`, `spawns_jellyfish`, `spawns_stingrays`,
+  `spawns_starfish`, `spawns_hermit_crabs`).
+- **Octopuses** take the colour of whatever they sit on. Hurt one and it jets off behind a cloud of ink (`octopusInkBlinds`).
+  - **Octopus Pot** (seven bricks and string): on the sea bed, a wild octopus moves in (`octopusPotChance`, 0.12 a minute). It goes
+    out to feel about under the rocks, and `octopusFindChance` (0.5) of the time brings something home: shells, bottles, nuggets, now
+    and then a pearl. Take it out with an empty hand, or a hopper.
+- **Jellyfish** drift through every sea, five kinds of them by how warm it is, and glow at night. They sting (`jellyfishSting`),
+  except whatever's in `reikosfarming:sting_proof`. A water bucket picks one up.
+  - **Jellyfish Lamp** (four copper ingots and three glass): tip a Bucket of Jellyfish into it, and it drifts about in there and lights
+    the room, 12 to 15 bright by its kind.
+- **Stingrays** bury themselves in the sand of warm, shallow seas with only their eyes showing. Tread on one and it stings
+  (`stingraysSting`); sneak, and it swims off instead. They dig up shells (`reikosfarming:stingray_digs`). One that's fed shellfish
+  by hand comes and circles you. Once a day, `stingraySpineChance` (0.3) of the time, one sheds a **Stingray Spine**, which poisons
+  eight arrows.
+- **Starfish** come in five colours and creep up walls. Pick one up with an empty hand and stick it on any side of a block, in water or
+  out of it. One that's hurt loses an arm and grows it back in `starfishArmTime` (12000 ticks).
+- **Hermit crabs** live in empty seashells, and need a bigger one each time they've grown: **Turban**, **Whelk**, **Moon Shell**, then
+  **Conch**. Drop a shell near one, or hand it over, and it moves house and leaves you the old one. A Flower Pot does too. They eat up
+  dropped food (`reikosfarming:hermit_crab_food`), and dig up shells in sand.
+  - Blow a **Conch**, and every sea animal within `conchCallRadius` (48) blocks that trusts you comes.
+  - **Shell Wind Chime** (three shells, `reikosfarming:sea_shells`, three string and a stick): hung under a block, it starts to stir
+    five minutes before the rain, and chimes more and more as it gets nearer.
+  - Two shells make one Garden Lime.
+- **Tide pools** lie along beaches and stony shores (`reikosfarming:has_tide_pools`). Seven cobblestone, sand and seagrass or
+  kelp make four **Tide Pool** blocks, and pools side by side join up. By the sea (`reikosfarming:tide_pool_shores`) and under the
+  open sky, starfish and hermit crabs come to them (`tidePoolArrivalChance`, 0.1 a minute, up to four), and at dawn and at dusk
+  the tide leaves shells and other things in them (`tidePoolFindChance`, 0.4).
 
 ### Kangaroos
 

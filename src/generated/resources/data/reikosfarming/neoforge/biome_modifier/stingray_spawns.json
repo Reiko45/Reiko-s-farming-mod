@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_stingrays",
+  "spawners": {
+    "type": "reikosfarming:stingray",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 3
+  }
+}
