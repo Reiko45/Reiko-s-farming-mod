@@ -85,7 +85,7 @@ final class WetlandCaveData extends RecipeProvider {
     static final List<Supplier<? extends Block>> DROP_THEMSELVES = List.of(WetlandBirds.PAPER_CRANES, WetlandBirds.STORK_NEST,
             WetlandBirds.CORMORANT_PERCH, WetlandBirds.LOON_RAFT, CaveAnimals.SALAMANDER_LOG);
     /** How many spots in a chunk a ceiling of glowworms is tried over: most are solid rock, or have no water under them. */
-    private static final int GLOWWORM_TRIES = 36;
+    private static final int GLOWWORM_TRIES = 22;
 
     private static final ResourceKey<ConfiguredFeature<?, ?>> GLOWWORM_CEILING =
             ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("glowworm_ceiling"));
@@ -263,14 +263,14 @@ final class WetlandCaveData extends RecipeProvider {
     static void biomeModifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> placed) {
         context.register(modifier("glowworm_ceilings"), new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(CaveAnimals.GLOWWORMS_GROW_IN),
                 HolderSet.direct(placed.getOrThrow(GLOWWORM_CEILING_PLACED)), GenerationStep.Decoration.UNDERGROUND_DECORATION));
-        spawn(context, biomes, WetlandBirds.CRANES_SPAWN_IN, WetlandBirds.CRANE, 3, 2, 4);
-        spawn(context, biomes, WetlandBirds.STORKS_SPAWN_IN, WetlandBirds.STORK, 3, 1, 3);
+        spawn(context, biomes, WetlandBirds.CRANES_SPAWN_IN, WetlandBirds.CRANE, 5, 2, 4);
+        spawn(context, biomes, WetlandBirds.STORKS_SPAWN_IN, WetlandBirds.STORK, 5, 1, 3);
         spawn(context, biomes, WetlandBirds.SHOEBILLS_SPAWN_IN, WetlandBirds.SHOEBILL, 3, 1, 1);
         spawn(context, biomes, WetlandBirds.CORMORANTS_SPAWN_IN, WetlandBirds.CORMORANT, 4, 1, 3);
         spawn(context, biomes, WetlandBirds.LOONS_SPAWN_IN, WetlandBirds.LOON, 4, 2, 2);
         spawn(context, biomes, CaveAnimals.SALAMANDERS_SPAWN_IN, CaveAnimals.SALAMANDER, 6, 1, 2);
-        spawn(context, biomes, CaveAnimals.OLMS_SPAWN_IN, CaveAnimals.OLM, 4, 1, 2);
-        spawn(context, biomes, CaveAnimals.CAVE_FISH_SPAWN_IN, CaveAnimals.BLIND_CAVE_FISH, 9, 3, 5);
+        spawn(context, biomes, CaveAnimals.OLMS_SPAWN_IN, CaveAnimals.OLM, 3, 1, 2);
+        spawn(context, biomes, CaveAnimals.CAVE_FISH_SPAWN_IN, CaveAnimals.BLIND_CAVE_FISH, 5, 3, 5);
     }
 
     private static ResourceKey<BiomeModifier> modifier(String name) {

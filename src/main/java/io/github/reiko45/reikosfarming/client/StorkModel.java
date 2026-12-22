@@ -35,14 +35,14 @@ public class StorkModel extends WaderModel<StorkEntity> {
         PartDefinition body = parts.addOrReplaceChild("body", CubeListBuilder.create()
                         .texOffs(0, 0).addBox(-5.0F, -4.9F, -6.0F, 10.0F, 9.0F, 11.0F, new CubeDeformation(-0.4F, -0.1F, 0.0F))
                         .texOffs(72, 0).addBox(-4.0F, -5.6F, -5.0F, 8.0F, 1.0F, 12.0F, new CubeDeformation(-0.3F, 0.0F, 0.0F))
-                        .texOffs(52, 33).addBox(-4.0F, 3.8F, -5.0F, 8.0F, 1.0F, 10.0F, new CubeDeformation(-0.3F, 0.0F, 0.0F))
+                        .texOffs(52, 33).addBox(-4.0F, 3.8F, -5.0225F, 8.0F, 1.0F, 10.0F, new CubeDeformation(-0.3F, 0.0F, -0.0225F))
                         .texOffs(24, 45).addBox(-4.0F, -3.8F, -8.4F, 8.0F, 7.0F, 3.0F, new CubeDeformation(-0.2F, -0.2F, -0.4F))
-                        .texOffs(0, 55).addBox(-3.0F, -3.0F, -10.25F, 6.0F, 5.0F, 3.0F, new CubeDeformation(-0.2F, 0.0F, -0.45F))
+                        .texOffs(0, 55).addBox(-3.0F, -3.0F, -10.25F, 6.0F, 5.0F, 3.0F, new CubeDeformation(-0.245F, 0.0F, -0.45F))
                         .texOffs(88, 33).addBox(-4.0F, -4.4F, 4.3F, 8.0F, 7.0F, 4.0F, new CubeDeformation(-0.2F, 0.0F, -0.3F)),
                 PartPose.offset(0.0F, -3.4F, 0.0F));
         PartDefinition neck1 = body.addOrReplaceChild("neck_1", CubeListBuilder.create()
                         .texOffs(82, 20).addBox(-2.5F, -6.7F, -2.5F, 5.0F, 7.0F, 5.0F, new CubeDeformation(-0.3F, -0.3F, -0.4F))
-                        .texOffs(0, 45).addBox(-3.0F, -4.0F, -3.0F, 6.0F, 4.0F, 6.0F, new CubeDeformation(-0.2F, 0.0F, -0.4F)),
+                        .texOffs(0, 45).addBox(-3.0F, -4.0225F, -3.0F, 6.0F, 4.0F, 6.0F, new CubeDeformation(-0.2F, -0.0225F, -0.4F)),
                 PartPose.offsetAndRotation(0.0F, -1.6F, -5.6F, 0.66F, 0.0F, 0.0F));
         PartDefinition neck2 = neck1.addOrReplaceChild("neck_2", CubeListBuilder.create()
                         .texOffs(112, 0).addBox(-2.0F, -5.0F, -2.0F, 4.0F, 6.0F, 4.0F, new CubeDeformation(-0.3F, 0.0F, -0.3F)),
@@ -57,7 +57,7 @@ public class StorkModel extends WaderModel<StorkEntity> {
                         .texOffs(46, 45).addBox(-2.0F, -3.4F, -3.0F, 4.0F, 4.0F, 6.0F, new CubeDeformation(-0.2F, -0.1F, -0.2F))
                         .texOffs(42, 15).addBox(-1.5F, -4.0F, -1.9F, 3.0F, 1.0F, 4.0F, new CubeDeformation(-0.2F, -0.2F, -0.1F))
                         .texOffs(66, 55).addBox(-1.0F, -2.5F, -7.5F, 2.0F, 2.0F, 5.0F, new CubeDeformation(0.0F, -0.3F, -0.1F))
-                        .texOffs(80, 55).addBox(-1.0F, -2.4F, -11.9F, 2.0F, 2.0F, 5.0F, new CubeDeformation(-0.2F, -0.4F, -0.3F))
+                        .texOffs(80, 55).addBox(-1.0F, -2.4225F, -11.9F, 2.0F, 2.0F, 5.0F, new CubeDeformation(-0.2F, -0.4225F, -0.3F))
                         .texOffs(56, 15).addBox(-0.5F, -1.8F, -15.1F, 1.0F, 1.0F, 4.0F, new CubeDeformation(0.0F, 0.0F, -0.3F)),
                 PartPose.offsetAndRotation(0.0F, -4.4F, 0.0F, -0.2F, 0.0F, 0.0F));
         head.addOrReplaceChild("jaw", CubeListBuilder.create()
@@ -113,13 +113,13 @@ public class StorkModel extends WaderModel<StorkEntity> {
                             .texOffs(58, 63).addBox(-0.5F, -0.475F, -4.25F, 1.0F, 1.0F, 5.0F, new CubeDeformation(-0.08F, -0.175F, -0.45F)),
                     PartPose.offset(0.0F, 11.3F, 0.0F));
             foot.addOrReplaceChild(side + "toe_out", CubeListBuilder.create().mirror(left)
-                            .texOffs(76, 15).addBox(-0.5F, -0.51F, -3.648F, 1.0F, 1.0F, 4.0F, new CubeDeformation(-0.1F, -0.2F, -0.152F)),
+                            .texOffs(76, 15).addBox(-0.5F, -0.5325F, -3.648F, 1.0F, 1.0F, 4.0F, new CubeDeformation(-0.1F, -0.2225F, -0.152F)),
                     PartPose.offsetAndRotation(0.0F, 0.05F, 0.0F, 0.0F, -0.5F * out, 0.0F));
             foot.addOrReplaceChild(side + "toe_in", CubeListBuilder.create().mirror(left)
-                            .texOffs(86, 15).addBox(-0.5F, -0.51F, -3.648F, 1.0F, 1.0F, 4.0F, new CubeDeformation(-0.1F, -0.2F, -0.152F)),
+                            .texOffs(86, 15).addBox(-0.5F, -0.5325F, -3.648F, 1.0F, 1.0F, 4.0F, new CubeDeformation(-0.1F, -0.2675F, -0.152F)),
                     PartPose.offsetAndRotation(0.0F, 0.05F, 0.0F, 0.0F, 0.5F * out, 0.0F));
             foot.addOrReplaceChild(side + "toe_back", CubeListBuilder.create().mirror(left)
-                            .texOffs(112, 10).addBox(-0.5F, -0.51F, -1.755F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.1F, -0.2F, -0.045F)),
+                            .texOffs(112, 10).addBox(-0.5F, -0.5325F, -1.755F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.1F, -0.3125F, -0.045F)),
                     PartPose.offsetAndRotation(0.0F, 0.05F, 0.0F, 0.0F, -3.1416F * out, 0.0F));
         }
         return LayerDefinition.create(mesh, 128, 128);

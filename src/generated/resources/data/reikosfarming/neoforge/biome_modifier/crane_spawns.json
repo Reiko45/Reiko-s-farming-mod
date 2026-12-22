@@ -5,6 +5,6 @@
     "type": "reikosfarming:crane",
     "maxCount": 4,
     "minCount": 2,
-    "weight": 3
+    "weight": 5
   }
 }

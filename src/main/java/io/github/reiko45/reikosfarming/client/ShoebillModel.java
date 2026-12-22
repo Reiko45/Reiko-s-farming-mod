@@ -59,10 +59,10 @@ public class ShoebillModel extends WaderModel<ShoebillEntity> {
                         .texOffs(120, 8).addBox(-1.0F, -2.7F, -12.8F, 2.0F, 3.0F, 2.0F, new CubeDeformation(-0.3F, -0.1F, -0.4F)),
                 PartPose.offsetAndRotation(0.0F, -3.6F, 0.0F, 0.12F, 0.0F, 0.0F));
         head.addOrReplaceChild("jaw", CubeListBuilder.create()
-                        .texOffs(0, 69).addBox(-3.0F, -0.3F, -4.6F, 6.0F, 2.0F, 5.0F, new CubeDeformation(-0.4F, -0.3F, -0.2F))
-                        .texOffs(94, 16).addBox(-3.0F, -0.4F, -7.9F, 6.0F, 2.0F, 4.0F, new CubeDeformation(-0.1F, -0.4F, -0.1F))
+                        .texOffs(0, 69).addBox(-3.0F, -0.3F, -4.5775F, 6.0F, 2.0F, 5.0F, new CubeDeformation(-0.4F, -0.3F, -0.2225F))
+                        .texOffs(94, 16).addBox(-3.0F, -0.3775F, -7.9F, 6.0F, 2.0F, 4.0F, new CubeDeformation(-0.1F, -0.4225F, -0.145F))
                         .texOffs(84, 76).addBox(-2.0F, -0.05F, -9.1F, 4.0F, 1.0F, 2.0F, new CubeDeformation(0.0F, -0.05F, -0.4F))
-                        .texOffs(100, 48).addBox(-3.0F, -0.625F, -7.9F, 6.0F, 1.0F, 8.0F, new CubeDeformation(-0.3F, -0.275F, -0.3F)),
+                        .texOffs(100, 48).addBox(-3.0F, -0.6475F, -7.9F, 6.0F, 1.0F, 8.0F, new CubeDeformation(-0.3F, -0.2975F, -0.3F)),
                 PartPose.offset(0.0F, -0.9F, -2.6F));
         head.addOrReplaceChild("crest_0", CubeListBuilder.create()
                         .texOffs(118, 69).addBox(-0.5F, -0.5F, -0.08F, 1.0F, 1.0F, 3.0F, new CubeDeformation(-0.1F, -0.15F, -0.08F)),
@@ -128,13 +128,13 @@ public class ShoebillModel extends WaderModel<ShoebillEntity> {
                             .texOffs(42, 69).addBox(-0.5F, -0.475F, -5.45F, 1.0F, 1.0F, 6.0F, new CubeDeformation(-0.08F, -0.175F, -0.25F)),
                     PartPose.offset(0.0F, 11.3F, 0.0F));
             foot.addOrReplaceChild(side + "toe_out", CubeListBuilder.create().mirror(left)
-                            .texOffs(116, 29).addBox(-0.5F, -0.51F, -4.792F, 1.0F, 1.0F, 5.0F, new CubeDeformation(-0.1F, -0.2F, -0.008F)),
+                            .texOffs(116, 29).addBox(-0.5F, -0.5325F, -4.792F, 1.0F, 1.0F, 5.0F, new CubeDeformation(-0.1F, -0.2225F, -0.008F)),
                     PartPose.offsetAndRotation(0.0F, 0.05F, 0.0F, 0.0F, -0.5F * out, 0.0F));
             foot.addOrReplaceChild(side + "toe_in", CubeListBuilder.create().mirror(left)
-                            .texOffs(56, 69).addBox(-0.5F, -0.51F, -4.792F, 1.0F, 1.0F, 5.0F, new CubeDeformation(-0.1F, -0.2F, -0.008F)),
+                            .texOffs(56, 69).addBox(-0.5F, -0.5325F, -4.792F, 1.0F, 1.0F, 5.0F, new CubeDeformation(-0.1F, -0.2675F, -0.008F)),
                     PartPose.offsetAndRotation(0.0F, 0.05F, 0.0F, 0.0F, 0.5F * out, 0.0F));
             foot.addOrReplaceChild(side + "toe_back", CubeListBuilder.create().mirror(left)
-                            .texOffs(76, 76).addBox(-0.5F, -0.51F, -2.57F, 1.0F, 1.0F, 3.0F, new CubeDeformation(-0.1F, -0.2F, -0.23F)),
+                            .texOffs(76, 76).addBox(-0.5F, -0.5325F, -2.57F, 1.0F, 1.0F, 3.0F, new CubeDeformation(-0.1F, -0.3125F, -0.23F)),
                     PartPose.offsetAndRotation(0.0F, 0.05F, 0.0F, 0.0F, -3.1416F * out, 0.0F));
         }
         return LayerDefinition.create(mesh, 128, 128);

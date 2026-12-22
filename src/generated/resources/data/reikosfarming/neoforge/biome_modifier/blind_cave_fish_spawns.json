@@ -5,6 +5,6 @@
     "type": "reikosfarming:blind_cave_fish",
     "maxCount": 5,
     "minCount": 3,
-    "weight": 9
+    "weight": 5
   }
 }

@@ -57,7 +57,7 @@ public class SalamanderModel extends HierarchicalModel<SalamanderEntity> {
                         .texOffs(0, 11).addBox(-2.0F, -2.4F, -5.2F, 4.0F, 1.0F, 6.0F, new CubeDeformation(-0.4F, -0.2F, -0.2F)),
                 PartPose.offset(0.0F, 21.4F, 0.0F));
         PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create()
-                        .texOffs(20, 11).addBox(-3.0F, -2.2F, -3.5F, 6.0F, 3.0F, 4.0F, new CubeDeformation(-0.4F, -0.3F, -0.1F))
+                        .texOffs(20, 11).addBox(-3.0F, -2.1775F, -3.5F, 6.0F, 3.0F, 4.0F, new CubeDeformation(-0.4F, -0.3225F, -0.1F))
                         .texOffs(0, 24).addBox(-2.5F, -1.65F, -5.2F, 5.0F, 2.0F, 2.0F, new CubeDeformation(-0.4F, -0.05F, 0.0F))
                         .texOffs(46, 24).addBox(-1.5F, -1.55F, -6.0F, 3.0F, 2.0F, 1.0F, new CubeDeformation(-0.1F, -0.25F, -0.1F)),
                 PartPose.offset(0.0F, 0.1F, -5.2F));
@@ -68,7 +68,7 @@ public class SalamanderModel extends HierarchicalModel<SalamanderEntity> {
             String side = left ? "left_" : "right_";
             float out = left ? 1.0F : -1.0F;
             head.addOrReplaceChild(side + "eye", CubeListBuilder.create().mirror(left)
-                            .texOffs(56, 18).addBox(left ? -0.95F : -1.05F, -1.05F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.3F))
+                            .texOffs(56, 18).addBox(left ? -0.95F : -1.05F, -1.05F, -0.9775F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.3F, -0.3F, -0.3225F))
                             .texOffs(54, 24).addBox(-1.0F, -1.25F, -1.05F, 2.0F, 1.0F, 2.0F, new CubeDeformation(-0.45F, -0.3F, -0.15F)),
                     PartPose.offset(2.0F * out, -1.7F, -2.7F));
         }
@@ -80,7 +80,7 @@ public class SalamanderModel extends HierarchicalModel<SalamanderEntity> {
                     PartPose.offsetAndRotation(1.9F * out, -1.8F, 0.2F, 0.0F, -0.12F * out, 0.0F));
         }
         PartDefinition hips = body.addOrReplaceChild("hips", CubeListBuilder.create()
-                        .texOffs(24, 0).addBox(-2.5F, -2.1F, -0.9F, 5.0F, 4.0F, 6.0F, new CubeDeformation(-0.2F, -0.4F, -0.3F))
+                        .texOffs(24, 0).addBox(-2.5F, -2.1225F, -0.9F, 5.0F, 4.0F, 6.0F, new CubeDeformation(-0.2F, -0.4225F, -0.3F))
                         .texOffs(20, 18).addBox(-1.5F, -2.3F, -0.4F, 3.0F, 1.0F, 5.0F, new CubeDeformation(0.0F, -0.2F, 0.0F)),
                 PartPose.offset(0.0F, 0.0F, 0.6F));
         PartDefinition tail1 = hips.addOrReplaceChild("tail_1", CubeListBuilder.create()
@@ -104,13 +104,13 @@ public class SalamanderModel extends HierarchicalModel<SalamanderEntity> {
                             .texOffs(6, 28).addBox(-0.5F, -0.5F, -1.85F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.22F, -0.25F, -0.05F)),
                     PartPose.offsetAndRotation(3.19F * out, 1.9F, 0.0F, 0.0F, -1.2F * out, 0.0F));
             hindLeg.addOrReplaceChild(side + "toe_1", CubeListBuilder.create().mirror(left)
-                            .texOffs(12, 28).addBox(-0.5F, -0.5F, -1.85F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.22F, -0.25F, -0.05F)),
+                            .texOffs(12, 28).addBox(-0.5F, -0.5225F, -1.85F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.22F, -0.3175F, -0.05F)),
                     PartPose.offsetAndRotation(3.19F * out, 1.9F, 0.0F, 0.0F, -0.75F * out, 0.0F));
             hindLeg.addOrReplaceChild(side + "toe_2", CubeListBuilder.create().mirror(left)
-                            .texOffs(18, 28).addBox(-0.5F, -0.5F, -1.85F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.22F, -0.25F, -0.05F)),
+                            .texOffs(18, 28).addBox(-0.5F, -0.5225F, -1.85F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.22F, -0.3625F, -0.05F)),
                     PartPose.offsetAndRotation(3.19F * out, 1.9F, 0.0F, 0.0F, -0.3F * out, 0.0F));
             hindLeg.addOrReplaceChild(side + "toe_3", CubeListBuilder.create().mirror(left)
-                            .texOffs(24, 28).addBox(-0.5F, -0.5F, -1.85F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.22F, -0.25F, -0.05F)),
+                            .texOffs(24, 28).addBox(-0.5F, -0.5225F, -1.85F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.22F, -0.4075F, -0.05F)),
                     PartPose.offsetAndRotation(3.19F * out, 1.9F, 0.0F, 0.0F, 0.15F * out, 0.0F));
             hindLeg.addOrReplaceChild(side + "toe_4", CubeListBuilder.create().mirror(left)
                             .texOffs(30, 28).addBox(-0.5F, -0.5F, -1.85F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.22F, -0.25F, -0.05F)),
@@ -127,10 +127,10 @@ public class SalamanderModel extends HierarchicalModel<SalamanderEntity> {
                             .texOffs(36, 28).addBox(-0.5F, -0.5F, -1.85F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.22F, -0.25F, -0.05F)),
                     PartPose.offsetAndRotation(2.9F * out, 1.9F, 0.0F, 0.0F, -0.95F * out, 0.0F));
             frontLeg.addOrReplaceChild(side + "toe_1", CubeListBuilder.create().mirror(left)
-                            .texOffs(42, 28).addBox(-0.5F, -0.5F, -1.85F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.22F, -0.25F, -0.05F)),
+                            .texOffs(42, 28).addBox(-0.5F, -0.5225F, -1.85F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.22F, -0.3175F, -0.05F)),
                     PartPose.offsetAndRotation(2.9F * out, 1.9F, 0.0F, 0.0F, -0.45F * out, 0.0F));
             frontLeg.addOrReplaceChild(side + "toe_2", CubeListBuilder.create().mirror(left)
-                            .texOffs(48, 28).addBox(-0.5F, -0.5F, -1.85F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.22F, -0.25F, -0.05F)),
+                            .texOffs(48, 28).addBox(-0.5F, -0.5225F, -1.85F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.22F, -0.3625F, -0.05F)),
                     PartPose.offsetAndRotation(2.9F * out, 1.9F, 0.0F, 0.0F, 0.05F * out, 0.0F));
             frontLeg.addOrReplaceChild(side + "toe_3", CubeListBuilder.create().mirror(left)
                             .texOffs(54, 28).addBox(-0.5F, -0.5F, -1.85F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.22F, -0.25F, -0.05F)),

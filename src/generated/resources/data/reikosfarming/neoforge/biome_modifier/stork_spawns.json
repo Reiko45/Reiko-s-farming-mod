@@ -5,6 +5,6 @@
     "type": "reikosfarming:stork",
     "maxCount": 3,
     "minCount": 1,
-    "weight": 3
+    "weight": 5
   }
 }

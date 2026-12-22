@@ -113,7 +113,7 @@ public class OlmModel extends HierarchicalModel<OlmEntity> {
                     PartPose.offset(2.5F * out, 0.0F, 0.0F));
         }
         PartDefinition waist = body.addOrReplaceChild("waist", CubeListBuilder.create()
-                        .texOffs(20, 0).addBox(-1.5F, -1.5F, -0.5F, 3.0F, 3.0F, 6.0F, new CubeDeformation(-0.15F, -0.2F, -0.3F)),
+                        .texOffs(20, 0).addBox(-1.5F, -1.5F, -0.5F, 3.0F, 3.0F, 6.0F, new CubeDeformation(-0.15F, -0.245F, -0.3F)),
                 PartPose.offset(0.0F, 0.0F, -0.6F));
         PartDefinition tail1 = waist.addOrReplaceChild("tail_1", CubeListBuilder.create()
                         .texOffs(38, 0).addBox(-1.5F, -1.5F, -0.6F, 3.0F, 3.0F, 6.0F, new CubeDeformation(-0.4F, -0.35F, -0.4F))
@@ -138,7 +138,7 @@ public class OlmModel extends HierarchicalModel<OlmEntity> {
                             .texOffs(56, 0).addBox(-0.5F, -0.5F, -1.5F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.3F, -0.32F, -0.4F)),
                     PartPose.offsetAndRotation(2.6F * out, 1.0F, 0.0F, 0.0F, -0.7F * out, 0.0F));
             hindLeg.addOrReplaceChild(side + "toe_1", CubeListBuilder.create().mirror(left)
-                            .texOffs(56, 3).addBox(-0.5F, -0.5F, -1.5F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.3F, -0.32F, -0.4F)),
+                            .texOffs(56, 3).addBox(-0.5F, -0.5F, -1.5F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.3F, -0.365F, -0.4F)),
                     PartPose.offsetAndRotation(2.6F * out, 1.0F, 0.0F, 0.0F, -0.1F * out, 0.0F));
         }
         for (boolean left : new boolean[] {false, true}) {
@@ -152,7 +152,7 @@ public class OlmModel extends HierarchicalModel<OlmEntity> {
                             .texOffs(56, 6).addBox(-0.5F, -0.5F, -1.5F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.3F, -0.32F, -0.4F)),
                     PartPose.offsetAndRotation(2.6F * out, 1.0F, 0.0F, 0.0F, -0.7F * out, 0.0F));
             frontLeg.addOrReplaceChild(side + "toe_1", CubeListBuilder.create().mirror(left)
-                            .texOffs(46, 19).addBox(-0.5F, -0.5F, -1.5F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.3F, -0.32F, -0.4F)),
+                            .texOffs(46, 19).addBox(-0.5F, -0.5F, -1.5F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.3F, -0.365F, -0.4F)),
                     PartPose.offsetAndRotation(2.6F * out, 1.0F, 0.0F, 0.0F, -0.1F * out, 0.0F));
             frontLeg.addOrReplaceChild(side + "toe_2", CubeListBuilder.create().mirror(left)
                             .texOffs(52, 19).addBox(-0.5F, -0.5F, -1.5F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.3F, -0.32F, -0.4F)),
@@ -172,7 +172,7 @@ public class OlmModel extends HierarchicalModel<OlmEntity> {
         float flare = olm.flare(ageInTicks - olm.tickCount);
         float moving = Math.min(1.0F, limbSwingAmount * 3.0F);
         float wave = ageInTicks * (0.1F + 0.22F * moving) + olm.getId() * 11.0F;
-        float sway = 0.1F + 0.28F * moving;
+        float sway = 0.2F + 0.2F * moving;
         body.yRot = Mth.sin(wave) * sway * 0.5F;
         head.yRot = -Mth.sin(wave) * sway * 0.6F;
         waist.yRot = Mth.sin(wave - 0.9F) * sway;

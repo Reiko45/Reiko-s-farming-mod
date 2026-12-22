@@ -48,7 +48,7 @@ public class CraneModel extends WaderModel<CraneEntity> {
                         .texOffs(0, 52).addBox(-3.0F, -4.2F, 6.4F, 6.0F, 5.0F, 3.0F, new CubeDeformation(-0.3F, -0.2F, -0.4F)),
                 PartPose.offset(0.0F, -3.4F, 0.0F));
         PartDefinition neck1 = body.addOrReplaceChild("neck_1", CubeListBuilder.create()
-                        .texOffs(102, 0).addBox(-2.0F, -7.6F, -2.0F, 4.0F, 8.0F, 4.0F, new CubeDeformation(-0.1F, -0.4F, -0.1F))
+                        .texOffs(102, 0).addBox(-2.0F, -7.6225F, -2.0F, 4.0F, 8.0F, 4.0F, new CubeDeformation(-0.1F, -0.4225F, -0.1F))
                         .texOffs(80, 31).addBox(-2.5F, -4.7F, -2.5F, 5.0F, 5.0F, 5.0F, new CubeDeformation(0.0F, -0.3F, -0.1F)),
                 PartPose.offsetAndRotation(0.0F, -1.6F, -5.2F, 0.72F, 0.0F, 0.0F));
         PartDefinition neck2 = neck1.addOrReplaceChild("neck_2", CubeListBuilder.create()
@@ -184,7 +184,7 @@ public class CraneModel extends WaderModel<CraneEntity> {
             body.addOrReplaceChild(side + "folded_wing", CubeListBuilder.create().mirror(left)
                             .texOffs(38, 0).addBox(left ? -0.6F : -1.4F, -0.2F, -0.2F, 2.0F, 6.0F, 8.0F, new CubeDeformation(-0.2F))
                             .texOffs(0, 19).addBox(left ? -0.65F : -1.35F, 0.2F, 6.2F, 2.0F, 6.0F, 6.0F, new CubeDeformation(-0.35F, -0.4F, -0.2F))
-                            .texOffs(16, 42).addBox(left ? -0.3F : -0.7F, 2.4F, 8.4F, 1.0F, 4.0F, 6.0F, new CubeDeformation(0.0F, -0.2F, 0.0F)),
+                            .texOffs(16, 42).addBox(left ? -0.2775F : -0.7225F, 2.4F, 8.4F, 1.0F, 4.0F, 6.0F, new CubeDeformation(-0.0225F, -0.2F, 0.0F)),
                     PartPose.offsetAndRotation(4.2F * out, -4.6F, -5.6F, -0.06F, 0.06F * out, -0.04F * out));
         }
         for (boolean left : new boolean[] {false, true}) {
@@ -217,13 +217,13 @@ public class CraneModel extends WaderModel<CraneEntity> {
                             .texOffs(40, 66).addBox(-0.5F, -0.475F, -4.25F, 1.0F, 1.0F, 5.0F, new CubeDeformation(-0.08F, -0.175F, -0.45F)),
                     PartPose.offset(0.0F, 10.9F, 0.0F));
             foot.addOrReplaceChild(side + "toe_out", CubeListBuilder.create().mirror(left)
-                            .texOffs(98, 14).addBox(-0.5F, -0.51F, -3.648F, 1.0F, 1.0F, 4.0F, new CubeDeformation(-0.1F, -0.2F, -0.152F)),
+                            .texOffs(98, 14).addBox(-0.5F, -0.5325F, -3.648F, 1.0F, 1.0F, 4.0F, new CubeDeformation(-0.1F, -0.2225F, -0.152F)),
                     PartPose.offsetAndRotation(0.0F, 0.05F, 0.0F, 0.0F, -0.5F * out, 0.0F));
             foot.addOrReplaceChild(side + "toe_in", CubeListBuilder.create().mirror(left)
-                            .texOffs(108, 14).addBox(-0.5F, -0.51F, -3.648F, 1.0F, 1.0F, 4.0F, new CubeDeformation(-0.1F, -0.2F, -0.152F)),
+                            .texOffs(108, 14).addBox(-0.5F, -0.5325F, -3.648F, 1.0F, 1.0F, 4.0F, new CubeDeformation(-0.1F, -0.2675F, -0.152F)),
                     PartPose.offsetAndRotation(0.0F, 0.05F, 0.0F, 0.0F, 0.5F * out, 0.0F));
             foot.addOrReplaceChild(side + "toe_back", CubeListBuilder.create().mirror(left)
-                            .texOffs(122, 19).addBox(-0.5F, -0.51F, -1.755F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.1F, -0.2F, -0.045F)),
+                            .texOffs(122, 19).addBox(-0.5F, -0.5325F, -1.755F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.1F, -0.3125F, -0.045F)),
                     PartPose.offsetAndRotation(0.0F, 0.05F, 0.0F, 0.0F, -3.1416F * out, 0.0F));
         }
         return LayerDefinition.create(mesh, 128, 128);
