@@ -163,6 +163,12 @@ public class LeopardEntity extends BigCatEntity {
         return isUpATree() ? blockPosition() : super.restingPlace();
     }
 
+    /** It doesn't sleep on the ground with a tree to go up close by. */
+    @Override
+    protected boolean settlesHere() {
+        return isBaby() || isUpATree() || findPerch() == null;
+    }
+
     /** It lands on its feet, always. */
     @Override
     public boolean causeFallDamage(float fallDistance, float multiplier, DamageSource source) {
