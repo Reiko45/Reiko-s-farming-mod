@@ -294,6 +294,15 @@ src/main/java/io/github/reiko45/reikosfarming/
                               (DartFrogEntity.java), Bromeliads (BromeliadBlock.java) and what eats out of Termite Mounds
                               (MoundGoal.java; client/RainforestClient.java, RainforestLayers.java, TapirModel.java,
                               AnteaterModel.java, DartFrogModel.java)
+  nocturnal/                  what's up at night: aardvarks and their burrows and cucumbers (AardvarkEntity.java,
+                              AardvarkBurrowBlock.java, CucumberVineBlock.java), pangolins that roll up (PangolinEntity.java),
+                              sugar gliders that glide, pollinate and keep watch (SugarGliderEntity.java, GliderWatch.java),
+                              bushbabies that find gum (BushbabyEntity.java) and fruit bats that plant trees (FruitBatEntity.java;
+                              client/NightForestClient.java, NightForestLayers.java, AardvarkModel.java, PangolinModel.java,
+                              SugarGliderModel.java, BushbabyModel.java, FruitBatModel.java)
+  forest/                     the shy grazers of the forest: okapi (OkapiEntity.java), bongos (BongoEntity.java) and duikers
+                              (DuikerEntity.java), and what they share (ForestGrazer.java; client/ForestGrazerModel.java,
+                              OkapiModel.java, BongoModel.java, DuikerModel.java)
   smallhunter/                weasels that live in woodpiles and hunt mice (WeaselEntity.java), wolverines that raid meat racks
                               or, fed, see predators off (WolverineEntity.java), and red pandas that keep bamboo groves
                               growing (RedPandaEntity.java; client/WeaselModel.java, WolverineModel.java, RedPandaModel.java)
@@ -4349,6 +4358,63 @@ What goes on under the trees.
 - Two frogs fed Termites have a tadpole. It rides on its parent's back to a **Bromeliad** within 14 blocks, and a froglet
   climbs out of the pool there after 6000 ticks (`dartFrogTadpoleTime`). It isn't poisonous until it has eaten Termites or
   bugs. Bromeliads grow wild in the jungles (`reikosfarming:has_bromeliads`), stand on dirt or logs, and make red dye.
+
+### Okapi, bongos and duikers
+
+Three shy animals from the edge of the jungle, and good reasons to make friends with them.
+
+- **Where.** **Okapi** in the jungle and the sparse jungle (`reikosfarming:spawns_okapis`), **bongos** in the sparse and the
+  bamboo jungle (`spawns_bongos`), **duikers** in all of it (`spawns_duikers`). They live alone, in pairs or in small families,
+  run from people who don't crouch or hold food, and lie down for the night. They come to trust you the way the savanna's herds
+  do (`safariTrustChance`), all come to a Salt Lick, and leave nothing behind when they die.
+- **Okapi** (`reikosfarming:okapi_food`: leaves and fruit) hear a hunter within 14 blocks (`okapiHearing`), creeping or not, and
+  when one runs every other herd within 16 blocks runs too. A calf drops flat instead, and no hunter finds it. They pull leaves
+  off trees; the leaves stay, and 35% of the time (`okapiBrowseDropChance`) something the tree drops comes down. Give one that
+  trusts you charcoal (`reikosfarming:okapi_charcoal`) and 2400 ticks later (`okapiEarthTime`) it leaves two **Dark Earth**, which
+  rubs into farmland like Quality Fertilizer.
+- **Bongos** (`reikosfarming:bongo_food`: wheat, carrots, vines, ferns, sugar cane and bamboo) wallow in mud by day. Rub white
+  wool or carpet on one that trusts you while it's wet, from rain, water or a bucket of it, and it comes away red, four times a
+  day (`bongoDyeUses`).
+- **Duikers** (`reikosfarming:duiker_food`: fruit and mushrooms) are blue, striped or red. A frightened one dives into the
+  nearest undergrowth within 14 blocks (`reikosfarming:duiker_cover`; `duikersHide`) and lies flat for 10 seconds. Nothing hunts
+  it there, unless it's trodden on. They nibble mushrooms (`reikosfarming:duiker_mushrooms`) without harming them, and 35% of the
+  time (`duikerMushroomChance`) another comes up in the shade within 4 blocks, up to six of them.
+
+### Aardvarks, pangolins, sugar gliders, bushbabies and fruit bats
+
+The night shift.
+
+- **Where.** **Aardvarks** and **bushbabies** on the savannas (`reikosfarming:spawns_aardvarks`, `spawns_bushbabies`),
+  **pangolins** there and in the sparse jungle (`spawns_pangolins`), **sugar gliders** in forests, the sparse jungle and on the
+  savanna plateau (`spawns_sugar_gliders`), **fruit bats** in jungles and mangroves (`spawns_fruit_bats`). All of them sleep by
+  day, and none of them drop anything.
+- **Aardvarks** (`reikosfarming:aardvark_food`: Termites and Aardvark Cucumbers) dig themselves an **Aardvark Burrow** in open
+  ground (`reikosfarming:aardvark_diggable`, never by a field; `aardvarksDig`), sleep the day in it, and bolt down the nearest one
+  within 24 blocks from anything in `reikosfarming:aardvark_threats`. There's room for three in a burrow, and pangolins move in
+  too. Make one from five dirt round an Aardvark Cucumber (`DDD` / `DCD`).
+- **Aardvark Cucumbers** grow in small patches on the savannas (`reikosfarming:has_aardvark_cucumbers`). They can't be planted.
+  An aardvark that eats one, out of your hand or off a ripe vine within 12 blocks, leaves Manure 2400 ticks later
+  (`aardvarkSeedTime`), and a new vine comes up there. A ripe vine gives 2 or 3 and grows more. They count as cucumbers
+  (`c:crops/cucumber`), so they pickle.
+- **Pangolins** (`reikosfarming:pangolin_food`: Termites and Earthworms) don't run. They roll up into a ball for 5 seconds or
+  more: a tenth of any blow gets through, and mobs and big cats give up on them. On a slope the ball rolls off downhill
+  (`pangolinsRollDownhill`). At night they lick the pests off crops within 10 blocks (`pangolinPestRadius`), eat silverfish, and
+  turn infested stone back into plain stone (`pangolinsCleanStone`). A pup rides on its mother's tail, and is safe inside the
+  ball with her.
+- **Sugar gliders** are tamed with anything sweet (`reikosfarming:sugar_glider_food`), one time in three. At night they glide
+  from tree to tree, up to 14 blocks, and crops within 5 blocks of one that's awake are pollinated
+  (`sugarGliderPollinationRadius`). A tame one rides on your shoulder; when you fall it lets go and glides down. At night, on
+  your shoulder or awake within 8 blocks of you, it barks at monsters within 12 blocks (`sugarGliderWatchRadius`), and they glow
+  for 6 seconds.
+- **Bushbabies** are tamed with fruit or gum (`reikosfarming:bushbaby_food`). Every night a tame one goes to an acacia
+  (`reikosfarming:gum_trees`) within 12 blocks and leaves you a lump of **Acacia Gum**; a wild one does 25% of the time
+  (`bushbabyGumChance`). Gum works for slimeballs in leads, sticky pistons and bale wrap, and with two sugar and a fruit makes six
+  **Gumdrops**.
+- **Fruit bats** hang in the trees by day, all together. Anybody running underneath sends the lot up. At night up to three turn
+  up at a Fruit Table with fruit on it, wherever it isn't snowy (`fruitBatArrivalChance`, each minute), and one takes a fruit out
+  of the hand of anybody within 12 blocks who isn't running. For every fruit it drops two seeds within 24 blocks
+  (`fruitBatSeedRadius`), and 35% of them (`fruitBatSproutChance`) come up as a sapling of the fruit's own tree (the
+  `reikosfarming:sprouts_into` data map). Half the time there's Bat Guano under where it slept (`fruitBatGuanoChance`).
 
 ### Weasels, wolverines and red pandas
 

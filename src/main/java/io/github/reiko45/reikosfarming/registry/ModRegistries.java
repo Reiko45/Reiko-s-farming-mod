@@ -1385,6 +1385,13 @@ public final class ModRegistries {
         var wetlandCaveGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.wetland.WetlandBirds.GOODS);
         wetlandCaveGoods.addAll(io.github.reiko45.reikosfarming.cave.CaveAnimals.GOODS);
         items.addAll(items.indexOf(shorebirdGoods.get(shorebirdGoods.size() - 1)) + 1, wetlandCaveGoods);
+        // The night's animals and the forest's grazers right after the rainforest floor's, and what they leave right after the Ape Nest.
+        var forestEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.forest.ForestGrazers.SPAWN_EGGS);
+        forestEggs.addAll(io.github.reiko45.reikosfarming.nocturnal.Nocturnals.SPAWN_EGGS);
+        items.addAll(items.indexOf(rainforestEggs.get(rainforestEggs.size() - 1)) + 1, forestEggs);
+        var forestGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.forest.ForestGrazers.GOODS);
+        forestGoods.addAll(io.github.reiko45.reikosfarming.nocturnal.Nocturnals.GOODS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.ape.Apes.NEST_ITEM) + 1, forestGoods);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1658,6 +1665,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.smallhunter.SmallHunters.register(modEventBus);
         io.github.reiko45.reikosfarming.ape.Apes.register(modEventBus);
         io.github.reiko45.reikosfarming.rainforest.Rainforest.register(modEventBus);
+        io.github.reiko45.reikosfarming.nocturnal.Nocturnals.register(modEventBus);
+        io.github.reiko45.reikosfarming.forest.ForestGrazers.register(modEventBus);
         io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.register(modEventBus);
         io.github.reiko45.reikosfarming.kangaroo.Kangaroos.register(modEventBus);
         io.github.reiko45.reikosfarming.koala.Koalas.register(modEventBus);

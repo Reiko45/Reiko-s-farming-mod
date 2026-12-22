@@ -325,6 +325,11 @@ public abstract class SafariAnimal extends Animal {
         fleeFrom = from;
     }
 
+    /** It stops running: it has gone to ground. */
+    protected void stopFleeing() {
+        fleeTicks = 0;
+    }
+
     /** A face full of Bear Spray from {@code from}: it runs, whatever its temper, and keeps away for half a day. */
     public void spray(Vec3 from) {
         startle(from, 200);

@@ -240,7 +240,12 @@ public final class BigCats {
     }
 
     private static boolean isUpForGrabs(LivingEntity entity) {
-        return entity.isAlive() && !entity.isInvulnerable() && !entity.isPassenger() && !isSomebodys(entity);
+        return entity.isAlive() && !entity.isInvulnerable() && !entity.isPassenger() && !isSomebodys(entity) && !isHidden(entity);
+    }
+
+    /** Whether {@code entity} is lying low where a hunter can't find it. */
+    static boolean isHidden(LivingEntity entity) {
+        return entity instanceof HerdAnimal game && game.isHidden();
     }
 
     /**
