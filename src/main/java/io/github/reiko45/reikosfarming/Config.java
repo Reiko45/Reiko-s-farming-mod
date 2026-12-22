@@ -3072,6 +3072,82 @@ public final class Config {
             .comment("The chance, each morning, that each penguin living at a Penguin Nest Box leaves Penguin Guano in it.")
             .defineInRange("penguinGuanoChance", 0.75, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue RAPTOR_RADIUS = BUILDER
+            .comment("How far from their Nesting Platform hawks and eagles hunt mice and moles, in blocks. By day no new mouse moves in",
+                    "at a store standing out in the open within it, and no other hawks or eagles settle within it.")
+            .defineInRange("raptorRadius", 32, 8, 64);
+
+    public static final ModConfigSpec.DoubleValue RAPTOR_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a wild hawk or eagle comes to live on a Nesting Platform near a player",
+                    "(or joins the lone bird there). The platform must be high up under the open sky. 0 means only ones from the",
+                    "world and spawn eggs move in.")
+            .defineInRange("raptorArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue RAPTOR_MOLE_CHANCE = BUILDER
+            .comment("The chance a hawk or an eagle that stoops on a mole tunnelling under the turf gets its talons through the topsoil",
+                    "and pulls it out. 0 means they only catch moles above ground.")
+            .defineInRange("raptorMoleChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue RAPTORS_DEFEND_NEST = BUILDER
+            .comment("Whether hawks and eagles with eggs or chicks dive at players who come within 5 blocks of the nest. It takes one",
+                    "heart, or nothing if you wear something on your head.")
+            .define("raptorsDefendNest", true);
+
+    public static final ModConfigSpec.BooleanValue EAGLES_RAID_FISH_PONDS = BUILDER
+            .comment("Whether bald eagles take fish from a pond with a Fish Feeder. False (the default) and they leave farmed fish",
+                    "alone and only catch wild ones.")
+            .define("eaglesRaidFishPonds", false);
+
+    public static final ModConfigSpec.DoubleValue EAGLE_SHARE_CHANCE = BUILDER
+            .comment("The chance a bald eagle with no chicks to feed leaves a fish it caught lying on its nest, where players can take",
+                    "it, instead of eating it.")
+            .defineInRange("eagleShareChance", 0.4, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue HUMMINGBIRD_RADIUS = BUILDER
+            .comment("How far from their Nectar Feeder hummingbirds visit flowers, in blocks. By day they pollinate the plants within",
+                    "it.")
+            .defineInRange("hummingbirdRadius", 12, 4, 32);
+
+    public static final ModConfigSpec.DoubleValue HUMMINGBIRD_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a wild hummingbird comes to a Nectar Feeder with nectar in it near a",
+                    "player. It's twice as big with flowers within 8 blocks of the feeder. 0 means only hummingbirds from the world and",
+                    "spawn eggs visit feeders.")
+            .defineInRange("hummingbirdArrivalChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue HUMMINGBIRD_POLLINATION = BUILDER
+            .comment("Whether hummingbirds pollinate plants, as bees and butterflies do.")
+            .define("hummingbirdPollination", true);
+
+    public static final ModConfigSpec.DoubleValue HUMMINGBIRD_BLOSSOM_CHANCE = BUILDER
+            .comment("The chance a crop with trumpet-shaped blossoms (pumpkins, melons, peppers, beans and the like) grows in a growth",
+                    "attempt when hummingbirds live at a feeder near it, and the chance one a hummingbird drinks from grows a stage on",
+                    "the spot. Other plants get the usual pollinationGrowthChance.")
+            .defineInRange("hummingbirdBlossomChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue WOODPECKER_RADIUS = BUILDER
+            .comment("How far from their Suet Feeder woodpeckers go to drum on trees and eat bugs, in blocks.")
+            .defineInRange("woodpeckerRadius", 16, 4, 48);
+
+    public static final ModConfigSpec.DoubleValue WOODPECKER_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a wild woodpecker comes to a Suet Feeder with suet in it near a player.",
+                    "There must be trees within 12 blocks of the feeder. 0 means only woodpeckers from the world and spawn eggs visit",
+                    "feeders.")
+            .defineInRange("woodpeckerArrivalChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WOODPECKER_PEST_CHANCE = BUILDER
+            .comment("The chance pests that would settle on a crop by day are eaten first by woodpeckers living at a Suet Feeder near",
+                    "it. They also fly down and clean the pests off crops that have them.")
+            .defineInRange("woodpeckerPestChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WOODPECKER_ORCHARD_CHANCE = BUILDER
+            .comment("The extra chance fruit trees and bushes near a Suet Feeder where woodpeckers live have to grow in a growth attempt",
+                    "by day, with the borers picked out of their bark.")
+            .defineInRange("woodpeckerOrchardChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WOODPECKER_CHIP_CHANCE = BUILDER
+            .comment("The chance a woodpecker working over a trunk knocks some wood chips loose: they fall as Mulch.")
+            .defineInRange("woodpeckerChipChance", 0.15, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

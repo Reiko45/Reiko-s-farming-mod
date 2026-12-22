@@ -1,0 +1,390 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#board",
+          "uv": [
+            3.0,
+            15.0,
+            13.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#board",
+          "uv": [
+            15.0,
+            3.0,
+            16.0,
+            14.0
+          ]
+        },
+        "north": {
+          "texture": "#board"
+        },
+        "south": {
+          "texture": "#board"
+        },
+        "up": {
+          "texture": "#board"
+        },
+        "west": {
+          "texture": "#board"
+        }
+      },
+      "from": [
+        3,
+        2,
+        15
+      ],
+      "to": [
+        13,
+        13,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#board",
+          "uv": [
+            3.0,
+            11.0,
+            13.0,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#board",
+          "uv": [
+            11.0,
+            3.0,
+            15.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#board"
+        },
+        "south": {
+          "texture": "#board"
+        },
+        "up": {
+          "texture": "#board"
+        },
+        "west": {
+          "texture": "#board"
+        }
+      },
+      "from": [
+        3,
+        12,
+        11
+      ],
+      "to": [
+        13,
+        13,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#board",
+          "uv": [
+            3.0,
+            12.0,
+            13.0,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#board",
+          "uv": [
+            12.0,
+            13.0,
+            15.0,
+            14.0
+          ]
+        },
+        "north": {
+          "texture": "#board"
+        },
+        "south": {
+          "texture": "#board"
+        },
+        "up": {
+          "texture": "#board"
+        },
+        "west": {
+          "texture": "#board"
+        }
+      },
+      "from": [
+        3,
+        2,
+        12
+      ],
+      "to": [
+        13,
+        3,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#cage",
+          "uv": [
+            0.0,
+            0.0,
+            9.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#cage",
+          "uv": [
+            0.0,
+            0.0,
+            9.0,
+            9.0
+          ]
+        }
+      },
+      "from": [
+        3.5,
+        3,
+        11.75
+      ],
+      "to": [
+        12.5,
+        12,
+        11.75
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#cage",
+          "uv": [
+            0.0,
+            0.0,
+            3.25,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#cage",
+          "uv": [
+            0.0,
+            0.0,
+            3.25,
+            9.0
+          ]
+        }
+      },
+      "from": [
+        3.5,
+        3,
+        11.75
+      ],
+      "to": [
+        3.5,
+        12,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#cage",
+          "uv": [
+            0.0,
+            0.0,
+            3.25,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#cage",
+          "uv": [
+            0.0,
+            0.0,
+            3.25,
+            9.0
+          ]
+        }
+      },
+      "from": [
+        12.5,
+        3,
+        11.75
+      ],
+      "to": [
+        12.5,
+        12,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#suet",
+          "uv": [
+            4.0,
+            12.25,
+            7.75,
+            14.5
+          ]
+        },
+        "east": {
+          "texture": "#suet",
+          "uv": [
+            12.25,
+            9.0,
+            14.5,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#suet",
+          "uv": [
+            4.0,
+            9.0,
+            7.75,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#suet"
+        },
+        "up": {
+          "texture": "#suet"
+        },
+        "west": {
+          "texture": "#suet"
+        }
+      },
+      "from": [
+        4,
+        3,
+        12.25
+      ],
+      "to": [
+        7.75,
+        7,
+        14.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#suet",
+          "uv": [
+            8.25,
+            12.25,
+            12.0,
+            14.5
+          ]
+        },
+        "east": {
+          "texture": "#suet",
+          "uv": [
+            12.25,
+            9.0,
+            14.5,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#suet",
+          "uv": [
+            8.25,
+            9.0,
+            12.0,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#suet"
+        },
+        "up": {
+          "texture": "#suet"
+        },
+        "west": {
+          "texture": "#suet"
+        }
+      },
+      "from": [
+        8.25,
+        3,
+        12.25
+      ],
+      "to": [
+        12,
+        7,
+        14.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#suet",
+          "uv": [
+            4.0,
+            12.25,
+            7.75,
+            14.5
+          ]
+        },
+        "east": {
+          "texture": "#suet",
+          "uv": [
+            12.25,
+            4.5,
+            14.5,
+            8.5
+          ]
+        },
+        "north": {
+          "texture": "#suet",
+          "uv": [
+            4.0,
+            4.5,
+            7.75,
+            8.5
+          ]
+        },
+        "south": {
+          "texture": "#suet"
+        },
+        "up": {
+          "texture": "#suet"
+        },
+        "west": {
+          "texture": "#suet"
+        }
+      },
+      "from": [
+        4,
+        7.5,
+        12.25
+      ],
+      "to": [
+        7.75,
+        11.5,
+        14.5
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "board": "minecraft:block/spruce_planks",
+    "cage": "reikosfarming:block/suet_feeder_cage",
+    "particle": "minecraft:block/spruce_planks",
+    "suet": "reikosfarming:block/suet_cake"
+  }
+}

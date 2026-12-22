@@ -624,6 +624,9 @@
     "reikosfarming:striped_gourd": {
       "chance": 0.65
     },
+    "reikosfarming:suet_cake": {
+      "chance": 0.3
+    },
     "reikosfarming:sugar_beet": {
       "chance": 0.65
     },
