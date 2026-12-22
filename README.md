@@ -4380,15 +4380,16 @@ Mobs of them, hopping across the savanna and the red desert, with joeys looking 
 
 ### Wombats
 
-- They live in the savanna and the windswept hills (`reikosfarming:spawns_wombats`), brown, dark, grey or sandy. By day a wombat sleeps in its
-  burrow, up to three to each, and at dusk it comes out to graze. Homeless, it moves into a burrow within 20 blocks or digs one
-  (`wombatsDig`) in earth away from tilled fields. The **Wombat Burrow** can be made too: five dirt round something a wombat eats.
-  Right-click it to see who's in.
+- They live in the savanna and the windswept hills (`reikosfarming:spawns_wombats`), brown, dark, grey or sandy. By day a
+  wombat sleeps in its burrow, up to three to each, and at dusk it comes out to graze. Homeless, it moves into a burrow within
+  20 blocks or digs one (`wombatsDig`) in earth away from tilled fields. The **Wombat Burrow** can be made too: five dirt
+  round something a wombat eats. Right-click it to see who's in.
 - Frightened, a wombat dives down the nearest burrow. A blow from behind does it only a quarter of the harm.
-- **Wombat Cubes**: a wombat with a burrow leaves one to three, most nights (`wombatCubeChance`, 0.8), within 6 blocks of it, in up to three piles of
-  up to four. Used on a crop or farmland, one works like Growth Fertilizer on a 3x3 of farmland; they compost, too, or can be stacked for show.
-- Carrots, potatoes, beetroots, grass and hanging roots (`reikosfarming:wombat_food`) bring them to you, and breed them. The joey
-  rides in the pouch, as a kangaroo's does.
+- **Wombat Cubes**: a wombat with a burrow leaves one to three, most nights (`wombatCubeChance`, 0.8), within 6 blocks of it,
+  in up to three piles of up to four. Used on a crop or farmland, one works like Growth Fertilizer on a 3x3 of farmland; they
+  compost, too, or can be stacked for show.
+- Carrots, potatoes, beetroots, grass and hanging roots (`reikosfarming:wombat_food`) bring them to you, and breed them. The
+  joey rides in the pouch, as a kangaroo's does.
 
 ### Platypuses
 
