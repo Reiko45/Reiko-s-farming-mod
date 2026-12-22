@@ -15,6 +15,9 @@
     "minecraft:horse",
     "minecraft:donkey",
     "minecraft:mule",
-    "reikosfarming:porcupine"
+    "reikosfarming:porcupine",
+    "reikosfarming:bighorn_sheep",
+    "reikosfarming:mountain_goat",
+    "reikosfarming:marmot"
   ]
 }

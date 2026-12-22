@@ -30,6 +30,7 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -237,8 +238,14 @@ public abstract class ShoreAnimal extends Animal {
 
     /** Whether where it's headed next is out of the water: only then does it hop up onto what it bumps into. */
     private boolean isHeadedAshore() {
-        return isUnderWay() && !Shores.isWater(level(),
-                BlockPos.containing(moveControl.getWantedX(), moveControl.getWantedY(), moveControl.getWantedZ()));
+        if (!isUnderWay()) {
+            return false;
+        }
+        // On a path, a wide animal steers for the corner of the next spot, which can lie in the bank: it's the spot itself that counts.
+        Path path = getNavigation().getPath();
+        BlockPos next = path != null && !path.isDone() ? path.getNextNodePos()
+                : BlockPos.containing(moveControl.getWantedX(), moveControl.getWantedY(), moveControl.getWantedZ());
+        return !Shores.isWater(level(), next) && !Shores.isSurface(level(), next.below());
     }
 
     /** Whether it's going somewhere: on a path, or steering straight at something. */
@@ -619,6 +626,7 @@ public abstract class ShoreAnimal extends Animal {
                 Vec3 there = place;
                 place = null;
                 getNavigation().stop();
+                setDeltaMovement(0.0, getDeltaMovement().y, 0.0); // or it would slide on, and off the far side of a raft
                 arrived(there);
             } else if (flat < 3.0) {
                 getNavigation().stop();
@@ -690,7 +698,7 @@ public abstract class ShoreAnimal extends Animal {
 
         @Override
         public boolean canContinueToUse() {
-            return !getNavigation().isDone() && isInWater();
+            return !getNavigation().isDone() && isInWater() && !horizontalCollision; // it turns away from a bank it bumps into
         }
 
         @Override

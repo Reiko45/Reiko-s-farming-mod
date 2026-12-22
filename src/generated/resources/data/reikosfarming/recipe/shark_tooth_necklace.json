@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": {
+      "tag": "c:strings"
+    },
+    "T": {
+      "item": "reikosfarming:shark_tooth"
+    }
+  },
+  "pattern": [
+    " S ",
+    "S S",
+    "TTT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:shark_tooth_necklace"
+  }
+}

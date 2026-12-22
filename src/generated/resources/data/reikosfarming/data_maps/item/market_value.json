@@ -123,6 +123,12 @@
     "reikosfarming:alligator_leather_boots": {
       "price": 180
     },
+    "reikosfarming:ambergris": {
+      "price": 600
+    },
+    "reikosfarming:antivenom": {
+      "price": 45
+    },
     "reikosfarming:bat_guano": {
       "price": 4
     },
@@ -147,10 +153,19 @@
     "reikosfarming:beet_syrup": {
       "price": 6
     },
+    "reikosfarming:big_cat_dung": {
+      "price": 8
+    },
+    "reikosfarming:bighorn_horn": {
+      "price": 20
+    },
     "reikosfarming:bird_seed": {
       "price": 2
     },
     "reikosfarming:bison_wool": {
+      "price": 14
+    },
+    "reikosfarming:blue_and_gold_macaw_feather": {
       "price": 14
     },
     "reikosfarming:blue_cheese_wheel": {
@@ -234,6 +249,9 @@
     "reikosfarming:field_cricket": {
       "price": 8
     },
+    "reikosfarming:flamingo_feather": {
+      "price": 8
+    },
     "reikosfarming:fresh_blue_cheese": {
       "price": 100
     },
@@ -276,17 +294,29 @@
     "reikosfarming:house_cricket": {
       "price": 8
     },
+    "reikosfarming:hyacinth_macaw_feather": {
+      "price": 14
+    },
     "reikosfarming:jeans": {
       "price": 120
     },
     "reikosfarming:koi_bucket": {
       "price": 200
     },
+    "reikosfarming:krill": {
+      "price": 2
+    },
     "reikosfarming:llama_fiber": {
       "price": 10
     },
+    "reikosfarming:military_macaw_feather": {
+      "price": 14
+    },
     "reikosfarming:mohair": {
       "price": 13
+    },
+    "reikosfarming:mountain_goat_wool": {
+      "price": 16
     },
     "reikosfarming:mussel": {
       "price": 4
@@ -323,6 +353,9 @@
     },
     "reikosfarming:pepperoni": {
       "price": 45
+    },
+    "reikosfarming:perfume": {
+      "price": 700
     },
     "reikosfarming:pine_ladybug": {
       "price": 8
@@ -366,17 +399,38 @@
     "reikosfarming:scarlet_dragonfly": {
       "price": 8
     },
+    "reikosfarming:scarlet_macaw_feather": {
+      "price": 14
+    },
+    "reikosfarming:scent_post": {
+      "price": 14
+    },
     "reikosfarming:seven_spot_ladybug": {
       "price": 8
     },
+    "reikosfarming:shark_tooth": {
+      "price": 15
+    },
+    "reikosfarming:shark_tooth_necklace": {
+      "price": 55
+    },
     "reikosfarming:shed_antler": {
       "price": 25
+    },
+    "reikosfarming:shepherds_horn": {
+      "price": 45
     },
     "reikosfarming:silk_cloth": {
       "price": 60
     },
     "reikosfarming:silk_thread": {
       "price": 15
+    },
+    "reikosfarming:snake_rattle": {
+      "price": 12
+    },
+    "reikosfarming:snake_venom": {
+      "price": 25
     },
     "reikosfarming:suet_cake": {
       "price": 4

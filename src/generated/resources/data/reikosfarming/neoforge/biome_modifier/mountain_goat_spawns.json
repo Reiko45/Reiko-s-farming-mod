@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_mountain_goats",
+  "spawners": {
+    "type": "reikosfarming:mountain_goat",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 5
+  }
+}

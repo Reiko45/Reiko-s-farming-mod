@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_orcas",
+  "spawners": {
+    "type": "reikosfarming:orca",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 1
+  }
+}

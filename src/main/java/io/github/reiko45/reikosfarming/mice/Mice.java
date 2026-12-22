@@ -7,6 +7,7 @@ import io.github.reiko45.reikosfarming.owl.BarnOwls;
 import io.github.reiko45.reikosfarming.raptor.Raptors;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.reptile.Reptiles;
+import io.github.reiko45.reikosfarming.smallhunter.SmallHunters;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import java.util.ArrayList;
@@ -184,9 +185,8 @@ public final class Mice {
     /**
      * With {@code chance}, a mouse moves in at the store at {@code store}: if mice are on, it has food a mouse would eat, no
      * cat keeps watch over it (nor, at night, a barn owl: see {@link BarnOwls}; nor, by day and out in the open, a hawk or an
-     * eagle: see {@link Raptors}; nor a garden snake in a Rock Pile nearby, or its shed skin: see {@link Reptiles}) and fewer than
-     * {@code miceLimit} mice are
-     * about. Returns the mouse, or null.
+     * eagle: see {@link Raptors}; nor a garden snake in a Rock Pile nearby, or its shed skin: see {@link Reptiles}; nor a weasel in
+     * a woodpile: see {@link SmallHunters}) and fewer than {@code miceLimit} mice are about. Returns the mouse, or null.
      */
     @Nullable
     public static MouseEntity tryMoveIn(ServerLevel level, BlockPos store, RandomSource random, double chance) {
@@ -195,7 +195,8 @@ public final class Mice {
         }
         store = Larders.entrance(level, store);
         if (isGuarded(level, store) || BarnOwls.watchesOver(level, store) || Raptors.watchesOver(level, store)
-                || Reptiles.snakeWatches(level, store) || Reptiles.snakeskinNear(level, store) || miceNear(level, store).size() >= limit()) {
+                || Reptiles.snakeWatches(level, store) || Reptiles.snakeskinNear(level, store) || SmallHunters.weaselWatches(level, store)
+                || miceNear(level, store).size() >= limit()) {
             return null;
         }
         BlockPos spot = findSpot(level, store, random);
@@ -236,7 +237,7 @@ public final class Mice {
 
     /**
      * A note on mice for a store's status: how many are nibbling there, or that a cat keeps them away, or a garden snake (or its
-     * skin), or a barn owl at night, or a hawk or an eagle by day. Null when there's none of that to tell (or mice are off).
+     * skin), or a weasel, or a barn owl at night, or a hawk or an eagle by day. Null when there's none of that to tell (or mice are off).
      */
     @Nullable
     public static Component statusNote(Level level, BlockPos pos) {
@@ -255,6 +256,9 @@ public final class Mice {
         }
         if (Reptiles.snakeWatches(level, pos)) {
             return Component.translatable("mice.reikosfarming.snake_watch").withStyle(ChatFormatting.GREEN);
+        }
+        if (level instanceof ServerLevel server && SmallHunters.weaselWatches(server, pos)) {
+            return Component.translatable("mice.reikosfarming.weasel_watch").withStyle(ChatFormatting.GREEN);
         }
         if (Reptiles.snakeskinNear(level, pos)) {
             return Component.translatable("mice.reikosfarming.snakeskin").withStyle(ChatFormatting.GREEN);

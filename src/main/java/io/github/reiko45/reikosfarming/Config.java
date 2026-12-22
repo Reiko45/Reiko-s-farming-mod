@@ -3276,6 +3276,294 @@ public final class Config {
                     "they don't stand guard.")
             .defineInRange("livestockGuardRadius", 12, 0, 32);
 
+    public static final ModConfigSpec.DoubleValue MOUNTAIN_TAME_CHANCE = BUILDER
+            .comment("The chance food from your hand wins over a wild bighorn sheep or mountain goat.")
+            .defineInRange("mountainTameChance", 0.33, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue MOUNTAIN_ANIMALS_LEAP = BUILDER
+            .comment("Whether bighorn sheep and mountain goats spring up onto ledges and over gaps. Off, and a wall two blocks high keeps",
+                    "them in.")
+            .define("mountainAnimalsLeap", true);
+
+    public static final ModConfigSpec.BooleanValue BIGHORN_RAMS_CLASH = BUILDER
+            .comment("Whether bighorn rams back off, rear up and crack heads.")
+            .define("bighornRamsClash", true);
+
+    public static final ModConfigSpec.DoubleValue BIGHORN_HORN_CHANCE = BUILDER
+            .comment("The chance a clash knocks the tip off a ram's horn, for you to pick up.")
+            .defineInRange("bighornHornChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SHEPHERDS_HORN_RADIUS = BUILDER
+            .comment("How far off your grazing animals hear a Shepherd's Horn and come to you, in blocks.")
+            .defineInRange("shepherdsHornRadius", 32, 8, 64);
+
+    public static final ModConfigSpec.IntValue MOUNTAIN_GOAT_WOOL_TIME = BUILDER
+            .comment("How long a mountain goat takes to grow its woolly coat back after rubbing it off, in ticks (24000 is a day).")
+            .defineInRange("mountainGoatWoolTime", 18000, 200, 1728000);
+
+    public static final ModConfigSpec.BooleanValue MARMOTS_DIG = BUILDER
+            .comment("Whether marmots dig burrows. Off, and they only move into ones that are there.")
+            .define("marmotsDig", true);
+
+    public static final ModConfigSpec.DoubleValue MARMOT_PUP_CHANCE = BUILDER
+            .comment("The chance, each morning, of a young one in a burrow a pair of marmots slept in (while there's room).")
+            .defineInRange("marmotPupChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue BURROW_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute by day, that a wild pair moves into an empty Marmot or Meerkat Burrow near you, in a place they",
+                    "live wild.")
+            .defineInRange("burrowArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SNOW_LEOPARD_HUNT_DAYS = BUILDER
+            .comment("How many days a snow leopard goes between kills. (predatorsHunt turns its hunting off altogether.)")
+            .defineInRange("snowLeopardHuntDays", 3, 1, 60);
+
+    public static final ModConfigSpec.BooleanValue MEERKATS_DIG = BUILDER
+            .comment("Whether meerkats dig burrows. Off, and they only move into ones that are there.")
+            .define("meerkatsDig", true);
+
+    public static final ModConfigSpec.DoubleValue MEERKAT_PUP_CHANCE = BUILDER
+            .comment("The chance, each morning, of a pup in a burrow a pair of meerkats slept in (while there's room).")
+            .defineInRange("meerkatPupChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue MEERKAT_FIND_CHANCE = BUILDER
+            .comment("The chance a meerkat digging for grubs in the sand turns up something else besides.")
+            .defineInRange("meerkatFindChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue ROADRUNNER_GIFT_CHANCE = BUILDER
+            .comment("The chance, every couple of minutes for a day after you feed it, that a roadrunner brings you a present.")
+            .defineInRange("roadrunnerGiftChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue TORTOISE_DROPPING_MEALS = BUILDER
+            .comment("How many meals a tortoise eats for each Manure it leaves behind it. 0 for none.")
+            .defineInRange("tortoiseDroppingMeals", 3, 0, 64);
+
+    public static final ModConfigSpec.BooleanValue RATTLESNAKES_STRIKE = BUILDER
+            .comment("Whether a rattlesnake strikes someone who hits it or won't back off. Off, and it only ever rattles.")
+            .define("rattlesnakesStrike", true);
+
+    public static final ModConfigSpec.IntValue RATTLESNAKE_WARNING_TIME = BUILDER
+            .comment("How long a rattlesnake rattles at someone right beside it before it strikes, in ticks (20 is a second).")
+            .defineInRange("rattlesnakeWarningTime", 50, 10, 1200);
+
+    // --- Sea life
+
+    public static final ModConfigSpec.DoubleValue SEA_BAIT_LURE_CHANCE = BUILDER
+            .comment("The chance, every 5 seconds a cloud of krill or chum hangs in deep enough water, that it brings a whale or a shark",
+                    "of the kind that lives there.")
+            .defineInRange("seaBaitLureChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WHALE_BREACH_CHANCE = BUILDER
+            .comment("The chance, every minute, that a whale leaps out of the water.")
+            .defineInRange("whaleBreachChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue WHALE_FEEDS_SEA_RADIUS = BUILDER
+            .comment("How far round a humpback that has just fed the kelp, seagrass and Shellfish Rafts come on, in blocks. 0 and they don't.")
+            .defineInRange("whaleFeedsSeaRadius", 8, 0, 24);
+
+    public static final ModConfigSpec.DoubleValue AMBERGRIS_CHANCE = BUILDER
+            .comment("The chance a sperm whale leaves a lump of ambergris after a meal of squid or chum.")
+            .defineInRange("ambergrisChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue SHARKS_BITE = BUILDER
+            .comment("Whether a great white bites a swimmer who's below half their health. Off, and sharks only ever bite back.")
+            .define("sharksBite", true);
+
+    public static final ModConfigSpec.DoubleValue SHARK_TOOTH_CHANCE = BUILDER
+            .comment("The chance a shark sheds a tooth when it's fed by hand, once every five minutes at most.")
+            .defineInRange("sharkToothChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SEAHORSE_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, every minute, that a pair of wild seahorses comes to live on an empty Seahorse Hotel.")
+            .defineInRange("seahorseArrivalChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SEAHORSE_BROOD_TIME = BUILDER
+            .comment("How long a father seahorse carries his young in his pouch, in ticks (24000 is a day).")
+            .defineInRange("seahorseBroodTime", 2400, 20, 240000);
+
+    public static final ModConfigSpec.DoubleValue SEAHORSE_BROOD_CHANCE = BUILDER
+            .comment("The chance a pair of seahorses that has danced at dawn has young without being fed.")
+            .defineInRange("seahorseBroodChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SEAHORSE_TRAP_BONUS = BUILDER
+            .comment("How much sooner a Fish Trap near a lived-in Seahorse Hotel makes a catch: 0.25 is a quarter sooner, 0 is no sooner.")
+            .defineInRange("seahorseTrapBonus", 0.25, 0.0, 0.9);
+
+    // --- Shorebirds
+
+    public static final ModConfigSpec.BooleanValue GULLS_STEAL_FOOD = BUILDER
+            .comment("Whether seagulls snatch food out of players' hands and off the ground.")
+            .define("gullsStealFood", true);
+
+    public static final ModConfigSpec.IntValue HAWK_KITE_RADIUS = BUILDER
+            .comment("How far a Hawk Kite keeps seagulls away, in blocks.")
+            .defineInRange("hawkKiteRadius", 16, 1, 48);
+
+    public static final ModConfigSpec.DoubleValue GULL_PEARL_CHANCE = BUILDER
+            .comment("The chance there's a pearl in an oyster a seagull cracks open.")
+            .defineInRange("gullPearlChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PELICAN_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, every minute by day, that a wild pelican comes to live on an empty Dock Piling by open water.")
+            .defineInRange("pelicanArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PUFFIN_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, every minute by day, that a pair of wild puffins comes to live in an empty Puffin Burrow on the coast.")
+            .defineInRange("puffinArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PUFFIN_EGG_CHANCE = BUILDER
+            .comment("The chance, each morning, that the pair in a Puffin Burrow lays an egg. It hatches the next morning.")
+            .defineInRange("puffinEggChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PUFFIN_GREEN_CHANCE = BUILDER
+            .comment("The chance, each morning, that a crop or a patch of grass by a lived-in Puffin Burrow grows (up to 3 of them).")
+            .defineInRange("puffinGreenChance", 0.6, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue FLAMINGO_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, every minute by day, that a flock of wild flamingos comes to the shallows by a Lawn Flamingo.")
+            .defineInRange("flamingoArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue FLAMINGO_FEATHER_CHANCE = BUILDER
+            .comment("The chance, each morning, that a flamingo sheds a Flamingo Feather. Bright and scarlet ones do twice as often.")
+            .defineInRange("flamingoFeatherChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue WATERING_HOLE_RADIUS = BUILDER
+            .comment("How far from it a thirsty elephant, giraffe, zebra, rhino or big cat that doesn't know of a watering hole looks for",
+                    "water, in blocks. 0 and they don't go looking for a drink.")
+            .defineInRange("wateringHoleRadius", 32, 0, 64);
+
+    public static final ModConfigSpec.DoubleValue SAFARI_TRUST_CHANCE = BUILDER
+            .comment("The chance that food from your hand wins over a wild elephant, giraffe, zebra or rhino.")
+            .defineInRange("safariTrustChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WILD_HERD_BIRTH_CHANCE = BUILDER
+            .comment("The chance, each day, that a grown female in a wild herd of elephants, giraffes, zebras or rhinos with a male about",
+                    "has a calf or a foal, while there are fewer than 8 of them. 0 and wild herds don't grow by themselves.")
+            .defineInRange("wildHerdBirthChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue ELEPHANT_RAIDS = BUILDER
+            .comment("Whether wild elephants raid gardens for melons, pumpkins, sugar cane and ripe corn. Fences keep them out, and so",
+                    "does a beehive close by.")
+            .define("elephantRaids", true);
+
+    public static final ModConfigSpec.IntValue ELEPHANT_RAID_RADIUS = BUILDER
+            .comment("How far off a wild elephant smells out melons and the like, in blocks.")
+            .defineInRange("elephantRaidRadius", 16, 4, 32);
+
+    public static final ModConfigSpec.BooleanValue ELEPHANTS_AND_RHINOS_CHARGE = BUILDER
+            .comment("Whether elephants and rhinos charge someone who comes too close and doesn't back off when they're warned. Off, and",
+                    "they only bluff.")
+            .define("elephantsAndRhinosCharge", true);
+
+    public static final ModConfigSpec.BooleanValue BIG_CATS_HUNT = BUILDER
+            .comment("Whether lions, tigers, leopards and cougars hunt the wild herds and other game.")
+            .define("bigCatsHunt", true);
+
+    public static final ModConfigSpec.IntValue BIG_CAT_HUNT_RADIUS = BUILDER
+            .comment("How far a big cat looks round itself for prey, in blocks.")
+            .defineInRange("bigCatHuntRadius", 24, 8, 48);
+
+    public static final ModConfigSpec.IntValue BIG_CAT_HUNT_DAYS = BUILDER
+            .comment("How many days a big cat, or a pride of lions, goes on one kill before it hunts again.")
+            .defineInRange("bigCatHuntDays", 2, 1, 14);
+
+    public static final ModConfigSpec.IntValue BIG_CATS_SPARE_HERDS_UNDER = BUILDER
+            .comment("Big cats leave a kind alone while there are fewer than this many of it about, so they never hunt a herd out. 0 and",
+                    "they take whatever they find.")
+            .defineInRange("bigCatsSpareHerdsUnder", 3, 0, 16);
+
+    public static final ModConfigSpec.BooleanValue BIG_CATS_HUNT_LIVESTOCK = BUILDER
+            .comment("Whether big cats hunt farm animals as well as wild ones. (Never one with a name, on a lead, or that's somebody's.)")
+            .define("bigCatsHuntLivestock", false);
+
+    public static final ModConfigSpec.BooleanValue BIG_CATS_ATTACK = BUILDER
+            .comment("Whether lions and tigers attack someone who comes too close and doesn't back off when they growl. Off, and they only",
+                    "growl. (Leopards and cougars keep out of people's way.)")
+            .define("bigCatsAttack", true);
+
+    public static final ModConfigSpec.DoubleValue BIG_CAT_CUB_CHANCE = BUILDER
+            .comment("The chance, each day, that a well-fed female big cat with a male about has cubs. 0 for never.")
+            .defineInRange("bigCatCubChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SCENT_POST_RADIUS = BUILDER
+            .comment("How far round a Scent Post deer, rabbits, boar, foxes, raccoons and the like keep away, in blocks. 0 and it does nothing.")
+            .defineInRange("scentPostRadius", 12, 0, 32);
+
+    public static final ModConfigSpec.IntValue SCENT_POST_DAYS = BUILDER
+            .comment("How many days the scent on a Scent Post lasts before it has to be renewed.")
+            .defineInRange("scentPostDays", 8, 1, 100);
+
+    public static final ModConfigSpec.BooleanValue MONKEYS_RAID = BUILDER
+            .comment("Whether wild monkeys take ripe fruit off crops, bushes and fruit trees. Off, and they only have what's laid out on a",
+                    "Fruit Table, lying about, or in somebody's hand (see monkeysSnatch).")
+            .define("monkeysRaid", true);
+
+    public static final ModConfigSpec.IntValue MONKEY_RAID_RADIUS = BUILDER
+            .comment("How far a hungry monkey looks round itself for ripe fruit, in blocks.")
+            .defineInRange("monkeyRaidRadius", 14, 4, 32);
+
+    public static final ModConfigSpec.IntValue MONKEY_APPETITE = BUILDER
+            .comment("How many pieces of fruit a monkey wants in a day. What it's fed, or finds on a Fruit Table, counts.")
+            .defineInRange("monkeyAppetite", 3, 0, 64);
+
+    public static final ModConfigSpec.BooleanValue MONKEYS_SNATCH = BUILDER
+            .comment("Whether a hungry monkey snatches a piece of fruit out of the hand of somebody who isn't crouching.")
+            .define("monkeysSnatch", true);
+
+    public static final ModConfigSpec.DoubleValue MONKEY_SEED_CHANCE = BUILDER
+            .comment("The chance a monkey spits out a seed when it's eaten a fruit that has one.")
+            .defineInRange("monkeySeedChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue TOUCAN_SPROUT_CHANCE = BUILDER
+            .comment("The chance a fruit a toucan has eaten comes up as a sapling of its tree somewhere near.")
+            .defineInRange("toucanSproutChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue MACAWS_TALK = BUILDER
+            .comment("Whether a tame macaw talks to its owner: of rain on the way, night coming on, and thieves about.")
+            .define("macawsTalk", true);
+
+    public static final ModConfigSpec.IntValue MACAW_FEATHER_TIME = BUILDER
+            .comment("About how long between the tail feathers a macaw moults, in ticks. 0 and it doesn't moult.")
+            .defineInRange("macawFeatherTime", 24000, 0, 10000000);
+
+    public static final ModConfigSpec.IntValue SLOTH_MOSS_TIME = BUILDER
+            .comment("About how long each layer of moss takes to grow in a sloth's coat (two at most), in ticks. 0 and none grows.")
+            .defineInRange("slothMossTime", 24000, 0, 10000000);
+
+    public static final ModConfigSpec.BooleanValue SLOTH_MANURE = BUILDER
+            .comment("Whether a sloth leaves Manure at the foot of its tree on its daily trip to the ground.")
+            .define("slothManure", true);
+
+    public static final ModConfigSpec.DoubleValue JUNGLE_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute by day, that monkeys, a toucan or a pair of macaws come to a stocked Fruit Table in or near a",
+                    "jungle.")
+            .defineInRange("jungleArrivalChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue WEASEL_RADIUS = BUILDER
+            .comment("How far round its woodpile a weasel keeps mice away, and hunts, in blocks. 0 and it doesn't keep watch.")
+            .defineInRange("weaselRadius", 12, 0, 32);
+
+    public static final ModConfigSpec.DoubleValue WEASEL_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute, that a wild weasel moves into a woodpile with a food store near it.")
+            .defineInRange("weaselArrivalChance", 0.08, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue WEASELS_TAKE_EGGS = BUILDER
+            .comment("Whether a weasel takes an egg from a Nesting Box it can get at, one a night at the most.")
+            .define("weaselsTakeEggs", true);
+
+    public static final ModConfigSpec.BooleanValue WOLVERINES_RAID_MEAT = BUILDER
+            .comment("Whether a wolverine takes meat from drying and curing racks, two pieces a night at the most, unless it's been fed.")
+            .define("wolverinesRaidMeat", true);
+
+    public static final ModConfigSpec.IntValue WOLVERINE_TRUST_DAYS = BUILDER
+            .comment("How many days a wolverine fed by hand stays round the farm, sees off predators and digs things up. 0 and it takes the",
+                    "meat and goes.")
+            .defineInRange("wolverineTrustDays", 3, 0, 100);
+
+    public static final ModConfigSpec.DoubleValue RED_PANDA_SHOOT_CHANCE = BUILDER
+            .comment("The chance a bamboo shoot comes up near a cane when a red panda has eaten its leaves (in a grove, as they do).")
+            .defineInRange("redPandaShootChance", 0.35, 0.0, 1.0);
+
     // --- Australian animals, and the garden's bugs
 
     public static final ModConfigSpec.IntValue JOEY_POUCH_TIME = BUILDER

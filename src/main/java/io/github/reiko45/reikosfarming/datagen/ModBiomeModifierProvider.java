@@ -261,6 +261,27 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Woodpeckers in the woods, the taiga and swamps: a weight of 4, one or two at a time. */
     public static final ResourceKey<BiomeModifier> WOODPECKER_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("woodpecker_spawns"));
+    /** Monkeys in the jungles: a weight of 14, in troops of three to five. */
+    public static final ResourceKey<BiomeModifier> MONKEY_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("monkey_spawns"));
+    /** Toucans in the jungles: a weight of 12, one or two at a time. */
+    public static final ResourceKey<BiomeModifier> TOUCAN_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("toucan_spawns"));
+    /** Macaws in the jungles: a weight of 12, in twos to fours. */
+    public static final ResourceKey<BiomeModifier> MACAW_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("macaw_spawns"));
+    /** Sloths in the jungles: a weight of 8, one at a time. */
+    public static final ResourceKey<BiomeModifier> SLOTH_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("sloth_spawns"));
+    /** Weasels in fields, woods and snow: a weight of 2, one at a time. */
+    public static final ResourceKey<BiomeModifier> WEASEL_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("weasel_spawns"));
+    /** Wolverines in the taiga and the snow: a weight of 1, one at a time. */
+    public static final ResourceKey<BiomeModifier> WOLVERINE_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wolverine_spawns"));
+    /** Red pandas in bamboo jungles, cherry groves and groves: a weight of 6, one or two at a time. */
+    public static final ResourceKey<BiomeModifier> RED_PANDA_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("red_panda_spawns"));
     /** Ponies in meadows and on windswept hills: a weight of 3, in bands of two to four. */
     public static final ResourceKey<BiomeModifier> PONY_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("pony_spawns"));
@@ -388,6 +409,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
 
     private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
             .add(Registries.CONFIGURED_FEATURE, context -> {
+                SafariData.configured(context);
                 context.register(WILD_TEA_BUSHES, bushPatch(TeaAndCoffee.TEA_BUSH.get()));
                 context.register(WILD_COFFEE_BUSHES, bushPatch(TeaAndCoffee.COFFEE_BUSH.get()));
                 for (SpiceKind kind : SpiceKind.values()) {
@@ -416,6 +438,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
             })
             .add(Registries.PLACED_FEATURE, context -> {
                 var configured = context.lookup(Registries.CONFIGURED_FEATURE);
+                SafariData.placed(context, configured);
                 context.register(WILD_TEA_BUSHES_PLACED, wildPatch(configured.getOrThrow(WILD_TEA_BUSHES)));
                 context.register(WILD_COFFEE_BUSHES_PLACED, wildPatch(configured.getOrThrow(WILD_COFFEE_BUSHES)));
                 for (SpiceKind kind : SpiceKind.values()) {
@@ -438,6 +461,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
             .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, context -> {
                 var biomes = context.lookup(Registries.BIOME);
                 var placed = context.lookup(Registries.PLACED_FEATURE);
+                SafariData.biomeModifiers(context, biomes, placed);
                 context.register(FARM_DOG_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(FarmDogs.SPAWNS_IN), new MobSpawnSettings.SpawnerData(FarmDogs.ENTITY.get(), 3, 1, 2)));
                 context.register(BORDER_COLLIE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
@@ -626,6 +650,8 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(AFRICAN_PENGUIN_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.penguin.Penguins.SPAWNS_AFRICAN_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.penguin.Penguins.ENTITY.get(), 2, 3, 5)));
+                MountainDesertData.spawns(context, biomes);
+                SeaLifeData.spawns(context, biomes);
                 context.register(HAWK_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.raptor.Raptors.HAWKS_SPAWN_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.raptor.Raptors.HAWK.get(), 2, 1, 2)));
@@ -638,6 +664,27 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(WOODPECKER_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.ENTITY.get(), 4, 1, 2)));
+                context.register(MONKEY_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.jungle.Jungles.SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.jungle.Jungles.MONKEY.get(), 14, 3, 5)));
+                context.register(TOUCAN_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.jungle.Jungles.SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.jungle.Jungles.TOUCAN.get(), 12, 1, 2)));
+                context.register(MACAW_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.jungle.Jungles.SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.jungle.Jungles.MACAW.get(), 12, 2, 4)));
+                context.register(SLOTH_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.jungle.Jungles.SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.jungle.Jungles.SLOTH.get(), 8, 1, 1)));
+                context.register(WEASEL_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.smallhunter.SmallHunters.WEASELS_SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.smallhunter.SmallHunters.WEASEL.get(), 2, 1, 1)));
+                context.register(WOLVERINE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.smallhunter.SmallHunters.WOLVERINES_SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.smallhunter.SmallHunters.WOLVERINE.get(), 1, 1, 1)));
+                context.register(RED_PANDA_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.smallhunter.SmallHunters.RED_PANDAS_SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.smallhunter.SmallHunters.RED_PANDA.get(), 6, 1, 2)));
                 context.register(PONY_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.pony.Ponies.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.pony.Ponies.PONY.get(), 3, 2, 4)));

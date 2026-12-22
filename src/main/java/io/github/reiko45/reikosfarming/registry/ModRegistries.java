@@ -1219,10 +1219,28 @@ public final class ModRegistries {
         // them; the bears' meat, Bear Spray, Bear Bell and den right after the wild boar's goods.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.boar.WildBoars.SPAWN_EGG) + 1,
                 io.github.reiko45.reikosfarming.predator.Predators.SPAWN_EGGS);
+        // The big cats' after those, then the savanna's herds'.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.predator.Predators.BOBCAT_SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.savanna.Savanna.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.predator.Predators.BOBCAT_SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.bigcat.BigCats.SPAWN_EGGS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.boar.WildBoars.SPAWN_EGG) + 1,
                 io.github.reiko45.reikosfarming.bear.Bears.SPAWN_EGGS);
         var boarGoods = io.github.reiko45.reikosfarming.boar.WildBoars.GOODS;
         items.addAll(items.indexOf(boarGoods.get(boarGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.bear.Bears.GOODS);
+        // The mountain animals' spawn eggs right after the bobcat's, and the desert animals' after them; the Marmot and Meerkat
+        // Burrows, the Shepherd's Horn, the Snake Rattle and the rest right after the bears' things.
+        var predatorEggs = io.github.reiko45.reikosfarming.predator.Predators.SPAWN_EGGS;
+        var highAndDryEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.crag.CragAnimals.SPAWN_EGGS);
+        highAndDryEggs.addAll(io.github.reiko45.reikosfarming.desert.DesertAnimals.SPAWN_EGGS);
+        items.addAll(items.indexOf(predatorEggs.get(predatorEggs.size() - 1)) + 1, highAndDryEggs);
+        var highAndDryGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.crag.CragAnimals.ITEMS);
+        highAndDryGoods.addAll(io.github.reiko45.reikosfarming.desert.DesertAnimals.ITEMS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.bear.Bears.DEN_ITEM) + 1, highAndDryGoods);
+        // Big Cat Dung and the Scent Post right after the bears'.
+        var bearGoods = io.github.reiko45.reikosfarming.bear.Bears.GOODS;
+        items.addAll(items.indexOf(bearGoods.get(bearGoods.size() - 1)) + 1,
+                io.github.reiko45.reikosfarming.bigcat.BigCats.GOODS);
         // The squirrel's, beaver's and otter's spawn eggs right after the hedgehog's, and the Squirrel Feeder (with acorns), Beaver
         // Lodge, Beaver Dam, Gnawed Stump and Otter Holt right after the Hedgehog House: wild neighbours you put up a home for.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGG) + 1, List.of(
@@ -1256,6 +1274,15 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.heron.Herons.DECOY_ITEM, io.github.reiko45.reikosfarming.kingfisher.Kingfishers.PERCH_ITEM,
                 io.github.reiko45.reikosfarming.seal.Seals.RAFT_ITEM, io.github.reiko45.reikosfarming.penguin.Penguins.NEST_BOX_ITEM,
                 io.github.reiko45.reikosfarming.penguin.Penguins.GUANO));
+        // The rest of the coast right after them: whales, sharks, manta rays and seahorses, then the shorebirds.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.penguin.Penguins.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.shorebird.Shorebirds.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.penguin.Penguins.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.sealife.SeaLife.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.penguin.Penguins.GUANO) + 1,
+                io.github.reiko45.reikosfarming.shorebird.Shorebirds.GOODS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.penguin.Penguins.GUANO) + 1,
+                io.github.reiko45.reikosfarming.sealife.SeaLife.GOODS);
         // Catfish, tilapia and koi with the carp and trout: their buckets right after the buckets of trout, their spawn eggs right
         // after the trout's, and the catfish and tilapia to eat right after Smoked Trout.
         items.addAll(items.indexOf(FishFarming.TROUT_BUCKET) + 1, io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.STOCK);
@@ -1292,6 +1319,13 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.raptor.Raptors.SPAWN_EGGS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_PELLET) + 1,
                 io.github.reiko45.reikosfarming.raptor.Raptors.ITEMS);
+        // The jungle's animals (monkey, toucan, macaw, sloth) right after the woodpecker's spawn egg, and the weasel, wolverine and red
+        // panda after them; the Fruit Table and macaw feathers right after the Suet Feeder: one more thing to put food out on.
+        var jungleEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.jungle.Jungles.SPAWN_EGGS);
+        jungleEggs.addAll(io.github.reiko45.reikosfarming.smallhunter.SmallHunters.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.SPAWN_EGG) + 1, jungleEggs);
+        var suetFeeder = io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.ITEMS;
+        items.addAll(items.indexOf(suetFeeder.get(suetFeeder.size() - 1)) + 1, io.github.reiko45.reikosfarming.jungle.Jungles.GOODS);
         // The kangaroo's, koala's, wombat's and platypus's spawn eggs right after the prairie dog's and the rest of the small wild
         // animals', and the kangaroo's meat, the wombat's and platypus's burrows and the eucalyptus right after the Rock Pile.
         var australianEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.kangaroo.Kangaroos.SPAWN_EGGS);
@@ -1553,6 +1587,10 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.critter.NightCritters.register(modEventBus);
         io.github.reiko45.reikosfarming.bear.Bears.register(modEventBus);
         io.github.reiko45.reikosfarming.predator.Predators.register(modEventBus);
+        io.github.reiko45.reikosfarming.crag.CragAnimals.register(modEventBus);
+        io.github.reiko45.reikosfarming.desert.DesertAnimals.register(modEventBus);
+        io.github.reiko45.reikosfarming.savanna.Savanna.register(modEventBus);
+        io.github.reiko45.reikosfarming.bigcat.BigCats.register(modEventBus);
         io.github.reiko45.reikosfarming.squirrel.Squirrels.register(modEventBus);
         io.github.reiko45.reikosfarming.den.Dens.register();
         io.github.reiko45.reikosfarming.porcupine.Porcupines.register(modEventBus);
@@ -1565,6 +1603,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.kingfisher.Kingfishers.register(modEventBus);
         io.github.reiko45.reikosfarming.seal.Seals.register(modEventBus);
         io.github.reiko45.reikosfarming.penguin.Penguins.register(modEventBus);
+        io.github.reiko45.reikosfarming.sealife.SeaLife.register(modEventBus);
+        io.github.reiko45.reikosfarming.shorebird.Shorebirds.register(modEventBus);
         io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.register(modEventBus);
         io.github.reiko45.reikosfarming.koi.KoiPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.songbird.Songbirds.register(modEventBus);
@@ -1572,6 +1612,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.raptor.Raptors.register(modEventBus);
         io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.register(modEventBus);
         io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.register(modEventBus);
+        io.github.reiko45.reikosfarming.jungle.Jungles.register(modEventBus);
+        io.github.reiko45.reikosfarming.smallhunter.SmallHunters.register(modEventBus);
         io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.register(modEventBus);
         io.github.reiko45.reikosfarming.kangaroo.Kangaroos.register(modEventBus);
         io.github.reiko45.reikosfarming.koala.Koalas.register(modEventBus);

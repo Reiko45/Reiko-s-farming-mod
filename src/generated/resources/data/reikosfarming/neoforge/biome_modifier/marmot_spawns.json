@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_marmots",
+  "spawners": {
+    "type": "reikosfarming:marmot",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 4
+  }
+}

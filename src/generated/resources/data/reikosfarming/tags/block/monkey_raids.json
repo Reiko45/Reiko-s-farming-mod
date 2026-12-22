@@ -1,0 +1,189 @@
+{
+  "values": [
+    "minecraft:sweet_berry_bush",
+    "minecraft:cocoa",
+    "reikosfarming:strawberry_plant",
+    "reikosfarming:mulberry_bush",
+    "reikosfarming:grape_trellis",
+    "reikosfarming:bamboo_trellis",
+    "reikosfarming:citrus_pot",
+    "reikosfarming:potted_banana_plant",
+    "#reikosfarming:hedges",
+    {
+      "id": "pamhc2trees:pamapple",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamapricot",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamavocado",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pambreadfruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamcherry",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamdragonfruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamdurian",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamfig",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamgooseberry",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamgrapefruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamguava",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamjackfruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamlemon",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamlime",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamlychee",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pammango",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamolive",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamorange",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampapaya",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampassionfruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampawpaw",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampeach",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampear",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampersimmon",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamplum",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampomegranate",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamrambutan",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamsoursop",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamstarfruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamtamarind",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pambanana",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamcoconut",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamdate",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamblackberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamraspberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamblueberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamelderberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamhuckleberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pammulberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamstrawberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcantaloupecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamgrapecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamkiwicrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pampineapplecrop",
+      "required": false
+    }
+  ]
+}

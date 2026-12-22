@@ -4,11 +4,16 @@
     "reikosfarming:grizzly_bear",
     "reikosfarming:coyote",
     "reikosfarming:bobcat",
+    "reikosfarming:lion",
+    "reikosfarming:tiger",
+    "reikosfarming:leopard",
+    "reikosfarming:cougar",
     "minecraft:wolf",
     "minecraft:polar_bear",
     "reikosfarming:farm_dog",
     "reikosfarming:border_collie",
     "reikosfarming:corgi",
-    "reikosfarming:alligator"
+    "reikosfarming:alligator",
+    "reikosfarming:wolverine"
   ]
 }

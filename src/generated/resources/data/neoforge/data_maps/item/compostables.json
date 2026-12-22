@@ -45,6 +45,9 @@
     "reikosfarming:beet_pulp": {
       "chance": 0.85
     },
+    "reikosfarming:big_cat_dung": {
+      "chance": 0.65
+    },
     "reikosfarming:bird_seed": {
       "chance": 0.3
     },
@@ -119,6 +122,9 @@
     },
     "reikosfarming:chitted_russet_potato": {
       "chance": 0.65
+    },
+    "reikosfarming:chum": {
+      "chance": 0.85
     },
     "reikosfarming:ciabatta": {
       "chance": 0.85
@@ -345,6 +351,9 @@
     "reikosfarming:kombucha_mother": {
       "chance": 0.65
     },
+    "reikosfarming:krill": {
+      "chance": 0.5
+    },
     "reikosfarming:lager_yeast": {
       "chance": 0.3
     },
@@ -415,6 +424,9 @@
       "chance": 0.65
     },
     "reikosfarming:moonberry_seeds": {
+      "chance": 0.3
+    },
+    "reikosfarming:mountain_goat_wool": {
       "chance": 0.3
     },
     "reikosfarming:mulberries": {

@@ -2,6 +2,10 @@
   "values": [
     "reikosfarming:coyote",
     "reikosfarming:bobcat",
+    "reikosfarming:lion",
+    "reikosfarming:tiger",
+    "reikosfarming:leopard",
+    "reikosfarming:cougar",
     "minecraft:wolf",
     "minecraft:cat",
     "minecraft:ocelot",
@@ -9,6 +13,8 @@
     "reikosfarming:farm_dog",
     "reikosfarming:border_collie",
     "reikosfarming:corgi",
-    "reikosfarming:ferret"
+    "reikosfarming:ferret",
+    "reikosfarming:weasel",
+    "reikosfarming:wolverine"
   ]
 }

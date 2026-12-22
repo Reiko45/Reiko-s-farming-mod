@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_reef_sharks",
+  "spawners": {
+    "type": "reikosfarming:reef_shark",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 6
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "S",
+    "L",
+    "L"
+  ],
+  "result": {
+    "count": 4,
+    "id": "reikosfarming:dock_piling"
+  }
+}

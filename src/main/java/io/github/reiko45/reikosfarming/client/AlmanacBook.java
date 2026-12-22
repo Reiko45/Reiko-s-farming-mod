@@ -490,6 +490,18 @@ public final class AlmanacBook {
         // Bears right after wild boar, the other big raiders from the woods, and coyotes and bobcats after them.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.wild_boar")) + 1, Component.translatable(KEY + "tools.bears"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bears")) + 1, Component.translatable(KEY + "tools.predators"));
+        // The savanna's herds right after coyotes and bobcats, and the big cats that hunt them after them.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.predators")) + 1, Component.translatable(KEY + "tools.savanna_herds"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.savanna_herds")) + 1, Component.translatable(KEY + "tools.watering_holes"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.watering_holes")) + 1, Component.translatable(KEY + "tools.big_cats"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.big_cats")) + 1, Component.translatable(KEY + "tools.scent_post"));
+        // The animals of the mountains, then the desert's, after the savanna's: the rest of the wild country.
+        String before = "scent_post";
+        for (String animal : List.of("bighorn_sheep", "mountain_goats", "marmots", "snow_leopards", "meerkats", "roadrunners", "tortoises",
+                "rattlesnakes")) {
+            tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));
+            before = animal;
+        }
         // Raccoons, skunks and opossums right after hedgehogs, the other night wanderers about the garden.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgehogs")) + 1, Component.translatable(KEY + "tools.night_critters"));
         // Squirrels, beavers and otters right after hedgehogs: the other wild neighbours you put up a home for.
@@ -507,8 +519,17 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.herons")) + 1, Component.translatable(KEY + "tools.kingfishers"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.kingfishers")) + 1, Component.translatable(KEY + "tools.seals"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seals")) + 1, Component.translatable(KEY + "tools.penguins"));
-        // The Australian animals after penguins, the other visitors from far off, with the trees koalas live in.
-        tools.add(tools.indexOf(Component.translatable(KEY + "tools.penguins")) + 1, Component.translatable(KEY + "tools.kangaroos"));
+        // Whales, sharks, manta rays and seahorses out at sea after them, then the birds of the shore.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.penguins")) + 1, Component.translatable(KEY + "tools.whales"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.whales")) + 1, Component.translatable(KEY + "tools.sharks"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.sharks")) + 1, Component.translatable(KEY + "tools.manta_rays"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.manta_rays")) + 1, Component.translatable(KEY + "tools.seahorses"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.seahorses")) + 1, Component.translatable(KEY + "tools.seagulls"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.seagulls")) + 1, Component.translatable(KEY + "tools.pelicans"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.pelicans")) + 1, Component.translatable(KEY + "tools.puffins"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.puffins")) + 1, Component.translatable(KEY + "tools.flamingos"));
+        // The Australian animals after the birds of the shore: visitors from far off, with the trees koalas live in.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.flamingos")) + 1, Component.translatable(KEY + "tools.kangaroos"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.kangaroos")) + 1, Component.translatable(KEY + "tools.koalas"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.koalas")) + 1, Component.translatable(KEY + "tools.eucalyptus"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.eucalyptus")) + 1, Component.translatable(KEY + "tools.wombats"));
@@ -526,6 +547,11 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.songbirds")) + 1, Component.translatable(KEY + "tools.hummingbirds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hummingbirds")) + 1, Component.translatable(KEY + "tools.woodpeckers"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.woodpeckers")) + 1, Component.translatable(KEY + "tools.raptors"));
+        // The jungle's animals right after hawks and eagles, and the small hunters after them.
+        int jungle = tools.indexOf(Component.translatable(KEY + "tools.raptors")) + 1;
+        for (String page : List.of("monkeys", "jungle_birds", "sloths", "weasels", "wolverines", "red_pandas")) {
+            tools.add(jungle++, Component.translatable(KEY + "tools." + page));
+        }
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

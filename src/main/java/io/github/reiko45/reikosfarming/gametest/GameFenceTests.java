@@ -83,6 +83,8 @@ public final class GameFenceTests {
     @GameTest(template = "empty", timeoutTicks = 200, skyAccess = true)
     public static void twoFencesStackedAreTooTall(GameTestHelper helper) {
         line(helper, Blocks.OAK_FENCE, 2);
+        // The test's own structure block stands in this corner: from on top of it, the upper fence is no higher than an ordinary one.
+        helper.setBlock(new BlockPos(0, 1, 0), Blocks.BARRIER);
         FallowDeerEntity deer = helper.spawn(Deer.ENTITY.get(), START);
         deer.hurt(helper.getLevel().damageSources().generic(), 1.0F);
         ServerLevel level = helper.getLevel();
@@ -181,7 +183,8 @@ public final class GameFenceTests {
     }
 
     private static void cleanUp(GameTestHelper helper) {
-        var area = helper.getBounds().inflate(6);
+        // No further than this yard: the next one is five blocks off, and an animal in there may be in the middle of its leap.
+        var area = helper.getBounds().inflate(1);
         helper.getLevel().getEntitiesOfClass(Animal.class, area,
                 animal -> animal.getType().is(GameFences.LEAPERS)).forEach(Entity::discard);
         helper.getLevel().getEntitiesOfClass(ItemEntity.class, area).forEach(ItemEntity::discard);

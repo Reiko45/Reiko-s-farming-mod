@@ -1,0 +1,203 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#end"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#end"
+        },
+        "west": {
+          "texture": "#post"
+        }
+      },
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        14,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#end"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#end"
+        },
+        "west": {
+          "texture": "#post"
+        }
+      },
+      "from": [
+        7,
+        14,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rag"
+        },
+        "east": {
+          "texture": "#rag"
+        },
+        "north": {
+          "texture": "#rag"
+        },
+        "south": {
+          "texture": "#rag"
+        },
+        "up": {
+          "texture": "#rag"
+        },
+        "west": {
+          "texture": "#rag"
+        }
+      },
+      "from": [
+        5.4,
+        7.5,
+        5.4
+      ],
+      "to": [
+        10.6,
+        12.5,
+        10.6
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rag"
+        },
+        "east": {
+          "texture": "#rag"
+        },
+        "north": {
+          "texture": "#rag"
+        },
+        "south": {
+          "texture": "#rag"
+        },
+        "up": {
+          "texture": "#rag"
+        },
+        "west": {
+          "texture": "#rag"
+        }
+      },
+      "from": [
+        6.8,
+        9,
+        4.6
+      ],
+      "to": [
+        9.2,
+        11,
+        5.4
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rag"
+        },
+        "east": {
+          "texture": "#rag"
+        },
+        "north": {
+          "texture": "#rag"
+        },
+        "south": {
+          "texture": "#rag"
+        },
+        "up": {
+          "texture": "#rag"
+        },
+        "west": {
+          "texture": "#rag"
+        }
+      },
+      "from": [
+        6,
+        5,
+        4.8
+      ],
+      "to": [
+        7.5,
+        9.4,
+        5.3
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rag"
+        },
+        "east": {
+          "texture": "#rag"
+        },
+        "north": {
+          "texture": "#rag"
+        },
+        "south": {
+          "texture": "#rag"
+        },
+        "up": {
+          "texture": "#rag"
+        },
+        "west": {
+          "texture": "#rag"
+        }
+      },
+      "from": [
+        8.6,
+        3.8,
+        4.7
+      ],
+      "to": [
+        10,
+        9.4,
+        5.2
+      ]
+    }
+  ],
+  "textures": {
+    "end": "minecraft:block/stripped_spruce_log_top",
+    "particle": "minecraft:block/stripped_spruce_log",
+    "post": "minecraft:block/stripped_spruce_log",
+    "rag": "reikosfarming:block/scent_post_rag_faded"
+  }
+}

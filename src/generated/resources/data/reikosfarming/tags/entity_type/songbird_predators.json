@@ -6,7 +6,10 @@
     "minecraft:phantom",
     "reikosfarming:ferret",
     "reikosfarming:bobcat",
+    "reikosfarming:leopard",
+    "reikosfarming:cougar",
     "reikosfarming:hawk",
-    "reikosfarming:eagle"
+    "reikosfarming:eagle",
+    "reikosfarming:weasel"
   ]
 }

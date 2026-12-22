@@ -1,0 +1,140 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#end"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        5,
+        0,
+        4
+      ],
+      "to": [
+        11,
+        16,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#end"
+        },
+        "west": {
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        4,
+        0,
+        5
+      ],
+      "to": [
+        12,
+        16,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#weed"
+        },
+        "east": {
+          "texture": "#weed"
+        },
+        "north": {
+          "texture": "#weed"
+        },
+        "south": {
+          "texture": "#weed"
+        },
+        "up": {
+          "texture": "#weed"
+        },
+        "west": {
+          "texture": "#weed"
+        }
+      },
+      "from": [
+        4.75,
+        0,
+        3.75
+      ],
+      "to": [
+        11.25,
+        5,
+        12.25
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#weed"
+        },
+        "east": {
+          "texture": "#weed"
+        },
+        "north": {
+          "texture": "#weed"
+        },
+        "south": {
+          "texture": "#weed"
+        },
+        "up": {
+          "texture": "#weed"
+        },
+        "west": {
+          "texture": "#weed"
+        }
+      },
+      "from": [
+        3.75,
+        0,
+        4.75
+      ],
+      "to": [
+        12.25,
+        5,
+        11.25
+      ]
+    }
+  ],
+  "textures": {
+    "end": "reikosfarming:block/dock_piling_top",
+    "particle": "reikosfarming:block/dock_piling",
+    "rope": "reikosfarming:block/shore_rope",
+    "weed": "reikosfarming:block/dock_piling_band",
+    "wood": "reikosfarming:block/dock_piling"
+  }
+}

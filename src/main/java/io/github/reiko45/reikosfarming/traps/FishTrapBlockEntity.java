@@ -143,7 +143,9 @@ public class FishTrapBlockEntity extends BlockEntity {
 
     /** Ticks it waits for a catch on average here, without bait. */
     public int averageWait() {
-        return (int) Math.round(Config.FISH_TRAP_TIME.get() * (1.0 + CROWD_SLOWDOWN * trapsNearby()));
+        // Seahorses only stay where the sea is doing well, and so do the fish: a trap by a Seahorse Hotel fills sooner.
+        double pace = io.github.reiko45.reikosfarming.sealife.SeaLife.trapPace(level, worldPosition);
+        return (int) Math.round(Config.FISH_TRAP_TIME.get() * (1.0 + CROWD_SLOWDOWN * trapsNearby()) * pace);
     }
 
     /** Ticks left until the next catch, at the pace it's going (bait halves it). */

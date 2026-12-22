@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "scent=0": {
+      "model": "reikosfarming:block/scent_post_faded"
+    },
+    "scent=1": {
+      "model": "reikosfarming:block/scent_post_faded"
+    },
+    "scent=2": {
+      "model": "reikosfarming:block/scent_post"
+    },
+    "scent=3": {
+      "model": "reikosfarming:block/scent_post"
+    },
+    "scent=4": {
+      "model": "reikosfarming:block/scent_post"
+    }
+  }
+}

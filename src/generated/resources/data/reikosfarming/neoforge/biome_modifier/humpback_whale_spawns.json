@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_humpback_whales",
+  "spawners": {
+    "type": "reikosfarming:humpback_whale",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 1
+  }
+}

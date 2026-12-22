@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_jungle_animals",
+  "spawners": {
+    "type": "reikosfarming:macaw",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 12
+  }
+}

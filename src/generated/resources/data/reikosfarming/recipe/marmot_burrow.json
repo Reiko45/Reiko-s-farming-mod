@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:cobblestones"
+    },
+    "D": {
+      "tag": "minecraft:dirt"
+    },
+    "F": {
+      "tag": "reikosfarming:marmot_food"
+    }
+  },
+  "pattern": [
+    "CFC",
+    "DDD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:marmot_burrow"
+  }
+}

@@ -263,6 +263,22 @@ src/main/java/io/github/reiko45/reikosfarming/
                               CoyoteEntity.java, BobcatEntity.java), and the llamas, donkeys and mules that stand guard
                               (GuardLivestockGoal.java; client/CoyoteModel.java, BobcatModel.java,
                               PredatorRenderer.java)
+  savanna/                    elephants, giraffes, zebras and rhinos (SafariAnimal.java and HerdAnimal.java are what they
+                              share: warnings, trust, taking fright, keeping with the herd), their twice-daily drink
+                              (WateringHoles.java, DrinkGoal.java) and the watering holes in the world
+                              (WateringHoleFeature.java; client/SavannaClient.java, SafariModel.java, ElephantModel.java,
+                              GiraffeModel.java, ZebraModel.java, RhinoModel.java)
+  bigcat/                     lions, tigers, leopards and cougars: stalking, pouncing, sharing a kill and sleeping it off
+                              (BigCatEntity.java), and the Scent Post (ScentPostBlock.java, AvoidScentGoal.java;
+                              client/BigCatModel.java)
+  jungle/                     monkeys that steal fruit (MonkeyEntity.java, FruitPicking.java), toucans that plant trees
+                              (ToucanEntity.java), macaws that ride on your shoulder and talk (MacawEntity.java,
+                              MacawTalk.java), sloths that hang upside down and grow moss (SlothEntity.java), and the Fruit
+                              Table (FruitTableBlockEntity.java; client/MonkeyModel.java, ToucanModel.java, MacawModel.java,
+                              SlothModel.java, WildAnimalRenderer.java, FruitTableRenderer.java)
+  smallhunter/                weasels that live in woodpiles and hunt mice (WeaselEntity.java), wolverines that raid meat racks
+                              or, fed, see predators off (WolverineEntity.java), and red pandas that keep bamboo groves
+                              growing (RedPandaEntity.java; client/WeaselModel.java, WolverineModel.java, RedPandaModel.java)
   squirrel/                   squirrels that bury nuts and forget them (SquirrelEntity.java), the nut caches that come up
                               as saplings (NutCaches.java), acorns and the Squirrel Feeder (client/SquirrelModel.java,
                               SquirrelRenderer.java)
@@ -282,6 +298,14 @@ src/main/java/io/github/reiko45/reikosfarming/
   reptile/                    lizards that eat crop pests (LizardEntity.java) and garden snakes that keep mice off
                               (GardenSnakeEntity.java), the Rock Pile they bask on and live in (RockPileBlockEntity.java)
                               and the Shed Snakeskin (client/LizardModel.java, GardenSnakeModel.java)
+  crag/                       bighorn sheep whose rams crack horns (BighornEntity.java, RamBoutGoal.java), mountain goats
+                              that rub their wool off on the bushes (MountainGoatEntity.java), both springing up ledges
+                              (LedgeLeapGoal.java, Leaps.java), marmots that whistle and tell the weather
+                              (MarmotEntity.java), snow leopards (SnowLeopardEntity.java) and the Shepherd's Horn
+  desert/                     meerkats that keep watch, dig things up and mob snakes (MeerkatEntity.java), roadrunners that
+                              race and bring presents (RoadrunnerEntity.java), tortoises (TortoiseEntity.java), and
+                              rattlesnakes (RattlesnakeEntity.java) with the Snake Rattle, venom and Antivenom
+                              (client/HighAndDryRenderer.java draws both packages' animals; their models are beside it)
   shore/                      the water's edge: ShoreAnimal.java (swimming, breath, fish; seals and penguins share it) and Shores.java
   heron/                      herons that wade, spear fish, fly off and visit fish ponds (HeronEntity.java), and the Heron Decoy
   kingfisher/                 kingfishers that dive from a Kingfisher Perch (KingfisherEntity.java) and hurry a bobber's bites
@@ -289,6 +313,13 @@ src/main/java/io/github/reiko45/reikosfarming/
   seal/                       seals that bask, clap and bring gifts (SealEntity.java), and the floating Seal Raft
   penguin/                    penguins that march, toboggan, huddle and mind eggs (PenguinEntity.java), the Penguin Nest Box
                               and Penguin Guano (client/ShorelineClient.java has the models and renderers of all four)
+  sealife/                    humpback and sperm whales and orcas (WhaleEntity.java), sharks (SharkEntity.java), manta rays to
+                              ride (MantaRayEntity.java) and seahorses (SeahorseEntity.java) on a shared base of swimming,
+                              hunting and feeding (SeaAnimal.java); krill and chum on the water (SeaBaitEntity.java), the
+                              Seahorse Hotel, ambergris and Perfume (client/SeaLifeClient.java has every renderer)
+  shorebird/                  seagulls that snatch food (SeagullEntity.java), pelicans, puffins and flamingos on a shared base of
+                              flying and wariness (ShoreBird.java), and what's set out for them: the Hawk Kite, Dock Piling,
+                              Puffin Burrow and Lawn Flamingo (client/ShoreBirdModel.java, HawkKiteRenderer.java)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -4100,6 +4131,124 @@ Hunters in the dark, and a real job for the llama in the sheep pen.
 - A bobcat goes into a Live Trap baited with raw chicken or rabbit (`reikosfarming:bobcat_bait`), to be
   carried off. Coyotes are too wary for traps. Neither can be tamed, and neither drops anything.
 
+### Savanna herds and watering holes
+
+Elephants, giraffes, zebras and rhinos, and the pools they all come down to at dusk.
+
+- They live on the savanna and the savanna plateau (`reikosfarming:spawns_elephants`, `spawns_giraffes`,
+  `spawns_zebras`, `spawns_rhinos`), each in herds that share a coat: grey or dusty red elephants;
+  reticulated, Masai and Nubian giraffes; plains, Grevy's and mountain zebras; white and black rhinos. A wild
+  herd with a male in it now and then has a calf, up to eight (`wildHerdBirthChance`, 0.1).
+- **Watering holes** (`reikosfarming:watering_hole`, in `reikosfarming:has_watering_holes`): shallow pools
+  with muddy edges, trodden ground and trails. Twice a day, round dawn and from sunset, every animal walks to
+  the water it knows, or the nearest within `wateringHoleRadius` (32), and drinks; the cats too. Any fresh
+  water under the open sky with a bank it can stand on will do. Between drinks they keep to the country
+  round it.
+- **Elephants** drink and fill their trunks: three trunkfuls that put out fires, and once one trusts you,
+  water your dry farmland. Wild ones smell out melons, pumpkins, sugar cane and ripe corn
+  (`reikosfarming:elephant_treats`) within `elephantRaidRadius` (16) blocks and eat three a day. A fence
+  stops them, and so does a beehive, bee nest or Apiary within 8 blocks of the crop (`elephantRaids`,
+  mobGriefing).
+- **Giraffes** browse high leaves (which stay on the tree, and drop what leaves drop) and splay their legs to
+  drink. They see a big cat 32 blocks off, even a creeping one, and snort: the herds near run, and the cat
+  gives up the hunt. One that trusts you makes the coyotes, bobcats and foxes it sees glow.
+- **Zebras** bolt together. Five or more on the run dazzle: half of a cat's pounces miss. They kick.
+- **Rhinos** charge dead straight and well past where you were, so step aside. Many carry an oxpecker, which sees
+  anyone who isn't crouching 12 blocks off and puts the rhino on its guard. At midday they wallow in mud
+  (`reikosfarming:rhino_wallows`).
+- **People.** Within 6 blocks of an elephant or 5 of a rhino, more with a calf by, it turns and warns you for
+  three seconds, and then it charges (`elephantsAndRhinosCharge`). A Bear Bell halves that, and Bear Spray
+  turns them. Giraffes and zebras just keep away. Food by hand (`reikosfarming:elephant_food` and so on)
+  wins one over one time in five (`safariTrustChance`): then it doesn't mind you, takes a lead, breeds and
+  isn't hunted. None of them drop anything.
+
+### Big cats and the Scent Post
+
+- **Where.** Lions in prides on the savannas (`reikosfarming:spawns_lions`), tigers alone in the jungles
+  (`spawns_tigers`; one in a hundred white), leopards in the jungles and on the high savannas
+  (`spawns_leopards`; mostly black panthers in `black_panther_country`), cougars in the windswept hills, taiga
+  and badlands (`spawns_cougars`).
+- By day they sleep: a leopard up a tree on a bough, a tiger in a shallow pool if there is one, the others in
+  the shade. Walk up to one without crouching and it wakes. Lions roar at dusk and before dawn, and the
+  pride answers; cougars scream in the night.
+- **Hunting.** From late afternoon till morning a grown cat that hasn't eaten for `bigCatHuntDays` (2) looks
+  within `bigCatHuntRadius` (24) blocks for `reikosfarming:big_cat_prey` (zebras, deer, pronghorn, wild boar,
+  rabbits, capybaras, peafowl; lions and tigers `big_cat_large_prey` too, elk and moose), creeps up, runs it
+  down and pounces. A pride hunts together and shares the kill. Kinds with fewer than
+  `bigCatsSpareHerdsUnder` (3) about are spared, and so is anything named, owned, led or won over, and any
+  farm animal unless `bigCatsHuntLivestock` is on. `bigCatsHunt` turns hunting off.
+- **People.** A lion or tiger with you within 7 blocks (10 or 11 of a cub) growls for three seconds before it
+  comes at you, and leaves off after two blows; back away and it won't (`bigCatsAttack`). Leopards and
+  cougars slip off before you're near. They all move off from a Bear Bell, and run from Bear Spray. A well-fed
+  pair may have cubs (`bigCatCubChance`, 0.15). They can't be tamed, and drop nothing.
+- **Scent Post.** A cat that has eaten leaves **Big Cat Dung**, which composts. String, dung and a fence post
+  make a Scent Post: deer, elk, moose, rabbits, boar, foxes, raccoons, skunks, opossums, badgers, prairie
+  dogs, porcupines, coyotes and bobcats (`reikosfarming:scent_post_deters`) won't stay within
+  `scentPostRadius` (12) blocks. It fades over `scentPostDays` (8), and more dung freshens it. Your own animals
+  don't mind it.
+
+### Monkeys, toucans, macaws, sloths and the Fruit Table
+
+Somebody's been at the bananas, and somebody else is laughing about it in the tree.
+
+- All four live wild in the jungles (`reikosfarming:spawns_jungle_animals`): troops of white-faced
+  **capuchins**, long-limbed **spider monkeys**, rusty **howlers** and little yellow **squirrel monkeys**; toco
+  and keel-billed **toucans**; scarlet, blue-and-gold, hyacinth and military **macaws**; three-toed and
+  two-toed **sloths**.
+- **Fruit Table** (` L ` / `SSS` / `B B`: any leaves, bamboo slabs and bamboo): lay out up to 80 pieces of fruit
+  and nuts (`reikosfarming:fruit_table_food`) in five heaps, by hand or by hopper. Empty-handed, right-click it
+  to see how much is on it and how much has been eaten; crouch to clear it. In or near a jungle (jungle logs
+  within 10 blocks), each minute by day there's a 15% chance (`jungleArrivalChance`) that two or three monkeys,
+  a toucan or a pair of macaws come to a stocked one.
+- **Monkeys** want three pieces of fruit a day each (`monkeyAppetite`). A hungry one goes to a stocked Fruit
+  Table first; else it takes what's lying about, snatches a fruit out of your hand unless you're crouching
+  (`monkeysSnatch`), or picks one off a ripe plant (`reikosfarming:monkey_raids`: berry bushes, hedges,
+  trellises, strawberries, potted citrus and bananas, cocoa, HarvestCraft's fruit trees and berries) within 14
+  blocks (`monkeyRaidRadius`, `monkeysRaid`). What else was ripe falls to the ground, and the plant grows on. It
+  eats up a tree and may spit out a seed (`monkeySeedChance`).
+- **Keeping them off**: a stocked Fruit Table, a fence two blocks high, a scarecrow, or a dog.
+- **A monkey of your own**: crouch and hold out fruit; each piece has one chance in three of winning it over. A
+  tame one never steals. It picks the ripe fruit within 8 blocks of you and tosses it to you. Babies ride on
+  their mother's back, and howlers howl at sunrise.
+- **Toucans** swallow a fruit whole and drop the seed within 8 blocks, and 30% of the time
+  (`toucanSproutChance`) its own tree comes up (the `reikosfarming:sprouts_into` data map: oaks from apples,
+  jungle trees from cocoa beans, mulberry bushes, and HarvestCraft's fruit trees).
+- **Macaws** are won over with nuts (`reikosfarming:squirrel_food`), one chance in three each. A tame one sits,
+  follows or rides on your shoulder, and talks (`macawsTalk`): it calls out thieves
+  (`reikosfarming:macaw_alarms`) nearby, rain on the way and night coming on. Each moults a **Macaw Feather** in
+  its own colours about once a day (`macawFeatherTime`), sooner after nibbling at clay
+  (`reikosfarming:macaw_clay_licks`): two dyes, a plume for a hat, or any other use of a feather.
+- **Sloths** hang under leaves and logs (`reikosfarming:sloth_perches`). Once a day one climbs down to leave
+  Manure at the foot of its tree (`slothManure`). Moss grows in its coat, two layers at the most
+  (`slothMossTime`): brush or shear it for Moss Carpet. Crouch and right-click one with an empty hand to carry
+  it on your back; crouch and right-click under a branch, or the ground, to put it down.
+
+### Weasels, wolverines and red pandas
+
+Small animals with a big opinion of themselves.
+
+- **Weasels** live in fields, woods and snow (`reikosfarming:spawns_weasels`; in snowy biomes they're white
+  ermines with a black-tipped tail). Each minute there's an 8% chance (`weaselArrivalChance`) that one moves
+  into a pile of Firewood (`reikosfarming:weasel_homes`) within 10 blocks of a food store. No mouse moves in at a
+  store within 12 blocks of it (`weaselRadius`), and it hunts mice and rabbits (`reikosfarming:weasel_prey`),
+  dancing in front of them till they can only stare.
+- A weasel takes an egg a night at the most from a Nesting Box it can get at (`weaselsTakeEggs`). Feed it an egg,
+  raw chicken or raw rabbit (`reikosfarming:weasel_food`) and it leaves them be that night; a shut gate keeps it
+  out. It goes into a Live Trap for the same food.
+- **Wolverines** live in the taiga and the snow (`reikosfarming:spawns_wolverines`), and see off coyotes,
+  bobcats, wolves, foxes and even bears (`reikosfarming:wolverine_sees_off`) within 12 blocks. At night one
+  takes up to two pieces of meat from Drying and Curing Racks (`reikosfarming:wolverine_raids`,
+  `wolverinesRaidMeat`): it eats the first and buries the second, to be dug up again.
+- Hand one any meat (`reikosfarming:wolverine_food`) and it stays round that spot for 3 days
+  (`wolverineTrustDays`): it leaves the racks alone, sees off predators, and digs up a bone, an antler or a
+  truffle now and then (the `gameplay/wolverine_finds` loot table). Bear Spray sends it off; hit it, and it hits
+  back.
+- **Red pandas** live in bamboo jungles, cherry groves and groves (`reikosfarming:spawns_red_pandas`) and eat
+  bamboo leaves. Where one's been at a cane in a grove, a shoot comes up 35% of the time
+  (`redPandaShootChance`). Startled, it stands up with its arms in the air; frightened, it's up a tree. Bamboo
+  or a bamboo shoot (`reikosfarming:red_panda_food`) wins it over, one chance in three each, to sit, follow and
+  breed.
+
 ### Squirrels and the Squirrel Feeder
 
 Busy, bushy-tailed tree folk who bury nuts all over, forget most of them, and so plant the woods.
@@ -4341,6 +4490,168 @@ The cold-blooded help: they want the sun first, and then they go to work.
   leaves a Penguin Guano in it with `penguinGuanoChance` (0.75), up to 4: take it with an empty hand, or with a hopper.
 - **Penguin Guano** works like Quality Fertilizer on a 3×3 of farmland (dispensers and the Rotary Tiller spread it too), and
   composts.
+
+### Bighorn sheep, mountain goats and the Shepherd's Horn
+
+Up where the grass gives out, and no ledge is too high.
+
+- **Bighorn sheep** live on the windswept hills, stony peaks and in the badlands
+  (`reikosfarming:spawns_bighorn_sheep`), three to five together, brown, tan or dark; rams have great curled
+  horns, ewes short spikes. **Mountain goats** live on the snowy slopes and the peaks
+  (`reikosfarming:spawns_mountain_goats`), white and shaggy, and powder snow doesn't freeze them.
+- **They're wary, and they leap.** A wild one keeps 9 blocks from you (half that if you crouch), and a wolf,
+  coyote, bobcat, bear or snow leopard (`reikosfarming:mountain_animal_threats`) sends the whole herd bolting
+  for the highest ground about. They spring up ledges two and three blocks high and up to four off
+  (`mountainAnimalsLeap`), and step down eight; but never over a fence, a wall or a gate.
+- **Winning one over.** Hold out food (`reikosfarming:bighorn_sheep_food`: wheat, grass, ferns;
+  `reikosfarming:mountain_goat_food`: wheat, ferns, moss, leaves) and it lets you come near. Each mouthful wins
+  it over `mountainTameChance` (0.33) of the time. From then on it's farm stock like a deer: fed at troughs,
+  herded by the Farm Dog, cared for, grazing paddocks, leaving Manure, and it breeds.
+- **Rams clash.** Two grown rams near one another settle it once a day at most (`bighornRamsClash`): they draw
+  apart, glare, rear up and charge, two to four times. It does them no harm, but `bighornHornChance` (0.35) of
+  the time a clash knocks the tip off a horn, a **Bighorn Horn**. It grows back in three days.
+- **Shepherd's Horn** (a copper ingot beside a Bighorn Horn, leather under it): blow it and the grazing stock within
+  `shepherdsHornRadius` (32) blocks (`reikosfarming:answers_shepherds_horn`: sheep, cattle, yaks, bison,
+  buffalo, oxen, musk oxen, reindeer, alpacas, mini cows and goats, and any bighorn or mountain goat that trusts you)
+  comes to you and keeps with you for half a minute. (Vanilla goats think for themselves, and won't.)
+- **Mountain Goat Wool.** When its winter coat is ready to come away (`mountainGoatWoolTime`, 18000 ticks;
+  twice as fast on a day it has been to a Salt Lick) a mountain goat rubs against a tree, bush or fence
+  (`reikosfarming:mountain_goats_rub_on`) and leaves a tuft or two there. One that trusts you can be brushed with a
+  Grooming Brush instead. A tuft spins into two **Mountain Goat Yarn** (very warm, and knits last three times
+  as long); two weave into Woolen Cloth, four make white wool.
+- They drop leather (a Raw Hide with the Tanning Rack's rules) and one or two mutton.
+
+### Marmots and snow leopards
+
+The mountain's watchman, and what it watches for.
+
+- **Marmots** live in meadows, cherry groves, windswept hills and stony peaks (`reikosfarming:spawns_marmots`):
+  yellow-bellied, hoary or chocolate brown. A family of up to five lives in a **Marmot Burrow** (a flower
+  between two cobblestones over three dirt), which one with no home within 24 blocks digs for itself
+  (`marmotsDig`). By day they graze, sunbathe and box, and one stands sentry on the burrow.
+- **The whistle.** The sentry sees danger 15 blocks off (`reikosfarming:marmot_threats`: eagles, hawks, wolves,
+  foxes, cats, dogs, bears and the rest, and monsters) and whistles: the marmots dive down their holes, bighorn sheep
+  and mountain goats in earshot bolt, and a snow leopard that's been given away gives up for the night.
+- **The forecast.** Marmots go in half a minute before it rains. Right-click a burrow they live in and they
+  tell you: rain any minute, rain before nightfall, rain tonight, or fair till tomorrow.
+- **Snow leopards** live alone in the groves, snowy slopes and frozen and jagged peaks
+  (`reikosfarming:spawns_snow_leopards`), and are rare. They hunt at night like a bobcat, and leap a fence
+  one block high as easily; but it's bighorns, mountain goats, marmots, deer, sheep and goats they're after
+  (`reikosfarming:snow_leopard_prey`), and once they've crept near enough they spring up to 7 blocks. One kill
+  lasts `snowLeopardHuntDays` (3) days. Guard llamas and donkeys, the Farm Dog, geese, guinea fowl, Bear Spray and a
+  Snake Rattle all see one off; `predatorsHunt` and `predatorsSpareNamed` go for them too. They never harm people, can't be
+  tamed, and drop nothing.
+- Marmots breed on flowers and carrots (`reikosfarming:marmot_food`), which also win the family's trust for a day,
+  and go in a Wicker Carrier. An empty burrow near you, where they'd live wild, draws a pair in by day
+  (`burrowArrivalChance`, 0.1 a minute), and a pair that slept in one may have young in the morning
+  (`marmotPupChance`, 0.15).
+
+### Meerkats, roadrunners and tortoises
+
+Good company in a dry place.
+
+- **Meerkats** live in the desert and on the savanna (`reikosfarming:spawns_meerkats`), tan, grey or red, up to six
+  in a **Meerkat Burrow** (a worm, spider eye, egg or melon slice between two sand over three sandstone). It works as a
+  Marmot Burrow does (`meerkatsDig`, `meerkatPupChance`, `burrowArrivalChance`). Of a morning they stand in a
+  row and sun themselves; one always keeps watch, and barks (`reikosfarming:meerkat_threats`).
+- They dig for grubs in sand, dirt and gravel (`reikosfarming:meerkat_diggable`; the ground isn't harmed), and
+  `meerkatFindChance` (0.3) of the time something else turns up: flint, bones, clay, seeds, gold nuggets, now and then
+  a pottery sherd or an emerald (loot table `reikosfarming:gameplay/meerkat_digging`).
+- One by itself hides from a rattlesnake. Two or more grown ones gang up on it, or on a silverfish, endermite or cave spider
+  (`reikosfarming:meerkats_mob`) and nip it till it's gone. Venom does nothing to them.
+- **Roadrunners** live in the desert and the badlands (`reikosfarming:spawns_roadrunners`). One races anybody who
+  sprints, rides or drives by. It hunts rattlesnakes, mice, silverfish and endermites
+  (`reikosfarming:roadrunner_prey`), and runs from coyotes and other hunters. Feed one raw chicken, rabbit or beef, a worm
+  or a spider eye and for a day it brings you presents (`roadrunnerGiftChance`, 0.5 every two minutes it's
+  near you; loot table `reikosfarming:gameplay/roadrunner_gift`).
+- **Tortoises** live in the desert and on the savanna (`reikosfarming:spawns_tortoises`): desert tortoises, big sandy
+  sulcatas and a few star tortoises. Frightened or hit, one shuts itself in its shell for six seconds, where only a fifth
+  of a blow gets through and nothing pushes it about. It crops grass, ferns, dandelions and dead bushes
+  (`reikosfarming:tortoise_grazes`, mobGriefing) and never a crop, and leaves a Manure every `tortoiseDroppingMeals`
+  (3) meals. A young one sheds a Turtle Scute when it's grown.
+- All three breed on what they eat, go in a Wicker Carrier, and drop nothing.
+
+### Rattlesnakes, the Snake Rattle and Antivenom
+
+It would much rather be left alone, and it says so.
+
+- Rattlesnakes live in the desert and the badlands (`reikosfarming:spawns_rattlesnakes`): diamondbacks, red ones
+  and sidewinders. Within 4.5 blocks of you one coils up and rattles. Back off or crouch and that's all. Stay
+  within 2.5 blocks for `rattlesnakeWarningTime` (50 ticks), or hit it, and it strikes: one heart, and six seconds of
+  poison. `rattlesnakesStrike` off and it only rattles.
+- It swallows mice, one every quarter of a day. Roadrunners hunt it, and meerkats drive it off.
+- **Snake Venom:** crouch and use a glass bottle on a calm one. It has more in a quarter of a day, and till then
+  its bite has no poison in it.
+- **Antivenom** (Snake Venom and a honey bottle; the honey's bottle comes back): ends poison at once and lets
+  none take hold for five minutes, whoever's it is. Use it on an animal to dose that instead.
+- **Snake Rattle:** half the snakes that die leave one, and roadrunners bring them. Shake it (64 times) and the wild
+  raiders within 10 blocks (`reikosfarming:snake_rattle_scares`: whatever Bear Spray repels, and rabbits) leave
+  what they're at and run.
+
+### Whales, sharks, manta rays and seahorses
+
+- They live wild in the sea, each in its own (`reikosfarming:spawns_humpback_whales`, `spawns_sperm_whales`, `spawns_orcas`,
+  `spawns_great_white_sharks`, `spawns_hammerhead_sharks`, `spawns_reef_sharks`, `spawns_manta_rays`, `spawns_seahorses`): the
+  big ones where it's deep, reef sharks, manta rays and most seahorses where it's warm. They need water all round them to
+  turn up, and the big ones are rarer than squid and dolphins. One that's been fed by hand or named stays; the rest come and go.
+- **Krill and chum.** Krill comes out of Fish Traps in the sea; any raw fish and bone meal make two chum. Use either on
+  water to scatter a cloud of it, thicker with each handful. Everything within 40 blocks that likes it comes to feed, and every 5
+  seconds there's a chance (`seaBaitLureChance`, 0.25) that one comes in from further off, of a kind that lives in that sea and
+  has the depth it needs (humpbacks 9 blocks, sperm whales 14, orcas 7, great whites 6, hammerheads and manta rays 5, reef
+  sharks 4). Krill is for humpbacks, manta rays and seahorses; chum for sharks, orcas and sperm whales.
+- **Whales** come up to blow three times, then lift their tails and go down again. With a player to see it, one leaps
+  out of the water now and then (`whaleBreachChance`, 0.3 a minute).
+  - A **humpback** sings, and lunges up through krill with its mouth wide open. What's left feeds the sea: within
+    `whaleFeedsSeaRadius` (8) blocks, kelp and seagrass (`reikosfarming:fed_by_whales`) grow, and the shellfish on
+    Shellfish Rafts come on a stage.
+  - A **sperm whale** hunts squid (never one with a name) and comes to chum. After a meal it leaves a lump of **Ambergris**
+    `ambergrisChance` (0.2) of the time, which floats up. It sells for a fortune, or makes **Perfume** with a glass bottle and
+    three cut flowers: six puffs, each worth five minutes of better prices from villagers.
+  - **Orcas** hunt wild fish in packs. One fed raw fish by hand swims along with you, and you swim faster within 12 blocks of it.
+- **Sharks** circle a swimmer or a boat for a while, fin out of the water, then lose interest. They bite back when they're hit;
+  otherwise only a great white bites, and only a swimmer below half their health (`sharksBite`). None of them bites somebody
+  carrying a **Shark Tooth Necklace** (three Shark Teeth and three string), nor whoever has fed it raw fish or chum by hand. A
+  shark fed by hand sheds a **Shark Tooth** `sharkToothChance` (0.5) of the time, once every five minutes at most. Sharks flee
+  orcas.
+- **Manta rays** somersault through krill and leap now and then. Feed one krill by hand, then use an empty hand on it to
+  ride: it swims where you look, and you can breathe under water while you're on it.
+- **Seahorses** come in five colours and hold on to weed (`reikosfarming:seahorse_holds`) with their tails. A water bucket picks
+  one up. Pairs dance at dawn. Bred on krill, or `seahorseBroodChance` (0.25) of the time after a dance by their hotel, the
+  father carries the eggs for `seahorseBroodTime` (2400 ticks) and lets out two to four young.
+- **Seahorse Hotel** (four sticks, four string and seagrass): room for six seahorses. Under water in the sea near a player, a
+  wild pair moves into an empty one (`seahorseArrivalChance`, 0.15 a minute). While anyone lives there, Fish Traps within 8 blocks
+  make their catches `seahorseTrapBonus` (0.25) sooner.
+
+### Seagulls, pelicans, puffins and flamingos
+
+- They live wild on the coast and beyond (`reikosfarming:spawns_seagulls`, `spawns_pelicans`, `spawns_puffins`,
+  `spawns_flamingos`). They fly off when a player walks up, unless they're crouching or holding something the bird likes, and
+  from anything in `reikosfarming:shore_animal_threats`. One fed by hand trusts people from then on.
+- **Seagulls** (herring, laughing and great black-backed) want what you eat. With `gullsStealFood` on, a hungry one swoops
+  on food in a player's hand under the open sky, or on food lying on the ground, takes one piece and flies off with it. Walk up
+  to it or hit it, and it lets go. It leaves you be while you crouch, are indoors, or are near a Hawk Kite. It never takes what's in
+  `reikosfarming:seagulls_leave` (golden apples, for one).
+  - Give a gull a live oyster or mussel and it flies up and drops it to crack it: an oyster leaves its shell, with a pearl
+    `gullPearlChance` (0.2) of the time, and a mussel bone meal.
+  - **Hawk Kite** (two paper, a feather, string and a stick): it flies over its stake, and no gull comes within
+    `hawkKiteRadius` (16) blocks.
+- **Pelicans.** A brown one dives for wild fish from the air, a white one scoops them up as it swims; neither ever takes one from
+  a Fish Feeder's pond. A pelican that's had enough keeps up to three fish in its pouch. Feed it a raw fish by hand, and from then
+  on an empty hand gets you what's in there.
+  - **Dock Piling** (two logs and string make four): stack them up out of open water, and a wild pelican comes to live on the
+    top one (`pelicanArrivalChance`, 0.1 a minute by day).
+- **Puffins** (Atlantic and tufted) fly down under the water after sand eels and bring home a billful, which makes a puffling by
+  the burrow grow faster. They never take real fish. Pairs rattle their bills together.
+  - **Puffin Burrow** (three short grass, five dirt and wheat): on the coast, with water within 12 blocks, a wild pair moves in
+    (`puffinArrivalChance`, 0.1 a minute by day). Each morning up to three patches of grass or crops within 4 blocks of a
+    lived-in one may grow (`puffinGreenChance`, 0.6 each), and there may be an egg (`puffinEggChance`, 0.3), which hatches the
+    next morning.
+- **Flamingos** sift the shallows with their heads upside down, rest on one leg, and three or more of them dance together. Each
+  krill from the hand makes one a shade pinker, up to scarlet; without, it fades a shade every three days, back to pink. In the
+  morning one sheds a **Flamingo Feather** `flamingoFeatherChance` (0.2) of the time, the two brightest shades twice as often: it's
+  a feather in any recipe, or makes pink dye.
+  - **Lawn Flamingo** (pink dye, two planks and two iron nuggets): somewhere warm, by water one block deep, a flock of three
+    flies in to keep it company (`flamingoArrivalChance`, 0.1 a minute by day).
 
 ### Kangaroos
 

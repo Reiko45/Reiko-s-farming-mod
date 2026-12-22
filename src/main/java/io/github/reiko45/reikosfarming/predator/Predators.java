@@ -147,11 +147,13 @@ public final class Predators {
      * one out on the water, where they won't follow.
      */
     public static boolean isPrey(Entity entity) {
+        return isFairGame(entity) && (entity.getType().is(PREY) || ((LivingEntity) entity).isBaby() && entity.getType().is(YOUNG_PREY));
+    }
+
+    /** Whether {@code entity}, whatever kind it is, could be hunted: not named, somebody's pet, out on the water or being carried. */
+    public static boolean isFairGame(Entity entity) {
         if (!(entity instanceof LivingEntity living) || !living.isAlive() || living.isInvulnerable() || living.isInWater()
                 || living.isPassenger()) {
-            return false;
-        }
-        if (!living.getType().is(PREY) && !(living.isBaby() && living.getType().is(YOUNG_PREY))) {
             return false;
         }
         return !(spareNamed() && living.hasCustomName()) && !(living instanceof OwnableEntity pet && pet.getOwnerUUID() != null);

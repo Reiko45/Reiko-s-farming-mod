@@ -363,6 +363,9 @@ public final class ModDataMapProvider extends DataMapProvider {
         // Bat Guano is as rich as Pigeon Guano.
         compostables.add(io.github.reiko45.reikosfarming.bat.BatHouses.BAT_GUANO, new Compostable(0.85F), false);
         compostables.add(io.github.reiko45.reikosfarming.penguin.Penguins.GUANO, new Compostable(0.85F), false);
+        // Krill and Chum rot down quickly, and nobody's sorry.
+        compostables.add(io.github.reiko45.reikosfarming.sealife.SeaLife.KRILL, new Compostable(0.5F), false);
+        compostables.add(io.github.reiko45.reikosfarming.sealife.SeaLife.CHUM, new Compostable(0.85F), false);
         // Molehill Soil is fine earth: it rots down a little.
         compostables.add(io.github.reiko45.reikosfarming.mole.Moles.MOLEHILL_SOIL, new Compostable(0.3F), false);
         // Bird Seed rots down like the seeds it's mixed from.
@@ -370,7 +373,11 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.SUET_CAKE, new Compostable(0.3F), false);
         // Acorns compost like seeds; a squirrel's buried nuts sprout into their trees.
         SquirrelBeaverOtterData.dataMaps(compostables, builder(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPROUTS_INTO));
+        // And the fruit a toucan swallows whole, into its own.
+        JungleHunterData.dataMaps(builder(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPROUTS_INTO));
         PricklyBurrowerReptileData.dataMaps(compostables);
+        MountainDesertData.dataMaps(compostables);
+        SafariData.dataMaps(compostables);
         AustralianBugData.dataMaps(compostables, fuels, builder(NeoForgeDataMaps.STRIPPABLES));
         peppersAndFlowers(compostables);
         marketValues();
@@ -440,12 +447,21 @@ public final class ModDataMapProvider extends DataMapProvider {
         // Bat guano is sold by the sack to gardeners as the best fertilizer there is.
         item.accept(io.github.reiko45.reikosfarming.bat.BatHouses.BAT_GUANO.get(), 4);
         item.accept(io.github.reiko45.reikosfarming.penguin.Penguins.GUANO.get(), 4);
+        // A lump of ambergris is a beachcomber's fortune, and the perfume made from it dearer still. Shark teeth sell to
+        // holidaymakers, and flamingo feathers to hatters.
+        item.accept(io.github.reiko45.reikosfarming.sealife.SeaLife.AMBERGRIS.get(), 600);
+        item.accept(io.github.reiko45.reikosfarming.sealife.SeaLife.PERFUME.get(), 700);
+        item.accept(io.github.reiko45.reikosfarming.sealife.SeaLife.SHARK_TOOTH.get(), 15);
+        item.accept(io.github.reiko45.reikosfarming.sealife.SeaLife.SHARK_TOOTH_NECKLACE.get(), 55);
+        item.accept(io.github.reiko45.reikosfarming.sealife.SeaLife.KRILL.get(), 2);
+        item.accept(io.github.reiko45.reikosfarming.shorebird.Shorebirds.FLAMINGO_FEATHER.get(), 8);
         // Boar tusks are a hunter's curio; the bristles go to the brush makers.
         item.accept(io.github.reiko45.reikosfarming.boar.WildBoars.BOAR_TUSK.get(), 8);
         item.accept(io.github.reiko45.reikosfarming.boar.WildBoars.BOAR_BRISTLES.get(), 3);
         // Bear Spray and Bear Bells sell well to anyone who walks in the woods.
         item.accept(io.github.reiko45.reikosfarming.bear.Bears.BEAR_SPRAY.get(), 40);
         item.accept(io.github.reiko45.reikosfarming.bear.Bears.BEAR_BELL.get(), 30);
+        SafariData.market(item);
         // Bird Seed sells cheap, by the bag.
         item.accept(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_SEED.get(), 2);
         // Suet Cakes and Nectar for the garden's birds sell to bird lovers; a hawk's or an eagle's feather to a hatter or a fletcher.
@@ -453,6 +469,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.NECTAR.get(), 3);
         item.accept(io.github.reiko45.reikosfarming.raptor.Raptors.HAWK_FEATHER.get(), 6);
         item.accept(io.github.reiko45.reikosfarming.raptor.Raptors.EAGLE_FEATHER.get(), 12);
+        // A macaw's bright feathers are worth more to a hatter still.
+        io.github.reiko45.reikosfarming.jungle.Jungles.MACAW_FEATHERS.values().forEach(feather -> item.accept(feather.get(), 14));
         // Camel hair is soft and fine, a little dearer than llama fiber.
         item.accept(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_HAIR.get(), 12);
         // Mohair from Angora goats is lustrous and fine, a little dearer again.
@@ -485,6 +503,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         AustralianBugData.marketValues(item);
         // Sheep's milk cheeses: Pecorino Wheels, Fresh Feta and Roquefort.
         ZebuSheepData.marketValues(item);
+        // From the mountains and the desert: wool, horns, venom and rattles.
+        MountainDesertData.marketValues(item);
         // A Bucket of Koi: a common koi; rarer ones fetch more.
         WarmFishKoiData.marketValues(item);
         // Thread, cloth and what's made from it.

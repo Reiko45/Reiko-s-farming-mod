@@ -44,6 +44,12 @@
       }
     },
     {
+      "model": "reikosfarming:item/socks_mountain_goat",
+      "predicate": {
+        "reikosfarming:yarn": 0.96875
+      }
+    },
+    {
       "model": "reikosfarming:item/socks_silk",
       "predicate": {
         "reikosfarming:yarn": 1.0

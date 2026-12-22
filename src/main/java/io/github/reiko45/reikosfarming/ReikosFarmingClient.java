@@ -197,14 +197,22 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.NightCritterClient.register(modEventBus);
         // Bears stood up huffing, fishing or asleep in a heap, coyotes howling at the moon, and bobcats slinking along in the grass.
         io.github.reiko45.reikosfarming.client.BearPredatorClient.register(modEventBus);
+        io.github.reiko45.reikosfarming.client.SavannaClient.register(modEventBus);
         // Squirrels bounding up trunks with a nut, beavers slapping their tails and carrying sticks, otters sliding and juggling.
         io.github.reiko45.reikosfarming.client.SquirrelBeaverOtterClient.register(modEventBus);
         // Porcupines with their quills up, chipmunks with their cheeks full, prairie dogs standing sentry, lizards and coiled snakes.
         io.github.reiko45.reikosfarming.client.PricklyBurrowerReptileClient.register(modEventBus);
+        // Bighorn rams rearing up to clash, marmots and meerkats bolt upright, roadrunners flat out, and rattlesnakes coiled to strike.
+        io.github.reiko45.reikosfarming.client.HighAndDryRenderer.register(modEventBus);
         // Herons wading, striking and flapping off, kingfishers diving, seals basking, and penguins waddling and tobogganing.
         io.github.reiko45.reikosfarming.client.ShorelineClient.register(modEventBus);
+        // Whales, sharks, manta rays, seahorses, seagulls, pelicans, puffins and flamingos.
+        io.github.reiko45.reikosfarming.client.SeaLifeClient.register(modEventBus);
         // Hawks and eagles soaring and stooping, hummingbirds hovering on a blur of wings, and woodpeckers clinging and drumming.
         io.github.reiko45.reikosfarming.client.WildBirdClient.register(modEventBus);
+        // Monkeys up trunks with your fruit, toucans tossing theirs, macaws on your shoulder and sloths hanging about, weasels at their war
+        // dance, wolverines baring their teeth and red pandas with their arms in the air, and the fruit on a Fruit Table.
+        io.github.reiko45.reikosfarming.client.JungleHunterClient.register(modEventBus);
         // Kangaroos bounding and boxing, koalas hugging their trees, wombats, platypuses, and the bugs in the garden.
         io.github.reiko45.reikosfarming.client.AustralianBugClient.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
