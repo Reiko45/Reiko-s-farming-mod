@@ -513,8 +513,13 @@ public class CleanerShrimpEntity extends Animal implements Bucketable {
                     patient.setDeltaMovement(patient.getDeltaMovement().lerp(to.normalize().scale(0.12), 0.2));
                     patient.setYRot(Mth.approachDegrees(patient.getYRot(), (float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90.0F, 8.0F));
                     patient.yBodyRot = patient.getYRot();
-                } else if (ticks % 10 == 1) {
-                    getNavigation().moveTo(who, 1.2);
+                } else {
+                    if (ticks % 10 == 1) {
+                        getNavigation().moveTo(who, 1.2);
+                    }
+                    if (getNavigation().isDone()) { // the last little bit, that's too short for a path
+                        getMoveControl().setWantedPosition(who.getX(), who.getY(), who.getZ(), 1.0);
+                    }
                 }
                 return;
             }

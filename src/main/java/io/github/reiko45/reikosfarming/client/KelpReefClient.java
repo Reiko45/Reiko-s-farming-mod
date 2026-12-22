@@ -17,6 +17,7 @@ import io.github.reiko45.reikosfarming.kelpcoast.SunfishEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
@@ -63,7 +64,12 @@ public final class KelpReefClient {
 
     private static ScaledMobRenderer<SeaOtterEntity, SeaOtterModel> seaOtter(EntityRendererProvider.Context context) {
         ScaledMobRenderer<SeaOtterEntity, SeaOtterModel> renderer = new ScaledMobRenderer<>(context, new SeaOtterModel(context.bakeLayer(SeaOtterModel.LAYER)), 0.7F,
-                otter -> otter.isBaby() ? "sea_otter/pup" : "sea_otter/otter", otter -> otter.isBaby() ? SeaOtterModel.SCALE * YOUNG : SeaOtterModel.SCALE);
+                otter -> otter.isBaby() ? "sea_otter/pup" : "sea_otter/otter", otter -> otter.isBaby() ? SeaOtterModel.SCALE * YOUNG : SeaOtterModel.SCALE) {
+            @Override
+            public Vec3 getRenderOffset(SeaOtterEntity otter, float partialTick) {
+                return super.getRenderOffset(otter, partialTick).add(0.0, otter.lift(partialTick), 0.0);
+            }
+        };
         renderer.addLayer(new MouthItemLayer<>(renderer, context.getItemInHandRenderer(), SeaOtterEntity::getCarried, 1.0F));
         return renderer;
     }

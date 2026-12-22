@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.coralreef;
 
 import com.mojang.serialization.Codec;
+import io.github.reiko45.reikosfarming.sealife.SeaAnimal;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -31,7 +32,7 @@ public class AnemoneFeature extends Feature<NoneFeatureConfiguration> {
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
         BlockPos start = context.origin();
-        if (start.getY() < level.getSeaLevel() - DEEPEST || !isFree(level, start)) {
+        if (!isFree(level, start) || SeaAnimal.surfaceOver(level, start) - start.getY() > DEEPEST) {
             return false;
         }
         SeaAnemoneBlock.Colour[] colours = SeaAnemoneBlock.Colour.values();

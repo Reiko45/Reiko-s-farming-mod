@@ -78,6 +78,8 @@ public class SeaOtterEntity extends ShoreAnimal {
     public static final double PAW_RANGE = 7.0;
     /** How far apart two that hold paws are, in blocks. */
     private static final double SIDE_BY_SIDE = 0.85;
+    /** How much of it is under water when it floats on its back. */
+    private static final double WATER_LINE = 0.4;
     /** How far it looks for kelp to sleep in, in blocks, and how far down it may be. */
     private static final int KELP_RANGE = 16;
     private static final int KELP_DEPTH = 5;
@@ -111,6 +113,9 @@ public class SeaOtterEntity extends ShoreAnimal {
     /** Client side: how far over on its back it is, and ticks since what it's doing changed. */
     private float back;
     private float oldBack;
+    /** How far it's drawn above where it is, so that it lies half out of the water. Client side. */
+    private float lift;
+    private float oldLift;
     private int actionTicks;
     private Action shown = Action.NONE;
 
@@ -154,7 +159,12 @@ public class SeaOtterEntity extends ShoreAnimal {
         });
         goalSelector.addGoal(8, new KelpBedGoal());
         goalSelector.addGoal(9, new FloatGoal());
-        goalSelector.addGoal(10, new SwimAboutGoal());
+        goalSelector.addGoal(10, new SwimAboutGoal() {
+            @Override
+            public boolean canUse() {
+                return level().isDay() && super.canUse();
+            }
+        });
     }
 
     @Override
@@ -206,6 +216,11 @@ public class SeaOtterEntity extends ShoreAnimal {
         return Mth.lerp(partialTick, oldBack, back);
     }
 
+    /** How far above where it is it should be drawn: fur full of air rides high, and a pup on its mother goes up with her. Client side. */
+    public float lift(float partialTick) {
+        return getVehicle() instanceof SeaOtterEntity mother ? mother.lift(partialTick) : Mth.lerp(partialTick, oldLift, lift);
+    }
+
     /** Ticks since it started what it's doing. Client side. */
     public float actionTicks(float partialTick) {
         return actionTicks + partialTick;
@@ -240,6 +255,8 @@ public class SeaOtterEntity extends ShoreAnimal {
         if (level().isClientSide()) {
             oldBack = back;
             back = Mth.clamp(back + (getAction().isOnBack() ? 0.1F : -0.14F), 0.0F, 1.0F);
+            oldLift = lift;
+            lift += ((float) Mth.clamp(getFluidHeight(FluidTags.WATER) - getBbHeight() * WATER_LINE, -0.3, 0.5) * back - lift) * 0.3F;
             if (shown != getAction()) {
                 shown = getAction();
                 actionTicks = 0;
@@ -274,6 +291,13 @@ public class SeaOtterEntity extends ShoreAnimal {
     /** Whether it's at the top of open water, with its head out. */
     public boolean isAtSurface() {
         return isInWater() && !isEyeInFluid(FluidTags.WATER) && (Shores.isSurface(level(), blockPosition()) || Shores.isSurface(level(), blockPosition().below()));
+    }
+
+    /** Its fur's full of air: it comes up, and lies on the water with half of itself out of it. */
+    private void rideHigh() {
+        double up = SeaAnimal.surfaceOver(level(), blockPosition()) - 1.0 / 9.0 - getBbHeight() * WATER_LINE - getY();
+        Vec3 motion = getDeltaMovement();
+        setDeltaMovement(motion.x, Mth.clamp(up * 0.2, -0.08, 0.12), motion.z);
     }
 
     /** The one it's holding paws with, or null. */
@@ -493,7 +517,13 @@ public class SeaOtterEntity extends ShoreAnimal {
 
         @Override
         public boolean canUse() {
-            return !isPassenger() && isAtSurface() && getNavigation().isDone() && random.nextInt(reducedTickDelay(20)) == 0;
+            return !isPassenger() && isInWater() && getNavigation().isDone() && (!level().isDay() || random.nextInt(reducedTickDelay(20)) == 0) && isUnderOpenSky();
+        }
+
+        /** Whether there's nothing but a bit of water between it and the air. */
+        private boolean isUnderOpenSky() {
+            double top = SeaAnimal.surfaceOver(level(), blockPosition());
+            return top - getY() < 6.0 && Shores.isSurface(level(), BlockPos.containing(getX(), top - 1.0, getZ()));
         }
 
         @Override
@@ -505,7 +535,6 @@ public class SeaOtterEntity extends ShoreAnimal {
         public void start() {
             left = 300 + random.nextInt(600);
             getNavigation().stop();
-            setAction(Action.FLOATING);
         }
 
         @Override
@@ -520,6 +549,13 @@ public class SeaOtterEntity extends ShoreAnimal {
                 left--;
             }
             setXRot(0.0F);
+            rideHigh();
+            if (!getAction().isOnBack()) {
+                if (isAtSurface()) {
+                    setAction(Action.FLOATING);
+                }
+                return;
+            }
             if (night) {
                 if (getAction() != Action.SLEEPING) {
                     setAction(Action.SLEEPING);
@@ -636,8 +672,13 @@ public class SeaOtterEntity extends ShoreAnimal {
                 double top = SeaAnimal.surfaceOver(level(), blockPosition());
                 if (top - getY() > 1.2) {
                     getMoveControl().setWantedPosition(getX(), top, getZ(), 1.5);
+                } else {
+                    rideHigh();
                 }
                 return;
+            }
+            if (isInWater()) {
+                rideHigh();
             }
             setAction(Action.CRACKING);
             setXRot(0.0F);

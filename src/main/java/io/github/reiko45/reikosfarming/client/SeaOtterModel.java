@@ -3,7 +3,6 @@ package io.github.reiko45.reikosfarming.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.kelpcoast.SeaOtterEntity;
-import java.util.Set;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -13,7 +12,6 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 
 /**
@@ -25,8 +23,6 @@ public class SeaOtterModel extends HierarchicalModel<SeaOtterEntity> implements 
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("sea_otter"), "main");
     /** How big it's drawn: it's built finer than its size in the world, for the detail in its skin. */
     public static final float SCALE = 0.6F;
-    /** A sheet is drawn once and seen from both sides: its front and back drawn in one place would flicker into each other. */
-    private static final Set<Direction> ONE_FACE = Set.of(Direction.NORTH);
 
     private final ModelPart root;
     private final ModelPart body;
@@ -87,14 +83,16 @@ public class SeaOtterModel extends HierarchicalModel<SeaOtterEntity> implements 
             String side = left ? "left_" : "right_";
             float out = left ? 1.0F : -1.0F;
             head.addOrReplaceChild(side + "ear", CubeListBuilder.create().mirror(left)
-                            .texOffs(122, 38).addBox(left ? -0.6F : -1.4F, -1.05F, -0.5F, 2.0F, 2.0F, 1.0F, new CubeDeformation(-0.3F, -0.15F, 0.0F)),
+                            .texOffs(114, 38).addBox(left ? -0.6F : -1.4F, -1.05F, -0.5F, 2.0F, 2.0F, 1.0F, new CubeDeformation(-0.3F, -0.15F, 0.0F)),
                     PartPose.offsetAndRotation(4.2F * out, -2.6F, -1.0F, 0.0F, -0.3F * out, 0.35F * out));
         }
         for (boolean left : new boolean[] {false, true}) {
             String side = left ? "left_" : "right_";
             float out = left ? 1.0F : -1.0F;
             head.addOrReplaceChild(side + "whiskers", CubeListBuilder.create().mirror(left)
-                            .texOffs(114, 38).addBox(left ? 0.0F : -4.0F, -1.4F, 0.0F, 4.0F, 5.0F, 0.0F, ONE_FACE),
+                            .texOffs(120, 38).addBox(left ? 0.0F : -3.0F, -1.4F, -0.39F, 3.0F, 1.0F, 1.0F, new CubeDeformation(0.0F, -0.39F, -0.39F))
+                            .texOffs(114, 41).addBox(left ? -0.2F : -3.8F, -0.4F, -0.04F, 4.0F, 1.0F, 1.0F, new CubeDeformation(-0.2F, -0.39F, -0.39F))
+                            .texOffs(114, 43).addBox(left ? -0.4F : -3.6F, 0.6F, 0.31F, 4.0F, 1.0F, 1.0F, new CubeDeformation(-0.4F, -0.39F, -0.39F)),
                     PartPose.offsetAndRotation(2.6F * out, 0.9F, -8.2F, 0.1F, 0.35F * out, -0.05F * out));
         }
         for (boolean left : new boolean[] {false, true}) {

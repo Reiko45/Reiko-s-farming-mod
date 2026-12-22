@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.coralreef;
 
+import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import javax.annotation.Nullable;
@@ -38,6 +40,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.EventHooks;
 
 /**
  * A parrotfish: all the colours of a parrot, and a beak like one, that it bites coral with. White beaches are made of what comes out at
@@ -273,7 +276,7 @@ public class ParrotfishEntity extends ReefFish {
         if (random.nextDouble() < CoralReef.restoreChance() && isBesideLivingCoral(level, pos)) {
             level.setBlockAndUpdate(pos, living.defaultBlockState());
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 8, 0.4, 0.3, 0.4, 0.0);
-        } else if (random.nextDouble() < CoralReef.wearChance()) {
+        } else if (random.nextDouble() < CoralReef.wearChance() && EventHooks.canEntityGrief(level, this)) {
             level.destroyBlock(pos, false, this);
             level.setBlockAndUpdate(pos, Blocks.SAND.defaultBlockState());
         }
@@ -373,9 +376,14 @@ public class ParrotfishEntity extends ReefFish {
             if (!isInWater() || random.nextInt(reducedTickDelay(60)) != 0) {
                 return false;
             }
-            for (int tries = 0; tries < 24; tries++) {
-                BlockPos at = blockPosition().offset(random.nextInt(REACH * 2 + 1) - REACH, random.nextInt(7) - 4, random.nextInt(REACH * 2 + 1) - REACH);
-                if (level().isLoaded(at) && level().getBlockState(at).is(CoralReef.PARROTFISH_BITES) && isIn(at)) {
+            List<BlockPos> about = new ArrayList<>();
+            for (BlockPos at : BlockPos.betweenClosed(blockPosition().offset(-REACH, -4, -REACH), blockPosition().offset(REACH, 2, REACH))) {
+                if (level().isLoaded(at) && level().getBlockState(at).is(CoralReef.PARROTFISH_BITES)) {
+                    about.add(at.immutable());
+                }
+            }
+            for (int tries = 0; tries < 6 && !about.isEmpty(); tries++) {
+                if (isIn(about.get(random.nextInt(about.size())))) {
                     return true;
                 }
             }

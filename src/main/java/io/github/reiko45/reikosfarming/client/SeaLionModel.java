@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.kelpcoast.KelpCoast;
 import io.github.reiko45.reikosfarming.kelpcoast.SeaLionEntity;
-import java.util.Set;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -14,7 +13,6 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 
 /**
@@ -26,8 +24,6 @@ public class SeaLionModel extends HierarchicalModel<SeaLionEntity> implements Mo
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("sea_lion"), "main");
     /** How big it's drawn: it's built finer than its size in the world, for the detail in its skin. */
     public static final float SCALE = 0.72F;
-    /** A sheet is drawn once and seen from both sides: its front and back drawn in one place would flicker into each other. */
-    private static final Set<Direction> ONE_FACE = Set.of(Direction.NORTH);
 
     private final ModelPart root;
     private final ModelPart body;
@@ -99,15 +95,17 @@ public class SeaLionModel extends HierarchicalModel<SeaLionEntity> implements Mo
             float out = left ? 1.0F : -1.0F;
             // Little rolled-up ears, that a seal doesn't have.
             head.addOrReplaceChild(side + "ear", CubeListBuilder.create().mirror(left)
-                            .texOffs(124, 19).addBox(left ? -0.3F : -0.7F, -0.4F, -0.5F, 1.0F, 2.0F, 1.0F, new CubeDeformation(-0.1F, 0.0F, -0.1F)),
+                            .texOffs(116, 19).addBox(left ? -0.3F : -0.7F, -0.4F, -0.5F, 1.0F, 2.0F, 1.0F, new CubeDeformation(-0.1F, 0.0F, -0.1F)),
                     PartPose.offsetAndRotation(3.2F * out, -0.8F, -0.4F, 0.35F, 0.0F, 0.4F * out));
         }
         for (boolean left : new boolean[] {false, true}) {
             String side = left ? "left_" : "right_";
             float out = left ? 1.0F : -1.0F;
             head.addOrReplaceChild(side + "whiskers", CubeListBuilder.create().mirror(left)
-                            .texOffs(116, 19).addBox(left ? 0.0F : -4.0F, -0.8F, 0.0F, 4.0F, 4.0F, 0.0F, ONE_FACE),
-                    PartPose.offsetAndRotation(2.1F * out, 0.4F, -7.6F, 0.1F, 0.4F * out, -0.1F * out));
+                            .texOffs(120, 19).addBox(left ? -0.1F : -2.9F, -1.0F, -0.39F, 3.0F, 1.0F, 1.0F, new CubeDeformation(-0.1F, -0.39F, -0.39F))
+                            .texOffs(46, 44).addBox(left ? -0.2F : -3.8F, -0.1F, -0.04F, 4.0F, 1.0F, 1.0F, new CubeDeformation(-0.2F, -0.39F, -0.39F))
+                            .texOffs(56, 44).addBox(left ? 0.0F : -3.0F, 0.8F, 0.31F, 3.0F, 1.0F, 1.0F, new CubeDeformation(0.0F, -0.39F, -0.39F)),
+                    PartPose.offsetAndRotation(2.1F * out, 0.4F, -7.6F, 0.1F, 0.4F * out, 0.12F * out));
         }
         for (boolean left : new boolean[] {false, true}) {
             String side = left ? "left_" : "right_";
