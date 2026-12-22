@@ -8766,7 +8766,7 @@
   "subtitles.reikosfarming.entity.cleaner_shrimp.click": "Shrimp clicks",
   "subtitles.reikosfarming.item.beach_ball.bounce": "Beach ball bounces",
   "reikosfarming.configuration.seaOtterKelpRadius": "Sea otter kelp radius",
-  "reikosfarming.configuration.seaOtterKelpRadius.tooltip": "How far round a sea otter that has eaten the kelp grows faster for it, in blocks. 0 turns it off.",
+  "reikosfarming.configuration.seaOtterKelpRadius.tooltip": "How far round a sea otter the kelp grows faster for its living there, in blocks. 0 turns it off.",
   "reikosfarming.configuration.seaOtterShareChance": "Sea otter share chance",
   "reikosfarming.configuration.seaOtterShareChance.tooltip": "The chance that a sea otter that trusts someone close by lets them have what it brought up from a dive.",
   "reikosfarming.configuration.seaLionTipChance": "Sea lion tip chance",

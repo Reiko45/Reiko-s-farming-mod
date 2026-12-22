@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T18:43:01.877209333	Registries
+// 1.21.1	2026-12-22T19:07:08.773901028	Registries
 4b809b3014f141ab66e66edd3df8c80b6bc2e110 data/reikosfarming/damage_type/ant_bite.json
 85e3ff36a1422a050ed2752e66b6b6266459cf71 data/reikosfarming/damage_type/electric_shock.json
 0f3e48c6728d4b5210c50a3a5deeaab82b4724fb data/reikosfarming/damage_type/hedge_thorns.json
@@ -155,7 +155,7 @@ da041515a7395ddd65716e6d9a1369a0a5bed1ed data/reikosfarming/neoforge/biome_modif
 645ee8cbfe2ed102a9b83a2fba54fac34c7c5c95 data/reikosfarming/neoforge/biome_modifier/scorpion_spawns.json
 02f48c3783f92e3bf3302228bef02f62bfa77eba data/reikosfarming/neoforge/biome_modifier/sea_anemones.json
 5414d93ef9d27499c7d133f6ce52ee0a7ee2c69a data/reikosfarming/neoforge/biome_modifier/sea_lion_spawns.json
-238d4541bec22817fa47bf89785944075165663d data/reikosfarming/neoforge/biome_modifier/sea_otter_spawns.json
+5e9d7d455ce24a00bfaad41ae558f8c099603571 data/reikosfarming/neoforge/biome_modifier/sea_otter_spawns.json
 365682b1c7d76bfa32b029dfb05e98ce5fd38717 data/reikosfarming/neoforge/biome_modifier/sea_urchin_spawns.json
 41c28a59fd1887f08838a035fee62210fa0a0af0 data/reikosfarming/neoforge/biome_modifier/seagull_spawns.json
 fac706b738946fc743701798f22f61ae6619b0ee data/reikosfarming/neoforge/biome_modifier/seahorse_spawns.json

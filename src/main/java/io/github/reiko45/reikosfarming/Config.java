@@ -4431,7 +4431,7 @@ public final class Config {
             .defineInRange("lobsterPotRope", 40, 2, 128);
 
     public static final ModConfigSpec.IntValue SEA_OTTER_KELP_RADIUS = BUILDER
-            .comment("How far round a sea otter that has eaten the kelp grows faster for it, in blocks. 0 turns it off.")
+            .comment("How far round a sea otter the kelp grows faster for its living there, in blocks. 0 turns it off.")
             .defineInRange("seaOtterKelpRadius", 8, 0, 16);
 
     public static final ModConfigSpec.DoubleValue SEA_OTTER_SHARE_CHANCE = BUILDER

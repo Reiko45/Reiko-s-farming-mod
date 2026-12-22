@@ -275,7 +275,7 @@ final class KelpReefData extends RecipeProvider {
 
     /** How often each of them turns up in the wild, and how many together; and the sea anemones. */
     static void spawns(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes) {
-        spawn(context, biomes, KelpCoast.SEA_OTTERS_SPAWN_IN, KelpCoast.SEA_OTTER, 2, 2, 5);
+        spawn(context, biomes, KelpCoast.SEA_OTTERS_SPAWN_IN, KelpCoast.SEA_OTTER, 1, 2, 4);
         spawn(context, biomes, KelpCoast.SEA_LIONS_SPAWN_IN, KelpCoast.SEA_LION, 4, 3, 6);
         spawn(context, biomes, KelpCoast.CUTTLEFISHES.biomes(), KelpCoast.CUTTLEFISH, 3, 1, 2);
         spawn(context, biomes, KelpCoast.SEA_URCHINS_SPAWN_IN, KelpCoast.SEA_URCHIN, 4, 1, 3);
