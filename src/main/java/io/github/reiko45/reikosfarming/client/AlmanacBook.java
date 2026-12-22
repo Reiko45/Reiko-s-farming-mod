@@ -544,6 +544,15 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.salamanders")) + 1, Component.translatable(KEY + "tools.olms"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.olms")) + 1, Component.translatable(KEY + "tools.cave_fish"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.cave_fish")) + 1, Component.translatable(KEY + "tools.glowworms"));
+        // The showy birds of the woods and jungles after those of the water, then the cleanup crew.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.loons")) + 1, Component.translatable(KEY + "tools.hornbills"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hornbills")) + 1, Component.translatable(KEY + "tools.cockatoos"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.cockatoos")) + 1, Component.translatable(KEY + "tools.kookaburras"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.kookaburras")) + 1, Component.translatable(KEY + "tools.lyrebirds"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.lyrebirds")) + 1, Component.translatable(KEY + "tools.paradise_birds"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.paradise_birds")) + 1, Component.translatable(KEY + "tools.vultures"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.vultures")) + 1, Component.translatable(KEY + "tools.secretary_birds"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.secretary_birds")) + 1, Component.translatable(KEY + "tools.dung_beetles"));
         // Then the reef and the tide pools, and the animals of the ice.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.glowworms")) + 1, Component.translatable(KEY + "tools.octopuses"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.octopuses")) + 1, Component.translatable(KEY + "tools.jellyfish"));

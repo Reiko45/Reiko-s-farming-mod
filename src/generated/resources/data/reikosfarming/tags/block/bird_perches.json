@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#minecraft:logs",
+    "#minecraft:leaves",
+    "#minecraft:fences",
+    "#minecraft:walls",
+    "reikosfarming:nest_hollow",
+    "reikosfarming:carrion_slab",
+    "reikosfarming:thorn_nest"
+  ]
+}

@@ -559,12 +559,17 @@ public abstract class ShoreBird extends Animal implements FlyingAnimal {
             if (isAlive()) {
                 Entity attacker = source.getEntity();
                 trusting = trusting && !(attacker instanceof Player);
-                if (!isFlying()) {
+                if (!isFlying() && !standsUpTo(attacker)) {
                     flush(attacker != null ? attacker.position() : position());
                 }
             }
         }
         return hurt;
+    }
+
+    /** Whether it stays where it is when {@code attacker} has hurt it, and doesn't fly off. */
+    protected boolean standsUpTo(@Nullable Entity attacker) {
+        return false;
     }
 
     // --- For drawing

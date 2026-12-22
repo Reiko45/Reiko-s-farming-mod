@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/bird_stage",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/bird_stage"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/bird_stage",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/bird_stage",
+      "y": 270
+    }
+  }
+}
