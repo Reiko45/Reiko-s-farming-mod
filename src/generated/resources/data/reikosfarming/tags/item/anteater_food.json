@@ -1,0 +1,10 @@
+{
+  "values": [
+    "reikosfarming:termites",
+    "reikosfarming:earthworm",
+    {
+      "id": "pamhc2trees:avocadoitem",
+      "required": false
+    }
+  ]
+}

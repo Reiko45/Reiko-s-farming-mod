@@ -195,6 +195,9 @@
     "reikosfarming:brie_wheel": {
       "price": 220
     },
+    "reikosfarming:bromeliad": {
+      "price": 6
+    },
     "reikosfarming:brown_egg": {
       "price": 12
     },
@@ -402,6 +405,9 @@
     "reikosfarming:rhea_feather": {
       "price": 5
     },
+    "reikosfarming:roasted_termites": {
+      "price": 7
+    },
     "reikosfarming:roquefort_wheel": {
       "price": 320
     },
@@ -467,6 +473,9 @@
     },
     "reikosfarming:termite_soil": {
       "price": 6
+    },
+    "reikosfarming:termites": {
+      "price": 4
     },
     "reikosfarming:turban_shell": {
       "price": 6

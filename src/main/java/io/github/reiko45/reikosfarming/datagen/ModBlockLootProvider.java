@@ -456,15 +456,28 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                     .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(io.github.reiko45.reikosfarming.wombat.WombatCubesBlock.CUBES, i))));
         }
         add(wombatCubes, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(applyExplosionDecay(wombatCubes, cubes))));
+        dropSelf(io.github.reiko45.reikosfarming.rainforest.Rainforest.BROMELIAD.get());
+        // An Ape Nest comes up whole with shears or Silk Touch, and otherwise as a few sticks.
+        Block nest = io.github.reiko45.reikosfarming.ape.Apes.NEST.get();
+        add(nest, createSilkTouchOrShearsDispatchTable(nest, applyExplosionDecay(nest, LootItem.lootTableItem(Items.STICK)
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F))))));
         // A Bear Den dug up is just earth.
         dropOther(io.github.reiko45.reikosfarming.bear.Bears.DEN.get(), Blocks.DIRT);
         dropSelf(io.github.reiko45.reikosfarming.bigcat.BigCats.SCENT_POST.get());
         dropSelf(io.github.reiko45.reikosfarming.plains.Plains.WARTHOG_BURROW.get());
-        // A Termite Mound crumbles to its soil, unless it's lifted whole with Silk Touch.
+        // A Termite Mound crumbles to its soil and whatever termites were at home, unless it's lifted whole with Silk Touch.
         Block termiteMound = io.github.reiko45.reikosfarming.plains.Plains.TERMITE_MOUND.get();
+        var termites = LootItem.lootTableItem(io.github.reiko45.reikosfarming.rainforest.Rainforest.TERMITES.get());
+        for (int i = 2; i <= io.github.reiko45.reikosfarming.plains.TermiteMoundBlock.FULL; i++) {
+            termites.apply(SetItemCountFunction.setCount(ConstantValue.exactly(i)).when(moundWith(termiteMound, i)));
+        }
         add(termiteMound, createSilkTouchDispatchTable(termiteMound, applyExplosionDecay(termiteMound,
                 LootItem.lootTableItem(io.github.reiko45.reikosfarming.plains.Plains.TERMITE_SOIL.get())
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))));
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .when(hasSilkTouch().invert())
+                        .when(moundWith(termiteMound, 0).invert())
+                        .add(applyExplosionDecay(termiteMound, termites))));
         // A Live Trap drops itself with whatever it caught still in it, to carry off and let go far from the farm; its bait
         // and cover come out (see its onRemove).
         Block liveTrap = io.github.reiko45.reikosfarming.critter.NightCritters.LIVE_TRAP.get();
@@ -1188,5 +1201,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                 .add(applyExplosionDecay(pile, pieces))));
         dropSelf(io.github.reiko45.reikosfarming.woodlot.Woodlot.CHARCOAL_KILN.get());
         dropSelf(io.github.reiko45.reikosfarming.woodlot.Woodlot.CHARCOAL_BRAZIER.get());
+    }
+
+    private static LootItemCondition.Builder moundWith(Block mound, int termites) {
+        return LootItemBlockStatePropertyCondition.hasBlockStateProperties(mound).setProperties(StatePropertiesPredicate.Builder.properties()
+                .hasProperty(io.github.reiko45.reikosfarming.plains.TermiteMoundBlock.TERMITES, termites));
     }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "reikosfarming:block/termite_mound_base",
+  "textures": {
+    "earth": "reikosfarming:block/termite_mound_busy"
+  }
+}

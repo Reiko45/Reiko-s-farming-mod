@@ -2692,6 +2692,209 @@
       "reikosfarming:block/shell_wind_chime/chime3"
     ]
   },
+  "entity.gorilla.chest_beat": {
+    "subtitle": "subtitles.reikosfarming.entity.gorilla.chest_beat",
+    "sounds": [
+      "reikosfarming:entity/gorilla/chest_beat1",
+      "reikosfarming:entity/gorilla/chest_beat2"
+    ]
+  },
+  "entity.gorilla.grunt": {
+    "subtitle": "subtitles.reikosfarming.entity.gorilla.grunt",
+    "sounds": [
+      "reikosfarming:entity/gorilla/grunt1",
+      "reikosfarming:entity/gorilla/grunt2",
+      "reikosfarming:entity/gorilla/grunt3"
+    ]
+  },
+  "entity.gorilla.roar": {
+    "subtitle": "subtitles.reikosfarming.entity.gorilla.roar",
+    "sounds": [
+      "reikosfarming:entity/gorilla/roar1",
+      "reikosfarming:entity/gorilla/roar2"
+    ]
+  },
+  "entity.gorilla.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.gorilla.hurt",
+    "sounds": [
+      "reikosfarming:entity/gorilla/hurt1",
+      "reikosfarming:entity/gorilla/hurt2"
+    ]
+  },
+  "entity.gorilla.death": {
+    "subtitle": "subtitles.reikosfarming.entity.gorilla.death",
+    "sounds": [
+      "reikosfarming:entity/gorilla/death"
+    ]
+  },
+  "entity.chimpanzee.hoot": {
+    "subtitle": "subtitles.reikosfarming.entity.chimpanzee.hoot",
+    "sounds": [
+      "reikosfarming:entity/chimpanzee/hoot1",
+      "reikosfarming:entity/chimpanzee/hoot2",
+      "reikosfarming:entity/chimpanzee/hoot3"
+    ]
+  },
+  "entity.chimpanzee.pant_hoot": {
+    "subtitle": "subtitles.reikosfarming.entity.chimpanzee.pant_hoot",
+    "sounds": [
+      "reikosfarming:entity/chimpanzee/pant_hoot1",
+      "reikosfarming:entity/chimpanzee/pant_hoot2"
+    ]
+  },
+  "entity.chimpanzee.scream": {
+    "subtitle": "subtitles.reikosfarming.entity.chimpanzee.scream",
+    "sounds": [
+      "reikosfarming:entity/chimpanzee/scream1",
+      "reikosfarming:entity/chimpanzee/scream2"
+    ]
+  },
+  "entity.chimpanzee.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.chimpanzee.hurt",
+    "sounds": [
+      "reikosfarming:entity/chimpanzee/hurt1",
+      "reikosfarming:entity/chimpanzee/hurt2"
+    ]
+  },
+  "entity.chimpanzee.death": {
+    "subtitle": "subtitles.reikosfarming.entity.chimpanzee.death",
+    "sounds": [
+      "reikosfarming:entity/chimpanzee/death"
+    ]
+  },
+  "entity.orangutan.squeak": {
+    "subtitle": "subtitles.reikosfarming.entity.orangutan.squeak",
+    "sounds": [
+      "reikosfarming:entity/orangutan/squeak1",
+      "reikosfarming:entity/orangutan/squeak2",
+      "reikosfarming:entity/orangutan/squeak3"
+    ]
+  },
+  "entity.orangutan.long_call": {
+    "subtitle": "subtitles.reikosfarming.entity.orangutan.long_call",
+    "sounds": [
+      "reikosfarming:entity/orangutan/long_call"
+    ]
+  },
+  "entity.orangutan.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.orangutan.hurt",
+    "sounds": [
+      "reikosfarming:entity/orangutan/hurt1",
+      "reikosfarming:entity/orangutan/hurt2"
+    ]
+  },
+  "entity.orangutan.death": {
+    "subtitle": "subtitles.reikosfarming.entity.orangutan.death",
+    "sounds": [
+      "reikosfarming:entity/orangutan/death"
+    ]
+  },
+  "entity.lemur.call": {
+    "subtitle": "subtitles.reikosfarming.entity.lemur.call",
+    "sounds": [
+      "reikosfarming:entity/lemur/call1",
+      "reikosfarming:entity/lemur/call2",
+      "reikosfarming:entity/lemur/call3"
+    ]
+  },
+  "entity.lemur.yap": {
+    "subtitle": "subtitles.reikosfarming.entity.lemur.yap",
+    "sounds": [
+      "reikosfarming:entity/lemur/yap1",
+      "reikosfarming:entity/lemur/yap2"
+    ]
+  },
+  "entity.lemur.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.lemur.hurt",
+    "sounds": [
+      "reikosfarming:entity/lemur/hurt1",
+      "reikosfarming:entity/lemur/hurt2"
+    ]
+  },
+  "entity.lemur.death": {
+    "subtitle": "subtitles.reikosfarming.entity.lemur.death",
+    "sounds": [
+      "reikosfarming:entity/lemur/death"
+    ]
+  },
+  "entity.jaguar.saw": {
+    "subtitle": "subtitles.reikosfarming.entity.jaguar.saw",
+    "sounds": [
+      "reikosfarming:entity/jaguar/saw1",
+      "reikosfarming:entity/jaguar/saw2"
+    ]
+  },
+  "entity.tapir.whistle": {
+    "subtitle": "subtitles.reikosfarming.entity.tapir.whistle",
+    "sounds": [
+      "reikosfarming:entity/tapir/whistle1",
+      "reikosfarming:entity/tapir/whistle2",
+      "reikosfarming:entity/tapir/whistle3"
+    ]
+  },
+  "entity.tapir.snort": {
+    "subtitle": "subtitles.reikosfarming.entity.tapir.snort",
+    "sounds": [
+      "reikosfarming:entity/tapir/snort1",
+      "reikosfarming:entity/tapir/snort2"
+    ]
+  },
+  "entity.tapir.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.tapir.hurt",
+    "sounds": [
+      "reikosfarming:entity/tapir/hurt1",
+      "reikosfarming:entity/tapir/hurt2"
+    ]
+  },
+  "entity.tapir.death": {
+    "subtitle": "subtitles.reikosfarming.entity.tapir.death",
+    "sounds": [
+      "reikosfarming:entity/tapir/death"
+    ]
+  },
+  "entity.giant_anteater.snuffle": {
+    "subtitle": "subtitles.reikosfarming.entity.giant_anteater.snuffle",
+    "sounds": [
+      "reikosfarming:entity/giant_anteater/snuffle1",
+      "reikosfarming:entity/giant_anteater/snuffle2",
+      "reikosfarming:entity/giant_anteater/snuffle3"
+    ]
+  },
+  "entity.giant_anteater.lap": {
+    "subtitle": "subtitles.reikosfarming.entity.giant_anteater.lap",
+    "sounds": [
+      "reikosfarming:entity/giant_anteater/lap1",
+      "reikosfarming:entity/giant_anteater/lap2"
+    ]
+  },
+  "entity.giant_anteater.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.giant_anteater.hiss",
+    "sounds": [
+      "reikosfarming:entity/giant_anteater/hiss1",
+      "reikosfarming:entity/giant_anteater/hiss2"
+    ]
+  },
+  "entity.giant_anteater.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.giant_anteater.hurt",
+    "sounds": [
+      "reikosfarming:entity/giant_anteater/hurt1",
+      "reikosfarming:entity/giant_anteater/hurt2"
+    ]
+  },
+  "entity.giant_anteater.death": {
+    "subtitle": "subtitles.reikosfarming.entity.giant_anteater.death",
+    "sounds": [
+      "reikosfarming:entity/giant_anteater/death"
+    ]
+  },
+  "entity.poison_dart_frog.peep": {
+    "subtitle": "subtitles.reikosfarming.entity.poison_dart_frog.peep",
+    "sounds": [
+      "reikosfarming:entity/poison_dart_frog/peep1",
+      "reikosfarming:entity/poison_dart_frog/peep2",
+      "reikosfarming:entity/poison_dart_frog/peep3"
+    ]
+  },
   "entity.hippo.grunt": {
     "subtitle": "subtitles.reikosfarming.entity.hippo.grunt",
     "sounds": [

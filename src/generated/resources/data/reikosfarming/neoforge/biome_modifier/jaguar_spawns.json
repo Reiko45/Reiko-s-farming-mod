@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_jaguars",
+  "spawners": {
+    "type": "reikosfarming:jaguar",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 3
+  }
+}

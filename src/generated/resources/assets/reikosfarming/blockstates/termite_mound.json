@@ -1,6 +1,6 @@
 {
   "variants": {
-    "part=base": [
+    "part=base,termites=0": [
       {
         "model": "reikosfarming:block/termite_mound_base"
       },
@@ -17,7 +17,58 @@
         "y": 270
       }
     ],
-    "part=middle": [
+    "part=base,termites=1": [
+      {
+        "model": "reikosfarming:block/termite_mound_base"
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_base",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_base",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_base",
+        "y": 270
+      }
+    ],
+    "part=base,termites=2": [
+      {
+        "model": "reikosfarming:block/termite_mound_base"
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_base",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_base",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_base",
+        "y": 270
+      }
+    ],
+    "part=base,termites=3": [
+      {
+        "model": "reikosfarming:block/termite_mound_base_busy"
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_base_busy",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_base_busy",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_base_busy",
+        "y": 270
+      }
+    ],
+    "part=middle,termites=0": [
       {
         "model": "reikosfarming:block/termite_mound_middle"
       },
@@ -34,7 +85,58 @@
         "y": 270
       }
     ],
-    "part=tip": [
+    "part=middle,termites=1": [
+      {
+        "model": "reikosfarming:block/termite_mound_middle"
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_middle",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_middle",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_middle",
+        "y": 270
+      }
+    ],
+    "part=middle,termites=2": [
+      {
+        "model": "reikosfarming:block/termite_mound_middle"
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_middle",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_middle",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_middle",
+        "y": 270
+      }
+    ],
+    "part=middle,termites=3": [
+      {
+        "model": "reikosfarming:block/termite_mound_middle_busy"
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_middle_busy",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_middle_busy",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_middle_busy",
+        "y": 270
+      }
+    ],
+    "part=tip,termites=0": [
       {
         "model": "reikosfarming:block/termite_mound_tip"
       },
@@ -48,6 +150,57 @@
       },
       {
         "model": "reikosfarming:block/termite_mound_tip",
+        "y": 270
+      }
+    ],
+    "part=tip,termites=1": [
+      {
+        "model": "reikosfarming:block/termite_mound_tip"
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_tip",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_tip",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_tip",
+        "y": 270
+      }
+    ],
+    "part=tip,termites=2": [
+      {
+        "model": "reikosfarming:block/termite_mound_tip"
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_tip",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_tip",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_tip",
+        "y": 270
+      }
+    ],
+    "part=tip,termites=3": [
+      {
+        "model": "reikosfarming:block/termite_mound_tip_busy"
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_tip_busy",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_tip_busy",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_tip_busy",
         "y": 270
       }
     ]
