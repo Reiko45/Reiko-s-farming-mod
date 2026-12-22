@@ -116,7 +116,7 @@ public final class MarketPrices {
             return 0;
         }
         double factor = Customers.qualityFactor(CropQuality.get(sold)) * io.github.reiko45.reikosfarming.beef.BeefGrades.priceFactor(sold)
-                * io.github.reiko45.reikosfarming.koi.KoiBucketItem.priceFactor(sold);
+                * io.github.reiko45.reikosfarming.koi.KoiBucketItem.priceFactor(sold) * io.github.reiko45.reikosfarming.gamefish.GameFish.priceFactor(sold);
         return (int) Math.clamp(Math.round(base * factor), 1, Short.MAX_VALUE);
     }
 

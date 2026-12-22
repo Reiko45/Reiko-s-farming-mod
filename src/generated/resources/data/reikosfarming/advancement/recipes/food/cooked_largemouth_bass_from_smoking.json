@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_largemouth_bass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:raw_largemouth_bass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:cooked_largemouth_bass_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_largemouth_bass"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:cooked_largemouth_bass_from_smoking"
+    ]
+  }
+}

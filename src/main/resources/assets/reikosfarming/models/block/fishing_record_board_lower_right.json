@@ -1,0 +1,181 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "board": "reikosfarming:block/fishing_record_board",
+    "particle": "minecraft:block/dark_oak_planks"
+  },
+  "elements": [
+    {
+      "from": [
+        1.5,
+        1.5,
+        14.5
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            8.0,
+            15.25,
+            15.25
+          ],
+          "texture": "#board"
+        },
+        "west": {
+          "uv": [
+            0.25,
+            8.0,
+            0.75,
+            15.25
+          ],
+          "texture": "#board"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            0.5,
+            15.25,
+            1.0
+          ],
+          "texture": "#board"
+        },
+        "south": {
+          "uv": [
+            8.0,
+            8.0,
+            15.25,
+            15.25
+          ],
+          "texture": "#board",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        0.5,
+        14.0
+      ],
+      "to": [
+        3.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.5,
+            8.0,
+            15.75,
+            15.75
+          ],
+          "texture": "#board"
+        },
+        "east": {
+          "uv": [
+            0.25,
+            8.0,
+            0.75,
+            15.75
+          ],
+          "texture": "#board"
+        },
+        "west": {
+          "uv": [
+            0.25,
+            8.0,
+            0.75,
+            15.75
+          ],
+          "texture": "#board"
+        },
+        "down": {
+          "uv": [
+            14.5,
+            0.5,
+            15.75,
+            1.0
+          ],
+          "texture": "#board"
+        },
+        "south": {
+          "uv": [
+            14.5,
+            8.0,
+            15.75,
+            15.75
+          ],
+          "texture": "#board",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "from": [
+        3.0,
+        0.5,
+        14.0
+      ],
+      "to": [
+        16.0,
+        3.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            14.5,
+            14.5,
+            15.75
+          ],
+          "texture": "#board"
+        },
+        "west": {
+          "uv": [
+            0.25,
+            14.5,
+            0.75,
+            15.75
+          ],
+          "texture": "#board"
+        },
+        "up": {
+          "uv": [
+            8.0,
+            0.5,
+            14.5,
+            1.0
+          ],
+          "texture": "#board"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            0.5,
+            14.5,
+            1.0
+          ],
+          "texture": "#board"
+        },
+        "south": {
+          "uv": [
+            8.0,
+            14.5,
+            14.5,
+            15.75
+          ],
+          "texture": "#board",
+          "cullface": "south"
+        }
+      }
+    }
+  ]
+}

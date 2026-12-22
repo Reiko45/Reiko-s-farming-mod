@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T21:08:14.732909894	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-22T21:53:53.922850649	Tags for minecraft:block mod id reikosfarming
 e2000ce82d52f192a36ba586e92797e592f6f2df data/c/tags/block/fence_gates/wooden.json
 c8b63336efbcf747a5bf16e58967b62941d32a9f data/c/tags/block/fences/wooden.json
 31b6d499c120c4bbc5dfe704a7e80a927bb5a412 data/minecraft/tags/block/bee_growables.json
@@ -16,7 +16,7 @@ fa5eb78e58373d2a50001e53fecdaf59aac1c935 data/minecraft/tags/block/fence_gates.j
 4ad20541878d21a731c4e83f12774b81ff962980 data/minecraft/tags/block/leaves.json
 f21a77a381d6a5ecb6e313a0313a43e9506d4407 data/minecraft/tags/block/logs_that_burn.json
 ec347ec6f78a13cd16ccd35de149feb18a4aba0e data/minecraft/tags/block/maintains_farmland.json
-a3df8521a24e0f359d9739837874a3f62e8ccf01 data/minecraft/tags/block/mineable/axe.json
+5e2169ff91771c75640909c66619928be25d26a0 data/minecraft/tags/block/mineable/axe.json
 1bd81555a4be9b8ae733cff68b2c03d2c6b20120 data/minecraft/tags/block/mineable/hoe.json
 9acb680ffd506ca279f7dc84d18ae8b433dba64d data/minecraft/tags/block/mineable/pickaxe.json
 f472477bcd12abb819dd9cdbab2aecc5224e216a data/minecraft/tags/block/mineable/shovel.json
@@ -94,6 +94,8 @@ f77c20bcbaab979c63b1dab6ec51596460b6671f data/reikosfarming/tags/block/festive_d
 7e6ceaa548d150a8228ab0c6d5dfc9c10faa8890 data/reikosfarming/tags/block/festive_decorations/christmas.json
 d2d52615a77aa9f4656f2d713fdeab30676ae3da data/reikosfarming/tags/block/festive_decorations/easter.json
 38bde172691fece80b4e7d1df53b244d8a654bad data/reikosfarming/tags/block/firefly_plants.json
+cf75eda4e80482c2aa32f44eb9f313feedab3ea8 data/reikosfarming/tags/block/fish_cover.json
+5af314df4f5420e6eb6cc3c432d9848a480a3d2f data/reikosfarming/tags/block/fish_weed.json
 12f942edbdae27d0bc0b080ffb194e6c5d57279e data/reikosfarming/tags/block/frost_hardy.json
 b48ac09ccfa946bb95260b963ed71ccc6b0be140 data/reikosfarming/tags/block/frost_tender.json
 b58fa4cf053446190444b16c43ae6a5091b5ce33 data/reikosfarming/tags/block/fryer_heat_sources.json

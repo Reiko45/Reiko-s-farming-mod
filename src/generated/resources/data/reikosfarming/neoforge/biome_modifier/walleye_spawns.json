@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_walleye",
+  "spawners": {
+    "type": "reikosfarming:walleye",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 3
+  }
+}

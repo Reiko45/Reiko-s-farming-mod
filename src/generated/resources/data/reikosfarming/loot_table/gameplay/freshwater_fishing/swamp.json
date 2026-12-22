@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_largemouth_bass",
+          "weight": 28
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_catfish",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_yellow_perch",
+          "weight": 16
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_carp",
+          "weight": 14
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_northern_pike",
+          "weight": 14
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_tilapia",
+          "weight": 5
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "reikosfarming:gameplay/freshwater_fishing/swamp"
+}

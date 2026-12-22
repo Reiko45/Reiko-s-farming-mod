@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.traps.FishTrapBlock;
 import io.github.reiko45.reikosfarming.traps.FishTrapBlockEntity;
 import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
+import io.github.reiko45.reikosfarming.gamefish.GameFish;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
 import java.util.HashSet;
 import java.util.List;
@@ -45,7 +46,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 public final class FishTrapTests {
     /** On the floor of the pond {@link #buildPond} digs. */
     private static final BlockPos TRAP = new BlockPos(2, 1, 2);
-    private static final int ROLLS = 200;
+    private static final int ROLLS = 600;
 
     private FishTrapTests() {
     }
@@ -175,10 +176,10 @@ public final class FishTrapTests {
         Item crayfish = FishTraps.RAW_CRAYFISH.get();
         Item carp = FishFarming.RAW_CARP.get();
         Item trout = FishFarming.RAW_TROUT.get();
-        helper.assertTrue(catchable(helper, FishTraps.WaterKind.POND).equals(Set.of(crayfish, carp, Items.COD, Items.SALMON)),
-                "ponds should give crayfish, carp, cod and salmon");
-        helper.assertTrue(catchable(helper, FishTraps.WaterKind.RIVER).equals(Set.of(crayfish, trout, Items.COD, Items.SALMON)),
-                "rivers should give salmon, crayfish, trout and cod");
+        helper.assertTrue(catchable(helper, FishTraps.WaterKind.POND).equals(Set.of(crayfish, carp, GameFish.RAW_PERCH.get(), GameFish.RAW_BASS.get(), Items.COD, Items.SALMON)),
+                "ponds should give crayfish, carp, perch, bass, cod and salmon");
+        helper.assertTrue(catchable(helper, FishTraps.WaterKind.RIVER).equals(Set.of(crayfish, trout, GameFish.RAW_PERCH.get(), GameFish.RAW_WALLEYE.get(), GameFish.RAW_PIKE.get(), Items.COD, Items.SALMON)),
+                "rivers should give salmon, crayfish, trout, perch, walleye, pike and cod");
         Set<Item> swamp = catchable(helper, FishTraps.WaterKind.SWAMP);
         helper.assertTrue(swamp.contains(crayfish) && swamp.contains(carp), "swamps should give crayfish and carp");
         Set<Item> ocean = catchable(helper, FishTraps.WaterKind.OCEAN);

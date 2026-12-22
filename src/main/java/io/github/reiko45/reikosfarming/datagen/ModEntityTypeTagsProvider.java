@@ -130,6 +130,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         CreepyCrawlyData.entities(this::tag);
         RiverDeepData.entities(this::tag);
         KelpReefData.entities(this::tag);
+        GameFishData.entities(this::tag);
         WoodPetData.entities(this::tag);
         ForestWildsData.entities(this::tag);
         IslandData.entities(this::tag);

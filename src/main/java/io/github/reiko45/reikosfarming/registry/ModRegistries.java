@@ -1462,6 +1462,12 @@ public final class ModRegistries {
         var forestWildsGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.hotspring.HotSprings.GOODS);
         forestWildsGoods.addAll(io.github.reiko45.reikosfarming.southwilds.SouthWilds.GOODS);
         items.addAll(items.indexOf(riverDeepGoods.get(riverDeepGoods.size() - 1)) + 1, forestWildsGoods);
+        // The game fish after the sturgeon and the rest of the river, and the board and the mount for them.
+        items.addAll(items.indexOf(riverDeepEggs.get(riverDeepEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.gamefish.GameFish.SPAWN_EGGS);
+        var gameFishGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.gamefish.GameFish.BLOCK_ITEMS);
+        gameFishGoods.addAll(io.github.reiko45.reikosfarming.gamefish.GameFish.STOCK);
+        gameFishGoods.addAll(io.github.reiko45.reikosfarming.gamefish.GameFish.FOODS);
+        items.addAll(items.indexOf(riverDeepGoods.get(riverDeepGoods.size() - 1)) + 1, gameFishGoods);
         // Then those of the tropical islands, with the palms that grow there.
         items.addAll(items.indexOf(forestWildsEggs.get(forestWildsEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.island.Islands.SPAWN_EGGS);
         var islandGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.island.CoconutPalms.GOODS);
@@ -1744,6 +1750,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.river.RiverLife.register(modEventBus);
         io.github.reiko45.reikosfarming.deepsea.DeepSea.register(modEventBus);
         io.github.reiko45.reikosfarming.kelpcoast.KelpCoast.register(modEventBus);
+        io.github.reiko45.reikosfarming.gamefish.GameFish.register(modEventBus);
         io.github.reiko45.reikosfarming.coralreef.CoralReef.register(modEventBus);
         io.github.reiko45.reikosfarming.woodland.Woodlands.register(modEventBus);
         io.github.reiko45.reikosfarming.smallpet.SmallPets.register(modEventBus);

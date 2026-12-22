@@ -414,6 +414,10 @@ src/main/java/io/github/reiko45/reikosfarming/
   river/                      manatees (ManateeEntity.java), river dolphins, piranhas in shoals (PiranhaEntity.java), electric eels
                               and the Eel Tank that runs Grow Lights, sturgeon on the fish farm's base (SturgeonEntity.java), and
                               caviar that keeps its roe's quality (Caviar.java); RiverLife.java has what they share
+  gamefish/                   bass, pike, perch and walleye on the fish farm's base (GameFishEntity.java) that weigh what they weigh
+                              (FishSize.java, a data map) and go for a bobber (GameFishing.java has what happens on the hook), what
+                              bites in fresh water (FreshwaterCatchModifier.java), the world's fishing records (FishRecords.java)
+                              and the Fishing Record Board and Trophy Mount
   deepsea/                    anglerfish and the Angler Cap, giant squid (GiantSquidEntity.java), morays and their den, lobsters
                               (LobsterEntity.java) and the Lobster Pot on a rope from its buoy (LobsterPotBlockEntity.java,
                               LobsterBuoyBlock.java); DeepSea.java has what they share
@@ -5340,6 +5344,34 @@ Manatees, river dolphins, piranhas, electric eels, and sturgeon you raise for ca
   - Roe and salt make **Caviar**, as good as its roe. Flour, an egg, milk and butter make **Blini Batter**, the Griddle makes three
     **Blini** of it, and two of those, caviar and sour cream make two **Caviar Blini**.
   - Raw Sturgeon cooks, and smokes in the Smokehouse.
+
+### Game fish: bass, pike, perch and walleye, and fishing records
+
+- They live wild in rivers, swamps, taiga lakes and ponds (`reikosfarming:spawns_largemouth_bass`, `spawns_northern_pike`,
+  `spawns_yellow_perch`, `spawns_walleye`), rarer in ponds. All four are farm fish: buckets, fry (from fishermen and wandering
+  traders), Fish Food and the Fish Feeder work as for trout and carp.
+- Each has a weight, and is as big as it weighs. Two big parents have bigger fry.
+- **A fish you can see is one you can catch.** One that sees a bobber within `gameFishLureRange` (7) blocks may go for it, and then
+  it's that fish you reel in. The biggest are the wariest. They swim off from people within 4.5 blocks, but not from anyone who's
+  sneaking.
+  - **Bass** lie in the shade of `reikosfarming:fish_cover` (lily pads, logs, jetties) by day. At sunrise and sunset they feed, and leap.
+  - **Pike** hang in `reikosfarming:fish_weed` and shoot at `reikosfarming:pike_prey`: perch, tadpoles, and the fry of any farm fish but
+    koi (`pikesHunt`). One that has eaten isn't hungry for `pikeHungerTime` (12000 ticks). They leave fish with a name alone.
+  - **Perch** go about in schools and bite all day. A pike spits one with its fin up out more often than not.
+  - **Walleye** keep to deep water by day and hunt the shallows at night, when their eyes shine. They bite at night and in the rain.
+- In fresh water a rod catches a freshwater fish `freshwaterCatchChance` (0.75) of the time it would have been one of
+  `reikosfarming:sea_catches` (cod, tropical fish, pufferfish). The loot tables are
+  `reikosfarming:gameplay/freshwater_fishing/{river,swamp,pond}`. Fish Traps in fresh water catch them too.
+- **Weights**: any fish in the item data map `reikosfarming:fish_size` is weighed when it's landed with a rod (`weighFish`), and you're
+  told how big it was. Luck of the Sea makes for bigger ones. About one in twenty weighs 2.6 times an ordinary one or more: that's a
+  **trophy**, which keeps its weight, who caught it and the day, doesn't stack, and sells for up to 40 times as much at the Market Stall.
+- **Fishing Record Board** (seven planks, any raw fish and black dye): two blocks wide and two high, on a wall. It shows the biggest of each fish in
+  `reikosfarming:record_fish` caught in this world and who caught it. Use it to see your own best and how many you've had. Every board
+  shows the same records. A new record is announced in chat (`fishRecordMessages`). Set `fishWeightsInPounds` to read pounds and ounces.
+- **Trophy Mount** (four planks and a copper ingot): use a trophy on it to hang it up, and an empty hand to take it down. Any fish with an
+  `entity` in `fish_size` can go on it.
+- Food: all four cook. Raw Pike smokes in the Smokehouse, Raw Perch fries in the Fryer, Cooked Bass with butter and a lemon makes Lemon
+  Butter Bass, and Cooked Walleye, a baked potato, soybeans and a bowl make a Shore Lunch.
 
 ### The deep sea: anglerfish, giant squid, morays and lobsters
 

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_yellow_perch": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:raw_yellow_perch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:cooked_yellow_perch_from_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_yellow_perch"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:cooked_yellow_perch_from_campfire_cooking"
+    ]
+  }
+}

@@ -575,6 +575,8 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                 LootItem.lootTableItem(io.github.reiko45.reikosfarming.cave.CaveAnimals.GLOW_SILK.get()))));
         // And the Owl Hummock, Octopus Pot, Tide Pool and Shell Wind Chime. A Jellyfish Lamp keeps whoever's in it.
         dropSelf(io.github.reiko45.reikosfarming.arctic.ArcticLife.OWL_HUMMOCK.get());
+        dropSelf(io.github.reiko45.reikosfarming.gamefish.GameFish.TROPHY_MOUNT.get());
+        add(io.github.reiko45.reikosfarming.gamefish.GameFish.RECORD_BOARD.get(), GameFishData.recordBoard());
         // Tarantula Burrows, Flat Stones, Ant Farms and Terrariums drop themselves (whatever's in them comes out). So does an Ant Farm's queen;
         // dig up a Leafcutter Nest, and she's all there is.
         dropSelf(io.github.reiko45.reikosfarming.crawly.Crawlies.TARANTULA_BURROW.get());

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_northern_pike",
+  "spawners": {
+    "type": "reikosfarming:northern_pike",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 2
+  }
+}
