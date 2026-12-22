@@ -540,6 +540,8 @@ public final class ArcticTests {
         pet.setCustomName(net.minecraft.network.chat.Component.literal("Pip"));
         MouseEntity mouse = put(helper, Mice.ENTITY.get(), 18.5, 2.0, 15.5, true);
         SnowyOwlEntity owl = put(helper, ArcticLife.SNOWY_OWL.get(), 5.5, 2.0, 8.5, false);
+        // Its roaming and strolling come from here on: it may be off behind the edge of the yard before it has looked for a mouse.
+        owl.goalSelector.getAvailableGoals().removeIf(goal -> goal.getPriority() >= 8);
         helper.succeedWhen(() -> {
             helper.assertTrue(owl.kills() == 1 && !mouse.isAlive(), "it comes down on the mouse: " + doing(helper, owl));
             helper.assertTrue(pet.isAlive(), "but leaves one with a name");
