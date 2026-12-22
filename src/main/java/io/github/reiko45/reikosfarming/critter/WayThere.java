@@ -1,9 +1,13 @@
 package io.github.reiko45.reikosfarming.critter;
 
+import java.util.Set;
+import java.util.stream.Collectors;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.Path;
 
 /**
@@ -28,5 +32,30 @@ public final class WayThere {
             way = navigation.createPath(pos, accuracy);
         }
         return way;
+    }
+
+    /**
+     * The same to within {@code accuracy} blocks of whichever of {@code spots} is easiest to get to. For going up to something
+     * solid: ask the way to the places beside it, since asked the way into a block, an animal looks for one on top of it.
+     */
+    @Nullable
+    public static Path planToAny(Mob mob, Set<BlockPos> spots, int accuracy) {
+        if (spots.isEmpty()) {
+            return null;
+        }
+        PathNavigation navigation = mob.getNavigation();
+        Path walking = navigation.getPath();
+        Path way = navigation.createPath(spots, accuracy);
+        if (way != null && way == walking) {
+            navigation.stop();
+            way = navigation.createPath(spots, accuracy);
+        }
+        return way;
+    }
+
+    /** The places beside {@code pos}, on its level, with nothing solid in them. */
+    public static Set<BlockPos> beside(Level level, BlockPos pos) {
+        return Direction.Plane.HORIZONTAL.stream().map(pos::relative)
+                .filter(side -> level.getBlockState(side).getCollisionShape(level, side).isEmpty()).collect(Collectors.toSet());
     }
 }

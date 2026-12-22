@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_giraffes",
+  "spawners": {
+    "type": "reikosfarming:giraffe",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 5
+  }
+}

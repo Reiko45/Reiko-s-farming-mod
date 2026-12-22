@@ -277,6 +277,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         // Nor do coyotes and bobcats. A bear drops its meat (cooked, if it died on fire) and leather (Raw Hides: see Tanning).
         add(io.github.reiko45.reikosfarming.predator.Predators.COYOTE.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.predator.Predators.BOBCAT.get(), LootTable.lootTable());
+        // The herds of the savanna and the big cats aren't game either: they give nothing.
+        SafariData.animals().forEach(animal -> add(animal, LootTable.lootTable()));
         for (var bear : java.util.List.of(io.github.reiko45.reikosfarming.bear.Bears.BLACK_BEAR,
                 io.github.reiko45.reikosfarming.bear.Bears.GRIZZLY_BEAR)) {
             add(bear.get(), LootTable.lootTable()
@@ -464,6 +466,10 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUM.get(),
                 io.github.reiko45.reikosfarming.bear.Bears.BLACK_BEAR.get(), io.github.reiko45.reikosfarming.bear.Bears.GRIZZLY_BEAR.get(),
                 io.github.reiko45.reikosfarming.predator.Predators.COYOTE.get(), io.github.reiko45.reikosfarming.predator.Predators.BOBCAT.get(),
+                io.github.reiko45.reikosfarming.savanna.Savanna.ELEPHANT.get(), io.github.reiko45.reikosfarming.savanna.Savanna.GIRAFFE.get(),
+                io.github.reiko45.reikosfarming.savanna.Savanna.ZEBRA.get(), io.github.reiko45.reikosfarming.savanna.Savanna.RHINO.get(),
+                io.github.reiko45.reikosfarming.bigcat.BigCats.LION.get(), io.github.reiko45.reikosfarming.bigcat.BigCats.TIGER.get(),
+                io.github.reiko45.reikosfarming.bigcat.BigCats.LEOPARD.get(), io.github.reiko45.reikosfarming.bigcat.BigCats.COUGAR.get(),
                 io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), io.github.reiko45.reikosfarming.beaver.Beavers.ENTITY.get(),
                 io.github.reiko45.reikosfarming.otter.Otters.ENTITY.get(),
                 io.github.reiko45.reikosfarming.porcupine.Porcupines.ENTITY.get(), io.github.reiko45.reikosfarming.chipmunk.Chipmunks.ENTITY.get(),

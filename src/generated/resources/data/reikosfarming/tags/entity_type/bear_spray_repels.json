@@ -12,6 +12,12 @@
     "reikosfarming:alligator",
     "minecraft:fox",
     "minecraft:wolf",
-    "minecraft:polar_bear"
+    "minecraft:polar_bear",
+    "reikosfarming:elephant",
+    "reikosfarming:rhino",
+    "reikosfarming:lion",
+    "reikosfarming:tiger",
+    "reikosfarming:leopard",
+    "reikosfarming:cougar"
   ]
 }

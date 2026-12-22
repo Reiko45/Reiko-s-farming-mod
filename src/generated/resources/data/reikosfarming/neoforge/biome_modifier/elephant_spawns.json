@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_elephants",
+  "spawners": {
+    "type": "reikosfarming:elephant",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 5
+  }
+}

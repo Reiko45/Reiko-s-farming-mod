@@ -2,6 +2,10 @@
   "values": [
     "minecraft:wolf",
     "minecraft:polar_bear",
-    "reikosfarming:grizzly_bear"
+    "reikosfarming:grizzly_bear",
+    "reikosfarming:lion",
+    "reikosfarming:tiger",
+    "reikosfarming:leopard",
+    "reikosfarming:cougar"
   ]
 }

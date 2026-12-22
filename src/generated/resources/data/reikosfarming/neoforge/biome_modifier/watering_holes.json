@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#reikosfarming:has_watering_holes",
+  "features": "reikosfarming:watering_hole",
+  "step": "lakes"
+}
