@@ -87,7 +87,7 @@ public class ScorpionModel extends HierarchicalModel<ScorpionEntity> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition parts = mesh.getRoot();
         PartDefinition body = parts.addOrReplaceChild("body", CubeListBuilder.create(),
-                PartPose.offset(0.0F, 19.6F, -1.0F));
+                PartPose.offset(0.0F, 20.95F, -1.0F));
         PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create()
                         .texOffs(22, 0).addBox(-3.5F, -1.7F, -4.8F, 7.0F, 3.0F, 6.0F, new CubeDeformation(-0.2F, 0.0F, -0.2F))
                         .texOffs(38, 17).addBox(-3.0F, -2.1F, -4.0F, 6.0F, 1.0F, 5.0F, new CubeDeformation(-0.4F, 0.0F, -0.4F))
@@ -314,7 +314,7 @@ public class ScorpionModel extends HierarchicalModel<ScorpionEntity> {
 
         // Claws up and open.
         body.xRot -= 0.12F * risen;
-        body.y -= 0.6F * risen;
+        body.y -= 1.0F * risen;
         claws(rightArm, rightForearm, rightClaw, rightFatThumb, rightSlimThumb, 1.0F, risen, age);
         claws(leftArm, leftForearm, leftClaw, leftFatThumb, leftSlimThumb, -1.0F, risen, age + 40.0F);
         if (scorpion.isDancing()) {

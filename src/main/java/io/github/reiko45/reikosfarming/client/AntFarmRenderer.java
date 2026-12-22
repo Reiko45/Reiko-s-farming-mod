@@ -19,8 +19,10 @@ public class AntFarmRenderer implements BlockEntityRenderer<AntColonyBlockEntity
     private static final float[][] BRANCH = {{1.5F, 13.6F}, {4.6F, 12.4F}, {6.4F, 9.8F}, {9.6F, 9.2F}, {12.8F, 11.2F}, {14.2F, 13.2F}};
     /** How many to each side of it, how big they are, and how far they get in a tick, in pixels. */
     private static final int ANTS = 5;
-    private static final float SIZE = 0.13F;
+    private static final float SIZE = 0.092F;
     private static final float PACE = 0.09F;
+    /** How far round each is from the one before it, so that they never all set off together. */
+    private static final float SPREAD = 0.382F;
     /** How far out from the middle the earth is. */
     private static final float EARTH = 2.55F / 16.0F;
     private static final Vec3 OUT = new Vec3(0.0, 0.0, 1.0);
@@ -58,7 +60,7 @@ public class AntFarmRenderer implements BlockEntityRenderer<AntColonyBlockEntity
             length += far(way, i);
         }
         float pace = PACE * (0.75F + ant * 37 % 10 * 0.05F);
-        float gone = (time * pace + ant * 7.3F) % (length * 2.0F);
+        float gone = (time * pace / (length * 2.0F) + ant * SPREAD) % 1.0F * length * 2.0F;
         boolean back = gone > length;
         float left = back ? length * 2.0F - gone : gone;
         int leg = 1;

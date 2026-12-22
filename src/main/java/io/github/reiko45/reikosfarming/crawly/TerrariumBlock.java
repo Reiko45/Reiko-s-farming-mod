@@ -177,7 +177,11 @@ public class TerrariumBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof TerrariumBlockEntity tank) {
-            List<ItemStack> out = player.isShiftKeyDown() && !tank.guest().isEmpty() ? List.of(tank.moveOut()) : tank.empty();
+            boolean movesOut = player.isShiftKeyDown() && !tank.guest().isEmpty();
+            List<ItemStack> out = movesOut ? tank.packUp() : tank.empty();
+            if (movesOut) {
+                tank.moveOut();
+            }
             for (ItemStack stack : out) {
                 if (!player.getInventory().add(stack)) {
                     player.drop(stack, false);

@@ -17,8 +17,9 @@ import net.minecraft.util.RandomSource;
 
 /** Draws whoever lives in a {@link TerrariumBlock Terrarium}: mostly sitting still, now and then off to another corner of it. */
 public class TerrariumRenderer implements BlockEntityRenderer<TerrariumBlockEntity> {
-    /** How big it is, to one running about. */
-    private static final float SIZE = 0.78F;
+    /** How big it is, to one running about. A stick insect's a long thing. */
+    private static final float SIZE = 0.66F;
+    private static final float LONG = 0.56F;
     /** The top of the earth, and how far from the middle it goes. */
     private static final float FLOOR = 3.05F / 16.0F;
     private static final float ROOM = 0.13F;
@@ -49,7 +50,7 @@ public class TerrariumRenderer implements BlockEntityRenderer<TerrariumBlockEnti
         pose.pushPose();
         pose.translate(0.5F, FLOOR, 0.5F);
         pose.mulPose(Axis.YP.rotationDegrees(-tank.getBlockState().getValue(TerrariumBlock.FACING).toYRot()));
-        float size = SIZE / guest.getScale();
+        float size = (guest instanceof StickInsectEntity ? LONG : SIZE) / guest.getScale();
         float turn;
         if (guest instanceof StickInsectEntity) {
             // Up the twig, and it doesn't go anywhere.

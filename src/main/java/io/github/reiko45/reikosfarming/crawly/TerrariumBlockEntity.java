@@ -131,16 +131,23 @@ public class TerrariumBlockEntity extends BlockEntity {
         return out;
     }
 
-    List<ItemStack> everything() {
-        List<ItemStack> out = empty();
+    /** Whoever lives in it, with whatever it hasn't eaten yet: the next one in may not care for it. */
+    List<ItemStack> packUp() {
+        List<ItemStack> out = new ArrayList<>();
+        if (!guest.isEmpty()) {
+            out.add(guest);
+        }
         if (!items.get(FOOD).isEmpty()) {
             out.add(items.get(FOOD));
             items.set(FOOD, ItemStack.EMPTY);
         }
-        if (!guest.isEmpty()) {
-            out.add(guest);
-            guest = ItemStack.EMPTY;
-        }
+        return out;
+    }
+
+    List<ItemStack> everything() {
+        List<ItemStack> out = packUp();
+        guest = ItemStack.EMPTY;
+        out.addAll(empty());
         return out;
     }
 

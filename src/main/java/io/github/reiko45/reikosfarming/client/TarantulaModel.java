@@ -64,7 +64,7 @@ public class TarantulaModel extends HierarchicalModel<TarantulaEntity> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition parts = mesh.getRoot();
         PartDefinition body = parts.addOrReplaceChild("body", CubeListBuilder.create(),
-                PartPose.offset(0.0F, 17.4F, -1.0F));
+                PartPose.offset(0.0F, 19.5F, -1.0F));
         // What its legs, jaws and eyes are all on, and behind it the abdomen.
         PartDefinition front = body.addOrReplaceChild("front", CubeListBuilder.create()
                         .texOffs(36, 17).addBox(-4.0F, -2.3F, -5.0F, 8.0F, 4.0F, 9.0F, new CubeDeformation(-0.4F, -0.4F, -0.2F))
@@ -200,7 +200,7 @@ public class TarantulaModel extends HierarchicalModel<TarantulaEntity> {
                         .texOffs(22, 33).addBox(-2.0F, -3.0F, -2.0F, 4.0F, 6.0F, 4.0F, new CubeDeformation(0.0F, -0.2F, 0.0F))
                         .texOffs(64, 33).addBox(-3.5F, -2.0F, -2.0F, 7.0F, 4.0F, 4.0F, new CubeDeformation(-0.365F, -0.365F, 0.035F))
                         .texOffs(0, 33).addBox(-2.0F, -2.0F, -3.5F, 4.0F, 4.0F, 7.0F, new CubeDeformation(0.07F, -0.33F, -0.33F)),
-                PartPose.offset(0.0F, 2.6F, -3.4F));
+                PartPose.offset(0.0F, 1.8F, -3.4F));
         return LayerDefinition.create(mesh, 128, 128);
     }
 
@@ -235,7 +235,7 @@ public class TarantulaModel extends HierarchicalModel<TarantulaEntity> {
 
         // Up on its hind legs, with its front ones spread and its fangs out.
         body.xRot -= 0.95F * risen;
-        body.y -= 3.4F * risen;
+        body.y -= 9.4F * risen;
         body.z += risen - 3.0F * strike * risen;
         abdomen.xRot += 0.75F * risen;
         both(0, -0.25F * risen, (0.8F + Mth.sin(age * 0.5F) * 0.04F) * risen, 0.65F * risen);
@@ -256,7 +256,7 @@ public class TarantulaModel extends HierarchicalModel<TarantulaEntity> {
 
         // In the mouth of its burrow, with its front legs out over the edge; and further down than that.
         body.xRot -= 0.55F * settled;
-        body.y += 6.0F * settled + 9.0F * down;
+        body.y += 4.0F * settled + 9.0F * down;
         body.z += 2.5F * settled;
         both(0, -0.1F * settled + 0.5F * down, 0.15F * settled + 0.5F * down, 0.0F);
         both(1, -0.5F * settled, 0.15F * settled + 0.5F * down, 0.0F);
@@ -265,7 +265,7 @@ public class TarantulaModel extends HierarchicalModel<TarantulaEntity> {
 
         // On its back, with its legs drawn up, working itself out of its skin.
         body.zRot += Mth.PI * molt;
-        body.y += 1.8F * molt;
+        body.y -= 2.1F * molt;
         float work = 0.35F + Mth.sin(age * 0.12F) * 0.12F * molt;
         for (int leg = 0; leg < 4; leg++) {
             both(leg, 0.0F, work * molt, -0.55F * molt);

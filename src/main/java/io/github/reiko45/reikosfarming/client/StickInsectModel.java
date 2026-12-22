@@ -67,7 +67,7 @@ public class StickInsectModel extends HierarchicalModel<StickInsectEntity> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition parts = mesh.getRoot();
         PartDefinition body = parts.addOrReplaceChild("body", CubeListBuilder.create(),
-                PartPose.offset(0.0F, 17.6F, 0.0F));
+                PartPose.offset(0.0F, 22.6F, 0.0F));
         PartDefinition chest = body.addOrReplaceChild("chest", CubeListBuilder.create()
                         .texOffs(116, 0).addBox(-1.0F, -1.0F, -7.4F, 2.0F, 2.0F, 4.0F, new CubeDeformation(-0.25F, -0.25F, 0.0F))
                         .texOffs(0, 16).addBox(-1.0F, -1.0F, -3.8F, 2.0F, 2.0F, 8.0F, new CubeDeformation(-0.35F, -0.35F, -0.2F)),
@@ -253,7 +253,7 @@ public class StickInsectModel extends HierarchicalModel<StickInsectEntity> {
         curlTail.xRot += Mth.sin(age * 0.04F) * 0.08F;
 
         // Drawn up, there's no telling it from a stick: its front legs out in front of its head, and the others back along its body.
-        body.y += 5.2F * dead;
+        body.y += 0.1F * dead;
         body.zRot += 0.3F * dead;
         drawUp(0, -0.36F * dead, -0.45F * dead, dead);
         drawUp(1, 1.75F * dead, -0.6F * dead, 1.35F * dead);

@@ -59,7 +59,7 @@ public class LeafcutterAntModel extends HierarchicalModel<LeafcutterAntEntity> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition parts = mesh.getRoot();
         PartDefinition body = parts.addOrReplaceChild("body", CubeListBuilder.create(),
-                PartPose.offset(0.0F, 18.6F, 0.0F));
+                PartPose.offset(0.0F, 21.1F, 0.0F));
         // All its legs are on its chest, and its head in front of it.
         PartDefinition chest = body.addOrReplaceChild("chest", CubeListBuilder.create()
                         .texOffs(24, 9).addBox(-1.5F, -1.7F, -2.6F, 3.0F, 3.0F, 3.0F, new CubeDeformation(-0.2F, -0.2F, 0.0F))

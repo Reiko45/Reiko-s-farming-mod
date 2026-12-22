@@ -205,8 +205,10 @@ public class StickInsectEntity extends CrawlyEntity {
     /** Lets go, and drops. */
     public void letGo(boolean playDead) {
         if (isClinging()) {
+            // Lying flat it reaches further than it did up against a wall: it lets itself down clear of that, or it would catch on every ledge.
             Direction out = getFace().getOpposite();
-            setPos(getX() + out.getStepX() * 0.3, getY() + out.getStepY() * 0.1 - (out == Direction.DOWN ? 0.25 : 0.0), getZ() + out.getStepZ() * 0.3);
+            double clear = HALF_LENGTH * getScale() * getAgeScale() + 0.02;
+            setPos(getX() + out.getStepX() * clear, getY() + out.getStepY() * 0.1 - (out == Direction.DOWN ? 0.25 : 0.0), getZ() + out.getStepZ() * clear);
         }
         hold = null;
         trail = null;
