@@ -240,13 +240,13 @@ final class WorkingWildDogData extends RecipeProvider {
         compostables.add(WildDogs.WOLF_APPLE, new Compostable(0.65F), false);
         compostables.add(WildDogs.WOLF_APPLE_SEEDS, new Compostable(0.3F), false);
 
-        // What a Bloodhound makes of the things animals leave behind.
+        // What a Bloodhound makes of the things animals leave behind. No meat: it eats that.
         scents.add(ItemTags.WOOL, ScentOf.of(EntityType.SHEEP), false);
-        smells(scents, EntityType.SHEEP, "mutton", "reikosfarming:sheep_milk_bottle", "reikosfarming:sheep_milk_bucket");
-        smells(scents, EntityType.COW, "beef", "leather", "reikosfarming:milk_bottle");
-        smells(scents, EntityType.CHICKEN, "feather", "chicken", "egg", "reikosfarming:blue_egg", "reikosfarming:brown_egg");
-        smells(scents, EntityType.PIG, "porkchop");
-        smells(scents, EntityType.RABBIT, "rabbit", "rabbit_hide", "rabbit_foot", "reikosfarming:rabbit_fur");
+        smells(scents, EntityType.SHEEP, "reikosfarming:sheep_milk_bottle", "reikosfarming:sheep_milk_bucket");
+        smells(scents, EntityType.COW, "leather", "reikosfarming:milk_bottle");
+        smells(scents, EntityType.CHICKEN, "feather", "egg", "reikosfarming:blue_egg", "reikosfarming:brown_egg");
+        smells(scents, EntityType.PIG, "carrot_on_a_stick");
+        smells(scents, EntityType.RABBIT, "rabbit_hide", "rabbit_foot", "reikosfarming:rabbit_fur");
         smells(scents, EntityType.GOAT, "goat_horn", "reikosfarming:goat_milk_bottle", "reikosfarming:goat_milk_bucket");
         smells(scents, EntityType.HORSE, "saddle", "leather_horse_armor", "iron_horse_armor", "golden_horse_armor", "diamond_horse_armor");
         smells(scents, EntityType.WOLF, "wolf_armor");

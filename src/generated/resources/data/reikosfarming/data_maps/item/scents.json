@@ -6,11 +6,8 @@
     "minecraft:armadillo_scute": [
       "minecraft:armadillo"
     ],
-    "minecraft:beef": [
-      "minecraft:cow"
-    ],
-    "minecraft:chicken": [
-      "minecraft:chicken"
+    "minecraft:carrot_on_a_stick": [
+      "minecraft:pig"
     ],
     "minecraft:diamond_horse_armor": [
       "minecraft:horse"
@@ -38,15 +35,6 @@
     ],
     "minecraft:leather_horse_armor": [
       "minecraft:horse"
-    ],
-    "minecraft:mutton": [
-      "minecraft:sheep"
-    ],
-    "minecraft:porkchop": [
-      "minecraft:pig"
-    ],
-    "minecraft:rabbit": [
-      "minecraft:rabbit"
     ],
     "minecraft:rabbit_foot": [
       "minecraft:rabbit"
