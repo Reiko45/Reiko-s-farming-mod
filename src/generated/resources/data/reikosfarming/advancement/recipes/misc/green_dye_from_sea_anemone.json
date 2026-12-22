@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sea_anemone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:sea_anemones"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:green_dye_from_sea_anemone"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sea_anemone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:green_dye_from_sea_anemone"
+    ]
+  }
+}

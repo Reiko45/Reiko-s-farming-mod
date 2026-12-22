@@ -1429,6 +1429,13 @@ public final class ModRegistries {
         riverDeepGoods.add(io.github.reiko45.reikosfarming.deepsea.DeepSea.LOBSTER_ITEM);
         riverDeepGoods.addAll(io.github.reiko45.reikosfarming.deepsea.DeepSea.GOODS);
         items.addAll(items.indexOf(wetlandCaveGoods.get(wetlandCaveGoods.size() - 1)) + 1, riverDeepGoods);
+        // Then what lives in the kelp and out past it (sea otters, sea lions, cuttlefish, sea urchins, sunfish), and on the coral reef.
+        var kelpReefEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.kelpcoast.KelpCoast.SPAWN_EGGS);
+        kelpReefEggs.addAll(io.github.reiko45.reikosfarming.coralreef.CoralReef.SPAWN_EGGS);
+        items.addAll(items.indexOf(riverDeepEggs.get(riverDeepEggs.size() - 1)) + 1, kelpReefEggs);
+        var kelpReefGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.kelpcoast.KelpCoast.GOODS);
+        kelpReefGoods.addAll(io.github.reiko45.reikosfarming.coralreef.CoralReef.GOODS);
+        items.addAll(items.indexOf(riverDeepGoods.get(riverDeepGoods.size() - 1)) + 1, kelpReefGoods);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1701,6 +1708,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.reef.ReefLife.register(modEventBus);
         io.github.reiko45.reikosfarming.river.RiverLife.register(modEventBus);
         io.github.reiko45.reikosfarming.deepsea.DeepSea.register(modEventBus);
+        io.github.reiko45.reikosfarming.kelpcoast.KelpCoast.register(modEventBus);
+        io.github.reiko45.reikosfarming.coralreef.CoralReef.register(modEventBus);
         io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.register(modEventBus);
         io.github.reiko45.reikosfarming.koi.KoiPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.songbird.Songbirds.register(modEventBus);

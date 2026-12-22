@@ -524,6 +524,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         ArcticReefData.marketValues(item);
         CreepyCrawlyData.marketValues(item);
         RiverDeepData.marketValues(item);
+        KelpReefData.marketValues(item);
         RainforestData.market(item);
         NightForestData.market(item);
         HighlandSteppeData.market(item);

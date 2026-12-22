@@ -590,6 +590,12 @@ public final class AlmanacBook {
             tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));
             before = animal;
         }
+        // The kelp coast, and then the coral reef, between those and the tide pools.
+        before = "hermit_crabs";
+        for (String animal : List.of("sea_otters", "sea_urchins", "sea_lions", "cuttlefish", "sunfish", "clownfish", "lionfish", "parrotfish", "cleaner_shrimp")) {
+            tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));
+            before = animal;
+        }
         // Ladybugs, dragonflies, mantises and crickets right after the butterflies and fireflies.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.garden_insects")) + 1, Component.translatable(KEY + "tools.garden_bugs"));
         // And after those the bigger ones, with more legs, and where to keep them.

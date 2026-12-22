@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cuttlebone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:cuttlebone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:bone_meal_from_cuttlebone"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cuttlebone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:bone_meal_from_cuttlebone"
+    ]
+  }
+}
