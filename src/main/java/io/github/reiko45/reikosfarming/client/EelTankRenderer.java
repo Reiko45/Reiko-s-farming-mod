@@ -34,7 +34,7 @@ public class EelTankRenderer implements BlockEntityRenderer<EelTankBlockEntity> 
         boolean charged = tank.getBlockState().getValue(EelTankBlock.CHARGED);
         float age = ((tank.getLevel().getGameTime() % 72000L) + partialTick + Math.floorMod(pos.asLong() * 31L, 997) * 3.0F) * (charged ? 1.0F : 0.3F);
         pose.pushPose();
-        pose.translate(0.5F, 0.5F + Mth.sin(age * 0.03F) * 0.05F, 0.5F);
+        pose.translate(0.5F, 0.45F + Mth.sin(age * 0.03F) * 0.05F, 0.5F);
         pose.mulPose(Axis.XP.rotationDegrees(Mth.sin(age * 0.021F) * 7.0F));
         pose.scale(SIZE, -SIZE, -SIZE);
         // The model's middle is this far down in it.

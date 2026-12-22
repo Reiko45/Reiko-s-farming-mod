@@ -77,6 +77,7 @@ import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
+import net.neoforged.neoforge.client.model.generators.ModelBuilder;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
 import net.neoforged.neoforge.common.world.BiomeModifier;
@@ -442,10 +443,10 @@ final class RiverDeepData extends RecipeProvider {
                 String texture, String top, boolean culls) {
             return element.allFaces((side, face) -> {
                 switch (side) {
-                    case UP -> face.texture(top).uvs(in(x1), in(z1), in(x2), in(z2));
-                    case DOWN -> face.texture(texture).uvs(in(x1), in(z1), in(x2), in(z2));
-                    case NORTH, SOUTH -> face.texture(texture).uvs(in(x1), in(16 - y2), in(x2), in(16 - y1));
-                    default -> face.texture(texture).uvs(in(z1), in(16 - y2), in(z2), in(16 - y1));
+                    case UP -> cut(face.texture(top), x1, z1, x2, z2);
+                    case DOWN -> cut(face.texture(texture), x1, z1, x2, z2);
+                    case NORTH, SOUTH -> cut(face.texture(texture), x1, 16 - y2, x2, 16 - y1);
+                    default -> cut(face.texture(texture), z1, 16 - y2, z2, 16 - y1);
                 }
                 boolean edge = switch (side) {
                     case UP -> y2 == 16;
@@ -461,7 +462,13 @@ final class RiverDeepData extends RecipeProvider {
             });
         }
 
-        /** Within the texture: something that sticks out of the block has to make do with its edge. */
+        /** That much of the texture. What sticks out of the block gets the piece nearest to it, whole. */
+        private static void cut(ModelBuilder<BlockModelBuilder>.ElementBuilder.FaceBuilder face, float u1, float v1, float u2, float v2) {
+            float u = Math.max(0.0F, -u1) - Math.max(0.0F, u2 - 16.0F);
+            float v = Math.max(0.0F, -v1) - Math.max(0.0F, v2 - 16.0F);
+            face.uvs(in(u1 + u), in(v1 + v), in(u2 + u), in(v2 + v));
+        }
+
         private static float in(float at) {
             return Math.max(0.0F, Math.min(16.0F, at));
         }

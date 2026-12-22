@@ -20,6 +20,7 @@ import java.util.function.ToDoubleFunction;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.layers.EyesLayer;
@@ -125,6 +126,15 @@ public final class RiverDeepClient {
             @Override
             public RenderType renderType() {
                 return glow;
+            }
+
+            /** With her light gone there's nothing to light up her face. */
+            @Override
+            public void render(PoseStack pose, MultiBufferSource buffers, int light, AnglerfishEntity angler, float limbSwing, float limbSwingAmount, float partialTick,
+                    float ageInTicks, float netHeadYaw, float headPitch) {
+                if (angler.hasLure()) {
+                    super.render(pose, buffers, light, angler, limbSwing, limbSwingAmount, partialTick, ageInTicks, netHeadYaw, headPitch);
+                }
             }
         });
         return renderer;
