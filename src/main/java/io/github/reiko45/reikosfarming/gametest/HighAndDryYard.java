@@ -41,6 +41,12 @@ final class HighAndDryYard {
         level.updateSkyBrightness();
     }
 
+    /** Dry weather: rain is {@code rain} ticks off once {@code clear} ticks have gone by, and there is none left over from an earlier test. */
+    static void weather(ServerLevel level, int clear, int rain) {
+        level.setWeatherParameters(clear, rain, false, false);
+        level.setRainLevel(0.0F); // it takes four seconds to clear up by itself
+    }
+
     /** A floor of {@code block} over the whole yard. */
     static void ground(GameTestHelper helper, Block block) {
         fill(helper, new BlockPos(0, 0, 0), new BlockPos(SIZE - 1, 0, SIZE - 1), block);

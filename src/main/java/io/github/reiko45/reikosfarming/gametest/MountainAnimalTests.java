@@ -84,7 +84,7 @@ public final class MountainAnimalTests {
     public static void byDay(ServerLevel level) {
         timeBefore = level.getDayTime();
         HighAndDryYard.atTime(level, HighAndDryYard.NOON);
-        level.setWeatherParameters(6000, 0, false, false);
+        HighAndDryYard.weather(level, 6000, 0);
         // Every clash knocks a tip off, and a horn's only heard in its own yard.
         hornChanceBefore = Config.BIGHORN_HORN_CHANCE.get();
         Config.BIGHORN_HORN_CHANCE.set(1.0);
@@ -105,15 +105,14 @@ public final class MountainAnimalTests {
         HighAndDryYard.atTime(level, HighAndDryYard.NOON);
         ServerLevelData weather = (ServerLevelData) level.getLevelData();
         weatherBefore = new int[] {weather.getClearWeatherTime(), weather.getRainTime()};
-        level.setWeatherParameters(0, RAIN_IN, false, false);
+        HighAndDryYard.weather(level, 0, RAIN_IN);
         level.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE).set(true, level.getServer());
     }
 
     @AfterBatch(batch = RAIN)
     public static void afterTheRain(ServerLevel level) {
         level.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE).set(false, level.getServer());
-        level.setWeatherParameters(weatherBefore[0], weatherBefore[1], false, false);
-        level.setRainLevel(0.0F);
+        HighAndDryYard.weather(level, weatherBefore[0], weatherBefore[1]);
         HighAndDryYard.atTime(level, timeBefore);
     }
 
@@ -121,6 +120,7 @@ public final class MountainAnimalTests {
     public static void atNight(ServerLevel level) {
         timeBefore = level.getDayTime();
         HighAndDryYard.atTime(level, HighAndDryYard.MIDNIGHT);
+        HighAndDryYard.weather(level, 6000, 0);
     }
 
     @AfterBatch(batch = NIGHT)

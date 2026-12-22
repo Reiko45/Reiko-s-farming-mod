@@ -114,7 +114,7 @@ public final class DesertAnimalTests {
     private static void at(ServerLevel level, long time) {
         timeBefore = level.getDayTime();
         HighAndDryYard.atTime(level, time);
-        level.setWeatherParameters(6000, 0, false, false);
+        HighAndDryYard.weather(level, 6000, 0);
     }
 
     // ---- meerkats
