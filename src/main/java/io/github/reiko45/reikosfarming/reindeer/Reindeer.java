@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.parlor.MilkBottleItem;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.sled.TeamSledItem;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.registries.Registries;
@@ -92,8 +93,8 @@ public final class Reindeer {
 
     // --- The sled
 
-    public static final DeferredItem<ReindeerSledItem> SLED_ITEM = ModRegistries.ITEMS.register("reindeer_sled",
-            () -> new ReindeerSledItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<TeamSledItem<ReindeerEntity>> SLED_ITEM = ModRegistries.ITEMS.register("reindeer_sled",
+            () -> new TeamSledItem<>(Reindeer.SLED, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<EntityType<?>, EntityType<ReindeerSledEntity>> SLED =
             ModRegistries.ENTITY_TYPES.register("reindeer_sled", () -> EntityType.Builder.<ReindeerSledEntity>of(ReindeerSledEntity::new, MobCategory.MISC)
                     .sized(1.375F, 0.75F)

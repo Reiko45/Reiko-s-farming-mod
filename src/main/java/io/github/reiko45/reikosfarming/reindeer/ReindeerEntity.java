@@ -299,9 +299,9 @@ public class ReindeerEntity extends Cow {
             player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Reindeer.REINDEER_MILK_BUCKET.get())));
             return InteractionResult.sidedSuccess(level().isClientSide());
         }
-        if (stack.getItem() instanceof ReindeerSledItem) {
+        if (stack.is(Reindeer.SLED_ITEM.get())) {
             if (!level().isClientSide()) {
-                ReindeerSledItem.hitchNew(this, player, stack);
+                Reindeer.SLED_ITEM.get().hitchNew(this, player, stack);
             }
             return InteractionResult.sidedSuccess(level().isClientSide());
         }

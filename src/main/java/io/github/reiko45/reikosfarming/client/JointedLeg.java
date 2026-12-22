@@ -53,6 +53,10 @@ final class JointedLeg {
         return upper;
     }
 
+    ModelPart lower() {
+        return lower;
+    }
+
     /**
      * Stands on its foot with the hip {@code lowered} nearer the ground than standing, the foot {@code ahead} of where it stands and
      * {@code lifted} off the ground, all in the model's own units.

@@ -1191,6 +1191,14 @@ public final class ModRegistries {
         var herdingDogEggs = io.github.reiko45.reikosfarming.dog.HerdingDogs.SPAWN_EGGS;
         items.addAll(items.indexOf(herdingDogEggs.get(herdingDogEggs.size() - 1)) + 1, io.github.reiko45.reikosfarming.dog.WorkingDogs.SPAWN_EGGS);
         items.addAll(items.indexOf(FarmBells.FARM_BELL_ITEM) + 1, io.github.reiko45.reikosfarming.dog.WorkingDogs.GOODS);
+        // Then the pet breeds' of dog and of cat; the Ball and the Dog Sled after what the working dogs work with; the cats' after the Cat Basket.
+        var workingDogEggs = io.github.reiko45.reikosfarming.dog.WorkingDogs.SPAWN_EGGS;
+        var petEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.petdog.PetDogs.SPAWN_EGGS);
+        petEggs.addAll(io.github.reiko45.reikosfarming.petcat.PetCats.SPAWN_EGGS);
+        items.addAll(items.indexOf(workingDogEggs.get(workingDogEggs.size() - 1)) + 1, petEggs);
+        var workingDogGoods = io.github.reiko45.reikosfarming.dog.WorkingDogs.GOODS;
+        items.addAll(items.indexOf(workingDogGoods.get(workingDogGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.petdog.PetDogs.GOODS);
+        items.addAll(items.indexOf(BarnCats.CAT_BASKET_ITEM) + 1, io.github.reiko45.reikosfarming.petcat.PetCats.GOODS);
         // The brown bat's and barn swallow's spawn eggs right after the barn owl's, and the Bat House, its guano and the Swallow
         // Nest right after the Owl Box and its pellets: the farm's other wild helpers that you put up a home for.
         var barnOwlEggs = io.github.reiko45.reikosfarming.owl.BarnOwls.SPAWN_EGGS;
@@ -1712,6 +1720,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.alligator.Alligators.register(modEventBus);
         io.github.reiko45.reikosfarming.dog.HerdingDogs.register(modEventBus);
         io.github.reiko45.reikosfarming.dog.WorkingDogs.register(modEventBus);
+        io.github.reiko45.reikosfarming.petdog.PetDogs.register(modEventBus);
+        io.github.reiko45.reikosfarming.petcat.PetCats.register(modEventBus);
         io.github.reiko45.reikosfarming.bat.BatHouses.register(modEventBus);
         io.github.reiko45.reikosfarming.swallow.BarnSwallows.register(modEventBus);
         io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.register(modEventBus);

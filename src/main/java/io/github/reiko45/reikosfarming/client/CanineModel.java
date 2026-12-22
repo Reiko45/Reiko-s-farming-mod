@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
@@ -10,7 +11,7 @@ import net.minecraft.world.entity.Entity;
  * -y up, the feet at y 24, facing -z. A dog's own model gives its shape, and its poses ({@link #lie}, {@link #crouch}, {@link #lowerNose}
  * and the rest), since how far down a pose goes depends on the length of its legs. Each pose is taken as far as {@code k}, 0 to 1.
  */
-abstract class CanineModel<T extends Entity> extends HierarchicalModel<T> {
+abstract class CanineModel<T extends Entity> extends HierarchicalModel<T> implements MouthItemLayer.Mouth<T> {
     protected final ModelPart root;
     protected final ModelPart body;
     protected final ModelPart neck;
@@ -62,6 +63,20 @@ abstract class CanineModel<T extends Entity> extends HierarchicalModel<T> {
     @Override
     public ModelPart root() {
         return root;
+    }
+
+    /** How far its jaw reaches from its hinge, for what it carries in its mouth. */
+    protected float muzzle() {
+        return 5.0F;
+    }
+
+    @Override
+    public void translateToMouth(T animal, PoseStack pose) {
+        body.translateAndRotate(pose);
+        neck.translateAndRotate(pose);
+        head.translateAndRotate(pose);
+        jaw.translateAndRotate(pose);
+        pose.translate(0.0F, -0.02F, (1.2F - muzzle()) / 16.0F);
     }
 
     // --- Its poses

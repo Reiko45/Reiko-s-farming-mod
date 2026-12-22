@@ -117,6 +117,9 @@
     "reikosfarming:carnation_seeds": {
       "chance": 0.3
     },
+    "reikosfarming:cat_fluff": {
+      "chance": 0.3
+    },
     "reikosfarming:chickpea": {
       "chance": 0.65
     },

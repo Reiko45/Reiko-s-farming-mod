@@ -4848,6 +4848,76 @@ public final class Config {
             .comment("How many ticks it is before a pike that has eaten is hungry again.")
             .defineInRange("pikeHungerTime", 12000, 200, 1200000);
 
+    public static final ModConfigSpec.DoubleValue PET_BREED_CHANCE = BUILDER
+            .comment("The chance that a puppy of two tame wolves is born a pet breed of dog, or a kitten of two tame cats a pet breed of",
+                    "cat, after the parents' colours. 0 turns it off.")
+            .defineInRange("petBreedChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue TRADERS_SELL_PETS = BUILDER
+            .comment("Whether wandering traders sometimes sell a puppy or a kitten of a pet breed in a Wicker Carrier.")
+            .define("tradersSellPets", true);
+
+    public static final ModConfigSpec.DoubleValue DOG_SLED_SPEED = BUILDER
+            .comment("A Dog Sled's top speed over snow and ice with six huskies pulling it, in blocks a second. One husky pulls it at two",
+                    "fifths of that; over anything else it drags at a third of the speed. A horse gallops at about 9.")
+            .defineInRange("dogSledSpeed", 13.0, 1.0, 25.0);
+
+    public static final ModConfigSpec.IntValue HUSKY_DIG_RADIUS = BUILDER
+            .comment("How far round its spot a working husky digs the snow away, in blocks. 0 turns it off.")
+            .defineInRange("huskyDigRadius", 7, 0, 16);
+
+    public static final ModConfigSpec.DoubleValue DALMATIAN_HORSE_BOOST = BUILDER
+            .comment("How much faster your horse goes with your Dalmatian running beside it, as a share of its speed. 0 turns it off.")
+            .defineInRange("dalmatianHorseBoost", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue DALMATIAN_FIRE_RADIUS = BUILDER
+            .comment("How far round its spot a working Dalmatian stamps out fires, in blocks. 0 turns it off.")
+            .defineInRange("dalmatianFireRadius", 16, 0, 32);
+
+    public static final ModConfigSpec.IntValue RETRIEVER_RADIUS = BUILDER
+            .comment("How far round its spot a working Golden Retriever picks things up for its chest, in blocks. 0 turns it off.")
+            .defineInRange("retrieverRadius", 12, 0, 32);
+
+    public static final ModConfigSpec.IntValue GUARD_DOG_RADIUS = BUILDER
+            .comment("How far round its spot a working German Shepherd goes for monsters, in blocks. 0 turns it off.")
+            .defineInRange("guardDogRadius", 16, 0, 32);
+
+    public static final ModConfigSpec.IntValue DACHSHUND_RADIUS = BUILDER
+            .comment("How far round its spot a working Dachshund goes down badger setts, in blocks. 0 turns it off.")
+            .defineInRange("dachshundRadius", 16, 0, 32);
+
+    public static final ModConfigSpec.IntValue POODLE_CURL_TIME = BUILDER
+            .comment("How many ticks a poodle's curls take to grow back once it's clipped.")
+            .defineInRange("poodleCurlTime", 24000, 20, 1200000);
+
+    public static final ModConfigSpec.IntValue PUG_CHARM = BUILDER
+            .comment("How much better a villager thinks of you for meeting your pug, once a day (a good trade is worth 2). 0 turns it off.")
+            .defineInRange("pugCharm", 5, 0, 25);
+
+    public static final ModConfigSpec.IntValue RESCUE_DOG_RADIUS = BUILDER
+            .comment("How far round its spot a working Saint Bernard looks after people, in blocks. 0 turns it off.")
+            .defineInRange("rescueDogRadius", 20, 0, 48);
+
+    public static final ModConfigSpec.IntValue MAINE_COON_GUARD_RADIUS = BUILDER
+            .comment("How far off a Maine Coon keeps mice from moving in, in blocks (catGuardRadius is any other cat's).")
+            .defineInRange("maineCoonGuardRadius", 32, 0, 64);
+
+    public static final ModConfigSpec.IntValue SIAMESE_WARNING_RADIUS = BUILDER
+            .comment("How far off a Siamese notices monsters coming for you, and yowls so that they glow, in blocks. 0 turns it off.")
+            .defineInRange("siameseWarningRadius", 20, 0, 48);
+
+    public static final ModConfigSpec.IntValue CAT_FLUFF_TIME = BUILDER
+            .comment("How many ticks it is before a Persian can be brushed for Cat Fluff again.")
+            .defineInRange("catFluffTime", 12000, 20, 1200000);
+
+    public static final ModConfigSpec.IntValue BENGAL_FISH_TIME = BUILDER
+            .comment("How many ticks it is, about, before a Bengal cat near water catches another fish. 0 turns it off.")
+            .defineInRange("bengalFishTime", 6000, 0, 1200000);
+
+    public static final ModConfigSpec.DoubleValue FOLD_GIFT_CHANCE = BUILDER
+            .comment("The chance that a Scottish Fold beside you when you wake up has a present for you.")
+            .defineInRange("foldGiftChance", 0.7, 0.0, 1.0);
+
     public static final ModConfigSpec.DoubleValue GIANT_TORTOISE_SEED_CHANCE = BUILDER
             .comment("The chance that something comes up where a giant tortoise has left its Manure: a flower on earth, a cactus on sand.")
             .defineInRange("giantTortoiseSeedChance", 0.35, 0.0, 1.0);

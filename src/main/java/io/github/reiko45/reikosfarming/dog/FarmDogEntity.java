@@ -1,10 +1,14 @@
 package io.github.reiko45.reikosfarming.dog;
 
-import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
 import io.github.reiko45.reikosfarming.disease.Affliction;
 import io.github.reiko45.reikosfarming.disease.CropDiseases;
 import io.github.reiko45.reikosfarming.disease.CropHealth;
+import io.github.reiko45.reikosfarming.hutch.RabbitHutches;
+import io.github.reiko45.reikosfarming.petdog.DogSledEntity;
+import io.github.reiko45.reikosfarming.petdog.FetchBallGoal;
+import io.github.reiko45.reikosfarming.petdog.PetDogs;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
+import io.github.reiko45.reikosfarming.sled.TeamSledEntity;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -68,6 +72,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -272,6 +277,7 @@ public class FarmDogEntity extends TamableAnimal {
                 return sitsNow();
             }
         });
+        goalSelector.addGoal(3, new FetchBallGoal(this));
         addWorkGoals();
         goalSelector.addGoal(3, new GoHomeGoal());
         goalSelector.addGoal(4, new FollowOwnerGoal(this, 1.0, 10.0F, 2.0F) {
@@ -285,7 +291,7 @@ public class FarmDogEntity extends TamableAnimal {
                 return mode == Mode.FOLLOW && super.canContinueToUse();
             }
         });
-        goalSelector.addGoal(5, new BreedGoal(this, 1.0));
+        goalSelector.addGoal(5, new BreedGoal(this, 1.0, FarmDogEntity.class)); // any breed of them
         goalSelector.addGoal(6, new TemptGoal(this, 1.0, stack -> !isTame() && stack.is(Tags.Items.BONES), false));
         goalSelector.addGoal(7, new MoveTowardsRestrictionGoal(this, 0.9));
         goalSelector.addGoal(8, new WaterAvoidingRandomStrollGoal(this, 0.8));
@@ -335,10 +341,37 @@ public class FarmDogEntity extends TamableAnimal {
         return mode == Mode.SIT || mode == Mode.HOME && isOrderedToSit();
     }
 
+    // ---- in a Dog Sled's traces
+
+    /** Whether it's hitched to a {@link TeamSledEntity Dog Sled}. Works on the client too. */
+    public boolean isHitched() {
+        return TeamSledEntity.isHitched(this);
+    }
+
+    /** In the traces it doesn't walk itself: the sled carries it along, and its legs keep pace (see {@link #rideTick}). */
+    @Override
+    protected void updateWalkAnimation(float distance) {
+        if (!isHitched()) {
+            super.updateWalkAnimation(distance);
+        }
+    }
+
+    @Override
+    public void rideTick() {
+        super.rideTick();
+        if (isHitched()) {
+            float stride = (float) Mth.length(getX() - xo, 0.0, getZ() - zo);
+            walkAnimation.update(Math.min(stride * 5.0F, 1.6F), 0.4F);
+        }
+    }
+
     // ---- the Farm Bell
 
     /** A Farm Bell sends it to work: back to its spot's field, or where it stands if it never had one. */
     public void callToWork() {
+        if (isHitched()) {
+            return; // it has work already
+        }
         mode = Mode.WORK;
         setOrderedToSit(false);
         setInSittingPose(false);
@@ -350,7 +383,7 @@ public class FarmDogEntity extends TamableAnimal {
 
     /** A Farm Bell calls it home: it shuts the gates it opened, goes back to its spot and sits there. */
     public void callHome() {
-        if (mode == Mode.HOME) {
+        if (mode == Mode.HOME || isHitched()) {
             return;
         }
         mode = Mode.HOME;
@@ -476,7 +509,7 @@ public class FarmDogEntity extends TamableAnimal {
     }
 
     /** Leaves {@code mob} be for a while: it couldn't drive it or chase it off. */
-    void ignore(Entity mob, int ticks) {
+    protected void ignore(Entity mob, int ticks) {
         ignoredMobs.put(mob.getUUID(), level().getGameTime() + ticks);
     }
 
@@ -484,7 +517,7 @@ public class FarmDogEntity extends TamableAnimal {
         ignoredCrops.put(crop.asLong(), level().getGameTime() + ticks);
     }
 
-    boolean isIgnored(Entity mob) {
+    protected boolean isIgnored(Entity mob) {
         return ignoredMobs.getOrDefault(mob.getUUID(), Long.MIN_VALUE) >= level().getGameTime();
     }
 
@@ -605,10 +638,15 @@ public class FarmDogEntity extends TamableAnimal {
         return action == ACTION_ON_THE_JOB || action == ACTION_HERDING;
     }
 
-    void setAction(byte action) {
+    protected void setAction(byte action) {
         if (entityData.get(DATA_ACTION) != action) {
             entityData.set(DATA_ACTION, action);
         }
+    }
+
+    /** The name of the texture it's drawn with, from its breed's folder: its coat's, unless it looks different for a while. */
+    public String skin() {
+        return getCoat().getSerializedName();
     }
 
     /** Its coat: one its breed comes in. */
@@ -684,6 +722,9 @@ public class FarmDogEntity extends TamableAnimal {
             }
             return super.mobInteract(player, hand);
         }
+        if (isHitched()) {
+            return clickInTraces(player, held);
+        }
         if (isFood(held) && getHealth() < getMaxHealth()) {
             FoodProperties food = held.getFoodProperties(this);
             heal(food != null ? 2.0F * food.nutrition() : 2.0F);
@@ -699,6 +740,9 @@ public class FarmDogEntity extends TamableAnimal {
             }
             return super.mobInteract(player, hand);
         }
+        if (held.is(PetDogs.DOG_SLED_ITEM.get()) && isOwnedBy(player)) {
+            return PetDogs.DOG_SLED_ITEM.get().hitchNew(this, player, held) == null ? InteractionResult.FAIL : InteractionResult.SUCCESS;
+        }
         InteractionResult result = super.mobInteract(player, hand);
         if (result.consumesAction() || !isOwnedBy(player)) {
             return result;
@@ -708,6 +752,16 @@ public class FarmDogEntity extends TamableAnimal {
         } else {
             setMode(mode.next());
             player.displayClientMessage(modeMessage(), true);
+        }
+        return InteractionResult.SUCCESS_NO_ITEM_USED;
+    }
+
+    /** Right-clicked while it's in a sled's traces: a lead takes it out; otherwise it says what it's doing there. */
+    private InteractionResult clickInTraces(Player player, ItemStack held) {
+        if (held.is(Items.LEAD) && getVehicle() instanceof DogSledEntity sled) {
+            sled.unhitchOnto(this, player, held);
+        } else {
+            player.displayClientMessage(Component.translatable("dog.reikosfarming.hitched", getDisplayName(), getVehicle().getName()), true);
         }
         return InteractionResult.SUCCESS_NO_ITEM_USED;
     }

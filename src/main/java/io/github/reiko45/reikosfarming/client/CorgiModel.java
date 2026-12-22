@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogEntity;
 import net.minecraft.client.model.HierarchicalModel;
@@ -20,7 +21,7 @@ import net.minecraft.util.Mth;
  * nip at the heels of cattle it drives; and told to stay it lies flat on its belly with its back legs stretched out behind
  * (the "sploot").
  */
-public class CorgiModel extends HierarchicalModel<FarmDogEntity> {
+public class CorgiModel extends HierarchicalModel<FarmDogEntity> implements MouthItemLayer.Mouth<FarmDogEntity> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("corgi"), "main");
 
     private static final float BODY_Y = 18.5F;
@@ -92,6 +93,12 @@ public class CorgiModel extends HierarchicalModel<FarmDogEntity> {
     @Override
     public ModelPart root() {
         return root;
+    }
+
+    @Override
+    public void translateToMouth(FarmDogEntity dog, PoseStack pose) {
+        head.translateAndRotate(pose);
+        pose.translate(0.0F, 2.0F / 16.0F, -7.2F / 16.0F);
     }
 
     @Override

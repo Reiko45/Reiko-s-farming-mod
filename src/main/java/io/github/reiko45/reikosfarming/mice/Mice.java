@@ -7,6 +7,8 @@ import io.github.reiko45.reikosfarming.bigreptile.BigReptiles;
 import io.github.reiko45.reikosfarming.dog.WorkingDogs;
 import io.github.reiko45.reikosfarming.ferret.Ferrets;
 import io.github.reiko45.reikosfarming.owl.BarnOwls;
+import io.github.reiko45.reikosfarming.petcat.MaineCoonEntity;
+import io.github.reiko45.reikosfarming.petcat.PetCats;
 import io.github.reiko45.reikosfarming.raptor.Raptors;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.reptile.Reptiles;
@@ -121,11 +123,16 @@ public final class Mice {
 
     // ---- who's about
 
-    /** The cats within {@code catGuardRadius} of {@code pos}: any one of them keeps mice away. */
+    /**
+     * The cats that keep mice away from {@code pos}: any within {@code catGuardRadius}, and a Maine Coon within
+     * {@code maineCoonGuardRadius}.
+     */
     public static List<Cat> guards(Level level, BlockPos pos) {
-        double reach = guardRadius();
-        return level.getEntitiesOfClass(Cat.class, new AABB(pos).inflate(reach, Math.min(reach, 8.0), reach),
-                cat -> cat.isAlive() && cat.distanceToSqr(Vec3.atCenterOf(pos)) <= reach * reach);
+        double far = Math.max(guardRadius(), PetCats.maineCoonGuardRadius());
+        return level.getEntitiesOfClass(Cat.class, new AABB(pos).inflate(far, Math.min(far, 8.0), far), cat -> {
+            double reach = cat instanceof MaineCoonEntity ? far : guardRadius();
+            return cat.isAlive() && cat.distanceToSqr(Vec3.atCenterOf(pos)) <= reach * reach;
+        });
     }
 
     /** Whether a cat keeps watch over {@code pos}, or a working ferret hunts the field round it. */
