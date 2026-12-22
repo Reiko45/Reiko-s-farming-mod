@@ -434,8 +434,12 @@ public final class BigCatTests {
 
     // ---- helpers
 
+    /** Sets the time to {@code time} and the weather fair: rain from an earlier batch takes a while to stop by itself. */
     private static void atTime(ServerLevel level, long time) {
         level.setDayTime(time);
+        level.setWeatherParameters(12000, 0, false, false);
+        level.setRainLevel(0.0F);
+        level.setThunderLevel(0.0F);
         level.updateSkyBrightness();
     }
 
