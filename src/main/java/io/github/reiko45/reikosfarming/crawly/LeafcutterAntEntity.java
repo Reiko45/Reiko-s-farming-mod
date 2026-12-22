@@ -55,7 +55,7 @@ public class LeafcutterAntEntity extends Entity {
     /** How long it takes to cut a piece of leaf, in ticks. */
     public static final int CUT_TIME = 40;
     /** How far to the right of the trail it keeps, in blocks. */
-    private static final double LANE = 0.09;
+    private static final double LANE = 0.15;
     /** A soldier: how fast it runs, how long it's out for, how often it bites and how hard. */
     private static final double RUN = 0.16;
     public static final int SOLDIER_TIME = 200;
