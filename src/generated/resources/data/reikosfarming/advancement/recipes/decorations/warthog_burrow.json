@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_termite_soil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:termite_soil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:warthog_burrow"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_termite_soil"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:warthog_burrow"
+    ]
+  }
+}

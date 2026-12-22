@@ -606,6 +606,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         NightCritterData.models(this);
         BearPredatorData.models(this);
         SafariData.models(this);
+        PlainsData.models(this);
         SquirrelBeaverOtterData.models(this);
         PricklyBurrowerReptileData.models(this);
         ShorelineData.models(this);

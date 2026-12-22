@@ -7,9 +7,7 @@ import io.github.reiko45.reikosfarming.den.DenBlockEntity;
 import io.github.reiko45.reikosfarming.den.Dens;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.List;
-import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -144,19 +142,6 @@ public final class Wombats {
     /** The burrows within {@code radius} blocks of {@code pos}, nearest first. */
     public static List<DenBlockEntity> burrowsNear(ServerLevel level, BlockPos pos, int radius) {
         return Dens.near(level, BURROW_POI.getKey(), pos, radius);
-    }
-
-    /** Which way a burrow dug at {@code pos} could open: onto level ground with room to walk out, on {@code first} if it can; or null. */
-    @Nullable
-    public static Direction mouthSide(Level level, BlockPos pos, Direction first) {
-        for (Direction side : new Direction[] {first, first.getClockWise(), first.getCounterClockWise(), first.getOpposite()}) {
-            BlockPos front = pos.relative(side);
-            if (level.getBlockState(front).getCollisionShape(level, front).isEmpty() && level.getFluidState(front).isEmpty()
-                    && level.getBlockState(front.below()).isFaceSturdy(level, front.below(), Direction.UP)) {
-                return side;
-            }
-        }
-        return null;
     }
 
     /** How many piles of cubes lie within {@value #MARK_REACH} blocks of {@code pos}. */

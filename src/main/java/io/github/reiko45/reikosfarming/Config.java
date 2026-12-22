@@ -3428,17 +3428,19 @@ public final class Config {
             .defineInRange("flamingoFeatherChance", 0.2, 0.0, 1.0);
 
     public static final ModConfigSpec.IntValue WATERING_HOLE_RADIUS = BUILDER
-            .comment("How far from it a thirsty elephant, giraffe, zebra, rhino or big cat that doesn't know of a watering hole looks for",
+            .comment("How far from it a thirsty herd animal or big cat of the savanna that doesn't know of a watering hole looks for",
                     "water, in blocks. 0 and they don't go looking for a drink.")
             .defineInRange("wateringHoleRadius", 32, 0, 64);
 
     public static final ModConfigSpec.DoubleValue SAFARI_TRUST_CHANCE = BUILDER
-            .comment("The chance that food from your hand wins over a wild elephant, giraffe, zebra or rhino.")
+            .comment("The chance that food from your hand wins over a wild elephant, giraffe, zebra, rhino, hippo, wildebeest, gazelle or",
+                    "warthog.")
             .defineInRange("safariTrustChance", 0.2, 0.0, 1.0);
 
     public static final ModConfigSpec.DoubleValue WILD_HERD_BIRTH_CHANCE = BUILDER
-            .comment("The chance, each day, that a grown female in a wild herd of elephants, giraffes, zebras or rhinos with a male about",
-                    "has a calf or a foal, while there are fewer than 8 of them. 0 and wild herds don't grow by themselves.")
+            .comment("The chance, each day, that a grown female in a wild herd of the savanna (elephants, zebras, hippos, wildebeest and so",
+                    "on) with a male about has a calf or a foal, until the herd is as big as they get. The same goes for crocodiles and",
+                    "their hatchlings. 0 and wild herds don't grow by themselves.")
             .defineInRange("wildHerdBirthChance", 0.1, 0.0, 1.0);
 
     public static final ModConfigSpec.BooleanValue ELEPHANT_RAIDS = BUILDER
@@ -3456,7 +3458,7 @@ public final class Config {
             .define("elephantsAndRhinosCharge", true);
 
     public static final ModConfigSpec.BooleanValue BIG_CATS_HUNT = BUILDER
-            .comment("Whether lions, tigers, leopards and cougars hunt the wild herds and other game.")
+            .comment("Whether lions, tigers, leopards, cougars, cheetahs and hyenas hunt the wild herds and other game.")
             .define("bigCatsHunt", true);
 
     public static final ModConfigSpec.IntValue BIG_CAT_HUNT_RADIUS = BUILDER
@@ -3477,8 +3479,8 @@ public final class Config {
             .define("bigCatsHuntLivestock", false);
 
     public static final ModConfigSpec.BooleanValue BIG_CATS_ATTACK = BUILDER
-            .comment("Whether lions and tigers attack someone who comes too close and doesn't back off when they growl. Off, and they only",
-                    "growl. (Leopards and cougars keep out of people's way.)")
+            .comment("Whether lions, tigers and clans of hyenas attack someone who comes too close and doesn't back off when they growl.",
+                    "Off, and they only growl. (Leopards, cougars and cheetahs keep out of people's way.)")
             .define("bigCatsAttack", true);
 
     public static final ModConfigSpec.DoubleValue BIG_CAT_CUB_CHANCE = BUILDER
@@ -3644,6 +3646,59 @@ public final class Config {
             .comment("How near a monster comes to a Cricket Cage before the cricket goes quiet and the cage gives a redstone signal, in",
                     "blocks.")
             .defineInRange("cricketCageRadius", 8, 1, 24);
+
+    public static final ModConfigSpec.BooleanValue HIPPOS_CHARGE = BUILDER
+            .comment("Whether a hippo charges someone who doesn't back away when it gapes at them. If not, it only gapes.")
+            .define("hipposCharge", true);
+
+    public static final ModConfigSpec.BooleanValue HIPPOS_TIP_BOATS = BUILDER
+            .comment("Whether a hippo that charges a boat tips it over. If not, it goes for whoever's in it.")
+            .define("hipposTipBoats", true);
+
+    public static final ModConfigSpec.DoubleValue HIPPO_MANURE_CHANCE = BUILDER
+            .comment("The chance each morning that a grown hippo has left Manure where it is.")
+            .defineInRange("hippoManureChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue CROCODILES_HUNT = BUILDER
+            .comment("Whether crocodiles catch wild animals that come down to the water to drink. They never go for named, leashed, tamed or",
+                    "trusting ones, or for the last few of a kind (see bigCatsSpareHerdsUnder).")
+            .define("crocodilesHunt", true);
+
+    public static final ModConfigSpec.IntValue CROCODILE_HUNT_DAYS = BUILDER
+            .comment("How many days a crocodile goes without hunting after a meal.")
+            .defineInRange("crocodileHuntDays", 4, 1, 100);
+
+    public static final ModConfigSpec.BooleanValue CROCODILES_ATTACK_PEOPLE = BUILDER
+            .comment("Whether a crocodile goes for someone who doesn't back away when it hisses at them. If not, it only hisses.")
+            .define("crocodilesAttackPeople", true);
+
+    public static final ModConfigSpec.BooleanValue WARTHOGS_DIG = BUILDER
+            .comment("Whether wild warthogs dig themselves burrows (never by tilled fields, and only if mobs may change blocks).")
+            .define("warthogsDig", true);
+
+    public static final ModConfigSpec.BooleanValue WILDEBEEST_STAMPEDES = BUILDER
+            .comment("Whether a herd of wildebeest on the run tramples people, monsters and big cats in its way.")
+            .define("wildebeestStampedes", true);
+
+    public static final ModConfigSpec.IntValue WILDEBEEST_MIGRATION_DAYS = BUILDER
+            .comment("How many days a wild herd of wildebeest stays at one watering hole before it moves on to another. 0 is for good.")
+            .defineInRange("wildebeestMigrationDays", 4, 0, 1000);
+
+    public static final ModConfigSpec.DoubleValue GAZELLE_STOT_CHANCE = BUILDER
+            .comment("The chance a hunter gives up when a gazelle it's after springs up and down in front of it.")
+            .defineInRange("gazelleStotChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue HYENAS_STEAL_KILLS = BUILDER
+            .comment("Whether three or more hyenas drive big cats off what they've caught (but not a pride of lions).")
+            .define("hyenasStealKills", true);
+
+    public static final ModConfigSpec.IntValue HYENA_BONE_MEAL = BUILDER
+            .comment("How much Bone Meal a hyena cracks a bone into. 0 if hyenas should leave bones alone.")
+            .defineInRange("hyenaBoneMeal", 5, 0, 16);
+
+    public static final ModConfigSpec.DoubleValue TERMITE_MOUND_GROWTH_CHANCE = BUILDER
+            .comment("The chance, each random tick, that a Termite Mound that isn't at its full height grows by a block.")
+            .defineInRange("termiteMoundGrowthChance", 0.1, 0.0, 1.0);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

@@ -1,20 +1,15 @@
 package io.github.reiko45.reikosfarming.bigcat;
 
-import java.util.Comparator;
-import java.util.EnumSet;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.phys.Vec3;
 
 /**
- * A lion: the only cat that keeps company. A pride hunts together ({@link #rally}) and shares its kill, and as the sun goes down,
+ * A lion: the only cat that keeps company. A pride hunts together ({@link #huntsTogether}) and shares its kill, and as the sun goes down,
  * and again before it comes up, one of them roars and the others answer. A lion has a mane once he's grown; the older the darker.
  */
 public class LionEntity extends BigCatEntity {
@@ -42,7 +37,7 @@ public class LionEntity extends BigCatEntity {
     @Override
     protected void addOwnGoals() {
         super.addOwnGoals();
-        goalSelector.addGoal(9, new KeepWithPrideGoal());
+        goalSelector.addGoal(9, new KeepTogetherGoal(this, SPREAD));
     }
 
     @Override
@@ -82,21 +77,10 @@ public class LionEntity extends BigCatEntity {
         return family().stream().filter(LionEntity.class::isInstance).map(LionEntity.class::cast).toList();
     }
 
-    /** It has found {@code quarry}, and the rest of the pride that's up and hungry goes after it too. */
+    /** One finds the prey, and the rest of the pride goes after it too; what one kills, they all eat. */
     @Override
-    protected void rally(LivingEntity quarry) {
-        for (LionEntity other : pride()) {
-            if (other.prey() == null && other.hunts()) {
-                other.goAfter(quarry);
-            }
-        }
-    }
-
-    /** What one kills, they all eat. */
-    @Override
-    protected void shareKill(Vec3 pos) {
-        super.shareKill(pos);
-        pride().forEach(other -> other.callToKill(pos));
+    protected boolean huntsTogether() {
+        return true;
     }
 
     // --- Roaring
@@ -167,52 +151,5 @@ public class LionEntity extends BigCatEntity {
     @Override
     protected SoundEvent getAwakeSound() {
         return BigCats.LION_AMBIENT.get();
-    }
-
-    /** Lions keep together. */
-    private final class KeepWithPrideGoal extends Goal {
-        @Nullable
-        private LionEntity friend;
-        private int nextLook;
-        private int repath;
-
-        KeepWithPrideGoal() {
-            setFlags(EnumSet.of(Flag.MOVE));
-        }
-
-        @Override
-        public boolean canUse() {
-            if (--nextLook > 0) {
-                return false;
-            }
-            nextLook = reducedTickDelay(80 + random.nextInt(40));
-            friend = pride().stream().filter(other -> !other.isBaby() && other.getId() < getId())
-                    .min(Comparator.comparingInt(LionEntity::getId)).orElse(null);
-            return friend != null && distanceToSqr(friend) > SPREAD * SPREAD;
-        }
-
-        @Override
-        public boolean canContinueToUse() {
-            return friend != null && friend.isAlive() && distanceToSqr(friend) > 5.0 * 5.0 && !getNavigation().isStuck();
-        }
-
-        @Override
-        public void start() {
-            repath = 0;
-        }
-
-        @Override
-        public void tick() {
-            if (friend != null && --repath <= 0) {
-                repath = adjustedTickDelay(20);
-                getNavigation().moveTo(friend, 1.0);
-            }
-        }
-
-        @Override
-        public void stop() {
-            friend = null;
-            getNavigation().stop();
-        }
     }
 }
