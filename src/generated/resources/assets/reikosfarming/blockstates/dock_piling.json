@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "top=false": {
+      "model": "reikosfarming:block/dock_piling_post"
+    },
+    "top=true": {
+      "model": "reikosfarming:block/dock_piling"
+    }
+  }
+}

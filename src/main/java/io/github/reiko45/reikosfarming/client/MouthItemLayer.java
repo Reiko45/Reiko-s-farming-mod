@@ -44,12 +44,16 @@ public class MouthItemLayer<T extends LivingEntity, M extends EntityModel<T> & M
         }
         pose.pushPose();
         getParentModel().translateToMouth(animal, pose);
-        // Crosswise in the jaws: laid flat, then turned so the item's long diagonal runs from cheek to cheek.
-        pose.mulPose(Axis.XP.rotationDegrees(90.0F));
-        pose.mulPose(Axis.ZP.rotationDegrees(45.0F));
+        hold(pose);
         pose.scale(scale, scale, scale);
         pose.translate(0.0F, -0.125F, 0.0F);
         itemInHandRenderer.renderItem(animal, stack, ItemDisplayContext.GROUND, false, pose, buffers, light);
         pose.popPose();
+    }
+
+    /** Crosswise in the jaws: laid flat, then turned so the item's long diagonal runs from cheek to cheek. */
+    protected void hold(PoseStack pose) {
+        pose.mulPose(Axis.XP.rotationDegrees(90.0F));
+        pose.mulPose(Axis.ZP.rotationDegrees(45.0F));
     }
 }

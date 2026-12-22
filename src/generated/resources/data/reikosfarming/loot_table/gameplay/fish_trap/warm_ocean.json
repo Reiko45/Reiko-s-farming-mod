@@ -28,6 +28,11 @@
           "type": "minecraft:item",
           "name": "minecraft:salmon",
           "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:krill",
+          "weight": 20
         }
       ],
       "rolls": 1.0

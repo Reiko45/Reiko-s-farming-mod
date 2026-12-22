@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T04:32:57.153392065	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-22T04:39:14.286720705	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -149,7 +149,7 @@ b1d0024d1603129e93bebb26fd57d8fbd890bfbb data/c/tags/item/drinks/vermouth.json
 b36d69ba0a59967c218d05b68b66e33f92d87e64 data/c/tags/item/drinks/wine.json
 19a876da047415a2c4541ccd901c1675dd50711a data/c/tags/item/egg.json
 19a876da047415a2c4541ccd901c1675dd50711a data/c/tags/item/eggs.json
-f6265183f2513a120c5e0cc39a4cdf76c6409b27 data/c/tags/item/feathers.json
+52e7314e60a93e04e797d0a0d9e905370695f092 data/c/tags/item/feathers.json
 2712c6ad84b5a1574b383217a899f18a0977dfc5 data/c/tags/item/fiber.json
 fe36220159f44b784c47a2e02123fff463ea0cdd data/c/tags/item/fiber/cotton.json
 311f515981bb5a8a34c88959ce9b546acf42fc79 data/c/tags/item/fiber/flax.json
@@ -713,6 +713,8 @@ ba65561e9980ebefea35d3a5a3ffe4abca689103 data/reikosfarming/tags/item/sandwich_l
 d4bdcecc70093936542ac34b2f39ec813a72c32e data/reikosfarming/tags/item/sandwich_spreads.json
 3edf62ba6c0ded06721126a74abfc65990783bee data/reikosfarming/tags/item/sandwich_tomatoes.json
 8aefc4bbd188635967fac9a22c5e9c1a380feceb data/reikosfarming/tags/item/sausage_meats.json
+349cc02a5558e82f90087a01ce6e8338092cf0fb data/reikosfarming/tags/item/seagull_food.json
+020defa138d3f24084c0433ea6310f4c5de7c20e data/reikosfarming/tags/item/seagulls_leave.json
 aa3d4940072c4716f7d0f3d43f1bf65abd52f40e data/reikosfarming/tags/item/seasonings.json
 51be688976a1068f3c2b8908bcb2b3956d80799a data/reikosfarming/tags/item/seed_bag_seeds.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/item/seed_catalog_ignored.json

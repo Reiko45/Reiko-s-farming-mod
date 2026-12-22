@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:ambergris"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "tag": "reikosfarming:cut_flowers"
+    },
+    {
+      "tag": "reikosfarming:cut_flowers"
+    },
+    {
+      "tag": "reikosfarming:cut_flowers"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:perfume"
+  }
+}

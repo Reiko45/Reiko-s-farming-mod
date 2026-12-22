@@ -1,7 +1,7 @@
-// 1.21.1	2026-12-22T04:32:57.14588682	Tags for minecraft:entity_type mod id reikosfarming
-795bbff98f9fcc9cdabe717292cd118645fa4e27 data/minecraft/tags/entity_type/aquatic.json
+// 1.21.1	2026-12-22T04:39:14.280133255	Tags for minecraft:entity_type mod id reikosfarming
+aa1c0b292000d7bb01411c67574b2c12bd1457ff data/minecraft/tags/entity_type/aquatic.json
 49376fc16e467353c1b18a44a9b1cb877460de39 data/minecraft/tags/entity_type/axolotl_hunt_targets.json
-7a56b0d441dfdda2e3f12fd01a06ad12e9a55ab0 data/minecraft/tags/entity_type/can_breathe_under_water.json
+361922a47613c790d59b342e5c85c934e3d143e9 data/minecraft/tags/entity_type/can_breathe_under_water.json
 2e7cd9d82eecf55d251cc40fb8de0e9fb689c0c6 data/minecraft/tags/entity_type/powder_snow_walkable_mobs.json
 a981823c48f00937150910db63262324518b1e0e data/reikocars/tags/entity_type/livestock.json
 571f2ee447ba05f8dcf8dcac936cc8f2d9a78f4f data/reikosfarming/tags/entity_type/afraid_of_geese.json

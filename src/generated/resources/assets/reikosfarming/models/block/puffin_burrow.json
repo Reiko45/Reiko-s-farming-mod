@@ -1,0 +1,573 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#bank"
+        },
+        "east": {
+          "texture": "#bank"
+        },
+        "north": {
+          "texture": "#bank"
+        },
+        "south": {
+          "texture": "#bank"
+        },
+        "up": {
+          "texture": "#nest"
+        },
+        "west": {
+          "texture": "#bank"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bank"
+        },
+        "east": {
+          "texture": "#bank"
+        },
+        "north": {
+          "texture": "#bank",
+          "uv": [
+            0.0,
+            2.0,
+            4.0,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#bank"
+        },
+        "up": {
+          "texture": "#turf"
+        },
+        "west": {
+          "texture": "#bank"
+        }
+      },
+      "from": [
+        0,
+        1,
+        0
+      ],
+      "to": [
+        4,
+        14,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bank"
+        },
+        "east": {
+          "texture": "#bank"
+        },
+        "north": {
+          "texture": "#bank",
+          "uv": [
+            12.0,
+            2.0,
+            16.0,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#bank"
+        },
+        "up": {
+          "texture": "#turf"
+        },
+        "west": {
+          "texture": "#bank"
+        }
+      },
+      "from": [
+        12,
+        1,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bank"
+        },
+        "east": {
+          "texture": "#bank"
+        },
+        "north": {
+          "texture": "#bank"
+        },
+        "south": {
+          "texture": "#bank"
+        },
+        "up": {
+          "texture": "#turf"
+        },
+        "west": {
+          "texture": "#bank"
+        }
+      },
+      "from": [
+        4,
+        9,
+        0
+      ],
+      "to": [
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bank",
+          "uv": [
+            4.0,
+            0.0,
+            5.5,
+            10.0
+          ]
+        },
+        "east": {
+          "texture": "#bank",
+          "uv": [
+            0.0,
+            7.0,
+            10.0,
+            8.5
+          ]
+        },
+        "north": {
+          "texture": "#bank",
+          "uv": [
+            4.0,
+            7.0,
+            5.5,
+            8.5
+          ]
+        },
+        "south": {
+          "texture": "#bank"
+        },
+        "up": {
+          "texture": "#bank"
+        },
+        "west": {
+          "texture": "#bank"
+        }
+      },
+      "from": [
+        4,
+        7.5,
+        0
+      ],
+      "to": [
+        5.5,
+        9,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bank",
+          "uv": [
+            10.5,
+            0.0,
+            12.0,
+            10.0
+          ]
+        },
+        "east": {
+          "texture": "#bank",
+          "uv": [
+            0.0,
+            7.0,
+            10.0,
+            8.5
+          ]
+        },
+        "north": {
+          "texture": "#bank",
+          "uv": [
+            10.5,
+            7.0,
+            12.0,
+            8.5
+          ]
+        },
+        "south": {
+          "texture": "#bank"
+        },
+        "up": {
+          "texture": "#bank"
+        },
+        "west": {
+          "texture": "#bank"
+        }
+      },
+      "from": [
+        10.5,
+        7.5,
+        0
+      ],
+      "to": [
+        12,
+        9,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#turf",
+          "uv": [
+            1.0,
+            2.0,
+            15.0,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#turf",
+          "uv": [
+            2.0,
+            1.0,
+            15.0,
+            2.0
+          ]
+        },
+        "north": {
+          "texture": "#turf"
+        },
+        "south": {
+          "texture": "#turf"
+        },
+        "up": {
+          "texture": "#turf"
+        },
+        "west": {
+          "texture": "#turf"
+        }
+      },
+      "from": [
+        1,
+        14,
+        2
+      ],
+      "to": [
+        15,
+        15,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#turf",
+          "uv": [
+            3.0,
+            4.0,
+            13.0,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#turf",
+          "uv": [
+            4.0,
+            0.0,
+            13.0,
+            1.0
+          ]
+        },
+        "north": {
+          "texture": "#turf"
+        },
+        "south": {
+          "texture": "#turf"
+        },
+        "up": {
+          "texture": "#turf"
+        },
+        "west": {
+          "texture": "#turf"
+        }
+      },
+      "from": [
+        3,
+        15,
+        4
+      ],
+      "to": [
+        13,
+        16,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#hole",
+          "uv": [
+            4.0,
+            10.0,
+            12.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#hole",
+          "uv": [
+            10.0,
+            7.0,
+            16.0,
+            15.0
+          ]
+        },
+        "north": {
+          "texture": "#hole"
+        },
+        "south": {
+          "texture": "#hole"
+        },
+        "up": {
+          "texture": "#hole"
+        },
+        "west": {
+          "texture": "#hole"
+        }
+      },
+      "from": [
+        4,
+        1,
+        10
+      ],
+      "to": [
+        12,
+        9,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#hole",
+          "uv": [
+            4.0,
+            3.0,
+            4.1,
+            10.0
+          ]
+        },
+        "east": {
+          "texture": "#hole",
+          "uv": [
+            3.0,
+            7.0,
+            10.0,
+            15.0
+          ]
+        },
+        "north": {
+          "texture": "#hole",
+          "uv": [
+            4.0,
+            7.0,
+            4.1,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#hole"
+        },
+        "up": {
+          "texture": "#hole"
+        },
+        "west": {
+          "texture": "#hole"
+        }
+      },
+      "from": [
+        4,
+        1,
+        3
+      ],
+      "to": [
+        4.1,
+        9,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#hole",
+          "uv": [
+            11.9,
+            3.0,
+            12.0,
+            10.0
+          ]
+        },
+        "east": {
+          "texture": "#hole",
+          "uv": [
+            3.0,
+            7.0,
+            10.0,
+            15.0
+          ]
+        },
+        "north": {
+          "texture": "#hole",
+          "uv": [
+            11.9,
+            7.0,
+            12.0,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#hole"
+        },
+        "up": {
+          "texture": "#hole"
+        },
+        "west": {
+          "texture": "#hole"
+        }
+      },
+      "from": [
+        11.9,
+        1,
+        3
+      ],
+      "to": [
+        12,
+        9,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#hole",
+          "uv": [
+            4.0,
+            3.0,
+            12.0,
+            10.0
+          ]
+        },
+        "east": {
+          "texture": "#hole",
+          "uv": [
+            3.0,
+            7.0,
+            10.0,
+            7.1000004
+          ]
+        },
+        "north": {
+          "texture": "#hole"
+        },
+        "south": {
+          "texture": "#hole"
+        },
+        "up": {
+          "texture": "#hole"
+        },
+        "west": {
+          "texture": "#hole"
+        }
+      },
+      "from": [
+        4,
+        8.9,
+        3
+      ],
+      "to": [
+        12,
+        9,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#nest",
+          "uv": [
+            5.0,
+            4.0,
+            11.0,
+            10.0
+          ]
+        },
+        "east": {
+          "texture": "#nest",
+          "uv": [
+            4.0,
+            14.0,
+            10.0,
+            15.0
+          ]
+        },
+        "north": {
+          "texture": "#nest"
+        },
+        "south": {
+          "texture": "#nest"
+        },
+        "up": {
+          "texture": "#nest"
+        },
+        "west": {
+          "texture": "#nest"
+        }
+      },
+      "from": [
+        5,
+        1,
+        4
+      ],
+      "to": [
+        11,
+        2,
+        10
+      ]
+    }
+  ],
+  "textures": {
+    "bank": "reikosfarming:block/puffin_burrow_bank",
+    "egg": "reikosfarming:block/puffin_burrow_egg",
+    "hole": "reikosfarming:block/puffin_burrow_hole",
+    "nest": "reikosfarming:block/puffin_burrow_nest",
+    "particle": "reikosfarming:block/puffin_burrow_bank",
+    "turf": "reikosfarming:block/puffin_burrow_turf"
+  }
+}

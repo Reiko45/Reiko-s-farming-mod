@@ -1621,6 +1621,152 @@
       "reikosfarming:entity/bobcat/death"
     ]
   },
+  "entity.whale.song": {
+    "subtitle": "subtitles.reikosfarming.entity.whale.song",
+    "sounds": [
+      "reikosfarming:entity/whale/song1",
+      "reikosfarming:entity/whale/song2",
+      "reikosfarming:entity/whale/song3"
+    ]
+  },
+  "entity.whale.clicks": {
+    "subtitle": "subtitles.reikosfarming.entity.whale.clicks",
+    "sounds": [
+      "reikosfarming:entity/whale/clicks1",
+      "reikosfarming:entity/whale/clicks2"
+    ]
+  },
+  "entity.whale.orca_call": {
+    "subtitle": "subtitles.reikosfarming.entity.whale.orca_call",
+    "sounds": [
+      "reikosfarming:entity/whale/orca_call1",
+      "reikosfarming:entity/whale/orca_call2",
+      "reikosfarming:entity/whale/orca_call3"
+    ]
+  },
+  "entity.whale.blow": {
+    "subtitle": "subtitles.reikosfarming.entity.whale.blow",
+    "sounds": [
+      "reikosfarming:entity/whale/blow1",
+      "reikosfarming:entity/whale/blow2"
+    ]
+  },
+  "entity.whale.breach": {
+    "subtitle": "subtitles.reikosfarming.entity.whale.breach",
+    "sounds": [
+      "reikosfarming:entity/whale/breach1",
+      "reikosfarming:entity/whale/breach2"
+    ]
+  },
+  "entity.whale.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.whale.hurt",
+    "sounds": [
+      "reikosfarming:entity/whale/hurt1",
+      "reikosfarming:entity/whale/hurt2"
+    ]
+  },
+  "entity.whale.gulp": {
+    "subtitle": "subtitles.reikosfarming.entity.whale.gulp",
+    "sounds": [
+      "reikosfarming:entity/whale/gulp1",
+      "reikosfarming:entity/whale/gulp2"
+    ]
+  },
+  "entity.shark.bite": {
+    "subtitle": "subtitles.reikosfarming.entity.shark.bite",
+    "sounds": [
+      "reikosfarming:entity/shark/bite1",
+      "reikosfarming:entity/shark/bite2"
+    ]
+  },
+  "item.perfume.spritz": {
+    "subtitle": "subtitles.reikosfarming.item.perfume.spritz",
+    "sounds": [
+      "reikosfarming:item/perfume/spritz1",
+      "reikosfarming:item/perfume/spritz2"
+    ]
+  },
+  "entity.seagull.call": {
+    "subtitle": "subtitles.reikosfarming.entity.seagull.call",
+    "sounds": [
+      "reikosfarming:entity/seagull/call1",
+      "reikosfarming:entity/seagull/call2",
+      "reikosfarming:entity/seagull/call3"
+    ]
+  },
+  "entity.seagull.laugh": {
+    "subtitle": "subtitles.reikosfarming.entity.seagull.laugh",
+    "sounds": [
+      "reikosfarming:entity/seagull/laugh1",
+      "reikosfarming:entity/seagull/laugh2",
+      "reikosfarming:entity/seagull/laugh3"
+    ]
+  },
+  "entity.seagull.shell_crack": {
+    "subtitle": "subtitles.reikosfarming.entity.seagull.shell_crack",
+    "sounds": [
+      "reikosfarming:entity/seagull/shell_crack1",
+      "reikosfarming:entity/seagull/shell_crack2"
+    ]
+  },
+  "entity.pelican.grunt": {
+    "subtitle": "subtitles.reikosfarming.entity.pelican.grunt",
+    "sounds": [
+      "reikosfarming:entity/pelican/grunt1",
+      "reikosfarming:entity/pelican/grunt2"
+    ]
+  },
+  "entity.pelican.scoop": {
+    "subtitle": "subtitles.reikosfarming.entity.pelican.scoop",
+    "sounds": [
+      "reikosfarming:entity/pelican/scoop1",
+      "reikosfarming:entity/pelican/scoop2"
+    ]
+  },
+  "entity.puffin.growl": {
+    "subtitle": "subtitles.reikosfarming.entity.puffin.growl",
+    "sounds": [
+      "reikosfarming:entity/puffin/growl1",
+      "reikosfarming:entity/puffin/growl2",
+      "reikosfarming:entity/puffin/growl3"
+    ]
+  },
+  "entity.puffin.bill_clack": {
+    "subtitle": "subtitles.reikosfarming.entity.puffin.bill_clack",
+    "sounds": [
+      "reikosfarming:entity/puffin/bill_clack1",
+      "reikosfarming:entity/puffin/bill_clack2"
+    ]
+  },
+  "entity.flamingo.honk": {
+    "subtitle": "subtitles.reikosfarming.entity.flamingo.honk",
+    "sounds": [
+      "reikosfarming:entity/flamingo/honk1",
+      "reikosfarming:entity/flamingo/honk2",
+      "reikosfarming:entity/flamingo/honk3"
+    ]
+  },
+  "entity.flamingo.dabble": {
+    "subtitle": "subtitles.reikosfarming.entity.flamingo.dabble",
+    "sounds": [
+      "reikosfarming:entity/flamingo/dabble1",
+      "reikosfarming:entity/flamingo/dabble2"
+    ]
+  },
+  "entity.shorebird.chick": {
+    "subtitle": "subtitles.reikosfarming.entity.shorebird.chick",
+    "sounds": [
+      "reikosfarming:entity/shorebird/chick1",
+      "reikosfarming:entity/shorebird/chick2"
+    ]
+  },
+  "entity.shorebird.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.shorebird.hurt",
+    "sounds": [
+      "reikosfarming:entity/shorebird/hurt1",
+      "reikosfarming:entity/shorebird/hurt2"
+    ]
+  },
   "entity.elephant.rumble": {
     "subtitle": "subtitles.reikosfarming.entity.elephant.rumble",
     "sounds": [

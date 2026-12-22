@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_seahorses",
+  "spawners": {
+    "type": "reikosfarming:seahorse",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 5
+  }
+}

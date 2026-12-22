@@ -451,6 +451,12 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.kingfisher.Kingfishers.PERCH.get());
         dropSelf(io.github.reiko45.reikosfarming.seal.Seals.RAFT.get());
         dropSelf(io.github.reiko45.reikosfarming.penguin.Penguins.NEST_BOX.get());
+        // So do the Seahorse Hotel, Hawk Kite, Dock Piling, Puffin Burrow and Lawn Flamingo.
+        dropSelf(io.github.reiko45.reikosfarming.sealife.SeaLife.HOTEL.get());
+        dropSelf(io.github.reiko45.reikosfarming.shorebird.Shorebirds.KITE.get());
+        dropSelf(io.github.reiko45.reikosfarming.shorebird.Shorebirds.PILING.get());
+        dropSelf(io.github.reiko45.reikosfarming.shorebird.Shorebirds.BURROW.get());
+        dropSelf(io.github.reiko45.reikosfarming.shorebird.Shorebirds.LAWN_FLAMINGO.get());
         var lodge = io.github.reiko45.reikosfarming.beaver.Beavers.LODGE.get();
         add(lodge, createSinglePropConditionTable(lodge, io.github.reiko45.reikosfarming.beaver.BeaverLodgeBlock.HALF,
                 net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));

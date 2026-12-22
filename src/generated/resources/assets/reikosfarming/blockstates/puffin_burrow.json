@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "egg=false,facing=east": {
+      "model": "reikosfarming:block/puffin_burrow",
+      "y": 90
+    },
+    "egg=false,facing=north": {
+      "model": "reikosfarming:block/puffin_burrow"
+    },
+    "egg=false,facing=south": {
+      "model": "reikosfarming:block/puffin_burrow",
+      "y": 180
+    },
+    "egg=false,facing=west": {
+      "model": "reikosfarming:block/puffin_burrow",
+      "y": 270
+    },
+    "egg=true,facing=east": {
+      "model": "reikosfarming:block/puffin_burrow_egg",
+      "y": 90
+    },
+    "egg=true,facing=north": {
+      "model": "reikosfarming:block/puffin_burrow_egg"
+    },
+    "egg=true,facing=south": {
+      "model": "reikosfarming:block/puffin_burrow_egg",
+      "y": 180
+    },
+    "egg=true,facing=west": {
+      "model": "reikosfarming:block/puffin_burrow_egg",
+      "y": 270
+    }
+  }
+}
