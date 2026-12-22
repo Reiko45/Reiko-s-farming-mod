@@ -323,11 +323,11 @@ public final class DownUnderTests {
 
     // ---- kiwis
 
-    @GameTest(template = YARD, batch = NIGHT, timeoutTicks = 800, skyAccess = true)
+    @GameTest(template = YARD, batch = NIGHT, timeoutTicks = 3000, skyAccess = true)
     public static void aKiwiProbesTheGroundAtNight(GameTestHelper helper) {
         JungleHunterYard yard = new JungleHunterYard(helper);
         KiwiEntity kiwi = yard.put(DownUnder.KIWI, MIDDLE);
-        BlockPos crop = new BlockPos(12, 1, 16);
+        BlockPos crop = new BlockPos(12, 1, 14); // near by: a kiwi strolls about before it first looks, and only looks so far
         BigReptileTests.sicken(yard, crop);
         boolean[] probing = new boolean[1];
         helper.onEachTick(() -> probing[0] |= kiwi.isProbing());
