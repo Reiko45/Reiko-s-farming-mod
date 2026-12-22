@@ -270,6 +270,10 @@ public final class ModDataMapProvider extends DataMapProvider {
                         new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.ratite.Ratites.EMU.get()), false)
                 .add(io.github.reiko45.reikosfarming.ratite.Rheas.RHEA_EGG.getId(),
                         new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.ratite.Rheas.RHEA.get()), false)
+                .add(io.github.reiko45.reikosfarming.downunder.DownUnder.CASSOWARY_EGG.getId(),
+                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.downunder.DownUnder.CASSOWARY.get()), false)
+                .add(io.github.reiko45.reikosfarming.downunder.DownUnder.KIWI_EGG.getId(),
+                        new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.downunder.DownUnder.KIWI.get()), false)
                 .add(io.github.reiko45.reikosfarming.guinea.GuineaFowl.GUINEA_EGG.getId(),
                         new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.guinea.GuineaFowl.ENTITY.get()), false)
                 .add(io.github.reiko45.reikosfarming.pigeon.Pigeons.PIGEON_EGG.getId(),
@@ -504,6 +508,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         // Hams and sausages from the curing cellar: a whole prosciutto, two days in the making, fetches the most.
         CuringData.marketValues(item);
         AustralianBugData.marketValues(item);
+        BigReptileDownUnderData.marketValues(item);
         ArcticReefData.marketValues(item);
         RainforestData.market(item);
         // Sheep's milk cheeses: Pecorino Wheels, Fresh Feta and Roquefort.

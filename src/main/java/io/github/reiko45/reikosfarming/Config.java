@@ -2673,17 +2673,17 @@ public final class Config {
             .defineInRange("pondAlgaeChokeShare", 0.5, 0.05, 1.0);
 
     public static final ModConfigSpec.IntValue RHEA_CLUTCH_SIZE = BUILDER
-            .comment("How many eggs a rhea cock sits on at most. Hens near a cock with room give him their eggs to brood, rather than",
+            .comment("How many eggs a rhea cock (or a cassowary) sits on at most. Hens near a cock with room give him their eggs to brood, rather than",
                     "lay them in a Nesting Box or on the ground.")
             .defineInRange("rheaClutchSize", 8, 1, 32);
 
     public static final ModConfigSpec.IntValue RHEA_BROOD_TIME = BUILDER
-            .comment("Ticks a rhea cock sits on his clutch before the eggs all hatch round him, from the first egg he's given. 24000 is",
+            .comment("Ticks a rhea cock (or a cassowary) sits on his clutch before the eggs all hatch round him, from the first egg he's given. 24000 is",
                     "a day.")
             .defineInRange("rheaBroodTime", 12000, 20, 240000);
 
     public static final ModConfigSpec.BooleanValue RHEA_GUARDS_NEST = BUILDER
-            .comment("Whether a rhea cock on his eggs hisses and pecks at players who come within a couple of blocks of him, or take an",
+            .comment("Whether a rhea cock (or a cassowary) on his eggs hisses and pecks at players who come within a couple of blocks of him, or take an",
                     "egg from under him.")
             .define("rheaGuardsNest", true);
 
@@ -3646,6 +3646,80 @@ public final class Config {
             .comment("How near a monster comes to a Cricket Cage before the cricket goes quiet and the cage gives a redstone signal, in",
                     "blocks.")
             .defineInRange("cricketCageRadius", 8, 1, 24);
+
+    public static final ModConfigSpec.IntValue REPTILE_EGG_TIME = BUILDER
+            .comment("How long a python's, iguana's, chameleon's or Komodo dragon's eggs have to be kept warm before they hatch, in ticks",
+                    "(24000 is a day). In the cold they wait.")
+            .defineInRange("reptileEggTime", 12000, 100, 480000);
+
+    public static final ModConfigSpec.BooleanValue BIG_REPTILES_HUNT = BUILDER
+            .comment("Whether wild pythons and Komodo dragons hunt other animals. Ones that are used to people never do, but for mice.")
+            .define("bigReptilesHunt", true);
+
+    public static final ModConfigSpec.DoubleValue PYTHON_SHED_CHANCE = BUILDER
+            .comment("The chance a python sheds its skin once it has digested a meal.")
+            .defineInRange("pythonShedChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue IGUANAS_STIFFEN = BUILDER
+            .comment("Whether iguanas that get cold through and through go stiff, till they're somewhere warm.")
+            .define("iguanasStiffen", true);
+
+    public static final ModConfigSpec.DoubleValue IGUANA_SALT_CHANCE = BUILDER
+            .comment("The chance a marine iguana sneezes out a pinch of salt after a dive for seaweed.")
+            .defineInRange("iguanaSaltChance", 0.6, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue CHAMELEON_RADIUS = BUILDER
+            .comment("How far a chameleon looks for pests on the crops round it, in blocks.")
+            .defineInRange("chameleonRadius", 10, 1, 24);
+
+    public static final ModConfigSpec.IntValue CHAMELEON_APPETITE = BUILDER
+            .comment("How many crops a chameleon clears of pests in a day.")
+            .defineInRange("chameleonAppetite", 8, 0, 64);
+
+    public static final ModConfigSpec.BooleanValue KOMODO_DRAGONS_BITE = BUILDER
+            .comment("Whether wild Komodo dragons bite people who stay too close once they've been warned.")
+            .define("komodoDragonsBite", true);
+
+    public static final ModConfigSpec.IntValue KOMODO_TRUST_MEALS = BUILDER
+            .comment("How many meals of meat, one each time it's hungry, it takes to win a Komodo dragon over.")
+            .defineInRange("komodoTrustMeals", 3, 1, 20);
+
+    public static final ModConfigSpec.IntValue DEVIL_SCREAM_RADIUS = BUILDER
+            .comment("How near a fox, a coyote or the like can come to a Tasmanian devil before it screams, and they run, in blocks. 0",
+                    "for not at all.")
+            .defineInRange("tasmanianDevilScreamRadius", 10, 0, 32);
+
+    public static final ModConfigSpec.IntValue DEVIL_BONE_MEAL = BUILDER
+            .comment("How much Bone Meal a Tasmanian devil makes of a bone.")
+            .defineInRange("tasmanianDevilBoneMeal", 5, 0, 16);
+
+    public static final ModConfigSpec.IntValue ECHIDNA_RADIUS = BUILDER
+            .comment("How far an echidna looks for pests on the crops round it, in blocks. 0 and it doesn't bother with them.")
+            .defineInRange("echidnaRadius", 10, 0, 24);
+
+    public static final ModConfigSpec.DoubleValue ECHIDNA_TILL_CHANCE = BUILDER
+            .comment("The chance the farmland an echidna has dug in is made rich, as Vermicompost makes it.")
+            .defineInRange("echidnaTillChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue CASSOWARIES_KICK = BUILDER
+            .comment("Whether cassowaries kick people who stay too close once they've been warned.")
+            .define("cassowariesKick", true);
+
+    public static final ModConfigSpec.DoubleValue CASSOWARY_SEED_CHANCE = BUILDER
+            .comment("The chance a sapling comes up from the fruit a cassowary has been fed.")
+            .defineInRange("cassowarySeedChance", 0.6, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue KIWI_WORM_CHANCE = BUILDER
+            .comment("The chance a kiwi probing the ground turns up an Earthworm it has no room for.")
+            .defineInRange("kiwiWormChance", 0.12, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue KIWI_EGG_TIME = BUILDER
+            .comment("How long a kiwi sits on his egg before it hatches, in ticks (24000 is a day).")
+            .defineInRange("kiwiEggTime", 12000, 100, 480000);
+
+    public static final ModConfigSpec.IntValue DINGO_WATCH_RADIUS = BUILDER
+            .comment("How far round its home a dingo that was raised by hand keeps watch, in blocks. 0 and it doesn't.")
+            .defineInRange("dingoWatchRadius", 24, 0, 48);
 
     public static final ModConfigSpec.BooleanValue ARCTIC_ANIMALS_BREAK_ICE = BUILDER
             .comment("Whether narwhals, belugas and walruses break holes in thin ice to breathe, and a narwhal that trusts you breaks it",

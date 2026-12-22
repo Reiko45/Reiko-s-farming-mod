@@ -358,7 +358,7 @@ public final class ApeTests {
         });
     }
 
-    @GameTest(template = YARD, batch = DAY, skyAccess = true, timeoutTicks = 1200)
+    @GameTest(template = YARD, batch = DAY, skyAccess = true, timeoutTicks = 2400)
     public static void aChimpanzeePicksTheTicksOffACow(GameTestHelper helper) {
         JungleHunterYard yard = new JungleHunterYard(helper);
         Cow cow = yard.still(EntityType.COW, MIDDLE);

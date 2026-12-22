@@ -9,6 +9,9 @@
     "reikosfarming:brown_egg": {
       "entity": "minecraft:chicken"
     },
+    "reikosfarming:cassowary_egg": {
+      "entity": "reikosfarming:cassowary"
+    },
     "reikosfarming:duck_egg": {
       "entity": "reikosfarming:duck"
     },
@@ -20,6 +23,9 @@
     },
     "reikosfarming:guinea_egg": {
       "entity": "reikosfarming:guinea_fowl"
+    },
+    "reikosfarming:kiwi_egg": {
+      "entity": "reikosfarming:kiwi"
     },
     "reikosfarming:ostrich_egg": {
       "entity": "reikosfarming:ostrich"

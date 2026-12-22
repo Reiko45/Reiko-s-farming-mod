@@ -267,6 +267,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         WildBirdData.recipes(output);
         JungleHunterData.recipes(output);
         AustralianBugData.recipes(output);
+        BigReptileDownUnderData.recipes(output);
         ArcticReefData.recipes(output);
         RainforestData.recipes(output);
         HerdData.recipes(output);

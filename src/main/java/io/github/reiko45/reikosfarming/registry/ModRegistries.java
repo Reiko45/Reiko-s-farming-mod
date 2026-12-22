@@ -1356,12 +1356,17 @@ public final class ModRegistries {
         australianEggs.addAll(io.github.reiko45.reikosfarming.koala.Koalas.SPAWN_EGGS);
         australianEggs.addAll(io.github.reiko45.reikosfarming.wombat.Wombats.SPAWN_EGGS);
         australianEggs.addAll(io.github.reiko45.reikosfarming.platypus.Platypuses.SPAWN_EGGS);
+        // Then the devil's, echidna's, cassowary's, kiwi's and dingo's, and the big reptiles'.
+        australianEggs.addAll(io.github.reiko45.reikosfarming.downunder.DownUnder.SPAWN_EGGS);
+        australianEggs.addAll(io.github.reiko45.reikosfarming.bigreptile.BigReptiles.SPAWN_EGGS);
         var reptileEggs = io.github.reiko45.reikosfarming.reptile.Reptiles.SPAWN_EGGS;
         items.addAll(items.indexOf(reptileEggs.get(reptileEggs.size() - 1)) + 1, australianEggs);
         var australianGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.kangaroo.Kangaroos.ITEMS);
         australianGoods.addAll(io.github.reiko45.reikosfarming.wombat.Wombats.ITEMS);
         australianGoods.addAll(io.github.reiko45.reikosfarming.platypus.Platypuses.ITEMS);
+        australianGoods.addAll(io.github.reiko45.reikosfarming.downunder.DownUnder.ITEMS);
         australianGoods.addAll(io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.ITEMS);
+        australianGoods.addAll(io.github.reiko45.reikosfarming.bigreptile.BigReptiles.ITEMS);
         var reptileGoods = io.github.reiko45.reikosfarming.reptile.Reptiles.ITEMS;
         items.addAll(items.indexOf(reptileGoods.get(reptileGoods.size() - 1)) + 1, australianGoods);
         // The ladybugs, dragonflies, praying mantises and crickets a Bug Net catches right after the butterflies, fireflies and
@@ -1649,6 +1654,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.wombat.Wombats.register(modEventBus);
         io.github.reiko45.reikosfarming.platypus.Platypuses.register(modEventBus);
         io.github.reiko45.reikosfarming.gardenbug.GardenBugs.register(modEventBus);
+        io.github.reiko45.reikosfarming.bigreptile.BigReptiles.register(modEventBus);
+        io.github.reiko45.reikosfarming.downunder.DownUnder.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

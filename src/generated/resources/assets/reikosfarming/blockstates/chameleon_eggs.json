@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "reikosfarming:block/chameleon_eggs"
+      },
+      {
+        "model": "reikosfarming:block/chameleon_eggs",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/chameleon_eggs",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/chameleon_eggs",
+        "y": 270
+      }
+    ]
+  }
+}

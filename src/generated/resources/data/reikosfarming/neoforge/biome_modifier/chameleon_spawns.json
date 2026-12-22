@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_chameleons",
+  "spawners": {
+    "type": "reikosfarming:chameleon",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 7
+  }
+}

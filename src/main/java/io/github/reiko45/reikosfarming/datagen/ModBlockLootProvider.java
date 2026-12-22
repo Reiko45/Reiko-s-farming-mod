@@ -445,6 +445,14 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                         .add(applyExplosionCondition(eucalyptusLeaves, LootItem.lootTableItem(io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.SPRIG.get()))
                                 .when(BonusLevelTableCondition.bonusLevelFlatChance(registries.lookupOrThrow(Registries.ENCHANTMENT)
                                         .getOrThrow(Enchantments.FORTUNE), 0.12F, 0.15F, 0.18F, 0.25F)))));
+        dropSelf(io.github.reiko45.reikosfarming.bigreptile.BigReptiles.HEAT_LAMP.get());
+        // Big reptiles' eggs are dug up with care, and keep how far along they are.
+        io.github.reiko45.reikosfarming.bigreptile.BigReptiles.EGGS.forEach(eggs -> add(eggs.get(), LootTable.lootTable().withPool(applyExplosionCondition(eggs.get(), LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(eggs.get())
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(io.github.reiko45.reikosfarming.bigreptile.BigReptiles.CLUTCH.get())
+                                .include(io.github.reiko45.reikosfarming.bigreptile.BigReptiles.CLUTCH_WARMED.get())))))));
         dropSelf(io.github.reiko45.reikosfarming.wombat.Wombats.BURROW.get());
         dropSelf(io.github.reiko45.reikosfarming.platypus.Platypuses.BURROW.get());
         dropSelf(io.github.reiko45.reikosfarming.gardenbug.GardenBugs.BUG_HOTEL.get());

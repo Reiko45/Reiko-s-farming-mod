@@ -2539,6 +2539,229 @@
       "reikosfarming:entity/garden_bug/wings2"
     ]
   },
+  "entity.python.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.python.hiss",
+    "sounds": [
+      "reikosfarming:entity/python/hiss1",
+      "reikosfarming:entity/python/hiss2"
+    ]
+  },
+  "entity.python.squeeze": {
+    "subtitle": "subtitles.reikosfarming.entity.python.squeeze",
+    "sounds": [
+      "reikosfarming:entity/python/squeeze1",
+      "reikosfarming:entity/python/squeeze2"
+    ]
+  },
+  "entity.python.swallow": {
+    "subtitle": "subtitles.reikosfarming.entity.python.swallow",
+    "sounds": [
+      "reikosfarming:entity/python/swallow1"
+    ]
+  },
+  "entity.python.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.python.hurt",
+    "sounds": [
+      "reikosfarming:entity/python/hurt1",
+      "reikosfarming:entity/python/hurt2"
+    ]
+  },
+  "entity.iguana.huff": {
+    "subtitle": "subtitles.reikosfarming.entity.iguana.huff",
+    "sounds": [
+      "reikosfarming:entity/iguana/huff1",
+      "reikosfarming:entity/iguana/huff2"
+    ]
+  },
+  "entity.iguana.sneeze": {
+    "subtitle": "subtitles.reikosfarming.entity.iguana.sneeze",
+    "sounds": [
+      "reikosfarming:entity/iguana/sneeze1",
+      "reikosfarming:entity/iguana/sneeze2"
+    ]
+  },
+  "entity.iguana.whip": {
+    "subtitle": "subtitles.reikosfarming.entity.iguana.whip",
+    "sounds": [
+      "reikosfarming:entity/iguana/whip1",
+      "reikosfarming:entity/iguana/whip2"
+    ]
+  },
+  "entity.iguana.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.iguana.hurt",
+    "sounds": [
+      "reikosfarming:entity/iguana/hurt1",
+      "reikosfarming:entity/iguana/hurt2"
+    ]
+  },
+  "entity.chameleon.tongue": {
+    "subtitle": "subtitles.reikosfarming.entity.chameleon.tongue",
+    "sounds": [
+      "reikosfarming:entity/chameleon/tongue1",
+      "reikosfarming:entity/chameleon/tongue2"
+    ]
+  },
+  "entity.chameleon.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.chameleon.hiss",
+    "sounds": [
+      "reikosfarming:entity/chameleon/hiss1",
+      "reikosfarming:entity/chameleon/hiss2"
+    ]
+  },
+  "entity.komodo_dragon.breath": {
+    "subtitle": "subtitles.reikosfarming.entity.komodo_dragon.breath",
+    "sounds": [
+      "reikosfarming:entity/komodo_dragon/breath1",
+      "reikosfarming:entity/komodo_dragon/breath2"
+    ]
+  },
+  "entity.komodo_dragon.warn": {
+    "subtitle": "subtitles.reikosfarming.entity.komodo_dragon.warn",
+    "sounds": [
+      "reikosfarming:entity/komodo_dragon/warn1",
+      "reikosfarming:entity/komodo_dragon/warn2"
+    ]
+  },
+  "entity.komodo_dragon.bite": {
+    "subtitle": "subtitles.reikosfarming.entity.komodo_dragon.bite",
+    "sounds": [
+      "reikosfarming:entity/komodo_dragon/bite1",
+      "reikosfarming:entity/komodo_dragon/bite2"
+    ]
+  },
+  "entity.komodo_dragon.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.komodo_dragon.hurt",
+    "sounds": [
+      "reikosfarming:entity/komodo_dragon/hurt1",
+      "reikosfarming:entity/komodo_dragon/hurt2"
+    ]
+  },
+  "entity.tasmanian_devil.grumble": {
+    "subtitle": "subtitles.reikosfarming.entity.tasmanian_devil.grumble",
+    "sounds": [
+      "reikosfarming:entity/tasmanian_devil/grumble1",
+      "reikosfarming:entity/tasmanian_devil/grumble2",
+      "reikosfarming:entity/tasmanian_devil/grumble3"
+    ]
+  },
+  "entity.tasmanian_devil.scream": {
+    "subtitle": "subtitles.reikosfarming.entity.tasmanian_devil.scream",
+    "sounds": [
+      "reikosfarming:entity/tasmanian_devil/scream1",
+      "reikosfarming:entity/tasmanian_devil/scream2"
+    ]
+  },
+  "entity.tasmanian_devil.crunch": {
+    "subtitle": "subtitles.reikosfarming.entity.tasmanian_devil.crunch",
+    "sounds": [
+      "reikosfarming:entity/tasmanian_devil/crunch1",
+      "reikosfarming:entity/tasmanian_devil/crunch2"
+    ]
+  },
+  "entity.tasmanian_devil.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.tasmanian_devil.hurt",
+    "sounds": [
+      "reikosfarming:entity/tasmanian_devil/hurt1",
+      "reikosfarming:entity/tasmanian_devil/hurt2"
+    ]
+  },
+  "entity.echidna.snuffle": {
+    "subtitle": "subtitles.reikosfarming.entity.echidna.snuffle",
+    "sounds": [
+      "reikosfarming:entity/echidna/snuffle1",
+      "reikosfarming:entity/echidna/snuffle2"
+    ]
+  },
+  "entity.echidna.dig": {
+    "subtitle": "subtitles.reikosfarming.entity.echidna.dig",
+    "sounds": [
+      "reikosfarming:entity/echidna/dig1",
+      "reikosfarming:entity/echidna/dig2"
+    ]
+  },
+  "entity.echidna.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.echidna.hurt",
+    "sounds": [
+      "reikosfarming:entity/echidna/hurt1",
+      "reikosfarming:entity/echidna/hurt2"
+    ]
+  },
+  "entity.cassowary.boom": {
+    "subtitle": "subtitles.reikosfarming.entity.cassowary.boom",
+    "sounds": [
+      "reikosfarming:entity/cassowary/boom1",
+      "reikosfarming:entity/cassowary/boom2"
+    ]
+  },
+  "entity.cassowary.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.cassowary.hiss",
+    "sounds": [
+      "reikosfarming:entity/cassowary/hiss1"
+    ]
+  },
+  "entity.cassowary.kick": {
+    "subtitle": "subtitles.reikosfarming.entity.cassowary.kick",
+    "sounds": [
+      "reikosfarming:entity/cassowary/kick1"
+    ]
+  },
+  "entity.cassowary.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.cassowary.hurt",
+    "sounds": [
+      "reikosfarming:entity/cassowary/hurt1",
+      "reikosfarming:entity/cassowary/hurt2"
+    ]
+  },
+  "entity.kiwi.call": {
+    "subtitle": "subtitles.reikosfarming.entity.kiwi.call",
+    "sounds": [
+      "reikosfarming:entity/kiwi/call1",
+      "reikosfarming:entity/kiwi/call2"
+    ]
+  },
+  "entity.kiwi.snuffle": {
+    "subtitle": "subtitles.reikosfarming.entity.kiwi.snuffle",
+    "sounds": [
+      "reikosfarming:entity/kiwi/snuffle1",
+      "reikosfarming:entity/kiwi/snuffle2"
+    ]
+  },
+  "entity.kiwi.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.kiwi.hurt",
+    "sounds": [
+      "reikosfarming:entity/kiwi/hurt1",
+      "reikosfarming:entity/kiwi/hurt2"
+    ]
+  },
+  "entity.dingo.howl": {
+    "subtitle": "subtitles.reikosfarming.entity.dingo.howl",
+    "sounds": [
+      "reikosfarming:entity/dingo/howl1",
+      "reikosfarming:entity/dingo/howl2",
+      "reikosfarming:entity/dingo/howl3"
+    ]
+  },
+  "entity.dingo.whine": {
+    "subtitle": "subtitles.reikosfarming.entity.dingo.whine",
+    "sounds": [
+      "reikosfarming:entity/dingo/whine1",
+      "reikosfarming:entity/dingo/whine2"
+    ]
+  },
+  "entity.dingo.growl": {
+    "subtitle": "subtitles.reikosfarming.entity.dingo.growl",
+    "sounds": [
+      "reikosfarming:entity/dingo/growl1",
+      "reikosfarming:entity/dingo/growl2"
+    ]
+  },
+  "entity.dingo.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.dingo.hurt",
+    "sounds": [
+      "reikosfarming:entity/dingo/hurt1",
+      "reikosfarming:entity/dingo/hurt2"
+    ]
+  },
   "entity.walrus.bellow": {
     "subtitle": "subtitles.reikosfarming.entity.walrus.bellow",
     "sounds": [

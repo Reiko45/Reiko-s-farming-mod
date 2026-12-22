@@ -109,6 +109,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         WildBirdData.entities(this::tag);
         JungleHunterData.entities(this::tag);
         AustralianBugData.entities(this::tag);
+        BigReptileDownUnderData.entities(this::tag);
         ArcticReefData.entities(this::tag);
         RainforestData.entities(this::tag);
         HerdingDogData.entities(this::tag);

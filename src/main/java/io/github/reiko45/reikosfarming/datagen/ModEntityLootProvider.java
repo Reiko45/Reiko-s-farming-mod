@@ -326,6 +326,29 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         add(io.github.reiko45.reikosfarming.koala.Koalas.ENTITY.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.wombat.Wombats.ENTITY.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.platypus.Platypuses.ENTITY.get(), LootTable.lootTable());
+        // A python leaves its skin, a Komodo dragon a thick one, and a cassowary its plumes; the other big reptiles and the other animals
+        // from down under leave nothing.
+        add(io.github.reiko45.reikosfarming.bigreptile.BigReptiles.PYTHON.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.reptile.Reptiles.SNAKESKIN_ITEM.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        add(io.github.reiko45.reikosfarming.bigreptile.BigReptiles.KOMODO_DRAGON.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.LEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        add(io.github.reiko45.reikosfarming.downunder.DownUnder.CASSOWARY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.downunder.DownUnder.CASSOWARY_PLUME.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        add(io.github.reiko45.reikosfarming.bigreptile.BigReptiles.IGUANA.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.bigreptile.BigReptiles.CHAMELEON.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.downunder.DownUnder.TASMANIAN_DEVIL.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.downunder.DownUnder.ECHIDNA.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.downunder.DownUnder.KIWI.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.downunder.DownUnder.DINGO.get(), LootTable.lootTable());
         // Nor do the wild neighbours: squirrels, beavers and otters are there to watch, not to hunt.
         add(io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), LootTable.lootTable());
         // Chipmunks (but for what's in their cheeks), prairie dogs, lizards and garden snakes neither; a porcupine leaves some quills.
@@ -603,7 +626,12 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.smallhunter.SmallHunters.WOLVERINE.get(),
                 io.github.reiko45.reikosfarming.smallhunter.SmallHunters.RED_PANDA.get(),
                 io.github.reiko45.reikosfarming.kangaroo.Kangaroos.ENTITY.get(), io.github.reiko45.reikosfarming.koala.Koalas.ENTITY.get(),
-                io.github.reiko45.reikosfarming.wombat.Wombats.ENTITY.get(), io.github.reiko45.reikosfarming.platypus.Platypuses.ENTITY.get()));
+                io.github.reiko45.reikosfarming.wombat.Wombats.ENTITY.get(), io.github.reiko45.reikosfarming.platypus.Platypuses.ENTITY.get(),
+                io.github.reiko45.reikosfarming.bigreptile.BigReptiles.PYTHON.get(), io.github.reiko45.reikosfarming.bigreptile.BigReptiles.IGUANA.get(),
+                io.github.reiko45.reikosfarming.bigreptile.BigReptiles.CHAMELEON.get(), io.github.reiko45.reikosfarming.bigreptile.BigReptiles.KOMODO_DRAGON.get(),
+                io.github.reiko45.reikosfarming.downunder.DownUnder.TASMANIAN_DEVIL.get(), io.github.reiko45.reikosfarming.downunder.DownUnder.ECHIDNA.get(),
+                io.github.reiko45.reikosfarming.downunder.DownUnder.CASSOWARY.get(), io.github.reiko45.reikosfarming.downunder.DownUnder.KIWI.get(),
+                io.github.reiko45.reikosfarming.downunder.DownUnder.DINGO.get()));
     }
 
     /** Up to {@code feathers} feathers, and one {@code meat} (cooked, if it died on fire). */
