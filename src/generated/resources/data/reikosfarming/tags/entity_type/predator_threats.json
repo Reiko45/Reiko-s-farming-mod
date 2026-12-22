@@ -8,6 +8,10 @@
     "minecraft:polar_bear",
     "reikosfarming:black_bear",
     "reikosfarming:grizzly_bear",
-    "reikosfarming:alligator"
+    "reikosfarming:alligator",
+    "reikosfarming:lion",
+    "reikosfarming:tiger",
+    "reikosfarming:leopard",
+    "reikosfarming:cougar"
   ]
 }

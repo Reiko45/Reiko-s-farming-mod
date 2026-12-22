@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_zebras",
+  "spawners": {
+    "type": "reikosfarming:zebra",
+    "maxCount": 7,
+    "minCount": 4,
+    "weight": 8
+  }
+}

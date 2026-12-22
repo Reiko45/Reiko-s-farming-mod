@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_lions",
+  "spawners": {
+    "type": "reikosfarming:lion",
+    "maxCount": 5,
+    "minCount": 3,
+    "weight": 2
+  }
+}

@@ -251,6 +251,12 @@ public final class AnimalCare {
         return animal.getData(CARE);
     }
 
+    /** Whether somebody looks after {@code animal}: it was fed, by hand or from a trough, watered or brushed at some time. */
+    public static boolean isLookedAfter(Animal animal) {
+        CareState state = state(animal);
+        return state.lastTreat != CareState.NEVER || state.lastBrushed != CareState.NEVER || state.lastDrink != CareState.NEVER;
+    }
+
     /** Whether {@code animal} is sick right now. False whenever animal care or sickness is turned off. */
     public static boolean isSick(Animal animal) {
         return sicknessEnabled() && isCaredFor(animal) && state(animal).isSick();

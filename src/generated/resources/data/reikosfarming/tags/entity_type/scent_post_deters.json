@@ -1,0 +1,20 @@
+{
+  "values": [
+    "minecraft:rabbit",
+    "minecraft:fox",
+    "reikosfarming:fallow_deer",
+    "reikosfarming:mule_deer",
+    "reikosfarming:pronghorn",
+    "reikosfarming:elk",
+    "reikosfarming:moose",
+    "reikosfarming:wild_boar",
+    "reikosfarming:raccoon",
+    "reikosfarming:skunk",
+    "reikosfarming:opossum",
+    "reikosfarming:badger",
+    "reikosfarming:prairie_dog",
+    "reikosfarming:porcupine",
+    "reikosfarming:coyote",
+    "reikosfarming:bobcat"
+  ]
+}

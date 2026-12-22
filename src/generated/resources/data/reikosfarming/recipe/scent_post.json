@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "reikosfarming:big_cat_dung"
+    },
+    "P": {
+      "tag": "minecraft:wooden_fences"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "SDS",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:scent_post"
+  }
+}
