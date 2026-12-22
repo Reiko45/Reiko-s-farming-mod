@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_canaries",
+  "spawners": {
+    "type": "reikosfarming:canary",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 5
+  }
+}

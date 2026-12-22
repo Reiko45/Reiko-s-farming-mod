@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_dormice",
+  "spawners": {
+    "type": "reikosfarming:dormouse",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 4
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "values": [
+    "reikosfarming:budgie",
+    "reikosfarming:canary",
+    "reikosfarming:nightingale",
+    "reikosfarming:cuckoo",
+    "minecraft:parrot",
+    {
+      "id": "reikosfarming:quail",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:pigeon",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:partridge",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:pheasant",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:peafowl",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:guinea_fowl",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:cockatoo",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:kookaburra",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:hornbill",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:lyrebird",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:bird_of_paradise",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:toucan",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:macaw",
+      "required": false
+    },
+    {
+      "id": "reikosfarming:hummingbird",
+      "required": false
+    }
+  ]
+}

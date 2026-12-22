@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bowl"
+    },
+    "F": {
+      "tag": "minecraft:wooden_fences"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "tag": "reikosfarming:birdseed"
+    }
+  },
+  "pattern": [
+    "SBS",
+    "PPP",
+    " F "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:aviary_feeder"
+  }
+}

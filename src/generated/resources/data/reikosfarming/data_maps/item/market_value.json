@@ -279,6 +279,12 @@
     "reikosfarming:crimson_starfish": {
       "price": 10
     },
+    "reikosfarming:cuckoo_clock": {
+      "price": 40
+    },
+    "reikosfarming:cuckoo_feather": {
+      "price": 4
+    },
     "reikosfarming:curing_rack": {
       "price": 20
     },
@@ -548,6 +554,9 @@
     },
     "reikosfarming:roasted_termites": {
       "price": 7
+    },
+    "reikosfarming:roe_antler": {
+      "price": 6
     },
     "reikosfarming:roquefort_wheel": {
       "price": 320
