@@ -432,6 +432,11 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.squirrel.Squirrels.FEEDER.get());
         dropSelf(io.github.reiko45.reikosfarming.beaver.Beavers.DAM.get());
         dropSelf(io.github.reiko45.reikosfarming.otter.Otters.HOLT.get());
+        // The Heron Decoy, Kingfisher Perch, Seal Raft and Penguin Nest Box drop themselves (the box spills its guano).
+        dropSelf(io.github.reiko45.reikosfarming.heron.Herons.DECOY.get());
+        dropSelf(io.github.reiko45.reikosfarming.kingfisher.Kingfishers.PERCH.get());
+        dropSelf(io.github.reiko45.reikosfarming.seal.Seals.RAFT.get());
+        dropSelf(io.github.reiko45.reikosfarming.penguin.Penguins.NEST_BOX.get());
         var lodge = io.github.reiko45.reikosfarming.beaver.Beavers.LODGE.get();
         add(lodge, createSinglePropConditionTable(lodge, io.github.reiko45.reikosfarming.beaver.BeaverLodgeBlock.HALF,
                 net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));

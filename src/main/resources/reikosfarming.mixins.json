@@ -17,6 +17,7 @@
     "CraftingMenuMixin",
     "EntityMixin",
     "FarmBlockMixin",
+    "FishingHookMixin",
     "GoatMixin",
     "ItemStackMixin",
     "LlamaMixin",

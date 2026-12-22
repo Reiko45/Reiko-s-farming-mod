@@ -1225,6 +1225,15 @@ public final class ModRegistries {
         wildHomes.addAll(io.github.reiko45.reikosfarming.beaver.Beavers.BLOCK_ITEMS);
         wildHomes.addAll(io.github.reiko45.reikosfarming.otter.Otters.BLOCK_ITEMS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.HOUSE_ITEM) + 1, wildHomes);
+        // The heron's, kingfisher's, seal's and penguin's spawn eggs right after the otter's, and the Heron Decoy, Kingfisher Perch,
+        // Seal Raft and Penguin Nest Box right after the Otter Holt: more wild neighbours that live off fish.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.otter.Otters.SPAWN_EGG) + 1, List.of(
+                io.github.reiko45.reikosfarming.heron.Herons.SPAWN_EGG, io.github.reiko45.reikosfarming.kingfisher.Kingfishers.SPAWN_EGG,
+                io.github.reiko45.reikosfarming.seal.Seals.SPAWN_EGG, io.github.reiko45.reikosfarming.penguin.Penguins.SPAWN_EGG));
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.otter.Otters.HOLT_ITEM) + 1, List.of(
+                io.github.reiko45.reikosfarming.heron.Herons.DECOY_ITEM, io.github.reiko45.reikosfarming.kingfisher.Kingfishers.PERCH_ITEM,
+                io.github.reiko45.reikosfarming.seal.Seals.RAFT_ITEM, io.github.reiko45.reikosfarming.penguin.Penguins.NEST_BOX_ITEM,
+                io.github.reiko45.reikosfarming.penguin.Penguins.GUANO));
         // Catfish, tilapia and koi with the carp and trout: their buckets right after the buckets of trout, their spawn eggs right
         // after the trout's, and the catfish and tilapia to eat right after Smoked Trout.
         items.addAll(items.indexOf(FishFarming.TROUT_BUCKET) + 1, io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.STOCK);
@@ -1491,6 +1500,10 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.squirrel.Squirrels.register(modEventBus);
         io.github.reiko45.reikosfarming.beaver.Beavers.register(modEventBus);
         io.github.reiko45.reikosfarming.otter.Otters.register(modEventBus);
+        io.github.reiko45.reikosfarming.heron.Herons.register(modEventBus);
+        io.github.reiko45.reikosfarming.kingfisher.Kingfishers.register(modEventBus);
+        io.github.reiko45.reikosfarming.seal.Seals.register(modEventBus);
+        io.github.reiko45.reikosfarming.penguin.Penguins.register(modEventBus);
         io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.register(modEventBus);
         io.github.reiko45.reikosfarming.koi.KoiPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.songbird.Songbirds.register(modEventBus);

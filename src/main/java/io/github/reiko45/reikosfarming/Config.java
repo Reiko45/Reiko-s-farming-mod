@@ -3011,6 +3011,67 @@ public final class Config {
                     "near a player. 0 means only otters that find a holt themselves move in.")
             .defineInRange("otterArrivalChance", 0.15, 0.0, 1.0);
 
+    public static final ModConfigSpec.BooleanValue HERON_RAID_FISH_PONDS = BUILDER
+            .comment("Whether herons help themselves to the fish in a pond with a Fish Feeder (one every few minutes, and never below",
+                    "4 grown fish of a kind), and fly in to one near a player now and then. False and they only take wild fish.")
+            .define("heronRaidFishPonds", true);
+
+    public static final ModConfigSpec.DoubleValue HERON_VISIT_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a heron flies in to a well-stocked Fish Feeder pond near a player (if",
+                    "heronRaidFishPonds is on and there's no Heron Decoy by it). 0 means none ever comes by itself.")
+            .defineInRange("heronVisitChance", 0.05, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue HERON_DECOY_RADIUS = BUILDER
+            .comment("How far a Heron Decoy keeps herons off, in blocks.")
+            .defineInRange("heronDecoyRadius", 12, 4, 32);
+
+    public static final ModConfigSpec.IntValue HERON_FLUSH_RADIUS = BUILDER
+            .comment("How close a player can come to a heron before it flies off, in blocks, unless they're crouching or holding raw",
+                    "fish. 0 means herons don't mind people.")
+            .defineInRange("heronFlushRadius", 8, 0, 16);
+
+    public static final ModConfigSpec.DoubleValue KINGFISHER_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a wild kingfisher comes to a Kingfisher Perch with room, by water near a",
+                    "player. 0 means only kingfishers that find a perch themselves move in.")
+            .defineInRange("kingfisherArrivalChance", 0.2, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue KINGFISHER_CATCH_CHANCE = BUILDER
+            .comment("The chance a kingfisher's dive comes up with a minnow. (It's only for show: they never take the fish in your pond.)")
+            .defineInRange("kingfisherCatchChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue KINGFISHER_FISHING_BONUS = BUILDER
+            .comment("How much faster fish come to a fishing bobber within 8 blocks of a perch with a kingfisher living at it: 0.25 is",
+                    "about a quarter faster, the same as rain. 0 turns it off.")
+            .defineInRange("kingfisherFishingBonus", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SEAL_GIFT_CHANCE = BUILDER
+            .comment("The chance a seal fed a raw fish dives and brings back something off the bottom, once every five minutes at most.")
+            .defineInRange("sealGiftChance", 0.6, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue SEAL_BREATHING_HOLES = BUILDER
+            .comment("Whether a seal short of breath under the ice scrapes a hole up through it (the mobGriefing game rule has to be on",
+                    "too).")
+            .define("sealBreathingHoles", true);
+
+    public static final ModConfigSpec.DoubleValue SEAL_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute, that a wild seal comes to live on an empty Seal Raft afloat off the coast near a player.",
+                    "0 means only seals that find a raft themselves move in.")
+            .defineInRange("sealArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue PENGUIN_BROOD_TIME = BUILDER
+            .comment("How long a penguin minds its egg before it hatches, in ticks (20 a second). It takes half as long in a huddle of",
+                    "three or more, or at a Penguin Nest Box.")
+            .defineInRange("penguinBroodTime", 6000, 200, 72000);
+
+    public static final ModConfigSpec.DoubleValue PENGUIN_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute, that a pair of wild penguins comes to live at an empty Penguin Nest Box by the sea near a",
+                    "player. 0 means only penguins that find a box themselves move in.")
+            .defineInRange("penguinArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue PENGUIN_GUANO_CHANCE = BUILDER
+            .comment("The chance, each morning, that each penguin living at a Penguin Nest Box leaves Penguin Guano in it.")
+            .defineInRange("penguinGuanoChance", 0.75, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

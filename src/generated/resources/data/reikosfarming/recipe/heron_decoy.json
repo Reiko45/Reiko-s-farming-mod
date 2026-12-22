@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "c:feathers"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "T": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    " TF",
+    "PPF",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:heron_decoy"
+  }
+}
