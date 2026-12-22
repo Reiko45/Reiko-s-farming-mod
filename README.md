@@ -4042,6 +4042,7 @@ Tiny, striped, and forever carrying off seeds.
   crams those in too.
 - **Chipmunk Burrow** (two moss carpets with a seed or nut between, over three dirt): three chipmunks live in
   one. With its cheeks full a chipmunk runs home and empties them into the larder, nine slots of it.
+  Seeds dropped within ten blocks of the burrow bring it back from wherever it has wandered off to.
   Right-click the burrow with an empty hand to take the seeds out and see who lives there; hoppers can take
   them too. One with no burrow within 24 blocks digs its own (`chipmunkDigsBurrows`, never by a tilled
   field), and an empty burrow near a player and near trees draws in a wild one by day

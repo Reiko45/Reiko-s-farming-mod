@@ -263,8 +263,9 @@ public final class ChipmunkTests {
         return chipmunk;
     }
 
+    /** The burrows in the yard, corners and all: the search is a circle, so it reaches well past the walls. */
     private static List<ChipmunkBurrowBlockEntity> burrowsHere(GameTestHelper helper) {
-        return Chipmunks.burrowsNear(helper.getLevel(), helper.absolutePos(BURROW), 13).stream()
+        return Chipmunks.burrowsNear(helper.getLevel(), helper.absolutePos(BURROW), 20).stream()
                 .filter(burrow -> helper.getBounds().inflate(1).contains(burrow.getBlockPos().getCenter())).toList();
     }
 

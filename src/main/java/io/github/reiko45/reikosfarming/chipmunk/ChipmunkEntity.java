@@ -56,6 +56,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -506,10 +507,12 @@ public class ChipmunkEntity extends Animal implements DenDweller {
             if (isBaby() || isInLove() || cheekCount() >= CHEEK_ROOM || !level().isDay() || !(level() instanceof ServerLevel level)) {
                 return false;
             }
-            int reach = Chipmunks.SEED_SEARCH;
-            seeds = level.getEntitiesOfClass(ItemEntity.class, getBoundingBox().inflate(reach, 3, reach), found -> found.isAlive()
-                            && found.onGround() && found.getAge() > Chipmunks.LAIN_TIME && found.getItem().is(Chipmunks.FOOD)).stream()
-                    .min(Comparator.comparingDouble(found -> found.distanceToSqr(ChipmunkEntity.this))).orElse(null);
+            seeds = seedsIn(level, getBoundingBox());
+            DenBlockEntity home = den();
+            if (seeds == null && home != null && home.getBlockPos().closerToCenterThan(position(), 2 * Chipmunks.SEED_SEARCH)) {
+                // It keeps an ear out for the ground round its burrow, wherever it has wandered off to.
+                seeds = seedsIn(level, new AABB(home.getBlockPos()));
+            }
             if (seeds != null) {
                 return true;
             }
@@ -521,6 +524,15 @@ public class ChipmunkEntity extends Animal implements DenDweller {
                 forageTime = 200;
             }
             return plant != null;
+        }
+
+        /** The nearest seeds lying within its search of {@code around}, once they've lain a while. */
+        @Nullable
+        private ItemEntity seedsIn(ServerLevel level, AABB around) {
+            int reach = Chipmunks.SEED_SEARCH;
+            return level.getEntitiesOfClass(ItemEntity.class, around.inflate(reach, 3, reach), found -> found.isAlive()
+                            && found.onGround() && found.getAge() > Chipmunks.LAIN_TIME && found.getItem().is(Chipmunks.FOOD)).stream()
+                    .min(Comparator.comparingDouble(found -> found.distanceToSqr(ChipmunkEntity.this))).orElse(null);
         }
 
         /** A clump of grass nearby to rummage in: any one at random. */
