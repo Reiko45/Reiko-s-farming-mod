@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.shellfish;
 
+import io.github.reiko45.reikosfarming.kelpcoast.SeaUrchinItem;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -21,8 +22,8 @@ import net.minecraft.world.level.gameevent.GameEvent;
 
 /**
  * A short, stout Shucking Knife. Hold right-click to shuck the oysters you're carrying (the ones in your other hand first), one
- * at a time: each gives a Shucked Oyster and its Oyster Shell, and now and then ({@code pearlChance}) a Pearl. The knife wears a
- * little with each.
+ * at a time: each gives a Shucked Oyster and its Oyster Shell, and now and then ({@code pearlChance}) a Pearl. It opens sea urchins
+ * for their roe just the same. The knife wears a little with each.
  */
 public class ShuckingKnifeItem extends Item {
     /** How long shucking one oyster takes, in ticks. */
@@ -72,8 +73,8 @@ public class ShuckingKnifeItem extends Item {
         if (oyster.isEmpty()) {
             return false;
         }
-        oyster.shrink(1);
-        for (ItemStack got : shucked(level.getRandom())) {
+        ItemStack shell = oyster.split(1);
+        for (ItemStack got : opened(shell, level.getRandom())) {
             if (!player.getInventory().add(got)) {
                 player.drop(got, false);
             }
@@ -83,6 +84,11 @@ public class ShuckingKnifeItem extends Item {
                 1.3F + level.getRandom().nextFloat() * 0.2F);
         level.gameEvent(player, GameEvent.ITEM_INTERACT_FINISH, player.position());
         return true;
+    }
+
+    /** What's in {@code shell}, an oyster or a sea urchin, when it's opened: and the shell, if it's worth keeping. */
+    public static List<ItemStack> opened(ItemStack shell, RandomSource random) {
+        return shell.getItem() instanceof SeaUrchinItem ? SeaUrchinItem.opened(shell) : shucked(random);
     }
 
     /** What one oyster gives when it's shucked: a Shucked Oyster and its shell, and now and then a Pearl. */

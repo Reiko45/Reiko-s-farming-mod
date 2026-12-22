@@ -52,7 +52,7 @@ public class StarfishItem extends Item {
             if (stack.has(DataComponents.CUSTOM_NAME)) {
                 starfish.setCustomName(stack.getHoverName());
             }
-            Vec3 at = onFace(pos, side, context.getClickLocation());
+            Vec3 at = ClingingAnimal.onFace(pos, side, context.getClickLocation());
             starfish.setPersistenceRequired();
             starfish.stickTo(at, side, context.getRotation());
             level.addFreshEntity(starfish);
@@ -60,18 +60,6 @@ public class StarfishItem extends Item {
             stack.consume(1, context.getPlayer());
         }
         return InteractionResult.sidedSuccess(context.getLevel().isClientSide());
-    }
-
-    /** Where it was clicked, but not hanging over the edge. */
-    private static Vec3 onFace(BlockPos pos, Direction side, Vec3 click) {
-        double[] at = {click.x - pos.getX(), click.y - pos.getY(), click.z - pos.getZ()};
-        int across = side.getAxis().ordinal();
-        for (int axis = 0; axis < 3; axis++) {
-            if (axis != across) {
-                at[axis] = Math.max(0.25, Math.min(0.75, at[axis]));
-            }
-        }
-        return new Vec3(pos.getX() + at[0], pos.getY() + at[1], pos.getZ() + at[2]);
     }
 
     @Override
