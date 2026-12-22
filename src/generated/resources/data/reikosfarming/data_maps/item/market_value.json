@@ -126,6 +126,12 @@
     "reikosfarming:bat_guano": {
       "price": 4
     },
+    "reikosfarming:bear_bell": {
+      "price": 30
+    },
+    "reikosfarming:bear_spray": {
+      "price": 40
+    },
     "reikosfarming:beeswax": {
       "price": 12
     },

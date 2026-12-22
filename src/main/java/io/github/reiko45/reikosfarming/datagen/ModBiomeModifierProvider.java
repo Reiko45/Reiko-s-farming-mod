@@ -182,6 +182,18 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Raccoons in the woods, swamps and by rivers: a weight of 3, one or two at a time. */
     public static final ResourceKey<BiomeModifier> RACCOON_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("raccoon_spawns"));
+    /** Black bears in the woods, the taiga and swamps: a weight of 2, one at a time (a sow brings her cubs). */
+    public static final ResourceKey<BiomeModifier> BLACK_BEAR_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("black_bear_spawns"));
+    /** Grizzlies in the cold north and the mountain meadows: a weight of 2, one at a time. */
+    public static final ResourceKey<BiomeModifier> GRIZZLY_BEAR_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("grizzly_bear_spawns"));
+    /** Coyotes in the open country: a weight of 2, in packs of one to three. */
+    public static final ResourceKey<BiomeModifier> COYOTE_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("coyote_spawns"));
+    /** Bobcats in the woods, swamps and wooded badlands: a weight of 2, one at a time. */
+    public static final ResourceKey<BiomeModifier> BOBCAT_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("bobcat_spawns"));
     /** Skunks on the plains, in meadows and the broadleaf woods: a weight of 2, one or two at a time. */
     public static final ResourceKey<BiomeModifier> SKUNK_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("skunk_spawns"));
@@ -494,6 +506,18 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(OPOSSUM_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUMS_SPAWN_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUM.get(), 3, 1, 2)));
+                context.register(BLACK_BEAR_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.bear.Bears.BLACK_BEARS_SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.bear.Bears.BLACK_BEAR.get(), 2, 1, 1)));
+                context.register(GRIZZLY_BEAR_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.bear.Bears.GRIZZLY_BEARS_SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.bear.Bears.GRIZZLY_BEAR.get(), 2, 1, 1)));
+                context.register(COYOTE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.predator.Predators.COYOTES_SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.predator.Predators.COYOTE.get(), 2, 1, 3)));
+                context.register(BOBCAT_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.predator.Predators.BOBCATS_SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.predator.Predators.BOBCAT.get(), 2, 1, 1)));
                 context.register(SQUIRREL_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), 5, 1, 3)));

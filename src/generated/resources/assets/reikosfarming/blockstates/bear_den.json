@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,snowy=false": {
+      "model": "reikosfarming:block/bear_den",
+      "y": 90
+    },
+    "facing=east,snowy=true": {
+      "model": "reikosfarming:block/bear_den_snowy",
+      "y": 90
+    },
+    "facing=north,snowy=false": {
+      "model": "reikosfarming:block/bear_den"
+    },
+    "facing=north,snowy=true": {
+      "model": "reikosfarming:block/bear_den_snowy"
+    },
+    "facing=south,snowy=false": {
+      "model": "reikosfarming:block/bear_den",
+      "y": 180
+    },
+    "facing=south,snowy=true": {
+      "model": "reikosfarming:block/bear_den_snowy",
+      "y": 180
+    },
+    "facing=west,snowy=false": {
+      "model": "reikosfarming:block/bear_den",
+      "y": 270
+    },
+    "facing=west,snowy=true": {
+      "model": "reikosfarming:block/bear_den_snowy",
+      "y": 270
+    }
+  }
+}

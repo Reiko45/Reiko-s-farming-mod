@@ -118,6 +118,16 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.MEADOW, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST);
         tag(io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUMS_SPAWN_IN).add(Biomes.FOREST, Biomes.BIRCH_FOREST,
                 Biomes.DARK_FOREST, Biomes.SWAMP, Biomes.PLAINS);
+        // Black bears live in the woods, the taiga and swamps; grizzlies in the cold north, the big timber and the mountain
+        // meadows. Coyotes roam the open country, and bobcats the woods, swamps and wooded badlands.
+        tag(io.github.reiko45.reikosfarming.bear.Bears.BLACK_BEARS_SPAWN_IN).add(Biomes.FOREST, Biomes.BIRCH_FOREST,
+                Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA, Biomes.SWAMP, Biomes.WINDSWEPT_FOREST);
+        tag(io.github.reiko45.reikosfarming.bear.Bears.GRIZZLY_BEARS_SPAWN_IN).add(Biomes.OLD_GROWTH_PINE_TAIGA,
+                Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.SNOWY_TAIGA, Biomes.GROVE, Biomes.MEADOW, Biomes.WINDSWEPT_HILLS, Biomes.SNOWY_PLAINS);
+        tag(io.github.reiko45.reikosfarming.predator.Predators.COYOTES_SPAWN_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SAVANNA,
+                Biomes.SAVANNA_PLATEAU, Biomes.DESERT, Biomes.BADLANDS, Biomes.WINDSWEPT_HILLS);
+        tag(io.github.reiko45.reikosfarming.predator.Predators.BOBCATS_SPAWN_IN).add(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.TAIGA,
+                Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.SWAMP, Biomes.WOODED_BADLANDS);
         // Squirrels live in the woods, broadleaf and pine; in the pine and spruce woods they're red squirrels. Beavers and
         // otters live along rivers and in swamps.
         tag(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPAWNS_IN).add(Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST,

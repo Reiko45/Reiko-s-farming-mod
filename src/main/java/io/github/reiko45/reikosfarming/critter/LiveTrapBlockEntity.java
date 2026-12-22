@@ -50,9 +50,10 @@ public class LiveTrapBlockEntity extends BlockEntity {
         super(NightCritters.LIVE_TRAP_BLOCK_ENTITY.get(), pos, state);
     }
 
-    /** Whether {@code stack} baits a trap: what draws in a raccoon, skunk or opossum. */
+    /** Whether {@code stack} baits a trap: what draws in a raccoon, skunk, opossum or bobcat. */
     public static boolean isBait(ItemStack stack) {
-        return stack.is(NightCritters.RACCOON_TREATS) || stack.is(NightCritters.SKUNK_FOOD) || stack.is(NightCritters.OPOSSUM_FOOD);
+        return stack.is(NightCritters.RACCOON_TREATS) || stack.is(NightCritters.SKUNK_FOOD) || stack.is(NightCritters.OPOSSUM_FOOD)
+                || stack.is(io.github.reiko45.reikosfarming.predator.Predators.BOBCAT_BAIT);
     }
 
     // --- What's in it

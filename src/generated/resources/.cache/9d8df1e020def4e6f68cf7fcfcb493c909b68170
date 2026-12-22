@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T23:21:07.401229127	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-22T02:10:40.260628175	Tags for minecraft:block mod id reikosfarming
 73bae42133158f8d9f2238c767eeef34f9fdb39d data/minecraft/tags/block/bee_growables.json
 38c6fff5267a2d5f9398945fdaa165e615c87a73 data/minecraft/tags/block/beehives.json
 a50368fd170d8653df2e21f40348da41223043f0 data/minecraft/tags/block/candle_cakes.json
@@ -15,7 +15,7 @@ ec347ec6f78a13cd16ccd35de149feb18a4aba0e data/minecraft/tags/block/maintains_far
 bfc70b4c192b5937ff8afe45f12577646faaee8b data/minecraft/tags/block/mineable/axe.json
 1e081f720d1ff5cf59736bc8355544dba80e73e2 data/minecraft/tags/block/mineable/hoe.json
 fc91aa11602a35f6bbfd33fbec2b77c643f4273c data/minecraft/tags/block/mineable/pickaxe.json
-ecb708a574ca7ebf55e1e69ea1ee1db8c4e745c3 data/minecraft/tags/block/mineable/shovel.json
+1079a5154ab7171155b2a73a9e7da5bea3708400 data/minecraft/tags/block/mineable/shovel.json
 d6e56fead8ffd68490fa36c502cc0c9ca84458f8 data/minecraft/tags/block/slabs.json
 634e6a4856faf5b7da37737d6f4e9e44f13c4e59 data/minecraft/tags/block/small_flowers.json
 52506c845965c2c9dcd273f55dbde2cfc825e297 data/minecraft/tags/block/stairs.json
@@ -30,6 +30,8 @@ dab14582e05403defcaf126e34e2985ef4035436 data/reikosfarming/tags/block/alligator
 92861bbfc33718f65a6c66f4468675fa09ac162f data/reikosfarming/tags/block/badger_scrapeable.json
 5f8b0ea9e98842ccad6623e9adbe854ed9e3f125 data/reikosfarming/tags/block/baler_crops.json
 aa3f45a2b63092c7414f468979a4e4080571be8b data/reikosfarming/tags/block/baler_cuts.json
+c4f6e5bf24b0c9bc4e52ca7ce305cdf6987e0af7 data/reikosfarming/tags/block/bear_berries.json
+c9fe7e82dfdc143f46cfa4e82566984d863abd63 data/reikosfarming/tags/block/bear_den_diggable.json
 dc512e491dc8c3908e5f3d63213ea40554744ebb data/reikosfarming/tags/block/beaver_fellable.json
 71d6f9a665d9909036f2cc4457ced76bf26b6f4d data/reikosfarming/tags/block/beaver_floodable.json
 e28ed6175dfc518dfdb7ba018deeb1ec56bb39ca data/reikosfarming/tags/block/bison_spawnable_on.json

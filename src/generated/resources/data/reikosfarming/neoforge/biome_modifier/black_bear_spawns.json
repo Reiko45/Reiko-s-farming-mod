@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_black_bears",
+  "spawners": {
+    "type": "reikosfarming:black_bear",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 2
+  }
+}

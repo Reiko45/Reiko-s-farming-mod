@@ -438,6 +438,9 @@ public final class ModDataMapProvider extends DataMapProvider {
         // Boar tusks are a hunter's curio; the bristles go to the brush makers.
         item.accept(io.github.reiko45.reikosfarming.boar.WildBoars.BOAR_TUSK.get(), 8);
         item.accept(io.github.reiko45.reikosfarming.boar.WildBoars.BOAR_BRISTLES.get(), 3);
+        // Bear Spray and Bear Bells sell well to anyone who walks in the woods.
+        item.accept(io.github.reiko45.reikosfarming.bear.Bears.BEAR_SPRAY.get(), 40);
+        item.accept(io.github.reiko45.reikosfarming.bear.Bears.BEAR_BELL.get(), 30);
         // Bird Seed sells cheap, by the bag.
         item.accept(io.github.reiko45.reikosfarming.songbird.Songbirds.BIRD_SEED.get(), 2);
         // Camel hair is soft and fine, a little dearer than llama fiber.

@@ -244,6 +244,14 @@ src/main/java/io/github/reiko45/reikosfarming/
                               Wash), opossums that play dead and carry joeys (OpossumEntity.java), and the Live Trap
                               (LiveTrapBlockEntity.java; client/RaccoonModel.java, SkunkModel.java, OpossumModel.java,
                               NightCritterRenderer.java, LiveTrapRenderer.java)
+  bear/                       black and grizzly bears that raid hives and berries (BearRaidGoal.java), fish
+                              (BearFishGoal.java), warn and charge (BearEntity.java), and sleep the winter in a Bear Den
+                              (BearDenBlockEntity.java); Bear Spray and the Bear Bell (client/BearModel.java,
+                              BearRenderer.java)
+  predator/                   coyotes and bobcats that stalk small livestock at night (PredatorEntity.java,
+                              CoyoteEntity.java, BobcatEntity.java), and the llamas, donkeys and mules that stand guard
+                              (GuardLivestockGoal.java; client/CoyoteModel.java, BobcatModel.java,
+                              PredatorRenderer.java)
   squirrel/                   squirrels that bury nuts and forget them (SquirrelEntity.java), the nut caches that come up
                               as saplings (NutCaches.java), acorns and the Squirrel Feeder (client/SquirrelModel.java,
                               SquirrelRenderer.java)
@@ -3901,7 +3909,8 @@ that tidies up and plays dead.
 - **Live Trap** (iron bars round a heavy weighted pressure plate, an iron nugget on top): bait it with
   something from `reikosfarming:raccoon_treats` (sweet berries, glow berries, corn, eggs, fish),
   `reikosfarming:skunk_food` (earthworms, sweet berries, eggs) or `reikosfarming:opossum_food` (apples,
-  berries, eggs). At night a raccoon, skunk or opossum within 16 blocks that likes the bait walks in,
+  berries, eggs). At night a raccoon, skunk or opossum (or a bobcat, for raw chicken or rabbit) within 16
+  blocks that likes the bait walks in,
   eats it and the door drops. Right-click the trap to see what's in it; throw wool, a carpet or canvas
   over it (`reikosfarming:live_trap_covers`) to keep a skunk calm. Break it and it keeps its animal, to
   carry far from the farm; sneak and right-click an empty hand on it to let the animal go (a skunk in an
@@ -3910,6 +3919,66 @@ that tidies up and plays dead.
 - They eat and breed on what baits a trap for them: raccoon kits come three to five, skunk kits and
   opossum joeys four to six. The Farm Dog chases them off its fields, and guinea fowl and geese raise the
   alarm. None of them drop anything.
+
+### Bears
+
+After your honey, your berries and the river's fish. Give them room, and they'll mostly do the same for you.
+
+- Black bears live in the woods, the taiga and swamps (`reikosfarming:spawns_black_bears`): most black, a
+  quarter cinnamon, one in fifty a cream-white spirit bear. Grizzlies, bigger and humped at the shoulder, in
+  the snowy taiga and plains, the old pine and spruce, groves, meadows and the windswept hills
+  (`reikosfarming:spawns_grizzly_bears`): brown, silver-tipped or blond.
+- **Raids.** By day a grown bear smells out honey and ripe berries within `bearRaidRadius` (16) blocks that
+  it can walk to. It licks a beehive, bee nest or Apiary with honey in it clean (standing up to one on a
+  post or a tree; the bees and the hive are left), and strips berry plants (`reikosfarming:bear_berries`:
+  sweet berries, strawberries, mulberries, hedges, grapes and melons on trellises, and HarvestCraft's berry
+  crops), which grow back. A fence, or a Farm Dog, keeps it off (`bearRaids`, mobGriefing).
+- **Fishing.** It goes after wild fish near the bank, or stands in the shallows of a river or pond and
+  watches (`bearCatchChance`, 0.4), and carries its catch ashore to eat. One time in three it leaves scraps:
+  a bone meal. It leaves a Fish Feeder's pond alone. Honey, berries and fish all count as meals, and
+  after `bearAppetite` (4) a day it's full.
+- **Warnings.** A black bear runs from you. A grizzly you walk within 6 blocks of, or any sow with a cub
+  within 8, stands up on its hind legs and huffs for three seconds. Back off and it drops back
+  down; stay, and it charges, though it leaves off after a couple of blows. Any grown bear fights back when
+  it's hurt. `bearsCharge` off and they never charge.
+- **Bear Bell** (leather over two iron nuggets): carried anywhere in your pack it jingles as you walk, and
+  bears hear you coming and move off before you're close. Crouch to keep it still.
+- **Bear Spray** (two hot peppers and a glass bottle under an iron nugget): 12 puffs, each reaching 7
+  blocks, that send off bears, coyotes, bobcats, wild boar, raccoons, skunks, foxes, wolves and other wild
+  raiders (`reikosfarming:bear_spray_repels`) without hurting them. A sprayed bear keeps off for half a day.
+- **Winter.** Where it snows, a bear puts on a little fat each day, and more with each meal. A fat one
+  digs a **Bear Den** into the ground (`reikosfarming:bear_den_diggable`) and sleeps in it for
+  `bearWinterDays` (3), a sow with her cubs. Right-click the den to see who's in it and for how long; hit or
+  break it and you'll wake them, and they won't be pleased. When a sow without cubs wakes, she may come out
+  with one or two (`bearCubChance`, 0.5). Bears go back to the same den the next time.
+- Bears can't be tamed, led or bred by hand. They drop 2 to 4 **Raw Bear Meat** (cooked if it died on fire),
+  which cooks to **Bear Steak**, and 1 to 3 leather, or a big Raw Hide for the Tanning Vat.
+
+### Coyotes, bobcats and guard animals
+
+Hunters in the dark, and a real job for the llama in the sheep pen.
+
+- Coyotes roam the plains, savanna, desert, badlands and windswept hills in packs of one to three
+  (`reikosfarming:spawns_coyotes`; grey, tawny or dark), and bobcats the woods, taiga, swamps and wooded
+  badlands alone (`reikosfarming:spawns_bobcats`; tawny, grey or russet). By day they sleep under cover, like
+  the raccoons. At night coyotes howl, and the ones that hear it answer.
+- **Hunting.** At night one that's hungry looks within `predatorHuntRadius` (16) blocks for something small
+  (`reikosfarming:predator_prey`: chickens, ducks, turkeys, quail, guinea fowl, pigeons, game birds, rabbits,
+  guinea pigs, mice, squirrels; and the young of sheep, goats, pigs and deer,
+  `reikosfarming:predator_young_prey`), creeps up on it and rushes the last few blocks, then eats the meat it
+  drops. A bobcat, or a whole pack of coyotes, takes at most `predatorKillsPerNight` (1). Animals with a
+  name tag are left alone (`predatorsSpareNamed`), and `predatorsHunt` turns hunting off.
+- **Keeping them out.** A coyote only goes where it can walk: a shut fence is enough. A bobcat leaps a
+  fence one block high, and back out again; two high, or a roof over the run, stops it.
+- **Guard animals** (`reikosfarming:guards_livestock`: llamas, donkeys and mules). A grown one that isn't
+  ridden, led or carried spots a coyote, bobcat or fox (`reikosfarming:livestock_predators`) within
+  `livestockGuardRadius` (12) blocks, brays the alarm, runs at it and kicks it out.
+- Dogs, wolves, iron golems and bears (`reikosfarming:predator_threats`) frighten them off just by being
+  within 7 blocks, the Farm Dog chases them, and guinea fowl, geese and swans raise the alarm. Anything
+  that sees one off, a blow or a puff of Bear Spray included, ends its hunting for that night. A player who
+  isn't crouching makes one run and lie low for half a minute.
+- A bobcat goes into a Live Trap baited with raw chicken or rabbit (`reikosfarming:bobcat_bait`), to be
+  carried off. Coyotes are too wary for traps. Neither can be tamed, and neither drops anything.
 
 ### Squirrels and the Squirrel Feeder
 

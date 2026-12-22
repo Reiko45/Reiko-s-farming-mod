@@ -3,6 +3,8 @@
     "minecraft:fox",
     "minecraft:wolf",
     "minecraft:ocelot",
-    "minecraft:cat"
+    "minecraft:cat",
+    "reikosfarming:coyote",
+    "reikosfarming:bobcat"
   ]
 }

@@ -12,6 +12,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
@@ -92,7 +93,7 @@ public abstract class NightCritter extends Animal {
         goalSelector.addGoal(11, new RandomLookAroundGoal(this));
     }
 
-    /** Adds its own night's work, at priorities 4 and 5: between being tempted and going for a trap's bait. */
+    /** Adds its own night's work, usually at priorities 4 and 5: between being tempted and going for a trap's bait. */
     protected abstract void addOwnGoals(GoalSelector goals);
 
     @Override
@@ -159,7 +160,7 @@ public abstract class NightCritter extends Animal {
      * {@value #SPRINT_RANGE} blocks (and {@code range}), or one who isn't crouching within {@value #CLOSE_RANGE}.
      */
     public boolean isThreat(LivingEntity entity, double range) {
-        if (entity == this || !entity.isAlive() || entity instanceof NightCritter) {
+        if (entity == this || !entity.isAlive()) {
             return false;
         }
         double distance = entity.distanceToSqr(this);
@@ -171,7 +172,12 @@ public abstract class NightCritter extends Animal {
             double close = Math.min(range, CLOSE_RANGE);
             return player.isSprinting() && distance <= sprint * sprint || !player.isCrouching() && distance <= close * close;
         }
-        return distance <= range * range && entity.getType().is(NightCritters.THREATS) && !entity.isBaby();
+        return distance <= range * range && entity.getType().is(threats()) && !entity.isBaby();
+    }
+
+    /** The animals it's afraid of. */
+    protected TagKey<EntityType<?>> threats() {
+        return NightCritters.THREATS;
     }
 
     /** The nearest thing within {@code range} blocks that frightens it, if any. */
@@ -194,6 +200,11 @@ public abstract class NightCritter extends Animal {
         setAsleep(false);
         fleeTicks = Math.max(fleeTicks, ticks);
         fleeFrom = from;
+    }
+
+    /** A face full of Bear Spray from {@code from}: it drops what it was at and runs for {@code ticks}. */
+    public void repel(Vec3 from, int ticks) {
+        startle(from, ticks);
     }
 
     /** Whether it's running off just now. */

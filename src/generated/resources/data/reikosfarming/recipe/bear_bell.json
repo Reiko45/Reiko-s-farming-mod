@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": {
+      "tag": "c:leathers"
+    },
+    "N": {
+      "tag": "c:nuggets/iron"
+    }
+  },
+  "pattern": [
+    "L",
+    "N",
+    "N"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:bear_bell"
+  }
+}

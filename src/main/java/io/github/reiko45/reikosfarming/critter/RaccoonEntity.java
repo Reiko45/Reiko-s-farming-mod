@@ -225,6 +225,15 @@ public class RaccoonEntity extends NightCritter {
         super.onHurt(source);
     }
 
+    /** Bear Spray sends it off empty-handed, and it's had enough of raiding for the night. */
+    @Override
+    public void repel(Vec3 from, int ticks) {
+        dropLoot();
+        raidNight = nightOf(level());
+        raidsTonight = NightCritters.raccoonRaidsPerNight();
+        super.repel(from, ticks);
+    }
+
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);

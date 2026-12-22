@@ -20,6 +20,8 @@
     "reikosfarming:capybara",
     "reikosfarming:pony",
     "reikosfarming:mule_deer",
-    "reikosfarming:pronghorn"
+    "reikosfarming:pronghorn",
+    "reikosfarming:black_bear",
+    "reikosfarming:grizzly_bear"
   ]
 }
