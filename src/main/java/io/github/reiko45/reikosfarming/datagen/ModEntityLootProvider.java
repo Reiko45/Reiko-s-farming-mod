@@ -23,6 +23,7 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithEnchantedBonusCondition;
 
 /** What the mod's mobs drop. */
 public final class ModEntityLootProvider extends EntityLootSubProvider {
@@ -279,6 +280,23 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         add(io.github.reiko45.reikosfarming.predator.Predators.BOBCAT.get(), LootTable.lootTable());
         // The herds of the savanna and the big cats aren't game either: they give nothing.
         SafariData.animals().forEach(animal -> add(animal, LootTable.lootTable()));
+        // Nor do hippos, crocodiles, hyenas and cheetahs. The herds of the plains are game: wildebeest and gazelles are eaten as
+        // venison, and a warthog's as good as a wild boar, with tusks to match now and then.
+        for (var animal : java.util.List.of(io.github.reiko45.reikosfarming.plains.Plains.HIPPO, io.github.reiko45.reikosfarming.plains.Plains.CROCODILE,
+                io.github.reiko45.reikosfarming.plains.Plains.HYENA, io.github.reiko45.reikosfarming.plains.Plains.CHEETAH)) {
+            add(animal.get(), LootTable.lootTable());
+        }
+        add(io.github.reiko45.reikosfarming.plains.Plains.WILDEBEEST.get(), hideAndVenison(2.0F, 1.0F, 3.0F));
+        add(io.github.reiko45.reikosfarming.plains.Plains.GAZELLE.get(), hideAndVenison(1.0F, 1.0F, 1.0F));
+        add(io.github.reiko45.reikosfarming.plains.Plains.WARTHOG.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.boar.WildBoars.RAW_WILD_BOAR.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(registries, 0.35F, 0.1F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.boar.WildBoars.BOAR_TUSK.get()))));
         for (var bear : java.util.List.of(io.github.reiko45.reikosfarming.bear.Bears.BLACK_BEAR,
                 io.github.reiko45.reikosfarming.bear.Bears.GRIZZLY_BEAR)) {
             add(bear.get(), LootTable.lootTable()
@@ -527,7 +545,7 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
 
     @Override
     protected Stream<EntityType<?>> getKnownEntityTypes() {
-        return Stream.concat(Stream.concat(SeaLifeData.types(), ArcticReefData.types()), Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
+        return Stream.concat(Stream.of(SeaLifeData.types(), ArcticReefData.types(), PlainsData.animals()).flatMap(types -> types), Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
                 Ducks.ENTITY.get(), Turkeys.ENTITY.get(), Mice.ENTITY.get(),
                 io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get(), io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get(),
                 FishFarming.CARP.get(), FishFarming.TROUT.get(), io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.ENTITY.get(),

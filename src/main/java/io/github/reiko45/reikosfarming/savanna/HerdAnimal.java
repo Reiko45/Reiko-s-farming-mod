@@ -38,7 +38,8 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * An animal of the savanna's herds: an elephant, giraffe, zebra or rhino.
+ * An animal of the savanna's herds: an elephant, giraffe, zebra or rhino, and those of the wider plains (see
+ * {@link io.github.reiko45.reikosfarming.plains.Plains}).
  *
  * <ul>
  *   <li>A herd keeps together round its leader, usually its oldest cow, and takes fright together: at anyone who hurts one of them,
@@ -46,7 +47,8 @@ import net.minecraft.world.phys.Vec3;
  *   <li>They're wild. Food held out wins one over now and then ({@code safariTrustChance}); one that trusts people doesn't mind
  *       them close, comes along on a lead, breeds, and is left alone by the big cats.</li>
  *   <li>Wild herds look after themselves: every day a grown female with a male about may have a calf or a foal
- *       ({@code wildHerdBirthChance}), until the herd is {@value #HERD_FULL} strong.</li>
+ *       ({@code wildHerdBirthChance}), until the herd is {@value #HERD_FULL} strong, or as many as its kind likes
+ *       ({@link #herdFull()}).</li>
  * </ul>
  */
 public abstract class HerdAnimal extends SafariAnimal {
@@ -84,6 +86,31 @@ public abstract class HerdAnimal extends SafariAnimal {
     /** Whether it's afraid of the big cats. */
     protected boolean fearsCats() {
         return true;
+    }
+
+    /** How near a big cat may show itself before it's off, with the herd. */
+    protected double catRange() {
+        return CAT_RANGE;
+    }
+
+    /** Whether it gives {@code hunter} the slip just as that strikes at it. */
+    public boolean slips(SafariAnimal hunter) {
+        return false;
+    }
+
+    /** Whether a grown one is so big that no big cat gets in its way. */
+    public boolean isGiant() {
+        return false;
+    }
+
+    /** How many strong a herd of its kind grows by itself. */
+    protected int herdFull() {
+        return HERD_FULL;
+    }
+
+    /** The chance that eating {@code food} out of someone's hand wins it over. */
+    protected double trustChance(ItemStack food) {
+        return Savanna.trustChance();
     }
 
     /** What it cries as the herd takes fright. */
@@ -161,9 +188,9 @@ public abstract class HerdAnimal extends SafariAnimal {
         ItemStack stack = player.getItemInHand(hand);
         if (!isTrusting() && isFood(stack)) {
             if (!level().isClientSide()) {
+                boolean won = random.nextDouble() < trustChance(stack);
                 usePlayerItem(player, hand, stack);
                 appease();
-                boolean won = random.nextDouble() < Savanna.trustChance();
                 if (won) {
                     setTrusting(true);
                     setPersistenceRequired();
@@ -212,7 +239,8 @@ public abstract class HerdAnimal extends SafariAnimal {
         return leader;
     }
 
-    private static boolean leads(HerdAnimal one, HerdAnimal other) {
+    /** Whether {@code one} goes before {@code other}: the grown before the young, cows before bulls, and the older first. */
+    protected static boolean leads(HerdAnimal one, HerdAnimal other) {
         if (one.isBaby() != other.isBaby()) {
             return !one.isBaby();
         }
@@ -244,9 +272,10 @@ public abstract class HerdAnimal extends SafariAnimal {
         if (!fearsCats()) {
             return null;
         }
-        return level().getEntitiesOfClass(SafariAnimal.class, getBoundingBox().inflate(CAT_RANGE, 4.0, CAT_RANGE),
+        double range = catRange();
+        return level().getEntitiesOfClass(SafariAnimal.class, getBoundingBox().inflate(range, 4.0, range),
                         other -> other.isHunter() && other.isAlive() && !other.isBaby() && !other.isAsleep() && !other.isCrouched()
-                                && distanceToSqr(other) <= CAT_RANGE * CAT_RANGE && hasLineOfSight(other))
+                                && distanceToSqr(other) <= range * range && hasLineOfSight(other))
                 .stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
     }
 
@@ -293,7 +322,7 @@ public abstract class HerdAnimal extends SafariAnimal {
             return null;
         }
         List<HerdAnimal> herd = herd();
-        if (herd.size() + 1 >= HERD_FULL) {
+        if (herd.size() + 1 >= herdFull()) {
             return null;
         }
         return herd.stream().filter(other -> other.isMale() && !other.isBaby()).findFirst().map(bull -> bearYoung(level, bull)).orElse(null);

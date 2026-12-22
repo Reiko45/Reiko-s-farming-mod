@@ -1,8 +1,6 @@
 package io.github.reiko45.reikosfarming.savanna;
 
-import io.github.reiko45.reikosfarming.critter.WayThere;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -33,7 +31,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -49,7 +46,7 @@ import net.minecraft.world.phys.Vec3;
  *       day.</li>
  * </ul>
  */
-public class RhinoEntity extends HerdAnimal {
+public class RhinoEntity extends HerdAnimal implements Wallower {
     public static final List<String> COATS = List.of("white", "black");
     /** How near someone can come before it notices, on its own, and once its bird has warned it, and near its calf. */
     public static final double WARN_RANGE = 5.0;
@@ -110,7 +107,7 @@ public class RhinoEntity extends HerdAnimal {
     protected void addOwnGoals() {
         super.addOwnGoals();
         goalSelector.addGoal(2, new ChargeGoal());
-        goalSelector.addGoal(8, new WallowGoal());
+        goalSelector.addGoal(8, new WallowGoal<>(this, WALLOW_SEARCH, WALLOW_TIME));
     }
 
     @Override
@@ -135,6 +132,11 @@ public class RhinoEntity extends HerdAnimal {
     @Override
     protected float shyDistance() {
         return 0.0F;
+    }
+
+    @Override
+    public boolean isGiant() {
+        return true;
     }
 
     @Override
@@ -203,6 +205,7 @@ public class RhinoEntity extends HerdAnimal {
     // --- Mud
 
     /** Whether it's caked in mud. Works on the client too. */
+    @Override
     public boolean isMuddy() {
         return entityData.get(DATA_MUDDY);
     }
@@ -212,17 +215,20 @@ public class RhinoEntity extends HerdAnimal {
         return entityData.get(DATA_WALLOWING);
     }
 
+    @Override
     public void setWallowing(boolean wallowing) {
         entityData.set(DATA_WALLOWING, wallowing);
     }
 
     /** It gets up from its wallow, muddy for {@value #MUD_TIME} ticks. */
+    @Override
     public void getMuddy() {
         muddyUntil = level().getGameTime() + MUD_TIME;
         entityData.set(DATA_MUDDY, true);
     }
 
     /** Whether it's hot enough for a wallow, and it hasn't had one. */
+    @Override
     public boolean wantsMud() {
         long time = Math.floorMod(level().getDayTime(), 24000L);
         return !isMuddy() && time > 3500 && time < 11000 && !level().isRaining() && !isFleeing() && getTarget() == null && !isLeashed();
@@ -231,22 +237,7 @@ public class RhinoEntity extends HerdAnimal {
     /** The nearest mud it can walk to within {@value #WALLOW_SEARCH} blocks, or null. */
     @Nullable
     public BlockPos findMud(ServerLevel level) {
-        List<BlockPos> mud = new ArrayList<>();
-        BlockPos at = blockPosition();
-        for (BlockPos pos : BlockPos.betweenClosed(at.offset(-WALLOW_SEARCH, -4, -WALLOW_SEARCH), at.offset(WALLOW_SEARCH, 2, WALLOW_SEARCH))) {
-            if (level.getBlockState(pos).is(Savanna.WALLOWS) && level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty()
-                    && level.getFluidState(pos.above(2)).isEmpty()) {
-                mud.add(pos.immutable());
-            }
-        }
-        mud.sort(Comparator.comparingDouble(pos -> pos.distSqr(at)));
-        for (BlockPos pos : mud.subList(0, Math.min(3, mud.size()))) {
-            Path way = WayThere.plan(this, pos.above(), 1);
-            if (way != null && way.canReach()) {
-                return pos;
-            }
-        }
-        return null;
+        return WallowGoal.findMud(this, level, WALLOW_SEARCH);
     }
 
     // --- Its charge
@@ -477,86 +468,6 @@ public class RhinoEntity extends HerdAnimal {
             running = false;
             setWarning(false);
             entityData.set(DATA_CHARGING, false);
-        }
-    }
-
-    /** In the heat of the day it finds some mud and rolls about in it. */
-    private final class WallowGoal extends Goal {
-        @Nullable
-        private BlockPos mud;
-        private int nextLook;
-        private int ticks;
-        private int wallowing;
-
-        WallowGoal() {
-            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
-        }
-
-        @Override
-        public boolean canUse() {
-            if (--nextLook > 0 || !wantsMud() || !(level() instanceof ServerLevel level)) {
-                return false;
-            }
-            nextLook = reducedTickDelay(200 + random.nextInt(100));
-            mud = findMud(level);
-            return mud != null;
-        }
-
-        @Override
-        public boolean canContinueToUse() {
-            return mud != null && ticks < 600 && !isFleeing() && getTarget() == null;
-        }
-
-        @Override
-        public boolean requiresUpdateEveryTick() {
-            return true;
-        }
-
-        @Override
-        public void start() {
-            ticks = 0;
-            wallowing = 0;
-            walk();
-        }
-
-        private void walk() {
-            if (mud != null) {
-                getNavigation().moveTo(mud.getX() + 0.5, mud.getY() + 1.0, mud.getZ() + 0.5, 1.0);
-            }
-        }
-
-        @Override
-        public void tick() {
-            if (mud == null || !(level() instanceof ServerLevel level)) {
-                return;
-            }
-            ticks++;
-            double dx = mud.getX() + 0.5 - getX();
-            double dz = mud.getZ() + 0.5 - getZ();
-            if (wallowing == 0 && dx * dx + dz * dz > 1.8 * 1.8) {
-                if (getNavigation().isDone() && !closeIn(Vec3.atBottomCenterOf(mud.above())) && ticks % 10 == 0) {
-                    walk();
-                }
-                return;
-            }
-            getNavigation().stop();
-            setWallowing(true);
-            if (wallowing++ % 12 == 0) {
-                playSound(SoundEvents.MUD_STEP, 1.0F, 0.7F);
-                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(mud)), getX(), getY() + 0.3, getZ(), 16, 0.8,
-                        0.2, 0.8, 0.1);
-            }
-            if (wallowing >= WALLOW_TIME) {
-                getMuddy();
-                mud = null;
-            }
-        }
-
-        @Override
-        public void stop() {
-            setWallowing(false);
-            getNavigation().stop();
-            mud = null;
         }
     }
 }

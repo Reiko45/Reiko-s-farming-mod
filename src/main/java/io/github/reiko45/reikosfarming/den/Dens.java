@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.den;
 
 import java.util.List;
 import java.util.Objects;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
@@ -77,6 +78,19 @@ public final class Dens {
             }
         }
         return true;
+    }
+
+    /** Which way a burrow dug at {@code pos} could open: onto level ground with room to walk out, on {@code first} if it can; or null. */
+    @Nullable
+    public static Direction mouthSide(Level level, BlockPos pos, Direction first) {
+        for (Direction side : new Direction[] {first, first.getClockWise(), first.getCounterClockWise(), first.getOpposite()}) {
+            BlockPos front = pos.relative(side);
+            if (level.getBlockState(front).getCollisionShape(level, front).isEmpty() && level.getFluidState(front).isEmpty()
+                    && level.getBlockState(front.below()).isFaceSturdy(level, front.below(), Direction.UP)) {
+                return side;
+            }
+        }
+        return null;
     }
 
     /** One that dies no longer lives in its den. */
