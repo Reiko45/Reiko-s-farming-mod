@@ -4430,6 +4430,67 @@ public final class Config {
             .comment("How long the rope of a Lobster Pot is: how deep the sea may be under its buoy, in blocks.")
             .defineInRange("lobsterPotRope", 40, 2, 128);
 
+    public static final ModConfigSpec.DoubleValue WILD_CAT_TRUST_CHANCE = BUILDER
+            .comment("The chance that raw meat or fish out of your hand wins over a wild serval, caracal, lynx or sand cat. Each game with a Feather",
+                    "Lure adds 0.15, up to four of them.")
+            .defineInRange("wildCatTrustChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue WILD_CATS_TAKE_POULTRY = BUILDER
+            .comment("Whether wild servals, caracals and lynx take poultry and other small livestock at night, as bobcats do.")
+            .define("wildCatsTakePoultry", true);
+
+    public static final ModConfigSpec.IntValue WILD_CAT_RADIUS = BUILDER
+            .comment("How near a store a small wild cat must be at night for no new mice to move in, in blocks. 0 turns it off.")
+            .defineInRange("wildCatRadius", 16, 0, 64);
+
+    public static final ModConfigSpec.IntValue CARACAL_LEAP_HEIGHT = BUILDER
+            .comment("How high a caracal leaps to swat phantoms and vexes out of the air, in blocks. 0 and it leaves them be.")
+            .defineInRange("caracalLeapHeight", 8, 0, 16);
+
+    public static final ModConfigSpec.IntValue LYNX_GUARD_RADIUS = BUILDER
+            .comment("How far off a lynx keeps foxes, coyotes, bobcats and the like, in blocks. 0 and it leaves them be.")
+            .defineInRange("lynxGuardRadius", 24, 0, 64);
+
+    public static final ModConfigSpec.IntValue PALLAS_FLUFF_TIME = BUILDER
+            .comment("How many ticks after leaving some of its fluff a Pallas's cat has more to spare for the next meal left out for it.")
+            .defineInRange("pallasFluffTime", 12000, 0, 2400000);
+
+    public static final ModConfigSpec.DoubleValue FENNEC_TRUST_CHANCE = BUILDER
+            .comment("The chance that food out of your hand wins over a fennec fox.")
+            .defineInRange("fennecTrustChance", 0.34, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue FENNEC_HEARING = BUILDER
+            .comment("How far off a fennec fox that trusts you hears suspicious sand and gravel, in blocks. 0 and it hears none.")
+            .defineInRange("fennecHearing", 16, 0, 32);
+
+    public static final ModConfigSpec.IntValue FENNEC_DIG_TIME = BUILDER
+            .comment("How many ticks between the things a fennec fox that trusts you digs up out of plain sand. 0 and it doesn't.")
+            .defineInRange("fennecDigTime", 12000, 0, 2400000);
+
+    public static final ModConfigSpec.IntValue FENNEC_PEST_RADIUS = BUILDER
+            .comment("How far off a fennec fox goes to eat the pests off a crop at night, in blocks. 0 turns it off.")
+            .defineInRange("fennecPestRadius", 10, 0, 32);
+
+    public static final ModConfigSpec.DoubleValue JERBOA_TRUST_CHANCE = BUILDER
+            .comment("The chance that seeds out of your hand win over a jerboa.")
+            .defineInRange("jerboaTrustChance", 0.34, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue JERBOA_SOW_RADIUS = BUILDER
+            .comment("How far off a jerboa finds empty farmland to sow the seeds in its cheeks in, in blocks. 0 and it doesn't sow.")
+            .defineInRange("jerboaSowRadius", 8, 0, 16);
+
+    public static final ModConfigSpec.IntValue ORYX_WATER_DEPTH = BUILDER
+            .comment("How deep down an oryx on a lead smells the water table, in blocks. 0 and it doesn't.")
+            .defineInRange("oryxWaterDepth", 48, 0, 256);
+
+    public static final ModConfigSpec.DoubleValue ORYX_SOW_CHANCE = BUILDER
+            .comment("The chance that a new vine comes up near a Tsamma Melon an oryx has eaten.")
+            .defineInRange("oryxSowChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue SIDEWINDERS_BURY = BUILDER
+            .comment("Whether sidewinders dig themselves into the sand by day.")
+            .define("sidewindersBury", true);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

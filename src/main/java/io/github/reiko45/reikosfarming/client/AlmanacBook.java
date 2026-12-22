@@ -509,6 +509,14 @@ public final class AlmanacBook {
             tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));
             before = animal;
         }
+        // The animals of the dunes after the desert's others, and the small wild cats after the bobcats they're cousins of.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.rattlesnakes")) + 1,
+                List.of(Component.translatable(KEY + "tools.sidewinders"), Component.translatable(KEY + "tools.fennec_foxes"),
+                        Component.translatable(KEY + "tools.jerboas"), Component.translatable(KEY + "tools.oryx")));
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.predators")) + 1,
+                List.of(Component.translatable(KEY + "tools.small_wild_cats"), Component.translatable(KEY + "tools.servals"),
+                        Component.translatable(KEY + "tools.caracals"), Component.translatable(KEY + "tools.lynx"),
+                        Component.translatable(KEY + "tools.pallas_cats"), Component.translatable(KEY + "tools.sand_cats")));
         // Raccoons, skunks and opossums right after hedgehogs, the other night wanderers about the garden.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgehogs")) + 1, Component.translatable(KEY + "tools.night_critters"));
         // Squirrels, beavers and otters right after hedgehogs: the other wild neighbours you put up a home for.

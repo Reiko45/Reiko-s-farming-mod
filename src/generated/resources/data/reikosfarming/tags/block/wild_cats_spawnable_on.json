@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#reikosfarming:desert_animals_spawnable_on",
+    "minecraft:snow_block",
+    "minecraft:podzol",
+    "minecraft:stone",
+    "minecraft:gravel"
+  ]
+}

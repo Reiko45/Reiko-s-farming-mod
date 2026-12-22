@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_lynx",
+  "spawners": {
+    "type": "reikosfarming:lynx",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 3
+  }
+}

@@ -40,6 +40,29 @@ final class ModelPoses {
         leftFront.xRot += Mth.cos(limbSwing * pace) * amount;
     }
 
+    /** The two bones and the foot of a leg hung from {@code root}, one on the other. */
+    static JointedLeg leg(ModelPart root, String upper, String lower, String foot, boolean kneeForward) {
+        ModelPart thigh = root.getChild(upper);
+        ModelPart shin = thigh.getChild(lower);
+        return new JointedLeg(thigh, shin, shin.getChild(foot), kneeForward);
+    }
+
+    /**
+     * Turns a head to look {@code yaw} to the side and {@code pitch} down, whichever way its neck leans: {@code neckPitch} is how far that's
+     * tipped forward, with the body it's on.
+     */
+    static void face(ModelPart head, float neckPitch, float yaw, float pitch) {
+        float sinNeck = Mth.sin(neckPitch);
+        float cosNeck = Mth.cos(neckPitch);
+        float sinYaw = Mth.sin(yaw);
+        float cosYaw = Mth.cos(yaw);
+        float sinPitch = Mth.sin(pitch);
+        float cosPitch = Mth.cos(pitch);
+        head.yRot = (float) Math.asin(Mth.clamp(cosNeck * sinYaw, -1.0F, 1.0F));
+        head.xRot = (float) Mth.atan2(cosNeck * cosYaw * sinPitch - sinNeck * cosPitch, sinNeck * sinPitch + cosNeck * cosYaw * cosPitch);
+        head.zRot = (float) Mth.atan2(-sinNeck * sinYaw, cosYaw);
+    }
+
     /** How far through its first {@code length} ticks something is, 0 to 1, easing in and out. */
     static float ease(float ticks, float length) {
         float t = Mth.clamp(ticks / length, 0.0F, 1.0F);

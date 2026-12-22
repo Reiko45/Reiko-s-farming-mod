@@ -3,6 +3,7 @@
     "reikosfarming:rattlesnake",
     "minecraft:silverfish",
     "minecraft:endermite",
-    "minecraft:cave_spider"
+    "minecraft:cave_spider",
+    "reikosfarming:sidewinder"
   ]
 }

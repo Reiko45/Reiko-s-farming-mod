@@ -1422,6 +1422,15 @@ public final class ModRegistries {
         riverDeepGoods.add(io.github.reiko45.reikosfarming.deepsea.DeepSea.LOBSTER_ITEM);
         riverDeepGoods.addAll(io.github.reiko45.reikosfarming.deepsea.DeepSea.GOODS);
         items.addAll(items.indexOf(wetlandCaveGoods.get(wetlandCaveGoods.size() - 1)) + 1, riverDeepGoods);
+        // The fennec foxes, jerboas, oryx and sidewinders of the dunes, and the small wild cats, right after the desert's other animals.
+        var desertEggs = io.github.reiko45.reikosfarming.desert.DesertAnimals.SPAWN_EGGS;
+        var duneCatEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.dune.Dunes.SPAWN_EGGS);
+        duneCatEggs.addAll(io.github.reiko45.reikosfarming.wildcat.WildCats.SPAWN_EGGS);
+        items.addAll(items.indexOf(desertEggs.get(desertEggs.size() - 1)) + 1, duneCatEggs);
+        var desertGoods = io.github.reiko45.reikosfarming.desert.DesertAnimals.ITEMS;
+        var duneCatGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.dune.Dunes.GOODS);
+        duneCatGoods.addAll(io.github.reiko45.reikosfarming.wildcat.WildCats.GOODS);
+        items.addAll(items.indexOf(desertGoods.get(desertGoods.size() - 1)) + 1, duneCatGoods);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1669,6 +1678,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.predator.Predators.register(modEventBus);
         io.github.reiko45.reikosfarming.crag.CragAnimals.register(modEventBus);
         io.github.reiko45.reikosfarming.desert.DesertAnimals.register(modEventBus);
+        io.github.reiko45.reikosfarming.dune.Dunes.register(modEventBus);
+        io.github.reiko45.reikosfarming.wildcat.WildCats.register(modEventBus);
         io.github.reiko45.reikosfarming.savanna.Savanna.register(modEventBus);
         io.github.reiko45.reikosfarming.bigcat.BigCats.register(modEventBus);
         io.github.reiko45.reikosfarming.plains.Plains.register(modEventBus);

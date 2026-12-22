@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_pallas_cats",
+  "spawners": {
+    "type": "reikosfarming:pallas_cat",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 3
+  }
+}
