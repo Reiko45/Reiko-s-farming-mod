@@ -3507,5 +3507,133 @@
       "reikosfarming:entity/cheetah/purr1",
       "reikosfarming:entity/cheetah/purr2"
     ]
+  },
+  "entity.condor.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.condor.hiss",
+    "sounds": [
+      "reikosfarming:entity/condor/hiss1",
+      "reikosfarming:entity/condor/hiss2"
+    ]
+  },
+  "entity.condor.grunt": {
+    "subtitle": "subtitles.reikosfarming.entity.condor.grunt",
+    "sounds": [
+      "reikosfarming:entity/condor/grunt1",
+      "reikosfarming:entity/condor/grunt2"
+    ]
+  },
+  "entity.vicuna.hum": {
+    "subtitle": "subtitles.reikosfarming.entity.vicuna.hum",
+    "sounds": [
+      "reikosfarming:entity/vicuna/hum1",
+      "reikosfarming:entity/vicuna/hum2",
+      "reikosfarming:entity/vicuna/hum3"
+    ]
+  },
+  "entity.vicuna.whistle": {
+    "subtitle": "subtitles.reikosfarming.entity.vicuna.whistle",
+    "sounds": [
+      "reikosfarming:entity/vicuna/whistle1",
+      "reikosfarming:entity/vicuna/whistle2"
+    ]
+  },
+  "entity.chinchilla.chirp": {
+    "subtitle": "subtitles.reikosfarming.entity.chinchilla.chirp",
+    "sounds": [
+      "reikosfarming:entity/chinchilla/chirp1",
+      "reikosfarming:entity/chinchilla/chirp2",
+      "reikosfarming:entity/chinchilla/chirp3"
+    ]
+  },
+  "entity.chinchilla.bark": {
+    "subtitle": "subtitles.reikosfarming.entity.chinchilla.bark",
+    "sounds": [
+      "reikosfarming:entity/chinchilla/bark1",
+      "reikosfarming:entity/chinchilla/bark2"
+    ]
+  },
+  "entity.spectacled_bear.trill": {
+    "subtitle": "subtitles.reikosfarming.entity.spectacled_bear.trill",
+    "sounds": [
+      "reikosfarming:entity/spectacled_bear/trill1",
+      "reikosfarming:entity/spectacled_bear/trill2"
+    ]
+  },
+  "entity.spectacled_bear.huff": {
+    "subtitle": "subtitles.reikosfarming.entity.spectacled_bear.huff",
+    "sounds": [
+      "reikosfarming:entity/spectacled_bear/huff1",
+      "reikosfarming:entity/spectacled_bear/huff2"
+    ]
+  },
+  "block.dust_bath.roll": {
+    "subtitle": "subtitles.reikosfarming.block.dust_bath.roll",
+    "sounds": [
+      "reikosfarming:block/dust_bath/roll1",
+      "reikosfarming:block/dust_bath/roll2"
+    ]
+  },
+  "item.condor_glider.open": {
+    "subtitle": "subtitles.reikosfarming.item.condor_glider.open",
+    "sounds": [
+      "reikosfarming:item/condor_glider/open"
+    ]
+  },
+  "entity.saiga.bleat": {
+    "subtitle": "subtitles.reikosfarming.entity.saiga.bleat",
+    "sounds": [
+      "reikosfarming:entity/saiga/bleat1",
+      "reikosfarming:entity/saiga/bleat2",
+      "reikosfarming:entity/saiga/bleat3"
+    ]
+  },
+  "entity.saiga.snort": {
+    "subtitle": "subtitles.reikosfarming.entity.saiga.snort",
+    "sounds": [
+      "reikosfarming:entity/saiga/snort1",
+      "reikosfarming:entity/saiga/snort2"
+    ]
+  },
+  "entity.marbled_polecat.chatter": {
+    "subtitle": "subtitles.reikosfarming.entity.marbled_polecat.chatter",
+    "sounds": [
+      "reikosfarming:entity/marbled_polecat/chatter1",
+      "reikosfarming:entity/marbled_polecat/chatter2"
+    ]
+  },
+  "entity.marbled_polecat.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.marbled_polecat.hiss",
+    "sounds": [
+      "reikosfarming:entity/marbled_polecat/hiss1",
+      "reikosfarming:entity/marbled_polecat/hiss2"
+    ]
+  },
+  "entity.marbled_polecat.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.marbled_polecat.hurt",
+    "sounds": [
+      "reikosfarming:entity/marbled_polecat/hurt1",
+      "reikosfarming:entity/marbled_polecat/hurt2"
+    ]
+  },
+  "entity.great_bustard.grunt": {
+    "subtitle": "subtitles.reikosfarming.entity.great_bustard.grunt",
+    "sounds": [
+      "reikosfarming:entity/great_bustard/grunt1",
+      "reikosfarming:entity/great_bustard/grunt2"
+    ]
+  },
+  "entity.great_bustard.boom": {
+    "subtitle": "subtitles.reikosfarming.entity.great_bustard.boom",
+    "sounds": [
+      "reikosfarming:entity/great_bustard/boom1",
+      "reikosfarming:entity/great_bustard/boom2"
+    ]
+  },
+  "entity.great_bustard.peep": {
+    "subtitle": "subtitles.reikosfarming.entity.great_bustard.peep",
+    "sounds": [
+      "reikosfarming:entity/great_bustard/peep1",
+      "reikosfarming:entity/great_bustard/peep2"
+    ]
   }
 }

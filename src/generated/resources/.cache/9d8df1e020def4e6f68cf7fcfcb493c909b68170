@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T16:30:27.371967166	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-22T17:24:04.473265962	Tags for minecraft:block mod id reikosfarming
 e2000ce82d52f192a36ba586e92797e592f6f2df data/c/tags/block/fence_gates/wooden.json
 c8b63336efbcf747a5bf16e58967b62941d32a9f data/c/tags/block/fences/wooden.json
 73bae42133158f8d9f2238c767eeef34f9fdb39d data/minecraft/tags/block/bee_growables.json
@@ -17,8 +17,8 @@ fa5eb78e58373d2a50001e53fecdaf59aac1c935 data/minecraft/tags/block/fence_gates.j
 7b68d26951c81040e57755138f72806cfc669de4 data/minecraft/tags/block/logs_that_burn.json
 ec347ec6f78a13cd16ccd35de149feb18a4aba0e data/minecraft/tags/block/maintains_farmland.json
 1a83ae7e4eac4963d8aca7dd0888f90520a32397 data/minecraft/tags/block/mineable/axe.json
-1007192b55e3f33b71ff806e6f35494b8054dc5f data/minecraft/tags/block/mineable/hoe.json
-adae9e22672386e570267c0d474dfc820f672777 data/minecraft/tags/block/mineable/pickaxe.json
+1970499fa07cd2288797ed3f2d01e2299734d2f8 data/minecraft/tags/block/mineable/hoe.json
+00d1d6c16a91ce9c9bcaa121216896aef73cb7a2 data/minecraft/tags/block/mineable/pickaxe.json
 08d3debb38340fbb9a114e4719cd7997326fc5ff data/minecraft/tags/block/mineable/shovel.json
 9addeefe48840b28d04b561b5d6000961d169d9f data/minecraft/tags/block/overworld_natural_logs.json
 1a5da9bc6d84db0ccd05409e34b6e7ece062459b data/minecraft/tags/block/planks.json
@@ -26,7 +26,7 @@ e5d8840f30974540f41925b6d98f3e9562839ca4 data/minecraft/tags/block/saplings.json
 d6e56fead8ffd68490fa36c502cc0c9ca84458f8 data/minecraft/tags/block/slabs.json
 634e6a4856faf5b7da37737d6f4e9e44f13c4e59 data/minecraft/tags/block/small_flowers.json
 52506c845965c2c9dcd273f55dbde2cfc825e297 data/minecraft/tags/block/stairs.json
-804a8aeb3865ab11888e02b53b0a459679a7dc11 data/minecraft/tags/block/sword_efficient.json
+bc347742a20288924e47320afc8f7cd701ff0a58 data/minecraft/tags/block/sword_efficient.json
 26047976226cca44baa3521b7d4d3660ad560bae data/minecraft/tags/block/walls.json
 971b6eab1b33a2b3b3c66d18088c0e095cdec797 data/minecraft/tags/block/wooden_fences.json
 f4f76e5867962390a04b290702162893b1c86d90 data/minecraft/tags/block/wooden_slabs.json

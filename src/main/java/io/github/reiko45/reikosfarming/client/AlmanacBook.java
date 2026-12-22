@@ -501,10 +501,11 @@ public final class AlmanacBook {
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.watering_holes")) + 1,
                 List.of(Component.translatable(KEY + "tools.hippos"), Component.translatable(KEY + "tools.crocodiles")));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.big_cats")) + 1, Component.translatable(KEY + "tools.cheetahs_hyenas"));
-        // The animals of the mountains, then the desert's, after the savanna's: the rest of the wild country.
+        // The animals of the mountains, then the desert's and the steppe's, after the savanna's: the rest of the wild country.
         String before = "scent_post";
-        for (String animal : List.of("bighorn_sheep", "mountain_goats", "marmots", "snow_leopards", "meerkats", "roadrunners", "tortoises",
-                "rattlesnakes")) {
+        for (String animal : List.of("bighorn_sheep", "mountain_goats", "marmots", "snow_leopards", "condors", "vicunas", "chinchillas",
+                "spectacled_bears", "meerkats", "roadrunners", "tortoises", "rattlesnakes", "saigas", "wild_horses", "marbled_polecats",
+                "great_bustards")) {
             tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));
             before = animal;
         }

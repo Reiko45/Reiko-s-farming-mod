@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_wild_horses",
+  "spawners": {
+    "type": "reikosfarming:wild_horse",
+    "maxCount": 5,
+    "minCount": 3,
+    "weight": 2
+  }
+}

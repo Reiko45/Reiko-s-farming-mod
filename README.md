@@ -279,6 +279,14 @@ src/main/java/io/github/reiko45/reikosfarming/
                               (TermiteMoundBlock.java; client/PlainsClient.java, PlainsLayers.java, HippoModel.java,
                               CrocodileModel.java, WarthogModel.java, WildebeestModel.java, GazelleModel.java,
                               CheetahModel.java)
+  highland/                   the high mountains (Highlands.java): condors that circle over failing farm animals
+                              (CondorEntity.java) and the Condor Glider, vicuñas (VicunaEntity.java) and the Chaccu Rope that
+                              rounds them up, chinchillas (ChinchillaEntity.java) and the Dust Bath (DustBathGoal.java), and
+                              spectacled bears that shake fruit out of trees (SpectacledBearEntity.java)
+  steppe/                     the steppe (Steppes.java): saigas (SaigaEntity.java), wild horses to win over
+                              (WildHorseEntity.java), marbled polecats (MarbledPolecatEntity.java), great bustards
+                              (GreatBustardEntity.java) and their nest, Feather Grass, Mare's Milk and Kumis
+                              (client/HighlandSteppeClient.java has the renderers of both)
   jungle/                     monkeys that steal fruit (MonkeyEntity.java, FruitPicking.java), toucans that plant trees
                               (ToucanEntity.java), macaws that ride on your shoulder and talk (MacawEntity.java,
                               MacawTalk.java), sloths that hang upside down and grow moss (SlothEntity.java), and the Fruit
@@ -4894,6 +4902,65 @@ It would much rather be left alone, and it says so.
   (`dungBeetleChance`, 0.15 a minute, up to `dungBeetleLimit`, 4). One rolls dung, or a Manure that's lying about, into a ball and
   pushes it backwards to poor farmland within 12 blocks, which stays rich for `dungBeetleHarvests` (2) harvests. In the rain it can't
   steer. A Bug Net catches one. `dungBeetles` turns them off.
+
+### Condors, vicuñas, chinchillas and spectacled bears
+
+The animals of the high mountains, each in its own biomes (`reikosfarming:spawns_condors`, `spawns_vicunas`, `spawns_chinchillas`,
+`spawns_spectacled_bears`).
+
+- **Andean condors** go round and round high up and hardly beat their wings. One sees a farm animal that's sick or badly hurt from
+  `condorWatchRadius` (48) blocks off and circles over it, without ever touching it; one that you've fed makes it glow, too.
+  - Hungry, it comes down to meat left on the ground (`reikosfarming:condor_food`, rotten or not), and `condorPlumeChance` (0.35) of
+    the time leaves a **Condor Plume**. He has a comb, and a young one is brown for its first days grown up.
+  - **Condor Glider** (four plumes, two bamboo and a rope): held in either hand, it carries you down slowly and along the way you're
+    looking, without fall damage. A fire, a lit campfire or lava up to 20 blocks straight below lifts you up again. Crouch to drop.
+    It wears by one a second in the air, and Condor Plumes mend it.
+- **Vicuñas** live in herds, and one whistle sets them all running. No wild one lets you near its fleece, so it takes a chaccu:
+  - **Chaccu Rope** (two ropes, a dye and two sticks make six): it joins up like a fence, and only vicuñas mind it. With it on all
+    sides within 10 blocks (fences and walls may fill in, but half of it has to be rope) they stand still for you.
+  - Shears take one **Vicuña Fiber**, or two inside the rope, and a happy tame one gives more. A wild one shorn in the ring is tame
+    from then on `vicunaCalmChance` (0.35) of the time; food by hand (`reikosfarming:vicuna_food`) wins them over as well. The fleece
+    takes `vicunaWoolTime` (48000 ticks) to grow back, half that on days with a Salt Lick visit, and the Shearing Station shears tame ones.
+  - One fiber spins into two **Vicuña Yarn**. Knitwear from it is three warmth a piece warmer, like qiviut, and lasts twice as long.
+  - The whole herd leaves its dung on one heap, so a tame herd's Manure is all in one place.
+- **Chinchillas** sleep by day and bound about at night. Hit one and it slips out of a tuft of **Chinchilla Fur** and is off
+  (`chinchillasSlipFur`), until the fur has grown back (`chinchillaFurTime`, 12000 ticks). Fed by hand
+  (`reikosfarming:chinchilla_food`), one in three times it trusts you, and can be brushed for its fur. They ride in a Wicker Carrier.
+  - **Dust Bath** (five bricks and some dust): it holds four baths' worth of dust, and sand or Wood Ash
+    (`reikosfarming:dust_bath_dust`) fills it by two. A chinchilla that has bathed in the last day gives two furs. By day the farm's
+    scratching birds (`reikosfarming:dust_bathers`) take one each, and are happier for it. A comparator reads the dust.
+  - **Fur Earmuffs** (four furs and a leather): three warmth, the most of anything for the head.
+- **Spectacled bears** are shy, live on fruit (`reikosfarming:spectacled_bear_food`) and never attack. No two have the same face.
+  - Every `spectacledBearShakeTime` (6000 ticks) one gets up against a tree and shakes it: up to 20 of its leaves drop what they'd
+    drop if they decayed, with some fruit besides (loot table `reikosfarming:gameplay/spectacled_bear_shake`). The leaves stay. It
+    eats one fruit, and `spectacledBearSeedChance` (0.35) of the time one of the tree's saplings comes up nearby.
+  - A stranger within 6 blocks, or a hunter (`reikosfarming:spectacled_bear_threats`) within 9, sends it up the nearest tree. One
+    fruit in four tames it; then an empty hand has it sit or follow, and two that are fed have a cub.
+
+### Saigas, wild horses, marbled polecats and great bustards
+
+The animals of the steppe (`reikosfarming:spawns_saigas`, `spawns_wild_horses`, `spawns_marbled_polecats`, `spawns_great_bustards`).
+
+- **Saigas** are sandy, and white and woolly in the snow. A wild herd moves on every `saigaMigrationDays` (3) days, `saigaTwinChance`
+  (0.65) of the calves are twins, and where they graze **Feather Grass** comes up (`saigaSowChance`). They drop Venison and leather.
+  - Feather Grass also grows wild (`reikosfarming:has_feather_grass`), spreads with Bone Meal, composts, and feeds horses too.
+- **Wild horses** live in bands with a stallion, who kicks out at any wolf, coyote or big cat that comes near.
+  - Nobody can ride one until it has eaten out of a hand `wildHorseGentleMeals` (5) times. Then it's broken in like any horse, and
+    can be stabled, shod, harnessed and padded, but it won't wear armor. In winter they paw thin snow off the grass
+    (`wildHorsesPawSnow`, mobGriefing).
+  - A Glass Bottle on a tame mare with a foal within 12 blocks gives **Mare's Milk**, every `mareMilkTime` (6000 ticks). It's milk in
+    any recipe but the churn's. In the Fermentation Crock it sours into **Kumis**, which settles Weakness and Mining Fatigue; with a
+    bottle of Kumis as the seasoning (it isn't used up) the next batch takes a quarter of the time.
+- **Marbled polecats** come out at night and hunt mice and moles (`reikosfarming:polecat_prey`). No mouse moves in within
+  `polecatRadius` (12) blocks of one at night. Come within 3.5 blocks of one that doesn't know you and it bristles for two and a half
+  seconds, and then it sprays like a skunk (`polecatsSpray`). One fed raw meat or eggs (`reikosfarming:polecat_food`) settles down
+  where it was fed.
+- **Great bustards** would sooner run than fly. By day they pick pests off crops within `bustardPestRadius` (12) blocks.
+  - **Bustard Nest** (five Feather Grass and a wheat): in open, level grass under the sky, a wild pair comes to live by it
+    (`bustardArrivalChance`, 0.1 a minute by day).
+  - Every `bustardDisplayTime` (8000 ticks) he turns himself into a ball of white feathers, and a hen who sees it lays an egg, in a
+    nest or in a scrape of her own. Up to three eggs hatch after she has sat on them for `bustardHatchTime` (12000 ticks). Seeds,
+    wheat and Earthworms (`reikosfarming:bustard_food`) win them over.
 
 ### Walruses, narwhals, belugas, arctic hares and snowy owls
 

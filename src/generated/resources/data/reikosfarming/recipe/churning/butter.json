@@ -27,6 +27,9 @@
       },
       {
         "tag": "reikosfarming:camel_milk"
+      },
+      {
+        "item": "reikosfarming:mare_milk"
       }
     ]
   },

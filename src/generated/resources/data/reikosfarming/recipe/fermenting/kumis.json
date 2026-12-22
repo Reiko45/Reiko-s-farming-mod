@@ -1,0 +1,11 @@
+{
+  "type": "reikosfarming:fermenting",
+  "ingredient": {
+    "item": "reikosfarming:mare_milk"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:kumis"
+  },
+  "time": 4800
+}

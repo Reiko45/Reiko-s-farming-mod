@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_great_bustards",
+  "spawners": {
+    "type": "reikosfarming:great_bustard",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 3
+  }
+}
