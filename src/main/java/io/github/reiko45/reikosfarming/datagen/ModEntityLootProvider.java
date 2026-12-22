@@ -292,6 +292,18 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                             .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
                             .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         }
+        // Nor are those of the Asian forests and the South American wilds, but for the peccary: it's as good to eat as a wild boar.
+        ForestWildsData.EMPTY_HANDED.forEach(type -> add(type.get(), LootTable.lootTable()));
+        add(io.github.reiko45.reikosfarming.southwilds.SouthWilds.PECCARY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.boar.WildBoars.RAW_WILD_BOAR.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.LEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         // Nor do hippos, crocodiles, hyenas and cheetahs. The herds of the plains are game: wildebeest and gazelles are eaten as
         // venison, and a warthog's as good as a wild boar, with tusks to match now and then.
         for (var animal : java.util.List.of(io.github.reiko45.reikosfarming.plains.Plains.HIPPO, io.github.reiko45.reikosfarming.plains.Plains.CROCODILE,
@@ -615,7 +627,7 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
 
     @Override
     protected Stream<EntityType<?>> getKnownEntityTypes() {
-        return Stream.concat(Stream.of(SeaLifeData.types(), ArcticReefData.types(), RiverDeepData.types(), CreepyCrawlyData.types(), PlainsData.animals(), HighlandSteppeData.animals(), RainforestData.animals().stream(), NightForestData.animals().stream(), WetlandCaveData.types(), ShowyCleanupData.types()).flatMap(types -> types), Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
+        return Stream.concat(Stream.of(SeaLifeData.types(), ArcticReefData.types(), RiverDeepData.types(), CreepyCrawlyData.types(), PlainsData.animals(), HighlandSteppeData.animals(), ForestWildsData.animals(), RainforestData.animals().stream(), NightForestData.animals().stream(), WetlandCaveData.types(), ShowyCleanupData.types()).flatMap(types -> types), Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
                 Ducks.ENTITY.get(), Turkeys.ENTITY.get(), Mice.ENTITY.get(),
                 io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get(), io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get(),
                 FishFarming.CARP.get(), FishFarming.TROUT.get(), io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.ENTITY.get(),

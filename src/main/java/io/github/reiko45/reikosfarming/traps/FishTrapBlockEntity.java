@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.traps;
 
 import io.github.reiko45.reikosfarming.Config;
+import io.github.reiko45.reikosfarming.asianforest.GharialEntity;
 import io.github.reiko45.reikosfarming.crayfish.CrayfishPonds;
 import java.util.ArrayList;
 import java.util.List;
@@ -145,6 +146,8 @@ public class FishTrapBlockEntity extends BlockEntity {
     public int averageWait() {
         // Seahorses only stay where the sea is doing well, and so do the fish: a trap by a Seahorse Hotel fills sooner.
         double pace = io.github.reiko45.reikosfarming.sealife.SeaLife.trapPace(level, worldPosition);
+        // Gharials drive the fish into the shallows, and into the traps.
+        pace *= GharialEntity.trapPace(level, worldPosition);
         return (int) Math.round(Config.FISH_TRAP_TIME.get() * (1.0 + CROWD_SLOWDOWN * trapsNearby()) * pace);
     }
 

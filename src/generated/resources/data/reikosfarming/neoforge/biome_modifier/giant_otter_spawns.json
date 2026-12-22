@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_giant_otters",
+  "spawners": {
+    "type": "reikosfarming:giant_otter",
+    "maxCount": 5,
+    "minCount": 3,
+    "weight": 5
+  }
+}

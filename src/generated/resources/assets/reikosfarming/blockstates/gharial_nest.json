@@ -1,0 +1,106 @@
+{
+  "variants": {
+    "hatch=0,trusting=false": [
+      {
+        "model": "reikosfarming:block/gharial_nest"
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest",
+        "y": 270
+      }
+    ],
+    "hatch=0,trusting=true": [
+      {
+        "model": "reikosfarming:block/gharial_nest"
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest",
+        "y": 270
+      }
+    ],
+    "hatch=1,trusting=false": [
+      {
+        "model": "reikosfarming:block/gharial_nest_sunk"
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest_sunk",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest_sunk",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest_sunk",
+        "y": 270
+      }
+    ],
+    "hatch=1,trusting=true": [
+      {
+        "model": "reikosfarming:block/gharial_nest_sunk"
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest_sunk",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest_sunk",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest_sunk",
+        "y": 270
+      }
+    ],
+    "hatch=2,trusting=false": [
+      {
+        "model": "reikosfarming:block/gharial_nest_hatching"
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest_hatching",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest_hatching",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest_hatching",
+        "y": 270
+      }
+    ],
+    "hatch=2,trusting=true": [
+      {
+        "model": "reikosfarming:block/gharial_nest_hatching"
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest_hatching",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest_hatching",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/gharial_nest_hatching",
+        "y": 270
+      }
+    ]
+  }
+}

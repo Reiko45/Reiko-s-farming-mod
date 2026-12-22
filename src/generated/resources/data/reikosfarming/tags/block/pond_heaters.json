@@ -2,6 +2,7 @@
   "values": [
     "minecraft:magma_block",
     "reikosfarming:charcoal_brazier",
-    "#minecraft:campfires"
+    "#minecraft:campfires",
+    "reikosfarming:hot_spring_vent"
   ]
 }

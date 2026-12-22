@@ -4430,6 +4430,70 @@ public final class Config {
             .comment("How long the rope of a Lobster Pot is: how deep the sea may be under its buoy, in blocks.")
             .defineInRange("lobsterPotRope", 40, 2, 128);
 
+    public static final ModConfigSpec.IntValue GIBBON_SONG_RADIUS = BUILDER
+            .comment("How far round gibbons that trust you monkeys keep off the crops for a day once they have sung, in blocks. 0 turns it off.")
+            .defineInRange("gibbonSongRadius", 24, 0, 64);
+
+    public static final ModConfigSpec.IntValue GIBBON_FRUIT_TIME = BUILDER
+            .comment("How many ticks it is before a gibbon that trusts you brings fruit down from the treetops again. 0 turns it off.")
+            .defineInRange("gibbonFruitTime", 6000, 0, 1200000);
+
+    public static final ModConfigSpec.BooleanValue SUN_BEARS_RAID_NESTS = BUILDER
+            .comment("Whether sun bears lick the honey out of full wild bee nests. They leave hives alone.")
+            .define("sunBearsRaidNests", true);
+
+    public static final ModConfigSpec.DoubleValue SUN_BEAR_HOLLOW_CHANCE = BUILDER
+            .comment("The chance a sun bear clawing at a tree leaves a Nest Hollow in it. 0 stops them clawing at trees.")
+            .defineInRange("sunBearHollowChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue GHARIAL_TRAP_RADIUS = BUILDER
+            .comment("How far off gharials in the water drive fish into Fish Traps, in blocks. 0 turns it off.")
+            .defineInRange("gharialTrapRadius", 16, 0, 48);
+
+    public static final ModConfigSpec.DoubleValue GHARIAL_HATCH_CHANCE = BUILDER
+            .comment("The chance that a random tick in the sun brings gharial eggs a stage nearer to hatching.")
+            .defineInRange("gharialHatchChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SNOW_MONKEY_WASH_CHANCE = BUILDER
+            .comment("The chance that a root a snow monkey washes for you comes up a step in quality.")
+            .defineInRange("snowMonkeyWashChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue HOT_SPRING_HEAL_TIME = BUILDER
+            .comment("How many ticks in a hot spring heal half a heart. 0 turns it off.")
+            .defineInRange("hotSpringHealTime", 100, 0, 12000);
+
+    public static final ModConfigSpec.IntValue COATI_PEST_RADIUS = BUILDER
+            .comment("How far off a tame coati finds crops with pests on them to clean, in blocks. 0 turns it off.")
+            .defineInRange("coatiPestRadius", 10, 0, 32);
+
+    public static final ModConfigSpec.IntValue COATI_DIG_TIME = BUILDER
+            .comment("How many ticks it is before a tame coati digs up something for you again. 0 turns it off.")
+            .defineInRange("coatiDigTime", 4000, 0, 1200000);
+
+    public static final ModConfigSpec.BooleanValue PECCARIES_EAT_CACTUS = BUILDER
+            .comment("Whether peccaries eat the tops off cactuses.")
+            .define("peccariesEatCactus", true);
+
+    public static final ModConfigSpec.DoubleValue PECCARY_CACTUS_CHANCE = BUILDER
+            .comment("The chance that a new cactus comes up on the sand near a peccary that has eaten one.")
+            .defineInRange("peccaryCactusChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue MARAS_DIG = BUILDER
+            .comment("Whether maras dig Mara Dens for their pups.")
+            .define("marasDig", true);
+
+    public static final ModConfigSpec.DoubleValue MARA_MANURE_CHANCE = BUILDER
+            .comment("The chance that a mara leaves Manure where it has grazed.")
+            .defineInRange("maraManureChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue GIANT_OTTERS_MOB = BUILDER
+            .comment("Whether a family of giant otters goes for whatever is dangerous in the water.")
+            .define("giantOttersMob", true);
+
+    public static final ModConfigSpec.DoubleValue GIANT_OTTER_GIFT_CHANCE = BUILDER
+            .comment("The chance that a giant otter that trusts you brings you the fish it has caught.")
+            .defineInRange("giantOtterGiftChance", 0.35, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

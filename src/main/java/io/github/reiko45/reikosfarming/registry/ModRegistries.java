@@ -1422,6 +1422,13 @@ public final class ModRegistries {
         riverDeepGoods.add(io.github.reiko45.reikosfarming.deepsea.DeepSea.LOBSTER_ITEM);
         riverDeepGoods.addAll(io.github.reiko45.reikosfarming.deepsea.DeepSea.GOODS);
         items.addAll(items.indexOf(wetlandCaveGoods.get(wetlandCaveGoods.size() - 1)) + 1, riverDeepGoods);
+        // Then the Asian forests' animals with what a hot spring is made of, and those of the South American wilds.
+        var forestWildsEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.asianforest.AsianForests.SPAWN_EGGS);
+        forestWildsEggs.addAll(io.github.reiko45.reikosfarming.southwilds.SouthWilds.SPAWN_EGGS);
+        items.addAll(items.indexOf(riverDeepEggs.get(riverDeepEggs.size() - 1)) + 1, forestWildsEggs);
+        var forestWildsGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.hotspring.HotSprings.GOODS);
+        forestWildsGoods.addAll(io.github.reiko45.reikosfarming.southwilds.SouthWilds.GOODS);
+        items.addAll(items.indexOf(riverDeepGoods.get(riverDeepGoods.size() - 1)) + 1, forestWildsGoods);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1692,6 +1699,9 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.reef.ReefLife.register(modEventBus);
         io.github.reiko45.reikosfarming.river.RiverLife.register(modEventBus);
         io.github.reiko45.reikosfarming.deepsea.DeepSea.register(modEventBus);
+        io.github.reiko45.reikosfarming.hotspring.HotSprings.register(modEventBus);
+        io.github.reiko45.reikosfarming.asianforest.AsianForests.register(modEventBus);
+        io.github.reiko45.reikosfarming.southwilds.SouthWilds.register(modEventBus);
         io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.register(modEventBus);
         io.github.reiko45.reikosfarming.koi.KoiPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.songbird.Songbirds.register(modEventBus);

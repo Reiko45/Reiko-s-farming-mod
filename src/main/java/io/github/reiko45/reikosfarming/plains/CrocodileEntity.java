@@ -2,11 +2,13 @@ package io.github.reiko45.reikosfarming.plains;
 
 import io.github.reiko45.reikosfarming.bear.Bears;
 import io.github.reiko45.reikosfarming.bigcat.BigCats;
+import io.github.reiko45.reikosfarming.savanna.BankBaskGoal;
+import io.github.reiko45.reikosfarming.savanna.Basker;
 import io.github.reiko45.reikosfarming.savanna.Ease;
+import io.github.reiko45.reikosfarming.savanna.LieInWaterGoal;
 import io.github.reiko45.reikosfarming.savanna.SafariAnimal;
 import io.github.reiko45.reikosfarming.savanna.Savanna;
 import io.github.reiko45.reikosfarming.savanna.WateringHoles;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -14,7 +16,6 @@ import java.util.List;
 import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -43,8 +44,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 
@@ -52,7 +51,7 @@ import net.minecraft.world.phys.Vec3;
  * A Nile crocodile: longer and narrower in the snout than the alligator of the swamps, and a good deal worse-tempered.
  *
  * <ul>
- *   <li>By day it lies out on the bank with its jaws wide open ({@link BaskGoal}), and now and then a plover hops in to pick its teeth.
+ *   <li>By day it lies out on the bank with its jaws wide open ({@link BankBaskGoal}), and now and then a plover hops in to pick its teeth.
  *       The bird sees people coming; when that flies up scolding, the crocodile slides into the water.</li>
  *   <li>The rest of the time it lurks in the water with only its eyes showing. When it's hungry ({@code crocodileHuntDays}) and
  *       something comes down to drink within {@value #AMBUSH_RANGE} blocks, it lunges ({@link AmbushGoal}), drags it in and rolls
@@ -62,7 +61,7 @@ import net.minecraft.world.phys.Vec3;
  *   <li>A female looks after her hatchlings.</li>
  * </ul>
  */
-public class CrocodileEntity extends SafariAnimal {
+public class CrocodileEntity extends SafariAnimal implements Basker {
     public static final List<String> COATS = List.of("olive", "bronze", "dark");
     public static final double WARN_RANGE = 4.5;
     public static final double YOUNG_RANGE = 8.0;
@@ -80,9 +79,6 @@ public class CrocodileEntity extends SafariAnimal {
     /** The widest thing it can get its jaws round, and how hard it has to be hit to let go. */
     public static final float WIDEST = 1.45F;
     public static final float LET_GO_DAMAGE = 2.0F;
-    /** How long it basks at least, and waits before it does again, in ticks. */
-    public static final int BASK_TIME = 1200;
-    private static final int BASK_INTERVAL = 2400;
     /** How long it has to lie still before a plover comes, and how far off that sees people, in blocks. */
     public static final int PLOVER_TIME = 160;
     public static final double PLOVER_RANGE = 10.0;
@@ -134,9 +130,9 @@ public class CrocodileEntity extends SafariAnimal {
         goalSelector.addGoal(2, new DragGoal());
         goalSelector.addGoal(2, new AttackGoal());
         goalSelector.addGoal(5, new AmbushGoal());
-        goalSelector.addGoal(8, new BaskGoal());
+        goalSelector.addGoal(8, new BankBaskGoal<>(this));
         goalSelector.addGoal(8, new FollowParentGoal(this, 1.15));
-        goalSelector.addGoal(9, new LurkGoal());
+        goalSelector.addGoal(9, new LieInWaterGoal(this, () -> isBasking() || isVehicle()));
     }
 
     @Override
@@ -197,50 +193,10 @@ public class CrocodileEntity extends SafariAnimal {
         return isInWater() && !isVehicle() && getTarget() == null;
     }
 
-    /** On how many sides there's more water round the open water at {@code pos}; none if there's no water there. */
-    private static int waterSides(Level level, BlockPos pos) {
-        if (!WateringHoles.isOpenWater(level, pos)) {
-            return 0;
-        }
-        int sides = 0;
-        for (Direction side : Direction.Plane.HORIZONTAL) {
-            if (WateringHoles.isOpenWater(level, pos.relative(side))) {
-                sides++;
-            }
-        }
-        return sides;
-    }
-
     /** Some water near it to lie in, or null if there's none it can get to. */
     @Nullable
     public BlockPos findWater() {
-        Level level = level();
-        BlockPos known = wateringHole();
-        BlockPos pool = known != null && level.isLoaded(known) && WateringHoles.isOpenWater(level, known) && known.distSqr(blockPosition()) < ROAM * ROAM
-                ? known : WateringHoles.nearest(level, blockPosition(), 32);
-        if (pool == null) {
-            return null;
-        }
-        // Away from the edge if it can: right by the bank half of it would be left lying on that.
-        List<BlockPos> spots = new ArrayList<>();
-        List<BlockPos> edge = new ArrayList<>();
-        for (BlockPos pos : BlockPos.betweenClosed(pool.offset(-6, -1, -6), pool.offset(6, 1, 6))) {
-            int sides = level.isLoaded(pos) ? waterSides(level, pos) : 0;
-            if (sides >= 2) {
-                (sides == 4 ? spots : edge).add(pos.immutable());
-            }
-        }
-        if (spots.isEmpty()) {
-            spots = edge;
-        }
-        for (int i = 0; i < 5 && !spots.isEmpty(); i++) {
-            BlockPos pos = spots.remove(random.nextInt(spots.size()));
-            Path way = getNavigation().createPath(pos, 1);
-            if (way != null && way.canReach()) {
-                return pos;
-            }
-        }
-        return null;
+        return WateringHoles.waterToLieIn(this);
     }
 
     /** The middle of the water round it, to drag something into; null if there's none within a few steps. */
@@ -260,11 +216,13 @@ public class CrocodileEntity extends SafariAnimal {
     // --- Basking
 
     /** Whether it's lying out with its jaws open. Works on the client too. */
+    @Override
     public boolean isBasking() {
         return entityData.get(DATA_BASKING);
     }
 
     /** It lies down where it is to bask for {@code ticks}, or stops. */
+    @Override
     public void setBasking(int ticks) {
         baskTicks = ticks;
         stillTicks = 0;
@@ -277,10 +235,9 @@ public class CrocodileEntity extends SafariAnimal {
         }
     }
 
-    /** Whether it's a fine day for a bask. */
-    public boolean isSunny() {
-        long time = Math.floorMod(level().getDayTime(), 24000L);
-        return time >= 1000 && time < 11500 && !level().isRaining();
+    @Override
+    public long nextBask() {
+        return nextBask;
     }
 
     /** Whether a plover's picking its teeth. Works on the client too. */
@@ -808,178 +765,6 @@ public class CrocodileEntity extends SafariAnimal {
             restUntil = Math.max(restUntil, level().getGameTime() + RECOVER_TIME);
             setTarget(null);
             appease();
-            getNavigation().stop();
-        }
-    }
-
-    /** On a fine day it hauls out onto the bank and lies there with its jaws open. */
-    private final class BaskGoal extends Goal {
-        @Nullable
-        private BlockPos bank;
-        private int nextLook;
-        private int ticks;
-
-        BaskGoal() {
-            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); // not JUMP: afloat, that's taken
-        }
-
-        private boolean isFree() {
-            return isSunny() && !isFleeing() && getTarget() == null && !isVehicle() && !isPassenger();
-        }
-
-        @Override
-        public boolean canUse() {
-            if (--nextLook > 0 || !isFree() || level().getGameTime() < nextBask || isBaby()) {
-                return false;
-            }
-            nextLook = reducedTickDelay(200 + random.nextInt(200));
-            bank = findBank();
-            return bank != null;
-        }
-
-        /** Dry ground in the sun, a step or two from the water. */
-        @Nullable
-        private BlockPos findBank() {
-            BlockPos at = blockPosition();
-            for (int tries = 0; tries < 30; tries++) {
-                BlockPos pos = level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                        at.offset(random.nextInt(17) - 8, 0, random.nextInt(17) - 8));
-                if (Math.abs(pos.getY() - at.getY()) > 3 || !level().getFluidState(pos.below()).isEmpty() || !level().canSeeSky(pos)
-                        || !level().getBlockState(pos.below()).isFaceSturdy(level(), pos.below(), Direction.UP) || !hasWaterBeside(pos)) {
-                    continue;
-                }
-                Path way = getNavigation().createPath(pos, 0);
-                if (way != null && way.canReach()) {
-                    return pos;
-                }
-            }
-            return null;
-        }
-
-        private boolean hasWaterBeside(BlockPos pos) {
-            for (BlockPos near : BlockPos.betweenClosed(pos.offset(-2, -1, -2), pos.offset(2, -1, 2))) {
-                if (WateringHoles.isOpenWater(level(), near)) {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        @Override
-        public boolean canContinueToUse() {
-            return isFree() && (isBasking() || bank != null && ticks < 300);
-        }
-
-        @Override
-        public boolean requiresUpdateEveryTick() {
-            return true;
-        }
-
-        @Override
-        public void start() {
-            ticks = 0;
-            if (bank != null) {
-                getNavigation().moveTo(getNavigation().createPath(bank, 0), 1.0);
-            }
-        }
-
-        @Override
-        public void tick() {
-            ticks++;
-            if (bank == null) {
-                return;
-            }
-            Vec3 at = Vec3.atBottomCenterOf(bank);
-            double dx = at.x - getX();
-            double dz = at.z - getZ();
-            double away = dx * dx + dz * dz;
-            if ((away <= 0.8 || away <= 2.6 && getNavigation().isDone() && ticks > 100) && !isInWater() && onGround()) {
-                setBasking(BASK_TIME + random.nextInt(BASK_TIME));
-                bank = null;
-            } else if (getNavigation().isDone()) {
-                closeIn(at);
-            }
-        }
-
-        @Override
-        public void stop() {
-            if (isBasking()) {
-                setBasking(0);
-            } else if (bank != null) {
-                nextLook = reducedTickDelay(20); // it didn't get there: somewhere else, then
-            }
-            bank = null;
-            getNavigation().stop();
-        }
-    }
-
-    /** It goes back to the water, and lies there with its eyes out. */
-    private final class LurkGoal extends Goal {
-        @Nullable
-        private BlockPos water;
-        private int nextLook;
-        private int ticks;
-        private int stay;
-
-        LurkGoal() {
-            setFlags(EnumSet.of(Flag.MOVE));
-        }
-
-        private boolean isFree() {
-            return !isBasking() && !isFleeing() && getTarget() == null && !isVehicle() && !isPassenger();
-        }
-
-        @Override
-        public boolean canUse() {
-            if (--nextLook > 0 || !isFree()) {
-                return false;
-            }
-            water = findWater();
-            nextLook = reducedTickDelay(water == null ? 300 : 20);
-            return water != null;
-        }
-
-        @Override
-        public boolean canContinueToUse() {
-            return water != null && isFree() && ticks < stay && WateringHoles.isOpenWater(level(), water);
-        }
-
-        @Override
-        public boolean requiresUpdateEveryTick() {
-            return true;
-        }
-
-        @Override
-        public void start() {
-            ticks = 0;
-            stay = 600 + random.nextInt(900);
-            if (water != null) {
-                getNavigation().moveTo(getNavigation().createPath(water, 0), 0.9);
-                if (wateringHole() == null) {
-                    setWateringHole(water);
-                }
-            }
-        }
-
-        @Override
-        public void tick() {
-            ticks++;
-            if (water == null) {
-                return;
-            }
-            Vec3 at = Vec3.atBottomCenterOf(water);
-            double dx = at.x - getX();
-            double dz = at.z - getZ();
-            if (dx * dx + dz * dz < 0.7) {
-                getNavigation().stop();
-            } else if (getNavigation().isDone()) {
-                closeIn(at);
-            }
-        }
-
-        @Override
-        public void stop() {
-            water = null;
             getNavigation().stop();
         }
     }

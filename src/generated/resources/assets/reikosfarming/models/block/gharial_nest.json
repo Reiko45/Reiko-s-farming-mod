@@ -1,0 +1,156 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#sand"
+        },
+        "east": {
+          "texture": "#sand"
+        },
+        "north": {
+          "texture": "#sand"
+        },
+        "south": {
+          "texture": "#sand"
+        },
+        "up": {
+          "texture": "#sand"
+        },
+        "west": {
+          "texture": "#sand"
+        }
+      },
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        1.5,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#sand"
+        },
+        "east": {
+          "texture": "#sand"
+        },
+        "north": {
+          "texture": "#sand"
+        },
+        "south": {
+          "texture": "#sand"
+        },
+        "up": {
+          "texture": "#sand"
+        },
+        "west": {
+          "texture": "#sand"
+        }
+      },
+      "from": [
+        2.5,
+        1.5,
+        2.5
+      ],
+      "to": [
+        13.5,
+        3,
+        13.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#sand",
+          "uv": [
+            4.0,
+            4.0,
+            12.0,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#sand",
+          "uv": [
+            4.0,
+            11.6,
+            12.5,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#sand"
+        },
+        "south": {
+          "texture": "#sand"
+        },
+        "up": {
+          "texture": "#sand"
+        },
+        "west": {
+          "texture": "#sand"
+        }
+      },
+      "from": [
+        4,
+        3,
+        4
+      ],
+      "to": [
+        12,
+        4.4,
+        12.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#sand"
+        },
+        "east": {
+          "texture": "#sand"
+        },
+        "north": {
+          "texture": "#sand",
+          "uv": [
+            5.5,
+            11.0,
+            10.0,
+            11.6
+          ]
+        },
+        "south": {
+          "texture": "#sand"
+        },
+        "up": {
+          "texture": "#sand"
+        },
+        "west": {
+          "texture": "#sand"
+        }
+      },
+      "from": [
+        5.5,
+        4.4,
+        5.5
+      ],
+      "to": [
+        10,
+        5,
+        10.5
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "egg": "reikosfarming:block/gharial_nest_egg",
+    "particle": "minecraft:block/sand",
+    "sand": "reikosfarming:block/gharial_nest"
+  }
+}

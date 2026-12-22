@@ -610,6 +610,10 @@ public final class AlmanacBook {
                 "aardvarks", "pangolins", "weasels", "wolverines", "red_pandas")) {
             tools.add(jungle++, Component.translatable(KEY + "tools." + page));
         }
+        // The Asian forests' animals and the South American wilds' right after them, the hot springs beside the monkeys that sit in them.
+        for (String page : List.of("gibbons", "sun_bears", "gharials", "snow_monkeys", "hot_springs", "coatis", "peccaries", "maras", "giant_otters")) {
+            tools.add(jungle++, Component.translatable(KEY + "tools." + page));
+        }
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);
