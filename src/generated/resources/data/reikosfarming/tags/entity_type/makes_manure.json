@@ -46,6 +46,8 @@
     "reikosfarming:hippo",
     "reikosfarming:bighorn_sheep",
     "reikosfarming:mountain_goat",
+    "reikosfarming:sun_bear",
+    "reikosfarming:peccary",
     "reikosfarming:tapir",
     "reikosfarming:giant_anteater",
     "reikosfarming:okapi",
@@ -53,6 +55,7 @@
     "reikosfarming:saiga",
     "reikosfarming:wild_horse",
     "reikosfarming:spectacled_bear",
+    "reikosfarming:oryx",
     "reikosfarming:goose"
   ]
 }

@@ -11,6 +11,9 @@
     "reikosfarming:coyote",
     "minecraft:spider",
     "minecraft:creeper",
-    "#minecraft:undead"
+    "#minecraft:undead",
+    "reikosfarming:african_wild_dog",
+    "reikosfarming:dhole",
+    "reikosfarming:jackal"
   ]
 }

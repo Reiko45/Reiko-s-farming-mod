@@ -1,14 +1,11 @@
 package io.github.reiko45.reikosfarming.crag;
 
 import io.github.reiko45.reikosfarming.badger.Badgers;
-import io.github.reiko45.reikosfarming.predator.BobcatEntity;
+import io.github.reiko45.reikosfarming.predator.PouncingCatEntity;
 import io.github.reiko45.reikosfarming.predator.Predators;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -19,7 +16,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 
 /**
  * A snow leopard: smoky white with open black rosettes, pale green eyes, great furry paws and a tail as long as itself, that it
@@ -30,20 +26,14 @@ import net.minecraft.world.phys.Vec3;
  * bound, uphill or down. One kill does it for {@code snowLeopardHuntDays} days. It's a ghost: it never harms people, and it's off if
  * a dog, a guard animal or a marmot's whistle gives it away.
  */
-public class SnowLeopardEntity extends BobcatEntity {
+public class SnowLeopardEntity extends PouncingCatEntity {
     /** From how near, and how far, it springs on its prey, in blocks. */
     public static final double POUNCE_NEAR = 2.5;
     public static final double POUNCE_FAR = 7.0;
-    /** The longest a spring lasts, in ticks. */
-    private static final int POUNCE_TIME = 40;
     private static final List<String> COATS = List.of("smoke", "pale", "golden");
-    private static final EntityDataAccessor<Boolean> DATA_POUNCING = SynchedEntityData.defineId(SnowLeopardEntity.class, EntityDataSerializers.BOOLEAN);
 
     /** The day of its last kill. */
     private long lastKillDay = Long.MIN_VALUE;
-    private int pounceTicks;
-    /** How many times it has sprung on something. Not saved. */
-    private int pounces;
 
     public SnowLeopardEntity(EntityType<? extends SnowLeopardEntity> type, Level level) {
         super(type, level);
@@ -57,12 +47,6 @@ public class SnowLeopardEntity extends BobcatEntity {
                 .add(Attributes.STEP_HEIGHT, 1.0)
                 .add(Attributes.SAFE_FALL_DISTANCE, 14.0)
                 .add(Attributes.FOLLOW_RANGE, 28.0);
-    }
-
-    @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(DATA_POUNCING, false);
     }
 
     @Override
@@ -101,53 +85,14 @@ public class SnowLeopardEntity extends BobcatEntity {
         lastKillDay = Badgers.dayOf(level());
     }
 
-    /** Near enough, with a clear way through the air: it springs. */
     @Override
-    protected boolean pounce(LivingEntity prey) {
-        double distance = distanceToSqr(prey);
-        if (isPouncing() || !onGround() || distance < POUNCE_NEAR * POUNCE_NEAR || distance > POUNCE_FAR * POUNCE_FAR || !hasLineOfSight(prey)) {
-            return false;
-        }
-        // Down right beside it, on the near side.
-        Vec3 back = position().subtract(prey.position()).multiply(1.0, 0.0, 1.0);
-        Vec3 landing = prey.position().add(back.normalize().scale((getBbWidth() + prey.getBbWidth()) * 0.5 + 0.1));
-        Vec3 spring = Leaps.plan(this, landing, true);
-        if (spring == null) {
-            return false;
-        }
-        pounceTicks = 0;
-        pounces++;
-        entityData.set(DATA_POUNCING, true);
-        Leaps.spring(this, spring);
-        return true;
-    }
-
-    /** Whether it's in the air after its prey. Works on the client too. */
-    public boolean isPouncing() {
-        return entityData.get(DATA_POUNCING);
-    }
-
-    public int pounces() {
-        return pounces;
+    protected double pounceNear() {
+        return POUNCE_NEAR;
     }
 
     @Override
-    public boolean isLeaping() {
-        return super.isLeaping() || isPouncing();
-    }
-
-    @Override
-    protected boolean isBusy() {
-        return super.isBusy() || isPouncing();
-    }
-
-    @Override
-    public void aiStep() {
-        super.aiStep();
-        if (!level().isClientSide() && isPouncing() && (++pounceTicks > 2 && onGround() || pounceTicks > POUNCE_TIME || isInWater())) {
-            entityData.set(DATA_POUNCING, false);
-            Leaps.land(this);
-        }
+    protected double pounceFar() {
+        return POUNCE_FAR;
     }
 
     /** Far too big for a Live Trap, and too canny. */

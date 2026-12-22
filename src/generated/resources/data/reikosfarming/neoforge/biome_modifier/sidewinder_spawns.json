@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_sidewinders",
+  "spawners": {
+    "type": "reikosfarming:sidewinder",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 3
+  }
+}

@@ -7,6 +7,7 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.coldframe.Frost;
 import io.github.reiko45.reikosfarming.drinkware.Drinkware;
 import io.github.reiko45.reikosfarming.felt.Felting;
+import io.github.reiko45.reikosfarming.hotspring.HotSprings;
 import io.github.reiko45.reikosfarming.icehouse.ChilledDrinks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -101,7 +102,7 @@ public final class ColdWeather {
                 cold++;
             }
         }
-        if (player.isInWater()) {
+        if (player.isInWater() && !HotSprings.isSoaking(player)) {
             cold += 2;
         }
         return cold;

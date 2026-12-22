@@ -13,6 +13,8 @@ final class ModelPoses {
     static final Set<Direction> ONE_FACE = Set.of(Direction.NORTH);
     /** The same for a sheet lying flat. */
     static final Set<Direction> FLAT_FACE = Set.of(Direction.DOWN);
+    /** And for one standing along an animal's side. */
+    static final Set<Direction> SIDE_FACE = Set.of(Direction.WEST);
     /** All round, with no top or bottom. */
     static final Set<Direction> AROUND = Set.of(Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST);
 
@@ -38,6 +40,29 @@ final class ModelPoses {
         leftHind.xRot += Mth.cos(limbSwing * pace + Mth.PI) * amount;
         rightFront.xRot += Mth.cos(limbSwing * pace + Mth.PI) * amount;
         leftFront.xRot += Mth.cos(limbSwing * pace) * amount;
+    }
+
+    /** The two bones and the foot of a leg hung from {@code root}, one on the other. */
+    static JointedLeg leg(ModelPart root, String upper, String lower, String foot, boolean kneeForward) {
+        ModelPart thigh = root.getChild(upper);
+        ModelPart shin = thigh.getChild(lower);
+        return new JointedLeg(thigh, shin, shin.getChild(foot), kneeForward);
+    }
+
+    /**
+     * Turns a head to look {@code yaw} to the side and {@code pitch} down, whichever way its neck leans: {@code neckPitch} is how far that's
+     * tipped forward, with the body it's on.
+     */
+    static void face(ModelPart head, float neckPitch, float yaw, float pitch) {
+        float sinNeck = Mth.sin(neckPitch);
+        float cosNeck = Mth.cos(neckPitch);
+        float sinYaw = Mth.sin(yaw);
+        float cosYaw = Mth.cos(yaw);
+        float sinPitch = Mth.sin(pitch);
+        float cosPitch = Mth.cos(pitch);
+        head.yRot = (float) Math.asin(Mth.clamp(cosNeck * sinYaw, -1.0F, 1.0F));
+        head.xRot = (float) Mth.atan2(cosNeck * cosYaw * sinPitch - sinNeck * cosPitch, sinNeck * sinPitch + cosNeck * cosYaw * cosPitch);
+        head.zRot = (float) Mth.atan2(-sinNeck * sinYaw, cosYaw);
     }
 
     /** How far through its first {@code length} ticks something is, 0 to 1, easing in and out. */

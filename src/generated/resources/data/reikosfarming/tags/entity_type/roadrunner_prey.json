@@ -3,6 +3,7 @@
     "reikosfarming:rattlesnake",
     "reikosfarming:mouse",
     "minecraft:silverfish",
-    "minecraft:endermite"
+    "minecraft:endermite",
+    "reikosfarming:sidewinder"
   ]
 }

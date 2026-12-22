@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#reikosfarming:has_hot_springs",
+  "features": "reikosfarming:hot_spring",
+  "step": "lakes"
+}

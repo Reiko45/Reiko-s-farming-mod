@@ -33,6 +33,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.player.Player;
@@ -395,8 +396,16 @@ public final class SteppeTests {
         cock.setMale(true);
         hen.setMale(false);
         cock.setFoamIn(0);
+        // Neither flies off to somewhere else first, nor does he stroll out of her sight: past the yard nothing moves any more.
+        ShoreYard.keepsToTheYard(cock);
+        ShoreYard.keepsToTheYard(hen);
+        cock.goalSelector.removeAllGoals(goal -> goal instanceof RandomStrollGoal);
         boolean[] seen = {false, false};
+        Vec3[] watchedFrom = {null};
         helper.onEachTick(() -> {
+            if (!seen[0] && cock.getAction() == GreatBustardEntity.Action.FOAM) {
+                watchedFrom[0] = hen.position();
+            }
             seen[0] |= cock.getAction() == GreatBustardEntity.Action.FOAM;
             seen[1] |= hen.getAction() == GreatBustardEntity.Action.BROODING;
         });
@@ -404,6 +413,7 @@ public final class SteppeTests {
                 .thenWaitUntil(() -> helper.assertTrue(cock.displays() == 1, "he shows off: " + PlainsYard.doing(helper, cock)))
                 .thenExecute(() -> {
                     helper.assertTrue(seen[0], "a ball of feathers");
+                    helper.assertTrue(hen.position().distanceTo(watchedFrom[0]) < 1.0, "she stays and watches: " + PlainsYard.doing(helper, hen));
                     helper.assertTrue(hen.getHome() != null && BustardNestBlock.eggs(level.getBlockState(hen.getHome())) == 1, "and she scrapes a nest and lays");
                     helper.assertTrue(hen.getHome().equals(cock.getHome()), "it's his home too");
                 })

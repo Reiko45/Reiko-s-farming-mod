@@ -4444,6 +4444,62 @@ public final class Config {
             .comment("How long the rope of a Lobster Pot is: how deep the sea may be under its buoy, in blocks.")
             .defineInRange("lobsterPotRope", 40, 2, 128);
 
+    public static final ModConfigSpec.IntValue GUARDIAN_DOG_RADIUS = BUILDER
+            .comment("How far a Great Pyrenees at work keeps wolves, foxes, coyotes and big cats away from the farm animals it lives with, in blocks.")
+            .defineInRange("guardianDogRadius", 24, 4, 48);
+
+    public static final ModConfigSpec.BooleanValue GUARDIAN_DOGS_FOLLOW_HERD = BUILDER
+            .comment("Whether a Great Pyrenees at work goes along with its herd and lies down among it. If not, it stays round the spot where it was put to work.")
+            .define("guardianDogsFollowHerd", true);
+
+    public static final ModConfigSpec.IntValue TERRIER_RADIUS = BUILDER
+            .comment("How far from the spot where it was put to work a Jack Russell goes after mice, silverfish and moles, in blocks.")
+            .defineInRange("terrierRadius", 16, 4, 48);
+
+    public static final ModConfigSpec.BooleanValue TERRIERS_DIG_OUT_MOLES = BUILDER
+            .comment("Whether Jack Russells dig out moles at their molehills and chase them off to another field.")
+            .define("terriersDigOutMoles", true);
+
+    public static final ModConfigSpec.IntValue BLOODHOUND_RANGE = BUILDER
+            .comment("How far a Bloodhound can follow a scent, in blocks. In the rain it's half that. It only finds animals in loaded chunks.")
+            .defineInRange("bloodhoundRange", 160, 16, 512);
+
+    public static final ModConfigSpec.IntValue BLOODHOUND_GLOW_TIME = BUILDER
+            .comment("How many ticks an animal that a Bloodhound has found glows, so you can see where it is. 0 means it doesn't.")
+            .defineInRange("bloodhoundGlowTime", 600, 0, 24000);
+
+    public static final ModConfigSpec.IntValue DOG_WHISTLE_RANGE = BUILDER
+            .comment("How far off your dogs hear a Dog Whistle, in blocks.")
+            .defineInRange("dogWhistleRange", 64, 8, 128);
+
+    public static final ModConfigSpec.BooleanValue WILD_DOGS_VOTE = BUILDER
+            .comment("Whether a pack of African wild dogs votes on going hunting, by sneezing. If not, they just go.")
+            .define("wildDogsVote", true);
+
+    public static final ModConfigSpec.BooleanValue DHOLES_STEAL_KILLS = BUILDER
+            .comment("Whether four dholes or more drive tigers and leopards off what they've killed.")
+            .define("dholesStealKills", true);
+
+    public static final ModConfigSpec.BooleanValue JACKALS_SCAVENGE = BUILDER
+            .comment("Whether jackals eat meat that lies about at night, and what big cats leave of their kills. One that has leaves your animals alone that night.")
+            .define("jackalsScavenge", true);
+
+    public static final ModConfigSpec.BooleanValue MANED_WOLVES_EAT_FRUIT = BUILDER
+            .comment("Whether maned wolves eat Wolf Apples off the bush and fruit off Fruit Tables at night.")
+            .define("manedWolvesEatFruit", true);
+
+    public static final ModConfigSpec.IntValue MANED_WOLF_MOUSE_RADIUS = BUILDER
+            .comment("How far a maned wolf that comes to your Fruit Table keeps new mice from moving in at night, in blocks. 0 means it doesn't.")
+            .defineInRange("manedWolfMouseRadius", 16, 0, 48);
+
+    public static final ModConfigSpec.DoubleValue WOLF_APPLE_SOW_CHANCE = BUILDER
+            .comment("The chance that a maned wolf that has eaten a Wolf Apple leaves a Wolf Apple Bush growing somewhere later on.")
+            .defineInRange("wolfAppleSowChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WOLF_APPLE_GROWTH_CHANCE = BUILDER
+            .comment("The chance a Wolf Apple Bush grows a stage at each random tick.")
+            .defineInRange("wolfAppleGrowthChance", 0.2, 0.0, 1.0);
+
     public static final ModConfigSpec.IntValue SEA_OTTER_KELP_RADIUS = BUILDER
             .comment("How far round a sea otter the kelp grows faster for its living there, in blocks. 0 turns it off.")
             .defineInRange("seaOtterKelpRadius", 8, 0, 16);
@@ -4631,6 +4687,131 @@ public final class Config {
     public static final ModConfigSpec.IntValue AVIARY_CHORUS_TIME = BUILDER
             .comment("How many ticks of Haste the dawn chorus of an aviary with three kinds of bird gives. 0 turns that off.")
             .defineInRange("aviaryChorusTime", 3600, 0, 1200000);
+
+    public static final ModConfigSpec.DoubleValue WILD_CAT_TRUST_CHANCE = BUILDER
+            .comment("The chance that raw meat or fish out of your hand wins over a wild serval, caracal, lynx or sand cat. Each game with a Feather",
+                    "Lure adds 0.15, up to four of them.")
+            .defineInRange("wildCatTrustChance", 0.25, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue WILD_CATS_TAKE_POULTRY = BUILDER
+            .comment("Whether wild servals, caracals and lynx take poultry and other small livestock at night, as bobcats do.")
+            .define("wildCatsTakePoultry", true);
+
+    public static final ModConfigSpec.IntValue WILD_CAT_RADIUS = BUILDER
+            .comment("How near a store a small wild cat must be at night for no new mice to move in, in blocks. 0 turns it off.")
+            .defineInRange("wildCatRadius", 16, 0, 64);
+
+    public static final ModConfigSpec.IntValue CARACAL_LEAP_HEIGHT = BUILDER
+            .comment("How high a caracal leaps to swat phantoms and vexes out of the air, in blocks. 0 and it leaves them be.")
+            .defineInRange("caracalLeapHeight", 8, 0, 16);
+
+    public static final ModConfigSpec.IntValue LYNX_GUARD_RADIUS = BUILDER
+            .comment("How far off a lynx keeps foxes, coyotes, bobcats and the like, in blocks. 0 and it leaves them be.")
+            .defineInRange("lynxGuardRadius", 24, 0, 64);
+
+    public static final ModConfigSpec.IntValue PALLAS_FLUFF_TIME = BUILDER
+            .comment("How many ticks after leaving some of its fluff a Pallas's cat has more to spare for the next meal left out for it.")
+            .defineInRange("pallasFluffTime", 12000, 0, 2400000);
+
+    public static final ModConfigSpec.DoubleValue FENNEC_TRUST_CHANCE = BUILDER
+            .comment("The chance that food out of your hand wins over a fennec fox.")
+            .defineInRange("fennecTrustChance", 0.34, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue FENNEC_HEARING = BUILDER
+            .comment("How far off a fennec fox that trusts you hears suspicious sand and gravel, in blocks. 0 and it hears none.")
+            .defineInRange("fennecHearing", 16, 0, 32);
+
+    public static final ModConfigSpec.IntValue FENNEC_DIG_TIME = BUILDER
+            .comment("How many ticks between the things a fennec fox that trusts you digs up out of plain sand. 0 and it doesn't.")
+            .defineInRange("fennecDigTime", 12000, 0, 2400000);
+
+    public static final ModConfigSpec.IntValue FENNEC_PEST_RADIUS = BUILDER
+            .comment("How far off a fennec fox goes to eat the pests off a crop at night, in blocks. 0 turns it off.")
+            .defineInRange("fennecPestRadius", 10, 0, 32);
+
+    public static final ModConfigSpec.DoubleValue JERBOA_TRUST_CHANCE = BUILDER
+            .comment("The chance that seeds out of your hand win over a jerboa.")
+            .defineInRange("jerboaTrustChance", 0.34, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue JERBOA_SOW_RADIUS = BUILDER
+            .comment("How far off a jerboa finds empty farmland to sow the seeds in its cheeks in, in blocks. 0 and it doesn't sow.")
+            .defineInRange("jerboaSowRadius", 8, 0, 16);
+
+    public static final ModConfigSpec.IntValue ORYX_WATER_DEPTH = BUILDER
+            .comment("How deep down an oryx on a lead smells the water table, in blocks. 0 and it doesn't.")
+            .defineInRange("oryxWaterDepth", 48, 0, 256);
+
+    public static final ModConfigSpec.DoubleValue ORYX_SOW_CHANCE = BUILDER
+            .comment("The chance that a new vine comes up near a Tsamma Melon an oryx has eaten.")
+            .defineInRange("oryxSowChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue SIDEWINDERS_BURY = BUILDER
+            .comment("Whether sidewinders dig themselves into the sand by day.")
+            .define("sidewindersBury", true);
+
+    public static final ModConfigSpec.IntValue GIBBON_SONG_RADIUS = BUILDER
+            .comment("How far round gibbons that trust you monkeys keep off the crops for a day once they have sung, in blocks. 0 turns it off.")
+            .defineInRange("gibbonSongRadius", 24, 0, 64);
+
+    public static final ModConfigSpec.IntValue GIBBON_FRUIT_TIME = BUILDER
+            .comment("How many ticks it is before a gibbon that trusts you brings fruit down from the treetops again. 0 turns it off.")
+            .defineInRange("gibbonFruitTime", 6000, 0, 1200000);
+
+    public static final ModConfigSpec.BooleanValue SUN_BEARS_RAID_NESTS = BUILDER
+            .comment("Whether sun bears lick the honey out of full wild bee nests. They leave hives alone.")
+            .define("sunBearsRaidNests", true);
+
+    public static final ModConfigSpec.DoubleValue SUN_BEAR_HOLLOW_CHANCE = BUILDER
+            .comment("The chance a sun bear clawing at a tree leaves a Nest Hollow in it. 0 stops them clawing at trees.")
+            .defineInRange("sunBearHollowChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue GHARIAL_TRAP_RADIUS = BUILDER
+            .comment("How far off gharials in the water drive fish into Fish Traps, in blocks. 0 turns it off.")
+            .defineInRange("gharialTrapRadius", 16, 0, 48);
+
+    public static final ModConfigSpec.DoubleValue GHARIAL_HATCH_CHANCE = BUILDER
+            .comment("The chance that a random tick in the sun brings gharial eggs a stage nearer to hatching.")
+            .defineInRange("gharialHatchChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SNOW_MONKEY_WASH_CHANCE = BUILDER
+            .comment("The chance that a root a snow monkey washes for you comes up a step in quality.")
+            .defineInRange("snowMonkeyWashChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue HOT_SPRING_HEAL_TIME = BUILDER
+            .comment("How many ticks in a hot spring heal half a heart. 0 turns it off.")
+            .defineInRange("hotSpringHealTime", 100, 0, 12000);
+
+    public static final ModConfigSpec.IntValue COATI_PEST_RADIUS = BUILDER
+            .comment("How far off a tame coati finds crops with pests on them to clean, in blocks. 0 turns it off.")
+            .defineInRange("coatiPestRadius", 10, 0, 32);
+
+    public static final ModConfigSpec.IntValue COATI_DIG_TIME = BUILDER
+            .comment("How many ticks it is before a tame coati digs up something for you again. 0 turns it off.")
+            .defineInRange("coatiDigTime", 4000, 0, 1200000);
+
+    public static final ModConfigSpec.BooleanValue PECCARIES_EAT_CACTUS = BUILDER
+            .comment("Whether peccaries eat the tops off cactuses.")
+            .define("peccariesEatCactus", true);
+
+    public static final ModConfigSpec.DoubleValue PECCARY_CACTUS_CHANCE = BUILDER
+            .comment("The chance that a new cactus comes up on the sand near a peccary that has eaten one.")
+            .defineInRange("peccaryCactusChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue MARAS_DIG = BUILDER
+            .comment("Whether maras dig Mara Dens for their pups.")
+            .define("marasDig", true);
+
+    public static final ModConfigSpec.DoubleValue MARA_MANURE_CHANCE = BUILDER
+            .comment("The chance that a mara leaves Manure where it has grazed.")
+            .defineInRange("maraManureChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue GIANT_OTTERS_MOB = BUILDER
+            .comment("Whether a family of giant otters goes for whatever is dangerous in the water.")
+            .define("giantOttersMob", true);
+
+    public static final ModConfigSpec.DoubleValue GIANT_OTTER_GIFT_CHANCE = BUILDER
+            .comment("The chance that a giant otter that trusts you brings you the fish it has caught.")
+            .defineInRange("giantOtterGiftChance", 0.35, 0.0, 1.0);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

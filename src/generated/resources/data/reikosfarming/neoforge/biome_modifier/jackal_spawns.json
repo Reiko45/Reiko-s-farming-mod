@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_jackals",
+  "spawners": {
+    "type": "reikosfarming:jackal",
+    "maxCount": 2,
+    "minCount": 2,
+    "weight": 4
+  }
+}

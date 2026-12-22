@@ -1,0 +1,72 @@
+{
+  "variants": {
+    "age=0": [
+      {
+        "model": "reikosfarming:block/tsamma_vine_0"
+      },
+      {
+        "model": "reikosfarming:block/tsamma_vine_0",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/tsamma_vine_0",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/tsamma_vine_0",
+        "y": 270
+      }
+    ],
+    "age=1": [
+      {
+        "model": "reikosfarming:block/tsamma_vine_1"
+      },
+      {
+        "model": "reikosfarming:block/tsamma_vine_1",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/tsamma_vine_1",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/tsamma_vine_1",
+        "y": 270
+      }
+    ],
+    "age=2": [
+      {
+        "model": "reikosfarming:block/tsamma_vine_2"
+      },
+      {
+        "model": "reikosfarming:block/tsamma_vine_2",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/tsamma_vine_2",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/tsamma_vine_2",
+        "y": 270
+      }
+    ],
+    "age=3": [
+      {
+        "model": "reikosfarming:block/tsamma_vine_3"
+      },
+      {
+        "model": "reikosfarming:block/tsamma_vine_3",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/tsamma_vine_3",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/tsamma_vine_3",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -2,7 +2,10 @@ package io.github.reiko45.reikosfarming.predator;
 
 import io.github.reiko45.reikosfarming.dog.Herding;
 import io.github.reiko45.reikosfarming.downunder.DingoEntity;
+import io.github.reiko45.reikosfarming.southwilds.PeccaryEntity;
+import io.github.reiko45.reikosfarming.southwilds.SouthWilds;
 import io.github.reiko45.reikosfarming.steppe.WildHorseEntity;
+import io.github.reiko45.reikosfarming.wildcat.SmallCatEntity;
 import java.util.Comparator;
 import java.util.EnumSet;
 import javax.annotation.Nullable;
@@ -22,7 +25,8 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
  * {@code livestockGuardRadius} blocks sounds the alarm, runs at it and kicks, and it's off for the night. One on a lead or
  * under a rider can't.
  *
- * <p>Each such animal gets this goal when it joins the world. A wild stallion has it from the start ({@link WildHorseEntity}).
+ * <p>Each such animal gets this goal when it joins the world. A wild stallion has it from the start ({@link WildHorseEntity}), and a peccary once
+ * it trusts people ({@link PeccaryEntity}).
  */
 public class GuardLivestockGoal extends Goal {
     /** How often it looks round, in ticks. */
@@ -67,6 +71,7 @@ public class GuardLivestockGoal extends Goal {
         return guard.level().getEntitiesOfClass(LivingEntity.class, guard.getBoundingBox().inflate(radius, 4.0, radius),
                         entity -> entity.isAlive() && entity.getType().is(Predators.LIVESTOCK_PREDATORS) && entity != guard
                                 && !(entity instanceof DingoEntity dingo && dingo.isTrusting())
+                                && !(entity instanceof SmallCatEntity cat && cat.isTrusting())
                                 && guard.distanceToSqr(entity) <= (double) radius * radius
                                 && !(entity instanceof PredatorEntity predator && (predator.isFleeing() || predator.isAsleep()))
                                 && guard.hasLineOfSight(entity))
@@ -123,7 +128,8 @@ public class GuardLivestockGoal extends Goal {
     /** It brays, or whistles its alarm, for everyone to hear. */
     public static void soundAlarm(PathfinderMob guard) {
         SoundEvent call = guard instanceof Llama ? SoundEvents.LLAMA_ANGRY
-                : guard instanceof WildHorseEntity ? SoundEvents.HORSE_ANGRY : SoundEvents.DONKEY_ANGRY;
+                : guard instanceof WildHorseEntity ? SoundEvents.HORSE_ANGRY
+                : guard instanceof PeccaryEntity ? SouthWilds.PECCARY_CLACK.get() : SoundEvents.DONKEY_ANGRY;
         guard.playSound(call, 1.6F, guard.getVoicePitch());
         if (guard.level() instanceof ServerLevel level) {
             level.sendParticles(ParticleTypes.ANGRY_VILLAGER, guard.getX(), guard.getY() + guard.getBbHeight() + 0.3, guard.getZ(), 1,

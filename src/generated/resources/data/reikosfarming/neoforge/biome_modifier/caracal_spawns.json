@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_caracals",
+  "spawners": {
+    "type": "reikosfarming:caracal",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 2
+  }
+}

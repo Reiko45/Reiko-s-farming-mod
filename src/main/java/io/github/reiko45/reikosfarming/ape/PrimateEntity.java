@@ -109,7 +109,15 @@ public abstract class PrimateEntity extends ClimbingAnimal {
         /** Sat up in the sun, arms out. */
         SUN,
         /** Wafting its tail at a rival. */
-        WAFT;
+        WAFT,
+        /** Sat with its head thrown back, singing. */
+        SING,
+        /** Sat up to its chest in hot water, eyes shut. */
+        SOAK,
+        /** Bent over the water, rinsing what's in its hands. */
+        WASH,
+        /** Stood up, throwing a snowball. */
+        THROW;
 
         private static final Action[] VALUES = values();
 
@@ -119,7 +127,7 @@ public abstract class PrimateEntity extends ClimbingAnimal {
 
         /** Whether it's sat down on its rump. */
         public boolean isSitting() {
-            return this == SIT || this == EAT || this == GROOM || this == FISH || this == SHELTER;
+            return this == SIT || this == EAT || this == GROOM || this == FISH || this == SHELTER || this == SING || this == SOAK;
         }
     }
 
@@ -946,5 +954,57 @@ public abstract class PrimateEntity extends ClimbingAnimal {
     /** How long, at the least, between looking for somebody to groom, in ticks. */
     protected int groomInterval() {
         return 500;
+    }
+
+    /** At night it sleeps up in a tree: for the kinds that do, among {@link #addOwnGoals its own goals}. */
+    protected final class RoostGoal extends ClimbGoal {
+        public RoostGoal() {
+            super(1.1);
+        }
+
+        @Override
+        protected boolean wantsUp() {
+            return level().isNight() && !isInLove();
+        }
+
+        @Override
+        protected void hold(int held) {
+            if (held == 40) {
+                setAsleep(true);
+            }
+        }
+
+        @Override
+        protected void down() {
+            setAsleep(false);
+        }
+    }
+
+    /** Or curled up where it is, if there's no tree. */
+    protected final class SleepHereGoal extends Goal {
+        public SleepHereGoal() {
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+        }
+
+        @Override
+        public boolean canUse() {
+            return level().isNight() && isAtEase() && getNavigation().isDone() && random.nextInt(reducedTickDelay(60)) == 0;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return level().isNight() && isAsleep() && !isAlarmed();
+        }
+
+        @Override
+        public void start() {
+            getNavigation().stop();
+            setAsleep(true);
+        }
+
+        @Override
+        public void stop() {
+            setAsleep(false);
+        }
     }
 }

@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.predator;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.dog.WorkingDogs;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.List;
 import net.minecraft.core.registries.Registries;
@@ -150,10 +151,10 @@ public final class Predators {
         return isFairGame(entity) && (entity.getType().is(PREY) || ((LivingEntity) entity).isBaby() && entity.getType().is(YOUNG_PREY));
     }
 
-    /** Whether {@code entity}, whatever kind it is, could be hunted: not named, somebody's pet, out on the water or being carried. */
+    /** Whether {@code entity}, whatever kind it is, could be hunted: not named, somebody's pet, out on the water, being carried or in a guardian dog's care. */
     public static boolean isFairGame(Entity entity) {
         if (!(entity instanceof LivingEntity living) || !living.isAlive() || living.isInvulnerable() || living.isInWater()
-                || living.isPassenger()) {
+                || living.isPassenger() || WorkingDogs.isGuarded(living)) {
             return false;
         }
         return !(spareNamed() && living.hasCustomName()) && !(living instanceof OwnableEntity pet && pet.getOwnerUUID() != null);

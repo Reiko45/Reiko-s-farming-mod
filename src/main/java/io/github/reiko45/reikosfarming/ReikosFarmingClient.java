@@ -213,6 +213,7 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.WetlandCaveClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.ShowyCleanupClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.HighlandSteppeClient.register(modEventBus);
+        io.github.reiko45.reikosfarming.client.DuneCatClient.register(modEventBus);
         // Hawks and eagles soaring and stooping, hummingbirds hovering on a blur of wings, and woodpeckers clinging and drumming.
         io.github.reiko45.reikosfarming.client.WildBirdClient.register(modEventBus);
         // Monkeys up trunks with your fruit, toucans tossing theirs, macaws on your shoulder and sloths hanging about, weasels at their war
@@ -233,6 +234,7 @@ public final class ReikosFarmingClient {
         // parrotfish (asleep in a bubble) and cleaner shrimp on the reef.
         io.github.reiko45.reikosfarming.client.KelpReefClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.WoodPetClient.register(modEventBus);
+        io.github.reiko45.reikosfarming.client.ForestWildsClient.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
         // The rain sounds quieter from inside a Tractor Cab (it stops at the cab's roof by a mixin).
         NeoForge.EVENT_BUS.addListener(CabWeather::onPlaySound);
@@ -248,6 +250,7 @@ public final class ReikosFarmingClient {
                 event.registerEntityRenderer(FarmDogs.ENTITY.get(), FarmDogRenderer::new));
         // The Border Collie and the Corgi, drawn like the Farm Dog with models of their own.
         io.github.reiko45.reikosfarming.client.HerdingDogClient.register(modEventBus);
+        io.github.reiko45.reikosfarming.client.DogsClient.register(modEventBus);
         // Ducks, in their plumage, and fluffy yellow ducklings.
         modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
                 event.registerLayerDefinition(DuckModel.LAYER, DuckModel::createBodyLayer));

@@ -11,6 +11,7 @@
     "BeehiveBlockMixin",
     "BeehiveSedationMixin",
     "BeehiveSmokeMixin",
+    "BiomeMixin",
     "CamelMixin",
     "CampfireBlockMixin",
     "ChickenMixin",

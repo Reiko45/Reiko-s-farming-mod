@@ -111,6 +111,10 @@ src/main/java/io/github/reiko45/reikosfarming/
   dog/                        the Farm Dog: the mob, its work (FarmDogWorkGoal.java), the pens it finds (Pens.java) and
                               how herded and chased animals move (Herding.java)
                               (client/FarmDogModel.java, FarmDogRenderer.java draw it and its collar)
+                              Also the working dogs (WorkingDogs.java): the Great Pyrenees that lives with its herd
+                              (GreatPyreneesEntity.java, SeeOffGoal.java), Jack Russells (JackRussellEntity.java) and
+                              Bloodhounds (BloodhoundEntity.java) with their scents (Scent.java, ScentOf.java,
+                              ScentRagItem.java), and the Dog Whistle (DogWhistleItem.java; client/DogsClient.java)
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
   livestock/                  the livestock barn: the Feeding Trough and the stackable Silo
@@ -265,6 +269,10 @@ src/main/java/io/github/reiko45/reikosfarming/
                               CoyoteEntity.java, BobcatEntity.java), and the llamas, donkeys and mules that stand guard
                               (GuardLivestockGoal.java; client/CoyoteModel.java, BobcatModel.java,
                               PredatorRenderer.java)
+  wilddog/                    African wild dogs that vote on a hunt (AfricanWildDogEntity.java), dholes (DholeEntity.java),
+                              both big cats underneath; jackals (JackalEntity.java) and maned wolves
+                              (ManedWolfEntity.java), both predators; and the Wolf Apple Bush (WildDogs.java;
+                              client/CanineModel.java is what all the new dogs' models share)
   savanna/                    elephants, giraffes, zebras and rhinos (SafariAnimal.java and HerdAnimal.java are what they
                               share: warnings, trust, taking fright, keeping with the herd), their twice-daily drink
                               (WateringHoles.java, DrinkGoal.java) and the watering holes in the world
@@ -304,6 +312,16 @@ src/main/java/io/github/reiko45/reikosfarming/
                               (DartFrogEntity.java), Bromeliads (BromeliadBlock.java) and what eats out of Termite Mounds
                               (MoundGoal.java; client/RainforestClient.java, RainforestLayers.java, TapirModel.java,
                               AnteaterModel.java, DartFrogModel.java)
+  asianforest/                the Asian forests (AsianForests.java): gibbons that swing hand over hand and sing
+                              (GibbonEntity.java), sun bears that lead you to honey (SunBearEntity.java), gharials that drive
+                              fish into traps (GharialEntity.java, GharialNestBlock.java) and snow monkeys that bathe and
+                              wash their food (SnowMonkeyEntity.java)
+  hotspring/                  hot springs (HotSprings.java): the Hot Spring Vent that heats the water round it
+                              (HotSpringVentBlock.java), the pools in the snow (HotSpringFeature.java) and Onsen Eggs
+  southwilds/                 the South American wilds (SouthWilds.java): coatis that clean crops and dig things up
+                              (CoatiEntity.java), peccaries that stand together (PeccaryEntity.java), maras and their nursery
+                              (MaraEntity.java, MaraDenBlockEntity.java) and giant otters that keep the water safe
+                              (GiantOtterEntity.java; client/ForestWildsClient.java has the renderers of both)
   nocturnal/                  what's up at night: aardvarks and their burrows and cucumbers (AardvarkEntity.java,
                               AardvarkBurrowBlock.java, CucumberVineBlock.java), pangolins that roll up (PangolinEntity.java),
                               sugar gliders that glide, pollinate and keep watch (SugarGliderEntity.java, GliderWatch.java),
@@ -343,6 +361,12 @@ src/main/java/io/github/reiko45/reikosfarming/
                               race and bring presents (RoadrunnerEntity.java), tortoises (TortoiseEntity.java), and
                               rattlesnakes (RattlesnakeEntity.java) with the Snake Rattle, venom and Antivenom
                               (client/HighAndDryRenderer.java draws both packages' animals; their models are beside it)
+  dune/                       the dunes (Dunes.java): fennec foxes that hear what's buried (FennecFoxEntity.java), jerboas that
+                              sow the seeds in their cheeks (JerboaEntity.java), oryx that face down hunters and smell water
+                              (OryxEntity.java), sidewinders (SidewinderEntity.java) and Tsamma Melons (TsammaVineBlock.java)
+  wildcat/                    the small wild cats (WildCats.java) on a shared base of trust, a home and play
+                              (SmallCatEntity.java): servals, caracals, lynx, Pallas's cats and sand cats, and the Feather Lure
+                              (client/DuneCatClient.java has the renderers of both packages)
   shore/                      the water's edge: ShoreAnimal.java (swimming, breath, fish; seals and penguins share it) and Shores.java
   heron/                      herons that wade, spear fish, fly off and visit fish ponds (HeronEntity.java), and the Heron Decoy
   kingfisher/                 kingfishers that dive from a Kingfisher Perch (KingfisherEntity.java) and hurry a bobber's bites
@@ -2991,6 +3015,30 @@ the crops. Farm Dogs live wild in plains, sunflower plains and meadows (the
   coat. Puppies don't work until they've grown. Dye colours its collar.
 - Three coats: black and white, red and white, and tricolour. It has 20 health.
 
+### Working dogs: Great Pyrenees, Jack Russells and Bloodhounds
+
+Three more dogs with jobs of their own. Bones, right-clicks, leads, collars and puppies work as with the
+[Farm Dog](#farm-dog), and none of them herds or looks after crops.
+
+- **Great Pyrenees** live wild in meadows, groves and snowy plains (`reikosfarming:spawns_great_pyrenees`), white or
+  badger-marked. One at work lives with the farm animals within `guardianDogRadius` (24) blocks of its spot
+  (`reikosfarming:guardian_dog_guards`): it lies down among them by day, walks round them at night, and when they
+  move on, so does it (`guardianDogsFollowHerd`).
+  - No wild animal picks one of its herd to hunt. Those that come near (`reikosfarming:guardian_dog_sees_off`) it runs at, barking.
+    Small ones run at that. Wolves, bears, big cats and the like (`reikosfarming:stands_up_to_dogs`) have to be bitten first.
+- **Jack Russell Terriers** live wild in plains, sunflower plains and birch forests (`reikosfarming:spawns_jack_russell_terriers`). One at
+  work runs down mice, silverfish and endermites (`reikosfarming:terrier_catches`) within `terrierRadius` (16) blocks, and
+  digs moles out and chases them off for good (`terriersDigOutMoles`). It leaves alone what has a name.
+- **Bloodhounds** live wild in forests, dark forests and taiga (`reikosfarming:spawns_bloodhounds`), and find animals.
+  - **Scent Rag** (any carpet and a string): rub it on an animal, and let your Bloodhound sniff it. It tracks down that very one,
+    up to `bloodhoundRange` (160) blocks off, half that in the rain, and waits for you if you fall behind. There it bays, and the
+    animal glows for `bloodhoundGlowTime` (600 ticks).
+  - It finds the nearest animal of a kind from something of that kind: wool, a feather, an egg, leather, an antler. The
+    `reikosfarming:scents` item data map says what smells of what; another mod can add to it.
+  - At work it noses out raiders (`reikosfarming:bloodhound_routs`), even asleep, and sends them packing.
+- **Dog Whistle** (two iron nuggets and a string): all your dogs and tame wolves within `dogWhistleRange` (64) blocks come to you.
+  Sneak as you blow and they stay where they are.
+
 ### Crop quality
 
 Ripe crops sometimes give silver or gold quality produce. Each food item from a ripe crop has a
@@ -4330,6 +4378,32 @@ The rest of the savanna: who's in the water, who's running, and who's laughing a
 - Wildebeest and gazelles drop Venison and leather, warthogs Raw Wild Boar and now and then a Boar Tusk. The
   others drop nothing, and cheetahs, hyenas and crocodiles can't be tamed.
 
+### African wild dogs, dholes, jackals and maned wolves
+
+Wild dogs from three continents. None can be tamed, none goes for people, and none drops anything. A Great Pyrenees, Bear Spray and
+(for the first three) guard llamas and donkeys keep them off.
+
+- **African wild dogs** live on the savanna in packs of four to six (`reikosfarming:spawns_african_wild_dogs`) and hunt by day, big
+  game too. First they vote (`wildDogsVote`): whoever's for a hunt sneezes, and more than half have to. Then they run their prey
+  down, for up to 45 seconds. The pups eat first. They're born, up to five at a time, only within 32 blocks of an
+  [Aardvark Burrow](#aardvarks-pangolins-sugar-gliders-bushbabies-and-fruit-bats), and one grown dog stays home with them. They keep clear of lions.
+- **Dholes** live in the jungles, four to six together (`reikosfarming:spawns_dholes`), hunt early and late, and whistle to
+  each other. Four or more take on big prey (`reikosfarming:takes_a_pack_to_hunt`), and drive a tiger or leopard
+  (`reikosfarming:dholes_rob`) off its kill (`dholesStealKills`). At noon they lie down in shallow water.
+- **Jackals** live in pairs on the savanna, black-backed or side-striped, and golden in the desert (`reikosfarming:spawns_jackals`).
+  At night they eat meat, fish and bones that lie about within 16 blocks (`reikosfarming:jackal_scraps`), or wait near a big cat
+  for what it leaves (`jackalsScavenge`), and a pair that has eaten leaves your animals alone that night. Otherwise they hunt
+  small livestock as coyotes do.
+- **Maned wolves** live alone on the savanna and in the sparse jungle (`reikosfarming:spawns_maned_wolves`), come out at night, and
+  spring on mice and rabbits (`reikosfarming:maned_wolf_prey`). Farm animals are safe from them. Come within 10 blocks without
+  sneaking and one puts its mane up and roars.
+  - It eats fruit too (`reikosfarming:maned_wolf_fruit`, `manedWolvesEatFruit`): Wolf Apples off the bush, and anything on a
+    [Fruit Table](#monkeys-toucans-macaws-sloths-and-the-fruit-table) within 24 blocks. For three days after it has been to a
+    table, no new mouse moves in within `manedWolfMouseRadius` (16) blocks of it at night.
+  - **Wolf Apple Bushes** grow where it lives (`reikosfarming:has_wolf_apples`). Two seeds from an apple; pick it by hand, like the
+    Juniper Bush (`wolfAppleGrowthChance`). A maned wolf that has eaten one may leave a seedling (`wolfAppleSowChance`, 0.35,
+    mobGriefing). Wolf Apples make jam.
+
 ### Monkeys, toucans, macaws, sloths and the Fruit Table
 
 Somebody's been at the bananas, and somebody else is laughing about it in the tree.
@@ -4829,8 +4903,8 @@ Good company in a dry place.
 
 It would much rather be left alone, and it says so.
 
-- Rattlesnakes live in the desert and the badlands (`reikosfarming:spawns_rattlesnakes`): diamondbacks, red ones
-  and sidewinders. Within 4.5 blocks of you one coils up and rattles. Back off or crouch and that's all. Stay
+- Rattlesnakes live in the desert and the badlands (`reikosfarming:spawns_rattlesnakes`): diamondbacks and
+  red ones. Within 4.5 blocks of you one coils up and rattles. Back off or crouch and that's all. Stay
   within 2.5 blocks for `rattlesnakeWarningTime` (50 ticks), or hit it, and it strikes: one heart, and six seconds of
   poison. `rattlesnakesStrike` off and it only rattles.
 - It swallows mice, one every quarter of a day. Roadrunners hunt it, and meerkats drive it off.
@@ -4841,6 +4915,58 @@ It would much rather be left alone, and it says so.
 - **Snake Rattle:** half the snakes that die leave one, and roadrunners bring them. Shake it (64 times) and the wild
   raiders within 10 blocks (`reikosfarming:snake_rattle_scares`: whatever Bear Spray repels, and rabbits) leave
   what they're at and run.
+
+### Fennec foxes, jerboas, oryx and sidewinders
+
+The animals of the dunes (`reikosfarming:spawns_fennec_foxes`, `spawns_jerboas`, `spawns_oryx`, `spawns_sidewinders`).
+
+- **Fennec foxes** come out at night. Food out of your hand (`reikosfarming:fennec_food`: raw chicken and rabbit, eggs, berries,
+  Earthworms, Tsamma Melons) wins one over `fennecTrustChance` (0.34) of the time. Then an empty hand has it come along with you, or
+  stay where it is and live there.
+  - One that trusts you hears suspicious sand and gravel (`reikosfarming:fennec_hears`) within `fennecHearing` (16) blocks and up to
+    six up or down. It runs over, digs at it, and sits by it for ten seconds. It shows you each one once.
+  - Every `fennecDigTime` (12000 ticks) it digs something up out of plain sand (loot table `reikosfarming:gameplay/fennec_digging`).
+  - It eats mice, silverfish, endermites and scorpions (`reikosfarming:fennec_prey`), and at night the pests off crops within
+    `fennecPestRadius` (10) blocks.
+- **Jerboas** come out at night too, and flee in zigzags. Seeds out of your hand go into one's cheeks, up to 16 of one kind, and win
+  it over `jerboaTrustChance` (0.34) of the time. It picks up seeds lying within 8 blocks as well, and sows them one by one on empty
+  farmland within `jerboaSowRadius` (8) blocks (mobGriefing). An empty hand gets back what's left from one that trusts you.
+- **Oryx** come in three kinds: Arabian ones in the desert, gemsbok on the savanna (`reikosfarming:has_gemsbok`) and scimitar oryx in
+  the badlands (`has_scimitar_oryx`). They lie down round noon, and drop Venison and hides.
+  - An oryx lowers its horns at any hunter (`reikosfarming:oryx_sees_off`) within nine blocks for two seconds, and then runs it
+    through for 3.5 hearts and sends it off for the night. One that trusts you does it as far off as a guard llama would
+    (`livestockGuardRadius`).
+  - Led on a lead, one that trusts you smells the water table when it's at most `oryxWaterDepth` (48) blocks down, paws the ground, and
+    a message says how deep it is.
+- **Tsamma Melons** grow wild in the desert and the badlands (`reikosfarming:has_tsamma_melons`), on sand, terracotta, dirt or
+  farmland, and never need water. Pick a ripe vine by hand for one or two; it goes on growing. They settle Weakness, Mining Fatigue
+  and Hunger, make two seeds each, and the seeds can be roasted. An oryx eats ripe ones within ten blocks (mobGriefing), and
+  `oryxSowChance` (0.5) of the time a new vine comes up nearby.
+- **Sidewinders** are rattlesnakes in all else: the same warning, bite, Snake Venom and Snake Rattle. They leave a trail of marks on
+  sand that lasts half a minute, and by day they dig themselves in (`sidewindersBury`).
+
+### Servals, caracals, lynx, Pallas's cats and sand cats
+
+The small wild cats (`reikosfarming:spawns_servals`, `spawns_caracals`, `spawns_lynx`, `spawns_pallas_cats`, `spawns_sand_cats`). They
+sleep by day and hunt by night, and none of them drops anything.
+
+- **Winning one over:** raw meat or fish (`reikosfarming:wild_cat_food`) out of your hand works `wildCatTrustChance` (0.25) of the time.
+  Each game with a Feather Lure adds 0.15, up to four of them. From then on it lives within 16 blocks of where it is. An empty hand
+  has it sit, and that's its home from now on, or get up again. It leaves livestock and pets alone, guard llamas
+  leave it alone too, and two that are fed have kittens.
+- **Feather Lure** (a stick, a string and a feather): twitch it, and every cat within 12 blocks comes to play. House cats, barn cats and
+  ocelots (`reikosfarming:plays_with_lure`) come too. Kittens that play grow up sooner.
+- No new mice move into a store within `wildCatRadius` (16) blocks of a small wild cat at night, wild or not.
+- **Servals** hunt mice, moles and rabbits (`reikosfarming:serval_prey`) with a high pounce. One in twelve is black.
+- **Caracals** leap up to `caracalLeapHeight` (8) blocks and swat phantoms and vexes (`reikosfarming:caracal_swats`) out of the air for
+  five hearts.
+- **Lynx** walk on powder snow, are a quarter faster on snow, and keep foxes, coyotes, bobcats, raccoons, weasels and other wild
+  servals and caracals (`reikosfarming:lynx_rivals`) `lynxGuardRadius` (24) blocks off while they're awake.
+- **Pallas's cats** can't be won over. While you look at one from within 12 blocks it lies flat and won't move; within three it runs,
+  unless you crouch. Raw meat or fish on the ground brings one out at night: it eats a piece, settles there, and every
+  `pallasFluffTime` (12000 ticks) leaves one or two **Pallas's Cat Fluff** for it, which fill pillows and quilts as Down does.
+- **Sand cats** hunt rattlesnakes, sidewinders, scorpions and mice (`reikosfarming:sand_cat_prey`), and can't be poisoned.
+- Wild servals, caracals and lynx take poultry and other small livestock as bobcats do (`wildCatsTakePoultry`).
 
 ### Whales, sharks, manta rays and seahorses
 
@@ -5338,6 +5464,48 @@ The animals of a European wood.
     `aviaryBreedChance` (0.15) of the time (`reikosfarming:nests_in_aviaries`: budgies, canaries and nightingales).
   - With three kinds of bird they sing the sun up, and everybody within 24 blocks has Haste for `aviaryChorusTime` (3600 ticks).
 - Wandering traders sell hamsters, and budgies and canaries in their cages.
+
+### Asian forests and hot springs: gibbons, sun bears, gharials and snow monkeys
+
+Each lives in its own biomes (`reikosfarming:spawns_gibbons`, `spawns_sun_bears`, `spawns_gharials`, `spawns_snow_monkeys`).
+
+- **Gibbons** (white-handed, yellow-cheeked and siamang) swing hand over hand from anything in `reikosfarming:gibbon_holds`: leaves, logs,
+  wooden fences and slabs, chains and iron bars. On the ground they walk upright. Fruit wins them over.
+  - At first light a family sings. If they trust you, monkeys keep off the crops within `gibbonSongRadius` (24) blocks for a day, and farm
+    animals that heard it are in a better mood.
+  - Every `gibbonFruitTime` (6000 ticks) one that trusts you brings something down from the treetops
+    (`reikosfarming:gameplay/gibbon_fruit`), onto a Fruit Table or into your hands.
+- **Sun bears** lick the honey out of full wild bee nests (`sunBearsRaidNests`; hives they leave alone) and drop a Honeycomb for whoever's
+  near. Give a tame one honey (`reikosfarming:sun_bear_honey`) and it leads you to the nearest wild bee nest within 64 blocks. Clawing at a
+  tree it leaves a Nest Hollow `sunBearHollowChance` (0.35) of the time.
+- **Gharials** eat fish and never go for anyone. Up to three in the water within `gharialTrapRadius` (16) blocks make Fish Traps fill 12%
+  sooner each. A pair buries its eggs in sand, gravel, clay or mud by the water (`reikosfarming:gharial_nest_ground`). In the sun they hatch
+  over a few stages (`gharialHatchChance`, 0.3 a random tick), and the hatchlings ride on their father's back.
+- **Snow monkeys** sit in hot springs, throw snowballs, and get snow on their fur. Sit still in the water beside one and it may come to
+  trust you. Then hand it up to eight roots (`reikosfarming:snow_monkey_washes`): it washes them and brings them back, each a step better in
+  quality `snowMonkeyWashChance` (0.5) of the time.
+- **Hot springs** steam in the snowy biomes and the cherry groves (`reikosfarming:has_hot_springs`). The **Hot Spring Vent** on the bottom
+  makes all the water within four blocks hot: it never freezes, warms you through, and heals half a heart every `hotSpringHealTime` (100
+  ticks). Dig one up, or make it from a Magma Block and four **Spring Sinter** (which also comes as stairs and slabs).
+  - Eggs dropped in (`reikosfarming:cooks_in_hot_springs`) are **Onsen Eggs** thirty seconds later.
+  - A vent keeps warm-water fish warm, too.
+
+### South American wilds: coatis, peccaries, maras and giant otters
+
+Each lives in its own biomes (`reikosfarming:spawns_coatis`, `spawns_peccaries`, `spawns_maras`, `spawns_giant_otters`).
+
+- **Coatis** go about in a band, tails in the air, and are tamed with fruit, eggs, worms or termites (`reikosfarming:coati_food`). A tame
+  one has the pests off crops within `coatiPestRadius` (10) blocks, and digs something up every `coatiDigTime` (4000 ticks;
+  `reikosfarming:gameplay/coati_dig`). Rubbed with mint (`reikosfarming:coati_rubs`), it keeps ticks off every animal within 8 blocks for a
+  day.
+- **Peccaries** (collared, white-lipped and Chacoan) eat the tops off cactuses (`peccariesEatCactus`), and `peccaryCactusChance` (0.35) of
+  the time a new one comes up nearby. Three or more grown ones face down a big cat, and a herd that trusts you sees coyotes, foxes and
+  wolves off your livestock. They drop Raw Wild Boar and leather.
+- **Maras** pair for life and share a nursery, the **Mara Den** (five dirt and Short Grass, or dug by a mother: `marasDig`). They graze the
+  grass down and leave Manure `maraManureChance` (0.15) of the time.
+- **Giant otters** live in families. Three or more together go for whatever is dangerous in the water (`giantOttersMob`,
+  `reikosfarming:giant_otters_mob`). A family that trusts you swims with you, keeps biters off, and shares its catch
+  `giantOtterGiftChance` (0.35) of the time.
 
 ### Kangaroos
 

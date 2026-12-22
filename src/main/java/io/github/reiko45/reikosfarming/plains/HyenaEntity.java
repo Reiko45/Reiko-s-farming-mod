@@ -1,8 +1,8 @@
 package io.github.reiko45.reikosfarming.plains;
 
 import io.github.reiko45.reikosfarming.bigcat.BigCatEntity;
-import io.github.reiko45.reikosfarming.bigcat.BigCats;
 import io.github.reiko45.reikosfarming.bigcat.KeepTogetherGoal;
+import io.github.reiko45.reikosfarming.bigcat.StealKillGoal;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
@@ -21,7 +21,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.phys.Vec3;
 
 /**
  * A spotted hyena: not a cat at all, for all it hunts like one (and shares the big cats' ways, see {@link BigCatEntity}): sloping
@@ -45,9 +44,8 @@ public class HyenaEntity extends BigCatEntity {
     public static final int CHASE_TIME = 500;
     /** How many it takes for them to be bold. */
     public static final int BOLD = 3;
-    /** How far off they notice a kill, how near they come to drive its owner off, and how long that runs, in ticks. */
+    /** How far off they notice a kill, and how long its owner runs when they drive it off, in ticks. */
     public static final double STEAL_RANGE = 24.0;
-    public static final double DRIVE_OFF_RANGE = 5.0;
     public static final int DRIVE_OFF_TIME = 200;
     /** How far off it smells a bone, and how long it takes to crack one, in ticks. */
     public static final double BONE_RANGE = 8.0;
@@ -77,7 +75,7 @@ public class HyenaEntity extends BigCatEntity {
     @Override
     protected void addOwnGoals() {
         super.addOwnGoals();
-        goalSelector.addGoal(5, new StealKillGoal());
+        goalSelector.addGoal(5, new StealKillGoal(this, () -> Plains.hyenasSteal() && isBold(), this::findVictim, this::steal));
         goalSelector.addGoal(5, new CrackBoneGoal());
         goalSelector.addGoal(9, new KeepTogetherGoal(this, SPREAD));
     }
@@ -222,19 +220,12 @@ public class HyenaEntity extends BigCatEntity {
 
     /** The clan drives {@code victim} off its kill, and has it instead. */
     public void steal(BigCatEntity victim) {
-        Vec3 kill = victim.killSpot();
-        if (kill == null) {
+        if (victim.killSpot() == null) {
             return;
         }
         call(Plains.HYENA_LAUGH.get(), 2.0F);
-        for (BigCatEntity other : victim.family()) {
-            if (kill.equals(other.killSpot())) {
-                other.startle(position(), DRIVE_OFF_TIME);
-            }
-        }
-        victim.startle(position(), DRIVE_OFF_TIME);
         stolen++;
-        shareKill(kill);
+        takeKill(victim, DRIVE_OFF_TIME);
     }
 
     // --- The rest
@@ -271,68 +262,6 @@ public class HyenaEntity extends BigCatEntity {
     }
 
     // --- Goals
-
-    /** Someone else has done the hunting: the clan comes in laughing, and takes it off them. */
-    private final class StealKillGoal extends Goal {
-        @Nullable
-        private BigCatEntity victim;
-        private int nextLook;
-        private int ticks;
-
-        StealKillGoal() {
-            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
-        }
-
-        private boolean isFree() {
-            return !isBaby() && !isAsleep() && killSpot() == null && isHungry() && !isFleeing() && !isSeenOff() && getTarget() == null;
-        }
-
-        @Override
-        public boolean canUse() {
-            if (--nextLook > 0 || !Plains.hyenasSteal() || !BigCats.hunt() || !isUpAndAbout() || !isFree() || !isBold()) {
-                return false;
-            }
-            nextLook = reducedTickDelay(20);
-            victim = findVictim();
-            return victim != null;
-        }
-
-        @Override
-        public boolean canContinueToUse() {
-            return victim != null && victim.isAlive() && victim.killSpot() != null && isFree() && ticks < 400;
-        }
-
-        @Override
-        public boolean requiresUpdateEveryTick() {
-            return true;
-        }
-
-        @Override
-        public void start() {
-            ticks = 0;
-            playSound(Plains.HYENA_LAUGH.get(), 1.5F, getVoicePitch());
-        }
-
-        @Override
-        public void tick() {
-            if (victim == null) {
-                return;
-            }
-            getLookControl().setLookAt(victim, 30.0F, 30.0F);
-            if (distanceToSqr(victim) <= DRIVE_OFF_RANGE * DRIVE_OFF_RANGE) {
-                steal(victim);
-                victim = null;
-            } else if (ticks++ % 10 == 0) {
-                getNavigation().moveTo(victim, 1.6);
-            }
-        }
-
-        @Override
-        public void stop() {
-            victim = null;
-            getNavigation().stop();
-        }
-    }
 
     /** Whatever bones are lying about, it cracks. */
     private final class CrackBoneGoal extends Goal {

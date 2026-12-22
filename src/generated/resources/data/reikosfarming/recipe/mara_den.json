@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "minecraft:dirt"
+    },
+    "G": {
+      "item": "minecraft:short_grass"
+    }
+  },
+  "pattern": [
+    "DDD",
+    "DGD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:mara_den"
+  }
+}

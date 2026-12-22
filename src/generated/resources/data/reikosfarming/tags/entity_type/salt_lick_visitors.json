@@ -19,11 +19,14 @@
     "reikosfarming:bighorn_sheep",
     "reikosfarming:mountain_goat",
     "reikosfarming:marmot",
+    "reikosfarming:peccary",
+    "reikosfarming:mara",
     "reikosfarming:okapi",
     "reikosfarming:bongo",
     "reikosfarming:duiker",
     "reikosfarming:vicuna",
     "reikosfarming:saiga",
-    "reikosfarming:wild_horse"
+    "reikosfarming:wild_horse",
+    "reikosfarming:oryx"
   ]
 }

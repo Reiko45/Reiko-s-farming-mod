@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_snow_monkeys",
+  "spawners": {
+    "type": "reikosfarming:snow_monkey",
+    "maxCount": 6,
+    "minCount": 4,
+    "weight": 6
+  }
+}
