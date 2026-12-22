@@ -34,7 +34,7 @@ public class SeaBaitEntity extends Entity {
     public enum Kind {
         /** Krill: for humpbacks, manta rays and seahorses. */
         KRILL(0xF2836F),
-        /** Chum: for sharks and orcas. */
+        /** Chum: for sharks, orcas and sperm whales. */
         CHUM(0x8E1F1A);
 
         private final DustParticleOptions dust;

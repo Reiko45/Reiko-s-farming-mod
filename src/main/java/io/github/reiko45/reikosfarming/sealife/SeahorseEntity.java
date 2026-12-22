@@ -529,6 +529,8 @@ public class SeahorseEntity extends SeaAnimal implements Bucketable {
     /** At first light it finds its partner, and round they go. */
     private final class DanceGoal extends Goal {
         private int ticks;
+        /** Ticks it's still rising, to get over something between it and its partner. */
+        private int rising;
         private Vec3 middle = Vec3.ZERO;
 
         DanceGoal() {
@@ -584,7 +586,10 @@ public class SeahorseEntity extends SeaAnimal implements Bucketable {
                 return;
             }
             if (getAction() != Action.DANCING) {
-                swimTo(partner.position(), 1.4);
+                if (horizontalCollision) {
+                    rising = 25; // their hotel's in the way, as often as not
+                }
+                swimTo(partner.position().add(0.0, rising-- > 0 ? 1.5 : 0.0, 0.0), 1.4);
                 if (distanceToSqr(partner) < 1.4) {
                     setAction(Action.DANCING);
                     middle = position().lerp(partner.position(), 0.5);

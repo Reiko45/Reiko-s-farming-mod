@@ -418,7 +418,7 @@ public class FlamingoEntity extends ShoreBird {
 
         @Override
         public boolean canUse() {
-            return !isBaby() && !isFlying() && getNavigation().isDone() && (onGround() || isInWater())
+            return !isBaby() && !isFlying() && getAction() == Action.NONE && getNavigation().isDone() && (onGround() || isInWater())
                     && random.nextInt(reducedTickDelay(isOut() ? 900 : 60)) == 0;
         }
 

@@ -354,9 +354,9 @@ public abstract class SeaAnimal extends Animal {
         return Shores.isWater(level, pos) ? 10.0F : 0.0F;
     }
 
-    /** Wild ones turn up in the top of the sea, where it's {@code depth} blocks deep and open for {@code room} blocks round them. */
-    public static boolean isSpawnSpot(LevelAccessor level, BlockPos pos, int depth, int room) {
-        if (pos.getY() > level.getSeaLevel() || pos.getY() < level.getSeaLevel() - 16 || waterUnder(level, pos, depth) < depth) {
+    /** Whether the water at {@code pos} is {@code depth} blocks deep, and open for {@code room} blocks all round. */
+    public static boolean hasRoom(LevelAccessor level, BlockPos pos, int depth, int room) {
+        if (waterUnder(level, pos, depth) < depth) {
             return false;
         }
         for (int x = -1; x <= 1; x++) {
@@ -379,7 +379,8 @@ public abstract class SeaAnimal extends Animal {
         if (species == null || spawnType == MobSpawnType.NATURAL && type.getCategory() == MobCategory.WATER_CREATURE && random.nextInt(RARITY) != 0) {
             return false;
         }
-        return isSpawnSpot(level, pos, species.depth(), species.room());
+        // In the top of the sea, not in some flooded cave.
+        return pos.getY() <= level.getSeaLevel() && pos.getY() >= level.getSeaLevel() - 16 && hasRoom(level, pos, species.depth(), species.room());
     }
 
     // --- Saving

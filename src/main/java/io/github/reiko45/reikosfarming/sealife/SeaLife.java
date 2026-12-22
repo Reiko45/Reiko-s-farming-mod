@@ -317,7 +317,7 @@ public final class SeaLife {
             List<Species> choice = new ArrayList<>();
             for (Species species : SPECIES) {
                 if (species.bait() == bait.getKind() && species != SEAHORSES && level.getBiome(spot).is(species.biomes())
-                        && SeaAnimal.isSpawnSpot(level, spot, species.depth(), species.room())) {
+                        && SeaAnimal.hasRoom(level, spot, species.depth(), species.room())) {
                     choice.add(species);
                 }
             }

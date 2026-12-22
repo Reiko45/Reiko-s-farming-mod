@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import io.github.reiko45.reikosfarming.sealife.MantaRayEntity;
 import io.github.reiko45.reikosfarming.sealife.SeaLife;
 import io.github.reiko45.reikosfarming.sealife.SeahorseEntity;
@@ -86,7 +88,15 @@ public final class SeaLifeClient {
             float shadow, java.util.function.Function<T, String> texture, java.util.function.ToDoubleFunction<T> scale) {
         ScaledMobRenderer<T, M> renderer = new ScaledMobRenderer<>(context, model, shadow, bird -> "shorebird/" + texture.apply(bird),
                 bird -> scale.applyAsDouble(bird) * (bird.isBaby() ? CHICK : 1.0));
-        renderer.addLayer(new MouthItemLayer<>(renderer, context.getItemInHandRenderer(), ShoreBird::getCarried, 0.8F));
+        renderer.addLayer(new MouthItemLayer<T, M>(renderer, context.getItemInHandRenderer(), ShoreBird::getCarried, 0.8F) {
+            /** Dangling from the tip of the bill and turned half to the side, so you can see from any way off what a gull has got. */
+            @Override
+            protected void hold(PoseStack pose) {
+                pose.translate(0.0F, 0.1F, 0.0F);
+                pose.mulPose(Axis.YP.rotationDegrees(55.0F));
+                pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
+            }
+        });
         return renderer;
     }
 }

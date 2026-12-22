@@ -6960,7 +6960,7 @@
   "reikosfarming.configuration.whaleBreachChance": "Whale breach chance",
   "reikosfarming.configuration.whaleBreachChance.tooltip": "The chance, every minute, that a whale (or a manta ray) leaps out of the water. 0 and they never do.",
   "reikosfarming.configuration.whaleFeedsSeaRadius": "Whale feeds sea radius",
-  "reikosfarming.configuration.whaleFeedsSeaRadius.tooltip": "How far round a whale that has just fed kelp and seagrass grow, in blocks. 0 and they don't.",
+  "reikosfarming.configuration.whaleFeedsSeaRadius.tooltip": "How far round a humpback that has just fed the kelp, seagrass and Shellfish Rafts come on, in blocks. 0 and they don't.",
   "reikosfarming.configuration.ambergrisChance": "Ambergris chance",
   "reikosfarming.configuration.ambergrisChance.tooltip": "The chance a sperm whale leaves a lump of Ambergris after a meal of squid or chum.",
   "reikosfarming.configuration.sharksBite": "Great whites bite the wounded",

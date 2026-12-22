@@ -3288,7 +3288,7 @@ public final class Config {
             .defineInRange("whaleBreachChance", 0.3, 0.0, 1.0);
 
     public static final ModConfigSpec.IntValue WHALE_FEEDS_SEA_RADIUS = BUILDER
-            .comment("How far round a whale that has just eaten kelp and seagrass grow, in blocks. 0 and they don't.")
+            .comment("How far round a humpback that has just fed the kelp, seagrass and Shellfish Rafts come on, in blocks. 0 and they don't.")
             .defineInRange("whaleFeedsSeaRadius", 8, 0, 24);
 
     public static final ModConfigSpec.DoubleValue AMBERGRIS_CHANCE = BUILDER

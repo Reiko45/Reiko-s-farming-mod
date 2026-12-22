@@ -289,6 +289,13 @@ src/main/java/io/github/reiko45/reikosfarming/
   seal/                       seals that bask, clap and bring gifts (SealEntity.java), and the floating Seal Raft
   penguin/                    penguins that march, toboggan, huddle and mind eggs (PenguinEntity.java), the Penguin Nest Box
                               and Penguin Guano (client/ShorelineClient.java has the models and renderers of all four)
+  sealife/                    humpback and sperm whales and orcas (WhaleEntity.java), sharks (SharkEntity.java), manta rays to
+                              ride (MantaRayEntity.java) and seahorses (SeahorseEntity.java) on a shared base of swimming,
+                              hunting and feeding (SeaAnimal.java); krill and chum on the water (SeaBaitEntity.java), the
+                              Seahorse Hotel, ambergris and Perfume (client/SeaLifeClient.java has every renderer)
+  shorebird/                  seagulls that snatch food (SeagullEntity.java), pelicans, puffins and flamingos on a shared base of
+                              flying and wariness (ShoreBird.java), and what's set out for them: the Hawk Kite, Dock Piling,
+                              Puffin Burrow and Lawn Flamingo (client/ShoreBirdModel.java, HawkKiteRenderer.java)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -4320,6 +4327,71 @@ The cold-blooded help: they want the sun first, and then they go to work.
   leaves a Penguin Guano in it with `penguinGuanoChance` (0.75), up to 4: take it with an empty hand, or with a hopper.
 - **Penguin Guano** works like Quality Fertilizer on a 3×3 of farmland (dispensers and the Rotary Tiller spread it too), and
   composts.
+
+### Whales, sharks, manta rays and seahorses
+
+- They live wild in the sea, each in its own (`reikosfarming:spawns_humpback_whales`, `spawns_sperm_whales`, `spawns_orcas`,
+  `spawns_great_white_sharks`, `spawns_hammerhead_sharks`, `spawns_reef_sharks`, `spawns_manta_rays`, `spawns_seahorses`): the
+  big ones where it's deep, reef sharks, manta rays and most seahorses where it's warm. They need water all round them to
+  turn up, and the big ones are rarer than squid and dolphins. One that's been fed by hand or named stays; the rest come and go.
+- **Krill and chum.** Krill comes out of Fish Traps in the sea; any raw fish and bone meal make two chum. Use either on
+  water to scatter a cloud of it, thicker with each handful. Everything within 40 blocks that likes it comes to feed, and every 5
+  seconds there's a chance (`seaBaitLureChance`, 0.25) that one comes in from further off, of a kind that lives in that sea and
+  has the depth it needs (humpbacks 9 blocks, sperm whales 14, orcas 7, great whites 6, hammerheads and manta rays 5, reef
+  sharks 4). Krill is for humpbacks, manta rays and seahorses; chum for sharks, orcas and sperm whales.
+- **Whales** come up to blow three times, then lift their tails and go down again. With a player to see it, one leaps
+  out of the water now and then (`whaleBreachChance`, 0.3 a minute).
+  - A **humpback** sings, and lunges up through krill with its mouth wide open. What's left feeds the sea: within
+    `whaleFeedsSeaRadius` (8) blocks, kelp and seagrass (`reikosfarming:fed_by_whales`) grow, and the shellfish on
+    Shellfish Rafts come on a stage.
+  - A **sperm whale** hunts squid (never one with a name) and comes to chum. After a meal it leaves a lump of **Ambergris**
+    `ambergrisChance` (0.2) of the time, which floats up. It sells for a fortune, or makes **Perfume** with a glass bottle and
+    three cut flowers: six puffs, each worth five minutes of better prices from villagers.
+  - **Orcas** hunt wild fish in packs. One fed raw fish by hand swims along with you, and you swim faster within 12 blocks of it.
+- **Sharks** circle a swimmer or a boat for a while, fin out of the water, then lose interest. They bite back when they're hit;
+  otherwise only a great white bites, and only a swimmer below half their health (`sharksBite`). None of them bites somebody
+  carrying a **Shark Tooth Necklace** (three Shark Teeth and three string), nor whoever has fed it raw fish or chum by hand. A
+  shark fed by hand sheds a **Shark Tooth** `sharkToothChance` (0.5) of the time, once every five minutes at most. Sharks flee
+  orcas.
+- **Manta rays** somersault through krill and leap now and then. Feed one krill by hand, then use an empty hand on it to
+  ride: it swims where you look, and you can breathe under water while you're on it.
+- **Seahorses** come in five colours and hold on to weed (`reikosfarming:seahorse_holds`) with their tails. A water bucket picks
+  one up. Pairs dance at dawn. Bred on krill, or `seahorseBroodChance` (0.25) of the time after a dance by their hotel, the
+  father carries the eggs for `seahorseBroodTime` (2400 ticks) and lets out two to four young.
+- **Seahorse Hotel** (four sticks, four string and seagrass): room for six seahorses. Under water in the sea near a player, a
+  wild pair moves into an empty one (`seahorseArrivalChance`, 0.15 a minute). While anyone lives there, Fish Traps within 8 blocks
+  make their catches `seahorseTrapBonus` (0.25) sooner.
+
+### Seagulls, pelicans, puffins and flamingos
+
+- They live wild on the coast and beyond (`reikosfarming:spawns_seagulls`, `spawns_pelicans`, `spawns_puffins`,
+  `spawns_flamingos`). They fly off when a player walks up, unless they're crouching or holding something the bird likes, and
+  from anything in `reikosfarming:shore_animal_threats`. One fed by hand trusts people from then on.
+- **Seagulls** (herring, laughing and great black-backed) want what you eat. With `gullsStealFood` on, a hungry one swoops
+  on food in a player's hand under the open sky, or on food lying on the ground, takes one piece and flies off with it. Walk up
+  to it or hit it, and it lets go. It leaves you be while you crouch, are indoors, or are near a Hawk Kite. It never takes what's in
+  `reikosfarming:seagulls_leave` (golden apples, for one).
+  - Give a gull a live oyster or mussel and it flies up and drops it to crack it: an oyster leaves its shell, with a pearl
+    `gullPearlChance` (0.2) of the time, and a mussel bone meal.
+  - **Hawk Kite** (two paper, a feather, string and a stick): it flies over its stake, and no gull comes within
+    `hawkKiteRadius` (16) blocks.
+- **Pelicans.** A brown one dives for wild fish from the air, a white one scoops them up as it swims; neither ever takes one from
+  a Fish Feeder's pond. A pelican that's had enough keeps up to three fish in its pouch. Feed it a raw fish by hand, and from then
+  on an empty hand gets you what's in there.
+  - **Dock Piling** (two logs and string make four): stack them up out of open water, and a wild pelican comes to live on the
+    top one (`pelicanArrivalChance`, 0.1 a minute by day).
+- **Puffins** (Atlantic and tufted) fly down under the water after sand eels and bring home a billful, which makes a puffling by
+  the burrow grow faster. They never take real fish. Pairs rattle their bills together.
+  - **Puffin Burrow** (three short grass, five dirt and wheat): on the coast, with water within 12 blocks, a wild pair moves in
+    (`puffinArrivalChance`, 0.1 a minute by day). Each morning up to three patches of grass or crops within 4 blocks of a
+    lived-in one may grow (`puffinGreenChance`, 0.6 each), and there may be an egg (`puffinEggChance`, 0.3), which hatches the
+    next morning.
+- **Flamingos** sift the shallows with their heads upside down, rest on one leg, and three or more of them dance together. Each
+  krill from the hand makes one a shade pinker, up to scarlet; without, it fades a shade every three days, back to pink. In the
+  morning one sheds a **Flamingo Feather** `flamingoFeatherChance` (0.2) of the time, the two brightest shades twice as often: it's
+  a feather in any recipe, or makes pink dye.
+  - **Lawn Flamingo** (pink dye, two planks and two iron nuggets): somewhere warm, by water one block deep, a flock of three
+    flies in to keep it company (`flamingoArrivalChance`, 0.1 a minute by day).
 
 ### Crossbreeding and hybrid crops
 
