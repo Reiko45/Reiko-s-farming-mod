@@ -895,7 +895,7 @@ public abstract class BigCatEntity extends SafariAnimal {
             getLookControl().setLookAt(kill.x, kill.y, kill.z, 30.0F, 40.0F);
             double reach = getBbWidth() + 1.2;
             if (eating == 0 && position().distanceToSqr(kill) > reach * reach) {
-                if (ticks % 20 == 1) {
+                if (ticks == 1 || getNavigation().isDone() && !closeIn(kill) && ticks % 20 == 0) {
                     getNavigation().moveTo(kill.x, kill.y, kill.z, 1.0);
                 }
                 return;

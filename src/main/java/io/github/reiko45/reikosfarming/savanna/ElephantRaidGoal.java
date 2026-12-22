@@ -69,14 +69,21 @@ public class ElephantRaidGoal extends Goal {
             if (tries++ >= PATH_TRIES) {
                 break;
             }
-            Path path = WayThere.plan(elephant, pos, 2);
-            if (path != null && path.canReach()) {
+            Path path = wayTo(pos);
+            if (path != null) {
                 treat = pos;
                 way = path;
                 return true;
             }
         }
         return false;
+    }
+
+    /** The way right up to {@code pos}, or null: it has to be able to stand beside it, so it can't reach over a fence. */
+    @Nullable
+    private Path wayTo(BlockPos pos) {
+        Path path = WayThere.planToAny(elephant, WayThere.beside(elephant.level(), pos), 1);
+        return path != null && path.canReach() ? path : null;
     }
 
     /** What it's making for, or null. */
@@ -117,8 +124,8 @@ public class ElephantRaidGoal extends Goal {
         double dx = at.x - elephant.getX();
         double dz = at.z - elephant.getZ();
         if (dx * dx + dz * dz > reach * reach) {
-            if (elephant.getNavigation().isDone() && ticks % 20 == 0) {
-                elephant.getNavigation().moveTo(WayThere.plan(elephant, treat, 2), 1.0);
+            if (elephant.getNavigation().isDone() && !elephant.closeIn(at) && ticks % 20 == 0) {
+                elephant.getNavigation().moveTo(wayTo(treat), 1.0);
             }
             return;
         }

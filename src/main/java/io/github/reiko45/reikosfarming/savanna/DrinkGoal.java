@@ -90,10 +90,8 @@ public class DrinkGoal extends Goal {
         double dx = water.x - animal.getX();
         double dz = water.z - animal.getZ();
         if (drinking == 0 && dx * dx + dz * dz > reach * reach) {
-            if (animal.getNavigation().isDone()) {
-                if (ticks % 20 == 0) {
-                    animal.getNavigation().moveTo(bank.stand().getX() + 0.5, bank.stand().getY(), bank.stand().getZ() + 0.5, 1.0);
-                }
+            if (animal.getNavigation().isDone() && !animal.closeIn(water) && ticks % 20 == 0) {
+                animal.getNavigation().moveTo(bank.stand().getX() + 0.5, bank.stand().getY(), bank.stand().getZ() + 0.5, 1.0);
             }
             return;
         }

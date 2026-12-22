@@ -534,7 +534,7 @@ public class RhinoEntity extends HerdAnimal {
             double dx = mud.getX() + 0.5 - getX();
             double dz = mud.getZ() + 0.5 - getZ();
             if (wallowing == 0 && dx * dx + dz * dz > 1.8 * 1.8) {
-                if (getNavigation().isDone() && ticks % 10 == 0) {
+                if (getNavigation().isDone() && !closeIn(Vec3.atBottomCenterOf(mud.above())) && ticks % 10 == 0) {
                     walk();
                 }
                 return;

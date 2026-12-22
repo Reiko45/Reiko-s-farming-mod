@@ -1,8 +1,6 @@
 package io.github.reiko45.reikosfarming.bigcat;
 
 import io.github.reiko45.reikosfarming.critter.WayThere;
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -130,20 +128,11 @@ public class LeopardEntity extends BigCatEntity {
         return null;
     }
 
-    /** The way to the nearest side of the trunk at {@code foot}, or null. Asked the way into a log, it'd look for one on top of the tree. */
+    /** The way to the side of the trunk at {@code foot}, or null. */
     @Nullable
     private Path wayTo(BlockPos foot) {
-        List<BlockPos> sides = new ArrayList<>(Direction.Plane.HORIZONTAL.stream().map(foot::relative).toList());
-        sides.sort(Comparator.comparingDouble(side -> side.distSqr(blockPosition())));
-        for (BlockPos side : sides) {
-            if (level().getBlockState(side).getCollisionShape(level(), side).isEmpty()) {
-                Path way = WayThere.plan(this, side, 0);
-                if (way != null && way.canReach()) {
-                    return way;
-                }
-            }
-        }
-        return null;
+        Path way = WayThere.planToAny(this, WayThere.beside(level(), foot), 0);
+        return way != null && way.canReach() ? way : null;
     }
 
     /** The lowest place on the logs or leaves of the tree at {@code foot} with room to lie, near its trunk, or null. */

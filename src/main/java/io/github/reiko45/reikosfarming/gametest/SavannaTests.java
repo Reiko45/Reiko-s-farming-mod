@@ -119,7 +119,9 @@ public final class SavannaTests {
         GiraffeEntity giraffe = helper.spawn(Savanna.GIRAFFE.get(), new BlockPos(4, 1, 20));
         ZebraEntity zebra = helper.spawn(Savanna.ZEBRA.get(), new BlockPos(20, 1, 4));
         RhinoEntity rhino = helper.spawn(Savanna.RHINO.get(), new BlockPos(20, 1, 20));
-        List<SafariAnimal> all = List.of(elephant, giraffe, zebra, rhino);
+        ElephantEntity near = helper.spawn(Savanna.ELEPHANT.get(), new Vec3(18.4, 1.0, 14.6));
+        GiraffeEntity nearer = helper.spawn(Savanna.GIRAFFE.get(), new Vec3(10.4, 1.0, 17.6));
+        List<SafariAnimal> all = List.of(elephant, giraffe, zebra, rhino, near, nearer);
         for (SafariAnimal animal : all) {
             helper.assertTrue(animal.isThirsty(), "it's time for a drink");
             BlockPos hole = WateringHoles.holeFor(animal);
@@ -228,6 +230,13 @@ public final class SavannaTests {
         CropBlock crop = CornDrying.CORN_CROP.get();
         helper.setBlock(new BlockPos(3, 1, 12), Blocks.BEE_NEST);
         helper.setBlock(guarded, Blocks.MELON);
+        // One in a pen just big enough for it, nearer than the one that's left for it.
+        BlockPos fenced = new BlockPos(12, 1, 7);
+        for (BlockPos pos : BlockPos.betweenClosed(fenced.offset(-1, 0, -2), fenced.offset(1, 0, 1))) {
+            helper.setBlock(pos.immutable(), Blocks.OAK_FENCE);
+        }
+        helper.setBlock(fenced.north(), Blocks.AIR);
+        helper.setBlock(fenced, Blocks.MELON);
         helper.setBlock(left, Blocks.MELON);
         helper.setBlock(corn.below(), Blocks.FARMLAND);
         helper.setBlock(corn, crop);
@@ -240,6 +249,7 @@ public final class SavannaTests {
                         "the elephant should eat the melon, " + AnimalWatch.whatItIsDoing(helper, elephant[0])))
                 .thenExecute(() -> {
                     helper.assertBlockPresent(Blocks.MELON, guarded);
+                    helper.assertBlockPresent(Blocks.MELON, fenced);
                     helper.assertTrue(elephant[0].treatsLeft() == ElephantEntity.APPETITE - 1, "one down");
                     helper.setBlock(corn, crop.getStateForAge(crop.getMaxAge()));
                     helper.assertTrue(elephant[0].eatTreat(level, helper.absolutePos(corn)), "ripe corn is a treat too");
@@ -342,20 +352,25 @@ public final class SavannaTests {
         });
     }
 
+    /** Three of them, two setting out from just off the corners of the mud, where the way there ends a step short of it. */
     @GameTest(template = YARD, batch = DAY, timeoutTicks = 1200)
-    public static void aRhinoWallowsInTheHeatOfTheDay(GameTestHelper helper) {
+    public static void rhinosWallowInTheHeatOfTheDay(GameTestHelper helper) {
         ground(helper);
-        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(15, 0, 10), new BlockPos(18, 0, 13))) {
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(10, 0, 10), new BlockPos(13, 0, 13))) {
             helper.setBlock(pos.immutable(), Blocks.MUD);
         }
-        RhinoEntity rhino = helper.spawn(Savanna.RHINO.get(), new BlockPos(6, 1, 12));
-        helper.assertTrue(rhino.wantsMud(), "at noon it wants some mud");
+        List<RhinoEntity> rhinos = List.of(helper.spawn(Savanna.RHINO.get(), new Vec3(3.5, 1.0, 12.5)),
+                helper.spawn(Savanna.RHINO.get(), new Vec3(14.8, 1.0, 15.6)), helper.spawn(Savanna.RHINO.get(), new Vec3(15.6, 1.0, 8.4)));
+        helper.assertTrue(rhinos.stream().allMatch(RhinoEntity::wantsMud), "at noon they want some mud");
         boolean[] rolled = new boolean[1];
 
-        helper.onEachTick(() -> rolled[0] |= rhino.isWallowing());
+        helper.onEachTick(() -> rolled[0] |= rhinos.getFirst().isWallowing());
         helper.succeedWhen(() -> {
-            helper.assertTrue(rhino.isMuddy(), "it should have its wallow, " + AnimalWatch.whatItIsDoing(helper, rhino));
-            helper.assertTrue(rolled[0] && !rhino.wantsMud(), "rolling about, and then it's had enough");
+            for (RhinoEntity rhino : rhinos) {
+                helper.assertTrue(rhino.isMuddy(), "it should have its wallow, " + AnimalWatch.whatItIsDoing(helper, rhino));
+                helper.assertTrue(!rhino.wantsMud(), "and then it's had enough");
+            }
+            helper.assertTrue(rolled[0], "they roll about in it");
             cleanUp(helper);
         });
     }

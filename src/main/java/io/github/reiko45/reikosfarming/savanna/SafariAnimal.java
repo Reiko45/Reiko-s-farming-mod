@@ -53,6 +53,8 @@ public abstract class SafariAnimal extends Animal {
     public static final double YOUNG_SEARCH = 12.0;
     /** How long it warns someone off before it charges, in ticks. */
     public static final int WARN_TIME = 60;
+    /** How near it has to be to go the rest of the way without a path, in blocks. */
+    private static final double CLOSE_IN_RANGE = 5.0;
     /** How long after the last blow an angry one calms down, in ticks. */
     public static final int CALM_TIME = 200;
     /** How many blows someone who didn't heed its warning gets. */
@@ -335,6 +337,21 @@ public abstract class SafariAnimal extends Animal {
         long now = level().getGameTime();
         long barked = Herding.lastScared(this);
         return now < seenOffUntil || barked != Long.MIN_VALUE && now - barked < BARKED_OFF_TIME;
+    }
+
+    /**
+     * The last few steps to {@code to}, straight there. A path is only good to a block or two, and it ends sooner the bigger the
+     * animal is; following it again gets it no nearer. Called each tick once it's done with its path. Returns whether it's near
+     * enough for that.
+     */
+    public boolean closeIn(Vec3 to) {
+        double dx = to.x - getX();
+        double dz = to.z - getZ();
+        if (dx * dx + dz * dz > CLOSE_IN_RANGE * CLOSE_IN_RANGE) {
+            return false;
+        }
+        getMoveControl().setWantedPosition(to.x, to.y, to.z, 1.0);
+        return true;
     }
 
     /** A lookout at {@code by} has seen it: nothing to most of them, but a hunter's cover is blown. */
