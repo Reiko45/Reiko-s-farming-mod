@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_lyrebirds",
+  "spawners": {
+    "type": "reikosfarming:lyrebird",
+    "maxCount": 3,
+    "minCount": 2,
+    "weight": 4
+  }
+}

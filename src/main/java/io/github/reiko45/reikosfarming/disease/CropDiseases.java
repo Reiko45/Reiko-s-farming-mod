@@ -164,6 +164,10 @@ public final class CropDiseases {
             // Ladybugs and praying mantises in among the crops have them as they land.
             return false;
         }
+        if (affliction == Affliction.PESTS && io.github.reiko45.reikosfarming.showybird.ShowyBirds.kookaburraEats(level, pos)) {
+            // A kookaburra on a perch nearby drops down on them.
+            return false;
+        }
         LevelChunk chunk = level.getChunkAt(pos);
         chunk.getData(ModRegistries.CROP_HEALTH).set(pos, affliction, 0);
         changed(level, chunk);

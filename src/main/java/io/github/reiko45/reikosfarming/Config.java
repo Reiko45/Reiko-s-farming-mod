@@ -3999,6 +3999,118 @@ public final class Config {
             .comment("The chance, each random tick, that a Termite Mound that isn't at its full height grows by a block.")
             .defineInRange("termiteMoundGrowthChance", 0.1, 0.0, 1.0);
 
+    public static final ModConfigSpec.DoubleValue NEST_HOLLOW_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance each minute by day that a pair of hornbills, cockatoos or kookaburras moves into an empty Nest",
+                    "Hollow.")
+            .defineInRange("nestHollowArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue HORNBILL_BROOD_MEALS = BUILDER
+            .comment("How many meals a hornbill walled up in a Nest Hollow needs before her chick is ready.")
+            .defineInRange("hornbillBroodMeals", 6, 1, 64);
+
+    public static final ModConfigSpec.IntValue HORNBILL_BROOD_TIME = BUILDER
+            .comment("How long, in ticks, a hornbill stays walled up in her Nest Hollow at the least, and rests before she goes in",
+                    "again.")
+            .defineInRange("hornbillBroodTime", 6000, 20, 240000);
+
+    public static final ModConfigSpec.IntValue HORNBILL_FORAGE_TIME = BUILDER
+            .comment("How long, in ticks, it takes a cock hornbill to find each meal for his hen.")
+            .defineInRange("hornbillForageTime", 1200, 20, 240000);
+
+    public static final ModConfigSpec.IntValue COCKATOO_TWIG_TIME = BUILDER
+            .comment("How long, in ticks, between the twigs, saplings and apples a cockatoo snips off a tree.")
+            .defineInRange("cockatooTwigTime", 4800, 20, 240000);
+
+    public static final ModConfigSpec.BooleanValue COCKATOOS_CHEER_ANIMALS = BUILDER
+            .comment("Whether farm animals that see a cockatoo dance are happier for it.")
+            .define("cockatoosCheerAnimals", true);
+
+    public static final ModConfigSpec.IntValue KOOKABURRA_RAIN_WARNING = BUILDER
+            .comment("How long before rain, in ticks, kookaburras start laughing about it. 0 if they should keep it to themselves.")
+            .defineInRange("kookaburraRainWarning", 2400, 0, 24000);
+
+    public static final ModConfigSpec.BooleanValue KOOKABURRAS_STEAL_MEAT = BUILDER
+            .comment("Whether wild kookaburras steal meat off campfires. The ones you've fed never do.")
+            .define("kookaburrasStealMeat", true);
+
+    public static final ModConfigSpec.DoubleValue KOOKABURRA_PEST_CHANCE = BUILDER
+            .comment("The chance that a kookaburra near a crop eats a pest that would have settled on it.")
+            .defineInRange("kookaburraPestChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue BIRD_STAGE_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance each minute by day that lyrebirds or birds of paradise come to an empty Bird Stage.")
+            .defineInRange("birdStageArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue LYREBIRDS_MIMIC = BUILDER
+            .comment("Whether lyrebirds learn the voices and noises they hear. If not, they only sing their own song.")
+            .define("lyrebirdsMimic", true);
+
+    public static final ModConfigSpec.IntValue LYREBIRD_RAKE_TIME = BUILDER
+            .comment("How long, in ticks, between the things a lyrebird turns up as it rakes over the ground.")
+            .defineInRange("lyrebirdRakeTime", 3600, 20, 240000);
+
+    public static final ModConfigSpec.DoubleValue LYRE_PLUME_CHANCE = BUILDER
+            .comment("The chance that a cock lyrebird drops a Lyre Plume after a display.")
+            .defineInRange("lyrePlumeChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue LYRE_CALM_RADIUS = BUILDER
+            .comment("How far off, in blocks, angry animals calm down when a Lyre is played.")
+            .defineInRange("lyreCalmRadius", 12, 0, 48);
+
+    public static final ModConfigSpec.IntValue PARADISE_LUCK_TIME = BUILDER
+            .comment("How long, in ticks, someone is lucky who has watched a bird of paradise dance to the end.")
+            .defineInRange("paradiseLuckTime", 3600, 0, 72000);
+
+    public static final ModConfigSpec.DoubleValue PARADISE_PLUME_CHANCE = BUILDER
+            .comment("The chance that a cock bird of paradise drops a Paradise Plume after a display.")
+            .defineInRange("paradisePlumeChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue VULTURE_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance each minute by day that vultures come to a Carrion Slab with meat on it.")
+            .defineInRange("vultureArrivalChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue VULTURE_WATCH_RADIUS = BUILDER
+            .comment("How far off, in blocks, a vulture sees that someone has died or that a farm animal is ailing, and circles over",
+                    "them.")
+            .defineInRange("vultureWatchRadius", 48, 0, 128);
+
+    public static final ModConfigSpec.DoubleValue VULTURE_BONE_CHANCE = BUILDER
+            .comment("The chance that a vulture leaves Bone Meal of each thing it eats.")
+            .defineInRange("vultureBoneChance", 0.6, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue VULTURE_SICKNESS_FACTOR = BUILDER
+            .comment("How much of the chance to fall sick is left for farm animals with a vulture about. 1 if it shouldn't make a",
+                    "difference.")
+            .defineInRange("vultureSicknessFactor", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SECRETARY_BIRD_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance each minute by day that a pair of secretary birds moves into an empty Thorn Nest.")
+            .defineInRange("secretaryBirdArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SECRETARY_BIRD_RADIUS = BUILDER
+            .comment("How far from its Thorn Nest, in blocks, a secretary bird goes to stamp on snakes and vermin.")
+            .defineInRange("secretaryBirdRadius", 24, 0, 64);
+
+    public static final ModConfigSpec.DoubleValue SECRETARY_QUILL_CHANCE = BUILDER
+            .comment("The chance each morning that a grown secretary bird drops a Secretary Quill.")
+            .defineInRange("secretaryQuillChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue DUNG_BEETLES = BUILDER
+            .comment("Whether wild dung beetles turn up where livestock grazes.")
+            .define("dungBeetles", true);
+
+    public static final ModConfigSpec.DoubleValue DUNG_BEETLE_CHANCE = BUILDER
+            .comment("The chance each minute that a dung beetle turns up near livestock that grazes near a player.")
+            .defineInRange("dungBeetleChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue DUNG_BEETLE_LIMIT = BUILDER
+            .comment("How many dung beetles there can be about before no more turn up by themselves.")
+            .defineInRange("dungBeetleLimit", 4, 0, 64);
+
+    public static final ModConfigSpec.IntValue DUNG_BEETLE_HARVESTS = BUILDER
+            .comment("How many harvests the soil stays rich for where a dung beetle has buried its ball.")
+            .defineInRange("dungBeetleHarvests", 2, 0, 16);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {
