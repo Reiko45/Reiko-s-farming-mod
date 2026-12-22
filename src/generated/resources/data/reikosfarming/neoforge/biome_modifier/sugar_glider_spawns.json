@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_sugar_gliders",
+  "spawners": {
+    "type": "reikosfarming:sugar_glider",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 6
+  }
+}

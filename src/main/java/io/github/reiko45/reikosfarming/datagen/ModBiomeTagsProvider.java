@@ -190,6 +190,7 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
         BigReptileDownUnderData.biomes(this::tag);
         ArcticReefData.biomes(this::tag);
         RainforestData.biomes(this::tag);
+        NightForestData.biomes(this::tag);
         HighlandSteppeData.biomes(this::tag);
         // Ponies run wild in meadows and on the windswept hills; mule deer on the dry plateaus and in the wooded badlands, and
         // pronghorn on the open savanna.

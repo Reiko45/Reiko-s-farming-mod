@@ -866,7 +866,7 @@ public abstract class BigCatEntity extends SafariAnimal {
         @Override
         public boolean canContinueToUse() {
             double far = huntRadius() * 1.8;
-            return prey != null && prey.isAlive() && hunts() && lost < 6 && ticks < (rushing ? rushTime() : STALK_TIME)
+            return prey != null && prey.isAlive() && !BigCats.isHidden(prey) && hunts() && lost < 6 && ticks < (rushing ? rushTime() : STALK_TIME)
                     && distanceToSqr(prey) <= far * far;
         }
 

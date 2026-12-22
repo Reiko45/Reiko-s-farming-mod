@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_aardvarks",
+  "spawners": {
+    "type": "reikosfarming:aardvark",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 5
+  }
+}

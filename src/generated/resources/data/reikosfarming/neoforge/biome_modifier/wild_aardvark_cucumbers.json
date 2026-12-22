@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#reikosfarming:has_aardvark_cucumbers",
+  "features": "reikosfarming:wild_aardvark_cucumbers",
+  "step": "vegetal_decoration"
+}

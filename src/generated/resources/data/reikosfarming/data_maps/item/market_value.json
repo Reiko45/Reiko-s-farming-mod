@@ -105,6 +105,12 @@
     "minecraft:wheat": {
       "price": 4
     },
+    "reikosfarming:aardvark_cucumber": {
+      "price": 9
+    },
+    "reikosfarming:acacia_gum": {
+      "price": 14
+    },
     "reikosfarming:aged_cheese_wheel": {
       "price": 240
     },
@@ -249,6 +255,9 @@
     "reikosfarming:curry_powder": {
       "price": 10
     },
+    "reikosfarming:dark_earth": {
+      "price": 20
+    },
     "reikosfarming:denim": {
       "price": 30
     },
@@ -323,6 +332,9 @@
     },
     "reikosfarming:ground_turmeric": {
       "price": 6
+    },
+    "reikosfarming:gumdrops": {
+      "price": 8
     },
     "reikosfarming:harlequin_ladybug": {
       "price": 8

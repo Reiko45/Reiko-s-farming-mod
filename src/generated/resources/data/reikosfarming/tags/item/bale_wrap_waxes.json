@@ -2,6 +2,7 @@
   "values": [
     "reikosfarming:beeswax",
     "minecraft:honeycomb",
-    "minecraft:slime_ball"
+    "minecraft:slime_ball",
+    "reikosfarming:acacia_gum"
   ]
 }

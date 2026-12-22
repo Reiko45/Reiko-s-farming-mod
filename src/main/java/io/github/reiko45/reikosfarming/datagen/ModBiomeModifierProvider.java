@@ -432,6 +432,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 AustralianBugData.configuredFeatures(context);
                 ArcticReefData.configuredFeatures(context);
                 RainforestData.configured(context);
+                NightForestData.configured(context);
                 HighlandSteppeData.configured(context);
                 context.register(WILD_STRAWBERRIES, ripePatch(GreenhouseFruits.STRAWBERRY_PLANT.get().defaultBlockState()
                         .setValue(StrawberryPlantBlock.AGE, StrawberryPlantBlock.MAX_AGE), Blocks.GRASS_BLOCK));
@@ -461,6 +462,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 AustralianBugData.placedFeatures(context);
                 ArcticReefData.placedFeatures(context);
                 RainforestData.placed(context, configured);
+                NightForestData.placed(context, configured);
                 HighlandSteppeData.placed(context, configured);
                 context.register(WILD_STRAWBERRIES_PLACED, wildPatch(configured.getOrThrow(WILD_STRAWBERRIES)));
                 context.register(WILD_POND_ALGAE_PLACED, SwanCallDuckData.wildAlgaePlaced(configured.getOrThrow(WILD_POND_ALGAE)));
@@ -475,6 +477,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 WetlandCaveData.biomeModifiers(context, biomes, placed);
                 ShowyCleanupData.biomeModifiers(context, biomes);
                 RainforestData.biomeModifiers(context, biomes, placed);
+                NightForestData.biomeModifiers(context, biomes, placed);
                 PlainsData.biomeModifiers(context, biomes, placed);
                 HighlandSteppeData.biomeModifiers(context, biomes, placed);
                 context.register(FARM_DOG_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(

@@ -389,6 +389,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         PlainsData.dataMaps(compostables);
         AustralianBugData.dataMaps(compostables, fuels, builder(NeoForgeDataMaps.STRIPPABLES));
         RainforestData.dataMaps(compostables);
+        NightForestData.dataMaps(compostables);
         HighlandSteppeData.dataMaps(compostables);
         peppersAndFlowers(compostables);
         marketValues();
@@ -518,6 +519,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         BigReptileDownUnderData.marketValues(item);
         ArcticReefData.marketValues(item);
         RainforestData.market(item);
+        NightForestData.market(item);
         HighlandSteppeData.market(item);
         // Sheep's milk cheeses: Pecorino Wheels, Fresh Feta and Roquefort.
         ZebuSheepData.marketValues(item);

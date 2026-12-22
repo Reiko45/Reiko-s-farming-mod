@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_duikers",
+  "spawners": {
+    "type": "reikosfarming:duiker",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 8
+  }
+}
