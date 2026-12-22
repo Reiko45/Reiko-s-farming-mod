@@ -57,6 +57,9 @@
     "reikosfarming:goat_milk_bucket": {
       "units": -24
     },
+    "reikosfarming:kumis": {
+      "units": 1
+    },
     "reikosfarming:kvass": {
       "units": 1
     },

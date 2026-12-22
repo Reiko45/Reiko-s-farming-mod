@@ -167,6 +167,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         ArcticReefData.blocks(this::tag);
         RainforestData.blocks(this::tag);
         NightForestData.blocks(this::tag);
+        HighlandSteppeData.blocks(this::tag);
         AugerConveyorData.blocks(this::tag);
         BaleWrappingData.blocks(this::tag);
         VetData.blocks(this::tag);

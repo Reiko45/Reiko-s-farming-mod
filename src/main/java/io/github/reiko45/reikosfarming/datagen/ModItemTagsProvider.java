@@ -437,6 +437,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         ArcticReefData.items(this::tag);
         RainforestData.items(this::tag);
         NightForestData.items(this::tag);
+        HighlandSteppeData.items(this::tag);
         HerdData.items(this::tag);
         VetData.items(this::tag);
         WarmFishKoiData.items(this::tag);

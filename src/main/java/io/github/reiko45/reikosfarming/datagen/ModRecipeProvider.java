@@ -273,6 +273,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         ArcticReefData.recipes(output);
         RainforestData.recipes(output);
         NightForestData.recipes(output);
+        HighlandSteppeData.recipes(output);
         HerdData.recipes(output);
         AugerConveyorData.recipes(output);
         BaleWrappingData.recipes(output);
@@ -1681,12 +1682,13 @@ public final class ModRecipeProvider extends RecipeProvider {
         RecipeOutput foodCore = output.withConditions(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE));
         RecipeOutput noFoodCore = output.withConditions(new NotCondition(new ModLoadedCondition(HarvestCraftCompat.FOOD_CORE)));
         // Buffalo, yak and reindeer milk are richer, and churn into more (see ShellfishBuffaloData, YakData and ReindeerData);
-        // camel milk won't churn at all (see GuineaCamelData).
+        // camel's and mare's milk won't churn at all (see GuineaCamelData and HighlandSteppeData).
         Ingredient milk = DifferenceIngredient.of(Ingredient.of(Dairy.DAIRY_MILK),
                 CompoundIngredient.of(Ingredient.of(io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.BUFFALO_MILK),
                         Ingredient.of(io.github.reiko45.reikosfarming.yak.Yaks.YAK_MILK),
                         Ingredient.of(io.github.reiko45.reikosfarming.reindeer.Reindeer.REINDEER_MILK),
-                        Ingredient.of(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_MILK)));
+                        Ingredient.of(io.github.reiko45.reikosfarming.camel.Camels.CAMEL_MILK),
+                        Ingredient.of(io.github.reiko45.reikosfarming.steppe.Steppes.MARE_MILK.get())));
         // Each bucket leaves two bottles of buttermilk behind in the churn.
         noFoodCore.accept(ReikosFarming.id("churning/butter"),
                 new ChurningRecipe(milk, new ItemStack(Dairy.BUTTER.get(), 2), ChurningRecipe.DEFAULT_CHURNS, BUTTERMILK_PER_BUCKET), null);

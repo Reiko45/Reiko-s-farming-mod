@@ -10,6 +10,7 @@ import io.github.reiko45.reikosfarming.raptor.Raptors;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.reptile.Reptiles;
 import io.github.reiko45.reikosfarming.smallhunter.SmallHunters;
+import io.github.reiko45.reikosfarming.steppe.Steppes;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import java.util.ArrayList;
@@ -188,7 +189,7 @@ public final class Mice {
      * With {@code chance}, a mouse moves in at the store at {@code store}: if mice are on, it has food a mouse would eat, no
      * cat keeps watch over it (nor, at night, a barn owl: see {@link BarnOwls}; nor, by day and out in the open, a hawk or an
      * eagle: see {@link Raptors}; nor snowy owls nesting nearby: see {@link ArcticLife}; nor a garden snake in a Rock Pile nearby, or its shed skin: see {@link Reptiles}; nor a weasel in
-     * a woodpile: see {@link SmallHunters}; nor a python that's used to people: see {@link BigReptiles}) and fewer than {@code miceLimit} mice are about. Returns the mouse, or null.
+     * a woodpile: see {@link SmallHunters}; nor a python that's used to people: see {@link BigReptiles}; nor, at night, a marbled polecat: see {@link Steppes}) and fewer than {@code miceLimit} mice are about. Returns the mouse, or null.
      */
     @Nullable
     public static MouseEntity tryMoveIn(ServerLevel level, BlockPos store, RandomSource random, double chance) {
@@ -198,7 +199,7 @@ public final class Mice {
         store = Larders.entrance(level, store);
         if (isGuarded(level, store) || BarnOwls.watchesOver(level, store) || Raptors.watchesOver(level, store)
                 || ArcticLife.owlsWatchOver(level, store) || Reptiles.snakeWatches(level, store) || Reptiles.snakeskinNear(level, store) || SmallHunters.weaselWatches(level, store)
-                || BigReptiles.pythonWatches(level, store) || miceNear(level, store).size() >= limit()) {
+                || BigReptiles.pythonWatches(level, store) || Steppes.polecatWatches(level, store) || miceNear(level, store).size() >= limit()) {
             return null;
         }
         BlockPos spot = findSpot(level, store, random);
@@ -264,6 +265,9 @@ public final class Mice {
         }
         if (level instanceof ServerLevel server && SmallHunters.weaselWatches(server, pos)) {
             return Component.translatable("mice.reikosfarming.weasel_watch").withStyle(ChatFormatting.GREEN);
+        }
+        if (level instanceof ServerLevel server && Steppes.polecatWatches(server, pos)) {
+            return Component.translatable("mice.reikosfarming.polecat_watch").withStyle(ChatFormatting.GREEN);
         }
         if (Reptiles.snakeskinNear(level, pos)) {
             return Component.translatable("mice.reikosfarming.snakeskin").withStyle(ChatFormatting.GREEN);

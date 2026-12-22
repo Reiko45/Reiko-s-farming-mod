@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bamboo"
+    },
+    "P": {
+      "item": "reikosfarming:condor_plume"
+    },
+    "R": {
+      "item": "reikosfarming:rope"
+    }
+  },
+  "pattern": [
+    "PBP",
+    "PBP",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:condor_glider"
+  }
+}

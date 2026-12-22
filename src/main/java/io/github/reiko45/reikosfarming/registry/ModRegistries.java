@@ -1246,6 +1246,15 @@ public final class ModRegistries {
         // The Warthog Burrow, the Termite Mound and its soil after those.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.bigcat.BigCats.SCENT_POST_ITEM) + 1,
                 io.github.reiko45.reikosfarming.plains.Plains.GOODS);
+        // The high mountains' and the steppe's animals right after the plains'.
+        var plainsEggs = io.github.reiko45.reikosfarming.plains.Plains.SPAWN_EGGS;
+        var highlandSteppeEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.highland.Highlands.SPAWN_EGGS);
+        highlandSteppeEggs.addAll(io.github.reiko45.reikosfarming.steppe.Steppes.SPAWN_EGGS);
+        items.addAll(items.indexOf(plainsEggs.get(plainsEggs.size() - 1)) + 1, highlandSteppeEggs);
+        var plainsGoods = io.github.reiko45.reikosfarming.plains.Plains.GOODS;
+        var highlandSteppeGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.highland.Highlands.GOODS);
+        highlandSteppeGoods.addAll(io.github.reiko45.reikosfarming.steppe.Steppes.GOODS);
+        items.addAll(items.indexOf(plainsGoods.get(plainsGoods.size() - 1)) + 1, highlandSteppeGoods);
         // The squirrel's, beaver's and otter's spawn eggs right after the hedgehog's, and the Squirrel Feeder (with acorns), Beaver
         // Lodge, Beaver Dam, Gnawed Stump and Otter Holt right after the Hedgehog House: wild neighbours you put up a home for.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGG) + 1, List.of(
@@ -1645,6 +1654,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.savanna.Savanna.register(modEventBus);
         io.github.reiko45.reikosfarming.bigcat.BigCats.register(modEventBus);
         io.github.reiko45.reikosfarming.plains.Plains.register(modEventBus);
+        io.github.reiko45.reikosfarming.highland.Highlands.register(modEventBus);
+        io.github.reiko45.reikosfarming.steppe.Steppes.register(modEventBus);
         io.github.reiko45.reikosfarming.squirrel.Squirrels.register(modEventBus);
         io.github.reiko45.reikosfarming.den.Dens.register();
         io.github.reiko45.reikosfarming.porcupine.Porcupines.register(modEventBus);

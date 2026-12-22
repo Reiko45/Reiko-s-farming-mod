@@ -531,6 +531,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // threads leave a little silk.
         WetlandCaveData.DROP_THEMSELVES.forEach(home -> dropSelf(home.get()));
         ShowyCleanupData.DROP_THEMSELVES.forEach(home -> dropSelf(home.get()));
+        HighlandSteppeData.DROP_THEMSELVES.forEach(block -> dropSelf(block.get()));
         var glowworms = io.github.reiko45.reikosfarming.cave.CaveAnimals.GLOWWORMS.get();
         add(glowworms, createSilkTouchOrShearsDispatchTable(glowworms, applyExplosionCondition(glowworms,
                 LootItem.lootTableItem(io.github.reiko45.reikosfarming.cave.CaveAnimals.GLOW_SILK.get()))));

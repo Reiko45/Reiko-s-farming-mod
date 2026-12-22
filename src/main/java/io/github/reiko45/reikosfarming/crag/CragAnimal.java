@@ -48,11 +48,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * What bighorn sheep and mountain goats have in common: herds at home on the cliffs. See {@link CragAnimals}.
+ * What bighorn sheep, mountain goats and vicuñas have in common: herds at home in the mountains. See {@link CragAnimals}.
  *
  * <ul>
  *   <li>They spring from ledge to ledge, up to {@value LedgeLeapGoal#HIGHEST} blocks at a bound ({@link LedgeLeapGoal}), and come
- *       down a cliff in drops that would hurt anything else.</li>
+ *       down a cliff in drops that would hurt anything else. (Vicuñas keep their feet on the ground: {@link #leapsLedges()}.)</li>
  *   <li>Wild ones are wary ({@value #SHY_DISTANCE} blocks, crouching half that). When one takes fright they all bolt, and always
  *       for higher ground.</li>
  *   <li>Fed by hand they're won over now and then ({@code mountainTameChance}); only trusting ones breed, and their young are born
@@ -88,7 +88,7 @@ public abstract class CragAnimal extends Animal {
         super(type, level);
     }
 
-    static AttributeSupplier.Builder baseAttributes() {
+    protected static AttributeSupplier.Builder baseAttributes() {
         return Mob.createMobAttributes()
                 .add(Attributes.STEP_HEIGHT, 1.0)
                 .add(Attributes.SAFE_FALL_DISTANCE, 14.0)
@@ -105,6 +105,11 @@ public abstract class CragAnimal extends Animal {
     protected abstract void addOwnGoals(GoalSelector goals);
 
     protected abstract SoundEvent leapSound();
+
+    /** Whether it's one that springs from ledge to ledge. */
+    protected boolean leapsLedges() {
+        return true;
+    }
 
     @Override
     protected final void registerGoals() {

@@ -27,6 +27,8 @@
     "reikosfarming:mule_deer",
     "reikosfarming:pronghorn",
     "reikosfarming:bighorn_sheep",
-    "reikosfarming:mountain_goat"
+    "reikosfarming:mountain_goat",
+    "reikosfarming:vicuna",
+    "reikosfarming:wild_horse"
   ]
 }

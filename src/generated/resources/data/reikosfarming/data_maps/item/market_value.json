@@ -231,8 +231,14 @@
     "reikosfarming:cheese_wheel": {
       "price": 120
     },
+    "reikosfarming:chinchilla_fur": {
+      "price": 25
+    },
     "reikosfarming:conch_shell": {
       "price": 60
+    },
+    "reikosfarming:condor_plume": {
+      "price": 30
     },
     "reikosfarming:cotton_lint": {
       "price": 3
@@ -273,6 +279,9 @@
     "reikosfarming:eucalyptus_sprig": {
       "price": 3
     },
+    "reikosfarming:feather_grass": {
+      "price": 3
+    },
     "reikosfarming:field_cricket": {
       "price": 8
     },
@@ -293,6 +302,9 @@
     },
     "reikosfarming:fresh_roquefort": {
       "price": 110
+    },
+    "reikosfarming:fur_earmuffs": {
+      "price": 120
     },
     "reikosfarming:ginger": {
       "price": 5
@@ -345,6 +357,9 @@
     "reikosfarming:krill": {
       "price": 2
     },
+    "reikosfarming:kumis": {
+      "price": 20
+    },
     "reikosfarming:llama_fiber": {
       "price": 10
     },
@@ -353,6 +368,9 @@
     },
     "reikosfarming:lyre_plume": {
       "price": 14
+    },
+    "reikosfarming:mare_milk": {
+      "price": 12
     },
     "reikosfarming:military_macaw_feather": {
       "price": 14
@@ -521,6 +539,12 @@
     },
     "reikosfarming:turmeric": {
       "price": 5
+    },
+    "reikosfarming:vicuna_fiber": {
+      "price": 60
+    },
+    "reikosfarming:vicuna_yarn": {
+      "price": 35
     },
     "reikosfarming:wasabi": {
       "price": 10

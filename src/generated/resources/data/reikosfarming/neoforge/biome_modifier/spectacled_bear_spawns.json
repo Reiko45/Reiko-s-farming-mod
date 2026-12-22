@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_spectacled_bears",
+  "spawners": {
+    "type": "reikosfarming:spectacled_bear",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 3
+  }
+}
