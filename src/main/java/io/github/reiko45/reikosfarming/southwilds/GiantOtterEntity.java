@@ -365,11 +365,12 @@ public class GiantOtterEntity extends HerdAnimal {
 
     // --- The rest
 
-    /** Everyone in a family has a throat of their own. */
+    /** Everyone in a family has a throat of their own, till there are more of them than kinds of throat. */
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData groupData) {
         SpawnGroupData result = super.finalizeSpawn(level, difficulty, spawnType, groupData);
-        setCoat(COATS.get(random.nextInt(COATS.size())));
+        int before = result instanceof AgeableMobGroupData family ? Math.max(0, family.getGroupSize() - 1) : 0;
+        setCoat(COATS.get((COATS.indexOf(getCoat()) + before) % COATS.size()));
         return result;
     }
 

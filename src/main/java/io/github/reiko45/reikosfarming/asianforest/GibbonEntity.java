@@ -319,6 +319,12 @@ public class GibbonEntity extends PrimateEntity {
         }
     }
 
+    /** It drops from branch to branch, and lands on its feet. */
+    @Override
+    public boolean causeFallDamage(float fallDistance, float multiplier, DamageSource source) {
+        return false;
+    }
+
     // --- Each tick
 
     @Override
