@@ -1,0 +1,192 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#earth",
+          "uv": [
+            2.0,
+            2.2,
+            14.0,
+            13.8
+          ]
+        },
+        "east": {
+          "texture": "#earth",
+          "uv": [
+            2.2,
+            10.0,
+            13.8,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#earth"
+        },
+        "south": {
+          "texture": "#earth"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#earth"
+        }
+      },
+      "from": [
+        2,
+        0,
+        2.2
+      ],
+      "to": [
+        14,
+        6,
+        13.8
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#earth"
+        },
+        "east": {
+          "texture": "#earth"
+        },
+        "north": {
+          "texture": "#earth",
+          "uv": [
+            2.6,
+            0.0,
+            13.2,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#earth"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#earth"
+        }
+      },
+      "from": [
+        2.6,
+        6,
+        3
+      ],
+      "to": [
+        13.2,
+        16,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#earth",
+          "uv": [
+            12.0,
+            4.4,
+            15.0,
+            8.6
+          ]
+        },
+        "east": {
+          "texture": "#earth",
+          "uv": [
+            4.4,
+            7.0,
+            8.6,
+            15.0
+          ]
+        },
+        "north": {
+          "texture": "#earth",
+          "uv": [
+            12.0,
+            7.0,
+            15.0,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#earth"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#earth"
+        }
+      },
+      "from": [
+        12,
+        1,
+        4.4
+      ],
+      "to": [
+        15,
+        9,
+        8.6
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#earth",
+          "uv": [
+            12.6,
+            5.2,
+            14.4,
+            7.6
+          ]
+        },
+        "east": {
+          "texture": "#earth",
+          "uv": [
+            5.2,
+            4.0,
+            7.6,
+            7.0
+          ]
+        },
+        "north": {
+          "texture": "#earth",
+          "uv": [
+            12.6,
+            4.0,
+            14.4,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#earth"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#earth"
+        }
+      },
+      "from": [
+        12.6,
+        9,
+        5.2
+      ],
+      "to": [
+        14.4,
+        12,
+        7.6
+      ]
+    }
+  ],
+  "textures": {
+    "earth": "reikosfarming:block/termite_mound",
+    "particle": "reikosfarming:block/termite_mound",
+    "top": "reikosfarming:block/termite_mound_top"
+  }
+}

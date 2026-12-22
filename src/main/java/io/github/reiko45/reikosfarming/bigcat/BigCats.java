@@ -230,18 +230,24 @@ public final class BigCats {
 
     /** Whether {@code cat} hunts animals like {@code entity}. */
     public static boolean isPrey(BigCatEntity cat, LivingEntity entity) {
-        if (!entity.isAlive() || entity.isInvulnerable() || entity.isPassenger() || isSomebodys(entity)) {
-            return false;
-        }
         EntityType<?> type = entity.getType();
         if (huntLivestock() && type.is(LIVESTOCK_PREY)) {
-            return true;
+            return isUpForGrabs(entity);
         }
-        // Wild ones only: capybaras, peafowl and the like that somebody feeds are farm animals, and so may their young be.
-        if (type.is(AnimalCare.CARED_FOR) && entity instanceof Animal animal && (animal.isBaby() || AnimalCare.isLookedAfter(animal))) {
-            return false;
-        }
-        return type.is(PREY) || cat.huntsLargePrey() && type.is(LARGE_PREY);
+        return (type.is(PREY) || cat.huntsLargePrey() && type.is(LARGE_PREY)) && isWildGame(entity);
+    }
+
+    private static boolean isUpForGrabs(LivingEntity entity) {
+        return entity.isAlive() && !entity.isInvulnerable() && !entity.isPassenger() && !isSomebodys(entity);
+    }
+
+    /**
+     * Whether {@code entity} may be hunted by a wild animal: nobody's, and living wild. Capybaras, peafowl and the like that somebody
+     * feeds are farm animals, and so may their young be.
+     */
+    public static boolean isWildGame(LivingEntity entity) {
+        return isUpForGrabs(entity) && !(entity.getType().is(AnimalCare.CARED_FOR) && entity instanceof Animal animal
+                && (animal.isBaby() || AnimalCare.isLookedAfter(animal)));
     }
 
     // --- Scent Posts

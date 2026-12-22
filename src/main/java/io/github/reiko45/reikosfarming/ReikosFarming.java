@@ -124,6 +124,7 @@ public final class ReikosFarming {
             SoilFertilizerItem.registerDispenserBehavior(io.github.reiko45.reikosfarming.pigeon.Pigeons.PIGEON_GUANO.get());
             SoilFertilizerItem.registerDispenserBehavior(io.github.reiko45.reikosfarming.bat.BatHouses.BAT_GUANO.get());
             SoilFertilizerItem.registerDispenserBehavior(io.github.reiko45.reikosfarming.penguin.Penguins.GUANO.get());
+            SoilFertilizerItem.registerDispenserBehavior(io.github.reiko45.reikosfarming.plains.Plains.TERMITE_SOIL.get());
             VermicompostItem.registerDispenserBehavior(Soils.VERMICOMPOST.get());
             io.github.reiko45.reikosfarming.soil.SoilAmendmentItem.registerDispenserBehavior(
                     io.github.reiko45.reikosfarming.soil.SoilAcidity.GARDEN_LIME.get());

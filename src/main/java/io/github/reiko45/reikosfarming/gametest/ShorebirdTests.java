@@ -79,16 +79,27 @@ public final class ShorebirdTests {
         ShoreYard.land(helper, Blocks.SAND);
         ItemEntity bread = drop(helper, new ItemStack(Items.BREAD, 3), 17.0, 12.0);
         ItemEntity bone = drop(helper, new ItemStack(Items.BONE), 9.0, 12.0);
-        SeagullEntity gull = helper.spawn(Shorebirds.SEAGULL.get(), new BlockPos(6, 2, 12));
-        helper.succeedWhen(() -> {
-            helper.assertTrue(gull.getCarried().is(Items.BREAD), "the gull takes a piece of bread: " + doing(helper, gull));
-            helper.assertTrue(gull.getCarried().getCount() == 1 && bread.getItem().getCount() == 2, "just the one");
-            helper.assertTrue(gull.isFlying(), "and is off with it");
-            helper.assertTrue(bone.isAlive(), "it has no use for a bone");
-            gull.discard();
-            ShoreYard.setTime(level, before);
-            ShoreYard.cleanUp(helper);
-        });
+        SeagullEntity[] flock = new SeagullEntity[1];
+        helper.startSequence()
+                .thenIdle(45) // gulls leave food alone till it has lain there for two seconds
+                .thenExecute(() -> {
+                    // It looks for food on its very first tick: given time, it might go up soaring, and come down out of sight of the bread.
+                    flock[0] = helper.spawn(Shorebirds.SEAGULL.get(), new BlockPos(6, 2, 12));
+                    flock[0].tickCount = 19 - flock[0].getId() % 20;
+                })
+                .thenWaitUntil(() -> {
+                    SeagullEntity gull = flock[0];
+                    helper.assertTrue(gull.getCarried().is(Items.BREAD), "the gull takes a piece of bread: " + doing(helper, gull));
+                    helper.assertTrue(gull.getCarried().getCount() == 1 && bread.getItem().getCount() == 2, "just the one");
+                    helper.assertTrue(gull.isFlying(), "and is off with it");
+                    helper.assertTrue(bone.isAlive(), "it has no use for a bone");
+                })
+                .thenExecute(() -> {
+                    flock[0].discard();
+                    ShoreYard.setTime(level, before);
+                    ShoreYard.cleanUp(helper);
+                })
+                .thenSucceed();
     }
 
     @GameTest(template = YARD, batch = AT_ONCE, skyAccess = true)
