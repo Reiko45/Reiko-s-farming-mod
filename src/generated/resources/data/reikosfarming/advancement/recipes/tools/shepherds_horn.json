@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bighorn_horn": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:bighorn_horn"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:shepherds_horn"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bighorn_horn"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:shepherds_horn"
+    ]
+  }
+}

@@ -1228,6 +1228,15 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.bear.Bears.SPAWN_EGGS);
         var boarGoods = io.github.reiko45.reikosfarming.boar.WildBoars.GOODS;
         items.addAll(items.indexOf(boarGoods.get(boarGoods.size() - 1)) + 1, io.github.reiko45.reikosfarming.bear.Bears.GOODS);
+        // The mountain animals' spawn eggs right after the bobcat's, and the desert animals' after them; the Marmot and Meerkat
+        // Burrows, the Shepherd's Horn, the Snake Rattle and the rest right after the bears' things.
+        var predatorEggs = io.github.reiko45.reikosfarming.predator.Predators.SPAWN_EGGS;
+        var highAndDryEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.crag.CragAnimals.SPAWN_EGGS);
+        highAndDryEggs.addAll(io.github.reiko45.reikosfarming.desert.DesertAnimals.SPAWN_EGGS);
+        items.addAll(items.indexOf(predatorEggs.get(predatorEggs.size() - 1)) + 1, highAndDryEggs);
+        var highAndDryGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.crag.CragAnimals.ITEMS);
+        highAndDryGoods.addAll(io.github.reiko45.reikosfarming.desert.DesertAnimals.ITEMS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.bear.Bears.DEN_ITEM) + 1, highAndDryGoods);
         // Big Cat Dung and the Scent Post right after the bears'.
         var bearGoods = io.github.reiko45.reikosfarming.bear.Bears.GOODS;
         items.addAll(items.indexOf(bearGoods.get(bearGoods.size() - 1)) + 1,
@@ -1558,6 +1567,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.critter.NightCritters.register(modEventBus);
         io.github.reiko45.reikosfarming.bear.Bears.register(modEventBus);
         io.github.reiko45.reikosfarming.predator.Predators.register(modEventBus);
+        io.github.reiko45.reikosfarming.crag.CragAnimals.register(modEventBus);
+        io.github.reiko45.reikosfarming.desert.DesertAnimals.register(modEventBus);
         io.github.reiko45.reikosfarming.savanna.Savanna.register(modEventBus);
         io.github.reiko45.reikosfarming.bigcat.BigCats.register(modEventBus);
         io.github.reiko45.reikosfarming.squirrel.Squirrels.register(modEventBus);

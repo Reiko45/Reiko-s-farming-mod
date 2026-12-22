@@ -25,6 +25,8 @@
     "reikosfarming:capybara",
     "reikosfarming:pony",
     "reikosfarming:mule_deer",
-    "reikosfarming:pronghorn"
+    "reikosfarming:pronghorn",
+    "reikosfarming:bighorn_sheep",
+    "reikosfarming:mountain_goat"
   ]
 }

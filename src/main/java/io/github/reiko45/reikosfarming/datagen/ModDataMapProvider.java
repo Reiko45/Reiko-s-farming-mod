@@ -376,6 +376,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         // And the fruit a toucan swallows whole, into its own.
         JungleHunterData.dataMaps(builder(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPROUTS_INTO));
         PricklyBurrowerReptileData.dataMaps(compostables);
+        MountainDesertData.dataMaps(compostables);
         SafariData.dataMaps(compostables);
         peppersAndFlowers(compostables);
         marketValues();
@@ -500,6 +501,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         CuringData.marketValues(item);
         // Sheep's milk cheeses: Pecorino Wheels, Fresh Feta and Roquefort.
         ZebuSheepData.marketValues(item);
+        // From the mountains and the desert: wool, horns, venom and rattles.
+        MountainDesertData.marketValues(item);
         // A Bucket of Koi: a common koi; rarer ones fetch more.
         WarmFishKoiData.marketValues(item);
         // Thread, cloth and what's made from it.

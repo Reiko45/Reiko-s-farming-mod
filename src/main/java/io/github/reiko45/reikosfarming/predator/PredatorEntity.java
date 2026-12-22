@@ -224,7 +224,7 @@ public abstract class PredatorEntity extends NightCritter {
     public LivingEntity findPrey() {
         int radius = Predators.huntRadius();
         List<LivingEntity> near = level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(radius, 6.0, radius),
-                entity -> entity != this && Predators.isPrey(entity) && distanceToSqr(entity) <= (double) radius * radius);
+                entity -> entity != this && isPrey(entity) && distanceToSqr(entity) <= (double) radius * radius);
         near.sort(Comparator.comparingDouble(this::distanceToSqr));
         for (LivingEntity prey : near.subList(0, Math.min(5, near.size()))) {
             if (canWalkTo(prey) || canGetTo(prey)) {
@@ -232,6 +232,16 @@ public abstract class PredatorEntity extends NightCritter {
             }
         }
         return null;
+    }
+
+    /** Whether it would hunt {@code entity}: by default what coyotes and bobcats do. */
+    public boolean isPrey(LivingEntity entity) {
+        return Predators.isPrey(entity);
+    }
+
+    /** Creeping up on {@code prey}, it springs on it from where it is, if it's a kind that does and it can. Returns whether it did. */
+    protected boolean pounce(LivingEntity prey) {
+        return false;
     }
 
     /** Whether there's a way on foot all the way to {@code prey}. */
@@ -331,7 +341,7 @@ public abstract class PredatorEntity extends NightCritter {
         @Override
         public boolean canContinueToUse() {
             double far = Predators.huntRadius() * 1.5;
-            return isBusy() || prey != null && hunts() && Predators.isPrey(prey) && ticks < GIVE_UP_TIME && lost < 6
+            return isBusy() || prey != null && hunts() && isPrey(prey) && ticks < GIVE_UP_TIME && lost < 6
                     && distanceToSqr(prey) <= far * far;
         }
 
@@ -362,6 +372,12 @@ public abstract class PredatorEntity extends NightCritter {
                 rushing = true;
                 setStalking(false);
                 ticks = Math.max(ticks, GIVE_UP_TIME - 300);
+            }
+            if (!rushing && pounce(prey)) {
+                rushing = true;
+                setStalking(false);
+                ticks = Math.max(ticks, GIVE_UP_TIME - 300);
+                return;
             }
             if (biteIn > 0) {
                 biteIn--;

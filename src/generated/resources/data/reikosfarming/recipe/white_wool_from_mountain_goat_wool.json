@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "wool",
+  "ingredients": [
+    {
+      "item": "reikosfarming:mountain_goat_wool"
+    },
+    {
+      "item": "reikosfarming:mountain_goat_wool"
+    },
+    {
+      "item": "reikosfarming:mountain_goat_wool"
+    },
+    {
+      "item": "reikosfarming:mountain_goat_wool"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:white_wool"
+  }
+}

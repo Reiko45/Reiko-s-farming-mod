@@ -44,6 +44,12 @@
       }
     },
     {
+      "model": "reikosfarming:item/knit_cap_mountain_goat",
+      "predicate": {
+        "reikosfarming:yarn": 0.96875
+      }
+    },
+    {
       "model": "reikosfarming:item/knit_cap_silk",
       "predicate": {
         "reikosfarming:yarn": 1.0

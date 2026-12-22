@@ -126,6 +126,9 @@
     "reikosfarming:ambergris": {
       "price": 600
     },
+    "reikosfarming:antivenom": {
+      "price": 45
+    },
     "reikosfarming:bat_guano": {
       "price": 4
     },
@@ -152,6 +155,9 @@
     },
     "reikosfarming:big_cat_dung": {
       "price": 8
+    },
+    "reikosfarming:bighorn_horn": {
+      "price": 20
     },
     "reikosfarming:bird_seed": {
       "price": 2
@@ -276,6 +282,9 @@
     "reikosfarming:mohair": {
       "price": 13
     },
+    "reikosfarming:mountain_goat_wool": {
+      "price": 16
+    },
     "reikosfarming:mussel": {
       "price": 4
     },
@@ -363,11 +372,20 @@
     "reikosfarming:shed_antler": {
       "price": 25
     },
+    "reikosfarming:shepherds_horn": {
+      "price": 45
+    },
     "reikosfarming:silk_cloth": {
       "price": 60
     },
     "reikosfarming:silk_thread": {
       "price": 15
+    },
+    "reikosfarming:snake_rattle": {
+      "price": 12
+    },
+    "reikosfarming:snake_venom": {
+      "price": 25
     },
     "reikosfarming:suet_cake": {
       "price": 4

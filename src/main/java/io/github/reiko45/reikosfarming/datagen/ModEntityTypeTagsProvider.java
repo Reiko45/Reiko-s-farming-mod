@@ -103,6 +103,7 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         SquirrelBeaverOtterData.entities(this::tag);
         PricklyBurrowerReptileData.entities(this::tag);
         ShorelineData.entities(this::tag);
+        MountainDesertData.entities(this::tag);
         SeaLifeData.entities(this::tag);
         WildBirdData.entities(this::tag);
         JungleHunterData.entities(this::tag);

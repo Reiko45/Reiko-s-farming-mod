@@ -1621,6 +1621,221 @@
       "reikosfarming:entity/bobcat/death"
     ]
   },
+  "entity.bighorn_sheep.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.bighorn_sheep.ambient",
+    "sounds": [
+      "reikosfarming:entity/bighorn_sheep/ambient1",
+      "reikosfarming:entity/bighorn_sheep/ambient2",
+      "reikosfarming:entity/bighorn_sheep/ambient3"
+    ]
+  },
+  "entity.bighorn_sheep.snort": {
+    "subtitle": "subtitles.reikosfarming.entity.bighorn_sheep.snort",
+    "sounds": [
+      "reikosfarming:entity/bighorn_sheep/snort1",
+      "reikosfarming:entity/bighorn_sheep/snort2"
+    ]
+  },
+  "entity.bighorn_sheep.clash": {
+    "subtitle": "subtitles.reikosfarming.entity.bighorn_sheep.clash",
+    "sounds": [
+      "reikosfarming:entity/bighorn_sheep/clash1",
+      "reikosfarming:entity/bighorn_sheep/clash2",
+      "reikosfarming:entity/bighorn_sheep/clash3"
+    ]
+  },
+  "entity.bighorn_sheep.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.bighorn_sheep.hurt",
+    "sounds": [
+      "reikosfarming:entity/bighorn_sheep/hurt1",
+      "reikosfarming:entity/bighorn_sheep/hurt2"
+    ]
+  },
+  "entity.bighorn_sheep.death": {
+    "subtitle": "subtitles.reikosfarming.entity.bighorn_sheep.death",
+    "sounds": [
+      "reikosfarming:entity/bighorn_sheep/death"
+    ]
+  },
+  "entity.mountain_goat.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.mountain_goat.ambient",
+    "sounds": [
+      "reikosfarming:entity/mountain_goat/ambient1",
+      "reikosfarming:entity/mountain_goat/ambient2",
+      "reikosfarming:entity/mountain_goat/ambient3"
+    ]
+  },
+  "entity.mountain_goat.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.mountain_goat.hurt",
+    "sounds": [
+      "reikosfarming:entity/mountain_goat/hurt1",
+      "reikosfarming:entity/mountain_goat/hurt2"
+    ]
+  },
+  "entity.mountain_goat.death": {
+    "subtitle": "subtitles.reikosfarming.entity.mountain_goat.death",
+    "sounds": [
+      "reikosfarming:entity/mountain_goat/death"
+    ]
+  },
+  "entity.marmot.whistle": {
+    "subtitle": "subtitles.reikosfarming.entity.marmot.whistle",
+    "sounds": [
+      "reikosfarming:entity/marmot/whistle1",
+      "reikosfarming:entity/marmot/whistle2",
+      "reikosfarming:entity/marmot/whistle3"
+    ]
+  },
+  "entity.marmot.chatter": {
+    "subtitle": "subtitles.reikosfarming.entity.marmot.chatter",
+    "sounds": [
+      "reikosfarming:entity/marmot/chatter1",
+      "reikosfarming:entity/marmot/chatter2",
+      "reikosfarming:entity/marmot/chatter3"
+    ]
+  },
+  "entity.marmot.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.marmot.hurt",
+    "sounds": [
+      "reikosfarming:entity/marmot/hurt1",
+      "reikosfarming:entity/marmot/hurt2"
+    ]
+  },
+  "entity.marmot.death": {
+    "subtitle": "subtitles.reikosfarming.entity.marmot.death",
+    "sounds": [
+      "reikosfarming:entity/marmot/death"
+    ]
+  },
+  "entity.snow_leopard.chuff": {
+    "subtitle": "subtitles.reikosfarming.entity.snow_leopard.chuff",
+    "sounds": [
+      "reikosfarming:entity/snow_leopard/chuff1",
+      "reikosfarming:entity/snow_leopard/chuff2",
+      "reikosfarming:entity/snow_leopard/chuff3"
+    ]
+  },
+  "entity.snow_leopard.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.snow_leopard.hurt",
+    "sounds": [
+      "reikosfarming:entity/snow_leopard/hurt1",
+      "reikosfarming:entity/snow_leopard/hurt2"
+    ]
+  },
+  "entity.snow_leopard.death": {
+    "subtitle": "subtitles.reikosfarming.entity.snow_leopard.death",
+    "sounds": [
+      "reikosfarming:entity/snow_leopard/death"
+    ]
+  },
+  "item.shepherds_horn.call": {
+    "subtitle": "subtitles.reikosfarming.item.shepherds_horn.call",
+    "sounds": [
+      "reikosfarming:item/shepherds_horn/call"
+    ]
+  },
+  "entity.meerkat.chirp": {
+    "subtitle": "subtitles.reikosfarming.entity.meerkat.chirp",
+    "sounds": [
+      "reikosfarming:entity/meerkat/chirp1",
+      "reikosfarming:entity/meerkat/chirp2",
+      "reikosfarming:entity/meerkat/chirp3"
+    ]
+  },
+  "entity.meerkat.bark": {
+    "subtitle": "subtitles.reikosfarming.entity.meerkat.bark",
+    "sounds": [
+      "reikosfarming:entity/meerkat/bark1",
+      "reikosfarming:entity/meerkat/bark2"
+    ]
+  },
+  "entity.meerkat.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.meerkat.hurt",
+    "sounds": [
+      "reikosfarming:entity/meerkat/hurt1",
+      "reikosfarming:entity/meerkat/hurt2"
+    ]
+  },
+  "entity.meerkat.death": {
+    "subtitle": "subtitles.reikosfarming.entity.meerkat.death",
+    "sounds": [
+      "reikosfarming:entity/meerkat/death"
+    ]
+  },
+  "entity.meerkat.dig": {
+    "subtitle": "subtitles.reikosfarming.entity.meerkat.dig",
+    "sounds": [
+      "reikosfarming:entity/meerkat/dig1",
+      "reikosfarming:entity/meerkat/dig2",
+      "reikosfarming:entity/meerkat/dig3"
+    ]
+  },
+  "entity.roadrunner.coo": {
+    "subtitle": "subtitles.reikosfarming.entity.roadrunner.coo",
+    "sounds": [
+      "reikosfarming:entity/roadrunner/coo1",
+      "reikosfarming:entity/roadrunner/coo2",
+      "reikosfarming:entity/roadrunner/coo3"
+    ]
+  },
+  "entity.roadrunner.clack": {
+    "subtitle": "subtitles.reikosfarming.entity.roadrunner.clack",
+    "sounds": [
+      "reikosfarming:entity/roadrunner/clack1",
+      "reikosfarming:entity/roadrunner/clack2",
+      "reikosfarming:entity/roadrunner/clack3"
+    ]
+  },
+  "entity.roadrunner.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.roadrunner.hurt",
+    "sounds": [
+      "reikosfarming:entity/roadrunner/hurt1",
+      "reikosfarming:entity/roadrunner/hurt2"
+    ]
+  },
+  "entity.tortoise.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.tortoise.ambient",
+    "sounds": [
+      "reikosfarming:entity/tortoise/ambient1",
+      "reikosfarming:entity/tortoise/ambient2"
+    ]
+  },
+  "entity.tortoise.tuck": {
+    "subtitle": "subtitles.reikosfarming.entity.tortoise.tuck",
+    "sounds": [
+      "reikosfarming:entity/tortoise/tuck1",
+      "reikosfarming:entity/tortoise/tuck2"
+    ]
+  },
+  "entity.tortoise.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.tortoise.hurt",
+    "sounds": [
+      "reikosfarming:entity/tortoise/hurt1",
+      "reikosfarming:entity/tortoise/hurt2"
+    ]
+  },
+  "entity.rattlesnake.rattle": {
+    "subtitle": "subtitles.reikosfarming.entity.rattlesnake.rattle",
+    "sounds": [
+      "reikosfarming:entity/rattlesnake/rattle1",
+      "reikosfarming:entity/rattlesnake/rattle2",
+      "reikosfarming:entity/rattlesnake/rattle3"
+    ]
+  },
+  "entity.rattlesnake.strike": {
+    "subtitle": "subtitles.reikosfarming.entity.rattlesnake.strike",
+    "sounds": [
+      "reikosfarming:entity/rattlesnake/strike1",
+      "reikosfarming:entity/rattlesnake/strike2"
+    ]
+  },
+  "entity.rattlesnake.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.rattlesnake.hurt",
+    "sounds": [
+      "reikosfarming:entity/rattlesnake/hurt1",
+      "reikosfarming:entity/rattlesnake/hurt2"
+    ]
+  },
   "entity.whale.song": {
     "subtitle": "subtitles.reikosfarming.entity.whale.song",
     "sounds": [

@@ -202,6 +202,8 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.SquirrelBeaverOtterClient.register(modEventBus);
         // Porcupines with their quills up, chipmunks with their cheeks full, prairie dogs standing sentry, lizards and coiled snakes.
         io.github.reiko45.reikosfarming.client.PricklyBurrowerReptileClient.register(modEventBus);
+        // Bighorn rams rearing up to clash, marmots and meerkats bolt upright, roadrunners flat out, and rattlesnakes coiled to strike.
+        io.github.reiko45.reikosfarming.client.HighAndDryRenderer.register(modEventBus);
         // Herons wading, striking and flapping off, kingfishers diving, seals basking, and penguins waddling and tobogganing.
         io.github.reiko45.reikosfarming.client.ShorelineClient.register(modEventBus);
         // Whales, sharks, manta rays, seahorses, seagulls, pelicans, puffins and flamingos.

@@ -11,7 +11,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The nine yarns a Spinning Wheel spins, and what each brings to the clothes knitted from it.
+ * The ten yarns a Spinning Wheel spins, and what each brings to the clothes knitted from it.
  *
  * <ul>
  *   <li>Wool yarn, from wool in any of its sixteen colours (and rabbit fur): the everyday yarn.</li>
@@ -27,6 +27,8 @@ import net.minecraft.world.item.ItemStack;
  *       black, and two greys): fine and soft, one more warmth for every piece, and alpaca clothes last twice as long.</li>
  *   <li>Qiviut yarn, from a musk ox's Qiviut, a soft greyish brown: the finest and warmest yarn there is, three more warmth
  *       for every piece.</li>
+ *   <li>Mountain Goat yarn, from the wool a mountain goat rubs off, snowy white: as warm as yak yarn, and clothes for the
+ *       mountains, which last three times as long.</li>
  * </ul>
  */
 public enum YarnKind implements StringRepresentable {
@@ -38,7 +40,8 @@ public enum YarnKind implements StringRepresentable {
     CAMEL(5, "camel", 0xC9A578, 1, 2),
     MOHAIR(6, "mohair", 0xF4F0E6, 1, 2),
     ALPACA(7, "alpaca", 0xF2EEE4, 1, 2),
-    QIVIUT(8, "qiviut", io.github.reiko45.reikosfarming.muskox.MuskOxen.NATURAL_QIVIUT_COLOR, 3, 1);
+    QIVIUT(8, "qiviut", io.github.reiko45.reikosfarming.muskox.MuskOxen.NATURAL_QIVIUT_COLOR, 3, 1),
+    MOUNTAIN_GOAT(9, "mountain_goat", 0xF7F4EC, 2, 3);
 
     public static final Codec<YarnKind> CODEC = StringRepresentable.fromEnum(YarnKind::values);
     public static final StreamCodec<ByteBuf, YarnKind> STREAM_CODEC =
@@ -69,7 +72,7 @@ public enum YarnKind implements StringRepresentable {
 
     /**
      * The yarn's colour before it's dyed: white wool, creamy llama, ivory silk, oatmeal yak, dark brown bison, tawny camel, white
-     * mohair, greyish brown qiviut, white alpaca (alpaca yarn in another natural shade carries it: see {@link SpinningWheelBlockEntity#colorOf}).
+     * mohair, greyish brown qiviut, snowy mountain goat, white alpaca (alpaca yarn in another natural shade carries it: see {@link SpinningWheelBlockEntity#colorOf}).
      */
     public int naturalColor() {
         return naturalColor;
@@ -85,7 +88,7 @@ public enum YarnKind implements StringRepresentable {
         return durabilityMultiplier;
     }
 
-    /** "Wool", "Llama", "Silk", "Yak", "Bison", "Camel", "Mohair", "Alpaca" or "Qiviut", to put in front of a knitted piece's name. */
+    /** "Wool", "Llama", "Silk", "Yak", "Bison", "Camel", "Mohair", "Alpaca", "Qiviut" or "Mountain Goat", to put in front of a knitted piece's name. */
     public Component displayName() {
         return Component.translatable("yarn.reikosfarming." + name);
     }
@@ -111,6 +114,8 @@ public enum YarnKind implements StringRepresentable {
             return ALPACA;
         } else if (stack.is(Knitting.QIVIUT_YARN.get())) {
             return QIVIUT;
+        } else if (stack.is(Knitting.MOUNTAIN_GOAT_YARN.get())) {
+            return MOUNTAIN_GOAT;
         }
         return null;
     }

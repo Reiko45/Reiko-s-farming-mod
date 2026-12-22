@@ -306,6 +306,20 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                                 .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         add(io.github.reiko45.reikosfarming.beaver.Beavers.ENTITY.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.otter.Otters.ENTITY.get(), LootTable.lootTable());
+        // A bighorn or a mountain goat gives leather and a little mutton, like a sheep; a rattlesnake, now and then, its rattle. The
+        // other animals of the mountains and the desert drop nothing: a snow leopard's no game.
+        for (var type : java.util.List.of(io.github.reiko45.reikosfarming.crag.CragAnimals.BIGHORN, io.github.reiko45.reikosfarming.crag.CragAnimals.MOUNTAIN_GOAT)) {
+            add(type.get(), hideAndMutton());
+        }
+        for (var type : java.util.List.of(io.github.reiko45.reikosfarming.crag.CragAnimals.MARMOT, io.github.reiko45.reikosfarming.crag.CragAnimals.SNOW_LEOPARD,
+                io.github.reiko45.reikosfarming.desert.DesertAnimals.MEERKAT, io.github.reiko45.reikosfarming.desert.DesertAnimals.ROADRUNNER,
+                io.github.reiko45.reikosfarming.desert.DesertAnimals.TORTOISE)) {
+            add(type.get(), LootTable.lootTable());
+        }
+        add(io.github.reiko45.reikosfarming.desert.DesertAnimals.RATTLESNAKE.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .when(LootItemRandomChanceCondition.randomChance(0.5F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.desert.DesertAnimals.SNAKE_RATTLE.get()))));
         // Nor do herons, kingfishers, seals and penguins (they drop the fish they're carrying).
         add(io.github.reiko45.reikosfarming.heron.Herons.ENTITY.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.kingfisher.Kingfishers.ENTITY.get(), LootTable.lootTable());
@@ -435,6 +449,20 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                                 .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))));
     }
 
+    /** Up to two leather, and one or two mutton (cooked, if it died on fire), and more of each with Looting. */
+    private LootTable.Builder hideAndMutton() {
+        return LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.LEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.MUTTON)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))));
+    }
+
     /** Leather and beef in the given ranges, the beef cooked if it died on fire, and more of each with Looting. */
     private LootTable.Builder hideAndBeef(float minLeather, float maxLeather, float minBeef, float maxBeef) {
         return LootTable.lootTable()
@@ -500,6 +528,10 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.reptile.Reptiles.GARDEN_SNAKE.get(),
                 io.github.reiko45.reikosfarming.heron.Herons.ENTITY.get(), io.github.reiko45.reikosfarming.kingfisher.Kingfishers.ENTITY.get(),
                 io.github.reiko45.reikosfarming.seal.Seals.ENTITY.get(), io.github.reiko45.reikosfarming.penguin.Penguins.ENTITY.get(),
+                io.github.reiko45.reikosfarming.crag.CragAnimals.BIGHORN.get(), io.github.reiko45.reikosfarming.crag.CragAnimals.MOUNTAIN_GOAT.get(),
+                io.github.reiko45.reikosfarming.crag.CragAnimals.MARMOT.get(), io.github.reiko45.reikosfarming.crag.CragAnimals.SNOW_LEOPARD.get(),
+                io.github.reiko45.reikosfarming.desert.DesertAnimals.MEERKAT.get(), io.github.reiko45.reikosfarming.desert.DesertAnimals.ROADRUNNER.get(),
+                io.github.reiko45.reikosfarming.desert.DesertAnimals.TORTOISE.get(), io.github.reiko45.reikosfarming.desert.DesertAnimals.RATTLESNAKE.get(),
                 io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.CATFISH.get(), io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.TILAPIA.get(),
                 io.github.reiko45.reikosfarming.koi.KoiPonds.KOI.get(),
                 io.github.reiko45.reikosfarming.songbird.Songbirds.ROBIN.get(), io.github.reiko45.reikosfarming.songbird.Songbirds.CARDINAL.get(),

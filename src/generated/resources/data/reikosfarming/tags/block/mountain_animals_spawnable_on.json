@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#minecraft:goats_spawnable_on",
+    "#minecraft:base_stone_overworld",
+    "#minecraft:terracotta",
+    "minecraft:coarse_dirt",
+    "minecraft:podzol",
+    "minecraft:calcite"
+  ]
+}
