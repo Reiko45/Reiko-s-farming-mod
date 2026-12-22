@@ -445,6 +445,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         HighlandSteppeData.items(this::tag);
         WorkingWildDogData.items(this::tag);
         DuneCatData.items(this::tag);
+        PetData.items(this::tag);
         HerdData.items(this::tag);
         VetData.items(this::tag);
         WarmFishKoiData.items(this::tag);

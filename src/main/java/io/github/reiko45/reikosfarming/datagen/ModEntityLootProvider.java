@@ -295,6 +295,7 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         }
         // Of the small wild cats and the animals of the dunes only the oryx is game; a sidewinder may leave its rattle.
         DuneCatData.EMPTY_HANDED.forEach(type -> add(type.get(), LootTable.lootTable()));
+        PetData.animals().forEach(type -> add(type, LootTable.lootTable()));
         add(io.github.reiko45.reikosfarming.dune.Dunes.ORYX.get(), hideAndVenison(2.0F, 1.0F, 3.0F));
         add(io.github.reiko45.reikosfarming.dune.Dunes.SIDEWINDER.get(), LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
@@ -645,7 +646,7 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
 
     @Override
     protected Stream<EntityType<?>> getKnownEntityTypes() {
-        return Stream.concat(Stream.of(SeaLifeData.types(), ArcticReefData.types(), RiverDeepData.types(), KelpReefData.types(), CreepyCrawlyData.types(), PlainsData.animals(), HighlandSteppeData.animals(), ForestWildsData.animals(), DuneCatData.animals(), WorkingWildDogData.animals(), RainforestData.animals().stream(), NightForestData.animals().stream(), WetlandCaveData.types(), ShowyCleanupData.types(), WoodPetData.types()).flatMap(types -> types), Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
+        return Stream.concat(Stream.of(SeaLifeData.types(), ArcticReefData.types(), RiverDeepData.types(), KelpReefData.types(), CreepyCrawlyData.types(), PlainsData.animals(), HighlandSteppeData.animals(), ForestWildsData.animals(), DuneCatData.animals(), PetData.animals(), WorkingWildDogData.animals(), RainforestData.animals().stream(), NightForestData.animals().stream(), WetlandCaveData.types(), ShowyCleanupData.types(), WoodPetData.types()).flatMap(types -> types), Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
                 Ducks.ENTITY.get(), Turkeys.ENTITY.get(), Mice.ENTITY.get(),
                 io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get(), io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get(),
                 FishFarming.CARP.get(), FishFarming.TROUT.get(), io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.ENTITY.get(),

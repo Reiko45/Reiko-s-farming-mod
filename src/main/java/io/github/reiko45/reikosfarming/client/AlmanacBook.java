@@ -482,6 +482,18 @@ public final class AlmanacBook {
         // The working dogs after them, each with a job of its own.
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.herding_dogs")) + 1, List.of(Component.translatable(KEY + "tools.great_pyrenees"),
                 Component.translatable(KEY + "tools.jack_russells"), Component.translatable(KEY + "tools.bloodhounds")));
+        // The pet breeds after them: dogs after the working dogs, cats after the barn cats.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.bloodhounds")) + 1,
+                List.of(Component.translatable(KEY + "tools.pet_dogs"), Component.translatable(KEY + "tools.huskies"),
+                        Component.translatable(KEY + "tools.dalmatians"), Component.translatable(KEY + "tools.golden_retrievers"),
+                        Component.translatable(KEY + "tools.german_shepherds"), Component.translatable(KEY + "tools.dachshunds"),
+                        Component.translatable(KEY + "tools.poodles"), Component.translatable(KEY + "tools.pugs"),
+                        Component.translatable(KEY + "tools.saint_bernards")));
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.barn_cats")) + 1,
+                List.of(Component.translatable(KEY + "tools.pet_cats"), Component.translatable(KEY + "tools.maine_coons"),
+                        Component.translatable(KEY + "tools.siamese"), Component.translatable(KEY + "tools.persians"),
+                        Component.translatable(KEY + "tools.sphynxes"), Component.translatable(KEY + "tools.bengals"),
+                        Component.translatable(KEY + "tools.scottish_folds")));
         // Bat houses right after barn owls, the other night hunters on the farm; barn swallows right after them, their daytime
         // counterparts.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.barn_owls")) + 1, Component.translatable(KEY + "tools.bat_houses"));

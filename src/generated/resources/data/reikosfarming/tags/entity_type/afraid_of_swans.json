@@ -3,6 +3,12 @@
     "minecraft:fox",
     "minecraft:wolf",
     "minecraft:ocelot",
-    "minecraft:cat"
+    "minecraft:cat",
+    "reikosfarming:maine_coon",
+    "reikosfarming:siamese",
+    "reikosfarming:persian",
+    "reikosfarming:sphynx",
+    "reikosfarming:bengal",
+    "reikosfarming:scottish_fold"
   ]
 }

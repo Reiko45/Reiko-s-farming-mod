@@ -281,6 +281,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         HighlandSteppeData.recipes(output);
         WorkingWildDogData.recipes(output);
         DuneCatData.recipes(output);
+        PetData.recipes(output);
         HerdData.recipes(output);
         AugerConveyorData.recipes(output);
         BaleWrappingData.recipes(output);
@@ -1133,6 +1134,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         knit(output, Knitting.SCARF.get(), "YYY", " N ");
         knit(output, Knitting.SWEATER.get(), "YNY", "YYY", "YYY");
         knit(output, Knitting.SOCKS.get(), "YNY", "Y Y");
+        knit(output, io.github.reiko45.reikosfarming.petcat.PetCats.CAT_SWEATER.get(), "YNY", "YYY");
     }
 
     private static void spin(RecipeOutput output, String name, Ingredient fiber, int count, int spins, Item yarn, int made) {

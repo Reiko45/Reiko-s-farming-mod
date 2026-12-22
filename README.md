@@ -115,6 +115,12 @@ src/main/java/io/github/reiko45/reikosfarming/
                               (GreatPyreneesEntity.java, SeeOffGoal.java), Jack Russells (JackRussellEntity.java) and
                               Bloodhounds (BloodhoundEntity.java) with their scents (Scent.java, ScentOf.java,
                               ScentRagItem.java), and the Dog Whistle (DogWhistleItem.java; client/DogsClient.java)
+  petdog/                     the pet breeds of dog (PetDogs.java, PetDogEntity.java and one class each), the Dog Sled
+                              (DogSledEntity.java) and the Ball (BallEntity.java, FetchBallGoal.java)
+  petcat/                     the pet breeds of cat (PetCats.java, PetCatEntity.java and one class each), the Cat Sweater, and
+                              where pet breeds come from (PetBreeding.java)
+                              (client/PetsClient.java has the renderers of both)
+  sled/                       what the Dog Sled and the Reindeer Sled share (TeamSledEntity.java, TeamSledItem.java)
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
   livestock/                  the livestock barn: the Feeding Trough and the stackable Silo
@@ -3039,6 +3045,65 @@ Three more dogs with jobs of their own. Bones, right-clicks, leads, collars and 
   - At work it noses out raiders (`reikosfarming:bloodhound_routs`), even asleep, and sends them packing.
 - **Dog Whistle** (two iron nuggets and a string): all your dogs and tame wolves within `dogWhistleRange` (64) blocks come to you.
   Sneak as you blow and they stay where they are.
+
+### Pet dogs, the Dog Sled and the Ball
+
+Eight breeds of dog that don't live in the wild, so they take no room from the wild animals:
+
+- **A puppy of two tame wolves** is one of them `petBreedChance` (25%) of the time, by the coat of one of its parents: snowy wolves
+  have Huskies, spotted ones Dalmatians, chestnut ones Golden Retrievers, woods ones German Shepherds, rusty ones Dachshunds, black
+  ones Poodles, striped ones Pugs, pale ones Saint Bernards and Golden Retrievers, ashen ones Huskies and Saint Bernards. One in four
+  is a surprise. Two of a breed have more of the same, and any two dogs can breed: a puppy takes after one parent.
+- **Wandering traders** sometimes sell a puppy in a Wicker Carrier, for 12 emeralds (`tradersSellPets`). Let out, it's yours.
+
+Bones, right-clicks, leads, collars and puppies work as with the [Farm Dog](#farm-dog). Each breed has work of its own:
+
+- **Husky** (grey, black or red and white): pulls the Dog Sled, never freezes, and walks on powder snow. At work it digs the snow away
+  within `huskyDigRadius` (7) blocks of its spot. On clear nights huskies howl together.
+- **Dalmatian** (black or liver spots): puppies are white, and the spots come in as they grow. Beside your horse, it makes the horse
+  `dalmatianHorseBoost` (15%) faster. At work it stamps out fires within `dalmatianFireRadius` (16) blocks, and whoever's burning.
+- **Golden Retriever** (golden, cream, dark golden): at work within 4 blocks of a chest or any store with nine slots or more, it picks up
+  what lies about within `retrieverRadius` (12) blocks, carries it in its mouth and puts it in.
+- **German Shepherd** (black and tan, sable, black): goes for whatever attacks you. At work it goes for monsters within `guardDogRadius`
+  (16) blocks. It barks at creepers, and they keep away from it.
+- **Dachshund** (red, black and tan, liver and tan): at work it bolts badgers from their setts for good, and cleans silverfish out of
+  infested stone, within `dachshundRadius` (16) blocks.
+- **Poodle** (white, black, apricot): shears give it a show clip and then a sporting clip, with wool each time. The curls grow back in
+  `poodleCurlTime` (24000 ticks). At work it dances, and farm animals within 10 blocks cheer up.
+- **Pug** (fawn, black, silver): each villager that meets it thinks better of you once a day (`pugCharm`, 5), so prices drop. At work it
+  makes the rounds of a village. It naps, and snores.
+- **Saint Bernard** (red and white, mahogany): wears a barrel under its chin (shears take it off). Fill that with a spirit, a liqueur or a
+  hot drink (`reikosfarming:rescue_keg_drinks`): 3 swigs a drink, up to 9. Badly hurt or freezing players get a swig, which mends and
+  warms them: you while it follows you, or anyone within `rescueDogRadius` (20) blocks of its spot at work.
+
+Things for them:
+
+- **Dog Sled** (a lead, three sticks, a wooden chest and two iron ingots): place it and right-click it with your huskies following you, or
+  lead dogs up to it. Up to six pull it, two by two. Drive it like a boat, standing on the runners: `dogSledSpeed` (13 blocks a second)
+  over snow and ice (`reikosfarming:sled_glides_on`) with six huskies, two fifths of that with one, and a third of it over anything
+  else. Other breeds in `reikosfarming:pulls_dog_sled` (Saint Bernards, German Shepherds, Great Pyrenees) pull 60% as hard. Sneak and
+  right-click opens the basket (27 slots). Hit it to pick it up with its load.
+- **Ball** (any wool and leather make two): throw it, and a dog or tame wolf that's following you brings it back.
+
+### Pet cats
+
+Six breeds of cat, found the same way: from two tame cats (`petBreedChance`) or a wandering trader. Tabbies have Maine Coons,
+siamese cats Siamese, persians Persians, white and all-black cats Sphynxes, red and tuxedo cats Bengals, British shorthairs and
+Jellies Scottish Folds, ragdolls Siamese or Persians, calicos Maine Coons or Scottish Folds.
+
+They do whatever cats do: sit, nap on beds, keep creepers and mice away, bring presents, live in a Cat Basket, and chase a Feather
+Lure. Each comes in three coats, and has something of its own:
+
+- **Maine Coon**: big, with a ruff. It keeps mice from moving in within `maineCoonGuardRadius` (32) blocks, twice as far as other cats.
+- **Siamese**: kittens are pale and darken as they grow, and cats that live in the cold are darker still. It yowls when monsters
+  within `siameseWarningRadius` (20) blocks come for you, and they glow for ten seconds.
+- **Persian**: a Grooming Brush gets Cat Fluff from it every `catFluffTime` (12000 ticks). Cat Fluff counts as down
+  (`reikosfarming:down`) for pillows and quilts.
+- **Sphynx**: hairless. It curls up by fires, furnaces and stoves within 8 blocks, and gives you Warmth when you're beside it. It
+  wears a **Cat Sweater** (knitted from yarn like the other knits, dyeable; shears take it off).
+- **Bengal**: spotted. Near water it catches a fish every `bengalFishTime` (6000 ticks) or so, for you or for the bank.
+- **Scottish Fold**: folded ears, sits like a Buddha. Within 12 blocks of your bed when you wake, it has a present for you
+  `foldGiftChance` (70%) of the time (loot table `reikosfarming:gameplay/scottish_fold_present`).
 
 ### Crop quality
 

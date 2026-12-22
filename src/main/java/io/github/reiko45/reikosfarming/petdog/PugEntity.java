@@ -137,6 +137,12 @@ public class PugEntity extends PetDogEntity {
         return getDoing() == Doing.NAPPING;
     }
 
+    /** Napping, its eyes are shut. */
+    @Override
+    public String skin() {
+        return isNapping() ? super.skin() + "_asleep" : super.skin();
+    }
+
     /** Asleep it doesn't yap. */
     @Override
     public void playAmbientSound() {

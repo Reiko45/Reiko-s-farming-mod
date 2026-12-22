@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.dog.FarmDogEntity;
 import net.minecraft.client.model.HierarchicalModel;
@@ -20,7 +21,7 @@ import net.minecraft.util.Mth;
  * <p>The usual mob model space: -y up, the feet at y 24, facing -z. Driving a flock it creeps along in a crouch, shoulders
  * low and head level with its back, staring them down ("the eye"); told to stay it sits up on its haunches.
  */
-public class BorderCollieModel extends HierarchicalModel<FarmDogEntity> {
+public class BorderCollieModel extends HierarchicalModel<FarmDogEntity> implements MouthItemLayer.Mouth<FarmDogEntity> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("border_collie"), "main");
 
     private static final float BODY_Y = 14.0F;
@@ -103,6 +104,12 @@ public class BorderCollieModel extends HierarchicalModel<FarmDogEntity> {
     @Override
     public ModelPart root() {
         return root;
+    }
+
+    @Override
+    public void translateToMouth(FarmDogEntity dog, PoseStack pose) {
+        head.translateAndRotate(pose);
+        pose.translate(0.0F, 1.6F / 16.0F, -6.2F / 16.0F);
     }
 
     @Override

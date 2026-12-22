@@ -71,6 +71,7 @@ public final class ModDataGenerators {
                         new LootTableProvider.SubProviderEntry(MountainDesertData.GiftLoot::new, LootContextParamSets.GIFT),
                         new LootTableProvider.SubProviderEntry(HighlandSteppeData.ShakeLoot::new, LootContextParamSets.GIFT),
                         new LootTableProvider.SubProviderEntry(DuneCatData.DiggingLoot::new, LootContextParamSets.GIFT),
+                        new LootTableProvider.SubProviderEntry(PetData.Presents::new, LootContextParamSets.GIFT),
                         new LootTableProvider.SubProviderEntry(JungleHunterData.Finds::new, LootContextParamSets.GIFT),
                         new LootTableProvider.SubProviderEntry(AustralianBugData.ForageLoot::new, LootContextParamSets.GIFT),
                         new LootTableProvider.SubProviderEntry(ArcticReefData.GiftLoot::new, LootContextParamSets.GIFT),
