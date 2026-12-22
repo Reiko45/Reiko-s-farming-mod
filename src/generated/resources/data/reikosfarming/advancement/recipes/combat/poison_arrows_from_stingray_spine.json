@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_stingray_spine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:stingray_spine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:poison_arrows_from_stingray_spine"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_stingray_spine"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:poison_arrows_from_stingray_spine"
+    ]
+  }
+}

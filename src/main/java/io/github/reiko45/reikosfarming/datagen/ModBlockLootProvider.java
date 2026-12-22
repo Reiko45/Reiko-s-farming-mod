@@ -511,6 +511,17 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.shorebird.Shorebirds.PILING.get());
         dropSelf(io.github.reiko45.reikosfarming.shorebird.Shorebirds.BURROW.get());
         dropSelf(io.github.reiko45.reikosfarming.shorebird.Shorebirds.LAWN_FLAMINGO.get());
+        // And the Owl Hummock, Octopus Pot, Tide Pool and Shell Wind Chime. A Jellyfish Lamp keeps whoever's in it.
+        dropSelf(io.github.reiko45.reikosfarming.arctic.ArcticLife.OWL_HUMMOCK.get());
+        dropSelf(io.github.reiko45.reikosfarming.reef.ReefLife.OCTOPUS_POT.get());
+        dropSelf(io.github.reiko45.reikosfarming.reef.ReefLife.TIDE_POOL.get());
+        dropSelf(io.github.reiko45.reikosfarming.reef.ReefLife.SHELL_WIND_CHIME.get());
+        var lamp = io.github.reiko45.reikosfarming.reef.ReefLife.JELLYFISH_LAMP.get();
+        var guest = io.github.reiko45.reikosfarming.reef.JellyfishLampBlock.GUEST;
+        add(lamp, LootTable.lootTable().withPool(applyExplosionCondition(lamp, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(lamp).apply(CopyBlockState.copyState(lamp).copy(guest)
+                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(lamp).setProperties(StatePropertiesPredicate.Builder.properties()
+                                .hasProperty(guest, io.github.reiko45.reikosfarming.reef.JellyfishLampBlock.Guest.EMPTY)).invert()))))));
         var lodge = io.github.reiko45.reikosfarming.beaver.Beavers.LODGE.get();
         add(lodge, createSinglePropConditionTable(lodge, io.github.reiko45.reikosfarming.beaver.BeaverLodgeBlock.HALF,
                 net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));

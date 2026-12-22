@@ -1,0 +1,176 @@
+{
+  "multipart": [
+    {
+      "apply": [
+        {
+          "model": "reikosfarming:block/tide_pool_floor",
+          "weight": 3
+        },
+        {
+          "model": "reikosfarming:block/tide_pool_floor",
+          "weight": 3,
+          "y": 90
+        },
+        {
+          "model": "reikosfarming:block/tide_pool_floor",
+          "weight": 3,
+          "y": 180
+        },
+        {
+          "model": "reikosfarming:block/tide_pool_floor",
+          "weight": 3,
+          "y": 270
+        },
+        {
+          "model": "reikosfarming:block/tide_pool_floor_anemones",
+          "weight": 2
+        },
+        {
+          "model": "reikosfarming:block/tide_pool_floor_anemones",
+          "weight": 2,
+          "y": 90
+        },
+        {
+          "model": "reikosfarming:block/tide_pool_floor_anemones",
+          "weight": 2,
+          "y": 180
+        },
+        {
+          "model": "reikosfarming:block/tide_pool_floor_anemones",
+          "weight": 2,
+          "y": 270
+        },
+        {
+          "model": "reikosfarming:block/tide_pool_floor_mussels",
+          "weight": 2
+        },
+        {
+          "model": "reikosfarming:block/tide_pool_floor_mussels",
+          "weight": 2,
+          "y": 90
+        },
+        {
+          "model": "reikosfarming:block/tide_pool_floor_mussels",
+          "weight": 2,
+          "y": 180
+        },
+        {
+          "model": "reikosfarming:block/tide_pool_floor_mussels",
+          "weight": 2,
+          "y": 270
+        },
+        {
+          "model": "reikosfarming:block/tide_pool_floor_weed",
+          "weight": 2
+        },
+        {
+          "model": "reikosfarming:block/tide_pool_floor_weed",
+          "weight": 2,
+          "y": 90
+        },
+        {
+          "model": "reikosfarming:block/tide_pool_floor_weed",
+          "weight": 2,
+          "y": 180
+        },
+        {
+          "model": "reikosfarming:block/tide_pool_floor_weed",
+          "weight": 2,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/tide_pool_wall_north"
+      },
+      "when": {
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/tide_pool_corner_north"
+      },
+      "when": {
+        "OR": [
+          {
+            "north": "false"
+          },
+          {
+            "east": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/tide_pool_wall_east"
+      },
+      "when": {
+        "east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/tide_pool_corner_east"
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false"
+          },
+          {
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/tide_pool_wall_south"
+      },
+      "when": {
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/tide_pool_corner_south"
+      },
+      "when": {
+        "OR": [
+          {
+            "south": "false"
+          },
+          {
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/tide_pool_wall_west"
+      },
+      "when": {
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reikosfarming:block/tide_pool_corner_west"
+      },
+      "when": {
+        "OR": [
+          {
+            "west": "false"
+          },
+          {
+            "north": "false"
+          }
+        ]
+      }
+    }
+  ]
+}

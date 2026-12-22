@@ -534,8 +534,19 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seagulls")) + 1, Component.translatable(KEY + "tools.pelicans"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.pelicans")) + 1, Component.translatable(KEY + "tools.puffins"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.puffins")) + 1, Component.translatable(KEY + "tools.flamingos"));
-        // The Australian animals after the birds of the shore: visitors from far off, with the trees koalas live in.
-        tools.add(tools.indexOf(Component.translatable(KEY + "tools.flamingos")) + 1, Component.translatable(KEY + "tools.kangaroos"));
+        // Then the reef and the tide pools, and the animals of the ice.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.flamingos")) + 1, Component.translatable(KEY + "tools.octopuses"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.octopuses")) + 1, Component.translatable(KEY + "tools.jellyfish"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.jellyfish")) + 1, Component.translatable(KEY + "tools.stingrays"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.stingrays")) + 1, Component.translatable(KEY + "tools.tide_pools"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.tide_pools")) + 1, Component.translatable(KEY + "tools.hermit_crabs"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hermit_crabs")) + 1, Component.translatable(KEY + "tools.walruses"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.walruses")) + 1, Component.translatable(KEY + "tools.narwhals"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.narwhals")) + 1, Component.translatable(KEY + "tools.belugas"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.belugas")) + 1, Component.translatable(KEY + "tools.arctic_hares"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.arctic_hares")) + 1, Component.translatable(KEY + "tools.snowy_owls"));
+        // The Australian animals after them: visitors from far off, with the trees koalas live in.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.snowy_owls")) + 1, Component.translatable(KEY + "tools.kangaroos"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.kangaroos")) + 1, Component.translatable(KEY + "tools.koalas"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.koalas")) + 1, Component.translatable(KEY + "tools.eucalyptus"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.eucalyptus")) + 1, Component.translatable(KEY + "tools.wombats"));

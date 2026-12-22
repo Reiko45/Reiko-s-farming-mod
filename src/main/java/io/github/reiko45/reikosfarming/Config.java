@@ -3647,6 +3647,92 @@ public final class Config {
                     "blocks.")
             .defineInRange("cricketCageRadius", 8, 1, 24);
 
+    public static final ModConfigSpec.BooleanValue ARCTIC_ANIMALS_BREAK_ICE = BUILDER
+            .comment("Whether narwhals, belugas and walruses break holes in thin ice to breathe, and a narwhal that trusts you breaks it",
+                    "ahead of your boat. Only plain ice, and only if the mobGriefing rule lets them.")
+            .define("arcticAnimalsBreakIce", true);
+
+    public static final ModConfigSpec.DoubleValue NARWHAL_TUSK_CHANCE = BUILDER
+            .comment("The chance that the tip of a tusk breaks off when two narwhals cross theirs.")
+            .defineInRange("narwhalTuskChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue BELUGAS_FETCH = BUILDER
+            .comment("Whether a beluga that trusts you brings you what you've dropped in the sea.")
+            .define("belugasFetch", true);
+
+    public static final ModConfigSpec.BooleanValue WALRUSES_FIGHT = BUILDER
+            .comment("Whether walruses fight back, all of them together, when one of them is hurt.")
+            .define("walrusesFight", true);
+
+    public static final ModConfigSpec.DoubleValue WALRUS_SHARE_CHANCE = BUILDER
+            .comment("The chance that some of what a walrus digs up from the sea bed gets away from it and floats to the top.")
+            .defineInRange("walrusShareChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue ARCTIC_HARE_MOULT_TIME = BUILDER
+            .comment("How long an arctic hare takes to change its coat, from white to grey or back, once it's in the snow or out of it, in",
+                    "ticks (24000 is a day).")
+            .defineInRange("arcticHareMoultTime", 12000, 200, 240000);
+
+    public static final ModConfigSpec.DoubleValue ARCTIC_HARE_FIND_CHANCE = BUILDER
+            .comment("The chance that an arctic hare digging in the snow turns something up.")
+            .defineInRange("arcticHareFindChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SNOWY_OWL_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a pair of snowy owls comes to an empty Owl Hummock out in the cold.")
+            .defineInRange("snowyOwlArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SNOWY_OWL_EGG_CHANCE = BUILDER
+            .comment("The chance, each morning, that a pair of snowy owls has another egg. On a morning they don't, the eggs that are there hatch.")
+            .defineInRange("snowyOwlEggChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue SNOWY_OWL_PELLET_CHANCE = BUILDER
+            .comment("The chance that a snowy owl leaves an Owl Pellet after a mouse.")
+            .defineInRange("snowyOwlPelletChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SNOWY_OWL_GUARD_RADIUS = BUILDER
+            .comment("How far round their hummock a pair of snowy owls keeps mice off your stores by day, in blocks. 0 turns it off.")
+            .defineInRange("snowyOwlGuardRadius", 32, 0, 64);
+
+    public static final ModConfigSpec.DoubleValue OCTOPUS_POT_CHANCE = BUILDER
+            .comment("The chance, each minute, that a wild octopus moves into an empty Octopus Pot on the sea bed.")
+            .defineInRange("octopusPotChance", 0.12, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue OCTOPUS_FIND_CHANCE = BUILDER
+            .comment("The chance, each time an octopus comes home to its pot, that it brings something it has found.")
+            .defineInRange("octopusFindChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue OCTOPUS_INK = BUILDER
+            .comment("Whether an octopus's ink blinds whoever is in it for a few seconds.")
+            .define("octopusInkBlinds", true);
+
+    public static final ModConfigSpec.BooleanValue JELLYFISH_STING = BUILDER
+            .comment("Whether jellyfish sting whoever swims into them.")
+            .define("jellyfishSting", true);
+
+    public static final ModConfigSpec.BooleanValue STINGRAYS_STING = BUILDER
+            .comment("Whether a stingray buried in the sand stings whoever treads on it without sneaking.")
+            .define("stingraysSting", true);
+
+    public static final ModConfigSpec.DoubleValue STINGRAY_SPINE_CHANCE = BUILDER
+            .comment("The chance, each day, that a stingray sheds its spine for a new one.")
+            .defineInRange("stingraySpineChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue STARFISH_ARM_TIME = BUILDER
+            .comment("How long a starfish takes to grow back an arm it has lost, in ticks (24000 is a day).")
+            .defineInRange("starfishArmTime", 12000, 200, 240000);
+
+    public static final ModConfigSpec.IntValue CONCH_CALL_RADIUS = BUILDER
+            .comment("How far off the sea animals that trust you hear a Conch, in blocks.")
+            .defineInRange("conchCallRadius", 48, 8, 128);
+
+    public static final ModConfigSpec.DoubleValue TIDE_POOL_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute, that a starfish or a hermit crab comes to a Tide Pool by the sea.")
+            .defineInRange("tidePoolArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue TIDE_POOL_FIND_CHANCE = BUILDER
+            .comment("The chance, each time the tide goes out (morning and evening), that it has left something in a Tide Pool by the sea.")
+            .defineInRange("tidePoolFindChance", 0.4, 0.0, 1.0);
+
     public static final ModConfigSpec.DoubleValue APE_TRUST_CHANCE = BUILDER
             .comment("The chance that a gorilla, chimpanzee, orangutan or ring-tailed lemur fed by hand comes to trust people, and its whole",
                     "troop with it.")

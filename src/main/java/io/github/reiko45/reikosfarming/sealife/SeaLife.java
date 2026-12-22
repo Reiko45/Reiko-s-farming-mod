@@ -8,6 +8,7 @@ import io.github.reiko45.reikosfarming.shellfish.ShellfishRaftBlock;
 import io.github.reiko45.reikosfarming.shore.Shores;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -185,9 +186,10 @@ public final class SeaLife {
 
     /**
      * A kind of animal of the open sea: where it lives wild ({@code reikosfarming:spawns_<name>s}), how deep the water has to be and
-     * how much of it there has to be round it, and the bait that draws it.
+     * how much of it there has to be round it, and the bait that draws it (or null, if none does).
      */
-    public record Species(Supplier<? extends EntityType<? extends SeaAnimal>> type, TagKey<Biome> biomes, int depth, int room, SeaBaitEntity.Kind bait) {
+    public record Species(Supplier<? extends EntityType<? extends SeaAnimal>> type, TagKey<Biome> biomes, int depth, int room,
+            @Nullable SeaBaitEntity.Kind bait) {
     }
 
     public static final Species HUMPBACK = new Species(HUMPBACK_WHALE, biomes("spawns_humpback_whales"), 9, 4, SeaBaitEntity.Kind.KRILL);
@@ -200,7 +202,21 @@ public final class SeaLife {
     public static final Species SEAHORSES = new Species(SEAHORSE, biomes("spawns_seahorses"), 2, 0, SeaBaitEntity.Kind.KRILL);
     public static final List<Species> SPECIES = List.of(HUMPBACK, SPERM, ORCAS, GREAT_WHITES, HAMMERHEADS, REEF_SHARKS, MANTAS, SEAHORSES);
 
+    /** The animals of the sea that live elsewhere in the mod: {@link #addSpecies}. */
+    private static final List<Species> MORE = new CopyOnWriteArrayList<>();
+
     private SeaLife() {
+    }
+
+    /** Makes {@code species} known here too, so that it spawns by the rules of the sea and comes to bait. */
+    public static void addSpecies(Species species) {
+        MORE.add(species);
+    }
+
+    private static List<Species> allSpecies() {
+        List<Species> all = new ArrayList<>(SPECIES);
+        all.addAll(MORE);
+        return all;
     }
 
     private static DeferredHolder<SoundEvent, SoundEvent> sound(String name) {
@@ -234,7 +250,7 @@ public final class SeaLife {
     /** What's known of {@code type}, or null if it's no animal of ours. */
     @Nullable
     public static Species speciesOf(EntityType<?> type) {
-        for (Species species : SPECIES) {
+        for (Species species : allSpecies()) {
             if (species.type().get() == type) {
                 return species;
             }
@@ -315,7 +331,7 @@ public final class SeaLife {
                 continue;
             }
             List<Species> choice = new ArrayList<>();
-            for (Species species : SPECIES) {
+            for (Species species : allSpecies()) {
                 if (species.bait() == bait.getKind() && species != SEAHORSES && level.getBiome(spot).is(species.biomes())
                         && SeaAnimal.hasRoom(level, spot, species.depth(), species.room())) {
                     choice.add(species);

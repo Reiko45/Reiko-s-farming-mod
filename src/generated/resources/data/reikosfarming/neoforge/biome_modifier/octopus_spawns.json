@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_octopuses",
+  "spawners": {
+    "type": "reikosfarming:octopus",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 3
+  }
+}

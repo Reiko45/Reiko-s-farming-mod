@@ -338,6 +338,12 @@ src/main/java/io/github/reiko45/reikosfarming/
   shorebird/                  seagulls that snatch food (SeagullEntity.java), pelicans, puffins and flamingos on a shared base of
                               flying and wariness (ShoreBird.java), and what's set out for them: the Hawk Kite, Dock Piling,
                               Puffin Burrow and Lawn Flamingo (client/ShoreBirdModel.java, HawkKiteRenderer.java)
+  arctic/                     walruses (WalrusEntity.java), narwhals and belugas on a shared base that breathes at holes in the
+                              ice (IceWhale.java), arctic hares (ArcticHareEntity.java), snowy owls (SnowyOwlEntity.java) and
+                              their Owl Hummock, and the Alicorn Cup; ArcticLife.java has what they share
+  reef/                       octopuses that take the colour of what they sit on (OctopusEntity.java) and their pot, jellyfish
+                              (JellyfishEntity.java) and the lamp, stingrays, starfish that climb (StarfishEntity.java), hermit
+                              crabs that swap shells (HermitCrabEntity.java), Tide Pools, the Conch and the Shell Wind Chime
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -4766,6 +4772,66 @@ It would much rather be left alone, and it says so.
   a feather in any recipe, or makes pink dye.
   - **Lawn Flamingo** (pink dye, two planks and two iron nuggets): somewhere warm, by water one block deep, a flock of three
     flies in to keep it company (`flamingoArrivalChance`, 0.1 a minute by day).
+
+### Walruses, narwhals, belugas, arctic hares and snowy owls
+
+They live wild where it's frozen, each in its own biomes (`reikosfarming:spawns_walruses`, `spawns_narwhals`, `spawns_belugas`,
+`spawns_arctic_hares`, `spawns_snowy_owls`).
+
+- **Walruses** lie in heaps on the frozen shore and the sea ice, pale when they come out of the water and pink once they've been in
+  the sun. Hungry, one dives and roots in the sea bed (`reikosfarming:walrus_digs`) for shellfish and shells, and
+  `walrusShareChance` (0.35) of the time some of it floats up to the top. Bulls square up to each other and nobody's hurt; hurt
+  one yourself and the herd stands by it (`walrusesFight`). Feed one shellfish or raw fish by hand (`reikosfarming:walrus_food`),
+  then use an empty hand on it, and it whistles.
+- **Narwhals and belugas** swim under the ice, and break a hole in it with their heads when they need to breathe, as walruses do
+  (`arcticAnimalsBreakIce`, mobGriefing). Chum brings them in, and one fed raw fish by hand trusts you from then on.
+  - Two tusked **narwhals** cross tusks, and `narwhalTuskChance` (0.3) of the time a **Narwhal Tusk Tip** snaps off and floats up. A
+    narwhal that trusts you swims ahead of your boat and breaks the ice for it.
+  - **Alicorn Cup** (a tusk tip, a gold ingot and two gold nuggets): fill it with water and drink, 64 times, and everything bad
+    that ails you goes. What does you good stays.
+  - **Belugas** sing. One that trusts you fetches what you drop in the sea and brings it to you (`belugasFetch`), and the bubble
+    rings they blow are a breath of air to a diver. Calves are grey, and grow up white.
+- **Arctic hares** are white in the snow and grey away from it, and take `arcticHareMoultTime` (12000 ticks) to change. Each time
+  they do, they leave a tuft of Rabbit Fur; brush more out of one that trusts you (`reikosfarming:arctic_hare_food`). They dig in
+  the snow for food, and `arcticHareFindChance` (0.3) of the time turn something else up. One that sees a hunter
+  (`reikosfarming:arctic_hare_threats`) thumps, and they all bolt.
+- **Snowy owls** hunt mice (`reikosfarming:snowy_owl_prey`) by day, and leave an Owl Pellet `snowyOwlPelletChance` (0.5) of the time.
+  - **Owl Hummock** (two moss carpets, a feather and three dirt): in the open where it's cold, a wild pair comes to live on it
+    (`snowyOwlArrivalChance`, 0.1 a minute by day). He's white, she's barred. While they live there no mouse comes near your stores
+    within `snowyOwlGuardRadius` (32) blocks by day; barn owls have the nights. She lays up to three eggs
+    (`snowyOwlEggChance`, 0.35 a morning) and sits on them, he brings her mice, and they hatch on a morning she doesn't lay.
+
+### Reefs and tide pools
+
+Octopuses, jellyfish, stingrays, starfish and hermit crabs, and the shells they leave about.
+
+- They live wild in the sea and along it (`reikosfarming:spawns_octopuses`, `spawns_jellyfish`, `spawns_stingrays`,
+  `spawns_starfish`, `spawns_hermit_crabs`).
+- **Octopuses** take the colour of whatever they sit on. Hurt one and it jets off behind a cloud of ink (`octopusInkBlinds`).
+  - **Octopus Pot** (seven bricks and string): on the sea bed, a wild octopus moves in (`octopusPotChance`, 0.12 a minute). It goes
+    out to feel about under the rocks, and `octopusFindChance` (0.5) of the time brings something home: shells, bottles, nuggets, now
+    and then a pearl. Take it out with an empty hand, or a hopper.
+- **Jellyfish** drift through every sea, five kinds of them by how warm it is, and glow at night. They sting (`jellyfishSting`),
+  except whatever's in `reikosfarming:sting_proof`. A water bucket picks one up.
+  - **Jellyfish Lamp** (four copper ingots and three glass): tip a Bucket of Jellyfish into it, and it drifts about in there and lights
+    the room, 12 to 15 bright by its kind.
+- **Stingrays** bury themselves in the sand of warm, shallow seas with only their eyes showing. Tread on one and it stings
+  (`stingraysSting`); sneak, and it swims off instead. They dig up shells (`reikosfarming:stingray_digs`). One that's fed shellfish
+  by hand comes and circles you. Once a day, `stingraySpineChance` (0.3) of the time, one sheds a **Stingray Spine**, which poisons
+  eight arrows.
+- **Starfish** come in five colours and creep up walls. Pick one up with an empty hand and stick it on any side of a block, in water or
+  out of it. One that's hurt loses an arm and grows it back in `starfishArmTime` (12000 ticks).
+- **Hermit crabs** live in empty seashells, and need a bigger one each time they've grown: **Turban**, **Whelk**, **Moon Shell**, then
+  **Conch**. Drop a shell near one, or hand it over, and it moves house and leaves you the old one. A Flower Pot does too. They eat up
+  dropped food (`reikosfarming:hermit_crab_food`), and dig up shells in sand.
+  - Blow a **Conch**, and every sea animal within `conchCallRadius` (48) blocks that trusts you comes.
+  - **Shell Wind Chime** (three shells, `reikosfarming:sea_shells`, three string and a stick): hung under a block, it starts to stir
+    five minutes before the rain, and chimes more and more as it gets nearer.
+  - Two shells make one Garden Lime.
+- **Tide pools** lie along beaches and stony shores (`reikosfarming:has_tide_pools`). Seven cobblestone, sand and seagrass or
+  kelp make four **Tide Pool** blocks, and pools side by side join up. By the sea (`reikosfarming:tide_pool_shores`) and under the
+  open sky, starfish and hermit crabs come to them (`tidePoolArrivalChance`, 0.1 a minute, up to four), and at dawn and at dusk
+  the tide leaves shells and other things in them (`tidePoolFindChance`, 0.4).
 
 ### Kangaroos
 

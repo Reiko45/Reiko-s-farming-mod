@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "minecraft:dirt"
+    },
+    "F": {
+      "tag": "c:feathers"
+    },
+    "M": {
+      "item": "minecraft:moss_carpet"
+    }
+  },
+  "pattern": [
+    "MFM",
+    "DDD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:owl_hummock"
+  }
+}

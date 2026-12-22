@@ -1288,6 +1288,15 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.shorebird.Shorebirds.GOODS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.penguin.Penguins.GUANO) + 1,
                 io.github.reiko45.reikosfarming.sealife.SeaLife.GOODS);
+        // The animals of the far north, and of the reef and the tide pools, come before the whales and the shorebirds.
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.penguin.Penguins.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.reef.ReefLife.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.penguin.Penguins.SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.arctic.ArcticLife.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.penguin.Penguins.GUANO) + 1,
+                io.github.reiko45.reikosfarming.reef.ReefLife.GOODS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.penguin.Penguins.GUANO) + 1,
+                io.github.reiko45.reikosfarming.arctic.ArcticLife.GOODS);
         // Catfish, tilapia and koi with the carp and trout: their buckets right after the buckets of trout, their spawn eggs right
         // after the trout's, and the catfish and tilapia to eat right after Smoked Trout.
         items.addAll(items.indexOf(FishFarming.TROUT_BUCKET) + 1, io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.STOCK);
@@ -1621,6 +1630,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.penguin.Penguins.register(modEventBus);
         io.github.reiko45.reikosfarming.sealife.SeaLife.register(modEventBus);
         io.github.reiko45.reikosfarming.shorebird.Shorebirds.register(modEventBus);
+        io.github.reiko45.reikosfarming.arctic.ArcticLife.register(modEventBus);
+        io.github.reiko45.reikosfarming.reef.ReefLife.register(modEventBus);
         io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.register(modEventBus);
         io.github.reiko45.reikosfarming.koi.KoiPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.songbird.Songbirds.register(modEventBus);

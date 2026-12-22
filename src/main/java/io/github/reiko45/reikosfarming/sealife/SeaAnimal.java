@@ -156,6 +156,47 @@ public abstract class SeaAnimal extends Animal {
         return meals;
     }
 
+    // --- Coming when it's called
+
+    /** Who has called it, and how much longer it keeps coming to them, in ticks. Not saved. */
+    @Nullable
+    private LivingEntity caller;
+    private int calledTicks;
+    @Nullable
+    private Vec3 calledTo;
+
+    /** It comes to {@code who} for {@code ticks}, wherever they go, as near as there's water. */
+    public void comeTo(LivingEntity who, int ticks) {
+        caller = who;
+        calledTicks = ticks;
+        calledTo = null;
+    }
+
+    public boolean isComing() {
+        return calledTicks > 0;
+    }
+
+    /** Swims on to whoever has called it, whatever else it had in mind. */
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (calledTicks <= 0) {
+            return;
+        }
+        if (--calledTicks == 0 || caller == null || caller.isRemoved() || !caller.isAlive() || caller.level() != level()) {
+            calledTicks = 0;
+            caller = null;
+            return;
+        }
+        if (calledTo == null || calledTicks % 20 == 0) {
+            BlockPos water = Shores.nearest(level(), caller.blockPosition().below(), 10, 6, at -> isRoomy(Vec3.atBottomCenterOf(at)));
+            calledTo = water == null ? null : Vec3.atBottomCenterOf(water);
+        }
+        if (calledTo != null && isInWater() && !isVehicle() && position().distanceToSqr(calledTo) > Mth.square(1.5 + getBbWidth())) {
+            swimTo(calledTo, 1.7);
+        }
+    }
+
     // --- The water round it
 
     /** Whether enough of it is under to swim. */

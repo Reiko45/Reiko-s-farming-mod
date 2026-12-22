@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_snowy_owls",
+  "spawners": {
+    "type": "reikosfarming:snowy_owl",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 2
+  }
+}
