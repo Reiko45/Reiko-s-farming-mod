@@ -69,6 +69,9 @@ public class GiantSquidEntity extends SeaAnimal {
     private LivingEntity foe;
     /** Not saved. */
     private int clouds;
+    /** Client side: how far round it has turned, from mantle first at 0 to arms first at 1. */
+    private float turned;
+    private float turnedBefore;
 
     public GiantSquidEntity(EntityType<? extends GiantSquidEntity> type, Level level) {
         super(type, level);
@@ -133,6 +136,11 @@ public class GiantSquidEntity extends SeaAnimal {
         return getAction() == Action.REACHING || getAction() == Action.GRABBING;
     }
 
+    /** How far round it has turned, from mantle first at 0 to arms first at 1. Client side. */
+    public float getTurned(float partialTick) {
+        return Mth.lerp(partialTick, turnedBefore, turned);
+    }
+
     /** Who it has hold of, or null. Works on the client too. */
     @Nullable
     public LivingEntity getHeld() {
@@ -173,7 +181,12 @@ public class GiantSquidEntity extends SeaAnimal {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (!level().isClientSide() && actionTime > 0 && --actionTime == 0) {
+        if (level().isClientSide()) {
+            turnedBefore = turned;
+            turned = Mth.approach(turned, isArmsFirst() ? 1.0F : 0.0F, 0.1F);
+            return;
+        }
+        if (actionTime > 0 && --actionTime == 0) {
             setAction(Action.NONE);
         }
     }
