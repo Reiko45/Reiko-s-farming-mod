@@ -4911,7 +4911,7 @@ Manatees, river dolphins, piranhas, electric eels, and sturgeon you raise for ca
 - **River dolphins** are born grey and turn pink. One fed raw fish drives a second fish onto your hook `riverDolphinCatchChance` (0.5)
   of the time, for eight catches, and `riverDolphinGiftChance` (0.35) of the time it dives for a present
   (`reikosfarming:gameplay/river_dolphin_gift`). Piranhas leave people alone with one within 12 blocks.
-- **Piranhas** are shy by themselves. Four or more go for whoever's hurt in the water with them, and for monsters (`piranhasBite`), but
+- **Piranhas** are shy by themselves. Three or more go for whoever's hurt in the water with them, and for monsters (`piranhasBite`), but
   not for `reikosfarming:piranhas_leave`. They strip raw meat thrown in to them (`reikosfarming:piranha_food`), and leave a bone
   `piranhaBoneChance` (0.4) of the time. Fed, they're peaceful for 6000 ticks. A **Piranha Jaw** (one in five) works as shears.
 - **Electric eels** hum when anything comes close, and then shock everything in the water round them (`electricEelsShock`). Leather

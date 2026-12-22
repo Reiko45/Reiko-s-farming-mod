@@ -22,6 +22,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -272,8 +273,10 @@ public final class RiverLife {
             return 0;
         }
         BlockPos middle = manatee.blockPosition();
+        // However deep it is, it's the banks that count: up to three blocks over the water.
+        int banks = Math.max(5, Mth.ceil(SeaAnimal.surfaceOver(level, middle) - middle.getY()) + 3);
         List<BlockPos> crops = new ArrayList<>();
-        for (BlockPos at : BlockPos.betweenClosed(middle.offset(-radius, -2, -radius), middle.offset(radius, 5, radius))) {
+        for (BlockPos at : BlockPos.betweenClosed(middle.offset(-radius, -2, -radius), middle.offset(radius, Math.min(banks, 16), radius))) {
             if (level.isLoaded(at) && level.getBlockState(at).is(BlockTags.CROPS)) {
                 crops.add(at.immutable());
             }
