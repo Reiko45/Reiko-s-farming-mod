@@ -28,6 +28,7 @@ import io.github.reiko45.reikosfarming.stable.Stables;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.tags.EntityTypeTags;
 import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
+import io.github.reiko45.reikosfarming.wildlife.Wildlife;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /** Entity type tags that belong to this mod. */
@@ -49,6 +50,10 @@ public final class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
                 EntityType.TADPOLE, EntityType.TRADER_LLAMA, FarmGolems.ENTITY.get());
         // Leafcutter ants aren't living things to the game, but they are to anyone looking.
         tag(AnimalChecklist.EXTRA).add(Crawlies.LEAFCUTTER_ANT.get());
+        // Animals that no number of new wild ones may crowd out: a farm starts with them, or people go looking for them where they live.
+        tag(Wildlife.COMMON_ANIMALS).add(EntityType.COW, EntityType.SHEEP, EntityType.PIG, EntityType.CHICKEN, EntityType.GOAT,
+                EntityType.HORSE, EntityType.DONKEY, EntityType.ARMADILLO, EntityType.TURTLE, EntityType.POLAR_BEAR,
+                EntityType.SQUID, EntityType.COD, EntityType.SALMON);
         // Fish that breed in a pond with a Fish Feeder.
         tag(FishPonds.POND_FISH).add(EntityType.COD, EntityType.SALMON, EntityType.TROPICAL_FISH, EntityType.PUFFERFISH,
                 FishFarming.CARP.get(), FishFarming.TROUT.get());

@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:cow",
+    "minecraft:sheep",
+    "minecraft:pig",
+    "minecraft:chicken",
+    "minecraft:goat",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "minecraft:armadillo",
+    "minecraft:turtle",
+    "minecraft:polar_bear",
+    "minecraft:squid",
+    "minecraft:cod",
+    "minecraft:salmon"
+  ]
+}

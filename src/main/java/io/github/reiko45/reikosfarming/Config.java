@@ -545,6 +545,13 @@ public final class Config {
             .comment("The same for an animal you're looking at through a spyglass.")
             .defineInRange("animalChecklistSpyglassRange", 96, 1, 128);
 
+    public static final ModConfigSpec.DoubleValue COMMON_ANIMAL_SHARE = BUILDER
+            .comment("How much of a biome's wild animals should be the common ones (cows, sheep, pigs, chickens, goats, horses, donkeys,",
+                    "armadillos, turtles, polar bears, and squid, cod and salmon in the water), so that this mod's wild animals don't crowd",
+                    "them out: 0.4 is two in every five. Never more than there would be without this mod. 0 leaves it all to chance.",
+                    "Takes effect when the world is loaded again.")
+            .defineInRange("commonAnimalShare", 0.4, 0.0, 0.9);
+
     public static final ModConfigSpec.IntValue CORNUCOPIA_RADIUS = BUILDER
             .comment("How far the Cornucopia reaches from the crop you click: 2 grows a 5x5 square, 3 a 7x7.")
             .defineInRange("cornucopiaRadius", 2, 1, 4);

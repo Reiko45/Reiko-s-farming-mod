@@ -293,6 +293,7 @@ src/main/java/io/github/reiko45/reikosfarming/
                               (CondorEntity.java) and the Condor Glider, vicuñas (VicunaEntity.java) and the Chaccu Rope that
                               rounds them up, chinchillas (ChinchillaEntity.java) and the Dust Bath (DustBathGoal.java), and
                               spectacled bears that shake fruit out of trees (SpectacledBearEntity.java)
+  wildlife/                   keeps farm animals from being crowded out by all the wild ones (CommonAnimalsModifier.java)
   steppe/                     the steppe (Steppes.java): saigas (SaigaEntity.java), wild horses to win over
                               (WildHorseEntity.java), marbled polecats (MarbledPolecatEntity.java), great bustards
                               (GreatBustardEntity.java) and their nest, Feather Grass, Mare's Milk and Kumis
@@ -6419,6 +6420,23 @@ A manger with a brush hook and a name plate, for the back wall of a horse's stal
   Shears cut one loose; the ones behind stay tied to it.
 - Donkeys and mules walk a [Mill Sweep](#mill-sweep) round too.
 - Recipe: leather, rope and leather over leather and leather (`LRL` / `L L`).
+
+### Room for every animal
+
+A biome only has room for so many animals, and new land grows as many herds with this mod as without it. More kinds
+of wild animals therefore don't make the country more crowded (shores, rivers and bare peaks, empty in vanilla, get
+some of their own, but fewer than the plains have). They would leave fewer cows, sheep and pigs to find, though, so
+the common animals keep their place, whatever else moves in.
+
+- **Two in five** herds on land are still the common ones, in every biome that has them: cows, sheep, pigs, chickens,
+  goats, horses and donkeys, armadillos in dry country, turtles on beaches and polar bears on the ice. Squid keep the
+  same share of the big sea animals, and cod and salmon of the fish.
+- Where they were rarer than that without this mod, they stay just as rare, and no biome gets an animal it
+  didn't have.
+- `commonAnimalShare` (0.4) sets the share; 0 leaves it all to chance. It takes effect when the world is loaded
+  again, for land you haven't been to yet and for animals that turn up later.
+- For data packs: the entity type tag `reikosfarming:common_animals` lists them, and the biome modifier
+  `reikosfarming:common_animals` does the work after every other mod has added its animals.
 
 ## Working with Pam's HarvestCraft 2
 

@@ -205,6 +205,7 @@ import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.pantry.Pantry;
 import io.github.reiko45.reikosfarming.fruit.GreenhouseFruits;
 import io.github.reiko45.reikosfarming.meadow.Meadows;
+import io.github.reiko45.reikosfarming.wildlife.Wildlife;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
@@ -1515,6 +1516,7 @@ public final class ModRegistries {
         FarmSigns.bootstrap();
         SeedCatalog.bootstrap();
         AnimalChecklist.bootstrap();
+        Wildlife.register(modEventBus);
         Livestock.register(modEventBus);
         io.github.reiko45.reikosfarming.chute.LoadingChutes.register(modEventBus);
         Drying.register(modEventBus);
