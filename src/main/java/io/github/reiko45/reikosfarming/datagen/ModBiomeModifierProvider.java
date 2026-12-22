@@ -191,6 +191,26 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     /** Squirrels in the broadleaf and pine woods: a weight of 5, one to three at a time. */
     public static final ResourceKey<BiomeModifier> SQUIRREL_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("squirrel_spawns"));
+
+    /** Porcupines in the woods, broadleaf and pine: a weight of 3, on their own. */
+    public static final ResourceKey<BiomeModifier> PORCUPINE_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("porcupine_spawns"));
+
+    /** Chipmunks in the woods: a weight of 4, one or two at a time. */
+    public static final ResourceKey<BiomeModifier> CHIPMUNK_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("chipmunk_spawns"));
+
+    /** Prairie dogs on the plains and savanna: a weight of 3, three to five at a time, to found a town. */
+    public static final ResourceKey<BiomeModifier> PRAIRIE_DOG_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("prairie_dog_spawns"));
+
+    /** Lizards where it's warm: a weight of 4, one or two at a time. */
+    public static final ResourceKey<BiomeModifier> LIZARD_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("lizard_spawns"));
+
+    /** Garden snakes in the grass and the woods: a weight of 2, on their own. */
+    public static final ResourceKey<BiomeModifier> GARDEN_SNAKE_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("garden_snake_spawns"));
     /** Beavers along rivers and in swamps: a weight of 2, in pairs. */
     public static final ResourceKey<BiomeModifier> BEAVER_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("beaver_spawns"));
@@ -519,6 +539,21 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(SQUIRREL_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), 5, 1, 3)));
+                context.register(PORCUPINE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.porcupine.Porcupines.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.porcupine.Porcupines.ENTITY.get(), 3, 1, 1)));
+                context.register(CHIPMUNK_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.chipmunk.Chipmunks.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.chipmunk.Chipmunks.ENTITY.get(), 4, 1, 2)));
+                context.register(PRAIRIE_DOG_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.prairiedog.PrairieDogs.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.prairiedog.PrairieDogs.ENTITY.get(), 3, 3, 5)));
+                context.register(LIZARD_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.reptile.Reptiles.LIZARDS_SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.reptile.Reptiles.LIZARD.get(), 4, 1, 2)));
+                context.register(GARDEN_SNAKE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.reptile.Reptiles.SNAKES_SPAWN_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.reptile.Reptiles.GARDEN_SNAKE.get(), 2, 1, 1)));
                 context.register(BEAVER_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.beaver.Beavers.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.beaver.Beavers.ENTITY.get(), 2, 2, 2)));

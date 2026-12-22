@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_garden_snakes",
+  "spawners": {
+    "type": "reikosfarming:garden_snake",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 2
+  }
+}

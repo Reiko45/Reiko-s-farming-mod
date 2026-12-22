@@ -1,0 +1,16 @@
+{
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "#c:cobblestones",
+    "#c:sandstone/blocks",
+    "#minecraft:stone_bricks",
+    "#minecraft:terracotta",
+    "minecraft:smooth_stone",
+    "minecraft:bricks",
+    "minecraft:mud_bricks",
+    "minecraft:polished_andesite",
+    "minecraft:polished_diorite",
+    "minecraft:polished_granite",
+    "reikosfarming:fieldstone"
+  ]
+}

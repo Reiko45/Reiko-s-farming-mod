@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:coarse_dirt"
+    },
+    "D": {
+      "tag": "minecraft:dirt"
+    },
+    "G": {
+      "tag": "reikosfarming:prairie_dog_food"
+    }
+  },
+  "pattern": [
+    " G ",
+    "CDC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:prairie_dog_mound"
+  }
+}
