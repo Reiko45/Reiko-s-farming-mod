@@ -6,7 +6,6 @@ import io.github.reiko45.reikosfarming.petcat.PetCats;
 import io.github.reiko45.reikosfarming.petcat.SphynxEntity;
 import io.github.reiko45.reikosfarming.petdog.PetDogs;
 import java.util.function.Consumer;
-import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -33,6 +32,7 @@ public final class PetsClient {
             event.registerLayerDefinition(PugModel.LAYER, PugModel::createBodyLayer);
             event.registerLayerDefinition(SaintBernardModel.LAYER, SaintBernardModel::createBodyLayer);
             event.registerLayerDefinition(DogSledModel.LAYER, DogSledModel::createBodyLayer);
+            event.registerLayerDefinition(BallModel.LAYER, BallModel::createLayer);
             event.registerLayerDefinition(PetCatLayers.MAINE_COON.layer(), PetCatLayers::maineCoon);
             event.registerLayerDefinition(PetCatLayers.SIAMESE.layer(), PetCatLayers::siamese);
             event.registerLayerDefinition(PetCatLayers.PERSIAN.layer(), PetCatLayers::persian);
@@ -52,7 +52,7 @@ public final class PetsClient {
             DogsClient.working(event, PetDogs.PUG.get(), PugModel::new, PugModel.LAYER, "pug", 0.3F, PugModel.SCALE);
             DogsClient.working(event, PetDogs.SAINT_BERNARD.get(), SaintBernardModel::new, SaintBernardModel.LAYER, "saint_bernard", 0.62F,
                     SaintBernardModel.SCALE);
-            event.registerEntityRenderer(PetDogs.BALL_ENTITY.get(), ThrownItemRenderer::new);
+            event.registerEntityRenderer(PetDogs.BALL_ENTITY.get(), BallModel.Renderer::new);
             event.registerEntityRenderer(PetDogs.DOG_SLED.get(), DogSledRenderer::new);
 
             cat(event, PetCats.MAINE_COON.get(), PetCatLayers.MAINE_COON, 0.42F);

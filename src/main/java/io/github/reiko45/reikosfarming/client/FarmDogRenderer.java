@@ -45,7 +45,7 @@ public class FarmDogRenderer<M extends HierarchicalModel<FarmDogEntity> & MouthI
             addLayer(new TintedLayer<>(this, texture("harness"), FarmDogEntity::isHitched, dog -> -1));
         }
         addLayer(new TintedLayer<>(this, texture("collar"), FarmDogEntity::isTame, dog -> dog.getCollarColor().getTextureDiffuseColor()));
-        addLayer(new MouthItemLayer<>(this, context.getItemInHandRenderer(), LivingEntity::getMainHandItem, 1.0F / grownScale));
+        addLayer(new BallModel.InMouth<>(this, context, LivingEntity::getMainHandItem, 1.0F / grownScale));
     }
 
     /** A Farm Dog's. */

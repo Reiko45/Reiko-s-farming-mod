@@ -18,10 +18,13 @@ public class PetCatModel<T extends PetCatEntity> extends PadfootModel<T> {
     private static final float HIP_BACK = -6.48F;
 
     private final boolean buddha;
+    /** How much farther out it lays its head to sleep, so as not to bury its face in its own fluff. */
+    private final float fluff;
 
     PetCatModel(ModelPart root, Build build) {
         super(root, build);
         this.buddha = build == PetCatLayers.SCOTTISH_FOLD;
+        this.fluff = build == PetCatLayers.PERSIAN ? 5.4F : build == PetCatLayers.MAINE_COON ? 3.6F : buddha ? 3.0F : 0.0F;
     }
 
     @Override
@@ -33,6 +36,7 @@ public class PetCatModel<T extends PetCatEntity> extends PadfootModel<T> {
     public void setupAnim(T cat, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         super.setupAnim(cat, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
         float partial = ageInTicks - cat.tickCount;
+        neck.z -= fluff * cat.getSleep(partial);
         float k = buddha ? cat.getSitting(partial) * (1.0F - cat.getSleep(partial)) * (1.0F - cat.getSpring(partial)) : 0.0F;
         if (k <= 0.0F) {
             return;
