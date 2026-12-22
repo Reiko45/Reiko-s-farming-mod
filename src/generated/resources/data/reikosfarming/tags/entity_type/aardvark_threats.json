@@ -14,6 +14,9 @@
     "minecraft:cave_spider",
     "minecraft:creeper",
     "minecraft:witch",
-    "#minecraft:undead"
+    "#minecraft:undead",
+    "reikosfarming:african_wild_dog",
+    "reikosfarming:dhole",
+    "reikosfarming:jackal"
   ]
 }

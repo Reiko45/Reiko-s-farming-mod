@@ -1,0 +1,247 @@
+{
+  "values": {
+    "#minecraft:wool": [
+      "minecraft:sheep"
+    ],
+    "minecraft:armadillo_scute": [
+      "minecraft:armadillo"
+    ],
+    "minecraft:carrot_on_a_stick": [
+      "minecraft:pig"
+    ],
+    "minecraft:diamond_horse_armor": [
+      "minecraft:horse"
+    ],
+    "minecraft:egg": [
+      "minecraft:chicken"
+    ],
+    "minecraft:feather": [
+      "minecraft:chicken"
+    ],
+    "minecraft:goat_horn": [
+      "minecraft:goat"
+    ],
+    "minecraft:golden_horse_armor": [
+      "minecraft:horse"
+    ],
+    "minecraft:honeycomb": [
+      "minecraft:bee"
+    ],
+    "minecraft:iron_horse_armor": [
+      "minecraft:horse"
+    ],
+    "minecraft:leather": [
+      "minecraft:cow"
+    ],
+    "minecraft:leather_horse_armor": [
+      "minecraft:horse"
+    ],
+    "minecraft:rabbit_foot": [
+      "minecraft:rabbit"
+    ],
+    "minecraft:rabbit_hide": [
+      "minecraft:rabbit"
+    ],
+    "minecraft:saddle": [
+      "minecraft:horse"
+    ],
+    "minecraft:turtle_scute": [
+      "minecraft:turtle"
+    ],
+    "minecraft:wolf_armor": [
+      "minecraft:wolf"
+    ],
+    "reikosfarming:acorn": [
+      "reikosfarming:squirrel"
+    ],
+    "reikosfarming:alligator_egg": [
+      "reikosfarming:alligator"
+    ],
+    "reikosfarming:alpaca_fiber": [
+      "reikosfarming:alpaca"
+    ],
+    "reikosfarming:bat_guano": [
+      "reikosfarming:brown_bat"
+    ],
+    "reikosfarming:bighorn_horn": [
+      "reikosfarming:bighorn_sheep"
+    ],
+    "reikosfarming:bison_wool": [
+      "reikosfarming:bison"
+    ],
+    "reikosfarming:blue_egg": [
+      "minecraft:chicken"
+    ],
+    "reikosfarming:boar_bristles": [
+      "reikosfarming:wild_boar"
+    ],
+    "reikosfarming:boar_tusk": [
+      "reikosfarming:wild_boar"
+    ],
+    "reikosfarming:brown_egg": [
+      "minecraft:chicken"
+    ],
+    "reikosfarming:buffalo_milk_bottle": [
+      "reikosfarming:water_buffalo"
+    ],
+    "reikosfarming:buffalo_milk_bucket": [
+      "reikosfarming:water_buffalo"
+    ],
+    "reikosfarming:camel_milk_bottle": [
+      "minecraft:camel"
+    ],
+    "reikosfarming:camel_milk_bucket": [
+      "minecraft:camel"
+    ],
+    "reikosfarming:cassowary_egg": [
+      "reikosfarming:cassowary"
+    ],
+    "reikosfarming:cassowary_plume": [
+      "reikosfarming:cassowary"
+    ],
+    "reikosfarming:chinchilla_fur": [
+      "reikosfarming:chinchilla"
+    ],
+    "reikosfarming:condor_plume": [
+      "reikosfarming:condor"
+    ],
+    "reikosfarming:duck_egg": [
+      "reikosfarming:duck"
+    ],
+    "reikosfarming:elk_antler": [
+      "reikosfarming:elk"
+    ],
+    "reikosfarming:emu_egg": [
+      "reikosfarming:emu"
+    ],
+    "reikosfarming:flamingo_feather": [
+      "reikosfarming:flamingo"
+    ],
+    "reikosfarming:goat_milk_bottle": [
+      "minecraft:goat"
+    ],
+    "reikosfarming:goat_milk_bucket": [
+      "minecraft:goat"
+    ],
+    "reikosfarming:goose_down": [
+      "reikosfarming:goose"
+    ],
+    "reikosfarming:goose_egg": [
+      "reikosfarming:goose"
+    ],
+    "reikosfarming:guinea_egg": [
+      "reikosfarming:guinea_fowl"
+    ],
+    "reikosfarming:kiwi_egg": [
+      "reikosfarming:kiwi"
+    ],
+    "reikosfarming:llama_fiber": [
+      "minecraft:llama"
+    ],
+    "reikosfarming:mare_milk": [
+      "reikosfarming:wild_horse"
+    ],
+    "reikosfarming:milk_bottle": [
+      "minecraft:cow"
+    ],
+    "reikosfarming:moose_antler": [
+      "reikosfarming:moose"
+    ],
+    "reikosfarming:mountain_goat_wool": [
+      "reikosfarming:mountain_goat"
+    ],
+    "reikosfarming:mule_deer_antler": [
+      "reikosfarming:mule_deer"
+    ],
+    "reikosfarming:ostrich_egg": [
+      "reikosfarming:ostrich"
+    ],
+    "reikosfarming:ostrich_plume": [
+      "reikosfarming:ostrich"
+    ],
+    "reikosfarming:partridge_egg": [
+      "reikosfarming:partridge"
+    ],
+    "reikosfarming:peacock_feather": [
+      "reikosfarming:peafowl"
+    ],
+    "reikosfarming:penguin_guano": [
+      "reikosfarming:penguin"
+    ],
+    "reikosfarming:pheasant_egg": [
+      "reikosfarming:pheasant"
+    ],
+    "reikosfarming:pheasant_tail_feather": [
+      "reikosfarming:pheasant"
+    ],
+    "reikosfarming:pigeon_egg": [
+      "reikosfarming:pigeon"
+    ],
+    "reikosfarming:porcupine_quill": [
+      "reikosfarming:porcupine"
+    ],
+    "reikosfarming:pronghorn_horn": [
+      "reikosfarming:pronghorn"
+    ],
+    "reikosfarming:quail_egg": [
+      "reikosfarming:quail"
+    ],
+    "reikosfarming:rabbit_fur": [
+      "minecraft:rabbit"
+    ],
+    "reikosfarming:raw_alligator_hide": [
+      "reikosfarming:alligator"
+    ],
+    "reikosfarming:reindeer_antler": [
+      "reikosfarming:reindeer"
+    ],
+    "reikosfarming:reindeer_milk_bottle": [
+      "reikosfarming:reindeer"
+    ],
+    "reikosfarming:reindeer_milk_bucket": [
+      "reikosfarming:reindeer"
+    ],
+    "reikosfarming:rhea_egg": [
+      "reikosfarming:rhea"
+    ],
+    "reikosfarming:rhea_feather": [
+      "reikosfarming:rhea"
+    ],
+    "reikosfarming:secretary_quill": [
+      "reikosfarming:secretary_bird"
+    ],
+    "reikosfarming:shed_antler": [
+      "reikosfarming:fallow_deer"
+    ],
+    "reikosfarming:shed_snakeskin": [
+      "reikosfarming:garden_snake"
+    ],
+    "reikosfarming:sheep_milk_bottle": [
+      "minecraft:sheep"
+    ],
+    "reikosfarming:sheep_milk_bucket": [
+      "minecraft:sheep"
+    ],
+    "reikosfarming:turkey_egg": [
+      "reikosfarming:turkey"
+    ],
+    "reikosfarming:vicuna_fiber": [
+      "reikosfarming:vicuna"
+    ],
+    "reikosfarming:white_peacock_feather": [
+      "reikosfarming:peafowl"
+    ],
+    "reikosfarming:wolf_apple": [
+      "reikosfarming:maned_wolf"
+    ],
+    "reikosfarming:yak_fiber": [
+      "reikosfarming:yak"
+    ],
+    "reikosfarming:yak_milk_bottle": [
+      "reikosfarming:yak"
+    ],
+    "reikosfarming:yak_milk_bucket": [
+      "reikosfarming:yak"
+    ]
+  }
+}

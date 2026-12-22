@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_fennec_foxes",
+  "spawners": {
+    "type": "reikosfarming:fennec_fox",
+    "maxCount": 3,
+    "minCount": 2,
+    "weight": 4
+  }
+}

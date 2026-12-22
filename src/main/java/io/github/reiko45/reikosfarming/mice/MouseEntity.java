@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.mice;
 
+import io.github.reiko45.reikosfarming.dog.JackRussellEntity;
 import io.github.reiko45.reikosfarming.ferret.FerretEntity;
 import java.util.EnumSet;
 import javax.annotation.Nullable;
@@ -43,7 +44,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * A mouse. It moves in at a food store (see {@link Mice}), skitters about near it, and every {@code mouseNibbleTime} ticks
- * runs over and takes a bite (see {@link Larders}). It runs from cats, ferrets and players who come close, and leaves (slips
+ * runs over and takes a bite (see {@link Larders}). It runs from cats, ferrets, terriers and players who come close, and leaves (slips
  * off and is gone) after a day, when its store and every store near it has nothing left for it, or when a cat (or a working
  * ferret) keeps watch over its store for a few seconds. A hit or a cat's pounce is all it takes to get rid of one.
  */
@@ -110,6 +111,7 @@ public class MouseEntity extends PathfinderMob {
         goalSelector.addGoal(1, new PanicGoal(this, 1.6));
         goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Cat.class, 8.0F, 1.2, 1.4));
         goalSelector.addGoal(2, new AvoidEntityGoal<>(this, FerretEntity.class, 6.0F, 1.2, 1.4));
+        goalSelector.addGoal(2, new AvoidEntityGoal<>(this, JackRussellEntity.class, 6.0F, 1.2, 1.4));
         goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Player.class, 4.0F, 1.2, 1.4, EntitySelector.NO_CREATIVE_OR_SPECTATOR::test));
         goalSelector.addGoal(3, new LeaveGoal());
         goalSelector.addGoal(4, new NibbleGoal());

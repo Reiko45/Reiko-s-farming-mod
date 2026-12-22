@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_african_wild_dogs",
+  "spawners": {
+    "type": "reikosfarming:african_wild_dog",
+    "maxCount": 6,
+    "minCount": 4,
+    "weight": 3
+  }
+}

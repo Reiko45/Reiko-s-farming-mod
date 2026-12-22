@@ -4,7 +4,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 
 /**
- * The coats Farm Dogs, Border Collies and Corgis come in (each breed wears only some of them: see
+ * The coats Farm Dogs, Border Collies, Corgis and the working breeds come in (each breed wears only some of them: see
  * {@link FarmDogEntity#coats()}). A puppy takes after one of its parents.
  */
 public enum DogCoat implements StringRepresentable {
@@ -14,7 +14,19 @@ public enum DogCoat implements StringRepresentable {
     /** Mottled grey and black over white: a Border Collie's. */
     BLUE_MERLE("blue_merle"),
     /** Red-gold with black tips over its back and head: a Corgi's. */
-    SABLE("sable");
+    SABLE("sable"),
+    /** Snow white: a Great Pyrenees'. */
+    WHITE("white"),
+    /** White, with a badger's grey over its ears and round its eyes. */
+    BADGER("badger"),
+    /** White, with a painted face: a Jack Russell's. */
+    WHITE_AND_TAN("white_and_tan"),
+    WHITE_AND_BLACK("white_and_black"),
+    WHITE_AND_TRICOLOUR("white_and_tricolour"),
+    /** A dark saddle over tan: a Bloodhound's. */
+    BLACK_AND_TAN("black_and_tan"),
+    LIVER_AND_TAN("liver_and_tan"),
+    RED("red");
 
     private final String name;
 

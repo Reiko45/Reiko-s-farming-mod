@@ -396,6 +396,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         RainforestData.dataMaps(compostables);
         NightForestData.dataMaps(compostables);
         HighlandSteppeData.dataMaps(compostables);
+        WorkingWildDogData.dataMaps(compostables, builder(io.github.reiko45.reikosfarming.dog.WorkingDogs.SCENTS));
+        DuneCatData.dataMaps(compostables);
         peppersAndFlowers(compostables);
         marketValues();
     }
@@ -531,6 +533,8 @@ public final class ModDataMapProvider extends DataMapProvider {
         RainforestData.market(item);
         NightForestData.market(item);
         HighlandSteppeData.market(item);
+        WorkingWildDogData.market(item);
+        DuneCatData.market(item);
         // Sheep's milk cheeses: Pecorino Wheels, Fresh Feta and Roquefort.
         ZebuSheepData.marketValues(item);
         // From the mountains and the desert: wool, horns, venom and rattles.

@@ -336,6 +336,9 @@
     "reikosfarming:feather_grass": {
       "price": 3
     },
+    "reikosfarming:feather_lure": {
+      "price": 12
+    },
     "reikosfarming:field_cricket": {
       "price": 8
     },
@@ -519,6 +522,9 @@
     "reikosfarming:oyster_shell": {
       "price": 1
     },
+    "reikosfarming:pallas_fluff": {
+      "price": 25
+    },
     "reikosfarming:paper_cranes": {
       "price": 10
     },
@@ -599,6 +605,9 @@
     },
     "reikosfarming:roasted_termites": {
       "price": 7
+    },
+    "reikosfarming:roasted_tsamma_seeds": {
+      "price": 4
     },
     "reikosfarming:roe_antler": {
       "price": 6
@@ -699,6 +708,12 @@
     "reikosfarming:termites": {
       "price": 4
     },
+    "reikosfarming:tsamma_melon": {
+      "price": 7
+    },
+    "reikosfarming:tsamma_seeds": {
+      "price": 2
+    },
     "reikosfarming:turban_shell": {
       "price": 6
     },
@@ -737,6 +752,9 @@
     },
     "reikosfarming:whole_camembert": {
       "price": 220
+    },
+    "reikosfarming:wolf_apple": {
+      "price": 6
     },
     "reikosfarming:wombat_cubes": {
       "price": 6

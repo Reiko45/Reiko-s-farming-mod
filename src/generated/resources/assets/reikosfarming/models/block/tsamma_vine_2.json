@@ -1,0 +1,165 @@
+{
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#leaves"
+        },
+        "up": {
+          "texture": "#leaves"
+        }
+      },
+      "from": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": {
+        "angle": 0.0,
+        "axis": "y",
+        "origin": [
+          8,
+          0.3,
+          8
+        ]
+      },
+      "to": [
+        16,
+        0.3,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#leaves",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#leaves",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        1,
+        1.6,
+        1
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          8,
+          1.6,
+          8
+        ]
+      },
+      "to": [
+        15,
+        1.6,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#upright",
+          "uv": [
+            0.0,
+            4.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#upright",
+          "uv": [
+            0.0,
+            4.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        0,
+        8
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          8,
+          0,
+          8
+        ]
+      },
+      "to": [
+        14,
+        8,
+        8
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#upright",
+          "uv": [
+            0.0,
+            4.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#upright",
+          "uv": [
+            0.0,
+            4.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        0,
+        8
+      ],
+      "rotation": {
+        "angle": -45.0,
+        "axis": "y",
+        "origin": [
+          8,
+          0,
+          8
+        ]
+      },
+      "to": [
+        14,
+        8,
+        8
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "leaves": "reikosfarming:block/tsamma_vine_2",
+    "melon": "reikosfarming:block/tsamma_melon_side",
+    "particle": "reikosfarming:block/tsamma_vine_2",
+    "top": "reikosfarming:block/tsamma_melon_top",
+    "upright": "reikosfarming:block/tsamma_vine_upright"
+  }
+}

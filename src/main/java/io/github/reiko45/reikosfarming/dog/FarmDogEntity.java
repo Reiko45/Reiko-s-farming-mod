@@ -99,7 +99,8 @@ import net.neoforged.neoforge.event.EventHooks;
  *
  * <p>The Farm Dog herds every kind alike. The herding breeds built on it ({@link BorderCollieEntity} and
  * {@link CorgiEntity}) each work their own kind of livestock better (see {@link #herderFor}), and are the same dog in
- * everything else. Any two of them breed, and a puppy takes after one parent: its breed and its coat.
+ * everything else. Any two of them breed, and a puppy takes after one parent: its breed and its coat. The working breeds (see
+ * {@link WorkingDogs}) are told what to do the same way, but have work of their own to do.
  */
 public class FarmDogEntity extends TamableAnimal {
     /** How far up and down from its spot its field reaches. */
@@ -271,7 +272,7 @@ public class FarmDogEntity extends TamableAnimal {
                 return sitsNow();
             }
         });
-        goalSelector.addGoal(3, new FarmDogWorkGoal(this));
+        addWorkGoals();
         goalSelector.addGoal(3, new GoHomeGoal());
         goalSelector.addGoal(4, new FollowOwnerGoal(this, 1.0, 10.0F, 2.0F) {
             @Override
@@ -290,6 +291,11 @@ public class FarmDogEntity extends TamableAnimal {
         goalSelector.addGoal(8, new WaterAvoidingRandomStrollGoal(this, 0.8));
         goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(10, new RandomLookAroundGoal(this));
+    }
+
+    /** What it does when it's told to work, at priority 3. (Called as it's being made: its own fields aren't set yet.) */
+    protected void addWorkGoals() {
+        goalSelector.addGoal(3, new FarmDogWorkGoal(this));
     }
 
     @Override
@@ -478,7 +484,7 @@ public class FarmDogEntity extends TamableAnimal {
         ignoredCrops.put(crop.asLong(), level().getGameTime() + ticks);
     }
 
-    private boolean isIgnored(Entity mob) {
+    boolean isIgnored(Entity mob) {
         return ignoredMobs.getOrDefault(mob.getUUID(), Long.MIN_VALUE) >= level().getGameTime();
     }
 
@@ -551,9 +557,14 @@ public class FarmDogEntity extends TamableAnimal {
 
     /** Barks: a pest runs from it, and its head jerks up. */
     public void bark() {
-        playSound(SoundEvents.WOLF_AMBIENT, 1.0F, (1.1F + random.nextFloat() * 0.2F) * pitchScale());
+        playSound(getBarkSound(), 1.0F, (1.1F + random.nextFloat() * 0.2F) * pitchScale());
         barkAnimation = BARK_ANIMATION;
         level().broadcastEntityEvent(this, BARK_EVENT);
+    }
+
+    /** What its bark sounds like, before {@link #pitchScale()}. */
+    protected SoundEvent getBarkSound() {
+        return SoundEvents.WOLF_AMBIENT;
     }
 
     /** Ticks left of its bark, for drawing it. */
@@ -723,14 +734,16 @@ public class FarmDogEntity extends TamableAnimal {
         };
     }
 
-    /** How the farm round it is doing: strays, pens and pests. */
+    /** What it says when asked how it's doing: how its work's going if it's at work, or what it was last told to do. */
     public Component status() {
-        if (mode != Mode.WORK || !isWorking()) {
-            if (mode == Mode.WORK && isLeashed()) {
-                return Component.translatable("dog.reikosfarming.status.leashed", getDisplayName());
-            }
-            return modeMessage();
+        if (mode == Mode.WORK && isLeashed()) {
+            return Component.translatable("dog.reikosfarming.status.leashed", getDisplayName());
         }
+        return isWorking() ? workStatus() : modeMessage();
+    }
+
+    /** How the farm round it is doing: strays, pens and pests. */
+    protected Component workStatus() {
         List<Pens.Pen> pens = pens();
         int strays = strays(pens).size();
         Component herding;

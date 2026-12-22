@@ -120,12 +120,12 @@ public class RattlesnakeEntity extends DesertAnimal {
         return COATS;
     }
 
-    /** Red ones among the red rocks, and diamondbacks and little horned sidewinders on the sand. */
+    /** Red ones among the red rocks, and diamondbacks on the sand. (The coat called "sidewinder" is only on old ones: sidewinders are a snake of their own now.) */
     @Override
     protected int wildCoat(ServerLevelAccessor level, RandomSource random) {
         boolean badlands = level.getBiome(blockPosition()).is(net.minecraft.tags.BiomeTags.IS_BADLANDS);
         int roll = random.nextInt(10);
-        return badlands ? roll < 7 ? 1 : 0 : roll < 5 ? 0 : roll < 9 ? 2 : 1;
+        return badlands ? roll < 7 ? 1 : 0 : roll < 9 ? 0 : 1;
     }
 
     @Override

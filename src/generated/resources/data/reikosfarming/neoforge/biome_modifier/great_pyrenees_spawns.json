@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_great_pyrenees",
+  "spawners": {
+    "type": "reikosfarming:great_pyrenees",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 2
+  }
+}

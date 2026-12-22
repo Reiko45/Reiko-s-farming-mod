@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#reikosfarming:has_tsamma_melons",
+  "features": "reikosfarming:wild_tsamma_melons",
+  "step": "vegetal_decoration"
+}

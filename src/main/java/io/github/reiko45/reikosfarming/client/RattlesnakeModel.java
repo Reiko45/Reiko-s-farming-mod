@@ -154,6 +154,23 @@ public class RattlesnakeModel extends HierarchicalModel<RattlesnakeEntity> {
         part.setRotation((float) -Mth.atan2(y, Mth.sqrt(x * x + z * z)), (float) Mth.atan2(x, z), 0.0F);
     }
 
+    /** How thick its body is at joint {@code segment}. */
+    protected float height(int segment) {
+        return HEIGHTS[Math.min(segment, SEGMENTS - 1)];
+    }
+
+    /** Whether it has a horn over each eye: only the old sidewinders do. */
+    protected boolean isHorned(RattlesnakeEntity snake) {
+        return snake.coatName().equals("sidewinder");
+    }
+
+    /** Where joint {@code joint} lies as it goes along the ground, or lies on it: in curves that run down its body. */
+    protected void crawl(RattlesnakeEntity snake, int joint, float limbSwing, float moving, float partialTick, Vector3f to) {
+        float wave = joint * 0.85F - limbSwing * 1.3F;
+        to.set(Mth.sin(wave) * 2.6F * Math.min(1.0F, 0.3F + joint * 0.2F), 24.0F - height(joint) * 0.5F - Math.max(0.0F, Mth.cos(wave)) * 0.6F * moving,
+                (joint - SEGMENTS * 0.5F) * LENGTH * 0.93F);
+    }
+
     @Override
     public void setupAnim(RattlesnakeEntity snake, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         root.getAllParts().forEach(ModelPart::resetPose);
@@ -163,10 +180,7 @@ public class RattlesnakeModel extends HierarchicalModel<RattlesnakeEntity> {
         float strike = snake.getStrike(partial);
         float moving = Math.min(1.0F, limbSwingAmount * 2.0F);
         for (int i = 0; i <= SEGMENTS; i++) {
-            float wave = i * 0.85F - limbSwing * 1.3F;
-            float along = (i - SEGMENTS * 0.5F) * LENGTH * 0.93F;
-            joints[i].set(Mth.sin(wave) * 2.6F * Math.min(1.0F, 0.3F + i * 0.2F), 24.0F - HEIGHTS[Math.min(i, SEGMENTS - 1)] * 0.5F
-                    - Math.max(0.0F, Mth.cos(wave)) * 0.6F * moving, along);
+            crawl(snake, i, limbSwing, moving, partial, joints[i]);
             if (coiled > 0.0F) {
                 joints[i].lerp(coil(i, coiledJoint), coiled);
             }
@@ -190,7 +204,7 @@ public class RattlesnakeModel extends HierarchicalModel<RattlesnakeEntity> {
         head.yRot = netHeadYaw * Mth.DEG_TO_RAD * 0.6F;
         // It tastes the air.
         tongue.visible = ageInTicks % 50.0F < 14.0F && ageInTicks % 4.0F < 3.0F && strike <= 0.0F;
-        boolean horned = snake.coatName().equals("sidewinder");
+        boolean horned = isHorned(snake);
         rightHorn.visible = horned;
         leftHorn.visible = horned;
     }
