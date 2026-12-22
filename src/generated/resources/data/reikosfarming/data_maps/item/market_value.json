@@ -156,6 +156,9 @@
     "reikosfarming:bison_wool": {
       "price": 14
     },
+    "reikosfarming:blue_and_gold_macaw_feather": {
+      "price": 14
+    },
     "reikosfarming:blue_cheese_wheel": {
       "price": 260
     },
@@ -246,6 +249,9 @@
     "reikosfarming:hawk_feather": {
       "price": 6
     },
+    "reikosfarming:hyacinth_macaw_feather": {
+      "price": 14
+    },
     "reikosfarming:jeans": {
       "price": 120
     },
@@ -254,6 +260,9 @@
     },
     "reikosfarming:llama_fiber": {
       "price": 10
+    },
+    "reikosfarming:military_macaw_feather": {
+      "price": 14
     },
     "reikosfarming:mohair": {
       "price": 13
@@ -326,6 +335,9 @@
     },
     "reikosfarming:salted_ham": {
       "price": 20
+    },
+    "reikosfarming:scarlet_macaw_feather": {
+      "price": 14
     },
     "reikosfarming:scent_post": {
       "price": 14

@@ -121,15 +121,23 @@ public final class RightClickHarvest {
      */
     public static boolean harvest(ServerLevel level, BlockPos pos, BlockState state, @Nullable Player player, ItemStack tool,
             Consumer<ItemStack> sink) {
+        // Everything picked goes in the Farm Ledger: the player's, or the nearest farmer's for a machine or a golem.
+        // Written down before it's put away anywhere, while its count still holds.
+        return pick(level, pos, state, player, tool, stack -> {
+            FarmLedger.recordHarvest(level, pos, player, stack);
+            sink.accept(stack);
+        });
+    }
+
+    /**
+     * Picks a ripe crop and replants it, as {@link #harvest} does, without writing it in anyone's Farm Ledger: for a thief that has
+     * it off the plant, say. Returns false (and changes nothing) if it isn't a ripe, harvestable crop.
+     */
+    public static boolean pick(ServerLevel level, BlockPos pos, BlockState state, @Nullable Player player, ItemStack tool,
+            Consumer<ItemStack> dropSink) {
         if (!isRipeHarvestableCrop(state)) {
             return false;
         }
-        // Everything picked goes in the Farm Ledger: the player's, or the nearest farmer's for a machine or a golem.
-        // Written down before it's put away anywhere, while its count still holds.
-        Consumer<ItemStack> dropSink = stack -> {
-            FarmLedger.recordHarvest(level, pos, player, stack);
-            sink.accept(stack);
-        };
         if (state.getBlock() instanceof GrapeTrellisBlock) {
             // A grape vine stays on its trellis: only its grapes come off.
             return GrapeTrellisBlock.harvest(level, pos, state, player, dropSink);

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_weasels",
+  "spawners": {
+    "type": "reikosfarming:weasel",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 2
+  }
+}
