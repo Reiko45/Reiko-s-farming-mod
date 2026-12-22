@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_lemurs",
+  "spawners": {
+    "type": "reikosfarming:ring_tailed_lemur",
+    "maxCount": 6,
+    "minCount": 4,
+    "weight": 7
+  }
+}

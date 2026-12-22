@@ -14,7 +14,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
@@ -32,8 +31,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -233,32 +230,11 @@ public class ToucanEntity extends WildBird {
         if (sapling == null || random.nextDouble() >= chance) {
             return null;
         }
-        BlockState plant = sapling.defaultBlockState();
-        for (int tries = 0; tries < 16; tries++) {
-            int x = blockPosition().getX() + random.nextInt(SEED_RADIUS * 2 + 1) - SEED_RADIUS;
-            int z = blockPosition().getZ() + random.nextInt(SEED_RADIUS * 2 + 1) - SEED_RADIUS;
-            BlockPos spot = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
-            if (Math.abs(spot.getY() - getY()) > 16 || !level.getBlockState(spot.below()).is(Squirrels.CACHE_GROUND)
-                    || !level.getBlockState(spot).canBeReplaced() || !level.getFluidState(spot).isEmpty() || !plant.canSurvive(level, spot)
-                    || isCrowded(level, spot)) {
-                continue;
-            }
-            level.setBlock(spot, plant, Block.UPDATE_ALL);
+        BlockPos spot = Squirrels.plantNear(level, blockPosition(), sapling, SEED_RADIUS, random);
+        if (spot != null) {
             planted++;
-            return spot;
         }
-        return null;
-    }
-
-    /** Whether there's a sapling, a trunk or the like within two blocks of {@code spot}: no room for another tree. */
-    private static boolean isCrowded(ServerLevel level, BlockPos spot) {
-        for (BlockPos pos : BlockPos.betweenClosed(spot.offset(-2, 0, -2), spot.offset(2, 1, 2))) {
-            BlockState state = level.getBlockState(pos);
-            if (state.is(BlockTags.SAPLINGS) || state.is(BlockTags.LOGS) || state.hasBlockEntity()) {
-                return true;
-            }
-        }
-        return false;
+        return spot;
     }
 
     // --- Each tick

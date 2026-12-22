@@ -1,0 +1,304 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#rock"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#rock"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#rock"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#rock"
+        },
+        "up": {
+          "texture": "#floor"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#rock"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#pink",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#pink",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        2.5,
+        4,
+        6
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          5,
+          4,
+          6
+        ]
+      },
+      "shade": false,
+      "to": [
+        7.5,
+        9,
+        6
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#pink",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#pink",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        2.5,
+        4,
+        6
+      ],
+      "rotation": {
+        "angle": -45.0,
+        "axis": "y",
+        "origin": [
+          5,
+          4,
+          6
+        ]
+      },
+      "shade": false,
+      "to": [
+        7.5,
+        9,
+        6
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#green",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#green",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        7.5,
+        4,
+        9.5
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          10.5,
+          4,
+          9.5
+        ]
+      },
+      "shade": false,
+      "to": [
+        13.5,
+        10,
+        9.5
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#green",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#green",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        7.5,
+        4,
+        9.5
+      ],
+      "rotation": {
+        "angle": -45.0,
+        "axis": "y",
+        "origin": [
+          10.5,
+          4,
+          9.5
+        ]
+      },
+      "shade": false,
+      "to": [
+        13.5,
+        10,
+        9.5
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#green",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#green",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        4.5,
+        4,
+        11
+      ],
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          6.5,
+          4,
+          11
+        ]
+      },
+      "shade": false,
+      "to": [
+        8.5,
+        8,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#green",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#green",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        4.5,
+        4,
+        11
+      ],
+      "rotation": {
+        "angle": -45.0,
+        "axis": "y",
+        "origin": [
+          6.5,
+          4,
+          11
+        ]
+      },
+      "shade": false,
+      "to": [
+        8.5,
+        8,
+        11
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "floor": "reikosfarming:block/tide_pool_floor",
+    "green": "reikosfarming:block/tide_pool_anemone_green",
+    "mussels": "reikosfarming:block/tide_pool_mussels",
+    "particle": "reikosfarming:block/tide_pool_rock",
+    "pink": "reikosfarming:block/tide_pool_anemone_pink",
+    "rock": "reikosfarming:block/tide_pool_rock",
+    "weed": "reikosfarming:block/tide_pool_weed"
+  }
+}

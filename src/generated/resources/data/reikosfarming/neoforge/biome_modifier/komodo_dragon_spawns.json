@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_komodo_dragons",
+  "spawners": {
+    "type": "reikosfarming:komodo_dragon",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 3
+  }
+}

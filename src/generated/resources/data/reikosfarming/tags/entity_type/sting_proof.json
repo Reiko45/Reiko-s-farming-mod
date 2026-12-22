@@ -1,0 +1,23 @@
+{
+  "values": [
+    "minecraft:turtle",
+    "minecraft:iron_golem",
+    "minecraft:snow_golem",
+    "minecraft:guardian",
+    "minecraft:elder_guardian",
+    "reikosfarming:farm_golem",
+    "reikosfarming:seal",
+    "reikosfarming:penguin",
+    "reikosfarming:walrus",
+    "reikosfarming:starfish",
+    "reikosfarming:hermit_crab",
+    "reikosfarming:humpback_whale",
+    "reikosfarming:sperm_whale",
+    "reikosfarming:orca",
+    "reikosfarming:great_white_shark",
+    "reikosfarming:hammerhead_shark",
+    "reikosfarming:reef_shark",
+    "reikosfarming:manta_ray",
+    "reikosfarming:seahorse"
+  ]
+}

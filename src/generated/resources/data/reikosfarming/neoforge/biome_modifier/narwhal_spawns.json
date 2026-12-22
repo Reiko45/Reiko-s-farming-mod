@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_narwhals",
+  "spawners": {
+    "type": "reikosfarming:narwhal",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 3
+  }
+}

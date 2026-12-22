@@ -42,6 +42,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -217,6 +218,39 @@ public final class Squirrels {
         }
         Sprout sprout = stack.getItemHolder().getData(SPROUTS_INTO);
         return sprout == null ? null : sprout.sapling();
+    }
+
+    /**
+     * Plants {@code sapling} somewhere on soft open ground within {@code radius} blocks of {@code pos}, with nothing growing there yet
+     * and no other tree too near. Returns where, or null if there's nowhere it'd grow.
+     */
+    @Nullable
+    public static BlockPos plantNear(ServerLevel level, BlockPos pos, Block sapling, int radius, RandomSource random) {
+        BlockState plant = sapling.defaultBlockState();
+        for (int tries = 0; tries < 16; tries++) {
+            int x = pos.getX() + random.nextInt(radius * 2 + 1) - radius;
+            int z = pos.getZ() + random.nextInt(radius * 2 + 1) - radius;
+            BlockPos spot = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+            if (Math.abs(spot.getY() - pos.getY()) > 16 || !level.getBlockState(spot.below()).is(CACHE_GROUND)
+                    || !level.getBlockState(spot).canBeReplaced() || !level.getFluidState(spot).isEmpty() || !plant.canSurvive(level, spot)
+                    || isCrowded(level, spot)) {
+                continue;
+            }
+            level.setBlock(spot, plant, Block.UPDATE_ALL);
+            return spot;
+        }
+        return null;
+    }
+
+    /** Whether there's a sapling, a trunk or the like within two blocks of {@code spot}: no room for another tree. */
+    private static boolean isCrowded(ServerLevel level, BlockPos spot) {
+        for (BlockPos pos : BlockPos.betweenClosed(spot.offset(-2, 0, -2), spot.offset(2, 1, 2))) {
+            BlockState state = level.getBlockState(pos);
+            if (state.is(BlockTags.SAPLINGS) || state.is(BlockTags.LOGS) || state.hasBlockEntity()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // --- Feeders

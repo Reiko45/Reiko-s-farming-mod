@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "eggs=0": {
+      "model": "reikosfarming:block/owl_hummock"
+    },
+    "eggs=1": {
+      "model": "reikosfarming:block/owl_hummock_1"
+    },
+    "eggs=2": {
+      "model": "reikosfarming:block/owl_hummock_2"
+    },
+    "eggs=3": {
+      "model": "reikosfarming:block/owl_hummock_3"
+    }
+  }
+}

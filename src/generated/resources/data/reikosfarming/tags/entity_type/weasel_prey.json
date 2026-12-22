@@ -1,6 +1,7 @@
 {
   "values": [
     "reikosfarming:mouse",
-    "minecraft:rabbit"
+    "minecraft:rabbit",
+    "reikosfarming:arctic_hare"
   ]
 }

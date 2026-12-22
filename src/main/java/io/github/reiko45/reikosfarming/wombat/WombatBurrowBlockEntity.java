@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.wombat;
 
 import io.github.reiko45.reikosfarming.den.Dens;
 import io.github.reiko45.reikosfarming.den.MouthedDenBlockEntity;
+import io.github.reiko45.reikosfarming.downunder.TasmanianDevilEntity;
 import io.github.reiko45.reikosfarming.marsupial.Marsupials;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -33,9 +34,10 @@ public class WombatBurrowBlockEntity extends MouthedDenBlockEntity {
         return CROWD;
     }
 
+    /** Any wombat, and a Tasmanian devil that needs somewhere to sleep. */
     @Override
     protected boolean takesGuests(Animal animal) {
-        return animal instanceof WombatEntity;
+        return animal instanceof WombatEntity || animal instanceof TasmanianDevilEntity;
     }
 
     static void serverTick(Level level, BlockPos pos, BlockState state, WombatBurrowBlockEntity burrow) {

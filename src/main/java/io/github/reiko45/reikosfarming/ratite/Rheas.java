@@ -4,7 +4,6 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.List;
-import javax.annotation.Nullable;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.ItemTags;
@@ -101,28 +100,6 @@ public final class Rheas {
         modEventBus.addListener((RegisterSpawnPlacementsEvent event) ->
                 event.register(RHEA.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                         Animal::checkAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE));
-    }
-
-    /** The brooding cock near {@code hen} who'll take her egg to sit on, or null if there's none with room. */
-    @Nullable
-    public static RheaEntity cockFor(RheaEntity hen) {
-        RheaEntity best = null;
-        double bestDistance = Double.MAX_VALUE;
-        double reach = RheaEntity.COCK_REACH;
-        for (RheaEntity cock : hen.level().getEntitiesOfClass(RheaEntity.class, hen.getBoundingBox().inflate(reach),
-                cock -> cock != hen && cock.canTakeAnEgg())) {
-            double distance = cock.distanceToSqr(hen);
-            if (distance > reach * reach) {
-                continue;
-            }
-            // A cock already on a clutch is the one she looks for: she adds to his nest rather than start another.
-            if (best == null || cock.isBrooding() && !best.isBrooding()
-                    || cock.isBrooding() == best.isBrooding() && distance < bestDistance) {
-                bestDistance = distance;
-                best = cock;
-            }
-        }
-        return best;
     }
 
     // --- Config

@@ -280,6 +280,8 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         add(io.github.reiko45.reikosfarming.predator.Predators.BOBCAT.get(), LootTable.lootTable());
         // The herds of the savanna and the big cats aren't game either: they give nothing.
         SafariData.animals().forEach(animal -> add(animal, LootTable.lootTable()));
+        // Nor are the apes and the rainforest's animals.
+        RainforestData.animals().forEach(animal -> add(animal, LootTable.lootTable()));
         // Nor do hippos, crocodiles, hyenas and cheetahs. The herds of the plains are game: wildebeest and gazelles are eaten as
         // venison, and a warthog's as good as a wild boar, with tusks to match now and then.
         for (var animal : java.util.List.of(io.github.reiko45.reikosfarming.plains.Plains.HIPPO, io.github.reiko45.reikosfarming.plains.Plains.CROCODILE,
@@ -324,6 +326,29 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         add(io.github.reiko45.reikosfarming.koala.Koalas.ENTITY.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.wombat.Wombats.ENTITY.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.platypus.Platypuses.ENTITY.get(), LootTable.lootTable());
+        // A python leaves its skin, a Komodo dragon a thick one, and a cassowary its plumes; the other big reptiles and the other animals
+        // from down under leave nothing.
+        add(io.github.reiko45.reikosfarming.bigreptile.BigReptiles.PYTHON.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.reptile.Reptiles.SNAKESKIN_ITEM.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        add(io.github.reiko45.reikosfarming.bigreptile.BigReptiles.KOMODO_DRAGON.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.LEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        add(io.github.reiko45.reikosfarming.downunder.DownUnder.CASSOWARY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.downunder.DownUnder.CASSOWARY_PLUME.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        add(io.github.reiko45.reikosfarming.bigreptile.BigReptiles.IGUANA.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.bigreptile.BigReptiles.CHAMELEON.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.downunder.DownUnder.TASMANIAN_DEVIL.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.downunder.DownUnder.ECHIDNA.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.downunder.DownUnder.KIWI.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.downunder.DownUnder.DINGO.get(), LootTable.lootTable());
         // Nor do the wild neighbours: squirrels, beavers and otters are there to watch, not to hunt.
         add(io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), LootTable.lootTable());
         // Chipmunks (but for what's in their cheeks), prairie dogs, lizards and garden snakes neither; a porcupine leaves some quills.
@@ -364,6 +389,30 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         for (var type : SeaLifeData.EMPTY_HANDED) {
             add(type.get(), LootTable.lootTable());
         }
+        // Nor do most of the arctic, reef and tide pool animals. A hare is worth what a rabbit is, but for the foot; an octopus leaves ink,
+        // and a jellyfish, sometimes, a bit of slime.
+        for (var type : ArcticReefData.EMPTY_HANDED) {
+            add(type.get(), LootTable.lootTable());
+        }
+        add(io.github.reiko45.reikosfarming.arctic.ArcticLife.ARCTIC_HARE.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.RABBIT_HIDE)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.RABBIT).apply(SmeltItemFunction.smelted().when(shouldSmeltLoot())))));
+        add(io.github.reiko45.reikosfarming.arctic.ArcticLife.SNOWY_OWL.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.FEATHER).apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F))))));
+        add(io.github.reiko45.reikosfarming.reef.ReefLife.OCTOPUS.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.INK_SAC)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        add(io.github.reiko45.reikosfarming.reef.ReefLife.JELLYFISH.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .when(LootItemRandomChanceCondition.randomChance(0.3F))
+                        .add(LootItem.lootTableItem(Items.SLIME_BALL))));
         for (var shark : SeaLifeData.SHARKS) {
             add(shark.get(), LootTable.lootTable()
                     .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
@@ -524,7 +573,7 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
 
     @Override
     protected Stream<EntityType<?>> getKnownEntityTypes() {
-        return Stream.concat(Stream.concat(Stream.concat(SeaLifeData.types(), PlainsData.animals()), WetlandCaveData.types()), Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
+        return Stream.concat(Stream.of(SeaLifeData.types(), ArcticReefData.types(), PlainsData.animals(), RainforestData.animals().stream(), WetlandCaveData.types()).flatMap(types -> types), Stream.of(FarmGolems.ENTITY.get(), FarmDogs.ENTITY.get(), HerdingDogs.BORDER_COLLIE.get(), HerdingDogs.CORGI.get(),
                 Ducks.ENTITY.get(), Turkeys.ENTITY.get(), Mice.ENTITY.get(),
                 io.github.reiko45.reikosfarming.goose.Geese.ENTITY.get(), io.github.reiko45.reikosfarming.quail.Quails.ENTITY.get(),
                 FishFarming.CARP.get(), FishFarming.TROUT.get(), io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes.ENTITY.get(),
@@ -580,7 +629,12 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.smallhunter.SmallHunters.WOLVERINE.get(),
                 io.github.reiko45.reikosfarming.smallhunter.SmallHunters.RED_PANDA.get(),
                 io.github.reiko45.reikosfarming.kangaroo.Kangaroos.ENTITY.get(), io.github.reiko45.reikosfarming.koala.Koalas.ENTITY.get(),
-                io.github.reiko45.reikosfarming.wombat.Wombats.ENTITY.get(), io.github.reiko45.reikosfarming.platypus.Platypuses.ENTITY.get()));
+                io.github.reiko45.reikosfarming.wombat.Wombats.ENTITY.get(), io.github.reiko45.reikosfarming.platypus.Platypuses.ENTITY.get(),
+                io.github.reiko45.reikosfarming.bigreptile.BigReptiles.PYTHON.get(), io.github.reiko45.reikosfarming.bigreptile.BigReptiles.IGUANA.get(),
+                io.github.reiko45.reikosfarming.bigreptile.BigReptiles.CHAMELEON.get(), io.github.reiko45.reikosfarming.bigreptile.BigReptiles.KOMODO_DRAGON.get(),
+                io.github.reiko45.reikosfarming.downunder.DownUnder.TASMANIAN_DEVIL.get(), io.github.reiko45.reikosfarming.downunder.DownUnder.ECHIDNA.get(),
+                io.github.reiko45.reikosfarming.downunder.DownUnder.CASSOWARY.get(), io.github.reiko45.reikosfarming.downunder.DownUnder.KIWI.get(),
+                io.github.reiko45.reikosfarming.downunder.DownUnder.DINGO.get()));
     }
 
     /** Up to {@code feathers} feathers, and one {@code meat} (cooked, if it died on fire). */

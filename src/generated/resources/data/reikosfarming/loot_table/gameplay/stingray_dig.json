@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:moon_shell",
+          "weight": 24
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:whelk_shell",
+          "weight": 24
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:turban_shell",
+          "weight": 16
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 2.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "reikosfarming:mussel",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:clay_ball",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:oyster",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:conch_shell",
+          "weight": 4
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "reikosfarming:gameplay/stingray_dig"
+}

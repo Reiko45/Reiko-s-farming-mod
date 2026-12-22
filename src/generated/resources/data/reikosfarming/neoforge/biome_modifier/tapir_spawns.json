@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_tapirs",
+  "spawners": {
+    "type": "reikosfarming:tapir",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 7
+  }
+}

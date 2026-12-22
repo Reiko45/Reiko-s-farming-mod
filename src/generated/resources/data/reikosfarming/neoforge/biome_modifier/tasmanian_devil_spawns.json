@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_tasmanian_devils",
+  "spawners": {
+    "type": "reikosfarming:tasmanian_devil",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 4
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "tadpole=0": {
+      "model": "reikosfarming:block/bromeliad"
+    },
+    "tadpole=1": {
+      "model": "reikosfarming:block/bromeliad_tadpole"
+    },
+    "tadpole=2": {
+      "model": "reikosfarming:block/bromeliad_tadpole"
+    },
+    "tadpole=3": {
+      "model": "reikosfarming:block/bromeliad_tadpole"
+    },
+    "tadpole=4": {
+      "model": "reikosfarming:block/bromeliad_tadpole"
+    },
+    "tadpole=5": {
+      "model": "reikosfarming:block/bromeliad_tadpole"
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#rock",
+          "uv": [
+            2.0,
+            0.0,
+            14.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#rock",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            12.0
+          ]
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#rock"
+        },
+        "south": {
+          "texture": "#rock"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#rock"
+        },
+        "west": {
+          "texture": "#rock"
+        }
+      },
+      "from": [
+        2,
+        4,
+        0
+      ],
+      "to": [
+        14,
+        16,
+        2
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rock",
+          "uv": [
+            3.0,
+            2.0,
+            9.0,
+            3.5
+          ]
+        },
+        "east": {
+          "texture": "#rock",
+          "uv": [
+            2.0,
+            8.5,
+            3.5,
+            12.0
+          ]
+        },
+        "north": {
+          "texture": "#rock",
+          "uv": [
+            3.0,
+            8.5,
+            9.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#rock"
+        },
+        "up": {
+          "texture": "#rock"
+        },
+        "west": {
+          "texture": "#rock"
+        }
+      },
+      "from": [
+        3,
+        4,
+        2
+      ],
+      "to": [
+        9,
+        7.5,
+        3.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#rock",
+          "uv": [
+            9.0,
+            2.0,
+            13.0,
+            3.0
+          ]
+        },
+        "east": {
+          "texture": "#rock",
+          "uv": [
+            2.0,
+            10.5,
+            3.0,
+            12.0
+          ]
+        },
+        "north": {
+          "texture": "#rock",
+          "uv": [
+            9.0,
+            10.5,
+            13.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#rock"
+        },
+        "up": {
+          "texture": "#rock"
+        },
+        "west": {
+          "texture": "#rock"
+        }
+      },
+      "from": [
+        9,
+        4,
+        2
+      ],
+      "to": [
+        13,
+        5.5,
+        3
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#mussels",
+          "uv": [
+            8.5,
+            2.0,
+            13.0,
+            2.6
+          ]
+        },
+        "east": {
+          "texture": "#mussels",
+          "uv": [
+            2.0,
+            3.5,
+            2.6,
+            7.0
+          ]
+        },
+        "north": {
+          "texture": "#mussels",
+          "uv": [
+            8.5,
+            3.5,
+            13.0,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#mussels"
+        },
+        "up": {
+          "texture": "#mussels"
+        },
+        "west": {
+          "texture": "#mussels"
+        }
+      },
+      "from": [
+        8.5,
+        9,
+        2
+      ],
+      "to": [
+        13,
+        12.5,
+        2.6
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "floor": "reikosfarming:block/tide_pool_floor",
+    "green": "reikosfarming:block/tide_pool_anemone_green",
+    "mussels": "reikosfarming:block/tide_pool_mussels",
+    "particle": "reikosfarming:block/tide_pool_rock",
+    "pink": "reikosfarming:block/tide_pool_anemone_pink",
+    "rock": "reikosfarming:block/tide_pool_rock",
+    "weed": "reikosfarming:block/tide_pool_weed"
+  }
+}

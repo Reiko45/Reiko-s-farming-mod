@@ -430,6 +430,8 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 }
                 context.register(WILD_POND_ALGAE, SwanCallDuckData.wildAlgae());
                 AustralianBugData.configuredFeatures(context);
+                ArcticReefData.configuredFeatures(context);
+                RainforestData.configured(context);
                 context.register(WILD_STRAWBERRIES, ripePatch(GreenhouseFruits.STRAWBERRY_PLANT.get().defaultBlockState()
                         .setValue(StrawberryPlantBlock.AGE, StrawberryPlantBlock.MAX_AGE), Blocks.GRASS_BLOCK));
                 // A run of three to seven grown hedges, in fruit.
@@ -456,6 +458,8 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                     context.register(wildFlowerPlaced(kind), wildPatch(configured.getOrThrow(wildFlower(kind)), WILDFLOWER_RARITY));
                 }
                 AustralianBugData.placedFeatures(context);
+                ArcticReefData.placedFeatures(context);
+                RainforestData.placed(context, configured);
                 context.register(WILD_STRAWBERRIES_PLACED, wildPatch(configured.getOrThrow(WILD_STRAWBERRIES)));
                 context.register(WILD_POND_ALGAE_PLACED, SwanCallDuckData.wildAlgaePlaced(configured.getOrThrow(WILD_POND_ALGAE)));
                 for (HedgeKind kind : HedgeKind.values()) {
@@ -467,6 +471,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 var placed = context.lookup(Registries.PLACED_FEATURE);
                 SafariData.biomeModifiers(context, biomes, placed);
                 WetlandCaveData.biomeModifiers(context, biomes, placed);
+                RainforestData.biomeModifiers(context, biomes, placed);
                 PlainsData.biomeModifiers(context, biomes, placed);
                 context.register(FARM_DOG_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(FarmDogs.SPAWNS_IN), new MobSpawnSettings.SpawnerData(FarmDogs.ENTITY.get(), 3, 1, 2)));
@@ -599,6 +604,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(COYOTE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.predator.Predators.COYOTES_SPAWN_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.predator.Predators.COYOTE.get(), 2, 1, 3)));
+                BigReptileDownUnderData.spawns(context, biomes);
                 context.register(KANGAROO_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.kangaroo.Kangaroos.SPAWNS_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.kangaroo.Kangaroos.ENTITY.get(), 7, 2, 5)));
@@ -658,6 +664,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.penguin.Penguins.ENTITY.get(), 2, 3, 5)));
                 MountainDesertData.spawns(context, biomes);
                 SeaLifeData.spawns(context, biomes);
+                ArcticReefData.spawns(context, biomes);
                 context.register(HAWK_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.raptor.Raptors.HAWKS_SPAWN_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.raptor.Raptors.HAWK.get(), 2, 1, 2)));

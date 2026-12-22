@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "reikosfarming:block/komodo_dragon_eggs"
+      },
+      {
+        "model": "reikosfarming:block/komodo_dragon_eggs",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/komodo_dragon_eggs",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/komodo_dragon_eggs",
+        "y": 270
+      }
+    ]
+  }
+}

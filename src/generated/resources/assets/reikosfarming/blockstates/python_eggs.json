@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "reikosfarming:block/python_eggs"
+      },
+      {
+        "model": "reikosfarming:block/python_eggs",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/python_eggs",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/python_eggs",
+        "y": 270
+      }
+    ]
+  }
+}

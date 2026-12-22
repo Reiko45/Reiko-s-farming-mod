@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_jellyfish",
+  "spawners": {
+    "type": "reikosfarming:jellyfish",
+    "maxCount": 5,
+    "minCount": 2,
+    "weight": 4
+  }
+}
