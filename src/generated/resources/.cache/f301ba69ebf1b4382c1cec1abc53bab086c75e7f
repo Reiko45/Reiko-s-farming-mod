@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T02:59:25.277620782	Tags for minecraft:item mod id reikosfarming
+// 1.21.1	2026-12-22T04:17:47.771172062	Tags for minecraft:item mod id reikosfarming
 c5a1d5723b7f06913bad2baedb2ad0d55dd3a42f data/c/tags/item/batter.json
 5cfb6c285756c789812d306eb355beee5540c51d data/c/tags/item/berries.json
 a89e1cc5af2172067b2003844fcd60afbbe4c96c data/c/tags/item/berries/elderberry.json
@@ -149,7 +149,7 @@ b1d0024d1603129e93bebb26fd57d8fbd890bfbb data/c/tags/item/drinks/vermouth.json
 b36d69ba0a59967c218d05b68b66e33f92d87e64 data/c/tags/item/drinks/wine.json
 19a876da047415a2c4541ccd901c1675dd50711a data/c/tags/item/egg.json
 19a876da047415a2c4541ccd901c1675dd50711a data/c/tags/item/eggs.json
-4ecd7228df722842c01c4aa670a5f7f0a0748976 data/c/tags/item/feathers.json
+f6265183f2513a120c5e0cc39a4cdf76c6409b27 data/c/tags/item/feathers.json
 2712c6ad84b5a1574b383217a899f18a0977dfc5 data/c/tags/item/fiber.json
 fe36220159f44b784c47a2e02123fff463ea0cdd data/c/tags/item/fiber/cotton.json
 311f515981bb5a8a34c88959ce9b546acf42fc79 data/c/tags/item/fiber/flax.json
@@ -526,6 +526,7 @@ ad8c2e1a3f2601e9e9cc062549ee18cf0bd56671 data/reikosfarming/tags/item/fries.json
 1917c2b482e2c37f5c5859af7ae483ac2589b184 data/reikosfarming/tags/item/fritter_apples.json
 c0f98cb7e8e3e5447e5ac676feb05f56d199a023 data/reikosfarming/tags/item/fritter_corn.json
 44f8dde612760d34e3af8f9c6449a804ba690ee5 data/reikosfarming/tags/item/fruit_sojus.json
+b75a60735c7a2ea1040231f3b688178e01614fbd data/reikosfarming/tags/item/fruit_table_food.json
 cf880f37b1d97565d8436d0ddd1fe4fb466b3bb6 data/reikosfarming/tags/item/fruit_wines.json
 60a117aa4ddf9a4b1cd748db64431a0c70149d8b data/reikosfarming/tags/item/fry_food.json
 12337c43e50c5d5d319c272094ac9d4afaa8d9d5 data/reikosfarming/tags/item/game_bird_food.json
@@ -551,7 +552,7 @@ c72a6a8a1305a6b0c6f5e57c78e9eb4034025114 data/reikosfarming/tags/item/guinea_pig
 5615443d71f173a98f837f326f5d8a9a61030d57 data/reikosfarming/tags/item/hanging_herbs.json
 d3e627703ff868be8a5fb876bc9bfd1118622efb data/reikosfarming/tags/item/hangover_cures.json
 adb3bc566891401b52dffd88961f70dc455f6141 data/reikosfarming/tags/item/harvest_sack_produce.json
-4b9a6e725dd83cd69e8bf16361eb9ee9d85bd9e2 data/reikosfarming/tags/item/hat_plumes.json
+dcb16c4133c8b9940dc76d3e5e4ae3ec038aab02 data/reikosfarming/tags/item/hat_plumes.json
 04a0e1ee8c820ac8b9718f543894654a20fb3844 data/reikosfarming/tags/item/hay_bales.json
 c52a838d5eec2742a40abdc80e7c27bb7d69fc7c data/reikosfarming/tags/item/haylage_bales.json
 41dee96c37ed23a4fbb184687b1d06bd3b824298 data/reikosfarming/tags/item/hearth_fuels.json
@@ -575,6 +576,7 @@ c3d0ba57428316b8606dd225c3514fc0b26cc538 data/reikosfarming/tags/item/ice_creams
 3e75bafd0ce75b0cd9d8d086cec75fc3f4d748a9 data/reikosfarming/tags/item/jam_berries.json
 726345a709e241e784c6e1830ca413aa551440f7 data/reikosfarming/tags/item/jam_fruits.json
 286681cbe4402811555c671695bd30067376c26a data/reikosfarming/tags/item/jams.json
+dca6e393155dd08204b8f738f3e2542c3391b8f9 data/reikosfarming/tags/item/jungle_fruit.json
 cac48febd3757e88138d6183f89840946d2b70bb data/reikosfarming/tags/item/kefir_cultures.json
 a884aca46db09579183ec654065c95df15d5475d data/reikosfarming/tags/item/keg_drinks.json
 726dec75ba3424f51ce0147937efc581f7767199 data/reikosfarming/tags/item/kimchi_seasonings.json
@@ -601,6 +603,7 @@ da6cb4cf6be36bcf72244f4e8f7deb8d303dc28f data/reikosfarming/tags/item/live_trap_
 910f3023cd20d843549bade13e4214d49d948107 data/reikosfarming/tags/item/lizard_food.json
 202788e2a31ad2e8d9095ad1c0adc4aaecbaf901 data/reikosfarming/tags/item/log_mushrooms.json
 de628fbd53dfb57a41b438fe426a97f03016e4ac data/reikosfarming/tags/item/low_alcohol_drinks.json
+07d01cd47eb45cedc851c04b086aa7a256472638 data/reikosfarming/tags/item/macaw_feathers.json
 68894731e441e14844afc352796a85d16271dab2 data/reikosfarming/tags/item/malting_grains.json
 10beacf3c85c4c374f6575113f04bf10c8db5b1c data/reikosfarming/tags/item/manger_food.json
 9bbf4ac5d1db56b0a2c581dacd89ad47d4fd8535 data/reikosfarming/tags/item/manures.json
@@ -681,6 +684,7 @@ ba47452e6082467aa5f2cc0b784a8ad83d8a9caf data/reikosfarming/tags/item/rack_drink
 b6ee65c1514b32c0a5bf228e9d0684332fe8f229 data/reikosfarming/tags/item/ration_grains.json
 35623ee877724314bc47d6d0efa204ed488c529c data/reikosfarming/tags/item/ration_mixers.json
 7c1a967b70030ce9a32c7c09b3009484313f49c3 data/reikosfarming/tags/item/ratite_food.json
+9a5c45059176862c9f9eca6c0fb08d78651dfe7c data/reikosfarming/tags/item/red_panda_food.json
 8bea6981ec64df10b1bb7a19c607eb73e0473160 data/reikosfarming/tags/item/reindeer_food.json
 c7fccf5ea72d20bf26667f3e11ec016c2a476956 data/reikosfarming/tags/item/reindeer_milk.json
 fed7155e84da3897e3af699b800171dc380b3668 data/reikosfarming/tags/item/reindeer_treats.json
@@ -724,6 +728,7 @@ c9e4d0e9ee9c7b4a7157d2be19c967353762e942 data/reikosfarming/tags/item/silken_tof
 f53fd416c9923eb939570c27a20596f8eb6fa4f6 data/reikosfarming/tags/item/silkworm_food.json
 f38bb3187e3bfa7ff2d5f481552a7579f89f48d7 data/reikosfarming/tags/item/silo_crops.json
 ae329292df27b80a0959d81a2e49a6e434246ad2 data/reikosfarming/tags/item/skunk_food.json
+8c150ba1c7cbdcf21938c53a9b5a39ae5cb057f7 data/reikosfarming/tags/item/sloth_food.json
 4758d034647e9ac18e0f7642bfb89d3294206df5 data/reikosfarming/tags/item/smoker_fuel.json
 ef1e837559135b55dccdbe00e5efe0da981d569e data/reikosfarming/tags/item/soju_bases.json
 a9dfea6bb3ae590598b1f86491144b708277c262 data/reikosfarming/tags/item/soju_flavors/apple.json
@@ -772,11 +777,13 @@ a5a9cc594372203c1f8d3a493919b7cf2a7fe0dc data/reikosfarming/tags/item/vermouth_h
 f470b0889459fb2d48176e69995c70ce18aa66ea data/reikosfarming/tags/item/vodka_filters.json
 3c7dc57e3f73fe6e27b563c93c9d4410cee82870 data/reikosfarming/tags/item/warming_foods.json
 1a22741cea6b4cccc1aa0ad3c19a92785e40df9e data/reikosfarming/tags/item/water_buffalo_food.json
+064c823c349309e65240c4a83204c7265beeb169 data/reikosfarming/tags/item/weasel_food.json
 c0002b1821d80dc456d513cfe565d7f9f1c5bbc0 data/reikosfarming/tags/item/wheat_malts.json
 a58bbaee94f3cffd7ebf8754e5c1add6d7ad6250 data/reikosfarming/tags/item/white_mold_starters.json
 00e63bc23eeaf37fe2a08e70f67a8b9b28b83621 data/reikosfarming/tags/item/wild_boar_food.json
 872f86608451487a11e2439621000e0e3711b2b6 data/reikosfarming/tags/item/wine_glass_drinks.json
 aad168fe5179ed9ae3f11c1c1ef37253b328e8fa data/reikosfarming/tags/item/wines.json
+c2e310427d6ad270d135086bbc550cda02442a35 data/reikosfarming/tags/item/wolverine_food.json
 246385d595537f86d1d037a74ad442996d00e242 data/reikosfarming/tags/item/work_clothes_tools.json
 c355652a37cce0c0ccb94b0aa63ddc5e72a97a60 data/reikosfarming/tags/item/wrappable_bales.json
 43d23a34d9f09cf91dd9c6dfb0eb4b1d1138991e data/reikosfarming/tags/item/wreath_bases.json

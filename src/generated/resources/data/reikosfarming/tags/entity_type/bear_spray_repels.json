@@ -12,6 +12,8 @@
     "reikosfarming:alligator",
     "minecraft:fox",
     "minecraft:wolf",
-    "minecraft:polar_bear"
+    "minecraft:polar_bear",
+    "reikosfarming:monkey",
+    "reikosfarming:wolverine"
   ]
 }

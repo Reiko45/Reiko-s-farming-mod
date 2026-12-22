@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.critter;
 
+import java.util.HashSet;
+import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Mob;
@@ -26,6 +28,27 @@ public final class WayThere {
         if (way != null && way == walking) {
             navigation.stop();
             way = navigation.createPath(pos, accuracy);
+        }
+        return way;
+    }
+
+    /**
+     * The way for {@code mob} to right beside {@code pos} (or into it), or down to {@code down} blocks below that, or null if none can
+     * be planned just now. For a block it can't stand in: asked the way to one of those, a mob's navigation looks for a way onto the top
+     * of it, however high that is.
+     */
+    @Nullable
+    public static Path beside(Mob mob, BlockPos pos, int down) {
+        Set<BlockPos> spots = new HashSet<>();
+        for (BlockPos spot : BlockPos.betweenClosed(pos.offset(-1, -down, -1), pos.offset(1, 0, 1))) {
+            spots.add(spot.immutable());
+        }
+        PathNavigation navigation = mob.getNavigation();
+        Path walking = navigation.getPath();
+        Path way = navigation.createPath(spots, 0);
+        if (way != null && way == walking) {
+            navigation.stop();
+            way = navigation.createPath(spots, 0);
         }
         return way;
     }

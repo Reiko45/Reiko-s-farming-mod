@@ -263,6 +263,14 @@ src/main/java/io/github/reiko45/reikosfarming/
                               CoyoteEntity.java, BobcatEntity.java), and the llamas, donkeys and mules that stand guard
                               (GuardLivestockGoal.java; client/CoyoteModel.java, BobcatModel.java,
                               PredatorRenderer.java)
+  jungle/                     monkeys that steal fruit (MonkeyEntity.java, FruitPicking.java), toucans that plant trees
+                              (ToucanEntity.java), macaws that ride on your shoulder and talk (MacawEntity.java,
+                              MacawTalk.java), sloths that hang upside down and grow moss (SlothEntity.java), and the Fruit
+                              Table (FruitTableBlockEntity.java; client/MonkeyModel.java, ToucanModel.java, MacawModel.java,
+                              SlothModel.java, WildAnimalRenderer.java, FruitTableRenderer.java)
+  smallhunter/                weasels that live in woodpiles and hunt mice (WeaselEntity.java), wolverines that raid meat racks
+                              or, fed, see predators off (WolverineEntity.java), and red pandas that keep bamboo groves
+                              growing (RedPandaEntity.java; client/WeaselModel.java, WolverineModel.java, RedPandaModel.java)
   squirrel/                   squirrels that bury nuts and forget them (SquirrelEntity.java), the nut caches that come up
                               as saplings (NutCaches.java), acorns and the Squirrel Feeder (client/SquirrelModel.java,
                               SquirrelRenderer.java)
@@ -4078,6 +4086,68 @@ Hunters in the dark, and a real job for the llama in the sheep pen.
   isn't crouching makes one run and lie low for half a minute.
 - A bobcat goes into a Live Trap baited with raw chicken or rabbit (`reikosfarming:bobcat_bait`), to be
   carried off. Coyotes are too wary for traps. Neither can be tamed, and neither drops anything.
+
+### Monkeys, toucans, macaws, sloths and the Fruit Table
+
+Somebody's been at the bananas, and somebody else is laughing about it in the tree.
+
+- All four live wild in the jungles (`reikosfarming:spawns_jungle_animals`): troops of white-faced
+  **capuchins**, long-limbed **spider monkeys**, rusty **howlers** and little yellow **squirrel monkeys**; toco
+  and keel-billed **toucans**; scarlet, blue-and-gold, hyacinth and military **macaws**; three-toed and
+  two-toed **sloths**.
+- **Fruit Table** (` L ` / `SSS` / `B B`: any leaves, bamboo slabs and bamboo): lay out up to 80 pieces of fruit
+  and nuts (`reikosfarming:fruit_table_food`) in five heaps, by hand or by hopper. Empty-handed, right-click it
+  to see how much is on it and how much has been eaten; crouch to clear it. In or near a jungle (jungle logs
+  within 10 blocks), each minute by day there's a 15% chance (`jungleArrivalChance`) that two or three monkeys,
+  a toucan or a pair of macaws come to a stocked one.
+- **Monkeys** want three pieces of fruit a day each (`monkeyAppetite`). A hungry one goes to a stocked Fruit
+  Table first; else it takes what's lying about, snatches a fruit out of your hand unless you're crouching
+  (`monkeysSnatch`), or picks one off a ripe plant (`reikosfarming:monkey_raids`: berry bushes, hedges,
+  trellises, strawberries, potted citrus and bananas, cocoa, HarvestCraft's fruit trees and berries) within 14
+  blocks (`monkeyRaidRadius`, `monkeysRaid`). What else was ripe falls to the ground, and the plant grows on. It
+  eats up a tree and may spit out a seed (`monkeySeedChance`).
+- **Keeping them off**: a stocked Fruit Table, a fence two blocks high, a scarecrow, or a dog.
+- **A monkey of your own**: crouch and hold out fruit; each piece has one chance in three of winning it over. A
+  tame one never steals. It picks the ripe fruit within 8 blocks of you and tosses it to you. Babies ride on
+  their mother's back, and howlers howl at sunrise.
+- **Toucans** swallow a fruit whole and drop the seed within 8 blocks, and 30% of the time
+  (`toucanSproutChance`) its own tree comes up (the `reikosfarming:sprouts_into` data map: oaks from apples,
+  jungle trees from cocoa beans, mulberry bushes, and HarvestCraft's fruit trees).
+- **Macaws** are won over with nuts (`reikosfarming:squirrel_food`), one chance in three each. A tame one sits,
+  follows or rides on your shoulder, and talks (`macawsTalk`): it calls out thieves
+  (`reikosfarming:macaw_alarms`) nearby, rain on the way and night coming on. Each moults a **Macaw Feather** in
+  its own colours about once a day (`macawFeatherTime`), sooner after nibbling at clay
+  (`reikosfarming:macaw_clay_licks`): two dyes, a plume for a hat, or any other use of a feather.
+- **Sloths** hang under leaves and logs (`reikosfarming:sloth_perches`). Once a day one climbs down to leave
+  Manure at the foot of its tree (`slothManure`). Moss grows in its coat, two layers at the most
+  (`slothMossTime`): brush or shear it for Moss Carpet. Crouch and right-click one with an empty hand to carry
+  it on your back; crouch and right-click under a branch, or the ground, to put it down.
+
+### Weasels, wolverines and red pandas
+
+Small animals with a big opinion of themselves.
+
+- **Weasels** live in fields, woods and snow (`reikosfarming:spawns_weasels`; in snowy biomes they're white
+  ermines with a black-tipped tail). Each minute there's an 8% chance (`weaselArrivalChance`) that one moves
+  into a pile of Firewood (`reikosfarming:weasel_homes`) within 10 blocks of a food store. No mouse moves in at a
+  store within 12 blocks of it (`weaselRadius`), and it hunts mice and rabbits (`reikosfarming:weasel_prey`),
+  dancing in front of them till they can only stare.
+- A weasel takes an egg a night at the most from a Nesting Box it can get at (`weaselsTakeEggs`). Feed it an egg,
+  raw chicken or raw rabbit (`reikosfarming:weasel_food`) and it leaves them be that night; a shut gate keeps it
+  out. It goes into a Live Trap for the same food.
+- **Wolverines** live in the taiga and the snow (`reikosfarming:spawns_wolverines`), and see off coyotes,
+  bobcats, wolves, foxes and even bears (`reikosfarming:wolverine_sees_off`) within 12 blocks. At night one
+  takes up to two pieces of meat from Drying and Curing Racks (`reikosfarming:wolverine_raids`,
+  `wolverinesRaidMeat`): it eats the first and buries the second, to be dug up again.
+- Hand one any meat (`reikosfarming:wolverine_food`) and it stays round that spot for 3 days
+  (`wolverineTrustDays`): it leaves the racks alone, sees off predators, and digs up a bone, an antler or a
+  truffle now and then (the `gameplay/wolverine_finds` loot table). Bear Spray sends it off; hit it, and it hits
+  back.
+- **Red pandas** live in bamboo jungles, cherry groves and groves (`reikosfarming:spawns_red_pandas`) and eat
+  bamboo leaves. Where one's been at a cane in a grove, a shoot comes up 35% of the time
+  (`redPandaShootChance`). Startled, it stands up with its arms in the air; frightened, it's up a tree. Bamboo
+  or a bamboo shoot (`reikosfarming:red_panda_food`) wins it over, one chance in three each, to sit, follow and
+  breed.
 
 ### Squirrels and the Squirrel Feeder
 
