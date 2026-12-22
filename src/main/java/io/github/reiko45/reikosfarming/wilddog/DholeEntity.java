@@ -8,12 +8,15 @@ import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * A dhole, the whistling dog of the Asian jungles: fox-red, with a dark brush of a tail. It hunts the way the big cats do
@@ -41,6 +44,8 @@ public class DholeEntity extends BigCatEntity {
     /** How far off it looks for water to lie in. */
     public static final int POOL_SEARCH = 12;
     /** How far from the one that whistled a dhole can be and not bother to come in, in blocks. */
+    /** How deep in the water it lies. */
+    private static final double WADING_DEPTH = 0.3;
     private static final double NEAR = 6.0;
     private static final double SPREAD = 12.0;
 
@@ -246,6 +251,19 @@ public class DholeEntity extends BigCatEntity {
     @Override
     protected boolean canSleepHere() {
         return super.canSleepHere() || isInWater() && isShallows(level(), blockPosition());
+    }
+
+    /** It lies in the water up to its belly, with its head and its back out: it's too small to lie on the bottom, as a tiger does. */
+    @Override
+    public void travel(Vec3 way) {
+        if (isAsleep() && isInWater()) {
+            BlockPos pos = blockPosition();
+            double floating = pos.getY() + level().getFluidState(pos).getHeight(level(), pos) - WADING_DEPTH;
+            setDeltaMovement(0.0, Mth.clamp((floating - getY()) * 0.3, -0.05, 0.05), 0.0);
+            move(MoverType.SELF, getDeltaMovement());
+            return;
+        }
+        super.travel(way);
     }
 
     @Override

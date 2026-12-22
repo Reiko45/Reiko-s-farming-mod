@@ -40,8 +40,8 @@ public class GreatPyreneesModel extends CanineModel<FarmDogEntity> {
                         .texOffs(86, 20).addBox(-4.0F, -4.6F, -0.8F, 8.0F, 9.0F, 6.0F, new CubeDeformation(-0.1F, -0.4F, -0.4F))
                         .texOffs(0, 53).addBox(-4.5F, -4.8F, 4.05F, 9.0F, 9.0F, 5.0F, new CubeDeformation(-0.3F, -0.1F, -0.05F))
                         .texOffs(0, 20).addBox(-3.0F, -5.1F, -8.6F, 6.0F, 1.0F, 17.0F, new CubeDeformation(0.0F, 0.0F, -0.2F))
-                        .texOffs(92, 53).addBox(-4.0F, 3.8F, -6.6F, 8.0F, 2.0F, 8.0F, new CubeDeformation(0.0F, -0.1F, -0.4F))
-                        .texOffs(48, 67).addBox(-4.0F, 3.15F, 0.2F, 8.0F, 2.0F, 7.0F, new CubeDeformation(-0.4F, -0.05F, -0.4F))
+                        .texOffs(0, 67).addBox(-4.0F, 3.8F, -6.6F, 8.0F, 2.0F, 8.0F, new CubeDeformation(0.0F, -0.1F, -0.4F))
+                        .texOffs(80, 67).addBox(-4.0F, 3.15F, 0.2F, 8.0F, 2.0F, 7.0F, new CubeDeformation(-0.4F, -0.05F, -0.4F))
                         .texOffs(46, 20).addBox(-5.0F, -0.2F, -4.5F, 10.0F, 5.0F, 10.0F, new CubeDeformation(-0.45F, -0.4F, -0.3F))
                         .texOffs(38, 0).addBox(-4.6F, 2.0F, -5.6F, 0.0F, 6.4F, 11.4F, SIDE_FACE)
                         .texOffs(62, 0).addBox(4.6F, 2.0F, -5.6F, 0.0F, 6.4F, 11.4F, SIDE_FACE),
@@ -51,45 +51,49 @@ public class GreatPyreneesModel extends CanineModel<FarmDogEntity> {
                         .texOffs(0, 38).addBox(-3.5F, -6.8F, -3.5F, 7.0F, 9.0F, 6.0F, new CubeDeformation(-0.4F, -0.2F, -0.2F))
                         .texOffs(28, 53).addBox(-3.5F, -3.385F, -3.8F, 7.0F, 6.0F, 7.0F, new CubeDeformation(0.0F, -0.415F, -0.1F))
                         .texOffs(46, 38).addBox(-5.0F, -3.4F, -4.6F, 10.0F, 7.0F, 7.0F, new CubeDeformation(-0.4F, -0.2F, -0.2F))
-                        .texOffs(0, 77).addBox(-4.0F, 2.3F, -4.2F, 8.0F, 2.0F, 6.0F, new CubeDeformation(-0.3F, -0.1F, -0.4F))
-                        .texOffs(88, 85).addBox(-4.4F, 2.0F, -4.95F, 8.8F, 5.0F, 0.0F, ONE_FACE)
+                        .texOffs(38, 77).addBox(-4.0F, 2.3F, -4.2F, 8.0F, 2.0F, 6.0F, new CubeDeformation(-0.3F, -0.1F, -0.4F))
                         .texOffs(86, 0).addBox(-4.75F, -3.0F, -4.0F, 0.0F, 9.0F, 7.4F, SIDE_FACE)
                         .texOffs(102, 0).addBox(4.75F, -3.0F, -4.0F, 0.0F, 9.0F, 7.4F, SIDE_FACE),
                 PartPose.offsetAndRotation(0.0F, -2.6F, -7.8F, 0.62F, 0.0F, 0.0F));
         PartDefinition head = neck.addOrReplaceChild("head", CubeListBuilder.create()
                         .texOffs(80, 38).addBox(-4.0F, -3.9F, -5.5F, 8.0F, 7.0F, 7.0F, new CubeDeformation(-0.1F, -0.2F, -0.3F))
-                        .texOffs(0, 85).addBox(-3.5F, -4.85F, -4.2F, 7.0F, 2.0F, 5.0F, new CubeDeformation(-0.4F, -0.45F, 0.0F))
-                        .texOffs(28, 77).addBox(-2.5F, -0.75F, -9.65F, 5.0F, 3.0F, 5.0F, new CubeDeformation(-0.4F, -0.05F, -0.05F))
-                        .texOffs(106, 85).addBox(-2.0F, -1.35F, -8.3F, 4.0F, 1.0F, 4.0F, new CubeDeformation(-0.3F, -0.05F, -0.3F))
+                        .texOffs(32, 86).addBox(-3.5F, -4.85F, -4.2F, 7.0F, 2.0F, 5.0F, new CubeDeformation(-0.4F, -0.45F, 0.0F))
+                        .texOffs(66, 77).addBox(-2.5F, -0.75F, -9.65F, 5.0F, 3.0F, 5.0F, new CubeDeformation(-0.4F, -0.05F, -0.05F))
+                        .texOffs(54, 94).addBox(-2.0F, -1.35F, -8.3F, 4.0F, 1.0F, 4.0F, new CubeDeformation(-0.3F, -0.05F, -0.3F))
                         .texOffs(118, 13).addBox(-1.5F, -1.4F, -10.6F, 3.0F, 2.0F, 2.0F, new CubeDeformation(-0.35F, -0.2F, -0.4F))
-                        .texOffs(78, 67).addBox(-4.5F, -0.3F, -3.8F, 9.0F, 4.0F, 5.0F, new CubeDeformation(-0.2F, -0.3F, -0.4F))
-                        .texOffs(72, 53).addBox(-4.35F, 0.4F, -2.6F, 0.0F, 5.2F, 4.4F, SIDE_FACE)
-                        .texOffs(82, 53).addBox(4.35F, 0.4F, -2.6F, 0.0F, 5.2F, 4.4F, SIDE_FACE),
+                        .texOffs(0, 77).addBox(-4.5F, -0.3F, -3.8F, 9.0F, 4.0F, 5.0F, new CubeDeformation(-0.2F, -0.3F, -0.4F))
+                        .texOffs(100, 53).addBox(-4.35F, 0.4F, -2.6F, 0.0F, 5.2F, 4.4F, SIDE_FACE)
+                        .texOffs(110, 53).addBox(4.35F, 0.4F, -2.6F, 0.0F, 5.2F, 4.4F, SIDE_FACE),
                 PartPose.offsetAndRotation(0.0F, -5.8F, -2.2F, -0.62F, 0.0F, 0.0F));
         for (boolean left : SIDES) {
             String side = left ? "left_" : "right_";
             float out = left ? 1.0F : -1.0F;
             // Its ears hang, small and soft, close to its cheeks.
             head.addOrReplaceChild(side + "ear", CubeListBuilder.create().mirror(left)
-                            .texOffs(84, 77).addBox(left ? -0.55F : -1.45F, -0.5F, -2.0F, 2.0F, 4.0F, 4.0F, new CubeDeformation(-0.35F, 0.0F, -0.2F))
-                            .texOffs(0, 92).addBox(left ? -0.55F : -1.45F, 3.05F, -1.5F, 2.0F, 2.0F, 3.0F, new CubeDeformation(-0.45F, -0.25F, -0.25F)),
+                            .texOffs(0, 86).addBox(left ? -0.55F : -1.45F, -0.5F, -2.0F, 2.0F, 4.0F, 4.0F, new CubeDeformation(-0.35F, 0.0F, -0.2F))
+                            .texOffs(118, 86).addBox(left ? -0.55F : -1.45F, 3.05F, -1.5F, 2.0F, 2.0F, 3.0F, new CubeDeformation(-0.45F, -0.25F, -0.25F)),
                     PartPose.offsetAndRotation(3.5F * out, -3.0F, -1.6F, 0.0F, -0.12F * out, -0.2F * out));
         }
         head.addOrReplaceChild("jaw", CubeListBuilder.create()
-                        .texOffs(48, 77).addBox(-2.0F, -0.4F, -5.0F, 4.0F, 2.0F, 6.0F, new CubeDeformation(-0.2F, -0.4F, -0.4F))
-                        .texOffs(74, 85).addBox(-1.0F, -0.55F, -5.2F, 2.0F, 1.0F, 5.0F, new CubeDeformation(0.0F, -0.25F, -0.2F)),
+                        .texOffs(86, 77).addBox(-2.0F, -0.4F, -5.0F, 4.0F, 2.0F, 6.0F, new CubeDeformation(-0.2F, -0.4F, -0.4F))
+                        .texOffs(22, 94).addBox(-1.0F, -0.55F, -5.2F, 2.0F, 1.0F, 5.0F, new CubeDeformation(0.0F, -0.25F, -0.2F)),
                 PartPose.offsetAndRotation(0.0F, 1.9F, -4.4F, 0.16F, 0.0F, 0.0F));
+        neck.addOrReplaceChild("bib", CubeListBuilder.create()
+                        .texOffs(56, 53).addBox(-4.5F, -0.3F, -0.4F, 9.0F, 6.0F, 5.0F, new CubeDeformation(-0.15F, -0.25F, -0.25F))
+                        .texOffs(0, 94).addBox(-3.5F, 4.65F, 0.05F, 7.0F, 2.0F, 4.0F, new CubeDeformation(-0.1F, -0.35F, -0.3F))
+                        .texOffs(36, 94).addBox(-4.2F, 4.0F, -0.2F, 8.4F, 4.2F, 0.0F, ONE_FACE),
+                PartPose.offsetAndRotation(0.0F, -3.1F, -4.3F, -0.44F, 0.0F, 0.0F));
         for (boolean left : SIDES) {
             String side = left ? "left_" : "right_";
             float out = left ? 1.0F : -1.0F;
             PartDefinition frontLeg = body.addOrReplaceChild(side + "front_leg", CubeListBuilder.create().mirror(left)
                             .texOffs(110, 38).addBox(-2.0F, -2.5F, -2.5F, 4.0F, 8.0F, 5.0F, new CubeDeformation(-0.05F, -0.05F, -0.25F))
-                            .texOffs(56, 53).addBox(-2.0F, 4.6F, -2.0F, 4.0F, 7.0F, 4.0F, new CubeDeformation(-0.4F, -0.2F, -0.4F))
-                            .texOffs(96, 77).addBox(-1.5F, -0.7F, 1.1F, 3.0F, 6.0F, 2.0F, new CubeDeformation(-0.1F, -0.3F, -0.3F))
+                            .texOffs(84, 53).addBox(-2.0F, 4.6F, -2.0F, 4.0F, 7.0F, 4.0F, new CubeDeformation(-0.4F, -0.2F, -0.4F))
+                            .texOffs(12, 86).addBox(-1.5F, -0.7F, 1.1F, 3.0F, 6.0F, 2.0F, new CubeDeformation(-0.1F, -0.3F, -0.3F))
                             .texOffs(118, 0).addBox(left ? 0.0F : 0.0F, 0.0F, 1.6F, 0.0F, 9.0F, 3.4F, SIDE_FACE),
                     PartPose.offset(2.7F * out, 0.46F, -6.2F));
             frontLeg.addOrReplaceChild(side + "front_paw", CubeListBuilder.create().mirror(left)
-                            .texOffs(24, 85).addBox(-2.0F, -0.8F, -3.65F, 4.0F, 2.0F, 5.0F, new CubeDeformation(-0.05F, -0.2F, -0.35F))
+                            .texOffs(56, 86).addBox(-2.0F, -0.8F, -3.65F, 4.0F, 2.0F, 5.0F, new CubeDeformation(-0.05F, -0.2F, -0.35F))
                             .texOffs(86, 17).addBox(left ? 1.005F : -2.005F, 0.175F, -3.95F, 1.0F, 1.0F, 1.0F, new CubeDeformation(-0.225F, -0.225F, -0.2F))
                             .texOffs(90, 17).addBox(left ? -0.465F : -0.535F, 0.175F, -3.95F, 1.0F, 1.0F, 1.0F, new CubeDeformation(-0.225F, -0.225F, -0.2F))
                             .texOffs(94, 17).addBox(left ? -1.935F : 0.935F, 0.175F, -3.95F, 1.0F, 1.0F, 1.0F, new CubeDeformation(-0.225F, -0.225F, -0.2F)),
@@ -100,17 +104,17 @@ public class GreatPyreneesModel extends CanineModel<FarmDogEntity> {
             float out = left ? 1.0F : -1.0F;
             PartDefinition hindLeg = body.addOrReplaceChild(side + "hind_leg", CubeListBuilder.create().mirror(left)
                             .texOffs(26, 38).addBox(-2.0F, -2.4F, -3.0F, 4.0F, 9.0F, 6.0F, new CubeDeformation(0.05F, 0.05F, -0.15F))
-                            .texOffs(106, 67).addBox(-2.0F, -2.1F, 1.7F, 4.0F, 7.0F, 2.0F, new CubeDeformation(-0.1F, -0.3F, -0.1F))
+                            .texOffs(110, 67).addBox(-2.0F, -2.1F, 1.7F, 4.0F, 7.0F, 2.0F, new CubeDeformation(-0.1F, -0.3F, -0.1F))
                             .texOffs(114, 20).addBox(left ? 0.0F : 0.0F, -0.8F, 2.4F, 0.0F, 8.0F, 3.6F, SIDE_FACE),
                     PartPose.offsetAndRotation(2.55F * out, -0.904F, 6.47F, -0.12F, 0.0F, 0.0F));
             PartDefinition hindShin = hindLeg.addOrReplaceChild(side + "hind_shin", CubeListBuilder.create().mirror(left)
-                            .texOffs(20, 67).addBox(-2.0F, -1.1F, -2.0F, 4.0F, 6.0F, 4.0F, new CubeDeformation(-0.45F, -0.3F, -0.35F)),
+                            .texOffs(52, 67).addBox(-2.0F, -1.1F, -2.0F, 4.0F, 6.0F, 4.0F, new CubeDeformation(-0.45F, -0.3F, -0.35F)),
                     PartPose.offsetAndRotation(0.0F, 5.8F, 0.6F, 0.6F, 0.0F, 0.0F));
             PartDefinition hock = hindShin.addOrReplaceChild(side + "hock", CubeListBuilder.create().mirror(left)
-                            .texOffs(116, 77).addBox(-1.5F, -0.665F, -1.5F, 3.0F, 4.0F, 3.0F, new CubeDeformation(-0.1F, -0.065F, -0.1F)),
+                            .texOffs(106, 86).addBox(-1.5F, -0.665F, -1.5F, 3.0F, 4.0F, 3.0F, new CubeDeformation(-0.1F, -0.065F, -0.1F)),
                     PartPose.offsetAndRotation(0.0F, 4.4F, 0.3F, -0.48F, 0.0F, 0.0F));
             hock.addOrReplaceChild(side + "hind_paw", CubeListBuilder.create().mirror(left)
-                            .texOffs(42, 85).addBox(-2.0F, -0.8F, -3.5425F, 4.0F, 2.0F, 5.0F, new CubeDeformation(-0.167F, -0.2F, -0.4575F))
+                            .texOffs(74, 86).addBox(-2.0F, -0.8F, -3.5425F, 4.0F, 2.0F, 5.0F, new CubeDeformation(-0.167F, -0.2F, -0.4575F))
                             .texOffs(98, 17).addBox(left ? 0.888F : -1.888F, 0.175F, -3.735F, 1.0F, 1.0F, 1.0F, new CubeDeformation(-0.225F, -0.225F, -0.2F))
                             .texOffs(102, 17).addBox(left ? -0.4673F : -0.5327F, 0.175F, -3.735F, 1.0F, 1.0F, 1.0F, new CubeDeformation(-0.225F, -0.225F, -0.2F))
                             .texOffs(106, 17).addBox(left ? -1.8227F : 0.8227F, 0.175F, -3.735F, 1.0F, 1.0F, 1.0F, new CubeDeformation(-0.225F, -0.225F, -0.2F)),
@@ -118,17 +122,17 @@ public class GreatPyreneesModel extends CanineModel<FarmDogEntity> {
         }
         // The plume it carries low, with a hook at the end, till there's something to bark at.
         PartDefinition tail = body.addOrReplaceChild("tail", CubeListBuilder.create()
-                        .texOffs(68, 77).addBox(-1.5F, -1.5F, -0.8F, 3.0F, 3.0F, 5.0F, new CubeDeformation(-0.2F, -0.2F, 0.0F))
-                        .texOffs(118, 67).addBox(0.0F, 0.6F, 0.4F, 0.0F, 3.4F, 4.2F, SIDE_FACE),
+                        .texOffs(106, 77).addBox(-1.5F, -1.5F, -0.8F, 3.0F, 3.0F, 5.0F, new CubeDeformation(-0.2F, -0.2F, 0.0F))
+                        .texOffs(28, 77).addBox(0.0F, 0.6F, 0.4F, 0.0F, 3.4F, 4.2F, SIDE_FACE),
                 PartPose.offsetAndRotation(0.0F, -3.4F, 8.6F, -0.75F, 0.0F, 0.0F));
         PartDefinition tailMiddle = tail.addOrReplaceChild("tail_middle", CubeListBuilder.create()
-                        .texOffs(0, 67).addBox(-2.0F, -2.0F, -0.6F, 4.0F, 4.0F, 6.0F, new CubeDeformation(-0.2F))
-                        .texOffs(36, 67).addBox(0.0F, 1.4F, -0.4F, 0.0F, 3.6F, 5.6F, SIDE_FACE),
+                        .texOffs(32, 67).addBox(-2.0F, -2.0F, -0.6F, 4.0F, 4.0F, 6.0F, new CubeDeformation(-0.2F))
+                        .texOffs(68, 67).addBox(0.0F, 1.4F, -0.4F, 0.0F, 3.6F, 5.6F, SIDE_FACE),
                 PartPose.offsetAndRotation(0.0F, 0.0F, 3.8F, 0.35F, 0.0F, 0.0F));
         tailMiddle.addOrReplaceChild("tail_tip", CubeListBuilder.create()
-                        .texOffs(60, 85).addBox(-1.5F, -1.5F, -0.3F, 3.0F, 3.0F, 4.0F)
-                        .texOffs(10, 92).addBox(-1.0F, -1.0F, 3.3F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.1F))
-                        .texOffs(106, 77).addBox(0.0F, 1.0F, -0.2F, 0.0F, 2.8F, 5.0F, SIDE_FACE),
+                        .texOffs(92, 86).addBox(-1.5F, -1.5F, -0.3F, 3.0F, 3.0F, 4.0F)
+                        .texOffs(120, 53).addBox(-1.0F, -1.0F, 3.3F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.1F))
+                        .texOffs(22, 86).addBox(0.0F, 1.0F, -0.2F, 0.0F, 2.8F, 5.0F, SIDE_FACE),
                 PartPose.offsetAndRotation(0.0F, 0.0F, 4.8F, 0.8F, 0.0F, 0.0F));
         return LayerDefinition.create(mesh, 128, 128);
     }

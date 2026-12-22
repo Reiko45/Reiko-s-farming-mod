@@ -109,6 +109,10 @@ src/main/java/io/github/reiko45/reikosfarming/
   dog/                        the Farm Dog: the mob, its work (FarmDogWorkGoal.java), the pens it finds (Pens.java) and
                               how herded and chased animals move (Herding.java)
                               (client/FarmDogModel.java, FarmDogRenderer.java draw it and its collar)
+                              Also the working dogs (WorkingDogs.java): the Great Pyrenees that lives with its herd
+                              (GreatPyreneesEntity.java, SeeOffGoal.java), Jack Russells (JackRussellEntity.java) and
+                              Bloodhounds (BloodhoundEntity.java) with their scents (Scent.java, ScentOf.java,
+                              ScentRagItem.java), and the Dog Whistle (DogWhistleItem.java; client/DogsClient.java)
   quality/                    crop quality: the quality component, the loot modifier, food values
   item/AnimalFeedItem.java, feature/AnimalFeeding.java  animal feed and what it does
   livestock/                  the livestock barn: the Feeding Trough and the stackable Silo
@@ -263,6 +267,10 @@ src/main/java/io/github/reiko45/reikosfarming/
                               CoyoteEntity.java, BobcatEntity.java), and the llamas, donkeys and mules that stand guard
                               (GuardLivestockGoal.java; client/CoyoteModel.java, BobcatModel.java,
                               PredatorRenderer.java)
+  wilddog/                    African wild dogs that vote on a hunt (AfricanWildDogEntity.java), dholes (DholeEntity.java),
+                              both big cats underneath; jackals (JackalEntity.java) and maned wolves
+                              (ManedWolfEntity.java), both predators; and the Wolf Apple Bush (WildDogs.java;
+                              client/CanineModel.java is what all the new dogs' models share)
   savanna/                    elephants, giraffes, zebras and rhinos (SafariAnimal.java and HerdAnimal.java are what they
                               share: warnings, trust, taking fright, keeping with the herd), their twice-daily drink
                               (WateringHoles.java, DrinkGoal.java) and the watering holes in the world
@@ -2954,6 +2962,30 @@ the crops. Farm Dogs live wild in plains, sunflower plains and meadows (the
   coat. Puppies don't work until they've grown. Dye colours its collar.
 - Three coats: black and white, red and white, and tricolour. It has 20 health.
 
+### Working dogs: Great Pyrenees, Jack Russells and Bloodhounds
+
+Three more dogs with jobs of their own. Bones, right-clicks, leads, collars and puppies work as with the
+[Farm Dog](#farm-dog), and none of them herds or looks after crops.
+
+- **Great Pyrenees** live wild in meadows, groves and snowy plains (`reikosfarming:spawns_great_pyrenees`), white or
+  badger-marked. One at work lives with the farm animals within `guardianDogRadius` (24) blocks of its spot
+  (`reikosfarming:guardian_dog_guards`): it lies down among them by day, walks round them at night, and when they
+  move on, so does it (`guardianDogsFollowHerd`).
+  - No wild animal picks one of its herd to hunt. Those that come near (`reikosfarming:guardian_dog_sees_off`) it runs at, barking.
+    Small ones run at that. Wolves, bears, big cats and the like (`reikosfarming:stands_up_to_dogs`) have to be bitten first.
+- **Jack Russell Terriers** live wild in plains, sunflower plains and birch forests (`reikosfarming:spawns_jack_russell_terriers`). One at
+  work runs down mice, silverfish and endermites (`reikosfarming:terrier_catches`) within `terrierRadius` (16) blocks, and
+  digs moles out and chases them off for good (`terriersDigOutMoles`). It leaves alone what has a name.
+- **Bloodhounds** live wild in forests, dark forests and taiga (`reikosfarming:spawns_bloodhounds`), and find animals.
+  - **Scent Rag** (any carpet and a string): rub it on an animal, and let your Bloodhound sniff it. It tracks down that very one,
+    up to `bloodhoundRange` (160) blocks off, half that in the rain, and waits for you if you fall behind. There it bays, and the
+    animal glows for `bloodhoundGlowTime` (600 ticks).
+  - It finds the nearest animal of a kind from something of that kind: wool, a feather, an egg, leather, an antler. The
+    `reikosfarming:scents` item data map says what smells of what; another mod can add to it.
+  - At work it noses out raiders (`reikosfarming:bloodhound_routs`), even asleep, and sends them packing.
+- **Dog Whistle** (two iron nuggets and a string): all your dogs and tame wolves within `dogWhistleRange` (64) blocks come to you.
+  Sneak as you blow and they stay where they are.
+
 ### Crop quality
 
 Ripe crops sometimes give silver or gold quality produce. Each food item from a ripe crop has a
@@ -4292,6 +4324,32 @@ The rest of the savanna: who's in the water, who's running, and who's laughing a
   like Yield Fertilizer, or composts. Silk Touch takes a piece whole.
 - Wildebeest and gazelles drop Venison and leather, warthogs Raw Wild Boar and now and then a Boar Tusk. The
   others drop nothing, and cheetahs, hyenas and crocodiles can't be tamed.
+
+### African wild dogs, dholes, jackals and maned wolves
+
+Wild dogs from three continents. None can be tamed, none goes for people, and none drops anything. A Great Pyrenees, Bear Spray and
+(for the first three) guard llamas and donkeys keep them off.
+
+- **African wild dogs** live on the savanna in packs of four to six (`reikosfarming:spawns_african_wild_dogs`) and hunt by day, big
+  game too. First they vote (`wildDogsVote`): whoever's for a hunt sneezes, and more than half have to. Then they run their prey
+  down, for up to 45 seconds. The pups eat first. They're born, up to five at a time, only within 32 blocks of an
+  [Aardvark Burrow](#aardvarks-pangolins-sugar-gliders-bushbabies-and-fruit-bats), and one grown dog stays home with them. They keep clear of lions.
+- **Dholes** live in the jungles, four to six together (`reikosfarming:spawns_dholes`), hunt early and late, and whistle to
+  each other. Four or more take on big prey (`reikosfarming:takes_a_pack_to_hunt`), and drive a tiger or leopard
+  (`reikosfarming:dholes_rob`) off its kill (`dholesStealKills`). At noon they lie down in shallow water.
+- **Jackals** live in pairs on the savanna, black-backed or side-striped, and golden in the desert (`reikosfarming:spawns_jackals`).
+  At night they eat meat, fish and bones that lie about within 16 blocks (`reikosfarming:jackal_scraps`), or wait near a big cat
+  for what it leaves (`jackalsScavenge`), and a pair that has eaten leaves your animals alone that night. Otherwise they hunt
+  small livestock as coyotes do.
+- **Maned wolves** live alone on the savanna and in the sparse jungle (`reikosfarming:spawns_maned_wolves`), come out at night, and
+  spring on mice and rabbits (`reikosfarming:maned_wolf_prey`). Farm animals are safe from them. Come within 10 blocks without
+  sneaking and one puts its mane up and roars.
+  - It eats fruit too (`reikosfarming:maned_wolf_fruit`, `manedWolvesEatFruit`): Wolf Apples off the bush, and anything on a
+    [Fruit Table](#monkeys-toucans-macaws-sloths-and-the-fruit-table) within 24 blocks. For three days after it has been to a
+    table, no new mouse moves in within `manedWolfMouseRadius` (16) blocks of it at night.
+  - **Wolf Apple Bushes** grow where it lives (`reikosfarming:has_wolf_apples`). Two seeds from an apple; pick it by hand, like the
+    Juniper Bush (`wolfAppleGrowthChance`). A maned wolf that has eaten one may leave a seedling (`wolfAppleSowChance`, 0.35,
+    mobGriefing). Wolf Apples make jam.
 
 ### Monkeys, toucans, macaws, sloths and the Fruit Table
 

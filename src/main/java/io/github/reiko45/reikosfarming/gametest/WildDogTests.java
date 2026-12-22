@@ -36,6 +36,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
@@ -245,8 +246,16 @@ public final class WildDogTests {
         ShoreYard.land(helper, Blocks.GRASS_BLOCK);
         ShoreYard.pool(helper, Blocks.GRASS_BLOCK, 8, 16, 1);
         DholeEntity dhole = helper.spawn(WildDogs.DHOLE.get(), new BlockPos(4, 2, 12));
+        int[] lay = {0};
+        helper.onEachTick(() -> {
+            if (dhole.isAsleep() && dhole.isInWater()) {
+                lay[0]++;
+            }
+        });
         helper.succeedWhen(() -> {
-            helper.assertTrue(dhole.isAsleep() && dhole.isInWater(), "it should be lying in the pool: " + PlainsYard.doing(helper, dhole));
+            helper.assertTrue(lay[0] >= 400 && dhole.isAsleep() && dhole.isInWater(), "it should be lying in the pool: " + PlainsYard.doing(helper, dhole));
+            helper.assertTrue(!dhole.isEyeInFluid(FluidTags.WATER) && dhole.getAirSupply() == dhole.getMaxAirSupply() && PlainsYard.unhurt(dhole),
+                    "with its head out of the water");
             ShoreYard.setTime(level, before);
             PlainsYard.cleanUp(helper);
         });
