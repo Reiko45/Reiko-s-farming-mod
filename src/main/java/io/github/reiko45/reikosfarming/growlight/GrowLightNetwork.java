@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.growlight;
 
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.mill.MillPower;
+import io.github.reiko45.reikosfarming.river.EelTankBlock;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -29,8 +30,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * Grow Lights that touch, face to face, edge or end, make one string of lights that shares its power.
  *
  * <p>Every {@value #INTERVAL} ticks each string is looked over once: the Windmills and Water Wheels turning any of its lights add
- * up, and each turning at full speed keeps {@code growLightsPerMill} of them lit, the ones nearest the power first. The rest stay
- * dark, as do lights a redstone signal switches off.
+ * up, with the electric eels in the Eel Tanks beside them, and each at full speed keeps {@code growLightsPerMill} of them lit, the
+ * ones nearest the power first. The rest stay dark, as do lights a redstone signal switches off.
  *
  * <p>It also keeps track of which lights are lit, chunk by chunk, so a crop can ask quickly whether one shines on it
  * ({@link #isLitOver}).
@@ -75,6 +76,21 @@ public final class GrowLightNetwork {
                 if (turning.speed() > strongest) {
                     strongest = turning.speed();
                     source = turning.source();
+                }
+            }
+        }
+        // An electric eel keeps as many going as a mill does, whichever of them its tank is beside.
+        Set<BlockPos> tanks = new HashSet<>();
+        for (BlockPos light : lights) {
+            for (Direction side : Direction.values()) {
+                BlockPos tank = light.relative(side);
+                if (EelTankBlock.isPowering(level, tank) && tanks.add(tank)) {
+                    power += 1.0F;
+                    fed.add(light);
+                    if (strongest < 1.0F) {
+                        strongest = 1.0F;
+                        source = MillPower.Source.EEL;
+                    }
                 }
             }
         }

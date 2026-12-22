@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T17:27:52.288997392	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-22T17:29:23.854274793	Tags for minecraft:block mod id reikosfarming
 e2000ce82d52f192a36ba586e92797e592f6f2df data/c/tags/block/fence_gates/wooden.json
 c8b63336efbcf747a5bf16e58967b62941d32a9f data/c/tags/block/fences/wooden.json
 d20712dd4a36db29afe9303d537d7430e456f102 data/minecraft/tags/block/bee_growables.json
@@ -16,9 +16,9 @@ fa5eb78e58373d2a50001e53fecdaf59aac1c935 data/minecraft/tags/block/fence_gates.j
 4ad20541878d21a731c4e83f12774b81ff962980 data/minecraft/tags/block/leaves.json
 7b68d26951c81040e57755138f72806cfc669de4 data/minecraft/tags/block/logs_that_burn.json
 ec347ec6f78a13cd16ccd35de149feb18a4aba0e data/minecraft/tags/block/maintains_farmland.json
-4c1c8b85d204bf513b1d7f34dab94edd752c49e8 data/minecraft/tags/block/mineable/axe.json
+acd626d69510fdd6639bb4af5fa786ca319250c2 data/minecraft/tags/block/mineable/axe.json
 1970499fa07cd2288797ed3f2d01e2299734d2f8 data/minecraft/tags/block/mineable/hoe.json
-150401a6b9146050e42f6d1fdafd25d0245bf657 data/minecraft/tags/block/mineable/pickaxe.json
+7f7c18f47e370387dc30106619338c0cc33cc888 data/minecraft/tags/block/mineable/pickaxe.json
 22f69997b1109529b1cbf55ba832e9c64524ee58 data/minecraft/tags/block/mineable/shovel.json
 9addeefe48840b28d04b561b5d6000961d169d9f data/minecraft/tags/block/overworld_natural_logs.json
 1a5da9bc6d84db0ccd05409e34b6e7ece062459b data/minecraft/tags/block/planks.json
@@ -135,6 +135,7 @@ e2b1168a5e943d2d18a19ca71112de744017a6c7 data/reikosfarming/tags/block/legumes.j
 2acafe4ca867471c7b240c1bb0f2b17aefa2d8bc data/reikosfarming/tags/block/loader_scoops.json
 16585808f3f4347054cbe97dfd3950730c8128bc data/reikosfarming/tags/block/loader_scoops_as_dirt.json
 be89ba3cb73f4fce5df1807d45119fb19bb11c2a data/reikosfarming/tags/block/macaw_clay_licks.json
+20948adccc831bc95a7e7a8f99646fb93cdec684 data/reikosfarming/tags/block/manatees_graze.json
 23f3fa47f4066dbc7b7fccaaa4661159f903895b data/reikosfarming/tags/block/mantis_plants.json
 2029fca82138a49da8ed2450dd16469f8ec73e3d data/reikosfarming/tags/block/maple_leaves.json
 39abcb51f5699b0fc2f287acbe89a5eec04d7bed data/reikosfarming/tags/block/maple_trunks.json

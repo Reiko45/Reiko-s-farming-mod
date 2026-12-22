@@ -1,0 +1,24 @@
+{
+  "values": [
+    "minecraft:seagrass",
+    "minecraft:kelp",
+    "minecraft:lily_pad",
+    "minecraft:carrot",
+    "minecraft:apple",
+    "minecraft:melon_slice",
+    "minecraft:sweet_berries",
+    "#reikosfarming:sandwich_lettuce",
+    {
+      "id": "#c:crops/cabbage",
+      "required": false
+    },
+    {
+      "id": "#c:crops/kale",
+      "required": false
+    },
+    {
+      "id": "#c:crops/spinach",
+      "required": false
+    }
+  ]
+}

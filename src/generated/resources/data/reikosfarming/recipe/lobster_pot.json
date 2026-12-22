@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "tag": "c:cobblestones/normal"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "tag": "c:strings"
+    },
+    "T": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "TST",
+    "SPS",
+    "TCT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:lobster_pot"
+  }
+}

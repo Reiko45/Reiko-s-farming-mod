@@ -378,6 +378,12 @@ src/main/java/io/github/reiko45/reikosfarming/
                               leafcutter ants and their colonies (LeafcutterAntEntity.java, AntColonyBlockEntity.java) with ways
                               over walls and leaves (Surfaces.java), the Flat Stone, Ant Farm and Terrarium, and Climbing Boots
                               (client/CreepyCrawlyClient.java has the renderers)
+  river/                      manatees (ManateeEntity.java), river dolphins, piranhas in shoals (PiranhaEntity.java), electric eels
+                              and the Eel Tank that runs Grow Lights, sturgeon on the fish farm's base (SturgeonEntity.java), and
+                              caviar that keeps its roe's quality (Caviar.java); RiverLife.java has what they share
+  deepsea/                    anglerfish and the Angler Cap, giant squid (GiantSquidEntity.java), morays and their den, lobsters
+                              (LobsterEntity.java) and the Lobster Pot on a rope from its buoy (LobsterPotBlockEntity.java,
+                              LobsterBuoyBlock.java); DeepSea.java has what they share
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -5134,6 +5140,62 @@ Tarantulas, scorpions, leafcutter ants and stick insects, and glass tanks to kee
   ticks), by hand or from a hopper above, and a hopper below takes what it makes. A tarantula spins String, sheds a molt every three
   meals, and gives a comparator a stronger signal the nearer someone walks within `terrariumSenseRadius` (8) blocks. A scorpion has a
   drop of venom after each meal, and is a lamp when it glows. A stick insect makes Frass and eggs.
+
+### River animals
+
+Manatees, river dolphins, piranhas, electric eels, and sturgeon you raise for caviar.
+
+- They live wild in rivers, swamps and jungle water (`reikosfarming:spawns_manatees`, `spawns_river_dolphins`, `spawns_piranhas`,
+  `spawns_electric_eels`, `spawns_sturgeon`), manatees along warm coasts and sturgeon in cold seas too.
+- **Manatees** graze on seagrass, kelp, lily pads and Pond Algae (`reikosfarming:manatees_graze`, `manateesGraze`, mobGriefing), and
+  up to three crops within `manateeFeedsCropsRadius` (8) blocks grow a stage for it. Fed greens (`reikosfarming:manatee_food`), one
+  rolls over for a belly rub when you use an empty hand on it. Algae grows on its back; a Brush gets it off as Pond Algae, and it's
+  back after `manateeAlgaeTime` (24000 ticks).
+- **River dolphins** are born grey and turn pink. One fed raw fish drives a second fish onto your hook `riverDolphinCatchChance` (0.5)
+  of the time, for eight catches, and `riverDolphinGiftChance` (0.35) of the time it dives for a present
+  (`reikosfarming:gameplay/river_dolphin_gift`). Piranhas leave people alone with one within 12 blocks.
+- **Piranhas** are shy by themselves. Three or more go for whoever's hurt in the water with them, and for monsters (`piranhasBite`), but
+  not for `reikosfarming:piranhas_leave`. They strip raw meat thrown in to them (`reikosfarming:piranha_food`), and leave a bone
+  `piranhaBoneChance` (0.4) of the time. Fed, they're peaceful for 6000 ticks. A **Piranha Jaw** (one in five) works as shears.
+- **Electric eels** hum when anything comes close, and then shock everything in the water round them (`electricEelsShock`). Leather
+  boots, felt or socks (`reikosfarming:insulated_footwear`) keep it out, and one you've fed leaves you alone. Just after a shock, a
+  water bucket picks one up.
+  - **Eel Tank** (five copper ingots, three glass and redstone): tip a Bucket of Electric Eel into it. Each raw fish keeps it charged for
+    `eelTankTime` (12000 ticks), by hand or hopper. Charged, it gives a redstone signal, and lights the Grow Lights that touch it, as
+    many as a mill at full speed. A Bucket gets the eel out.
+- **Sturgeon** are farm fish: fry from fishermen and wandering traders, or two fed grown ones, need `sturgeonFryMeals` (10) meals of
+  Fish Food, by hand or from a Fish Feeder. A grown female is full of roe after `sturgeonRoeMeals` (6) more: an empty hand strokes two or
+  three **Sturgeon Roe** out of her and she's none the worse. The more she has given, the better its quality; a golden sturgeon's is
+  always gold.
+  - Roe and salt make **Caviar**, as good as its roe. Flour, an egg, milk and butter make **Blini Batter**, the Griddle makes three
+    **Blini** of it, and two of those, caviar and sour cream make two **Caviar Blini**.
+  - Raw Sturgeon cooks, and smokes in the Smokehouse.
+
+### The deep sea: anglerfish, giant squid, morays and lobsters
+
+- They live wild in the sea (`reikosfarming:spawns_anglerfish`, `spawns_giant_squid`, `spawns_morays`, `spawns_lobsters`), anglerfish
+  and giant squid at least 18 blocks down in the deep oceans.
+- **Anglerfish** draw little fish to their light and swallow them. Shears take it off, still shining: a **Glowing Lure**, that grows back
+  in `glowingLureTime` (6000 ticks). The male is the little one that hangs on to her: feeding one without a mate brings one
+  `anglerfishMateChance` (0.35) of the time, and fed again with him there, she has young. A water bucket holds her.
+  - **Angler Cap** (a leather cap, a lure and a copper ingot): with your head under water, you have Night Vision.
+- **Giant squid** come up nearer the top at night. One you hurt wraps its arms round you and drags you down (`giantSquidsGrab`); three
+  more blows, or five seconds, and it lets go in a cloud of ink. It leaves 6 to 12 **Raw Calamari**, ink, and `squidBeakChance` (0.35)
+  of the time its **Squid Beak**. Sperm whales hunt them, and one that trusts you makes Ambergris of a beak you feed it. Squid and
+  glow squid leave calamari too. Grill it, or fry it in the Fryer.
+- **Morays** sit in holes by day and hunt by night. **Moray Den** (seven stone and seagrass or kelp): under water in the sea, but not a
+  cold one, a wild one moves in (`morayArrivalChance`, 0.1 a minute). Feel about in there and it bites, unless you've fed it.
+- **Lobsters** walk the bottom of the sea, spiny ones in warm water (`reikosfarming:spiny_lobster_waters`), which march in line in the
+  rain. `rareLobsterChance` (0.06) of the time one is blue, gold, calico, split down the middle, or pearl. An empty hand gets pinched;
+  crouch and it's yours. Fishermen buy two for an emerald, and pay nine for a blue one. A female that's been fed with a male
+  carries her eggs under her tail for 6000 ticks; two in a tank of your own do for a lobster farm.
+  - **Lobster Pot** (four sticks, three string, a plank and cobblestone): use it on the sea, from the shore or a boat, and it sinks to the
+    bottom, up to `lobsterPotRope` (40) blocks down, on a rope from its **buoy**. Bait it with fish or shellfish
+    (`reikosfarming:lobster_food`) at the buoy or the pot, up to a stack, and it catches something every `lobsterPotTime` (6000 ticks) or so,
+    until it holds `lobsterPotCapacity` (4). Deep water, lobsters close by and a moray's den within eight blocks (`morayPotBonus`, 0.3) make it
+    quicker, and other pots close by slower. Take the catch at the buoy with an empty hand. Some of it isn't lobster
+    (`reikosfarming:gameplay/lobster_pot`). A dye paints the buoy, breaking it hauls the pot up, and hoppers and comparators work on the pot.
+  - Cooked, it's for a **Lobster Roll** (with bread and butter) or a **Lobster Bisque** (with milk, a carrot and a bowl).
 
 ### Kangaroos
 

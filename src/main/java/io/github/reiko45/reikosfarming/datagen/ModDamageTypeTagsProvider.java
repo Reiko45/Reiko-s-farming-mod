@@ -28,5 +28,7 @@ public final class ModDamageTypeTagsProvider extends TagsProvider<DamageType> {
         VetData.damageTypes(this::tag);
         // An ant's bite smarts, but it doesn't send you flying.
         tag(net.minecraft.tags.DamageTypeTags.NO_KNOCKBACK).add(io.github.reiko45.reikosfarming.crawly.Crawlies.ANT_BITE);
+        // An electric eel's shock doesn't shove anyone about: it stuns.
+        tag(net.minecraft.tags.DamageTypeTags.NO_KNOCKBACK).add(io.github.reiko45.reikosfarming.river.RiverLife.SHOCK);
     }
 }

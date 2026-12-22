@@ -1413,15 +1413,28 @@ public final class ModRegistries {
         items.addAll(items.indexOf(bugHomes.get(bugHomes.size() - 1)) + 1, io.github.reiko45.reikosfarming.crawly.Crawlies.GOODS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.gardenbug.GardenBugs.CRICKET_SPAWN_EGG) + 1,
                 io.github.reiko45.reikosfarming.crawly.Crawlies.SPAWN_EGGS);
+        // Then the manatees, river dolphins, piranhas, electric eels and sturgeon of the rivers, and what's down in the deep: anglerfish,
+        // giant squid, morays and lobsters, with their pots.
+        var riverDeepEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.river.RiverLife.SPAWN_EGGS);
+        riverDeepEggs.addAll(io.github.reiko45.reikosfarming.deepsea.DeepSea.SPAWN_EGGS);
+        items.addAll(items.indexOf(wetlandCaveEggs.get(wetlandCaveEggs.size() - 1)) + 1, riverDeepEggs);
+        var riverDeepGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.river.RiverLife.GOODS);
+        riverDeepGoods.add(io.github.reiko45.reikosfarming.deepsea.DeepSea.LOBSTER_ITEM);
+        riverDeepGoods.addAll(io.github.reiko45.reikosfarming.deepsea.DeepSea.GOODS);
+        items.addAll(items.indexOf(wetlandCaveGoods.get(wetlandCaveGoods.size() - 1)) + 1, riverDeepGoods);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
 
     /**
      * What the tab shows for {@code item}: a filled glass as an example drink, Frosting in every colour, a layer cake of every
-     * flavour, cookies in every shape, a Bucket of Koi of every variety, and everything else as itself.
+     * flavour, cookies in every shape, a Bucket of Koi of every variety, a lobster of every colour, and
+     * everything else as itself.
      */
     private static List<ItemStack> tabStacks(Item item) {
+        if (item == io.github.reiko45.reikosfarming.deepsea.DeepSea.LOBSTER_ITEM.get()) {
+            return io.github.reiko45.reikosfarming.deepsea.LobsterItem.everyColour();
+        }
         List<ItemStack> koi = io.github.reiko45.reikosfarming.koi.KoiPonds.tabStacks(item);
         if (koi.size() > 1) {
             return koi;
@@ -1677,6 +1690,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.shorebird.Shorebirds.register(modEventBus);
         io.github.reiko45.reikosfarming.arctic.ArcticLife.register(modEventBus);
         io.github.reiko45.reikosfarming.reef.ReefLife.register(modEventBus);
+        io.github.reiko45.reikosfarming.river.RiverLife.register(modEventBus);
+        io.github.reiko45.reikosfarming.deepsea.DeepSea.register(modEventBus);
         io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.register(modEventBus);
         io.github.reiko45.reikosfarming.koi.KoiPonds.register(modEventBus);
         io.github.reiko45.reikosfarming.songbird.Songbirds.register(modEventBus);

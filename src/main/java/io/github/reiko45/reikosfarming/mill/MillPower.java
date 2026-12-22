@@ -32,7 +32,9 @@ public final class MillPower {
         WINDMILL,
         WATER_WHEEL,
         /** A Mill Sweep, walked round by a donkey, mule or horse. */
-        SWEEP
+        SWEEP,
+        /** An electric eel in an Eel Tank. It turns nothing, but lights the Grow Lights beside it. */
+        EEL
     }
 
     /** What turns a machine, and how fast: 1 is full speed. */
@@ -45,10 +47,16 @@ public final class MillPower {
 
         /**
          * The word for it in the machines' messages, as in {@code block.reikosfarming.grain_mill.wind},
-         * {@code block.reikosfarming.grain_mill.water} and {@code block.reikosfarming.grain_mill.sweep}.
+         * {@code block.reikosfarming.grain_mill.water} and {@code block.reikosfarming.grain_mill.sweep} (Grow Lights have an
+         * {@code eel} too).
          */
         public String messageKey() {
-            return source == Source.WATER_WHEEL ? "water" : source == Source.SWEEP ? "sweep" : "wind";
+            return switch (source) {
+                case WATER_WHEEL -> "water";
+                case SWEEP -> "sweep";
+                case EEL -> "eel";
+                default -> "wind";
+            };
         }
     }
 

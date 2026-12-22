@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_sturgeon",
+  "spawners": {
+    "type": "reikosfarming:sturgeon",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 2
+  }
+}

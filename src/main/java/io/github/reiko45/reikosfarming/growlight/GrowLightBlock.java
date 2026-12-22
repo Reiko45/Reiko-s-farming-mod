@@ -156,8 +156,7 @@ public class GrowLightBlock extends BaseEntityBlock {
         if (survey.feeds() == 0) {
             return Component.translatable(key + "no_power", survey.size());
         }
-        Component source = Component.translatable(key + (survey.source() == MillPower.Source.WATER_WHEEL
-                ? "water" : survey.source() == MillPower.Source.SWEEP ? "sweep" : "wind"));
+        Component source = Component.translatable(key + new MillPower.Power(survey.source(), survey.power()).messageKey());
         Component lit = Component.translatable(key + "lit", survey.lit().size(), survey.size(), source,
                 Math.round(survey.power() * 100), survey.capacity());
         if (state.getValue(POWERED)) {

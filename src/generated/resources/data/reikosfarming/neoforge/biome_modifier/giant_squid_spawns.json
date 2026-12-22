@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_giant_squid",
+  "spawners": {
+    "type": "reikosfarming:giant_squid",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 2
+  }
+}

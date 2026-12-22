@@ -552,6 +552,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.reef.ReefLife.OCTOPUS_POT.get());
         dropSelf(io.github.reiko45.reikosfarming.reef.ReefLife.TIDE_POOL.get());
         dropSelf(io.github.reiko45.reikosfarming.reef.ReefLife.SHELL_WIND_CHIME.get());
+        // And the Eel Tank, Lobster Pot and Moray Den. (A Lobster Pot's buoy is part of the pot.)
+        dropSelf(io.github.reiko45.reikosfarming.river.RiverLife.EEL_TANK.get());
+        dropSelf(io.github.reiko45.reikosfarming.deepsea.DeepSea.LOBSTER_POT.get());
+        dropSelf(io.github.reiko45.reikosfarming.deepsea.DeepSea.MORAY_DEN.get());
         var lamp = io.github.reiko45.reikosfarming.reef.ReefLife.JELLYFISH_LAMP.get();
         var guest = io.github.reiko45.reikosfarming.reef.JellyfishLampBlock.GUEST;
         add(lamp, LootTable.lootTable().withPool(applyExplosionCondition(lamp, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))

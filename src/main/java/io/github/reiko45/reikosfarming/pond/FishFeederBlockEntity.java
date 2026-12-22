@@ -206,13 +206,14 @@ public class FishFeederBlockEntity extends BlockEntity {
     /**
      * Feeds the farmed fish fry in the pond in {@code area} a meal: one Fish Food scattered for all of them, and each grows a
      * meal's worth (see {@link FarmFishEntity#feed}). Catfish and tilapia fry don't eat in a cold pond, nor blind cave fish fry in a bright one.
-     * Returns how many fry ate; none do without Fish Food.
+     * Grown fish of the kinds that want it get their share too (see {@link FarmFishEntity#wantsFishFood}). Returns how many ate; none do without
+     * Fish Food.
      */
     public int feedFry(ServerLevel level, AABB area) {
         List<FarmFishEntity> fry = new ArrayList<>();
         Boolean warm = null;
         for (Mob fish : PondFishing.fishIn(level, area)) {
-            if (fish instanceof FarmFishEntity farmed && farmed.isFry()) {
+            if (fish instanceof FarmFishEntity farmed && farmed.wantsFishFood()) {
                 if (farmed.needsWarmWater()) {
                     if (warm == null) {
                         warm = WarmWater.isWarm(level, area, worldPosition);

@@ -74,6 +74,8 @@ public final class ModDataGenerators {
                         new LootTableProvider.SubProviderEntry(AustralianBugData.ForageLoot::new, LootContextParamSets.GIFT),
                         new LootTableProvider.SubProviderEntry(ArcticReefData.GiftLoot::new, LootContextParamSets.GIFT),
                         new LootTableProvider.SubProviderEntry(ShowyCleanupData.GiftLoot::new, LootContextParamSets.GIFT),
+                        new LootTableProvider.SubProviderEntry(RiverDeepData.GiftLoot::new, LootContextParamSets.GIFT),
+                        new LootTableProvider.SubProviderEntry(RiverDeepData.PotLoot::new, LootContextParamSets.CHEST),
                         new LootTableProvider.SubProviderEntry(ArcticReefData.TideLoot::new, LootContextParamSets.CHEST),
                         new LootTableProvider.SubProviderEntry(CreepyCrawlyData.StoneLoot::new, LootContextParamSets.CHEST)), lookup));
         generator.addProvider(event.includeServer(), new ModLootModifierProvider(output, lookup));

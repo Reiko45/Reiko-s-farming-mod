@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cooked_lobster": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:cooked_lobster"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:lobster_roll"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cooked_lobster"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:lobster_roll"
+    ]
+  }
+}

@@ -115,6 +115,11 @@ public abstract class SeaAnimal extends Animal {
         return false;
     }
 
+    /** It has caught up with {@code prey}. Returns whether it can swallow it: most things it hunts can't do much about that. */
+    protected boolean overpower(Entity prey) {
+        return true;
+    }
+
     /** It has just had {@code prey} for dinner. */
     protected void caught(Entity prey) {
     }
@@ -671,7 +676,7 @@ public abstract class SeaAnimal extends Animal {
                 return;
             }
             ticks++;
-            if (getBoundingBox().inflate(0.5).intersects(prey.getBoundingBox())) {
+            if (getBoundingBox().inflate(0.5).intersects(prey.getBoundingBox()) && overpower(prey)) {
                 Entity meal = prey;
                 prey = null;
                 spray(ParticleTypes.BUBBLE, meal.position(), 12, 0.3, 0.2, 0.1);

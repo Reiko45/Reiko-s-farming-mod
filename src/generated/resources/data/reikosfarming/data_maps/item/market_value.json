@@ -132,6 +132,9 @@
     "reikosfarming:ambergris": {
       "price": 600
     },
+    "reikosfarming:angler_cap": {
+      "price": 200
+    },
     "reikosfarming:ant_fungus": {
       "price": 8
     },
@@ -176,6 +179,9 @@
     },
     "reikosfarming:bison_wool": {
       "price": 14
+    },
+    "reikosfarming:blini": {
+      "price": 6
     },
     "reikosfarming:blue_and_gold_macaw_feather": {
       "price": 14
@@ -228,6 +234,12 @@
     "reikosfarming:cassowary_plume": {
       "price": 12
     },
+    "reikosfarming:caviar": {
+      "price": 260
+    },
+    "reikosfarming:caviar_blini": {
+      "price": 150
+    },
     "reikosfarming:charcuterie_board": {
       "price": 80
     },
@@ -248,6 +260,15 @@
     },
     "reikosfarming:condor_plume": {
       "price": 30
+    },
+    "reikosfarming:cooked_lobster": {
+      "price": 55
+    },
+    "reikosfarming:cooked_piranha": {
+      "price": 14
+    },
+    "reikosfarming:cooked_sturgeon": {
+      "price": 36
     },
     "reikosfarming:cotton_lint": {
       "price": 3
@@ -321,6 +342,9 @@
     "reikosfarming:fresh_roquefort": {
       "price": 110
     },
+    "reikosfarming:fried_calamari": {
+      "price": 22
+    },
     "reikosfarming:fur_earmuffs": {
       "price": 120
     },
@@ -329,6 +353,9 @@
     },
     "reikosfarming:glow_silk": {
       "price": 6
+    },
+    "reikosfarming:glowing_lure": {
+      "price": 120
     },
     "reikosfarming:glowworms": {
       "price": 12
@@ -350,6 +377,9 @@
     },
     "reikosfarming:green_stick_insect": {
       "price": 40
+    },
+    "reikosfarming:grilled_calamari": {
+      "price": 18
     },
     "reikosfarming:ground_ginger": {
       "price": 6
@@ -392,6 +422,15 @@
     },
     "reikosfarming:llama_fiber": {
       "price": 10
+    },
+    "reikosfarming:lobster": {
+      "price": 45
+    },
+    "reikosfarming:lobster_bisque": {
+      "price": 85
+    },
+    "reikosfarming:lobster_roll": {
+      "price": 80
     },
     "reikosfarming:lyre": {
       "price": 40
@@ -471,17 +510,29 @@
     "reikosfarming:pink_toe_tarantula": {
       "price": 60
     },
+    "reikosfarming:piranha_jaw": {
+      "price": 40
+    },
     "reikosfarming:prosciutto": {
       "price": 120
     },
     "reikosfarming:purple_starfish": {
       "price": 10
     },
+    "reikosfarming:raw_calamari": {
+      "price": 10
+    },
     "reikosfarming:raw_pepperoni": {
       "price": 10
     },
+    "reikosfarming:raw_piranha": {
+      "price": 8
+    },
     "reikosfarming:raw_salami": {
       "price": 10
+    },
+    "reikosfarming:raw_sturgeon": {
+      "price": 25
     },
     "reikosfarming:red_knee_tarantula": {
       "price": 60
@@ -555,6 +606,9 @@
     "reikosfarming:silk_thread": {
       "price": 15
     },
+    "reikosfarming:smoked_sturgeon": {
+      "price": 60
+    },
     "reikosfarming:snake_rattle": {
       "price": 12
     },
@@ -564,8 +618,14 @@
     "reikosfarming:spectre_stick_insect": {
       "price": 40
     },
+    "reikosfarming:squid_beak": {
+      "price": 250
+    },
     "reikosfarming:stingray_spine": {
       "price": 25
+    },
+    "reikosfarming:sturgeon_roe": {
+      "price": 150
     },
     "reikosfarming:suet_cake": {
       "price": 4

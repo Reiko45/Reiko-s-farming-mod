@@ -4346,6 +4346,90 @@ public final class Config {
             .comment("How far off a tarantula in a Terrarium feels footsteps, in blocks, for a comparator to tell.")
             .defineInRange("terrariumSenseRadius", 8, 1, 32);
 
+    public static final ModConfigSpec.BooleanValue MANATEES_GRAZE = BUILDER
+            .comment("Whether manatees eat up the seagrass, kelp, lily pads and Pond Algae they graze (and only if mobs may change blocks). If not, the plants stay.")
+            .define("manateesGraze", true);
+
+    public static final ModConfigSpec.IntValue MANATEE_FEEDS_CROPS_RADIUS = BUILDER
+            .comment("How far from a manatee the crops on the bank grow better for its grazing, in blocks. 0 if they never should.")
+            .defineInRange("manateeFeedsCropsRadius", 8, 0, 16);
+
+    public static final ModConfigSpec.IntValue MANATEE_ALGAE_TIME = BUILDER
+            .comment("How many ticks it takes for algae to grow on a manatee again once it has been brushed off.")
+            .defineInRange("manateeAlgaeTime", 24000, 20, 2400000);
+
+    public static final ModConfigSpec.DoubleValue RIVER_DOLPHIN_CATCH_CHANCE = BUILDER
+            .comment("The chance a river dolphin you've fed drives a second fish onto your hook, for each of the next eight catches.")
+            .defineInRange("riverDolphinCatchChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue RIVER_DOLPHIN_GIFT_CHANCE = BUILDER
+            .comment("The chance a river dolphin brings up a present from the bottom when you feed it.")
+            .defineInRange("riverDolphinGiftChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue PIRANHAS_BITE = BUILDER
+            .comment("Whether a shoal of piranhas goes for whoever's hurt in the water with it, and for monsters.")
+            .define("piranhasBite", true);
+
+    public static final ModConfigSpec.DoubleValue PIRANHA_BONE_CHANCE = BUILDER
+            .comment("The chance piranhas leave a bone of each piece of meat they strip.")
+            .defineInRange("piranhaBoneChance", 0.4, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue ELECTRIC_EELS_SHOCK = BUILDER
+            .comment("Whether an electric eel gives you a shock if you come too close to it.")
+            .define("electricEelsShock", true);
+
+    public static final ModConfigSpec.IntValue EEL_TANK_TIME = BUILDER
+            .comment("How many ticks an electric eel in an Eel Tank stays charged for each fish.")
+            .defineInRange("eelTankTime", 12000, 20, 1200000);
+
+    public static final ModConfigSpec.IntValue STURGEON_FRY_MEALS = BUILDER
+            .comment("How many meals of Fish Food a sturgeon fry needs to grow up.")
+            .defineInRange("sturgeonFryMeals", 10, 1, 1000);
+
+    public static final ModConfigSpec.IntValue STURGEON_ROE_MEALS = BUILDER
+            .comment("How many meals of Fish Food a grown female sturgeon needs to be full of roe.")
+            .defineInRange("sturgeonRoeMeals", 6, 1, 1000);
+
+    public static final ModConfigSpec.DoubleValue ANGLERFISH_MATE_CHANCE = BUILDER
+            .comment("The chance that feeding an anglerfish without a mate brings one, that holds on to her for good.")
+            .defineInRange("anglerfishMateChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue GLOWING_LURE_TIME = BUILDER
+            .comment("How many ticks it takes an anglerfish to grow its lure back once it has been cut off.")
+            .defineInRange("glowingLureTime", 6000, 20, 2400000);
+
+    public static final ModConfigSpec.BooleanValue GIANT_SQUIDS_GRAB = BUILDER
+            .comment("Whether a giant squid that has been hurt grabs whoever did it and drags them down.")
+            .define("giantSquidsGrab", true);
+
+    public static final ModConfigSpec.DoubleValue SQUID_BEAK_CHANCE = BUILDER
+            .comment("The chance a giant squid leaves its beak.")
+            .defineInRange("squidBeakChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue MORAY_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance each minute that a moray moves into an empty Moray Den under water near a player.")
+            .defineInRange("morayArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue MORAY_POT_BONUS = BUILDER
+            .comment("How much sooner Lobster Pots within eight blocks of a lived-in Moray Den fill: 0.3 is 30 percent.")
+            .defineInRange("morayPotBonus", 0.3, 0.0, 0.9);
+
+    public static final ModConfigSpec.DoubleValue RARE_LOBSTER_CHANCE = BUILDER
+            .comment("The chance a lobster is one of the rare colours: blue, gold, calico, split or, rarest of all, pearl.")
+            .defineInRange("rareLobsterChance", 0.06, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue LOBSTER_POT_TIME = BUILDER
+            .comment("How many ticks a baited Lobster Pot waits for a catch, on average.")
+            .defineInRange("lobsterPotTime", 6000, 20, 1200000);
+
+    public static final ModConfigSpec.IntValue LOBSTER_POT_CAPACITY = BUILDER
+            .comment("How many catches a Lobster Pot holds.")
+            .defineInRange("lobsterPotCapacity", 4, 1, 16);
+
+    public static final ModConfigSpec.IntValue LOBSTER_POT_ROPE = BUILDER
+            .comment("How long the rope of a Lobster Pot is: how deep the sea may be under its buoy, in blocks.")
+            .defineInRange("lobsterPotRope", 40, 2, 128);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {
