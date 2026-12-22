@@ -1,6 +1,16 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
+    "has_scorpion_venom": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:scorpion_venom"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "has_snake_venom": {
       "conditions": {
         "items": [
@@ -21,7 +31,8 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_snake_venom"
+      "has_snake_venom",
+      "has_scorpion_venom"
     ]
   ],
   "rewards": {

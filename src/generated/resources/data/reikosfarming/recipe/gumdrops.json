@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reikosfarming:acacia_gum"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "tag": "reikosfarming:jungle_fruit"
+    }
+  ],
+  "result": {
+    "count": 6,
+    "id": "reikosfarming:gumdrops"
+  }
+}

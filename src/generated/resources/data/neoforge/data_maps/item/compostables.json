@@ -1,5 +1,8 @@
 {
   "values": {
+    "reikosfarming:aardvark_cucumber": {
+      "chance": 0.65
+    },
     "reikosfarming:acorn": {
       "chance": 0.3
     },
@@ -11,6 +14,9 @@
     },
     "reikosfarming:agave_wash": {
       "chance": 0.5
+    },
+    "reikosfarming:ant_fungus": {
+      "chance": 0.65
     },
     "reikosfarming:ape_nest": {
       "chance": 0.85
@@ -86,6 +92,9 @@
     },
     "reikosfarming:buckwheat_seed_mix": {
       "chance": 0.3
+    },
+    "reikosfarming:bustard_nest": {
+      "chance": 0.85
     },
     "reikosfarming:butterspud": {
       "chance": 0.65
@@ -237,6 +246,9 @@
     "reikosfarming:eucalyptus_sprig": {
       "chance": 0.3
     },
+    "reikosfarming:feather_grass": {
+      "chance": 0.3
+    },
     "reikosfarming:fireweed": {
       "chance": 0.65
     },
@@ -254,6 +266,9 @@
     },
     "reikosfarming:focaccia": {
       "chance": 0.85
+    },
+    "reikosfarming:frass": {
+      "chance": 0.5
     },
     "reikosfarming:fried_tofu": {
       "chance": 0.85
@@ -716,6 +731,9 @@
     },
     "reikosfarming:vanilla_shortbread": {
       "chance": 0.85
+    },
+    "reikosfarming:vicuna_fiber": {
+      "chance": 0.3
     },
     "reikosfarming:warty_gourd": {
       "chance": 0.65

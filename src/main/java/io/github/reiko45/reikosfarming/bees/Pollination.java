@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ape.Apes;
 import io.github.reiko45.reikosfarming.hummingbird.Hummingbirds;
 import io.github.reiko45.reikosfarming.insect.GardenInsects;
+import io.github.reiko45.reikosfarming.nocturnal.Nocturnals;
 import io.github.reiko45.reikosfarming.wildbee.WildBeePollination;
 import io.github.reiko45.reikosfarming.wildbee.WildBees;
 import net.minecraft.core.BlockPos;
@@ -99,6 +100,10 @@ public final class Pollination {
         }
         // So do ring-tailed lemurs, with their whole faces in the flowers.
         if (Apes.isPollinated(level, pos)) {
+            return true;
+        }
+        // And sugar gliders, by night, when nobody else does.
+        if (Nocturnals.isPollinated(level, pos)) {
             return true;
         }
         // Bumblebees and mason bees.

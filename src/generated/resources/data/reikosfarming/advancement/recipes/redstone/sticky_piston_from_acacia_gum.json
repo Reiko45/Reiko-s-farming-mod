@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_acacia_gum": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:acacia_gum"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:sticky_piston_from_acacia_gum"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_acacia_gum"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:sticky_piston_from_acacia_gum"
+    ]
+  }
+}

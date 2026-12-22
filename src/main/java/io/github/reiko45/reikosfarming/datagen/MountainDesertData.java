@@ -145,11 +145,12 @@ final class MountainDesertData extends RecipeProvider {
                 .define('R', Tags.Items.SANDSTONE_BLOCKS)
                 .unlockedBy("has_sand", has(Tags.Items.SANDS))
                 .save(output);
-        // Antivenom: venom stirred into honey, in the venom's own bottle (the honey's comes back).
+        // Antivenom: a snake's or a scorpion's venom stirred into honey, in the venom's own bottle (the honey's comes back).
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BREWING, DesertAnimals.ANTIVENOM.get())
-                .requires(DesertAnimals.SNAKE_VENOM.get())
+                .requires(io.github.reiko45.reikosfarming.crawly.Crawlies.VENOMS)
                 .requires(Items.HONEY_BOTTLE)
                 .unlockedBy("has_snake_venom", has(DesertAnimals.SNAKE_VENOM.get()))
+                .unlockedBy("has_scorpion_venom", has(io.github.reiko45.reikosfarming.crawly.Crawlies.SCORPION_VENOM.get()))
                 .save(output);
     }
 

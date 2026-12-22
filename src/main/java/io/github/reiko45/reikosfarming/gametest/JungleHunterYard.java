@@ -152,7 +152,11 @@ final class JungleHunterYard {
 
     /** Somebody at {@code pos} with {@code held} in their hand, whom the animals of this world can find. */
     FakePlayer person(BlockPos pos, ItemStack held) {
-        FakePlayer player = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "jungle-visitor"));
+        return welcome(FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "jungle-visitor")), pos, held);
+    }
+
+    /** Puts {@code player} at {@code pos} with {@code held} in their hand, where the animals of this world can find them. */
+    <T extends FakePlayer> T welcome(T player, BlockPos pos, ItemStack held) {
         player.setGameMode(GameType.SURVIVAL);
         Vec3 at = Vec3.atBottomCenterOf(abs(pos));
         player.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);

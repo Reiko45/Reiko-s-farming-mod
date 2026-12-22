@@ -55,6 +55,7 @@
     "#c:crops/ginger",
     "#c:crops/turmeric",
     "#c:crops/wasabi",
-    "#c:crops/sugarbeet"
+    "#c:crops/sugarbeet",
+    "reikosfarming:aardvark_cucumber"
   ]
 }

@@ -501,10 +501,11 @@ public final class AlmanacBook {
         tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.watering_holes")) + 1,
                 List.of(Component.translatable(KEY + "tools.hippos"), Component.translatable(KEY + "tools.crocodiles")));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.big_cats")) + 1, Component.translatable(KEY + "tools.cheetahs_hyenas"));
-        // The animals of the mountains, then the desert's, after the savanna's: the rest of the wild country.
+        // The animals of the mountains, then the desert's and the steppe's, after the savanna's: the rest of the wild country.
         String before = "scent_post";
-        for (String animal : List.of("bighorn_sheep", "mountain_goats", "marmots", "snow_leopards", "meerkats", "roadrunners", "tortoises",
-                "rattlesnakes")) {
+        for (String animal : List.of("bighorn_sheep", "mountain_goats", "marmots", "snow_leopards", "condors", "vicunas", "chinchillas",
+                "spectacled_bears", "meerkats", "roadrunners", "tortoises", "rattlesnakes", "saigas", "wild_horses", "marbled_polecats",
+                "great_bustards")) {
             tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));
             before = animal;
         }
@@ -585,6 +586,12 @@ public final class AlmanacBook {
         }
         // Ladybugs, dragonflies, mantises and crickets right after the butterflies and fireflies.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.garden_insects")) + 1, Component.translatable(KEY + "tools.garden_bugs"));
+        // And after those the bigger ones, with more legs, and where to keep them.
+        before = "garden_bugs";
+        for (String crawly : List.of("tarantulas", "scorpions", "leafcutter_ants", "stick_insects", "terrariums")) {
+            tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + crawly));
+            before = crawly;
+        }
         // Warm-water fish and koi ponds right after fish farming: more fish raised from fry.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.koi_ponds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.warm_water_fish"));
@@ -596,10 +603,11 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.songbirds")) + 1, Component.translatable(KEY + "tools.hummingbirds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hummingbirds")) + 1, Component.translatable(KEY + "tools.woodpeckers"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.woodpeckers")) + 1, Component.translatable(KEY + "tools.raptors"));
-        // The jungle's animals right after hawks and eagles, up in the trees and then down on the ground, and the small hunters after them.
+        // The jungle's animals right after hawks and eagles, up in the trees and then down on the ground, what comes out at night, and the small hunters after them.
         int jungle = tools.indexOf(Component.translatable(KEY + "tools.raptors")) + 1;
         for (String page : List.of("monkeys", "gorillas", "chimpanzees", "orangutans", "lemurs", "jungle_birds", "sloths", "jaguars", "tapirs",
-                "giant_anteaters", "termites", "poison_dart_frogs", "weasels", "wolverines", "red_pandas")) {
+                "giant_anteaters", "termites", "poison_dart_frogs", "okapis", "bongos", "duikers", "fruit_bats", "sugar_gliders", "bushbabies",
+                "aardvarks", "pangolins", "weasels", "wolverines", "red_pandas")) {
             tools.add(jungle++, Component.translatable(KEY + "tools." + page));
         }
         front.addAll(paginate(font, tools, true));

@@ -473,6 +473,14 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropOther(io.github.reiko45.reikosfarming.bear.Bears.DEN.get(), Blocks.DIRT);
         dropSelf(io.github.reiko45.reikosfarming.bigcat.BigCats.SCENT_POST.get());
         dropSelf(io.github.reiko45.reikosfarming.plains.Plains.WARTHOG_BURROW.get());
+        dropSelf(io.github.reiko45.reikosfarming.nocturnal.Nocturnals.AARDVARK_BURROW.get());
+        // An aardvark cucumber's vine gives its fruit up if it's ripe, and otherwise nothing: only an aardvark can plant it.
+        Block cucumberVine = io.github.reiko45.reikosfarming.nocturnal.Nocturnals.CUCUMBER_VINE.get();
+        add(cucumberVine, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(cucumberVine).setProperties(StatePropertiesPredicate.Builder.properties()
+                        .hasProperty(io.github.reiko45.reikosfarming.nocturnal.CucumberVineBlock.AGE, io.github.reiko45.reikosfarming.nocturnal.CucumberVineBlock.RIPE)))
+                .add(applyExplosionDecay(cucumberVine, LootItem.lootTableItem(io.github.reiko45.reikosfarming.nocturnal.Nocturnals.AARDVARK_CUCUMBER.get())
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 3.0F)))))));
         // A Termite Mound crumbles to its soil and whatever termites were at home, unless it's lifted whole with Silk Touch.
         Block termiteMound = io.github.reiko45.reikosfarming.plains.Plains.TERMITE_MOUND.get();
         var termites = LootItem.lootTableItem(io.github.reiko45.reikosfarming.rainforest.Rainforest.TERMITES.get());
@@ -523,11 +531,24 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // threads leave a little silk.
         WetlandCaveData.DROP_THEMSELVES.forEach(home -> dropSelf(home.get()));
         ShowyCleanupData.DROP_THEMSELVES.forEach(home -> dropSelf(home.get()));
+        HighlandSteppeData.DROP_THEMSELVES.forEach(block -> dropSelf(block.get()));
         var glowworms = io.github.reiko45.reikosfarming.cave.CaveAnimals.GLOWWORMS.get();
         add(glowworms, createSilkTouchOrShearsDispatchTable(glowworms, applyExplosionCondition(glowworms,
                 LootItem.lootTableItem(io.github.reiko45.reikosfarming.cave.CaveAnimals.GLOW_SILK.get()))));
         // And the Owl Hummock, Octopus Pot, Tide Pool and Shell Wind Chime. A Jellyfish Lamp keeps whoever's in it.
         dropSelf(io.github.reiko45.reikosfarming.arctic.ArcticLife.OWL_HUMMOCK.get());
+        // Tarantula Burrows, Flat Stones, Ant Farms and Terrariums drop themselves (whatever's in them comes out). So does an Ant Farm's queen;
+        // dig up a Leafcutter Nest, and she's all there is.
+        dropSelf(io.github.reiko45.reikosfarming.crawly.Crawlies.TARANTULA_BURROW.get());
+        dropSelf(io.github.reiko45.reikosfarming.crawly.Crawlies.FLAT_STONE.get());
+        dropSelf(io.github.reiko45.reikosfarming.crawly.Crawlies.TERRARIUM.get());
+        Block antNest = io.github.reiko45.reikosfarming.crawly.Crawlies.LEAFCUTTER_NEST.get();
+        add(antNest, createSilkTouchDispatchTable(antNest, applyExplosionCondition(antNest, LootItem.lootTableItem(io.github.reiko45.reikosfarming.crawly.Crawlies.QUEEN.get()))));
+        Block antFarm = io.github.reiko45.reikosfarming.crawly.Crawlies.ANT_FARM.get();
+        add(antFarm, createSingleItemTable(antFarm).withPool(applyExplosionCondition(antFarm, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.crawly.Crawlies.QUEEN.get())))
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(antFarm).setProperties(StatePropertiesPredicate.Builder.properties()
+                        .hasProperty(io.github.reiko45.reikosfarming.crawly.AntFarmBlock.COLONY, true)))));
         dropSelf(io.github.reiko45.reikosfarming.reef.ReefLife.OCTOPUS_POT.get());
         dropSelf(io.github.reiko45.reikosfarming.reef.ReefLife.TIDE_POOL.get());
         dropSelf(io.github.reiko45.reikosfarming.reef.ReefLife.SHELL_WIND_CHIME.get());

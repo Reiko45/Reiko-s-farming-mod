@@ -1,0 +1,72 @@
+{
+  "variants": {
+    "fungus=0": [
+      {
+        "model": "reikosfarming:block/leafcutter_nest"
+      },
+      {
+        "model": "reikosfarming:block/leafcutter_nest",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/leafcutter_nest",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/leafcutter_nest",
+        "y": 270
+      }
+    ],
+    "fungus=1": [
+      {
+        "model": "reikosfarming:block/leafcutter_nest_1"
+      },
+      {
+        "model": "reikosfarming:block/leafcutter_nest_1",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/leafcutter_nest_1",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/leafcutter_nest_1",
+        "y": 270
+      }
+    ],
+    "fungus=2": [
+      {
+        "model": "reikosfarming:block/leafcutter_nest_2"
+      },
+      {
+        "model": "reikosfarming:block/leafcutter_nest_2",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/leafcutter_nest_2",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/leafcutter_nest_2",
+        "y": 270
+      }
+    ],
+    "fungus=3": [
+      {
+        "model": "reikosfarming:block/leafcutter_nest_3"
+      },
+      {
+        "model": "reikosfarming:block/leafcutter_nest_3",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/leafcutter_nest_3",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/leafcutter_nest_3",
+        "y": 270
+      }
+    ]
+  }
+}

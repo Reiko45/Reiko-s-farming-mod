@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_stick_insects",
+  "spawners": {
+    "type": "reikosfarming:stick_insect",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 5
+  }
+}

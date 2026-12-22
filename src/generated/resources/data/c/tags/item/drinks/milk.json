@@ -13,6 +13,7 @@
     "reikosfarming:camel_milk_bucket",
     "reikosfarming:camel_milk_bottle",
     "reikosfarming:sheep_milk_bucket",
-    "reikosfarming:sheep_milk_bottle"
+    "reikosfarming:sheep_milk_bottle",
+    "reikosfarming:mare_milk"
   ]
 }

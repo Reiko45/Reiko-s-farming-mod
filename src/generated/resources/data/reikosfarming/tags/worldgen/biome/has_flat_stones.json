@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#minecraft:is_savanna",
+    "#minecraft:is_badlands",
+    "minecraft:desert",
+    "minecraft:sparse_jungle",
+    "minecraft:plains",
+    "minecraft:forest",
+    "minecraft:meadow",
+    "minecraft:taiga",
+    "minecraft:windswept_hills"
+  ]
+}

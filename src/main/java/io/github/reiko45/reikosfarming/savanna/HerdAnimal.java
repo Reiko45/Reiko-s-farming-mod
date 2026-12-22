@@ -98,6 +98,11 @@ public abstract class HerdAnimal extends SafariAnimal {
         return false;
     }
 
+    /** Whether it's lying low where no hunter finds it, or is no use to one as it is. Works on the client too. */
+    public boolean isHidden() {
+        return false;
+    }
+
     /** Whether a grown one is so big that no big cat gets in its way. */
     public boolean isGiant() {
         return false;

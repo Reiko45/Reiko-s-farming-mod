@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "reikosfarming:snake_venom"
+      "tag": "reikosfarming:venoms"
     },
     {
       "item": "minecraft:honey_bottle"

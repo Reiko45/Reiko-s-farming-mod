@@ -2,6 +2,7 @@
   "values": [
     "#c:mushrooms/truffle",
     "#c:mushrooms/shiitake",
-    "#c:mushrooms/oyster"
+    "#c:mushrooms/oyster",
+    "reikosfarming:ant_fungus"
   ]
 }

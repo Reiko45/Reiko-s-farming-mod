@@ -1,0 +1,53 @@
+{
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#leaves",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#leaves",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        3,
+        0.3,
+        3
+      ],
+      "rotation": {
+        "angle": 0.0,
+        "axis": "y",
+        "origin": [
+          8,
+          0.3,
+          8
+        ]
+      },
+      "to": [
+        13,
+        0.3,
+        13
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "fruit": "reikosfarming:block/aardvark_cucumber_fruit",
+    "leaves": "reikosfarming:block/aardvark_cucumber_vine_0",
+    "particle": "reikosfarming:block/aardvark_cucumber_vine_0",
+    "upright": "reikosfarming:block/aardvark_cucumber_vine_upright"
+  }
+}

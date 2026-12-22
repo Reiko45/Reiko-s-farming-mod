@@ -218,6 +218,11 @@ public abstract class ClimbingAnimal extends TamableAnimal {
             }
         }
 
+        /** How high up its trunk it goes before it holds on. */
+        protected int height() {
+            return SAFE_HEIGHT;
+        }
+
         /** Whether it's holding on up its tree now. */
         protected boolean isUp() {
             return holding > 0;
@@ -237,7 +242,7 @@ public abstract class ClimbingAnimal extends TamableAnimal {
                 return;
             }
             double up = getY() - trunk.getY();
-            if (holding > 0 || trunkSide() != null && (up >= SAFE_HEIGHT || up >= 1.5 && stuck > 20)) {
+            if (holding > 0 || trunkSide() != null && (up >= height() || up >= 1.5 && stuck > 20)) {
                 holding++;
                 getNavigation().stop();
                 setNoGravity(true);
