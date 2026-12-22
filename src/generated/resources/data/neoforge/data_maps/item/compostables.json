@@ -489,6 +489,9 @@
     "reikosfarming:popcorn": {
       "chance": 0.85
     },
+    "reikosfarming:porcupine_quill": {
+      "chance": 0.3
+    },
     "reikosfarming:potato_mash": {
       "chance": 0.5
     },
@@ -560,6 +563,9 @@
     },
     "reikosfarming:seed_screenings": {
       "chance": 0.3
+    },
+    "reikosfarming:shed_snakeskin": {
+      "chance": 0.5
     },
     "reikosfarming:shiitake": {
       "chance": 0.65

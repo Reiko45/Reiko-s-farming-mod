@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_prairie_dogs",
+  "spawners": {
+    "type": "reikosfarming:prairie_dog",
+    "maxCount": 5,
+    "minCount": 3,
+    "weight": 3
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_chipmunks",
+  "spawners": {
+    "type": "reikosfarming:chipmunk",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 4
+  }
+}

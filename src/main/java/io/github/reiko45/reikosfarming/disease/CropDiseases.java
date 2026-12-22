@@ -124,8 +124,8 @@ public final class CropDiseases {
     /**
      * Makes the crop at {@code pos} sick, unless it is protected, grows on rich soil, can't get
      * sick or is a hardy heirloom crop that shrugs it off. Pests can't settle near a scarecrow in a Pest Poncho, birds from a hedgerow,
-     * (at night) bats from a Bat House or a hedgehog from a Hedgehog House nearby, or (by day) songbirds from a Bird Feeder may eat
-     * them first, and blight can't take hold on a crop watered by a drip line, whose leaves stay dry. Returns whether it did.
+     * (at night) bats from a Bat House or a hedgehog from a Hedgehog House nearby, or (by day) songbirds from a Bird Feeder or lizards
+     * from a Rock Pile may eat them first, and blight can't take hold on a crop watered by a drip line, whose leaves stay dry. Returns whether it did.
      */
     public static boolean infect(ServerLevel level, BlockPos pos, Affliction affliction) {
         if (!canGetSick(level.getBlockState(pos)) || isProtected(level, pos) || getAffliction(level, pos) != null
@@ -149,6 +149,10 @@ public final class CropDiseases {
         }
         if (affliction == Affliction.PESTS && io.github.reiko45.reikosfarming.songbird.Songbirds.eatBugs(level, pos, level.getRandom())) {
             // Songbirds from a Bird Feeder nearby are about by day: they pick the bugs off before they settle.
+            return false;
+        }
+        if (affliction == Affliction.PESTS && io.github.reiko45.reikosfarming.reptile.Reptiles.eatBugs(level, pos, level.getRandom())) {
+            // Lizards from a Rock Pile nearby are out in the sun: they snap the bugs up as they land.
             return false;
         }
         LevelChunk chunk = level.getChunkAt(pos);

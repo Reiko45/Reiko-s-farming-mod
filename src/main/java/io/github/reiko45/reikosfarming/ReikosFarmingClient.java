@@ -197,6 +197,8 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.NightCritterClient.register(modEventBus);
         // Squirrels bounding up trunks with a nut, beavers slapping their tails and carrying sticks, otters sliding and juggling.
         io.github.reiko45.reikosfarming.client.SquirrelBeaverOtterClient.register(modEventBus);
+        // Porcupines with their quills up, chipmunks with their cheeks full, prairie dogs standing sentry, lizards and coiled snakes.
+        io.github.reiko45.reikosfarming.client.PricklyBurrowerReptileClient.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(AttachmentClient::onClientTick);
         // The rain sounds quieter from inside a Tractor Cab (it stops at the cab's roof by a mixin).
         NeoForge.EVENT_BUS.addListener(CabWeather::onPlaySound);

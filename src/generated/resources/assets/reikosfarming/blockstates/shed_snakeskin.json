@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/shed_snakeskin",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/shed_snakeskin"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/shed_snakeskin",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/shed_snakeskin",
+      "y": 270
+    }
+  }
+}

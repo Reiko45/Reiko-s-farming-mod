@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": {
+      "item": "reikosfarming:porcupine_quill"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "QQQ",
+    "SSS"
+  ],
+  "result": {
+    "count": 6,
+    "id": "reikosfarming:quill_mat"
+  }
+}

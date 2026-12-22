@@ -491,6 +491,12 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgehogs")) + 1, Component.translatable(KEY + "tools.night_critters"));
         // Squirrels, beavers and otters right after hedgehogs: the other wild neighbours you put up a home for.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgehogs")) + 1, Component.translatable(KEY + "tools.squirrels"));
+        // Porcupines, chipmunks, prairie dogs, lizards and garden snakes right after squirrels.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.squirrels")) + 1, Component.translatable(KEY + "tools.garden_snakes"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.squirrels")) + 1, Component.translatable(KEY + "tools.lizards"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.squirrels")) + 1, Component.translatable(KEY + "tools.prairie_dogs"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.squirrels")) + 1, Component.translatable(KEY + "tools.chipmunks"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.squirrels")) + 1, Component.translatable(KEY + "tools.porcupines"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.squirrels")) + 1, Component.translatable(KEY + "tools.beavers"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.beavers")) + 1, Component.translatable(KEY + "tools.otters"));
         // Warm-water fish and koi ponds right after fish farming: more fish raised from fry.

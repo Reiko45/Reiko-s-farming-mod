@@ -2964,6 +2964,81 @@ public final class Config {
                     "only squirrels from the world and spawn eggs visit feeders.")
             .defineInRange("squirrelArrivalChance", 0.15, 0.0, 1.0);
 
+    public static final ModConfigSpec.IntValue PORCUPINE_QUILL_TIME = BUILDER
+            .comment("About how long a porcupine takes to shed a quill, in ticks (24000 is a day). One that has been to a Salt Lick",
+                    "sheds them twice as fast.")
+            .defineInRange("porcupineQuillTime", 12000, 200, 240000);
+
+    public static final ModConfigSpec.BooleanValue PORCUPINE_GNAWS_TREES = BUILDER
+            .comment("Whether porcupines gnaw the bark off a log or two of a wild tree each night, leaving it stripped and dropping",
+                    "Tanbark. They only ever gnaw trees that grew (with leaves of their own), never logs built with. Also needs the",
+                    "mobGriefing game rule.")
+            .define("porcupineGnawsTrees", true);
+
+    public static final ModConfigSpec.IntValue CHIPMUNK_FORAGE_TIME = BUILDER
+            .comment("About how long a chipmunk leaves between rummages in the grass for seeds, in ticks. Lower it for fuller burrows.")
+            .defineInRange("chipmunkForageTime", 600, 40, 24000);
+
+    public static final ModConfigSpec.BooleanValue CHIPMUNK_DIGS_BURROWS = BUILDER
+            .comment("Whether a chipmunk with no burrow near digs itself one, in grass or dirt (never by a tilled field). Also needs the",
+                    "mobGriefing game rule.")
+            .define("chipmunkDigsBurrows", true);
+
+    public static final ModConfigSpec.DoubleValue CHIPMUNK_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a wild chipmunk moves into an empty Chipmunk Burrow near a player, where",
+                    "there are trees about.")
+            .defineInRange("chipmunkArrivalChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue PRAIRIE_DOGS_DIG = BUILDER
+            .comment("Whether prairie dogs dig mounds: a homeless one its first, and a crowded town another (never by a tilled field).",
+                    "Also needs the mobGriefing game rule.")
+            .define("prairieDogsDig", true);
+
+    public static final ModConfigSpec.IntValue PRAIRIE_DOG_TOWN_SIZE = BUILDER
+            .comment("The most mounds prairie dogs dig in one town (4 live in each). You can always place more yourself.")
+            .defineInRange("prairieDogTownSize", 6, 1, 32);
+
+    public static final ModConfigSpec.DoubleValue PRAIRIE_DOG_PUP_CHANCE = BUILDER
+            .comment("The chance, each morning, that a prairie dog mound where two grown ones slept has a pup, if there's room for it.")
+            .defineInRange("prairieDogPupChance", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue PRAIRIE_DOG_ALARM_GLOW = BUILDER
+            .comment("Whether a monster prairie dogs bark at glows for a few seconds, so you see it too.")
+            .define("prairieDogAlarmGlow", true);
+
+    public static final ModConfigSpec.DoubleValue PRAIRIE_DOG_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a wild pair moves into an empty Prairie Dog Mound near a player, on the plains.")
+            .defineInRange("prairieDogArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue LIZARD_RADIUS = BUILDER
+            .comment("How far from its Rock Pile, in blocks, a lizard goes to snap pests off crops, and lizards living there keep some",
+                    "from settling.")
+            .defineInRange("lizardRadius", 10, 1, 24);
+
+    public static final ModConfigSpec.IntValue LIZARD_APPETITE = BUILDER
+            .comment("How many crops a lizard clears of pests in a day.")
+            .defineInRange("lizardAppetite", 8, 0, 64);
+
+    public static final ModConfigSpec.DoubleValue LIZARD_PEST_CHANCE = BUILDER
+            .comment("The chance, on a fine day, that lizards living in a Rock Pile within lizardRadius eat the pests about to settle on a",
+                    "crop before they do. 0 and they only eat what's there.")
+            .defineInRange("lizardPestChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue SNAKE_GUARD_RADIUS = BUILDER
+            .comment("How far from its Rock Pile, in blocks, a garden snake keeps mice from moving into silos, shelves and other food",
+                    "stores. 0 and it only catches the mice that are there.")
+            .defineInRange("snakeGuardRadius", 12, 0, 32);
+
+    public static final ModConfigSpec.IntValue SNAKE_SHED_TIME = BUILDER
+            .comment("About how long a garden snake goes between shedding its skin, in ticks (24000 is a day). One that has caught a mouse",
+                    "sheds sooner.")
+            .defineInRange("snakeShedTime", 18000, 200, 240000);
+
+    public static final ModConfigSpec.DoubleValue REPTILE_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of a fine day, that a wild lizard or garden snake moves into a Rock Pile in the sun near a",
+                    "player (up to two lizards and a snake to a pile, and not where it's cold enough to snow).")
+            .defineInRange("reptileArrivalChance", 0.15, 0.0, 1.0);
+
     public static final ModConfigSpec.IntValue BEAVER_RADIUS = BUILDER
             .comment("How far from its Beaver Lodge a beaver family dams the water and fells trees. A pond never spreads further",
                     "than this from the lodge: the beavers dam it in at the edge.")

@@ -276,6 +276,16 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
         add(io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUM.get(), LootTable.lootTable());
         // Nor do the wild neighbours: squirrels, beavers and otters are there to watch, not to hunt.
         add(io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), LootTable.lootTable());
+        // Chipmunks (but for what's in their cheeks), prairie dogs, lizards and garden snakes neither; a porcupine leaves some quills.
+        add(io.github.reiko45.reikosfarming.chipmunk.Chipmunks.ENTITY.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.prairiedog.PrairieDogs.ENTITY.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.reptile.Reptiles.LIZARD.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.reptile.Reptiles.GARDEN_SNAKE.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.porcupine.Porcupines.ENTITY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.porcupine.Porcupines.QUILL.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         add(io.github.reiko45.reikosfarming.beaver.Beavers.ENTITY.get(), LootTable.lootTable());
         add(io.github.reiko45.reikosfarming.otter.Otters.ENTITY.get(), LootTable.lootTable());
         // A songbird leaves a feather or none, and a pond turtle nothing: they're the garden's wildlife, not farm stock. (A turtle
@@ -422,6 +432,9 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.critter.NightCritters.OPOSSUM.get(),
                 io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), io.github.reiko45.reikosfarming.beaver.Beavers.ENTITY.get(),
                 io.github.reiko45.reikosfarming.otter.Otters.ENTITY.get(),
+                io.github.reiko45.reikosfarming.porcupine.Porcupines.ENTITY.get(), io.github.reiko45.reikosfarming.chipmunk.Chipmunks.ENTITY.get(),
+                io.github.reiko45.reikosfarming.prairiedog.PrairieDogs.ENTITY.get(), io.github.reiko45.reikosfarming.reptile.Reptiles.LIZARD.get(),
+                io.github.reiko45.reikosfarming.reptile.Reptiles.GARDEN_SNAKE.get(),
                 io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.CATFISH.get(), io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.TILAPIA.get(),
                 io.github.reiko45.reikosfarming.koi.KoiPonds.KOI.get(),
                 io.github.reiko45.reikosfarming.songbird.Songbirds.ROBIN.get(), io.github.reiko45.reikosfarming.songbird.Songbirds.CARDINAL.get(),

@@ -125,6 +125,29 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.OLD_GROWTH_SPRUCE_TAIGA);
         tag(io.github.reiko45.reikosfarming.squirrel.Squirrels.RED_SQUIRREL_BIOMES).add(Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA,
                 Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.SNOWY_TAIGA, Biomes.GROVE);
+        // Porcupines live in the woods, broadleaf and pine, and so do chipmunks (the small grey ones in the pines); prairie dogs dig
+        // their towns on the open plains.
+        tag(io.github.reiko45.reikosfarming.porcupine.Porcupines.SPAWNS_IN).add(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST,
+                Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA,
+                Biomes.WINDSWEPT_FOREST);
+        tag(io.github.reiko45.reikosfarming.chipmunk.Chipmunks.SPAWNS_IN).add(Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST,
+                Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA,
+                Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.WINDSWEPT_FOREST);
+        tag(io.github.reiko45.reikosfarming.chipmunk.Chipmunks.LEAST_CHIPMUNK_BIOMES).add(Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA,
+                Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.SNOWY_TAIGA, Biomes.GROVE, Biomes.WINDSWEPT_FOREST);
+        tag(io.github.reiko45.reikosfarming.prairiedog.PrairieDogs.SPAWNS_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SAVANNA,
+                Biomes.SAVANNA_PLATEAU);
+        // Lizards live wherever it's warm: collared ones in the deserts, green anoles in the jungles and swamps. Garden snakes like
+        // it milder, and damper.
+        tag(io.github.reiko45.reikosfarming.reptile.Reptiles.LIZARDS_SPAWN_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST,
+                Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.DESERT, Biomes.BADLANDS, Biomes.WOODED_BADLANDS, Biomes.ERODED_BADLANDS,
+                Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
+        tag(io.github.reiko45.reikosfarming.reptile.Reptiles.COLLARED_LIZARD_BIOMES).add(Biomes.DESERT, Biomes.BADLANDS,
+                Biomes.WOODED_BADLANDS, Biomes.ERODED_BADLANDS);
+        tag(io.github.reiko45.reikosfarming.reptile.Reptiles.ANOLE_BIOMES).add(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE,
+                Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
+        tag(io.github.reiko45.reikosfarming.reptile.Reptiles.SNAKES_SPAWN_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW,
+                Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST, Biomes.SWAMP);
         tag(io.github.reiko45.reikosfarming.beaver.Beavers.SPAWNS_IN).add(Biomes.RIVER, Biomes.SWAMP);
         tag(io.github.reiko45.reikosfarming.otter.Otters.SPAWNS_IN).add(Biomes.RIVER, Biomes.SWAMP);
         // Ponies run wild in meadows and on the windswept hills; mule deer on the dry plateaus and in the wooded badlands, and
