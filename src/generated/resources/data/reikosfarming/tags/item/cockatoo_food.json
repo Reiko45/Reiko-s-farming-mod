@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:seeds",
+    {
+      "id": "#c:nuts",
+      "required": false
+    },
+    {
+      "id": "#c:crops/peanut",
+      "required": false
+    }
+  ]
+}

@@ -100,6 +100,8 @@ public final class Knitting {
     public static final DeferredItem<Item> QIVIUT_YARN = ModRegistries.ITEMS.registerSimpleItem("qiviut_yarn");
     /** Spun from the wool a mountain goat rubs off, two for one: snowy white, very warm and the hardest-wearing yarn. */
     public static final DeferredItem<Item> MOUNTAIN_GOAT_YARN = ModRegistries.ITEMS.registerSimpleItem("mountain_goat_yarn");
+    /** Spun from Vicuña Fiber, two for one: golden, and the finest yarn in the world. */
+    public static final DeferredItem<Item> VICUNA_YARN = ModRegistries.ITEMS.registerSimpleItem("vicuna_yarn");
 
     // --- Knitting
 
@@ -175,10 +177,10 @@ public final class Knitting {
     public static final List<DeferredItem<? extends Item>> BLOCK_ITEMS = List.of(SPINNING_WHEEL_ITEM);
     /** The yarn, the needles and the clothes, in the creative tab right after the Llama Cloth. */
     public static final List<DeferredItem<? extends Item>> GOODS = List.of(WOOL_YARN, LLAMA_YARN, SILK_YARN, YAK_YARN, BISON_YARN,
-            CAMEL_YARN, MOHAIR_YARN, ALPACA_YARN, QIVIUT_YARN, MOUNTAIN_GOAT_YARN, KNITTING_NEEDLES, KNIT_CAP, SCARF, SWEATER, SOCKS);
+            CAMEL_YARN, MOHAIR_YARN, ALPACA_YARN, QIVIUT_YARN, MOUNTAIN_GOAT_YARN, VICUNA_YARN, KNITTING_NEEDLES, KNIT_CAP, SCARF, SWEATER, SOCKS);
     /** The yarns, in order. */
     public static final List<DeferredItem<Item>> YARNS = List.of(WOOL_YARN, LLAMA_YARN, SILK_YARN, YAK_YARN, BISON_YARN, CAMEL_YARN,
-            MOHAIR_YARN, ALPACA_YARN, QIVIUT_YARN, MOUNTAIN_GOAT_YARN);
+            MOHAIR_YARN, ALPACA_YARN, QIVIUT_YARN, MOUNTAIN_GOAT_YARN, VICUNA_YARN);
     /** The knitted clothes, head to toe. */
     public static final List<DeferredItem<KnitwearItem>> CLOTHES = List.of(KNIT_CAP, SCARF, SWEATER, SOCKS);
 

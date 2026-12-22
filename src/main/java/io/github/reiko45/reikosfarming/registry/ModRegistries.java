@@ -1246,6 +1246,15 @@ public final class ModRegistries {
         // The Warthog Burrow, the Termite Mound and its soil after those.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.bigcat.BigCats.SCENT_POST_ITEM) + 1,
                 io.github.reiko45.reikosfarming.plains.Plains.GOODS);
+        // The high mountains' and the steppe's animals right after the plains'.
+        var plainsEggs = io.github.reiko45.reikosfarming.plains.Plains.SPAWN_EGGS;
+        var highlandSteppeEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.highland.Highlands.SPAWN_EGGS);
+        highlandSteppeEggs.addAll(io.github.reiko45.reikosfarming.steppe.Steppes.SPAWN_EGGS);
+        items.addAll(items.indexOf(plainsEggs.get(plainsEggs.size() - 1)) + 1, highlandSteppeEggs);
+        var plainsGoods = io.github.reiko45.reikosfarming.plains.Plains.GOODS;
+        var highlandSteppeGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.highland.Highlands.GOODS);
+        highlandSteppeGoods.addAll(io.github.reiko45.reikosfarming.steppe.Steppes.GOODS);
+        items.addAll(items.indexOf(plainsGoods.get(plainsGoods.size() - 1)) + 1, highlandSteppeGoods);
         // The squirrel's, beaver's and otter's spawn eggs right after the hedgehog's, and the Squirrel Feeder (with acorns), Beaver
         // Lodge, Beaver Dam, Gnawed Stump and Otter Holt right after the Hedgehog House: wild neighbours you put up a home for.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.SPAWN_EGG) + 1, List.of(
@@ -1385,6 +1394,20 @@ public final class ModRegistries {
         var wetlandCaveGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.wetland.WetlandBirds.GOODS);
         wetlandCaveGoods.addAll(io.github.reiko45.reikosfarming.cave.CaveAnimals.GOODS);
         items.addAll(items.indexOf(shorebirdGoods.get(shorebirdGoods.size() - 1)) + 1, wetlandCaveGoods);
+        // The night's animals and the forest's grazers right after the rainforest floor's, and what they leave right after the Ape Nest.
+        var forestEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.forest.ForestGrazers.SPAWN_EGGS);
+        forestEggs.addAll(io.github.reiko45.reikosfarming.nocturnal.Nocturnals.SPAWN_EGGS);
+        items.addAll(items.indexOf(rainforestEggs.get(rainforestEggs.size() - 1)) + 1, forestEggs);
+        var forestGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.forest.ForestGrazers.GOODS);
+        forestGoods.addAll(io.github.reiko45.reikosfarming.nocturnal.Nocturnals.GOODS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.ape.Apes.NEST_ITEM) + 1, forestGoods);
+        // The showy birds and the cleanup crew right after the wetland birds and the cave animals.
+        var showyEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.showybird.ShowyBirds.SPAWN_EGGS);
+        showyEggs.addAll(io.github.reiko45.reikosfarming.cleanup.CleanupCrew.SPAWN_EGGS);
+        items.addAll(items.indexOf(wetlandCaveEggs.get(wetlandCaveEggs.size() - 1)) + 1, showyEggs);
+        var showyGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.showybird.ShowyBirds.GOODS);
+        showyGoods.addAll(io.github.reiko45.reikosfarming.cleanup.CleanupCrew.GOODS);
+        items.addAll(items.indexOf(wetlandCaveGoods.get(wetlandCaveGoods.size() - 1)) + 1, showyGoods);
         // The tarantulas, scorpions, leafcutter ants and stick insects right after the crickets and the rest of the garden bugs.
         var bugHomes = io.github.reiko45.reikosfarming.gardenbug.GardenBugs.tabItems();
         items.addAll(items.indexOf(bugHomes.get(bugHomes.size() - 1)) + 1, io.github.reiko45.reikosfarming.crawly.Crawlies.GOODS);
@@ -1636,6 +1659,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.savanna.Savanna.register(modEventBus);
         io.github.reiko45.reikosfarming.bigcat.BigCats.register(modEventBus);
         io.github.reiko45.reikosfarming.plains.Plains.register(modEventBus);
+        io.github.reiko45.reikosfarming.highland.Highlands.register(modEventBus);
+        io.github.reiko45.reikosfarming.steppe.Steppes.register(modEventBus);
         io.github.reiko45.reikosfarming.squirrel.Squirrels.register(modEventBus);
         io.github.reiko45.reikosfarming.den.Dens.register();
         io.github.reiko45.reikosfarming.porcupine.Porcupines.register(modEventBus);
@@ -1663,6 +1688,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.smallhunter.SmallHunters.register(modEventBus);
         io.github.reiko45.reikosfarming.ape.Apes.register(modEventBus);
         io.github.reiko45.reikosfarming.rainforest.Rainforest.register(modEventBus);
+        io.github.reiko45.reikosfarming.nocturnal.Nocturnals.register(modEventBus);
+        io.github.reiko45.reikosfarming.forest.ForestGrazers.register(modEventBus);
         io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.register(modEventBus);
         io.github.reiko45.reikosfarming.kangaroo.Kangaroos.register(modEventBus);
         io.github.reiko45.reikosfarming.koala.Koalas.register(modEventBus);
@@ -1673,6 +1700,8 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.cave.CaveAnimals.register(modEventBus);
         io.github.reiko45.reikosfarming.bigreptile.BigReptiles.register(modEventBus);
         io.github.reiko45.reikosfarming.downunder.DownUnder.register(modEventBus);
+        io.github.reiko45.reikosfarming.showybird.ShowyBirds.register(modEventBus);
+        io.github.reiko45.reikosfarming.cleanup.CleanupCrew.register(modEventBus);
         io.github.reiko45.reikosfarming.crawly.Crawlies.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);

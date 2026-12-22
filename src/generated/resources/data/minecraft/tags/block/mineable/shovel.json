@@ -17,6 +17,7 @@
     "reikosfarming:marmot_burrow",
     "reikosfarming:meerkat_burrow",
     "reikosfarming:puffin_burrow",
+    "reikosfarming:bird_stage",
     "reikosfarming:wombat_burrow",
     "reikosfarming:platypus_burrow",
     "reikosfarming:python_eggs",
@@ -26,6 +27,7 @@
     "reikosfarming:owl_hummock",
     "reikosfarming:tarantula_burrow",
     "reikosfarming:leafcutter_nest",
+    "reikosfarming:aardvark_burrow",
     "reikosfarming:fertilized_farmland",
     "reikosfarming:cold_frame"
   ]

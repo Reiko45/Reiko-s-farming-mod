@@ -159,6 +159,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         MountainDesertData.blocks(this::tag);
         SeaLifeData.blocks(this::tag);
         WetlandCaveData.blocks(this::tag);
+        ShowyCleanupData.blocks(this::tag);
         WildBirdData.blocks(this::tag);
         JungleHunterData.blocks(this::tag);
         AustralianBugData.blocks(this::tag);
@@ -166,6 +167,8 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         ArcticReefData.blocks(this::tag);
         CreepyCrawlyData.blocks(this::tag);
         RainforestData.blocks(this::tag);
+        NightForestData.blocks(this::tag);
+        HighlandSteppeData.blocks(this::tag);
         AugerConveyorData.blocks(this::tag);
         BaleWrappingData.blocks(this::tag);
         VetData.blocks(this::tag);

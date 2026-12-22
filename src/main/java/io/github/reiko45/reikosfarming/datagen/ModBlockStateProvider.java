@@ -613,6 +613,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         MountainDesertData.models(this);
         SeaLifeData.models(this);
         WetlandCaveData.models(this);
+        ShowyCleanupData.models(this);
         WildBirdData.models(this);
         JungleHunterData.models(this);
         AustralianBugData.models(this);
@@ -620,6 +621,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         ArcticReefData.models(this);
         CreepyCrawlyData.models(this);
         RainforestData.models(this);
+        NightForestData.models(this);
+        HighlandSteppeData.models(this);
         HerdingDogData.models(this);
         AugerConveyorData.models(this);
         BaleWrappingData.models(this);

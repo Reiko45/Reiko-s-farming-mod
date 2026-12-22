@@ -31,6 +31,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -94,6 +95,7 @@ public final class CaveAnimalTests {
         BlockPos fire = new BlockPos(12, 2, 12);
         helper.setBlock(fire, Blocks.CAMPFIRE);
         SalamanderEntity salamander = salamander(helper, SalamanderEntity.FIRE, new BlockPos(8, 2, 12), true);
+        salamander.goalSelector.removeAllGoals(goal -> goal instanceof RandomStrollGoal); // or it may stroll out of reach of the warmth first
         float health = salamander.getHealth();
         helper.succeedWhen(() -> {
             helper.assertTrue(salamander.isCurled() && helper.absolutePos(fire).equals(salamander.blockPosition()),

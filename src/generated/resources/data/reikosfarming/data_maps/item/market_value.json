@@ -105,6 +105,12 @@
     "minecraft:wheat": {
       "price": 4
     },
+    "reikosfarming:aardvark_cucumber": {
+      "price": 9
+    },
+    "reikosfarming:acacia_gum": {
+      "price": 14
+    },
     "reikosfarming:aged_cheese_wheel": {
       "price": 240
     },
@@ -231,11 +237,17 @@
     "reikosfarming:cheese_wheel": {
       "price": 120
     },
+    "reikosfarming:chinchilla_fur": {
+      "price": 25
+    },
     "reikosfarming:cobalt_blue_tarantula": {
       "price": 60
     },
     "reikosfarming:conch_shell": {
       "price": 60
+    },
+    "reikosfarming:condor_plume": {
+      "price": 30
     },
     "reikosfarming:cotton_lint": {
       "price": 3
@@ -251,6 +263,9 @@
     },
     "reikosfarming:curry_powder": {
       "price": 10
+    },
+    "reikosfarming:dark_earth": {
+      "price": 20
     },
     "reikosfarming:deathstalker_scorpion": {
       "price": 60
@@ -279,6 +294,9 @@
     "reikosfarming:eucalyptus_sprig": {
       "price": 3
     },
+    "reikosfarming:feather_grass": {
+      "price": 3
+    },
     "reikosfarming:field_cricket": {
       "price": 8
     },
@@ -302,6 +320,9 @@
     },
     "reikosfarming:fresh_roquefort": {
       "price": 110
+    },
+    "reikosfarming:fur_earmuffs": {
+      "price": 120
     },
     "reikosfarming:ginger": {
       "price": 5
@@ -336,6 +357,9 @@
     "reikosfarming:ground_turmeric": {
       "price": 6
     },
+    "reikosfarming:gumdrops": {
+      "price": 8
+    },
     "reikosfarming:harlequin_ladybug": {
       "price": 8
     },
@@ -357,6 +381,9 @@
     "reikosfarming:krill": {
       "price": 2
     },
+    "reikosfarming:kumis": {
+      "price": 20
+    },
     "reikosfarming:leaf_stick_insect": {
       "price": 40
     },
@@ -365,6 +392,15 @@
     },
     "reikosfarming:llama_fiber": {
       "price": 10
+    },
+    "reikosfarming:lyre": {
+      "price": 40
+    },
+    "reikosfarming:lyre_plume": {
+      "price": 14
+    },
+    "reikosfarming:mare_milk": {
+      "price": 12
     },
     "reikosfarming:military_macaw_feather": {
       "price": 14
@@ -410,6 +446,9 @@
     },
     "reikosfarming:paper_cranes": {
       "price": 10
+    },
+    "reikosfarming:paradise_plume": {
+      "price": 16
     },
     "reikosfarming:pearl": {
       "price": 150
@@ -492,6 +531,9 @@
     "reikosfarming:scorpion_venom": {
       "price": 25
     },
+    "reikosfarming:secretary_quill": {
+      "price": 6
+    },
     "reikosfarming:seven_spot_ladybug": {
       "price": 8
     },
@@ -548,6 +590,12 @@
     },
     "reikosfarming:twig_stick_insect": {
       "price": 40
+    },
+    "reikosfarming:vicuna_fiber": {
+      "price": 60
+    },
+    "reikosfarming:vicuna_yarn": {
+      "price": 35
     },
     "reikosfarming:wasabi": {
       "price": 10

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": {
+      "item": "reikosfarming:lyre_plume"
+    },
+    "S": {
+      "tag": "c:strings"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "PSP",
+    "WSW",
+    " W "
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:lyre"
+  }
+}

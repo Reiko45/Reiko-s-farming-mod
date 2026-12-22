@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "minecraft:dirt"
+    },
+    "L": {
+      "tag": "minecraft:leaves"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    " S ",
+    "LLL",
+    "DDD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:bird_stage"
+  }
+}

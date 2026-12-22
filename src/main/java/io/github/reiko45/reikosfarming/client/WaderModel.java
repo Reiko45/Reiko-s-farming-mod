@@ -1,11 +1,11 @@
 package io.github.reiko45.reikosfarming.client;
 
-import io.github.reiko45.reikosfarming.wetland.MarshBird;
+import io.github.reiko45.reikosfarming.shorebird.TrustingBird;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
 /** What the long-legged wetland birds' models share: legs with a joint halfway down that bends backwards. */
-public abstract class WaderModel<T extends MarshBird> extends MarshBirdModel<T> {
+public abstract class WaderModel<T extends TrustingBird> extends MarshBirdModel<T> {
     protected final ModelPart rightShin;
     protected final ModelPart leftShin;
 

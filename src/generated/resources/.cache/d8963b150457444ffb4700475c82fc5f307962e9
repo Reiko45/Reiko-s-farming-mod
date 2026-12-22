@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T15:28:57.230888047	Item Models: reikosfarming
+// 1.21.1	2026-12-22T17:25:34.993969707	Item Models: reikosfarming
 d9ba6b2c4692a0799fb83414ee7b94ab07de3790 assets/minecraft/models/item/beef.json
 77b0d952b9e37523ab2c17a1009c01ad9a702051 assets/reikosfarming/models/item/abbey_yeast.json
 2c0e070912a7d1dc9b93a7010684f13d27601c3a assets/reikosfarming/models/item/absinthe.json
@@ -356,7 +356,7 @@ d2aef744de43da85053ecdc996956ecae4c3a338 assets/reikosfarming/models/item/jam_to
 f385b6b3d0d64ecb951a2a802a5af2e7a6c3a4c7 assets/reikosfarming/models/item/kimchi.json
 a0177358df7b0a55d28ecb0993b9f4dee2e49d49 assets/reikosfarming/models/item/kir.json
 1248fb92e11f7111a84e6f2fec61895014db9973 assets/reikosfarming/models/item/kiwi_wine.json
-c2d6dd5a1198c05340dacd7cb24aa9b3498b5c09 assets/reikosfarming/models/item/knit_cap.json
+1345b6e75de44234e4cb257e288c8dbc48bb4edf assets/reikosfarming/models/item/knit_cap.json
 56b87c874dca7af004b206937807efd75a5919bd assets/reikosfarming/models/item/knit_cap_alpaca.json
 0cac956d3fcb19cd79d558fef26eed4fdb204770 assets/reikosfarming/models/item/knit_cap_bison.json
 b9ca8f41fe63496336202dfa4363c03ad3fdf2e4 assets/reikosfarming/models/item/knit_cap_camel.json
@@ -365,6 +365,7 @@ ce4995675321b7c71d6274bee8f35d2aa5f69f6b assets/reikosfarming/models/item/knit_c
 7e6a62e18203bb513f6b3c136d32089967441569 assets/reikosfarming/models/item/knit_cap_mountain_goat.json
 c5ec0b637f3a85fd6f600fbf54bea89a4e36b2fc assets/reikosfarming/models/item/knit_cap_qiviut.json
 13d0001982e28ac28451e9114499b1eb9a010033 assets/reikosfarming/models/item/knit_cap_silk.json
+67d1bfe71479fde0935319f377bd0aba5953628c assets/reikosfarming/models/item/knit_cap_vicuna.json
 d33540df6e1a3129920000c7f77277524a8f04b5 assets/reikosfarming/models/item/knit_cap_yak.json
 8b54f10aaa1517cc09f88084114d79ce8dedd5e8 assets/reikosfarming/models/item/knitting_needles.json
 abf0dbb1187952583f1c183c4ae5064126834736 assets/reikosfarming/models/item/koji_rice.json
@@ -564,7 +565,7 @@ da148ab54b9575aa2b53fe4cb14c6b4c0d0631a7 assets/reikosfarming/models/item/sandwi
 f32b98bf89e605442d4f029d6387c1128bc01f62 assets/reikosfarming/models/item/sauerkraut.json
 c856af4fb2deb22fcf4f1c5da36af8d5fba1020d assets/reikosfarming/models/item/sausage_casing.json
 66a8c68edd368f15bc8ca54b080094482f10b106 assets/reikosfarming/models/item/sazerac.json
-df4c9bfbfb1e9dc48c849e798c8775b36006c668 assets/reikosfarming/models/item/scarf.json
+efe5807320ede47cf2750181bdfcc962fd48d2f7 assets/reikosfarming/models/item/scarf.json
 89f48780bdef979c6a6274ac52c9d0e3e3e3c581 assets/reikosfarming/models/item/scarf_alpaca.json
 b36139d182a6d0a876c2d313d3e07e78c12b4563 assets/reikosfarming/models/item/scarf_bison.json
 0a2c4f622ffc8103bc1122956e42dd01a8300bc6 assets/reikosfarming/models/item/scarf_camel.json
@@ -573,6 +574,7 @@ b36139d182a6d0a876c2d313d3e07e78c12b4563 assets/reikosfarming/models/item/scarf_
 0a5e5cf397175fbf6532f65f482782567500acb2 assets/reikosfarming/models/item/scarf_mountain_goat.json
 5be3333011583d2dee0f9031166771e714935fca assets/reikosfarming/models/item/scarf_qiviut.json
 7e3a7ea3d94691647ac8dc29d5d96127cc045579 assets/reikosfarming/models/item/scarf_silk.json
+3d0fcd066ba278a5ce36b63e146c0b7a186345b9 assets/reikosfarming/models/item/scarf_vicuna.json
 2c638d676275022bf8bc096b5c20c7049866f65e assets/reikosfarming/models/item/scarf_yak.json
 58ba741b5fedda5761947522a7a073fc95098468 assets/reikosfarming/models/item/schnapps.json
 765f209eb798958abd00c96d39d7e3fb21309cdf assets/reikosfarming/models/item/seed_bag.json
@@ -614,7 +616,7 @@ c66f2b9767f8be8563462ceb7d8b34edc3ce40f4 assets/reikosfarming/models/item/smoked
 91aafb19ae6876f6e5397e042516a809127734cf assets/reikosfarming/models/item/smoked_trout.json
 ca3dcc9e162a672c2c8b4ef9e5b554dd3bb8e087 assets/reikosfarming/models/item/snakebite.json
 003834f36c38ee9f6834c310e29b6c3f387048f4 assets/reikosfarming/models/item/snow_plow.json
-ed8e8ffdff0b21e761d73466bb3a4bdb06fdacc2 assets/reikosfarming/models/item/socks.json
+97a447b58ecca1e26d6dfff1780ca18557337fe2 assets/reikosfarming/models/item/socks.json
 034d826134c42bbc0d4d6d11046246efba26f174 assets/reikosfarming/models/item/socks_alpaca.json
 314081284ef73f36f7bedace06c8c05afbdb5a28 assets/reikosfarming/models/item/socks_bison.json
 f6e6b107fc39447a01a420320e091a587e37d843 assets/reikosfarming/models/item/socks_camel.json
@@ -623,6 +625,7 @@ e1afd619ac3adbe63db604273484f0906d371138 assets/reikosfarming/models/item/socks_
 7479326a4a7d9ed633fceecceb7b36c6503d21c4 assets/reikosfarming/models/item/socks_mountain_goat.json
 4965f9fd8c33159e57473bedd2df322a494d07dc assets/reikosfarming/models/item/socks_qiviut.json
 95b2c1892c5fda0a81de854e3e258284f57bd673 assets/reikosfarming/models/item/socks_silk.json
+ba4c8aac2d399f8d5204bb5beda7140f72973827 assets/reikosfarming/models/item/socks_vicuna.json
 ac02ce5dc2c7232a9881a08d105e7f02b92fe99c assets/reikosfarming/models/item/socks_yak.json
 9a5c7db19cb7ba7811f3fb75832c25b9dc426950 assets/reikosfarming/models/item/soft_pretzel.json
 1fb56fe8a6796bec02a5654c2ced8b6d8ef93b4a assets/reikosfarming/models/item/soju.json
@@ -666,7 +669,7 @@ c6ac5dbe60e59e8a5b875cfaadd4a843069d9928 assets/reikosfarming/models/item/strawb
 ec367d66a6845ea0b6759fe435f189c5c357919a assets/reikosfarming/models/item/sunroot.json
 ef2343809f7d0824acde865c159598364c85e725 assets/reikosfarming/models/item/sunroot_seeds.json
 3d4ec7b3a455881131357dbf9f1c5abb8a09178c assets/reikosfarming/models/item/sunroot_soup.json
-d3ba66b20e3e9dca8f9d41e3b5ede66a4250ee76 assets/reikosfarming/models/item/sweater.json
+00a7aad8b346cb99c9ec826f68bb398a37548d15 assets/reikosfarming/models/item/sweater.json
 b270f70794cb592bf2551b2a7b182410ae4a32b6 assets/reikosfarming/models/item/sweater_alpaca.json
 417e39d8daf9d0b6ee2657345ba716c340be6244 assets/reikosfarming/models/item/sweater_bison.json
 affbd60ee7e5786d909f41bd4ca88388ab74e0ca assets/reikosfarming/models/item/sweater_camel.json
@@ -675,6 +678,7 @@ a99d92a8a05d22467a1d4e7dfd29a90a9df72f12 assets/reikosfarming/models/item/sweate
 0c9cdaba4b90d6cd75003f01d40323e21434e4ee assets/reikosfarming/models/item/sweater_mountain_goat.json
 4ee036ed05d0955d5ad5bab9962d9c5bd8168209 assets/reikosfarming/models/item/sweater_qiviut.json
 565ad8a68838e3e99120adb2c34d93b3bf05c584 assets/reikosfarming/models/item/sweater_silk.json
+ea531dd05f50b8c754ba27010c405a114775422c assets/reikosfarming/models/item/sweater_vicuna.json
 bea9fd329c733613192fc06c5168876511b6c153 assets/reikosfarming/models/item/sweater_yak.json
 91a0df81cb545ba010417d93c12703d7d326d288 assets/reikosfarming/models/item/sweet_berry_juice.json
 9aa641b22b68276a736639683b2b0494b665cedd assets/reikosfarming/models/item/sweet_berry_pie.json
@@ -712,6 +716,7 @@ abbfb103c1782129c7161290271860e128529217 assets/reikosfarming/models/item/vanill
 2a1a430ec2a14f718cfc783e97c54d3efdf48321 assets/reikosfarming/models/item/vanilla_pods.json
 906c5c368051b2b45b512a7e209af678ec25a800 assets/reikosfarming/models/item/vanilla_shortbread.json
 e69bbda58532fbec2e05e5ec8d275eeba49dcf54 assets/reikosfarming/models/item/vermicompost.json
+99c45ff0a3c318d93e49164f11816a3953bf878b assets/reikosfarming/models/item/vicuna_yarn.json
 f2d4b379f65910303109ad24f0ad4a96a9acc7df assets/reikosfarming/models/item/vinegar.json
 201143a8dcdb86ac110fd6f8296bcedb0d177e7f assets/reikosfarming/models/item/vintage_madeira.json
 3101b82afdbe656bc69b02d5f5abce6dc9f3fb69 assets/reikosfarming/models/item/vodka.json

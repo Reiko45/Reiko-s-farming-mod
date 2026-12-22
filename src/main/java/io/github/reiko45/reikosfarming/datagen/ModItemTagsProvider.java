@@ -429,6 +429,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         MountainDesertData.items(this::tag);
         SeaLifeData.items(this::tag);
         WetlandCaveData.items(this::tag);
+        ShowyCleanupData.items(this::tag);
         WildBirdData.items(this::tag);
         JungleHunterData.items(this::tag);
         AustralianBugData.items(this::tag);
@@ -436,6 +437,8 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         ArcticReefData.items(this::tag);
         CreepyCrawlyData.items(this::tag);
         RainforestData.items(this::tag);
+        NightForestData.items(this::tag);
+        HighlandSteppeData.items(this::tag);
         HerdData.items(this::tag);
         VetData.items(this::tag);
         WarmFishKoiData.items(this::tag);

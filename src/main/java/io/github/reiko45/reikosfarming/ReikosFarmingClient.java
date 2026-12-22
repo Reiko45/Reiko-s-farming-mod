@@ -210,12 +210,15 @@ public final class ReikosFarmingClient {
         // Whales, sharks, manta rays, seahorses, seagulls, pelicans, puffins and flamingos.
         io.github.reiko45.reikosfarming.client.SeaLifeClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.WetlandCaveClient.register(modEventBus);
+        io.github.reiko45.reikosfarming.client.ShowyCleanupClient.register(modEventBus);
+        io.github.reiko45.reikosfarming.client.HighlandSteppeClient.register(modEventBus);
         // Hawks and eagles soaring and stooping, hummingbirds hovering on a blur of wings, and woodpeckers clinging and drumming.
         io.github.reiko45.reikosfarming.client.WildBirdClient.register(modEventBus);
         // Monkeys up trunks with your fruit, toucans tossing theirs, macaws on your shoulder and sloths hanging about, weasels at their war
         // dance, wolverines baring their teeth and red pandas with their arms in the air, and the fruit on a Fruit Table.
         io.github.reiko45.reikosfarming.client.JungleHunterClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.RainforestClient.register(modEventBus);
+        io.github.reiko45.reikosfarming.client.NightForestClient.register(modEventBus);
         // Kangaroos bounding and boxing, koalas hugging their trees, wombats, platypuses, and the bugs in the garden.
         io.github.reiko45.reikosfarming.client.AustralianBugClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.BigReptileDownUnderClient.register(modEventBus);

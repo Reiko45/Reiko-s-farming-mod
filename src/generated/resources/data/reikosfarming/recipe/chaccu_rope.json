@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "c:dyes"
+    },
+    "R": {
+      "item": "reikosfarming:rope"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "RDR",
+    "S S"
+  ],
+  "result": {
+    "count": 6,
+    "id": "reikosfarming:chaccu_rope"
+  }
+}

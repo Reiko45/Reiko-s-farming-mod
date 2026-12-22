@@ -44,7 +44,7 @@ public final class KnittingClient {
                 Knitting.CLOTHES.stream().map(piece -> (Item) piece.get()).toArray(Item[]::new));
     }
 
-    /** {@code reikosfarming:yarn}: 0 for a piece knitted from wool, 0.25 from qiviut yarn, 0.375 from alpaca yarn, 0.5 from llama yarn, 0.625 from bison
+    /** {@code reikosfarming:yarn}: 0 for a piece knitted from wool, 0.125 from vicuña yarn, 0.25 from qiviut yarn, 0.375 from alpaca yarn, 0.5 from llama yarn, 0.625 from bison
      * yarn, 0.75 from yak yarn, 0.875 from camel yarn, 0.9375 from mohair yarn, 0.96875 from mountain goat yarn, 1 from silk. */
     private static void registerItemProperties() {
         for (var piece : Knitting.CLOTHES) {
@@ -56,6 +56,7 @@ public final class KnittingClient {
                 case CAMEL -> 0.875F;
                 case ALPACA -> 0.375F;
                 case MOHAIR -> 0.9375F;
+                case VICUNA -> 0.125F;
                 case QIVIUT -> 0.25F;
                 case MOUNTAIN_GOAT -> 0.96875F;
                 case SILK -> 1.0F;

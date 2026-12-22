@@ -279,6 +279,14 @@ src/main/java/io/github/reiko45/reikosfarming/
                               (TermiteMoundBlock.java; client/PlainsClient.java, PlainsLayers.java, HippoModel.java,
                               CrocodileModel.java, WarthogModel.java, WildebeestModel.java, GazelleModel.java,
                               CheetahModel.java)
+  highland/                   the high mountains (Highlands.java): condors that circle over failing farm animals
+                              (CondorEntity.java) and the Condor Glider, vicuñas (VicunaEntity.java) and the Chaccu Rope that
+                              rounds them up, chinchillas (ChinchillaEntity.java) and the Dust Bath (DustBathGoal.java), and
+                              spectacled bears that shake fruit out of trees (SpectacledBearEntity.java)
+  steppe/                     the steppe (Steppes.java): saigas (SaigaEntity.java), wild horses to win over
+                              (WildHorseEntity.java), marbled polecats (MarbledPolecatEntity.java), great bustards
+                              (GreatBustardEntity.java) and their nest, Feather Grass, Mare's Milk and Kumis
+                              (client/HighlandSteppeClient.java has the renderers of both)
   jungle/                     monkeys that steal fruit (MonkeyEntity.java, FruitPicking.java), toucans that plant trees
                               (ToucanEntity.java), macaws that ride on your shoulder and talk (MacawEntity.java,
                               MacawTalk.java), sloths that hang upside down and grow moss (SlothEntity.java), and the Fruit
@@ -294,6 +302,15 @@ src/main/java/io/github/reiko45/reikosfarming/
                               (DartFrogEntity.java), Bromeliads (BromeliadBlock.java) and what eats out of Termite Mounds
                               (MoundGoal.java; client/RainforestClient.java, RainforestLayers.java, TapirModel.java,
                               AnteaterModel.java, DartFrogModel.java)
+  nocturnal/                  what's up at night: aardvarks and their burrows and cucumbers (AardvarkEntity.java,
+                              AardvarkBurrowBlock.java, CucumberVineBlock.java), pangolins that roll up (PangolinEntity.java),
+                              sugar gliders that glide, pollinate and keep watch (SugarGliderEntity.java, GliderWatch.java),
+                              bushbabies that find gum (BushbabyEntity.java) and fruit bats that plant trees (FruitBatEntity.java;
+                              client/NightForestClient.java, NightForestLayers.java, AardvarkModel.java, PangolinModel.java,
+                              SugarGliderModel.java, BushbabyModel.java, FruitBatModel.java)
+  forest/                     the shy grazers of the forest: okapi (OkapiEntity.java), bongos (BongoEntity.java) and duikers
+                              (DuikerEntity.java), and what they share (ForestGrazer.java; client/ForestGrazerModel.java,
+                              OkapiModel.java, BongoModel.java, DuikerModel.java)
   smallhunter/                weasels that live in woodpiles and hunt mice (WeaselEntity.java), wolverines that raid meat racks
                               or, fed, see predators off (WolverineEntity.java), and red pandas that keep bamboo groves
                               growing (RedPandaEntity.java; client/WeaselModel.java, WolverineModel.java, RedPandaModel.java)
@@ -344,6 +361,11 @@ src/main/java/io/github/reiko45/reikosfarming/
                               MarshBirdModel.java, WetlandCaveClient.java)
   cave/                       salamanders and olms (on CaveCritter.java, in buckets), blind cave fish, the Salamander Log, and
                               glowworms on cave ceilings (GlowwormBlock.java, GlowwormFeature.java)
+  showybird/                  hornbills, cockatoos, kookaburras, lyrebirds and birds of paradise on a shared base of perching, flitting
+                              and showing off (LandBird.java, HollowBird.java, StageBird.java), the Nest Hollow a hen hornbill walls
+                              herself up in (NestHollowBlockEntity.java), the Bird Stage and the Lyre
+  cleanup/                    vultures and their Carrion Slab, secretary birds and their Thorn Nest, and dung beetles
+                              (DungBeetleEntity.java); client/LandBirdModel.java is the base of all seven birds' models
 
   arctic/                     walruses (WalrusEntity.java), narwhals and belugas on a shared base that breathes at holes in the
                               ice (IceWhale.java), arctic hares (ArcticHareEntity.java), snowy owls (SnowyOwlEntity.java) and
@@ -4355,6 +4377,63 @@ What goes on under the trees.
   climbs out of the pool there after 6000 ticks (`dartFrogTadpoleTime`). It isn't poisonous until it has eaten Termites or
   bugs. Bromeliads grow wild in the jungles (`reikosfarming:has_bromeliads`), stand on dirt or logs, and make red dye.
 
+### Okapi, bongos and duikers
+
+Three shy animals from the edge of the jungle, and good reasons to make friends with them.
+
+- **Where.** **Okapi** in the jungle and the sparse jungle (`reikosfarming:spawns_okapis`), **bongos** in the sparse and the
+  bamboo jungle (`spawns_bongos`), **duikers** in all of it (`spawns_duikers`). They live alone, in pairs or in small families,
+  run from people who don't crouch or hold food, and lie down for the night. They come to trust you the way the savanna's herds
+  do (`safariTrustChance`), all come to a Salt Lick, and leave nothing behind when they die.
+- **Okapi** (`reikosfarming:okapi_food`: leaves and fruit) hear a hunter within 14 blocks (`okapiHearing`), creeping or not, and
+  when one runs every other herd within 16 blocks runs too. A calf drops flat instead, and no hunter finds it. They pull leaves
+  off trees; the leaves stay, and 35% of the time (`okapiBrowseDropChance`) something the tree drops comes down. Give one that
+  trusts you charcoal (`reikosfarming:okapi_charcoal`) and 2400 ticks later (`okapiEarthTime`) it leaves two **Dark Earth**, which
+  rubs into farmland like Quality Fertilizer.
+- **Bongos** (`reikosfarming:bongo_food`: wheat, carrots, vines, ferns, sugar cane and bamboo) wallow in mud by day. Rub white
+  wool or carpet on one that trusts you while it's wet, from rain, water or a bucket of it, and it comes away red, four times a
+  day (`bongoDyeUses`).
+- **Duikers** (`reikosfarming:duiker_food`: fruit and mushrooms) are blue, striped or red. A frightened one dives into the
+  nearest undergrowth within 14 blocks (`reikosfarming:duiker_cover`; `duikersHide`) and lies flat for 10 seconds. Nothing hunts
+  it there, unless it's trodden on. They nibble mushrooms (`reikosfarming:duiker_mushrooms`) without harming them, and 35% of the
+  time (`duikerMushroomChance`) another comes up in the shade within 4 blocks, up to six of them.
+
+### Aardvarks, pangolins, sugar gliders, bushbabies and fruit bats
+
+The night shift.
+
+- **Where.** **Aardvarks** and **bushbabies** on the savannas (`reikosfarming:spawns_aardvarks`, `spawns_bushbabies`),
+  **pangolins** there and in the sparse jungle (`spawns_pangolins`), **sugar gliders** in forests, the sparse jungle and on the
+  savanna plateau (`spawns_sugar_gliders`), **fruit bats** in jungles and mangroves (`spawns_fruit_bats`). All of them sleep by
+  day, and none of them drop anything.
+- **Aardvarks** (`reikosfarming:aardvark_food`: Termites and Aardvark Cucumbers) dig themselves an **Aardvark Burrow** in open
+  ground (`reikosfarming:aardvark_diggable`, never by a field; `aardvarksDig`), sleep the day in it, and bolt down the nearest one
+  within 24 blocks from anything in `reikosfarming:aardvark_threats`. There's room for three in a burrow, and pangolins move in
+  too. Make one from five dirt round an Aardvark Cucumber (`DDD` / `DCD`).
+- **Aardvark Cucumbers** grow in small patches on the savannas (`reikosfarming:has_aardvark_cucumbers`). They can't be planted.
+  An aardvark that eats one, out of your hand or off a ripe vine within 12 blocks, leaves Manure 2400 ticks later
+  (`aardvarkSeedTime`), and a new vine comes up there. A ripe vine gives 2 or 3 and grows more. They count as cucumbers
+  (`c:crops/cucumber`), so they pickle.
+- **Pangolins** (`reikosfarming:pangolin_food`: Termites and Earthworms) don't run. They roll up into a ball for 5 seconds or
+  more: a tenth of any blow gets through, and mobs and big cats give up on them. On a slope the ball rolls off downhill
+  (`pangolinsRollDownhill`). At night they lick the pests off crops within 10 blocks (`pangolinPestRadius`), eat silverfish, and
+  turn infested stone back into plain stone (`pangolinsCleanStone`). A pup rides on its mother's tail, and is safe inside the
+  ball with her.
+- **Sugar gliders** are tamed with anything sweet (`reikosfarming:sugar_glider_food`), one time in three. At night they glide
+  from tree to tree, up to 14 blocks, and crops within 5 blocks of one that's awake are pollinated
+  (`sugarGliderPollinationRadius`). A tame one rides on your shoulder; when you fall it lets go and glides down. At night, on
+  your shoulder or awake within 8 blocks of you, it barks at monsters within 12 blocks (`sugarGliderWatchRadius`), and they glow
+  for 6 seconds.
+- **Bushbabies** are tamed with fruit or gum (`reikosfarming:bushbaby_food`). Every night a tame one goes to an acacia
+  (`reikosfarming:gum_trees`) within 12 blocks and leaves you a lump of **Acacia Gum**; a wild one does 25% of the time
+  (`bushbabyGumChance`). Gum works for slimeballs in leads, sticky pistons and bale wrap, and with two sugar and a fruit makes six
+  **Gumdrops**.
+- **Fruit bats** hang in the trees by day, all together. Anybody running underneath sends the lot up. At night up to three turn
+  up at a Fruit Table with fruit on it, wherever it isn't snowy (`fruitBatArrivalChance`, each minute), and one takes a fruit out
+  of the hand of anybody within 12 blocks who isn't running. For every fruit it drops two seeds within 24 blocks
+  (`fruitBatSeedRadius`), and 35% of them (`fruitBatSproutChance`) come up as a sapling of the fruit's own tree (the
+  `reikosfarming:sprouts_into` data map). Half the time there's Bat Guano under where it slept (`fruitBatGuanoChance`).
+
 ### Weasels, wolverines and red pandas
 
 Small animals with a big opinion of themselves.
@@ -4836,6 +4915,123 @@ It would much rather be left alone, and it says so.
   - Shears on them give one to three **Glow Silk**: string in any recipe, or a glow ink sac with an ink sac. A Bug Net, shears that
     break them, or Silk Touch takes them whole.
   - A lit patch over a pen catches the flies off farm animals up to 6 blocks under it.
+
+### Hornbills, cockatoos, kookaburras, lyrebirds and birds of paradise
+
+- They live wild in the woods, savannas and jungles (`reikosfarming:spawns_hornbills`, `spawns_cockatoos`, `spawns_kookaburras`,
+  `spawns_lyrebirds`, `spawns_paradise_birds`), fly from perch to perch (`reikosfarming:bird_perches`: leaves, fences, walls, logs)
+  and are as wary as the birds of the shore. One fed by hand trusts people from then on.
+- **Hornbills** (great and rhinoceros in the jungle, yellow-billed on the savanna; fed on `reikosfarming:hornbill_food`: fruit,
+  berries, melon) help themselves to a Fruit Table as well. Once a pair with a Nest Hollow has been fed, the hen walls herself up in
+  it with her egg. Every `hornbillForageTime` (1200 ticks) or so her mate brings her a piece of fruit, off a Fruit Table within 24
+  blocks or out of the woods (loot table `gameplay/hornbill_foraging`), and you can hand her some through the slit. After
+  `hornbillBroodMeals` (6) and `hornbillBroodTime` (6000 ticks) she comes out with a chick, and `gameplay/hornbill_midden` falls out:
+  seeds, berries, cocoa beans and saplings.
+- **Cockatoos** (sulphur-crested and red-tailed black in the woods, galahs and Major Mitchell's where it's dry; fed on
+  `reikosfarming:cockatoo_food`: seeds and nuts) dance to a jukebox, note block, goat horn or Lyre within 12 blocks. With
+  `cockatoosCheerAnimals` on, that lifts the mood of farm animals within 10. In a tree they snip off a stick, sapling or apple every
+  `cockatooTwigTime` (4800 ticks) or so (`gameplay/cockatoo_twigs`); the leaves stay.
+- **Kookaburras** (laughing in the woods, blue-winged where it's hot; fed on `reikosfarming:kookaburra_food`: raw meat and
+  Earthworms) laugh at dawn and dusk. If one laughs at any other time, rain comes within `kookaburraRainWarning` (2400 ticks). They
+  hunt what's in `reikosfarming:kookaburra_prey` (mice, silverfish, endermites), and one within 10 blocks of a crop eats a pest
+  `kookaburraPestChance` (0.35) of the time before it settles. With `kookaburrasStealMeat` on, one that nobody has fed takes meat off
+  a campfire now and then.
+  - **Nest Hollow** (seven logs and a feather): at least 2 blocks over the ground, a pair of one of the three moves in, whichever
+    live in that biome (`nestHollowArrivalChance`, 0.1 a minute by day).
+- **Lyrebirds** (superb in the woods, Albert's in the jungle; fed on `reikosfarming:lyrebird_food`: Earthworms, spider eyes)
+  remember the last six voices they've heard within 12 blocks, animals, bells and anvils, and sing them back; foxes and the like within
+  14 blocks run from the voice of something fierce. `lyrebirdsMimic` turns that off. Raking over the ground they turn up
+  `gameplay/lyrebird_raking` every `lyrebirdRakeTime` (3600 ticks) or so. A cock drops a Lyre Plume after `lyrePlumeChance` (0.15) of
+  his displays.
+  - **Lyre** (two Lyre Plumes, two string and three planks): play it and every angry animal within `lyreCalmRadius` (12) blocks calms
+    down, bees and bulls and wolves. Monsters have no ear for music.
+- **Birds of paradise** (greater, superb and Wilson's; fed on `reikosfarming:paradise_bird_food`: fruit) display for their hens by day.
+  Whoever watches one to the end from within 10 blocks gets Luck for `paradiseLuckTime` (3600 ticks), and a villager who does restocks,
+  once a day. A cock drops a Paradise Plume after `paradisePlumeChance` (0.15) of his displays.
+  - **Bird Stage** (a stick, three leaves and three dirt): with trees within reach, a cock and two hens come to dance on it
+    (`birdStageArrivalChance`, 0.1 a minute by day), in the jungle mostly birds of paradise, elsewhere lyrebirds.
+- Both plumes go on hats, like a peacock's (`reikosfarming:hat_plumes`).
+
+### Vultures, secretary birds and dung beetles
+
+- **Vultures** (turkey vultures nearly everywhere, griffons in the mountains, lappet-faced where it's dry, king vultures in the jungle;
+  `reikosfarming:spawns_vultures`) circle over the place where a player died till their things are picked up, and over farm animals that
+  are sick or wounded, within `vultureWatchRadius` (48) blocks. They eat rotten flesh that has lain about for 5 seconds and raw meat that
+  has lain for a minute (`reikosfarming:carrion`), and leave Bone Meal `vultureBoneChance` (0.6) of the time. With one within 24
+  blocks, farm animals have only `vultureSicknessFactor` (0.5) of their chance to fall sick. Hit one and it throws up on you.
+  - **Carrion Slab** (three stone, two bones and rotten flesh): holds up to four pieces of carrion. Under the open sky, somewhere that
+    isn't cold, vultures come to live by it while there's meat on it (`vultureArrivalChance`, 0.15 a minute by day).
+- **Secretary birds** (`reikosfarming:spawns_secretary_birds`, savannas and sunflower plains) walk about by day and kick what's in
+  `reikosfarming:secretary_bird_prey` to death: rattlesnakes, spiders, mice, silverfish, endermites. Garden snakes are let be. Venom
+  does nothing to them, and a snake from `reikosfarming:snakes` they've killed always leaves its skin. A morning in seven or so
+  (`secretaryQuillChance`, 0.15) a grown one drops a **Secretary Quill**: a feather for a Book and Quill, or for twelve arrows. Fed on
+  `reikosfarming:secretary_bird_food` (raw chicken and rabbit, Earthworms).
+  - **Thorn Nest** (six sticks, two dead bushes, cacti or sweet berries, and grass or wheat): at least 4 blocks over the ground, under
+    the open sky, in `reikosfarming:secretary_birds_nest_in`, a pair moves in (`secretaryBirdArrivalChance`, 0.1 a minute by day) and
+    keeps `secretaryBirdRadius` (24) blocks round it clear.
+- **Dung beetles** (sacred scarabs where it's hot, rainbow scarabs elsewhere, gazelle beetles everywhere) turn up near grazing livestock
+  (`dungBeetleChance`, 0.15 a minute, up to `dungBeetleLimit`, 4). One rolls dung, or a Manure that's lying about, into a ball and
+  pushes it backwards to poor farmland within 12 blocks, which stays rich for `dungBeetleHarvests` (2) harvests. In the rain it can't
+  steer. A Bug Net catches one. `dungBeetles` turns them off.
+
+### Condors, vicuñas, chinchillas and spectacled bears
+
+The animals of the high mountains, each in its own biomes (`reikosfarming:spawns_condors`, `spawns_vicunas`, `spawns_chinchillas`,
+`spawns_spectacled_bears`).
+
+- **Andean condors** go round and round high up and hardly beat their wings. One sees a farm animal that's sick or badly hurt from
+  `condorWatchRadius` (48) blocks off and circles over it, without ever touching it; one that you've fed makes it glow, too.
+  - Hungry, it comes down to meat left on the ground (`reikosfarming:condor_food`, rotten or not), and `condorPlumeChance` (0.35) of
+    the time leaves a **Condor Plume**. He has a comb, and a young one is brown for its first days grown up.
+  - **Condor Glider** (four plumes, two bamboo and a rope): held in either hand, it carries you down slowly and along the way you're
+    looking, without fall damage. A fire, a lit campfire or lava up to 20 blocks straight below lifts you up again. Crouch to drop.
+    It wears by one a second in the air, and Condor Plumes mend it.
+- **Vicuñas** live in herds, and one whistle sets them all running. No wild one lets you near its fleece, so it takes a chaccu:
+  - **Chaccu Rope** (two ropes, a dye and two sticks make six): it joins up like a fence, and only vicuñas mind it. With it on all
+    sides within 10 blocks (fences and walls may fill in, but half of it has to be rope) they stand still for you.
+  - Shears take one **Vicuña Fiber**, or two inside the rope, and a happy tame one gives more. A wild one shorn in the ring is tame
+    from then on `vicunaCalmChance` (0.35) of the time; food by hand (`reikosfarming:vicuna_food`) wins them over as well. The fleece
+    takes `vicunaWoolTime` (48000 ticks) to grow back, half that on days with a Salt Lick visit, and the Shearing Station shears tame ones.
+  - One fiber spins into two **Vicuña Yarn**. Knitwear from it is three warmth a piece warmer, like qiviut, and lasts twice as long.
+  - The whole herd leaves its dung on one heap, so a tame herd's Manure is all in one place.
+- **Chinchillas** sleep by day and bound about at night. Hit one and it slips out of a tuft of **Chinchilla Fur** and is off
+  (`chinchillasSlipFur`), until the fur has grown back (`chinchillaFurTime`, 12000 ticks). Fed by hand
+  (`reikosfarming:chinchilla_food`), one in three times it trusts you, and can be brushed for its fur. They ride in a Wicker Carrier.
+  - **Dust Bath** (five bricks and some dust): it holds four baths' worth of dust, and sand or Wood Ash
+    (`reikosfarming:dust_bath_dust`) fills it by two. A chinchilla that has bathed in the last day gives two furs. By day the farm's
+    scratching birds (`reikosfarming:dust_bathers`) take one each, and are happier for it. A comparator reads the dust.
+  - **Fur Earmuffs** (four furs and a leather): three warmth, the most of anything for the head.
+- **Spectacled bears** are shy, live on fruit (`reikosfarming:spectacled_bear_food`) and never attack. No two have the same face.
+  - Every `spectacledBearShakeTime` (6000 ticks) one gets up against a tree and shakes it: up to 20 of its leaves drop what they'd
+    drop if they decayed, with some fruit besides (loot table `reikosfarming:gameplay/spectacled_bear_shake`). The leaves stay. It
+    eats one fruit, and `spectacledBearSeedChance` (0.35) of the time one of the tree's saplings comes up nearby.
+  - A stranger within 6 blocks, or a hunter (`reikosfarming:spectacled_bear_threats`) within 9, sends it up the nearest tree. One
+    fruit in four tames it; then an empty hand has it sit or follow, and two that are fed have a cub.
+
+### Saigas, wild horses, marbled polecats and great bustards
+
+The animals of the steppe (`reikosfarming:spawns_saigas`, `spawns_wild_horses`, `spawns_marbled_polecats`, `spawns_great_bustards`).
+
+- **Saigas** are sandy, and white and woolly in the snow. A wild herd moves on every `saigaMigrationDays` (3) days, `saigaTwinChance`
+  (0.65) of the calves are twins, and where they graze **Feather Grass** comes up (`saigaSowChance`). They drop Venison and leather.
+  - Feather Grass also grows wild (`reikosfarming:has_feather_grass`), spreads with Bone Meal, composts, and feeds horses too.
+- **Wild horses** live in bands with a stallion, who kicks out at any wolf, coyote or big cat that comes near.
+  - Nobody can ride one until it has eaten out of a hand `wildHorseGentleMeals` (5) times. Then it's broken in like any horse, and
+    can be stabled, shod, harnessed and padded, but it won't wear armor. In winter they paw thin snow off the grass
+    (`wildHorsesPawSnow`, mobGriefing).
+  - A Glass Bottle on a tame mare with a foal within 12 blocks gives **Mare's Milk**, every `mareMilkTime` (6000 ticks). It's milk in
+    any recipe but the churn's. In the Fermentation Crock it sours into **Kumis**, which settles Weakness and Mining Fatigue; with a
+    bottle of Kumis as the seasoning (it isn't used up) the next batch takes a quarter of the time.
+- **Marbled polecats** come out at night and hunt mice and moles (`reikosfarming:polecat_prey`). No mouse moves in within
+  `polecatRadius` (12) blocks of one at night. Come within 3.5 blocks of one that doesn't know you and it bristles for two and a half
+  seconds, and then it sprays like a skunk (`polecatsSpray`). One fed raw meat or eggs (`reikosfarming:polecat_food`) settles down
+  where it was fed.
+- **Great bustards** would sooner run than fly. By day they pick pests off crops within `bustardPestRadius` (12) blocks.
+  - **Bustard Nest** (five Feather Grass and a wheat): in open, level grass under the sky, a wild pair comes to live by it
+    (`bustardArrivalChance`, 0.1 a minute by day).
+  - Every `bustardDisplayTime` (8000 ticks) he turns himself into a ball of white feathers, and a hen who sees it lays an egg, in a
+    nest or in a scrape of her own. Up to three eggs hatch after she has sat on them for `bustardHatchTime` (12000 ticks). Seeds,
+    wheat and Earthworms (`reikosfarming:bustard_food`) win them over.
 
 ### Walruses, narwhals, belugas, arctic hares and snowy owls
 

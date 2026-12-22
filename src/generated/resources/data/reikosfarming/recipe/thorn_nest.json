@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": [
+      {
+        "item": "minecraft:dead_bush"
+      },
+      {
+        "item": "minecraft:cactus"
+      },
+      {
+        "item": "minecraft:sweet_berries"
+      }
+    ],
+    "G": [
+      {
+        "item": "minecraft:short_grass"
+      },
+      {
+        "item": "minecraft:wheat"
+      },
+      {
+        "item": "minecraft:tall_grass"
+      }
+    ],
+    "T": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "TGT",
+    "DTD",
+    "TTT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:thorn_nest"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "dust=0": {
+      "model": "reikosfarming:block/dust_bath_0"
+    },
+    "dust=1": {
+      "model": "reikosfarming:block/dust_bath_1"
+    },
+    "dust=2": {
+      "model": "reikosfarming:block/dust_bath_2"
+    },
+    "dust=3": {
+      "model": "reikosfarming:block/dust_bath_3"
+    },
+    "dust=4": {
+      "model": "reikosfarming:block/dust_bath_4"
+    }
+  }
+}

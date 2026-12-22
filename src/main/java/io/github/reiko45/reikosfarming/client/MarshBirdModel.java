@@ -1,7 +1,7 @@
 package io.github.reiko45.reikosfarming.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import io.github.reiko45.reikosfarming.wetland.MarshBird;
+import io.github.reiko45.reikosfarming.shorebird.TrustingBird;
 import java.util.Arrays;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
@@ -10,7 +10,7 @@ import net.minecraft.util.Mth;
  * What the wetland birds' models share, over the shorebirds': a neck in a few joints that takes on a pose, a head with a bill that opens,
  * and feet that fold.
  */
-public abstract class MarshBirdModel<T extends MarshBird> extends ShoreBirdModel<T> {
+public abstract class MarshBirdModel<T extends TrustingBird> extends ShoreBirdModel<T> {
     protected final ModelPart[] neck;
     protected final ModelPart head;
     protected final ModelPart jaw;
