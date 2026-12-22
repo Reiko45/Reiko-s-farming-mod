@@ -490,8 +490,13 @@ public final class AlmanacBook {
         // Bears right after wild boar, the other big raiders from the woods, and coyotes and bobcats after them.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.wild_boar")) + 1, Component.translatable(KEY + "tools.bears"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.bears")) + 1, Component.translatable(KEY + "tools.predators"));
-        // The animals of the mountains, then the desert's, right after coyotes and bobcats: the rest of the wild country.
-        String before = "predators";
+        // The savanna's herds right after coyotes and bobcats, and the big cats that hunt them after them.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.predators")) + 1, Component.translatable(KEY + "tools.savanna_herds"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.savanna_herds")) + 1, Component.translatable(KEY + "tools.watering_holes"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.watering_holes")) + 1, Component.translatable(KEY + "tools.big_cats"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.big_cats")) + 1, Component.translatable(KEY + "tools.scent_post"));
+        // The animals of the mountains, then the desert's, after the savanna's: the rest of the wild country.
+        String before = "scent_post";
         for (String animal : List.of("bighorn_sheep", "mountain_goats", "marmots", "snow_leopards", "meerkats", "roadrunners", "tortoises",
                 "rattlesnakes")) {
             tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));

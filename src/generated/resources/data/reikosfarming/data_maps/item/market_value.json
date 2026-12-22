@@ -150,6 +150,9 @@
     "reikosfarming:beet_syrup": {
       "price": 6
     },
+    "reikosfarming:big_cat_dung": {
+      "price": 8
+    },
     "reikosfarming:bighorn_horn": {
       "price": 20
     },
@@ -332,6 +335,9 @@
     },
     "reikosfarming:salted_ham": {
       "price": 20
+    },
+    "reikosfarming:scent_post": {
+      "price": 14
     },
     "reikosfarming:shed_antler": {
       "price": 25

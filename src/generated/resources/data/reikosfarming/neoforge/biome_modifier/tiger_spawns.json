@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_tigers",
+  "spawners": {
+    "type": "reikosfarming:tiger",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 4
+  }
+}
