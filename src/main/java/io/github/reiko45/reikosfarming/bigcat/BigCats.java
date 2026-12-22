@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.bigcat;
 import com.google.common.collect.ImmutableSet;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.ape.PrimateEntity;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.deer.FallowDeerEntity;
 import io.github.reiko45.reikosfarming.elk.BigDeerEntity;
@@ -222,6 +223,7 @@ public final class BigCats {
                 || animal instanceof Mob mob && mob.isLeashed()
                 || animal instanceof OwnableEntity pet && pet.getOwnerUUID() != null
                 || animal instanceof HerdAnimal herd && herd.isTrusting()
+                || animal instanceof PrimateEntity ape && ape.isTrusting()
                 || animal instanceof BigDeerEntity deer && deer.isTame()
                 || animal instanceof FallowDeerEntity fallow && fallow.isTame()
                 || animal instanceof AbstractHorse horse && horse.isTamed()

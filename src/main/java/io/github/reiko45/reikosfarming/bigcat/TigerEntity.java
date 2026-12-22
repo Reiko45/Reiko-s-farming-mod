@@ -1,16 +1,13 @@
 package io.github.reiko45.reikosfarming.bigcat;
 
-import io.github.reiko45.reikosfarming.critter.WayThere;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.pathfinder.PathType;
 
 /**
@@ -63,30 +60,11 @@ public class TigerEntity extends BigCatEntity {
 
     // --- Water
 
-    /** Whether {@code pos} is water just deep enough to lie in. */
-    private static boolean isShallows(Level level, BlockPos pos) {
-        return level.getFluidState(pos).is(FluidTags.WATER) && level.getBlockState(pos.above()).isAir()
-                && level.getBlockState(pos.below()).isSolid();
-    }
-
-    /** The nearest shallow water it can get to, if there is any, or else what any cat would like. */
+    /** Shallow water close by, if there is any, or else what any cat would like. */
     @Override
     protected BlockPos restingPlace() {
-        BlockPos at = blockPosition();
-        BlockPos best = null;
-        for (BlockPos pos : BlockPos.withinManhattan(at, POOL_SEARCH, 3, POOL_SEARCH)) {
-            if (isShallows(level(), pos)) {
-                best = pos.immutable(); // they come nearest first
-                break;
-            }
-        }
-        if (best != null) {
-            Path way = WayThere.plan(this, best, 0);
-            if (way != null && way.canReach()) {
-                return best;
-            }
-        }
-        return super.restingPlace();
+        BlockPos pool = poolNearby(POOL_SEARCH, 3);
+        return pool != null ? pool : super.restingPlace();
     }
 
     @Override

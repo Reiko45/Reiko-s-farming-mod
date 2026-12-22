@@ -1,0 +1,55 @@
+{
+  "variants": {
+    "age=0": [
+      {
+        "model": "reikosfarming:block/ape_nest"
+      },
+      {
+        "model": "reikosfarming:block/ape_nest",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/ape_nest",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/ape_nest",
+        "y": 270
+      }
+    ],
+    "age=1": [
+      {
+        "model": "reikosfarming:block/ape_nest_browning"
+      },
+      {
+        "model": "reikosfarming:block/ape_nest_browning",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/ape_nest_browning",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/ape_nest_browning",
+        "y": 270
+      }
+    ],
+    "age=2": [
+      {
+        "model": "reikosfarming:block/ape_nest_withered"
+      },
+      {
+        "model": "reikosfarming:block/ape_nest_withered",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/ape_nest_withered",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/ape_nest_withered",
+        "y": 270
+      }
+    ]
+  }
+}

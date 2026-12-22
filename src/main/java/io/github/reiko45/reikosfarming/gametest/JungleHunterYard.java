@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.gametest;
 
 import com.mojang.authlib.GameProfile;
+import io.github.reiko45.reikosfarming.plains.Plains;
+import io.github.reiko45.reikosfarming.plains.TermiteMoundBlock;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -98,6 +100,14 @@ final class JungleHunterYard {
         set(pos, Blocks.JUNGLE_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true));
     }
 
+    /** A Termite Mound, one block high to begin with, full of termites. */
+    void mound(BlockPos pos) {
+        set(pos, Plains.TERMITE_MOUND.get().defaultBlockState().setValue(TermiteMoundBlock.TERMITES, TermiteMoundBlock.FULL));
+        for (int up = 1; up < TermiteMoundBlock.MAX_HEIGHT; up++) {
+            mind(pos.above(up)); // they may build it higher
+        }
+    }
+
     /** A pen of oak fence, seven blocks across, round the middle of the yard, {@code high} blocks high. */
     void fence(int high) {
         for (int y = 0; y < high; y++) {
@@ -133,6 +143,11 @@ final class JungleHunterYard {
     /** One that's come by itself, to be cleared away with the rest. */
     void mind(Entity entity) {
         about.add(entity);
+    }
+
+    /** A block that got there by itself, to be cleared away with the rest. */
+    void mind(BlockPos pos) {
+        built.add(pos.immutable());
     }
 
     /** Somebody at {@code pos} with {@code held} in their hand, whom the animals of this world can find. */

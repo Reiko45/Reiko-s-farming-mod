@@ -380,6 +380,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         SafariData.dataMaps(compostables);
         PlainsData.dataMaps(compostables);
         AustralianBugData.dataMaps(compostables, fuels, builder(NeoForgeDataMaps.STRIPPABLES));
+        RainforestData.dataMaps(compostables);
         peppersAndFlowers(compostables);
         marketValues();
     }
@@ -503,6 +504,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         // Hams and sausages from the curing cellar: a whole prosciutto, two days in the making, fetches the most.
         CuringData.marketValues(item);
         AustralianBugData.marketValues(item);
+        RainforestData.market(item);
         // Sheep's milk cheeses: Pecorino Wheels, Fresh Feta and Roquefort.
         ZebuSheepData.marketValues(item);
         // From the mountains and the desert: wool, horns, venom and rattles.

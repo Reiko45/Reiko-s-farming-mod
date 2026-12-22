@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_poison_dart_frogs",
+  "spawners": {
+    "type": "reikosfarming:poison_dart_frog",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 8
+  }
+}
