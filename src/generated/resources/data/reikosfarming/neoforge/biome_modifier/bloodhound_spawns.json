@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_bloodhounds",
+  "spawners": {
+    "type": "reikosfarming:bloodhound",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 2
+  }
+}

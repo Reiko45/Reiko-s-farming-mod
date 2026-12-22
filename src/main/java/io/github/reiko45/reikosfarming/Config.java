@@ -4430,6 +4430,62 @@ public final class Config {
             .comment("How long the rope of a Lobster Pot is: how deep the sea may be under its buoy, in blocks.")
             .defineInRange("lobsterPotRope", 40, 2, 128);
 
+    public static final ModConfigSpec.IntValue GUARDIAN_DOG_RADIUS = BUILDER
+            .comment("How far a Great Pyrenees at work keeps wolves, foxes, coyotes and big cats away from the farm animals it lives with, in blocks.")
+            .defineInRange("guardianDogRadius", 24, 4, 48);
+
+    public static final ModConfigSpec.BooleanValue GUARDIAN_DOGS_FOLLOW_HERD = BUILDER
+            .comment("Whether a Great Pyrenees at work goes along with its herd and lies down among it. If not, it stays round the spot where it was put to work.")
+            .define("guardianDogsFollowHerd", true);
+
+    public static final ModConfigSpec.IntValue TERRIER_RADIUS = BUILDER
+            .comment("How far from the spot where it was put to work a Jack Russell goes after mice, silverfish and moles, in blocks.")
+            .defineInRange("terrierRadius", 16, 4, 48);
+
+    public static final ModConfigSpec.BooleanValue TERRIERS_DIG_OUT_MOLES = BUILDER
+            .comment("Whether Jack Russells dig out moles at their molehills and chase them off to another field.")
+            .define("terriersDigOutMoles", true);
+
+    public static final ModConfigSpec.IntValue BLOODHOUND_RANGE = BUILDER
+            .comment("How far a Bloodhound can follow a scent, in blocks. In the rain it's half that. It only finds animals in loaded chunks.")
+            .defineInRange("bloodhoundRange", 160, 16, 512);
+
+    public static final ModConfigSpec.IntValue BLOODHOUND_GLOW_TIME = BUILDER
+            .comment("How many ticks an animal that a Bloodhound has found glows, so you can see where it is. 0 means it doesn't.")
+            .defineInRange("bloodhoundGlowTime", 600, 0, 24000);
+
+    public static final ModConfigSpec.IntValue DOG_WHISTLE_RANGE = BUILDER
+            .comment("How far off your dogs hear a Dog Whistle, in blocks.")
+            .defineInRange("dogWhistleRange", 64, 8, 128);
+
+    public static final ModConfigSpec.BooleanValue WILD_DOGS_VOTE = BUILDER
+            .comment("Whether a pack of African wild dogs votes on going hunting, by sneezing. If not, they just go.")
+            .define("wildDogsVote", true);
+
+    public static final ModConfigSpec.BooleanValue DHOLES_STEAL_KILLS = BUILDER
+            .comment("Whether four dholes or more drive tigers and leopards off what they've killed.")
+            .define("dholesStealKills", true);
+
+    public static final ModConfigSpec.BooleanValue JACKALS_SCAVENGE = BUILDER
+            .comment("Whether jackals eat meat that lies about at night, and what big cats leave of their kills. One that has leaves your animals alone that night.")
+            .define("jackalsScavenge", true);
+
+    public static final ModConfigSpec.BooleanValue MANED_WOLVES_EAT_FRUIT = BUILDER
+            .comment("Whether maned wolves eat Wolf Apples off the bush and fruit off Fruit Tables at night.")
+            .define("manedWolvesEatFruit", true);
+
+    public static final ModConfigSpec.IntValue MANED_WOLF_MOUSE_RADIUS = BUILDER
+            .comment("How far a maned wolf that comes to your Fruit Table keeps new mice from moving in at night, in blocks. 0 means it doesn't.")
+            .defineInRange("manedWolfMouseRadius", 16, 0, 48);
+
+    public static final ModConfigSpec.DoubleValue WOLF_APPLE_SOW_CHANCE = BUILDER
+            .comment("The chance that a maned wolf that has eaten a Wolf Apple leaves a Wolf Apple Bush growing somewhere later on.")
+            .defineInRange("wolfAppleSowChance", 0.35, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue WOLF_APPLE_GROWTH_CHANCE = BUILDER
+            .comment("The chance a Wolf Apple Bush grows a stage at each random tick.")
+            .defineInRange("wolfAppleGrowthChance", 0.2, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

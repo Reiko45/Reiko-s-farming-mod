@@ -311,6 +311,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
                                 .include(Brewing.CASK_CONTENTS.get()))))));
         // The Copper Still drops itself (its spirit spills, its wash drops); a Spirit Cask keeps its spirit.
         dropOther(Spirits.JUNIPER_BUSH.get(), Spirits.JUNIPER_CUTTING.get());
+        dropOther(io.github.reiko45.reikosfarming.wilddog.WildDogs.WOLF_APPLE_BUSH.get(), io.github.reiko45.reikosfarming.wilddog.WildDogs.WOLF_APPLE_SEEDS.get());
         dropOther(Spirits.AGAVE.get(), Spirits.AGAVE_PUP.get());
         dropSelf(Distilling.COPPER_STILL.get());
         dropSelf(Drinks.BOTTLE_RACK.get());
