@@ -6,6 +6,7 @@ import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -52,6 +53,7 @@ public class ChipmunkModel extends HierarchicalModel<ChipmunkEntity> {
         PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create()
                         .texOffs(24, 0).addBox(-2.0F, -2.5F, -4.0F, 4.0F, 4.0F, 4.0F)
                         .texOffs(40, 0).addBox(-1.0F, -0.5F, -5.0F, 2.0F, 2.0F, 1.0F)
+                        .texOffs(0, 20).addBox(-0.5F, -0.75F, -5.4F, 1.0F, 1.0F, 1.0F, new CubeDeformation(-0.1F))
                         .texOffs(46, 0).addBox(-2.0F, -3.5F, -1.5F, 1.0F, 1.0F, 1.0F)
                         .texOffs(46, 0).mirror().addBox(1.0F, -3.5F, -1.5F, 1.0F, 1.0F, 1.0F),
                 PartPose.offset(0.0F, -1.0F, -3.0F));
@@ -112,9 +114,9 @@ public class ChipmunkModel extends HierarchicalModel<ChipmunkEntity> {
 
         float actionTicks = chipmunk.getActionTicks() + partialTick;
         if (chipmunk.getAction() == ChipmunkEntity.Action.STUFFING) {
-            // Sat up, both hands cramming seeds into its mouth, the cheeks working.
+            // Sat up on its rump, both hands cramming seeds into its mouth, the cheeks working.
             body.xRot = -0.9F;
-            body.y -= 1.0F;
+            body.y += 0.2F;
             body.z += 0.8F;
             head.xRot = 0.75F + Mth.sin(actionTicks * 1.6F) * 0.08F;
             head.yRot *= 0.3F;
@@ -123,8 +125,11 @@ public class ChipmunkModel extends HierarchicalModel<ChipmunkEntity> {
             leftFrontLeg.xRot = -1.3F - hands;
             rightFrontLeg.zRot = 0.35F;
             leftFrontLeg.zRot = -0.35F;
-            rightHindLeg.xRot = 0.9F;
-            leftHindLeg.xRot = 0.9F;
+            for (ModelPart haunch : new ModelPart[] {rightHindLeg, leftHindLeg}) {
+                haunch.xRot = 0.9F;
+                haunch.y -= 0.35F;
+                haunch.z -= 1.25F;
+            }
             tail.xRot = 1.3F;
             rightCheek.xScale += Mth.sin(actionTicks * 1.6F) * 0.08F;
             leftCheek.xScale += Mth.sin(actionTicks * 1.6F) * 0.08F;
