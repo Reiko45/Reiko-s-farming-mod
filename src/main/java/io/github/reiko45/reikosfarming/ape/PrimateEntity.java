@@ -789,7 +789,7 @@ public abstract class PrimateEntity extends ClimbingAnimal {
                                 item -> item.isAlive() && item.onGround() && !item.hasPickUpDelay() && isFood(item.getItem()))
                         .stream().min(Comparator.comparingDouble(PrimateEntity.this::distanceToSqr)).orElse(null);
             }
-            return dropped != null || random.nextInt(reducedTickDelay(500)) == 0;
+            return dropped != null || getAction() == Action.NONE && random.nextInt(reducedTickDelay(500)) == 0; // not in the middle of grooming
         }
 
         @Override
