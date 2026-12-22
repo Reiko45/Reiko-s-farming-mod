@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:clay_ball"
+    },
+    "D": {
+      "item": "minecraft:mud"
+    },
+    "M": {
+      "item": "minecraft:moss_carpet"
+    }
+  },
+  "pattern": [
+    "MMM",
+    "DCD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:platypus_burrow"
+  }
+}

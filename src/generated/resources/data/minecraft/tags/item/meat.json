@@ -51,6 +51,8 @@
     "reikosfarming:raw_wild_boar",
     "reikosfarming:cooked_wild_boar",
     "reikosfarming:raw_bear",
-    "reikosfarming:cooked_bear"
+    "reikosfarming:cooked_bear",
+    "reikosfarming:raw_kangaroo",
+    "reikosfarming:kangaroo_steak"
   ]
 }

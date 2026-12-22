@@ -265,6 +265,7 @@ public final class ModRecipeProvider extends RecipeProvider {
         SeaLifeData.recipes(output);
         WildBirdData.recipes(output);
         JungleHunterData.recipes(output);
+        AustralianBugData.recipes(output);
         HerdData.recipes(output);
         AugerConveyorData.recipes(output);
         BaleWrappingData.recipes(output);
@@ -4205,7 +4206,7 @@ public final class ModRecipeProvider extends RecipeProvider {
     }
 
     /** An Oil Press recipe, {@code oil_pressing/<name>}: {@code count} of {@code ingredient} press into oil and an Oil Cake. */
-    private static void pressOil(RecipeOutput output, String name, Ingredient ingredient, int count, ItemLike oil, int oilCount) {
+    static void pressOil(RecipeOutput output, String name, Ingredient ingredient, int count, ItemLike oil, int oilCount) {
         output.accept(ReikosFarming.id("oil_pressing/" + name),
                 new OilPressingRecipe(ingredient, count, new ItemStack(oil, oilCount), new ItemStack(OilPressing.OIL_CAKE.get())), null);
     }

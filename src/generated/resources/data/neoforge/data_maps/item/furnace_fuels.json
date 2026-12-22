@@ -27,6 +27,9 @@
     "reikosfarming:dark_oak_coppice_stool": {
       "burn_time": 300
     },
+    "reikosfarming:eucalyptus_oil": {
+      "burn_time": 800
+    },
     "reikosfarming:firewood": {
       "burn_time": 400
     },

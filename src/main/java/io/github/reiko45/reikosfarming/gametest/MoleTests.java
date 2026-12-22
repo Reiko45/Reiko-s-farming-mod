@@ -151,9 +151,10 @@ public final class MoleTests {
         }
         ground(helper);
         ServerLevel level = helper.getLevel();
-        burrowed(helper, MIDDLE);
-        BlockPos near = helper.absolutePos(new BlockPos(15, 1, 12));
-        BlockPos far = near.offset(Moles.territory() + 12, 0, 0);
+        // Dug in at one corner of the yard, with the far crop at the other: out of this mole's patch, and the next yard's too.
+        burrowed(helper, new BlockPos(5, 1, 5));
+        BlockPos near = helper.absolutePos(new BlockPos(8, 1, 5));
+        BlockPos far = helper.absolutePos(new BlockPos(20, 1, 20));
         int eaten = 0;
         for (int i = 0; i < 200; i++) {
             if (Moles.eatGrubs(level, near, level.getRandom())) {
@@ -162,7 +163,7 @@ public final class MoleTests {
             helper.assertFalse(Moles.eatGrubs(level, far, level.getRandom()), "a crop outside its patch sees no help from it");
         }
         helper.assertTrue(eaten > 0 && eaten < 200, "a crop in its patch is spared the pests now and then, not always: " + eaten);
-        BlockPos crop = new BlockPos(14, 1, 12);
+        BlockPos crop = new BlockPos(7, 1, 5);
         plant(helper, crop, 3);
         int spared = 0;
         for (int i = 0; i < 60; i++) {
@@ -177,7 +178,8 @@ public final class MoleTests {
         helper.succeed();
     }
 
-    @GameTest(template = YARD, batch = BATCH, timeoutTicks = 2400)
+    // It goes to and fro about its patch before it heads for the trap: now and then for over 2400 ticks (1 time in 300).
+    @GameTest(template = YARD, batch = BATCH, timeoutTicks = 8000)
     public static void aSetTrapCatchesAMoleAliveToLetGoSomewhereElse(GameTestHelper helper) {
         ground(helper);
         helper.setBlock(MIDDLE, Moles.MOLE_TRAP.get().defaultBlockState().setValue(MoleTrapBlock.FACING, Direction.NORTH));

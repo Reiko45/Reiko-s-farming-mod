@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "reikosfarming:eucalyptus_checked",
+    "features": [
+      {
+        "chance": 0.35,
+        "feature": "reikosfarming:spreading_eucalyptus_checked"
+      }
+    ]
+  }
+}

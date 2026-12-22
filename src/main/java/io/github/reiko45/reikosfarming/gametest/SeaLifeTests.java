@@ -52,7 +52,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(ReikosFarming.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class SeaLifeTests {
-    /** For the tests that are over at once: their animals never get to notice one another. */
+    /**
+     * For the tests that are over within the tick: their animals never get to notice one another, and a {@link SeaTank}'s settings
+     * are back as they were before the next one's filled. A test that waits, even a tick, needs a batch of its own.
+     */
     private static final String AT_ONCE = "sea_life";
 
     private SeaLifeTests() {
@@ -223,7 +226,7 @@ public final class SeaLifeTests {
         });
     }
 
-    @GameTest(template = YARD, batch = AT_ONCE)
+    @GameTest(template = YARD, batch = "sea_life_manners")
     public static void sharksKnowWhomToLeaveAlone(GameTestHelper helper) {
         SeaTank tank = new SeaTank(helper, 4);
         Player swimmer = tank.swimmer(12.0, 2.0, 12.0);
@@ -340,7 +343,7 @@ public final class SeaLifeTests {
         });
     }
 
-    @GameTest(template = YARD, batch = AT_ONCE)
+    @GameTest(template = YARD, batch = "sea_life_hotel")
     public static void wildSeahorsesSettleInAHotelAndFishTrapsDoBetterForIt(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         SeaTank tank = new SeaTank(helper, 5);

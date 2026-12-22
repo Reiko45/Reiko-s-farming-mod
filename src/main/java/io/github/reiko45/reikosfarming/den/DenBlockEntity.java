@@ -78,6 +78,11 @@ public abstract class DenBlockEntity extends BlockEntity {
         return Vec3.atBottomCenterOf(getBlockPos()).add(0.0, doorHeight(), 0.0);
     }
 
+    /** Where an animal walks to, to go in: onto the den itself, unless its doorway's in front of it. */
+    public BlockPos approach() {
+        return getBlockPos();
+    }
+
     /** How high above the bottom of the block its doorway is: on top of it. */
     protected abstract double doorHeight();
 

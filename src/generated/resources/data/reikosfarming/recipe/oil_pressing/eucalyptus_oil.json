@@ -1,0 +1,15 @@
+{
+  "type": "reikosfarming:oil_pressing",
+  "byproduct": {
+    "count": 1,
+    "id": "reikosfarming:oil_cake"
+  },
+  "count": 3,
+  "ingredient": {
+    "item": "reikosfarming:eucalyptus_sprig"
+  },
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:eucalyptus_oil"
+  }
+}

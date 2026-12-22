@@ -195,6 +195,12 @@
     "reikosfarming:brown_egg": {
       "price": 12
     },
+    "reikosfarming:brown_mantis": {
+      "price": 8
+    },
+    "reikosfarming:bush_cricket": {
+      "price": 8
+    },
     "reikosfarming:camel_hair": {
       "price": 12
     },
@@ -225,8 +231,23 @@
     "reikosfarming:eagle_feather": {
       "price": 12
     },
+    "reikosfarming:emerald_dragonfly": {
+      "price": 8
+    },
+    "reikosfarming:emperor_dragonfly": {
+      "price": 8
+    },
     "reikosfarming:emu_egg": {
       "price": 30
+    },
+    "reikosfarming:eucalyptus_oil": {
+      "price": 25
+    },
+    "reikosfarming:eucalyptus_sprig": {
+      "price": 3
+    },
+    "reikosfarming:field_cricket": {
+      "price": 8
     },
     "reikosfarming:flamingo_feather": {
       "price": 8
@@ -252,14 +273,26 @@
     "reikosfarming:goat_cheese_wheel": {
       "price": 140
     },
+    "reikosfarming:gold_ringed_dragonfly": {
+      "price": 8
+    },
+    "reikosfarming:green_mantis": {
+      "price": 8
+    },
     "reikosfarming:ground_ginger": {
       "price": 6
     },
     "reikosfarming:ground_turmeric": {
       "price": 6
     },
+    "reikosfarming:harlequin_ladybug": {
+      "price": 8
+    },
     "reikosfarming:hawk_feather": {
       "price": 6
+    },
+    "reikosfarming:house_cricket": {
+      "price": 8
     },
     "reikosfarming:hyacinth_macaw_feather": {
       "price": 14
@@ -291,6 +324,9 @@
     "reikosfarming:nectar": {
       "price": 3
     },
+    "reikosfarming:orchid_mantis": {
+      "price": 8
+    },
     "reikosfarming:ostrich_egg": {
       "price": 40
     },
@@ -320,6 +356,9 @@
     },
     "reikosfarming:perfume": {
       "price": 700
+    },
+    "reikosfarming:pine_ladybug": {
+      "price": 8
     },
     "reikosfarming:prosciutto": {
       "price": 120
@@ -357,11 +396,17 @@
     "reikosfarming:salted_ham": {
       "price": 20
     },
+    "reikosfarming:scarlet_dragonfly": {
+      "price": 8
+    },
     "reikosfarming:scarlet_macaw_feather": {
       "price": 14
     },
     "reikosfarming:scent_post": {
       "price": 14
+    },
+    "reikosfarming:seven_spot_ladybug": {
+      "price": 8
     },
     "reikosfarming:shark_tooth": {
       "price": 15
@@ -408,6 +453,9 @@
     "reikosfarming:whole_camembert": {
       "price": 220
     },
+    "reikosfarming:wombat_cubes": {
+      "price": 6
+    },
     "reikosfarming:work_jacket": {
       "price": 150
     },
@@ -416,6 +464,9 @@
     },
     "reikosfarming:yak_fiber": {
       "price": 14
+    },
+    "reikosfarming:yellow_ladybug": {
+      "price": 8
     }
   }
 }

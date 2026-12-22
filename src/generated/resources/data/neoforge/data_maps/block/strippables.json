@@ -1,0 +1,10 @@
+{
+  "values": {
+    "reikosfarming:eucalyptus_log": {
+      "stripped_block": "reikosfarming:stripped_eucalyptus_log"
+    },
+    "reikosfarming:eucalyptus_wood": {
+      "stripped_block": "reikosfarming:stripped_eucalyptus_wood"
+    }
+  }
+}

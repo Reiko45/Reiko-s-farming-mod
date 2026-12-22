@@ -204,7 +204,7 @@ final class BearPredatorData extends RecipeProvider {
      * A box of a mound bigger than its block, cut up where it crosses the edge of a block so that its textures ({@code top} on
      * the up side, {@code side} on the rest) carry on over it without stretching.
      */
-    private static void heap(BlockModelBuilder model, float x1, float y1, float z1, float x2, float y2, float z2, String side, String top) {
+    static void heap(BlockModelBuilder model, float x1, float y1, float z1, float x2, float y2, float z2, String side, String top) {
         for (float x = x1; x < x2; x = nextEdge(x)) {
             for (float y = y1; y < y2; y = nextEdge(y)) {
                 for (float z = z1; z < z2; z = nextEdge(z)) {

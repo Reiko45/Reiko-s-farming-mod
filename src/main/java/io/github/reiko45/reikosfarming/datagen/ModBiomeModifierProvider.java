@@ -192,6 +192,16 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
     public static final ResourceKey<BiomeModifier> COYOTE_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("coyote_spawns"));
     /** Bobcats in the woods, swamps and wooded badlands: a weight of 2, one at a time. */
+    public static final ResourceKey<BiomeModifier> KANGAROO_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("kangaroo_spawns"));
+    public static final ResourceKey<BiomeModifier> KOALA_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("koala_spawns"));
+    public static final ResourceKey<BiomeModifier> WOMBAT_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wombat_spawns"));
+    public static final ResourceKey<BiomeModifier> PLATYPUS_SPAWNS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("platypus_spawns"));
+    public static final ResourceKey<BiomeModifier> WILD_EUCALYPTUS =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("wild_eucalyptus"));
     public static final ResourceKey<BiomeModifier> BOBCAT_SPAWNS =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id("bobcat_spawns"));
     /** Skunks on the plains, in meadows and the broadleaf woods: a weight of 2, one or two at a time. */
@@ -417,6 +427,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                     context.register(wildFlower(kind), ripePatch(Meadows.flower(kind).defaultBlockState(), Blocks.GRASS_BLOCK));
                 }
                 context.register(WILD_POND_ALGAE, SwanCallDuckData.wildAlgae());
+                AustralianBugData.configuredFeatures(context);
                 context.register(WILD_STRAWBERRIES, ripePatch(GreenhouseFruits.STRAWBERRY_PLANT.get().defaultBlockState()
                         .setValue(StrawberryPlantBlock.AGE, StrawberryPlantBlock.MAX_AGE), Blocks.GRASS_BLOCK));
                 // A run of three to seven grown hedges, in fruit.
@@ -440,6 +451,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 for (WildflowerKind kind : WildflowerKind.values()) {
                     context.register(wildFlowerPlaced(kind), wildPatch(configured.getOrThrow(wildFlower(kind)), WILDFLOWER_RARITY));
                 }
+                AustralianBugData.placedFeatures(context);
                 context.register(WILD_STRAWBERRIES_PLACED, wildPatch(configured.getOrThrow(WILD_STRAWBERRIES)));
                 context.register(WILD_POND_ALGAE_PLACED, SwanCallDuckData.wildAlgaePlaced(configured.getOrThrow(WILD_POND_ALGAE)));
                 for (HedgeKind kind : HedgeKind.values()) {
@@ -581,6 +593,21 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(COYOTE_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.predator.Predators.COYOTES_SPAWN_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.predator.Predators.COYOTE.get(), 2, 1, 3)));
+                context.register(KANGAROO_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.kangaroo.Kangaroos.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.kangaroo.Kangaroos.ENTITY.get(), 7, 2, 5)));
+                context.register(KOALA_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.koala.Koalas.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.koala.Koalas.ENTITY.get(), 5, 1, 2)));
+                context.register(WOMBAT_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.wombat.Wombats.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.wombat.Wombats.ENTITY.get(), 4, 1, 2)));
+                context.register(PLATYPUS_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.platypus.Platypuses.SPAWNS_IN),
+                        new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.platypus.Platypuses.ENTITY.get(), 4, 1, 2)));
+                context.register(WILD_EUCALYPTUS, new BiomeModifiers.AddFeaturesBiomeModifier(
+                        biomes.getOrThrow(io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.GROW_IN),
+                        HolderSet.direct(placed.getOrThrow(AustralianBugData.WILD_TREES_PLACED)), GenerationStep.Decoration.VEGETAL_DECORATION));
                 context.register(BOBCAT_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.predator.Predators.BOBCATS_SPAWN_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.predator.Predators.BOBCAT.get(), 2, 1, 1)));

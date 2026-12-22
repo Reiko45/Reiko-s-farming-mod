@@ -69,7 +69,8 @@ public final class ModDataGenerators {
                         new LootTableProvider.SubProviderEntry(SquirrelBeaverOtterData.CatchLoot::new, LootContextParamSets.GIFT),
                         new LootTableProvider.SubProviderEntry(ShorelineData.GiftLoot::new, LootContextParamSets.GIFT),
                         new LootTableProvider.SubProviderEntry(MountainDesertData.GiftLoot::new, LootContextParamSets.GIFT),
-                        new LootTableProvider.SubProviderEntry(JungleHunterData.Finds::new, LootContextParamSets.GIFT)), lookup));
+                        new LootTableProvider.SubProviderEntry(JungleHunterData.Finds::new, LootContextParamSets.GIFT),
+                        new LootTableProvider.SubProviderEntry(AustralianBugData.ForageLoot::new, LootContextParamSets.GIFT)), lookup));
         generator.addProvider(event.includeServer(), new ModLootModifierProvider(output, lookup));
         generator.addProvider(event.includeServer(), new ModDataMapProvider(output, lookup));
         generator.addProvider(event.includeServer(), new DrinkColorProvider(output, lookup));

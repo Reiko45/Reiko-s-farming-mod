@@ -100,7 +100,7 @@ public class EnterDenGoal<T extends Animal & DenDweller> extends Goal {
 
     private void walk() {
         if (den != null) {
-            BlockPos at = den.getBlockPos();
+            BlockPos at = den.approach();
             if (!animal.getNavigation().moveTo(animal.getNavigation().createPath(at, 0), speed.getAsDouble())
                     && animal.position().distanceToSqr(den.doorway()) < 6.0) {
                 // A step away with no path to it: straight in.

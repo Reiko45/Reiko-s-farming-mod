@@ -6,6 +6,7 @@ import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.compost.Composting;
+import io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.yak.Yaks;
 import java.util.List;
@@ -83,9 +84,12 @@ public final class Flies {
         return enabled() && getsFlies(animal) && animal.getData(FLIES) != 0L;
     }
 
-    /** Gives {@code animal} flies. Returns false if it can't get them (a zebu shrugs them off) or has them already. */
+    /**
+     * Gives {@code animal} flies. Returns false if it can't get them (a zebu shrugs them off, and Eucalyptus Oil keeps them off) or
+     * has them already.
+     */
     public static boolean infest(Animal animal) {
-        if (!enabled() || !getsFlies(animal) || hasFlies(animal) || Breeds.shrugsOffTicks(animal)) {
+        if (!enabled() || !getsFlies(animal) || hasFlies(animal) || Breeds.shrugsOffTicks(animal) || EucalyptusTrees.isFlyProof(animal)) {
             return false;
         }
         animal.setData(FLIES, Math.max(1L, animal.level().getGameTime()));

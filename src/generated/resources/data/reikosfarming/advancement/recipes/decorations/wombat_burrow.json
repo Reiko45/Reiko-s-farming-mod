@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:wombat_burrow"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wombat_food": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reikosfarming:wombat_food"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wombat_food"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:wombat_burrow"
+    ]
+  }
+}

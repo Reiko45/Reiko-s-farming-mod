@@ -3564,6 +3564,87 @@ public final class Config {
             .comment("The chance a bamboo shoot comes up near a cane when a red panda has eaten its leaves (in a grove, as they do).")
             .defineInRange("redPandaShootChance", 0.35, 0.0, 1.0);
 
+    // --- Australian animals, and the garden's bugs
+
+    public static final ModConfigSpec.IntValue JOEY_POUCH_TIME = BUILDER
+            .comment("How long a newborn joey stays in its mother's pouch before it first climbs out, in ticks (24000 is a day).")
+            .defineInRange("joeyPouchTime", 8000, 200, 240000);
+
+    public static final ModConfigSpec.BooleanValue KANGAROOS_KICK = BUILDER
+            .comment("Whether a kangaroo that's hurt kicks back. Off, and it only bounds away.")
+            .define("kangaroosKick", true);
+
+    public static final ModConfigSpec.DoubleValue KOALA_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a koala finds its way to a grove of eucalyptus trees near a player. 0 and",
+                    "they only live where they're found.")
+            .defineInRange("koalaArrivalChance", 0.1, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue KOALA_SPRIG_CHANCE = BUILDER
+            .comment("The chance a koala drops a Eucalyptus Sprig when it has a meal of leaves up in its tree.")
+            .defineInRange("koalaSprigChance", 0.4, 0.0, 1.0);
+
+    public static final ModConfigSpec.BooleanValue WOMBATS_DIG = BUILDER
+            .comment("Whether wombats dig burrows for themselves. Off, and they only use ones that are there.")
+            .define("wombatsDig", true);
+
+    public static final ModConfigSpec.DoubleValue WOMBAT_CUBE_CHANCE = BUILDER
+            .comment("The chance a wombat that has eaten leaves cubes of dung behind: a good fertilizer.")
+            .defineInRange("wombatCubeChance", 0.8, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue PLATYPUS_EGG_TIME = BUILDER
+            .comment("How long a platypus's eggs lie in the burrow before they hatch, in ticks (24000 is a day).")
+            .defineInRange("platypusEggTime", 6000, 200, 240000);
+
+    public static final ModConfigSpec.BooleanValue PLATYPUS_VENOM = BUILDER
+            .comment("Whether a male platypus that's hurt jabs back with the venomous spurs on its hind legs.")
+            .define("platypusVenom", true);
+
+    public static final ModConfigSpec.IntValue PLATYPUS_FORAGE_TIME = BUILDER
+            .comment("How long, about, between one dive to the bottom and the next for a platypus that's foraging, in ticks.")
+            .defineInRange("platypusForageTime", 1200, 100, 72000);
+
+    public static final ModConfigSpec.BooleanValue GARDEN_BUGS = BUILDER
+            .comment("Whether wild ladybugs, dragonflies, praying mantises and crickets turn up in gardens. How many spots draw one, and",
+                    "how warm it has to be, go by insectSpawnChance and insectMinTemperature.")
+            .define("gardenBugs", true);
+
+    public static final ModConfigSpec.IntValue LADYBUG_LIMIT = BUILDER
+            .comment("How many wild ladybugs there can be round a player.")
+            .defineInRange("ladybugLimit", 6, 0, 64);
+
+    public static final ModConfigSpec.IntValue DRAGONFLY_LIMIT = BUILDER
+            .comment("How many wild dragonflies there can be round a player.")
+            .defineInRange("dragonflyLimit", 5, 0, 64);
+
+    public static final ModConfigSpec.IntValue MANTIS_LIMIT = BUILDER
+            .comment("How many wild praying mantises there can be round a player.")
+            .defineInRange("mantisLimit", 2, 0, 64);
+
+    public static final ModConfigSpec.IntValue CRICKET_LIMIT = BUILDER
+            .comment("How many wild crickets there can be round a player.")
+            .defineInRange("cricketLimit", 5, 0, 64);
+
+    public static final ModConfigSpec.IntValue GARDEN_BUG_RADIUS = BUILDER
+            .comment("How far a ladybug or a praying mantis looks after the crops round it, in blocks.")
+            .defineInRange("gardenBugRadius", 8, 1, 16);
+
+    public static final ModConfigSpec.IntValue GARDEN_BUG_APPETITE = BUILDER
+            .comment("How many crops a ladybug or a praying mantis clears of pests in a day.")
+            .defineInRange("gardenBugAppetite", 4, 0, 64);
+
+    public static final ModConfigSpec.DoubleValue GARDEN_BUG_PEST_CHANCE = BUILDER
+            .comment("The chance each ladybug or praying mantis by a crop has, by day, of eating pests as they arrive, before they settle.")
+            .defineInRange("gardenBugPestChance", 0.4, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue BUG_HOTEL_ARRIVAL_CHANCE = BUILDER
+            .comment("The chance, each minute of the day, that a ladybug or a praying mantis checks in at a Bug Hotel with room.")
+            .defineInRange("bugHotelArrivalChance", 0.3, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue CRICKET_CAGE_RADIUS = BUILDER
+            .comment("How near a monster comes to a Cricket Cage before the cricket goes quiet and the cage gives a redstone signal, in",
+                    "blocks.")
+            .defineInRange("cricketCageRadius", 8, 1, 24);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {

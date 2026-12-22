@@ -160,6 +160,10 @@ public final class CropDiseases {
             // Woodpeckers from a Suet Feeder nearby eat the bugs that come out of the trees.
             return false;
         }
+        if (affliction == Affliction.PESTS && io.github.reiko45.reikosfarming.gardenbug.GardenBugs.eatBugs(level, pos, level.getRandom())) {
+            // Ladybugs and praying mantises in among the crops have them as they land.
+            return false;
+        }
         LevelChunk chunk = level.getChunkAt(pos);
         chunk.getData(ModRegistries.CROP_HEALTH).set(pos, affliction, 0);
         changed(level, chunk);

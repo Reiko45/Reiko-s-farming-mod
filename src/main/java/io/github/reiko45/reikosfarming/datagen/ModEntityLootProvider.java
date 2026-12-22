@@ -292,6 +292,20 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                                     .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
                                     .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
         }
+        // A kangaroo is game: lean meat (cooked, if it died on fire) and leather. Koalas, wombats and platypuses leave nothing.
+        add(io.github.reiko45.reikosfarming.kangaroo.Kangaroos.ENTITY.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.kangaroo.Kangaroos.RAW.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                                .apply(SmeltItemFunction.smelted().when(shouldSmeltLoot()))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F)))))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.LEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
+                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0.0F, 1.0F))))));
+        add(io.github.reiko45.reikosfarming.koala.Koalas.ENTITY.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.wombat.Wombats.ENTITY.get(), LootTable.lootTable());
+        add(io.github.reiko45.reikosfarming.platypus.Platypuses.ENTITY.get(), LootTable.lootTable());
         // Nor do the wild neighbours: squirrels, beavers and otters are there to watch, not to hunt.
         add(io.github.reiko45.reikosfarming.squirrel.Squirrels.ENTITY.get(), LootTable.lootTable());
         // Chipmunks (but for what's in their cheeks), prairie dogs, lizards and garden snakes neither; a porcupine leaves some quills.
@@ -543,7 +557,9 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
                 io.github.reiko45.reikosfarming.jungle.Jungles.MACAW.get(), io.github.reiko45.reikosfarming.jungle.Jungles.SLOTH.get(),
                 io.github.reiko45.reikosfarming.smallhunter.SmallHunters.WEASEL.get(),
                 io.github.reiko45.reikosfarming.smallhunter.SmallHunters.WOLVERINE.get(),
-                io.github.reiko45.reikosfarming.smallhunter.SmallHunters.RED_PANDA.get()));
+                io.github.reiko45.reikosfarming.smallhunter.SmallHunters.RED_PANDA.get(),
+                io.github.reiko45.reikosfarming.kangaroo.Kangaroos.ENTITY.get(), io.github.reiko45.reikosfarming.koala.Koalas.ENTITY.get(),
+                io.github.reiko45.reikosfarming.wombat.Wombats.ENTITY.get(), io.github.reiko45.reikosfarming.platypus.Platypuses.ENTITY.get()));
     }
 
     /** Up to {@code feathers} feathers, and one {@code meat} (cooked, if it died on fire). */

@@ -1,5 +1,6 @@
-// 1.21.1	2026-12-22T04:44:37.617060324	Tags for minecraft:entity_type mod id reikosfarming
+// 1.21.1	2026-12-22T06:01:47.685268468	Tags for minecraft:entity_type mod id reikosfarming
 aa1c0b292000d7bb01411c67574b2c12bd1457ff data/minecraft/tags/entity_type/aquatic.json
+c4b95577985d7a71e3e32c57b2ab2dca52f8c4a2 data/minecraft/tags/entity_type/arthropod.json
 49376fc16e467353c1b18a44a9b1cb877460de39 data/minecraft/tags/entity_type/axolotl_hunt_targets.json
 361922a47613c790d59b342e5c85c934e3d143e9 data/minecraft/tags/entity_type/can_breathe_under_water.json
 2e7cd9d82eecf55d251cc40fb8de0e9fb689c0c6 data/minecraft/tags/entity_type/powder_snow_walkable_mobs.json
@@ -38,13 +39,14 @@ a81bbe2322379b0bd835f95160853c2293cf29fe data/reikosfarming/tags/entity_type/gui
 c10874b74c568bffa202218f510cb08f623f21cd data/reikosfarming/tags/entity_type/hawk_prey.json
 9978f648ac5521a58da4cffd301f4cb3fbf7c4b6 data/reikosfarming/tags/entity_type/hedgehog_threats.json
 d480fd24ace51cf33c1b87f857775e4fdf2a6b0a data/reikosfarming/tags/entity_type/heron_prey.json
-bf72bb0e48d06693eb07e942bccff7e12b502e06 data/reikosfarming/tags/entity_type/hide_animals.json
+3e526f0f979517c89ba07c789a6bb09f1950ca17 data/reikosfarming/tags/entity_type/hide_animals.json
 e8e3ef9cfe0d56866e4df0c5fb41a1a1924e8e7d data/reikosfarming/tags/entity_type/jungle_animal_threats.json
-17e9486de50af9a445749c34a9b98523dd24fdcb data/reikosfarming/tags/entity_type/leaps_fences.json
+3f617bd9a462efabff5addb691de3d314de22976 data/reikosfarming/tags/entity_type/leaps_fences.json
 ce1c692096a5a964ababfc18ef8f2ea7b0cb9f22 data/reikosfarming/tags/entity_type/livestock_predators.json
 e3e0ae82b230681cc1ccdefff2046bdc47da5c31 data/reikosfarming/tags/entity_type/macaw_alarms.json
 bf9b9f5e157157d971e820f238dfd86812d4504c data/reikosfarming/tags/entity_type/makes_manure.json
 55af7d51944ccf07907be02bda977892f1bd21da data/reikosfarming/tags/entity_type/marmot_threats.json
+964b97a20d08e6c50f13b4359a332d56f294bcb6 data/reikosfarming/tags/entity_type/marsupial_threats.json
 fdb91675852f78af12263ddeb3fdca7dcb2496f3 data/reikosfarming/tags/entity_type/meerkat_threats.json
 1eedee736733bd12169469383fe26e1ed9b8a742 data/reikosfarming/tags/entity_type/meerkats_mob.json
 8a70d724fb7ae6a1f09e18268f3cb36ad62ea57f data/reikosfarming/tags/entity_type/milking_machine_milks.json

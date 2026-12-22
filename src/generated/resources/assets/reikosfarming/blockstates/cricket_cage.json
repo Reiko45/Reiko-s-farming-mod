@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "alert=false,hanging=false": {
+      "model": "reikosfarming:block/cricket_cage"
+    },
+    "alert=false,hanging=true": {
+      "model": "reikosfarming:block/cricket_cage_hanging"
+    },
+    "alert=true,hanging=false": {
+      "model": "reikosfarming:block/cricket_cage"
+    },
+    "alert=true,hanging=true": {
+      "model": "reikosfarming:block/cricket_cage_hanging"
+    }
+  }
+}

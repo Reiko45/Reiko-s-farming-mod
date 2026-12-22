@@ -528,6 +528,14 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.seagulls")) + 1, Component.translatable(KEY + "tools.pelicans"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.pelicans")) + 1, Component.translatable(KEY + "tools.puffins"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.puffins")) + 1, Component.translatable(KEY + "tools.flamingos"));
+        // The Australian animals after the birds of the shore: visitors from far off, with the trees koalas live in.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.flamingos")) + 1, Component.translatable(KEY + "tools.kangaroos"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.kangaroos")) + 1, Component.translatable(KEY + "tools.koalas"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.koalas")) + 1, Component.translatable(KEY + "tools.eucalyptus"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.eucalyptus")) + 1, Component.translatable(KEY + "tools.wombats"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.wombats")) + 1, Component.translatable(KEY + "tools.platypuses"));
+        // Ladybugs, dragonflies, mantises and crickets right after the butterflies and fireflies.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.garden_insects")) + 1, Component.translatable(KEY + "tools.garden_bugs"));
         // Warm-water fish and koi ponds right after fish farming: more fish raised from fry.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.koi_ponds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.warm_water_fish"));
