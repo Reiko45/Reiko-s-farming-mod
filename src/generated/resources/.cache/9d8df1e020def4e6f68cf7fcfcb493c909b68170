@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T17:29:23.854274793	Tags for minecraft:block mod id reikosfarming
+// 1.21.1	2026-12-22T18:43:01.901955395	Tags for minecraft:block mod id reikosfarming
 e2000ce82d52f192a36ba586e92797e592f6f2df data/c/tags/block/fence_gates/wooden.json
 c8b63336efbcf747a5bf16e58967b62941d32a9f data/c/tags/block/fences/wooden.json
 d20712dd4a36db29afe9303d537d7430e456f102 data/minecraft/tags/block/bee_growables.json
@@ -158,6 +158,7 @@ e28ed6175dfc518dfdb7ba018deeb1ec56bb39ca data/reikosfarming/tags/block/musk_ox_s
 0b00861f8cfaed114754f2a1384b0ea097425f00 data/reikosfarming/tags/block/oyster_trees.json
 1ee1c988d89c4a676132c874941246be6273084b data/reikosfarming/tags/block/paddy_crops.json
 33742694a14bb2697530757a24d4fd44291813bf data/reikosfarming/tags/block/paddy_soils.json
+4824273d3016e747ec01cee08ec63e76e7835d43 data/reikosfarming/tags/block/parrotfish_bites.json
 a5e04c9cdbf876a0f2f2d71ab1948f55a7e8bd5d data/reikosfarming/tags/block/pasture.json
 f7ab097b45b33cccfe6e92d49d2c44c450f9fbe4 data/reikosfarming/tags/block/peafowl_perches.json
 55e0a705234c1472d35bda08398959ca2aa2324d data/reikosfarming/tags/block/pen_barriers.json
@@ -188,6 +189,8 @@ ed394f086d8dc9b68dd78b3dc0c8015ba855e81e data/reikosfarming/tags/block/salamande
 52413a870520da3227b0d97b44e5455211b16e49 data/reikosfarming/tags/block/sawable_ice.json
 df6f73b65b28dcdbc555c83607963e4c115623ac data/reikosfarming/tags/block/scythe_crops.json
 8abf731dcf35c03204e5b220f3caf94bcca2290a data/reikosfarming/tags/block/scythe_cuts.json
+33989d311cb039fba05887c9685d2c212383b511 data/reikosfarming/tags/block/sea_otters_wrap_in.json
+4c0d52b1123dd3df794bd9fb8c7f501c6ff500f8 data/reikosfarming/tags/block/sea_urchins_graze.json
 da1fc7b0c8e0cb0fdb162c1195e104ec5732ac77 data/reikosfarming/tags/block/seahorse_holds.json
 ee5ac00190e70bc47b2a393250866f9577f1e977 data/reikosfarming/tags/block/shiitake_trees.json
 41de64c18403fc047a374d8696382688ba88ceb3 data/reikosfarming/tags/block/shore_ground.json
