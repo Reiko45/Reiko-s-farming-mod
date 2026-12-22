@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_vultures",
+  "spawners": {
+    "type": "reikosfarming:vulture",
+    "maxCount": 3,
+    "minCount": 2,
+    "weight": 3
+  }
+}

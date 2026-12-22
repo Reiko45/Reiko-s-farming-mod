@@ -210,6 +210,7 @@ public final class ReikosFarmingClient {
         // Whales, sharks, manta rays, seahorses, seagulls, pelicans, puffins and flamingos.
         io.github.reiko45.reikosfarming.client.SeaLifeClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.WetlandCaveClient.register(modEventBus);
+        io.github.reiko45.reikosfarming.client.ShowyCleanupClient.register(modEventBus);
         io.github.reiko45.reikosfarming.client.HighlandSteppeClient.register(modEventBus);
         // Hawks and eagles soaring and stooping, hummingbirds hovering on a blur of wings, and woodpeckers clinging and drumming.
         io.github.reiko45.reikosfarming.client.WildBirdClient.register(modEventBus);

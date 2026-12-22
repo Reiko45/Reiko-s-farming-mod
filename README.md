@@ -352,6 +352,11 @@ src/main/java/io/github/reiko45/reikosfarming/
                               MarshBirdModel.java, WetlandCaveClient.java)
   cave/                       salamanders and olms (on CaveCritter.java, in buckets), blind cave fish, the Salamander Log, and
                               glowworms on cave ceilings (GlowwormBlock.java, GlowwormFeature.java)
+  showybird/                  hornbills, cockatoos, kookaburras, lyrebirds and birds of paradise on a shared base of perching, flitting
+                              and showing off (LandBird.java, HollowBird.java, StageBird.java), the Nest Hollow a hen hornbill walls
+                              herself up in (NestHollowBlockEntity.java), the Bird Stage and the Lyre
+  cleanup/                    vultures and their Carrion Slab, secretary birds and their Thorn Nest, and dung beetles
+                              (DungBeetleEntity.java); client/LandBirdModel.java is the base of all seven birds' models
 
   arctic/                     walruses (WalrusEntity.java), narwhals and belugas on a shared base that breathes at holes in the
                               ice (IceWhale.java), arctic hares (ArcticHareEntity.java), snowy owls (SnowyOwlEntity.java) and
@@ -4839,6 +4844,64 @@ It would much rather be left alone, and it says so.
   - Shears on them give one to three **Glow Silk**: string in any recipe, or a glow ink sac with an ink sac. A Bug Net, shears that
     break them, or Silk Touch takes them whole.
   - A lit patch over a pen catches the flies off farm animals up to 6 blocks under it.
+
+### Hornbills, cockatoos, kookaburras, lyrebirds and birds of paradise
+
+- They live wild in the woods, savannas and jungles (`reikosfarming:spawns_hornbills`, `spawns_cockatoos`, `spawns_kookaburras`,
+  `spawns_lyrebirds`, `spawns_paradise_birds`), fly from perch to perch (`reikosfarming:bird_perches`: leaves, fences, walls, logs)
+  and are as wary as the birds of the shore. One fed by hand trusts people from then on.
+- **Hornbills** (great and rhinoceros in the jungle, yellow-billed on the savanna; fed on `reikosfarming:hornbill_food`: fruit,
+  berries, melon) help themselves to a Fruit Table as well. Once a pair with a Nest Hollow has been fed, the hen walls herself up in
+  it with her egg. Every `hornbillForageTime` (1200 ticks) or so her mate brings her a piece of fruit, off a Fruit Table within 24
+  blocks or out of the woods (loot table `gameplay/hornbill_foraging`), and you can hand her some through the slit. After
+  `hornbillBroodMeals` (6) and `hornbillBroodTime` (6000 ticks) she comes out with a chick, and `gameplay/hornbill_midden` falls out:
+  seeds, berries, cocoa beans and saplings.
+- **Cockatoos** (sulphur-crested and red-tailed black in the woods, galahs and Major Mitchell's where it's dry; fed on
+  `reikosfarming:cockatoo_food`: seeds and nuts) dance to a jukebox, note block, goat horn or Lyre within 12 blocks. With
+  `cockatoosCheerAnimals` on, that lifts the mood of farm animals within 10. In a tree they snip off a stick, sapling or apple every
+  `cockatooTwigTime` (4800 ticks) or so (`gameplay/cockatoo_twigs`); the leaves stay.
+- **Kookaburras** (laughing in the woods, blue-winged where it's hot; fed on `reikosfarming:kookaburra_food`: raw meat and
+  Earthworms) laugh at dawn and dusk. If one laughs at any other time, rain comes within `kookaburraRainWarning` (2400 ticks). They
+  hunt what's in `reikosfarming:kookaburra_prey` (mice, silverfish, endermites), and one within 10 blocks of a crop eats a pest
+  `kookaburraPestChance` (0.35) of the time before it settles. With `kookaburrasStealMeat` on, one that nobody has fed takes meat off
+  a campfire now and then.
+  - **Nest Hollow** (seven logs and a feather): at least 2 blocks over the ground, a pair of one of the three moves in, whichever
+    live in that biome (`nestHollowArrivalChance`, 0.1 a minute by day).
+- **Lyrebirds** (superb in the woods, Albert's in the jungle; fed on `reikosfarming:lyrebird_food`: Earthworms, spider eyes)
+  remember the last six voices they've heard within 12 blocks, animals, bells and anvils, and sing them back; foxes and the like within
+  14 blocks run from the voice of something fierce. `lyrebirdsMimic` turns that off. Raking over the ground they turn up
+  `gameplay/lyrebird_raking` every `lyrebirdRakeTime` (3600 ticks) or so. A cock drops a Lyre Plume after `lyrePlumeChance` (0.15) of
+  his displays.
+  - **Lyre** (two Lyre Plumes, two string and three planks): play it and every angry animal within `lyreCalmRadius` (12) blocks calms
+    down, bees and bulls and wolves. Monsters have no ear for music.
+- **Birds of paradise** (greater, superb and Wilson's; fed on `reikosfarming:paradise_bird_food`: fruit) display for their hens by day.
+  Whoever watches one to the end from within 10 blocks gets Luck for `paradiseLuckTime` (3600 ticks), and a villager who does restocks,
+  once a day. A cock drops a Paradise Plume after `paradisePlumeChance` (0.15) of his displays.
+  - **Bird Stage** (a stick, three leaves and three dirt): with trees within reach, a cock and two hens come to dance on it
+    (`birdStageArrivalChance`, 0.1 a minute by day), in the jungle mostly birds of paradise, elsewhere lyrebirds.
+- Both plumes go on hats, like a peacock's (`reikosfarming:hat_plumes`).
+
+### Vultures, secretary birds and dung beetles
+
+- **Vultures** (turkey vultures nearly everywhere, griffons in the mountains, lappet-faced where it's dry, king vultures in the jungle;
+  `reikosfarming:spawns_vultures`) circle over the place where a player died till their things are picked up, and over farm animals that
+  are sick or wounded, within `vultureWatchRadius` (48) blocks. They eat rotten flesh that has lain about for 5 seconds and raw meat that
+  has lain for a minute (`reikosfarming:carrion`), and leave Bone Meal `vultureBoneChance` (0.6) of the time. With one within 24
+  blocks, farm animals have only `vultureSicknessFactor` (0.5) of their chance to fall sick. Hit one and it throws up on you.
+  - **Carrion Slab** (three stone, two bones and rotten flesh): holds up to four pieces of carrion. Under the open sky, somewhere that
+    isn't cold, vultures come to live by it while there's meat on it (`vultureArrivalChance`, 0.15 a minute by day).
+- **Secretary birds** (`reikosfarming:spawns_secretary_birds`, savannas and sunflower plains) walk about by day and kick what's in
+  `reikosfarming:secretary_bird_prey` to death: rattlesnakes, spiders, mice, silverfish, endermites. Garden snakes are let be. Venom
+  does nothing to them, and a snake from `reikosfarming:snakes` they've killed always leaves its skin. A morning in seven or so
+  (`secretaryQuillChance`, 0.15) a grown one drops a **Secretary Quill**: a feather for a Book and Quill, or for twelve arrows. Fed on
+  `reikosfarming:secretary_bird_food` (raw chicken and rabbit, Earthworms).
+  - **Thorn Nest** (six sticks, two dead bushes, cacti or sweet berries, and grass or wheat): at least 4 blocks over the ground, under
+    the open sky, in `reikosfarming:secretary_birds_nest_in`, a pair moves in (`secretaryBirdArrivalChance`, 0.1 a minute by day) and
+    keeps `secretaryBirdRadius` (24) blocks round it clear.
+- **Dung beetles** (sacred scarabs where it's hot, rainbow scarabs elsewhere, gazelle beetles everywhere) turn up near grazing livestock
+  (`dungBeetleChance`, 0.15 a minute, up to `dungBeetleLimit`, 4). One rolls dung, or a Manure that's lying about, into a ball and
+  pushes it backwards to poor farmland within 12 blocks, which stays rich for `dungBeetleHarvests` (2) harvests. In the rain it can't
+  steer. A Bug Net catches one. `dungBeetles` turns them off.
 
 ### Condors, vicuñas, chinchillas and spectacled bears
 

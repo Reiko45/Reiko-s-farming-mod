@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_hornbills",
+  "spawners": {
+    "type": "reikosfarming:hornbill",
+    "maxCount": 2,
+    "minCount": 2,
+    "weight": 5
+  }
+}

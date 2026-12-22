@@ -2610,6 +2610,123 @@
       "reikosfarming:block/glowworms/dim2"
     ]
   },
+  "entity.hornbill.honk": {
+    "subtitle": "subtitles.reikosfarming.entity.hornbill.honk",
+    "sounds": [
+      "reikosfarming:entity/hornbill/honk1",
+      "reikosfarming:entity/hornbill/honk2",
+      "reikosfarming:entity/hornbill/honk3"
+    ]
+  },
+  "entity.hornbill.whoosh": {
+    "subtitle": "subtitles.reikosfarming.entity.hornbill.whoosh",
+    "sounds": [
+      "reikosfarming:entity/hornbill/whoosh1",
+      "reikosfarming:entity/hornbill/whoosh2",
+      "reikosfarming:entity/hornbill/whoosh3"
+    ]
+  },
+  "entity.cockatoo.screech": {
+    "subtitle": "subtitles.reikosfarming.entity.cockatoo.screech",
+    "sounds": [
+      "reikosfarming:entity/cockatoo/screech1",
+      "reikosfarming:entity/cockatoo/screech2",
+      "reikosfarming:entity/cockatoo/screech3"
+    ]
+  },
+  "entity.cockatoo.chatter": {
+    "subtitle": "subtitles.reikosfarming.entity.cockatoo.chatter",
+    "sounds": [
+      "reikosfarming:entity/cockatoo/chatter1",
+      "reikosfarming:entity/cockatoo/chatter2",
+      "reikosfarming:entity/cockatoo/chatter3"
+    ]
+  },
+  "entity.kookaburra.laugh": {
+    "subtitle": "subtitles.reikosfarming.entity.kookaburra.laugh",
+    "sounds": [
+      "reikosfarming:entity/kookaburra/laugh1",
+      "reikosfarming:entity/kookaburra/laugh2",
+      "reikosfarming:entity/kookaburra/laugh3"
+    ]
+  },
+  "entity.kookaburra.chuckle": {
+    "subtitle": "subtitles.reikosfarming.entity.kookaburra.chuckle",
+    "sounds": [
+      "reikosfarming:entity/kookaburra/chuckle1",
+      "reikosfarming:entity/kookaburra/chuckle2",
+      "reikosfarming:entity/kookaburra/chuckle3"
+    ]
+  },
+  "entity.kookaburra.thwack": {
+    "subtitle": "subtitles.reikosfarming.entity.kookaburra.thwack",
+    "sounds": [
+      "reikosfarming:entity/kookaburra/thwack1",
+      "reikosfarming:entity/kookaburra/thwack2"
+    ]
+  },
+  "entity.lyrebird.song": {
+    "subtitle": "subtitles.reikosfarming.entity.lyrebird.song",
+    "sounds": [
+      "reikosfarming:entity/lyrebird/song1",
+      "reikosfarming:entity/lyrebird/song2",
+      "reikosfarming:entity/lyrebird/song3"
+    ]
+  },
+  "entity.paradise_bird.call": {
+    "subtitle": "subtitles.reikosfarming.entity.paradise_bird.call",
+    "sounds": [
+      "reikosfarming:entity/paradise_bird/call1",
+      "reikosfarming:entity/paradise_bird/call2",
+      "reikosfarming:entity/paradise_bird/call3"
+    ]
+  },
+  "entity.paradise_bird.snap": {
+    "subtitle": "subtitles.reikosfarming.entity.paradise_bird.snap",
+    "sounds": [
+      "reikosfarming:entity/paradise_bird/snap1",
+      "reikosfarming:entity/paradise_bird/snap2"
+    ]
+  },
+  "item.lyre.tune": {
+    "subtitle": "subtitles.reikosfarming.item.lyre.tune",
+    "sounds": [
+      "reikosfarming:item/lyre/tune1",
+      "reikosfarming:item/lyre/tune2",
+      "reikosfarming:item/lyre/tune3"
+    ]
+  },
+  "entity.vulture.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.vulture.hiss",
+    "sounds": [
+      "reikosfarming:entity/vulture/hiss1",
+      "reikosfarming:entity/vulture/hiss2",
+      "reikosfarming:entity/vulture/hiss3"
+    ]
+  },
+  "entity.vulture.retch": {
+    "subtitle": "subtitles.reikosfarming.entity.vulture.retch",
+    "sounds": [
+      "reikosfarming:entity/vulture/retch1",
+      "reikosfarming:entity/vulture/retch2"
+    ]
+  },
+  "entity.secretary_bird.croak": {
+    "subtitle": "subtitles.reikosfarming.entity.secretary_bird.croak",
+    "sounds": [
+      "reikosfarming:entity/secretary_bird/croak1",
+      "reikosfarming:entity/secretary_bird/croak2",
+      "reikosfarming:entity/secretary_bird/croak3"
+    ]
+  },
+  "entity.secretary_bird.stomp": {
+    "subtitle": "subtitles.reikosfarming.entity.secretary_bird.stomp",
+    "sounds": [
+      "reikosfarming:entity/secretary_bird/stomp1",
+      "reikosfarming:entity/secretary_bird/stomp2",
+      "reikosfarming:entity/secretary_bird/stomp3"
+    ]
+  },
   "entity.python.hiss": {
     "subtitle": "subtitles.reikosfarming.entity.python.hiss",
     "sounds": [

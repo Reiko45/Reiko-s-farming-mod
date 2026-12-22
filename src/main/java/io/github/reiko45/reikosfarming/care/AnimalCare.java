@@ -503,7 +503,8 @@ public final class AnimalCare {
                 && animal.getRandom().nextDouble()
                         < Config.ANIMAL_SICKNESS_CHANCE.get() * Breeds.sickness(animal) * RotationalGrazing.sicknessFactor(animal)
                                 * Ticks.sicknessFactor(animal) * Genetics.sicknessFactor(animal)
-                                * io.github.reiko45.reikosfarming.vet.Injuries.sicknessFactor(animal)) {
+                                * io.github.reiko45.reikosfarming.vet.Injuries.sicknessFactor(animal)
+                                * io.github.reiko45.reikosfarming.cleanup.CleanupCrew.sicknessFactor(animal)) {
             setSick(animal, true);
         }
         updateSlowness(animal, state);

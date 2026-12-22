@@ -613,6 +613,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         MountainDesertData.models(this);
         SeaLifeData.models(this);
         WetlandCaveData.models(this);
+        ShowyCleanupData.models(this);
         WildBirdData.models(this);
         JungleHunterData.models(this);
         AustralianBugData.models(this);
