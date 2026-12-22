@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.client;
 
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.predator.BobcatEntity;
+import java.util.Set;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -11,6 +12,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 
 /**
@@ -23,6 +25,8 @@ public class BobcatModel extends HierarchicalModel<BobcatEntity> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("bobcat"), "main");
     /** How big it's drawn. */
     public static final float SCALE = 0.55F;
+    /** A sheet of fur is drawn once and seen from both sides: its front and back drawn in one place would flicker into each other. */
+    private static final Set<Direction> ONE_FACE = Set.of(Direction.NORTH);
 
     private final ModelPart root;
     private final ModelPart body;
@@ -79,13 +83,13 @@ public class BobcatModel extends HierarchicalModel<BobcatEntity> {
                     PartPose.offsetAndRotation(3.2F * out, -4.6F, -1.6F, -0.08F, -0.3F * out, 0.28F * out));
             // The ruff: two sheets of long fur, one behind the other, swept back from the cheek to a point below the jaw.
             head.addOrReplaceChild(side + "ruff", CubeListBuilder.create().mirror(left)
-                            .texOffs(96, 12).addBox(left ? -1.0F : -4.0F, 0.0F, 0.0F, 5.0F, 9.0F, 0.0F),
+                            .texOffs(96, 12).addBox(left ? -1.0F : -4.0F, 0.0F, 0.0F, 5.0F, 9.0F, 0.0F, ONE_FACE),
                     PartPose.offsetAndRotation(4.6F * out, -3.6F, -4.2F, 0.0F, -0.6F * out, -0.12F * out));
             head.addOrReplaceChild(side + "back_ruff", CubeListBuilder.create().mirror(left)
-                            .texOffs(106, 12).addBox(left ? -1.0F : -5.0F, 0.0F, 0.0F, 6.0F, 10.0F, 0.0F),
+                            .texOffs(106, 12).addBox(left ? -1.0F : -5.0F, 0.0F, 0.0F, 6.0F, 10.0F, 0.0F, ONE_FACE),
                     PartPose.offsetAndRotation(4.4F * out, -4.2F, -1.8F, 0.0F, -1.15F * out, -0.1F * out));
             head.addOrReplaceChild(side + "whiskers", CubeListBuilder.create().mirror(left)
-                            .texOffs(60, 23).addBox(left ? 0.0F : -4.0F, -1.0F, 0.0F, 4.0F, 3.0F, 0.0F),
+                            .texOffs(60, 23).addBox(left ? 0.0F : -4.0F, -1.0F, 0.0F, 4.0F, 3.0F, 0.0F, ONE_FACE),
                     PartPose.offsetAndRotation(2.9F * out, 1.2F, -8.2F, 0.0F, -0.45F * out, 0.0F));
             parts.addOrReplaceChild(side + "front_leg", CubeListBuilder.create().mirror(left)
                             .texOffs(72, 29).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 13.0F, 3.0F)
