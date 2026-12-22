@@ -599,6 +599,12 @@ public final class AlmanacBook {
             tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));
             before = animal;
         }
+        // The game fish after the sturgeon, and what to do with a big one.
+        before = "sturgeon";
+        for (String page : List.of("game_fish", "pike", "fishing_records")) {
+            tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + page));
+            before = page;
+        }
         // The kelp coast, and then the coral reef, between those and the tide pools.
         before = "hermit_crabs";
         for (String animal : List.of("sea_otters", "sea_urchins", "sea_lions", "cuttlefish", "sunfish", "clownfish", "lionfish", "parrotfish", "cleaner_shrimp")) {

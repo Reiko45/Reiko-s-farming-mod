@@ -1,0 +1,62 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_yellow_perch",
+          "weight": 28
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_largemouth_bass",
+          "weight": 22
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_carp",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_northern_pike",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_trout",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_catfish",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_walleye",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "minecraft:time_check",
+              "period": 24000,
+              "value": {
+                "max": 23000.0,
+                "min": 13000.0
+              }
+            }
+          ],
+          "name": "reikosfarming:raw_walleye",
+          "weight": 14
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "reikosfarming:gameplay/freshwater_fishing/pond"
+}

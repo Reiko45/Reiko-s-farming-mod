@@ -48,6 +48,8 @@ public final class ModLootModifierProvider extends GlobalLootModifierProvider {
         add("earthworms", new EarthwormsModifier(new LootItemCondition[0]));
         // Calamari from squid and glow squid.
         add("squid_meat", new io.github.reiko45.reikosfarming.deepsea.SquidMeatModifier(RiverDeepData.squid()));
+        // Freshwater fish in fresh water, where there'd have been cod.
+        add("freshwater_catch", new io.github.reiko45.reikosfarming.gamefish.FreshwaterCatchModifier(GameFishData.fishing()));
         add("wild_grapes", new WildGrapesModifier(new LootItemCondition[] {
                 LootTableIdCondition.builder(Blocks.VINE.getLootTable().location()).build()}));
         // Flax and cotton seeds now and then from grass and ferns, like wheat seeds: not when they're cut with shears.

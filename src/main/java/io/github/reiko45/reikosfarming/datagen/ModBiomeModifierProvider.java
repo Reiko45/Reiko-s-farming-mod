@@ -693,6 +693,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 CreepyCrawlyData.spawns(context, biomes);
                 RiverDeepData.spawns(context, biomes);
                 KelpReefData.spawns(context, biomes);
+                GameFishData.spawns(context, biomes);
                 WoodPetData.biomeModifiers(context, biomes);
                 context.register(HAWK_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.raptor.Raptors.HAWKS_SPAWN_IN),

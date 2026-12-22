@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.datagen;
 
 import io.github.reiko45.reikosfarming.fishfarm.FishFarming;
+import io.github.reiko45.reikosfarming.gamefish.GameFish;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
 import java.util.function.BiConsumer;
 import net.minecraft.core.HolderLookup;
@@ -25,10 +26,14 @@ public record ModFishTrapLootProvider(HolderLookup.Provider registries) implemen
         Item crayfish = FishTraps.RAW_CRAYFISH.get();
         Item carp = FishFarming.RAW_CARP.get();
         Item trout = FishFarming.RAW_TROUT.get();
-        output.accept(FishTraps.WaterKind.POND.lootTable(), catches(crayfish, 40, carp, 20, Items.COD, 20, Items.SALMON, 20));
-        output.accept(FishTraps.WaterKind.RIVER.lootTable(), catches(Items.SALMON, 35, crayfish, 30, trout, 20, Items.COD, 15));
+        Item bass = GameFish.RAW_BASS.get();
+        Item pike = GameFish.RAW_PIKE.get();
+        Item perch = GameFish.RAW_PERCH.get();
+        Item walleye = GameFish.RAW_WALLEYE.get();
+        output.accept(FishTraps.WaterKind.POND.lootTable(), catches(crayfish, 40, carp, 20, perch, 20, Items.COD, 10, Items.SALMON, 15, bass, 10));
+        output.accept(FishTraps.WaterKind.RIVER.lootTable(), catches(Items.SALMON, 35, crayfish, 30, trout, 20, perch, 20, Items.COD, 10, walleye, 6, pike, 4));
         output.accept(FishTraps.WaterKind.SWAMP.lootTable(), catches(crayfish, 50, carp, 20, io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.RAW_CATFISH.get(), 15,
-                Items.SALMON, 15, Items.COD, 15));
+                bass, 12, perch, 12, pike, 5, Items.SALMON, 8, Items.COD, 8));
         // Mussels crawl into traps in the open sea, oysters in warm water, and krill drift in by the handful.
         output.accept(FishTraps.WaterKind.OCEAN.lootTable(), catches(Items.COD, 60, Items.SALMON, 25,
                 io.github.reiko45.reikosfarming.shellfish.Shellfish.MUSSEL.get(), 15, Items.PUFFERFISH, 10, Items.TROPICAL_FISH, 5,
