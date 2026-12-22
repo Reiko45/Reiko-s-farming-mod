@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_reef_fish",
+  "spawners": {
+    "type": "reikosfarming:parrotfish",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 4
+  }
+}

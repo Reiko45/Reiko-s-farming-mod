@@ -432,6 +432,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 AustralianBugData.configuredFeatures(context);
                 ArcticReefData.configuredFeatures(context);
                 CreepyCrawlyData.configuredFeatures(context);
+                KelpReefData.configuredFeatures(context);
                 RainforestData.configured(context);
                 NightForestData.configured(context);
                 HighlandSteppeData.configured(context);
@@ -463,6 +464,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 AustralianBugData.placedFeatures(context);
                 ArcticReefData.placedFeatures(context);
                 CreepyCrawlyData.placedFeatures(context);
+                KelpReefData.placedFeatures(context);
                 RainforestData.placed(context, configured);
                 NightForestData.placed(context, configured);
                 HighlandSteppeData.placed(context, configured);
@@ -676,6 +678,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 ArcticReefData.spawns(context, biomes);
                 CreepyCrawlyData.spawns(context, biomes);
                 RiverDeepData.spawns(context, biomes);
+                KelpReefData.spawns(context, biomes);
                 context.register(HAWK_SPAWNS, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(io.github.reiko45.reikosfarming.raptor.Raptors.HAWKS_SPAWN_IN),
                         new MobSpawnSettings.SpawnerData(io.github.reiko45.reikosfarming.raptor.Raptors.HAWK.get(), 2, 1, 2)));
@@ -768,6 +771,7 @@ public final class ModBiomeModifierProvider extends DatapackBuiltinEntriesProvid
                 context.register(Hedgerows.HEDGE_THORNS, new net.minecraft.world.damagesource.DamageType("reikosfarming.hedgeThorns", 0.1F));
                 CreepyCrawlyData.damageTypes(context);
                 RiverDeepData.damageTypes(context);
+                KelpReefData.damageTypes(context);
             });
 
     public ModBiomeModifierProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
