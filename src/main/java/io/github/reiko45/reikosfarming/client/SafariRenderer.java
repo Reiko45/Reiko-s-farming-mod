@@ -5,8 +5,8 @@ import com.mojang.math.Axis;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bigcat.LeopardEntity;
 import io.github.reiko45.reikosfarming.bigcat.LionEntity;
-import io.github.reiko45.reikosfarming.savanna.RhinoEntity;
 import io.github.reiko45.reikosfarming.savanna.SafariAnimal;
+import io.github.reiko45.reikosfarming.savanna.Wallower;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.model.EntityModel;
@@ -16,8 +16,8 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * Draws an elephant, giraffe, zebra, rhino or big cat in its coat ({@code textures/entity/<kind>/<coat>.png}), its young at half
- * its size, and a sleeping cat with its eyes shut ({@code <coat>_asleep.png}).
+ * Draws one of the savanna's animals, or a big cat, in its coat ({@code textures/entity/<kind>/<coat>.png}), its young at half its
+ * size, a sleeping one with its eyes shut ({@code <coat>_asleep.png}), and one fresh from a wallow caked in mud ({@code muddy.png}).
  */
 class SafariRenderer<T extends SafariAnimal, M extends EntityModel<T>> extends MobRenderer<T, M> {
     private static final float BABY_SCALE = 0.5F;
@@ -36,7 +36,7 @@ class SafariRenderer<T extends SafariAnimal, M extends EntityModel<T>> extends M
 
     /** What its coat's picture is called, without {@code .png}. */
     protected String picture(T animal) {
-        String coat = animal instanceof RhinoEntity rhino && rhino.isMuddy() ? "muddy" : animal.getCoat();
+        String coat = animal instanceof Wallower mud && mud.isMuddy() ? "muddy" : animal.getCoat();
         return animal.isAsleep() ? coat + "_asleep" : coat;
     }
 

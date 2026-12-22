@@ -7,7 +7,8 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
 /**
- * A big cat, whichever it is: they're all built of the same parts ({@link BigCatLayers}). It prowls with its shoulders working and
+ * A big cat, whichever it is: they're all built of the same parts ({@link BigCatLayers}), and
+ * so is a hyena. It prowls with its shoulders working and
  * its tail swinging, sinks flat to the ground to stalk, stretches right out in a pounce, and sleeps with its chin on its paws and
  * its tail curled round it. Roaring, it throws up its head and opens its jaws.
  */
@@ -17,27 +18,48 @@ class BigCatModel<T extends BigCatEntity> extends SafariModel<T> {
     static final ModelLayerLocation TIGER = layer("tiger", "main");
     static final ModelLayerLocation LEOPARD = layer("leopard", "main");
     static final ModelLayerLocation COUGAR = layer("cougar", "main");
+    static final ModelLayerLocation HYENA = layer("hyena", "main");
     /** How big each is drawn. */
     static final float LION_SCALE = 0.68F;
     static final float TIGER_SCALE = 0.7F;
     static final float LEOPARD_SCALE = 0.52F;
     static final float COUGAR_SCALE = 0.54F;
+    static final float HYENA_SCALE = 0.55F;
 
-    private final ModelPart head;
-    private final ModelPart neck;
-    private final ModelPart jaw;
-    private final ModelPart rightEar;
-    private final ModelPart leftEar;
-    private final ModelPart tail;
-    private final ModelPart middleTail;
-    private final ModelPart tailTip;
+    protected final ModelPart head;
+    protected final ModelPart neck;
+    protected final ModelPart jaw;
+    protected final ModelPart rightEar;
+    protected final ModelPart leftEar;
+    protected final ModelPart tail;
+    protected final ModelPart middleTail;
+    protected final ModelPart tailTip;
     /** Its legs, shins and paws, in the same order. */
-    private final ModelPart[] legs;
-    private final ModelPart[] shins;
-    private final ModelPart[] paws;
+    protected final ModelPart[] legs;
+    protected final ModelPart[] shins;
+    protected final ModelPart[] paws;
+
+    /** How far down its body, its head, and its front and hind legs go when it lies down: long legs have further to go. */
+    record Rest(float body, float head, float front, float hind) {
+        static final Rest CAT = new Rest(17.0F, 19.5F, 22.0F, 20.0F);
+        static final Rest HYENA = new Rest(16.0F, 18.0F, 19.5F, 15.5F);
+        static final Rest CHEETAH = new Rest(21.0F, 23.5F, 26.0F, 25.0F);
+
+        /** How long its legs are, next to the other cats'. */
+        float size() {
+            return front / CAT.front;
+        }
+    }
+
+    private final Rest rest;
 
     BigCatModel(ModelPart root) {
+        this(root, Rest.CAT);
+    }
+
+    BigCatModel(ModelPart root, Rest rest) {
         super(root);
+        this.rest = rest;
         this.head = root.getChild("head");
         this.neck = body.getChild("neck");
         this.jaw = head.getChild("jaw");
@@ -78,7 +100,7 @@ class BigCatModel<T extends BigCatEntity> extends SafariModel<T> {
         float crouch = Math.max(cat.getCrouch(partialTick), cat.getWarning(partialTick) * 0.35F) * up;
         if (crouch > 0.0F) {
             // Flat to the ground, elbows up past its back, only the tip of its tail giving it away.
-            sink(6.5F * crouch, crouch);
+            sink(6.5F * rest.size() * crouch, crouch);
             head.y += 4.5F * crouch;
             head.z -= 1.5F * crouch;
             tail.xRot += 0.25F * crouch;
@@ -89,15 +111,15 @@ class BigCatModel<T extends BigCatEntity> extends SafariModel<T> {
             // Down on its elbows to drink or eat.
             body.xRot += 0.16F * down;
             body.y += 2.0F * down;
-            head.y += 17.0F * down;
+            head.y += rest.body * down;
             head.z -= 1.0F * down;
             toward(neck, 0.7F, down);
             neck.zScale = 1.0F + 0.35F * down;
             head.xRot = Mth.lerp(down, head.xRot, 0.42F + Mth.sin(age * 0.4F) * 0.06F);
             fold(rightFrontLeg, rightFrontShin, 0.75F * down, true);
             fold(leftFrontLeg, leftFrontShin, 0.75F * down, true);
-            rightFrontLeg.y += 4.6F * down;
-            leftFrontLeg.y += 4.6F * down;
+            rightFrontLeg.y += 4.6F * rest.size() * down;
+            leftFrontLeg.y += 4.6F * rest.size() * down;
             jaw.xRot += Math.max(0.0F, Mth.sin(age * 0.4F)) * 0.25F * down;
         }
         float pounce = cat.getPounce(partialTick) * up;
@@ -127,17 +149,17 @@ class BigCatModel<T extends BigCatEntity> extends SafariModel<T> {
 
         if (lying > 0.0F) {
             float breath = Mth.sin(age * 0.08F);
-            body.y += (17.0F + breath * 0.2F) * lying;
-            head.y += (19.5F + breath * 0.15F) * lying;
+            body.y += (rest.body + breath * 0.2F) * lying;
+            head.y += (rest.head + breath * 0.15F) * lying;
             head.z -= 1.0F * lying;
             head.xRot = 0.08F * lying;
             head.yRot = -0.28F * lying;
             for (ModelPart leg : new ModelPart[] {rightFrontLeg, leftFrontLeg}) {
-                leg.y += 22.0F * lying;
+                leg.y += rest.front * lying;
                 toward(leg, -Mth.HALF_PI, lying);
             }
             for (ModelPart leg : new ModelPart[] {rightHindLeg, leftHindLeg}) {
-                leg.y += 20.0F * lying;
+                leg.y += rest.hind * lying;
                 toward(leg, -1.42F, lying);
             }
             rightHindLeg.x -= 1.2F * lying;

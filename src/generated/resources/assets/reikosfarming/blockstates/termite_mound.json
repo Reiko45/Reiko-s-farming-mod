@@ -1,0 +1,55 @@
+{
+  "variants": {
+    "part=base": [
+      {
+        "model": "reikosfarming:block/termite_mound_base"
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_base",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_base",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_base",
+        "y": 270
+      }
+    ],
+    "part=middle": [
+      {
+        "model": "reikosfarming:block/termite_mound_middle"
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_middle",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_middle",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_middle",
+        "y": 270
+      }
+    ],
+    "part=tip": [
+      {
+        "model": "reikosfarming:block/termite_mound_tip"
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_tip",
+        "y": 90
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_tip",
+        "y": 180
+      },
+      {
+        "model": "reikosfarming:block/termite_mound_tip",
+        "y": 270
+      }
+    ]
+  }
+}

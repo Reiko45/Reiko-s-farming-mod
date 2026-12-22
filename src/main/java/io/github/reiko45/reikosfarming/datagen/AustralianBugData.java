@@ -378,6 +378,18 @@ final class AustralianBugData extends RecipeProvider {
         new Models(provider).generate();
     }
 
+    /** Drawn a bit smaller than a whole block, to fit a slot or a hand. */
+    static void smaller(BlockModelBuilder model, float by) {
+        model.transforms()
+                .transform(ItemDisplayContext.GUI).rotation(30, 225, 0).translation(0, 0.5F, 0).scale(0.625F * by).end()
+                .transform(ItemDisplayContext.GROUND).translation(0, 3, 0).scale(0.25F * by).end()
+                .transform(ItemDisplayContext.FIXED).scale(0.5F * by).end()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 45, 0).translation(0, 2.5F, 0).scale(0.375F * by).end()
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 45, 0).scale(0.4F * by).end()
+                .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND).rotation(0, 225, 0).scale(0.4F * by).end()
+                .end();
+    }
+
     private static final class Models {
         private final net.neoforged.neoforge.client.model.generators.BlockStateProvider provider;
 
@@ -450,18 +462,6 @@ final class AustralianBugData extends RecipeProvider {
                     .rotationY(((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360)
                     .build());
             provider.simpleBlockItem(block, model);
-        }
-
-        /** Drawn a bit smaller than a whole block, to fit a slot or a hand. */
-        private static void smaller(BlockModelBuilder model, float by) {
-            model.transforms()
-                    .transform(ItemDisplayContext.GUI).rotation(30, 225, 0).translation(0, 0.5F, 0).scale(0.625F * by).end()
-                    .transform(ItemDisplayContext.GROUND).translation(0, 3, 0).scale(0.25F * by).end()
-                    .transform(ItemDisplayContext.FIXED).scale(0.5F * by).end()
-                    .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 45, 0).translation(0, 2.5F, 0).scale(0.375F * by).end()
-                    .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 45, 0).scale(0.4F * by).end()
-                    .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND).rotation(0, 225, 0).scale(0.4F * by).end()
-                    .end();
         }
 
         /**

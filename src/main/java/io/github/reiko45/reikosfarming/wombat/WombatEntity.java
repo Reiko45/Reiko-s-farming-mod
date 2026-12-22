@@ -321,7 +321,7 @@ public class WombatEntity extends MarsupialEntity implements DenDweller {
             if (!Dens.canDigAt(level, pos, Wombats.DIGGABLE)) {
                 return false;
             }
-            Direction side = Wombats.mouthSide(level, pos, getDirection().getOpposite());
+            Direction side = Dens.mouthSide(level, pos, getDirection().getOpposite());
             if (side == null) {
                 return false;
             }

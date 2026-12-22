@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#reikosfarming:has_termite_mounds",
+  "features": "reikosfarming:termite_mound",
+  "step": "vegetal_decoration"
+}

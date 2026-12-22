@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T06:01:47.698457316	Recipes
+// 1.21.1	2026-12-22T06:47:00.27595223	Recipes
 0ce86d5aa69df7345f6cb3e05d02be494ea98c15 data/reikosfarming/advancement/recipes/brewing/antivenom.json
 3be8ecd94c0e94e8ac149452f0dd867b67873ec0 data/reikosfarming/advancement/recipes/building_blocks/beaver_dam.json
 f1e0270b52131c83595c100284cc62bfd58871b3 data/reikosfarming/advancement/recipes/building_blocks/black_wool_from_black_bison_wool.json
@@ -421,6 +421,7 @@ af61741c6ca9eb1f893e09c4ecf86a926249d0d9 data/reikosfarming/advancement/recipes/
 c72e3f4a82a72ef5a6e5c8618a1f49f97400c5b1 data/reikosfarming/advancement/recipes/decorations/warped_pantry_shelf.json
 ef68a9a21cd12f6d410433d780e85f9eb0c814eb data/reikosfarming/advancement/recipes/decorations/warped_planter.json
 4ca80fc5838738ea3b2f462391a17f66c4f0a108 data/reikosfarming/advancement/recipes/decorations/warped_window_box.json
+3c13be07e840da42f730633aa5b61d6de0c86fe6 data/reikosfarming/advancement/recipes/decorations/warthog_burrow.json
 d638e8067e5982f582a234f79967c3156d604567 data/reikosfarming/advancement/recipes/decorations/wash_tub.json
 0aa1ecf9047a9b37b9f1ffcbd4827873c8482680 data/reikosfarming/advancement/recipes/decorations/water_tower_stand.json
 70180b68f48b1e7351062aa19a8f28a5f490c87c data/reikosfarming/advancement/recipes/decorations/water_tower_tank.json
@@ -2770,6 +2771,7 @@ d46031da040d2bd947aa897b3b4517db517dbbf8 data/reikosfarming/recipe/venison_steak
 86ce69d8a39bf4fcec484a94c9e1c9f6e6e5beab data/reikosfarming/recipe/warped_pantry_shelf.json
 a82419236b3dc7b0ce9a27531b1a6fe602105ff4 data/reikosfarming/recipe/warped_planter.json
 c5ee12343c83872a6630822cb5dcfcca52e0e2d8 data/reikosfarming/recipe/warped_window_box.json
+a961e62c72f1f4c69fdc25c211e908e46bdd73d3 data/reikosfarming/recipe/warthog_burrow.json
 4fbc9c57b844f2721b1ffadb7fa2898f88134369 data/reikosfarming/recipe/wasabi_paste.json
 53e6e2d1e5a591a079ade22ae0f785db88cde2a9 data/reikosfarming/recipe/wash_tub.json
 efed61a1be8899c0edcdf7f518d72e068a38235d data/reikosfarming/recipe/water_tower_stand.json

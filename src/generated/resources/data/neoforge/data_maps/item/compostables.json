@@ -681,6 +681,9 @@
     "reikosfarming:tea_leaves": {
       "chance": 0.3
     },
+    "reikosfarming:termite_soil": {
+      "chance": 0.65
+    },
     "reikosfarming:thyme": {
       "chance": 0.3
     },

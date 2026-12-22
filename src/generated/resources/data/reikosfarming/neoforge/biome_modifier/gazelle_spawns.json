@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_gazelles",
+  "spawners": {
+    "type": "reikosfarming:gazelle",
+    "maxCount": 7,
+    "minCount": 4,
+    "weight": 8
+  }
+}

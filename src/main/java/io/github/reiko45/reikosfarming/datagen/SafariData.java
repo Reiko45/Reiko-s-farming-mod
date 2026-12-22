@@ -212,13 +212,13 @@ final class SafariData extends RecipeProvider {
         spawns(context, biomes, "cougar_spawns", BigCats.COUGARS_SPAWN_IN, BigCats.COUGAR.get(), 2, 1, 1);
     }
 
-    private static void spawns(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, String name, TagKey<Biome> where,
+    static void spawns(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, String name, TagKey<Biome> where,
             EntityType<?> type, int weight, int fewest, int most) {
         context.register(modifier(name), BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(biomes.getOrThrow(where),
                 new MobSpawnSettings.SpawnerData(type, weight, fewest, most)));
     }
 
-    private static ResourceKey<BiomeModifier> modifier(String name) {
+    static ResourceKey<BiomeModifier> modifier(String name) {
         return ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ReikosFarming.id(name));
     }
 
