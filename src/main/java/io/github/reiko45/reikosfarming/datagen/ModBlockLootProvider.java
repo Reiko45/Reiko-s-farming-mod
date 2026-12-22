@@ -109,6 +109,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
@@ -422,6 +423,37 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.SUET_FEEDER.get());
         // A turtle nest is only dug-over earth with eggs buried in it: break it and they're lost.
         add(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.NEST.get(), noDrop());
+        // Eucalyptus wood drops itself; the leaves a sapling now and then, sticks, and the sprigs koalas eat. Burrows (who's in them gets
+        // out), Bug Hotels and Cricket Cages drop themselves, and Wombat Cubes as many as there are.
+        for (var wood : java.util.List.of(io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.LOG, io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.WOOD,
+                io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.STRIPPED_LOG, io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.STRIPPED_WOOD,
+                io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.PLANKS, io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.STAIRS,
+                io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.FENCE, io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.FENCE_GATE,
+                io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.SAPLING)) {
+            dropSelf(wood.get());
+        }
+        Block eucalyptusSlab = io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.SLAB.get();
+        add(eucalyptusSlab, createSlabItemTable(eucalyptusSlab));
+        dropPottedContents(io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.POTTED_SAPLING.get());
+        Block eucalyptusLeaves = io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.LEAVES.get();
+        add(eucalyptusLeaves, createLeavesDrops(eucalyptusLeaves, io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.SAPLING.get(),
+                0.05F, 0.0625F, 0.083333336F, 0.1F).withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .when(HAS_SHEARS.or(hasSilkTouch()).invert())
+                        .add(applyExplosionCondition(eucalyptusLeaves, LootItem.lootTableItem(io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.SPRIG.get()))
+                                .when(BonusLevelTableCondition.bonusLevelFlatChance(registries.lookupOrThrow(Registries.ENCHANTMENT)
+                                        .getOrThrow(Enchantments.FORTUNE), 0.12F, 0.15F, 0.18F, 0.25F)))));
+        dropSelf(io.github.reiko45.reikosfarming.wombat.Wombats.BURROW.get());
+        dropSelf(io.github.reiko45.reikosfarming.platypus.Platypuses.BURROW.get());
+        dropSelf(io.github.reiko45.reikosfarming.gardenbug.GardenBugs.BUG_HOTEL.get());
+        dropSelf(io.github.reiko45.reikosfarming.gardenbug.GardenBugs.CRICKET_CAGE.get());
+        Block wombatCubes = io.github.reiko45.reikosfarming.wombat.Wombats.CUBES.get();
+        var cubes = LootItem.lootTableItem(wombatCubes);
+        for (int i = 2; i <= io.github.reiko45.reikosfarming.wombat.WombatCubesBlock.MAX_CUBES; i++) {
+            cubes.apply(SetItemCountFunction.setCount(ConstantValue.exactly(i)).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(wombatCubes)
+                    .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(io.github.reiko45.reikosfarming.wombat.WombatCubesBlock.CUBES, i))));
+        }
+        add(wombatCubes, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(applyExplosionDecay(wombatCubes, cubes))));
         // A Bear Den dug up is just earth.
         dropOther(io.github.reiko45.reikosfarming.bear.Bears.DEN.get(), Blocks.DIRT);
         // A Live Trap drops itself with whatever it caught still in it, to carry off and let go far from the farm; its bait

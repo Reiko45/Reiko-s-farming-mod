@@ -371,6 +371,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         // Acorns compost like seeds; a squirrel's buried nuts sprout into their trees.
         SquirrelBeaverOtterData.dataMaps(compostables, builder(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPROUTS_INTO));
         PricklyBurrowerReptileData.dataMaps(compostables);
+        AustralianBugData.dataMaps(compostables, fuels, builder(NeoForgeDataMaps.STRIPPABLES));
         peppersAndFlowers(compostables);
         marketValues();
     }
@@ -481,6 +482,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         item.accept(io.github.reiko45.reikosfarming.softcheese.SoftCheeses.CHEESE_IRON.get(), 40);
         // Hams and sausages from the curing cellar: a whole prosciutto, two days in the making, fetches the most.
         CuringData.marketValues(item);
+        AustralianBugData.marketValues(item);
         // Sheep's milk cheeses: Pecorino Wheels, Fresh Feta and Roquefort.
         ZebuSheepData.marketValues(item);
         // A Bucket of Koi: a common koi; rarer ones fetch more.

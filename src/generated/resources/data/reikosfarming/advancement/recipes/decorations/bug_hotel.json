@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bamboo": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:bamboo"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_ladybug": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reikosfarming:seven_spot_ladybug",
+              "reikosfarming:harlequin_ladybug",
+              "reikosfarming:yellow_ladybug",
+              "reikosfarming:pine_ladybug"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:bug_hotel"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ladybug",
+      "has_bamboo"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:bug_hotel"
+    ]
+  }
+}

@@ -1158,6 +1158,27 @@ Garden insects drawn to flower beds.
   and can be waterlogged. Right-click it with an empty hand to let the fireflies out and get the
   bottle back.
 
+### Ladybugs, dragonflies, praying mantises and crickets
+
+More garden insects, that come and go the way butterflies do (`insectSpawnChance`, `insectMinTemperature`), are caught in the
+same Bug Net, and stay where they're let go. `gardenBugs` turns them off.
+
+- **Ladybugs** (seven-spot, harlequin, yellow and pine) come to crops and flowers by day, up to `ladybugLimit` (6), and
+  **praying mantises** (green, brown, and in the jungle and cherry groves, orchid), up to `mantisLimit` (2), to thick greenery.
+- **Pest control**: each eats the pests off crops within 8 blocks (`gardenBugRadius`), up to 4 a day (`gardenBugAppetite`), and
+  each one near a crop by day has a 40% chance (`gardenBugPestChance`) of eating new pests before they settle.
+- **Bug Hotel** (three wooden slabs over bamboo, wheat and a log, over three planks): up to six ladybugs and mantises move in
+  and stay for good. Ones already about move in by themselves, and each minute of a dry day one may check in
+  (`bugHotelArrivalChance`, 0.3). Right-click it to see who's staying.
+- **Dragonflies** (emperor, scarlet, gold-ringed and emerald) dart over open water by day, up to `dragonflyLimit` (5), stop dead
+  in the air, and sit on reeds and lily pads. They catch the flies off livestock within 14 blocks.
+- **Crickets** (field, house and bush) sing in the grass on warm nights, up to `cricketLimit` (5), faster the warmer it is. When
+  a monster comes within 10 blocks, or someone walks up without crouching, they go quiet.
+- **Cricket Cage** (string over bamboo, a cricket and bamboo, over three bamboo): stands or hangs, and sings at night. With a
+  monster within `cricketCageRadius` (8) blocks it falls silent and gives a full redstone signal.
+- An empty hand held out to a ladybug that's sitting still brings two minutes of Luck. A mantis turns its head to watch you, and
+  rears up with its wings spread if you crowd it without crouching.
+
 ### Flower farming: cut flowers and the Florist's Bench
 
 Six flowers grown on farmland for cutting: **Dahlia** (red), **Marigold** (orange), **Lily** (white),
@@ -4320,6 +4341,68 @@ The cold-blooded help: they want the sun first, and then they go to work.
   leaves a Penguin Guano in it with `penguinGuanoChance` (0.75), up to 4: take it with an empty hand, or with a hopper.
 - **Penguin Guano** works like Quality Fertilizer on a 3×3 of farmland (dispensers and the Rotary Tiller spread it too), and
   composts.
+
+### Kangaroos
+
+Mobs of them, hopping across the savanna and the red desert, with joeys looking out of their mothers' pouches.
+
+- **Greys** live in the savanna and **reds** in the badlands and the desert (`reikosfarming:spawns_kangaroos`,
+  `reikosfarming:red_kangaroos_live_in`), two to five together: a rust-red buck and smoky blue does. One in 60 of either is
+  white.
+- They hop: two blocks at a time at their ease, over four when they bolt, as far as the way ahead is clear. To graze they get
+  down on all fours, propped on the tail. In the heat of the day, and at night, they lie about on their sides, in the shade.
+- **Wary**: the first to see a wolf, a dog, a bear, a coyote, or someone running or walking up on them thumps the ground, and
+  the mob within 20 blocks is off. Crouch, or hold something they eat (`reikosfarming:kangaroo_food`: grass, ferns, wheat,
+  carrots, apples, sweet berries), and they let you come. Each time you feed one there's a 34% chance it trusts people for good.
+- **Boxing**: two bucks square up now and then, up on their toes, and nobody's hurt. A buck you've hurt kicks back
+  (`kangaroosKick`).
+- **Joeys**: feed a buck and a doe. The joey is in the pouch for `joeyPouchTime` (8000 ticks), then climbs out, and hops back
+  in when its mother takes fright, and to sleep, till it's too big. If she dies it tumbles out. A Milk Bottle brings a joey on,
+  and it trusts you for good.
+- An ordinary fence doesn't hold them; a **Game Fence** does. They leave 1 to 3 **Raw Kangaroo**, which cooks to **Kangaroo
+  Steak**, and leather, or a hide for the Tanning Vat.
+
+### Koalas and eucalyptus trees
+
+- **Eucalyptus trees** grow in stands in the savanna (`reikosfarming:grows_eucalyptus`), tall and straight or spreading, or
+  from a sapling, which the leaves drop, and the wandering trader sells for five emeralds. The pale, rosy wood makes planks,
+  stairs, slabs, fences and gates.
+- The leaves also drop **Eucalyptus Sprigs** (12%, more with Fortune). Three press into a bottle of **Eucalyptus Oil** in the
+  Oil Press. Rubbed into the coat of an animal that gets flies, it sends off the ones there and keeps more from settling for a
+  day; and with a water bottle it makes Crop Spray.
+- **Koalas** live up the trees in `reikosfarming:koala_trees` that are rooted in dirt and clear on one side. All day they sleep,
+  hugging the trunk near the top; at night they shift about, bellow, and eat, dropping a sprig 40% of the time
+  (`koalaSprigChance`). Once in a while one climbs down and goes to another tree.
+- **A grove of your own**: each minute there's a 10% chance (`koalaArrivalChance`) that a koala moves in by a player's trees,
+  if three or more eucalyptus stand within 10 blocks of one another. There's one koala to every three trees.
+- They eat sprigs and nothing else: hold one out and a koala within 8 blocks climbs down to you. Two fed ones breed, and the
+  joey rides on its mother's back.
+
+### Wombats
+
+- They live in the savanna and the windswept hills (`reikosfarming:spawns_wombats`), brown, dark, grey or sandy. By day a wombat sleeps in its
+  burrow, up to three to each, and at dusk it comes out to graze. Homeless, it moves into a burrow within 20 blocks or digs one
+  (`wombatsDig`) in earth away from tilled fields. The **Wombat Burrow** can be made too: five dirt round something a wombat eats.
+  Right-click it to see who's in.
+- Frightened, a wombat dives down the nearest burrow. A blow from behind does it only a quarter of the harm.
+- **Wombat Cubes**: a wombat with a burrow leaves one to three, most nights (`wombatCubeChance`, 0.8), within 6 blocks of it, in up to three piles of
+  up to four. Used on a crop or farmland, one works like Growth Fertilizer on a 3x3 of farmland; they compost, too, or can be stacked for show.
+- Carrots, potatoes, beetroots, grass and hanging roots (`reikosfarming:wombat_food`) bring them to you, and breed them. The joey
+  rides in the pouch, as a kangaroo's does.
+
+### Platypuses
+
+- They live along rivers and in swamps (`reikosfarming:spawns_platypuses`), and dig a burrow in the bank within 3 blocks of the
+  water. The **Platypus Burrow** can be made too (three moss carpets over mud, clay and mud) and set by any pond; up to four
+  live in one. They're out from late afternoon to early morning, and all day when it rains.
+- **Foraging**: about once a minute (`platypusForageTime`) one dives to the bottom and noses about in the mud, eyes shut, and
+  turns something up (loot table `reikosfarming:gameplay/platypus_forage`): worms and crayfish, which it eats, or clay, flint,
+  seagrass, nuggets and now and then an emerald, which it lets go for you.
+- **Eggs**: fed on earthworms, crayfish or crickets (`reikosfarming:platypus_food`), a pair lays one or two eggs in the burrow.
+  They hatch after `platypusEggTime` (6000 ticks).
+- **Venom**: hit a male bare-handed and he spurs you: Poison for 5 seconds, Weakness and Slowness for 10 (`platypusVenom`).
+- Near a Grow Light or soul light (`reikosfarming:platypus_glows_by`) its fur glows blue-green, as a real one's does under
+  ultraviolet light.
 
 ### Crossbreeding and hybrid crops
 

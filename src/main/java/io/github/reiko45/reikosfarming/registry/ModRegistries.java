@@ -1292,6 +1292,26 @@ public final class ModRegistries {
                 io.github.reiko45.reikosfarming.raptor.Raptors.SPAWN_EGGS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.owl.BarnOwls.OWL_PELLET) + 1,
                 io.github.reiko45.reikosfarming.raptor.Raptors.ITEMS);
+        // The kangaroo's, koala's, wombat's and platypus's spawn eggs right after the prairie dog's and the rest of the small wild
+        // animals', and the kangaroo's meat, the wombat's and platypus's burrows and the eucalyptus right after the Rock Pile.
+        var australianEggs = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.kangaroo.Kangaroos.SPAWN_EGGS);
+        australianEggs.addAll(io.github.reiko45.reikosfarming.koala.Koalas.SPAWN_EGGS);
+        australianEggs.addAll(io.github.reiko45.reikosfarming.wombat.Wombats.SPAWN_EGGS);
+        australianEggs.addAll(io.github.reiko45.reikosfarming.platypus.Platypuses.SPAWN_EGGS);
+        var reptileEggs = io.github.reiko45.reikosfarming.reptile.Reptiles.SPAWN_EGGS;
+        items.addAll(items.indexOf(reptileEggs.get(reptileEggs.size() - 1)) + 1, australianEggs);
+        var australianGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.kangaroo.Kangaroos.ITEMS);
+        australianGoods.addAll(io.github.reiko45.reikosfarming.wombat.Wombats.ITEMS);
+        australianGoods.addAll(io.github.reiko45.reikosfarming.platypus.Platypuses.ITEMS);
+        australianGoods.addAll(io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.ITEMS);
+        var reptileGoods = io.github.reiko45.reikosfarming.reptile.Reptiles.ITEMS;
+        items.addAll(items.indexOf(reptileGoods.get(reptileGoods.size() - 1)) + 1, australianGoods);
+        // The ladybugs, dragonflies, praying mantises and crickets a Bug Net catches right after the butterflies, fireflies and
+        // Firefly Jar, with the Bug Hotel and Cricket Cage, and their spawn eggs right after the firefly's.
+        var insectItems = io.github.reiko45.reikosfarming.insect.GardenInsects.tabItems();
+        items.addAll(items.indexOf(insectItems.get(insectItems.size() - 1)) + 1, io.github.reiko45.reikosfarming.gardenbug.GardenBugs.tabItems());
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.insect.GardenInsects.FIREFLY_SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.gardenbug.GardenBugs.SPAWN_EGGS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1552,6 +1572,12 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.raptor.Raptors.register(modEventBus);
         io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.register(modEventBus);
         io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.register(modEventBus);
+        io.github.reiko45.reikosfarming.eucalyptus.EucalyptusTrees.register(modEventBus);
+        io.github.reiko45.reikosfarming.kangaroo.Kangaroos.register(modEventBus);
+        io.github.reiko45.reikosfarming.koala.Koalas.register(modEventBus);
+        io.github.reiko45.reikosfarming.wombat.Wombats.register(modEventBus);
+        io.github.reiko45.reikosfarming.platypus.Platypuses.register(modEventBus);
+        io.github.reiko45.reikosfarming.gardenbug.GardenBugs.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

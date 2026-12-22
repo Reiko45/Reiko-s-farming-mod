@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#reikosfarming:grows_eucalyptus",
+  "features": "reikosfarming:wild_eucalyptus",
+  "step": "vegetal_decoration"
+}

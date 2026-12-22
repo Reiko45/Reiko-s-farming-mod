@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_kangaroos",
+  "spawners": {
+    "type": "reikosfarming:kangaroo",
+    "maxCount": 5,
+    "minCount": 2,
+    "weight": 7
+  }
+}

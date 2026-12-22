@@ -1,5 +1,6 @@
-// 1.21.1	2026-12-22T02:59:25.271685652	Tags for minecraft:entity_type mod id reikosfarming
+// 1.21.1	2026-12-22T03:53:03.978116617	Tags for minecraft:entity_type mod id reikosfarming
 795bbff98f9fcc9cdabe717292cd118645fa4e27 data/minecraft/tags/entity_type/aquatic.json
+c4b95577985d7a71e3e32c57b2ab2dca52f8c4a2 data/minecraft/tags/entity_type/arthropod.json
 49376fc16e467353c1b18a44a9b1cb877460de39 data/minecraft/tags/entity_type/axolotl_hunt_targets.json
 7a56b0d441dfdda2e3f12fd01a06ad12e9a55ab0 data/minecraft/tags/entity_type/can_breathe_under_water.json
 2e7cd9d82eecf55d251cc40fb8de0e9fb689c0c6 data/minecraft/tags/entity_type/powder_snow_walkable_mobs.json
@@ -34,10 +35,11 @@ b09c243eed8fcb90a5d757152ce5e8bc23d04e92 data/reikosfarming/tags/entity_type/gui
 c10874b74c568bffa202218f510cb08f623f21cd data/reikosfarming/tags/entity_type/hawk_prey.json
 10c82706db9b1e0d19e5bffea0bb4f3755d590de data/reikosfarming/tags/entity_type/hedgehog_threats.json
 d480fd24ace51cf33c1b87f857775e4fdf2a6b0a data/reikosfarming/tags/entity_type/heron_prey.json
-53865a00d68606d804df047bba692ff3b4bd0fcd data/reikosfarming/tags/entity_type/hide_animals.json
-17e9486de50af9a445749c34a9b98523dd24fdcb data/reikosfarming/tags/entity_type/leaps_fences.json
+05d50e0a85e601fb734fedda0263993e2d026343 data/reikosfarming/tags/entity_type/hide_animals.json
+3f617bd9a462efabff5addb691de3d314de22976 data/reikosfarming/tags/entity_type/leaps_fences.json
 7d8a0358ac4f108352b0442006779dc20b41a8d6 data/reikosfarming/tags/entity_type/livestock_predators.json
 a70ff6aed71460d3d1e2c5b0783e37d83d4412ce data/reikosfarming/tags/entity_type/makes_manure.json
+964b97a20d08e6c50f13b4359a332d56f294bcb6 data/reikosfarming/tags/entity_type/marsupial_threats.json
 8a70d724fb7ae6a1f09e18268f3cb36ad62ea57f data/reikosfarming/tags/entity_type/milking_machine_milks.json
 4fa6d7c5d74232c06964e983f00cb556e3b51cb6 data/reikosfarming/tags/entity_type/mill_walkers.json
 34b94d200514fcffa39bfd1a843d8bb205cc3b09 data/reikosfarming/tags/entity_type/musk_ox_predators.json

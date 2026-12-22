@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "reikosfarming:block/eucalyptus_log",
+    "side": "reikosfarming:block/eucalyptus_log"
+  }
+}

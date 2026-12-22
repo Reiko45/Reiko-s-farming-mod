@@ -155,6 +155,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         PricklyBurrowerReptileData.blocks(this::tag);
         ShorelineData.blocks(this::tag);
         WildBirdData.blocks(this::tag);
+        AustralianBugData.blocks(this::tag);
         AugerConveyorData.blocks(this::tag);
         BaleWrappingData.blocks(this::tag);
         VetData.blocks(this::tag);
