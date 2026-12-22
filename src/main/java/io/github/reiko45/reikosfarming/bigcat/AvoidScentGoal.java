@@ -35,7 +35,8 @@ public class AvoidScentGoal extends Goal {
     @Override
     public boolean canUse() {
         // No way anywhere can be planned in mid-air, and a rabbit's there half the time: it waits till it has landed.
-        if (--nextSniff > 0 || !mob.onGround() && !mob.isInWater() || !(mob.level() instanceof ServerLevel level) || mob.isLeashed() || mob.isPassenger() || BigCats.isSomebodys(mob)) {
+        if (--nextSniff > 0 || !mob.onGround() && !mob.isInWater() || !(mob.level() instanceof ServerLevel level) || mob.isLeashed()
+                || mob.isPassenger() || BigCats.isSomebodys(mob)) {
             return false;
         }
         nextSniff = reducedTickDelay(SNIFF_INTERVAL + mob.getRandom().nextInt(10));
