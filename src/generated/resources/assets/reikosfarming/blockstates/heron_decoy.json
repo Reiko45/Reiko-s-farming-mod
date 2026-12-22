@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/heron_decoy",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/heron_decoy"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/heron_decoy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/heron_decoy",
+      "y": 270
+    }
+  }
+}

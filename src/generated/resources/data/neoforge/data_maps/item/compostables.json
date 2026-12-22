@@ -471,6 +471,9 @@
     "reikosfarming:peanut": {
       "chance": 0.65
     },
+    "reikosfarming:penguin_guano": {
+      "chance": 0.85
+    },
     "reikosfarming:pepper_cutting": {
       "chance": 0.3
     },
@@ -620,6 +623,9 @@
     },
     "reikosfarming:striped_gourd": {
       "chance": 0.65
+    },
+    "reikosfarming:suet_cake": {
+      "chance": 0.3
     },
     "reikosfarming:sugar_beet": {
       "chance": 0.65

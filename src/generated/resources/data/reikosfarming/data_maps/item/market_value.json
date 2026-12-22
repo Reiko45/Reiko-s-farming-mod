@@ -207,6 +207,9 @@
     "reikosfarming:denim": {
       "price": 30
     },
+    "reikosfarming:eagle_feather": {
+      "price": 12
+    },
     "reikosfarming:emu_egg": {
       "price": 30
     },
@@ -237,6 +240,9 @@
     "reikosfarming:ground_turmeric": {
       "price": 6
     },
+    "reikosfarming:hawk_feather": {
+      "price": 6
+    },
     "reikosfarming:jeans": {
       "price": 120
     },
@@ -251,6 +257,9 @@
     },
     "reikosfarming:mussel": {
       "price": 4
+    },
+    "reikosfarming:nectar": {
+      "price": 3
     },
     "reikosfarming:ostrich_egg": {
       "price": 40
@@ -272,6 +281,9 @@
     },
     "reikosfarming:pecorino_wheel": {
       "price": 150
+    },
+    "reikosfarming:penguin_guano": {
+      "price": 4
     },
     "reikosfarming:pepperoni": {
       "price": 45
@@ -320,6 +332,9 @@
     },
     "reikosfarming:silk_thread": {
       "price": 15
+    },
+    "reikosfarming:suet_cake": {
+      "price": 4
     },
     "reikosfarming:sugar_beet": {
       "price": 3

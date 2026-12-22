@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T02:10:40.229222444	Tags for minecraft:entity_type mod id reikosfarming
+// 1.21.1	2026-12-22T02:54:15.507952731	Tags for minecraft:entity_type mod id reikosfarming
 795bbff98f9fcc9cdabe717292cd118645fa4e27 data/minecraft/tags/entity_type/aquatic.json
 49376fc16e467353c1b18a44a9b1cb877460de39 data/minecraft/tags/entity_type/axolotl_hunt_targets.json
 7a56b0d441dfdda2e3f12fd01a06ad12e9a55ab0 data/minecraft/tags/entity_type/can_breathe_under_water.json
@@ -14,6 +14,7 @@ c8389f3257cf4e597e5207c1555f3c7445ed5347 data/reikosfarming/tags/entity_type/bee
 3592ed46bb948999f245a14c85da4dcf168a259e data/reikosfarming/tags/entity_type/capybara_riders.json
 6c3b00d07dcde65137255be3780fc2a9e29fcdf6 data/reikosfarming/tags/entity_type/cared_for.json
 9337f8e4f686b1ee48fd20c01f92069b9da97964 data/reikosfarming/tags/entity_type/corgi_herds.json
+0aefe64be986f8f9da8af0e6a7dfc943cce977e0 data/reikosfarming/tags/entity_type/eagle_prey.json
 8a0272bb67667bb03338119eb4ca1b1808a1f765 data/reikosfarming/tags/entity_type/eats_animal_feed.json
 fe20612217fc7eafc0796722cbad7982603d972d data/reikosfarming/tags/entity_type/farm_dog_chases.json
 664e26fcf626a5cac0cf56c1242cab64da483150 data/reikosfarming/tags/entity_type/farm_dog_herds.json
@@ -29,7 +30,9 @@ fcfa7d1bc68a86da7ccb6741b68e3ade004745c3 data/reikosfarming/tags/entity_type/goo
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/reikosfarming/tags/entity_type/guinea_fowl_ignore.json
 b09c243eed8fcb90a5d757152ce5e8bc23d04e92 data/reikosfarming/tags/entity_type/guinea_fowl_intruders.json
 6e96a4a3ce4ac5b760128d8e0c6815b320d83f81 data/reikosfarming/tags/entity_type/harness_animals.json
+c10874b74c568bffa202218f510cb08f623f21cd data/reikosfarming/tags/entity_type/hawk_prey.json
 10c82706db9b1e0d19e5bffea0bb4f3755d590de data/reikosfarming/tags/entity_type/hedgehog_threats.json
+d480fd24ace51cf33c1b87f857775e4fdf2a6b0a data/reikosfarming/tags/entity_type/heron_prey.json
 53865a00d68606d804df047bba692ff3b4bd0fcd data/reikosfarming/tags/entity_type/hide_animals.json
 17e9486de50af9a445749c34a9b98523dd24fdcb data/reikosfarming/tags/entity_type/leaps_fences.json
 7d8a0358ac4f108352b0442006779dc20b41a8d6 data/reikosfarming/tags/entity_type/livestock_predators.json
@@ -53,7 +56,9 @@ fc69e569fc12703ba9acde6302bdbf3473991877 data/reikosfarming/tags/entity_type/pre
 d18033cd2322697564e690f520a8728844bc58cf data/reikosfarming/tags/entity_type/salt_lick_visitors.json
 8ba20fb6b62c50df7ebebb94560d87e3c29d8d97 data/reikosfarming/tags/entity_type/shearing_station_shears.json
 6e96a4a3ce4ac5b760128d8e0c6815b320d83f81 data/reikosfarming/tags/entity_type/shoeable.json
-29abf1ff02da9ff61afce702c647d600c7618a94 data/reikosfarming/tags/entity_type/songbird_predators.json
+67582afba54a4f63fd68a1816c156085c7997d48 data/reikosfarming/tags/entity_type/shore_animal_prey.json
+6ba53eb87f534ac1764e4fbc72c5d08be47114b6 data/reikosfarming/tags/entity_type/shore_animal_threats.json
+75a723f524d7016aa319237d0a171b1b080029ff data/reikosfarming/tags/entity_type/songbird_predators.json
 579287c155a50de77da0a8fc180160c47b6abed7 data/reikosfarming/tags/entity_type/squirrel_threats.json
 6e96a4a3ce4ac5b760128d8e0c6815b320d83f81 data/reikosfarming/tags/entity_type/stabled.json
 6fd0d49783f4b5ea2362c1ab12f404e430115e8e data/reikosfarming/tags/entity_type/sty_pigs.json

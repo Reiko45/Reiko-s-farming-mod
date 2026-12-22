@@ -110,6 +110,16 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA);
         // Pond turtles live along rivers and in swamps, where there are logs to bask on.
         tag(io.github.reiko45.reikosfarming.pondturtle.PondTurtles.SPAWNS_IN).add(Biomes.RIVER, Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
+        // Red-tailed hawks soar over open country; bald eagles fish along rivers and golden eagles hunt the mountains.
+        // Hummingbirds live where it's full of flowers and in the jungle, and woodpeckers in the woods.
+        tag(io.github.reiko45.reikosfarming.raptor.Raptors.HAWKS_SPAWN_IN).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW,
+                Biomes.SAVANNA, Biomes.WINDSWEPT_HILLS, Biomes.BADLANDS);
+        tag(io.github.reiko45.reikosfarming.raptor.Raptors.EAGLES_SPAWN_IN).add(Biomes.RIVER, Biomes.WINDSWEPT_HILLS,
+                Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.MEADOW, Biomes.GROVE);
+        tag(io.github.reiko45.reikosfarming.hummingbird.Hummingbirds.SPAWNS_IN).addTag(BiomeTags.IS_JUNGLE).add(Biomes.FLOWER_FOREST,
+                Biomes.MEADOW, Biomes.CHERRY_GROVE, Biomes.SUNFLOWER_PLAINS);
+        tag(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.SPAWNS_IN).add(Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.BIRCH_FOREST,
+                Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.SWAMP);
         // Raccoons live in the woods and by the water, skunks on the plains and woodland edges, and opossums in the woods,
         // swamps and plains.
         tag(io.github.reiko45.reikosfarming.critter.NightCritters.RACCOONS_SPAWN_IN).add(Biomes.FOREST, Biomes.FLOWER_FOREST,
@@ -137,6 +147,7 @@ public final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.SNOWY_TAIGA, Biomes.GROVE);
         tag(io.github.reiko45.reikosfarming.beaver.Beavers.SPAWNS_IN).add(Biomes.RIVER, Biomes.SWAMP);
         tag(io.github.reiko45.reikosfarming.otter.Otters.SPAWNS_IN).add(Biomes.RIVER, Biomes.SWAMP);
+        ShorelineData.biomes(this::tag);
         // Ponies run wild in meadows and on the windswept hills; mule deer on the dry plateaus and in the wooded badlands, and
         // pronghorn on the open savanna.
         tag(io.github.reiko45.reikosfarming.pony.Ponies.SPAWNS_IN).add(Biomes.MEADOW, Biomes.WINDSWEPT_HILLS,

@@ -1,0 +1,60 @@
+{
+  "values": [
+    "minecraft:pumpkin_stem",
+    "minecraft:melon_stem",
+    "reikosfarming:soybean_crop",
+    "reikosfarming:chickpea_crop",
+    "reikosfarming:jalapeno_crop",
+    "reikosfarming:chili_pepper_crop",
+    "reikosfarming:habanero_crop",
+    "reikosfarming:ghost_pepper_crop",
+    {
+      "id": "pamhc2crops:pambeancrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambellpeppercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcantaloupecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamchickpeacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamchilipeppercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcucumbercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamokracrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pampeascrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamsoybeancrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamsweetpotatocrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamwintersquashcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamzucchinicrop",
+      "required": false
+    }
+  ]
+}

@@ -236,6 +236,17 @@ src/main/java/io/github/reiko45/reikosfarming/
   songbird/                   robins, cardinals and blue jays that come to a Bird Feeder, eat the bugs off crops by day,
                               sing to the farm animals and raise the alarm (SongbirdEntity.java, BirdFeederBlockEntity.java;
                               client/SongbirdModel.java, SongbirdRenderer.java)
+  wildbird/                   what the wild birds below share: flying, perching, calling and going hungry (WildBird.java), and
+                              the feeders they live at (FeederBird.java, FeederBlockEntity.java; client/WildBirdClient.java)
+  raptor/                     red-tailed hawks, bald and golden eagles that circle over the fields and stoop on mice and moles
+                              (RaptorEntity.java), and the Nesting Platform they build on and raise chicks in
+                              (NestingPlatformBlockEntity.java; client/RaptorModel.java, RaptorRenderer.java)
+  hummingbird/                four kinds of hummingbird that hover at flowers, pollinate trumpet-shaped blossoms and squabble
+                              over the Nectar Feeder (HummingbirdEntity.java, NectarFeederBlockEntity.java;
+                              client/HummingbirdModel.java, HummingbirdRenderer.java)
+  woodpecker/                 downy, red-headed and pileated woodpeckers that cling to trunks, drum, and eat the bugs off crops
+                              and fruit trees (WoodpeckerEntity.java), and the Suet Feeder (SuetFeederBlockEntity.java;
+                              client/WoodpeckerModel.java, WoodpeckerRenderer.java)
   pondturtle/                 painted turtles, sliders and snappers that bask on logs, stack up, nest on the bank and shed
                               scutes (PondTurtleEntity.java), the Basking Log and their nests (PondTurtleNestBlock.java;
                               client/PondTurtleModel.java, PondTurtleRenderer.java)
@@ -260,6 +271,13 @@ src/main/java/io/github/reiko45/reikosfarming/
                               Gnawed Stumps (client/BeaverModel.java, BeaverRenderer.java)
   otter/                      river otters that fish, dive and play (OtterEntity.java), and the Otter Holt larder
                               (OtterHoltBlockEntity.java; client/OtterModel.java, OtterRenderer.java)
+  shore/                      the water's edge: ShoreAnimal.java (swimming, breath, fish; seals and penguins share it) and Shores.java
+  heron/                      herons that wade, spear fish, fly off and visit fish ponds (HeronEntity.java), and the Heron Decoy
+  kingfisher/                 kingfishers that dive from a Kingfisher Perch (KingfisherEntity.java) and hurry a bobber's bites
+                              (mixin/FishingHookMixin.java)
+  seal/                       seals that bask, clap and bring gifts (SealEntity.java), and the floating Seal Raft
+  penguin/                    penguins that march, toboggan, huddle and mind eggs (PenguinEntity.java), the Penguin Nest Box
+                              and Penguin Guano (client/ShorelineClient.java has the models and renderers of all four)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -3841,6 +3859,76 @@ Robins, cardinals and blue jays at a feeder in the yard, eating the bugs off the
   feeder the birds ate at today are a little happier (mood +5, "cheered by birdsong").
 - Songbirds drop a feather now and then. Bird Seed composts (30%) and sells at a Market Stall.
 
+### Hawks, eagles and the Nesting Platform
+
+A hawk circling over the wheat on still wings, then folding them and dropping on a mouse.
+
+- **Nesting Platform** (`S S` / `PPP` / ` L `: sticks, planks and a log): a deck for the top of a tall
+  post under the open sky. **4 blocks** above the ground round it, it suits a **red-tailed hawk**; **8
+  blocks** up, an eagle: a **bald eagle** with water within 24 blocks, a **golden eagle** in the mountains.
+  Right-click it empty-handed to see who would come or who lives there, what they've caught and how the
+  nest and chicks are doing, and to take what's lying in it.
+- **Moving in**: each minute of the day there's a 10% chance (`raptorArrivalChance`) that a wild one flies
+  in to a platform near a player, and later its mate. Hawks and eagles also live wild
+  (`reikosfarming:spawns_hawks`, `spawns_eagles`), and one with no home looks for a platform. A pair keeps
+  others off for 32 blocks round.
+- **The hunt**: by day a hungry one gets up over a mouse or a mole (`reikosfarming:hawk_prey`,
+  `eagle_prey`) within **32 blocks** of its nest (`raptorRadius`) and stoops on it. A mole tunnelling under
+  the turf is pulled out 35% of the time (`raptorMoleChance`). By day no new mouse moves in at a store that
+  stands in the open within `raptorRadius` of a lived-in platform; barn owls and cats still see to the
+  night and to the barn.
+- **Fishing**: a bald eagle snatches wild fish out of the water, and with no chicks to feed it leaves one on
+  the nest for you 40% of the time (`eagleShareChance`). It leaves ponds with a Fish Feeder alone unless
+  `eaglesRaidFishPonds` is on.
+- **The nest**: they carry nine sticks home, or you add some by right-clicking with them. A pair with a
+  finished nest lays (hawks two or three eggs, eagles one or two), the eggs hatch the next day, every catch
+  goes to the chicks, and after four meals each they fledge: brown young birds that go off to find a
+  platform of their own. The parents dive at anyone who comes within 5 blocks of eggs or chicks; a hat
+  takes the blow (`raptorsDefendNest`).
+- **Hawk and Eagle Feathers** moult into the nest now and then. One makes **eight arrows** where a chicken's
+  makes four, and goes on a hat as a plume.
+
+### Hummingbirds and the Nectar Feeder
+
+A whirr of wings, a flash of ruby, and a long bill in every pumpkin blossom.
+
+- **Nectar Feeder** (` S ` / ` G ` / `IRI`: string, a glass bottle, iron nuggets and red dye): hang it under a
+  branch or a beam or set it on a post, and fill it with up to four bottles of **Nectar** (a water bucket,
+  two sugar and four glass bottles make four). The nectar shows in the glass; hoppers fill it too. Empty-handed,
+  right-click it to see how full it is, who comes and how many blossoms they've set.
+- **Visitors**: each minute of the day there's a 20% chance (`hummingbirdArrivalChance`) that a wild one finds
+  a feeder with nectar near a player, twice that with flowers within 8 blocks. **Ruby-throated**, **rufous**
+  and **Anna's** hummingbirds live in most places (only Anna's where it's cold enough to snow) and
+  **violet sabrewings** in the jungle. A feeder holds four, and a male chases others off it. Left empty for
+  half a day, it loses its birds.
+- **Pollination**: they hover from flower to flower within **12 blocks** (`hummingbirdRadius`) and pollinate
+  the plants there as bees do, glass roof or not. Crops with blossoms too deep for a bee
+  (`reikosfarming:hummingbird_blossoms`: pumpkins, melons, peppers, beans, HarvestCraft's cucumbers, squashes
+  and more) grow an extra stage 35% of the time a bird visits them (`hummingbirdBlossomChance`), and have the
+  same chance of help each time they'd grow. `hummingbirdPollination` turns it off.
+- Hold a flower or Nectar (`reikosfarming:hummingbird_lures`) and one may come to look at you. A male's throat
+  is dark until he turns to face you and it flashes. At night they sleep on a twig in torpor, too deep to
+  wake. Drinking Nectar gives ten seconds of Speed.
+
+### Woodpeckers and the Suet Feeder
+
+A drum roll across the farm at sunrise, and a red crest hitching up the old oak.
+
+- **Suet Feeder** (`NBN` / `NPN`: iron nuggets, iron bars and a plank): hang it on a log, a post or a wall and
+  fill it with up to four **Suet Cakes** (raw beef, mutton, pork, butter or peanut butter with two Bird Seed
+  makes two; `reikosfarming:suet_fat`). Hoppers fill it too. Empty-handed, right-click it to see how full it
+  is, who comes and how many bugs they've eaten.
+- **Visitors**: each minute of the day there's a 20% chance (`woodpeckerArrivalChance`) that a wild one finds a
+  stocked feeder near a player with trees within 12 blocks: a little **downy**, a **red-headed**, or in the
+  big old woods a crow-sized **pileated**. A feeder holds three, and loses them after half a day empty.
+- **On the trees**: they fly from trunk to trunk within **16 blocks** (`woodpeckerRadius`), cling to the bark
+  propped on their tails, hitch up it and tap for grubs, now and then knocking some Mulch loose (15%,
+  `woodpeckerChipChance`). They drum most of all in the morning, and at night sleep clinging to a trunk.
+- **Pest control**: by day they fly down on crops with pests on them and eat the bugs off, and pests that would
+  settle on a crop in reach of a lived-in feeder are eaten first 25% of the time (`woodpeckerPestChance`).
+  Fruit trees and berry bushes there (`reikosfarming:woodpecker_orchard`), rid of borers, have a 15% better
+  chance to grow (`woodpeckerOrchardChance`).
+
 ### Pond turtles and the Basking Log
 
 Turtles hauled out in a row on a log in the sun, plopping into the water as you come near.
@@ -4063,6 +4151,70 @@ Sleek, playful fishers of the rivers and lakes.
   again, juggles a pebble in its paws, or romps and tumbles with another otter.
 - They breed on raw fish and crayfish (`reikosfarming:otter_food`), and a pup takes after its parents and
   lives in their holt if there's room. Otters drop nothing.
+
+### Herons and the Heron Decoy
+
+- Herons live wild along rivers and in swamps (`reikosfarming:spawns_herons`): great blue herons, grey herons
+  and white great egrets, more of those where it's warm.
+- **They fish.** A hungry heron wades into water one block deep (or stands on the edge of it), keeps quite
+  still, and spears whatever comes within reach of its bill (`reikosfarming:heron_prey`: the wild fish, and mice on
+  land), then tips its head back and swallows it. With nothing about for half a minute it makes do with a minnow.
+- **Fish ponds.** With `heronRaidFishPonds` on, a heron also takes fish from a Fish Feeder's pond, one a meal
+  (every five minutes at most), never leaving fewer than 4 grown fish of a kind, and never fry, koi or a fish with a name.
+  Now and then by day one flies in to a well-stocked pond near a player (`heronVisitChance`, 0.05 a minute)
+  and goes on its way again later.
+- **Heron Decoy** (two planks, two sticks and two feathers): no heron lands or fishes within
+  `heronDecoyRadius` (12) blocks of one. It stands on the bank or in the shallows.
+- **They're wary.** A heron croaks and flies off, to other water if it can, when a player comes within
+  `heronFlushRadius` (8) blocks, unless they're crouching or holding raw fish; and from a wolf, bear, fox, dog or
+  alligator (`reikosfarming:shore_animal_threats`). One fed raw fish by hand trusts people from then on.
+- At night it roosts on one leg. Herons breed on raw fish (`reikosfarming:shore_animal_food`); the grey chicks can't
+  fly. Herons drop nothing but the fish they're carrying.
+
+### Kingfishers and the Kingfisher Perch
+
+- Kingfishers live wild along rivers and in swamps (`reikosfarming:spawns_kingfishers`): belted ones, slate
+  blue with a crest (the hen has a rusty band), and common ones, bright blue and orange.
+- **Kingfisher Perch** (three sticks, two logs and a moss carpet): set it with at least 6 blocks of open water within
+  4 blocks. A homeless kingfisher within 24 blocks moves in, or a wild one flies in by day
+  (`kingfisherArrivalChance`, 0.2 a minute), up to two to a perch, one on the post and one on the branch. Right-click it to
+  see who lives there.
+- **They dive.** By day a kingfisher watches the water from its perch and every half a minute or so dives into it.
+  `kingfisherCatchChance` (0.5) of the time it comes up with a minnow, beats it on the perch and swallows it. It never
+  takes a real fish. At night it sleeps on the perch.
+- **They show you the fish.** Within 8 blocks of a perch with a kingfisher, the wait for a fish to come to a bobber runs
+  `kingfisherFishingBonus` (0.25) faster, as much as rain speeds it.
+
+### Seals and the Seal Raft
+
+- Seals live wild on beaches, stony shores and the frozen ocean (`reikosfarming:spawns_seals`): harbor seals, grey seals, and
+  in the cold harp seals, with their white pups.
+- **At sea** a seal swims in three dimensions, comes up for air, and when it's hungry chases down wild fish
+  (`reikosfarming:shore_animal_prey`; never in a Fish Feeder's pond, and never one with a name). Under the ice and short of
+  breath, it scrapes a breathing hole up through it (`sealBreathingHoles`, and the `mobGriefing` game rule).
+- **Ashore** it humps along slowly and basks for a minute or three, on a raft or on sand, gravel, stone, snow or ice
+  by the water (`reikosfarming:shore_ground`). Wolves, bears, foxes, dogs and alligators send it into the water.
+- **Gifts.** Feed one a raw fish and it claps, and `sealGiftChance` (0.6) of the time dives and brings you something off
+  the bottom (loot table `reikosfarming:gameplay/seal_gift`: kelp, shellfish, shells, prismarine, now and then a pearl or a
+  nautilus shell), once every five minutes at most. They breed on raw fish.
+- **Seal Raft** (three wooden slabs, two strings and two logs): it floats on still water like a Basking Log. On open water
+  in an ocean, beach, river or shore biome (`reikosfarming:shore_animal_coasts`) near a player, a wild seal comes to live on it
+  (`sealArrivalChance`, 0.1 a minute).
+
+### Penguins and the Penguin Nest Box
+
+- Penguins live wild in colonies: emperors and gentoos on snowy beaches, ice spikes and the frozen ocean
+  (`reikosfarming:spawns_penguins`), African penguins on warm beaches (`reikosfarming:spawns_african_penguins`).
+- They march in single file behind whoever's going somewhere, toboggan on their bellies over snow and ice
+  (`reikosfarming:penguin_slides`), go to sea by day to fish, and come ashore at night, or in a snowstorm, to huddle.
+- **Eggs.** A pair bred on raw fish doesn't have a chick at once: one of them minds an egg for `penguinBroodTime`
+  (6000 ticks), an emperor on its feet, the others sat on a pebble nest. It goes twice as fast in a huddle of three or more, or
+  at a nest box.
+- **Penguin Nest Box** (three wooden slabs over four planks and gravel): on the coast with water within 12 blocks. Homeless
+  penguins within 16 blocks move in, or a wild pair comes (`penguinArrivalChance`, 0.1 a minute). Each morning each of them
+  leaves a Penguin Guano in it with `penguinGuanoChance` (0.75), up to 4: take it with an empty hand, or with a hopper.
+- **Penguin Guano** works like Quality Fertilizer on a 3×3 of farmland (dispensers and the Rotary Tiller spread it too), and
+  composts.
 
 ### Crossbreeding and hybrid crops
 

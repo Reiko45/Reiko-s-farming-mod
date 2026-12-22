@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=east,guano=0": {
+      "model": "reikosfarming:block/penguin_nest_box",
+      "y": 90
+    },
+    "facing=east,guano=1": {
+      "model": "reikosfarming:block/penguin_nest_box_guano",
+      "y": 90
+    },
+    "facing=east,guano=2": {
+      "model": "reikosfarming:block/penguin_nest_box_guano",
+      "y": 90
+    },
+    "facing=east,guano=3": {
+      "model": "reikosfarming:block/penguin_nest_box_full",
+      "y": 90
+    },
+    "facing=east,guano=4": {
+      "model": "reikosfarming:block/penguin_nest_box_full",
+      "y": 90
+    },
+    "facing=north,guano=0": {
+      "model": "reikosfarming:block/penguin_nest_box"
+    },
+    "facing=north,guano=1": {
+      "model": "reikosfarming:block/penguin_nest_box_guano"
+    },
+    "facing=north,guano=2": {
+      "model": "reikosfarming:block/penguin_nest_box_guano"
+    },
+    "facing=north,guano=3": {
+      "model": "reikosfarming:block/penguin_nest_box_full"
+    },
+    "facing=north,guano=4": {
+      "model": "reikosfarming:block/penguin_nest_box_full"
+    },
+    "facing=south,guano=0": {
+      "model": "reikosfarming:block/penguin_nest_box",
+      "y": 180
+    },
+    "facing=south,guano=1": {
+      "model": "reikosfarming:block/penguin_nest_box_guano",
+      "y": 180
+    },
+    "facing=south,guano=2": {
+      "model": "reikosfarming:block/penguin_nest_box_guano",
+      "y": 180
+    },
+    "facing=south,guano=3": {
+      "model": "reikosfarming:block/penguin_nest_box_full",
+      "y": 180
+    },
+    "facing=south,guano=4": {
+      "model": "reikosfarming:block/penguin_nest_box_full",
+      "y": 180
+    },
+    "facing=west,guano=0": {
+      "model": "reikosfarming:block/penguin_nest_box",
+      "y": 270
+    },
+    "facing=west,guano=1": {
+      "model": "reikosfarming:block/penguin_nest_box_guano",
+      "y": 270
+    },
+    "facing=west,guano=2": {
+      "model": "reikosfarming:block/penguin_nest_box_guano",
+      "y": 270
+    },
+    "facing=west,guano=3": {
+      "model": "reikosfarming:block/penguin_nest_box_full",
+      "y": 270
+    },
+    "facing=west,guano=4": {
+      "model": "reikosfarming:block/penguin_nest_box_full",
+      "y": 270
+    }
+  }
+}

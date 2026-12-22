@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "hanging=false,nectar=0": {
+      "model": "reikosfarming:block/nectar_feeder_0"
+    },
+    "hanging=false,nectar=1": {
+      "model": "reikosfarming:block/nectar_feeder_1"
+    },
+    "hanging=false,nectar=2": {
+      "model": "reikosfarming:block/nectar_feeder_2"
+    },
+    "hanging=false,nectar=3": {
+      "model": "reikosfarming:block/nectar_feeder_3"
+    },
+    "hanging=false,nectar=4": {
+      "model": "reikosfarming:block/nectar_feeder_4"
+    },
+    "hanging=true,nectar=0": {
+      "model": "reikosfarming:block/nectar_feeder_hanging_0"
+    },
+    "hanging=true,nectar=1": {
+      "model": "reikosfarming:block/nectar_feeder_hanging_1"
+    },
+    "hanging=true,nectar=2": {
+      "model": "reikosfarming:block/nectar_feeder_hanging_2"
+    },
+    "hanging=true,nectar=3": {
+      "model": "reikosfarming:block/nectar_feeder_hanging_3"
+    },
+    "hanging=true,nectar=4": {
+      "model": "reikosfarming:block/nectar_feeder_hanging_4"
+    }
+  }
+}

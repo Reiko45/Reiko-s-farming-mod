@@ -1,0 +1,150 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#bark"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark"
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#moss"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bark"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark"
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#moss"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        0,
+        9,
+        7
+      ],
+      "to": [
+        16,
+        11,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bark"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark",
+          "uv": [
+            1.0,
+            1.0,
+            2.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#bark"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        1,
+        11,
+        7.5
+      ],
+      "to": [
+        2,
+        15,
+        8.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bark"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "north": {
+          "texture": "#bark",
+          "uv": [
+            2.0,
+            2.0,
+            4.0,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#bark"
+        },
+        "west": {
+          "texture": "#bark"
+        }
+      },
+      "from": [
+        2,
+        13,
+        7.5
+      ],
+      "to": [
+        4,
+        14,
+        8.5
+      ]
+    }
+  ],
+  "textures": {
+    "bark": "reikosfarming:block/kingfisher_perch",
+    "moss": "reikosfarming:block/kingfisher_perch_top",
+    "particle": "reikosfarming:block/kingfisher_perch"
+  }
+}

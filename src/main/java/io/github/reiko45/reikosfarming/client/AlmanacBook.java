@@ -496,6 +496,11 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.hedgehogs")) + 1, Component.translatable(KEY + "tools.squirrels"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.squirrels")) + 1, Component.translatable(KEY + "tools.beavers"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.beavers")) + 1, Component.translatable(KEY + "tools.otters"));
+        // Herons, kingfishers, seals and penguins right after otters, the other fishers of the water's edge.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.otters")) + 1, Component.translatable(KEY + "tools.herons"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.herons")) + 1, Component.translatable(KEY + "tools.kingfishers"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.kingfishers")) + 1, Component.translatable(KEY + "tools.seals"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.seals")) + 1, Component.translatable(KEY + "tools.penguins"));
         // Warm-water fish and koi ponds right after fish farming: more fish raised from fry.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.koi_ponds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.warm_water_fish"));
@@ -503,6 +508,10 @@ public final class AlmanacBook {
         // ponds, the other pond wildlife.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.barn_swallows")) + 1, Component.translatable(KEY + "tools.songbirds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.frog_ponds")) + 1, Component.translatable(KEY + "tools.pond_turtles"));
+        // Hummingbirds and woodpeckers right after songbirds, the other birds that come to a feeder; hawks and eagles after them.
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.songbirds")) + 1, Component.translatable(KEY + "tools.hummingbirds"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.hummingbirds")) + 1, Component.translatable(KEY + "tools.woodpeckers"));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.woodpeckers")) + 1, Component.translatable(KEY + "tools.raptors"));
         front.addAll(paginate(font, tools, true));
 
         List<RecipeHolder<CrossbreedingRecipe>> crosses = crosses(level);

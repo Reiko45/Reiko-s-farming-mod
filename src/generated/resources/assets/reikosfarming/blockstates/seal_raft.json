@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "reikosfarming:block/seal_raft",
+      "y": 90
+    },
+    "axis=z": {
+      "model": "reikosfarming:block/seal_raft"
+    }
+  }
+}
