@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/loon_raft",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/loon_raft"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/loon_raft",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/loon_raft",
+      "y": 270
+    }
+  }
+}

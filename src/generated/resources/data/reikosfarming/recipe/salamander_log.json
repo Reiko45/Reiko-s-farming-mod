@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "M": [
+      {
+        "item": "minecraft:moss_block"
+      },
+      {
+        "item": "minecraft:moss_carpet"
+      },
+      {
+        "item": "minecraft:vine"
+      }
+    ],
+    "R": {
+      "item": "minecraft:rotten_flesh"
+    }
+  },
+  "pattern": [
+    "MMM",
+    "L L",
+    "LRL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:salamander_log"
+  }
+}

@@ -492,6 +492,12 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.shorebird.Shorebirds.PILING.get());
         dropSelf(io.github.reiko45.reikosfarming.shorebird.Shorebirds.BURROW.get());
         dropSelf(io.github.reiko45.reikosfarming.shorebird.Shorebirds.LAWN_FLAMINGO.get());
+        // And everything put up for the wetland birds, and the Salamander Log. Glowworms are let go of unless they're taken whole; their
+        // threads leave a little silk.
+        WetlandCaveData.DROP_THEMSELVES.forEach(home -> dropSelf(home.get()));
+        var glowworms = io.github.reiko45.reikosfarming.cave.CaveAnimals.GLOWWORMS.get();
+        add(glowworms, createSilkTouchOrShearsDispatchTable(glowworms, applyExplosionCondition(glowworms,
+                LootItem.lootTableItem(io.github.reiko45.reikosfarming.cave.CaveAnimals.GLOW_SILK.get()))));
         var lodge = io.github.reiko45.reikosfarming.beaver.Beavers.LODGE.get();
         add(lodge, createSinglePropConditionTable(lodge, io.github.reiko45.reikosfarming.beaver.BeaverLodgeBlock.HALF,
                 net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));

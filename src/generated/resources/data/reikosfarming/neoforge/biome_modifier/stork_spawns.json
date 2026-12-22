@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_storks",
+  "spawners": {
+    "type": "reikosfarming:stork",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 3
+  }
+}

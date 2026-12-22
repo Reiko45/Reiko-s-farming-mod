@@ -157,6 +157,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         ShorelineData.blocks(this::tag);
         MountainDesertData.blocks(this::tag);
         SeaLifeData.blocks(this::tag);
+        WetlandCaveData.blocks(this::tag);
         WildBirdData.blocks(this::tag);
         JungleHunterData.blocks(this::tag);
         AustralianBugData.blocks(this::tag);

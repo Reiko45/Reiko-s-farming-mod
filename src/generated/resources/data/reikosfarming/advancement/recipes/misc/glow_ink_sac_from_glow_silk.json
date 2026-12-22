@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_glow_silk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:glow_silk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:glow_ink_sac_from_glow_silk"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_glow_silk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:glow_ink_sac_from_glow_silk"
+    ]
+  }
+}

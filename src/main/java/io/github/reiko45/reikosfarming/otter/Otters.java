@@ -198,6 +198,9 @@ public final class Otters {
         if (fish.getType() == io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.TILAPIA.get()) {
             return new ItemStack(io.github.reiko45.reikosfarming.warmfish.WarmWaterFish.RAW_TILAPIA.get());
         }
+        if (fish.getType() == io.github.reiko45.reikosfarming.cave.CaveAnimals.BLIND_CAVE_FISH.get()) {
+            return new ItemStack(io.github.reiko45.reikosfarming.cave.CaveAnimals.RAW_CAVE_FISH.get());
+        }
         return new ItemStack(Items.COD);
     }
 

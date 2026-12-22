@@ -1,0 +1,20 @@
+{
+  "values": [
+    "minecraft:wheat",
+    "minecraft:wheat_seeds",
+    "reikosfarming:rice",
+    "#reikosfarming:crib_corn",
+    {
+      "id": "#c:crops/rice",
+      "required": false
+    },
+    {
+      "id": "#c:crops/corn",
+      "required": false
+    },
+    {
+      "id": "#c:grain",
+      "required": false
+    }
+  ]
+}

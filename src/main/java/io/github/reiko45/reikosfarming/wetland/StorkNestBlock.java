@@ -16,7 +16,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A Stork Nest: an old cartwheel heaped with sticks. Up on a roof or a pole, {@value #HEIGHT} blocks or more over the ground, a pair of
+ * A Stork Nest: a great untidy heap of sticks, lined with straw. Up on a roof or a pole, {@value #HEIGHT} blocks or more over the ground, a pair of
  * storks comes to it by and by; and near a nest with storks in it, farm animals have twins now and then (see {@link WetlandBirds}).
  */
 public class StorkNestBlock extends BirdHomeBlock {

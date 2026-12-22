@@ -320,6 +320,12 @@ src/main/java/io/github/reiko45/reikosfarming/
   shorebird/                  seagulls that snatch food (SeagullEntity.java), pelicans, puffins and flamingos on a shared base of
                               flying and wariness (ShoreBird.java), and what's set out for them: the Hawk Kite, Dock Piling,
                               Puffin Burrow and Lawn Flamingo (client/ShoreBirdModel.java, HawkKiteRenderer.java)
+  wetland/                    cranes that dance (CraneEntity.java), storks, shoebills, cormorants that fish for you and loons, on a
+                              shared base of kinds, feeding and probing (MarshBird.java, DivingBird.java), and what's put up for
+                              them: Paper Cranes, the Stork Nest, Cormorant Perch and Loon Raft (client/WaderModel.java,
+                              MarshBirdModel.java, WetlandCaveClient.java)
+  cave/                       salamanders and olms (on CaveCritter.java, in buckets), blind cave fish, the Salamander Log, and
+                              glowworms on cave ceilings (GlowwormBlock.java, GlowwormFeature.java)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -4652,6 +4658,58 @@ It would much rather be left alone, and it says so.
   a feather in any recipe, or makes pink dye.
   - **Lawn Flamingo** (pink dye, two planks and two iron nuggets): somewhere warm, by water one block deep, a flock of three
     flies in to keep it company (`flamingoArrivalChance`, 0.1 a minute by day).
+
+### Cranes, storks, shoebills, cormorants and loons
+
+- They live wild in the wetlands and beyond (`reikosfarming:spawns_cranes`, `spawns_storks`, `spawns_shoebills`,
+  `spawns_cormorants`, `spawns_loons`), and are as wary as the birds of the shore. One fed by hand trusts people from then on.
+- **Cranes** (sandhill, whooping, red-crowned and grey crowned; fed on `reikosfarming:crane_food`: grain, rice, corn) dance in
+  pairs, now and then by day, and once a day when one of a pair is fed: a bow, a leap with their wings out, a stick tossed in the
+  air. Whoever is within 16 blocks and sees a dance to its end gets two extra hearts for `craneBlessingTime` (6000 ticks). Rice in a
+  Paddy Field with a crane within 10 blocks grows `craneRiceBonus` (0.35) of the times it might not have.
+  - **Paper Cranes** (three bamboo, string, two paper and red dye): by shallow water under the open sky, a wild pair comes to live
+    there (`craneArrivalChance`, 0.1 a minute by day).
+- **Storks** (white, or one pair in four black; fed on `reikosfarming:stork_food`: Earthworms and raw fish) clatter their bills
+  with their heads thrown right back, and hunt what's in `reikosfarming:stork_prey` (mice, silverfish, endermites).
+  - **Stork Nest** (eight sticks and wheat): at least 4 blocks over the ground round it, a pair moves in (`storkArrivalChance`,
+    0.1 a minute by day). Within `storkRadius` (32) blocks of a lived-in one, animals in `reikosfarming:stork_brings_twins_to` have
+    twins `storkTwinChance` (0.25) of the time.
+- **Shoebills** stand still in the shallows and fall on passing fish. Crouch within 7 blocks of one and it bows, and trusts you.
+  With `shoebillStares` on, monsters it sees within 10 blocks are slowed and weakened.
+- **Cormorants** (great, double-crested and pied) dive for wild fish, never in a Fish Feeder's pond, and stand with their wings held
+  open to dry. Feed one a raw fish and it's yours: every `cormorantCatchTime` (2400 ticks) or so, with you within 32 blocks, it brings
+  you a fish. After seven it wants one itself before it goes on. It fishes from a boat it's riding in, too.
+  - **Cormorant Perch** (five logs and two string make two): by open water, a wild one comes to live on it
+    (`cormorantArrivalChance`, 0.1 a minute by day).
+- **Loons** (common, red-throated and Pacific) can hardly walk and only take off from water; their chicks ride on their backs. At
+  night they wail, and with `loonsCalmPhantoms` on, every player within 48 blocks who hears it counts as rested for phantoms.
+  - **Loon Raft** (three of seagrass, kelp, grass or vines, two string and four logs): it's put on water, like a lily pad. With
+    plenty of open water round it a pair comes to live there (`loonArrivalChance`, 0.1 a minute by day).
+
+### Salamanders, olms, blind cave fish and glowworms
+
+- **Salamanders** live in the dark near water, all over the overworld (`reikosfarming:spawns_salamanders`): cave salamanders under
+  the ground, fire salamanders in forests, tiger salamanders elsewhere. Wild ones come and go like bats; one that's been fed, scooped
+  up in a water bucket or has a home stays. They eat `reikosfarming:salamander_food` (Earthworms, spider eyes). Mushroom crops within
+  8 blocks of one grow `salamanderMushroomBonus` (0.35) of the times they might not have.
+  - A fire salamander is fireproof and lies on lit campfires. Feeding one gives Fire Resistance for `salamanderFireTime` (1200 ticks).
+  - A cave salamander climbs walls.
+  - **Salamander Log** (four logs, three moss blocks, moss carpets or vines, and rotten flesh): somewhere damp (water within 6 blocks,
+    rain, or `reikosfarming:salamander_damp_ground` beside it) up to three move in, day or night (`salamanderArrivalChance`, 0.1 a
+    minute).
+- **Olms** live in dark water deep down (`reikosfarming:spawns_olms`), one in twelve of them black. Their gills flare and glow when a
+  monster is within `olmSenseRadius` (16) blocks, whatever's between them, and an empty hand asks one what it feels. A water bucket
+  scoops one up. They eat `reikosfarming:olm_food` (Earthworms, Bat Guano).
+- **Blind cave fish** (`reikosfarming:spawns_blind_cave_fish`) are farmed like carp and trout, but only grow and breed where neither
+  sky nor lamps make it brighter than `caveFishMaxLight` (7). Fry eat Bat Guano as well as Fish Food; wandering traders sell them.
+  Eating a Cooked Cave Fish makes everything alive within 24 blocks glow for `caveFishSenseTime` (200 ticks).
+- **Glowworms** cover patches of cave ceiling over water below y 52 (`reikosfarming:has_glowworms`). They hang from any solid ceiling
+  where the light is 7 or less, and give off light 3 to 5. Over water they grow longer threads and spread (`glowwormSpreadChance`,
+  0.1). A block broken or placed, an explosion, a note block, an instrument or an arrow landing within `glowwormHearing` (8) blocks
+  puts them out for 8 to 16 seconds.
+  - Shears on them give one to three **Glow Silk**: string in any recipe, or a glow ink sac with an ink sac. A Bug Net, shears that
+    break them, or Silk Touch takes them whole.
+  - A lit patch over a pen catches the flies off farm animals up to 6 blocks under it.
 
 ### Kangaroos
 

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reikosfarming:block/paper_cranes",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reikosfarming:block/paper_cranes"
+    },
+    "facing=south": {
+      "model": "reikosfarming:block/paper_cranes",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reikosfarming:block/paper_cranes",
+      "y": 270
+    }
+  }
+}

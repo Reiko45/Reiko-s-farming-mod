@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": [
+      {
+        "item": "minecraft:seagrass"
+      },
+      {
+        "item": "minecraft:kelp"
+      },
+      {
+        "item": "minecraft:short_grass"
+      },
+      {
+        "item": "minecraft:vine"
+      }
+    ],
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "SLS",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:loon_raft"
+  }
+}
