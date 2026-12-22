@@ -4733,8 +4733,8 @@ Pythons, iguanas, chameleons and Komodo dragons. All four live by warmth.
 - **Carrying them**: crouch and right-click a python, an iguana or a chameleon that trusts you with an empty hand. A python lies
   round your shoulders, an iguana sits on one, and a chameleon on your head. Crouch and right-click a block to set it down.
 
-**Pythons** (`reikosfarming:spawns_pythons`: jungles and mangrove swamps) are royal, Burmese or green tree pythons, and one in 30
-is an albino.
+**Pythons** (`reikosfarming:spawns_pythons`) are mostly green tree pythons in the jungle, Burmese in mangrove swamps and royal on the
+savanna, and one in 30 is an albino.
 
 - They have no venom. A hungry one slides up to something small (`reikosfarming:python_prey`), coils round it and swallows it
   whole. The bulge moves down it for 12000 ticks, faster while it's warm, and then it sheds a Snakeskin half the time

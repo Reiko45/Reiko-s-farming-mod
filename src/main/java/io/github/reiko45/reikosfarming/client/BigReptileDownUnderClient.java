@@ -1,16 +1,20 @@
 package io.github.reiko45.reikosfarming.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import io.github.reiko45.reikosfarming.bigreptile.BigReptileEntity;
 import io.github.reiko45.reikosfarming.bigreptile.BigReptiles;
 import io.github.reiko45.reikosfarming.bigreptile.IguanaEntity;
 import io.github.reiko45.reikosfarming.downunder.CassowaryEntity;
 import io.github.reiko45.reikosfarming.downunder.DownUnder;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Mob;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RenderLivingEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * The big reptiles (pythons, iguanas, chameleons, Komodo dragons) and the second lot of Australian animals (Tasmanian devils, echidnas,
@@ -63,6 +67,16 @@ public final class BigReptileDownUnderClient {
                     new DingoModel(context.bakeLayer(DingoModel.LAYER)), 0.45F,
                     dingo -> "dingo/" + dingo.variantName() + (dingo.isAsleep() ? "_asleep" : ""), dingo -> size(dingo, DingoModel.SCALE)));
         });
+        NeoForge.EVENT_BUS.addListener(BigReptileDownUnderClient::hideWhatYoureCarrying);
+    }
+
+    /** Looking out of your own eyes, a python round your shoulders would be all you'd see. */
+    private static void hideWhatYoureCarrying(RenderLivingEvent.Pre<?, ?> event) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (event.getEntity() instanceof BigReptileEntity reptile && reptile.getVehicle() != null && reptile.getVehicle() == minecraft.getCameraEntity()
+                && minecraft.options.getCameraType().isFirstPerson()) {
+            event.setCanceled(true);
+        }
     }
 
     private static double size(Mob animal, float grown) {

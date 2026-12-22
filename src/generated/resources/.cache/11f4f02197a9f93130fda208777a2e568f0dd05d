@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T06:59:41.601504798	Tags for minecraft:worldgen/biome mod id reikosfarming
+// 1.21.1	2026-12-22T07:04:45.999887437	Tags for minecraft:worldgen/biome mod id reikosfarming
 be64e3aba8c1911b84377956aefb659613be4f6b data/reikosfarming/tags/worldgen/biome/acidic_soil_biomes.json
 5b9802adc739b1848a48ad480d17f9d7104579a9 data/reikosfarming/tags/worldgen/biome/alkaline_soil_biomes.json
 105ed3b84ce5b2b48f63246aefc031ec60f4f20b data/reikosfarming/tags/worldgen/biome/anole_biomes.json
@@ -120,7 +120,7 @@ f23c50d977f505570fa7528cf9fc5a8a5e1a65c7 data/reikosfarming/tags/worldgen/biome/
 333125671d8171125499673419517302ba61c38b data/reikosfarming/tags/worldgen/biome/spawns_prairie_dogs.json
 562853abe345ceeddc3931331c8cdb3aa0fbe085 data/reikosfarming/tags/worldgen/biome/spawns_pronghorn.json
 96e51d3229dbfbace9da715fb969e76287746f16 data/reikosfarming/tags/worldgen/biome/spawns_puffins.json
-656c2a198d825eb673604ebc6303c8ac5625712b data/reikosfarming/tags/worldgen/biome/spawns_pythons.json
+0f64c03cc4add54216e71fe896ba50630bfd7edc data/reikosfarming/tags/worldgen/biome/spawns_pythons.json
 d260899f6f219ae5b8c7e22f65812c3340e2ece9 data/reikosfarming/tags/worldgen/biome/spawns_quail.json
 ca947950a741da1447bb4e56e3804b6df2c768f9 data/reikosfarming/tags/worldgen/biome/spawns_raccoons.json
 50e94b9bdb7bc45c2ba477c16e0df2894321e914 data/reikosfarming/tags/worldgen/biome/spawns_rattlesnakes.json

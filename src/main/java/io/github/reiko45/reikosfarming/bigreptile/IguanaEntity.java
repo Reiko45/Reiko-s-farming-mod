@@ -284,9 +284,10 @@ public class IguanaEntity extends BigReptileEntity {
         }
     }
 
+    /** Any iguana can hold its breath for a good while. (Asked before it has a coat, so it can't go by which kind it is.) */
     @Override
     public int getMaxAirSupply() {
-        return isMarine() ? 2400 : super.getMaxAirSupply();
+        return 2400;
     }
 
     @Override
@@ -419,7 +420,7 @@ public class IguanaEntity extends BigReptileEntity {
         private boolean done;
 
         DiveGoal() {
-            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); // it floats on the way out: only once it's diving does that stop
         }
 
         @Override

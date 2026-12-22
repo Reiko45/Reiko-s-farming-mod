@@ -155,9 +155,9 @@ final class BigReptileDownUnderData extends RecipeProvider {
     }
 
     static void biomes(Function<TagKey<Biome>, TagsProvider.TagAppender<Biome>> tag) {
-        // Pythons, iguanas and chameleons live in the jungle, and pythons and iguanas in the mangroves; black iguanas on the shore; Komodo
-        // dragons where the forest opens out into dry grass.
-        tag.apply(BigReptiles.PYTHONS_SPAWN_IN).addTag(BiomeTags.IS_JUNGLE).add(Biomes.MANGROVE_SWAMP);
+        // Pythons, iguanas and chameleons live in the jungle, pythons and iguanas in the mangroves, and royal pythons on the savanna; black
+        // iguanas on the shore; Komodo dragons where the forest opens out into dry grass.
+        tag.apply(BigReptiles.PYTHONS_SPAWN_IN).addTag(BiomeTags.IS_JUNGLE).add(Biomes.MANGROVE_SWAMP, Biomes.SAVANNA);
         tag.apply(BigReptiles.IGUANAS_SPAWN_IN).addTag(BiomeTags.IS_JUNGLE).add(Biomes.MANGROVE_SWAMP, Biomes.BEACH, Biomes.STONY_SHORE);
         tag.apply(BigReptiles.MARINE_IGUANAS_SPAWN_IN).add(Biomes.BEACH, Biomes.STONY_SHORE);
         tag.apply(BigReptiles.CHAMELEONS_SPAWN_IN).addTag(BiomeTags.IS_JUNGLE);
@@ -266,8 +266,9 @@ final class BigReptileDownUnderData extends RecipeProvider {
     private static void eggs(BlockStateProvider provider, String name, int size, float[][] at, float[] tall) {
         BlockModelBuilder model = block(provider, name).texture("particle", provider.modLoc("block/reptile_nest")).texture("nest", provider.modLoc("block/reptile_nest"))
                 .texture("egg", provider.modLoc("block/" + name));
-        nest(model, 3, 13, 1);
-        nest(model, 4, 12, 1.6F);
+        nest(model, 2, 14, 0.6F);
+        nest(model, 3, 13, 1.1F);
+        nest(model, 4.5F, 11.5F, 1.6F);
         for (int i = 0; i < at.length; i++) {
             float x = at[i][0];
             float z = at[i][1];
@@ -282,12 +283,19 @@ final class BigReptileDownUnderData extends RecipeProvider {
                         .nextModel().modelFile(model).rotationY(270).build());
     }
 
+    /** A low heap of sand with its corners off, from {@code from} to {@code to} each way. */
     private static void nest(BlockModelBuilder model, float from, float to, float top) {
-        model.element().from(from, 0, from).to(to, top, to).allFaces((side, face) -> {
-            if (side.getAxis() == Direction.Axis.Y) {
-                face.texture("#nest").uvs(from, from, to, to);
-            } else {
-                face.texture("#nest").uvs(from, 0, to, top);
+        nest(model, from, from + 1, to, to - 1, top);
+        nest(model, from + 1, from, to - 1, from + 1, top);
+        nest(model, from + 1, to - 1, to - 1, to, top);
+    }
+
+    private static void nest(BlockModelBuilder model, float x0, float z0, float x1, float z1, float top) {
+        model.element().from(x0, 0, z0).to(x1, top, z1).allFaces((side, face) -> {
+            switch (side.getAxis()) {
+                case Y -> face.texture("#nest").uvs(x0, z0, x1, z1);
+                case X -> face.texture("#nest").uvs(z0, 0, z1, top);
+                case Z -> face.texture("#nest").uvs(x0, 0, x1, top);
             }
         }).end();
     }

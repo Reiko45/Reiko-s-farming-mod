@@ -447,7 +447,13 @@ public class EchidnaEntity extends MarsupialEntity {
 
         @Override
         public boolean canUse() {
-            if (isBaby() || isCurled() || isLeashed() || isPassenger() || random.nextInt(reducedTickDelay(400)) != 0) {
+            if (isBaby() || isCurled() || isLeashed() || isPassenger()) {
+                return false;
+            }
+            if (ahead != null) {
+                return true; // it has fallen in already
+            }
+            if (random.nextInt(reducedTickDelay(400)) != 0) {
                 return false;
             }
             EchidnaEntity other = level().getEntitiesOfClass(EchidnaEntity.class, getBoundingBox().inflate(10.0, 3.0, 10.0),
