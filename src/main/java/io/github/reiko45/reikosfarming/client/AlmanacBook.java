@@ -570,6 +570,12 @@ public final class AlmanacBook {
         }
         // Ladybugs, dragonflies, mantises and crickets right after the butterflies and fireflies.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.garden_insects")) + 1, Component.translatable(KEY + "tools.garden_bugs"));
+        // And after those the bigger ones, with more legs, and where to keep them.
+        before = "garden_bugs";
+        for (String crawly : List.of("tarantulas", "scorpions", "leafcutter_ants", "stick_insects", "terrariums")) {
+            tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + crawly));
+            before = crawly;
+        }
         // Warm-water fish and koi ponds right after fish farming: more fish raised from fry.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.koi_ponds"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.fish_farming")) + 1, Component.translatable(KEY + "tools.warm_water_fish"));

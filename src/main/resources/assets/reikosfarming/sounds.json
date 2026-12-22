@@ -3390,5 +3390,45 @@
       "reikosfarming:entity/cheetah/purr1",
       "reikosfarming:entity/cheetah/purr2"
     ]
+  },
+  "entity.tarantula.hiss": {
+    "subtitle": "subtitles.reikosfarming.entity.tarantula.hiss",
+    "sounds": [
+      "reikosfarming:entity/tarantula/hiss1",
+      "reikosfarming:entity/tarantula/hiss2"
+    ]
+  },
+  "entity.tarantula.kick": {
+    "subtitle": "subtitles.reikosfarming.entity.tarantula.kick",
+    "sounds": [
+      "reikosfarming:entity/tarantula/kick"
+    ]
+  },
+  "entity.scorpion.click": {
+    "subtitle": "subtitles.reikosfarming.entity.scorpion.click",
+    "sounds": [
+      "reikosfarming:entity/scorpion/click1",
+      "reikosfarming:entity/scorpion/click2"
+    ]
+  },
+  "entity.scorpion.sting": {
+    "subtitle": "subtitles.reikosfarming.entity.scorpion.sting",
+    "sounds": [
+      "reikosfarming:entity/scorpion/sting"
+    ]
+  },
+  "entity.leafcutter_ant.snip": {
+    "subtitle": "subtitles.reikosfarming.entity.leafcutter_ant.snip",
+    "sounds": [
+      "reikosfarming:entity/leafcutter_ant/snip1",
+      "reikosfarming:entity/leafcutter_ant/snip2"
+    ]
+  },
+  "block.flat_stone.turn": {
+    "subtitle": "subtitles.reikosfarming.block.flat_stone.turn",
+    "sounds": [
+      "reikosfarming:block/flat_stone/turn1",
+      "reikosfarming:block/flat_stone/turn2"
+    ]
   }
 }

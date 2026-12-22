@@ -17,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * A Bug Net catches butterflies and fireflies, gently: swing it at one, right-click one, or just right-click with one a few
- * blocks off in front of you. The catch goes in your inventory, to let go again where you like (see {@link CaughtInsectItem}).
+ * blocks off in front of you. A tarantula, a scorpion or a stick insect can be caught with it too, with a right-click. The catch goes in your inventory, to let go again where you like (see {@link CaughtInsectItem}).
  */
 public class BugNetItem extends Item {
     /** How far the net reaches with a right-click, in blocks. */
@@ -45,6 +45,16 @@ public class BugNetItem extends Item {
 
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
+        if (target instanceof io.github.reiko45.reikosfarming.crawly.CrawlyEntity crawly) {
+            // A tarantula, a scorpion or a stick insect goes in the net too, wild as it may be.
+            if (!player.level().isClientSide() && crawly.isAlive()) {
+                crawly.pickUp(player);
+                if (player.level() instanceof ServerLevel) {
+                    stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+                }
+            }
+            return InteractionResult.sidedSuccess(player.level().isClientSide());
+        }
         if (!(target instanceof GardenInsect insect)) {
             return InteractionResult.PASS;
         }

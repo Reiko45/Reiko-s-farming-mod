@@ -1385,6 +1385,11 @@ public final class ModRegistries {
         var wetlandCaveGoods = new ArrayList<DeferredItem<? extends Item>>(io.github.reiko45.reikosfarming.wetland.WetlandBirds.GOODS);
         wetlandCaveGoods.addAll(io.github.reiko45.reikosfarming.cave.CaveAnimals.GOODS);
         items.addAll(items.indexOf(shorebirdGoods.get(shorebirdGoods.size() - 1)) + 1, wetlandCaveGoods);
+        // The tarantulas, scorpions, leafcutter ants and stick insects right after the crickets and the rest of the garden bugs.
+        var bugHomes = io.github.reiko45.reikosfarming.gardenbug.GardenBugs.tabItems();
+        items.addAll(items.indexOf(bugHomes.get(bugHomes.size() - 1)) + 1, io.github.reiko45.reikosfarming.crawly.Crawlies.GOODS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.gardenbug.GardenBugs.CRICKET_SPAWN_EGG) + 1,
+                io.github.reiko45.reikosfarming.crawly.Crawlies.SPAWN_EGGS);
         items.removeIf(item -> Winery.hiddenFromTab(item.get()));
         return items;
     }
@@ -1668,6 +1673,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.cave.CaveAnimals.register(modEventBus);
         io.github.reiko45.reikosfarming.bigreptile.BigReptiles.register(modEventBus);
         io.github.reiko45.reikosfarming.downunder.DownUnder.register(modEventBus);
+        io.github.reiko45.reikosfarming.crawly.Crawlies.register(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

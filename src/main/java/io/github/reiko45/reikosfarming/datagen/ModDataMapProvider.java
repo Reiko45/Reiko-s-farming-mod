@@ -234,6 +234,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(io.github.reiko45.reikosfarming.woodlot.Woodlot.WOOD_ASH, new Compostable(0.3F), false);
         HedgeCutterData.dataMaps(fuels, compostables);
         BaleWrappingData.dataMaps(compostables);
+        CreepyCrawlyData.compostables((item, chance) -> compostables.add(item, new Compostable(chance), false));
         // Gourd seeds like seeds, gourds like pumpkins, corn stalks like dried kelp, and a Straw Bale like a hay bale.
         compostables.add(io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.GOURD_SEEDS, new Compostable(0.3F), false);
         io.github.reiko45.reikosfarming.harvestdecor.HarvestDecor.gourdItems()
@@ -284,7 +285,9 @@ public final class ModDataMapProvider extends DataMapProvider {
                         new ChickenCoop.Hatching(io.github.reiko45.reikosfarming.gamebird.GameBirds.PARTRIDGE.get()), false)
                 // Blue and Brown Eggs hatch into chicks too, of the breed that lays them (see Breeds.hatchedFrom).
                 .add(io.github.reiko45.reikosfarming.breed.Breeds.BLUE_EGG.getId(), new ChickenCoop.Hatching(EntityType.CHICKEN), false)
-                .add(io.github.reiko45.reikosfarming.breed.Breeds.BROWN_EGG.getId(), new ChickenCoop.Hatching(EntityType.CHICKEN), false);
+                .add(io.github.reiko45.reikosfarming.breed.Breeds.BROWN_EGG.getId(), new ChickenCoop.Hatching(EntityType.CHICKEN), false)
+                // Stick Insect Eggs aren't birds' eggs, but warm is warm (see IncubatorBlockEntity for the kind of it).
+                .add(io.github.reiko45.reikosfarming.crawly.Crawlies.STICK_INSECT_EGG.getId(), CreepyCrawlyData.hatching(), false);
 
         // Young spirits age in a Spirit Cask: Brandy and Schnapps into their aged kinds, Moonshine into Whiskey.
         var agesInto = builder(Distilling.AGES_INTO);
@@ -511,6 +514,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         AustralianBugData.marketValues(item);
         BigReptileDownUnderData.marketValues(item);
         ArcticReefData.marketValues(item);
+        CreepyCrawlyData.marketValues(item);
         RainforestData.market(item);
         // Sheep's milk cheeses: Pecorino Wheels, Fresh Feta and Roquefort.
         ZebuSheepData.marketValues(item);

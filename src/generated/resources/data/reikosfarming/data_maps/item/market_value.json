@@ -126,8 +126,14 @@
     "reikosfarming:ambergris": {
       "price": 600
     },
+    "reikosfarming:ant_fungus": {
+      "price": 8
+    },
     "reikosfarming:antivenom": {
       "price": 45
+    },
+    "reikosfarming:bark_scorpion": {
+      "price": 60
     },
     "reikosfarming:bat_guano": {
       "price": 4
@@ -225,6 +231,9 @@
     "reikosfarming:cheese_wheel": {
       "price": 120
     },
+    "reikosfarming:cobalt_blue_tarantula": {
+      "price": 60
+    },
     "reikosfarming:conch_shell": {
       "price": 60
     },
@@ -243,6 +252,9 @@
     "reikosfarming:curry_powder": {
       "price": 10
     },
+    "reikosfarming:deathstalker_scorpion": {
+      "price": 60
+    },
     "reikosfarming:denim": {
       "price": 30
     },
@@ -254,6 +266,9 @@
     },
     "reikosfarming:emperor_dragonfly": {
       "price": 8
+    },
+    "reikosfarming:emperor_scorpion": {
+      "price": 60
     },
     "reikosfarming:emu_egg": {
       "price": 30
@@ -269,6 +284,9 @@
     },
     "reikosfarming:flamingo_feather": {
       "price": 8
+    },
+    "reikosfarming:frass": {
+      "price": 6
     },
     "reikosfarming:fresh_blue_cheese": {
       "price": 100
@@ -303,8 +321,14 @@
     "reikosfarming:golden_starfish": {
       "price": 10
     },
+    "reikosfarming:goliath_tarantula": {
+      "price": 60
+    },
     "reikosfarming:green_mantis": {
       "price": 8
+    },
+    "reikosfarming:green_stick_insect": {
+      "price": 40
     },
     "reikosfarming:ground_ginger": {
       "price": 6
@@ -332,6 +356,12 @@
     },
     "reikosfarming:krill": {
       "price": 2
+    },
+    "reikosfarming:leaf_stick_insect": {
+      "price": 40
+    },
+    "reikosfarming:leafcutter_queen": {
+      "price": 100
     },
     "reikosfarming:llama_fiber": {
       "price": 10
@@ -399,6 +429,9 @@
     "reikosfarming:pine_ladybug": {
       "price": 8
     },
+    "reikosfarming:pink_toe_tarantula": {
+      "price": 60
+    },
     "reikosfarming:prosciutto": {
       "price": 120
     },
@@ -410,6 +443,9 @@
     },
     "reikosfarming:raw_salami": {
       "price": 10
+    },
+    "reikosfarming:red_knee_tarantula": {
+      "price": 60
     },
     "reikosfarming:reindeer_antler": {
       "price": 25
@@ -425,6 +461,9 @@
     },
     "reikosfarming:roquefort_wheel": {
       "price": 320
+    },
+    "reikosfarming:rose_hair_tarantula": {
+      "price": 60
     },
     "reikosfarming:saddle_pad": {
       "price": 75
@@ -449,6 +488,9 @@
     },
     "reikosfarming:scent_post": {
       "price": 14
+    },
+    "reikosfarming:scorpion_venom": {
+      "price": 25
     },
     "reikosfarming:seven_spot_ladybug": {
       "price": 8
@@ -477,6 +519,9 @@
     "reikosfarming:snake_venom": {
       "price": 25
     },
+    "reikosfarming:spectre_stick_insect": {
+      "price": 40
+    },
     "reikosfarming:stingray_spine": {
       "price": 25
     },
@@ -485,6 +530,9 @@
     },
     "reikosfarming:sugar_beet": {
       "price": 3
+    },
+    "reikosfarming:tarantula_molt": {
+      "price": 35
     },
     "reikosfarming:termite_soil": {
       "price": 6
@@ -497,6 +545,9 @@
     },
     "reikosfarming:turmeric": {
       "price": 5
+    },
+    "reikosfarming:twig_stick_insect": {
+      "price": 40
     },
     "reikosfarming:wasabi": {
       "price": 10

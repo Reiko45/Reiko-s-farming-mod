@@ -434,6 +434,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
         AustralianBugData.items(this::tag);
         BigReptileDownUnderData.items(this::tag);
         ArcticReefData.items(this::tag);
+        CreepyCrawlyData.items(this::tag);
         RainforestData.items(this::tag);
         HerdData.items(this::tag);
         VetData.items(this::tag);

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,turned=false": {
+      "model": "reikosfarming:block/flat_stone",
+      "y": 90
+    },
+    "facing=east,turned=true": {
+      "model": "reikosfarming:block/flat_stone_turned",
+      "y": 90
+    },
+    "facing=north,turned=false": {
+      "model": "reikosfarming:block/flat_stone"
+    },
+    "facing=north,turned=true": {
+      "model": "reikosfarming:block/flat_stone_turned"
+    },
+    "facing=south,turned=false": {
+      "model": "reikosfarming:block/flat_stone",
+      "y": 180
+    },
+    "facing=south,turned=true": {
+      "model": "reikosfarming:block/flat_stone_turned",
+      "y": 180
+    },
+    "facing=west,turned=false": {
+      "model": "reikosfarming:block/flat_stone",
+      "y": 270
+    },
+    "facing=west,turned=true": {
+      "model": "reikosfarming:block/flat_stone_turned",
+      "y": 270
+    }
+  }
+}

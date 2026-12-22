@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#reikosfarming:has_leafcutter_nests",
+  "features": "reikosfarming:leafcutter_nest",
+  "step": "vegetal_decoration"
+}
