@@ -63,7 +63,8 @@ public class GermanShepherdEntity extends PetDogEntity {
 
             @Override
             public boolean canContinueToUse() {
-                return !isOrderedToSit() && !isPassenger() && super.canContinueToUse();
+                // All over its yard, that is, and not only as far as it strolls from its spot with nothing to do.
+                return !isOrderedToSit() && !isPassenger() && (super.canContinueToUse() || getTarget() != null && isIntruder(getTarget()));
             }
 
             @Override
