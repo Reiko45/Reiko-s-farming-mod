@@ -11,8 +11,8 @@ import io.github.reiko45.reikosfarming.ape.PrimateEntity;
 import io.github.reiko45.reikosfarming.ape.PrimateEntity.Action;
 import io.github.reiko45.reikosfarming.bees.Pollination;
 import io.github.reiko45.reikosfarming.guinea.Ticks;
+import io.github.reiko45.reikosfarming.plains.TermiteMoundBlock;
 import io.github.reiko45.reikosfarming.rainforest.Rainforest;
-import io.github.reiko45.reikosfarming.rainforest.TermiteMoundBlock;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -321,7 +321,7 @@ public final class ApeTests {
     @GameTest(template = YARD, batch = DAY, skyAccess = true, timeoutTicks = 1200)
     public static void aChimpanzeeWithAStickFishesTermitesForYou(GameTestHelper helper) {
         JungleHunterYard yard = new JungleHunterYard(helper);
-        yard.set(MIDDLE, Rainforest.TERMITE_MOUND.get().defaultBlockState().setValue(TermiteMoundBlock.TERMITES, TermiteMoundBlock.FULL));
+        yard.mound(MIDDLE);
         ItemStack sticks = new ItemStack(Items.STICK, 2);
         FakePlayer friend = yard.person(new BlockPos(17, 1, 12), sticks);
         ChimpanzeeEntity chimp = yard.put(Apes.CHIMPANZEE, new BlockPos(16, 1, 14));
@@ -349,7 +349,7 @@ public final class ApeTests {
         ChimpanzeeEntity chimp = yard.put(Apes.CHIMPANZEE, new BlockPos(16, 1, 14));
         helper.assertFalse(chimp.findTwig(), "with no leaves about there are no twigs");
         yard.leaves(new BlockPos(18, 3, 16));
-        yard.set(MIDDLE, Rainforest.TERMITE_MOUND.get().defaultBlockState().setValue(TermiteMoundBlock.TERMITES, TermiteMoundBlock.FULL));
+        yard.mound(MIDDLE);
 
         helper.succeedWhen(() -> {
             helper.assertTrue(chimp.caught() >= 1, "it should make itself a stick and go fishing, " + yard.doing(chimp));

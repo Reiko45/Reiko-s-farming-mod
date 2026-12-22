@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.rainforest;
 
 import io.github.reiko45.reikosfarming.critter.WayThere;
+import io.github.reiko45.reikosfarming.plains.TermiteMoundBlock;
 import java.util.EnumSet;
 import java.util.List;
 import javax.annotation.Nullable;

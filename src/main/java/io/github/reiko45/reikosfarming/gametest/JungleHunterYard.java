@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.gametest;
 
 import com.mojang.authlib.GameProfile;
+import io.github.reiko45.reikosfarming.plains.Plains;
+import io.github.reiko45.reikosfarming.plains.TermiteMoundBlock;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -96,6 +98,14 @@ final class JungleHunterYard {
 
     void leaves(BlockPos pos) {
         set(pos, Blocks.JUNGLE_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true));
+    }
+
+    /** A Termite Mound, one block high to begin with, full of termites. */
+    void mound(BlockPos pos) {
+        set(pos, Plains.TERMITE_MOUND.get().defaultBlockState().setValue(TermiteMoundBlock.TERMITES, TermiteMoundBlock.FULL));
+        for (int up = 1; up < TermiteMoundBlock.MAX_HEIGHT; up++) {
+            mind(pos.above(up)); // they may build it higher
+        }
     }
 
     /** A pen of oak fence, seven blocks across, round the middle of the yard, {@code high} blocks high. */

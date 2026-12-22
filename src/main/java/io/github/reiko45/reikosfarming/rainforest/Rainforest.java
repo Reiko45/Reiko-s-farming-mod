@@ -3,6 +3,8 @@ package io.github.reiko45.reikosfarming.rainforest;
 import com.google.common.collect.ImmutableSet;
 import io.github.reiko45.reikosfarming.Config;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.plains.Plains;
+import io.github.reiko45.reikosfarming.plains.TermiteMoundBlock;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.Comparator;
 import java.util.List;
@@ -29,7 +31,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -51,7 +52,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *   <li>{@link AnteaterEntity Giant anteaters} lap up termites, crop pests and silverfish, and stand up to anybody.</li>
  *   <li>{@link DartFrogEntity Poison dart frogs} are not to be touched, unless it's with an arrow. They raise their tadpoles in
  *       {@linkplain BromeliadBlock Bromeliads}.</li>
- *   <li>{@linkplain TermiteMoundBlock Termite Mounds} stand about the savanna and the edges of the jungle.</li>
+ *   <li>{@linkplain TermiteMoundBlock Termite Mounds} ({@link Plains#TERMITE_MOUND}) are the larder of half of these.</li>
  * </ul>
  */
 public final class Rainforest {
@@ -116,15 +117,6 @@ public final class Rainforest {
 
     // --- What grows there
 
-    public static final DeferredBlock<TermiteMoundBlock> TERMITE_MOUND = ModRegistries.BLOCKS.register("termite_mound",
-            () -> new TermiteMoundBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.TERRACOTTA_ORANGE)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .strength(1.4F)
-                    .sound(SoundType.PACKED_MUD)
-                    .randomTicks()
-                    .noOcclusion()));
-    public static final DeferredItem<BlockItem> TERMITE_MOUND_ITEM = ModRegistries.ITEMS.registerSimpleBlockItem(TERMITE_MOUND);
     public static final DeferredBlock<BromeliadBlock> BROMELIAD = ModRegistries.BLOCKS.register("bromeliad",
             () -> new BromeliadBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
@@ -139,10 +131,10 @@ public final class Rainforest {
     public static final DeferredItem<Item> ROASTED_TERMITES = ModRegistries.ITEMS.register("roasted_termites",
             () -> new Snack(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.6F).fast().build())));
     /** Things to put with the farm goods in the creative tab. */
-    public static final List<DeferredItem<? extends Item>> GOODS = List.of(TERMITE_MOUND_ITEM, TERMITES, ROASTED_TERMITES, BROMELIAD_ITEM);
+    public static final List<DeferredItem<? extends Item>> GOODS = List.of(TERMITES, ROASTED_TERMITES, BROMELIAD_ITEM);
     /** Mounds are points of interest, so the animals that like termites find them quickly. */
     public static final DeferredHolder<PoiType, PoiType> MOUND_POI = ModRegistries.POI_TYPES.register("termite_mound",
-            () -> new PoiType(ImmutableSet.copyOf(TERMITE_MOUND.get().getStateDefinition().getPossibleStates()), 0, 1));
+            () -> new PoiType(ImmutableSet.copyOf(Plains.TERMITE_MOUND.get().getStateDefinition().getPossibleStates()), 0, 1));
 
     // --- Tags
 
@@ -154,12 +146,11 @@ public final class Rainforest {
     public static final TagKey<EntityType<?>> JAGUAR_PREY = entities("jaguar_prey");
     /** Vermin an anteater eats: silverfish and the like. */
     public static final TagKey<EntityType<?>> ANTEATERS_EAT = entities("anteaters_eat");
-    /** Biomes they live wild in, and mounds and bromeliads are found in. */
+    /** Biomes they live wild in, and bromeliads are found in. */
     public static final TagKey<Biome> JAGUARS_SPAWN_IN = biomes("spawns_jaguars");
     public static final TagKey<Biome> TAPIRS_SPAWN_IN = biomes("spawns_tapirs");
     public static final TagKey<Biome> ANTEATERS_SPAWN_IN = biomes("spawns_giant_anteaters");
     public static final TagKey<Biome> DART_FROGS_SPAWN_IN = biomes("spawns_poison_dart_frogs");
-    public static final TagKey<Biome> HAS_TERMITE_MOUNDS = biomes("has_termite_mounds");
     public static final TagKey<Biome> HAS_BROMELIADS = biomes("has_bromeliads");
 
     /** A jaguar's bite, on what it catches in the water. */

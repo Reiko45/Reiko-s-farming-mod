@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "minecraft:dirt"
+    },
+    "S": {
+      "item": "reikosfarming:termite_soil"
+    }
+  },
+  "pattern": [
+    "DDD",
+    "DSD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:warthog_burrow"
+  }
+}

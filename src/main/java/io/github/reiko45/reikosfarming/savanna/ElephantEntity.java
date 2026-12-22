@@ -113,6 +113,11 @@ public class ElephantEntity extends HerdAnimal {
     }
 
     @Override
+    public boolean isGiant() {
+        return true;
+    }
+
+    @Override
     protected boolean fearsCats() {
         return isBaby();
     }

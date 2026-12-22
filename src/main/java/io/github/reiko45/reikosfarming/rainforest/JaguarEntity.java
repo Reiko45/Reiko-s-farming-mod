@@ -73,8 +73,7 @@ public class JaguarEntity extends BigCatEntity {
 
     /** Whether {@code entity} is something it goes into the water for, that isn't anybody's (fish somebody put or bred there aren't wild). */
     public boolean isWaterPrey(LivingEntity entity) {
-        return entity.isAlive() && !entity.isInvulnerable() && !entity.isPassenger() && entity.getType().is(Rainforest.JAGUAR_PREY)
-                && !BigCats.isSomebodys(entity) && !BigCats.isFarmed(entity)
+        return entity.getType().is(Rainforest.JAGUAR_PREY) && BigCats.isWildGame(entity)
                 && !(entity instanceof AbstractFish fish && (fish.fromBucket() || fish.isPersistenceRequired()));
     }
 

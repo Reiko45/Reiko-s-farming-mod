@@ -7,6 +7,8 @@ import io.github.reiko45.reikosfarming.capybara.Capybaras;
 import io.github.reiko45.reikosfarming.compost.Composting;
 import io.github.reiko45.reikosfarming.disease.Affliction;
 import io.github.reiko45.reikosfarming.disease.CropDiseases;
+import io.github.reiko45.reikosfarming.plains.Plains;
+import io.github.reiko45.reikosfarming.plains.TermiteMoundBlock;
 import io.github.reiko45.reikosfarming.rainforest.AnteaterEntity;
 import io.github.reiko45.reikosfarming.rainforest.BromeliadBlock;
 import io.github.reiko45.reikosfarming.rainforest.DartFrogEntity;
@@ -14,7 +16,6 @@ import io.github.reiko45.reikosfarming.rainforest.DartFrogEntity.Kind;
 import io.github.reiko45.reikosfarming.rainforest.JaguarEntity;
 import io.github.reiko45.reikosfarming.rainforest.Rainforest;
 import io.github.reiko45.reikosfarming.rainforest.TapirEntity;
-import io.github.reiko45.reikosfarming.rainforest.TermiteMoundBlock;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -57,7 +58,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Tests for the floor of the rainforest: a jaguar's taste for turtles, its bite and its pool; tapirs that plant trees, and hide with
  * their noses out of the water; giant anteaters at termite mounds, on crops, and out of patience; poison dart frogs, their arrows and
- * their tadpoles; Termite Mounds and Bromeliads; and where it's all found.
+ * their tadpoles; the termites in Termite Mounds, and Bromeliads; and where it's all found.
  *
  * <p>They run in a {@link JungleHunterYard}, in batches of their own for the time of day.
  */
@@ -279,7 +280,7 @@ public final class RainforestTests {
     @GameTest(template = YARD, batch = DAY, skyAccess = true, timeoutTicks = 1200)
     public static void anAnteaterLapsUpAMound(GameTestHelper helper) {
         JungleHunterYard yard = new JungleHunterYard(helper);
-        yard.set(MIDDLE, Rainforest.TERMITE_MOUND.get().defaultBlockState().setValue(TermiteMoundBlock.TERMITES, TermiteMoundBlock.FULL));
+        yard.mound(MIDDLE);
         AnteaterEntity anteater = yard.put(Rainforest.GIANT_ANTEATER, new BlockPos(18, 1, 14));
         anteater.setHealth(20.0F);
         boolean[] lapped = new boolean[1];
@@ -287,7 +288,7 @@ public final class RainforestTests {
         helper.succeedWhen(() -> {
             helper.assertTrue(anteater.laps() == TermiteMoundBlock.FULL && lapped[0], "it should lap them all up, " + yard.doing(anteater));
             helper.assertTrue(TermiteMoundBlock.termites(yard.level, yard.abs(MIDDLE)) == 0, "there's nobody home now");
-            helper.assertTrue(helper.getBlockState(MIDDLE).is(Rainforest.TERMITE_MOUND.get()), "but the mound still stands");
+            helper.assertTrue(helper.getBlockState(MIDDLE).is(Plains.TERMITE_MOUND.get()), "but the mound still stands");
             helper.assertTrue(anteater.getHealth() > 24.0F && !anteater.isLapping(), "and the anteater's had enough");
             yard.clear();
         });
@@ -464,7 +465,8 @@ public final class RainforestTests {
         JungleHunterYard yard = new JungleHunterYard(helper);
         ServerLevel level = yard.level;
         BlockPos at = yard.abs(MIDDLE);
-        BlockState mound = Rainforest.TERMITE_MOUND.get().defaultBlockState();
+        BlockState mound = Plains.TERMITE_MOUND.get().defaultBlockState().setValue(TermiteMoundBlock.TERMITES, 1);
+        yard.set(MIDDLE.below(), Blocks.STONE); // with no earth to build with, it stays as high as it is
         yard.set(MIDDLE, mound.setValue(TermiteMoundBlock.TERMITES, TermiteMoundBlock.FULL));
         ItemStack stick = new ItemStack(Items.STICK);
         FakePlayer somebody = yard.person(MIDDLE.south(2), stick);
@@ -482,10 +484,11 @@ public final class RainforestTests {
         helper.assertBlockProperty(MIDDLE, TermiteMoundBlock.TERMITES, TermiteMoundBlock.FULL);
 
         yard.set(MIDDLE.above(), mound);
-        helper.assertBlockProperty(MIDDLE, TermiteMoundBlock.TIP, false);
-        helper.assertBlockProperty(MIDDLE.above(), TermiteMoundBlock.TIP, true);
+        helper.assertBlockProperty(MIDDLE, TermiteMoundBlock.PART, TermiteMoundBlock.Part.BASE);
+        helper.assertBlockProperty(MIDDLE.above(), TermiteMoundBlock.PART, TermiteMoundBlock.Part.TIP);
         helper.setBlock(MIDDLE.above(), Blocks.AIR);
-        helper.assertBlockProperty(MIDDLE, TermiteMoundBlock.TIP, true);
+        helper.assertBlockProperty(MIDDLE, TermiteMoundBlock.PART, TermiteMoundBlock.Part.TIP);
+        helper.assertTrue(TermiteMoundBlock.termites(level, at) == TermiteMoundBlock.FULL, "and the termites in it stay put");
         yard.set(MIDDLE.east(4), mound.setValue(TermiteMoundBlock.TERMITES, 0));
         yard.set(MIDDLE.west(6), mound);
 
@@ -501,15 +504,15 @@ public final class RainforestTests {
         ItemStack pick = new ItemStack(Items.IRON_PICKAXE);
         ItemStack silk = pick.copy();
         silk.enchant(yard.level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.SILK_TOUCH), 1);
-        BlockState mound = Rainforest.TERMITE_MOUND.get().defaultBlockState();
+        BlockState mound = Plains.TERMITE_MOUND.get().defaultBlockState();
         for (int termites = 0; termites <= TermiteMoundBlock.FULL; termites++) {
             List<ItemStack> drops = drops(yard, mound.setValue(TermiteMoundBlock.TERMITES, termites), pick);
-            int clay = count(drops, new ItemStack(Items.CLAY_BALL));
-            helper.assertTrue(clay >= 1 && clay <= 3, "clay, not " + drops);
+            int soil = count(drops, new ItemStack(Plains.TERMITE_SOIL.get()));
+            helper.assertTrue(soil >= 1 && soil <= 2, "its soil, not " + drops);
             helper.assertTrue(count(drops, new ItemStack(Rainforest.TERMITES.get())) == termites, "and " + termites + " termites, not " + drops);
         }
         List<ItemStack> whole = drops(yard, mound, silk);
-        helper.assertTrue(whole.size() == 1 && whole.getFirst().is(Rainforest.TERMITE_MOUND_ITEM.get()), "Silk Touch takes it whole, not " + whole);
+        helper.assertTrue(whole.size() == 1 && whole.getFirst().is(Plains.TERMITE_MOUND_ITEM.get()), "Silk Touch takes it whole, not " + whole);
         List<ItemStack> nest = drops(yard, Apes.NEST.get().defaultBlockState(), new ItemStack(Items.SHEARS));
         helper.assertTrue(nest.size() == 1 && nest.getFirst().is(Apes.NEST.get().asItem()), "and shears an Ape Nest, not " + nest);
         RatiteTests.assertCooks(helper, Rainforest.TERMITES.get(), Rainforest.ROASTED_TERMITES.get());
@@ -541,19 +544,16 @@ public final class RainforestTests {
         var mounds = placed.getOrThrow(ResourceKey.create(Registries.PLACED_FEATURE, ReikosFarming.id("termite_mound")));
         var bromeliads = placed.getOrThrow(ResourceKey.create(Registries.PLACED_FEATURE, ReikosFarming.id("wild_bromeliads")));
         helper.assertTrue(biome(level, Biomes.SAVANNA).getGenerationSettings().hasFeature(mounds), "Termite Mounds stand in savannas");
+        helper.assertTrue(biome(level, Biomes.SPARSE_JUNGLE).getGenerationSettings().hasFeature(mounds), "and where the jungle opens out");
         helper.assertTrue(biome(level, Biomes.JUNGLE).getGenerationSettings().hasFeature(bromeliads), "Bromeliads grow in jungles");
 
         var generator = level.getChunkSource().getGenerator();
         var mound = configured.getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("termite_mound")));
-        helper.assertTrue(mound.place(level, generator, level.getRandom(), yard.abs(MIDDLE)), "a mound can stand here");
-        int high = 0;
-        while (helper.getBlockState(MIDDLE.above(high)).is(Rainforest.TERMITE_MOUND.get())) {
-            boolean tip = !helper.getBlockState(MIDDLE.above(high + 1)).is(Rainforest.TERMITE_MOUND.get());
-            helper.assertBlockProperty(MIDDLE.above(high), TermiteMoundBlock.TIP, tip);
-            helper.assertBlockProperty(MIDDLE.above(high), TermiteMoundBlock.TERMITES, TermiteMoundBlock.FULL);
-            yard.mind(MIDDLE.above(high++));
+        helper.assertTrue(mound.place(level, generator, level.getRandom(), yard.abs(MIDDLE)), "a mound can stand here, full of termites");
+        helper.assertBlockProperty(MIDDLE, TermiteMoundBlock.TERMITES, TermiteMoundBlock.FULL);
+        for (int up = 0; up < TermiteMoundBlock.MAX_HEIGHT; up++) {
+            yard.mind(MIDDLE.above(up));
         }
-        helper.assertTrue(high >= 1 && high <= 4, "one to four blocks high, not " + high);
 
         var patch = configured.getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("wild_bromeliads")));
         var bromeliad = ((RandomPatchConfiguration) patch.config()).feature().value();

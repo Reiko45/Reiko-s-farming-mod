@@ -495,6 +495,12 @@ public final class AlmanacBook {
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.savanna_herds")) + 1, Component.translatable(KEY + "tools.watering_holes"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.watering_holes")) + 1, Component.translatable(KEY + "tools.big_cats"));
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.big_cats")) + 1, Component.translatable(KEY + "tools.scent_post"));
+        // The rest of the savanna: the plains herds by the other herds, hippos and crocodiles by the water, hunters by the big cats.
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.savanna_herds")) + 1,
+                List.of(Component.translatable(KEY + "tools.wildebeest_gazelles"), Component.translatable(KEY + "tools.warthogs")));
+        tools.addAll(tools.indexOf(Component.translatable(KEY + "tools.watering_holes")) + 1,
+                List.of(Component.translatable(KEY + "tools.hippos"), Component.translatable(KEY + "tools.crocodiles")));
+        tools.add(tools.indexOf(Component.translatable(KEY + "tools.big_cats")) + 1, Component.translatable(KEY + "tools.cheetahs_hyenas"));
         // The animals of the mountains, then the desert's, after the savanna's: the rest of the wild country.
         String before = "scent_post";
         for (String animal : List.of("bighorn_sheep", "mountain_goats", "marmots", "snow_leopards", "meerkats", "roadrunners", "tortoises",

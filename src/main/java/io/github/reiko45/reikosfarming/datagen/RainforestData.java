@@ -24,8 +24,8 @@ import io.github.reiko45.reikosfarming.porcupine.Porcupines;
 import io.github.reiko45.reikosfarming.prairiedog.PrairieDogs;
 import io.github.reiko45.reikosfarming.predator.Predators;
 import io.github.reiko45.reikosfarming.rainforest.BromeliadBlock;
+import io.github.reiko45.reikosfarming.plains.Plains;
 import io.github.reiko45.reikosfarming.rainforest.Rainforest;
-import io.github.reiko45.reikosfarming.rainforest.TermiteMoundBlock;
 import io.github.reiko45.reikosfarming.soil.Soils;
 import io.github.reiko45.reikosfarming.squirrel.Squirrels;
 import io.github.reiko45.reikosfarming.swan.Swans;
@@ -52,8 +52,6 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.valueproviders.ConstantInt;
-import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -65,13 +63,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.BlockColumnConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
-import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -93,15 +88,11 @@ import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
  * it's never run on its own.)
  */
 final class RainforestData extends RecipeProvider {
-    /** A termite mound turns up in about one chunk in this many where they stand, and a patch of bromeliads. */
-    private static final int MOUND_RARITY = 5;
+    /** A patch of bromeliads turns up in about one chunk in this many of the jungle. */
     private static final int BROMELIAD_RARITY = 3;
 
-    private static final ResourceKey<ConfiguredFeature<?, ?>> MOUND =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("termite_mound"));
     private static final ResourceKey<ConfiguredFeature<?, ?>> BROMELIADS =
             ResourceKey.create(Registries.CONFIGURED_FEATURE, ReikosFarming.id("wild_bromeliads"));
-    private static final ResourceKey<PlacedFeature> MOUND_PLACED = ResourceKey.create(Registries.PLACED_FEATURE, ReikosFarming.id("termite_mound"));
     private static final ResourceKey<PlacedFeature> BROMELIADS_PLACED =
             ResourceKey.create(Registries.PLACED_FEATURE, ReikosFarming.id("wild_bromeliads"));
 
@@ -119,7 +110,7 @@ final class RainforestData extends RecipeProvider {
 
     static void recipes(RecipeOutput output) {
         // A mound of your own: clay and earth packed round the termites that'll do the rest.
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Rainforest.TERMITE_MOUND_ITEM.get())
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Plains.TERMITE_MOUND_ITEM.get())
                 .pattern("CDC")
                 .pattern("DTD")
                 .pattern("CDC")
@@ -164,7 +155,6 @@ final class RainforestData extends RecipeProvider {
     static void blocks(Function<TagKey<Block>, IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block>> tag) {
         tag.apply(Apes.NESTS_ON).addTag(BlockTags.DIRT).addTag(BlockTags.LOGS);
         tag.apply(Apes.NEST_SPROUTS).add(Blocks.JUNGLE_SAPLING, Blocks.BAMBOO_SAPLING, Blocks.SWEET_BERRY_BUSH, Blocks.FERN, Rainforest.BROMELIAD.get());
-        tag.apply(BlockTags.MINEABLE_WITH_PICKAXE).add(Rainforest.TERMITE_MOUND.get());
         tag.apply(BlockTags.MINEABLE_WITH_HOE).add(Apes.NEST.get());
         tag.apply(BlockTags.SWORD_EFFICIENT).add(Rainforest.BROMELIAD.get());
         tag.apply(BlockTags.FLOWERS).add(Rainforest.BROMELIAD.get());
@@ -204,7 +194,7 @@ final class RainforestData extends RecipeProvider {
         tag.apply(Rainforest.TAPIRS_SPAWN_IN).add(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
         tag.apply(Rainforest.ANTEATERS_SPAWN_IN).add(Biomes.SPARSE_JUNGLE, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
         tag.apply(Rainforest.DART_FROGS_SPAWN_IN).addTag(BiomeTags.IS_JUNGLE);
-        tag.apply(Rainforest.HAS_TERMITE_MOUNDS).add(Biomes.SPARSE_JUNGLE).addTag(BiomeTags.IS_SAVANNA);
+        tag.apply(Plains.HAS_TERMITE_MOUNDS).add(Biomes.SPARSE_JUNGLE); // the savannas have theirs already
         tag.apply(Rainforest.HAS_BROMELIADS).addTag(BiomeTags.IS_JUNGLE);
     }
 
@@ -223,31 +213,20 @@ final class RainforestData extends RecipeProvider {
         worth.accept(Rainforest.BROMELIAD_ITEM.get(), 6);
     }
 
-    // --- The wild: mounds, bromeliads and spawns
+    // --- The wild: bromeliads and spawns
 
     static void configured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-        var mound = Rainforest.TERMITE_MOUND.get().defaultBlockState().setValue(TermiteMoundBlock.TERMITES, TermiteMoundBlock.FULL);
-        // One to four blocks high, coming to a point.
-        context.register(MOUND, new ConfiguredFeature<>(Feature.BLOCK_COLUMN, new BlockColumnConfiguration(List.of(
-                BlockColumnConfiguration.layer(UniformInt.of(0, 3), net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider.simple(mound.setValue(TermiteMoundBlock.TIP, false))),
-                BlockColumnConfiguration.layer(ConstantInt.of(1), net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider.simple(mound.setValue(TermiteMoundBlock.TIP, true)))),
-                Direction.UP, BlockPredicate.replaceable(), true)));
         context.register(BROMELIADS, new ConfiguredFeature<>(Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider.simple(Rainforest.BROMELIAD.get())), List.of(Blocks.GRASS_BLOCK, Blocks.PODZOL), 24)));
     }
 
     static void placed(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configured) {
-        context.register(MOUND_PLACED, new PlacedFeature(configured.getOrThrow(MOUND), List.of(RarityFilter.onAverageOnceEvery(MOUND_RARITY),
-                InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
-                BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(Direction.DOWN.getNormal(), BlockTags.DIRT)), BiomeFilter.biome())));
         context.register(BROMELIADS_PLACED, new PlacedFeature(configured.getOrThrow(BROMELIADS), List.of(
                 RarityFilter.onAverageOnceEvery(BROMELIAD_RARITY), InSquarePlacement.spread(),
                 HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), BiomeFilter.biome())));
     }
 
     static void biomeModifiers(BootstrapContext<BiomeModifier> context, HolderGetter<Biome> biomes, HolderGetter<PlacedFeature> placed) {
-        context.register(modifier("termite_mounds"), new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(Rainforest.HAS_TERMITE_MOUNDS),
-                HolderSet.direct(placed.getOrThrow(MOUND_PLACED)), GenerationStep.Decoration.VEGETAL_DECORATION));
         context.register(modifier("wild_bromeliads"), new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(Rainforest.HAS_BROMELIADS),
                 HolderSet.direct(placed.getOrThrow(BROMELIADS_PLACED)), GenerationStep.Decoration.VEGETAL_DECORATION));
         spawns(context, biomes, "gorilla_spawns", Apes.GORILLAS_SPAWN_IN, Apes.GORILLA.get(), 5, 3, 5);
@@ -273,7 +252,6 @@ final class RainforestData extends RecipeProvider {
     // --- Models
 
     static void models(BlockStateProvider provider) {
-        mounds(provider);
         bromeliads(provider);
         nests(provider);
         var items = provider.itemModels();
@@ -285,43 +263,6 @@ final class RainforestData extends RecipeProvider {
                 items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
             }
         }
-    }
-
-    /** Termite Mounds: a ribbed column, or a lumpy spire on top of it, turned this way and that. One full of termites is crawling with them. */
-    private static void mounds(BlockStateProvider provider) {
-        ModelFile[][] models = new ModelFile[2][2];
-        for (int busy = 0; busy < 2; busy++) {
-            String side = busy == 1 ? "termite_mound_busy" : "termite_mound";
-            BlockModelBuilder body = mound(provider, side + "_body", side);
-            lump(body, 2, 0, 2, 14, 16, 14);
-            lump(body, 5, 0, 0.5F, 10, 16, 15.5F);
-            lump(body, 0.5F, 0, 6, 15.5F, 16, 11);
-            BlockModelBuilder tip = mound(provider, side, side);
-            lump(tip, 2, 0, 2, 14, 5, 14);
-            lump(tip, 1, 0, 6, 15, 3.5F, 11);
-            lump(tip, 3, 5, 3, 12, 9, 12);
-            lump(tip, 11, 3, 9, 14.5F, 8, 13);
-            lump(tip, 4.5F, 9, 4, 10.5F, 12.5F, 10);
-            lump(tip, 6, 12.5F, 5.5F, 9, 15, 8.5F);
-            models[busy][0] = body;
-            models[busy][1] = tip;
-        }
-        provider.getVariantBuilder(Rainforest.TERMITE_MOUND.get()).forAllStates(state -> {
-            ModelFile model = models[state.getValue(TermiteMoundBlock.TERMITES) == TermiteMoundBlock.FULL ? 1 : 0][state.getValue(TermiteMoundBlock.TIP) ? 1 : 0];
-            return ConfiguredModel.allYRotations(model, 0, false);
-        });
-        provider.simpleBlockItem(Rainforest.TERMITE_MOUND.get(), models[0][1]);
-    }
-
-    private static BlockModelBuilder mound(BlockStateProvider provider, String name, String side) {
-        return provider.models().getBuilder(name).parent(provider.models().getExistingFile(provider.mcLoc("block/block")))
-                .texture("particle", provider.modLoc("block/" + side))
-                .texture("side", provider.modLoc("block/" + side))
-                .texture("top", provider.modLoc("block/termite_mound_top"));
-    }
-
-    private static void lump(BlockModelBuilder model, float x1, float y1, float z1, float x2, float y2, float z2) {
-        model.element().from(x1, y1, z1).to(x2, y2, z2).allFaces((side, face) -> face.texture(side.getAxis() == Direction.Axis.Y ? "#top" : "#side")).end();
     }
 
     /** A Bromeliad: leaves lying out flat, more reaching up in between, a pool of rain in the middle, and the flower standing up out of it. */

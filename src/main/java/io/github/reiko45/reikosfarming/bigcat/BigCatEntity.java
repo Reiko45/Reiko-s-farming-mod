@@ -4,11 +4,8 @@ import io.github.reiko45.reikosfarming.bear.Bears;
 import io.github.reiko45.reikosfarming.critter.WayThere;
 import io.github.reiko45.reikosfarming.predator.Predators;
 import io.github.reiko45.reikosfarming.savanna.Ease;
-import io.github.reiko45.reikosfarming.savanna.ElephantEntity;
 import io.github.reiko45.reikosfarming.savanna.HerdAnimal;
-import io.github.reiko45.reikosfarming.savanna.RhinoEntity;
 import io.github.reiko45.reikosfarming.savanna.SafariAnimal;
-import io.github.reiko45.reikosfarming.savanna.ZebraEntity;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
@@ -64,7 +61,7 @@ import net.minecraft.world.phys.Vec3;
  *       down and pounces. After {@value #RUSH_TIME} ticks of that it's out of breath.</li>
  *   <li>It eats where the prey fell, and then isn't hungry for {@code bigCatHuntDays} days. Some time later it leaves Big Cat
  *       Dung.</li>
- *   <li>It drinks at the same watering holes as the herds, keeps clear of grown elephants and rhinos, and runs from Bear Spray.</li>
+ *   <li>It drinks at the same watering holes as the herds, keeps clear of grown elephants, rhinos and hippos, and runs from Bear Spray.</li>
  *   <li>A well-fed female with a male about may have a litter.</li>
  * </ul>
  */
@@ -84,7 +81,7 @@ public abstract class BigCatEntity extends SafariAnimal {
     public static final float DAZZLED_CHANCE = 0.5F;
     /** How close a person can come to a sleeping cat before it wakes, unless they're crouching. */
     public static final double WAKE_RANGE = 4.0;
-    /** How far it keeps from grown elephants and rhinos. */
+    /** How far it keeps from grown elephants, rhinos and hippos. */
     public static final float GIANT_RANGE = 6.0F;
     /** How far off it hears a Bear Bell. */
     public static final double BELL_DISTANCE = 16.0;
@@ -145,6 +142,63 @@ public abstract class BigCatEntity extends SafariAnimal {
     /** Whether it runs from people rather than face them down. */
     protected abstract boolean keepsOutOfSight();
 
+    /** Whether a family of them hunts together, and shares what one of them kills. */
+    protected boolean huntsTogether() {
+        return false;
+    }
+
+    /** Whether it would take on {@code one} at all, of the animals big cats hunt. */
+    protected boolean fancies(LivingEntity one) {
+        return true;
+    }
+
+    /** Whether it creeps up on its prey first, and whether it pounces; one that doesn't runs it down in the open. */
+    protected boolean stalks() {
+        return true;
+    }
+
+    protected boolean pounces() {
+        return true;
+    }
+
+    /** From how close it breaks into a run, in blocks. */
+    protected double rushDistance() {
+        return RUSH_DISTANCE;
+    }
+
+    /** How long it can keep that up, how fast it goes, as a share of its walk, and how long it's out of breath after, in ticks. */
+    protected int rushTime() {
+        return RUSH_TIME;
+    }
+
+    protected double rushSpeed() {
+        return 1.9;
+    }
+
+    protected int windedTime() {
+        return WINDED_TIME;
+    }
+
+    /** Whether a run leaves it winded even when it caught what it was after. */
+    protected boolean isSpentByRunning() {
+        return false;
+    }
+
+    /** How far off it can pick out prey, in blocks. */
+    protected int huntRadius() {
+        return BigCats.huntRadius();
+    }
+
+    /** What it says as it breaks into a run. */
+    protected SoundEvent getRushSound() {
+        return BigCats.SNARL.get();
+    }
+
+    /** What it leaves behind some time after a meal. */
+    protected ItemStack droppings() {
+        return new ItemStack(BigCats.DUNG.get());
+    }
+
     @Override
     public boolean isHunter() {
         return true;
@@ -166,6 +220,11 @@ public abstract class BigCatEntity extends SafariAnimal {
         goalSelector.addGoal(9, new RestGoal());
     }
 
+    /** Whether it's a grown elephant, rhino or hippo, which no cat gets in the way of. */
+    private static boolean isGiant(LivingEntity entity) {
+        return entity instanceof HerdAnimal herd && herd.isGiant() && !herd.isBaby();
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
@@ -174,17 +233,17 @@ public abstract class BigCatEntity extends SafariAnimal {
         builder.define(DATA_POUNCING, false);
     }
 
-    /** Whether it's a grown elephant or rhino, which no cat gets in the way of. */
-    private static boolean isGiant(LivingEntity entity) {
-        return !entity.isBaby() && (entity instanceof ElephantEntity || entity instanceof RhinoEntity);
-    }
-
     // --- Day and night
 
     /** Whether cats are up and about: from late afternoon till the morning's well on, and whenever a storm's as good as night. */
     public static boolean isProwlingTime(Level level) {
         long time = Math.floorMod(level.getDayTime(), 24000L);
         return time >= 11000 || time < 1500 || level.isThundering();
+    }
+
+    /** Whether it's the time of day for it to be up and about. Most cats keep to {@link #isProwlingTime}. */
+    protected boolean isUpAndAbout() {
+        return isProwlingTime(level());
     }
 
     @Override
@@ -211,7 +270,7 @@ public abstract class BigCatEntity extends SafariAnimal {
 
     /** Whether it would lie down just now: it's day, and nothing's the matter. */
     public boolean wantsRest() {
-        return !isProwlingTime(level()) && level().getGameTime() >= restlessUntil && !isFleeing() && getTarget() == null && kill == null
+        return !isUpAndAbout() && level().getGameTime() >= restlessUntil && !isFleeing() && getTarget() == null && kill == null
                 && !isPassenger() && !isLeashed();
     }
 
@@ -321,8 +380,13 @@ public abstract class BigCatEntity extends SafariAnimal {
     public void spotted(Vec3 by) {
         if (prey != null || isCrouched()) {
             stopHunting();
-            windedUntil = level().getGameTime() + WINDED_TIME;
+            windedUntil = level().getGameTime() + windedTime();
         }
+    }
+
+    /** Whether it's still getting its breath back. */
+    public boolean isWinded() {
+        return level().getGameTime() < windedUntil;
     }
 
     // --- Hunting
@@ -361,8 +425,8 @@ public abstract class BigCatEntity extends SafariAnimal {
 
     /** Whether it's out hunting: grown, awake, hungry, at the right time of day, and not frightened, winded or in a fight. */
     public boolean hunts() {
-        return BigCats.hunt() && !isBaby() && !isAsleep() && isProwlingTime(level()) && isHungry() && kill == null && !isFleeing() && !isSeenOff()
-                && getTarget() == null && !isLeashed() && !isPassenger() && level().getGameTime() >= windedUntil;
+        return BigCats.hunt() && !isBaby() && !isAsleep() && isUpAndAbout() && isHungry() && kill == null && !isFleeing() && !isSeenOff()
+                && getTarget() == null && !isLeashed() && !isPassenger() && !isWinded();
     }
 
     /** What it's after, or null. */
@@ -392,7 +456,7 @@ public abstract class BigCatEntity extends SafariAnimal {
      */
     @Nullable
     public LivingEntity findPrey() {
-        int radius = BigCats.huntRadius();
+        int radius = huntRadius();
         List<LivingEntity> near = level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(radius, 8.0, radius),
                 entity -> entity != this && !entity.isInWater() && BigCats.isPrey(this, entity)
                         && distanceToSqr(entity) <= (double) radius * radius);
@@ -400,7 +464,8 @@ public abstract class BigCatEntity extends SafariAnimal {
         for (LivingEntity one : near) {
             about.merge(one.getType(), 1, Integer::sum);
         }
-        List<LivingEntity> choice = new ArrayList<>(near.stream().filter(one -> about.get(one.getType()) >= BigCats.spareHerdsUnder()).toList());
+        List<LivingEntity> choice = new ArrayList<>(near.stream()
+                .filter(one -> fancies(one) && about.get(one.getType()) >= BigCats.spareHerdsUnder()).toList());
         choice.sort(Comparator.comparingDouble(this::effort));
         for (LivingEntity one : choice.subList(0, Math.min(4, choice.size()))) {
             Path way = WayThere.plan(this, one.blockPosition(), 1);
@@ -426,15 +491,19 @@ public abstract class BigCatEntity extends SafariAnimal {
     }
 
     private void stopHunting() {
+        huntOver();
         prey = null;
         setCrouched(false);
         entityData.set(DATA_POUNCING, false);
     }
 
-    /** It lands on {@code one}, claws out. Returns whether it hit: the stripes of a running herd of zebras may fool it. */
+    /**
+     * It lands on {@code one}, claws out. Returns whether it hit: the stripes of a running herd of zebras may fool it, or a gazelle
+     * jump clear.
+     */
     public boolean strike(LivingEntity one) {
         blow();
-        if (one instanceof ZebraEntity zebra && zebra.dazzles() && random.nextFloat() < DAZZLED_CHANCE) {
+        if (one instanceof HerdAnimal game && game.slips(this)) {
             playSound(BigCats.SNARL.get(), 0.7F, getVoicePitch());
             return false;
         }
@@ -447,9 +516,12 @@ public abstract class BigCatEntity extends SafariAnimal {
         return hit;
     }
 
-    /** There's a kill at {@code pos}: it'll eat there. Lions call the rest of the pride over. */
+    /** There's a kill at {@code pos}: it'll eat there, and so will the others, if its kind hunts together. */
     protected void shareKill(Vec3 pos) {
         callToKill(pos);
+        if (huntsTogether()) {
+            family().forEach(other -> other.callToKill(pos));
+        }
     }
 
     /** It comes to eat at {@code pos}, if it's hungry. */
@@ -575,7 +647,7 @@ public abstract class BigCatEntity extends SafariAnimal {
         if (dungAt > 0 && level.getGameTime() >= dungAt && !isAsleep() && onGround()) {
             dungAt = 0;
             if (!isBaby()) {
-                spawnAtLocation(BigCats.DUNG.get());
+                spawnAtLocation(droppings());
             }
         }
         long day = Bears.dayOf(level);
@@ -793,8 +865,8 @@ public abstract class BigCatEntity extends SafariAnimal {
 
         @Override
         public boolean canContinueToUse() {
-            double far = BigCats.huntRadius() * 1.8;
-            return prey != null && prey.isAlive() && hunts() && lost < 6 && ticks < (rushing ? RUSH_TIME : STALK_TIME)
+            double far = huntRadius() * 1.8;
+            return prey != null && prey.isAlive() && hunts() && lost < 6 && ticks < (rushing ? rushTime() : STALK_TIME)
                     && distanceToSqr(prey) <= far * far;
         }
 
@@ -810,14 +882,15 @@ public abstract class BigCatEntity extends SafariAnimal {
             landIn = 0;
             biteIn = 0;
             rushing = false;
-            setCrouched(true);
+            setCrouched(stalks());
         }
 
         private void rush() {
             rushing = true;
             ticks = 0;
             setCrouched(false);
-            playSound(BigCats.SNARL.get(), 1.0F, getVoicePitch());
+            playSound(getRushSound(), 1.0F, getVoicePitch());
+            rushed();
         }
 
         @Override
@@ -828,7 +901,7 @@ public abstract class BigCatEntity extends SafariAnimal {
             ticks++;
             getLookControl().setLookAt(prey, 40.0F, 30.0F);
             double distance = distanceToSqr(prey);
-            if (!rushing && (distance <= RUSH_DISTANCE * RUSH_DISTANCE && hasLineOfSight(prey) || prey instanceof SafariAnimal game && game.isFleeing())) {
+            if (!rushing && (distance <= rushDistance() * rushDistance() && hasLineOfSight(prey) || prey instanceof SafariAnimal game && game.isFleeing())) {
                 rush();
             }
             if (biteIn > 0) {
@@ -854,7 +927,7 @@ public abstract class BigCatEntity extends SafariAnimal {
                     biteIn = 14;
                     return;
                 }
-                if (distance <= POUNCE_DISTANCE * POUNCE_DISTANCE && onGround() && hasLineOfSight(prey)) {
+                if (pounces() && distance <= POUNCE_DISTANCE * POUNCE_DISTANCE && onGround() && hasLineOfSight(prey)) {
                     Vec3 line = prey.position().add(prey.getDeltaMovement().scale(6.0)).subtract(position()).multiply(1.0, 0.0, 1.0);
                     Vec3 leap = line.normalize().scale(Math.min(0.9, 0.28 + line.length() * 0.13));
                     setDeltaMovement(leap.x, 0.36, leap.z);
@@ -869,7 +942,7 @@ public abstract class BigCatEntity extends SafariAnimal {
                 Path way = getNavigation().createPath(prey, 1);
                 if (way != null && way.canReach()) {
                     lost = 0;
-                    getNavigation().moveTo(way, rushing ? 1.9 : 0.75);
+                    getNavigation().moveTo(way, rushing ? rushSpeed() : stalks() ? 0.75 : 1.1);
                 } else {
                     lost++;
                 }
@@ -878,8 +951,8 @@ public abstract class BigCatEntity extends SafariAnimal {
 
         @Override
         public void stop() {
-            if (rushing && kill == null) {
-                windedUntil = level().getGameTime() + WINDED_TIME; // out of breath, and nothing to show for it
+            if (rushing && (kill == null || isSpentByRunning())) {
+                windedUntil = level().getGameTime() + windedTime(); // out of breath, and as a rule nothing to show for it
             }
             stopHunting();
             getNavigation().stop();
@@ -887,8 +960,22 @@ public abstract class BigCatEntity extends SafariAnimal {
         }
     }
 
-    /** It has found {@code quarry}: a lion tells the pride. */
+    /** It has broken into a run, and it's done hunting, whether it caught anything or not. */
+    protected void rushed() {
+    }
+
+    protected void huntOver() {
+    }
+
+    /** It has found {@code quarry}: if its kind hunts together, the others that are up and hungry go after it too. */
     protected void rally(LivingEntity quarry) {
+        if (huntsTogether()) {
+            for (BigCatEntity other : family()) {
+                if (other.prey() == null && other.hunts()) {
+                    other.goAfter(quarry);
+                }
+            }
+        }
     }
 
     /** It goes to where its prey fell, and eats. */
