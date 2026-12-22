@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": [
+      {
+        "item": "reikosfarming:field_stone"
+      },
+      {
+        "item": "minecraft:cobblestone"
+      },
+      {
+        "item": "minecraft:mossy_cobblestone"
+      },
+      {
+        "item": "minecraft:cobbled_deepslate"
+      }
+    ],
+    "S": [
+      {
+        "item": "minecraft:stone_slab"
+      },
+      {
+        "item": "minecraft:smooth_stone_slab"
+      },
+      {
+        "item": "minecraft:cobblestone_slab"
+      },
+      {
+        "item": "reikosfarming:fieldstone_slab"
+      }
+    ]
+  },
+  "pattern": [
+    " S ",
+    "RRR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:rock_pile"
+  }
+}

@@ -435,6 +435,12 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // The Squirrel Feeder, Beaver Dam and Otter Holt drop themselves (the feeder and holt spill what's in them); a Beaver Lodge
         // drops from its lower half only; a Gnawed Stump gives a few sticks.
         dropSelf(io.github.reiko45.reikosfarming.squirrel.Squirrels.FEEDER.get());
+        // Quill Mats, burrows and mounds (who's in them gets out), Rock Piles and Shed Snakeskins drop themselves.
+        dropSelf(io.github.reiko45.reikosfarming.porcupine.Porcupines.QUILL_MAT.get());
+        dropSelf(io.github.reiko45.reikosfarming.chipmunk.Chipmunks.BURROW.get());
+        dropSelf(io.github.reiko45.reikosfarming.prairiedog.PrairieDogs.MOUND.get());
+        dropSelf(io.github.reiko45.reikosfarming.reptile.Reptiles.ROCK_PILE.get());
+        dropSelf(io.github.reiko45.reikosfarming.reptile.Reptiles.SNAKESKIN.get());
         dropSelf(io.github.reiko45.reikosfarming.beaver.Beavers.DAM.get());
         dropSelf(io.github.reiko45.reikosfarming.otter.Otters.HOLT.get());
         // The Heron Decoy, Kingfisher Perch, Seal Raft and Penguin Nest Box drop themselves (the box spills its guano).

@@ -370,6 +370,7 @@ public final class ModDataMapProvider extends DataMapProvider {
         compostables.add(io.github.reiko45.reikosfarming.woodpecker.Woodpeckers.SUET_CAKE, new Compostable(0.3F), false);
         // Acorns compost like seeds; a squirrel's buried nuts sprout into their trees.
         SquirrelBeaverOtterData.dataMaps(compostables, builder(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPROUTS_INTO));
+        PricklyBurrowerReptileData.dataMaps(compostables);
         peppersAndFlowers(compostables);
         marketValues();
     }

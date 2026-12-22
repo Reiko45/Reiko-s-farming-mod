@@ -1233,6 +1233,20 @@ public final class ModRegistries {
         wildHomes.addAll(io.github.reiko45.reikosfarming.beaver.Beavers.BLOCK_ITEMS);
         wildHomes.addAll(io.github.reiko45.reikosfarming.otter.Otters.BLOCK_ITEMS);
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.hedgehog.Hedgehogs.HOUSE_ITEM) + 1, wildHomes);
+        // The porcupine's, chipmunk's, prairie dog's, lizard's and garden snake's spawn eggs right after the squirrel's, and their
+        // quills, burrows, Rock Pile and Shed Snakeskin right after the Squirrel Feeder.
+        var smallWildEggs = new ArrayList<DeferredItem<? extends Item>>();
+        smallWildEggs.addAll(io.github.reiko45.reikosfarming.porcupine.Porcupines.SPAWN_EGGS);
+        smallWildEggs.addAll(io.github.reiko45.reikosfarming.chipmunk.Chipmunks.SPAWN_EGGS);
+        smallWildEggs.addAll(io.github.reiko45.reikosfarming.prairiedog.PrairieDogs.SPAWN_EGGS);
+        smallWildEggs.addAll(io.github.reiko45.reikosfarming.reptile.Reptiles.SPAWN_EGGS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.squirrel.Squirrels.SPAWN_EGG) + 1, smallWildEggs);
+        var smallWildHomes = new ArrayList<DeferredItem<? extends Item>>();
+        smallWildHomes.addAll(io.github.reiko45.reikosfarming.porcupine.Porcupines.ITEMS);
+        smallWildHomes.addAll(io.github.reiko45.reikosfarming.chipmunk.Chipmunks.ITEMS);
+        smallWildHomes.addAll(io.github.reiko45.reikosfarming.prairiedog.PrairieDogs.ITEMS);
+        smallWildHomes.addAll(io.github.reiko45.reikosfarming.reptile.Reptiles.ITEMS);
+        items.addAll(items.indexOf(io.github.reiko45.reikosfarming.squirrel.Squirrels.FEEDER_ITEM) + 1, smallWildHomes);
         // The heron's, kingfisher's, seal's and penguin's spawn eggs right after the otter's, and the Heron Decoy, Kingfisher Perch,
         // Seal Raft and Penguin Nest Box right after the Otter Holt: more wild neighbours that live off fish.
         items.addAll(items.indexOf(io.github.reiko45.reikosfarming.otter.Otters.SPAWN_EGG) + 1, List.of(
@@ -1520,6 +1534,11 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.bear.Bears.register(modEventBus);
         io.github.reiko45.reikosfarming.predator.Predators.register(modEventBus);
         io.github.reiko45.reikosfarming.squirrel.Squirrels.register(modEventBus);
+        io.github.reiko45.reikosfarming.den.Dens.register();
+        io.github.reiko45.reikosfarming.porcupine.Porcupines.register(modEventBus);
+        io.github.reiko45.reikosfarming.chipmunk.Chipmunks.register(modEventBus);
+        io.github.reiko45.reikosfarming.prairiedog.PrairieDogs.register(modEventBus);
+        io.github.reiko45.reikosfarming.reptile.Reptiles.register(modEventBus);
         io.github.reiko45.reikosfarming.beaver.Beavers.register(modEventBus);
         io.github.reiko45.reikosfarming.otter.Otters.register(modEventBus);
         io.github.reiko45.reikosfarming.heron.Herons.register(modEventBus);

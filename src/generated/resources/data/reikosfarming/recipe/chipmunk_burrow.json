@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "minecraft:dirt"
+    },
+    "M": {
+      "item": "minecraft:moss_carpet"
+    },
+    "S": {
+      "tag": "reikosfarming:chipmunk_food"
+    }
+  },
+  "pattern": [
+    "MSM",
+    "DDD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:chipmunk_burrow"
+  }
+}

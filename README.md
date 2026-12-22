@@ -271,6 +271,17 @@ src/main/java/io/github/reiko45/reikosfarming/
                               Gnawed Stumps (client/BeaverModel.java, BeaverRenderer.java)
   otter/                      river otters that fish, dive and play (OtterEntity.java), and the Otter Holt larder
                               (OtterHoltBlockEntity.java; client/OtterModel.java, OtterRenderer.java)
+  den/                        what burrowing animals share: a home block they go into out of the world and come out of
+                              (DenBlockEntity.java, EnterDenGoal.java), and digging a new one (DigDenGoal.java)
+  porcupine/                  porcupines that climb trees, gnaw bark and bristle (PorcupineEntity.java), their quills and
+                              the Quill Mat (QuillMatBlock.java; client/PorcupineModel.java, PorcupineRenderer.java)
+  chipmunk/                   chipmunks that stuff their cheeks with seeds (ChipmunkEntity.java) and store them in the
+                              Chipmunk Burrow's larder (ChipmunkBurrowBlockEntity.java; client/ChipmunkModel.java)
+  prairiedog/                 prairie dog towns with sentries, barks and jump-yips (PrairieDogEntity.java,
+                              PrairieDogMoundBlockEntity.java; client/PrairieDogModel.java)
+  reptile/                    lizards that eat crop pests (LizardEntity.java) and garden snakes that keep mice off
+                              (GardenSnakeEntity.java), the Rock Pile they bask on and live in (RockPileBlockEntity.java)
+                              and the Shed Snakeskin (client/LizardModel.java, GardenSnakeModel.java)
   shore/                      the water's edge: ShoreAnimal.java (swimming, breath, fish; seals and penguins share it) and Shores.java
   heron/                      herons that wade, spear fish, fly off and visit fish ponds (HeronEntity.java), and the Heron Decoy
   kingfisher/                 kingfishers that dive from a Kingfisher Perch (KingfisherEntity.java) and hurry a bobber's bites
@@ -4151,6 +4162,100 @@ Sleek, playful fishers of the rivers and lakes.
   again, juggles a pebble in its paws, or romps and tumbles with another otter.
 - They breed on raw fish and crayfish (`reikosfarming:otter_food`), and a pup takes after its parents and
   lives in their holt if there's room. Otters drop nothing.
+
+### Porcupines, quills and the Quill Mat
+
+Slow, short-sighted and thoroughly prickly tree climbers.
+
+- Porcupines live wild on their own in the woods, broadleaf and pine (`reikosfarming:spawns_porcupines`):
+  dark mostly, one in three brown, one in sixty white. By day one climbs a tree within 10 blocks (three
+  blocks of clear trunk at least, eight at most) and dozes, hugging the trunk; at night it comes down.
+- **They gnaw bark.** Each night a porcupine gnaws the bark off up to two logs of a wild tree, one with leaves
+  of its own: the log is left stripped and a **Tanbark** drops for the tanning vat. Logs a player built with
+  are never touched. Off with `porcupineGnawsTrees`, and with the `mobGriefing` game rule.
+- **They bristle.** A dog, wolf, fox or polar bear within 5 blocks (`reikosfarming:porcupine_threats`), or a
+  player walking up within 2.5 without crouching, makes one stop, put its quills up and turn its back.
+  Whatever hits it or blunders into it then is pricked, and an animal that was after it lets it be.
+- **Porcupine Quills** are shed about every `porcupineQuillTime` (12000) ticks, twice as often by one that has
+  been to a Salt Lick. Crouch up to a calm one with a Grooming Brush for one or two more, once a day. A quill,
+  a stick and a feather make four arrows, and a quill does for a feather in a Book and Quill.
+- **Quill Mat** (three quills over three wooden slabs make six): lay it round a garden or before a store.
+  Raccoons, skunks, opossums, badgers, wild boar, rabbits, foxes, wolves, deer, elk, moose and prairie dogs
+  (`reikosfarming:quill_mat_deters`) won't set foot on it. Monsters don't know better: it pricks and slows them, and
+  a barefoot player who doesn't crouch. Farm animals step over it unharmed.
+- They breed on apples, berries and acorns (`reikosfarming:porcupine_food`). A porcupine drops one to three
+  quills.
+
+### Chipmunks and the Chipmunk Burrow
+
+Tiny, striped, and forever carrying off seeds.
+
+- Chipmunks live wild in the woods (`reikosfarming:spawns_chipmunks`): chestnut ones, a smaller greyer kind in
+  the pines (`reikosfarming:least_chipmunk_biomes`), and one in fifty blonde.
+- **They stuff their cheeks.** By day a chipmunk picks up the seeds and nuts it finds lying about
+  (`reikosfarming:chipmunk_food`: anything in `c:seeds`, and what squirrels eat) once they've lain there for five
+  seconds, and every `chipmunkForageTime` (600) ticks or so rummages in the long grass and comes up with what
+  the grass would drop. Up to eight go in its cheeks, which swell up for all to see. Hand it some and it
+  crams those in too.
+- **Chipmunk Burrow** (two moss carpets with a seed or nut between, over three dirt): three chipmunks live in
+  one. With its cheeks full a chipmunk runs home and empties them into the larder, nine slots of it.
+  Seeds dropped within ten blocks of the burrow bring it back from wherever it has wandered off to.
+  Right-click the burrow with an empty hand to take the seeds out and see who lives there; hoppers can take
+  them too. One with no burrow within 24 blocks digs its own (`chipmunkDigsBurrows`, never by a tilled
+  field), and an empty burrow near a player and near trees draws in a wild one by day
+  (`chipmunkArrivalChance`, 0.15 a minute).
+- They sleep down there at night, and bolt down it when a dog, cat, fox, wolf, ferret or raccoon
+  (`reikosfarming:chipmunk_threats`) or a running player comes near. They breed on seeds and nuts, go in a
+  Wicker Carrier, and drop only what's in their cheeks.
+
+### Prairie dog towns
+
+Plump little diggers of the open plains, and a farm's best lookouts by day.
+
+- Prairie dogs live wild on the plains and savannas, three to five at a time
+  (`reikosfarming:spawns_prairie_dogs`): sandy, one in four grey, one in sixty white.
+- **They dig towns.** Four live in a **Prairie Dog Mound**. A homeless one digs its first, and when a town is
+  full someone digs another nearby (`prairieDogsDig`), up to `prairieDogTownSize` (6) mounds; never by a
+  tilled field. Mounds within 24 blocks of one another join up underground, so one that goes down here may
+  come up there. Where two grown ones slept there's sometimes a pup in the morning (`prairieDogPupChance`,
+  0.15).
+- **One stands sentry**, bolt upright on a mound, and sees danger 14 blocks off: a monster, a dog, wolf, cat,
+  fox, ferret, badger or raccoon (`reikosfarming:prairie_dog_threats`), or a player running. It barks,
+  everyone within 20 blocks dives down the nearest hole, and a monster it barked at glows for five seconds
+  (`prairieDogAlarmGlow`). When it's safe again the first one up flings itself back with a "yip!", and the
+  whole town joins in.
+- They graze the grass and leave crops be, greet each other with a kiss, and turn bare dirt round their mounds
+  (`reikosfarming:prairie_dog_greens_over`) back to grass. Feed one grass, ferns, dandelions, carrots or wheat
+  (`reikosfarming:prairie_dog_food`) and the town trusts you for a day.
+- Start a town with a mound of your own (grass over dirt between two coarse dirt) set on the plains: a wild pair
+  moves in by day now and then (`prairieDogArrivalChance`, 0.1 a minute), or bring some in a Wicker Carrier.
+  Right-click a mound to see how many live in it and in the town. Prairie dogs drop nothing.
+
+### Lizards, garden snakes and the Rock Pile
+
+The cold-blooded help: they want the sun first, and then they go to work.
+
+- **Rock Pile** (a stone, smooth stone, cobblestone or fieldstone slab over three cobblestones or field
+  stones): set it where the sun gets to it, by the crops or the stores. A wild lizard or garden snake moves in on a fine
+  day (`reptileArrivalChance`, 0.15 a minute, near a player; not where it snows). Up to four lizards and two
+  snakes live in one. Right-click it to see who does, how many crops they've cleared and mice they've caught.
+- They go in at night, in the rain, and when a cat, fox, ferret, badger, hedgehog, raccoon or owl
+  (`reikosfarming:reptile_threats`) or a player walking up frightens them; crouch, or hold out something they
+  eat, and they stay. Each comes out cold and basks for fifteen seconds on its pile or on any stone in the
+  sun (`reikosfarming:reptile_basking_spots`) before it hunts.
+- **Lizards** (`reikosfarming:spawns_lizards`): fence lizards and blue-tailed skinks on the plains and in the
+  woods, green anoles in jungles and swamps, collared lizards in deserts and badlands. A warm one snaps the
+  pests off crops within `lizardRadius` (10) blocks, eight crops a day (`lizardAppetite`), and by day in fine
+  weather a pile with lizards living in it eats `lizardPestChance` (0.35) of the pests about to settle round it.
+  They run up walls. Hurt, one drops its tail and gets away; the new one takes a day to grow.
+- **Garden snakes** (`reikosfarming:spawns_garden_snakes`): garter, green and corn snakes, one in forty pale.
+  They're harmless. A warm one hunts the mice at your stores and swallows them whole, with a lump to show for
+  it, and one living in a pile keeps mice from moving into the stores within `snakeGuardRadius` (12) blocks.
+- **Shed Snakeskin:** a snake sheds its skin about every `snakeShedTime` (18000) ticks, sooner after a mouse.
+  Hang it on the side of a block within 5 blocks of a store and mice won't move in there either. It
+  composts too.
+- Lizards breed on earthworms and spider eyes (`reikosfarming:lizard_food`), snakes on earthworms, eggs and raw
+  fish (`reikosfarming:garden_snake_food`). Both go in a Wicker Carrier and drop nothing.
 
 ### Herons and the Heron Decoy
 
