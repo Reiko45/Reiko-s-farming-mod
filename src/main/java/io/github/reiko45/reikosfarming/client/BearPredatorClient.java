@@ -25,7 +25,7 @@ public final class BearPredatorClient {
             event.registerEntityRenderer(Predators.COYOTE.get(), context -> new PredatorRenderer<CoyoteEntity, CoyoteModel>(context,
                     new CoyoteModel(context.bakeLayer(CoyoteModel.LAYER)), "coyote", 1.0F, 0.4F));
             event.registerEntityRenderer(Predators.BOBCAT.get(), context -> new PredatorRenderer<BobcatEntity, BobcatModel>(context,
-                    new BobcatModel(context.bakeLayer(BobcatModel.LAYER)), "bobcat", 0.9F, 0.35F));
+                    new BobcatModel(context.bakeLayer(BobcatModel.LAYER)), "bobcat", BobcatModel.SCALE, 0.35F));
         });
     }
 }
