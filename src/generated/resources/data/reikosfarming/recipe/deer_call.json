@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "reikosfarming:roe_antler"
+    },
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "tag": "c:strings"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:deer_call"
+  }
+}

@@ -531,6 +531,11 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         // threads leave a little silk.
         WetlandCaveData.DROP_THEMSELVES.forEach(home -> dropSelf(home.get()));
         ShowyCleanupData.DROP_THEMSELVES.forEach(home -> dropSelf(home.get()));
+        WoodPetData.DROP_THEMSELVES.forEach(home -> dropSelf(home.get()));
+        add(io.github.reiko45.reikosfarming.smallpet.SmallPets.AVIARY_DOOR.get(), this::createDoorTable);
+        // Blown up, the cage still drops every time: there may be somebody's bird in it.
+        add(io.github.reiko45.reikosfarming.smallpet.SmallPets.BIRDCAGE.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(io.github.reiko45.reikosfarming.smallpet.SmallPets.BIRDCAGE_ITEM.get()))));
         HighlandSteppeData.DROP_THEMSELVES.forEach(block -> dropSelf(block.get()));
         // A hot spring can be moved, stone by stone. A gharial's eggs can't.
         for (Block block : java.util.List.of(io.github.reiko45.reikosfarming.hotspring.HotSprings.VENT.get(), io.github.reiko45.reikosfarming.hotspring.HotSprings.SINTER.get(),
@@ -563,6 +568,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(io.github.reiko45.reikosfarming.river.RiverLife.EEL_TANK.get());
         dropSelf(io.github.reiko45.reikosfarming.deepsea.DeepSea.LOBSTER_POT.get());
         dropSelf(io.github.reiko45.reikosfarming.deepsea.DeepSea.MORAY_DEN.get());
+        io.github.reiko45.reikosfarming.coralreef.CoralReef.ANEMONES.forEach(anemone -> dropSelf(anemone.get()));
         var lamp = io.github.reiko45.reikosfarming.reef.ReefLife.JELLYFISH_LAMP.get();
         var guest = io.github.reiko45.reikosfarming.reef.JellyfishLampBlock.GUEST;
         add(lamp, LootTable.lootTable().withPool(applyExplosionCondition(lamp, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))

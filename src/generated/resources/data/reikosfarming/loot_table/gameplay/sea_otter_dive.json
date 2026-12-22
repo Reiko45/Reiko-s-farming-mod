@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:mussel",
+          "weight": 34
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:oyster",
+          "weight": 26
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:raw_crayfish",
+          "weight": 16
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:purple_sea_urchin",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:red_sea_urchin",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reikosfarming:green_sea_urchin",
+          "weight": 8
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "reikosfarming:gameplay/sea_otter_dive"
+}

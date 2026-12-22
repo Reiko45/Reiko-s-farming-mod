@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:clock"
+    },
+    "F": {
+      "item": "reikosfarming:cuckoo_feather"
+    },
+    "L": {
+      "tag": "minecraft:leaves"
+    },
+    "N": {
+      "item": "minecraft:chain"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "PFP",
+    "PCP",
+    "NLN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "reikosfarming:cuckoo_clock"
+  }
+}

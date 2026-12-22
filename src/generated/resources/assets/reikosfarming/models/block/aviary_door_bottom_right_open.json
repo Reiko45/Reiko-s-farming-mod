@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_bottom_right_open",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "reikosfarming:block/aviary_door_bottom",
+    "top": "reikosfarming:block/aviary_door_top"
+  }
+}

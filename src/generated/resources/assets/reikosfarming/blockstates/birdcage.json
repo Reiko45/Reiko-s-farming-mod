@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "reikosfarming:block/birdcage"
+    },
+    "hanging=true": {
+      "model": "reikosfarming:block/birdcage_hanging"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sepia": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reikosfarming:sepia"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "reikosfarming:brown_dye_from_sepia"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sepia"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reikosfarming:brown_dye_from_sepia"
+    ]
+  }
+}

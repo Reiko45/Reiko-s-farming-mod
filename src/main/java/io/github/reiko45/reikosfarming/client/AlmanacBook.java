@@ -584,6 +584,12 @@ public final class AlmanacBook {
             tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));
             before = animal;
         }
+        // The kelp coast, and then the coral reef, between those and the tide pools.
+        before = "hermit_crabs";
+        for (String animal : List.of("sea_otters", "sea_urchins", "sea_lions", "cuttlefish", "sunfish", "clownfish", "lionfish", "parrotfish", "cleaner_shrimp")) {
+            tools.add(tools.indexOf(Component.translatable(KEY + "tools." + before)) + 1, Component.translatable(KEY + "tools." + animal));
+            before = animal;
+        }
         // Ladybugs, dragonflies, mantises and crickets right after the butterflies and fireflies.
         tools.add(tools.indexOf(Component.translatable(KEY + "tools.garden_insects")) + 1, Component.translatable(KEY + "tools.garden_bugs"));
         // And after those the bigger ones, with more legs, and where to keep them.
@@ -609,6 +615,14 @@ public final class AlmanacBook {
                 "giant_anteaters", "termites", "poison_dart_frogs", "okapis", "bongos", "duikers", "fruit_bats", "sugar_gliders", "bushbabies",
                 "aardvarks", "pangolins", "weasels", "wolverines", "red_pandas")) {
             tools.add(jungle++, Component.translatable(KEY + "tools." + page));
+        }
+        // The woods at home: each beside whoever's most like it. The small pets go right after the guinea pigs.
+        for (List<String> pages : List.of(List.of("fallow_deer", "roe_deer"), List.of("squirrels", "dormice", "pine_martens"), List.of("songbirds", "cuckoos", "nightingales"),
+                List.of("guinea_pigs", "hamsters", "budgies", "canaries", "aviaries"))) {
+            int page = tools.indexOf(Component.translatable(KEY + "tools." + pages.getFirst())) + 1;
+            for (String animal : pages.subList(1, pages.size())) {
+                tools.add(page++, Component.translatable(KEY + "tools." + animal));
+            }
         }
         // The Asian forests' animals and the South American wilds' right after them, the hot springs beside the monkeys that sit in them.
         for (String page : List.of("gibbons", "sun_bears", "gharials", "snow_monkeys", "hot_springs", "coatis", "peccaries", "maras", "giant_otters")) {

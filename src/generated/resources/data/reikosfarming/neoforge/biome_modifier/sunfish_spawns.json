@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#reikosfarming:spawns_sunfish",
+  "spawners": {
+    "type": "reikosfarming:sunfish",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 1
+  }
+}

@@ -394,6 +394,20 @@ src/main/java/io/github/reiko45/reikosfarming/
   deepsea/                    anglerfish and the Angler Cap, giant squid (GiantSquidEntity.java), morays and their den, lobsters
                               (LobsterEntity.java) and the Lobster Pot on a rope from its buoy (LobsterPotBlockEntity.java,
                               LobsterBuoyBlock.java); DeepSea.java has what they share
+  kelpcoast/                  sea otters (SeaOtterEntity.java), sea lions and their ball (SeaLionEntity.java), cuttlefish that take
+                              any colour (CuttlefishEntity.java), sea urchins that cling and graze (SeaUrchinEntity.java, on
+                              reef/ClingingAnimal.java, as the starfish are) and sunfish; KelpCoast.java has what they share
+  coralreef/                  sea anemones (SeaAnemoneBlock.java) and the families of clownfish in them (ClownfishEntity.java),
+                              lionfish, parrotfish and cleaner shrimp; CoralReef.java has what they share (client/KelpReefClient.java
+                              has the renderers of both)
+  woodland/                   the woods at home (Woodlands.java): roe deer that bark at monsters (RoeDeerEntity.java) and the
+                              Deer Call, dormice and pine martens on a shared base (BoxSleeper.java) with the boxes they sleep
+                              in (SleepBoxBlockEntity.java), cuckoos that lay in other birds' nests (CuckooEntity.java), the
+                              Cuckoo Clock, and nightingales (NightingaleEntity.java, Birdsong.java)
+  smallpet/                   small pets (SmallPets.java): hamsters (HamsterEntity.java) and the Hamster Cage that runs Grow
+                              Lights, budgies that learn tunes (BudgieEntity.java, Tune.java) and canaries (CanaryEntity.java)
+                              on a shared base (CageBird.java), the Birdcage, and aviaries (Aviaries.java,
+                              AviaryFeederBlockEntity.java; client/WoodPetClient.java has the renderers of both)
   crossbreeding/              Crop Sticks, the crossbreeding recipe type, the hybrid crops, discovered crosses,
                               shiny mutations (Mutations.java)
   tractor/                    attachments for Reiko's Car Mod's Farm Tractor (plow, seeder, harvester, Hay Baler,
@@ -5206,6 +5220,111 @@ Manatees, river dolphins, piranhas, electric eels, and sturgeon you raise for ca
     quicker, and other pots close by slower. Take the catch at the buoy with an empty hand. Some of it isn't lobster
     (`reikosfarming:gameplay/lobster_pot`). A dye paints the buoy, breaking it hauls the pot up, and hoppers and comparators work on the pot.
   - Cooked, it's for a **Lobster Roll** (with bread and butter) or a **Lobster Bisque** (with milk, a carrot and a bowl).
+
+### The kelp coast: sea otters, sea lions, cuttlefish, sea urchins and sunfish
+
+- They live wild in the sea (`reikosfarming:spawns_sea_otters`, `spawns_cuttlefish`, `spawns_sea_urchins`, `spawns_sunfish`), sea otters
+  in cool water and sunfish away from the coast; sea lions lie on beaches and stony shores (`spawns_sea_lions`).
+- **Sea otters** float on their backs. A hungry one dives for a sea urchin, or digs on the bottom
+  (`reikosfarming:gameplay/sea_otter_dive`), and hammers what it finds open on a stone on its belly. Give one a shellfish or an urchin
+  (`reikosfarming:sea_otter_food`) and it trusts you: `seaOtterShareChance` (0.5) of the time it throws you what's inside. At night they
+  wrap themselves in kelp and hold paws; a pup rides on its mother. Kelp within `seaOtterKelpRadius` (8) blocks grows faster.
+- **Sea lions** come in two kinds: California and Steller's. One you've fed raw fish takes a **Beach Ball** (three leather, a slimeball,
+  and red, yellow and blue dye), balances it on its nose and tosses it back, and each villager within ten blocks who sees it tips an
+  emerald `seaLionTipChance` (0.5) of the time, once a day at most. They race boats, leaping, and haul out on a Seal Raft too.
+- **Cuttlefish** turn the colour of what they hover over, and one you've fed shellfish turns the colour of the block or dye you hold up.
+  They hypnotize small fish with moving stripes. A Glass Bottle takes a **Bottle of Sepia** from one that trusts you, every `sepiaTime` (6000 ticks):
+  it's three Brown Dye, or **Black Pasta** with pasta, garlic and a bowl. Hurt, it shoots off in a cloud of ink.
+  - **Cuttlebone**: used on a hen it has her lay within ten seconds, and it does other birds good (`reikosfarming:cuttlebone_birds`). It
+    makes three Bone Meal, or two Garden Lime in the Grain Mill.
+- **Sea urchins** (purple, red, green, and long-spined ones in warm water) cling to any side of a block and eat the kelp and seagrass near
+  them (`reikosfarming:sea_urchins_graze`, `seaUrchinsGraze`, mobGriefing), a piece every `seaUrchinGrazeTime` (2400 ticks). They prick bare
+  feet and hands (`seaUrchinsPrick`); crouch, and an empty hand picks one up. A Shucking Knife opens it for one **Uni**, or three if it has
+  had three meals of kelp, from you or by itself. Two full ones side by side make a third. Uni, rice and dried kelp make two **Uni Nigiri**.
+- **Sunfish** bask on their sides at the top of the water, eat jellyfish, and itch. A Grooming Brush gets the lice off, for `sunfishItchTime`
+  (24000 ticks), and brings you Luck for `sunfishLuckTime` (6000 ticks). Two fed krill (`reikosfarming:sunfish_food`) have five fry.
+
+### The coral reef: clownfish, lionfish, parrotfish and cleaner shrimp
+
+- They live wild in warm and lukewarm oceans (`reikosfarming:spawns_reef_fish`), and all of them go in a water bucket.
+- **Sea anemones** (green, purple, pink, golden and white) grow in beds there (`reikosfarming:has_sea_anemones`), and wandering traders sell
+  them. Under water one opens and stings what doesn't belong in the sea (`anemonesSting`); out of it it stays shut. It splits in two now and
+  then with clownfish in it (`anemoneSplitChance`), or one time in three when it's fed raw fish, up to six close together. One makes two dye.
+- **Clownfish** (four kinds) live up to four to an anemone, the mother the biggest, then the father, then the rest. If she goes, the next in
+  line takes her place. The pair bump the mask of whoever comes close, till they've been fed (`reikosfarming:reef_fish_food`). Feed both, and
+  they have two or three young. In a warm sea wild ones move into an empty anemone (`clownfishArrivalChance`, 0.15 a minute).
+- **Lionfish** turn their spines on you when you come close. Swim into one, or hit it with a bare hand, and it hurts and poisons
+  (`lionfishSting`), unless you crouch or have fed it. They corner little fish and swallow them. Cooked Lionfish is good food, and a
+  **Lionfish Spine** (`lionfishSpineChance`, 0.5) poisons eight arrows or makes Antivenom.
+- **Parrotfish** crunch coral, and `parrotfishSandChance` (0.5) of the time it comes out as a block of Sand. Living coral isn't harmed. Dead coral
+  blocks they wear down to sand (`parrotfishWearChance`, 0.1 a bite, mobGriefing) or clean, so that living coral beside it grows back over
+  it (`parrotfishRestoreChance`, 0.15). Drab ones turn bright after eight bites. They sleep in a bubble, and leave a Slimeball of it
+  `parrotfishSlimeChance` (0.25) of the time.
+- **Cleaner shrimp** wave hurt fish over and heal them, and rid sunfish of their lice. Keep still beside one under water and it gives you
+  back a heart (`cleanerShrimpHeal`) and takes away one bad effect, then rests for `cleanerShrimpRestTime` (1200 ticks).
+
+### Roe deer, dormice, pine martens, cuckoos and nightingales
+
+The animals of a European wood.
+
+- They live wild in forests and birch woods (`reikosfarming:spawns_roe_deer`, `spawns_dormice`, `spawns_pine_martens`, `spawns_cuckoos`,
+  `spawns_nightingales`), roe deer and cuckoos in meadows too, and pine martens in the taiga.
+- **Roe deer** are red in summer and grey where there's snow. One barks at a monster it can see within 16 blocks
+  (`roeDeerBarkAtMonsters`), which shows it up through the trees for six seconds and warns the other wild grazers; one that trusts you
+  stands its ground. A fawn lies flat and still. A buck's antlers grow, harden and come off over `roeAntlerTime` (48000 ticks), and leave
+  two **Roe Antlers**. While they're hard he chases a doe round a tree, and flowers and mushrooms (`reikosfarming:roe_ring_plants`) come up
+  in the ring (`roeDeerMakeRings`, mobGriefing). Feed them apples, berries, flowers or acorns (`reikosfarming:roe_deer_food`).
+  - **Deer Call** (a Roe Antler, sugar cane and string): blow it and deer within `deerCallRadius` (32) blocks come to look at you
+    (`reikosfarming:comes_to_deer_call`: roe, fallow and mule deer, elk, moose and reindeer).
+- **Dormice** sleep all day, and day and night where it's cold enough for snow (`dormiceHibernate`). An empty hand picks up a sleeping one.
+  Won over with berries or acorns (`reikosfarming:dormouse_food`), one drops off when its owner goes to bed near by. Wake up in the morning
+  within 8 blocks of a sleeping dormouse, or with one in your pocket, and you have Absorption and Haste for `dormouseRestTime` (6000 ticks).
+  - **Dormouse Box** (three wooden slabs, five planks, leaves): on a trunk or a wall. One sleeps there by day, and `sleepBoxLarderChance`
+    (0.6) of the time brings something home from its night out (`reikosfarming:gameplay/dormouse_larder`). Take it with an empty hand, or
+    with a hopper. In the woods a wild one moves into an empty box `sleepBoxArrivalChance` (0.15) of the time each minute.
+- **Pine martens** hunt mice and grey squirrels through the treetops (`pineMartensHunt`, `reikosfarming:pine_marten_prey`), never red
+  ones, and where a grey one went a red one may come (`redSquirrelReturnChance`, 0.5). They eat sweet berries off the bush, and
+  `pineMartenSowChance` (0.35) of the time plant a new one (mobGriefing). Jam, honey, eggs and berries win them over (`reikosfarming:pine_marten_food`).
+  - **Marten Den Box** (three slabs, two planks, wool, three logs): like a Dormouse Box, for a pine marten, that sleeps there at noon
+    (`reikosfarming:gameplay/marten_larder`).
+- **Cuckoos**: the first one you hear in a day brings Luck for `cuckooLuckTime` (6000 ticks) if you have an emerald or gold on you
+  (`reikosfarming:cuckoo_lucky_coins`). A hen takes an egg out of a Nesting Box with a clutch in it and leaves a **Cuckoo Egg**
+  (`cuckoosLayInNests`, `cuckooEggTime`). Left there it hatches in `cuckooHatchTime` (12000 ticks) or so, and one of your hens
+  (`reikosfarming:fosters_cuckoos`) feeds the chick, that grows faster for it. A cuckoo within reach of a crop keeps
+  `cuckooPestChance` (0.35) of the pests off it by day. Fed on worms or spider eyes, one may leave a **Cuckoo Feather**
+  (`cuckooFeatherChance`, 0.35), a hat plume like the others.
+  - **Cuckoo Clock** (a clock, a Cuckoo Feather, four planks, two chains, leaves): on a wall it calls the hour, one to twelve times, and
+    gives a redstone signal while the cuckoo's out. A comparator reads the hour. Use it to be told the time, sneak to keep it quiet.
+- **Nightingales** sing at night. No phantoms come within `nightingaleQuietRadius` (32) blocks of one that has sung in the last two minutes.
+  One that has been fed by hand gives whoever's hurt within `nightingaleSongRadius` (16) Regeneration with each phrase.
+- Farm animals within 16 blocks of a singing nightingale, canary or aviary are happier for a day, as they are for songbirds at a feeder.
+
+### Hamsters, budgies, canaries and the aviary
+
+- **Hamsters** live on the plains (`reikosfarming:spawns_hamsters`), and are up at night. One picks up seeds, nuts and acorns lying within
+  10 blocks (`hamstersGather`, `reikosfarming:hamster_gathers`) and carries up to 32 in its cheeks. Fed by hand it trusts you: use an empty
+  hand to have what's in its cheeks, and again to pick it up. Cream, banded, silver grey and white ones come from breeding.
+  - **Hamster Cage** (five iron bars, an iron ingot, three planks): put in a hamster and up to 64 seeds, by hand or with a hopper. At night a
+    seed keeps it running for `hamsterWheelTime` (1200 ticks). Meanwhile the cage gives a redstone signal and lights the Grow Lights that
+    touch it, eight of them. A comparator reads how full the bowl is. Sneak and use an empty hand to get the hamster out.
+- **Budgies** live in flocks in the savanna, the badlands and the desert (`reikosfarming:spawns_budgies`). One that has been fed seeds by
+  hand learns the tune it hears from a note block within 12 blocks, up to 12 notes, and whistles it back. Wild ones are green; yellow,
+  blue, white and violet ones come from breeding, by the rules real budgies follow.
+- **Canaries** live in flower forests and cherry groves (`reikosfarming:spawns_canaries`) and sing by day. Three carrots or peppers
+  (`reikosfarming:canary_color_food`) turn a yellow or variegated one orange for `canaryColorTime` (48000 ticks).
+- **Birdcage** (four gold nuggets, two iron bars, a stick and paper): use it on a budgie or canary that knows you. It stands or hangs. Use it, or
+  give it a redstone signal, and the bird sings or whistles its tune. Sneak with an empty hand to open the door.
+  - A canary in one, on the wall or in your inventory, warns of monsters within `canaryAlarmRadius` (16) blocks through any wall, and of lava
+    within 5. The placed cage gives a redstone signal for that, and a comparator reads how near it is.
+- **Aviary**: a room no bird can get out of, of at least 18 blocks and at most `aviaryMaxSize` (2000), with an **Aviary Feeder** (two seeds, a
+  bowl, three planks and a fence) in it. **Aviary Mesh** (five sticks and four iron nuggets make eight), glass, bars and anything solid
+  keep birds in (`reikosfarming:aviary_walls`), and so does a shut **Aviary Door** (six mesh make three). Use the feeder with an empty
+  hand: it says how the aviary's doing, or shows you the hole.
+  - Birds in there (`reikosfarming:aviary_birds`) stay down off the roof and feed themselves from the feeder. Each minute one drops a feather
+    `aviaryFeatherChance` (0.25) of the time, and with four seeds and 12 blocks of room for each bird a pair has a chick
+    `aviaryBreedChance` (0.15) of the time (`reikosfarming:nests_in_aviaries`: budgies, canaries and nightingales).
+  - With three kinds of bird they sing the sun up, and everybody within 24 blocks has Haste for `aviaryChorusTime` (3600 ticks).
+- Wandering traders sell hamsters, and budgies and canaries in their cages.
 
 ### Asian forests and hot springs: gibbons, sun bears, gharials and snow monkeys
 

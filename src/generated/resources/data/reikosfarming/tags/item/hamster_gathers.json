@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#c:seeds",
+    "reikosfarming:acorn",
+    {
+      "id": "#c:nuts",
+      "required": false
+    }
+  ]
+}
