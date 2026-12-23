@@ -31,6 +31,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -123,6 +124,8 @@ public final class ApeTests {
         FakePlayer somebody = yard.person(new BlockPos(12, 1, 8), ItemStack.EMPTY);
         GorillaEntity gorilla = yard.put(Apes.GORILLA, new BlockPos(12, 1, 13));
         gorilla.setMale(true);
+        // after the bluff he'd now and then stroll off, and not come near them again in time
+        gorilla.goalSelector.removeAllGoals(goal -> goal instanceof RandomStrollGoal);
         boolean[] beat = new boolean[1];
         int[] bluffsBefore = {-1};
 

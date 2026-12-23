@@ -37,6 +37,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Silverfish;
@@ -232,6 +233,8 @@ public final class DesertAnimalTests {
     public static void aRoadrunnerCatchesAMouseAndARattlesnake(GameTestHelper helper) {
         HighAndDryYard.ground(helper, Blocks.SAND);
         RoadrunnerEntity bird = helper.spawn(DesertAnimals.ROADRUNNER.get(), new BlockPos(12, 1, 18));
+        // between the two it would now and then stroll off to a corner, too far to see the other one
+        bird.goalSelector.removeAllGoals(goal -> goal instanceof RandomStrollGoal);
         MouseEntity mouse = helper.spawnWithNoFreeWill(Mice.ENTITY.get(), new BlockPos(12, 1, 11));
         RattlesnakeEntity snake = helper.spawnWithNoFreeWill(DesertAnimals.RATTLESNAKE.get(), new BlockPos(7, 1, 11));
         helper.succeedWhen(() -> {
