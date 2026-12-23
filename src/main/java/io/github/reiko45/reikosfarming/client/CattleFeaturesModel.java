@@ -20,11 +20,12 @@ import net.minecraft.world.entity.animal.Cow;
  * horns, a rounded back, a brisket, a full udder, haunches and a long tail that swings. Laid out like vanilla's cow model (the same parts
  * at the same pivots, and a calf drawn the same way), so it takes the cow's pose and walk straight from it. Every breed has all of it: what
  * a breed hasn't got (an Angus has no horns, a beef cow no dairy udder) is left clear in its texture, {@code
- * textures/entity/breed/<breed>_features.png}. A calf has no horns or udder yet.
+ * textures/entity/breed/<breed>_features.png}. Breeds with a build of their own (a zebu's hump, a Highland's coat) change it in
+ * {@link CattleBreedShapes}. A calf has no horns or udder yet.
  *
  * <p>The texture is 128x128, two texels to a pixel, as the breeds' skins are.
  */
-public class CattleFeaturesModel extends QuadrupedModel<Cow> {
+public class CattleFeaturesModel<T extends Cow> extends QuadrupedModel<T> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("cattle_features"), "main");
 
     private final ModelPart rightHorn;
@@ -44,6 +45,11 @@ public class CattleFeaturesModel extends QuadrupedModel<Cow> {
     }
 
     public static LayerDefinition createLayer() {
+        return LayerDefinition.create(shape(), 64, 64);
+    }
+
+    /** The parts every breed has. */
+    static MeshDefinition shape() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition parts = mesh.getRoot();
         PartDefinition head = parts.addOrReplaceChild("head", CubeListBuilder.create(),
@@ -112,11 +118,11 @@ public class CattleFeaturesModel extends QuadrupedModel<Cow> {
                 PartPose.offset(-4.0F, 12.0F, -6.0F));
         parts.addOrReplaceChild("left_front_leg", CubeListBuilder.create(),
                 PartPose.offset(4.0F, 12.0F, -6.0F));
-        return LayerDefinition.create(mesh, 64, 64);
+        return mesh;
     }
 
     @Override
-    public void setupAnim(Cow cow, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void setupAnim(T cow, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         super.setupAnim(cow, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
         rightHorn.visible = !young;
         leftHorn.visible = !young;

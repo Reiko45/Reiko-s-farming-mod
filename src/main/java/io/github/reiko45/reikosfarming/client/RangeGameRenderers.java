@@ -38,9 +38,8 @@ public final class RangeGameRenderers {
 
         @Override
         protected void scale(MuleDeerEntity deer, PoseStack pose, float partialTick) {
-            if (deer.isBaby()) {
-                pose.scale(FAWN_SCALE, FAWN_SCALE, FAWN_SCALE);
-            }
+            float scale = deer.isBaby() ? FAWN_SCALE * MuleDeerModel.SCALE : MuleDeerModel.SCALE;
+            pose.scale(scale, scale, scale);
         }
 
         @Override
@@ -66,9 +65,8 @@ public final class RangeGameRenderers {
 
         @Override
         protected void scale(PronghornEntity pronghorn, PoseStack pose, float partialTick) {
-            if (pronghorn.isBaby()) {
-                pose.scale(FAWN_SCALE, FAWN_SCALE, FAWN_SCALE);
-            }
+            float scale = pronghorn.isBaby() ? FAWN_SCALE * PronghornModel.SCALE : PronghornModel.SCALE;
+            pose.scale(scale, scale, scale);
         }
 
         @Override

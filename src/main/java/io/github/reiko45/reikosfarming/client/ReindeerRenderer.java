@@ -32,9 +32,8 @@ public class ReindeerRenderer extends MobRenderer<ReindeerEntity, ReindeerModel>
 
     @Override
     protected void scale(ReindeerEntity reindeer, PoseStack pose, float partialTick) {
-        if (reindeer.isBaby()) {
-            pose.scale(CALF_SCALE, CALF_SCALE, CALF_SCALE);
-        }
+        float scale = reindeer.isBaby() ? CALF_SCALE * ReindeerModel.SCALE : ReindeerModel.SCALE;
+        pose.scale(scale, scale, scale);
     }
 
     @Override

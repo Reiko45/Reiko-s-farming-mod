@@ -62,6 +62,8 @@ final class MiniModels {
         private static final float LEGS = 0.55F;
         /** The cow's legs are 12 pixels long. */
         private static final float DROP = 12.0F * (1.0F - LEGS);
+        /** Short legs take quicker steps. */
+        private static final float STEP = 1.4F;
 
         Cow(ModelPart root) {
             super(root);
@@ -69,9 +71,12 @@ final class MiniModels {
 
         @Override
         public void setupAnim(MiniCowEntity cow, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-            // Short legs take quicker steps.
-            super.setupAnim(cow, limbSwing * 1.4F, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-            proportion(head, 1.15F, body, 1.08F, LEGS, rightHindLeg, leftHindLeg, rightFrontLeg, leftFrontLeg);
+            super.setupAnim(cow, limbSwing * STEP, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+            proportions(head, body, rightHindLeg, leftHindLeg, rightFrontLeg, leftFrontLeg);
+        }
+
+        static void proportions(ModelPart head, ModelPart body, ModelPart... legs) {
+            proportion(head, 1.15F, body, 1.08F, LEGS, legs);
         }
 
         @Override
@@ -82,6 +87,24 @@ final class MiniModels {
         @Override
         public float drop() {
             return MiniModels.drop(young, DROP);
+        }
+    }
+
+    /** What a mini cow has over the cow's body (ears, horns, a tail), in its proportions. */
+    static final class CowFeatures extends CattleFeaturesModel<MiniCowEntity> {
+        CowFeatures(ModelPart root) {
+            super(root);
+        }
+
+        @Override
+        public void setupAnim(MiniCowEntity cow, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+            super.setupAnim(cow, limbSwing * Cow.STEP, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+            Cow.proportions(head, body, rightHindLeg, leftHindLeg, rightFrontLeg, leftFrontLeg);
+        }
+
+        @Override
+        public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, int color) {
+            lowered(pose, MiniModels.drop(young, Cow.DROP), () -> super.renderToBuffer(pose, buffer, light, overlay, color));
         }
     }
 
@@ -90,6 +113,8 @@ final class MiniModels {
         private static final float LEGS = 0.7F;
         /** The goat's legs reach 10 pixels below their pivot. */
         private static final float DROP = 10.0F * (1.0F - LEGS);
+        /** Short legs take quicker steps. */
+        private static final float STEP = 1.3F;
 
         Goat(ModelPart root) {
             super(root);
@@ -97,8 +122,12 @@ final class MiniModels {
 
         @Override
         public void setupAnim(MiniGoatEntity goat, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-            super.setupAnim(goat, limbSwing * 1.3F, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-            proportion(head, 1.1F, body, 1.1F, LEGS, rightHindLeg, leftHindLeg, rightFrontLeg, leftFrontLeg);
+            super.setupAnim(goat, limbSwing * STEP, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+            proportions(head, body, rightHindLeg, leftHindLeg, rightFrontLeg, leftFrontLeg);
+        }
+
+        static void proportions(ModelPart head, ModelPart body, ModelPart... legs) {
+            proportion(head, 1.1F, body, 1.1F, LEGS, legs);
         }
 
         @Override
@@ -112,11 +141,31 @@ final class MiniModels {
         }
     }
 
+    /** What a mini goat has over the goat's body (ears, horns, a tail), in its proportions. */
+    static final class GoatFeatures extends GoatFeaturesModel<MiniGoatEntity> {
+        GoatFeatures(ModelPart root) {
+            super(root);
+        }
+
+        @Override
+        public void setupAnim(MiniGoatEntity goat, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+            super.setupAnim(goat, limbSwing * Goat.STEP, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+            Goat.proportions(head, body, rightHindLeg, leftHindLeg, rightFrontLeg, leftFrontLeg);
+        }
+
+        @Override
+        public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, int color) {
+            lowered(pose, MiniModels.drop(young, Goat.DROP), () -> super.renderToBuffer(pose, buffer, light, overlay, color));
+        }
+    }
+
     /** A mini pig: a pot-bellied little pig on short legs, with a big round head. */
     static final class Pig extends PigModel<MiniPigEntity> implements Lowered {
         private static final float LEGS = 0.7F;
         /** The pig's legs are 6 pixels long. */
         private static final float DROP = 6.0F * (1.0F - LEGS);
+        /** Short legs take quicker steps. */
+        private static final float STEP = 1.3F;
 
         Pig(ModelPart root) {
             super(root);
@@ -124,8 +173,12 @@ final class MiniModels {
 
         @Override
         public void setupAnim(MiniPigEntity pig, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-            super.setupAnim(pig, limbSwing * 1.3F, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-            proportion(head, 1.12F, body, 1.15F, LEGS, rightHindLeg, leftHindLeg, rightFrontLeg, leftFrontLeg);
+            super.setupAnim(pig, limbSwing * STEP, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+            proportions(head, body, rightHindLeg, leftHindLeg, rightFrontLeg, leftFrontLeg);
+        }
+
+        static void proportions(ModelPart head, ModelPart body, ModelPart... legs) {
+            proportion(head, 1.12F, body, 1.15F, LEGS, legs);
         }
 
         @Override
@@ -136,6 +189,24 @@ final class MiniModels {
         @Override
         public float drop() {
             return MiniModels.drop(young, DROP);
+        }
+    }
+
+    /** What a mini pig has over the pig's body (ears, a snout, hams), in its proportions. */
+    static final class PigFeatures extends PigFeaturesModel<MiniPigEntity> {
+        PigFeatures(ModelPart root) {
+            super(root);
+        }
+
+        @Override
+        public void setupAnim(MiniPigEntity pig, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+            super.setupAnim(pig, limbSwing * Pig.STEP, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+            Pig.proportions(head, body, rightHindLeg, leftHindLeg, rightFrontLeg, leftFrontLeg);
+        }
+
+        @Override
+        public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, int color) {
+            lowered(pose, MiniModels.drop(young, Pig.DROP), () -> super.renderToBuffer(pose, buffer, light, overlay, color));
         }
     }
 }

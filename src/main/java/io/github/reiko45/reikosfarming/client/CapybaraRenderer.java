@@ -34,9 +34,8 @@ public class CapybaraRenderer extends MobRenderer<CapybaraEntity, CapybaraModel>
 
     @Override
     protected void scale(CapybaraEntity capybara, PoseStack pose, float partialTick) {
-        if (capybara.isBaby()) {
-            pose.scale(PUP_SCALE, PUP_SCALE, PUP_SCALE);
-        }
+        float scale = capybara.isBaby() ? CapybaraModel.SCALE * PUP_SCALE : CapybaraModel.SCALE;
+        pose.scale(scale, scale, scale);
     }
 
     @Override

@@ -8,11 +8,10 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
-/** Draws a moose, a bit bigger than its model (they're huge), in its coat; a calf small and ginger, whatever coat it'll grow into. */
+/** Draws a moose in its coat; a calf small and ginger, whatever coat it'll grow into. */
 public class MooseRenderer extends MobRenderer<MooseEntity, MooseModel> {
     private static final ResourceLocation[] COATS = new ResourceLocation[MooseEntity.COATS.length];
     private static final ResourceLocation CALF = ReikosFarming.id("textures/entity/moose/calf.png");
-    private static final float SCALE = 1.15F;
     private static final float CALF_SCALE = 0.55F;
 
     static {
@@ -32,7 +31,7 @@ public class MooseRenderer extends MobRenderer<MooseEntity, MooseModel> {
 
     @Override
     protected void scale(MooseEntity moose, PoseStack pose, float partialTick) {
-        float scale = moose.isBaby() ? CALF_SCALE * SCALE : SCALE;
+        float scale = moose.isBaby() ? CALF_SCALE * MooseModel.SCALE : MooseModel.SCALE;
         pose.scale(scale, scale, scale);
     }
 

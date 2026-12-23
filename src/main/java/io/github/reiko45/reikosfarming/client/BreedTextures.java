@@ -18,7 +18,7 @@ import net.minecraft.world.entity.animal.goat.Goat;
  * {@code <breed>_peahen.png}) and ostriches ({@code <breed>_cock.png}, {@code <breed>_hen.png}), for sheep its own fleece, for a shorn Angora goat its trim coat, and for horses and camels a
  * coat drawn over vanilla's (so their saddles and bridles, which share their texture, stay vanilla's), in
  * {@code textures/entity/breed/<breed>.png}, {@code <breed>_fur.png} and {@code angora_shorn.png}. A camel of a breed has its
- * own shaggy hair too ({@code <breed>_coat.png}), and a Bactrian its two humps ({@code bactrian_humps.png}). Of the alpacas only
+ * own shaggy hair too ({@code <breed>_coat.png}), and parts of its own ({@code <breed>_features.png}: a Bactrian's two humps). Of the alpacas only
  * the Paco-Vicuña has a skin of its own: a Huacaya or a Suri keeps its shade (a Suri's in locks, see {@link AlpacaRenderer}).
  * A chick of a breed has its own down ({@code <breed>_chick.png}). Chickens and the farm cows have more drawn over their skins too
  * ({@link ChickenFeaturesLayer}, {@link CattleFeaturesLayer}).
@@ -28,11 +28,11 @@ public final class BreedTextures {
     private static final Map<AnimalBreed, ResourceLocation> SKINS = new EnumMap<>(AnimalBreed.class);
     private static final Map<AnimalBreed, ResourceLocation> FLEECES = new EnumMap<>(AnimalBreed.class);
     private static final Map<AnimalBreed, ResourceLocation> CAMEL_COATS = new EnumMap<>(AnimalBreed.class);
+    private static final Map<AnimalBreed, ResourceLocation> CAMEL_FEATURES = new EnumMap<>(AnimalBreed.class);
     private static final Map<AnimalBreed, ResourceLocation> HEN_SKINS = new EnumMap<>(AnimalBreed.class);
     private static final Map<AnimalBreed, ResourceLocation> CHICK_SKINS = new EnumMap<>(AnimalBreed.class);
     private static final ResourceLocation ANGORA_SHORN = ReikosFarming.id("textures/entity/breed/angora_shorn.png");
     private static final ResourceLocation CAMEL_COAT = ReikosFarming.id("textures/entity/camel_coat.png");
-    public static final ResourceLocation BACTRIAN_HUMPS = ReikosFarming.id("textures/entity/breed/bactrian_humps.png");
 
     static {
         for (AnimalBreed breed : AnimalBreed.values()) {
@@ -60,6 +60,7 @@ public final class BreedTextures {
             }
             if (breed.kind() == AnimalBreed.Kind.CAMEL) {
                 CAMEL_COATS.put(breed, ReikosFarming.id("textures/entity/breed/" + breed.getSerializedName() + "_coat.png"));
+                CAMEL_FEATURES.put(breed, ReikosFarming.id("textures/entity/breed/" + breed.getSerializedName() + "_features.png"));
             }
         }
     }
@@ -111,6 +112,11 @@ public final class BreedTextures {
     /** The colour of a camel's shaggy hair: its breed's, or the usual tawny. */
     public static ResourceLocation camelHair(Entity camel) {
         return CAMEL_COATS.getOrDefault(Breeds.breed(camel), CAMEL_COAT);
+    }
+
+    /** The parts a camel of a breed has over vanilla's. */
+    public static ResourceLocation camelFeatures(Entity camel) {
+        return CAMEL_FEATURES.get(Breeds.breed(camel));
     }
 
     /** A sheep's breed's fleece, or null to keep vanilla's. */

@@ -13,8 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 /** Draws a bison in its coat (brown, or white), a little bigger than its model, and a calf half its size, with no horns yet. */
 public class BisonRenderer extends MobRenderer<BisonEntity, BisonModel> {
     private static final Map<BisonEntity.Variant, ResourceLocation> COATS = new EnumMap<>(BisonEntity.Variant.class);
-    private static final float SCALE = 1.1F;
-    private static final float CALF_SCALE = 0.55F;
+    private static final float CALF_SCALE = 0.5F;
 
     static {
         for (BisonEntity.Variant variant : BisonEntity.Variant.values()) {
@@ -33,7 +32,7 @@ public class BisonRenderer extends MobRenderer<BisonEntity, BisonModel> {
 
     @Override
     protected void scale(BisonEntity bison, PoseStack pose, float partialTick) {
-        float scale = bison.isBaby() ? CALF_SCALE : SCALE;
+        float scale = bison.isBaby() ? BisonModel.SCALE * CALF_SCALE : BisonModel.SCALE;
         pose.scale(scale, scale, scale);
     }
 

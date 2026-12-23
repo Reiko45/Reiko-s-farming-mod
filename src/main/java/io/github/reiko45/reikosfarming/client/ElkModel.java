@@ -1,167 +1,185 @@
 package io.github.reiko45.reikosfarming.client;
 
+import static io.github.reiko45.reikosfarming.client.ModelPoses.SIDE_FACE;
+
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.elk.BigDeerEntity;
 import io.github.reiko45.reikosfarming.elk.ElkEntity;
-import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.util.Mth;
 
 /**
- * An elk: a big, long-legged deer with a deep chest, a long neck with a shaggy mane hanging from the throat, a pale rump and a
- * short tail. A bull carries tall antlers: a long beam sweeping up and back from each side of the crown, with tines reaching
- * forward off its front, the brow tines low over the face. Texture 128x64.
+ * An elk: a big, long-legged deer with a deep chest, a dark, shaggy mane hanging from its throat, a pale rump and hardly any tail. A bull
+ * carries tall antlers: a long beam sweeping up and back from each side of its crown, with tines reaching forward off its front. Texture 128x128.
  */
-public class ElkModel extends HierarchicalModel<ElkEntity> {
+public class ElkModel extends HoofedModel<ElkEntity> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("elk"), "main");
+    /** How big it's drawn: it's built finer than its size in the world, for the detail in its coat. */
+    public static final float SCALE = 0.775F;
 
-    /** How far the neck leans forward from upright, in radians. */
-    private static final float NECK_TILT = 0.65F;
-    /** How far the head hangs below level, in radians, before it looks anywhere. */
-    private static final float HEAD_DROOP = 0.25F;
-
-    private final ModelPart root;
-    private final ModelPart neck;
-    private final ModelPart head;
-    private final ModelPart rightEar;
-    private final ModelPart leftEar;
-    private final ModelPart velvet;
-    private final ModelPart hard;
-    private final ModelPart tail;
-    private final ModelPart rightHindLeg;
-    private final ModelPart leftHindLeg;
-    private final ModelPart rightFrontLeg;
-    private final ModelPart leftFrontLeg;
+    private final ModelPart[] velvet;
+    private final ModelPart[] hard;
 
     public ElkModel(ModelPart root) {
-        this.root = root;
-        this.neck = root.getChild("neck");
-        this.head = neck.getChild("head");
-        this.rightEar = head.getChild("right_ear");
-        this.leftEar = head.getChild("left_ear");
-        this.velvet = head.getChild("antlers_velvet");
-        this.hard = head.getChild("antlers_hard");
-        this.tail = root.getChild("tail");
-        this.rightHindLeg = root.getChild("right_hind_leg");
-        this.leftHindLeg = root.getChild("left_hind_leg");
-        this.rightFrontLeg = root.getChild("right_front_leg");
-        this.leftFrontLeg = root.getChild("left_front_leg");
+        super(root);
+        this.velvet = pair("velvet");
+        this.hard = pair("hard");
     }
 
     public static LayerDefinition createBodyLayer() {
         MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        root.addOrReplaceChild("body", CubeListBuilder.create()
-                        .texOffs(0, 0).addBox(-5.0F, 2.0F, -10.0F, 10.0F, 10.0F, 20.0F),
-                PartPose.ZERO);
-        // The neck rises from the top of the chest and leans forward; the dark, shaggy mane hangs from the throat in front of it.
-        PartDefinition neck = root.addOrReplaceChild("neck", CubeListBuilder.create()
-                        .texOffs(0, 30).addBox(-3.0F, -11.0F, -3.0F, 6.0F, 12.0F, 6.0F)
-                        .texOffs(24, 30).addBox(-2.5F, -9.0F, -5.0F, 5.0F, 10.0F, 2.0F),
-                PartPose.offsetAndRotation(0.0F, 5.0F, -8.5F, NECK_TILT, 0.0F, 0.0F));
-        // The head, level again at the top of the neck: the skull and the long muzzle.
+        PartDefinition parts = mesh.getRoot();
+        PartDefinition body = parts.addOrReplaceChild("body", CubeListBuilder.create()
+                        .texOffs(0, 0).addBox(-5.5F, -7.0F, -12.9F, 11.0F, 14.0F, 10.0F, new CubeDeformation(-0.3F, -0.2F, -0.3F))
+                        .texOffs(40, 24).addBox(-5.0F, -6.6F, -4.2F, 10.0F, 12.0F, 9.0F, new CubeDeformation(-0.2F, -0.1F, -0.4F))
+                        .texOffs(0, 24).addBox(-5.5F, -6.9F, 3.8F, 11.0F, 12.0F, 9.0F, new CubeDeformation(-0.4F, 0.0F, -0.2F))
+                        .texOffs(42, 0).addBox(-3.5F, -8.05F, -11.6F, 7.0F, 2.0F, 21.0F, new CubeDeformation(-0.2F, -0.45F, 0.0F))
+                        .texOffs(68, 45).addBox(-3.5F, -4.9F, -14.2F, 7.0F, 10.0F, 2.0F, new CubeDeformation(-0.3F, -0.3F, 0.0F))
+                        .texOffs(104, 45).addBox(-4.0F, -6.1F, 11.95F, 8.0F, 8.0F, 2.0F, new CubeDeformation(-0.3F, 0.0F, -0.35F)),
+                PartPose.offset(0.0F, 2.4F, 0.0F));
+        PartDefinition neck = body.addOrReplaceChild("neck", CubeListBuilder.create()
+                        .texOffs(20, 45).addBox(-3.0F, -14.6F, -3.0F, 6.0F, 10.0F, 6.0F, new CubeDeformation(-0.4F, -0.4F, 0.0F))
+                        .texOffs(78, 24).addBox(-3.5F, -7.9F, -4.5F, 7.0F, 10.0F, 9.0F, new CubeDeformation(0.0F, -0.3F, -0.2F)),
+                PartPose.offsetAndRotation(0.0F, -3.4F, -10.4F, 0.62F, 0.0F, 0.0F));
         PartDefinition head = neck.addOrReplaceChild("head", CubeListBuilder.create()
-                        .texOffs(40, 30).addBox(-2.5F, -3.0F, -3.0F, 5.0F, 5.0F, 6.0F)
-                        .texOffs(64, 30).addBox(-2.0F, -1.5F, -9.0F, 4.0F, 4.0F, 6.0F),
-                PartPose.offsetAndRotation(0.0F, -10.5F, -0.5F, -NECK_TILT + HEAD_DROOP, 0.0F, 0.0F));
-        head.addOrReplaceChild("right_ear", CubeListBuilder.create()
-                        .texOffs(86, 30).addBox(-3.0F, -1.0F, -0.5F, 3.0F, 2.0F, 1.0F),
-                PartPose.offsetAndRotation(-2.0F, -2.5F, 1.5F, 0.0F, 0.0F, 0.3F));
-        head.addOrReplaceChild("left_ear", CubeListBuilder.create()
-                        .texOffs(86, 30).mirror().addBox(0.0F, -1.0F, -0.5F, 3.0F, 2.0F, 1.0F),
-                PartPose.offsetAndRotation(2.0F, -2.5F, 1.5F, 0.0F, 0.0F, -0.3F));
-        antlers(head.addOrReplaceChild("antlers_hard", CubeListBuilder.create(), PartPose.ZERO), 100, 12, 13, false);
-        antlers(head.addOrReplaceChild("antlers_velvet", CubeListBuilder.create(), PartPose.ZERO), 100, 0, 8, true);
-        root.addOrReplaceChild("tail", CubeListBuilder.create()
-                        .texOffs(96, 30).addBox(-1.0F, 0.0F, -0.5F, 2.0F, 3.0F, 1.0F),
-                PartPose.offsetAndRotation(0.0F, 3.0F, 10.0F, 0.3F, 0.0F, 0.0F));
-        CubeListBuilder leg = CubeListBuilder.create().texOffs(0, 48).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 12.0F, 3.0F);
-        CubeListBuilder mirroredLeg = CubeListBuilder.create().texOffs(0, 48).mirror().addBox(-1.5F, 0.0F, -1.5F, 3.0F, 12.0F, 3.0F);
-        root.addOrReplaceChild("right_hind_leg", leg, PartPose.offset(-3.0F, 12.0F, 7.5F));
-        root.addOrReplaceChild("left_hind_leg", mirroredLeg, PartPose.offset(3.0F, 12.0F, 7.5F));
-        root.addOrReplaceChild("right_front_leg", leg, PartPose.offset(-3.0F, 12.0F, -7.5F));
-        root.addOrReplaceChild("left_front_leg", mirroredLeg, PartPose.offset(3.0F, 12.0F, -7.5F));
-        return LayerDefinition.create(mesh, 128, 64);
-    }
-
-    /**
-     * A pair of elk antlers on {@code parent}, every piece cut from the plain patch of antler (velvet or bone) at ({@code u},
-     * {@code v}). Each beam, {@code length} long, rises up and back from the crown and spreads out, its tip curving in; tines
-     * reach forward off its front, the lowest (the brow tine) almost level over the face. Velvet antlers are shorter, with
-     * fewer tines, and thicker at the tips.
-     */
-    private static void antlers(PartDefinition parent, int u, int v, int length, boolean velvet) {
-        for (int side = -1; side <= 1; side += 2) {
-            String name = side < 0 ? "right" : "left";
-            PartDefinition beam = parent.addOrReplaceChild(name + "_beam", CubeListBuilder.create()
-                            .texOffs(u, v).addBox(-0.5F, -length, -0.5F, 1.0F, length, 1.0F),
-                    PartPose.offsetAndRotation(side * 1.5F, -2.5F, 0.5F, -0.85F, 0.0F, side * 0.4F));
-            // The tip curves up and in.
-            beam.addOrReplaceChild("tip", CubeListBuilder.create()
-                            .texOffs(u + 4, v).addBox(-0.5F, velvet ? -3.0F : -4.0F, -0.5F, velvet ? 1.5F : 1.0F, velvet ? 3.0F : 4.0F,
-                                    velvet ? 1.5F : 1.0F),
-                    PartPose.offsetAndRotation(0.0F, -length + 0.5F, 0.0F, 0.5F, 0.0F, -side * 0.45F));
-            // The tines along its front, each pointing forward and up; the brow tine low and long, nearly level.
-            float[][] tines = velvet
-                    ? new float[][] {{1.5F, 3.0F, 2.1F}, {5.0F, 2.0F, 1.6F}}
-                    : new float[][] {{1.5F, 5.0F, 2.2F}, {3.0F, 4.0F, 2.0F}, {6.5F, 4.0F, 1.7F}, {9.5F, 5.0F, 1.5F}, {11.5F, 3.0F, 1.3F}};
-            for (int i = 0; i < tines.length; i++) {
-                float at = tines[i][0];
-                float tineLength = tines[i][1];
-                beam.addOrReplaceChild("tine_" + i, CubeListBuilder.create()
-                                .texOffs(u + 8 + 4 * i, v).addBox(-0.5F, -tineLength, -0.5F, 1.0F, tineLength, 1.0F),
-                        PartPose.offsetAndRotation(0.0F, -at, 0.0F, tines[i][2], 0.0F, side * 0.1F));
-            }
+                        .texOffs(44, 45).addBox(-2.5F, -3.8F, -4.7F, 5.0F, 5.0F, 7.0F, new CubeDeformation(0.0F, 0.0F, -0.3F))
+                        .texOffs(0, 62).addBox(-2.0F, -3.0F, -9.9F, 4.0F, 4.0F, 6.0F, new CubeDeformation(-0.2F, -0.2F, -0.1F))
+                        .texOffs(88, 72).addBox(-1.5F, -3.25F, -11.0F, 3.0F, 3.0F, 2.0F, new CubeDeformation(0.0F, -0.3F, -0.3F)),
+                PartPose.offsetAndRotation(0.0F, -13.2F, -1.6F, -0.44F, 0.0F, 0.0F));
+        for (boolean left : ModelPoses.SIDES) {
+            String side = left ? "left_" : "right_";
+            float out = left ? 1.0F : -1.0F;
+            // Long ears, held out to the sides.
+            head.addOrReplaceChild(side + "ear", CubeListBuilder.create().mirror(left)
+                            .texOffs(52, 72).addBox(-1.5F, -4.5F, -0.5F, 3.0F, 5.0F, 1.0F, new CubeDeformation(0.0F, -0.1F, 0.0F))
+                            .texOffs(114, 19).addBox(-1.0F, -5.9F, -0.5F, 2.0F, 2.0F, 1.0F, new CubeDeformation(0.0F, -0.3F, -0.1F)),
+                    PartPose.offsetAndRotation(2.4F * out, -3.4F, 0.6F, -0.15F, -0.4F * out, 1.05F * out));
         }
-    }
-
-    @Override
-    public ModelPart root() {
-        return root;
+        head.addOrReplaceChild("jaw", CubeListBuilder.create()
+                        .texOffs(92, 62).addBox(-1.5F, 0.0F, -5.8F, 3.0F, 1.0F, 6.0F, new CubeDeformation(-0.05F, 0.05F, -0.15F)),
+                PartPose.offset(0.0F, 0.2F, -3.8F));
+        for (boolean left : ModelPoses.SIDES) {
+            String side = left ? "left_" : "right_";
+            float out = left ? 1.0F : -1.0F;
+            // A bull's antlers, six points to a side, sweeping back.
+            PartDefinition hard = head.addOrReplaceChild(side + "hard", CubeListBuilder.create().mirror(left)
+                            .texOffs(44, 62).addBox(-1.0F, -6.1F, -1.0F, 2.0F, 7.0F, 2.0F, new CubeDeformation(-0.2F, -0.1F, -0.2F)),
+                    PartPose.offsetAndRotation(1.7F * out, -4.0F, -0.4F, -0.72F, 0.0F, 0.42F * out));
+            PartDefinition hardTine00 = hard.addOrReplaceChild(side + "hard_tine_0_0", CubeListBuilder.create().mirror(left)
+                            .texOffs(124, 62).addBox(-0.5F, -3.7F, -0.5F, 1.0F, 4.0F, 1.0F, new CubeDeformation(0.0F, -0.1F, 0.0F)),
+                    PartPose.offsetAndRotation(0.0F, -0.8F, 0.0F, 1.55F, 0.0F, -0.12F * out));
+            hardTine00.addOrReplaceChild(side + "hard_point_0_0", CubeListBuilder.create().mirror(left)
+                            .texOffs(98, 19).addBox(-0.5F, -2.6F, -0.5F, 1.0F, 3.0F, 1.0F, new CubeDeformation(-0.1F, -0.2F, -0.1F)),
+                    PartPose.offsetAndRotation(0.0F, -3.3F, 0.0F, -0.55F, 0.0F, 0.0F));
+            PartDefinition hardTine01 = hard.addOrReplaceChild(side + "hard_tine_0_1", CubeListBuilder.create().mirror(left)
+                            .texOffs(106, 72).addBox(-0.5F, -3.5F, -0.5F, 1.0F, 4.0F, 1.0F, new CubeDeformation(0.0F, -0.3F, 0.0F)),
+                    PartPose.offsetAndRotation(0.0F, -2.4F, 0.0F, 1.35F, 0.0F, -0.05F * out));
+            hardTine01.addOrReplaceChild(side + "hard_point_0_1", CubeListBuilder.create().mirror(left)
+                            .texOffs(102, 19).addBox(-0.5F, -2.6F, -0.5F, 1.0F, 3.0F, 1.0F, new CubeDeformation(-0.1F, -0.2F, -0.1F)),
+                    PartPose.offsetAndRotation(0.0F, -2.9F, 0.0F, -0.55F, 0.0F, 0.0F));
+            PartDefinition hard1 = hard.addOrReplaceChild(side + "hard_1", CubeListBuilder.create().mirror(left)
+                            .texOffs(52, 62).addBox(-1.0F, -6.5F, -1.0F, 2.0F, 7.0F, 2.0F, new CubeDeformation(-0.25F, -0.1F, -0.25F)),
+                    PartPose.offsetAndRotation(0.0F, -5.6F, 0.0F, -0.3F, 0.0F, -0.16F * out));
+            PartDefinition hardTine10 = hard1.addOrReplaceChild(side + "hard_tine_1_0", CubeListBuilder.create().mirror(left)
+                            .texOffs(106, 19).addBox(-0.5F, -2.8F, -0.5F, 1.0F, 3.0F, 1.0F),
+                    PartPose.offsetAndRotation(0.0F, -1.2F, 0.0F, 1.45F, 0.0F, -0.1F * out));
+            hardTine10.addOrReplaceChild(side + "hard_point_1_0", CubeListBuilder.create().mirror(left)
+                            .texOffs(110, 19).addBox(-0.5F, -2.5F, -0.5F, 1.0F, 3.0F, 1.0F, new CubeDeformation(-0.1F, -0.3F, -0.1F)),
+                    PartPose.offsetAndRotation(0.0F, -2.5F, 0.0F, -0.5F, 0.0F, 0.0F));
+            PartDefinition hard2 = hard1.addOrReplaceChild(side + "hard_2", CubeListBuilder.create().mirror(left)
+                            .texOffs(60, 62).addBox(-1.0F, -6.3F, -1.0F, 2.0F, 7.0F, 2.0F, new CubeDeformation(-0.35F, -0.3F, -0.35F)),
+                    PartPose.offsetAndRotation(0.0F, -6.0F, 0.0F, 0.1F, 0.0F, 0.1F * out));
+            PartDefinition hardTine20 = hard2.addOrReplaceChild(side + "hard_tine_2_0", CubeListBuilder.create().mirror(left)
+                            .texOffs(124, 13).addBox(-0.5F, -4.6F, -0.5F, 1.0F, 5.0F, 1.0F, new CubeDeformation(0.0F, -0.2F, 0.0F)),
+                    PartPose.offsetAndRotation(0.0F, -1.0F, 0.0F, 1.25F, 0.0F, -0.1F * out));
+            hardTine20.addOrReplaceChild(side + "hard_point_2_0", CubeListBuilder.create().mirror(left)
+                            .texOffs(110, 72).addBox(-0.5F, -3.4F, -0.5F, 1.0F, 4.0F, 1.0F, new CubeDeformation(-0.1F, -0.4F, -0.1F)),
+                    PartPose.offsetAndRotation(0.0F, -4.1F, 0.0F, -0.45F, 0.0F, 0.0F));
+            PartDefinition hard3 = hard2.addOrReplaceChild(side + "hard_3", CubeListBuilder.create().mirror(left)
+                            .texOffs(68, 62).addBox(-1.0F, -5.4F, -1.0F, 2.0F, 6.0F, 2.0F, new CubeDeformation(-0.45F, -0.2F, -0.45F)),
+                    PartPose.offsetAndRotation(0.0F, -5.6F, 0.0F, 0.18F, 0.0F, 0.18F * out));
+            hard3.addOrReplaceChild(side + "hard_tine_3_0", CubeListBuilder.create().mirror(left)
+                            .texOffs(114, 72).addBox(-0.5F, -3.8F, -0.5F, 1.0F, 4.0F, 1.0F, new CubeDeformation(-0.05F, 0.0F, -0.05F)),
+                    PartPose.offsetAndRotation(0.0F, -1.2F, 0.0F, 0.95F, 0.0F, -0.1F * out));
+            hard3.addOrReplaceChild(side + "hard_4", CubeListBuilder.create().mirror(left)
+                            .texOffs(124, 45).addBox(-0.5F, -4.4F, -0.5F, 1.0F, 5.0F, 1.0F, new CubeDeformation(-0.05F, -0.2F, -0.05F)),
+                    PartPose.offsetAndRotation(0.0F, -4.8F, 0.0F, -0.3F, 0.0F, 0.1F * out));
+        }
+        for (boolean left : ModelPoses.SIDES) {
+            String side = left ? "left_" : "right_";
+            float out = left ? 1.0F : -1.0F;
+            // Still growing, in velvet.
+            PartDefinition velvet = head.addOrReplaceChild(side + "velvet", CubeListBuilder.create().mirror(left)
+                            .texOffs(76, 62).addBox(-1.0F, -5.1F, -1.0F, 2.0F, 6.0F, 2.0F, new CubeDeformation(0.05F, -0.05F, 0.05F)),
+                    PartPose.offsetAndRotation(1.7F * out, -4.0F, -0.4F, -0.72F, 0.0F, 0.42F * out));
+            velvet.addOrReplaceChild(side + "velvet_tine_0_0", CubeListBuilder.create().mirror(left)
+                            .texOffs(60, 72).addBox(-1.0F, -3.4F, -1.0F, 2.0F, 4.0F, 2.0F, new CubeDeformation(-0.25F, -0.4F, -0.25F)),
+                    PartPose.offsetAndRotation(0.0F, -0.8F, 0.0F, 1.45F, 0.0F, -0.12F * out));
+            PartDefinition velvet1 = velvet.addOrReplaceChild(side + "velvet_1", CubeListBuilder.create().mirror(left)
+                            .texOffs(84, 62).addBox(-1.0F, -5.3F, -1.0F, 2.0F, 6.0F, 2.0F, new CubeDeformation(-0.05F, -0.3F, -0.05F)),
+                    PartPose.offsetAndRotation(0.0F, -4.6F, 0.0F, -0.25F, 0.0F, -0.16F * out));
+            velvet1.addOrReplaceChild(side + "velvet_tine_1_0", CubeListBuilder.create().mirror(left)
+                            .texOffs(98, 72).addBox(-1.0F, -2.7F, -1.0F, 2.0F, 3.0F, 2.0F, new CubeDeformation(-0.2F, -0.05F, -0.2F)),
+                    PartPose.offsetAndRotation(0.0F, -1.4F, 0.0F, 1.2F, 0.0F, -0.1F * out));
+            velvet1.addOrReplaceChild(side + "velvet_2", CubeListBuilder.create().mirror(left)
+                            .texOffs(68, 72).addBox(-1.0F, -3.5F, -1.0F, 2.0F, 4.0F, 2.0F, new CubeDeformation(0.0F, -0.1F, 0.0F)),
+                    PartPose.offsetAndRotation(0.0F, -4.6F, 0.0F, 0.2F, 0.0F, 0.14F * out));
+        }
+        // The shaggy mane under a bull's throat.
+        neck.addOrReplaceChild("mane", CubeListBuilder.create()
+                        .texOffs(110, 24).addBox(-3.0F, -8.9F, -5.7F, 6.0F, 12.0F, 3.0F, new CubeDeformation(-0.3F))
+                        .texOffs(124, 0).addBox(0.0F, -9.0F, -7.0F, 0.0F, 11.0F, 2.0F, SIDE_FACE),
+                PartPose.offset(0.0F, 0.0F, 0.0F));
+        body.addOrReplaceChild("tail", CubeListBuilder.create()
+                        .texOffs(42, 72).addBox(-1.5F, -0.4F, -1.1F, 3.0F, 4.0F, 2.0F, new CubeDeformation(-0.1F, 0.0F, -0.4F)),
+                PartPose.offsetAndRotation(0.0F, -5.9F, 13.3F, 0.3F, 0.0F, 0.0F));
+        for (boolean left : ModelPoses.SIDES) {
+            String side = left ? "left_" : "right_";
+            float out = left ? 1.0F : -1.0F;
+            PartDefinition frontLeg = parts.addOrReplaceChild(side + "front_leg", CubeListBuilder.create().mirror(left)
+                            .texOffs(0, 45).addBox(-2.0F, -4.276F, -3.0F, 4.0F, 11.0F, 6.0F, new CubeDeformation(-0.2F, -0.4F, -0.1F))
+                            .texOffs(28, 72).addBox(-1.5F, 5.424F, -2.0F, 3.0F, 2.0F, 4.0F, new CubeDeformation(-0.05F, -0.3F, -0.2F)),
+                    PartPose.offset(3.5F * out, 9.076F, -9.2F));
+            PartDefinition frontShin = frontLeg.addOrReplaceChild(side + "front_shin", CubeListBuilder.create().mirror(left)
+                            .texOffs(76, 72).addBox(-1.5F, -0.75F, -1.5F, 3.0F, 2.0F, 3.0F, new CubeDeformation(-0.25F, -0.05F, -0.05F))
+                            .texOffs(32, 62).addBox(-1.5F, 0.7F, -1.5F, 3.0F, 6.0F, 3.0F, new CubeDeformation(-0.45F, -0.1F, -0.35F)),
+                    PartPose.offset(0.0F, 6.324F, 0.0F));
+            frontShin.addOrReplaceChild(side + "front_hoof", CubeListBuilder.create().mirror(left)
+                            .texOffs(110, 62).addBox(-1.5F, -0.4F, -2.304F, 3.0F, 3.0F, 4.0F, new CubeDeformation(-0.05F, -0.4F, -0.1F)),
+                    PartPose.offset(0.0F, 6.4F, 0.0F));
+        }
+        for (boolean left : ModelPoses.SIDES) {
+            String side = left ? "left_" : "right_";
+            float out = left ? 1.0F : -1.0F;
+            PartDefinition hindLeg = parts.addOrReplaceChild(side + "hind_leg", CubeListBuilder.create().mirror(left)
+                            .texOffs(98, 0).addBox(-2.5F, -4.4F, -4.0F, 5.0F, 11.0F, 8.0F, new CubeDeformation(-0.4F, 0.0F, -0.2F))
+                            .texOffs(86, 45).addBox(-2.0F, 5.69F, -1.75F, 4.0F, 6.0F, 5.0F, new CubeDeformation(-0.45F, -0.11F, -0.3F)),
+                    PartPose.offset(3.3F * out, 3.82F, 8.4F));
+            PartDefinition hindShin = hindLeg.addOrReplaceChild(side + "hind_shin", CubeListBuilder.create().mirror(left)
+                            .texOffs(0, 72).addBox(-1.5F, -1.4F, -1.75F, 3.0F, 3.0F, 4.0F, new CubeDeformation(-0.2F, -0.4F, -0.35F))
+                            .texOffs(20, 62).addBox(-1.5F, 0.6F, -1.5F, 3.0F, 7.0F, 3.0F, new CubeDeformation(-0.4F, -0.2F, -0.2F)),
+                    PartPose.offset(0.0F, 10.78F, 1.5F));
+            hindShin.addOrReplaceChild(side + "hind_hoof", CubeListBuilder.create().mirror(left)
+                            .texOffs(14, 72).addBox(-1.5F, -0.4F, -2.304F, 3.0F, 3.0F, 4.0F, new CubeDeformation(-0.05F, -0.4F, -0.1F)),
+                    PartPose.offset(0.0F, 7.2F, 0.0F));
+        }
+        return LayerDefinition.create(mesh, 128, 128);
     }
 
     @Override
     public void setupAnim(ElkEntity elk, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        root.getAllParts().forEach(ModelPart::resetPose);
-        neck.yRot = netHeadYaw * Mth.DEG_TO_RAD * 0.6F;
-        head.yRot = netHeadYaw * Mth.DEG_TO_RAD * 0.4F;
-        head.xRot = -NECK_TILT + HEAD_DROOP + headPitch * Mth.DEG_TO_RAD * 0.6F;
-        float stride = limbSwing * 0.6662F;
-        float swing = 1.2F * Math.min(1.0F, limbSwingAmount);
-        rightHindLeg.xRot = Mth.cos(stride) * swing;
-        leftHindLeg.xRot = Mth.cos(stride + Mth.PI) * swing;
-        rightFrontLeg.xRot = Mth.cos(stride + Mth.PI) * swing;
-        leftFrontLeg.xRot = Mth.cos(stride) * swing;
-        neck.xRot = NECK_TILT + Mth.sin(stride * 2.0F) * 0.05F * limbSwingAmount;
-        // The ears turn now and then; the tail flicks.
-        float twitch = Mth.sin(ageInTicks * 0.08F + elk.getId()) > 0.93F ? 0.4F : 0.0F;
-        rightEar.zRot += twitch;
-        leftEar.zRot -= twitch;
-        tail.xRot = 0.3F + Math.max(0.0F, Mth.sin(ageInTicks * 0.11F)) * 0.3F;
-
+        move(elk, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, 0.9F);
         BigDeerEntity.Antlers antlers = young || !elk.isBull() ? BigDeerEntity.Antlers.NONE : elk.getAntlers();
-        velvet.visible = antlers == BigDeerEntity.Antlers.VELVET;
-        hard.visible = antlers == BigDeerEntity.Antlers.HARD;
-
-        // In the air, over a fence: stretched out, front legs tucked forward and hind legs kicked back.
+        show(antlers == BigDeerEntity.Antlers.VELVET, velvet);
+        show(antlers == BigDeerEntity.Antlers.HARD, hard);
         if (elk.isLeaping()) {
-            rightFrontLeg.xRot = -1.2F;
-            leftFrontLeg.xRot = -1.1F;
-            rightHindLeg.xRot = 1.0F;
-            leftHindLeg.xRot = 0.9F;
-            neck.xRot = NECK_TILT + 0.25F;
-        }
-        // A calf: a big head on a short neck.
-        if (young) {
-            head.xScale = 1.4F;
-            head.yScale = 1.4F;
-            head.zScale = 1.4F;
+            leap();
         }
     }
 }
