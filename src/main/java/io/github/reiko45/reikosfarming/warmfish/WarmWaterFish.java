@@ -7,6 +7,7 @@ import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
@@ -36,6 +37,7 @@ import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 import net.neoforged.neoforge.event.village.WandererTradesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Warm-water fish farming: catfish and tilapia, raised from fry like carp and trout, but only in a warm pond.
@@ -50,6 +52,11 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * </ul>
  */
 public final class WarmWaterFish {
+    public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, ReikosFarming.MOD_ID);
+    /** Many catfish grunt when they are caught, by drumming on their swim bladder. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> CATFISH_GRUNT = SOUND_EVENTS.register("entity.catfish.grunt",
+            () -> SoundEvent.createVariableRangeEvent(ReikosFarming.id("entity.catfish.grunt")));
+
     public static final DeferredHolder<EntityType<?>, EntityType<CatfishEntity>> CATFISH =
             ModRegistries.ENTITY_TYPES.register("catfish", () -> EntityType.Builder.of(CatfishEntity::new, MobCategory.WATER_AMBIENT)
                     .sized(0.7F, 0.4F)
@@ -128,6 +135,7 @@ public final class WarmWaterFish {
 
     /** Called from {@link ModRegistries#register}, so the entries above are added in time. */
     public static void register(IEventBus modEventBus) {
+        SOUND_EVENTS.register(modEventBus);
         modEventBus.addListener((EntityAttributeCreationEvent event) -> {
             event.put(CATFISH.get(), CatfishEntity.createAttributes().build());
             event.put(TILAPIA.get(), TilapiaEntity.createAttributes().build());

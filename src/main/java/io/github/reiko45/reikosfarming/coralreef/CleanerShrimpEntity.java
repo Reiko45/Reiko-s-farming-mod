@@ -393,14 +393,11 @@ public class CleanerShrimpEntity extends Animal implements Bucketable {
 
     // --- Sounds
 
+    /** Silent, but for the clicks it makes while it cleans. */
+    @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        return CoralReef.SHRIMP_CLICK.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 400;
+        return null;
     }
 
     @Override

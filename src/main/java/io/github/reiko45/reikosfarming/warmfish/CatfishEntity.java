@@ -117,12 +117,12 @@ public class CatfishEntity extends FarmFishEntity {
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.COD_DEATH;
+        return WarmWaterFish.CATFISH_GRUNT.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.COD_HURT;
+        return WarmWaterFish.CATFISH_GRUNT.get();
     }
 
     @Override

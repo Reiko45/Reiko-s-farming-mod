@@ -87,6 +87,8 @@ public final class ReefLife {
     public static final DeferredHolder<SoundEvent, SoundEvent> STINGRAY_CRUNCH = sound("entity.stingray.crunch");
     /** A shell knocked against something hard. */
     public static final DeferredHolder<SoundEvent, SoundEvent> SHELL_CLACK = sound("entity.hermit_crab.shell_clack");
+    /** The creaky chirp of a hermit crab that is picked on. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> CRAB_CHIRP = sound("entity.hermit_crab.chirp");
     /** A long, low, hollow note. */
     public static final DeferredHolder<SoundEvent, SoundEvent> CONCH_CALL = sound("item.conch_shell.call");
     /** Shells tinkling together. */

@@ -601,7 +601,7 @@ public class GiantTortoiseEntity extends SafariAnimal implements Wallower {
 
     @Override
     public int getAmbientSoundInterval() {
-        return 700;
+        return 2000;
     }
 
     @Override
