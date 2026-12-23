@@ -52,31 +52,37 @@ public class CamelCoatLayer extends RenderLayer<Camel, CamelModel<Camel>> {
     /** Laid out like vanilla's camel: the same parts at the same pivots, so each can take its pose straight from the camel's. */
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.offset(0.0F, 4.0F, 9.5F));
+        PartDefinition parts = mesh.getRoot();
+        PartDefinition body = parts.addOrReplaceChild("body", CubeListBuilder.create(),
+                PartPose.offset(0.0F, 4.0F, 9.5F));
         // A shaggy cap all over the hump.
-        body.addOrReplaceChild("hump", CubeListBuilder.create().texOffs(0, 0)
-                .addBox(-4.5F, -5.0F, -5.5F, 9.0F, 5.0F, 11.0F, new CubeDeformation(0.6F)), PartPose.offset(0.0F, -12.0F, -10.0F));
-        // A Bactrian's: a cap on each of its two humps (as CamelBreedLayer draws them).
-        CubeDeformation shag = new CubeDeformation(0.6F);
-        body.addOrReplaceChild("humps", CubeListBuilder.create()
-                        .texOffs(0, 36).addBox(-4.0F, -4.0F, -5.5F, 8.0F, 4.0F, 4.0F, shag)
-                        .texOffs(0, 44).addBox(-3.0F, -6.0F, -5.0F, 6.0F, 2.0F, 3.0F, shag)
-                        .texOffs(0, 36).addBox(-4.0F, -4.0F, 1.5F, 8.0F, 4.0F, 4.0F, shag)
-                        .texOffs(0, 44).addBox(-3.0F, -6.0F, 2.0F, 6.0F, 2.0F, 3.0F, shag),
+        body.addOrReplaceChild("hump", CubeListBuilder.create()
+                        .texOffs(0, 20).addBox(-5.25F, -5.6F, -6.25F, 10.5F, 7.0F, 12.5F, new CubeDeformation(-0.15F, 0.0F, -0.15F))
+                        .texOffs(31, 56).addBox(-3.5F, -6.6F, -4.5F, 7.0F, 1.0F, 9.0F),
                 PartPose.offset(0.0F, -12.0F, -10.0F));
+        // A Bactrian's: a cap on each of its two humps, with a tassel on top.
+        body.addOrReplaceChild("humps", CubeListBuilder.create()
+                        .texOffs(0, 56).addBox(-4.75F, -4.6F, -6.5F, 9.5F, 6.0F, 6.0F, new CubeDeformation(-0.15F, -0.2F, 0.0F))
+                        .texOffs(23, 68).addBox(-3.5F, -7.2F, -6.0F, 7.0F, 3.0F, 5.0F, new CubeDeformation(0.0F, -0.2F, 0.0F))
+                        .texOffs(40, 13).addBox(-2.25F, -9.0F, -4.8F, 4.5F, 2.0F, 3.0F, new CubeDeformation(-0.05F, 0.0F, -0.2F))
+                        .texOffs(0, 56).addBox(-4.75F, -4.6F, 1.0F, 9.5F, 6.0F, 6.0F, new CubeDeformation(-0.15F, -0.2F, 0.0F))
+                        .texOffs(23, 68).addBox(-3.5F, -7.2F, 1.5F, 7.0F, 3.0F, 5.0F, new CubeDeformation(0.0F, -0.2F, 0.0F))
+                        .texOffs(40, 13).addBox(-2.25F, -9.0F, 2.7F, 4.5F, 2.0F, 3.0F, new CubeDeformation(-0.05F, 0.0F, -0.2F)),
+                PartPose.offset(0.0F, -12.0F, -10.0F));
+        // The beard down the front of its neck, the fringe under it, the mane along its top and the tuft on its crown.
         body.addOrReplaceChild("head", CubeListBuilder.create()
-                        // The beard down the front of the upright neck, the mane along the top of its base, and the crown tuft.
-                        .texOffs(40, 0).addBox(-3.0F, -16.0F, -16.5F, 6.0F, 9.0F, 2.0F)
-                        .texOffs(0, 23).addBox(-2.5F, -8.0F, -8.0F, 5.0F, 1.0F, 11.0F)
-                        .texOffs(0, 16).addBox(-2.5F, -22.5F, -14.0F, 5.0F, 2.0F, 5.0F),
+                        .texOffs(40, 0).addBox(-3.0F, -16.5F, -16.6F, 6.0F, 11.0F, 2.0F, new CubeDeformation(0.0F, 0.0F, -0.2F))
+                        .texOffs(0, 0).addBox(-3.0F, -0.5F, -14.5F, 6.0F, 6.0F, 14.0F)
+                        .texOffs(26, 40).addBox(-2.0F, -8.4F, -8.2F, 4.0F, 2.0F, 11.5F)
+                        .texOffs(0, 68).addBox(-2.75F, -22.75F, -14.4F, 5.5F, 2.5F, 6.0F, new CubeDeformation(-0.15F, -0.15F, -0.2F)),
                 PartPose.offset(0.0F, -3.0F, -19.5F));
-        // Woolly tops to the front legs.
-        root.addOrReplaceChild("right_front_leg", CubeListBuilder.create().texOffs(32, 16)
-                .addBox(-2.5F, 2.0F, -2.5F, 5.0F, 7.0F, 5.0F, new CubeDeformation(0.6F)), PartPose.offset(-4.9F, 1.0F, -10.5F));
-        root.addOrReplaceChild("left_front_leg", CubeListBuilder.create().texOffs(32, 16).mirror()
-                .addBox(-2.5F, 2.0F, -2.5F, 5.0F, 7.0F, 5.0F, new CubeDeformation(0.6F)), PartPose.offset(4.9F, 1.0F, -10.5F));
-        return LayerDefinition.create(mesh, 64, 64);
+        parts.addOrReplaceChild("left_front_leg", CubeListBuilder.create()
+                        .texOffs(0, 40).addBox(-3.25F, 1.2F, -3.25F, 6.5F, 9.5F, 6.5F, new CubeDeformation(-0.15F, 0.0F, -0.15F)),
+                PartPose.offset(4.9F, 1.0F, -10.5F));
+        parts.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
+                        .texOffs(0, 40).addBox(-3.25F, 1.2F, -3.25F, 6.5F, 9.5F, 6.5F, new CubeDeformation(-0.15F, 0.0F, -0.15F)),
+                PartPose.offset(-4.9F, 1.0F, -10.5F));
+        return LayerDefinition.create(mesh, 64, 80);
     }
 
     @Override

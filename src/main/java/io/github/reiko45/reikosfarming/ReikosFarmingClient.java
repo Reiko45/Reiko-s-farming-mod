@@ -175,6 +175,7 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.VetClient.register(modEventBus);
         // Graded beef's stamp and marbling, and a Highland cow's shaggy coat and long horns.
         io.github.reiko45.reikosfarming.client.BeefClient.register(modEventBus);
+        io.github.reiko45.reikosfarming.client.BreedFeaturesClient.register(modEventBus);
         // Elk and moose with their antlers in velvet or hard, and ferrets, flat out asleep or doing their war dance.
         io.github.reiko45.reikosfarming.client.ElkFerretClient.register(modEventBus);
         // Guinea pigs, nibbling and popcorning, and capybaras sitting, soaking and flopped over for a scratch.
