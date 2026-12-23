@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.critter.Lounger;
 import io.github.reiko45.reikosfarming.mixin.CatAccessor;
 import io.github.reiko45.reikosfarming.petdog.PetDogEntity;
 import io.github.reiko45.reikosfarming.savanna.Ease;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
@@ -11,8 +12,10 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -174,6 +177,36 @@ public abstract class PetCatEntity extends Cat implements Lounger {
             setAge(PetDogEntity.PUPPY_AGE);
         }
         return data;
+    }
+
+    // --- Its voice
+
+    /** Its everyday meow. */
+    protected SoundEvent getMeowSound() {
+        return Voices.CAT.ambient().get();
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        if (isTame() && isInLove()) {
+            return Voices.CAT_PURR.get();
+        }
+        return isTame() && random.nextInt(4) == 0 ? Voices.CAT_TRILL.get() : getMeowSound();
+    }
+
+    @Override
+    public void hiss() {
+        makeSound(Voices.CAT_HISS.get());
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return Voices.CAT.hurt().get();
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return Voices.CAT.death().get();
     }
 
     // --- Saving

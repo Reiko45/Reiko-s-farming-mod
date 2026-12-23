@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.dog;
 import io.github.reiko45.reikosfarming.mole.MoleEntity;
 import io.github.reiko45.reikosfarming.mole.Moles;
 import io.github.reiko45.reikosfarming.savanna.Ease;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
@@ -180,7 +181,7 @@ public class JackRussellEntity extends FarmDogEntity {
 
     @Override
     protected float pitchScale() {
-        return 1.4F;
+        return 1.05F;
     }
 
     @Override
@@ -329,7 +330,7 @@ public class JackRussellEntity extends FarmDogEntity {
             ticks = reducedTickDelay(40);
             getNavigation().stop();
             setAction(ACTION_SNIFFING);
-            playSound(SoundEvents.FOX_SNIFF, 0.8F, 1.3F);
+            playSound(Voices.DOG_SNIFF.get(), 0.8F, 1.15F);
         }
 
         @Override

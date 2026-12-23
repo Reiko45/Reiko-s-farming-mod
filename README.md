@@ -6645,10 +6645,15 @@ tag and attaches the jar to the release. The jar's version number comes from `mo
 
 ## Sound credits
 
-Many of the animals speak with real recordings, shared under CC BY 4.0 or 3.0, under CC0 or in the public domain. Everyone who
-recorded them is listed, animal by animal, in
+Many animals speak with real recordings: poultry, swans, pigeons and barn owls; oxen, buffalo, yaks, musk oxen, bison and the minis;
+ponies and wild horses; every breed of dog and pet cat; ferrets, hamsters, guinea pigs, chinchillas and alpacas; elk, coyotes, bears,
+lions, gibbons, kookaburras, loons and koalas. A few borrow the voice of a close relative (a yak's is a cow's, a chinchilla's a degu's).
+They are shared under CC BY 4.0, CC BY 3.0, under CC0 or in the public domain. Everyone who recorded them is listed in
 `src/main/resources/reikosfarming_sound_credits.md`, which ships inside the jar. CC BY recordings must stay credited: when one
 is added, swapped or removed, change its line there too.
+
+The wild mammals have real recordings too, from elephants and jaguars to otters, squirrels and moles. Relatives stand in here as
+well: a mule deer bleats like a white-tailed deer, and a mouse is a pet rat played higher. Bongos and skunks are still scripted.
 
 The frogs, reptiles, insects, crabs, fish, whales, dolphins and manatees have real recordings as well. Where nobody has shared one,
 something close to it stands in: a crocodile growls like an alligator, and a gharial's snapping jaws are a ruler clapped on a table.

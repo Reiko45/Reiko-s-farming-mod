@@ -9,6 +9,7 @@ import io.github.reiko45.reikosfarming.petdog.FetchBallGoal;
 import io.github.reiko45.reikosfarming.petdog.PetDogs;
 import io.github.reiko45.reikosfarming.registry.ModRegistries;
 import io.github.reiko45.reikosfarming.sled.TeamSledEntity;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -114,6 +115,8 @@ public class FarmDogEntity extends TamableAnimal {
     public static final int IDLE_RANGE = 5;
     /** Ticks its head takes to jerk up and back down as it barks. */
     public static final int BARK_ANIMATION = 8;
+    /** How much higher a puppy barks than a grown dog. */
+    private static final float PUPPY_VOICE = 1.3F;
     /** How long it keeps trying to shut a gate that something's standing in, in ticks. */
     private static final int GATE_PATIENCE = 600;
     /** How close to its spot it sits down when a Farm Bell calls it home. */
@@ -590,14 +593,14 @@ public class FarmDogEntity extends TamableAnimal {
 
     /** Barks: a pest runs from it, and its head jerks up. */
     public void bark() {
-        playSound(getBarkSound(), 1.0F, (1.1F + random.nextFloat() * 0.2F) * pitchScale());
+        playSound(getBarkSound(), 1.0F, (0.95F + random.nextFloat() * 0.1F) * pitchScale() * (isBaby() ? PUPPY_VOICE : 1.0F));
         barkAnimation = BARK_ANIMATION;
         level().broadcastEntityEvent(this, BARK_EVENT);
     }
 
     /** What its bark sounds like, before {@link #pitchScale()}. */
     protected SoundEvent getBarkSound() {
-        return SoundEvents.WOLF_AMBIENT;
+        return Voices.DOG_BARK.get();
     }
 
     /** Ticks left of its bark, for drawing it. */
@@ -888,19 +891,19 @@ public class FarmDogEntity extends TamableAnimal {
     @Override
     protected SoundEvent getAmbientSound() {
         if (random.nextInt(3) == 0) {
-            return isTame() && getHealth() < getMaxHealth() / 2 ? SoundEvents.WOLF_WHINE : SoundEvents.WOLF_PANT;
+            return isTame() && getHealth() < getMaxHealth() / 2 ? Voices.DOG_WHINE.get() : Voices.DOG_PANT.get();
         }
-        return SoundEvents.WOLF_AMBIENT;
+        return getBarkSound();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.WOLF_HURT;
+        return Voices.DOG_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.WOLF_DEATH;
+        return Voices.DOG_DEATH.get();
     }
 
     @Override
@@ -913,7 +916,7 @@ public class FarmDogEntity extends TamableAnimal {
         return 0.4F;
     }
 
-    /** How much higher than a Farm Dog's its voice is. */
+    /** How much higher than recorded its voice is. */
     protected float pitchScale() {
         return 1.0F;
     }

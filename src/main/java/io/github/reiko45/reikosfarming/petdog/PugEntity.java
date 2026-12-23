@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.petdog;
 
 import io.github.reiko45.reikosfarming.dog.DogCoat;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -12,6 +13,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -129,7 +131,7 @@ public class PugEntity extends PetDogEntity {
         } else if (!asleep && idle >= DROWSY_AFTER) {
             setDoing(Doing.NAPPING);
         } else if (asleep && idle % SNORE_EVERY == 0) {
-            playSound(SoundEvents.FOX_SLEEP, 0.7F, 0.65F + random.nextFloat() * 0.1F);
+            playSound(Voices.DOG_SNORE.get(), 0.7F, 0.95F + random.nextFloat() * 0.1F);
         }
     }
 
@@ -152,8 +154,13 @@ public class PugEntity extends PetDogEntity {
     }
 
     @Override
+    protected SoundEvent getBarkSound() {
+        return Voices.SMALL_DOG_BARK.get();
+    }
+
+    @Override
     protected float pitchScale() {
-        return 1.35F;
+        return 0.97F;
     }
 
     @Override

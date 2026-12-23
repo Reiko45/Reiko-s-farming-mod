@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.pony;
 
 import io.github.reiko45.reikosfarming.breed.AnimalBreed;
 import io.github.reiko45.reikosfarming.breed.Breeds;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import javax.annotation.Nullable;
 import net.minecraft.Util;
 import net.minecraft.nbt.CompoundTag;
@@ -60,8 +61,7 @@ public class PonyEntity extends AbstractHorse {
     public static final int BASE_HEALTH = 12;
     public static final int EXTRA_HEALTH = 9;
     /** How much higher a pony's whinny is than a horse's, and a Shetland's. */
-    private static final float VOICE = 1.15F;
-    private static final float SHETLAND_VOICE = 1.3F;
+    private static final float SHETLAND_VOICE = 1.1F;
 
     public PonyEntity(EntityType<? extends PonyEntity> type, Level level) {
         super(type, level);
@@ -299,16 +299,16 @@ public class PonyEntity extends AbstractHorse {
         return entity instanceof PonyEntity pony && pony.isAlive() && !pony.isBaby() && pony.isTamed() && !pony.isHitched();
     }
 
-    // ---- sounds: a horse's, higher
+    // ---- sounds
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.HORSE_AMBIENT;
+        return Voices.PONY.ambient().get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.HORSE_DEATH;
+        return Voices.PONY.death().get();
     }
 
     @Nullable
@@ -319,17 +319,17 @@ public class PonyEntity extends AbstractHorse {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.HORSE_HURT;
+        return Voices.PONY.hurt().get();
     }
 
     @Override
     protected SoundEvent getAngrySound() {
-        return SoundEvents.HORSE_ANGRY;
+        return Voices.PONY_ANGRY.get();
     }
 
     @Override
     public float getVoicePitch() {
-        return super.getVoicePitch() * (breed() == AnimalBreed.SHETLAND ? SHETLAND_VOICE : VOICE);
+        return super.getVoicePitch() * (breed() == AnimalBreed.SHETLAND ? SHETLAND_VOICE : 1.0F);
     }
 
     // ---- saving

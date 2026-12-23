@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.petcat;
 
 import io.github.reiko45.reikosfarming.care.AnimalCare;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.List;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -57,7 +58,7 @@ public class PersianEntity extends PetCatEntity {
             nextFluff = level.getGameTime() + PetCats.catFluffTime();
             spawnAtLocation(new ItemStack(PetCats.CAT_FLUFF.get(), 1 + random.nextInt(2)));
             held.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
-            playSound(SoundEvents.CAT_PURR, 1.0F, 1.0F);
+            playSound(Voices.CAT_PURR.get(), 1.0F, 1.0F);
             playSound(SoundEvents.BRUSH_GENERIC, 0.8F, 1.1F);
             level.sendParticles(ParticleTypes.HEART, getX(), getY() + getBbHeight() + 0.2, getZ(), 3, 0.25, 0.1, 0.25, 0.0);
         }
