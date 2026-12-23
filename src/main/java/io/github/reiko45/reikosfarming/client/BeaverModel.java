@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.client;
 
+import static io.github.reiko45.reikosfarming.client.ModelPoses.SIDES;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.beaver.BeaverEntity;
@@ -7,6 +9,7 @@ import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -17,7 +20,7 @@ import net.minecraft.util.Mth;
  * A beaver: a heavy, humped body on short legs, a blunt head with a broad muzzle, small round ears and two big orange teeth,
  * and the flat, scaly paddle of a tail. It waddles on land and paddles with its hind feet in the water, rears up to gnaw at a
  * trunk with its head tipped sideways, carries sticks off in its teeth, slaps its tail flat on the water when alarmed, and
- * sleeps lying low with its tail curled round. Texture 64x32.
+ * sleeps lying low with its tail curled round. Texture 128x96, drawn twice as fine as usual.
  */
 public class BeaverModel extends HierarchicalModel<BeaverEntity> implements MouthItemLayer.Mouth<BeaverEntity> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("beaver"), "main");
@@ -44,32 +47,67 @@ public class BeaverModel extends HierarchicalModel<BeaverEntity> implements Mout
 
     public static LayerDefinition createBodyLayer() {
         MeshDefinition mesh = new MeshDefinition();
-        PartDefinition body = mesh.getRoot().addOrReplaceChild("body", CubeListBuilder.create()
-                        .texOffs(0, 0).addBox(-3.5F, -3.0F, -5.0F, 7.0F, 6.0F, 10.0F),
+        PartDefinition parts = mesh.getRoot();
+        PartDefinition body = parts.addOrReplaceChild("body", CubeListBuilder.create()
+                        .texOffs(26, 0).addBox(-3.0F, -2.65F, -5.15F, 6.0F, 5.5F, 4.5F, new CubeDeformation(0.0F, -0.15F, -0.15F))
+                        .texOffs(0, 0).addBox(-3.5F, -3.0F, -1.6F, 7.0F, 6.0F, 6.0F, new CubeDeformation(0.0F, 0.0F, -0.2F))
+                        .texOffs(0, 21).addBox(-3.0F, -2.75F, 3.8F, 6.0F, 5.5F, 1.5F, new CubeDeformation(-0.2F, -0.15F, 0.0F))
+                        .texOffs(15, 21).addBox(-2.75F, -3.65F, -1.35F, 5.5F, 1.0F, 5.5F, new CubeDeformation(-0.15F, -0.05F, -0.15F))
+                        .texOffs(18, 28).addBox(-2.25F, -3.05F, -4.7F, 4.5F, 1.0F, 4.0F, new CubeDeformation(0.0F, 0.0F, -0.05F))
+                        .texOffs(0, 12).addBox(-2.75F, 2.55F, -4.2F, 5.5F, 1.0F, 8.0F, new CubeDeformation(-0.05F, -0.15F, -0.2F)),
                 PartPose.offset(0.0F, 18.0F, 0.0F));
         PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create()
-                        .texOffs(34, 0).addBox(-2.5F, -2.5F, -4.0F, 5.0F, 4.0F, 4.0F)
-                        // The broad, blunt muzzle with its whiskers and black nose.
-                        .texOffs(52, 0).addBox(-1.5F, -0.5F, -6.0F, 3.0F, 2.0F, 2.0F)
-                        // The two great orange front teeth.
-                        .texOffs(52, 4).addBox(-1.0F, 1.5F, -5.6F, 2.0F, 1.0F, 1.0F),
+                        .texOffs(27, 12).addBox(-2.5F, -2.65F, -3.6F, 5.0F, 4.5F, 4.0F, new CubeDeformation(0.0F, -0.15F, 0.0F))
+                        .texOffs(17, 34).addBox(-2.25F, -3.15F, -2.8F, 4.5F, 1.0F, 3.0F, new CubeDeformation(-0.15F, -0.15F, 0.0F))
+                        .texOffs(0, 28).addBox(-3.0F, -1.1F, -3.0F, 6.0F, 3.0F, 3.0F, new CubeDeformation(-0.05F, -0.15F, -0.15F))
+                        .texOffs(35, 28).addBox(-1.75F, -0.85F, -5.55F, 3.5F, 2.5F, 2.5F, new CubeDeformation(-0.05F, -0.15F, -0.15F))
+                        .texOffs(0, 38).addBox(-1.5F, -1.25F, -5.1F, 3.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.1F, -0.05F))
+                        .texOffs(32, 38).addBox(-1.0F, -1.2F, -6.1F, 2.0F, 1.5F, 1.0F, new CubeDeformation(-0.15F, -0.2F, -0.1F))
+                        .texOffs(61, 0).addBox(-0.925F, 1.2F, -5.6F, 1.0F, 1.5F, 0.5F, new CubeDeformation(-0.125F, -0.1F, 0.0F))
+                        .texOffs(61, 2).addBox(-0.075F, 1.2F, -5.6F, 1.0F, 1.5F, 0.5F, new CubeDeformation(-0.125F, -0.1F, 0.0F))
+                        .texOffs(32, 34).addBox(-1.25F, 1.25F, -5.05F, 2.5F, 1.0F, 2.5F, new CubeDeformation(-0.15F, -0.15F, -0.05F)),
                 PartPose.offset(0.0F, -0.5F, -5.0F));
-        head.addOrReplaceChild("right_ear", CubeListBuilder.create().texOffs(58, 4).addBox(-0.5F, -1.0F, -0.5F, 1.0F, 1.0F, 1.0F),
-                PartPose.offset(-2.0F, -2.5F, -1.0F));
-        head.addOrReplaceChild("left_ear", CubeListBuilder.create().texOffs(58, 4).mirror().addBox(-0.5F, -1.0F, -0.5F, 1.0F, 1.0F, 1.0F),
-                PartPose.offset(2.0F, -2.5F, -1.0F));
-        // The flat paddle of a tail, trailing on the ground behind.
-        body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(0, 16).addBox(-2.0F, -0.5F, 0.0F, 4.0F, 1.0F, 7.0F),
+        for (boolean left : SIDES) {
+            String side = left ? "left_" : "right_";
+            float out = left ? 1.0F : -1.0F;
+            head.addOrReplaceChild(side + "ear", CubeListBuilder.create().mirror(left)
+                            .texOffs(38, 38).addBox(-0.75F, -1.0F, -0.5F, 1.5F, 1.5F, 1.0F, new CubeDeformation(-0.1F, -0.2F, -0.15F)),
+                    PartPose.offsetAndRotation(2.1F * out, -2.4F, -0.8F, 0.0F, -0.2F * out, 0.2F * out));
+        }
+        body.addOrReplaceChild("tail", CubeListBuilder.create()
+                        .texOffs(42, 34).addBox(-1.5F, -0.7F, -0.9F, 3.0F, 1.5F, 2.0F, new CubeDeformation(-0.2F, -0.1F, -0.1F))
+                        .texOffs(45, 12).addBox(-1.75F, -0.5F, 0.4F, 3.5F, 1.0F, 6.0F, new CubeDeformation(-0.15F, -0.1F, 0.0F))
+                        .texOffs(37, 21).addBox(-2.25F, -0.5F, 1.3F, 4.5F, 1.0F, 5.0F, new CubeDeformation(-0.15F, -0.18F, -0.1F))
+                        .texOffs(0, 34).addBox(-2.5F, -0.25F, 2.25F, 5.0F, 0.5F, 3.5F, new CubeDeformation(-0.1F, -0.01F, -0.15F))
+                        .texOffs(24, 38).addBox(-1.25F, -0.5F, 5.8F, 2.5F, 1.0F, 1.5F, new CubeDeformation(0.0F, -0.05F, -0.05F)),
                 PartPose.offsetAndRotation(0.0F, 1.5F, 5.0F, -0.55F, 0.0F, 0.0F));
-        CubeListBuilder frontLeg = CubeListBuilder.create().texOffs(34, 8).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 2.0F);
-        CubeListBuilder mirroredFrontLeg = CubeListBuilder.create().texOffs(34, 8).mirror().addBox(-1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 2.0F);
-        CubeListBuilder hindLeg = CubeListBuilder.create().texOffs(42, 8).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 3.0F, 3.0F);
-        CubeListBuilder mirroredHindLeg = CubeListBuilder.create().texOffs(42, 8).mirror().addBox(-1.5F, 0.0F, -1.5F, 3.0F, 3.0F, 3.0F);
-        body.addOrReplaceChild("right_front_leg", frontLeg, PartPose.offset(-2.2F, 3.0F, -3.0F));
-        body.addOrReplaceChild("left_front_leg", mirroredFrontLeg, PartPose.offset(2.2F, 3.0F, -3.0F));
-        body.addOrReplaceChild("right_hind_leg", hindLeg, PartPose.offset(-2.5F, 3.0F, 3.0F));
-        body.addOrReplaceChild("left_hind_leg", mirroredHindLeg, PartPose.offset(2.5F, 3.0F, 3.0F));
-        return LayerDefinition.create(mesh, 64, 32);
+        for (boolean left : SIDES) {
+            String side = left ? "left_" : "right_";
+            float out = left ? 1.0F : -1.0F;
+            body.addOrReplaceChild(side + "front_leg", CubeListBuilder.create().mirror(left)
+                            .texOffs(56, 21).addBox(left ? -0.9F : -1.1F, -1.6F, -1.0F, 2.0F, 3.0F, 2.0F, new CubeDeformation(-0.05F, 0.05F, 0.05F))
+                            .texOffs(18, 38).addBox(-0.75F, 1.0F, -0.75F, 1.5F, 1.5F, 1.5F, new CubeDeformation(0.0F, 0.0F, -0.05F))
+                            .texOffs(10, 38).addBox(-1.0F, 2.15F, -1.25F, 2.0F, 1.0F, 2.0F, new CubeDeformation(-0.15F, -0.1F, -0.0F))
+                            .texOffs(61, 4).addBox(left ? 0.36F : -0.86F, 2.575F, -1.9F, 0.5F, 0.5F, 1.0F, new CubeDeformation(-0.11F, -0.075F, -0.15F))
+                            .texOffs(61, 6).addBox(left ? -0.0467F : -0.4533F, 2.575F, -1.9F, 0.5F, 0.5F, 1.0F, new CubeDeformation(-0.11F, -0.075F, -0.15F))
+                            .texOffs(47, 8).addBox(left ? -0.4533F : -0.0467F, 2.575F, -1.9F, 0.5F, 0.5F, 1.0F, new CubeDeformation(-0.11F, -0.075F, -0.15F))
+                            .texOffs(50, 8).addBox(left ? -0.86F : 0.36F, 2.575F, -1.9F, 0.5F, 0.5F, 1.0F, new CubeDeformation(-0.11F, -0.075F, -0.15F)),
+                    PartPose.offset(2.2F * out, 3.0F, -3.0F));
+        }
+        for (boolean left : SIDES) {
+            String side = left ? "left_" : "right_";
+            float out = left ? 1.0F : -1.0F;
+            body.addOrReplaceChild(side + "hind_leg", CubeListBuilder.create().mirror(left)
+                            .texOffs(47, 0).addBox(left ? -1.4F : -1.6F, -2.7F, -2.0F, 3.0F, 4.0F, 4.0F, new CubeDeformation(-0.2F, -0.1F, -0.2F))
+                            .texOffs(52, 34).addBox(-1.0F, 1.0F, -0.65F, 2.0F, 1.5F, 2.0F, new CubeDeformation(-0.1F, 0.0F, -0.05F))
+                            .texOffs(47, 28).addBox(-1.5F, 2.175F, -2.35F, 3.0F, 1.0F, 3.5F, new CubeDeformation(-0.1F, -0.175F, -0.05F))
+                            .texOffs(53, 8).addBox(left ? 0.95F : -1.45F, 2.525F, -2.95F, 0.5F, 0.5F, 1.0F, new CubeDeformation(-0.1F, -0.075F, -0.2F))
+                            .texOffs(56, 8).addBox(left ? 0.15F : -0.65F, 2.525F, -2.95F, 0.5F, 0.5F, 1.0F, new CubeDeformation(-0.1F, -0.075F, -0.2F))
+                            .texOffs(59, 8).addBox(left ? -0.65F : 0.15F, 2.525F, -2.95F, 0.5F, 0.5F, 1.0F, new CubeDeformation(-0.1F, -0.075F, -0.2F))
+                            .texOffs(26, 10).addBox(left ? -1.45F : 0.95F, 2.525F, -2.95F, 0.5F, 0.5F, 1.0F, new CubeDeformation(-0.1F, -0.075F, -0.2F)),
+                    PartPose.offset(2.5F * out, 3.0F, 3.0F));
+        }
+        return LayerDefinition.create(mesh, 64, 48);
     }
 
     @Override
