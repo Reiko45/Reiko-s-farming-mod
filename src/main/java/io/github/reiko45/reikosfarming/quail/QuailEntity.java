@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -248,7 +249,7 @@ public class QuailEntity extends Animal {
             }
             if (!level().isClientSide()) {
                 player.setItemInHand(hand, LiveQuailItem.pickUp(this));
-                level().playSound(null, blockPosition(), SoundEvents.CHICKEN_HURT, SoundSource.NEUTRAL, 0.3F, 1.8F);
+                level().playSound(null, blockPosition(), Quails.QUAIL_HURT.get(), SoundSource.NEUTRAL, 0.3F, 1.0F);
                 discard();
             }
             return InteractionResult.sidedSuccess(level().isClientSide());
@@ -302,7 +303,7 @@ public class QuailEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return isBaby() ? SoundEvents.CHICKEN_AMBIENT : Quails.QUAIL_AMBIENT.get();
+        return isBaby() ? Voices.CHICK_PEEP.get() : Quails.QUAIL_AMBIENT.get();
     }
 
     @Override
@@ -312,12 +313,12 @@ public class QuailEntity extends Animal {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return Quails.QUAIL_HURT.get();
+        return isBaby() ? Voices.CHICK_PEEP.get() : Quails.QUAIL_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return Quails.QUAIL_DEATH.get();
+        return isBaby() ? Voices.CHICK_PEEP.get() : Quails.QUAIL_DEATH.get();
     }
 
     @Override
@@ -327,7 +328,7 @@ public class QuailEntity extends Animal {
 
     @Override
     public float getVoicePitch() {
-        return isBaby() ? (random.nextFloat() - random.nextFloat()) * 0.2F + 1.8F : super.getVoicePitch();
+        return isBaby() ? (random.nextFloat() - random.nextFloat()) * 0.2F + 1.25F : super.getVoicePitch();
     }
 
     @Override

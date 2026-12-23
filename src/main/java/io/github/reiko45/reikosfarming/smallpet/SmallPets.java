@@ -66,6 +66,9 @@ public final class SmallPets {
 
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, ReikosFarming.MOD_ID);
     public static final DeferredHolder<SoundEvent, SoundEvent> HAMSTER_SQUEAK = sound("entity.hamster.squeak");
+    /** The scream of a hamster that is hurt. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> HAMSTER_HURT = sound("entity.hamster.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HAMSTER_DEATH = sound("entity.hamster.death");
     /** A seed going in, or coming out. */
     public static final DeferredHolder<SoundEvent, SoundEvent> HAMSTER_STUFF = sound("entity.hamster.stuff");
     public static final DeferredHolder<SoundEvent, SoundEvent> HAMSTER_WHEEL = sound("block.hamster_cage.wheel");

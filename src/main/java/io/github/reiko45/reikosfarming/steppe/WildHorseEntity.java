@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.elk.KeepWithHerdGoal;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.predator.GuardLivestockGoal;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -331,16 +332,16 @@ public class WildHorseEntity extends AbstractHorse {
         return super.finalizeSpawn(level, difficulty, spawnType, groupData);
     }
 
-    // --- Sounds: a horse's, deeper
+    // --- Sounds
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.HORSE_AMBIENT;
+        return Voices.WILD_HORSE.ambient().get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.HORSE_DEATH;
+        return Voices.WILD_HORSE.death().get();
     }
 
     @Nullable
@@ -351,17 +352,12 @@ public class WildHorseEntity extends AbstractHorse {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.HORSE_HURT;
+        return Voices.WILD_HORSE.hurt().get();
     }
 
     @Override
     protected SoundEvent getAngrySound() {
-        return SoundEvents.HORSE_ANGRY;
-    }
-
-    @Override
-    public float getVoicePitch() {
-        return super.getVoicePitch() * 0.92F;
+        return Voices.WILD_HORSE_ANGRY.get();
     }
 
     // --- Saving

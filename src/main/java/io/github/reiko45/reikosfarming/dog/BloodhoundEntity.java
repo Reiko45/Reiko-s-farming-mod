@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.dog;
 
 import io.github.reiko45.reikosfarming.critter.NightCritter;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
@@ -20,7 +21,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -132,7 +132,7 @@ public class BloodhoundEntity extends FarmDogEntity {
             ScentOf kinds = scent == null ? held.getItemHolder().getData(WorkingDogs.SCENTS) : null;
             if (scent != null || kinds != null) {
                 if (!level().isClientSide()) {
-                    playSound(SoundEvents.FOX_SNIFF, 1.0F, 0.8F);
+                    playSound(Voices.DOG_SNIFF.get(), 1.0F, 0.95F);
                     LivingEntity animal = scent != null ? track(scent) : track(kinds);
                     Component what = scent != null ? scent.describe() : kinds.animals().getFirst().getDescription();
                     player.displayClientMessage(animal == null ? Component.translatable("dog.reikosfarming.trail.none", getDisplayName(), what)
@@ -288,13 +288,18 @@ public class BloodhoundEntity extends FarmDogEntity {
     // --- The rest
 
     @Override
+    protected SoundEvent getBarkSound() {
+        return WorkingDogs.GUARDIAN_BARK.get();
+    }
+
+    @Override
     protected float pitchScale() {
-        return 0.8F;
+        return 0.95F;
     }
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return isOnTrail() ? SoundEvents.FOX_SNIFF : super.getAmbientSound();
+        return isOnTrail() ? Voices.DOG_SNIFF.get() : super.getAmbientSound();
     }
 
     @Override
@@ -393,7 +398,7 @@ public class BloodhoundEntity extends FarmDogEntity {
                 goOn(level, quarry, distance);
             }
             if (ticks % 30 == 0) {
-                playSound(SoundEvents.FOX_SNIFF, 0.8F, 0.8F + random.nextFloat() * 0.1F);
+                playSound(Voices.DOG_SNIFF.get(), 0.8F, 0.9F + random.nextFloat() * 0.1F);
             }
             if (ticks % 6 == 0) {
                 Vec3 ahead = quarry.position().subtract(position()).multiply(1.0, 0.0, 1.0).normalize();

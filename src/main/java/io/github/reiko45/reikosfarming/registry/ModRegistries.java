@@ -1718,6 +1718,7 @@ public final class ModRegistries {
         io.github.reiko45.reikosfarming.swan.Swans.register(modEventBus);
         io.github.reiko45.reikosfarming.ratite.Rheas.register(modEventBus);
         io.github.reiko45.reikosfarming.alligator.Alligators.register(modEventBus);
+        io.github.reiko45.reikosfarming.voice.Voices.register(modEventBus);
         io.github.reiko45.reikosfarming.dog.HerdingDogs.register(modEventBus);
         io.github.reiko45.reikosfarming.dog.WorkingDogs.register(modEventBus);
         io.github.reiko45.reikosfarming.petdog.PetDogs.register(modEventBus);

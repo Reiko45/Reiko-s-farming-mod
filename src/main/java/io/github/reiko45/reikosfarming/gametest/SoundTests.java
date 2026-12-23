@@ -4,10 +4,27 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import io.github.reiko45.reikosfarming.ReikosFarming;
+import io.github.reiko45.reikosfarming.alpaca.Alpacas;
 import io.github.reiko45.reikosfarming.bison.Bison;
 import io.github.reiko45.reikosfarming.bison.BisonEntity;
+import io.github.reiko45.reikosfarming.buffalo.WaterBuffaloes;
+import io.github.reiko45.reikosfarming.dog.FarmDogs;
+import io.github.reiko45.reikosfarming.goose.Geese;
+import io.github.reiko45.reikosfarming.guinea.GuineaFowl;
+import io.github.reiko45.reikosfarming.mini.MiniAnimals;
+import io.github.reiko45.reikosfarming.muskox.MuskOxen;
+import io.github.reiko45.reikosfarming.ox.Oxen;
+import io.github.reiko45.reikosfarming.peafowl.Peafowl;
+import io.github.reiko45.reikosfarming.petcat.PetCats;
+import io.github.reiko45.reikosfarming.petdog.PetDogs;
+import io.github.reiko45.reikosfarming.pony.Ponies;
+import io.github.reiko45.reikosfarming.quail.Quails;
 import io.github.reiko45.reikosfarming.reindeer.Reindeer;
-import io.github.reiko45.reikosfarming.reindeer.ReindeerEntity;
+import io.github.reiko45.reikosfarming.steppe.Steppes;
+import io.github.reiko45.reikosfarming.swan.SwanEntity;
+import io.github.reiko45.reikosfarming.swan.Swans;
+import io.github.reiko45.reikosfarming.turkey.Turkeys;
+import io.github.reiko45.reikosfarming.yak.Yaks;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -27,6 +44,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.AABB;
@@ -38,7 +56,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Tests for the mod's sounds: every sound event has clips to play and a subtitle, and the sound credits name every clip of
- * the animals that speak with real recordings, which their licences ask for. A bison speaks with its own voice, not a cow's.
+ * the animals that speak with real recordings, which their licences ask for. Animals speak with their own voices, not a cow's or a wolf's.
  */
 @GameTestHolder(ReikosFarming.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -139,6 +157,28 @@ public final class SoundTests {
         return heard;
     }
 
+    /** Spawns a grown {@code type}, or a young one, lets it speak and hurts it: it must say one of {@code calls}, then {@code cry}. */
+    private static void speaks(GameTestHelper helper, EntityType<? extends AgeableMob> type, boolean young, String cry, String... calls) {
+        speaks(helper, type, young, animal -> { }, cry, calls);
+    }
+
+    private static <T extends AgeableMob> void speaks(GameTestHelper helper, EntityType<T> type, boolean young, Consumer<T> change, String cry,
+            String... calls) {
+        T animal = helper.spawnWithNoFreeWill(type, new BlockPos(2, 1, 2));
+        animal.setBaby(young);
+        change.accept(animal);
+        List<ResourceLocation> heard = hear(helper, animal, () -> {
+            animal.playAmbientSound();
+            animal.hurt(animal.damageSources().generic(), 0.5F);
+        });
+        animal.discard();
+        String name = (young ? "A young " : "A grown ") + type.toShortString();
+        helper.assertTrue(heard.size() == 2, name + " should call and cry out, not " + heard);
+        helper.assertTrue(Stream.of(calls).map(ReikosFarming::id).anyMatch(heard.getFirst()::equals), name + " should say " + List.of(calls) + ", not "
+                + heard.getFirst());
+        helper.assertTrue(heard.getLast().equals(ReikosFarming.id(cry)), name + " should cry " + cry + ", not " + heard.getLast());
+    }
+
     @GameTest(template = "empty", batch = "bison_voice")
     public static void aBisonGruntsAndBellowsLikeABison(GameTestHelper helper) {
         BisonEntity bison = helper.spawnWithNoFreeWill(Bison.ENTITY.get(), new BlockPos(2, 1, 2));
@@ -150,14 +190,47 @@ public final class SoundTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = "farm_voices")
+    public static void farmAnimalsSpeakWithTheirOwnVoices(GameTestHelper helper) {
+        speaks(helper, Oxen.ENTITY.get(), false, "entity.ox.hurt", "entity.ox.ambient");
+        speaks(helper, Yaks.ENTITY.get(), false, "entity.yak.hurt", "entity.yak.ambient");
+        speaks(helper, WaterBuffaloes.ENTITY.get(), false, "entity.water_buffalo.hurt", "entity.water_buffalo.ambient");
+        speaks(helper, MuskOxen.ENTITY.get(), false, "entity.musk_ox.hurt", "entity.musk_ox.ambient");
+        speaks(helper, MiniAnimals.MINI_COW.get(), false, "entity.mini_cow.hurt", "entity.mini_cow.ambient");
+        speaks(helper, MiniAnimals.MINI_GOAT.get(), false, "entity.mini_goat.hurt", "entity.mini_goat.ambient");
+        speaks(helper, MiniAnimals.MINI_PIG.get(), false, "entity.mini_pig.hurt", "entity.mini_pig.ambient");
+        speaks(helper, Ponies.PONY.get(), false, "entity.pony.hurt", "entity.pony.ambient");
+        speaks(helper, Steppes.WILD_HORSE.get(), false, "entity.wild_horse.hurt", "entity.wild_horse.ambient");
+        speaks(helper, Alpacas.ENTITY.get(), false, "entity.alpaca.hurt", "entity.alpaca.ambient");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "pet_voices")
+    public static void dogsBarkAndCatsMeowByTheirBreed(GameTestHelper helper) {
+        speaks(helper, FarmDogs.ENTITY.get(), false, "entity.dog.hurt", "entity.dog.bark", "entity.dog.pant");
+        speaks(helper, PetDogs.PUG.get(), false, "entity.dog.hurt", "entity.small_dog.bark", "entity.dog.pant");
+        speaks(helper, PetDogs.SAINT_BERNARD.get(), false, "entity.dog.hurt", "entity.great_pyrenees.bark", "entity.dog.pant");
+        speaks(helper, PetCats.PERSIAN.get(), false, "entity.pet_cat.hurt", "entity.pet_cat.ambient");
+        speaks(helper, PetCats.SIAMESE.get(), false, "entity.pet_cat.hurt", "entity.siamese.ambient");
+        speaks(helper, PetCats.MAINE_COON.get(), false, "entity.pet_cat.hurt", "entity.maine_coon.ambient");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "poultry_voices")
+    public static void youngPoultryPeepAndSwansCallByTheirKind(GameTestHelper helper) {
+        for (EntityType<? extends AgeableMob> type : List.of(Turkeys.ENTITY.get(), Geese.ENTITY.get(), GuineaFowl.ENTITY.get(), Peafowl.ENTITY.get(),
+                Quails.ENTITY.get(), Swans.ENTITY.get())) {
+            speaks(helper, type, true, "entity.chick.peep", "entity.chick.peep");
+        }
+        speaks(helper, Swans.ENTITY.get(), false, swan -> swan.setVariant(SwanEntity.Variant.MUTE), "entity.swan.hurt", "entity.swan.ambient");
+        speaks(helper, Swans.ENTITY.get(), false, swan -> swan.setVariant(SwanEntity.Variant.BLACK), "entity.swan.hurt", "entity.swan.bugle");
+        speaks(helper, Swans.ENTITY.get(), false, swan -> swan.setVariant(SwanEntity.Variant.WHOOPER), "entity.swan.hurt", "entity.swan.whoop");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "reindeer_voice")
     public static void aReindeerGruntsLikeAReindeer(GameTestHelper helper) {
-        ReindeerEntity reindeer = helper.spawnWithNoFreeWill(Reindeer.ENTITY.get(), new BlockPos(2, 1, 2));
-        List<ResourceLocation> heard = hear(helper, reindeer, () -> {
-            reindeer.playAmbientSound();
-            reindeer.hurt(reindeer.damageSources().generic(), 0.5F);
-        });
-        helper.assertTrue(heard.equals(List.of(Reindeer.AMBIENT.getId(), Reindeer.HURT.getId())), "A reindeer should grunt, then cry out, not " + heard);
+        speaks(helper, Reindeer.ENTITY.get(), false, "entity.reindeer.hurt", "entity.reindeer.ambient");
         helper.succeed();
     }
 }

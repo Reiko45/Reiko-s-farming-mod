@@ -334,6 +334,243 @@ Some of them came through the public copy of LAION's Freesound collection (https
 
 - squeak1, squeak2, squeak3: *Trichechus senegalensis*, recorded by Lucas Dubus and Auguste Verdier, CC BY 4.0, https://zenodo.org/records/20555275
 
+## Ox (`ox`)
+
+- low1: *Bos taurus*, "1192_cow_close.wav", recorded by reinsamba, CC BY 3.0, https://freesound.org/s/57791/
+- low2: *Bos taurus*, "Cow.wav", recorded by Benboncan, CC BY 3.0, https://freesound.org/s/58277/
+- low3: *Bos taurus*, "bull 4 (C).wav", recorded by confusion_music, CC BY 3.0, https://freesound.org/s/103426/
+- low4: *Bos taurus*, "Mooing cow 170713_0299.wav", recorded by klankbeeld, CC BY 3.0, https://freesound.org/s/242492/
+- hurt1, hurt2: *Bos taurus*, "bull 6 (C).wav", recorded by confusion_music, CC BY 3.0, https://freesound.org/s/103428/
+- death: *Bos taurus*, "1191_two_cows.wav", recorded by reinsamba, CC BY 3.0, https://freesound.org/s/57790/
+
+## Mini cow (`mini_cow`)
+
+- moo1: *Bos taurus*, "Cow - Moo 5 - 96kHz.wav", recorded by JarredGibb, CC0 1.0, https://freesound.org/s/233134/
+- moo2: *Bos taurus*, "Cow - Moo 6 - 96kHz.wav", recorded by JarredGibb, CC0 1.0, https://freesound.org/s/233133/
+- moo3: *Bos taurus*, "Cow - Moo 3 - 96kHz.wav", recorded by JarredGibb, CC0 1.0, https://freesound.org/s/233128/
+- moo4: *Bos taurus*, "Cow moos", recorded by josephsardin, CC0 1.0, https://freesound.org/s/177253/
+- hurt1: *Bos taurus*, "Cow - Moan 2 - 96kHz.wav", recorded by JarredGibb, CC0 1.0, https://freesound.org/s/233146/
+- hurt2: *Bos taurus*, "Cow Scream", recorded by gibarroule, CC0 1.0, https://freesound.org/s/365134/
+- death: *Bos taurus*, "Cow - Moo 1 - 96kHz.wav", recorded by JarredGibb, CC0 1.0, https://freesound.org/s/233130/
+
+## Yak (`yak`)
+
+- grunt1, grunt2, grunt3, hurt1: *Bos taurus*, recorded by Anne Parsons, CC0 1.0, https://www.inaturalist.org/observations/68281846
+- grunt4: *Bos taurus*, "z-moo01.wav", recorded by Zozzy, CC0 1.0, https://freesound.org/s/59245/
+- hurt2, death: *Bos taurus*, "Cow Close.wav", recorded by Benboncan, CC BY 3.0, https://freesound.org/s/63618/
+
+## Water buffalo (`water_buffalo`)
+
+- ambient1, ambient2, ambient3, hurt1, hurt2, death: *Bubalus bubalis*, "Buffalo", recorded by __O, CC0 1.0, https://freesound.org/s/325915/
+
+## Musk ox (`musk_ox`)
+
+- rumble1: *Bos taurus*, "1191_two_cows.wav", recorded by reinsamba, CC BY 3.0, https://freesound.org/s/57790/
+- rumble2, hurt1, hurt2: *Bos taurus*, recorded by Anne Parsons, CC0 1.0, https://www.inaturalist.org/observations/68281846
+- rumble3: *Bos taurus*, "z-moo01.wav", recorded by Zozzy, CC0 1.0, https://freesound.org/s/59245/
+- roar1: *Bos taurus*, "1192_cow_close.wav", recorded by reinsamba, CC BY 3.0, https://freesound.org/s/57791/
+- roar2: *Bos taurus*, "Cow Scream", recorded by gibarroule, CC0 1.0, https://freesound.org/s/365134/
+- death: *Bos taurus*, "Cow Close.wav", recorded by Benboncan, CC BY 3.0, https://freesound.org/s/63618/
+
+## Mini goat (`mini_goat`)
+
+- bleat1, hurt2: *Capra hircus*, "Baby goat bleating", recorded by jsbarrett, CC0 1.0, https://freesound.org/s/200333/
+- bleat2, bleat3: *Capra hircus*, "Small goat bleating.wav", recorded by LukeIRL, CC BY 3.0, https://freesound.org/s/62025/
+- bleat4: *Capra hircus*, "goat.aif", recorded by beskhu, CC0 1.0, https://freesound.org/s/273911/
+- bleat5: *Capra hircus*, "Goat.wav", recorded by ariat, CC BY 3.0, https://freesound.org/s/164789/
+- bleat6: *Capra hircus*, "Goat Sound 2.wav", recorded by Erokia, CC0 1.0, https://freesound.org/s/188182/
+- hurt1: *Capra hircus*, "1202_goat.wav", recorded by reinsamba, CC BY 3.0, https://freesound.org/s/57794/
+- death: *Capra hircus*, "Baby Goat Bleating", recorded by OBXJohn, CC BY 3.0, https://freesound.org/s/266616/
+
+## Mini pig (`mini_pig`)
+
+- grunt1: *Sus domesticus*, "Pig - Multiple Snorts 2 (2 pigs) - 96kHz.wav", recorded by JarredGibb, CC0 1.0, https://freesound.org/s/233183/
+- grunt2: *Sus domesticus*, "Pig - Multiple Snorts 6 (2 pigs) - 96kHz.wav", recorded by JarredGibb, CC0 1.0, https://freesound.org/s/233179/
+- grunt3: *Sus domesticus*, "Pig 4 (B).wav", recorded by confusion_music, CC BY 3.0, https://freesound.org/s/103418/
+- grunt4: *Sus domesticus*, "Pig 5 (D).wav", recorded by confusion_music, CC BY 3.0, https://freesound.org/s/103419/
+- grunt5: *Sus domesticus*, "Pig - Multiple Snorts 1 - 96kHz.wav", recorded by JarredGibb, CC0 1.0, https://freesound.org/s/233184/
+- grunt6: *Sus domesticus*, "Pig 3 (B).wav", recorded by confusion_music, CC BY 3.0, https://freesound.org/s/103417/
+- hurt1: *Sus domesticus*, "Pig - Grunt and Squeal 1 - 96kHz.wav", recorded by JarredGibb, CC BY 3.0, https://freesound.org/s/233174/
+- hurt2: *Sus domesticus*, "Pig 6 (A).wav", recorded by confusion_music, CC BY 3.0, https://freesound.org/s/103420/
+- death: *Sus domesticus*, "Pig 2 (B).wav", recorded by confusion_music, CC BY 3.0, https://freesound.org/s/103416/
+
+## Pony (`pony`)
+
+- snort1, nicker1, nicker2: *Equus caballus*, "ponies.wav.wav", recorded by gipsi, CC0 1.0, https://freesound.org/s/398091/
+- snort2: *Equus caballus*, "20170507_horse.snort.wav", recorded by dobroide, CC BY 3.0, https://freesound.org/s/392307/
+- whinny1: *Equus caballus*, "Horse Whinny 1.wav", recorded by GoodListener, CC BY 3.0, https://freesound.org/s/322445/
+- whinny2, hurt2: *Equus caballus*, "horse.mp3", recorded by 3bagbrew, CC BY 3.0, https://freesound.org/s/59569/
+- hurt1: *Equus caballus*, "Horse Whinny, Close, A.wav", recorded by InspectorJ, CC BY 3.0, https://freesound.org/s/419231/
+- death: *Equus caballus*, "Horse neigh", recorded by felix.blume, CC0 1.0, https://freesound.org/s/385947/
+
+## Wild horse (`wild_horse`)
+
+- snort1: *Equus caballus*, "horse snort 2.wav", recorded by ERH, CC BY 3.0, https://freesound.org/s/32043/
+- snort2, snort3: *Equus caballus*, "HORSE BLOWS FARM AMBIANCE.wav", recorded by ohmypro, CC0 1.0, https://freesound.org/s/400702/
+- nicker1, nicker2: *Equus caballus*, "Horse Nicker 2.wav", recorded by GoodListener, CC BY 3.0, https://freesound.org/s/322449/
+- whinny1, hurt2: *Equus caballus*, "horse's whinny", recorded by Kubuzz, CC0 1.0, https://freesound.org/s/347036/
+- whinny2: *Equus caballus*, "Horse_Neigh 01.wav", recorded by n_audioman, CC BY 3.0, https://freesound.org/s/321950/
+- whinny3: *Equus caballus*, "Horse Whinny, Close, A.wav", recorded by InspectorJ, CC BY 3.0, https://freesound.org/s/419231/
+- hurt1: *Equus caballus*, "HorseNeigh02(03).wav", recorded by n_audioman, CC BY 3.0, https://freesound.org/s/321947/
+- death: *Equus caballus*, "Horse_Neigh 02.wav", recorded by n_audioman, CC BY 3.0, https://freesound.org/s/321957/
+
+## Dogs (`dog`)
+
+- bark1, bark2: *Canis familiaris*, "pollyBarking.mp3", recorded by bluemaloney, CC BY 3.0, https://freesound.org/s/147672/
+- bark3: *Canis familiaris*, "single dog bark 1", recorded by crazymonke9, CC BY 3.0, https://freesound.org/s/418107/
+- bark4: *Canis familiaris*, "dog tripple barking", recorded by crazymonke9, CC BY 3.0, https://freesound.org/s/418108/
+- bark5: *Canis familiaris*, "Dog Double Bark", recorded by Jace, CC0 1.0, https://freesound.org/s/155309/
+- bark6: *Canis familiaris*, "Dog bark 2", recorded by jorickhoofd, CC BY 3.0, https://freesound.org/s/160093/
+- pant1, pant2: *Canis familiaris*, "Dog Retreiver fast panting play grunt 15.wav", recorded by AGFX, CC0 1.0, https://freesound.org/s/221496/
+- pant3: *Canis familiaris*, "pant.wav", recorded by GB01, CC BY 3.0, https://freesound.org/s/142642/
+- whine1, whine2: *Canis familiaris*, "Dog Whine 4.wav", recorded by esperri, CC0 1.0, https://freesound.org/s/118969/
+- whine3, death: *Canis familiaris*, "Chihuahua Whines", recorded by Mewsel, CC0 1.0, https://freesound.org/s/208031/
+- hurt1: *Canis familiaris*, "DogYelp.wav", recorded by TobiasKosmos, CC BY 3.0, https://freesound.org/s/163280/
+- hurt2: *Canis familiaris*, "Dog's Yelping 5", recorded by unfa, CC BY 3.0, https://freesound.org/s/160474/
+- howl1: *Canis familiaris*, "Dog single howl", recorded by Jace, CC0 1.0, https://freesound.org/s/155322/
+- howl2: *Canis familiaris*, "Dog Extended Howl.wav", recorded by Jace, CC0 1.0, https://freesound.org/s/155315/
+- howl3: *Canis familiaris*, "Igor-13C.aif", recorded by be-steele, CC BY 3.0, https://freesound.org/s/128023/
+- howl4: *Canis familiaris*, "Igor Moan 1.aif", recorded by be-steele, CC BY 3.0, https://freesound.org/s/128073/
+- sniff1: *Canis familiaris*, "Dog Sniffing.wav", recorded by esperri, CC0 1.0, https://freesound.org/s/118965/
+- sniff2: *Canis familiaris*, "Sniffing Dog.wav", recorded by ritaclare, CC0 1.0, https://freesound.org/s/353107/
+- snore1, snore2, snore3: *Canis familiaris*, "ANIMAL PUG DOG SLEEP SNORE INHALE EXHALE BREATH H4N NTG3 20120527", recorded by samueljustice00, CC0 1.0, https://freesound.org/s/156597/
+
+## Small dogs (`small_dog`)
+
+- bark1: *Canis familiaris*, "Dog Shih Tzu Bark Single 02.wav", recorded by Glitchedtones, CC0 1.0, https://freesound.org/s/372523/
+- bark2: *Canis familiaris*, "Dog Shih Tzu Bark Single 06.wav", recorded by Glitchedtones, CC0 1.0, https://freesound.org/s/372527/
+- bark3: *Canis familiaris*, "Dog Shih Tzu Bark x3 01.wav", recorded by Glitchedtones, CC0 1.0, https://freesound.org/s/372529/
+- bark4: *Canis familiaris*, "Small Dog Barking", recorded by michorvath, CC0 1.0, https://freesound.org/s/270586/
+- bark5: *Canis familiaris*, "Dog Shih Tzu Bark Series 01.wav", recorded by Glitchedtones, CC0 1.0, https://freesound.org/s/372571/
+- bark6: *Canis familiaris*, "one bark of a poodle dog", recorded by fabiopx, CC0 1.0, https://freesound.org/s/170015/
+
+## Great Pyrenees and Saint Bernard (`great_pyrenees`)
+
+- bark1: *Canis familiaris*, "Big_dog_bark_01.aiff", recorded by pgonsilva, CC BY 3.0, https://freesound.org/s/182395/
+- bark2, bark3: *Canis familiaris*, "01_Barking b dog.wav", recorded by 14FPanskaZummer_Jakub, CC0 1.0, https://freesound.org/s/418156/
+
+## Jack Russell Terrier (`jack_russell_terrier`)
+
+- yap1, yap2, yap3: *Canis familiaris*, "dog-bark.WAV", recorded by mcginnster, CC0 1.0, https://freesound.org/s/261286/
+
+## Bloodhound (`bloodhound`)
+
+- bay1: *Canis familiaris*, "Beagle_Bark_Exterior 01.wav", recorded by n_audioman, CC BY 3.0, https://freesound.org/s/325468/
+- bay2: *Canis familiaris*, "Beagle_Bark_Howl_Exterior 08.wav", recorded by n_audioman, CC BY 3.0, https://freesound.org/s/325469/
+- bay3: *Canis familiaris*, "Midsized Dog Bark 01", recorded by noctaro, CC BY 3.0, https://freesound.org/s/242402/
+
+## Pet cats (`pet_cat`)
+
+- meow1: *Felis catus*, "Cat single meow 2", recorded by ebcrosby, CC BY 3.0, https://freesound.org/s/334434/
+- meow2: *Felis catus*, "Cat single meow", recorded by ebcrosby, CC BY 3.0, https://freesound.org/s/334433/
+- meow3: *Felis catus*, "Cat Meow 3", recorded by ebcrosby, CC BY 3.0, https://freesound.org/s/334435/
+- meow4: *Felis catus*, "kitten16.wav", recorded by Department64, CC0 1.0, https://freesound.org/s/64011/
+- meow5: *Felis catus*, "kitten12.wav", recorded by Department64, CC0 1.0, https://freesound.org/s/64007/
+- meow6: *Felis catus*, "kitten22.wav", recorded by Department64, CC0 1.0, https://freesound.org/s/64017/
+- purr1: *Felis catus*, "catpurr.wav", recorded by Intimidated, CC BY 3.0, https://freesound.org/s/37305/
+- purr2: *Felis catus*, "CatPurring_01.wav", recorded by mich3d, CC BY 3.0, https://freesound.org/s/24966/
+- trill1, trill2: *Felis catus*, "Cat trilling", recorded by jsbarrett, CC0 1.0, https://freesound.org/s/200336/
+- trill3: *Felis catus*, "prrmeow.WAV", recorded by kipshu, CC0 1.0, https://freesound.org/s/200344/
+- hiss1: *Felis catus*, "catHisses.wav", recorded by Zabuhailo, CC0 1.0, https://freesound.org/s/146960/
+- hiss2: *Felis catus*, "catHisses3.wav", recorded by Zabuhailo, CC0 1.0, https://freesound.org/s/146961/
+- hurt1: *Felis catus*, "catfight.WAV", recorded by stomachache, CC0 1.0, https://freesound.org/s/45199/
+- hurt2: *Felis catus*, "Cat, Screaming, A.wav", recorded by InspectorJ, CC BY 3.0, https://freesound.org/s/415209/
+- death: *Felis catus*, "Cats Fighting Amplified", recorded by Rudmer_Rotteveel, CC0 1.0, https://freesound.org/s/316915/
+
+## Siamese (`siamese`)
+
+- meow1: *Felis catus*, "meow3.wav", recorded by freemaster2, CC0 1.0, https://freesound.org/s/66512/
+- meow2: *Felis catus*, "meow5.wav", recorded by freemaster2, CC0 1.0, https://freesound.org/s/66514/
+- meow3: *Felis catus*, "meow9.wav", recorded by freemaster2, CC0 1.0, https://freesound.org/s/66518/
+- meow4: *Felis catus*, "meow8.wav", recorded by freemaster2, CC0 1.0, https://freesound.org/s/66517/
+- yowl1: *Felis catus*, "Angry cat Roo.wav", recorded by secondbody, CC BY 3.0, https://freesound.org/s/50357/
+- yowl2: *Felis catus*, "Cats Fighting Amplified and Noise removed", recorded by Rudmer_Rotteveel, CC0 1.0, https://freesound.org/s/316916/
+
+## Maine Coon (`maine_coon`)
+
+- meow1, meow2, meow3: *Felis catus*, "thsha1_mono_maine_coon_20070104_1.wav", recorded by thsha1, CC BY 3.0, https://freesound.org/s/28694/
+
+## Guinea fowl (`guinea_fowl`)
+
+- call1: *Numida meleagris domesticus*, recorded by murl10, CC0 1.0, https://www.inaturalist.org/observations/347976938
+- call2, hurt, death: *Numida meleagris*, recorded by Tuoichen, CC BY 4.0, https://www.inaturalist.org/observations/44039124
+- call3, call4: *Numida meleagris*, recorded by Alexandre S. Michelotto, CC0 1.0, https://www.inaturalist.org/observations/99774940
+- alarm1, alarm2: *Numida meleagris*, "Guineafowl calls isolated - South Africa", recorded by EpicWizard, CC0 1.0, https://freesound.org/s/386985/
+
+## Peafowl (`peafowl`)
+
+- call1: *Pavo cristatus*, recorded by Damien Wallace, CC0 1.0, https://www.inaturalist.org/observations/365289781
+- call2, call3: *Pavo cristatus*, "20080728.peacock.wav", recorded by dobroide, CC BY 3.0, https://freesound.org/s/59186/
+- call4: *Pavo cristatus*, recorded by Kyle Eaton, CC BY 4.0, https://www.inaturalist.org/observations/298819546
+- call5: *Pavo cristatus*, recorded by 🪶🐾☘️Nandan Sreejith🦌🍄🌍, CC BY 4.0, https://www.inaturalist.org/observations/340016347
+- hurt: *Pavo cristatus*, recorded by coniferfan07, CC BY 4.0, https://www.inaturalist.org/observations/339054809
+- death: *Pavo cristatus*, recorded by Zoë-Blue Coates, CC0 1.0, https://www.inaturalist.org/observations/219102746
+- rattle1, rattle2: made for the mod
+
+## Swans (`swan`)
+
+- snort1, snort2, snort3: *Cygnus olor*, recorded by Светлана Царахова, CC0 1.0, https://www.inaturalist.org/observations/162719413
+- whoop1, whoop2, whoop3, whoop4, hurt1, hurt2, death: *Cygnus cygnus*, recorded by Andrejus Gaidamavičius, CC BY 4.0, https://www.inaturalist.org/observations/347245601
+- bugle1, bugle2: *Cygnus atratus*, "black_swan.wav", recorded by soundbytez, CC BY 3.0, https://freesound.org/s/111074/
+- wings1: *Cygnus olor*, recorded by Andrejus Gaidamavičius, CC BY 4.0, https://www.inaturalist.org/observations/264962672
+- wings2: *Cygnus olor*, recorded by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/101939842
+- hiss1, hiss2, hiss3: *Cygnus olor*, "hissing swan animal field recording", recorded by Garuda1982, CC BY 4.0, https://freesound.org/s/539299/
+
+## Pigeon (`pigeon`)
+
+- coo1, coo2: *Columba livia*, "20071229.cooing.wav", recorded by dobroide, CC BY 3.0, https://freesound.org/s/45922/
+- coo3, death: *Columba livia domestica*, recorded by Andrew Skotnicki, CC BY 4.0, https://www.inaturalist.org/observations/269169949
+- coo4, hurt: *Columba livia domestica*, recorded by Sam Hambly, CC BY 4.0, https://www.inaturalist.org/observations/191446423
+- takeoff1: *Columba livia*, "paloma.wav", recorded by Bernardomatasoto, CC0 1.0, https://freesound.org/s/129355/
+- takeoff2: *Columba livia*, "pigeons_wings.flac", recorded by Zabuhailo, CC BY 3.0, https://freesound.org/s/242405/
+
+## Quail (`quail`)
+
+- call1, call2: *Coturnix coturnix*, recorded by Yann Geshors, CC0 1.0, https://www.inaturalist.org/observations/269279255
+- call3: *Coturnix coturnix*, recorded by inat_acc0125, CC BY 4.0, https://www.inaturalist.org/observations/305199504
+- call4, call5: *Coturnix*, recorded by unlikelywind, CC BY 4.0, https://www.inaturalist.org/observations/160458992
+- hurt1, hurt2, death: *Synoicus ypsilophorus*, recorded by Ria, CC0 1.0, https://www.inaturalist.org/observations/328233803
+
+## Chicks of the poultry (`chick`)
+
+- peep1, peep2, peep3, peep4: *Gallus domesticus*, "Rooster and chicks.mp3", recorded by Barbamiz, CC0 1.0, https://freesound.org/s/116135/
+
+## Ferret (`ferret`)
+
+- dook1, dook2, dook3, dook4: *Mustela furo*, "Ferret", recorded by J.Zazvurek, CC BY 4.0, https://freesound.org/s/155115/
+- screech1, screech2, death: *Mustela putorius*, "polecat scream", recorded by AzareonGreen, CC BY 3.0, https://freesound.org/s/460163/
+
+## Hamster (`hamster`)
+
+- squeak1, squeak2, squeak3: *Cricetinae*, "hamster", recorded by Olivaque, CC0 1.0, https://freesound.org/s/181426/
+- stuff1, stuff2: *Cricetinae*, "hamster eating", recorded by Yuval, CC0 1.0, https://freesound.org/s/204762/
+- rant1, rant2, death: *Cricetinae*, "Hamster ranting 001", recorded by Martina_Leitschuh, CC BY 4.0, https://freesound.org/s/582938/
+
+## Guinea pig (`guinea_pig`)
+
+- chut1, chut2: *Cavia porcellus*, "Guinea Pigs #2", recorded by Breviceps, CC0 1.0, https://freesound.org/s/547393/
+- chut3: *Cavia porcellus*, "Guinea Pigs", recorded by Breviceps, CC0 1.0, https://freesound.org/s/540477/
+- chut4: *Cavia porcellus*, "Squeaking Guinea Pigs", recorded by Breviceps, CC0 1.0, https://freesound.org/s/583078/
+- wheek1, hurt1, hurt2, death: *Cavia porcellus*, "R28-21-Close Hungry Guinea Pig", recorded by craigsmith, CC0 1.0, https://freesound.org/s/479607/
+- wheek2: *Cavia porcellus*, "guinea pig", recorded by Hatayde, CC0 1.0, https://freesound.org/s/580283/
+- wheek3: *Cavia porcellus*, "Hungry Guinea pigs 1", recorded by Owl, CC BY 4.0, https://freesound.org/s/387916/
+- wheek4: *Cavia porcellus*, "Guineapig", recorded by RICHERlandTV, CC0 1.0, https://freesound.org/s/435748/
+- purr1, purr2, purr3: *Cavia porcellus*, "Purring Guinea Pig", recorded by Breviceps, CC0 1.0, https://freesound.org/s/583077/
+
+## Alpaca (`alpaca`)
+
+- hum1, hum2, hum3: *Vicugna pacos*, "Alpacca makes a noise whilst scratching his throat", recorded by mayanespirit, CC0 1.0, https://freesound.org/s/201983/
+- hurt1, hurt2, death: *Vicugna pacos*, "Alpaca noises", recorded by gtg777, CC0 1.0, https://freesound.org/s/623809/
+
+## Chinchilla (`chinchilla`)
+
+- chirp1, chirp2, chirp3: *Octodon degus*, "10-01 Degu Squealing Soft", recorded by 14GPanskaZakopcanik_Jonas, CC0 1.0, https://freesound.org/s/420091/
+- bark1, bark2: *Octodon degus*, "11-01 Degu Squealing Strong", recorded by 14GPanskaZakopcanik_Jonas, CC0 1.0, https://freesound.org/s/420095/
+
+## Hamster wheel
+
+The turning wheel of the Hamster Cage (wheel1 and wheel2): "hamster", recorded by ondrosik, CC BY 4.0, https://freesound.org/s/122112/
+
 ## Tiger (`tiger`)
 
 - roar1, chuff1, chuff2: *Panthera tigris sumatrae*, "Quantitative analysis of vocalizations of captive Sumatran tigers", recorded by Shanna J. Rose, Drew Allen, Dan Noble and Jennifer A. Clarke, CC BY 4.0, https://doi.org/10.1080/09524622.2016.1272003

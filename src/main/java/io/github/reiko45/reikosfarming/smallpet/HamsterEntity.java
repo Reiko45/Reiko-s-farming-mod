@@ -277,12 +277,12 @@ public class HamsterEntity extends NightCritter {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SmallPets.HAMSTER_SQUEAK.get();
+        return SmallPets.HAMSTER_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SmallPets.HAMSTER_SQUEAK.get();
+        return SmallPets.HAMSTER_DEATH.get();
     }
 
     @Override
