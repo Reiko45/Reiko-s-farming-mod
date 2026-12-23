@@ -6653,6 +6653,10 @@ under CC BY 4.0, CC BY 3.0, under CC0 or in the public domain. Everyone who reco
 `src/main/resources/reikosfarming_sound_credits.md`, which ships inside the jar. CC BY recordings must stay credited: when one
 is added, swapped or removed, change its line there too.
 
+The frogs, reptiles, insects, crabs, fish, whales, dolphins and manatees have real recordings as well. Where nobody has shared one,
+something close to it stands in: a crocodile growls like an alligator, and a gharial's snapping jaws are a ruler clapped on a table.
+Animals that are silent in real life mostly are here too. Salamanders, pythons, iguanas and cleaner shrimps say nothing on their own.
+
 ## Licence
 
 Set to **All Rights Reserved** for now (`mod_license` in `gradle.properties`). Change it there,

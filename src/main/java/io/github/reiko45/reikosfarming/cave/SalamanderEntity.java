@@ -268,15 +268,11 @@ public class SalamanderEntity extends CaveCritter {
 
     // --- Sounds
 
+    /** Real salamanders have next to no voice. */
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        return isCurled() ? null : CaveAnimals.SALAMANDER_SQUEAK.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 700;
+        return null;
     }
 
     @Override
