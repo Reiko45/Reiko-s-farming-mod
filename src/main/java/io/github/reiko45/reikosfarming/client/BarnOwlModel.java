@@ -1,15 +1,19 @@
 package io.github.reiko45.reikosfarming.client;
 
+import static io.github.reiko45.reikosfarming.client.ModelPoses.SIDES;
+
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.owl.BarnOwlEntity;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.Mth;
 
 /**
@@ -19,11 +23,10 @@ import net.minecraft.util.Mth;
  * short barred tail; and long feathered legs on grey toes with dark talons.
  *
  * <p>Perched, it sits a little forward and now and then cocks its head; asleep, it sinks its head into its shoulders. In
- * flight its body lies out behind its head, its legs trail under its tail, and its broad wings beat slowly, the flight
- * feathers spread out at their ends.
+ * flight its body lies out behind its head, its legs trail under its tail, and its broad wings open and beat slowly
+ * ({@link BirdWings}), the flight feathers spread out at their ends.
  *
- * <p>The usual mob model space: -y up, the feet at y 24, facing -z; {@link BarnOwlRenderer} draws it a little smaller. The
- * renderer passes the wing beat in as {@code ageInTicks}, the way a parrot's is.
+ * <p>The usual mob model space: -y up, the feet at y 24, facing -z; {@link BarnOwlRenderer} draws it a little smaller.
  */
 public class BarnOwlModel extends HierarchicalModel<BarnOwlEntity> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("barn_owl"), "main");
@@ -33,20 +36,24 @@ public class BarnOwlModel extends HierarchicalModel<BarnOwlEntity> {
     private final ModelPart head;
     private final ModelPart rightWing;
     private final ModelPart leftWing;
+    private final BirdWings wings;
     private final ModelPart rightPrimaries;
     private final ModelPart leftPrimaries;
     private final ModelPart tail;
     private final ModelPart rightLeg;
     private final ModelPart leftLeg;
+    private float partialTick;
 
     public BarnOwlModel(ModelPart root) {
+        super(RenderType::entityCutout);
         this.root = root;
         this.body = root.getChild("body");
         this.head = root.getChild("head");
         this.rightWing = root.getChild("right_wing");
         this.leftWing = root.getChild("left_wing");
-        this.rightPrimaries = rightWing.getChild("primaries");
-        this.leftPrimaries = leftWing.getChild("primaries");
+        this.wings = new BirdWings(root);
+        this.rightPrimaries = rightWing.getChild("right_primaries");
+        this.leftPrimaries = leftWing.getChild("left_primaries");
         this.tail = root.getChild("tail");
         this.rightLeg = root.getChild("right_leg");
         this.leftLeg = root.getChild("left_leg");
@@ -55,45 +62,86 @@ public class BarnOwlModel extends HierarchicalModel<BarnOwlEntity> {
     public static LayerDefinition createBodyLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
-
-        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 10)
-                .addBox(-2.5F, 0.0F, -2.0F, 5.0F, 7.0F, 4.0F), PartPose.offset(0.0F, 14.0F, 0.0F));
-        // The breast swells out in front, and the body rounds off underneath.
-        body.addOrReplaceChild("breast", CubeListBuilder.create().texOffs(18, 10).addBox(-2.0F, 1.5F, -3.0F, 4.0F, 5.0F, 1.0F),
+        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
+                        .texOffs(0, 0).addBox(-2.5F, 0.0F, -2.0F, 5.0F, 6.5F, 4.0F)
+                        .texOffs(0, 11).addBox(-2.0F, 0.125F, -2.75F, 4.0F, 6.0F, 1.0F, new CubeDeformation(0.0F, -0.125F, 0.0F))
+                        .texOffs(51, 18).addBox(-1.5F, 1.125F, -3.1F, 3.0F, 4.0F, 0.5F, new CubeDeformation(0.0F, -0.125F, 0.0F))
+                        .texOffs(26, 11).addBox(-2.0F, 0.5F, 1.75F, 4.0F, 5.5F, 0.5F),
+                PartPose.offset(0.0F, 14.0F, 0.0F));
+        body.addOrReplaceChild("rump", CubeListBuilder.create()
+                        .texOffs(15, 24).addBox(-1.75F, 6.125F, -1.875F, 3.5F, 1.5F, 3.5F, new CubeDeformation(0.0F, -0.125F, -0.125F)),
                 PartPose.ZERO);
-        body.addOrReplaceChild("rump", CubeListBuilder.create().texOffs(28, 10).addBox(-1.5F, 6.5F, -1.5F, 3.0F, 1.0F, 3.0F),
+        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create()
+                        .texOffs(18, 0).addBox(-3.0F, -5.0F, -3.0F, 6.0F, 5.0F, 5.0F)
+                        .texOffs(0, 24).addBox(-2.0F, -0.625F, -2.0F, 4.0F, 1.5F, 3.5F, new CubeDeformation(0.04F, -0.085F, 0.04F)),
+                PartPose.offset(0.0F, 14.5F, -0.5F));
+        head.addOrReplaceChild("crown", CubeListBuilder.create()
+                        .texOffs(0, 18).addBox(-2.25F, -5.875F, -2.5F, 4.5F, 1.0F, 4.5F, new CubeDeformation(0.0F, -0.125F, 0.0F))
+                        .texOffs(18, 18).addBox(-2.0F, -4.875F, 1.625F, 4.0F, 4.5F, 1.0F, new CubeDeformation(0.0F, -0.125F, -0.125F)),
                 PartPose.ZERO);
-
-        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0)
-                .addBox(-3.0F, -5.0F, -3.0F, 6.0F, 5.0F, 5.0F), PartPose.offset(0.0F, 14.5F, -0.5F));
-        head.addOrReplaceChild("crown", CubeListBuilder.create().texOffs(22, 0).addBox(-2.0F, -6.0F, -2.5F, 4.0F, 1.0F, 4.0F),
+        PartDefinition face = head.addOrReplaceChild("face", CubeListBuilder.create(),
                 PartPose.ZERO);
-        head.addOrReplaceChild("face", CubeListBuilder.create().texOffs(38, 0).addBox(-4.0F, -6.0F, -3.1F, 8.0F, 7.0F, 0.0F),
+        for (boolean left : SIDES) {
+            String side = left ? "left_" : "right_";
+            float out = left ? 1.0F : -1.0F;
+            face.addOrReplaceChild(side + "cheek", CubeListBuilder.create().mirror(left)
+                            .texOffs(10, 11).addBox(left ? 0.0F : -4.0F, -6.0F, 0.0F, 4.0F, 7.0F, 0.0F),
+                    PartPose.offsetAndRotation(0.0F, 0.0F, -3.45F, 0.0F, -0.16F * out, 0.0F));
+        }
+        head.addOrReplaceChild("beak", CubeListBuilder.create()
+                        .texOffs(41, 29).addBox(-0.5F, -3.375F, -4.1F, 1.0F, 1.5F, 1.0F, new CubeDeformation(0.0F, -0.125F, 0.0F))
+                        .texOffs(61, 24).addBox(-0.25F, -2.375F, -4.375F, 0.5F, 1.5F, 1.0F, new CubeDeformation(0.0F, -0.125F, -0.125F)),
                 PartPose.ZERO);
-        head.addOrReplaceChild("beak", CubeListBuilder.create().texOffs(54, 0).addBox(-0.5F, -3.0F, -3.6F, 1.0F, 2.0F, 1.0F),
-                PartPose.ZERO);
-
-        PartDefinition rightWing = root.addOrReplaceChild("right_wing", CubeListBuilder.create().texOffs(0, 22)
-                .addBox(-1.0F, 0.0F, -2.0F, 1.0F, 6.0F, 5.0F), PartPose.offset(-2.5F, 14.5F, 0.0F));
-        rightWing.addOrReplaceChild("primaries", CubeListBuilder.create().texOffs(12, 22)
-                .addBox(-1.0F, 0.0F, -1.5F, 1.0F, 4.0F, 3.0F), PartPose.offset(0.0F, 4.5F, 1.5F));
-        PartDefinition leftWing = root.addOrReplaceChild("left_wing", CubeListBuilder.create().texOffs(0, 22).mirror()
-                .addBox(0.0F, 0.0F, -2.0F, 1.0F, 6.0F, 5.0F), PartPose.offset(2.5F, 14.5F, 0.0F));
-        leftWing.addOrReplaceChild("primaries", CubeListBuilder.create().texOffs(12, 22).mirror()
-                .addBox(0.0F, 0.0F, -1.5F, 1.0F, 4.0F, 3.0F), PartPose.offset(0.0F, 4.5F, 1.5F));
-
-        root.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(20, 22).addBox(-2.0F, 0.0F, 0.0F, 4.0F, 1.0F, 3.0F),
+        for (boolean left : SIDES) {
+            String side = left ? "left_" : "right_";
+            float out = left ? 1.0F : -1.0F;
+            // Folded along its side, in three rows: coverts, secondaries and the tips of the primaries.
+            PartDefinition wing = root.addOrReplaceChild(side + "wing", CubeListBuilder.create().mirror(left)
+                            .texOffs(40, 0).addBox(left ? 0.0F : -1.0F, -0.125F, -2.0F, 1.0F, 4.0F, 4.5F, new CubeDeformation(0.0F, -0.125F, 0.0F))
+                            .texOffs(51, 0).addBox(left ? -0.075F : -0.925F, 3.125F, -1.75F, 1.0F, 3.0F, 4.5F, new CubeDeformation(-0.035F, -0.085F, 0.04F))
+                            .texOffs(57, 11).addBox(left ? 0.675F : -1.175F, 0.5F, -1.5F, 0.5F, 2.5F, 3.0F, new CubeDeformation(-0.075F, 0.0F, 0.0F)),
+                    PartPose.offset(2.5F * out, 14.5F, 0.0F));
+            // The flight feathers, crossed over its tail as it perches.
+            wing.addOrReplaceChild(side + "primaries", CubeListBuilder.create().mirror(left)
+                            .texOffs(18, 11).addBox(left ? -0.125F : -0.875F, -0.125F, -1.625F, 1.0F, 4.0F, 3.0F, new CubeDeformation(-0.125F))
+                            .texOffs(58, 18).addBox(left ? -0.2F : -0.8F, 3.25F, -0.875F, 1.0F, 1.5F, 2.0F, new CubeDeformation(-0.16F, 0.04F, -0.085F)),
+                    PartPose.offset(0.0F, 4.5F, 1.5F));
+            // Spread, in two joints: only shown while it flaps.
+            PartDefinition openWing = root.addOrReplaceChild(side + "open_wing", CubeListBuilder.create().mirror(left)
+                            .texOffs(17, 29).addBox(left ? 0.0F : -5.5F, -0.5F, -0.5F, 5.5F, 1.0F, 1.5F, new CubeDeformation(0.0F, -0.125F, 0.0F))
+                            .texOffs(0, 29).addBox(left ? 0.0F : -5.5F, -0.25F, 1.0F, 5.5F, 0.5F, 3.0F)
+                            .texOffs(35, 11).addBox(left ? 0.0F : -5.5F, 0.0F, 0.0F, 5.5F, 0.0F, 5.5F),
+                    PartPose.offset(2.25F * out, 14.75F, 0.0F));
+            openWing.addOrReplaceChild(side + "open_wing_tip", CubeListBuilder.create().mirror(left)
+                            .texOffs(49, 29).addBox(left ? -0.2125F : -3.7875F, -0.25F, -0.25F, 4.0F, 0.5F, 1.0F, new CubeDeformation(-0.2125F, -0.025F, 0.0F))
+                            .texOffs(28, 18).addBox(left ? 0.0F : -6.5F, 0.0F, 0.0F, 6.5F, 0.0F, 5.0F),
+                    PartPose.offset(5.5F * out, 0.0F, 0.0F));
+        }
+        root.addOrReplaceChild("tail", CubeListBuilder.create()
+                        .texOffs(29, 24).addBox(-1.75F, -0.125F, -0.25F, 3.5F, 1.0F, 3.0F, new CubeDeformation(0.04F, -0.085F, 0.04F))
+                        .texOffs(0, 33).addBox(-1.25F, 0.1F, 2.375F, 2.5F, 0.5F, 1.0F, new CubeDeformation(0.0F, 0.0F, -0.125F)),
                 PartPose.offset(0.0F, 20.5F, 1.5F));
-
-        // Feathered thighs, a bare shank, and toes reaching forward with dark talons.
-        root.addOrReplaceChild("right_leg", CubeListBuilder.create()
-                .texOffs(40, 10).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 2.0F, 2.0F)
-                .texOffs(48, 10).addBox(-0.5F, 2.0F, -0.5F, 1.0F, 1.0F, 1.0F)
-                .texOffs(52, 10).addBox(-1.0F, 3.0F, -2.0F, 2.0F, 1.0F, 2.0F), PartPose.offset(-1.2F, 20.0F, 0.5F));
-        root.addOrReplaceChild("left_leg", CubeListBuilder.create().mirror()
-                .texOffs(40, 10).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 2.0F, 2.0F)
-                .texOffs(48, 10).addBox(-0.5F, 2.0F, -0.5F, 1.0F, 1.0F, 1.0F)
-                .texOffs(52, 10).addBox(-1.0F, 3.0F, -2.0F, 2.0F, 1.0F, 2.0F), PartPose.offset(1.2F, 20.0F, 0.5F));
+        for (boolean left : SIDES) {
+            String side = left ? "left_" : "right_";
+            float out = left ? 1.0F : -1.0F;
+            PartDefinition leg = root.addOrReplaceChild(side + "leg", CubeListBuilder.create().mirror(left)
+                            .texOffs(42, 24).addBox(-1.0F, -0.25F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.04F))
+                            .texOffs(50, 24).addBox(-0.75F, 1.5F, -0.75F, 1.5F, 1.5F, 1.5F)
+                            .texOffs(45, 29).addBox(-0.5F, 2.75F, -0.5F, 1.0F, 1.0F, 1.0F),
+                    PartPose.offset(1.2F * out, 20.0F, 0.5F));
+            leg.addOrReplaceChild(side + "toe_out", CubeListBuilder.create().mirror(left)
+                            .texOffs(56, 24).addBox(-0.25F, 0.0F, -1.625F, 0.5F, 0.5F, 2.0F, new CubeDeformation(0.0F, 0.0F, -0.125F)),
+                    PartPose.offsetAndRotation(0.25F * out, 3.5F, -0.25F, 0.0F, -0.35F * out, 0.0F));
+            leg.addOrReplaceChild(side + "toe_mid", CubeListBuilder.create().mirror(left)
+                            .texOffs(31, 29).addBox(-0.25F, 0.0F, -1.625F, 0.5F, 0.5F, 2.0F, new CubeDeformation(0.04F, 0.04F, -0.085F)),
+                    PartPose.offset(0.0F, 3.5F, -0.25F));
+            leg.addOrReplaceChild(side + "toe_in", CubeListBuilder.create().mirror(left)
+                            .texOffs(36, 29).addBox(-0.25F, 0.0F, -1.625F, 0.5F, 0.5F, 2.0F, new CubeDeformation(0.08F, 0.08F, -0.045F)),
+                    PartPose.offsetAndRotation(-0.25F * out, 3.5F, -0.25F, 0.0F, 0.35F * out, 0.0F));
+            leg.addOrReplaceChild(side + "toe_back", CubeListBuilder.create().mirror(left)
+                            .texOffs(59, 29).addBox(-0.25F, 0.0F, -0.875F, 0.5F, 0.5F, 1.0F, new CubeDeformation(0.0F, 0.0F, -0.125F)),
+                    PartPose.offsetAndRotation(0.0F, 3.45F, 0.25F, 0.0F, -3.1416F * out, 0.0F));
+        }
         return LayerDefinition.create(mesh, 64, 64);
     }
 
@@ -103,7 +151,12 @@ public class BarnOwlModel extends HierarchicalModel<BarnOwlEntity> {
     }
 
     @Override
-    public void setupAnim(BarnOwlEntity owl, float limbSwing, float limbSwingAmount, float wingBeat, float netHeadYaw, float headPitch) {
+    public void prepareMobModel(BarnOwlEntity owl, float limbSwing, float limbSwingAmount, float partialTick) {
+        this.partialTick = partialTick;
+    }
+
+    @Override
+    public void setupAnim(BarnOwlEntity owl, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         root.getAllParts().forEach(ModelPart::resetPose);
         head.yRot = netHeadYaw * Mth.DEG_TO_RAD;
         head.xRot = headPitch * Mth.DEG_TO_RAD;
@@ -123,26 +176,17 @@ public class BarnOwlModel extends HierarchicalModel<BarnOwlEntity> {
             leftLeg.z = 4.0F;
             rightLeg.xRot = 1.45F;
             leftLeg.xRot = 1.45F;
-            rightWing.y = 14.0F;
-            leftWing.y = 14.0F;
-            rightWing.z = 0.5F;
-            leftWing.z = 0.5F;
-            rightWing.zRot = 1.0F + wingBeat * 0.5F;
-            leftWing.zRot = -rightWing.zRot;
-            // The flight feathers lag the beat a little.
-            rightPrimaries.xRot = 0.15F;
-            leftPrimaries.xRot = 0.15F;
-            rightPrimaries.zRot = (1.0F - wingBeat) * 0.25F;
-            leftPrimaries.zRot = -rightPrimaries.zRot;
+            wings.flap(1.0F, Mth.lerp(partialTick, owl.oFlap, owl.flap));
             return;
         }
         // Perched, leaning a little forward, its wings folded and their flight feathers crossed behind over the tail.
+        wings.fold();
         body.xRot = 0.15F;
         tail.xRot = -1.0F;
         rightWing.zRot = 0.05F;
         leftWing.zRot = -0.05F;
-        rightPrimaries.xRot = 0.7F;
-        leftPrimaries.xRot = 0.7F;
+        rightPrimaries.xRot = 0.4F;
+        leftPrimaries.xRot = 0.4F;
         rightPrimaries.zRot = -0.25F;
         leftPrimaries.zRot = 0.25F;
         if (owl.isResting()) {

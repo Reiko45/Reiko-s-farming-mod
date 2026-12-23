@@ -6,7 +6,6 @@ import io.github.reiko45.reikosfarming.swallow.BarnSwallowEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 /** Draws a barn swallow: its wings beating and swept back in flight, folded past its tail when it sits. */
 public class BarnSwallowRenderer extends MobRenderer<BarnSwallowEntity, BarnSwallowModel> {
@@ -28,13 +27,5 @@ public class BarnSwallowRenderer extends MobRenderer<BarnSwallowEntity, BarnSwal
     @Override
     public ResourceLocation getTextureLocation(BarnSwallowEntity swallow) {
         return swallow.isYoungLooking() ? YOUNG : TEXTURE;
-    }
-
-    /** How far through its wing beat it is, like a parrot's. */
-    @Override
-    protected float getBob(BarnSwallowEntity swallow, float partialTick) {
-        float flap = Mth.lerp(partialTick, swallow.oFlap, swallow.flap);
-        float speed = Mth.lerp(partialTick, swallow.oFlapSpeed, swallow.flapSpeed);
-        return (Mth.sin(flap) + 1.0F) * speed;
     }
 }

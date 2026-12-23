@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 /**
  * Draws a swan in its plumage: a white mute swan, a black swan or a whooper. Cygnets are small and fluffy grey, whatever they'll
@@ -43,14 +42,6 @@ public class SwanRenderer extends MobRenderer<SwanEntity, SwanModel> {
         if (swan.isBaby()) {
             pose.scale(CYGNET_SCALE, CYGNET_SCALE, CYGNET_SCALE);
         }
-    }
-
-    /** How far its wings are raised: they beat while it's in the air. */
-    @Override
-    protected float getBob(SwanEntity swan, float partialTick) {
-        float flap = Mth.lerp(partialTick, swan.oFlap, swan.flap);
-        float flapSpeed = Mth.lerp(partialTick, swan.oFlapSpeed, swan.flapSpeed);
-        return (Mth.sin(flap) + 1.0F) * flapSpeed;
     }
 
     @Override

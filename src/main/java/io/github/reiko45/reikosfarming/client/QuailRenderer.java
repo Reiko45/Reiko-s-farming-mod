@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 /**
  * Draws a quail in its plumage, or a quail of a breed in its breed's. Chicks are half size, striped and fluffy, whatever colour
@@ -50,14 +49,6 @@ public class QuailRenderer extends MobRenderer<QuailEntity, QuailModel> {
         if (quail.isBaby()) {
             pose.scale(0.5F, 0.5F, 0.5F);
         }
-    }
-
-    /** How far its wings are raised: they whirr while it's in the air. */
-    @Override
-    protected float getBob(QuailEntity quail, float partialTick) {
-        float flap = Mth.lerp(partialTick, quail.oFlap, quail.flap);
-        float flapSpeed = Mth.lerp(partialTick, quail.oFlapSpeed, quail.flapSpeed);
-        return (Mth.sin(flap) + 1.0F) * flapSpeed;
     }
 
     @Override
