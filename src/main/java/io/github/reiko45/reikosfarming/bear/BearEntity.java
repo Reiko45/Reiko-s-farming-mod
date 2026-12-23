@@ -804,7 +804,7 @@ public class BearEntity extends Animal {
 
     @Override
     public float getVoicePitch() {
-        float pitch = (random.nextFloat() - random.nextFloat()) * 0.1F + (isGrizzly() ? 0.85F : 1.0F);
+        float pitch = (random.nextFloat() - random.nextFloat()) * 0.1F + (isGrizzly() ? 1.0F : 1.15F);
         return isBaby() ? pitch + 0.6F : pitch;
     }
 

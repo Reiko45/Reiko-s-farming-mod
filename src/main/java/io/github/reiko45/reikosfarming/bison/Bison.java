@@ -8,6 +8,7 @@ import java.util.EnumMap;
 import java.util.List;
 import net.minecraft.Util;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
@@ -56,6 +57,14 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 public final class Bison {
     public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, ReikosFarming.MOD_ID);
+
+    public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, ReikosFarming.MOD_ID);
+    /** A bison's rumbling grunts. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> AMBIENT = sound("entity.bison.ambient");
+    /** The long bellow of a bison that is about to charge. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> BELLOW = sound("entity.bison.bellow");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HURT = sound("entity.bison.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DEATH = sound("entity.bison.death");
 
     // --- The animal
 
@@ -133,9 +142,14 @@ public final class Bison {
     private Bison() {
     }
 
+    private static DeferredHolder<SoundEvent, SoundEvent> sound(String name) {
+        return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(ReikosFarming.id(name)));
+    }
+
     /** Called from {@link ModRegistries#register}, so the entries above are added in time. */
     public static void register(IEventBus modEventBus) {
         ARMOR_MATERIALS.register(modEventBus);
+        SOUND_EVENTS.register(modEventBus);
         modEventBus.addListener((EntityAttributeCreationEvent event) -> event.put(ENTITY.get(), BisonEntity.createAttributes().build()));
         modEventBus.addListener((RegisterSpawnPlacementsEvent event) ->
                 event.register(ENTITY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

@@ -6643,6 +6643,13 @@ Publishing a release on GitHub runs the **Release** workflow, which builds the m
 tag and attaches the jar to the release. The jar's version number comes from `mod_version` in
 `gradle.properties`, so bump it before tagging a new release.
 
+## Sound credits
+
+Ducks, geese, turkeys, barn owls, bison, elk, coyotes, bears, lions, gibbons, kookaburras, loons and koalas speak with real
+recordings, shared under CC BY 4.0, under CC0 or in the public domain. Everyone who recorded them is listed in
+`src/main/resources/reikosfarming_sound_credits.md`, which ships inside the jar. CC BY recordings must stay credited: when one
+is added, swapped or removed, change its line there too.
+
 ## Licence
 
 Set to **All Rights Reserved** for now (`mod_license` in `gradle.properties`). Change it there,

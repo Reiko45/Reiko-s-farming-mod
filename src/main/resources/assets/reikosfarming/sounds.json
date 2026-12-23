@@ -4,7 +4,8 @@
     "sounds": [
       "reikosfarming:entity/duck/quack1",
       "reikosfarming:entity/duck/quack2",
-      "reikosfarming:entity/duck/quack3"
+      "reikosfarming:entity/duck/quack3",
+      "reikosfarming:entity/duck/quack4"
     ]
   },
   "entity.duck.hurt": {
@@ -25,7 +26,8 @@
     "sounds": [
       "reikosfarming:entity/turkey/cluck1",
       "reikosfarming:entity/turkey/cluck2",
-      "reikosfarming:entity/turkey/cluck3"
+      "reikosfarming:entity/turkey/cluck3",
+      "reikosfarming:entity/turkey/cluck4"
     ]
   },
   "entity.turkey.gobble": {
@@ -53,7 +55,8 @@
     "sounds": [
       "reikosfarming:entity/goose/honk1",
       "reikosfarming:entity/goose/honk2",
-      "reikosfarming:entity/goose/honk3"
+      "reikosfarming:entity/goose/honk3",
+      "reikosfarming:entity/goose/honk4"
     ]
   },
   "entity.goose.alarm": {
@@ -66,7 +69,8 @@
   "entity.goose.hiss": {
     "subtitle": "subtitles.reikosfarming.entity.goose.hiss",
     "sounds": [
-      "reikosfarming:entity/goose/hiss"
+      "reikosfarming:entity/goose/hiss",
+      "reikosfarming:entity/goose/hiss2"
     ]
   },
   "entity.goose.hurt": {
@@ -294,7 +298,8 @@
     "subtitle": "subtitles.reikosfarming.entity.barn_owl.screech",
     "sounds": [
       "reikosfarming:entity/barn_owl/screech1",
-      "reikosfarming:entity/barn_owl/screech2"
+      "reikosfarming:entity/barn_owl/screech2",
+      "reikosfarming:entity/barn_owl/screech3"
     ]
   },
   "entity.barn_owl.hurt": {
@@ -442,14 +447,16 @@
     "subtitle": "subtitles.reikosfarming.entity.elk.ambient",
     "sounds": [
       "reikosfarming:entity/elk/mew1",
-      "reikosfarming:entity/elk/mew2"
+      "reikosfarming:entity/elk/mew2",
+      "reikosfarming:entity/elk/mew3"
     ]
   },
   "entity.elk.bugle": {
     "subtitle": "subtitles.reikosfarming.entity.elk.bugle",
     "sounds": [
       "reikosfarming:entity/elk/bugle1",
-      "reikosfarming:entity/elk/bugle2"
+      "reikosfarming:entity/elk/bugle2",
+      "reikosfarming:entity/elk/bugle3"
     ]
   },
   "entity.elk.hurt": {
@@ -2114,7 +2121,8 @@
     "subtitle": "subtitles.reikosfarming.entity.lion.ambient",
     "sounds": [
       "reikosfarming:entity/lion/ambient1",
-      "reikosfarming:entity/lion/ambient2"
+      "reikosfarming:entity/lion/ambient2",
+      "reikosfarming:entity/lion/ambient3"
     ]
   },
   "entity.tiger.roar": {
@@ -2586,7 +2594,8 @@
     "subtitle": "subtitles.reikosfarming.entity.loon.tremolo",
     "sounds": [
       "reikosfarming:entity/loon/tremolo1",
-      "reikosfarming:entity/loon/tremolo2"
+      "reikosfarming:entity/loon/tremolo2",
+      "reikosfarming:entity/loon/tremolo3"
     ]
   },
   "entity.salamander.squeak": {
@@ -4712,6 +4721,35 @@
     "sounds": [
       "reikosfarming:entity/frigatebird/drum1",
       "reikosfarming:entity/frigatebird/drum2"
+    ]
+  },
+  "entity.bison.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.bison.ambient",
+    "sounds": [
+      "reikosfarming:entity/bison/ambient1",
+      "reikosfarming:entity/bison/ambient2",
+      "reikosfarming:entity/bison/ambient3",
+      "reikosfarming:entity/bison/ambient4"
+    ]
+  },
+  "entity.bison.bellow": {
+    "subtitle": "subtitles.reikosfarming.entity.bison.bellow",
+    "sounds": [
+      "reikosfarming:entity/bison/bellow1",
+      "reikosfarming:entity/bison/bellow2"
+    ]
+  },
+  "entity.bison.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.bison.hurt",
+    "sounds": [
+      "reikosfarming:entity/bison/hurt1",
+      "reikosfarming:entity/bison/hurt2"
+    ]
+  },
+  "entity.bison.death": {
+    "subtitle": "subtitles.reikosfarming.entity.bison.death",
+    "sounds": [
+      "reikosfarming:entity/bison/death"
     ]
   }
 }
