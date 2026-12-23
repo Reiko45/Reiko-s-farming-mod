@@ -6,8 +6,13 @@ The recordings were changed for the game: cut into short clips, filtered, cleane
 and some clips are played a little higher or lower than recorded. The recordists don't endorse this mod.
 
 - **CC BY 4.0**: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+- **CC BY 3.0**: Creative Commons Attribution 3.0 Unported, https://creativecommons.org/licenses/by/3.0/
 - **CC0 1.0**: no rights reserved, https://creativecommons.org/publicdomain/zero/1.0/
 - **public domain**: a sound gallery of the US National Park Service
+
+The recordings with a freesound.org link were shared on Freesound, and came to us through FSD50K, an open dataset by Eduardo Fonseca, Xavier Favory,
+Jordi Pons, Frederic Font and Xavier Serra (https://zenodo.org/records/4060432).
+Some of them came through the public copy of LAION's Freesound collection (https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k).
 
 ## Duck (`duck`)
 
@@ -97,5 +102,361 @@ and some clips are played a little higher or lower than recorded. The recordists
 - snore1, snore2: *Phascolarctos cinereus*, recorded by Scott Warner, CC BY 4.0, https://www.inaturalist.org/observations/196230531
 - hurt1, hurt2: *Phascolarctos cinereus*, recorded by Rosalie Lawrence, CC0 1.0, https://www.inaturalist.org/observations/323107553
 - munch1, munch2: made for the mod
+
+## Badger (`badger`)
+
+- snuffle1, snuffle2: *Meles meles*, "badger eating peanuts", recorded by TEDAgame, CC0 1.0, https://freesound.org/s/527390/
+- death, dig1, dig2, growl1, growl2, hurt1, hurt2: made for the mod
+
+## Beaver (`beaver`)
+
+- gnaw1: *Castor fiber*, recorded by Andrejus Gaidamavičius, CC BY 4.0, https://www.inaturalist.org/observations/334325929
+- gnaw2, gnaw3: *Castor fiber*, recorded by Andrejus Gaidamavičius, CC BY 4.0, https://www.inaturalist.org/observations/347245584
+- tail_slap1: *Castor canadensis*, recorded by Richard Littauer, CC BY 4.0, https://www.inaturalist.org/observations/102896015
+- tail_slap2: *Castor canadensis*, recorded by Thomas Koffel, CC BY 4.0, https://www.inaturalist.org/observations/10027070
+- murmur1, murmur2, hurt1, hurt2, death: *Castor fiber*, recorded by Andrejus Gaidamavičius, CC BY 4.0, https://www.inaturalist.org/observations/285731074
+- timber: made for the mod
+
+## Big cats (`big_cat`)
+
+- growl1, growl2: *Panthera leo*, "lion_growls.wav", recorded by stratcat322, CC0 1.0, https://freesound.org/s/270383/
+- snarl1, snarl2, hurt2: *Panthera leo and Panthera tigris*, "G12-30-Tigers and Lions Growling", recorded by craigsmith, CC0 1.0, https://freesound.org/s/437962/
+- hurt1: *Panthera leo*, "Lions two.mp3", recorded by Bidone, CC0 1.0, https://freesound.org/s/69571/
+- death: *Panthera leo*, "Lion lament", recorded by roman_cgr, CC0 1.0, https://freesound.org/s/223978/
+- sleep1, sleep2: made for the mod
+
+## Bobcat (`bobcat`)
+
+- growl1, growl2, hiss1, hiss2: *Lynx rufus*, recorded by Bob Nieman, CC BY 4.0, https://www.inaturalist.org/observations/56997232
+- hurt1, hurt2, death: *Lynx rufus*, recorded by Thomas Koffel, CC BY 4.0, https://www.inaturalist.org/observations/38076846
+
+## Bushbaby (`bushbaby`)
+
+- click1, click2, click3: *Galago moholi*, recorded by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/344858425
+- cry1: *Galagoides demidoff*, recorded by Jan Ebr, CC BY 4.0, https://www.inaturalist.org/observations/196023135
+- cry2, hurt1: *Galago moholi*, recorded by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/343303436
+- hurt2, death: *Galagoides*, recorded by Jan Ebr, CC BY 4.0, https://www.inaturalist.org/observations/196023128
+
+## Capybara (`capybara`)
+
+- click1, click2, click3, purr1: *Hydrochoerus hydrochaeris*, recorded by Stan Rullman, CC BY 4.0, https://www.inaturalist.org/observations/90187694
+- hurt1, hurt2, death: *Hydrochoerus hydrochaeris*, recorded by Nicolas Olejnik, CC BY 4.0, https://www.inaturalist.org/observations/369492429
+
+## Chimpanzee (`chimpanzee`)
+
+- hoot1, scream1, hurt1: *Pan troglodytes schweinfurthii*, "Chimpanzee Alarm Call Production Meets Key Criteria for Intentionality", recorded by Anne Marijke Schel, Simon W. Townsend, Zarin Machanda, Klaus Zuberbühler and Katie E. Slocombe, CC BY 4.0, https://doi.org/10.1371/journal.pone.0076674
+- hoot2, hoot3, hoot4: *Pan troglodytes*, recorded by Elliot Greiner, CC BY 4.0, https://www.inaturalist.org/observations/250108651
+- pant_hoot1: *Pan troglodytes schweinfurthii*, "Trade-offs in the production of animal vocal sequences: insights from the structure of wild chimpanzee pant hoots", recorded by Pawel Fedurek, Klaus Zuberbühler and Stuart Semple, CC BY 4.0, https://doi.org/10.6084/m9.figshare.c.3923410_D1.v1
+- pant_hoot2, scream2, hurt2, death: *Pan troglodytes*, recorded by Allan Harris, CC0 1.0, https://www.inaturalist.org/observations/325001961
+
+## Chipmunk (`chipmunk`)
+
+- chip1, chip2: *Tamias striatus*, recorded by Nick Kleinschmidt, CC BY 4.0, https://www.inaturalist.org/observations/181987432
+- chip3: *Tamias striatus*, "chipmunk anger", recorded by cognito perceptu, CC0 1.0, https://freesound.org/s/18416/
+- hurt1, hurt2: *Tamias striatus*, recorded by Ken Kneidel, CC0 1.0, https://www.inaturalist.org/observations/197502685
+- death: *Tamias striatus*, recorded by kristinpiston, CC0 1.0, https://www.inaturalist.org/observations/182627633
+- stuff1, stuff2: made for the mod
+
+## Coati (`coati`)
+
+- chirp1, chirp3: *Nasua nasua*, "The communicative life of a social carnivore: acoustic repertoire of the ring-tailed coati (Nasua nasua)", recorded by Aline Gasco, Humberto F. Ferro and Patricia F. Monticelli, CC BY 4.0, https://doi.org/10.6084/m9.figshare.6571454.v2
+- chirp2: *Nasua narica*, recorded by Donají Graham, CC0 1.0, https://www.inaturalist.org/observations/6434549
+- bark1: *Nasua nasua*, recorded by Pedro Henrique Maloso Ramos, CC BY 4.0, https://www.inaturalist.org/observations/151058349
+- bark2: *Nasua nasua*, recorded by Fernando Tessaroli Brandl, CC0 1.0, https://www.inaturalist.org/observations/414736537
+
+## Cougar (`cougar`)
+
+- scream1: *Puma concolor*, recorded by Martin Mortensen, CC BY 4.0, https://www.inaturalist.org/observations/238981410
+- scream2: *Puma concolor*, recorded by José Garrido, CC BY 4.0, https://www.inaturalist.org/observations/20220193
+- purr1, purr2: *Felis catus*, "Cat purring", recorded by locontrario23, CC0 1.0, https://freesound.org/s/395918/
+
+## Dormouse (`dormouse`)
+
+- chatter1: *Glis glis*, recorded by Jeremy Barker, CC BY 4.0, https://www.inaturalist.org/observations/62624252
+- chatter2: *Glis*, recorded by Johannes Graf, CC BY 4.0, https://www.inaturalist.org/observations/130212084
+- snore1, snore2: *Cricetinae*, "hamster.mp3", recorded by Olivaque, CC0 1.0, https://freesound.org/s/181426/
+- squeak1: *Glis glis*, recorded by Juraj Ahel, CC BY 4.0, https://www.inaturalist.org/observations/133890749
+- squeak2: *Cricetinae*, "Hamster ranting 001", recorded by Martina_Leitschuh, CC BY 4.0, https://freesound.org/s/582938/
+
+## Elephant (`elephant`)
+
+- rumble1, rumble2: *Loxodonta africana*, "Elephant-Grognement.aif", recorded by roubignolle, CC BY 3.0, https://freesound.org/s/35142/
+- trumpet1: *Elephantidae*, "G12-17-Elephant Trumpeting", recorded by craigsmith, CC0 1.0, https://freesound.org/s/437949/
+- trumpet2, hurt2: *Loxodonta africana*, recorded by Tuoichen, CC BY 4.0, https://www.inaturalist.org/observations/48825579
+- trumpet3: *Elephas maximus*, "Acoustic structure and information content of trumpets in female Asian elephants (Elephas maximus)", recorded by Evelyn Fuchs, Veronika C. Beeck, Anton Baotic and Angela S. Stoeger, CC BY 4.0, https://doi.org/10.1371/journal.pone.0260284.s006
+- spray: *Loxodonta africana*, "Elephant-Crachat2", recorded by roubignolle, CC BY 4.0, https://freesound.org/s/34685/
+- hurt1: *Loxodonta africana*, "Elephant-Rugissement", recorded by roubignolle, CC BY 4.0, https://freesound.org/s/34646/
+- death: *Elephantidae*, "G12-18-Elephant Roars", recorded by craigsmith, CC0 1.0, https://freesound.org/s/437950/
+
+## Fallow deer (`fallow_deer`)
+
+- bleat1, bleat2, hurt1, hurt2, death: *Cervidae*, "fawn bleats", recorded by cryptRomancer, CC0 1.0, https://freesound.org/s/473884/
+- groan1: *Dama dama*, recorded by Alexis Tinker-Tsavalas, CC BY 4.0, https://www.inaturalist.org/observations/250486074
+- groan2: *Dama dama*, recorded by Jan Ebr & Ivana Ebrová, CC BY 4.0, https://www.inaturalist.org/observations/411350850
+
+## Fruit bat (`fruit_bat`)
+
+- chatter1, chatter2, chatter3, hurt2: *Pteropus poliocephalus*, recorded by John Cull, CC0 1.0, https://www.inaturalist.org/observations/65928653
+- hurt1: *Pteropus poliocephalus*, recorded by Rosalie Lawrence, CC0 1.0, https://www.inaturalist.org/observations/121237345
+- death: *Pteropus poliocephalus*, recorded by John Cull, CC0 1.0, https://www.inaturalist.org/observations/191979254
+
+## Giant anteater (`giant_anteater`)
+
+- snuffle1, snuffle2, snuffle3: *Myrmecophaga tridactyla*, recorded by Martha Lucia Ortiz-Moreno, CC BY 4.0, https://www.inaturalist.org/observations/260551679
+- death, hiss1, hiss2, hurt1, hurt2, lap1, lap2: made for the mod
+
+## Giant otter (`giant_otter`)
+
+- hum1, hum2, hum3: *Pteronura brasiliensis*, recorded by Jennifer Rycenga, CC BY 4.0, https://www.inaturalist.org/observations/129156886
+- snort1, snort2: *Pteronura brasiliensis*, recorded by Valentin Moser, CC BY 4.0, https://www.inaturalist.org/observations/351117487
+- scream1, scream2: *Pteronura brasiliensis*, "Territorial choruses of giant otter groups (Pteronura brasiliensis) encode information on group identity", recorded by Christina A. S. Mumm and Mirjam Knörnschild, CC BY 4.0, https://doi.org/10.1371/journal.pone.0185733
+
+## Hedgehog (`hedgehog`)
+
+- snuffle1: *Erinaceus europaeus*, "Angry hedgehog sniffing 1", recorded by fthgurdy, CC0 1.0, https://freesound.org/s/528183/
+- snuffle2, snuffle3: *Erinaceus roumanicus*, recorded by Анастасия Апушкина, CC0 1.0, https://www.inaturalist.org/observations/223161425
+- huff1: *Erinaceus europaeus*, "Angry hedgehog huffing snorting 1", recorded by fthgurdy, CC0 1.0, https://freesound.org/s/528177/
+- huff2: *Erinaceus europaeus*, "Angry hedgehog huffs and patters 1", recorded by fthgurdy, CC0 1.0, https://freesound.org/s/528176/
+- crunch1, crunch2: *Erinaceus europaeus*, "Hedgehog eating superworms 2", recorded by fthgurdy, CC0 1.0, https://freesound.org/s/528180/
+- crunch3: *Erinaceus europaeus*, "Hedgehog eating superworms 1", recorded by fthgurdy, CC0 1.0, https://freesound.org/s/528181/
+- hurt1, hurt2, death: *Erinaceus europaeus*, recorded by Tony L. Price, CC0 1.0, https://www.inaturalist.org/observations/125755330
+
+## Hippo (`hippo`)
+
+- grunt1, grunt2, grunt3, roar1, hurt1, hurt2: *Hippopotamus amphibius*, "Virtahevot ääntelevät / Hippopotamus, hippos making sounds nearby in the river", recorded by YleArkisto, CC BY 4.0, https://freesound.org/s/253082/
+- roar2, death: *Hippopotamus amphibius*, "hippos", recorded by toadie, CC0 1.0, https://freesound.org/s/194870/
+
+## Hyena (`hyena`)
+
+- ambient1, ambient2, whoop1, whoop2, hurt1, hurt2, death: *Crocuta crocuta*, recorded by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/295627373
+- laugh1, laugh2, laugh3: made for the mod
+
+## Jackal (`jackal`)
+
+- howl1: *Canis aureus*, recorded by katunchik, CC BY 4.0, https://www.inaturalist.org/observations/155558059
+- howl2: *Canis aureus*, recorded by katunchik, CC BY 4.0, https://www.inaturalist.org/observations/84892157
+- howl3: *Canis aureus*, recorded by katunchik, CC BY 4.0, https://www.inaturalist.org/observations/36307450
+- howl4: *Canis aureus*, "Jackals", recorded by denkmal, CC0 1.0, https://freesound.org/s/539810/
+- yip1, yip2, hurt1: *Canis aureus*, recorded by SteveM4560, CC BY 4.0, https://www.inaturalist.org/observations/405191320
+- yip3, hurt2: *Lupulella adusta*, recorded by i_c_riddell, CC BY 4.0, https://www.inaturalist.org/observations/33126876
+
+## Jaguar (`jaguar`)
+
+- saw1: *Panthera onca*, "jaguar.wav", recorded by soundbytez, CC BY 3.0, https://freesound.org/s/97381/
+- saw2: *Panthera onca*, "jaguar02.wav", recorded by soundbytez, CC BY 3.0, https://freesound.org/s/134780/
+
+## Lemur (`lemur`)
+
+- call1, call2, call3: *Lemur catta*, recorded by Светлана Царахова, CC0 1.0, https://www.inaturalist.org/observations/222928244
+- yap1: *Varecia rubra*, "red ruffed lemur", recorded by soundbytez, CC BY 3.0, https://freesound.org/s/99234/
+- yap2: *Eulemur fulvus*, recorded by Valentin Moser, CC BY 4.0, https://www.inaturalist.org/observations/408373864
+- hurt1, death: *Prolemur simus*, recorded by Valentin Moser, CC BY 4.0, https://www.inaturalist.org/observations/410654988
+- hurt2: *Varecia variegata*, "black and white ruffed lemur02", recorded by soundbytez, CC BY 3.0, https://freesound.org/s/99226/
+
+## Leopard (`leopard`)
+
+- saw1, saw2: *Panthera pardus*, "Leopard's Cough Isolated.wav", recorded by drobiumdesign, CC BY 3.0, https://freesound.org/s/346402/
+
+## Lynx (`lynx`)
+
+- call1, call2, call3: *Lynx lynx*, recorded by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/70611896
+
+## Maned wolf (`maned_wolf`)
+
+- roar1, roar2, roar3, hurt1, hurt2: *Chrysocyon brachyurus*, recorded by Celso Henrique Varela Rios, CC BY 4.0, https://www.inaturalist.org/observations/238325124
+- growl1, growl2: made for the mod
+
+## Marmot (`marmot`)
+
+- whistle1: *Marmota caligata*, recorded by wweellll, CC BY 4.0, https://www.inaturalist.org/observations/367090076
+- whistle2: *Marmota flaviventris*, recorded by Abby Benson, CC0 1.0, https://www.inaturalist.org/observations/91031876
+- whistle3: *Marmota marmota*, recorded by Niko Ioannidis, CC BY 4.0, https://www.inaturalist.org/observations/83396385
+- chatter1: *Marmota marmota*, recorded by frangp, CC BY 4.0, https://www.inaturalist.org/observations/234725423
+- chatter2, chatter3: *Marmota marmota*, recorded by krickard0505, CC BY 4.0, https://www.inaturalist.org/observations/388901210
+- hurt1, death: *Marmota monax*, recorded by Jacob Crawford, CC BY 4.0, https://www.inaturalist.org/observations/170624516
+- hurt2: *Marmota monax*, recorded by Trish Berube, CC0 1.0, https://www.inaturalist.org/observations/363043229
+
+## Mole (`mole`)
+
+- squeak1, hurt, death: *Parascalops breweri*, recorded by William J. Deml, CC BY 4.0, https://www.inaturalist.org/observations/136169815
+- squeak2: *Suncus murinus*, recorded by nature of Nineveh, CC BY 4.0, https://www.inaturalist.org/observations/335321903
+- dig1, dig2: made for the mod
+
+## Monkeys (`monkey`)
+
+- chatter1: *Sapajus nigritus*, recorded by Valentin Moser, CC BY 4.0, https://www.inaturalist.org/observations/361735834
+- chatter2: *Sapajus nigritus*, recorded by Paula Romano, CC0 1.0, https://www.inaturalist.org/observations/144102736
+- chatter3, chatter4: *Simiiformes*, "G12-21-Monkey Chattering", recorded by craigsmith, CC0 1.0, https://freesound.org/s/437953/
+- screech1: *Ateles geoffroyi*, recorded by Margot Maillard, CC0 1.0, https://www.inaturalist.org/observations/343565637
+- screech2: *Ateles paniscus*, recorded by Thiago Bicudo, CC BY 4.0, https://www.inaturalist.org/observations/143643907
+- screech3, death: *Simiiformes*, "G12-22-Monkey Squeals", recorded by craigsmith, CC0 1.0, https://freesound.org/s/437954/
+- howl1: *Alouatta palliata*, recorded by Don Loarie, CC BY 4.0, https://www.inaturalist.org/observations/21203517
+- howl2: *Alouatta palliata coibensis*, recorded by keesgroenendijk, CC BY 4.0, https://www.inaturalist.org/observations/335749025
+
+## Moose (`moose`)
+
+- moan1, moan2, moan3, grunt2, hurt2, death: *Alces alces*, recorded by Linda Lötjönen, CC BY 4.0, https://www.inaturalist.org/observations/228107348
+- grunt1, hurt1: *Alces alces*, recorded by Linda Lötjönen, CC BY 4.0, https://www.inaturalist.org/observations/242675165
+
+## Mouse (`mouse`)
+
+- squeak1, hurt1, death: *Rattus norvegicus*, "ratSqueak.wav", recorded by Zabuhailo, CC0 1.0, https://freesound.org/s/143125/
+- squeak2, squeak3, hurt2: *Rattus norvegicus*, "ratty squeaks.wav", recorded by Reitanna, CC0 1.0, https://freesound.org/s/217767/
+
+## Mule deer (`mule_deer`)
+
+- bleat1, hurt1, death: *Odocoileus virginianus*, recorded by Thomas Koffel, CC BY 4.0, https://www.inaturalist.org/observations/27847640
+- bleat2: *Odocoileus virginianus*, recorded by sofi v, CC BY 4.0, https://www.inaturalist.org/observations/366565665
+- hurt2: *Odocoileus virginianus*, recorded by Anne Parker, CC0 1.0, https://www.inaturalist.org/observations/140786784
+
+## Opossum (`opossum`)
+
+- click1, click2: *Didelphis virginiana*, recorded by ncb1221, CC BY 4.0, https://www.inaturalist.org/observations/112927147
+- death, hiss1, hiss2, hurt1, hurt2: made for the mod
+
+## Otter (`otter`)
+
+- chirp1: *Lutrinae*, "Otters Squeaking", recorded by Motion_S, CC BY 3.0, https://freesound.org/s/221761/
+- chirp2: *Lontra canadensis*, recorded by Konshau Duman, CC BY 4.0, https://www.inaturalist.org/observations/334674995
+- chirp3: *Lontra canadensis*, recorded by B Staffan Lindgren, CC BY 4.0, https://www.inaturalist.org/observations/83957952
+- chuckle1, chuckle2: *Lutra lutra*, recorded by Patrascu Lucian-Marius, CC0 1.0, https://www.inaturalist.org/observations/69258616
+- hurt1, hurt2: *Lutra lutra*, recorded by bitsandbugs, CC0 1.0, https://www.inaturalist.org/observations/183121328
+- death: *Lontra longicaudis*, "Airborne vocal communication in adult neotropical otters (Lontra longicaudis)", recorded by Sabrina Bettoni, Angela Stoeger, Camilo Rodriguez and W. Tecumseh Fitch, CC BY 4.0, https://doi.org/10.1371/journal.pone.0251974.s014
+- munch1, munch2, slide1, slide2: made for the mod
+
+## Peccary (`peccary`)
+
+- grunt1, grunt2, grunt3: *Pecari tajacu*, recorded by Rodolfo Salinas Villarreal, CC BY 4.0, https://www.inaturalist.org/observations/264781267
+- clack1, clack2: *Tayassuidae*, recorded by Jan Ebr & Ivana Ebrová, CC BY 4.0, https://www.inaturalist.org/observations/258162169
+- squeal1, squeal2: made for the mod
+
+## Pine marten (`pine_marten`)
+
+- chatter1: *Martes caurina*, recorded by davidbroadland, CC0 1.0, https://www.inaturalist.org/observations/405347212
+- chatter2: *Martes foina*, recorded by Yves Bas, CC BY 4.0, https://www.inaturalist.org/observations/348313532
+- cry1: *Martes foina*, recorded by Emil Jantke, CC BY 4.0, https://www.inaturalist.org/observations/214255895
+- cry2: *Martes foina*, recorded by Yves Bas, CC BY 4.0, https://www.inaturalist.org/observations/379457978
+- hurt1, hurt2: *Martes foina*, recorded by Yves Bas, CC BY 4.0, https://www.inaturalist.org/observations/333948206
+
+## Porcupine (`porcupine`)
+
+- mumble1, mumble3, death: *Erethizon dorsatum*, recorded by Alysa Joaquin, CC BY 4.0, https://www.inaturalist.org/observations/10674531
+- mumble2: *Erethizon dorsatum*, recorded by Kalvin Chan, CC BY 4.0, https://www.inaturalist.org/observations/366206211
+- hurt1, hurt2: *Erethizon dorsatum*, recorded by Richard Littauer, CC BY 4.0, https://www.inaturalist.org/observations/48843732
+- gnaw1, gnaw2, rattle1, rattle2: made for the mod
+
+## Prairie dog (`prairie_dog`)
+
+- bark1: *Cynomys ludovicianus*, recorded by dhasdf, CC BY 4.0, https://www.inaturalist.org/observations/306579298
+- bark2, bark3: *Cynomys ludovicianus*, recorded by Rosario Douglas, CC BY 4.0, https://www.inaturalist.org/observations/312901012
+- yip1, hurt1, death: *Cynomys ludovicianus*, recorded by Annamarie, CC0 1.0, https://www.inaturalist.org/observations/155234723
+- yip2: *Cynomys ludovicianus*, recorded by Senna Bryce Robeson, CC BY 4.0, https://www.inaturalist.org/observations/175675309
+- yip3: *Cynomys ludovicianus*, recorded by Alan Weakley, CC0 1.0, https://www.inaturalist.org/observations/126238114
+- chirp1: *Cynomys gunnisoni*, recorded by Indio Brown, CC BY 4.0, https://www.inaturalist.org/observations/268995777
+- chirp2: *Cynomys gunnisoni*, recorded by Indio Brown, CC BY 4.0, https://www.inaturalist.org/observations/231942529
+- hurt2: *Cynomys gunnisoni*, recorded by Bobby McCabe, CC BY 4.0, https://www.inaturalist.org/observations/94377257
+
+## Pronghorn (`pronghorn`)
+
+- snort1, snort2: *Antilocapra americana*, recorded by Konshau Duman, CC BY 4.0, https://www.inaturalist.org/observations/168934811
+- bleat1, bleat2, death, hurt1, hurt2: made for the mod
+
+## Raccoon (`raccoon`)
+
+- chitter1, hurt2: *Procyon lotor*, "120827 Raccoon, bark, screech, yelp, squeal, backyard, Toronto", recorded by TRP, CC0 1.0, https://freesound.org/s/616622/
+- chitter2, hurt1, death: *Procyon lotor*, "180530 Raccoons, scream growl bark whine, falls out of tree 2am TORONTO", recorded by TRP, CC0 1.0, https://freesound.org/s/570989/
+- chitter3: *Procyon lotor*, recorded by Aleksandr Berdnikov, CC0 1.0, https://www.inaturalist.org/observations/281041263
+- hiss1: *Procyon lotor*, "180907 Raccoons, hiss growl sniff attack TORONTO", recorded by TRP, CC0 1.0, https://freesound.org/s/571212/
+- hiss2: *Procyon lotor*, recorded by Daniel J. Layton, CC BY 4.0, https://www.inaturalist.org/observations/83250518
+
+## Roe deer (`roe_deer`)
+
+- bark1: *Capreolus capreolus*, recorded by Patrascu Lucian-Marius, CC0 1.0, https://www.inaturalist.org/observations/319334880
+- bark2, bark3: *Capreolus capreolus*, recorded by Christoph Moning, CC BY 4.0, https://www.inaturalist.org/observations/138686549
+- squeak1: *Capreolus capreolus*, recorded by Benjamin Schedl, CC BY 4.0, https://www.inaturalist.org/observations/366422698
+- squeak2: *Capreolus capreolus*, recorded by Francesco Cecere, CC0 1.0, https://www.inaturalist.org/observations/51133610
+- hurt1: *Capreolus capreolus*, recorded by Oriol Sastre, CC0 1.0, https://www.inaturalist.org/observations/111187406
+- hurt2: *Capreolus capreolus*, recorded by Patrick Hacker, CC BY 4.0, https://www.inaturalist.org/observations/118555423
+
+## Sea lion (`sea_lion`)
+
+- bark1, bark2: *Zalophus californianus*, recorded by Shane Johnson, CC0 1.0, https://www.inaturalist.org/observations/117445522
+- bark3: *Otaria byronia*, "Sea Lion screaming in Caleta Portales (Chile)", recorded by felix.blume, CC0 1.0, https://freesound.org/s/499564/
+
+## Sea otter (`sea_otter`)
+
+- squeak1, squeak2, squeak3: *Lutrinae*, "Otters Squeaking", recorded by Motion_S, CC BY 3.0, https://freesound.org/s/221761/
+- crack1, crack2: made for the mod
+
+## Seal (`seal`)
+
+- bark1, bark3, hurt1, hurt2: *Mirounga leonina*, recorded by steve b, CC0 1.0, https://www.inaturalist.org/observations/150850259
+- bark2: *Pinnipedia*, "G12-28-Seal Bark", recorded by craigsmith, CC0 1.0, https://freesound.org/s/437960/
+- grunt1: *Mirounga angustirostris*, recorded by Dr. Ben R. Goldstein, CC0 1.0, https://www.inaturalist.org/observations/297119378
+- grunt2: *Mirounga angustirostris*, recorded by Chris (CP) and Pamela (PP) Pipes, CC0 1.0, https://www.inaturalist.org/observations/328858513
+- pup1: *Mirounga angustirostris*, "Non-linear phenomena in pinnipeds: a preliminary investigation in the contact calls of northern elephant seal pups", recorded by Juliette Linossier, Isabelle CHARRIER, Nicolas Mathevon, Caroline Casey and Colleen Reichmuth, CC BY 4.0, https://doi.org/10.6084/m9.figshare.28522391.v1
+- pup2: *Halichoerus grypus*, "Grey seal pup wailing P1060219", recorded by AnemoneBlondie, CC0 1.0, https://freesound.org/s/176282/
+- pup3: *Mirounga angustirostris*, "Non-linear phenomena in pinnipeds: a preliminary investigation in the contact calls of northern elephant seal pups", recorded by Juliette Linossier, Isabelle CHARRIER, Nicolas Mathevon, Caroline Casey and Colleen Reichmuth, CC BY 4.0, https://doi.org/10.6084/m9.figshare.28522394.v1
+- death: *Halichoerus grypus*, recorded by Valentin Moser, CC BY 4.0, https://www.inaturalist.org/observations/258494470
+- clap1, clap2, munch1, munch2: made for the mod
+
+## Small cats (`small_cat`)
+
+- hiss1: *Felis catus*, "catHisses2.wav", recorded by Zabuhailo, CC0 1.0, https://freesound.org/s/146962/
+- hiss2: *Felis catus*, "catHisses1.wav", recorded by Zabuhailo, CC0 1.0, https://freesound.org/s/146963/
+- yowl1: *Felis catus*, "Moaning horny cat", recorded by J.Zazvurek, CC BY 3.0, https://freesound.org/s/353308/
+- yowl2: *Felis catus*, "Spring calls of male and female domestic cats (Felis catus): when meow goes to cry", recorded by Ilya A. Volodin, Mariya N. Erofeeva, Galina S. Alekseeva, Sergey V. Naidenko, Polina S. Zhuravleva, Kseniya A. Volobueva, Mariya D. Kim and Elena V. Volodina, CC BY 4.0, https://doi.org/10.6084/m9.figshare.30354428.v1
+- purr1, purr2: *Felis catus*, "Cat purring", recorded by locontrario23, CC0 1.0, https://freesound.org/s/395918/
+
+## Snow monkey (`snow_monkey`)
+
+- coo1, coo2: *Macaca nigra*, "Personality of Wild Male Crested Macaques (Macaca nigra)", recorded by Christof Neumann, Muhammad Agil, Anja Widdig and Antje Engelhardt, CC BY 4.0, https://doi.org/10.1371/journal.pone.0069383
+- coo3: *Macaca leonina*, recorded by Utain Pummarin, CC BY 4.0, https://www.inaturalist.org/observations/242240740
+- bark1: *Macaca fascicularis*, recorded by Gavin, CC0 1.0, https://www.inaturalist.org/observations/89917230
+- bark2: *Macaca radiata*, recorded by Seema Merchant, CC BY 4.0, https://www.inaturalist.org/observations/344614153
+- squeal1, squeal2: *Macaca cyclopis*, recorded by chiuluan, CC BY 4.0, https://www.inaturalist.org/observations/180090516
+
+## Squirrel (`squirrel`)
+
+- chatter1: *Tamiasciurus hudsonicus*, recorded by Shan Burson (US National Park Service), public domain, https://www.nps.gov/yell/learn/photosmultimedia/sounds-redsquirrel.htm
+- chatter2: *Tamiasciurus hudsonicus*, "Red Squirrel chatter", recorded by philberts, CC0 1.0, https://freesound.org/s/111393/
+- chatter3: *Sciurus carolinensis*, "Squirrel Call", recorded by timsc, CC0 1.0, https://freesound.org/s/164882/
+- alarm1: *Sciurus carolinensis*, recorded by Mike Kerry, CC BY 4.0, https://www.inaturalist.org/observations/405788650
+- alarm2: *Sciuridae*, "squirrel short", recorded by JustinBW, CC BY 4.0, https://freesound.org/s/78653/
+- hurt1, death: *Sciurus carolinensis*, recorded by Alison JC Brown, CC0 1.0, https://www.inaturalist.org/observations/180493072
+- hurt2: *Sciurus carolinensis*, recorded by Konshau Duman, CC BY 4.0, https://www.inaturalist.org/observations/416054683
+- dig1, dig2, nibble1, nibble2: made for the mod
+
+## Sugar glider (`sugar_glider`)
+
+- chatter1: *Petaurus australis australis*, recorded by Peter Crowcroft, CC BY 4.0, https://www.inaturalist.org/observations/302973371
+- chatter2, chatter3: *Petaurus australis*, recorded by Paul Whitington, CC BY 4.0, https://www.inaturalist.org/observations/130438482
+- bark1, bark2: *Petaurus breviceps*, recorded by Alesha Teitzel, CC BY 4.0, https://www.inaturalist.org/observations/326760657
+- hurt1, hurt2: *Petaurus australis australis*, recorded by Paul Whitington, CC BY 4.0, https://www.inaturalist.org/observations/250497261
+- death: *Petaurus australis*, recorded by Dr Pamela Muggeridge, CC BY 4.0, https://www.inaturalist.org/observations/267185566
+
+## Weasel (`weasel`)
+
+- chitter1, chitter2: *Mustela nigripes*, recorded by Juan Cruzado Cortés, CC BY 4.0, https://www.inaturalist.org/observations/209159542
+- chitter3: *Mustela furo*, "Ferret", recorded by J.Zazvurek, CC BY 4.0, https://freesound.org/s/155115/
+- hurt1: *Neogale vison*, recorded by Cam Mackinnon, CC BY 4.0, https://www.inaturalist.org/observations/410169853
+- hurt2, death: *Mustela putorius*, "polecat scream", recorded by AzareonGreen, CC BY 3.0, https://freesound.org/s/460163/
+
+## Wild boar (`wild_boar`)
+
+- grunt1, grunt2: *Sus scrofa*, "wild boar squeak field recording with tascam dr-70d & Rode NTG4+", recorded by Garuda1982, CC0 1.0, https://freesound.org/s/425241/
+- grunt3: *Sus scrofa*, recorded by Yves Bas, CC BY 4.0, https://www.inaturalist.org/observations/337949962
+- snort: *Sus scrofa*, recorded by Yves Bas, CC BY 4.0, https://www.inaturalist.org/observations/217454265
+- squeal1, death: *Sus scrofa*, recorded by Yves Bas, CC BY 4.0, https://www.inaturalist.org/observations/421194802
+- squeal2: *Sus scrofa*, recorded by Patrascu Lucian-Marius, CC0 1.0, https://www.inaturalist.org/observations/331163840
+
+## Wildebeest (`wildebeest`)
+
+- gnu1, gnu2, gnu3, gnu4, hurt1, hurt2, death: *Connochaetes taurinus*, "Gnou-Beuglement.aif", recorded by roubignolle, CC BY 3.0, https://freesound.org/s/34699/
+- snort1, snort2, stampede1, stampede2: made for the mod
+
+## Zebra (`zebra`)
+
+- ambient1, ambient2, alarm1, alarm2, hurt1, hurt2, death: *Equus quagga*, recorded by Christine Stone, CC0 1.0, https://www.inaturalist.org/observations/293825875
 
 Every other animal sound of the mod was made for it, or is one of the game's own.
