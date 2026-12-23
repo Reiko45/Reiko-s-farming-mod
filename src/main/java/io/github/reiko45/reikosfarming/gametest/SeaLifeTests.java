@@ -39,6 +39,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -160,6 +161,8 @@ public final class SeaLifeTests {
 
     @GameTest(template = YARD, batch = "sea_life_squid", timeoutTicks = 900, skyAccess = true)
     public static void aSpermWhaleHuntsSquidButNotOnesWithAName(GameTestHelper helper) {
+        // a wild squid is gone at once when the only person there is is far off, such as one that a failed test left behind
+        helper.getLevel().players().removeIf(player -> player instanceof FakePlayer);
         SeaTank tank = new SeaTank(helper, 10);
         Entity pet = tank.still(EntityType.SQUID, 10.0, 5.0, 18.0);
         pet.setCustomName(net.minecraft.network.chat.Component.literal("Inky"));
