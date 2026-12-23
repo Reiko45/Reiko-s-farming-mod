@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.petdog;
 
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.dog.DogCoat;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
@@ -14,6 +15,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -180,8 +182,13 @@ public class PoodleEntity extends PetDogEntity implements IShearable {
     }
 
     @Override
+    protected SoundEvent getBarkSound() {
+        return Voices.SMALL_DOG_BARK.get();
+    }
+
+    @Override
     protected float pitchScale() {
-        return 1.1F;
+        return 1.05F;
     }
 
     @Override

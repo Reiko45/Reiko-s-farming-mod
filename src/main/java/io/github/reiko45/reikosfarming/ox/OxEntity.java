@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.ox;
 import io.github.reiko45.reikosfarming.breed.AnimalBreed;
 import io.github.reiko45.reikosfarming.pack.MillSweeps;
 import io.github.reiko45.reikosfarming.plough.HorseImplementEntity;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import io.github.reiko45.reikosfarming.wagon.FarmWagonEntity;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -62,8 +63,6 @@ public class OxEntity extends Animal {
     private static final EntityDataAccessor<Boolean> DATA_WORKING = SynchedEntityData.defineId(OxEntity.class, EntityDataSerializers.BOOLEAN);
     /** How far it must walk in a second, on a lead, for the second to count towards its training. */
     public static final double TRAINING_STRIDE = 0.5;
-    /** How much deeper an ox's voice is than a cow's. */
-    private static final float VOICE = 0.75F;
 
     /** Its coat, from the breed of the calf it was trained from. */
     public enum Coat {
@@ -241,7 +240,7 @@ public class OxEntity extends Animal {
         int is = trainingPercent();
         if (isTrained()) {
             leader.displayClientMessage(Component.translatable("entity.reikosfarming.ox.trained", getName()), true);
-            playSound(SoundEvents.COW_AMBIENT, 1.2F, getVoicePitch());
+            playSound(Voices.OX.ambient().get(), 1.2F, getVoicePitch());
             if (level() instanceof ServerLevel server) {
                 server.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + getBbHeight(), getZ(), 8, 0.4, 0.3, 0.4, 0.0);
             }
@@ -309,17 +308,17 @@ public class OxEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.COW_AMBIENT;
+        return Voices.OX.ambient().get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.COW_HURT;
+        return Voices.OX.hurt().get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.COW_DEATH;
+        return Voices.OX.death().get();
     }
 
     @Override
@@ -330,11 +329,6 @@ public class OxEntity extends Animal {
     @Override
     protected float getSoundVolume() {
         return 1.1F;
-    }
-
-    @Override
-    public float getVoicePitch() {
-        return super.getVoicePitch() * VOICE;
     }
 
     @Override

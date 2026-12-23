@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.petcat;
 import io.github.reiko45.reikosfarming.knitting.ColdWeather;
 import io.github.reiko45.reikosfarming.knitting.Knitting;
 import io.github.reiko45.reikosfarming.mice.BarnCats;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.EnumSet;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -98,7 +99,7 @@ public class SphynxEntity extends PetCatEntity {
             setSweater(on ? held.copyWithCount(1) : ItemStack.EMPTY);
             if (on) {
                 held.consume(1, player);
-                playSound(SoundEvents.CAT_PURREOW, 1.0F, 1.0F);
+                playSound(Voices.CAT_TRILL.get(), 1.0F, 1.0F);
             }
             playSound(on ? SoundEvents.ARMOR_EQUIP_LEATHER.value() : SoundEvents.SHEEP_SHEAR, 1.0F, 1.2F);
         }

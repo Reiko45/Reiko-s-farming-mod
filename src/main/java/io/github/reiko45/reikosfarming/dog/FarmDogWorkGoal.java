@@ -2,6 +2,7 @@ package io.github.reiko45.reikosfarming.dog;
 
 import io.github.reiko45.reikosfarming.disease.Affliction;
 import io.github.reiko45.reikosfarming.disease.CropDiseases;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.EnumSet;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -11,7 +12,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.ChunkPos;
@@ -243,7 +243,7 @@ final class FarmDogWorkGoal extends Goal {
             dog.getLookControl().setLookAt(at.x, at.y, at.z);
             dog.setAction(FarmDogEntity.ACTION_SNIFFING);
             if (sniffing++ % 12 == 0) {
-                dog.playSound(SoundEvents.FOX_SNIFF, 1.0F, 1.1F);
+                dog.playSound(Voices.DOG_SNIFF.get(), 1.0F, 1.0F);
             }
             if (sniffing >= SNIFF_TIME) {
                 CropDiseases.forget(level, crop);

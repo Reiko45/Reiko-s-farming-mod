@@ -136,8 +136,8 @@ public final class MiniAnimals {
     /** How close a following mini comes, and how far it lets its friend get before it trots after them again. */
     public static final double FOLLOW_CLOSE = 2.0;
     public static final double FOLLOW_START = 3.5;
-    /** How much higher a mini's voice is than the full-size animal's. */
-    public static final float VOICE = 1.35F;
+    /** How much higher than recorded a mini's voice is: the recordings are of small animals already. */
+    public static final float VOICE = 1.1F;
     /** The emeralds a wandering trader asks for a mini in a Wicker Carrier. */
     public static final int TRADER_PRICE = 8;
 

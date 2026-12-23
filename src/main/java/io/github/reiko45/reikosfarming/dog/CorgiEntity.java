@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.dog;
 
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.List;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -64,9 +66,14 @@ public class CorgiEntity extends FarmDogEntity {
         return "dog.reikosfarming.mode.work.corgi";
     }
 
+    @Override
+    protected SoundEvent getBarkSound() {
+        return Voices.SMALL_DOG_BARK.get();
+    }
+
     /** A small dog's higher bark. */
     @Override
     protected float pitchScale() {
-        return 1.25F;
+        return 0.92F;
     }
 }

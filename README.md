@@ -6645,8 +6645,10 @@ tag and attaches the jar to the release. The jar's version number comes from `mo
 
 ## Sound credits
 
-Ducks, geese, turkeys, barn owls, bison, elk, coyotes, bears, lions, gibbons, kookaburras, loons and koalas speak with real
-recordings, shared under CC BY 4.0, under CC0 or in the public domain. Everyone who recorded them is listed in
+Many animals speak with real recordings: poultry, swans, pigeons and barn owls; oxen, buffalo, yaks, musk oxen, bison and the minis;
+ponies and wild horses; every breed of dog and pet cat; ferrets, hamsters, guinea pigs, chinchillas and alpacas; elk, coyotes, bears,
+lions, gibbons, kookaburras, loons and koalas. A few borrow the voice of a close relative (a yak's is a cow's, a chinchilla's a degu's).
+They are shared under CC BY 4.0, CC BY 3.0, under CC0 or in the public domain. Everyone who recorded them is listed in
 `src/main/resources/reikosfarming_sound_credits.md`, which ships inside the jar. CC BY recordings must stay credited: when one
 is added, swapped or removed, change its line there too.
 

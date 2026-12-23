@@ -63,6 +63,10 @@ public final class Alpacas {
     /** Its soft hum. */
     public static final DeferredHolder<SoundEvent, SoundEvent> AMBIENT = SOUND_EVENTS.register("entity.alpaca.ambient",
             () -> SoundEvent.createVariableRangeEvent(ReikosFarming.id("entity.alpaca.ambient")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> HURT = SOUND_EVENTS.register("entity.alpaca.hurt",
+            () -> SoundEvent.createVariableRangeEvent(ReikosFarming.id("entity.alpaca.hurt")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> DEATH = SOUND_EVENTS.register("entity.alpaca.death",
+            () -> SoundEvent.createVariableRangeEvent(ReikosFarming.id("entity.alpaca.death")));
 
     // --- Fiber
 

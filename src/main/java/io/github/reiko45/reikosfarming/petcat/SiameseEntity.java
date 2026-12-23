@@ -1,12 +1,13 @@
 package io.github.reiko45.reikosfarming.petcat;
 
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.List;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -94,7 +95,7 @@ public class SiameseEntity extends PetCatEntity {
     /** Yowls the house down: every one of {@code monsters} glows. */
     public void yowl(ServerLevel level, List<Mob> monsters) {
         quietFor = YOWL_EVERY;
-        playSound(SoundEvents.CAT_HURT, 1.6F, 0.6F);
+        playSound(Voices.SIAMESE_YOWL.get(), 1.6F, getVoicePitch());
         for (Mob monster : monsters) {
             monster.addEffect(new MobEffectInstance(MobEffects.GLOWING, GLOW_TIME), this);
         }
@@ -114,7 +115,7 @@ public class SiameseEntity extends PetCatEntity {
     }
 
     @Override
-    public float getVoicePitch() {
-        return super.getVoicePitch() * 0.88F;
+    protected SoundEvent getMeowSound() {
+        return Voices.SIAMESE_AMBIENT.get();
     }
 }

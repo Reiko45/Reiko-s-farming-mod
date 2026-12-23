@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.EnumSet;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -267,7 +268,7 @@ public class TurkeyEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return isBaby() ? SoundEvents.CHICKEN_AMBIENT : Turkeys.TURKEY_AMBIENT.get();
+        return isBaby() ? Voices.CHICK_PEEP.get() : Turkeys.TURKEY_AMBIENT.get();
     }
 
     @Override
@@ -277,17 +278,17 @@ public class TurkeyEntity extends Animal {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return Turkeys.TURKEY_HURT.get();
+        return isBaby() ? Voices.CHICK_PEEP.get() : Turkeys.TURKEY_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return Turkeys.TURKEY_DEATH.get();
+        return isBaby() ? Voices.CHICK_PEEP.get() : Turkeys.TURKEY_DEATH.get();
     }
 
     @Override
     public float getVoicePitch() {
-        return isBaby() ? (random.nextFloat() - random.nextFloat()) * 0.2F + 1.5F : super.getVoicePitch();
+        return isBaby() ? (random.nextFloat() - random.nextFloat()) * 0.2F + 0.95F : super.getVoicePitch();
     }
 
     @Override

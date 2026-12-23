@@ -4,6 +4,7 @@ import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.tags.ModTags;
 import io.github.reiko45.reikosfarming.tractor.PlowEntity;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -14,6 +15,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -137,10 +139,19 @@ public class WaterBuffaloEntity extends Cow {
         return isBaby() ? BABY_DIMENSIONS : super.getDefaultDimensions(pose);
     }
 
-    /** A deeper moo than a cow's. */
     @Override
-    public float getVoicePitch() {
-        return super.getVoicePitch() * 0.75F;
+    protected SoundEvent getAmbientSound() {
+        return Voices.WATER_BUFFALO.ambient().get();
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return Voices.WATER_BUFFALO.hurt().get();
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return Voices.WATER_BUFFALO.death().get();
     }
 
     // --- The plough
