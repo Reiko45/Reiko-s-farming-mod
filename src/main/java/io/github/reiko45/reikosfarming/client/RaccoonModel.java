@@ -1,5 +1,7 @@
 package io.github.reiko45.reikosfarming.client;
 
+import static io.github.reiko45.reikosfarming.client.ModelPoses.SIDES;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.critter.RaccoonEntity;
@@ -7,6 +9,7 @@ import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -16,7 +19,7 @@ import net.minecraft.util.Mth;
 /**
  * A raccoon: a stocky, round-backed body, a broad head with a black mask, a pointed snout and little rounded ears, short legs
  * with black hands, and a thick, ringed tail. It ambles with its back humped; rummaging or washing, it sits up on its haunches
- * with its hands busy in front of it; asleep it curls round with its nose in its tail. Texture 64x32.
+ * with its hands busy in front of it; asleep it curls round with its nose in its tail. Texture 128x96, drawn twice as fine as usual.
  */
 public class RaccoonModel extends HierarchicalModel<RaccoonEntity> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("raccoon"), "main");
@@ -45,25 +48,68 @@ public class RaccoonModel extends HierarchicalModel<RaccoonEntity> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition parts = mesh.getRoot();
         PartDefinition body = parts.addOrReplaceChild("body", CubeListBuilder.create()
-                .texOffs(0, 0).addBox(-3.5F, -3.0F, -5.5F, 7.0F, 6.0F, 11.0F), PartPose.offset(0.0F, 17.0F, 0.0F));
-        body.addOrReplaceChild("tail", CubeListBuilder.create()
-                .texOffs(8, 17).addBox(-1.5F, -1.5F, 0.0F, 3.0F, 3.0F, 9.0F), PartPose.offsetAndRotation(0.0F, -1.5F, 5.0F, -0.3F, 0.0F, 0.0F));
+                        .texOffs(26, 0).addBox(-3.0F, -2.55F, -5.7F, 6.0F, 5.5F, 5.0F, new CubeDeformation(0.0F, -0.15F, -0.2F))
+                        .texOffs(0, 0).addBox(-3.5F, -3.0F, -1.65F, 7.0F, 6.0F, 6.0F, new CubeDeformation(0.0F, 0.0F, -0.15F))
+                        .texOffs(22, 22).addBox(-2.5F, -2.8F, 3.95F, 5.0F, 5.0F, 1.5F, new CubeDeformation(0.0F, -0.2F, -0.05F))
+                        .texOffs(0, 22).addBox(-2.5F, -3.65F, -2.0F, 5.0F, 1.0F, 6.0F, new CubeDeformation(-0.1F, -0.05F, -0.2F))
+                        .texOffs(42, 29).addBox(-2.25F, -3.05F, -5.05F, 4.5F, 1.0F, 3.5F, new CubeDeformation(-0.05F))
+                        .texOffs(0, 12).addBox(-2.75F, 2.5F, -4.65F, 5.5F, 1.0F, 8.5F, new CubeDeformation(-0.15F, -0.1F, -0.05F)),
+                PartPose.offset(0.0F, 17.0F, 0.0F));
+        PartDefinition tail = body.addOrReplaceChild("tail", CubeListBuilder.create()
+                        .texOffs(35, 22).addBox(-1.25F, -1.25F, -0.8F, 2.5F, 2.5F, 4.0F, new CubeDeformation(-0.05F, -0.05F, -0.2F)),
+                PartPose.offsetAndRotation(0.0F, -1.5F, 5.0F, -0.3F, 0.0F, 0.0F));
+        PartDefinition tailMiddle = tail.addOrReplaceChild("tail_middle", CubeListBuilder.create()
+                        .texOffs(48, 12).addBox(-1.75F, -1.75F, -0.35F, 3.5F, 3.5F, 3.5F, new CubeDeformation(-0.15F, -0.15F, -0.05F)),
+                PartPose.offsetAndRotation(0.0F, 0.0F, 2.8F, -0.08F, 0.0F, 0.0F));
+        tailMiddle.addOrReplaceChild("tail_tip", CubeListBuilder.create()
+                        .texOffs(48, 22).addBox(-1.5F, -1.5F, -0.45F, 3.0F, 3.0F, 3.0F, new CubeDeformation(-0.1F, -0.1F, -0.15F))
+                        .texOffs(58, 29).addBox(-1.0F, -1.0F, 2.2F, 2.0F, 2.0F, 1.0F, new CubeDeformation(-0.1F, -0.1F, 0.0F)),
+                PartPose.offsetAndRotation(0.0F, 0.0F, 2.9F, 0.22F, 0.0F, 0.0F));
         PartDefinition head = parts.addOrReplaceChild("head", CubeListBuilder.create()
-                        .texOffs(36, 0).addBox(-3.0F, -3.0F, -4.0F, 6.0F, 5.0F, 4.0F)
-                        // The pointed snout, its black nose painted on the tip.
-                        .texOffs(36, 9).addBox(-1.5F, -0.5F, -6.5F, 3.0F, 2.0F, 3.0F),
+                        .texOffs(28, 12).addBox(-3.0F, -3.0F, -3.5F, 6.0F, 5.0F, 4.0F, new CubeDeformation(0.05F))
+                        .texOffs(46, 35).addBox(-2.5F, -3.65F, -2.7F, 5.0F, 1.0F, 3.0F, new CubeDeformation(0.0F, -0.15F, 0.0F))
+                        .texOffs(10, 29).addBox(-3.75F, -1.0F, -2.9F, 7.5F, 3.0F, 2.5F, new CubeDeformation(-0.05F, -0.2F, -0.1F))
+                        .texOffs(27, 35).addBox(-3.5F, 0.8F, -2.25F, 7.0F, 1.5F, 2.5F, new CubeDeformation(-0.1F, -0.2F, -0.05F))
+                        .texOffs(30, 29).addBox(-1.5F, -0.55F, -6.1F, 3.0F, 2.0F, 3.0F, new CubeDeformation(-0.1F, -0.15F, -0.1F))
+                        .texOffs(48, 8).addBox(-1.0F, -1.05F, -5.2F, 2.0F, 1.0F, 2.0F, new CubeDeformation(-0.05F, -0.1F, 0.05F))
+                        .texOffs(0, 40).addBox(-1.25F, 1.05F, -5.8F, 2.5F, 1.0F, 3.0F, new CubeDeformation(-0.2F, -0.15F, -0.2F))
+                        .texOffs(48, 19).addBox(-0.75F, -0.9F, -6.6F, 1.5F, 1.0F, 1.0F, new CubeDeformation(0.0F, 0.0F, -0.1F)),
                 PartPose.offset(0.0F, 15.5F, -5.5F));
-        head.addOrReplaceChild("right_ear", CubeListBuilder.create().texOffs(48, 9).addBox(-1.0F, -2.0F, -0.5F, 2.0F, 2.0F, 1.0F),
-                PartPose.offset(-2.0F, -3.0F, -1.5F));
-        head.addOrReplaceChild("left_ear", CubeListBuilder.create().texOffs(48, 9).mirror().addBox(-1.0F, -2.0F, -0.5F, 2.0F, 2.0F, 1.0F),
-                PartPose.offset(2.0F, -3.0F, -1.5F));
-        CubeListBuilder leg = CubeListBuilder.create().texOffs(0, 17).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 4.0F, 2.0F);
-        CubeListBuilder mirroredLeg = CubeListBuilder.create().texOffs(0, 17).mirror().addBox(-1.0F, 0.0F, -1.0F, 2.0F, 4.0F, 2.0F);
-        parts.addOrReplaceChild("right_hind_leg", leg, PartPose.offset(-2.2F, 20.0F, 3.8F));
-        parts.addOrReplaceChild("left_hind_leg", mirroredLeg, PartPose.offset(2.2F, 20.0F, 3.8F));
-        parts.addOrReplaceChild("right_front_leg", leg, PartPose.offset(-2.2F, 20.0F, -3.8F));
-        parts.addOrReplaceChild("left_front_leg", mirroredLeg, PartPose.offset(2.2F, 20.0F, -3.8F));
-        return LayerDefinition.create(mesh, 64, 32);
+        for (boolean left : SIDES) {
+            String side = left ? "left_" : "right_";
+            float out = left ? 1.0F : -1.0F;
+            head.addOrReplaceChild(side + "ear", CubeListBuilder.create().mirror(left)
+                            .texOffs(56, 8).addBox(-1.25F, -1.5F, -0.5F, 2.5F, 2.0F, 1.0F, new CubeDeformation(-0.15F, -0.1F, -0.1F))
+                            .texOffs(53, 19).addBox(-0.75F, -2.1F, -0.5F, 1.5F, 1.0F, 1.0F, new CubeDeformation(-0.05F, -0.2F, -0.15F)),
+                    PartPose.offsetAndRotation(2.1F * out, -3.0F, -1.4F, 0.05F, -0.2F * out, 0.2F * out));
+        }
+        for (boolean left : SIDES) {
+            String side = left ? "left_" : "right_";
+            float out = left ? 1.0F : -1.0F;
+            parts.addOrReplaceChild(side + "hind_leg", CubeListBuilder.create().mirror(left)
+                            .texOffs(48, 0).addBox(left ? -1.3F : -1.7F, -2.7F, -2.1F, 3.0F, 4.0F, 4.0F, new CubeDeformation(-0.2F, -0.1F, -0.2F))
+                            .texOffs(11, 35).addBox(left ? -0.95F : -1.05F, 0.9F, -0.55F, 2.0F, 2.5F, 2.0F, new CubeDeformation(-0.1F, -0.1F, -0.15F))
+                            .texOffs(0, 35).addBox(-1.0F, 3.1F, -2.05F, 2.0F, 1.0F, 3.5F, new CubeDeformation(-0.0F, -0.05F, -0.1F))
+                            .texOffs(62, 0).addBox(left ? 0.475F : -0.975F, 3.575F, -2.25F, 0.5F, 0.5F, 0.5F, new CubeDeformation(-0.075F, -0.075F, 0.0F))
+                            .texOffs(62, 1).addBox(left ? -0.0083F : -0.4917F, 3.575F, -2.25F, 0.5F, 0.5F, 0.5F, new CubeDeformation(-0.075F, -0.075F, 0.0F))
+                            .texOffs(62, 2).addBox(left ? -0.4917F : -0.0083F, 3.575F, -2.25F, 0.5F, 0.5F, 0.5F, new CubeDeformation(-0.075F, -0.075F, 0.0F))
+                            .texOffs(62, 3).addBox(left ? -0.975F : 0.475F, 3.575F, -2.25F, 0.5F, 0.5F, 0.5F, new CubeDeformation(-0.075F, -0.075F, 0.0F)),
+                    PartPose.offset(2.2F * out, 20.0F, 3.8F));
+        }
+        for (boolean left : SIDES) {
+            String side = left ? "left_" : "right_";
+            float out = left ? 1.0F : -1.0F;
+            parts.addOrReplaceChild(side + "front_leg", CubeListBuilder.create().mirror(left)
+                            .texOffs(0, 29).addBox(left ? -1.15F : -1.35F, -2.05F, -1.25F, 2.5F, 3.5F, 2.5F, new CubeDeformation(-0.15F, -0.05F, -0.05F))
+                            .texOffs(19, 35).addBox(-1.0F, 1.05F, -1.0F, 2.0F, 2.5F, 2.0F, new CubeDeformation(-0.15F, -0.15F, -0.2F))
+                            .texOffs(11, 40).addBox(-1.0F, 3.15F, -1.7F, 2.0F, 1.0F, 2.5F, new CubeDeformation(-0.1F, -0.15F, -0.1F))
+                            .texOffs(58, 19).addBox(left ? 0.53F : -1.03F, 3.525F, -2.75F, 0.5F, 0.5F, 1.5F, new CubeDeformation(-0.08F, -0.025F, -0.2F))
+                            .texOffs(60, 22).addBox(left ? 0.01F : -0.51F, 3.525F, -2.75F, 0.5F, 0.5F, 1.5F, new CubeDeformation(-0.08F, -0.025F, -0.2F))
+                            .texOffs(60, 24).addBox(left ? -0.51F : 0.01F, 3.525F, -2.75F, 0.5F, 0.5F, 1.5F, new CubeDeformation(-0.08F, -0.025F, -0.2F))
+                            .texOffs(60, 26).addBox(left ? -1.03F : 0.53F, 3.525F, -2.75F, 0.5F, 0.5F, 1.5F, new CubeDeformation(-0.08F, -0.025F, -0.2F)),
+                    PartPose.offset(2.2F * out, 20.0F, -3.8F));
+        }
+        return LayerDefinition.create(mesh, 64, 48);
     }
 
     @Override
@@ -75,6 +121,10 @@ public class RaccoonModel extends HierarchicalModel<RaccoonEntity> {
     public void setupAnim(RaccoonEntity raccoon, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw,
             float headPitch) {
         root.getAllParts().forEach(ModelPart::resetPose);
+        // resetPose leaves visibility alone, so one drawn asleep would leave the rest without legs.
+        for (ModelPart leg : new ModelPart[] {rightHindLeg, leftHindLeg, rightFrontLeg, leftFrontLeg}) {
+            leg.visible = true;
+        }
         head.yRot = netHeadYaw * Mth.DEG_TO_RAD;
         head.xRot = headPitch * Mth.DEG_TO_RAD;
 
