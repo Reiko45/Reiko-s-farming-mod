@@ -287,15 +287,19 @@ public class OryxEntity extends ForestGrazer {
             return null;
         }
         BlockState vine = Dunes.TSAMMA_VINE.get().defaultBlockState();
-        for (int tries = 0; tries < 12; tries++) {
-            BlockPos spot = pos.offset(random.nextInt(7) - 3, random.nextInt(3) - 1, random.nextInt(7) - 3);
-            if (level.isEmptyBlock(spot) && vine.canSurvive(level, spot)) {
-                level.setBlock(spot, vine, Block.UPDATE_ALL);
-                level.playSound(null, spot, SoundEvents.CROP_PLANTED, SoundSource.NEUTRAL, 0.6F, 0.9F);
-                return spot;
+        // Any spot near it where one would live, each as likely as the next: if there is one, the seeds find it.
+        BlockPos spot = null;
+        int fits = 0;
+        for (BlockPos near : BlockPos.betweenClosed(pos.offset(-3, -1, -3), pos.offset(3, 1, 3))) {
+            if (level.isEmptyBlock(near) && vine.canSurvive(level, near) && random.nextInt(++fits) == 0) {
+                spot = near.immutable();
             }
         }
-        return null;
+        if (spot != null) {
+            level.setBlock(spot, vine, Block.UPDATE_ALL);
+            level.playSound(null, spot, SoundEvents.CROP_PLANTED, SoundSource.NEUTRAL, 0.6F, 0.9F);
+        }
+        return spot;
     }
 
     // --- Each tick
