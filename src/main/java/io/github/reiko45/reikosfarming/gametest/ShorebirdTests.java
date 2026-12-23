@@ -129,9 +129,8 @@ public final class ShorebirdTests {
                 .thenExecute(() -> {
                     helper.assertTrue(gull.canRob(player) != null, "till it's taken down");
                     helper.setBlock(new BlockPos(6, 5, 6), Blocks.OAK_PLANKS);
-                })
-                .thenWaitUntil(() -> helper.assertTrue(gull.canRob(player) == null, "and under a roof you can eat in peace")) // once the light's gone
-                .thenExecute(() -> {
+                    ShoreYard.lightCatchesUp(helper, new BlockPos(6, 5, 6));
+                    helper.assertTrue(gull.canRob(player) == null, "and under a roof you can eat in peace");
                     helper.setBlock(new BlockPos(6, 5, 6), Blocks.AIR);
                     gull.rob(player, InteractionHand.OFF_HAND);
                     helper.assertTrue(bread.getCount() == 1 && gull.getCarried().is(Items.BREAD) && gull.thefts() == 1, "it takes one, and leaves the rest");
