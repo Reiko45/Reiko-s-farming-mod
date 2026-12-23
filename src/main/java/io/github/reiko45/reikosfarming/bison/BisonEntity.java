@@ -74,8 +74,6 @@ public class BisonEntity extends Animal implements IShearable {
     public static final int CALM_TIME = 400;
     /** One in this many seconds, a bison in full coat somewhere hot moults it. */
     public static final int MOULT_CHANCE = 300;
-    /** How much deeper a bison's voice is than a cow's. */
-    private static final float VOICE = 0.6F;
     private static final double CHARGE_SPEED = 1.7;
 
     /** Its coat. */
@@ -300,7 +298,7 @@ public class BisonEntity extends Animal implements IShearable {
         if (target != null && getTarget() != target) {
             calmAt = level().getGameTime() + CALM_TIME;
             if (!level().isClientSide()) {
-                playSound(SoundEvents.COW_AMBIENT, 1.6F, 0.45F);
+                playSound(Bison.BELLOW.get(), 1.6F, getVoicePitch());
             }
         }
         super.setTarget(target);
@@ -341,21 +339,21 @@ public class BisonEntity extends Animal implements IShearable {
         }
     }
 
-    // --- Sounds: a cow's, deeper
+    // --- Sounds: real bison, recorded in Yellowstone
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.COW_AMBIENT;
+        return Bison.AMBIENT.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.COW_HURT;
+        return Bison.HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.COW_DEATH;
+        return Bison.DEATH.get();
     }
 
     @Override
@@ -366,11 +364,6 @@ public class BisonEntity extends Animal implements IShearable {
     @Override
     protected float getSoundVolume() {
         return 1.2F;
-    }
-
-    @Override
-    public float getVoicePitch() {
-        return super.getVoicePitch() * VOICE;
     }
 
     // --- Being born and spawned
