@@ -50,7 +50,8 @@ public class FarmDogRenderer<M extends HierarchicalModel<FarmDogEntity> & MouthI
 
     /** A Farm Dog's. */
     public static FarmDogRenderer<FarmDogModel> farmDog(EntityRendererProvider.Context context) {
-        return new FarmDogRenderer<>(context, new FarmDogModel(context.bakeLayer(FarmDogModel.LAYER)), "farm_dog", 0.45F, 0.55F);
+        return new FarmDogRenderer<>(context, new FarmDogModel(context.bakeLayer(FarmDogModel.LAYER)), "farm_dog", 0.45F,
+                FarmDogModel.SCALE, FarmDogModel.SCALE * 0.55F);
     }
 
     private ResourceLocation texture(String name) {

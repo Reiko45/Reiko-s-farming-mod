@@ -35,7 +35,8 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 /**
  * Beef cattle on the client: graded beef's grade stamp (a small shield in the grade's colour) on the item and a line in its
  * tooltip, raw beef and ribeye looking more marbled the better they grade, a Highland cow's shaggy coat and long horns, and the
- * humps, dewlaps, ears and horns of the zebu and the Ankole-Watusi ({@link ZebuFeaturesModel}).
+ * humps, dewlaps, ears and horns of the zebu and the Ankole-Watusi ({@link ZebuFeaturesModel}). The ears, nose, udder and tail of the
+ * farm breeds ({@link CattleFeaturesLayer}) go on with them.
  */
 public final class BeefClient {
     private static final int STAMP_SIZE = 8;
@@ -58,8 +59,9 @@ public final class BeefClient {
         modEventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> {
             event.registerLayerDefinition(HighlandCoatModel.LAYER, HighlandCoatModel::createLayer);
             event.registerLayerDefinition(ZebuFeaturesModel.LAYER, ZebuFeaturesModel::createLayer);
+            event.registerLayerDefinition(CattleFeaturesModel.LAYER, CattleFeaturesModel::createLayer);
         });
-        modEventBus.addListener(BeefClient::addHighlandLayer);
+        modEventBus.addListener(BeefClient::addCowLayers);
     }
 
     /**
@@ -92,11 +94,12 @@ public final class BeefClient {
         }
     }
 
-    private static void addHighlandLayer(EntityRenderersEvent.AddLayers event) {
+    private static void addCowLayers(EntityRenderersEvent.AddLayers event) {
         LivingEntityRenderer<Cow, CowModel<Cow>> renderer = event.getRenderer(EntityType.COW);
         if (renderer != null) {
             renderer.addLayer(new HighlandCoatLayer(renderer, event.getEntityModels()));
             renderer.addLayer(new ZebuFeaturesLayer(renderer, event.getEntityModels()));
+            renderer.addLayer(new CattleFeaturesLayer(renderer, event.getEntityModels()));
         }
     }
 
