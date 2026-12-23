@@ -45,11 +45,17 @@ public class HedgeCutterModel extends AttachmentModel {
         // Everything hangs off the hitch, so tipping the frame keeps it on the ball. Boxes below are given relative to it:
         // subtract (0, HITCH_Y, HITCH_Z) from a position on the cutter.
         PartDefinition frame = root.addOrReplaceChild("frame", CubeListBuilder.create()
-                .texOffs(96, 74).addBox(-2.0F, -2.0F, -2.0F, 4.0F, 3.0F, 4.0F)  // the coupler on the ball
-                .texOffs(44, 74).addBox(-1.0F, -1.0F, -12.0F, 2.0F, 2.0F, 10.0F)  // the drawbar
+                .texOffs(30, 43).addBox(-2.0F, -2.0F, -2.0F, 4.0F, 3.0F, 4.0F)  // the coupler on the ball
+                .texOffs(98, 37).addBox(-1.0F, -1.0F, -12.0F, 2.0F, 2.0F, 10.0F)  // the drawbar
                 .texOffs(54, 0).addBox(-8.0F, -6.0F, -24.0F, 16.0F, 12.0F, 12.0F)  // the headstock
-                .texOffs(52, 60).addBox(-6.0F, -12.0F, -24.0F, 12.0F, 6.0F, 8.0F)  // its oil tank
-                .texOffs(68, 74).addBox(-2.0F, -22.0F, -16.0F, 4.0F, 16.0F, 4.0F),  // the slewing post
+                .texOffs(54, 38).addBox(-6.0F, -12.0F, -24.0F, 12.0F, 6.0F, 8.0F)  // its oil tank
+                .texOffs(110, 0).addBox(-2.0F, -22.0F, -16.0F, 4.0F, 16.0F, 4.0F)  // the slewing post
+                .texOffs(109, 54).addBox(-4.5F, -13.0F, -21.5F, 3.0F, 1.0F, 3.0F)  // the tank's cap
+                .texOffs(94, 49).addBox(3.0F, -7.5F, -14.5F, 4.0F, 3.5F, 3.5F)  // the valves
+                .texOffs(110, 20).addBox(-9.0F, -4.0F, -22.0F, 1.0F, 8.0F, 8.0F)  // doors in its sides
+                .texOffs(110, 20).addBox(8.0F, -4.0F, -22.0F, 1.0F, 8.0F, 8.0F)
+                .texOffs(100, 56).addBox(-7.0F, 3.0F, -24.5F, 3.0F, 2.0F, 1.0F)  // lamps
+                .texOffs(100, 56).addBox(4.0F, 3.0F, -24.5F, 3.0F, 2.0F, 1.0F),
                 PartPose.offset(0.0F, HITCH_Y, HITCH_Z));
         // The wings AttachmentModel looks for: a Wing Kit's second head goes on the end of the arm instead (see second_head).
         frame.addOrReplaceChild("left_wing", CubeListBuilder.create(), PartPose.ZERO);
@@ -58,14 +64,15 @@ public class HedgeCutterModel extends AttachmentModel {
         // The arm turns on top of the post: round it to the side it works (slew), and up to fold away (arm).
         PartDefinition slew = frame.addOrReplaceChild("slew", CubeListBuilder.create(), PartPose.offset(0.0F, -20.0F, -14.0F));
         PartDefinition arm = slew.addOrReplaceChild("arm", CubeListBuilder.create()
-                .texOffs(84, 74).addBox(38.5F, -25.0F, -1.5F, 3.0F, 10.0F, 3.0F),  // the dipper down to the head
+                .texOffs(98, 24).addBox(38.5F, -25.0F, -1.5F, 3.0F, 10.0F, 3.0F),  // the dipper down to the head
                 PartPose.ZERO);
         // The boom, up and out to the elbow 40 pixels out and 24 up, and the ram that lifts it.
         arm.addOrReplaceChild("boom", CubeListBuilder.create()
-                .texOffs(0, 54).addBox(-1.0F, -1.5F, -1.5F, 47.0F, 3.0F, 3.0F),
+                .texOffs(0, 56).addBox(-1.0F, -1.5F, -1.5F, 47.0F, 3.0F, 3.0F)
+                .texOffs(0, 66).addBox(3.0F, -0.5F, -2.5F, 41.0F, 1.0F, 1.0F),  // its hoses
                 PartPose.rotation(0.0F, 0.0F, (float) Math.atan2(-24.0, 40.0)));
         arm.addOrReplaceChild("ram", CubeListBuilder.create()
-                .texOffs(0, 60).addBox(0.0F, -1.0F, -1.0F, 24.0F, 2.0F, 2.0F),
+                .texOffs(0, 62).addBox(0.0F, -1.0F, -1.0F, 24.0F, 2.0F, 2.0F),
                 PartPose.offsetAndRotation(0.0F, 10.0F, 2.5F, 0.0F, 0.0F, (float) Math.atan2(-22.0, 20.0)));
 
         // The flail head, upright beside the tractor, its middle 40 pixels out and 25 up: a hood round the back (towards the
@@ -80,8 +87,8 @@ public class HedgeCutterModel extends AttachmentModel {
     /** A head's hood: its top and bottom caps and its front and rear plates, and the back plate if {@code back}. */
     private static CubeListBuilder hood(boolean back) {
         CubeListBuilder hood = CubeListBuilder.create()
-                .texOffs(0, 74).addBox(-6.0F, -23.0F, -6.0F, 10.0F, 2.0F, 12.0F)
-                .texOffs(0, 74).addBox(-6.0F, 21.0F, -6.0F, 10.0F, 2.0F, 12.0F)
+                .texOffs(54, 24).addBox(-6.0F, -23.0F, -6.0F, 10.0F, 2.0F, 12.0F)
+                .texOffs(54, 24).addBox(-6.0F, 21.0F, -6.0F, 10.0F, 2.0F, 12.0F)
                 .texOffs(30, 0).addBox(-3.0F, -21.0F, -6.0F, 5.0F, 42.0F, 1.0F)
                 .texOffs(30, 0).addBox(-3.0F, -21.0F, 5.0F, 5.0F, 42.0F, 1.0F);
         if (back) {
@@ -95,10 +102,10 @@ public class HedgeCutterModel extends AttachmentModel {
         CubeListBuilder rotor = CubeListBuilder.create().texOffs(42, 0).addBox(-1.5F, -20.0F, -1.5F, 3.0F, 40.0F, 3.0F);
         for (int row = 0; row < 5; row++) {
             float y = -18.0F + row * 8.0F;
-            rotor.texOffs(112, 74).addBox(1.5F, y, -0.5F, 3.0F, 2.0F, 1.0F)
-                    .texOffs(112, 74).addBox(-4.5F, y, -0.5F, 3.0F, 2.0F, 1.0F)
-                    .texOffs(120, 74).addBox(-0.5F, y + 4.0F, 1.5F, 1.0F, 2.0F, 3.0F)
-                    .texOffs(120, 74).addBox(-0.5F, y + 4.0F, -4.5F, 1.0F, 2.0F, 3.0F);
+            rotor.texOffs(108, 58).addBox(1.5F, y, -0.5F, 3.0F, 2.0F, 1.0F)
+                    .texOffs(108, 58).addBox(-4.5F, y, -0.5F, 3.0F, 2.0F, 1.0F)
+                    .texOffs(109, 49).addBox(-0.5F, y + 4.0F, 1.5F, 1.0F, 2.0F, 3.0F)
+                    .texOffs(109, 49).addBox(-0.5F, y + 4.0F, -4.5F, 1.0F, 2.0F, 3.0F);
         }
         return rotor;
     }

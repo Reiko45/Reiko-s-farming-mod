@@ -50,56 +50,62 @@ public class GrainCartModel {
         root.addOrReplaceChild("body", CubeListBuilder.create()
                 // The bin's walls, left, right, front and back, and its floor.
                 .texOffs(0, 0).addBox(-18.0F, -40.0F, -22.0F, 1.0F, 14.0F, 44.0F)
-                .texOffs(0, 181).addBox(17.0F, -40.0F, -22.0F, 1.0F, 14.0F, 44.0F)
-                .texOffs(90, 43).addBox(-17.0F, -40.0F, 21.0F, 34.0F, 14.0F, 1.0F)
-                .texOffs(90, 181).addBox(-17.0F, -40.0F, -22.0F, 34.0F, 14.0F, 1.0F)
-                .texOffs(90, 0).addBox(-17.0F, -27.0F, -21.0F, 34.0F, 1.0F, 42.0F)
+                .texOffs(90, 0).addBox(17.0F, -40.0F, -22.0F, 1.0F, 14.0F, 44.0F)
+                .texOffs(62, 211).addBox(-17.0F, -40.0F, 21.0F, 34.0F, 14.0F, 1.0F)
+                .texOffs(132, 213).addBox(-17.0F, -40.0F, -22.0F, 34.0F, 14.0F, 1.0F)
+                .texOffs(94, 102).addBox(-17.0F, -27.0F, -21.0F, 34.0F, 1.0F, 42.0F)
                 // The hopper narrowing under it.
-                .texOffs(0, 58).addBox(-15.0F, -26.0F, -19.0F, 30.0F, 5.0F, 38.0F)
-                .texOffs(136, 58).addBox(-11.0F, -21.0F, -15.0F, 22.0F, 4.0F, 30.0F)
+                .texOffs(0, 145).addBox(-15.0F, -26.0F, -19.0F, 30.0F, 5.0F, 38.0F)
+                .texOffs(136, 145).addBox(-11.0F, -21.0F, -15.0F, 22.0F, 4.0F, 30.0F)
                 // The beams, the axle and its hangers, and a mudguard over each tyre.
-                .texOffs(0, 101).addBox(-9.0F, -17.0F, -16.0F, 2.0F, 2.0F, 32.0F)
-                .texOffs(0, 101).addBox(7.0F, -17.0F, -16.0F, 2.0F, 2.0F, 32.0F)
-                .texOffs(136, 92).addBox(-19.0F, -12.0F, -3.0F, 38.0F, 2.0F, 2.0F)
-                .texOffs(236, 47).addBox(-9.0F, -15.0F, -3.0F, 2.0F, 3.0F, 2.0F)
-                .texOffs(236, 47).addBox(7.0F, -15.0F, -3.0F, 2.0F, 3.0F, 2.0F)
-                .texOffs(156, 101).addBox(-26.0F, -24.0F, -13.0F, 8.0F, 1.0F, 22.0F)
-                .texOffs(156, 101).addBox(18.0F, -24.0F, -13.0F, 8.0F, 1.0F, 22.0F)
+                .texOffs(136, 179).addBox(-9.0F, -17.0F, -16.0F, 2.0F, 2.0F, 32.0F)
+                .texOffs(136, 179).addBox(7.0F, -17.0F, -16.0F, 2.0F, 2.0F, 32.0F)
+                .texOffs(0, 226).addBox(-19.0F, -12.0F, -3.0F, 38.0F, 2.0F, 2.0F)
+                .texOffs(248, 187).addBox(-9.0F, -15.0F, -3.0F, 2.0F, 3.0F, 2.0F)
+                .texOffs(248, 187).addBox(7.0F, -15.0F, -3.0F, 2.0F, 3.0F, 2.0F)
+                .texOffs(62, 188).addBox(-26.0F, -24.0F, -13.0F, 8.0F, 1.0F, 22.0F)
+                .texOffs(62, 188).addBox(18.0F, -24.0F, -13.0F, 8.0F, 1.0F, 22.0F)
+                // Ribs that stiffen the hopper, a rail round its top, a ladder at the back, and lamps.
+                .texOffs(244, 172).addBox(-18.5F, -39.0F, -9.0F, 0.5F, 13.0F, 2.0F)
+                .texOffs(244, 172).addBox(-18.5F, -39.0F, 6.0F, 0.5F, 13.0F, 2.0F)
+                .texOffs(244, 172).addBox(18.0F, -39.0F, -9.0F, 0.5F, 13.0F, 2.0F)
+                .texOffs(244, 172).addBox(18.0F, -39.0F, 6.0F, 0.5F, 13.0F, 2.0F)
+                .texOffs(0, 58).addBox(-18.5F, -41.0F, -22.5F, 2.0F, 1.0F, 45.0F)
+                .texOffs(0, 58).addBox(16.5F, -41.0F, -22.5F, 2.0F, 1.0F, 45.0F)
+                .texOffs(80, 228).addBox(-16.5F, -41.0F, 20.5F, 33.0F, 1.0F, 2.0F)
+                .texOffs(80, 228).addBox(-16.5F, -41.0F, -22.5F, 33.0F, 1.0F, 2.0F)
+                .texOffs(240, 172).addBox(6.0F, -40.0F, -23.5F, 1.0F, 17.0F, 1.0F)
+                .texOffs(240, 172).addBox(12.0F, -40.0F, -23.5F, 1.0F, 17.0F, 1.0F)
+                .texOffs(244, 200).addBox(7.0F, -37.0F, -23.5F, 5.0F, 1.0F, 1.0F)
+                .texOffs(244, 200).addBox(7.0F, -33.0F, -23.5F, 5.0F, 1.0F, 1.0F)
+                .texOffs(244, 200).addBox(7.0F, -29.0F, -23.5F, 5.0F, 1.0F, 1.0F)
+                .texOffs(244, 200).addBox(7.0F, -25.0F, -23.5F, 5.0F, 1.0F, 1.0F)
+                .texOffs(248, 192).addBox(-16.0F, -28.5F, -22.75F, 3.0F, 2.0F, 1.0F)
+                .texOffs(248, 192).addBox(13.5F, -28.5F, -22.75F, 3.0F, 2.0F, 1.0F)
                 // The tongue out to the coupler, which sits on the tow ball, 10 pixels up.
-                .texOffs(220, 43).addBox(-1.5F, -17.0F, 14.0F, 3.0F, 6.0F, 3.0F)
-                .texOffs(0, 145).addBox(-1.0F, -12.0F, 17.0F, 2.0F, 2.0F, 29.0F)
-                .texOffs(160, 43).addBox(-2.0F, -12.0F, 46.0F, 4.0F, 3.0F, 4.0F)
+                .texOffs(204, 192).addBox(-1.5F, -17.0F, 14.0F, 3.0F, 6.0F, 3.0F)
+                .texOffs(0, 188).addBox(-1.0F, -12.0F, 17.0F, 2.0F, 2.0F, 29.0F)
+                .texOffs(216, 200).addBox(-2.0F, -12.0F, 46.0F, 4.0F, 3.0F, 4.0F)
                 // The auger's tube up the front left corner, and the gearbox on top.
-                .texOffs(216, 101).addBox(-22.0F, -40.0F, 17.0F, 4.0F, 23.0F, 4.0F)
-                .texOffs(176, 43).addBox(-23.0F, -43.0F, 16.0F, 6.0F, 3.0F, 6.0F),
+                .texOffs(240, 145).addBox(-22.0F, -40.0F, 17.0F, 4.0F, 23.0F, 4.0F)
+                .texOffs(224, 190).addBox(-23.0F, -43.5F, 16.0F, 6.0F, 3.5F, 6.0F),
                 PartPose.ZERO);
         // The tyres turn on the axle, 2 pixels behind the middle.
-        root.addOrReplaceChild("left_wheel", wheel(), PartPose.offset(-22.0F, -11.0F, -2.0F));
-        root.addOrReplaceChild("right_wheel", wheel(), PartPose.offset(22.0F, -11.0F, -2.0F));
+        MachineWheels.at(182, 0).wheel(root, "left_wheel", 11.0F, 6.0F, 16, 1.5F, 4.0F, PartPose.offset(-22.0F, -11.0F, -2.0F));
+        MachineWheels.at(182, 0).wheel(root, "right_wheel", 11.0F, 6.0F, 16, 1.5F, 4.0F, PartPose.offset(22.0F, -11.0F, -2.0F));
         // The auger's arm, 40 pixels long, turning on the gearbox; the spout hangs from its end.
         PartDefinition arm = root.addOrReplaceChild("auger_arm", CubeListBuilder.create()
-                .texOffs(68, 101).addBox(-2.0F, -2.0F, 0.0F, 4.0F, 4.0F, 40.0F),
+                .texOffs(94, 58).addBox(-2.0F, -2.0F, 0.0F, 4.0F, 4.0F, 40.0F),
                 PartPose.offset(-20.0F, -41.0F, 19.0F));
         arm.addOrReplaceChild("spout", CubeListBuilder.create()
-                .texOffs(200, 43).addBox(-2.5F, -2.0F, -2.5F, 5.0F, 7.0F, 5.0F),
+                .texOffs(204, 179).addBox(-2.5F, -2.5F, -2.5F, 5.0F, 7.5F, 5.0F),
                 PartPose.offset(0.0F, 0.0F, 39.5F));
         // The jack it stands on when it's parked, under the tongue.
         root.addOrReplaceChild("jack", CubeListBuilder.create()
-                .texOffs(232, 43).addBox(-0.5F, -11.0F, 40.0F, 1.0F, 11.0F, 1.0F)
-                .texOffs(236, 43).addBox(-1.5F, -1.0F, 39.0F, 3.0F, 1.0F, 3.0F),
+                .texOffs(249, 172).addBox(-0.5F, -11.0F, 40.0F, 1.0F, 11.0F, 1.0F)
+                .texOffs(232, 200).addBox(-1.5F, -1.0F, 39.0F, 3.0F, 1.0F, 3.0F),
                 PartPose.ZERO);
         return LayerDefinition.create(mesh, 256, 256);
-    }
-
-    /**
-     * A tyre 22 pixels across and 6 wide, rounded off: a tall box, a long box and a square one laid over each other. Their sides
-     * show the same pixels of the same picture where they overlap, so they don't flicker.
-     */
-    private static CubeListBuilder wheel() {
-        return CubeListBuilder.create()
-                .texOffs(62, 145).addBox(-3.0F, -11.0F, -6.0F, 6.0F, 22.0F, 12.0F)
-                .texOffs(98, 145).addBox(-3.0F, -6.0F, -11.0F, 6.0F, 12.0F, 22.0F)
-                .texOffs(154, 145).addBox(-3.0F, -9.0F, -9.0F, 6.0F, 18.0F, 18.0F);
     }
 
     /**

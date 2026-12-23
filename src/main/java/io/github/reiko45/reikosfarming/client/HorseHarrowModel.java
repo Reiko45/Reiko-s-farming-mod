@@ -26,14 +26,14 @@ import net.minecraft.util.Mth;
 public class HorseHarrowModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("horse_harrow"), "main");
     public static final int TEXTURE_WIDTH = 128;
-    public static final int TEXTURE_HEIGHT = 64;
+    public static final int TEXTURE_HEIGHT = 32;
     /** Where the traces hook onto the ends of the whippletree: how far ahead of its middle, out to either side and up, in pixels. */
     public static final float WHIPPLETREE_FORWARD = 26.5F;
     public static final float WHIPPLETREE_SIDE = 7.5F;
     public static final float WHIPPLETREE_HEIGHT = 5.0F;
     /** Where on the texture the traces' leather is: an 8 by 4 patch. */
-    public static final int STRAP_U = 112;
-    public static final int STRAP_V = 56;
+    public static final int STRAP_U = 108;
+    public static final int STRAP_V = 0;
     /** How high the middle of the tine bars is off the ground, in pixels, with the tines standing in the soil. */
     public static final float BAR_HEIGHT = 4.0F;
     /** How far the tines lie back when the lever's pulled back, in radians. */
@@ -67,33 +67,33 @@ public class HorseHarrowModel {
             float middle = SECTIONS[section];
             for (int bar = 0; bar < BARS.length; bar++) {
                 // A tine bar, and its six tines, staggered from bar to bar so no tine follows another down the same line.
-                CubeListBuilder cubes = CubeListBuilder.create().texOffs(0, 0).addBox(-11.0F, -0.75F, -0.75F, 22.0F, 1.5F, 1.5F);
+                CubeListBuilder cubes = CubeListBuilder.create().texOffs(0, 22).addBox(-11.0F, -0.75F, -0.75F, 22.0F, 1.5F, 1.5F);
                 float stagger = (bar % 2 == 0 ? -0.9F : 0.9F) * (section == 0 ? 1.0F : -1.0F);
                 for (int tine = 0; tine < 6; tine++) {
                     float x = -9.25F + tine * 3.7F + stagger;
-                    cubes.texOffs(0, 8).addBox(x - 0.4F, 0.75F, -0.4F, 0.8F, BAR_HEIGHT - 0.25F, 0.8F);
+                    cubes.texOffs(104, 0).addBox(x - 0.4F, 0.75F, -0.4F, 0.8F, BAR_HEIGHT - 0.25F, 0.8F);
                 }
                 root.addOrReplaceChild("bar_" + section + "_" + bar, cubes, PartPose.offset(middle, -BAR_HEIGHT, BARS[bar]));
             }
             // Three flat iron straps over the bars, holding them together, and the lever's quadrant at the middle one.
             CubeListBuilder frame = CubeListBuilder.create();
             for (float strap = -9.0F; strap <= 9.0F; strap += 9.0F) {
-                frame.texOffs(0, 16).addBox(middle + strap - 0.75F, -BAR_HEIGHT - 1.25F, -9.0F, 1.5F, 0.5F, 18.0F);
+                frame.texOffs(0, 0).addBox(middle + strap - 0.75F, -BAR_HEIGHT - 1.25F, -9.0F, 1.5F, 0.5F, 18.0F);
             }
-            frame.texOffs(48, 8).addBox(middle - 0.25F, -BAR_HEIGHT - 4.25F, -2.5F, 0.5F, 3.0F, 5.0F);
+            frame.texOffs(93, 0).addBox(middle - 0.25F, -BAR_HEIGHT - 4.25F, -2.5F, 0.5F, 3.0F, 5.0F);
             // The short chains from the front corners of the section to the draw bar.
-            frame.texOffs(64, 0).addBox(middle - 10.4F, -DRAW_BAR_HEIGHT - 0.4F, 7.5F, 0.8F, 0.8F, DRAW_BAR_FORWARD - 7.5F);
-            frame.texOffs(64, 0).addBox(middle + 9.6F, -DRAW_BAR_HEIGHT - 0.4F, 7.5F, 0.8F, 0.8F, DRAW_BAR_FORWARD - 7.5F);
+            frame.texOffs(66, 0).addBox(middle - 10.4F, -DRAW_BAR_HEIGHT - 0.4F, 7.5F, 0.8F, 0.8F, DRAW_BAR_FORWARD - 7.5F);
+            frame.texOffs(66, 0).addBox(middle + 9.6F, -DRAW_BAR_HEIGHT - 0.4F, 7.5F, 0.8F, 0.8F, DRAW_BAR_FORWARD - 7.5F);
             root.addOrReplaceChild("frame_" + section, frame, PartPose.ZERO);
             // The lever, pivoting on its quadrant: forward stands the tines up, back lays them down.
             root.addOrReplaceChild("lever_" + section, CubeListBuilder.create()
-                            .texOffs(48, 18).addBox(-0.5F, -9.0F, -0.5F, 1.0F, 9.0F, 1.0F)
-                            .texOffs(56, 18).addBox(-0.75F, -10.5F, -0.75F, 1.5F, 1.5F, 1.5F),
+                            .texOffs(89, 0).addBox(-0.5F, -9.0F, -0.5F, 1.0F, 9.0F, 1.0F)
+                            .texOffs(116, 0).addBox(-0.75F, -10.5F, -0.75F, 1.5F, 1.5F, 1.5F),
                     PartPose.offset(middle, -BAR_HEIGHT - 1.25F, 0.0F));
         }
         // The draw bar across the front, the two chains from it to the whippletree, and the whippletree.
         root.addOrReplaceChild("draw_bar", CubeListBuilder.create()
-                        .texOffs(0, 40).addBox(-23.0F, -0.75F, -0.75F, 46.0F, 1.5F, 1.5F),
+                        .texOffs(0, 19).addBox(-23.0F, -0.75F, -0.75F, 46.0F, 1.5F, 1.5F),
                 PartPose.offset(0.0F, -DRAW_BAR_HEIGHT, DRAW_BAR_FORWARD));
         float run = WHIPPLETREE_FORWARD - 1.0F - DRAW_BAR_FORWARD;
         float across = 10.0F;
@@ -101,12 +101,12 @@ public class HorseHarrowModel {
         float angle = (float) Math.atan2(across, run);
         float rise = (WHIPPLETREE_HEIGHT - DRAW_BAR_HEIGHT);
         float pitch = (float) Math.atan2(rise, length);
-        CubeListBuilder chain = CubeListBuilder.create().texOffs(64, 12).addBox(-0.4F, -0.4F, 0.0F, 0.8F, 0.8F, length);
+        CubeListBuilder chain = CubeListBuilder.create().texOffs(39, 0).addBox(-0.4F, -0.4F, 0.0F, 0.8F, 0.8F, length);
         root.addOrReplaceChild("right_chain", chain, PartPose.offsetAndRotation(across, -DRAW_BAR_HEIGHT, DRAW_BAR_FORWARD, pitch, -angle, 0.0F));
         root.addOrReplaceChild("left_chain", chain, PartPose.offsetAndRotation(-across, -DRAW_BAR_HEIGHT, DRAW_BAR_FORWARD, pitch, angle, 0.0F));
         root.addOrReplaceChild("whippletree", CubeListBuilder.create()
-                        .texOffs(0, 48).addBox(-8.0F, -0.75F, -0.75F, 16.0F, 1.5F, 1.5F)
-                        .texOffs(40, 48).addBox(-0.75F, -0.75F, -1.75F, 1.5F, 1.5F, 1.0F),
+                        .texOffs(47, 22).addBox(-8.0F, -0.75F, -0.75F, 16.0F, 1.5F, 1.5F)
+                        .texOffs(122, 0).addBox(-0.75F, -0.75F, -1.75F, 1.5F, 1.5F, 1.0F),
                 PartPose.offset(0.0F, -WHIPPLETREE_HEIGHT, WHIPPLETREE_FORWARD));
         return LayerDefinition.create(mesh, TEXTURE_WIDTH, TEXTURE_HEIGHT);
     }

@@ -55,56 +55,50 @@ public class FarmWagonModel {
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("bed", CubeListBuilder.create()
                         // The floor, the sides, the front board and the tailgate.
-                        .texOffs(0, 0).addBox(-12.0F, -18.0F, -18.0F, 24.0F, 2.0F, 36.0F)
-                        .texOffs(0, 38).addBox(11.0F, -26.0F, -18.0F, 1.0F, 8.0F, 36.0F)
-                        .texOffs(0, 38).addBox(-12.0F, -26.0F, -18.0F, 1.0F, 8.0F, 36.0F)
-                        .texOffs(128, 0).addBox(-11.0F, -28.0F, 17.0F, 22.0F, 10.0F, 1.0F)
-                        .texOffs(128, 10).addBox(-11.0F, -26.0F, -18.0F, 22.0F, 8.0F, 1.0F)
+                        .texOffs(0, 44).addBox(-12.0F, -18.0F, -18.0F, 24.0F, 2.0F, 36.0F)
+                        .texOffs(0, 0).addBox(11.0F, -26.0F, -18.0F, 1.0F, 8.0F, 36.0F)
+                        .texOffs(0, 0).addBox(-12.0F, -26.0F, -18.0F, 1.0F, 8.0F, 36.0F)
+                        .texOffs(71, 146).addBox(-11.0F, -28.0F, 17.0F, 22.0F, 10.0F, 1.0F)
+                        .texOffs(24, 156).addBox(-11.0F, -26.0F, -18.0F, 22.0F, 8.0F, 1.0F)
                         // The two sills under the floor, the rear axle, and the bolster over the turntable.
                         .texOffs(0, 82).addBox(-8.0F, -16.0F, -18.0F, 2.0F, 2.0F, 36.0F)
                         .texOffs(0, 82).addBox(6.0F, -16.0F, -18.0F, 2.0F, 2.0F, 36.0F)
-                        .texOffs(128, 20).addBox(-15.0F, -10.0F, -12.0F, 30.0F, 2.0F, 2.0F)
-                        .texOffs(128, 28).addBox(-6.0F, -16.0F, 8.0F, 12.0F, 2.0F, 6.0F),
+                        .texOffs(67, 165).addBox(-12.5F, -10.0F, -12.0F, 25.0F, 2.0F, 2.0F)
+                        .texOffs(70, 157).addBox(-6.0F, -16.0F, 8.0F, 12.0F, 2.0F, 6.0F)
+                        // Iron straps up the sides and round the corners, blocks over the rear axle, and a step at the front.
+                        .texOffs(120, 13).addBox(12.0F, -26.5F, -8.0F, 0.5F, 10.5F, 1.5F)
+                        .texOffs(120, 13).addBox(12.0F, -26.5F, 6.0F, 0.5F, 10.5F, 1.5F)
+                        .texOffs(120, 13).addBox(-12.5F, -26.5F, -8.0F, 0.5F, 10.5F, 1.5F)
+                        .texOffs(120, 13).addBox(-12.5F, -26.5F, 6.0F, 0.5F, 10.5F, 1.5F)
+                        .texOffs(120, 0).addBox(10.5F, -26.5F, 16.5F, 2.0F, 10.25F, 2.0F)
+                        .texOffs(120, 0).addBox(-12.5F, -26.5F, 16.5F, 2.0F, 10.25F, 2.0F)
+                        .texOffs(120, 0).addBox(10.5F, -26.5F, -18.5F, 2.0F, 10.25F, 2.0F)
+                        .texOffs(120, 0).addBox(-12.5F, -26.5F, -18.5F, 2.0F, 10.25F, 2.0F)
+                        .texOffs(117, 82).addBox(6.5F, -14.0F, -12.5F, 1.5F, 4.0F, 3.0F)
+                        .texOffs(117, 82).addBox(-8.0F, -14.0F, -12.5F, 1.5F, 4.0F, 3.0F)
+                        .texOffs(24, 165).addBox(-9.0F, -19.5F, 18.0F, 18.0F, 1.0F, 3.5F)
+                        .texOffs(117, 89).addBox(12.5F, -23.5F, 9.0F, 2.0F, 3.0F, 2.0F),
                 PartPose.ZERO);
         // The rear wheels turn on the rear axle, 11 pixels behind the middle, outside the bed.
-        root.addOrReplaceChild("left_rear_wheel", rearWheel(), PartPose.offset(14.0F, -9.0F, -11.0F));
-        root.addOrReplaceChild("right_rear_wheel", rearWheel(), PartPose.offset(-14.0F, -9.0F, -11.0F));
+        MachineWheels.at(76, 82).wheel(root, "left_rear_wheel", 9.0F, 2.0F, 16, 0.5F, 3.0F, PartPose.offset(14.0F, -9.0F, -11.0F));
+        MachineWheels.at(76, 82).wheel(root, "right_rear_wheel", 9.0F, 2.0F, 16, 0.5F, 3.0F, PartPose.offset(-14.0F, -9.0F, -11.0F));
         // The front axle turns about the turntable, 11 pixels ahead of the middle, with its wheels and the shafts.
         PartDefinition front = root.addOrReplaceChild("front", CubeListBuilder.create()
-                        .texOffs(128, 24).addBox(-12.0F, -8.0F, -1.0F, 24.0F, 2.0F, 2.0F)
-                        .texOffs(168, 28).addBox(-4.0F, -14.0F, -2.0F, 8.0F, 6.0F, 4.0F)
+                        .texOffs(67, 169).addBox(-9.5F, -8.0F, -1.0F, 19.0F, 2.0F, 2.0F)
+                        .texOffs(0, 156).addBox(-4.0F, -14.0F, -2.0F, 8.0F, 6.0F, 4.0F)
                         // The crossbar that holds the shafts apart.
-                        .texOffs(128, 20).addBox(-7.5F, -10.75F, 5.0F, 15.0F, 1.5F, 1.5F),
+                        .texOffs(0, 170).addBox(-7.5F, -10.75F, 5.0F, 15.0F, 1.5F, 1.5F),
                 PartPose.offset(0.0F, 0.0F, (float) (FarmWagonEntity.KINGPIN_FORWARD * 16.0)));
-        front.addOrReplaceChild("left_front_wheel", frontWheel(), PartPose.offset(11.0F, -7.0F, 0.0F));
-        front.addOrReplaceChild("right_front_wheel", frontWheel(), PartPose.offset(-11.0F, -7.0F, 0.0F));
+        MachineWheels.at(76, 118).wheel(front, "left_front_wheel", 7.0F, 2.0F, 12, 0.5F, 3.0F, PartPose.offset(11.0F, -7.0F, 0.0F));
+        MachineWheels.at(76, 118).wheel(front, "right_front_wheel", 7.0F, 2.0F, 12, 0.5F, 3.0F, PartPose.offset(-11.0F, -7.0F, 0.0F));
         front.addOrReplaceChild("left_shaft", shaft(), PartPose.offset(7.5F, -10.0F, 0.0F));
         front.addOrReplaceChild("right_shaft", shaft(), PartPose.offset(-7.5F, -10.0F, 0.0F));
-        return LayerDefinition.create(mesh, 256, 128);
+        return LayerDefinition.create(mesh, 128, 256);
     }
 
     /** A shaft, from the front axle out past the animal's hindquarters. */
     private static CubeListBuilder shaft() {
-        return CubeListBuilder.create().texOffs(0, 82).addBox(-0.75F, -0.75F, 0.0F, 1.5F, 1.5F, 34.0F);
-    }
-
-    /**
-     * A rear wheel 18 pixels across, rounded off: a tall box, a long box and a square one laid over each other, whose
-     * sides show the same pixels of the same picture where they overlap, so they don't flicker.
-     */
-    private static CubeListBuilder rearWheel() {
-        return CubeListBuilder.create()
-                .texOffs(176, 0).addBox(-1.0F, -9.0F, -4.0F, 2.0F, 18.0F, 8.0F)
-                .texOffs(196, 0).addBox(-1.0F, -4.0F, -9.0F, 2.0F, 8.0F, 18.0F)
-                .texOffs(128, 40).addBox(-1.0F, -7.0F, -7.0F, 2.0F, 14.0F, 14.0F);
-    }
-
-    /** A front wheel 14 pixels across, made the same way. */
-    private static CubeListBuilder frontWheel() {
-        return CubeListBuilder.create()
-                .texOffs(160, 40).addBox(-1.0F, -7.0F, -3.0F, 2.0F, 14.0F, 6.0F)
-                .texOffs(176, 40).addBox(-1.0F, -3.0F, -7.0F, 2.0F, 6.0F, 14.0F)
-                .texOffs(208, 40).addBox(-1.0F, -6.0F, -6.0F, 2.0F, 12.0F, 12.0F);
+        return CubeListBuilder.create().texOffs(0, 120).addBox(-0.75F, -0.75F, 0.0F, 1.5F, 1.5F, 34.0F);
     }
 
     /**

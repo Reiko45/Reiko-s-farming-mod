@@ -33,22 +33,25 @@ public class WorkLightsModel {
         PartDefinition root = mesh.getRoot();
         CubeListBuilder body = CubeListBuilder.create()
                 // The bar along the roof's back edge.
-                .texOffs(0, 0).addBox(-10.0F, -1.5F, -1.0F, 20.0F, 1.5F, 2.0F);
+                .texOffs(20, 0).addBox(-10.0F, -1.5F, -1.0F, 20.0F, 1.5F, 2.0F);
         CubeListBuilder lenses = CubeListBuilder.create();
         for (float x : new float[] {-9.25F, -4.25F, 0.75F, 5.75F}) {
             // A lamp on the bar, its lens facing back.
-            body.texOffs(0, 4).addBox(x, -4.5F, -1.0F, 3.5F, 3.0F, 2.0F);
-            lenses.texOffs(12, 4).addBox(x + 0.5F, -4.0F, -1.25F, 2.5F, 2.0F, 0.25F);
+            body.texOffs(9, 0).addBox(x, -4.5F, -1.0F, 3.5F, 3.0F, 2.0F);
+            // Its fins behind, and the bracket it tips on.
+            body.texOffs(35, 4).addBox(x + 0.5F, -4.0F, 1.0F, 2.5F, 2.0F, 0.5F);
+            body.texOffs(25, 4).addBox(x - 0.25F, -3.25F, -0.25F, 4.0F, 2.0F, 0.75F);
+            lenses.texOffs(41, 4).addBox(x + 0.5F, -4.0F, -1.25F, 2.5F, 2.0F, 0.25F);
         }
         for (int side : new int[] {-1, 1}) {
             // A lamp on each side of the roof, a little ahead of the seat, its lens facing out.
             float inner = side > 0 ? 13.0F : -14.5F;
-            body.texOffs(20, 4).addBox(inner, -1.0F, 16.0F, 1.5F, 2.5F, 3.0F);
-            lenses.texOffs(30, 4).addBox(side > 0 ? 14.5F : -14.75F, -0.5F, 16.5F, 0.25F, 1.5F, 2.0F);
+            body.texOffs(0, 0).addBox(inner, -1.0F, 16.0F, 1.5F, 2.5F, 3.0F);
+            lenses.texOffs(20, 4).addBox(side > 0 ? 14.5F : -14.75F, -0.5F, 16.5F, 0.25F, 1.5F, 2.0F);
         }
         root.addOrReplaceChild("body", body, PartPose.ZERO);
         root.addOrReplaceChild("lenses", lenses, PartPose.ZERO);
-        return LayerDefinition.create(mesh, 64, 32);
+        return LayerDefinition.create(mesh, 64, 16);
     }
 
     public void renderBody(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay) {

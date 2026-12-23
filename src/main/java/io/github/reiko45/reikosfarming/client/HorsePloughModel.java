@@ -32,8 +32,8 @@ public class HorsePloughModel {
     /** How far left of the share the bottom edge of the landside is, in pixels: it lies on that edge, tipped up. */
     public static final float LANDSIDE_EDGE = 1.5F;
     /** Where on the texture the traces' leather is: an 8 by 4 patch. */
-    public static final int STRAP_U = 112;
-    public static final int STRAP_V = 48;
+    public static final int STRAP_U = 107;
+    public static final int STRAP_V = 37;
 
     private final ModelPart root;
     private final ModelPart wheel;
@@ -50,43 +50,39 @@ public class HorsePloughModel {
                         // The beam, from between the handles out to the clevis at the nose.
                         .texOffs(0, 0).addBox(-1.0F, -11.75F, -14.0F, 2.0F, 2.5F, 32.0F)
                         // The standard (the frog's post) down from the beam to the share.
-                        .texOffs(70, 0).addBox(-1.0F, -9.25F, -5.0F, 2.0F, 7.5F, 4.0F)
+                        .texOffs(0, 35).addBox(-1.0F, -9.25F, -5.0F, 2.0F, 7.5F, 4.0F)
                         // The landside, the flat iron bar that runs along the furrow wall on the left, and the share: a flat
                         // blade, wide at the back under the mouldboard and pointed at the front-left.
-                        .texOffs(70, 12).addBox(-1.5F, -2.5F, -9.0F, 1.0F, 2.5F, 11.0F)
-                        .texOffs(96, 0).addBox(-1.5F, -1.0F, -1.0F, 6.0F, 1.0F, 4.0F)
-                        .texOffs(96, 6).addBox(-1.5F, -1.0F, 3.0F, 3.0F, 1.0F, 3.5F)
+                        .texOffs(68, 24).addBox(-1.5F, -2.5F, -9.0F, 1.0F, 2.5F, 11.0F)
+                        .texOffs(24, 35).addBox(-1.5F, -1.0F, -1.0F, 6.0F, 1.0F, 4.0F)
+                        .texOffs(44, 35).addBox(-1.5F, -1.0F, 3.0F, 3.0F, 1.0F, 3.5F)
                         // The rung between the handles, the gauge wheel's bracket and the clevis at the nose.
-                        .texOffs(48, 36).addBox(-3.75F, -13.9F, -17.9F, 7.5F, 1.0F, 1.0F)
-                        .texOffs(66, 36).addBox(1.0F, -9.5F, 13.5F, 1.0F, 6.0F, 1.0F)
-                        .texOffs(66, 44).addBox(-0.75F, -11.25F, 18.0F, 1.5F, 1.5F, 2.5F),
+                        .texOffs(24, 40).addBox(-3.75F, -13.9F, -17.9F, 7.5F, 1.0F, 1.0F)
+                        .texOffs(121, 11).addBox(1.0F, -9.5F, 13.5F, 1.0F, 6.0F, 1.0F)
+                        .texOffs(57, 35).addBox(-0.75F, -11.25F, 18.0F, 1.5F, 1.5F, 2.5F),
                 PartPose.ZERO);
         // The mouldboard, two plates of polished steel rising from the back of the share and sweeping back and out to the right,
         // the second twisted further over, so the furrow slice rides up it and is laid over upside down.
         root.addOrReplaceChild("mouldboard", CubeListBuilder.create()
-                        .texOffs(96, 12).addBox(0.0F, -6.5F, -6.0F, 0.75F, 6.5F, 6.0F),
+                        .texOffs(107, 24).addBox(0.0F, -6.5F, -6.0F, 0.75F, 6.5F, 6.0F),
                 PartPose.offsetAndRotation(0.5F, 0.0F, 2.5F, 0.0F, -0.45F, 0.3F));
         root.addOrReplaceChild("mouldboard_wing", CubeListBuilder.create()
-                        .texOffs(110, 12).addBox(0.0F, -7.0F, -5.0F, 0.75F, 7.0F, 5.0F),
+                        .texOffs(12, 35).addBox(0.0F, -7.0F, -5.0F, 0.75F, 7.0F, 5.0F),
                 PartPose.offsetAndRotation(3.0F, 0.0F, -2.4F, 0.0F, -0.95F, 0.55F));
         // The coulter, a knife hanging from the beam, raked back so its edge meets the ground just ahead of the share.
         root.addOrReplaceChild("coulter", CubeListBuilder.create()
-                        .texOffs(116, 0).addBox(-0.5F, 0.0F, -1.0F, 1.0F, 8.5F, 2.0F),
+                        .texOffs(121, 0).addBox(-0.5F, 0.0F, -1.0F, 1.0F, 8.5F, 2.0F),
                 PartPose.offsetAndRotation(0.0F, -9.25F, 9.5F, -0.3F, 0.0F, 0.0F));
         // The handles, from either side of the frog back and up past the end of the beam, spreading apart to the grips.
-        CubeListBuilder handle = CubeListBuilder.create().texOffs(0, 36).addBox(-0.75F, -0.75F, -22.0F, 1.5F, 1.5F, 22.0F);
+        CubeListBuilder handle = CubeListBuilder.create().texOffs(68, 0).addBox(-0.75F, -0.75F, -22.0F, 1.5F, 1.5F, 22.0F);
         root.addOrReplaceChild("left_handle", handle, PartPose.offsetAndRotation(-1.25F, -2.0F, -4.0F, -0.7F, 0.18F, 0.0F));
         root.addOrReplaceChild("right_handle", handle, PartPose.offsetAndRotation(1.25F, -2.0F, -4.0F, -0.7F, -0.18F, 0.0F));
-        // The gauge wheel, seven pixels across, on the right of the beam's front: rounded off like the wagon's wheels.
-        root.addOrReplaceChild("wheel", CubeListBuilder.create()
-                        .texOffs(72, 36).addBox(-0.5F, -3.5F, -1.5F, 1.0F, 7.0F, 3.0F)
-                        .texOffs(80, 36).addBox(-0.5F, -1.5F, -3.5F, 1.0F, 3.0F, 7.0F)
-                        .texOffs(96, 36).addBox(-0.5F, -2.75F, -2.75F, 1.0F, 5.5F, 5.5F),
-                PartPose.offset(2.5F, -3.5F, 14.0F));
+        // The gauge wheel, seven pixels across, on the right of the beam's front.
+        MachineWheels.at(92, 24).wheel(root, "wheel", 3.5F, 1.0F, 10, 0.5F, 1.0F, PartPose.offset(2.5F, -3.5F, 14.0F));
         // The whippletree, hung across the front on a link from the clevis; the traces hook onto its ends.
         root.addOrReplaceChild("whippletree", CubeListBuilder.create()
-                        .texOffs(0, 60).addBox(-8.0F, -0.75F, -0.75F, 16.0F, 1.5F, 1.5F)
-                        .texOffs(36, 60).addBox(-0.5F, -0.5F, -2.5F, 1.0F, 1.0F, 2.5F),
+                        .texOffs(65, 38).addBox(-8.0F, -0.75F, -0.75F, 16.0F, 1.5F, 1.5F)
+                        .texOffs(121, 18).addBox(-0.5F, -0.5F, -2.5F, 1.0F, 1.0F, 2.5F),
                 PartPose.offset(0.0F, -WHIPPLETREE_HEIGHT, WHIPPLETREE_FORWARD));
         return LayerDefinition.create(mesh, TEXTURE_WIDTH, TEXTURE_HEIGHT);
     }

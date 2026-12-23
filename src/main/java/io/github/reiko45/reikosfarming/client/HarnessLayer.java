@@ -46,21 +46,25 @@ public class HarnessLayer<T extends AbstractHorse, M extends HorseModel<T>> exte
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("neck", CubeListBuilder.create()
-                .texOffs(0, 0).addBox(-3.0F, -3.5F, -3.0F, 6.0F, 4.0F, 9.0F)  // the collar round the neck, just clear of the shoulders
-                .texOffs(30, 0).addBox(-3.5F, -5.5F, -1.5F, 1.0F, 7.0F, 2.0F)  // the brass hames up its sides
-                .texOffs(30, 0).addBox(2.5F, -5.5F, -1.5F, 1.0F, 7.0F, 2.0F),
+                .texOffs(0, 44).addBox(-3.0F, -3.5F, -3.0F, 6.0F, 4.0F, 9.0F)  // the collar round the neck, just clear of the shoulders
+                .texOffs(50, 0).addBox(-3.5F, -5.5F, -1.5F, 1.0F, 7.0F, 2.0F)  // the brass hames up its sides
+                .texOffs(50, 0).addBox(2.5F, -5.5F, -1.5F, 1.0F, 7.0F, 2.0F),
                 PartPose.offsetAndRotation(0.0F, 4.0F, -12.0F, (float) (Math.PI / 6), 0.0F, 0.0F));
         root.addOrReplaceChild("body", CubeListBuilder.create()
-                .texOffs(0, 13).addBox(-5.5F, -8.75F, -12.0F, 11.0F, 1.0F, 5.0F)  // the back pad
-                .texOffs(36, 0).addBox(5.0F, -8.0F, -11.0F, 1.0F, 10.0F, 2.0F)  // the belly band, up each side
-                .texOffs(36, 0).addBox(-6.0F, -8.0F, -11.0F, 1.0F, 10.0F, 2.0F)
-                .texOffs(32, 13).addBox(-6.0F, 2.0F, -11.0F, 12.0F, 1.0F, 2.0F)  // and under the belly
-                .texOffs(0, 19).addBox(5.0F, -4.0F, -17.5F, 1.0F, 1.0F, 21.0F)  // the traces down the flanks
-                .texOffs(0, 19).addBox(-6.0F, -4.0F, -17.5F, 1.0F, 1.0F, 21.0F)
-                .texOffs(44, 19).addBox(5.0F, -5.0F, -1.0F, 1.0F, 1.0F, 7.0F)  // the breeching, round the hindquarters
-                .texOffs(44, 19).addBox(-6.0F, -5.0F, -1.0F, 1.0F, 1.0F, 7.0F)
-                .texOffs(0, 41).addBox(-6.0F, -5.0F, 5.0F, 12.0F, 1.0F, 1.0F)
-                .texOffs(0, 43).addBox(-5.5F, -8.6F, 0.0F, 11.0F, 1.0F, 1.0F),  // the hip strap holding it up
+                .texOffs(30, 44).addBox(-5.5F, -8.75F, -12.0F, 11.0F, 1.0F, 5.0F)  // the back pad
+                .texOffs(44, 0).addBox(5.0F, -8.0F, -11.0F, 1.0F, 10.0F, 2.0F)  // the belly band, up each side
+                .texOffs(44, 0).addBox(-6.0F, -8.0F, -11.0F, 1.0F, 10.0F, 2.0F)
+                .texOffs(34, 50).addBox(-6.0F, 2.0F, -11.0F, 12.0F, 1.0F, 2.0F)  // and under the belly
+                .texOffs(0, 0).addBox(5.1F, -4.0F, -17.5F, 1.0F, 1.0F, 21.0F)  // the traces down the flanks
+                .texOffs(0, 22).addBox(-6.1F, -4.0F, -17.5F, 1.0F, 1.0F, 21.0F)
+                .texOffs(50, 9).addBox(5.0F, -5.0F, -1.0F, 1.0F, 1.0F, 6.0F)  // the breeching, round the hindquarters
+                .texOffs(44, 16).addBox(-6.0F, -5.0F, -1.0F, 1.0F, 1.0F, 6.0F)
+                .texOffs(38, 53).addBox(-6.0F, -5.0F, 5.0F, 12.0F, 1.0F, 1.0F)
+                .texOffs(38, 55).addBox(-5.5F, -8.6F, 0.0F, 11.0F, 1.0F, 1.0F)  // the hip strap holding it up
+                .texOffs(30, 50).addBox(5.0F, -8.0F, 0.0F, 1.0F, 3.0F, 1.0F)  // and its ends down the sides
+                .texOffs(30, 50).addBox(-6.0F, -8.0F, 0.0F, 1.0F, 3.0F, 1.0F)
+                .texOffs(34, 53).addBox(-2.5F, -9.75F, -10.0F, 1.0F, 1.5F, 1.0F)  // the brass rings on the pad that the reins run through
+                .texOffs(34, 53).addBox(1.5F, -9.75F, -10.0F, 1.0F, 1.5F, 1.0F),
                 PartPose.offset(0.0F, 11.0F, 5.0F));
         return LayerDefinition.create(mesh, 64, 64);
     }

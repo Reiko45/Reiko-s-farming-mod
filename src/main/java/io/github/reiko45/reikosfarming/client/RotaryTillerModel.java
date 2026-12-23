@@ -54,19 +54,29 @@ public class RotaryTillerModel extends AttachmentModel {
         // subtract (0, HITCH_Y, HITCH_Z) from a position on the tiller.
         PartDefinition frame = root.addOrReplaceChild("frame", CubeListBuilder.create()
                 // The coupler on the ball.
-                .texOffs(212, 15).addBox(-2.0F, -2.0F, -2.0F, 4.0F, 3.0F, 4.0F)
+                .texOffs(240, 37).addBox(-2.0F, -2.0F, -2.0F, 4.0F, 3.0F, 4.0F)
                 // The hood: its top, the front plate over the rotor, and the back plate the soil's thrown against.
-                .texOffs(0, 0).addBox(-HALF, HOOD_Y - 1.0F, -26.0F, 2.0F * HALF, 1.0F, 12.0F)
-                .texOffs(0, 13).addBox(-HALF, HOOD_Y, -15.0F, 2.0F * HALF, 5.0F, 1.0F)
-                .texOffs(0, 19).addBox(-HALF, HOOD_Y, -27.0F, 2.0F * HALF, 6.0F, 1.0F)
+                .texOffs(66, 16).addBox(-HALF, HOOD_Y - 1.0F, -26.0F, 2.0F * HALF, 1.0F, 12.0F)
+                .texOffs(0, 58).addBox(-HALF, HOOD_Y, -15.0F, 2.0F * HALF, 5.0F, 1.0F)
+                .texOffs(0, 51).addBox(-HALF, HOOD_Y, -27.0F, 2.0F * HALF, 6.0F, 1.0F)
                 // The headstock's crossbar along the front of the hood, that the lower links hold.
-                .texOffs(0, 52).addBox(-14.0F, -3.0F, -14.0F, 28.0F, 2.0F, 2.0F)
+                .texOffs(162, 54).addBox(-14.0F, -3.0F, -14.0F, 28.0F, 2.0F, 2.0F)
                 // The gearbox on top, and the compost hopper behind it: front and back walls, and the sides.
-                .texOffs(184, 25).addBox(-4.0F, HOOD_Y - 7.0F, -18.0F, 8.0F, 6.0F, 6.0F)
-                .texOffs(0, 40).addBox(-14.0F, HOOD_Y - 9.0F, -20.0F, 28.0F, 8.0F, 1.0F)
-                .texOffs(0, 40).addBox(-14.0F, HOOD_Y - 9.0F, -25.0F, 28.0F, 8.0F, 1.0F)
-                .texOffs(58, 40).addBox(-14.0F, HOOD_Y - 9.0F, -24.0F, 1.0F, 8.0F, 4.0F)
-                .texOffs(58, 40).addBox(13.0F, HOOD_Y - 9.0F, -24.0F, 1.0F, 8.0F, 4.0F),
+                .texOffs(84, 29).addBox(-4.0F, HOOD_Y - 7.0F, -18.0F, 8.0F, 6.0F, 6.0F)
+                .texOffs(182, 29).addBox(-14.0F, HOOD_Y - 9.0F, -20.0F, 28.0F, 8.0F, 1.0F)
+                .texOffs(182, 29).addBox(-14.0F, HOOD_Y - 9.0F, -25.0F, 28.0F, 8.0F, 1.0F)
+                .texOffs(112, 29).addBox(-14.0F, HOOD_Y - 9.0F, -24.0F, 1.0F, 8.0F, 4.0F)
+                .texOffs(112, 29).addBox(13.0F, HOOD_Y - 9.0F, -24.0F, 1.0F, 8.0F, 4.0F)
+                // The rims along the hopper's walls, ribs along the hood either side of it, the top link's mast, and lamps.
+                .texOffs(162, 62).addBox(-14.5F, HOOD_Y - 9.5F, -19.75F, 29.0F, 1.0F, 1.25F)
+                .texOffs(162, 62).addBox(-14.5F, HOOD_Y - 9.5F, -25.5F, 29.0F, 1.0F, 1.25F)
+                .texOffs(160, 65).addBox(-39.0F, HOOD_Y - 2.0F, -21.0F, 24.5F, 1.0F, 2.0F)
+                .texOffs(160, 65).addBox(14.5F, HOOD_Y - 2.0F, -21.0F, 24.5F, 1.0F, 2.0F)
+                .texOffs(250, 13).addBox(-3.0F, -8.0F, -12.5F, 1.0F, 6.0F, 1.5F)
+                .texOffs(250, 13).addBox(2.0F, -8.0F, -12.5F, 1.0F, 6.0F, 1.5F)
+                .texOffs(223, 53).addBox(-2.0F, -7.5F, -12.25F, 4.0F, 1.0F, 1.0F)
+                .texOffs(244, 50).addBox(-34.0F, HOOD_Y + 1.0F, -27.5F, 3.0F, 2.0F, 1.0F)
+                .texOffs(244, 50).addBox(31.0F, HOOD_Y + 1.0F, -27.5F, 3.0F, 2.0F, 1.0F),
                 PartPose.offset(0.0F, HITCH_Y, HITCH_Z));
         // The skids either side of the hood, each a plate down to a worn steel shoe that rides on the ground.
         for (int side = 1; side >= -1; side -= 2) {
@@ -75,31 +85,31 @@ public class RotaryTillerModel extends AttachmentModel {
         // The lower links of the three-point hitch, from the coupler out to the ends of the crossbar.
         float link = (float) Math.atan2(12.0, 12.0);
         frame.addOrReplaceChild("left_link", CubeListBuilder.create()
-                .texOffs(60, 52).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F),
+                .texOffs(28, 0).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F),
                 PartPose.offsetAndRotation(0.0F, -0.5F, -2.0F, 0.0F, link, 0.0F));
         frame.addOrReplaceChild("right_link", CubeListBuilder.create()
-                .texOffs(60, 52).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F),
+                .texOffs(28, 0).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F),
                 PartPose.offsetAndRotation(0.0F, -0.5F, -2.0F, 0.0F, -link, 0.0F));
         // The power take-off shaft, in its yellow guard, from the tractor down to the gearbox.
         frame.addOrReplaceChild("pto", CubeListBuilder.create()
-                .texOffs(212, 25).addBox(-1.0F, -1.0F, -12.0F, 2.0F, 2.0F, 12.0F),
+                .texOffs(114, 0).addBox(-1.0F, -1.0F, -12.0F, 2.0F, 2.0F, 12.0F),
                 PartPose.offsetAndRotation(0.0F, -2.5F, -1.0F, -0.28F, 0.0F, 0.0F));
         // The chain case down the right-hand end, that drives the rotor from the gearbox: it moves to the end of the right wing
         // when there are wings.
         frame.addOrReplaceChild("chain_case", CubeListBuilder.create()
-                .texOffs(128, 40).addBox(-1.0F, -9.0F, -3.0F, 2.0F, 10.0F, 6.0F),
+                .texOffs(66, 0).addBox(-1.0F, -9.0F, -3.0F, 2.0F, 10.0F, 6.0F),
                 PartPose.offset(-HALF - 2.0F, AXLE_Y, AXLE_Z));
         // The leveling board trailing from the bottom of the back plate down to the ground, to smooth what the rotor threw up.
         frame.addOrReplaceChild("board", CubeListBuilder.create()
-                .texOffs(0, 26).addBox(-HALF, 0.0F, -8.0F, 2.0F * HALF, 1.0F, 8.0F),
+                .texOffs(0, 42).addBox(-HALF, 0.0F, -8.0F, 2.0F * HALF, 1.0F, 8.0F),
                 PartPose.offsetAndRotation(0.0F, HOOD_Y + 6.0F, -26.5F, BOARD_ANGLE, 0.0F, 0.0F));
         // The compost heaped in the hopper, standing up from the hood: drawn only as tall as the hopper is full.
         frame.addOrReplaceChild("compost", CubeListBuilder.create()
-                .texOffs(68, 40).addBox(-13.0F, -HEAP_HEIGHT, -2.0F, 26.0F, HEAP_HEIGHT, 4.0F),
+                .texOffs(122, 29).addBox(-13.0F, -HEAP_HEIGHT, -2.0F, 26.0F, HEAP_HEIGHT, 4.0F),
                 PartPose.offset(0.0F, HOOD_Y - 1.0F, -22.0F));
         // The rotor: an axle with a flange of tines every half block, each turned an eighth from the last so they bite in turn.
         PartDefinition rotor = frame.addOrReplaceChild("rotor", CubeListBuilder.create()
-                .texOffs(0, 35).addBox(-HALF + 1.0F, -1.0F, -1.0F, 2.0F * HALF - 2.0F, 2.0F, 2.0F),
+                .texOffs(0, 64).addBox(-HALF + 1.0F, -1.0F, -1.0F, 2.0F * HALF - 2.0F, 2.0F, 2.0F),
                 PartPose.offset(0.0F, AXLE_Y, AXLE_Z));
         for (int i = 0; i < 10; i++) {
             flange(rotor, "flange_" + i, -HALF + 4.0F + i * 8.0F, i);
@@ -110,24 +120,24 @@ public class RotaryTillerModel extends AttachmentModel {
             float lo = Math.min(0.0F, side * 16.0F); // the wing's near edge, for boxes 16 wide
             PartDefinition wing = frame.addOrReplaceChild(side > 0 ? "left_wing" : "right_wing", CubeListBuilder.create()
                     // The hood's top, front and back, from the hinge out.
-                    .texOffs(0, 72).addBox(lo, 0.0F, -6.0F, 16.0F, 1.0F, 12.0F)
-                    .texOffs(56, 72).addBox(lo, 1.0F, 5.0F, 16.0F, 5.0F, 1.0F)
-                    .texOffs(56, 78).addBox(lo, 1.0F, -7.0F, 16.0F, 6.0F, 1.0F)
+                    .texOffs(0, 25).addBox(lo, 0.0F, -6.0F, 16.0F, 1.0F, 12.0F)
+                    .texOffs(210, 47).addBox(lo, 1.0F, 5.0F, 16.0F, 5.0F, 1.0F)
+                    .texOffs(176, 47).addBox(lo, 1.0F, -7.0F, 16.0F, 6.0F, 1.0F)
                     // The hinge's knuckle.
-                    .texOffs(174, 72).addBox(-1.0F, -1.0F, -2.0F, 2.0F, 2.0F, 4.0F),
+                    .texOffs(244, 44).addBox(-1.0F, -1.0F, -2.0F, 2.0F, 2.0F, 4.0F),
                     PartPose.offset(side * HALF, HOOD_Y - 1.0F, -20.0F));
             wing.addOrReplaceChild("skid", skid(side), PartPose.offset(side * 16.5F, 3.0F, 0.0F));
             wing.addOrReplaceChild("board", CubeListBuilder.create()
-                    .texOffs(90, 72).addBox(lo, 0.0F, -8.0F, 16.0F, 1.0F, 8.0F),
+                    .texOffs(182, 38).addBox(lo, 0.0F, -8.0F, 16.0F, 1.0F, 8.0F),
                     PartPose.offsetAndRotation(0.0F, 7.0F, -6.5F, BOARD_ANGLE, 0.0F, 0.0F));
             PartDefinition wingRotor = wing.addOrReplaceChild("rotor", CubeListBuilder.create()
-                    .texOffs(138, 72).addBox(lo, -1.0F, -1.0F, 16.0F, 2.0F, 2.0F),
+                    .texOffs(162, 58).addBox(lo, -1.0F, -1.0F, 16.0F, 2.0F, 2.0F),
                     PartPose.offset(0.0F, AXLE_Y - HOOD_Y + 1.0F, 0.0F));
             flange(wingRotor, "flange_0", side * 4.0F, 0);
             flange(wingRotor, "flange_1", side * 12.0F, 1);
             if (side < 0) {
                 wing.addOrReplaceChild("chain_case", CubeListBuilder.create()
-                        .texOffs(128, 40).addBox(-1.0F, -9.0F, -3.0F, 2.0F, 10.0F, 6.0F),
+                        .texOffs(66, 0).addBox(-1.0F, -9.0F, -3.0F, 2.0F, 10.0F, 6.0F),
                         PartPose.offset(-18.0F, AXLE_Y - HOOD_Y + 1.0F, 0.0F));
             }
         }
@@ -137,8 +147,8 @@ public class RotaryTillerModel extends AttachmentModel {
     /** A skid: a plate down the end of the hood to the ground, with a steel shoe along its foot. Its origin is at its middle, level with the hitch. */
     private static CubeListBuilder skid(int side) {
         return CubeListBuilder.create()
-                .texOffs(184, 0).addBox(-0.5F, HOOD_Y - 1.0F, -6.5F, 1.0F, 12.0F, 13.0F)
-                .texOffs(212, 0).addBox(side > 0 ? -0.5F : -1.5F, 9.0F, -7.0F, 2.0F, 1.0F, 14.0F);
+                .texOffs(0, 0).addBox(-0.5F, HOOD_Y - 1.0F, -6.5F, 1.0F, 12.0F, 13.0F)
+                .texOffs(82, 0).addBox(side > 0 ? -0.5F : -1.5F, 9.0F, -7.0F, 2.0F, 1.0F, 14.0F);
     }
 
     /**
@@ -148,13 +158,13 @@ public class RotaryTillerModel extends AttachmentModel {
     private static void flange(PartDefinition rotor, String name, float x, int index) {
         float bend = index % 2 == 0 ? 1.0F : -1.0F;
         rotor.addOrReplaceChild(name, CubeListBuilder.create()
-                .texOffs(184, 40).addBox(-0.5F, -2.0F, -2.0F, 1.0F, 4.0F, 4.0F)
-                .texOffs(144, 40).addBox(-1.0F, -6.0F, -0.5F, 2.0F, 12.0F, 1.0F)
-                .texOffs(150, 40).addBox(-1.0F, -0.5F, -6.0F, 2.0F, 1.0F, 12.0F)
-                .texOffs(178, 40).addBox(bend > 0 ? 1.0F : -3.0F, -6.0F, -0.5F, 2.0F, 1.0F, 1.0F)
-                .texOffs(178, 40).addBox(bend > 0 ? -3.0F : 1.0F, 5.0F, -0.5F, 2.0F, 1.0F, 1.0F)
-                .texOffs(178, 40).addBox(bend > 0 ? 1.0F : -3.0F, -0.5F, 5.0F, 2.0F, 1.0F, 1.0F)
-                .texOffs(178, 40).addBox(bend > 0 ? -3.0F : 1.0F, -0.5F, -6.0F, 2.0F, 1.0F, 1.0F),
+                .texOffs(240, 29).addBox(-0.5F, -2.0F, -2.0F, 1.0F, 4.0F, 4.0F)
+                .texOffs(250, 0).addBox(-1.0F, -6.0F, -0.5F, 2.0F, 12.0F, 1.0F)
+                .texOffs(56, 29).addBox(-1.0F, -0.5F, -6.0F, 2.0F, 1.0F, 12.0F)
+                .texOffs(233, 53).addBox(bend > 0 ? 1.0F : -3.0F, -6.0F, -0.5F, 2.0F, 1.0F, 1.0F)
+                .texOffs(233, 53).addBox(bend > 0 ? -3.0F : 1.0F, 5.0F, -0.5F, 2.0F, 1.0F, 1.0F)
+                .texOffs(233, 53).addBox(bend > 0 ? 1.0F : -3.0F, -0.5F, 5.0F, 2.0F, 1.0F, 1.0F)
+                .texOffs(233, 53).addBox(bend > 0 ? -3.0F : 1.0F, -0.5F, -6.0F, 2.0F, 1.0F, 1.0F),
                 PartPose.offsetAndRotation(x, 0.0F, 0.0F, index % 2 == 0 ? 0.0F : Mth.PI / 4.0F, 0.0F, 0.0F));
     }
 

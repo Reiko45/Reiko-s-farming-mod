@@ -43,13 +43,23 @@ public class WindmillRenderer implements BlockEntityRenderer<WindmillBlockEntity
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition sails = mesh.getRoot().addOrReplaceChild("sails",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-3.0F, -3.0F, -2.0F, 6.0F, 6.0F, 4.0F), PartPose.ZERO);
+                CubeListBuilder.create().texOffs(37, 0).addBox(-3.0F, -3.0F, -2.0F, 6.0F, 6.0F, 4.0F)
+                        // The iron cap over the hub, and the nut on it.
+                        .texOffs(37, 10).addBox(-2.0F, -2.0F, 1.5F, 4.0F, 4.0F, 1.5F)
+                        .texOffs(57, 0).addBox(-1.0F, -1.0F, 2.5F, 2.0F, 2.0F, 1.5F), PartPose.ZERO);
         for (int arm = 0; arm < 4; arm++) {
             sails.addOrReplaceChild("arm" + arm, CubeListBuilder.create()
                             // The spar, from the hub out.
-                            .texOffs(0, 12).addBox(-1.0F, -38.0F, -1.0F, 2.0F, 36.0F, 2.0F)
+                            .texOffs(0, 0).addBox(-1.0F, -38.0F, -1.0F, 2.0F, 36.0F, 2.0F)
                             // The canvas on its battens, along one side of the spar and just behind it.
-                            .texOffs(8, 12).addBox(1.0F, -37.0F, -0.5F, 11.0F, 28.0F, 1.0F),
+                            .texOffs(13, 0).addBox(1.0F, -37.0F, -0.5F, 11.0F, 28.0F, 1.0F)
+                            // The battens across it, front and back, and the long edge they're nailed to.
+                            .texOffs(37, 16).addBox(0.75F, -36.5F, -0.9F, 11.0F, 1.0F, 1.8F)
+                            .texOffs(37, 16).addBox(0.75F, -29.75F, -0.9F, 11.0F, 1.0F, 1.8F)
+                            .texOffs(37, 16).addBox(0.75F, -23.0F, -0.9F, 11.0F, 1.0F, 1.8F)
+                            .texOffs(37, 16).addBox(0.75F, -16.25F, -0.9F, 11.0F, 1.0F, 1.8F)
+                            .texOffs(37, 16).addBox(0.75F, -9.75F, -0.9F, 11.0F, 1.0F, 1.8F)
+                            .texOffs(8, 0).addBox(11.5F, -37.5F, -0.75F, 1.0F, 29.0F, 1.5F),
                     PartPose.rotation(0.0F, 0.0F, arm * (float) Math.PI / 2.0F));
         }
         return LayerDefinition.create(mesh, 64, 64);

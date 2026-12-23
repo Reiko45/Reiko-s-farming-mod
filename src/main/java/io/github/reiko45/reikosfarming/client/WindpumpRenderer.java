@@ -47,16 +47,19 @@ public class WindpumpRenderer implements BlockEntityRenderer<WindpumpBlockEntity
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition wheel = mesh.getRoot().addOrReplaceChild("wheel",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-2.0F, -2.0F, -1.5F, 4.0F, 4.0F, 3.0F), PartPose.ZERO);
+                CubeListBuilder.create().texOffs(14, 0).addBox(-2.0F, -2.0F, -1.5F, 4.0F, 4.0F, 3.0F)
+                        .texOffs(28, 0).addBox(-1.0F, -1.0F, -2.5F, 2.0F, 2.0F, 5.0F), PartPose.ZERO);
         float step = (float) (Math.PI * 2.0 / BLADES);
         for (int i = 0; i < BLADES; i++) {
             PartDefinition arm = wheel.addOrReplaceChild("arm" + i, CubeListBuilder.create()
                             // The spoke, from the hub out to the rim, and a piece of the rim.
-                            .texOffs(16, 0).addBox(-0.5F, -23.0F, -0.5F, 1.0F, 21.0F, 1.0F)
-                            .texOffs(0, 8).addBox(-4.0F, -23.5F, -0.5F, 8.0F, 1.0F, 1.0F, new CubeDeformation(0.01F)),
+                            .texOffs(0, 0).addBox(-0.5F, -23.0F, -0.5F, 1.0F, 21.0F, 1.0F)
+                            .texOffs(42, 0).addBox(-4.0F, -23.5F, -0.5F, 8.0F, 1.0F, 1.0F, new CubeDeformation(0.01F))
+                            // A piece of the inner ring, that the feet of the blades are tied to.
+                            .texOffs(42, 2).addBox(-1.75F, -8.5F, -0.4F, 3.5F, 0.8F, 0.8F),
                     PartPose.rotation(0.0F, 0.0F, i * step));
             // The blade on its spoke, from a third of the way out to the rim, twisted to catch the wind.
-            arm.addOrReplaceChild("blade", CubeListBuilder.create().texOffs(24, 0).addBox(-2.5F, -22.0F, 0.0F, 5.0F, 15.0F, 0.0F),
+            arm.addOrReplaceChild("blade", CubeListBuilder.create().texOffs(4, 0).addBox(-2.5F, -22.0F, 0.0F, 5.0F, 15.0F, 0.0F),
                     PartPose.rotation(0.0F, 0.45F, 0.0F));
         }
         return LayerDefinition.create(mesh, 64, 32);

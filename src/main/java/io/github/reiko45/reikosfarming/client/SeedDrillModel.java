@@ -51,54 +51,43 @@ public class SeedDrillModel {
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("box", CubeListBuilder.create()
                         // The seed box: its floor, front and back boards, and two ends standing on the rails.
-                        .texOffs(0, 0).addBox(-17.0F, -12.0F, -3.0F, 34.0F, 1.0F, 6.0F)
-                        .texOffs(0, 10).addBox(-18.0F, -18.0F, 3.0F, 36.0F, 7.0F, 1.0F)
-                        .texOffs(0, 10).addBox(-18.0F, -18.0F, -4.0F, 36.0F, 7.0F, 1.0F)
-                        .texOffs(74, 10).addBox(17.0F, -18.0F, -3.0F, 1.0F, 7.0F, 6.0F)
-                        .texOffs(74, 10).addBox(-18.0F, -18.0F, -3.0F, 1.0F, 7.0F, 6.0F),
+                        .texOffs(0, 37).addBox(-17.0F, -12.0F, -3.0F, 34.0F, 1.0F, 6.0F)
+                        .texOffs(27, 21).addBox(-18.0F, -18.0F, 3.0F, 36.0F, 7.0F, 1.0F)
+                        .texOffs(0, 29).addBox(-18.0F, -18.0F, -4.0F, 36.0F, 7.0F, 1.0F)
+                        .texOffs(99, 0).addBox(17.0F, -18.0F, -3.0F, 1.0F, 7.0F, 6.0F)
+                        .texOffs(99, 0).addBox(-18.0F, -18.0F, -3.0F, 1.0F, 7.0F, 6.0F),
                 PartPose.ZERO);
         root.addOrReplaceChild("frame", CubeListBuilder.create()
                         // The two rails and the two crossbars.
-                        .texOffs(72, 32).addBox(17.0F, -11.0F, -7.0F, 2.0F, 2.0F, 14.0F)
-                        .texOffs(72, 32).addBox(-19.0F, -11.0F, -7.0F, 2.0F, 2.0F, 14.0F)
-                        .texOffs(0, 32).addBox(-17.0F, -11.0F, 5.0F, 34.0F, 2.0F, 2.0F)
-                        .texOffs(0, 32).addBox(-17.0F, -11.0F, -7.0F, 34.0F, 2.0F, 2.0F)
+                        .texOffs(67, 0).addBox(17.0F, -11.0F, -7.0F, 2.0F, 2.0F, 14.0F)
+                        .texOffs(67, 0).addBox(-19.0F, -11.0F, -7.0F, 2.0F, 2.0F, 14.0F)
+                        .texOffs(0, 48).addBox(-17.0F, -11.0F, 5.0F, 34.0F, 2.0F, 2.0F)
+                        .texOffs(0, 48).addBox(-17.0F, -11.0F, -7.0F, 34.0F, 2.0F, 2.0F)
                         // The hangers down to the axle, and the axle.
-                        .texOffs(80, 0).addBox(17.0F, -9.0F, -1.0F, 2.0F, 2.0F, 2.0F)
-                        .texOffs(80, 0).addBox(-19.0F, -9.0F, -1.0F, 2.0F, 2.0F, 2.0F)
-                        .texOffs(0, 24).addBox(-20.0F, -7.0F, -1.0F, 40.0F, 2.0F, 2.0F)
+                        .texOffs(83, 33).addBox(17.0F, -9.0F, -1.0F, 2.0F, 2.0F, 2.0F)
+                        .texOffs(83, 33).addBox(-19.0F, -9.0F, -1.0F, 2.0F, 2.0F, 2.0F)
+                        .texOffs(0, 44).addBox(-19.75F, -7.0F, -1.0F, 39.5F, 2.0F, 2.0F)
                         // The two chains at the back, and the drag bar hanging from them.
-                        .texOffs(110, 0).addBox(11.5F, -9.0F, -6.5F, 1.0F, 7.0F, 1.0F)
-                        .texOffs(110, 0).addBox(-12.5F, -9.0F, -6.5F, 1.0F, 7.0F, 1.0F)
-                        .texOffs(0, 28).addBox(-18.0F, -2.0F, -7.0F, 36.0F, 1.0F, 1.0F),
+                        .texOffs(121, 9).addBox(11.5F, -9.0F, -6.5F, 1.0F, 7.0F, 1.0F)
+                        .texOffs(121, 9).addBox(-12.5F, -9.0F, -6.5F, 1.0F, 7.0F, 1.0F)
+                        .texOffs(0, 52).addBox(-18.0F, -2.0F, -7.0F, 36.0F, 1.0F, 1.0F),
                 PartPose.ZERO);
         CubeListBuilder rows = CubeListBuilder.create();
         for (float row : ROWS) {
             // A seed tube from the floor of the box, and an iron opener at its foot that cuts the furrow.
-            rows.texOffs(88, 0).addBox(row - 1.0F, -11.0F, 1.0F, 2.0F, 7.0F, 2.0F);
-            rows.texOffs(96, 0).addBox(row - 1.0F, -4.0F, 0.0F, 2.0F, 4.0F, 5.0F);
+            rows.texOffs(113, 9).addBox(row - 1.0F, -11.0F, 1.0F, 2.0F, 7.0F, 2.0F);
+            rows.texOffs(113, 0).addBox(row - 1.0F, -4.0F, 0.0F, 2.0F, 4.0F, 5.0F);
         }
         root.addOrReplaceChild("rows", rows, PartPose.ZERO);
-        root.addOrReplaceChild("left_wheel", wheel(), PartPose.offset(21.0F, -6.0F, 0.0F));
-        root.addOrReplaceChild("right_wheel", wheel(), PartPose.offset(-21.0F, -6.0F, 0.0F));
+        MachineWheels.at(0, 0).wheel(root, "left_wheel", 6.0F, 2.0F, 12, 0.5F, 2.0F, PartPose.offset(21.0F, -6.0F, 0.0F));
+        MachineWheels.at(0, 0).wheel(root, "right_wheel", 6.0F, 2.0F, 12, 0.5F, 2.0F, PartPose.offset(-21.0F, -6.0F, 0.0F));
         // The handles pivot at the rear crossbar and reach back (-z) to the grip.
         root.addOrReplaceChild("handles", CubeListBuilder.create()
-                        .texOffs(0, 48).addBox(6.0F, -1.0F, -HANDLE_LENGTH, 2.0F, 2.0F, HANDLE_LENGTH)
-                        .texOffs(0, 48).addBox(-8.0F, -1.0F, -HANDLE_LENGTH, 2.0F, 2.0F, HANDLE_LENGTH)
-                        .texOffs(88, 10).addBox(-8.0F, -1.0F, -HANDLE_LENGTH - 2.0F, 16.0F, 2.0F, 2.0F),
+                        .texOffs(27, 0).addBox(6.0F, -1.25F, -HANDLE_LENGTH, 2.0F, 2.5F, HANDLE_LENGTH)
+                        .texOffs(27, 0).addBox(-8.0F, -1.25F, -HANDLE_LENGTH, 2.0F, 2.5F, HANDLE_LENGTH)
+                        .texOffs(83, 29).addBox(-8.5F, -1.0F, -HANDLE_LENGTH - 2.0F, 17.0F, 2.0F, 2.0F),
                 PartPose.offset(0.0F, -10.0F, -6.0F));
-        return LayerDefinition.create(mesh, 128, 128);
-    }
-
-    /**
-     * A wheel 12 pixels across, rounded off as the wagon's are: a tall box, a long box and a square one laid over each
-     * other, whose sides show the same pixels of the same picture where they overlap, so they don't flicker.
-     */
-    private static CubeListBuilder wheel() {
-        return CubeListBuilder.create()
-                .texOffs(40, 48).addBox(-1.0F, -6.0F, -2.5F, 2.0F, 12.0F, 5.0F)
-                .texOffs(54, 48).addBox(-1.0F, -2.5F, -6.0F, 2.0F, 5.0F, 12.0F)
-                .texOffs(82, 48).addBox(-1.0F, -5.0F, -5.0F, 2.0F, 10.0F, 10.0F);
+        return LayerDefinition.create(mesh, 128, 64);
     }
 
     /** Poses it: {@code spin} is how far its wheels have turned, in radians; held, its handles are up at the hands. */
