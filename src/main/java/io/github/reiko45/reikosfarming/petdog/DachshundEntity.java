@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.badger.BadgerSettBlockEntity;
 import io.github.reiko45.reikosfarming.badger.Badgers;
 import io.github.reiko45.reikosfarming.dog.DogCoat;
 import io.github.reiko45.reikosfarming.dog.WorkingDogs;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -13,6 +14,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.Level;
@@ -132,8 +134,13 @@ public class DachshundEntity extends PetDogEntity {
     }
 
     @Override
+    protected SoundEvent getBarkSound() {
+        return Voices.SMALL_DOG_BARK.get();
+    }
+
+    @Override
     protected float pitchScale() {
-        return 1.25F;
+        return 1.0F;
     }
 
     @Override

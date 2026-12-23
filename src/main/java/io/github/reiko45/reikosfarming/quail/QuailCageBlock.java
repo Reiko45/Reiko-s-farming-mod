@@ -159,7 +159,7 @@ public class QuailCageBlock extends BaseEntityBlock {
                 CompoundTag quail = cage.takeQuail();
                 if (quail != null) {
                     player.getInventory().placeItemBackInInventory(LiveQuailItem.of(quail));
-                    level.playSound(null, pos, SoundEvents.CHICKEN_HURT, SoundSource.NEUTRAL, 0.3F, 1.8F);
+                    level.playSound(null, pos, Quails.QUAIL_HURT.get(), SoundSource.NEUTRAL, 0.3F, 1.0F);
                     return InteractionResult.SUCCESS;
                 }
             }

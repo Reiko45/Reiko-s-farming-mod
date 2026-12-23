@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.coop.ChickenCoop;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -342,7 +343,7 @@ public class GooseEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return isBaby() ? SoundEvents.CHICKEN_AMBIENT : Geese.GOOSE_AMBIENT.get();
+        return isBaby() ? Voices.CHICK_PEEP.get() : Geese.GOOSE_AMBIENT.get();
     }
 
     @Override
@@ -352,17 +353,17 @@ public class GooseEntity extends Animal {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return Geese.GOOSE_HURT.get();
+        return isBaby() ? Voices.CHICK_PEEP.get() : Geese.GOOSE_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return Geese.GOOSE_DEATH.get();
+        return isBaby() ? Voices.CHICK_PEEP.get() : Geese.GOOSE_DEATH.get();
     }
 
     @Override
     public float getVoicePitch() {
-        return isBaby() ? (random.nextFloat() - random.nextFloat()) * 0.2F + 1.6F : super.getVoicePitch();
+        return isBaby() ? (random.nextFloat() - random.nextFloat()) * 0.2F + 0.9F : super.getVoicePitch();
     }
 
     @Override

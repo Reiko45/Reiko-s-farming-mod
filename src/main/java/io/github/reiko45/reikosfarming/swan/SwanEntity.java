@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.swan;
 
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nullable;
@@ -548,7 +549,14 @@ public class SwanEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return Swans.SWAN_AMBIENT.get();
+        if (isBaby()) {
+            return Voices.CHICK_PEEP.get();
+        }
+        return switch (getVariant()) {
+            case WHOOPER -> Swans.SWAN_WHOOP.get();
+            case BLACK -> Swans.SWAN_BUGLE.get();
+            default -> Swans.SWAN_AMBIENT.get();
+        };
     }
 
     @Override
@@ -563,21 +571,17 @@ public class SwanEntity extends Animal {
 
     @Override
     public float getVoicePitch() {
-        float jitter = (random.nextFloat() - random.nextFloat()) * 0.15F;
-        if (isBaby()) {
-            return 1.7F + jitter; // a cygnet's thin peep
-        }
-        return (getVariant() == Variant.WHOOPER ? 1.15F : 1.0F) + jitter;
+        return (isBaby() ? 0.85F : 1.0F) + (random.nextFloat() - random.nextFloat()) * 0.1F; // a cygnet's peep is lower than a chick's
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return Swans.SWAN_HURT.get();
+        return isBaby() ? Voices.CHICK_PEEP.get() : Swans.SWAN_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return Swans.SWAN_DEATH.get();
+        return isBaby() ? Voices.CHICK_PEEP.get() : Swans.SWAN_DEATH.get();
     }
 
     @Override

@@ -481,6 +481,34 @@ public final class PetDogTests {
         });
     }
 
+    /** Mid-fight, its path to a monster in the next block ends where it stands, out of reach of one at that block's far side. */
+    @GameTest(template = YARD, batch = "pet_dogs_last_step", timeoutTicks = 200, skyAccess = true)
+    public static void aGermanShepherdStepsUpToAMonsterJustOutOfReach(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ShoreYard.land(helper, Blocks.GRASS_BLOCK);
+        long before = ShoreYard.setTime(level, MIDNIGHT);
+        PetDogEntity dog = working(helper, PetDogs.GERMAN_SHEPHERD.get(), MIDDLE);
+        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, MIDDLE.south(9));
+        dog.setTarget(zombie);
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(dog.isAggressive(), "it should go for the zombie: " + PlainsYard.doing(helper, dog)))
+                .thenExecute(() -> { // the zombie's knocked back to the far side of the next block
+                    Vec3 spot = helper.absoluteVec(Vec3.atBottomCenterOf(MIDDLE)).add(0.0, 0.0, 0.35);
+                    dog.getNavigation().stop();
+                    dog.setDeltaMovement(Vec3.ZERO);
+                    dog.moveTo(spot.x, spot.y, spot.z);
+                    dog.getMoveControl().setWantedPosition(spot.x, spot.y, spot.z, 1.0); // no stride left over
+                    zombie.moveTo(spot.x, spot.y, spot.z - 1.8);
+                    helper.assertTrue(!dog.isWithinMeleeAttackRange(zombie), "the zombie should be just out of reach");
+                })
+                .thenWaitUntil(() -> helper.assertTrue(zombie.getHealth() < zombie.getMaxHealth(), "it should step up and bite: " + PlainsYard.doing(helper, dog)))
+                .thenExecute(() -> {
+                    ShoreYard.setTime(level, before);
+                    ShoreYard.cleanUp(helper);
+                })
+                .thenSucceed();
+    }
+
     @GameTest(template = YARD, batch = "pet_dogs_creeper", timeoutTicks = 400, skyAccess = true)
     public static void creepersKeepAwayFromAGermanShepherd(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();

@@ -222,12 +222,6 @@ public class GreatPyreneesEntity extends FarmDogEntity {
         return WorkingDogs.GUARDIAN_BARK.get();
     }
 
-    /** A deep, slow voice. */
-    @Override
-    protected float pitchScale() {
-        return 0.75F;
-    }
-
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);

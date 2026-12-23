@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.shearing.Shearing;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -15,6 +16,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -22,6 +24,7 @@ import net.minecraft.util.StringUtil;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -69,8 +72,6 @@ public class YakEntity extends Cow implements IShearable {
     /** The least fiber a yak gives (before animal care adds to it), and how many more it may give. */
     public static final int MIN_FIBER = 1;
     public static final int EXTRA_FIBER = 2;
-    /** How much deeper a yak's grunt is than a cow's moo. */
-    private static final float VOICE = 0.7F;
 
     /** Its coat. */
     public enum Variant {
@@ -163,10 +164,19 @@ public class YakEntity extends Cow implements IShearable {
         return false;
     }
 
-    /** A deeper, gruntier voice than a cow's. */
     @Override
-    public float getVoicePitch() {
-        return super.getVoicePitch() * VOICE;
+    protected SoundEvent getAmbientSound() {
+        return Voices.YAK.ambient().get();
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return Voices.YAK.hurt().get();
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return Voices.YAK.death().get();
     }
 
     // --- Its coat

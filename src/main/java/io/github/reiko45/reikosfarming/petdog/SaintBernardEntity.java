@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.petdog;
 
 import io.github.reiko45.reikosfarming.dog.DogCoat;
+import io.github.reiko45.reikosfarming.dog.WorkingDogs;
 import io.github.reiko45.reikosfarming.knitting.Knitting;
 import java.util.Comparator;
 import java.util.EnumSet;
@@ -13,6 +14,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -206,8 +208,13 @@ public class SaintBernardEntity extends PetDogEntity {
     }
 
     @Override
+    protected SoundEvent getBarkSound() {
+        return WorkingDogs.GUARDIAN_BARK.get();
+    }
+
+    @Override
     protected float pitchScale() {
-        return 0.7F;
+        return 0.9F;
     }
 
     @Override

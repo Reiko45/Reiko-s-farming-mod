@@ -91,8 +91,12 @@ public final class Swans {
     public static final DeferredItem<DeferredSpawnEggItem> SPAWN_EGG = ModRegistries.ITEMS.register("swan_spawn_egg",
             () -> new DeferredSpawnEggItem(ENTITY, 0xF3F1EA, 0xE2742B, new Item.Properties()));
 
-    /** Its soft grunts and snorts on the water (a whooper's are louder, a bugle). */
+    /** A mute swan's soft grunts and snorts on the water. */
     public static final DeferredHolder<SoundEvent, SoundEvent> SWAN_AMBIENT = sound("entity.swan.ambient");
+    /** A whooper swan's loud whoops. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> SWAN_WHOOP = sound("entity.swan.whoop");
+    /** A black swan's reedy bugle. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> SWAN_BUGLE = sound("entity.swan.bugle");
     /** The long hiss of a swan warning something off. */
     public static final DeferredHolder<SoundEvent, SoundEvent> SWAN_HISS = sound("entity.swan.hiss");
     /** The heavy beat of its wings, as it strikes. */

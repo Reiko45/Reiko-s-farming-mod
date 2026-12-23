@@ -1,9 +1,9 @@
 package io.github.reiko45.reikosfarming.petcat;
 
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.List;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -49,7 +49,7 @@ public class ScottishFoldEntity extends PetCatEntity {
             item.setDefaultPickUpDelay();
             level.addFreshEntity(item);
         }
-        playSound(SoundEvents.CAT_PURREOW, 1.0F, 1.1F);
+        playSound(Voices.CAT_TRILL.get(), 1.0F, 1.1F);
         level.sendParticles(ParticleTypes.HEART, getX(), getY() + getBbHeight() + 0.2, getZ(), 2, 0.2, 0.1, 0.2, 0.0);
         return found;
     }

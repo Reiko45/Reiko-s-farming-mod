@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.petdog;
 
 import io.github.reiko45.reikosfarming.dog.DogCoat;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.EnumSet;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -89,7 +90,7 @@ public class HuskyEntity extends PetDogEntity {
         howledAt = level().getGameTime();
         joinIn = 0;
         setDoing(Doing.HOWLING);
-        playSound(SoundEvents.WOLF_HOWL, 1.6F, 0.95F + random.nextFloat() * 0.25F);
+        playSound(Voices.DOG_HOWL.get(), 1.6F, 0.92F + random.nextFloat() * 0.16F);
         for (HuskyEntity other : level().getEntitiesOfClass(HuskyEntity.class, getBoundingBox().inflate(HOWL_RANGE), husky -> husky != this)) {
             other.hearHowl();
         }

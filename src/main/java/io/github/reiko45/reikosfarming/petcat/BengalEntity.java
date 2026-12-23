@@ -1,5 +1,6 @@
 package io.github.reiko45.reikosfarming.petcat;
 
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.EnumSet;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -223,7 +224,7 @@ public class BengalEntity extends PetCatEntity {
                 ItemEntity item = new ItemEntity(level(), getX(), getY() + 0.3, getZ(), fish);
                 item.setDefaultPickUpDelay();
                 level().addFreshEntity(item);
-                playSound(SoundEvents.CAT_PURREOW, 1.0F, 1.0F);
+                playSound(Voices.CAT_TRILL.get(), 1.0F, 1.0F);
                 fish = ItemStack.EMPTY;
             } else if (ticks % 10 == 0 || getNavigation().isDone()) {
                 getNavigation().moveTo(owner, 1.2);

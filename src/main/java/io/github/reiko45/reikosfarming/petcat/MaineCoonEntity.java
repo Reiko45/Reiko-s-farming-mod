@@ -1,6 +1,8 @@
 package io.github.reiko45.reikosfarming.petcat;
 
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.List;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.Level;
@@ -27,7 +29,7 @@ public class MaineCoonEntity extends PetCatEntity {
 
     /** It chirps and trills, and deep down. */
     @Override
-    public float getVoicePitch() {
-        return super.getVoicePitch() * 0.8F;
+    protected SoundEvent getMeowSound() {
+        return Voices.MAINE_COON_AMBIENT.get();
     }
 }

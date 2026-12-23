@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.mini;
 
 import io.github.reiko45.reikosfarming.care.AnimalCare;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -9,10 +10,11 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
@@ -95,6 +97,21 @@ public class MiniPigEntity extends Pig implements MiniAnimal {
     }
 
     @Override
+    protected SoundEvent getAmbientSound() {
+        return Voices.MINI_PIG.ambient().get();
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return Voices.MINI_PIG.hurt().get();
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return Voices.MINI_PIG.death().get();
+    }
+
+    @Override
     public float getVoicePitch() {
         return super.getVoicePitch() * MiniAnimals.VOICE;
     }
@@ -146,7 +163,7 @@ public class MiniPigEntity extends Pig implements MiniAnimal {
         level.levelEvent(2001, below, Block.getId(ground));
         level.setBlockAndUpdate(below, Blocks.DIRT.defaultBlockState());
         level.gameEvent(GameEvent.BLOCK_CHANGE, below, GameEvent.Context.of(this, ground));
-        playSound(SoundEvents.PIG_AMBIENT, 1.0F, getVoicePitch() * 0.9F);
+        playSound(Voices.MINI_PIG.ambient().get(), 1.0F, getVoicePitch() * 0.9F);
         if (random.nextFloat() < FIND_CHANCE) {
             for (ItemStack find : dig(level)) {
                 spawnAtLocation(find, 0.3F);
