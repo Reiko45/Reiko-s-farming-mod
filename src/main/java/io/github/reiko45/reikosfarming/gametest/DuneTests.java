@@ -383,6 +383,24 @@ public final class DuneTests {
     }
 
     @GameTest(template = YARD, batch = AT_ONCE, skyAccess = true)
+    public static void theSeedsFindTheOnlySandThereIs(GameTestHelper helper) {
+        ShoreYard.land(helper, Blocks.SMOOTH_SANDSTONE);
+        BlockPos only = MIDDLE.offset(2, 0, -3);
+        helper.setBlock(MIDDLE.below(), Blocks.SAND);
+        helper.setBlock(only.below(), Blocks.SAND);
+        helper.setBlock(MIDDLE, Dunes.TSAMMA_VINE.get().defaultBlockState().setValue(TsammaVineBlock.AGE, TsammaVineBlock.RIPE));
+        OryxEntity oryx = helper.spawnWithNoFreeWill(Dunes.ORYX.get(), new BlockPos(9, 2, 12));
+        Settings settings = new Settings().hold(Config.ORYX_SOW_CHANCE, 1.0);
+        BlockPos came = oryx.eatMelon(helper.getLevel(), helper.absolutePos(MIDDLE));
+        settings.back();
+        helper.assertTrue(helper.absolutePos(only).equals(came), "one spot in reach will do, and the vine comes up there: " + came);
+        helper.assertBlockPresent(Dunes.TSAMMA_VINE.get(), only);
+        clearAbove(helper);
+        ShoreYard.cleanUp(helper);
+        helper.succeed();
+    }
+
+    @GameTest(template = YARD, batch = AT_ONCE, skyAccess = true)
     public static void aTsammaVineGrowsOnBareSand(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ShoreYard.land(helper, Blocks.SAND);

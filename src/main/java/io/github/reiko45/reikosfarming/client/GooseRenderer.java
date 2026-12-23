@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 /**
  * Draws a goose in its plumage, or a goose of a breed in its breed's (a Toulouse with its dewlap and paunch). Goslings are half
@@ -43,14 +42,6 @@ public class GooseRenderer extends MobRenderer<GooseEntity, GooseModel> {
         if (goose.isBaby()) {
             pose.scale(0.5F, 0.5F, 0.5F);
         }
-    }
-
-    /** How far its wings are raised: they beat while it's in the air, as a hen's do. */
-    @Override
-    protected float getBob(GooseEntity goose, float partialTick) {
-        float flap = Mth.lerp(partialTick, goose.oFlap, goose.flap);
-        float flapSpeed = Mth.lerp(partialTick, goose.oFlapSpeed, goose.flapSpeed);
-        return (Mth.sin(flap) + 1.0F) * flapSpeed;
     }
 
     @Override

@@ -6,7 +6,6 @@ import io.github.reiko45.reikosfarming.owl.BarnOwlEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 /** Draws a barn owl: its eyes shut while it roosts, and its wings beating in flight. */
 public class BarnOwlRenderer extends MobRenderer<BarnOwlEntity, BarnOwlModel> {
@@ -27,13 +26,5 @@ public class BarnOwlRenderer extends MobRenderer<BarnOwlEntity, BarnOwlModel> {
     @Override
     public ResourceLocation getTextureLocation(BarnOwlEntity owl) {
         return owl.isResting() ? ASLEEP : AWAKE;
-    }
-
-    /** How far through its wing beat it is, like a parrot's. */
-    @Override
-    protected float getBob(BarnOwlEntity owl, float partialTick) {
-        float flap = Mth.lerp(partialTick, owl.oFlap, owl.flap);
-        float speed = Mth.lerp(partialTick, owl.oFlapSpeed, owl.flapSpeed);
-        return (Mth.sin(flap) + 1.0F) * speed;
     }
 }
