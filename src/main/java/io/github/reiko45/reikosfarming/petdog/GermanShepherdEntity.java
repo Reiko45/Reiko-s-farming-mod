@@ -164,6 +164,6 @@ public class GermanShepherdEntity extends PetDogEntity {
 
     @Override
     protected float pitchScale() {
-        return 0.85F;
+        return 0.88F;
     }
 }

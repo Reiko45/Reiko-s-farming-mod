@@ -5,6 +5,7 @@ import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.guinea.GuineaRoostGoal;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import java.util.EnumSet;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -412,7 +413,7 @@ public class PeafowlEntity extends Animal implements GuineaRoostGoal.Roosting {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return isBaby() ? SoundEvents.CHICKEN_AMBIENT : Peafowl.PEAFOWL_AMBIENT.get();
+        return isBaby() ? Voices.CHICK_PEEP.get() : Peafowl.PEAFOWL_AMBIENT.get();
     }
 
     /** Peafowl call now and then, loud enough to carry. */
@@ -428,17 +429,17 @@ public class PeafowlEntity extends Animal implements GuineaRoostGoal.Roosting {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return Peafowl.PEAFOWL_HURT.get();
+        return isBaby() ? Voices.CHICK_PEEP.get() : Peafowl.PEAFOWL_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return Peafowl.PEAFOWL_DEATH.get();
+        return isBaby() ? Voices.CHICK_PEEP.get() : Peafowl.PEAFOWL_DEATH.get();
     }
 
     @Override
     public float getVoicePitch() {
-        return isBaby() ? (random.nextFloat() - random.nextFloat()) * 0.2F + 1.6F : super.getVoicePitch() * (isMale() ? 1.0F : 1.12F);
+        return isBaby() ? (random.nextFloat() - random.nextFloat()) * 0.2F + 0.95F : super.getVoicePitch() * (isMale() ? 1.0F : 1.12F);
     }
 
     @Override

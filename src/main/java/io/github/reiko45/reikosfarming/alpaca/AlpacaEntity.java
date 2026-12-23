@@ -112,12 +112,12 @@ public class AlpacaEntity extends Animal implements IShearable {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.LLAMA_HURT;
+        return Alpacas.HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.LLAMA_DEATH;
+        return Alpacas.DEATH.get();
     }
 
     @Override

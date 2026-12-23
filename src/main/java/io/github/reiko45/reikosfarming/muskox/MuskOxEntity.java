@@ -3,6 +3,7 @@ package io.github.reiko45.reikosfarming.muskox;
 import io.github.reiko45.reikosfarming.care.AnimalCare;
 import io.github.reiko45.reikosfarming.ledger.FarmLedger;
 import io.github.reiko45.reikosfarming.shearing.Shearing;
+import io.github.reiko45.reikosfarming.voice.Voices;
 import io.github.reiko45.reikosfarming.yak.Yaks;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -89,8 +90,6 @@ public class MuskOxEntity extends Animal {
     /** One in this many seconds, a musk ox in full coat sheds a tuft of qiviut where it's mild, and where it's hot. */
     public static final int SHED_CHANCE_MILD = 1200;
     public static final int SHED_CHANCE_HOT = 240;
-    /** How much deeper a musk ox's voice is than a cow's. */
-    private static final float VOICE = 0.55F;
 
     /** How far its combed qiviut has grown back, in ticks of mild weather. */
     private int qiviutGrowth;
@@ -296,6 +295,9 @@ public class MuskOxEntity extends Animal {
         if (level().isClientSide() || !MuskOxen.rings()) {
             return;
         }
+        if (!isRingedUp() && !isBaby()) {
+            playSound(Voices.MUSK_OX_ROAR.get(), 1.4F, getVoicePitch());
+        }
         for (MuskOxEntity ox : level().getEntitiesOfClass(MuskOxEntity.class, getBoundingBox().inflate(HERD_RANGE), Entity::isAlive)) {
             ox.ringUp(danger);
         }
@@ -449,31 +451,26 @@ public class MuskOxEntity extends Animal {
         }
     }
 
-    // --- Sounds: a cow's, deep and gruff
+    // --- Sounds
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.COW_AMBIENT;
+        return Voices.MUSK_OX.ambient().get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.COW_HURT;
+        return Voices.MUSK_OX.hurt().get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.COW_DEATH;
+        return Voices.MUSK_OX.death().get();
     }
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
         playSound(SoundEvents.COW_STEP, 0.2F, 0.75F);
-    }
-
-    @Override
-    public float getVoicePitch() {
-        return super.getVoicePitch() * VOICE;
     }
 
     @Override
