@@ -41,7 +41,7 @@ public class PonyCartModel {
         root.addOrReplaceChild("body", CubeListBuilder.create()
                         .texOffs(0, 28).addBox(-8.0F, -9.0F, -10.0F, 16.0F, 1.0F, 18.0F)
                         .texOffs(76, 0).addBox(-9.0F, -13.0F, -10.0F, 1.0F, 4.0F, 18.0F)
-                        .texOffs(0, 20).mirror().texOffs(76, 22).addBox(8.0F, -13.0F, -10.0F, 1.0F, 4.0F, 18.0F).mirror(false)
+                        .texOffs(76, 22).addBox(8.0F, -13.0F, -10.0F, 1.0F, 4.0F, 18.0F)
                         .texOffs(92, 64).addBox(-8.0F, -13.0F, 7.0F, 16.0F, 4.0F, 1.0F)
                         .texOffs(0, 47).addBox(-8.0F, -15.0F, -10.0F, 16.0F, 6.0F, 6.0F)
                         .texOffs(44, 58).addBox(-8.5F, -16.0F, -10.5F, 17.0F, 1.0F, 7.0F)

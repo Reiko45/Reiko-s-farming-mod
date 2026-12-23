@@ -62,7 +62,7 @@ public class ManureSpreaderModel extends AttachmentModel {
                 // beaters, and its front.
                 .texOffs(0, 134).addBox(-11.0F, 2.0F, -41.0F, 22.0F, 1.0F, 32.0F)
                 .texOffs(0, 0).addBox(10.0F, -9.0F, -45.0F, 1.0F, 11.0F, 36.0F)
-                .texOffs(0, 33).mirror().texOffs(0, 47).addBox(-11.0F, -9.0F, -45.0F, 1.0F, 11.0F, 36.0F).mirror(false)
+                .texOffs(0, 47).addBox(-11.0F, -9.0F, -45.0F, 1.0F, 11.0F, 36.0F)
                 .texOffs(66, 191).addBox(-10.0F, -9.0F, -10.0F, 20.0F, 11.0F, 1.0F)
                 // The axle under it, and the bar across the top at the back with the gearbox on it.
                 .texOffs(68, 206).addBox(-11.0F, 3.5F, -34.5F, 22.0F, 1.0F, 1.0F)

@@ -58,7 +58,7 @@ public class ReindeerSledModel {
         CubeListBuilder body = CubeListBuilder.create()
                 .texOffs(0, 109).addBox(-9.0F, -5.0F, -17.0F, 18.0F, 1.0F, 32.0F)
                 .texOffs(0, 37).addBox(-10.0F, -9.0F, -17.0F, 1.0F, 4.0F, 32.0F)
-                .texOffs(0, 33).mirror().texOffs(0, 73).addBox(9.0F, -9.0F, -17.0F, 1.0F, 4.0F, 32.0F).mirror(false)
+                .texOffs(0, 73).addBox(9.0F, -9.0F, -17.0F, 1.0F, 4.0F, 32.0F)
                 .texOffs(52, 168).addBox(-9.0F, -8.0F, -7.0F, 18.0F, 3.0F, 7.0F)
                 .texOffs(50, 142).addBox(-8.0F, -12.0F, -17.0F, 16.0F, 7.0F, 8.0F)
                 // The box's lid, the rails along the tops of the sides, the bench's cushion, a rolled blanket, and a lantern.
