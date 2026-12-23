@@ -1,7 +1,6 @@
 package io.github.reiko45.reikosfarming.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.breed.Breeds;
 import io.github.reiko45.reikosfarming.duck.DuckEntity;
@@ -12,7 +11,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 /**
  * Draws a duck in its plumage, or its breed's. Ducklings are half size and fluffy yellow, whatever they'll grow into. A call duck
@@ -20,8 +18,6 @@ import net.minecraft.util.Mth;
  * (It's small by its scale.)
  */
 public class DuckRenderer extends MobRenderer<DuckEntity, DuckModel> {
-    /** How far an Indian Runner tips back to stand tall, in degrees. */
-    private static final float RUNNER_STANCE = 35.0F;
     private static final Map<DuckEntity.Variant, ResourceLocation> PLUMAGES = new EnumMap<>(DuckEntity.Variant.class);
     private static final Map<DuckEntity.Variant, ResourceLocation> CALL_PLUMAGES = new EnumMap<>(DuckEntity.Variant.class);
     private static final ResourceLocation DUCKLING = ReikosFarming.id("textures/entity/duck/duckling.png");
@@ -52,10 +48,7 @@ public class DuckRenderer extends MobRenderer<DuckEntity, DuckModel> {
         return breed != null ? breed : PLUMAGES.get(duck.getVariant());
     }
 
-    /**
-     * Ducklings are half size. An Indian Runner stands tall, like a bottle on legs: tipped back onto its tail and a little
-     * slimmer; a Pekin is a big duck and a Muscovy a heavy one.
-     */
+    /** Ducklings are half size; a Pekin is a big duck and a Muscovy a heavy one. (An Indian Runner stands tall by its model's pose.) */
     @Override
     protected void scale(DuckEntity duck, PoseStack pose, float partialTick) {
         if (duck.isBaby()) {
@@ -63,24 +56,11 @@ public class DuckRenderer extends MobRenderer<DuckEntity, DuckModel> {
             return;
         }
         switch (Breeds.breed(duck)) {
-            case INDIAN_RUNNER -> {
-                // Here the pose's origin is at its feet: turning it about x there tips it up onto its tail.
-                pose.mulPose(Axis.XP.rotationDegrees(-RUNNER_STANCE));
-                pose.scale(0.9F, 1.1F, 0.9F);
-            }
             case PEKIN -> pose.scale(1.12F, 1.12F, 1.12F);
             case MUSCOVY -> pose.scale(1.15F, 1.08F, 1.15F);
             default -> {
             }
         }
-    }
-
-    /** How far its wings are raised: they beat while it's in the air, as a hen's do. */
-    @Override
-    protected float getBob(DuckEntity duck, float partialTick) {
-        float flap = Mth.lerp(partialTick, duck.oFlap, duck.flap);
-        float flapSpeed = Mth.lerp(partialTick, duck.oFlapSpeed, duck.flapSpeed);
-        return (Mth.sin(flap) + 1.0F) * flapSpeed;
     }
 
     @Override

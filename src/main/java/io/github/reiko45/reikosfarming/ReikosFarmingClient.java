@@ -173,9 +173,12 @@ public final class ReikosFarmingClient {
         io.github.reiko45.reikosfarming.client.HerdClient.register(modEventBus);
         // The Vet Bench's herd health board, and the card a Stethoscope shows for the animal it's pointed at.
         io.github.reiko45.reikosfarming.client.VetClient.register(modEventBus);
-        // Graded beef's stamp and marbling, and a Highland cow's shaggy coat and long horns.
+        // Graded beef's stamp and marbling.
         io.github.reiko45.reikosfarming.client.BeefClient.register(modEventBus);
+        // The ears, horns, manes and tails of the breeds of cattle, sheep, goats, pigs and horses, over their skins.
         io.github.reiko45.reikosfarming.client.BreedFeaturesClient.register(modEventBus);
+        // The combs, tails and wings of the chicken breeds, over their skins.
+        io.github.reiko45.reikosfarming.client.ChickenFeaturesLayer.register(modEventBus);
         // Elk and moose with their antlers in velvet or hard, and ferrets, flat out asleep or doing their war dance.
         io.github.reiko45.reikosfarming.client.ElkFerretClient.register(modEventBus);
         // Guinea pigs, nibbling and popcorning, and capybaras sitting, soaking and flopped over for a scratch.

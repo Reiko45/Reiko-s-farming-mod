@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 /**
  * Draws a turkey in its plumage, or a turkey of a breed in its breed's. Poults are half size and fluffy, whatever colour they'll
@@ -43,14 +42,6 @@ public class TurkeyRenderer extends MobRenderer<TurkeyEntity, TurkeyModel> {
         if (turkey.isBaby()) {
             pose.scale(0.5F, 0.5F, 0.5F);
         }
-    }
-
-    /** How far its wings are raised: they beat while it's in the air, as a hen's do. */
-    @Override
-    protected float getBob(TurkeyEntity turkey, float partialTick) {
-        float flap = Mth.lerp(partialTick, turkey.oFlap, turkey.flap);
-        float flapSpeed = Mth.lerp(partialTick, turkey.oFlapSpeed, turkey.flapSpeed);
-        return (Mth.sin(flap) + 1.0F) * flapSpeed;
     }
 
     @Override
