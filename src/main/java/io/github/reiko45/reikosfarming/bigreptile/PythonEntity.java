@@ -281,10 +281,11 @@ public class PythonEntity extends BigReptileEntity {
 
     // --- Sounds
 
+    /** A python says nothing until something threatens it: see its hiss at whoever comes too close. */
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        return isCoiled() ? null : BigReptiles.PYTHON_HISS.get();
+        return null;
     }
 
     @Override

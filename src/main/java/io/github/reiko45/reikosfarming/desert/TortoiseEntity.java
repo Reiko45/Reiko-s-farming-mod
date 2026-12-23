@@ -287,7 +287,7 @@ public class TortoiseEntity extends DesertAnimal {
 
     @Override
     public int getAmbientSoundInterval() {
-        return 400;
+        return 1200;
     }
 
     @Override

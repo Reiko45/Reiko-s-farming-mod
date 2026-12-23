@@ -229,7 +229,8 @@
     "subtitle": "subtitles.reikosfarming.entity.alligator.bellow",
     "sounds": [
       "reikosfarming:entity/alligator/bellow1",
-      "reikosfarming:entity/alligator/bellow2"
+      "reikosfarming:entity/alligator/bellow2",
+      "reikosfarming:entity/alligator/bellow3"
     ]
   },
   "entity.alligator.hiss": {
@@ -1848,7 +1849,8 @@
     "sounds": [
       "reikosfarming:entity/whale/song1",
       "reikosfarming:entity/whale/song2",
-      "reikosfarming:entity/whale/song3"
+      "reikosfarming:entity/whale/song3",
+      "reikosfarming:entity/whale/song4"
     ]
   },
   "entity.whale.clicks": {
@@ -1863,14 +1865,16 @@
     "sounds": [
       "reikosfarming:entity/whale/orca_call1",
       "reikosfarming:entity/whale/orca_call2",
-      "reikosfarming:entity/whale/orca_call3"
+      "reikosfarming:entity/whale/orca_call3",
+      "reikosfarming:entity/whale/orca_call4"
     ]
   },
   "entity.whale.blow": {
     "subtitle": "subtitles.reikosfarming.entity.whale.blow",
     "sounds": [
       "reikosfarming:entity/whale/blow1",
-      "reikosfarming:entity/whale/blow2"
+      "reikosfarming:entity/whale/blow2",
+      "reikosfarming:entity/whale/blow3"
     ]
   },
   "entity.whale.breach": {
@@ -2598,13 +2602,6 @@
       "reikosfarming:entity/loon/tremolo3"
     ]
   },
-  "entity.salamander.squeak": {
-    "subtitle": "subtitles.reikosfarming.entity.salamander.squeak",
-    "sounds": [
-      "reikosfarming:entity/salamander/squeak1",
-      "reikosfarming:entity/salamander/squeak2"
-    ]
-  },
   "entity.olm.stir": {
     "subtitle": "subtitles.reikosfarming.entity.olm.stir",
     "sounds": [
@@ -2895,14 +2892,16 @@
     "subtitle": "subtitles.reikosfarming.entity.narwhal.clicks",
     "sounds": [
       "reikosfarming:entity/narwhal/clicks1",
-      "reikosfarming:entity/narwhal/clicks2"
+      "reikosfarming:entity/narwhal/clicks2",
+      "reikosfarming:entity/narwhal/clicks3"
     ]
   },
   "entity.narwhal.hurt": {
     "subtitle": "subtitles.reikosfarming.entity.narwhal.hurt",
     "sounds": [
       "reikosfarming:entity/narwhal/hurt1",
-      "reikosfarming:entity/narwhal/hurt2"
+      "reikosfarming:entity/narwhal/hurt2",
+      "reikosfarming:entity/narwhal/hurt3"
     ]
   },
   "entity.beluga.song": {
@@ -2910,7 +2909,8 @@
     "sounds": [
       "reikosfarming:entity/beluga/song1",
       "reikosfarming:entity/beluga/song2",
-      "reikosfarming:entity/beluga/song3"
+      "reikosfarming:entity/beluga/song3",
+      "reikosfarming:entity/beluga/song4"
     ]
   },
   "entity.beluga.bubble_ring": {
@@ -3430,7 +3430,8 @@
     "subtitle": "subtitles.reikosfarming.entity.leafcutter_ant.snip",
     "sounds": [
       "reikosfarming:entity/leafcutter_ant/snip1",
-      "reikosfarming:entity/leafcutter_ant/snip2"
+      "reikosfarming:entity/leafcutter_ant/snip2",
+      "reikosfarming:entity/leafcutter_ant/snip3"
     ]
   },
   "block.flat_stone.turn": {
@@ -3914,7 +3915,8 @@
     "sounds": [
       "reikosfarming:entity/river_dolphin/call1",
       "reikosfarming:entity/river_dolphin/call2",
-      "reikosfarming:entity/river_dolphin/call3"
+      "reikosfarming:entity/river_dolphin/call3",
+      "reikosfarming:entity/river_dolphin/call4"
     ]
   },
   "entity.piranha.frenzy": {
@@ -4750,6 +4752,29 @@
     "subtitle": "subtitles.reikosfarming.entity.bison.death",
     "sounds": [
       "reikosfarming:entity/bison/death"
+    ]
+  },
+  "entity.hermit_crab.chirp": {
+    "subtitle": "subtitles.reikosfarming.entity.hermit_crab.chirp",
+    "sounds": [
+      "reikosfarming:entity/hermit_crab/chirp1",
+      "reikosfarming:entity/hermit_crab/chirp2"
+    ]
+  },
+  "entity.piranha.bark": {
+    "subtitle": "subtitles.reikosfarming.entity.piranha.bark",
+    "sounds": [
+      "reikosfarming:entity/piranha/bark1",
+      "reikosfarming:entity/piranha/bark2",
+      "reikosfarming:entity/piranha/bark3"
+    ]
+  },
+  "entity.catfish.grunt": {
+    "subtitle": "subtitles.reikosfarming.entity.catfish.grunt",
+    "sounds": [
+      "reikosfarming:entity/catfish/grunt1",
+      "reikosfarming:entity/catfish/grunt2",
+      "reikosfarming:entity/catfish/grunt3"
     ]
   }
 }

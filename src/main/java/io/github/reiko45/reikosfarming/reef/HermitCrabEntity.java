@@ -445,12 +445,12 @@ public class HermitCrabEntity extends Animal {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return ReefLife.SHELL_CLACK.get();
+        return ReefLife.CRAB_CHIRP.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ReefLife.SHELL_CLACK.get();
+        return ReefLife.CRAB_CHIRP.get();
     }
 
     @Override
