@@ -7,6 +7,7 @@ import io.github.reiko45.reikosfarming.gametest.ColdAndSaltYard.Settings;
 import io.github.reiko45.reikosfarming.growlight.GrowLightNetwork;
 import io.github.reiko45.reikosfarming.growlight.GrowLights;
 import io.github.reiko45.reikosfarming.mill.MillPower;
+import io.github.reiko45.reikosfarming.showybird.LandBird;
 import io.github.reiko45.reikosfarming.smallpet.BirdcageBlock;
 import io.github.reiko45.reikosfarming.smallpet.BirdcageBlockEntity;
 import io.github.reiko45.reikosfarming.smallpet.BirdcageItem;
@@ -232,6 +233,8 @@ public final class SmallPetTests {
         BudgieEntity wild = yard.put(SmallPets.BUDGIE, new BlockPos(10, 1, 10));
         ShowyBirdTests.stays(bird);
         ShowyBirdTests.stays(wild);
+        // one that has just dozed off has its nap out before it whistles, and that can take longer than the test does
+        bird.goalSelector.removeAllGoals(goal -> goal instanceof LandBird.NapGoal);
         bird.setTrusting(true);
         wild.setTrusting(false);
         Player player = yard.hand(ItemStack.EMPTY);

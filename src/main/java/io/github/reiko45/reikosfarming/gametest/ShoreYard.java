@@ -1,17 +1,22 @@
 package io.github.reiko45.reikosfarming.gametest;
 
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ThreadedLevelLightEngine;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
@@ -68,6 +73,22 @@ final class ShoreYard {
                 }
             }
         }
+    }
+
+    /**
+     * Waits, here and now, till the light at {@code pos} has caught up with what's been built there. Light has a thread of its own, and on a
+     * busy machine the test server can be more than a hundred ticks on before that gets a turn.
+     */
+    static void lightCatchesUp(GameTestHelper helper, BlockPos pos) {
+        ChunkPos chunk = new ChunkPos(helper.absolutePos(pos));
+        ThreadedLevelLightEngine light = helper.getLevel().getChunkSource().getLightEngine();
+        CompletableFuture<?> done = light.waitForPendingTasks(chunk.x, chunk.z);
+        long latest = System.nanoTime() + TimeUnit.SECONDS.toNanos(10L);
+        while (!done.isDone() && System.nanoTime() < latest) {
+            light.tryScheduleUpdate();
+            LockSupport.parkNanos(100_000L);
+        }
+        helper.assertTrue(done.isDone(), "the light should have caught up by now");
     }
 
     /** Sets the time to {@code time} and the weather fair. Returns what the time was. */

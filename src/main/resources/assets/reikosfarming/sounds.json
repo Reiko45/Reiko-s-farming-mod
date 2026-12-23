@@ -184,7 +184,8 @@
     "subtitle": "subtitles.reikosfarming.entity.emu.ambient",
     "sounds": [
       "reikosfarming:entity/emu/drum1",
-      "reikosfarming:entity/emu/drum2"
+      "reikosfarming:entity/emu/drum2",
+      "reikosfarming:entity/emu/drum3"
     ]
   },
   "entity.emu.hurt": {
@@ -413,14 +414,17 @@
     "subtitle": "subtitles.reikosfarming.entity.pheasant.ambient",
     "sounds": [
       "reikosfarming:entity/pheasant/call1",
-      "reikosfarming:entity/pheasant/call2"
+      "reikosfarming:entity/pheasant/call2",
+      "reikosfarming:entity/pheasant/call3"
     ]
   },
   "entity.partridge.ambient": {
     "subtitle": "subtitles.reikosfarming.entity.partridge.ambient",
     "sounds": [
       "reikosfarming:entity/partridge/call1",
-      "reikosfarming:entity/partridge/call2"
+      "reikosfarming:entity/partridge/call2",
+      "reikosfarming:entity/partridge/call3",
+      "reikosfarming:entity/partridge/call4"
     ]
   },
   "entity.game_bird.flush": {
@@ -433,7 +437,8 @@
   "entity.game_bird.hurt": {
     "subtitle": "subtitles.reikosfarming.entity.game_bird.hurt",
     "sounds": [
-      "reikosfarming:entity/game_bird/hurt"
+      "reikosfarming:entity/game_bird/hurt1",
+      "reikosfarming:entity/game_bird/hurt2"
     ]
   },
   "entity.game_bird.death": {
@@ -696,7 +701,9 @@
     "subtitle": "subtitles.reikosfarming.entity.barn_swallow.twitter",
     "sounds": [
       "reikosfarming:entity/barn_swallow/twitter1",
-      "reikosfarming:entity/barn_swallow/twitter2"
+      "reikosfarming:entity/barn_swallow/twitter2",
+      "reikosfarming:entity/barn_swallow/twitter3",
+      "reikosfarming:entity/barn_swallow/twitter4"
     ]
   },
   "entity.barn_swallow.hurt": {
@@ -845,7 +852,8 @@
     "sounds": [
       "reikosfarming:entity/robin/song1",
       "reikosfarming:entity/robin/song2",
-      "reikosfarming:entity/robin/song3"
+      "reikosfarming:entity/robin/song3",
+      "reikosfarming:entity/robin/song4"
     ]
   },
   "entity.cardinal.song": {
@@ -853,14 +861,17 @@
     "sounds": [
       "reikosfarming:entity/cardinal/song1",
       "reikosfarming:entity/cardinal/song2",
-      "reikosfarming:entity/cardinal/song3"
+      "reikosfarming:entity/cardinal/song3",
+      "reikosfarming:entity/cardinal/song4"
     ]
   },
   "entity.blue_jay.call": {
     "subtitle": "subtitles.reikosfarming.entity.blue_jay.call",
     "sounds": [
       "reikosfarming:entity/blue_jay/call1",
-      "reikosfarming:entity/blue_jay/call2"
+      "reikosfarming:entity/blue_jay/call2",
+      "reikosfarming:entity/blue_jay/call3",
+      "reikosfarming:entity/blue_jay/call4"
     ]
   },
   "entity.blue_jay.alarm": {
@@ -986,7 +997,8 @@
     "sounds": [
       "reikosfarming:entity/heron/croak1",
       "reikosfarming:entity/heron/croak2",
-      "reikosfarming:entity/heron/croak3"
+      "reikosfarming:entity/heron/croak3",
+      "reikosfarming:entity/heron/croak4"
     ]
   },
   "entity.heron.bill_snap": {
@@ -1014,14 +1026,16 @@
     "sounds": [
       "reikosfarming:entity/kingfisher/rattle1",
       "reikosfarming:entity/kingfisher/rattle2",
-      "reikosfarming:entity/kingfisher/rattle3"
+      "reikosfarming:entity/kingfisher/rattle3",
+      "reikosfarming:entity/kingfisher/rattle4"
     ]
   },
   "entity.kingfisher.whistle": {
     "subtitle": "subtitles.reikosfarming.entity.kingfisher.whistle",
     "sounds": [
       "reikosfarming:entity/kingfisher/whistle1",
-      "reikosfarming:entity/kingfisher/whistle2"
+      "reikosfarming:entity/kingfisher/whistle2",
+      "reikosfarming:entity/kingfisher/whistle3"
     ]
   },
   "entity.kingfisher.dive": {
@@ -1098,7 +1112,8 @@
     "subtitle": "subtitles.reikosfarming.entity.penguin.trumpet",
     "sounds": [
       "reikosfarming:entity/penguin/trumpet1",
-      "reikosfarming:entity/penguin/trumpet2"
+      "reikosfarming:entity/penguin/trumpet2",
+      "reikosfarming:entity/penguin/trumpet3"
     ]
   },
   "entity.penguin.bray": {
@@ -1106,7 +1121,8 @@
     "sounds": [
       "reikosfarming:entity/penguin/bray1",
       "reikosfarming:entity/penguin/bray2",
-      "reikosfarming:entity/penguin/bray3"
+      "reikosfarming:entity/penguin/bray3",
+      "reikosfarming:entity/penguin/bray4"
     ]
   },
   "entity.penguin.chick": {
@@ -1278,7 +1294,8 @@
     "sounds": [
       "reikosfarming:entity/hawk/scream1",
       "reikosfarming:entity/hawk/scream2",
-      "reikosfarming:entity/hawk/scream3"
+      "reikosfarming:entity/hawk/scream3",
+      "reikosfarming:entity/hawk/scream4"
     ]
   },
   "entity.eagle.call": {
@@ -1286,7 +1303,8 @@
     "sounds": [
       "reikosfarming:entity/eagle/call1",
       "reikosfarming:entity/eagle/call2",
-      "reikosfarming:entity/eagle/call3"
+      "reikosfarming:entity/eagle/call3",
+      "reikosfarming:entity/eagle/call4"
     ]
   },
   "entity.raptor.hurt": {
@@ -1322,7 +1340,8 @@
     "sounds": [
       "reikosfarming:entity/hummingbird/chirp1",
       "reikosfarming:entity/hummingbird/chirp2",
-      "reikosfarming:entity/hummingbird/chirp3"
+      "reikosfarming:entity/hummingbird/chirp3",
+      "reikosfarming:entity/hummingbird/chirp4"
     ]
   },
   "entity.hummingbird.hurt": {
@@ -1359,14 +1378,16 @@
     "sounds": [
       "reikosfarming:entity/woodpecker/call1",
       "reikosfarming:entity/woodpecker/call2",
-      "reikosfarming:entity/woodpecker/call3"
+      "reikosfarming:entity/woodpecker/call3",
+      "reikosfarming:entity/woodpecker/call4"
     ]
   },
   "entity.woodpecker.pileated_call": {
     "subtitle": "subtitles.reikosfarming.entity.woodpecker.pileated_call",
     "sounds": [
       "reikosfarming:entity/woodpecker/pileated_call1",
-      "reikosfarming:entity/woodpecker/pileated_call2"
+      "reikosfarming:entity/woodpecker/pileated_call2",
+      "reikosfarming:entity/woodpecker/pileated_call3"
     ]
   },
   "entity.woodpecker.hurt": {
@@ -1929,7 +1950,8 @@
     "sounds": [
       "reikosfarming:entity/seagull/call1",
       "reikosfarming:entity/seagull/call2",
-      "reikosfarming:entity/seagull/call3"
+      "reikosfarming:entity/seagull/call3",
+      "reikosfarming:entity/seagull/call4"
     ]
   },
   "entity.seagull.laugh": {
@@ -1951,7 +1973,8 @@
     "subtitle": "subtitles.reikosfarming.entity.pelican.grunt",
     "sounds": [
       "reikosfarming:entity/pelican/grunt1",
-      "reikosfarming:entity/pelican/grunt2"
+      "reikosfarming:entity/pelican/grunt2",
+      "reikosfarming:entity/pelican/grunt3"
     ]
   },
   "entity.pelican.scoop": {
@@ -1981,7 +2004,8 @@
     "sounds": [
       "reikosfarming:entity/flamingo/honk1",
       "reikosfarming:entity/flamingo/honk2",
-      "reikosfarming:entity/flamingo/honk3"
+      "reikosfarming:entity/flamingo/honk3",
+      "reikosfarming:entity/flamingo/honk4"
     ]
   },
   "entity.flamingo.dabble": {
@@ -2246,7 +2270,8 @@
     "sounds": [
       "reikosfarming:entity/toucan/croak1",
       "reikosfarming:entity/toucan/croak2",
-      "reikosfarming:entity/toucan/croak3"
+      "reikosfarming:entity/toucan/croak3",
+      "reikosfarming:entity/toucan/croak4"
     ]
   },
   "entity.toucan.hurt": {
@@ -2267,7 +2292,8 @@
     "sounds": [
       "reikosfarming:entity/macaw/squawk1",
       "reikosfarming:entity/macaw/squawk2",
-      "reikosfarming:entity/macaw/squawk3"
+      "reikosfarming:entity/macaw/squawk3",
+      "reikosfarming:entity/macaw/squawk4"
     ]
   },
   "entity.macaw.talk": {
@@ -2569,14 +2595,17 @@
     "sounds": [
       "reikosfarming:entity/crane/call1",
       "reikosfarming:entity/crane/call2",
-      "reikosfarming:entity/crane/call3"
+      "reikosfarming:entity/crane/call3",
+      "reikosfarming:entity/crane/call4",
+      "reikosfarming:entity/crane/call5"
     ]
   },
   "entity.stork.clatter": {
     "subtitle": "subtitles.reikosfarming.entity.stork.clatter",
     "sounds": [
       "reikosfarming:entity/stork/clatter1",
-      "reikosfarming:entity/stork/clatter2"
+      "reikosfarming:entity/stork/clatter2",
+      "reikosfarming:entity/stork/clatter3"
     ]
   },
   "entity.shoebill.clatter": {
@@ -2597,7 +2626,8 @@
     "sounds": [
       "reikosfarming:entity/cormorant/grunt1",
       "reikosfarming:entity/cormorant/grunt2",
-      "reikosfarming:entity/cormorant/grunt3"
+      "reikosfarming:entity/cormorant/grunt3",
+      "reikosfarming:entity/cormorant/grunt4"
     ]
   },
   "entity.loon.wail": {
@@ -2806,7 +2836,8 @@
     "subtitle": "subtitles.reikosfarming.entity.kiwi.call",
     "sounds": [
       "reikosfarming:entity/kiwi/call1",
-      "reikosfarming:entity/kiwi/call2"
+      "reikosfarming:entity/kiwi/call2",
+      "reikosfarming:entity/kiwi/call3"
     ]
   },
   "entity.kiwi.snuffle": {
@@ -3278,7 +3309,8 @@
     "subtitle": "subtitles.reikosfarming.entity.plover.call",
     "sounds": [
       "reikosfarming:entity/plover/call1",
-      "reikosfarming:entity/plover/call2"
+      "reikosfarming:entity/plover/call2",
+      "reikosfarming:entity/plover/call3"
     ]
   },
   "entity.warthog.grunt": {
@@ -3477,7 +3509,8 @@
     "sounds": [
       "reikosfarming:entity/cockatoo/screech1",
       "reikosfarming:entity/cockatoo/screech2",
-      "reikosfarming:entity/cockatoo/screech3"
+      "reikosfarming:entity/cockatoo/screech3",
+      "reikosfarming:entity/cockatoo/screech4"
     ]
   },
   "entity.cockatoo.chatter": {
@@ -3516,7 +3549,9 @@
     "sounds": [
       "reikosfarming:entity/lyrebird/song1",
       "reikosfarming:entity/lyrebird/song2",
-      "reikosfarming:entity/lyrebird/song3"
+      "reikosfarming:entity/lyrebird/song3",
+      "reikosfarming:entity/lyrebird/song4",
+      "reikosfarming:entity/lyrebird/song5"
     ]
   },
   "entity.paradise_bird.call": {
@@ -4270,14 +4305,14 @@
     "subtitle": "subtitles.reikosfarming.entity.cuckoo.call",
     "sounds": [
       "reikosfarming:entity/cuckoo/call1",
-      "reikosfarming:entity/cuckoo/call2"
+      "reikosfarming:entity/cuckoo/call2",
+      "reikosfarming:entity/cuckoo/call3"
     ]
   },
   "entity.cuckoo.chuckle": {
     "subtitle": "subtitles.reikosfarming.entity.cuckoo.chuckle",
     "sounds": [
-      "reikosfarming:entity/cuckoo/chuckle1",
-      "reikosfarming:entity/cuckoo/chuckle2"
+      "reikosfarming:entity/cuckoo/chuckle1"
     ]
   },
   "entity.cuckoo.beg": {
@@ -4305,14 +4340,17 @@
       "reikosfarming:entity/nightingale/song1",
       "reikosfarming:entity/nightingale/song2",
       "reikosfarming:entity/nightingale/song3",
-      "reikosfarming:entity/nightingale/song4"
+      "reikosfarming:entity/nightingale/song4",
+      "reikosfarming:entity/nightingale/song5",
+      "reikosfarming:entity/nightingale/song6"
     ]
   },
   "entity.nightingale.chirp": {
     "subtitle": "subtitles.reikosfarming.entity.nightingale.chirp",
     "sounds": [
       "reikosfarming:entity/nightingale/chirp1",
-      "reikosfarming:entity/nightingale/chirp2"
+      "reikosfarming:entity/nightingale/chirp2",
+      "reikosfarming:entity/nightingale/chirp3"
     ]
   },
   "entity.hamster.squeak": {
@@ -4342,7 +4380,8 @@
     "sounds": [
       "reikosfarming:entity/budgie/chatter1",
       "reikosfarming:entity/budgie/chatter2",
-      "reikosfarming:entity/budgie/chatter3"
+      "reikosfarming:entity/budgie/chatter3",
+      "reikosfarming:entity/budgie/chatter4"
     ]
   },
   "entity.budgie.whistle": {
@@ -4355,7 +4394,8 @@
     "subtitle": "subtitles.reikosfarming.entity.canary.chirp",
     "sounds": [
       "reikosfarming:entity/canary/chirp1",
-      "reikosfarming:entity/canary/chirp2"
+      "reikosfarming:entity/canary/chirp2",
+      "reikosfarming:entity/canary/chirp3"
     ]
   },
   "entity.canary.song": {

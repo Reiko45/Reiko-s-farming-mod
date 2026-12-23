@@ -398,7 +398,7 @@ public abstract class LandBird extends TrustingBird {
     }
 
     /** It sits down for a nap now and then, and all night. */
-    protected class NapGoal extends Goal {
+    public class NapGoal extends Goal {
         private int time;
 
         public NapGoal() {
