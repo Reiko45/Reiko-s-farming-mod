@@ -77,8 +77,6 @@ public class ReindeerEntity extends Cow {
     public static final int ANTLERS_SHED = 2;
     /** How far round a hurt reindeer the herd bolts with it. */
     public static final double HERD_ALARM = 12.0;
-    /** How much deeper a reindeer's grunt is than a fallow deer's bleat. */
-    private static final float VOICE = 0.75F;
 
     /** Its coat. */
     public enum Variant {
@@ -396,7 +394,7 @@ public class ReindeerEntity extends Cow {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return Deer.DEER_AMBIENT.get();
+        return Reindeer.AMBIENT.get();
     }
 
     @Override
@@ -406,18 +404,18 @@ public class ReindeerEntity extends Cow {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return Deer.DEER_HURT.get();
+        return Reindeer.HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return Deer.DEER_DEATH.get();
+        return Reindeer.DEATH.get();
     }
 
-    /** A deeper, gruntier voice than a fallow deer's; a calf's is higher. */
+    /** A calf's grunt is higher. */
     @Override
     public float getVoicePitch() {
-        return isBaby() ? (random.nextFloat() - random.nextFloat()) * 0.2F + 1.3F : super.getVoicePitch() * VOICE;
+        return isBaby() ? (random.nextFloat() - random.nextFloat()) * 0.2F + 1.3F : super.getVoicePitch();
     }
 
     @Override

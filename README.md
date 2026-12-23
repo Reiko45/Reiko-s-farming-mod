@@ -6646,7 +6646,10 @@ tag and attaches the jar to the release. The jar's version number comes from `mo
 ## Sound credits
 
 Ducks, geese, turkeys, barn owls, bison, elk, coyotes, bears, lions, gibbons, kookaburras, loons and koalas speak with real
-recordings, shared under CC BY 4.0, under CC0 or in the public domain. Everyone who recorded them is listed in
+recordings. So do tigers, cheetahs, giraffes, gorillas, orangutans, dholes, dingoes, saigas, reindeer, red pandas, rhinos, meerkats,
+Tasmanian devils, walruses and snowy owls. No free recording of about 25 rare animals turned up, so a close relative speaks for them
+(a snow leopard's voice is a tiger's, an okapi's a giraffe's); the credits say who stands in for whom. The recordings are shared
+under CC BY 4.0, CC BY 3.0, under CC0 or in the public domain. Everyone who recorded them is listed in
 `src/main/resources/reikosfarming_sound_credits.md`, which ships inside the jar. CC BY recordings must stay credited: when one
 is added, swapped or removed, change its line there too.
 

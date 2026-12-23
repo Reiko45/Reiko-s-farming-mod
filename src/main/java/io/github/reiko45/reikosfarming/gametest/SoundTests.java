@@ -6,6 +6,8 @@ import com.google.gson.JsonParser;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.bison.Bison;
 import io.github.reiko45.reikosfarming.bison.BisonEntity;
+import io.github.reiko45.reikosfarming.reindeer.Reindeer;
+import io.github.reiko45.reikosfarming.reindeer.ReindeerEntity;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -25,6 +27,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.fml.ModList;
@@ -118,10 +121,9 @@ public final class SoundTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "bison_voice")
-    public static void aBisonGruntsAndBellowsLikeABison(GameTestHelper helper) {
-        BisonEntity bison = helper.spawnWithNoFreeWill(Bison.ENTITY.get(), new BlockPos(2, 1, 2));
-        AABB here = bison.getBoundingBox().inflate(1.0);
+    /** The sounds {@code animal} makes while {@code doing} runs. */
+    private static List<ResourceLocation> hear(GameTestHelper helper, Entity animal, Runnable doing) {
+        AABB here = animal.getBoundingBox().inflate(1.0);
         List<ResourceLocation> heard = new ArrayList<>();
         Consumer<PlayLevelSoundEvent.AtPosition> ears = event -> {
             if (event.getLevel() == helper.getLevel() && here.contains(event.getPosition()) && event.getSound() != null) {
@@ -130,12 +132,32 @@ public final class SoundTests {
         };
         NeoForge.EVENT_BUS.addListener(ears);
         try {
-            bison.playAmbientSound();
-            bison.setTarget(helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(5, 1, 5)));
+            doing.run();
         } finally {
             NeoForge.EVENT_BUS.unregister(ears);
         }
+        return heard;
+    }
+
+    @GameTest(template = "empty", batch = "bison_voice")
+    public static void aBisonGruntsAndBellowsLikeABison(GameTestHelper helper) {
+        BisonEntity bison = helper.spawnWithNoFreeWill(Bison.ENTITY.get(), new BlockPos(2, 1, 2));
+        List<ResourceLocation> heard = hear(helper, bison, () -> {
+            bison.playAmbientSound();
+            bison.setTarget(helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(5, 1, 5)));
+        });
         helper.assertTrue(heard.equals(List.of(Bison.AMBIENT.getId(), Bison.BELLOW.getId())), "A bison should grunt, then bellow at its foe, not " + heard);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "reindeer_voice")
+    public static void aReindeerGruntsLikeAReindeer(GameTestHelper helper) {
+        ReindeerEntity reindeer = helper.spawnWithNoFreeWill(Reindeer.ENTITY.get(), new BlockPos(2, 1, 2));
+        List<ResourceLocation> heard = hear(helper, reindeer, () -> {
+            reindeer.playAmbientSound();
+            reindeer.hurt(reindeer.damageSources().generic(), 0.5F);
+        });
+        helper.assertTrue(heard.equals(List.of(Reindeer.AMBIENT.getId(), Reindeer.HURT.getId())), "A reindeer should grunt, then cry out, not " + heard);
         helper.succeed();
     }
 }
