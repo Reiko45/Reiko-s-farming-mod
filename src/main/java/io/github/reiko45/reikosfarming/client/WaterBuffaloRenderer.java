@@ -35,10 +35,8 @@ public class WaterBuffaloRenderer extends MobRenderer<WaterBuffaloEntity, WaterB
 
     @Override
     protected void scale(WaterBuffaloEntity buffalo, PoseStack pose, float partialTick) {
-        float scale = buffalo.isBaby() ? 0.5F : Breeds.is(buffalo, AnimalBreed.JAFARABADI) ? JAFARABADI_SCALE : 1.0F;
-        if (scale != 1.0F) {
-            pose.scale(scale, scale, scale);
-        }
+        float scale = WaterBuffaloModel.SCALE * (buffalo.isBaby() ? 0.5F : Breeds.is(buffalo, AnimalBreed.JAFARABADI) ? JAFARABADI_SCALE : 1.0F);
+        pose.scale(scale, scale, scale);
     }
 
     @Override

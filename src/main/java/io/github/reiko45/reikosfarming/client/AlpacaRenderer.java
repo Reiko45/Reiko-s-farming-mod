@@ -19,7 +19,6 @@ import net.minecraft.resources.ResourceLocation;
 public class AlpacaRenderer extends MobRenderer<AlpacaEntity, AlpacaModel> {
     private static final Map<AlpacaShade, ResourceLocation> SHADES = new EnumMap<>(AlpacaShade.class);
     private static final Map<AlpacaShade, ResourceLocation> SURI_SHADES = new EnumMap<>(AlpacaShade.class);
-    private static final float SCALE = 0.9F;
     private static final float CRIA_SCALE = 0.5F;
 
     static {
@@ -44,7 +43,7 @@ public class AlpacaRenderer extends MobRenderer<AlpacaEntity, AlpacaModel> {
 
     @Override
     protected void scale(AlpacaEntity alpaca, PoseStack pose, float partialTick) {
-        float scale = alpaca.isBaby() ? SCALE * CRIA_SCALE : SCALE;
+        float scale = alpaca.isBaby() ? AlpacaModel.SCALE * CRIA_SCALE : AlpacaModel.SCALE;
         pose.scale(scale, scale, scale);
     }
 }

@@ -31,9 +31,8 @@ public class ElkRenderer extends MobRenderer<ElkEntity, ElkModel> {
 
     @Override
     protected void scale(ElkEntity elk, PoseStack pose, float partialTick) {
-        if (elk.isBaby()) {
-            pose.scale(CALF_SCALE, CALF_SCALE, CALF_SCALE);
-        }
+        float scale = elk.isBaby() ? CALF_SCALE * ElkModel.SCALE : ElkModel.SCALE;
+        pose.scale(scale, scale, scale);
     }
 
     @Override

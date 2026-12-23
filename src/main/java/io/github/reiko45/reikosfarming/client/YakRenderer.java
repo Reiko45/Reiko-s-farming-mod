@@ -40,10 +40,8 @@ public class YakRenderer extends MobRenderer<YakEntity, YakModel> {
 
     @Override
     protected void scale(YakEntity yak, PoseStack pose, float partialTick) {
-        float scale = (yak.isBaby() ? CALF_SCALE : 1.0F) * (Breeds.is(yak, AnimalBreed.JIULONG) ? JIULONG_SCALE : 1.0F);
-        if (scale != 1.0F) {
-            pose.scale(scale, scale, scale);
-        }
+        float scale = YakModel.SCALE * (yak.isBaby() ? CALF_SCALE : 1.0F) * (Breeds.is(yak, AnimalBreed.JIULONG) ? JIULONG_SCALE : 1.0F);
+        pose.scale(scale, scale, scale);
     }
 
     @Override

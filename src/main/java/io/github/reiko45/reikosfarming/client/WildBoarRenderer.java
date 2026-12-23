@@ -14,7 +14,6 @@ import net.minecraft.resources.ResourceLocation;
 public class WildBoarRenderer extends MobRenderer<WildBoarEntity, WildBoarModel> {
     private static final Map<WildBoarEntity.Coat, ResourceLocation> COATS = new EnumMap<>(WildBoarEntity.Coat.class);
     private static final ResourceLocation PIGLET = ReikosFarming.id("textures/entity/wild_boar/piglet.png");
-    private static final float SCALE = 0.85F;
     private static final float PIGLET_SCALE = 0.45F;
 
     static {
@@ -34,7 +33,7 @@ public class WildBoarRenderer extends MobRenderer<WildBoarEntity, WildBoarModel>
 
     @Override
     protected void scale(WildBoarEntity boar, PoseStack pose, float partialTick) {
-        float scale = boar.isBaby() ? SCALE * PIGLET_SCALE : SCALE;
+        float scale = boar.isBaby() ? WildBoarModel.SCALE * PIGLET_SCALE : WildBoarModel.SCALE;
         pose.scale(scale, scale, scale);
     }
 

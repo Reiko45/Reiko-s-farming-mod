@@ -33,9 +33,8 @@ public class FallowDeerRenderer extends MobRenderer<FallowDeerEntity, FallowDeer
 
     @Override
     protected void scale(FallowDeerEntity deer, PoseStack pose, float partialTick) {
-        if (deer.isBaby()) {
-            pose.scale(FAWN_SCALE, FAWN_SCALE, FAWN_SCALE);
-        }
+        float scale = deer.isBaby() ? FAWN_SCALE * FallowDeerModel.SCALE : FallowDeerModel.SCALE;
+        pose.scale(scale, scale, scale);
     }
 
     @Override

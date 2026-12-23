@@ -13,8 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 /** Draws an ox in its coat, bigger than a cow, and an ox calf little more than half its size, with no horns yet. */
 public class OxRenderer extends MobRenderer<OxEntity, OxModel> {
     private static final Map<OxEntity.Coat, ResourceLocation> COATS = new EnumMap<>(OxEntity.Coat.class);
-    private static final float SCALE = 1.15F;
-    private static final float CALF_SCALE = 0.6F;
+    private static final float CALF_SCALE = 0.52F;
 
     static {
         for (OxEntity.Coat coat : OxEntity.Coat.values()) {
@@ -33,7 +32,7 @@ public class OxRenderer extends MobRenderer<OxEntity, OxModel> {
 
     @Override
     protected void scale(OxEntity ox, PoseStack pose, float partialTick) {
-        float scale = ox.isBaby() ? CALF_SCALE : SCALE;
+        float scale = ox.isBaby() ? OxModel.SCALE * CALF_SCALE : OxModel.SCALE;
         pose.scale(scale, scale, scale);
     }
 

@@ -19,8 +19,7 @@ import net.minecraft.resources.ResourceLocation;
 public class MuskOxRenderer extends MobRenderer<MuskOxEntity, MuskOxModel> {
     private static final ResourceLocation TEXTURE = ReikosFarming.id("textures/entity/musk_ox/musk_ox.png");
     private static final ResourceLocation QIVIUT = ReikosFarming.id("textures/entity/musk_ox/qiviut.png");
-    private static final float SCALE = 1.1F;
-    private static final float CALF_SCALE = 0.55F;
+    private static final float CALF_SCALE = 0.5F;
 
     public MuskOxRenderer(EntityRendererProvider.Context context) {
         super(context, new MuskOxModel(context.bakeLayer(MuskOxModel.LAYER)), 0.8F);
@@ -34,7 +33,7 @@ public class MuskOxRenderer extends MobRenderer<MuskOxEntity, MuskOxModel> {
 
     @Override
     protected void scale(MuskOxEntity muskOx, PoseStack pose, float partialTick) {
-        float scale = muskOx.isBaby() ? CALF_SCALE : SCALE;
+        float scale = muskOx.isBaby() ? MuskOxModel.SCALE * CALF_SCALE : MuskOxModel.SCALE;
         pose.scale(scale, scale, scale);
     }
 
@@ -44,7 +43,7 @@ public class MuskOxRenderer extends MobRenderer<MuskOxEntity, MuskOxModel> {
         super.render(muskOx, entityYaw, partialTick, pose, buffers, light);
     }
 
-    /** The qiviut over the body and hump. The body never moves, so the layer needs no pose from the model. */
+    /** The qiviut over the body and hump, which moves as the body does. */
     private static class QiviutLayer extends RenderLayer<MuskOxEntity, MuskOxModel> {
         private final ModelPart qiviut;
 
@@ -59,6 +58,7 @@ public class MuskOxRenderer extends MobRenderer<MuskOxEntity, MuskOxModel> {
             if (muskOx.isCombed() || muskOx.isInvisible()) {
                 return;
             }
+            qiviut.getChild("body").copyFrom(getParentModel().body);
             VertexConsumer buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(QIVIUT));
             qiviut.render(pose, buffer, light, LivingEntityRenderer.getOverlayCoords(muskOx, 0.0F));
         }
