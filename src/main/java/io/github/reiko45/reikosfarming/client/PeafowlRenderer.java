@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 /**
  * Draws a peafowl in its plumage (or, of a breed, in its breed's): a peacock at 0.85 size, a peahen a little smaller, a chick half
@@ -46,14 +45,6 @@ public class PeafowlRenderer extends MobRenderer<PeafowlEntity, PeafowlModel> {
     protected void scale(PeafowlEntity peafowl, PoseStack pose, float partialTick) {
         float scale = peafowl.isBaby() ? PEAHEN_SCALE * 0.5F : peafowl.isMale() ? PEACOCK_SCALE : PEAHEN_SCALE;
         pose.scale(scale, scale, scale);
-    }
-
-    /** How far its wings are raised: they beat while it's in the air, as a hen's do. */
-    @Override
-    protected float getBob(PeafowlEntity peafowl, float partialTick) {
-        float flap = Mth.lerp(partialTick, peafowl.oFlap, peafowl.flap);
-        float flapSpeed = Mth.lerp(partialTick, peafowl.oFlapSpeed, peafowl.flapSpeed);
-        return (Mth.sin(flap) + 1.0F) * flapSpeed;
     }
 
     @Override

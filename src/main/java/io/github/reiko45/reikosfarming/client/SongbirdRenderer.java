@@ -6,7 +6,6 @@ import io.github.reiko45.reikosfarming.songbird.SongbirdEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 /** Draws a robin, a cardinal (the hen in her warm brown) or a blue jay, its wings beating in flight and folded when it sits. */
 public class SongbirdRenderer extends MobRenderer<SongbirdEntity, SongbirdModel> {
@@ -35,13 +34,5 @@ public class SongbirdRenderer extends MobRenderer<SongbirdEntity, SongbirdModel>
             case CARDINAL -> bird.isFemale() ? CARDINAL_HEN : CARDINAL;
             case BLUE_JAY -> BLUE_JAY;
         };
-    }
-
-    /** How far through its wing beat it is, like a parrot's. */
-    @Override
-    protected float getBob(SongbirdEntity bird, float partialTick) {
-        float flap = Mth.lerp(partialTick, bird.oFlap, bird.flap);
-        float speed = Mth.lerp(partialTick, bird.oFlapSpeed, bird.flapSpeed);
-        return (Mth.sin(flap) + 1.0F) * speed;
     }
 }

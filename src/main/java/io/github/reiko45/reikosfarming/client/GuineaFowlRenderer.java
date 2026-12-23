@@ -12,7 +12,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -51,14 +50,6 @@ public class GuineaFowlRenderer extends MobRenderer<GuineaFowlEntity, GuineaFowl
     protected void scale(GuineaFowlEntity guinea, PoseStack pose, float partialTick) {
         float scale = guinea.isBaby() ? SCALE * 0.5F : SCALE;
         pose.scale(scale, scale, scale);
-    }
-
-    /** How far its wings are raised: they beat while it's in the air, as a hen's do. */
-    @Override
-    protected float getBob(GuineaFowlEntity guinea, float partialTick) {
-        float flap = Mth.lerp(partialTick, guinea.oFlap, guinea.flap);
-        float flapSpeed = Mth.lerp(partialTick, guinea.oFlapSpeed, guinea.flapSpeed);
-        return (Mth.sin(flap) + 1.0F) * flapSpeed;
     }
 
     @Override
