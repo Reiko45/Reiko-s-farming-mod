@@ -82,7 +82,6 @@ public final class CaveAnimals {
     public static final int FRY_PRICE = 5;
 
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, ReikosFarming.MOD_ID);
-    public static final DeferredHolder<SoundEvent, SoundEvent> SALAMANDER_SQUEAK = sound("entity.salamander.squeak");
     /** An olm flaring its gills: a rush of small bubbles. */
     public static final DeferredHolder<SoundEvent, SoundEvent> OLM_STIR = sound("entity.olm.stir");
     /** A ceiling of glowworms going out. */
