@@ -34,6 +34,8 @@ public class GermanShepherdEntity extends PetDogEntity {
     /** How near a creeper may come before it barks, and how often it barks, in ticks. */
     public static final double CREEPER_BARK = 14.0;
     public static final int BARK_EVERY = 30;
+    /** Within this of a monster, in blocks, it needs no path to get to it. */
+    private static final double LAST_STEP = 2.5;
     private static final List<DogCoat> COATS = List.of(DogCoat.BLACK_AND_TAN, DogCoat.SABLE, DogCoat.BLACK);
 
     public GermanShepherdEntity(EntityType<? extends GermanShepherdEntity> type, Level level) {
@@ -72,6 +74,16 @@ public class GermanShepherdEntity extends PetDogEntity {
                 super.start();
                 workingAt(true);
                 bark();
+            }
+
+            @Override
+            public void tick() {
+                super.tick();
+                LivingEntity target = getTarget();
+                // A path ends a block short of its target, which can be just out of reach of a bite: the last step it takes without one.
+                if (target != null && getNavigation().isDone() && !isWithinMeleeAttackRange(target) && distanceToSqr(target) < LAST_STEP * LAST_STEP) {
+                    getMoveControl().setWantedPosition(target.getX(), target.getY(), target.getZ(), 1.4);
+                }
             }
 
             @Override
