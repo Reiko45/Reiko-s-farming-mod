@@ -13,8 +13,7 @@ import net.minecraft.util.Mth;
 /**
  * A Bale Stacker: a blue slatted bed on a pair of wheels, with tall posts at its back for the stack to stand against, and a yellow
  * chain loader hinged on its right that reaches down to the ground beside the tractor and folds up when it's raised. The bed tips
- * up on its back edge to stand a stack on the ground. See {@link AttachmentModel} for how it's placed and raised. The boxes and the
- * texture come from the script in the project files, tools/bale-wrapper-stacker-textures/draw.py.
+ * up on its back edge to stand a stack on the ground. See {@link AttachmentModel} for how it's placed and raised.
  */
 public class BaleStackerModel extends AttachmentModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ReikosFarming.id("bale_stacker"), "main");
@@ -41,37 +40,39 @@ public class BaleStackerModel extends AttachmentModel {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         PartDefinition frame = root.addOrReplaceChild("frame", CubeListBuilder.create()
-                .texOffs(60, 84).addBox(-2.0F, -2.0F, -2.0F, 4.0F, 3.0F, 4.0F)  // coupler
-                .texOffs(84, 68).addBox(-1.0F, -1.0F, -11.0F, 2.0F, 2.0F, 9.0F)  // drawbar
-                .texOffs(0, 0).addBox(-10.0F, 3.0F, -42.0F, 2.0F, 2.0F, 32.0F)  // chassis
-                .texOffs(0, 0).addBox(8.0F, 3.0F, -42.0F, 2.0F, 2.0F, 32.0F)  // chassis
-                .texOffs(0, 93).addBox(-15.0F, 4.0F, -33.0F, 30.0F, 2.0F, 2.0F)  // axle
-                .texOffs(106, 68).addBox(10.0F, 1.0F, -21.0F, 3.0F, 3.0F, 6.0F),  // arm_mount
+                .texOffs(18, 103).addBox(-2.0F, -2.0F, -2.0F, 4.0F, 3.0F, 4.0F)  // coupler
+                .texOffs(93, 81).addBox(-1.0F, -1.0F, -11.0F, 2.0F, 2.0F, 9.0F)  // drawbar
+                .texOffs(0, 69).addBox(-10.0F, 3.0F, -42.0F, 2.0F, 2.0F, 32.0F)  // chassis
+                .texOffs(0, 69).addBox(8.0F, 3.0F, -42.0F, 2.0F, 2.0F, 32.0F)  // chassis
+                .texOffs(0, 113).addBox(-12.0F, 4.0F, -33.0F, 24.0F, 2.0F, 2.0F)  // axle
+                .texOffs(0, 103).addBox(10.0F, 1.5F, -21.0F, 3.0F, 3.0F, 6.0F)  // arm_mount
+                .texOffs(42, 117).addBox(-8.0F, 3.0F, -12.5F, 16.0F, 2.0F, 2.0F)  // front_member
+                .texOffs(34, 103).addBox(-4.5F, -1.5F, -9.5F, 3.5F, 3.0F, 4.0F)  // valve_block
+                .texOffs(68, 89).addBox(2.0F, 0.0F, -10.0F, 1.0F, 1.0F, 9.0F)  // hose
+                .texOffs(78, 120).addBox(-11.0F, 2.5F, -43.0F, 3.0F, 2.0F, 1.0F)  // lamp
+                .texOffs(78, 120).addBox(8.0F, 2.5F, -43.0F, 3.0F, 2.0F, 1.0F),  // lamp
                 PartPose.offset(0.0F, -10.0F, 20.0F));
         frame.addOrReplaceChild("bed", CubeListBuilder.create()
-                .texOffs(0, 34).addBox(-12.0F, 0.0F, 0.0F, 24.0F, 2.0F, 32.0F)  // deck
-                .texOffs(112, 34).addBox(-12.0F, -26.0F, -2.0F, 2.0F, 28.0F, 2.0F)  // stop_post
-                .texOffs(112, 34).addBox(10.0F, -26.0F, -2.0F, 2.0F, 28.0F, 2.0F)  // stop_post
-                .texOffs(64, 93).addBox(-10.0F, -26.0F, -2.0F, 20.0F, 2.0F, 2.0F)  // stop_bar
-                .texOffs(76, 84).addBox(-12.0F, -3.0F, 30.0F, 24.0F, 3.0F, 2.0F),  // front_lip
+                .texOffs(0, 0).addBox(-12.5F, -2.0F, 0.0F, 1.0F, 3.0F, 31.5F)  // side_rail
+                .texOffs(0, 0).addBox(11.5F, -2.0F, 0.0F, 1.0F, 3.0F, 31.5F)  // side_rail
+                .texOffs(86, 120).addBox(-10.0F, -14.0F, -1.5F, 20.0F, 1.0F, 1.0F)  // stop_rail
+                .texOffs(0, 117).addBox(-9.5F, 2.0F, 8.0F, 19.0F, 1.5F, 2.0F)  // cross_member
+                .texOffs(0, 117).addBox(-9.5F, 2.0F, 22.0F, 19.0F, 1.5F, 2.0F)  // cross_member
+                .texOffs(0, 35).addBox(-12.0F, 0.0F, 0.0F, 24.0F, 2.0F, 32.0F)  // deck
+                .texOffs(112, 0).addBox(-12.0F, -26.0F, -2.0F, 2.0F, 28.0F, 2.0F)  // stop_post
+                .texOffs(112, 0).addBox(10.0F, -26.0F, -2.0F, 2.0F, 28.0F, 2.0F)  // stop_post
+                .texOffs(52, 113).addBox(-10.0F, -26.0F, -2.0F, 20.0F, 2.0F, 2.0F)  // stop_bar
+                .texOffs(49, 108).addBox(-12.0F, -3.0F, 30.0F, 24.0F, 3.0F, 2.0F),  // front_lip
                 PartPose.offset(0.0F, 1.0F, -42.0F));
         frame.addOrReplaceChild("loader", CubeListBuilder.create()
-                .texOffs(0, 97).addBox(0.0F, -1.0F, -5.0F, 24.0F, 2.0F, 1.0F)  // loader_rail
-                .texOffs(0, 97).addBox(0.0F, -1.0F, 4.0F, 24.0F, 2.0F, 1.0F)  // loader_rail
-                .texOffs(0, 84).addBox(1.0F, -0.5F, -4.0F, 22.0F, 1.0F, 8.0F)  // chain
-                .texOffs(60, 68).addBox(22.0F, -2.0F, -5.0F, 2.0F, 2.0F, 10.0F)  // fork
-                .texOffs(108, 93).addBox(20.0F, 0.0F, -6.0F, 3.0F, 3.0F, 1.0F),  // guide
+                .texOffs(78, 117).addBox(0.0F, -1.0F, -5.0F, 24.0F, 2.0F, 1.0F)  // loader_rail
+                .texOffs(78, 117).addBox(0.0F, -1.0F, 4.0F, 24.0F, 2.0F, 1.0F)  // loader_rail
+                .texOffs(68, 99).addBox(1.0F, -0.5F, -4.0F, 22.0F, 1.0F, 8.0F)  // chain
+                .texOffs(93, 69).addBox(22.1F, -2.0F, -5.0F, 2.0F, 2.0F, 10.0F)  // fork
+                .texOffs(101, 108).addBox(20.0F, 0.0F, -6.0F, 3.0F, 3.0F, 1.0F),  // guide
                 PartPose.offset(12.0F, 1.0F, -18.0F));
-        frame.addOrReplaceChild("left_wheel", CubeListBuilder.create()
-                .texOffs(0, 68).addBox(-1.0F, -5.0F, -3.0F, 2.0F, 10.0F, 6.0F)  // tyre_a
-                .texOffs(16, 68).addBox(-1.0F, -3.0F, -5.0F, 2.0F, 6.0F, 10.0F)  // tyre_b
-                .texOffs(40, 68).addBox(-1.0F, -4.0F, -4.0F, 2.0F, 8.0F, 8.0F),  // tyre_c
-                PartPose.offset(-14.0F, 5.0F, -32.0F));
-        frame.addOrReplaceChild("right_wheel", CubeListBuilder.create()
-                .texOffs(0, 68).addBox(-1.0F, -5.0F, -3.0F, 2.0F, 10.0F, 6.0F)  // tyre_a
-                .texOffs(16, 68).addBox(-1.0F, -3.0F, -5.0F, 2.0F, 6.0F, 10.0F)  // tyre_b
-                .texOffs(40, 68).addBox(-1.0F, -4.0F, -4.0F, 2.0F, 8.0F, 8.0F),  // tyre_c
-                PartPose.offset(14.0F, 5.0F, -32.0F));
+        MachineWheels.at(68, 69).wheel(frame, "left_wheel", 5.0F, 3.0F, 12, 1.0F, 2.0F, PartPose.offset(-14.0F, 5.0F, -32.0F));
+        MachineWheels.at(68, 69).wheel(frame, "right_wheel", 5.0F, 3.0F, 12, 1.0F, 2.0F, PartPose.offset(14.0F, 5.0F, -32.0F));
         frame.addOrReplaceChild("left_wing", CubeListBuilder.create(),
                 PartPose.offset(0.0F, 0.0F, 0.0F));
         frame.addOrReplaceChild("right_wing", CubeListBuilder.create(),

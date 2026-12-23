@@ -51,16 +51,19 @@ public class TedderModel extends AttachmentModel {
         PartDefinition frame = root.addOrReplaceChild("frame", CubeListBuilder.create()
                 .texOffs(202, 0).addBox(-2.0F, -2.0F, -2.0F, 4.0F, 3.0F, 4.0F)  // the coupler on the ball
                 .texOffs(0, 0).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 15.0F)  // the drawbar
-                .texOffs(142, 0).addBox(-2.0F, -4.0F, -21.0F, 4.0F, 5.0F, 4.0F)  // the headstock up to the toolbar
+                .texOffs(123, 0).addBox(-2.0F, -3.75F, -21.25F, 4.0F, 4.75F, 4.5F)  // the headstock up to the toolbar
                 .texOffs(34, 0).addBox(2.0F, 0.0F, -16.0F, 2.0F, 2.0F, 14.0F)  // the power take-off shaft in its yellow guard
-                .texOffs(0, 17).addBox(-40.0F, -4.0F, -21.0F, 80.0F, 2.0F, 2.0F)  // the toolbar the rotors hang from
+                .texOffs(81, 11).addBox(-40.0F, -4.0F, -21.0F, 80.0F, 2.0F, 2.0F)  // the toolbar the rotors hang from
                 .texOffs(182, 0).addBox(-3.0F, -7.0F, -22.0F, 6.0F, 3.0F, 4.0F)  // the main gearbox on top
                 .texOffs(222, 0).addBox(-9.0F, -3.0F, -26.0F, 1.0F, 1.0F, 5.0F)  // the windrow board's arms
-                .texOffs(222, 0).addBox(8.0F, -3.0F, -26.0F, 1.0F, 1.0F, 5.0F),
+                .texOffs(222, 0).addBox(8.0F, -3.0F, -26.0F, 1.0F, 1.0F, 5.0F)
+                .texOffs(102, 15).addBox(-2.0F, -8.0F, -21.0F, 4.0F, 1.0F, 2.0F)  // the gearbox's cap, and lamps on the toolbar's ends
+                .texOffs(245, 0).addBox(-39.0F, -5.0F, -21.5F, 3.0F, 2.0F, 1.0F)
+                .texOffs(245, 0).addBox(36.0F, -5.0F, -21.5F, 3.0F, 2.0F, 1.0F),
                 PartPose.offset(0.0F, HITCH_Y, HITCH_Z));
         // The windrow board, hinged on the ends of its arms behind the toolbar.
         frame.addOrReplaceChild("board", CubeListBuilder.create()
-                .texOffs(82, 0).addBox(-10.0F, 0.0F, -1.0F, 20.0F, 10.0F, 1.0F),
+                .texOffs(81, 0).addBox(-10.0F, 0.0F, -1.0F, 20.0F, 10.0F, 1.0F),
                 PartPose.offset(0.0F, -2.5F, -26.0F));
         for (int i = 0; i < ROTORS.length; i++) {
             rotor(frame, "rotor_" + i, ROTORS[i], -2.0F, -20.0F);
@@ -68,7 +71,7 @@ public class TedderModel extends AttachmentModel {
         // The wings: a length more of toolbar each side, hinged at the toolbar's ends, each with a rotor of its own.
         for (int side = 1; side >= -1; side -= 2) {
             PartDefinition wing = frame.addOrReplaceChild(side > 0 ? "left_wing" : "right_wing", CubeListBuilder.create()
-                    .texOffs(164, 17).addBox(side > 0 ? 0.0F : -16.0F, -1.0F, -1.0F, 16.0F, 2.0F, 2.0F)
+                    .texOffs(66, 15).addBox(side > 0 ? 0.0F : -16.0F, -1.0F, -1.0F, 16.0F, 2.0F, 2.0F)
                     .texOffs(170, 0).addBox(-1.0F, -2.0F, -2.0F, 2.0F, 4.0F, 4.0F),  // the hinge
                     PartPose.offset(side * 40.0F, -3.0F, -20.0F));
             rotor(wing, "rotor", side * WING_ROTOR, 1.0F, 0.0F);
@@ -88,14 +91,23 @@ public class TedderModel extends AttachmentModel {
         for (int arm = 0; arm < 6; arm++) {
             // An arm out from the post, with a pair of spring tines down off its end.
             tines.addOrReplaceChild("arm_" + arm, CubeListBuilder.create()
-                    .texOffs(124, 0).addBox(-0.5F, -0.5F, 1.0F, 1.0F, 1.0F, 8.0F)
+                    .texOffs(140, 0).addBox(-0.5F, -0.5F, 1.0F, 1.0F, 1.0F, 8.0F)
                     .texOffs(218, 0).addBox(-1.5F, 0.5F, 8.0F, 1.0F, 6.0F, 1.0F)
                     .texOffs(218, 0).addBox(0.5F, 0.5F, 8.0F, 1.0F, 6.0F, 1.0F),
                     PartPose.rotation(0.0F, arm * Mth.PI / 3.0F, 0.0F));
         }
-        rotor.addOrReplaceChild("wheel", CubeListBuilder.create()
-                .texOffs(66, 0).addBox(-1.0F, -3.0F, -3.0F, 2.0F, 6.0F, 6.0F),
-                PartPose.offset(0.0F, 9.0F, 0.0F));
+        // The hoop that ties the arms together, in six lengths, and the wheel in its fork.
+        for (int arm = 0; arm < 6; arm++) {
+            tines.addOrReplaceChild("hoop_" + arm, CubeListBuilder.create()
+                    .texOffs(126, 15).addBox(-3.25F, -0.75F, 5.0F, 6.5F, 0.5F, 0.5F),
+                    PartPose.rotation(0.0F, (arm + 0.5F) * Mth.PI / 3.0F, 0.0F));
+        }
+        rotor.addOrReplaceChild("fork", CubeListBuilder.create()
+                .texOffs(114, 15).addBox(-2.0F, 5.5F, -1.0F, 4.0F, 0.75F, 2.0F)
+                .texOffs(234, 0).addBox(-2.0F, 6.0F, -1.0F, 0.5F, 3.5F, 2.0F)
+                .texOffs(234, 0).addBox(1.5F, 6.0F, -1.0F, 0.5F, 3.5F, 2.0F),
+                PartPose.ZERO);
+        MachineWheels.at(66, 0).wheel(rotor, "wheel", 3.0F, 2.0F, 10, 0.75F, 1.0F, PartPose.offset(0.0F, 9.0F, 0.0F));
     }
 
     /** Turns the rotors {@code angle} radians round, each the other way from the next, so each pair throws the hay between them. */

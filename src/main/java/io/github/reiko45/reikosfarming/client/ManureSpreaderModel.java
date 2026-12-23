@@ -56,41 +56,51 @@ public class ManureSpreaderModel extends AttachmentModel {
         // floor stands 7 pixels off the ground, its sides 11 more; it runs from 9 to 45 pixels behind the ball.
         PartDefinition frame = root.addOrReplaceChild("frame", CubeListBuilder.create()
                 // The coupler on the ball, and the tongue back to the box.
-                .texOffs(112, 45).addBox(-2.0F, -2.0F, -2.0F, 4.0F, 3.0F, 4.0F)
-                .texOffs(104, 63).addBox(-1.0F, -1.0F, -10.0F, 2.0F, 2.0F, 8.0F)
+                .texOffs(108, 26).addBox(-2.0F, -2.0F, -2.0F, 4.0F, 3.0F, 4.0F)
+                .texOffs(108, 16).addBox(-1.0F, -1.0F, -10.0F, 2.0F, 2.0F, 8.0F)
                 // The box: its floor (with the chain that creeps the load back), its sides, which run on past the floor to hold the
                 // beaters, and its front.
-                .texOffs(0, 0).addBox(-11.0F, 2.0F, -41.0F, 22.0F, 1.0F, 32.0F)
-                .texOffs(0, 33).addBox(10.0F, -9.0F, -45.0F, 1.0F, 11.0F, 36.0F)
-                .texOffs(0, 33).mirror().addBox(-11.0F, -9.0F, -45.0F, 1.0F, 11.0F, 36.0F).mirror(false)
-                .texOffs(74, 33).addBox(-10.0F, -9.0F, -10.0F, 20.0F, 11.0F, 1.0F)
+                .texOffs(0, 134).addBox(-11.0F, 2.0F, -41.0F, 22.0F, 1.0F, 32.0F)
+                .texOffs(0, 0).addBox(10.0F, -9.0F, -45.0F, 1.0F, 11.0F, 36.0F)
+                .texOffs(0, 47).addBox(-11.0F, -9.0F, -45.0F, 1.0F, 11.0F, 36.0F)
+                .texOffs(66, 191).addBox(-10.0F, -9.0F, -10.0F, 20.0F, 11.0F, 1.0F)
                 // The axle under it, and the bar across the top at the back with the gearbox on it.
-                .texOffs(0, 80).addBox(-15.0F, 3.5F, -34.5F, 30.0F, 1.0F, 1.0F)
-                .texOffs(0, 82).addBox(-11.0F, -10.0F, BEATER_Z - 1.0F, 22.0F, 1.0F, 2.0F)
-                .texOffs(74, 69).addBox(-3.0F, -12.0F, BEATER_Z - 1.5F, 6.0F, 2.0F, 3.0F),
+                .texOffs(68, 206).addBox(-11.0F, 3.5F, -34.5F, 22.0F, 1.0F, 1.0F)
+                .texOffs(68, 203).addBox(-11.0F, -10.0F, BEATER_Z - 1.0F, 22.0F, 1.0F, 2.0F)
+                .texOffs(108, 33).addBox(-3.0F, -12.0F, BEATER_Z - 1.5F, 6.0F, 2.0F, 3.0F)
+                // Steel posts up the sides, the rail round the top, the shaft that drives the beaters, and lamps.
+                .texOffs(116, 0).addBox(11.0F, -9.5F, -38.0F, 0.5F, 12.5F, 1.5F)
+                .texOffs(116, 0).addBox(11.0F, -9.5F, -26.0F, 0.5F, 12.5F, 1.5F)
+                .texOffs(116, 0).addBox(11.0F, -9.5F, -14.0F, 0.5F, 12.5F, 1.5F)
+                .texOffs(116, 0).addBox(-11.5F, -9.5F, -38.0F, 0.5F, 12.5F, 1.5F)
+                .texOffs(116, 0).addBox(-11.5F, -9.5F, -26.0F, 0.5F, 12.5F, 1.5F)
+                .texOffs(116, 0).addBox(-11.5F, -9.5F, -14.0F, 0.5F, 12.5F, 1.5F)
+                .texOffs(0, 167).addBox(9.75F, -10.0F, -40.0F, 1.5F, 1.0F, 31.5F)
+                .texOffs(0, 167).addBox(-11.25F, -10.0F, -40.0F, 1.5F, 1.0F, 31.5F)
+                .texOffs(108, 38).addBox(-3.0F, 0.0F, -9.0F, 6.0F, 3.0F, 2.0F)
+                .texOffs(108, 43).addBox(11.0F, -1.5F, -45.5F, 1.0F, 3.0F, 1.5F)
+                .texOffs(108, 43).addBox(-12.0F, -1.5F, -45.5F, 1.0F, 3.0F, 1.5F),
                 PartPose.offset(0.0F, HITCH_Y, HITCH_Z));
         // The load, heaped up off the floor: drawn only as tall as the box is full.
         frame.addOrReplaceChild("load", CubeListBuilder.create()
-                .texOffs(0, 86).addBox(-10.0F, -HEAP_HEIGHT, -30.0F, 20.0F, HEAP_HEIGHT, 30.0F),
+                .texOffs(0, 94).addBox(-10.0F, -HEAP_HEIGHT, -30.0F, 20.0F, HEAP_HEIGHT, 30.0F),
                 PartPose.offset(0.0F, 2.0F, -10.0F));
         // The end gate: down, it closes the back of the box; it slides up while the beaters run.
         frame.addOrReplaceChild("gate", CubeListBuilder.create()
-                .texOffs(74, 74).addBox(-10.0F, -9.0F, -0.5F, 20.0F, 11.0F, 1.0F),
+                .texOffs(0, 200).addBox(-10.0F, -9.0F, -0.5F, 20.0F, 11.0F, 1.0F),
                 PartPose.offset(0.0F, 0.0F, GATE_Z));
         // The wheels either side of the box, outside its sides.
         for (int side = 1; side >= -1; side -= 2) {
-            frame.addOrReplaceChild(side > 0 ? "left_wheel" : "right_wheel", CubeListBuilder.create()
-                    .texOffs(74, 45).addBox(-1.5F, -6.0F, -6.0F, 3.0F, 12.0F, 12.0F),
-                    PartPose.offset(side * 12.5F, 4.0F, -34.0F));
+            MachineWheels.at(66, 167).wheel(frame, side > 0 ? "left_wheel" : "right_wheel", 6.0F, 3.0F, 12, 1.0F, 2.5F, PartPose.offset(side * 13.0F, 4.0F, -34.0F));
         }
         // The beaters: a shaft from the floor up to the bar, with paddles round it, each a quarter turn from the last.
         for (int side = 1; side >= -1; side -= 2) {
             PartDefinition beater = frame.addOrReplaceChild(side > 0 ? "left_beater" : "right_beater", CubeListBuilder.create()
-                    .texOffs(104, 45).addBox(-1.0F, -7.0F, -1.0F, 2.0F, 14.0F, 2.0F),
+                    .texOffs(108, 0).addBox(-1.0F, -7.0F, -1.0F, 2.0F, 14.0F, 2.0F),
                     PartPose.offset(side * 5.0F, -2.0F, BEATER_Z));
             for (int i = 0; i < PADDLES; i++) {
                 beater.addOrReplaceChild("paddle_" + i, CubeListBuilder.create()
-                        .texOffs(104, 61).addBox(-4.0F, -0.5F, -0.5F, 8.0F, 1.0F, 1.0F),
+                        .texOffs(68, 208).addBox(-4.0F, -0.5F, -0.5F, 8.0F, 1.0F, 1.0F),
                         PartPose.offsetAndRotation(0.0F, 5.0F - i * 3.5F, 0.0F, 0.0F, i * Mth.HALF_PI * 0.5F, 0.0F));
             }
         }
@@ -98,10 +108,10 @@ public class ManureSpreaderModel extends AttachmentModel {
         for (int side = 1; side >= -1; side -= 2) {
             float in = Math.min(0.0F, side * 12.0F);
             frame.addOrReplaceChild(side > 0 ? "left_wing" : "right_wing", CubeListBuilder.create()
-                    .texOffs(100, 86).addBox(in, -8.0F, -0.5F, 12.0F, 8.0F, 1.0F),
+                    .texOffs(42, 203).addBox(in, -8.0F, -0.5F, 12.0F, 8.0F, 1.0F),
                     PartPose.offset(side * 11.0F, 2.0F, BEATER_Z - 1.5F));
         }
-        return LayerDefinition.create(mesh, 128, 128);
+        return LayerDefinition.create(mesh, 128, 256);
     }
 
     /** Heaps the load as high as the box is full: {@code fill} from 0 (empty) to 1 (full). */

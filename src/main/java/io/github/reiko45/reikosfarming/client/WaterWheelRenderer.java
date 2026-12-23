@@ -7,6 +7,7 @@ import io.github.reiko45.reikosfarming.mill.WaterWheelBlockEntity;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -43,19 +44,29 @@ public class WaterWheelRenderer implements BlockEntityRenderer<WaterWheelBlockEn
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition wheel = mesh.getRoot().addOrReplaceChild("wheel",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-3.0F, -3.0F, -5.0F, 6.0F, 6.0F, 10.0F), PartPose.ZERO);
+                CubeListBuilder.create().texOffs(29, 0).addBox(-3.0F, -3.0F, -5.0F, 6.0F, 6.0F, 10.0F), PartPose.ZERO);
         float eighth = (float) Math.PI / 4.0F;
+        // An iron band round each end of the hub, and the end of the shaft.
+        wheel.addOrReplaceChild("bands", CubeListBuilder.create()
+                .texOffs(8, 18).addBox(-3.5F, -3.5F, -4.5F, 7.0F, 7.0F, 1.5F)
+                .texOffs(8, 18).addBox(-3.5F, -3.5F, 3.0F, 7.0F, 7.0F, 1.5F)
+                .texOffs(29, 16).addBox(-1.5F, -1.5F, -5.5F, 3.0F, 3.0F, 11.0F), PartPose.ZERO);
         for (int i = 0; i < 8; i++) {
+            // Where two felloes meet, one lies a hair over the other, so that they don't flicker.
+            CubeDeformation over = new CubeDeformation(i % 2 * 0.04F);
             // A spoke and a felloe of the rim for each rim, the felloe across the spoke's end.
             wheel.addOrReplaceChild("spokes" + i, CubeListBuilder.create()
-                            .texOffs(32, 0).addBox(-1.0F, -20.0F, -5.0F, 2.0F, 17.0F, 2.0F)
-                            .texOffs(32, 0).addBox(-1.0F, -20.0F, 3.0F, 2.0F, 17.0F, 2.0F)
-                            .texOffs(0, 20).addBox(-9.0F, -22.0F, -5.0F, 18.0F, 2.0F, 2.0F)
-                            .texOffs(0, 20).addBox(-9.0F, -22.0F, 3.0F, 18.0F, 2.0F, 2.0F),
+                            .texOffs(0, 0).addBox(-1.0F, -20.0F, -5.0F, 2.0F, 17.0F, 2.0F)
+                            .texOffs(0, 0).addBox(-1.0F, -20.0F, 3.0F, 2.0F, 17.0F, 2.0F)
+                            .texOffs(0, 30).addBox(-9.0F, -22.0F, -5.0F, 18.0F, 2.0F, 2.0F, over)
+                            .texOffs(0, 30).addBox(-9.0F, -22.0F, 3.0F, 18.0F, 2.0F, 2.0F, over)
+                            // Struts between the spokes halfway out.
+                            .texOffs(40, 30).addBox(-5.0F, -12.75F, -4.75F, 10.0F, 1.5F, 1.5F)
+                            .texOffs(40, 30).addBox(-5.0F, -12.75F, 3.25F, 10.0F, 1.5F, 1.5F),
                     PartPose.rotation(0.0F, 0.0F, i * eighth));
             // A paddle between each pair of spokes, from inside the rims out past them.
             wheel.addOrReplaceChild("paddle" + i, CubeListBuilder.create()
-                            .texOffs(0, 26).addBox(-0.75F, -PADDLE_REACH, -4.5F, 1.5F, 8.5F, 9.0F),
+                            .texOffs(8, 0).addBox(-0.75F, -PADDLE_REACH, -4.5F, 1.5F, 8.5F, 9.0F),
                     PartPose.rotation(0.0F, 0.0F, (i + 0.5F) * eighth));
         }
         return LayerDefinition.create(mesh, 64, 64);

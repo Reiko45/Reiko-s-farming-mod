@@ -48,13 +48,16 @@ public class CamelPackLayer extends RenderLayer<Camel, CamelModel<Camel>> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition body = mesh.getRoot().addOrReplaceChild("body", CubeListBuilder.create(), PartPose.offset(0.0F, 4.0F, 9.5F));
         // The strap over the back, from one bag to the other.
-        body.addOrReplaceChild("strap", CubeListBuilder.create().texOffs(0, 26).addBox(-8.0F, -12.6F, -3.0F, 16.0F, 1.0F, 3.0F), PartPose.ZERO);
+        body.addOrReplaceChild("strap", CubeListBuilder.create().texOffs(0, 12).addBox(-8.0F, -12.6F, -3.0F, 16.0F, 1.0F, 3.0F), PartPose.ZERO);
         CubeListBuilder bag = CubeListBuilder.create().texOffs(0, 0).addBox(-5.0F, 0.0F, -3.0F, 10.0F, 9.0F, 3.0F)
-                // The flap over its mouth.
-                .texOffs(26, 0).addBox(-5.5F, -0.5F, -3.5F, 11.0F, 3.0F, 4.0F);
+                // The flap over its mouth, the pocket on its front, and the two straps buckled down over both.
+                .texOffs(26, 0).addBox(-5.5F, -0.5F, -3.5F, 11.0F, 3.0F, 4.0F)
+                .texOffs(26, 7).addBox(-3.5F, 3.5F, -3.75F, 7.0F, 4.0F, 1.0F)
+                .texOffs(56, 0).addBox(-3.0F, -0.25F, -4.0F, 1.0F, 5.0F, 1.0F)
+                .texOffs(56, 0).addBox(2.0F, -0.25F, -4.0F, 1.0F, 5.0F, 1.0F);
         body.addOrReplaceChild("left_bag", bag, PartPose.offsetAndRotation(7.5F, -11.5F, -1.5F, 0.0F, (float) (-Math.PI / 2), 0.0F));
         body.addOrReplaceChild("right_bag", bag, PartPose.offsetAndRotation(-7.5F, -11.5F, -1.5F, 0.0F, (float) (Math.PI / 2), 0.0F));
-        return LayerDefinition.create(mesh, 64, 32);
+        return LayerDefinition.create(mesh, 64, 16);
     }
 
     @Override

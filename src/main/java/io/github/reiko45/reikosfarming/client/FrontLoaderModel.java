@@ -53,32 +53,46 @@ public class FrontLoaderModel {
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("frame", CubeListBuilder.create()
                         // A post each side, standing on a bracket bolted to the side of the tractor's frame.
-                        .texOffs(0, 39).addBox(10.0F, -27.0F, 5.0F, 3.0F, 20.0F, 6.0F)
-                        .texOffs(0, 39).addBox(-13.0F, -27.0F, 5.0F, 3.0F, 20.0F, 6.0F)
-                        .texOffs(18, 39).addBox(5.0F, -10.0F, 4.0F, 5.0F, 4.0F, 8.0F)
-                        .texOffs(18, 39).addBox(-10.0F, -10.0F, 4.0F, 5.0F, 4.0F, 8.0F),
+                        .texOffs(171, 0).addBox(10.0F, -27.0F, 5.0F, 3.0F, 20.0F, 6.0F)
+                        .texOffs(171, 0).addBox(-13.0F, -27.0F, 5.0F, 3.0F, 20.0F, 6.0F)
+                        .texOffs(223, 24).addBox(5.0F, -10.0F, 4.0F, 5.0F, 4.0F, 8.0F)
+                        .texOffs(223, 24).addBox(-10.0F, -10.0F, 4.0F, 5.0F, 4.0F, 8.0F),
                 PartPose.ZERO);
         PartDefinition arms = root.addOrReplaceChild("arms", CubeListBuilder.create()
                         // The two arms, a hydraulic ram under each, and the cross tube that ties them together.
-                        .texOffs(128, 0).addBox(10.5F, -1.5F, -2.0F, 2.0F, 3.0F, 52.0F)
-                        .texOffs(128, 0).addBox(-12.5F, -1.5F, -2.0F, 2.0F, 3.0F, 52.0F)
-                        .texOffs(128, 56).addBox(11.0F, 1.5F, 3.0F, 1.0F, 2.0F, 22.0F)
-                        .texOffs(128, 56).addBox(-12.0F, 1.5F, 3.0F, 1.0F, 2.0F, 22.0F)
-                        .texOffs(78, 52).addBox(-10.5F, -1.0F, 40.0F, 21.0F, 2.0F, 2.0F),
+                        .texOffs(0, 0).addBox(10.5F, -1.5F, -2.0F, 2.0F, 3.0F, 48.0F)
+                        .texOffs(0, 0).addBox(-12.5F, -1.5F, -2.0F, 2.0F, 3.0F, 48.0F)
+                        .texOffs(189, 0).addBox(11.0F, 1.5F, 3.0F, 1.0F, 2.0F, 22.0F)
+                        .texOffs(189, 0).addBox(-12.0F, 1.5F, 3.0F, 1.0F, 2.0F, 22.0F)
+                        .texOffs(188, 65).addBox(-10.5F, -1.0F, 40.0F, 21.0F, 2.0F, 2.0F)
+                        // The rams' bright rods, and the hoses along the arms.
+                        .texOffs(220, 48).addBox(11.25F, 2.0F, 25.0F, 0.5F, 1.0F, 8.0F)
+                        .texOffs(220, 48).addBox(-11.75F, 2.0F, 25.0F, 0.5F, 1.0F, 8.0F)
+                        .texOffs(100, 0).addBox(10.0F, -0.5F, 5.0F, 0.5F, 1.0F, 35.0F)
+                        .texOffs(100, 0).addBox(-10.5F, -0.5F, 5.0F, 0.5F, 1.0F, 35.0F),
                 PartPose.offset(0.0F, -PIVOT_HEIGHT, PIVOT_AHEAD));
         arms.addOrReplaceChild("bucket", CubeListBuilder.create()
                         // Its floor, back, sides (full height at the back, low at the front), the spill guard along the top
                         // of the back, the steel cutting edge, and the two ears the arms hinge on.
-                        .texOffs(0, 0).addBox(-22.0F, 7.0F, -1.0F, 44.0F, 1.0F, 16.0F)
-                        .texOffs(0, 17).addBox(-22.0F, -5.0F, -2.0F, 44.0F, 12.0F, 1.0F)
-                        .texOffs(44, 39).addBox(21.0F, -1.0F, -1.0F, 1.0F, 8.0F, 16.0F)
-                        .texOffs(44, 39).addBox(-22.0F, -1.0F, -1.0F, 1.0F, 8.0F, 16.0F)
-                        .texOffs(78, 39).addBox(21.0F, -5.0F, -1.0F, 1.0F, 4.0F, 8.0F)
-                        .texOffs(78, 39).addBox(-22.0F, -5.0F, -1.0F, 1.0F, 4.0F, 8.0F)
-                        .texOffs(0, 30).addBox(-22.0F, -6.0F, -3.0F, 44.0F, 1.0F, 4.0F)
-                        .texOffs(0, 35).addBox(-22.0F, 6.0F, 15.0F, 44.0F, 2.0F, 2.0F)
-                        .texOffs(92, 17).addBox(10.0F, -3.0F, -4.0F, 3.0F, 6.0F, 2.0F)
-                        .texOffs(92, 17).addBox(-13.0F, -3.0F, -4.0F, 3.0F, 6.0F, 2.0F),
+                        .texOffs(100, 48).addBox(-22.0F, 7.0F, -1.0F, 44.0F, 1.0F, 16.0F)
+                        .texOffs(0, 51).addBox(-22.0F, -5.0F, -2.0F, 44.0F, 12.0F, 1.0F)
+                        .texOffs(189, 24).addBox(21.0F, -1.0F, -1.0F, 1.0F, 8.0F, 16.0F)
+                        .texOffs(189, 24).addBox(-22.0F, -1.0F, -1.0F, 1.0F, 8.0F, 16.0F)
+                        .texOffs(223, 36).addBox(21.0F, -5.0F, -1.0F, 1.0F, 4.0F, 8.0F)
+                        .texOffs(223, 36).addBox(-22.0F, -5.0F, -1.0F, 1.0F, 4.0F, 8.0F)
+                        .texOffs(0, 64).addBox(-22.0F, -6.0F, -3.0F, 44.0F, 1.0F, 4.0F)
+                        .texOffs(96, 65).addBox(-22.0F, 6.0F, 15.0F, 44.0F, 2.0F, 2.0F)
+                        .texOffs(241, 36).addBox(10.0F, -3.0F, -4.0F, 3.0F, 6.0F, 2.0F)
+                        .texOffs(241, 36).addBox(-13.0F, -3.0F, -4.0F, 3.0F, 6.0F, 2.0F)
+                        // Teeth bolted along the cutting edge, and ribs down the outside of the back.
+                        .texOffs(241, 44).addBox(-20.0F, 6.5F, 16.5F, 2.0F, 1.0F, 3.0F)
+                        .texOffs(241, 44).addBox(-12.5F, 6.5F, 16.5F, 2.0F, 1.0F, 3.0F)
+                        .texOffs(241, 44).addBox(-5.0F, 6.5F, 16.5F, 2.0F, 1.0F, 3.0F)
+                        .texOffs(241, 44).addBox(3.0F, 6.5F, 16.5F, 2.0F, 1.0F, 3.0F)
+                        .texOffs(241, 44).addBox(10.5F, 6.5F, 16.5F, 2.0F, 1.0F, 3.0F)
+                        .texOffs(241, 44).addBox(18.0F, 6.5F, 16.5F, 2.0F, 1.0F, 3.0F)
+                        .texOffs(235, 0).addBox(-5.0F, -5.0F, -3.0F, 2.0F, 12.5F, 1.0F)
+                        .texOffs(235, 0).addBox(3.0F, -5.0F, -3.0F, 2.0F, 12.5F, 1.0F),
                 PartPose.offset(0.0F, 0.0F, ARM_LENGTH));
         return LayerDefinition.create(mesh, 256, 128);
     }

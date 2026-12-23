@@ -51,32 +51,41 @@ public class SnowPlowModel {
         PartDefinition frame = root.addOrReplaceChild("frame", CubeListBuilder.create()
                         // The two push arms, the hinge tube across the nose, the beam across their front ends, and the mount
                         // the blade's pin sits in.
-                        .texOffs(0, 24).addBox(9.0F, -1.0F, 0.0F, 2.0F, 2.0F, 26.0F)
-                        .texOffs(0, 24).addBox(-11.0F, -1.0F, 0.0F, 2.0F, 2.0F, 26.0F)
-                        .texOffs(56, 24).addBox(-11.0F, -1.0F, -1.0F, 22.0F, 2.0F, 2.0F)
-                        .texOffs(56, 24).addBox(-11.0F, -1.0F, 24.0F, 22.0F, 2.0F, 2.0F)
-                        .texOffs(100, 12).addBox(-2.0F, -2.0F, 25.0F, 4.0F, 4.0F, 4.0F),
+                        .texOffs(0, 0).addBox(9.0F, -1.0F, 0.0F, 2.0F, 2.0F, 26.0F)
+                        .texOffs(0, 0).addBox(-11.0F, -1.0F, 0.0F, 2.0F, 2.0F, 26.0F)
+                        .texOffs(0, 46).addBox(-10.75F, -1.25F, -1.0F, 21.5F, 2.5F, 2.0F)
+                        .texOffs(0, 46).addBox(-10.75F, -1.25F, 24.25F, 21.5F, 2.5F, 2.0F)
+                        .texOffs(106, 24).addBox(-2.0F, -2.0F, 25.0F, 4.0F, 4.0F, 4.0F)
+                        // The ram between the arms that lifts it, its bright rod out to the beam, and its hoses.
+                        .texOffs(56, 0).addBox(-1.5F, -1.5F, 0.5F, 3.0F, 3.0F, 13.0F)
+                        .texOffs(92, 0).addBox(-0.75F, -0.75F, 13.0F, 1.5F, 1.5F, 11.0F)
+                        .texOffs(106, 13).addBox(-3.0F, -0.5F, 0.5F, 1.0F, 1.0F, 10.0F)
+                        .texOffs(106, 13).addBox(2.0F, -0.5F, 0.5F, 1.0F, 1.0F, 10.0F),
                 PartPose.offset(0.0F, -HINGE_HEIGHT, HINGE_AHEAD));
         frame.addOrReplaceChild("blade", CubeListBuilder.create()
                         // The moldboard, from the foot up: its foot, its hollow middle, its top and the lip that rolls the snow
                         // forward, then the steel cutting edge along the bottom.
-                        .texOffs(0, 0).addBox(-24.0F, -4.0F, 0.0F, 48.0F, 3.0F, 2.0F)
-                        .texOffs(0, 5).addBox(-24.0F, -10.0F, -2.0F, 48.0F, 6.0F, 2.0F)
-                        .texOffs(0, 13).addBox(-24.0F, -13.0F, -1.0F, 48.0F, 3.0F, 2.0F)
-                        .texOffs(0, 18).addBox(-24.0F, -14.0F, 0.0F, 48.0F, 1.0F, 2.0F)
-                        .texOffs(0, 21).addBox(-24.0F, -1.0F, 1.0F, 48.0F, 1.0F, 2.0F)
+                        .texOffs(0, 36).addBox(-24.0F, -4.0F, 0.0F, 48.0F, 3.0F, 2.0F)
+                        .texOffs(0, 28).addBox(-24.0F, -10.0F, -2.0F, 48.0F, 6.0F, 2.0F)
+                        .texOffs(0, 41).addBox(-24.0F, -13.0F, -1.0F, 48.0F, 3.0F, 2.0F)
+                        .texOffs(0, 55).addBox(-24.0F, -14.0F, 0.0F, 48.0F, 1.0F, 2.0F)
+                        .texOffs(0, 58).addBox(-24.0F, -1.0F, 1.0F, 48.0F, 1.0F, 2.0F)
                         // Three ribs behind it and the pin it turns on.
-                        .texOffs(100, 0).addBox(-13.0F, -12.0F, -4.0F, 2.0F, 10.0F, 2.0F)
-                        .texOffs(100, 0).addBox(-1.0F, -12.0F, -4.0F, 2.0F, 10.0F, 2.0F)
-                        .texOffs(100, 0).addBox(11.0F, -12.0F, -4.0F, 2.0F, 10.0F, 2.0F)
-                        .texOffs(100, 12).addBox(-2.0F, -7.0F, -6.0F, 4.0F, 4.0F, 4.0F)
+                        .texOffs(117, 0).addBox(-13.0F, -12.0F, -4.0F, 2.0F, 10.0F, 2.0F)
+                        .texOffs(117, 0).addBox(-1.0F, -12.0F, -4.0F, 2.0F, 10.0F, 2.0F)
+                        .texOffs(117, 0).addBox(11.0F, -12.0F, -4.0F, 2.0F, 10.0F, 2.0F)
+                        .texOffs(100, 32).addBox(-1.75F, -6.75F, -6.0F, 3.5F, 3.5F, 4.0F)
                         // A skid shoe at each end, and a marker rod with a red tip at each top corner.
-                        .texOffs(114, 20).addBox(-25.0F, -6.0F, -3.0F, 1.0F, 6.0F, 6.0F)
-                        .texOffs(114, 20).addBox(24.0F, -6.0F, -3.0F, 1.0F, 6.0F, 6.0F)
-                        .texOffs(116, 0).addBox(-23.5F, -28.0F, -0.5F, 1.0F, 14.0F, 1.0F)
-                        .texOffs(116, 0).addBox(22.5F, -28.0F, -0.5F, 1.0F, 14.0F, 1.0F)
-                        .texOffs(120, 0).addBox(-24.0F, -31.0F, -1.0F, 2.0F, 3.0F, 2.0F)
-                        .texOffs(120, 0).addBox(22.0F, -31.0F, -1.0F, 2.0F, 3.0F, 2.0F),
+                        .texOffs(92, 13).addBox(-25.0F, -6.0F, -3.0F, 1.0F, 6.0F, 6.0F)
+                        .texOffs(92, 13).addBox(24.0F, -6.0F, -3.0F, 1.0F, 6.0F, 6.0F)
+                        .texOffs(88, 0).addBox(-23.5F, -28.0F, -0.5F, 1.0F, 14.0F, 1.0F)
+                        .texOffs(88, 0).addBox(22.5F, -28.0F, -0.5F, 1.0F, 14.0F, 1.0F)
+                        .texOffs(115, 32).addBox(-24.0F, -31.0F, -1.0F, 2.0F, 3.0F, 2.0F)
+                        .texOffs(115, 32).addBox(22.0F, -31.0F, -1.0F, 2.0F, 3.0F, 2.0F)
+                        // The bar the ribs are tied with, the pin through the hinge, and the rubber flap over the lip.
+                        .texOffs(0, 61).addBox(-23.0F, -9.0F, -3.0F, 46.0F, 1.5F, 1.0F)
+                        .texOffs(56, 16).addBox(-0.75F, -8.0F, -5.25F, 1.5F, 6.5F, 2.0F)
+                        .texOffs(0, 51).addBox(-22.0F, -14.5F, 1.5F, 44.0F, 1.0F, 2.5F),
                 PartPose.offset(0.0F, HINGE_HEIGHT, BLADE_AHEAD));
         return LayerDefinition.create(mesh, 128, 64);
     }

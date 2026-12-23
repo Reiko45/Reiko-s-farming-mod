@@ -43,52 +43,54 @@ public class FarmTrailerModel {
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("bed", CubeListBuilder.create()
                 // The floor, the sides, the headboard and the tailgate.
-                .texOffs(0, 0).addBox(-14.0F, -14.0F, -20.0F, 28.0F, 2.0F, 40.0F)
-                .texOffs(136, 0).addBox(13.0F, -24.0F, -20.0F, 1.0F, 10.0F, 40.0F)
-                .texOffs(136, 0).addBox(-14.0F, -24.0F, -20.0F, 1.0F, 10.0F, 40.0F)
-                .texOffs(84, 42).addBox(-13.0F, -26.0F, 19.0F, 26.0F, 12.0F, 1.0F)
-                .texOffs(84, 55).addBox(-13.0F, -24.0F, -20.0F, 26.0F, 10.0F, 1.0F)
+                .texOffs(0, 50).addBox(-14.0F, -14.0F, -20.0F, 28.0F, 2.0F, 40.0F)
+                .texOffs(0, 0).addBox(13.0F, -24.0F, -20.0F, 1.0F, 10.0F, 40.0F)
+                .texOffs(82, 0).addBox(-14.0F, -24.0F, -20.0F, 1.0F, 10.0F, 40.0F)
+                .texOffs(136, 66).addBox(-13.0F, -26.0F, 19.0F, 26.0F, 12.0F, 1.0F)
+                .texOffs(190, 73).addBox(-13.0F, -24.0F, -20.0F, 26.0F, 10.0F, 1.0F)
                 // The two beams under the floor, the axle, and a mudguard over each wheel.
-                .texOffs(0, 42).addBox(-9.0F, -12.0F, -20.0F, 2.0F, 2.0F, 40.0F)
-                .texOffs(0, 42).addBox(7.0F, -12.0F, -20.0F, 2.0F, 2.0F, 40.0F)
-                .texOffs(84, 66).addBox(-16.0F, -7.0F, -3.0F, 32.0F, 2.0F, 2.0F)
-                .texOffs(168, 50).addBox(14.0F, -15.0F, -9.0F, 4.0F, 1.0F, 14.0F)
-                .texOffs(168, 50).addBox(-18.0F, -15.0F, -9.0F, 4.0F, 1.0F, 14.0F)
+                .texOffs(164, 0).addBox(-9.0F, -12.0F, -20.0F, 2.0F, 2.0F, 40.0F)
+                .texOffs(164, 0).addBox(7.0F, -12.0F, -20.0F, 2.0F, 2.0F, 40.0F)
+                .texOffs(152, 84).addBox(-14.0F, -7.0F, -3.0F, 28.0F, 2.0F, 2.0F)
+                .texOffs(193, 58).addBox(14.0F, -15.0F, -9.0F, 4.0F, 1.0F, 14.0F)
+                .texOffs(193, 58).addBox(-18.0F, -15.0F, -9.0F, 4.0F, 1.0F, 14.0F)
+                // Steel stakes that hold the sides up, the tailgate's latches, and a lamp at each back corner.
+                .texOffs(248, 15).addBox(14.0F, -24.5F, 6.0F, 0.5F, 12.5F, 2.0F)
+                .texOffs(248, 15).addBox(14.0F, -24.5F, -14.0F, 0.5F, 12.5F, 2.0F)
+                .texOffs(248, 15).addBox(-14.5F, -24.5F, 6.0F, 0.5F, 12.5F, 2.0F)
+                .texOffs(248, 15).addBox(-14.5F, -24.5F, -14.0F, 0.5F, 12.5F, 2.0F)
+                .texOffs(248, 0).addBox(14.0F, -24.5F, 18.0F, 0.5F, 12.5F, 2.5F)
+                .texOffs(248, 0).addBox(-14.5F, -24.5F, 18.0F, 0.5F, 12.5F, 2.5F)
+                .texOffs(244, 42).addBox(-11.0F, -23.0F, -20.5F, 2.0F, 9.0F, 0.5F)
+                .texOffs(244, 42).addBox(9.0F, -23.0F, -20.5F, 2.0F, 9.0F, 0.5F)
+                .texOffs(244, 61).addBox(-13.5F, -12.0F, -20.5F, 3.0F, 2.0F, 1.0F)
+                .texOffs(244, 61).addBox(10.5F, -12.0F, -20.5F, 3.0F, 2.0F, 1.0F)
+                .texOffs(212, 84).addBox(-7.0F, -12.0F, 18.5F, 14.0F, 2.0F, 1.5F)
+                .texOffs(212, 84).addBox(-7.0F, -12.0F, -19.5F, 14.0F, 2.0F, 1.5F)
+                .texOffs(244, 52).addBox(-9.5F, -10.0F, -3.0F, 3.0F, 3.0F, 2.0F)
+                .texOffs(244, 52).addBox(6.5F, -10.0F, -3.0F, 3.0F, 3.0F, 2.0F)
                 // The tongue out to the coupler, which sits on the tow ball, 10 pixels up.
-                .texOffs(204, 50).addBox(-1.0F, -12.0F, 20.0F, 2.0F, 2.0F, 12.0F)
-                .texOffs(218, 0).addBox(-2.0F, -12.0F, 32.0F, 4.0F, 3.0F, 4.0F),
+                .texOffs(136, 50).addBox(-1.0F, -12.0F, 20.0F, 2.0F, 2.0F, 12.0F)
+                .texOffs(136, 79).addBox(-2.0F, -12.0F, 32.0F, 4.0F, 3.0F, 4.0F),
                 PartPose.ZERO);
         // The A-frame's two braces, from the coupler back to the beams under the headboard.
         float brace = (float) Math.atan2(8.0, 12.0);
         float length = (float) Math.sqrt(8.0 * 8.0 + 12.0 * 12.0);
         root.addOrReplaceChild("left_brace", CubeListBuilder.create()
-                .texOffs(204, 66).addBox(-0.75F, -0.75F, -length, 1.5F, 1.5F, length),
+                .texOffs(193, 42).addBox(-0.75F, -0.75F, -length, 1.5F, 1.5F, length),
                 PartPose.offsetAndRotation(0.0F, -11.0F, 32.0F, 0.0F, -brace, 0.0F));
         root.addOrReplaceChild("right_brace", CubeListBuilder.create()
-                .texOffs(204, 66).addBox(-0.75F, -0.75F, -length, 1.5F, 1.5F, length),
+                .texOffs(193, 42).addBox(-0.75F, -0.75F, -length, 1.5F, 1.5F, length),
                 PartPose.offsetAndRotation(0.0F, -11.0F, 32.0F, 0.0F, brace, 0.0F));
         // The wheels turn on the axle, 2 pixels behind the middle.
-        root.addOrReplaceChild("left_wheel", wheel(),
-                PartPose.offset(15.5F, -6.0F, -2.0F));
-        root.addOrReplaceChild("right_wheel", wheel(),
-                PartPose.offset(-15.5F, -6.0F, -2.0F));
+        MachineWheels.at(164, 42).wheel(root, "left_wheel", 6.0F, 3.0F, 12, 1.0F, 2.5F, PartPose.offset(15.75F, -6.0F, -2.0F));
+        MachineWheels.at(164, 42).wheel(root, "right_wheel", 6.0F, 3.0F, 12, 1.0F, 2.5F, PartPose.offset(-15.75F, -6.0F, -2.0F));
         // The jack it stands on when it's parked, under the tongue.
         root.addOrReplaceChild("jack", CubeListBuilder.create()
-                .texOffs(234, 0).addBox(-0.5F, -11.0F, 28.0F, 1.0F, 11.0F, 1.0F)
-                .texOffs(238, 0).addBox(-1.5F, -1.0F, 27.0F, 3.0F, 1.0F, 3.0F),
+                .texOffs(248, 30).addBox(-0.5F, -11.0F, 28.0F, 1.0F, 11.0F, 1.0F)
+                .texOffs(244, 57).addBox(-1.5F, -1.0F, 27.0F, 3.0F, 1.0F, 3.0F),
                 PartPose.ZERO);
         return LayerDefinition.create(mesh, 256, 128);
-    }
-
-    /**
-     * A wheel 12 pixels across, rounded off: a tall box, a long box and a square one laid over each other. Their sides
-     * show the same pixels of the same picture where they overlap, so they don't flicker.
-     */
-    private static CubeListBuilder wheel() {
-        return CubeListBuilder.create()
-                .texOffs(0, 88).addBox(-1.5F, -6.0F, -3.0F, 3.0F, 12.0F, 6.0F)
-                .texOffs(20, 88).addBox(-1.5F, -3.0F, -6.0F, 3.0F, 6.0F, 12.0F)
-                .texOffs(52, 88).addBox(-1.5F, -5.0F, -5.0F, 3.0F, 10.0F, 10.0F);
     }
 
     /** Poses it: {@code spin} is how far its wheels have turned, in radians; parked, it's down on its jack. */
