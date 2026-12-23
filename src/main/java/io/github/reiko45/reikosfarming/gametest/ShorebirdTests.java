@@ -150,6 +150,7 @@ public final class ShorebirdTests {
         Config.GULL_PEARL_CHANCE.set(1.0);
         ShoreYard.land(helper, Blocks.STONE);
         SeagullEntity gull = helper.spawn(Shorebirds.SEAGULL.get(), new BlockPos(12, 2, 12));
+        ShoreYard.keepsToTheYard(gull);
         gull.carry(new ItemStack(Shellfish.OYSTER.get()));
         helper.succeedWhen(() -> {
             helper.assertTrue(gull.cracked() == 1, "the gull drops the oyster on the rocks: " + doing(helper, gull));
@@ -171,6 +172,7 @@ public final class ShorebirdTests {
         ItemEntity bread = drop(helper, new ItemStack(Items.BREAD), 14.0, 12.0);
         helper.setBlock(new BlockPos(12, 2, 12), Shorebirds.KITE.get());
         SeagullEntity gull = helper.spawn(Shorebirds.SEAGULL.get(), new BlockPos(6, 2, 12));
+        ShoreYard.keepsToTheYard(gull); // up soaring already, it would have nothing to fly up from
         helper.succeedWhen(() -> {
             helper.assertTrue(gull.flushes() == 1 && gull.isFlying(), "the gull is off: " + doing(helper, gull));
             helper.assertTrue(gull.getLanding() != null && !Shorebirds.isKiteNear(level, BlockPos.containing(gull.getLanding())), "to somewhere the kite can't see");
@@ -191,6 +193,7 @@ public final class ShorebirdTests {
         pool(helper, 2);
         Entity cod = helper.spawnWithNoFreeWill(EntityType.COD, new BlockPos(13, 0, 12));
         PelicanEntity pelican = pelican(helper, PelicanEntity.Kind.BROWN, new BlockPos(3, 2, 12));
+        ShoreYard.keepsToTheYard(pelican);
         helper.succeedWhen(() -> {
             helper.assertTrue(pelican.dives() == 1 && pelican.caught() == 1, "the pelican dives on the cod: " + pelican.dives() + " dives, " + doing(helper, pelican));
             helper.assertFalse(cod.isAlive(), "and has it");
@@ -208,6 +211,7 @@ public final class ShorebirdTests {
         pool(helper, 2);
         Entity cod = helper.spawnWithNoFreeWill(EntityType.COD, new BlockPos(15, 1, 12));
         PelicanEntity pelican = pelican(helper, PelicanEntity.Kind.WHITE, new BlockPos(8, 1, 12));
+        ShoreYard.keepsToTheYard(pelican);
         helper.succeedWhen(() -> {
             helper.assertTrue(pelican.caught() == 1 && !cod.isAlive(), "the pelican scoops up the cod: " + doing(helper, pelican));
             helper.assertTrue(pelican.dives() == 0, "without a dive");
@@ -280,11 +284,14 @@ public final class ShorebirdTests {
         ServerLevel level = helper.getLevel();
         long before = ShoreYard.setTime(level, ShoreYard.NOON);
         pool(helper, 2);
-        BlockPos burrow = new BlockPos(2, 2, 12);
+        // On an island in the middle, from where only its own pool is within the 20 blocks it goes for eels: it can't get to the next yard's.
+        BlockPos.betweenClosed(10, 0, 10, 14, 1, 14).forEach(pos -> helper.setBlock(pos, Blocks.STONE));
+        BlockPos burrow = new BlockPos(10, 2, 12);
         helper.setBlock(burrow, Shorebirds.BURROW.get().defaultBlockState().setValue(PuffinBurrowBlock.FACING, Direction.EAST));
-        PuffinEntity puffin = helper.spawn(Shorebirds.PUFFIN.get(), new BlockPos(4, 2, 12));
+        PuffinEntity puffin = helper.spawn(Shorebirds.PUFFIN.get(), new BlockPos(12, 2, 12));
+        ShoreYard.keepsToTheYard(puffin);
         puffin.setHome(helper.absolutePos(burrow));
-        PuffinEntity puffling = helper.spawnWithNoFreeWill(Shorebirds.PUFFIN.get(), new BlockPos(3, 2, 13));
+        PuffinEntity puffling = helper.spawnWithNoFreeWill(Shorebirds.PUFFIN.get(), new BlockPos(11, 2, 13));
         puffling.setBaby(true);
         int age = puffling.getAge();
         int[] most = {0};
@@ -387,6 +394,7 @@ public final class ShorebirdTests {
         pool(helper, 1);
         FlamingoEntity first = helper.spawn(Shorebirds.FLAMINGO.get(), new BlockPos(10, 1, 12));
         FlamingoEntity second = helper.spawn(Shorebirds.FLAMINGO.get(), new BlockPos(12, 1, 12));
+        ShoreYard.keepsToTheYard(first);
         helper.assertTrue(first.isHungry() && first.startDance() == 0, "two flamingos aren't enough for a dance");
         FlamingoEntity[] others = {null, null};
         helper.startSequence()
@@ -396,6 +404,8 @@ public final class ShorebirdTests {
                     second.discard(); // it may be out flying by now
                     others[0] = helper.spawn(Shorebirds.FLAMINGO.get(), new BlockPos(12, 1, 12));
                     others[1] = helper.spawn(Shorebirds.FLAMINGO.get(), new BlockPos(14, 1, 12));
+                    ShoreYard.keepsToTheYard(others[0]);
+                    ShoreYard.keepsToTheYard(others[1]);
                     helper.assertTrue(first.startDance() == FlamingoEntity.DANCERS, "three will do for a dance");
                     helper.assertTrue(first.startDance() == 0, "once it's going no one starts another");
                 })
