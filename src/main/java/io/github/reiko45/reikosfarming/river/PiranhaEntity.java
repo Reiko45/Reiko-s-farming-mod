@@ -268,12 +268,12 @@ public class PiranhaEntity extends AbstractSchoolingFish {
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.SALMON_DEATH;
+        return RiverLife.PIRANHA_BARK.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.SALMON_HURT;
+        return RiverLife.PIRANHA_BARK.get();
     }
 
     @Override

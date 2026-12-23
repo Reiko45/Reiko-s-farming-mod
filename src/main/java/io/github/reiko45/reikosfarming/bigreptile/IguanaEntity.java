@@ -358,10 +358,11 @@ public class IguanaEntity extends BigReptileEntity {
 
     // --- Sounds
 
+    /** Iguanas have no voice: they only huff as they thaw out, and sneeze. */
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        return isStiff() ? null : BigReptiles.IGUANA_HUFF.get();
+        return null;
     }
 
     @Override

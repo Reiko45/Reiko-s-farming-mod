@@ -103,6 +103,8 @@ public final class RiverLife {
     public static final DeferredHolder<SoundEvent, SoundEvent> RIVER_DOLPHIN_CALL = sound("entity.river_dolphin.call");
     /** A flurry of water and snapping teeth. */
     public static final DeferredHolder<SoundEvent, SoundEvent> PIRANHA_FRENZY = sound("entity.piranha.frenzy");
+    /** Red-bellied piranhas bark when they are caught. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> PIRANHA_BARK = sound("entity.piranha.bark");
     /** A mains hum, with a crackle in it. */
     public static final DeferredHolder<SoundEvent, SoundEvent> EEL_HUM = sound("entity.electric_eel.hum");
     public static final DeferredHolder<SoundEvent, SoundEvent> EEL_ZAP = sound("entity.electric_eel.zap");
