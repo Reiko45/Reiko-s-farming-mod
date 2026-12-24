@@ -1,0 +1,9 @@
+newmtl m1
+map_Kd reikosfarming:entity/bale_stacker
+Kd 1 1 1
+newmtl m2
+map_Kd minecraft:block/hay_block_top
+Kd 1 1 1
+newmtl m3
+map_Kd minecraft:block/hay_block_side
+Kd 1 1 1

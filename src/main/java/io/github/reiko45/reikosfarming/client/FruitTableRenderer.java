@@ -50,7 +50,7 @@ public class FruitTableRenderer implements BlockEntityRenderer<FruitTableBlockEn
                 pose.translate(out, 0.0F, 0.0F);
                 pose.mulPose(Axis.XP.rotationDegrees(piece < 3 ? 72.0F : 86.0F));
                 pose.scale(SIZE, SIZE, SIZE);
-                itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, above, OverlayTexture.NO_OVERLAY, pose, buffers, level,
+                itemRenderer.renderStatic(stack, ShownItems.LYING, above, OverlayTexture.NO_OVERLAY, pose, buffers, level,
                         (int) table.getBlockPos().asLong() + heap);
                 pose.popPose();
             }

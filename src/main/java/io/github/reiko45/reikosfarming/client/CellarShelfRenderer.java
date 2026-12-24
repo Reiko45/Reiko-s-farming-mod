@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -23,6 +24,8 @@ public class CellarShelfRenderer implements BlockEntityRenderer<CellarShelfBlock
     private static final float SIDE = 0.23F;
     /** The boards' tops: the upper one 8 sixteenths up, the lower one 1. */
     private static final float[] BOARD = {8.0F / 16.0F, 1.0F / 16.0F};
+    /** How far out from the middle the front one's front is. */
+    private static final float FRONT = 0.25F;
 
     private final ItemRenderer itemRenderer;
 
@@ -45,18 +48,20 @@ public class CellarShelfRenderer implements BlockEntityRenderer<CellarShelfBlock
                 continue;
             }
             float side = slot % 2 == 0 ? SIDE : -SIDE;
-            float y = BOARD[slot / 2] + ITEM_SCALE * 0.5F;
+            float y = BOARD[slot / 2];
+            BakedModel model = itemRenderer.getModel(stack, shelf.getLevel(), null, seed + slot);
+            float behind = Math.max(0.12F, ShownItems.room(model).depth() * ITEM_SCALE * 0.7F);
             int copies = 1 + (stack.getCount() > 16 ? 1 : 0) + (stack.getCount() > 40 ? 1 : 0);
             for (int copy = copies - 1; copy >= 0; copy--) {
                 // The back ones first: further in, a little higher and to the side.
-                float out = 0.15F - copy * 0.12F;
+                float out = FRONT - copy * behind;
                 float shift = copy == 0 ? 0.0F : copy == 1 ? 0.05F : -0.05F;
                 pose.pushPose();
                 pose.translate(0.5F + left.getStepX() * (side + shift) + facing.getStepX() * out,
                         y + copy * 0.03F,
                         0.5F + left.getStepZ() * (side + shift) + facing.getStepZ() * out);
                 pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot() + (copy == 0 ? 0.0F : copy == 1 ? 12.0F : -10.0F)));
-                pose.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
+                ShownItems.stand(pose, model, ITEM_SCALE);
                 itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                         shelf.getLevel(), seed + slot * 3 + copy);
                 pose.popPose();

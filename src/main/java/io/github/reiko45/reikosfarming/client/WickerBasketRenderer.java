@@ -50,7 +50,7 @@ public class WickerBasketRenderer implements BlockEntityRenderer<WickerBasketBlo
             pose.mulPose(Axis.YP.rotationDegrees(slot * 73.0F + (seed & 31)));
             pose.mulPose(Axis.XP.rotationDegrees(80.0F + (slot % 3) * 6.0F));
             pose.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
-            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
+            itemRenderer.renderStatic(stack, ShownItems.LYING, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                     basket.getLevel(), seed + slot);
             pose.popPose();
         }

@@ -38,7 +38,7 @@ public class FishTrapRenderer implements BlockEntityRenderer<FishTrapBlockEntity
                 pose.mulPose(Axis.YP.rotationDegrees(spot[2]));
                 pose.mulPose(Axis.XP.rotationDegrees(90.0F));
                 pose.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
-                itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
+                itemRenderer.renderStatic(stack, ShownItems.LYING, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                         trap.getLevel(), seed + drawn);
                 pose.popPose();
             }

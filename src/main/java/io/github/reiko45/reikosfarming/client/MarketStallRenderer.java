@@ -88,7 +88,7 @@ public class MarketStallRenderer implements BlockEntityRenderer<MarketStallBlock
     private void renderGoods(MarketStallBlockEntity stall, ItemStack stack, int step, float x, int seed, PoseStack pose,
             MultiBufferSource buffers, int packedLight) {
         BakedModel model = itemRenderer.getModel(stack, stall.getLevel(), null, seed);
-        boolean block = model.isGui3d();
+        boolean block = ShownItems.isBlock(model);
         int copies = block ? 1 : PantryShelfRenderer.copies(stack);
         float y = STEP_TOP[step] / 16.0F;
         // The back ones first, a little further back each and to one side.
@@ -103,8 +103,7 @@ public class MarketStallRenderer implements BlockEntityRenderer<MarketStallBlock
                 pose.scale(BLOCK_SCALE, BLOCK_SCALE, BLOCK_SCALE);
             } else {
                 pose.mulPose(Axis.XP.rotationDegrees(-LEAN));
-                pose.translate(0.0F, ITEM_SCALE * 0.5F, 0.0F);
-                pose.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
+                ShownItems.stand(pose, model, ITEM_SCALE);
             }
             itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                     stall.getLevel(), seed + copy);

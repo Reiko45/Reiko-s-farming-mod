@@ -30,6 +30,8 @@ public class PantryShelfRenderer implements BlockEntityRenderer<PantryShelfBlock
     /** How far out from the middle the front picture and the front block stand: a little way behind the rail. */
     private static final float FRONT_ITEM = 0.28F;
     private static final float FRONT_BLOCK = 0.19F;
+    /** How far it is from there to the shelf's back. */
+    private static final float ROOM_BEHIND = 0.68F;
 
     private final ItemRenderer itemRenderer;
 
@@ -64,23 +66,29 @@ public class PantryShelfRenderer implements BlockEntityRenderer<PantryShelfBlock
             int column = slot % PantryShelfBlockEntity.PER_BOARD;
             float side = (1 - column) * SPACING;
             BakedModel model = itemRenderer.getModel(stack, shelf.getLevel(), null, seed + slot);
-            boolean block = model.isGui3d();
+            boolean block = ShownItems.isBlock(model);
+            ShownItems.Room room = ShownItems.room(model);
             float scale = block ? BLOCK_SCALE : ITEM_SCALE;
-            // A flat item's picture is a whole block tall at scale 1; a block's model in a frame is half a block.
-            float y = BOARD[slot / PantryShelfBlockEntity.PER_BOARD] + scale * (block ? 0.25F : 0.5F);
-            // A block is deeper than a flat picture, so it stands further back and at most two fit one behind the other.
-            int copies = block ? Math.min(copies(stack), 2) : copies(stack);
+            // A block's model is half a block tall at scale 1, and is drawn round its middle.
+            float y = BOARD[slot / PantryShelfBlockEntity.PER_BOARD] + (block ? scale * 0.25F : 0.0F);
+            // One stands behind the other with a little room between, as many as fit before the shelf's back.
+            float behind = block ? 0.3F : Math.max(0.15F, room.depth() * scale + 0.03F);
+            int copies = Math.min(copies(stack), block ? 2 : 1 + (int) ((ROOM_BEHIND - room.depth() * scale) / behind));
             for (int copy = copies - 1; copy >= 0; copy--) {
                 // The back ones first: further in, and a little to one side. The front one stands just behind the rail, so
                 // it can be seen from above on a shelf at your feet.
-                float out = block ? FRONT_BLOCK - copy * 0.3F : FRONT_ITEM - copy * 0.15F;
+                float out = (block ? FRONT_BLOCK : FRONT_ITEM) - copy * behind;
                 float shift = copy == 0 ? 0.0F : copy == 1 ? 0.03F : -0.03F;
                 pose.pushPose();
                 pose.translate(0.5F + left.getStepX() * (side + shift) + facing.getStepX() * out,
                         y,
                         0.5F + left.getStepZ() * (side + shift) + facing.getStepZ() * out);
                 pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot() + (copy == 0 ? 0.0F : copy == 1 ? 8.0F : -8.0F)));
-                pose.scale(scale, scale, scale);
+                if (block) {
+                    pose.scale(scale, scale, scale);
+                } else {
+                    ShownItems.stand(pose, model, scale);
+                }
                 itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                         shelf.getLevel(), seed + slot * 3 + copy);
                 pose.popPose();

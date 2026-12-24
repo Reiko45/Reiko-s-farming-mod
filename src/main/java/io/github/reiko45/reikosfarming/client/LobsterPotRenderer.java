@@ -67,7 +67,7 @@ public class LobsterPotRenderer implements BlockEntityRenderer<LobsterPotBlockEn
             pose.translate(0.0F, 0.02F, 0.0F);
             pose.mulPose(Axis.XP.rotationDegrees(90.0F));
             pose.scale(0.36F, 0.36F, 0.36F);
-            items.renderStatic(stack, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, null, 0);
+            items.renderStatic(stack, ShownItems.LYING, light, OverlayTexture.NO_OVERLAY, pose, buffers, null, 0);
         }
         pose.popPose();
     }

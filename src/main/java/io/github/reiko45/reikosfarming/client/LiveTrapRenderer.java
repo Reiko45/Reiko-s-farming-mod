@@ -57,7 +57,7 @@ public class LiveTrapRenderer implements BlockEntityRenderer<LiveTrapBlockEntity
             pose.translate(0.0F, 0.0F, -0.2F); // on the plate, toward the back
             pose.mulPose(Axis.XP.rotationDegrees(90.0F));
             pose.scale(0.35F, 0.35F, 0.35F);
-            itemRenderer.renderStatic(bait, ItemDisplayContext.FIXED, light, overlay, pose, buffers, level, 0);
+            itemRenderer.renderStatic(bait, ShownItems.LYING, light, overlay, pose, buffers, level, 0);
             pose.popPose();
         }
         Entity animal = shown(trap, level);

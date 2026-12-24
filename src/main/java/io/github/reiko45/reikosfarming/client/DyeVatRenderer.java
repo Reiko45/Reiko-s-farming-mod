@@ -40,7 +40,7 @@ public class DyeVatRenderer implements BlockEntityRenderer<DyeVatBlockEntity> {
         pose.mulPose(Axis.YP.rotationDegrees(turn));
         pose.mulPose(Axis.XP.rotationDegrees(90.0F));
         pose.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
-        itemRenderer.renderStatic(soaking, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
+        itemRenderer.renderStatic(soaking, ShownItems.LYING, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                 vat.getLevel(), (int) vat.getBlockPos().asLong());
         pose.popPose();
     }

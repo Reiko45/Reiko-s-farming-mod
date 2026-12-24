@@ -1,5 +1,5 @@
 {
-  "__comment": "The scythe as it's held: a long snath with two nibs and a curved blade. Its icon stays flat (see the scythe item models).",
+  "__comment": "The scythes: a long snath with two nibs and a curved blade, in the hands, in the inventory, on the ground and in frames.",
   "textures": {
     "particle": "#scythe"
   },
@@ -20,55 +20,55 @@
         "north": {
           "texture": "#scythe",
           "uv": [
-            11,
-            8,
-            12,
-            9
+            0,
+            0,
+            2,
+            16
           ]
         },
         "south": {
           "texture": "#scythe",
           "uv": [
-            11,
-            8,
-            12,
-            9
+            0,
+            0,
+            2,
+            16
           ]
         },
         "east": {
           "texture": "#scythe",
           "uv": [
-            11,
-            8,
-            12,
-            9
+            0,
+            0,
+            2,
+            16
           ]
         },
         "west": {
           "texture": "#scythe",
           "uv": [
-            11,
-            8,
-            12,
-            9
+            0,
+            0,
+            2,
+            16
           ]
         },
         "up": {
           "texture": "#scythe",
           "uv": [
-            11,
-            8,
-            12,
-            9
+            0,
+            0,
+            1,
+            1
           ]
         },
         "down": {
           "texture": "#scythe",
           "uv": [
-            11,
-            8,
-            12,
-            9
+            0,
+            0,
+            1,
+            1
           ]
         }
       },
@@ -98,55 +98,55 @@
         "north": {
           "texture": "#scythe",
           "uv": [
-            11,
-            8,
+            4,
             12,
-            9
+            8,
+            13
           ]
         },
         "south": {
           "texture": "#scythe",
           "uv": [
-            11,
-            8,
+            4,
             12,
-            9
+            8,
+            13
           ]
         },
         "east": {
           "texture": "#scythe",
           "uv": [
-            11,
-            8,
+            4,
             12,
-            9
+            8,
+            13
           ]
         },
         "west": {
           "texture": "#scythe",
           "uv": [
-            11,
-            8,
+            4,
             12,
-            9
+            8,
+            13
           ]
         },
         "up": {
           "texture": "#scythe",
           "uv": [
-            11,
+            4,
+            13,
             8,
-            12,
-            9
+            14
           ]
         },
         "down": {
           "texture": "#scythe",
           "uv": [
-            11,
+            4,
+            13,
             8,
-            12,
-            9
+            14
           ]
         }
       },
@@ -176,55 +176,55 @@
         "north": {
           "texture": "#scythe",
           "uv": [
-            11,
-            8,
+            4,
             12,
-            9
+            8,
+            13
           ]
         },
         "south": {
           "texture": "#scythe",
           "uv": [
-            11,
-            8,
+            4,
             12,
-            9
+            8,
+            13
           ]
         },
         "east": {
           "texture": "#scythe",
           "uv": [
-            11,
-            8,
+            4,
             12,
-            9
+            8,
+            13
           ]
         },
         "west": {
           "texture": "#scythe",
           "uv": [
-            11,
-            8,
+            4,
             12,
-            9
+            8,
+            13
           ]
         },
         "up": {
           "texture": "#scythe",
           "uv": [
-            11,
+            4,
+            13,
             8,
-            12,
-            9
+            14
           ]
         },
         "down": {
           "texture": "#scythe",
           "uv": [
-            11,
+            4,
+            13,
             8,
-            12,
-            9
+            14
           ]
         }
       },
@@ -254,55 +254,55 @@
         "north": {
           "texture": "#scythe",
           "uv": [
-            6,
-            1,
+            4,
+            8,
             7,
-            2
+            11
           ]
         },
         "south": {
           "texture": "#scythe",
           "uv": [
-            6,
-            1,
+            4,
+            8,
             7,
-            2
+            11
           ]
         },
         "east": {
           "texture": "#scythe",
           "uv": [
-            6,
-            1,
+            4,
+            8,
             7,
-            2
+            11
           ]
         },
         "west": {
           "texture": "#scythe",
           "uv": [
-            6,
-            1,
+            4,
+            8,
             7,
-            2
+            11
           ]
         },
         "up": {
           "texture": "#scythe",
           "uv": [
-            6,
-            1,
+            4,
+            8,
             7,
-            2
+            11
           ]
         },
         "down": {
           "texture": "#scythe",
           "uv": [
-            6,
-            1,
+            4,
+            8,
             7,
-            2
+            11
           ]
         }
       },
@@ -332,54 +332,54 @@
         "up": {
           "texture": "#scythe",
           "uv": [
-            6,
-            2,
-            13,
-            5
+            4,
+            0,
+            16,
+            3
           ]
         },
         "down": {
           "texture": "#scythe",
           "uv": [
-            6,
-            5,
-            13,
-            2
+            4,
+            3,
+            16,
+            0
           ]
         },
         "north": {
           "texture": "#scythe",
           "uv": [
-            6,
-            2,
-            13,
-            3
+            4,
+            0,
+            16,
+            1
           ]
         },
         "south": {
           "texture": "#scythe",
           "uv": [
-            6,
-            1,
-            13,
-            2
+            4,
+            2,
+            16,
+            3
           ]
         },
         "east": {
           "texture": "#scythe",
           "uv": [
-            6,
-            1,
-            7,
-            2
+            4,
+            0,
+            5,
+            3
           ]
         },
         "west": {
           "texture": "#scythe",
           "uv": [
-            6,
-            2,
-            7,
+            4,
+            0,
+            5,
             3
           ]
         }
@@ -410,54 +410,54 @@
         "up": {
           "texture": "#scythe",
           "uv": [
-            6,
-            2,
-            13,
-            5
+            4,
+            0,
+            16,
+            3
           ]
         },
         "down": {
           "texture": "#scythe",
           "uv": [
-            6,
-            5,
-            13,
-            2
+            4,
+            3,
+            16,
+            0
           ]
         },
         "north": {
           "texture": "#scythe",
           "uv": [
-            6,
-            2,
-            13,
-            3
+            4,
+            0,
+            16,
+            1
           ]
         },
         "south": {
           "texture": "#scythe",
           "uv": [
-            6,
-            1,
-            13,
-            2
+            4,
+            2,
+            16,
+            3
           ]
         },
         "east": {
           "texture": "#scythe",
           "uv": [
-            6,
-            1,
-            7,
-            2
+            4,
+            0,
+            5,
+            3
           ]
         },
         "west": {
           "texture": "#scythe",
           "uv": [
-            6,
-            2,
-            7,
+            4,
+            0,
+            5,
             3
           ]
         }
@@ -488,54 +488,54 @@
         "up": {
           "texture": "#scythe",
           "uv": [
-            6,
-            2,
-            13,
-            5
+            4,
+            0,
+            16,
+            3
           ]
         },
         "down": {
           "texture": "#scythe",
           "uv": [
-            6,
-            5,
-            13,
-            2
+            4,
+            3,
+            16,
+            0
           ]
         },
         "north": {
           "texture": "#scythe",
           "uv": [
-            6,
-            2,
-            13,
-            3
+            4,
+            0,
+            16,
+            1
           ]
         },
         "south": {
           "texture": "#scythe",
           "uv": [
-            6,
-            1,
-            13,
-            2
+            4,
+            2,
+            16,
+            3
           ]
         },
         "east": {
           "texture": "#scythe",
           "uv": [
-            6,
-            1,
-            7,
-            2
+            4,
+            0,
+            5,
+            3
           ]
         },
         "west": {
           "texture": "#scythe",
           "uv": [
-            6,
-            2,
-            7,
+            4,
+            0,
+            5,
             3
           ]
         }
@@ -566,54 +566,54 @@
         "up": {
           "texture": "#scythe",
           "uv": [
-            6,
-            2,
-            13,
-            5
+            4,
+            0,
+            16,
+            3
           ]
         },
         "down": {
           "texture": "#scythe",
           "uv": [
-            6,
-            5,
-            13,
-            2
+            4,
+            3,
+            16,
+            0
           ]
         },
         "north": {
           "texture": "#scythe",
           "uv": [
-            6,
-            2,
-            13,
-            3
+            4,
+            0,
+            16,
+            1
           ]
         },
         "south": {
           "texture": "#scythe",
           "uv": [
-            6,
-            1,
-            13,
-            2
+            4,
+            2,
+            16,
+            3
           ]
         },
         "east": {
           "texture": "#scythe",
           "uv": [
-            6,
-            1,
-            7,
-            2
+            4,
+            0,
+            5,
+            3
           ]
         },
         "west": {
           "texture": "#scythe",
           "uv": [
-            6,
-            2,
-            7,
+            4,
+            0,
+            5,
             3
           ]
         }
@@ -697,6 +697,58 @@
         0.81,
         0.81
       ]
+    },
+    "gui": {
+      "rotation": [
+        161.536,
+        -7.384,
+        43.819
+      ],
+      "translation": [
+        -0.32,
+        0.134,
+        0
+      ],
+      "scale": [
+        0.684,
+        0.684,
+        0.684
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        35.264,
+        30,
+        -144.736
+      ],
+      "translation": [
+        -1.526,
+        1.143,
+        -4.996
+      ],
+      "scale": [
+        0.674,
+        0.674,
+        0.674
+      ]
+    },
+    "ground": {
+      "rotation": [
+        144.736,
+        -30,
+        35.264
+      ],
+      "translation": [
+        0.886,
+        3.164,
+        2.226
+      ],
+      "scale": [
+        0.392,
+        0.392,
+        0.392
+      ]
     }
-  }
+  },
+  "gui_light": "front"
 }

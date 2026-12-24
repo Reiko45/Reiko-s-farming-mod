@@ -83,7 +83,7 @@ public class GrainCartRenderer extends EntityRenderer<GrainCartEntity> {
             int across = spot % ACROSS;
             int along = spot / ACROSS;
             ItemStack stack = shown.get((i + layer) % shown.size());
-            boolean block = itemRenderer.getModel(stack, cart.level(), null, 0).isGui3d();
+            boolean block = ShownItems.isBlock(itemRenderer.getModel(stack, cart.level(), null, 0));
             float x = (across - (ACROSS - 1) / 2.0F) * SPACING_ACROSS + layer * (across == ACROSS - 1 ? -0.5F : 0.5F) * SPACING_ACROSS;
             float z = (along - (ALONG - 1) / 2.0F) * SPACING_ALONG + layer * (along == ALONG - 1 ? -0.5F : 0.5F) * SPACING_ALONG;
             float rise = ((spot * 5) % 3 - 1) * 0.4F + layer * 1.5F - (1 - layer) * fill * 2.0F;
@@ -96,7 +96,7 @@ public class GrainCartRenderer extends EntityRenderer<GrainCartEntity> {
                 pose.mulPose(Axis.XP.rotationDegrees(90.0F + ((spot * 7 + layer) % 5 - 2) * 6.0F)); // lying down, tipped a little
                 pose.scale(0.65F, 0.65F, 0.65F);
             }
-            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, cart.level(),
+            itemRenderer.renderStatic(stack, block ? ItemDisplayContext.FIXED : ShownItems.LYING, light, OverlayTexture.NO_OVERLAY, pose, buffers, cart.level(),
                     cart.getId() * 31 + i);
             pose.popPose();
         }

@@ -57,7 +57,7 @@ public class BeltSorterRenderer extends ConveyorBeltRenderer<BeltSorterBlockEnti
                 pose.pushPose();
                 pose.translate(0.5F + side.getStepX() * out + facing.getStepX() * along, HEIGHT,
                         0.5F + side.getStepZ() * out + facing.getStepZ() * along);
-                pose.mulPose(Axis.YP.rotationDegrees(-looking.toYRot()));
+                pose.mulPose(Axis.YP.rotationDegrees(180.0F - looking.toYRot())); // FIXED shows the front toward -z
                 pose.scale(SCALE, SCALE, SCALE);
                 itemRenderer.renderStatic(gate.get(i), ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers,
                         sorter.getLevel(), (int) sorter.getBlockPos().asLong() + i);

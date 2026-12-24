@@ -1,0 +1,9 @@
+newmtl m1
+map_Kd reikosfarming:entity/bale_wrapper
+Kd 1 1 1
+newmtl m2
+map_Kd reikosfarming:block/wrapped_bale_top
+Kd 0.949 0.949 0.933
+newmtl m3
+map_Kd reikosfarming:block/wrapped_bale_side
+Kd 0.949 0.949 0.933

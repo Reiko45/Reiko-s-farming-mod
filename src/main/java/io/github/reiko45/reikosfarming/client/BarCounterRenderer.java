@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -88,12 +89,17 @@ public class BarCounterRenderer implements BlockEntityRenderer<BarCounterBlockEn
     private void standing(ItemStack stack, Direction facing, float side, float out, float scale, float turn, Level level, PoseStack pose,
             MultiBufferSource buffers, int light, int seed) {
         Direction left = facing.getClockWise();
-        boolean block = itemRenderer.getModel(stack, level, null, seed).isGui3d();
-        float y = TOP + scale * (block ? 0.25F : 0.5F);
+        BakedModel model = itemRenderer.getModel(stack, level, null, seed);
+        boolean block = ShownItems.isBlock(model);
+        float y = TOP + (block ? scale * 0.25F : 0.0F);
         pose.pushPose();
         pose.translate(0.5F + left.getStepX() * side + facing.getStepX() * out, y, 0.5F + left.getStepZ() * side + facing.getStepZ() * out);
         pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot() + turn));
-        pose.scale(scale, scale, scale);
+        if (block) {
+            pose.scale(scale, scale, scale);
+        } else {
+            ShownItems.standInMiddle(pose, model, scale);
+        }
         itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, level, seed);
         pose.popPose();
     }

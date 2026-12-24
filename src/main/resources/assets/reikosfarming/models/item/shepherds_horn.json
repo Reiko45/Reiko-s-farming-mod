@@ -1,0 +1,1 @@
+{"parent":"reikosfarming:item/shape/shepherds_horn","textures":{"0":"reikosfarming:item/model/shepherds_horn","particle":"reikosfarming:item/shepherds_horn"},"overrides":[{"model":"reikosfarming:item/shepherds_horn_blown","predicate":{"reikosfarming:tooting":1.0}}]}

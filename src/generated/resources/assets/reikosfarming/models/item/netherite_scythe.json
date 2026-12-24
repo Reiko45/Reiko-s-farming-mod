@@ -1,33 +1,6 @@
 {
-  "base": {
-    "parent": "reikosfarming:item/scythe_in_hand",
-    "textures": {
-      "scythe": "reikosfarming:item/netherite_scythe"
-    }
-  },
-  "gui_light": "front",
-  "loader": "neoforge:separate_transforms",
-  "perspectives": {
-    "fixed": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "reikosfarming:item/netherite_scythe"
-      }
-    },
-    "ground": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "reikosfarming:item/netherite_scythe"
-      }
-    },
-    "gui": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "reikosfarming:item/netherite_scythe"
-      }
-    }
-  },
+  "parent": "reikosfarming:item/scythe_in_hand",
   "textures": {
-    "particle": "reikosfarming:item/netherite_scythe"
+    "scythe": "reikosfarming:item/model/netherite_scythe"
   }
 }

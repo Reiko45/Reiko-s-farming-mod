@@ -1,0 +1,1 @@
+{"parent":"reikosfarming:item/shape/harvest_sack","textures":{"0":"reikosfarming:item/model/harvest_sack","particle":"reikosfarming:item/harvest_sack"},"overrides":[{"model":"reikosfarming:item/harvest_sack_tied","predicate":{"reikosfarming:tied":1.0}}]}

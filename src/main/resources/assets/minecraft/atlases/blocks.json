@@ -1,0 +1,136 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/bale_stacker"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/bale_wrapper"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/baler"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/combine"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/dog_sled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/farm_golem"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/farm_trailer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/farm_wagon"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/front_loader"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/front_tank"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/grain_cart"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/harvester"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/hedge_cutter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/horse_harrow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/horse_plough"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/horse_seeder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/manure_spreader"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/mower"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/plow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/pony_cart"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/reindeer_sled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/rotary_tiller"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/seed_drill"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/seeder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/snow_plow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/sprayer_boom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/stone_picker"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/tedder"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/tractor_cab"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/tractor_toolbox"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/water_buffalo/water_buffalo"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/wheelbarrow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "reikosfarming:entity/work_lights"
+    }
+  ]
+}

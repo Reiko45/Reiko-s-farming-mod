@@ -68,19 +68,16 @@ public final class PapermakingClient {
             if (contents.isEmpty()) {
                 return;
             }
-            // The seeds, on the window low on the packet's front (the packet's model is one pixel thick about the middle).
-            pose.pushPose();
-            pose.translate(0.5F, 0.40F, 0.5F + 0.6F / 16.0F);
-            pose.scale(0.5F, 0.5F, 0.05F);
-            items.renderStatic(contents.stack(1), ItemDisplayContext.NONE, light, overlay, pose, buffers, minecraft.level, 0);
-            pose.popPose();
-            // And on the back, so it reads from both sides when it's held or dropped.
-            pose.pushPose();
-            pose.translate(0.5F, 0.40F, 0.5F - 0.6F / 16.0F);
-            pose.mulPose(Axis.YP.rotationDegrees(180.0F));
-            pose.scale(0.5F, 0.5F, 0.05F);
-            items.renderStatic(contents.stack(1), ItemDisplayContext.NONE, light, overlay, pose, buffers, minecraft.level, 0);
-            pose.popPose();
+            // The seeds, in the window low on the packet's front and, so it reads from both sides when it's held or dropped, on its back
+            // (the packet's model is two pixels thick about the middle), pressed nearly flat. FIXED shows their front toward -z.
+            for (int side = 0; side < 2; side++) {
+                pose.pushPose();
+                pose.translate(0.5F, 0.40F, 0.5F + (side == 0 ? 1.05F : -1.05F) / 16.0F);
+                pose.mulPose(Axis.YP.rotationDegrees(side == 0 ? 180.0F : 0.0F));
+                pose.scale(0.5F, 0.5F, 0.05F);
+                items.renderStatic(contents.stack(1), ItemDisplayContext.FIXED, light, overlay, pose, buffers, minecraft.level, 0);
+                pose.popPose();
+            }
         }
     }
 }

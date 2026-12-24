@@ -1,0 +1,1 @@
+{"parent":"reikosfarming:item/shape/sandwich","textures":{"0":"reikosfarming:item/model/sandwich","particle":"reikosfarming:item/sandwich_bread"},"overrides":[{"model":"reikosfarming:item/sandwich_toasted","predicate":{"reikosfarming:toasted":1.0}}]}

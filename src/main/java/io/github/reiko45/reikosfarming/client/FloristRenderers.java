@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -60,7 +61,8 @@ public final class FloristRenderers {
                 pose.mulPose(Axis.YP.rotationDegrees((i - (count - 1) / 2.0F) * FAN_DEGREES));
                 pose.translate(0.0F, 0.004F + 0.003F * i, -0.18F);
                 // Lying face up, head towards the back, leaning up a little so they can be seen across the room.
-                pose.mulPose(Axis.XP.rotationDegrees(-90.0F + LEAN_DEGREES));
+                pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+                pose.mulPose(Axis.XP.rotationDegrees(90.0F - LEAN_DEGREES));
                 pose.scale(SCALE, SCALE, SCALE);
                 itemRenderer.renderStatic(flower, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers,
                         bench.getLevel(), (int) bench.getBlockPos().asLong() + i);
@@ -70,10 +72,10 @@ public final class FloristRenderers {
         }
     }
 
-    /** A bouquet, or a single flower, standing in a Flower Vase: drawn twice, crossed, so it looks full from every side. */
+    /** A bouquet, or a single flower, standing in a Flower Vase: a flat picture is drawn twice, crossed, so it looks full from every side. */
     public static class Vase implements BlockEntityRenderer<FlowerVaseBlockEntity> {
         private static final float SCALE = 0.8F;
-        private static final float MIDDLE = 0.98F;
+        private static final float FOOT = 0.58F;
 
         private final ItemRenderer itemRenderer;
 
@@ -87,11 +89,12 @@ public final class FloristRenderers {
             if (flowers.isEmpty() || vase.getLevel() == null) {
                 return;
             }
-            for (int i = 0; i < 2; i++) {
+            BakedModel model = itemRenderer.getModel(flowers, vase.getLevel(), null, 0);
+            for (int i = 0; i < (model.isGui3d() ? 1 : 2); i++) {
                 pose.pushPose();
-                pose.translate(0.5F, MIDDLE, 0.5F);
+                pose.translate(0.5F, FOOT, 0.5F);
                 pose.mulPose(Axis.YP.rotationDegrees(45.0F + 90.0F * i));
-                pose.scale(SCALE, SCALE, SCALE);
+                ShownItems.standInMiddle(pose, model, SCALE);
                 itemRenderer.renderStatic(flowers, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers,
                         vase.getLevel(), (int) vase.getBlockPos().asLong() + i);
                 pose.popPose();
@@ -124,9 +127,9 @@ public final class FloristRenderers {
             for (int i = 0; i < count; i++) {
                 float[] spot = layout[i];
                 pose.pushPose();
-                pose.translate(spot[0], spot[1], PAPER + 0.02F + 0.002F * i);
+                pose.translate(spot[0], spot[1], PAPER + 0.005F + 0.002F * i);
                 pose.mulPose(Axis.ZP.rotationDegrees(spot[2]));
-                pose.scale(spot[3], spot[3], 0.15F);
+                pose.scale(spot[3], spot[3], 0.06F);
                 PressedFlowerRenderer.renderFlower(new ItemStack(PressedFlowerItem.flowerOf(frame.flowers().get(i))), pose, buffers, light,
                         OverlayTexture.NO_OVERLAY, frame.getLevel());
                 pose.popPose();

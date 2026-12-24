@@ -82,7 +82,7 @@ public class ReleasePenRenderer implements BlockEntityRenderer<ReleasePenBlockEn
             pose.mulPose(Axis.YP.rotationDegrees(i * 61.0F));
             pose.mulPose(Axis.XP.rotationDegrees(80.0F));
             pose.scale(0.2F, 0.2F, 0.2F);
-            itemRenderer.renderStatic(egg, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers, pen.getLevel(),
+            itemRenderer.renderStatic(egg, ShownItems.LYING, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers, pen.getLevel(),
                     seed + i);
             pose.popPose();
         }
@@ -95,7 +95,7 @@ public class ReleasePenRenderer implements BlockEntityRenderer<ReleasePenBlockEn
                 pose.mulPose(Axis.XP.rotationDegrees(90.0F));
                 pose.mulPose(Axis.ZP.rotationDegrees(i * 70.0F));
                 pose.scale(0.22F, 0.22F, 0.22F);
-                itemRenderer.renderStatic(SEEDS, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
+                itemRenderer.renderStatic(SEEDS, ShownItems.LYING, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                         pen.getLevel(), seed - i);
                 pose.popPose();
             }

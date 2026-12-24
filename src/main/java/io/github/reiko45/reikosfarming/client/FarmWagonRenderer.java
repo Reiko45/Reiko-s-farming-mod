@@ -74,7 +74,7 @@ public class FarmWagonRenderer extends EntityRenderer<FarmWagonEntity> {
             int layer = i / SPOTS.length;
             int spot = SPOTS[i % SPOTS.length];
             ItemStack stack = shown.get((i + layer) % shown.size());
-            boolean block = itemRenderer.getModel(stack, wagon.level(), null, 0).isGui3d();
+            boolean block = ShownItems.isBlock(itemRenderer.getModel(stack, wagon.level(), null, 0));
             float x = -7.0F + 7.0F * (spot % 3) + layer * (spot % 3 == 2 ? -3.5F : 3.5F);
             float z = -12.75F + 8.5F * (spot / 3) + layer * (spot / 3 == 3 ? -4.25F : 4.25F);
             float rise = ((spot * 5) % 3 - 1) * 0.4F + layer * 1.5F - (1 - layer) * fill * 2.0F;
@@ -88,7 +88,7 @@ public class FarmWagonRenderer extends EntityRenderer<FarmWagonEntity> {
                 pose.mulPose(Axis.XP.rotationDegrees(90.0F + ((spot * 7 + layer) % 5 - 2) * 6.0F)); // lying down, tipped a little
                 pose.scale(0.55F, 0.55F, 0.55F);
             }
-            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, wagon.level(),
+            itemRenderer.renderStatic(stack, block ? ItemDisplayContext.FIXED : ShownItems.LYING, light, OverlayTexture.NO_OVERLAY, pose, buffers, wagon.level(),
                     wagon.getId() * 31 + i);
             pose.popPose();
         }

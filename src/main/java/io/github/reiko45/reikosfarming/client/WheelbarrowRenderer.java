@@ -88,7 +88,7 @@ public class WheelbarrowRenderer extends EntityRenderer<WheelbarrowEntity> {
             pose.mulPose(Axis.YP.rotationDegrees(i * 90.0F + (i * 37 % 30) - 15.0F));
             pose.mulPose(Axis.XP.rotationDegrees(90.0F)); // lying down
             pose.scale(0.5F, 0.5F, 0.5F);
-            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, barrow.level(),
+            itemRenderer.renderStatic(stack, ShownItems.LYING, light, OverlayTexture.NO_OVERLAY, pose, buffers, barrow.level(),
                     barrow.getId() * 31 + i);
             pose.popPose();
         }

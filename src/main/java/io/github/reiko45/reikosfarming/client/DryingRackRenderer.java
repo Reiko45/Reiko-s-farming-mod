@@ -50,7 +50,7 @@ public class DryingRackRenderer implements BlockEntityRenderer<DryingRackBlockEn
             pose.mulPose(Axis.XP.rotationDegrees(90.0F));
             pose.translate(-OFFSET, -OFFSET, 0.0F);
             pose.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
-            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
+            itemRenderer.renderStatic(stack, ShownItems.LYING, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                     rack.getLevel(), seed + slot);
             pose.popPose();
         }
