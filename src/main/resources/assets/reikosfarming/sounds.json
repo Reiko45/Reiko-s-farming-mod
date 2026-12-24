@@ -2834,6 +2834,21 @@
       "reikosfarming:entity/cassowary/hurt2"
     ]
   },
+  "entity.cassowary.chick": {
+    "subtitle": "subtitles.reikosfarming.entity.cassowary.chick",
+    "sounds": [
+      "reikosfarming:entity/cassowary/chick1",
+      "reikosfarming:entity/cassowary/chick2",
+      "reikosfarming:entity/cassowary/chick3"
+    ]
+  },
+  "entity.cassowary.chick_hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.cassowary.chick_hurt",
+    "sounds": [
+      "reikosfarming:entity/cassowary/chick_hurt1",
+      "reikosfarming:entity/cassowary/chick_hurt2"
+    ]
+  },
   "entity.kiwi.call": {
     "subtitle": "subtitles.reikosfarming.entity.kiwi.call",
     "sounds": [

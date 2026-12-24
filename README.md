@@ -6653,7 +6653,7 @@ They are shared under CC BY 4.0, CC BY 3.0, under CC0 or in the public domain. E
 is added, swapped or removed, change its line there too.
 
 The wild mammals have real recordings too, from elephants and jaguars to otters, squirrels and moles. Relatives stand in here as
-well: a mule deer bleats like a white-tailed deer, and a mouse is a pet rat played higher. Bongos and skunks are still scripted.
+well: a mule deer bleats like a white-tailed deer, and a mouse is a pet rat played higher.
 
 The frogs, reptiles, insects, crabs, fish, whales, dolphins and manatees have real recordings as well. Where nobody has shared one,
 something close to it stands in: a crocodile growls like an alligator, and a gharial's snapping jaws are a ruler clapped on a table.
@@ -6662,6 +6662,10 @@ Animals that are silent in real life mostly are here too. Salamanders, pythons, 
 Tigers, cheetahs, giraffes, gorillas, orangutans, dholes, dingoes, saigas, reindeer, red pandas, rhinos, meerkats, Tasmanian devils,
 walruses and snowy owls speak with their own voices too. No free recording of about 25 other rare animals turned up, so a close
 relative speaks for them (a snow leopard's voice is a tiger's, an okapi's a giraffe's); the credits say who stands in for whom.
+
+Bongos, skunks, aardvarks, pangolins, echidnas, platypuses, sloths, jerboas, ostriches, rheas, frigatebirds and grown cassowaries have
+stand-ins as well, and not always relatives: a hedgehog huffs for the pangolin, a hornbill booms for the ostrich, and a ground squirrel
+played at half speed whistles for the sloth. Cassowary chicks peep with their own voices.
 
 ## Licence
 

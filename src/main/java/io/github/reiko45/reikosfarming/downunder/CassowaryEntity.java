@@ -350,22 +350,26 @@ public class CassowaryEntity extends BroodingRatiteEntity {
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
+        if (isBaby()) {
+            return DownUnder.CASSOWARY_CHICK.get();
+        }
         return random.nextInt(3) == 0 ? DownUnder.CASSOWARY_BOOM.get() : null;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return DownUnder.CASSOWARY_HURT.get();
+        return isBaby() ? DownUnder.CASSOWARY_CHICK_HURT.get() : DownUnder.CASSOWARY_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return DownUnder.CASSOWARY_HURT.get();
+        return isBaby() ? DownUnder.CASSOWARY_CHICK_HURT.get() : DownUnder.CASSOWARY_HURT.get();
     }
 
+    /** The chicks have clips of their own, so theirs aren't played higher, as other young animals' are. */
     @Override
     public float getVoicePitch() {
-        return isBaby() ? (random.nextFloat() - random.nextFloat()) * 0.2F + 2.0F : super.getVoicePitch();
+        return (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F;
     }
 
     @Override
