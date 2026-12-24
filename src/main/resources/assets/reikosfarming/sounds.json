@@ -2067,7 +2067,8 @@
     "subtitle": "subtitles.reikosfarming.entity.giraffe.hum",
     "sounds": [
       "reikosfarming:entity/giraffe/hum1",
-      "reikosfarming:entity/giraffe/hum2"
+      "reikosfarming:entity/giraffe/hum2",
+      "reikosfarming:entity/giraffe/hum3"
     ]
   },
   "entity.giraffe.snort": {
@@ -2170,7 +2171,8 @@
     "subtitle": "subtitles.reikosfarming.entity.tiger.roar",
     "sounds": [
       "reikosfarming:entity/tiger/roar1",
-      "reikosfarming:entity/tiger/roar2"
+      "reikosfarming:entity/tiger/roar2",
+      "reikosfarming:entity/tiger/roar3"
     ]
   },
   "entity.tiger.chuff": {
@@ -2888,7 +2890,8 @@
     "sounds": [
       "reikosfarming:entity/walrus/bellow1",
       "reikosfarming:entity/walrus/bellow2",
-      "reikosfarming:entity/walrus/bellow3"
+      "reikosfarming:entity/walrus/bellow3",
+      "reikosfarming:entity/walrus/bellow4"
     ]
   },
   "entity.walrus.snore": {
@@ -5252,6 +5255,28 @@
     "subtitle": "subtitles.reikosfarming.entity.alpaca.death",
     "sounds": [
       "reikosfarming:entity/alpaca/death"
+    ]
+  },
+  "entity.reindeer.ambient": {
+    "subtitle": "subtitles.reikosfarming.entity.reindeer.ambient",
+    "sounds": [
+      "reikosfarming:entity/reindeer/ambient1",
+      "reikosfarming:entity/reindeer/ambient2",
+      "reikosfarming:entity/reindeer/ambient3",
+      "reikosfarming:entity/reindeer/ambient4"
+    ]
+  },
+  "entity.reindeer.hurt": {
+    "subtitle": "subtitles.reikosfarming.entity.reindeer.hurt",
+    "sounds": [
+      "reikosfarming:entity/reindeer/hurt1",
+      "reikosfarming:entity/reindeer/hurt2"
+    ]
+  },
+  "entity.reindeer.death": {
+    "subtitle": "subtitles.reikosfarming.entity.reindeer.death",
+    "sounds": [
+      "reikosfarming:entity/reindeer/death"
     ]
   }
 }

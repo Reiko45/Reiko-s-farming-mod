@@ -57,6 +57,10 @@ public final class Reindeer {
     /** A sled's bells jingling as it goes. */
     public static final DeferredHolder<SoundEvent, SoundEvent> SLEIGH_BELLS_SOUND = SOUND_EVENTS.register("entity.reindeer_sled.bells",
             () -> SoundEvent.createVariableRangeEvent(ReikosFarming.id("entity.reindeer_sled.bells")));
+    /** The grunts of a herd of reindeer. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> AMBIENT = sound("entity.reindeer.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HURT = sound("entity.reindeer.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DEATH = sound("entity.reindeer.death");
 
     // --- The animal
 
@@ -134,6 +138,10 @@ public final class Reindeer {
     public static final int CURDS_PER_BUCKET = 2;
 
     private Reindeer() {
+    }
+
+    private static DeferredHolder<SoundEvent, SoundEvent> sound(String name) {
+        return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(ReikosFarming.id(name)));
     }
 
     /** Called from {@link ModRegistries#register}, so the entries above are added in time. */

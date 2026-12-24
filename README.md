@@ -6659,6 +6659,10 @@ The frogs, reptiles, insects, crabs, fish, whales, dolphins and manatees have re
 something close to it stands in: a crocodile growls like an alligator, and a gharial's snapping jaws are a ruler clapped on a table.
 Animals that are silent in real life mostly are here too. Salamanders, pythons, iguanas and cleaner shrimps say nothing on their own.
 
+Tigers, cheetahs, giraffes, gorillas, orangutans, dholes, dingoes, saigas, reindeer, red pandas, rhinos, meerkats, Tasmanian devils,
+walruses and snowy owls speak with their own voices too. No free recording of about 25 other rare animals turned up, so a close
+relative speaks for them (a snow leopard's voice is a tiger's, an okapi's a giraffe's); the credits say who stands in for whom.
+
 ## Licence
 
 Set to **All Rights Reserved** for now (`mod_license` in `gradle.properties`). Change it there,

@@ -19,6 +19,7 @@ import io.github.reiko45.reikosfarming.petcat.PetCats;
 import io.github.reiko45.reikosfarming.petdog.PetDogs;
 import io.github.reiko45.reikosfarming.pony.Ponies;
 import io.github.reiko45.reikosfarming.quail.Quails;
+import io.github.reiko45.reikosfarming.reindeer.Reindeer;
 import io.github.reiko45.reikosfarming.steppe.Steppes;
 import io.github.reiko45.reikosfarming.swan.SwanEntity;
 import io.github.reiko45.reikosfarming.swan.Swans;
@@ -224,6 +225,12 @@ public final class SoundTests {
         speaks(helper, Swans.ENTITY.get(), false, swan -> swan.setVariant(SwanEntity.Variant.MUTE), "entity.swan.hurt", "entity.swan.ambient");
         speaks(helper, Swans.ENTITY.get(), false, swan -> swan.setVariant(SwanEntity.Variant.BLACK), "entity.swan.hurt", "entity.swan.bugle");
         speaks(helper, Swans.ENTITY.get(), false, swan -> swan.setVariant(SwanEntity.Variant.WHOOPER), "entity.swan.hurt", "entity.swan.whoop");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "reindeer_voice")
+    public static void aReindeerGruntsLikeAReindeer(GameTestHelper helper) {
+        speaks(helper, Reindeer.ENTITY.get(), false, "entity.reindeer.hurt", "entity.reindeer.ambient");
         helper.succeed();
     }
 }
