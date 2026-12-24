@@ -64,9 +64,10 @@ public class PottersWheelRenderer implements BlockEntityRenderer<PottersWheelBlo
             scale = 0.12F + 0.02F * wheel.getClay();
         }
         pose.pushPose();
-        pose.translate(0.5F, HEAD_TOP + scale / 2.0F, 0.5F);
+        pose.translate(0.5F, HEAD_TOP, 0.5F);
         pose.mulPose(Axis.YP.rotationDegrees(angle));
-        pose.scale(scale, scale, scale);
+        BakedModel model = itemRenderer.getModel(shown, wheel.getLevel(), null, 0);
+        ShownItems.standInMiddle(pose, model, scale);
         itemRenderer.renderStatic(shown, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers, wheel.getLevel(),
                 (int) wheel.getBlockPos().asLong());
         pose.popPose();

@@ -293,7 +293,7 @@ final class PotatoPeafowlData extends RecipeProvider {
         PotatoDishes.DISHES.forEach(item -> items.basicItem(item.get()));
         chittingTray(provider);
 
-        items.withExistingParent(Peafowl.SPAWN_EGG.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
+        items.withExistingParent(Peafowl.SPAWN_EGG.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
         items.basicItem(Peafowl.PEACOCK_FEATHER.get());
         items.basicItem(Peafowl.WHITE_PEACOCK_FEATHER.get());
         items.handheldItem(Peafowl.PEACOCK_FAN.get());

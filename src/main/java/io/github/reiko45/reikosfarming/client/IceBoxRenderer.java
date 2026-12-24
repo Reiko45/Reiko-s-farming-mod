@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -53,9 +54,9 @@ public class IceBoxRenderer implements BlockEntityRenderer<IceBoxBlockEntity> {
             }
             pose.pushPose();
             // Sunk a little way into the ice, so it looks packed in.
-            pose.translate(SPOTS[slot][0], surface + ITEM_SCALE * 0.5F - 1.5F / 16.0F, SPOTS[slot][1]);
+            pose.translate(SPOTS[slot][0], surface - 1.5F / 16.0F, SPOTS[slot][1]);
             pose.mulPose(Axis.YP.rotationDegrees(TURNS[slot]));
-            pose.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
+            ShownItems.standInMiddle(pose, itemRenderer.getModel(drink, box.getLevel(), null, seed + slot), ITEM_SCALE);
             itemRenderer.renderStatic(drink, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                     box.getLevel(), seed + slot);
             pose.popPose();

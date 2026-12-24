@@ -328,7 +328,7 @@ final class GameFishData extends RecipeProvider {
         provider.simpleBlockItem(GameFish.TROPHY_MOUNT.get(), mount);
         var items = provider.itemModels();
         Stream.concat(GameFish.STOCK.stream(), GameFish.FOODS.stream()).map(Supplier::get).forEach(items::basicItem);
-        GameFish.SPAWN_EGGS.forEach(egg -> items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
+        GameFish.SPAWN_EGGS.forEach(egg -> items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
     }
 
     /** These are drawn by hand: they're in with the other resources. */

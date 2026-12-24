@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "reikosfarming:item/rag_rug",
-    "layer1": "reikosfarming:item/rag_rug_overlay"
-  }
-}

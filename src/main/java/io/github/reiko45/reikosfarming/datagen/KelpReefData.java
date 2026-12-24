@@ -358,6 +358,6 @@ final class KelpReefData extends RecipeProvider {
         Stream.concat(KelpCoast.GOODS.stream(), CoralReef.GOODS.stream()).filter(item -> item != KelpCoast.BEACH_BALL && !CoralReef.ANEMONE_ITEMS.contains(item))
                 .map(Supplier::get).forEach(items::basicItem);
         Stream.concat(KelpCoast.SPAWN_EGGS.stream(), CoralReef.SPAWN_EGGS.stream()).forEach(egg ->
-                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
+                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
     }
 }

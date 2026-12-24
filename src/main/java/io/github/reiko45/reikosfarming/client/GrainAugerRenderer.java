@@ -38,15 +38,14 @@ public class GrainAugerRenderer implements BlockEntityRenderer<GrainAugerBlockEn
         if (facing.getAxis().isHorizontal()) {
             // Lying flat on top of the tube, its top toward the spout.
             pose.translate(facing.getStepX() * 0.15F, 12.3F / 16.0F - 0.5F, facing.getStepZ() * 0.15F);
-            pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
-            pose.mulPose(Axis.XP.rotationDegrees(-90.0F));
+            pose.mulPose(Axis.YP.rotationDegrees(180.0F - facing.toYRot()));
+            pose.mulPose(Axis.XP.rotationDegrees(90.0F));
         } else {
             // Standing against the tube's north side, above the funnel (or below it, hanging down), facing out.
             pose.translate(0.0F, facing == Direction.UP ? 0.2F : -0.2F, 4.0F / 16.0F - 0.5F - 0.01F);
-            pose.mulPose(Axis.YP.rotationDegrees(180.0F));
         }
         pose.scale(SCALE, SCALE, SCALE);
-        itemRenderer.renderStatic(filter, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
+        itemRenderer.renderStatic(filter, facing.getAxis().isHorizontal() ? ShownItems.LYING : ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                 auger.getLevel(), (int) auger.getBlockPos().asLong());
         pose.popPose();
     }

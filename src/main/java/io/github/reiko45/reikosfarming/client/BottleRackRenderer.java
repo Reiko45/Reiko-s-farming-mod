@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -56,7 +57,11 @@ public class BottleRackRenderer implements BlockEntityRenderer<BottleRackBlockEn
                     0.5F + left.getStepZ() * side + facing.getStepZ() * out);
             pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
             pose.mulPose(Axis.ZP.rotationDegrees(90.0F + TILTS[slot]));
-            pose.scale(SCALE, SCALE, SCALE);
+            // Its middle in the middle of its place, both ways.
+            BakedModel model = itemRenderer.getModel(bottle, rack.getLevel(), null, seed + slot);
+            ShownItems.Room room = ShownItems.room(model);
+            pose.translate(0.0F, -(room.top() - room.foot()) / 2.0F * SCALE, 0.0F);
+            ShownItems.standInMiddle(pose, model, SCALE);
             itemRenderer.renderStatic(bottle, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                     rack.getLevel(), seed + slot);
             pose.popPose();

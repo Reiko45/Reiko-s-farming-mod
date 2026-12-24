@@ -185,7 +185,7 @@ final class PigeonGameBirdData extends RecipeProvider {
             releasePen();
             var items = provider.itemModels();
             for (var egg : List.of(Pigeons.SPAWN_EGG, GameBirds.PHEASANT_SPAWN_EGG, GameBirds.PARTRIDGE_SPAWN_EGG)) {
-                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
+                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
             }
             Pigeons.GOODS.forEach(item -> items.basicItem(item.get()));
             GameBirds.GOODS.forEach(item -> items.basicItem(item.get()));

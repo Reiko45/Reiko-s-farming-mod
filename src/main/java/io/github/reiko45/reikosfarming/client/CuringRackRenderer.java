@@ -45,7 +45,7 @@ public class CuringRackRenderer implements BlockEntityRenderer<CuringRackBlockEn
     private static final float[] HOOK_Z = {4.0F, 4.0F, 12.0F, 12.0F};
     private static final float ITEM_SCALE = 0.4375F;
     /** The middle of an item drawn flat: its top at the hook (y 12), the rest hanging below. */
-    private static final float ITEM_Y = 12.0F / 16.0F - ITEM_SCALE / 2.0F;
+    private static final float HOOK_Y = 12.0F / 16.0F;
 
     private final ItemRenderer itemRenderer;
 
@@ -82,9 +82,8 @@ public class CuringRackRenderer implements BlockEntityRenderer<CuringRackBlockEn
                 Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(pose.last(),
                         buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model, 1.0F, 1.0F, 1.0F, packedLight, packedOverlay);
             } else {
-                pose.translate(0.5F, ITEM_Y, 0.5F);
-                pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
-                pose.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
+                pose.translate(0.5F, HOOK_Y, 0.5F);
+                ShownItems.hangUpsideDown(pose, itemRenderer.getModel(stack, rack.getLevel(), null, seed + slot), ITEM_SCALE);
                 itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                         rack.getLevel(), seed + slot);
             }

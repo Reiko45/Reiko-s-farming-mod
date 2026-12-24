@@ -377,7 +377,7 @@ final class MountainDesertData extends RecipeProvider {
                 .override().predicate(ReikosFarming.id("tooting"), 1.0F)
                 .model(items.getExistingFile(provider.modLoc("item/shepherds_horn_blown"))).end();
         Stream.concat(CragAnimals.SPAWN_EGGS.stream(), DesertAnimals.SPAWN_EGGS.stream()).forEach(egg ->
-                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
+                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
     }
 
     /** A family burrow: a low heap, stepped up to a rim round a dark hole, sunk a little below it. */

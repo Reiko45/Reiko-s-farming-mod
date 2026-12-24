@@ -1,0 +1,3 @@
+newmtl m1
+map_Kd reikosfarming:entity/farm_golem
+Kd 1 1 1

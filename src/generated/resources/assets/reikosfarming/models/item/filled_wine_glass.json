@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "reikosfarming:item/wine_glass_liquid",
-    "layer1": "reikosfarming:item/wine_glass_overlay"
-  }
-}

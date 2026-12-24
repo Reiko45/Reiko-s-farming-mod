@@ -21,7 +21,7 @@ public class DryingHookRenderer implements BlockEntityRenderer<DryingHookBlockEn
     /** How far out along the cross each bunch hangs, from the middle of the block. */
     private static final float ARM = 5.5F / 16.0F;
     /** The middle of each bunch: its tied end just under the cross (at 12 sixteenths), the flowers hanging below. */
-    private static final float ITEM_Y = 12.0F / 16.0F - ITEM_SCALE / 2.0F;
+    private static final float HOOK_Y = 12.0F / 16.0F;
     /** A little twist each way, so the bunches don't hang stiffly alike. */
     private static final float[] TWIST = {-8.0F, 6.0F, 10.0F, -5.0F};
 
@@ -47,11 +47,10 @@ public class DryingHookRenderer implements BlockEntityRenderer<DryingHookBlockEn
             pose.translate(0.5F, 0.0F, 0.5F);
             // The four arms of the cross point east, south, west and north; each bunch faces out along its arm.
             pose.mulPose(Axis.YP.rotationDegrees(-90.0F * slot + TWIST[slot]));
-            pose.translate(ARM, ITEM_Y, 0.0F);
+            pose.translate(ARM, HOOK_Y, 0.0F);
             pose.mulPose(Axis.YP.rotationDegrees(90.0F));
             // Head down: tied by the stems.
-            pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
-            pose.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
+            ShownItems.hangUpsideDown(pose, itemRenderer.getModel(stack, hook.getLevel(), null, seed + slot), ITEM_SCALE);
             itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                     hook.getLevel(), seed + slot);
             pose.popPose();

@@ -53,7 +53,7 @@ public class FryerRenderer implements BlockEntityRenderer<FryerBlockEntity> {
             pose.mulPose(Axis.YP.rotationDegrees(TURN[spot]));
             pose.mulPose(Axis.XP.rotationDegrees(90.0F));
             pose.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
-            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers, fryer.getLevel(),
+            itemRenderer.renderStatic(stack, ShownItems.LYING, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers, fryer.getLevel(),
                     seed + spot);
             pose.popPose();
         }

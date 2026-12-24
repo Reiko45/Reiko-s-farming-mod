@@ -17,6 +17,16 @@
         "class": "io/github/reiko45/reikosfarming/client/HighlandSteppeClient",
         "field": "GLIDING"
       }
+    },
+    {
+      "enum": "net/minecraft/world/item/ItemDisplayContext",
+      "name": "REIKOSFARMING_LYING",
+      "constructor": "(ILjava/lang/String;Ljava/lang/String;)V",
+      "parameters": [
+        -1,
+        "reikosfarming:lying",
+        "FIXED"
+      ]
     }
   ]
 }

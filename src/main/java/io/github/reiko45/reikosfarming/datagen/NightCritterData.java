@@ -145,7 +145,7 @@ final class NightCritterData extends RecipeProvider {
         void generate() {
             liveTrap();
             for (var egg : NightCritters.SPAWN_EGGS) {
-                provider.itemModels().withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
+                provider.itemModels().withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
             }
             provider.itemModels().basicItem(NightCritters.SKUNK_WASH.get());
         }

@@ -39,19 +39,16 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.client.renderer.block.model.BlockModel;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
-import net.neoforged.neoforge.client.model.generators.loaders.SeparateTransformsModelBuilder;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.common.conditions.NotCondition;
@@ -522,22 +519,14 @@ final class FryerHolidayData extends RecipeProvider {
         }
 
         /**
-         * Flat pictures for the fried goods, the holiday breads and the King Cake; the Paper Crown is flat in the inventory but a
-         * real crown on the head ({@code item/paper_crown_worn}).
+         * The fried goods, the holiday breads and the King Cake; the Paper Crown is the crown that's worn on the head
+         * ({@code item/paper_crown_worn}).
          */
         private void items() {
             Frying.GOODS.forEach(item -> provider.itemModels().basicItem(item.get()));
             HolidayBreads.GOODS.stream().filter(item -> item != HolidayBreads.PAPER_CROWN)
                     .forEach(item -> provider.itemModels().basicItem(item.get()));
-            ResourceLocation crown = provider.modLoc("item/paper_crown");
-            var builder = provider.itemModels().getBuilder("paper_crown").guiLight(BlockModel.GuiLight.FRONT);
-            var loader = builder.customLoader(SeparateTransformsModelBuilder::begin)
-                    .base(provider.itemModels().nested().parent(provider.itemModels().getExistingFile(provider.modLoc("item/paper_crown_worn"))));
-            for (ItemDisplayContext flat : List.of(ItemDisplayContext.GUI, ItemDisplayContext.GROUND, ItemDisplayContext.FIXED)) {
-                loader.perspective(flat, provider.itemModels().nested().parent(new ModelFile.UncheckedModelFile("item/generated"))
-                        .texture("layer0", crown));
-            }
-            builder.texture("particle", crown);
+            provider.itemModels().withExistingParent("paper_crown", provider.modLoc("item/paper_crown_worn"));
         }
     }
 }

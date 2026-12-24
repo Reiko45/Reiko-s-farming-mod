@@ -84,7 +84,7 @@ public class BakeryDisplayRenderer<T extends BakeryDisplayBlockEntity> implement
             Row row = rows[slot / BakeryDisplayBlockEntity.PER_ROW];
             float side = (1 - slot % BakeryDisplayBlockEntity.PER_ROW) * row.spacing();
             BakedModel model = itemRenderer.getModel(stack, display.getLevel(), null, seed + slot);
-            boolean block = model.isGui3d();
+            boolean block = ShownItems.isBlock(model);
             int copies = block ? 1 : Math.min(row.maxCopies(), PantryShelfRenderer.copies(stack));
             // The back ones first, a step further back each (and up the slope, on a shelf), and a little to one side.
             for (int copy = copies - 1; copy >= 0; copy--) {
@@ -104,8 +104,7 @@ public class BakeryDisplayRenderer<T extends BakeryDisplayBlockEntity> implement
                 } else {
                     // A loaf stands on its edge, leaning back.
                     pose.mulPose(Axis.XP.rotationDegrees(-row.lean()));
-                    pose.translate(0.0F, row.itemScale() * 0.5F, 0.0F);
-                    pose.scale(row.itemScale(), row.itemScale(), row.itemScale());
+                    ShownItems.stand(pose, model, row.itemScale());
                 }
                 itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                         display.getLevel(), seed + slot * 3 + copy);

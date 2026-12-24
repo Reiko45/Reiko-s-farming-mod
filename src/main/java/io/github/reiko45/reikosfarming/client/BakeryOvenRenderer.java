@@ -47,7 +47,7 @@ public class BakeryOvenRenderer implements BlockEntityRenderer<BakeryOvenBlockEn
             pose.mulPose(Axis.YP.rotationDegrees(TURN[i]));
             pose.mulPose(Axis.XP.rotationDegrees(90.0F));
             pose.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
-            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers, oven.getLevel(), seed + i);
+            itemRenderer.renderStatic(stack, ShownItems.LYING, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers, oven.getLevel(), seed + i);
             pose.popPose();
         }
     }

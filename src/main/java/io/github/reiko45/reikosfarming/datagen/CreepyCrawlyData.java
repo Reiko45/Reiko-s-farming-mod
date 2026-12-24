@@ -346,7 +346,7 @@ final class CreepyCrawlyData extends RecipeProvider {
                     Crawlies.FRASS.get(), Crawlies.STICK_INSECT_EGG.get(), Crawlies.CLIMBING_BOOTS.get()));
             Stream.of(Crawlies.TARANTULA_ITEMS, Crawlies.SCORPION_ITEMS, Crawlies.STICK_INSECT_ITEMS).flatMap(List::stream).forEach(item -> flat.add(item.get()));
             flat.forEach(items::basicItem);
-            Crawlies.SPAWN_EGGS.forEach(egg -> items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
+            Crawlies.SPAWN_EGGS.forEach(egg -> items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
         }
 
         private ResourceLocation block(String name) {

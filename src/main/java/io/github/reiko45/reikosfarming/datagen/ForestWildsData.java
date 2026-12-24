@@ -348,7 +348,7 @@ final class ForestWildsData extends RecipeProvider {
         provider.simpleBlockItem(SouthWilds.MARA_DEN.get(), den);
 
         Stream.concat(AsianForests.SPAWN_EGGS.stream(), SouthWilds.SPAWN_EGGS.stream()).forEach(egg ->
-                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
+                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
     }
 
     /** The Hot Spring Vent: terraces of crust stepping up to a throat with the water glowing blue in it. */

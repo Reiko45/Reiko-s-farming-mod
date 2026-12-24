@@ -1,0 +1,1 @@
+{"parent":"reikosfarming:item/shape/wicker_carrier","textures":{"0":"reikosfarming:item/model/wicker_carrier","particle":"reikosfarming:item/wicker_carrier"},"overrides":[{"model":"reikosfarming:item/wicker_carrier_full","predicate":{"reikosfarming:full":1.0}}]}

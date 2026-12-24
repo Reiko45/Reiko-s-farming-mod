@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "reikosfarming:item/name_collar",
-    "layer1": "reikosfarming:item/name_collar_overlay"
-  }
-}

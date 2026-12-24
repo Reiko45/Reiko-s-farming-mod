@@ -52,7 +52,7 @@ public class ChittingTrayRenderer implements BlockEntityRenderer<ChittingTrayBlo
             pose.mulPose(Axis.YP.rotationDegrees(((seed + cup * 37) & 3) * 12.0F - 18.0F));
             pose.mulPose(Axis.XP.rotationDegrees(65.0F));
             pose.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
-            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
+            itemRenderer.renderStatic(stack, ShownItems.LYING, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                     tray.getLevel(), seed + cup);
             pose.popPose();
         }

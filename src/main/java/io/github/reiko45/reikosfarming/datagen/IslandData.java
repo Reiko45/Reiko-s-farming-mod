@@ -297,7 +297,7 @@ final class IslandData extends RecipeProvider {
         for (var item : List.of(CoconutPalms.COCONUT, CoconutPalms.COCONUT_HALF, CoconutPalms.COCONUT_SHELL, CoconutPalms.COIR, CoconutPalms.FROND_ITEM, Islands.SEABIRD_GUANO)) {
             items.basicItem(item.get());
         }
-        Islands.SPAWN_EGGS.forEach(egg -> items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
+        Islands.SPAWN_EGGS.forEach(egg -> items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
 
         ModelFile trunk = trunk(provider);
         provider.axisBlock(CoconutPalms.TRUNK.get(), trunk, trunk);

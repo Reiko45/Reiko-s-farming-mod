@@ -269,7 +269,7 @@ final class GuineaCamelData extends RecipeProvider {
 
     static void models(BlockStateProvider provider) {
         var items = provider.itemModels();
-        items.withExistingParent(GuineaFowl.SPAWN_EGG.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
+        items.withExistingParent(GuineaFowl.SPAWN_EGG.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
         GuineaFowl.GOODS.forEach(item -> items.basicItem(item.get()));
         Camels.DAIRY.forEach(item -> items.basicItem(item.get()));
         items.basicItem(Camels.CAMEL_HAIR.get());

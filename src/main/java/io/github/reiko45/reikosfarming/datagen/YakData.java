@@ -248,7 +248,7 @@ final class YakData extends RecipeProvider {
         void generate() {
             teaChurn();
             var items = provider.itemModels();
-            items.withExistingParent(Yaks.SPAWN_EGG.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
+            items.withExistingParent(Yaks.SPAWN_EGG.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
             for (var item : Yaks.DAIRY) {
                 items.basicItem(item.get());
             }

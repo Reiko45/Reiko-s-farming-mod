@@ -249,7 +249,7 @@ final class PlainsData extends RecipeProvider {
 
         var items = provider.itemModels();
         items.basicItem(Plains.TERMITE_SOIL.get());
-        Plains.SPAWN_EGGS.forEach(egg -> items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
+        Plains.SPAWN_EGGS.forEach(egg -> items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
     }
 
     private static BlockModelBuilder model(net.neoforged.neoforge.client.model.generators.BlockStateProvider provider, String name, String earth, String top) {

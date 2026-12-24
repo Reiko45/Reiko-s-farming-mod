@@ -124,9 +124,9 @@ final class MiniAlpacaData extends RecipeProvider {
     static void models(BlockStateProvider provider) {
         var items = provider.itemModels();
         for (var egg : MiniAnimals.SPAWN_EGGS) {
-            items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
+            items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
         }
-        items.withExistingParent(Alpacas.SPAWN_EGG.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
+        items.withExistingParent(Alpacas.SPAWN_EGG.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
         // Alpaca Fiber, tinted its shade (or its dye) on layer 0.
         items.basicItem(Alpacas.ALPACA_FIBER.get());
         // The Wicker Carrier, with an animal peeping out of it when full.

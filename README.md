@@ -489,6 +489,10 @@ src/main/java/io/github/reiko45/reikosfarming/
 src/main/templates/META-INF/neoforge.mods.toml   mod metadata and dependencies
 libs/                         Reiko's Car Mod and the two mods it needs, to build and test against
 src/main/resources/           textures, models, lang files, recipes, tags
+  assets/reikosfarming/models/item/  the items' 3D models: the shapes (shape/) that items share, each with its own
+                              colours from textures/item/model/, and the machines' own models (mesh/). The data
+                              generators skip an item that has a model here. ItemModelTests.java fails on any item
+                              that's only a flat picture
 gradle.properties             versions, mod ID, name and licence
 ```
 

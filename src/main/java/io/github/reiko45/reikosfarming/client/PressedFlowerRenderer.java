@@ -1,6 +1,7 @@
 package io.github.reiko45.reikosfarming.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import io.github.reiko45.reikosfarming.ReikosFarming;
 import io.github.reiko45.reikosfarming.florist.PressedFlowerItem;
 import javax.annotation.Nullable;
@@ -37,16 +38,19 @@ public class PressedFlowerRenderer extends BlockEntityWithoutLevelRenderer {
         BakedModel card = minecraft.getModelManager().getModel(CARD);
         items.renderModelLists(card, stack, light, overlay, pose, buffers.getBuffer(Sheets.translucentItemSheet()));
         pose.pushPose();
-        // Just in front of the card, and pressed nearly flat.
-        pose.translate(0.5F, 0.5F, 0.545F);
-        pose.scale(FLOWER_SCALE, FLOWER_SCALE, 0.2F);
+        // On the front of the card (two pixels thick about the middle), and pressed nearly flat.
+        pose.translate(0.5F, 0.5F, 0.565F);
+        pose.scale(FLOWER_SCALE, FLOWER_SCALE, 0.06F);
         renderFlower(new ItemStack(PressedFlowerItem.flowerOf(stack)), pose, buffers, light, overlay, minecraft.level);
         pose.popPose();
     }
 
-    /** Draws {@code flower} faded, centred on the pose's origin, a block across. */
+    /** Draws {@code flower} faded, a block across, its back on the pose's origin and its front toward +z. */
     public static void renderFlower(ItemStack flower, PoseStack pose, MultiBufferSource buffers, int light, int overlay, @Nullable Level level) {
-        Minecraft.getInstance().getItemRenderer().renderStatic(flower, ItemDisplayContext.NONE, light, overlay, pose,
+        pose.pushPose();
+        pose.mulPose(Axis.YP.rotationDegrees(180.0F)); // FIXED shows the front toward -z
+        Minecraft.getInstance().getItemRenderer().renderStatic(flower, ItemDisplayContext.FIXED, light, overlay, pose,
                 new FadedBuffers(buffers), level, 0);
+        pose.popPose();
     }
 }

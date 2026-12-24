@@ -69,7 +69,7 @@ public class HorseSeederRenderer extends HorseImplementRenderer<HorseSeederEntit
             pose.mulPose(Axis.YP.rotationDegrees(i * 67.0F + 20.0F));
             pose.mulPose(Axis.XP.rotationDegrees(90.0F)); // lying down
             pose.scale(0.36F, 0.36F, 0.36F);
-            itemRenderer.renderStatic(seeds, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, seeder.level(),
+            itemRenderer.renderStatic(seeds, ShownItems.LYING, light, OverlayTexture.NO_OVERLAY, pose, buffers, seeder.level(),
                     seeder.getId() * 31 + i);
             pose.popPose();
         }

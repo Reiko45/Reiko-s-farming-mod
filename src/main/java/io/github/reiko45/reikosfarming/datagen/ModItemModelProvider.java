@@ -89,15 +89,15 @@ import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
 import io.github.reiko45.reikosfarming.winery.Winery;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
-import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /** Item models. Textures live in src/main/resources/assets/reikosfarming/textures/item. */
-public final class ModItemModelProvider extends ItemModelProvider {
+public final class ModItemModelProvider extends ItemModels {
     public ModItemModelProvider(PackOutput output, ExistingFileHelper existingFiles) {
-        super(output, ReikosFarming.MOD_ID, existingFiles);
+        super(output, existingFiles);
     }
 
     @Override
@@ -417,21 +417,16 @@ public final class ModItemModelProvider extends ItemModelProvider {
                 .texture("layer0", modLoc("item/" + name));
     }
 
-    /**
-     * A scythe: its flat icon in the inventory, on the ground and in frames, but the long-handled {@code item/scythe_in_hand}
-     * model (snath, nibs and curved blade, drawn from the same texture) in the hands, posed for its two-handed hold.
-     */
+    /** A scythe: the long-handled {@code item/scythe_in_hand} model (snath, nibs and curved blade) in its metal's colours. */
     private void scythe(net.minecraft.world.item.Item scythe) {
         String name = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(scythe).getPath();
-        net.minecraft.resources.ResourceLocation texture = modLoc("item/" + name);
-        ItemModelBuilder builder = getBuilder(name).guiLight(net.minecraft.client.renderer.block.model.BlockModel.GuiLight.FRONT);
-        var loader = builder.customLoader(net.neoforged.neoforge.client.model.generators.loaders.SeparateTransformsModelBuilder::begin)
-                .base(nested().parent(getExistingFile(modLoc("item/scythe_in_hand"))).texture("scythe", texture));
-        for (net.minecraft.world.item.ItemDisplayContext flat : java.util.List.of(net.minecraft.world.item.ItemDisplayContext.GUI,
-                net.minecraft.world.item.ItemDisplayContext.GROUND, net.minecraft.world.item.ItemDisplayContext.FIXED)) {
-            loader.perspective(flat, nested().parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", texture));
-        }
-        builder.texture("particle", texture);
+        withExistingParent(name, modLoc("item/scythe_in_hand")).texture("scythe", modLoc("item/model/" + name));
+    }
+
+    /** A spawn egg: the mod's own 3D egg, its shell and spots tinted by the egg's two colours. */
+    @Override
+    public ItemModelBuilder spawnEggItem(ResourceLocation item) {
+        return withExistingParent(item.getPath(), modLoc("item/template_spawn_egg"));
     }
 
     /** An item drawn from two textures: {@code item/<name>} under {@code item/<name>_overlay}. */

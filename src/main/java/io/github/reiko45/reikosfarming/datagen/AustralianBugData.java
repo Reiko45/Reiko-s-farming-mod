@@ -406,7 +406,7 @@ final class AustralianBugData extends RecipeProvider {
             cricketCage();
             var items = provider.itemModels();
             for (var eggs : List.of(Kangaroos.SPAWN_EGGS, Koalas.SPAWN_EGGS, Wombats.SPAWN_EGGS, Platypuses.SPAWN_EGGS, GardenBugs.SPAWN_EGGS)) {
-                eggs.forEach(egg -> items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
+                eggs.forEach(egg -> items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
             }
             items.basicItem(Kangaroos.RAW.get());
             items.basicItem(Kangaroos.STEAK.get());

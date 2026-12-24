@@ -1,30 +1,3 @@
 {
-  "base": {
-    "parent": "reikosfarming:item/paper_crown_worn"
-  },
-  "gui_light": "front",
-  "loader": "neoforge:separate_transforms",
-  "perspectives": {
-    "fixed": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "reikosfarming:item/paper_crown"
-      }
-    },
-    "ground": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "reikosfarming:item/paper_crown"
-      }
-    },
-    "gui": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "reikosfarming:item/paper_crown"
-      }
-    }
-  },
-  "textures": {
-    "particle": "reikosfarming:item/paper_crown"
-  }
+  "parent": "reikosfarming:item/paper_crown_worn"
 }

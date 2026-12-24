@@ -51,9 +51,9 @@ public class SmokehouseRenderer implements BlockEntityRenderer<SmokehouseBlockEn
             // Turn the block's space so the door is on the north side, as the model is drawn.
             pose.translate(0.5F, 0.0F, 0.5F);
             pose.mulPose(Axis.YP.rotationDegrees(-((facing.toYRot() + 180.0F) % 360.0F)));
-            pose.translate(HOOK_X[hook] / 16.0F - 0.5F, ITEM_Y / 16.0F, RAIL_Z[rail] / 16.0F - 0.5F + hook * 0.01F);
+            pose.translate(HOOK_X[hook] / 16.0F - 0.5F, ITEM_Y / 16.0F + ITEM_SCALE / 2.0F, RAIL_Z[rail] / 16.0F - 0.5F + hook * 0.01F);
             pose.mulPose(Axis.YP.rotationDegrees(TWIST[slot]));
-            pose.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
+            ShownItems.hang(pose, itemRenderer.getModel(stack, smokehouse.getLevel(), null, seed + slot), ITEM_SCALE);
             itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, pose, buffers,
                     smokehouse.getLevel(), seed + slot);
             pose.popPose();

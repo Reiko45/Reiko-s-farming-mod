@@ -246,6 +246,7 @@ import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
+import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import io.github.reiko45.reikosfarming.tractor.TractorUpgrades;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -255,8 +256,20 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
  * src/main/resources/assets/reikosfarming/models/block.
  */
 public final class ModBlockStateProvider extends BlockStateProvider {
+    private final ItemModels itemModels;
+
     public ModBlockStateProvider(PackOutput output, ExistingFileHelper existingFiles) {
         super(output, ReikosFarming.MOD_ID, existingFiles);
+        this.itemModels = new ItemModels(output, existingFiles) {
+            @Override
+            protected void registerModels() {
+            }
+        };
+    }
+
+    @Override
+    public ItemModelProvider itemModels() {
+        return itemModels;
     }
 
     @Override

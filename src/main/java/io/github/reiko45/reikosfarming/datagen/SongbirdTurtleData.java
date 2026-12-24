@@ -136,7 +136,7 @@ final class SongbirdTurtleData extends RecipeProvider {
             var items = provider.itemModels();
             for (var egg : List.of(Songbirds.ROBIN_SPAWN_EGG, Songbirds.CARDINAL_SPAWN_EGG, Songbirds.BLUE_JAY_SPAWN_EGG,
                     PondTurtles.SPAWN_EGG)) {
-                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
+                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
             }
             items.basicItem(Songbirds.BIRD_SEED.get());
             items.basicItem(PondTurtles.BUCKET.get());

@@ -287,7 +287,7 @@ final class ShowyCleanupData extends RecipeProvider {
             }
             provider.itemModels().basicItem(ShowyBirds.LYRE.get());
             Stream.concat(ShowyBirds.SPAWN_EGGS.stream(), CleanupCrew.SPAWN_EGGS.stream()).forEach(egg ->
-                    provider.itemModels().withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
+                    provider.itemModels().withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
         }
 
         private BlockModelBuilder start(String name, String... textures) {

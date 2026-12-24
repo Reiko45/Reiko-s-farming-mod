@@ -76,7 +76,7 @@ public class FarmTrailerRenderer extends EntityRenderer<FarmTrailerEntity> {
             int layer = i / SPOTS.length;
             int spot = SPOTS[i % SPOTS.length];
             ItemStack stack = shown.get((i + layer) % shown.size());
-            boolean block = itemRenderer.getModel(stack, trailer.level(), null, 0).isGui3d();
+            boolean block = ShownItems.isBlock(itemRenderer.getModel(stack, trailer.level(), null, 0));
             float x = -8.5F + 8.5F * (spot % 3) + layer * (spot % 3 == 2 ? -4.25F : 4.25F);
             float z = -14.25F + 9.5F * (spot / 3) + layer * (spot / 3 == 3 ? -4.75F : 4.75F);
             float rise = ((spot * 5) % 3 - 1) * 0.4F + layer * 1.5F - (1 - layer) * fill * 2.0F;
@@ -89,7 +89,7 @@ public class FarmTrailerRenderer extends EntityRenderer<FarmTrailerEntity> {
                 pose.mulPose(Axis.XP.rotationDegrees(90.0F + ((spot * 7 + layer) % 5 - 2) * 6.0F)); // lying down, tipped a little
                 pose.scale(0.6F, 0.6F, 0.6F);
             }
-            itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, trailer.level(),
+            itemRenderer.renderStatic(stack, block ? ItemDisplayContext.FIXED : ShownItems.LYING, light, OverlayTexture.NO_OVERLAY, pose, buffers, trailer.level(),
                     trailer.getId() * 31 + i);
             pose.popPose();
         }

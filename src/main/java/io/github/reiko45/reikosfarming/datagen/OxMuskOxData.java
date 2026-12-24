@@ -143,7 +143,7 @@ final class OxMuskOxData extends RecipeProvider {
     static void models(BlockStateProvider provider) {
         var items = provider.itemModels();
         for (var egg : List.of(Oxen.SPAWN_EGG, MuskOxen.SPAWN_EGG)) {
-            items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
+            items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
         }
         items.basicItem(Oxen.OX_HALTER.get());
         items.basicItem(MuskOxen.QIVIUT.get());

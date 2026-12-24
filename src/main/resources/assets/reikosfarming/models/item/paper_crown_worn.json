@@ -1,5 +1,6 @@
 {
-  "__comment": "The Paper Crown as it's worn and held: a ring of gold paper with points round its top edge, sized to sit on a player's head (item/paper_crown_band). Its icon stays flat (see the paper_crown item model).",
+  "__comment": "The Paper Crown as it's worn and held: a ring of gold paper with points round its top edge, sized to sit on a player's head (item/paper_crown_band). The same crown is its icon, and lies on the ground and in item frames.",
+  "gui_light": "front",
   "textures": {
     "band": "reikosfarming:item/paper_crown_band",
     "particle": "reikosfarming:item/paper_crown_band"
@@ -51,6 +52,9 @@
     }
   ],
   "display": {
+    "gui": {"rotation": [24.0, 30.0, 0.0], "translation": [0.0, -5.732, 0.0], "scale": [0.784, 0.784, 0.784]},
+    "ground": {"rotation": [0.0, 0.0, 0.0], "translation": [0.0, -4.679, 0.0], "scale": [0.536, 0.536, 0.536]},
+    "fixed": {"rotation": [160.0, -30.0, -180.0], "translation": [0.0, -5.503, -4.826], "scale": [0.732, 0.732, 0.732]},
     "head": {
       "rotation": [0, 0, 0],
       "translation": [0, 0, 0],

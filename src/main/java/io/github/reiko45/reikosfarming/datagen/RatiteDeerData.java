@@ -276,7 +276,7 @@ final class RatiteDeerData extends RecipeProvider {
             antlerChandelier();
             var items = provider.itemModels();
             for (var egg : List.of(Ratites.OSTRICH_SPAWN_EGG, Ratites.EMU_SPAWN_EGG, Deer.SPAWN_EGG)) {
-                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
+                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
             }
             for (var item : Ratites.GOODS) {
                 items.basicItem(item.get());

@@ -243,7 +243,7 @@ final class SeaLifeData extends RecipeProvider {
                 provider.itemModels().basicItem(item.get());
             }
             Stream.concat(SeaLife.SPAWN_EGGS.stream(), Shorebirds.SPAWN_EGGS.stream()).forEach(egg ->
-                    provider.itemModels().withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
+                    provider.itemModels().withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
         }
 
         private BlockModelBuilder start(String name) {

@@ -260,7 +260,7 @@ final class RainforestData extends RecipeProvider {
         items.basicItem(Rainforest.BROMELIAD_ITEM.get());
         for (var eggs : List.of(Apes.SPAWN_EGGS, Rainforest.SPAWN_EGGS)) {
             for (var egg : eggs) {
-                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
+                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
             }
         }
     }

@@ -337,7 +337,7 @@ final class DuneCatData extends RecipeProvider {
         }
         items.withExistingParent("feather_lure", provider.mcLoc("item/handheld_rod")).texture("layer0", provider.modLoc("item/feather_lure"));
         Stream.concat(Dunes.SPAWN_EGGS.stream(), WildCats.SPAWN_EGGS.stream()).forEach(egg ->
-                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
+                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
     }
 
     /** A Tsamma Melon's vine: runners and grey-green leaves flat on the sand, more of them as it grows, and at last two round striped melons. */
