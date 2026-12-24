@@ -64,8 +64,6 @@ public class MooseEntity extends BigDeerEntity {
     public static final long WADE_AGAIN = 6000L;
     /** How fast it charges. */
     private static final double CHARGE_SPEED = 1.7;
-    /** How much deeper a moose's call is. */
-    private static final float VOICE = 0.7F;
     private static final long NEVER = Long.MIN_VALUE / 2;
     /** The coats, in order: brown, and the rare white "spirit moose". */
     public static final String[] COATS = {"brown", "white"};
@@ -201,7 +199,7 @@ public class MooseEntity extends BigDeerEntity {
         if (target != null && getTarget() != target) {
             calmAt = level().getGameTime() + CALM_TIME;
             if (!level().isClientSide()) {
-                playSound(ElkMoose.MOOSE_GRUNT.get(), 1.6F, 0.8F);
+                playSound(ElkMoose.MOOSE_GRUNT.get(), 1.6F, 0.95F);
             }
         }
         super.setTarget(target);
@@ -302,7 +300,7 @@ public class MooseEntity extends BigDeerEntity {
 
     @Override
     public float getVoicePitch() {
-        return isBaby() ? (random.nextFloat() - random.nextFloat()) * 0.2F + 1.25F : super.getVoicePitch() * VOICE;
+        return isBaby() ? (random.nextFloat() - random.nextFloat()) * 0.2F + 1.25F : super.getVoicePitch();
     }
 
     @Override
