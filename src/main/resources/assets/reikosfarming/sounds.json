@@ -488,7 +488,8 @@
     "subtitle": "subtitles.reikosfarming.entity.moose.ambient",
     "sounds": [
       "reikosfarming:entity/moose/moan1",
-      "reikosfarming:entity/moose/moan2"
+      "reikosfarming:entity/moose/moan2",
+      "reikosfarming:entity/moose/moan3"
     ]
   },
   "entity.moose.grunt": {
@@ -583,8 +584,7 @@
   "entity.capybara.purr": {
     "subtitle": "subtitles.reikosfarming.entity.capybara.purr",
     "sounds": [
-      "reikosfarming:entity/capybara/purr1",
-      "reikosfarming:entity/capybara/purr2"
+      "reikosfarming:entity/capybara/purr1"
     ]
   },
   "entity.capybara.hurt": {
@@ -1077,7 +1077,8 @@
     "subtitle": "subtitles.reikosfarming.entity.seal.pup",
     "sounds": [
       "reikosfarming:entity/seal/pup1",
-      "reikosfarming:entity/seal/pup2"
+      "reikosfarming:entity/seal/pup2",
+      "reikosfarming:entity/seal/pup3"
     ]
   },
   "entity.seal.clap": {
@@ -2039,7 +2040,8 @@
     "subtitle": "subtitles.reikosfarming.entity.elephant.trumpet",
     "sounds": [
       "reikosfarming:entity/elephant/trumpet1",
-      "reikosfarming:entity/elephant/trumpet2"
+      "reikosfarming:entity/elephant/trumpet2",
+      "reikosfarming:entity/elephant/trumpet3"
     ]
   },
   "entity.elephant.spray": {
@@ -3077,7 +3079,8 @@
     "sounds": [
       "reikosfarming:entity/chimpanzee/hoot1",
       "reikosfarming:entity/chimpanzee/hoot2",
-      "reikosfarming:entity/chimpanzee/hoot3"
+      "reikosfarming:entity/chimpanzee/hoot3",
+      "reikosfarming:entity/chimpanzee/hoot4"
     ]
   },
   "entity.chimpanzee.pant_hoot": {
@@ -3336,7 +3339,8 @@
     "sounds": [
       "reikosfarming:entity/wildebeest/gnu1",
       "reikosfarming:entity/wildebeest/gnu2",
-      "reikosfarming:entity/wildebeest/gnu3"
+      "reikosfarming:entity/wildebeest/gnu3",
+      "reikosfarming:entity/wildebeest/gnu4"
     ]
   },
   "entity.wildebeest.snort": {
@@ -4109,7 +4113,8 @@
     "sounds": [
       "reikosfarming:entity/jackal/howl1",
       "reikosfarming:entity/jackal/howl2",
-      "reikosfarming:entity/jackal/howl3"
+      "reikosfarming:entity/jackal/howl3",
+      "reikosfarming:entity/jackal/howl4"
     ]
   },
   "entity.jackal.hurt": {
