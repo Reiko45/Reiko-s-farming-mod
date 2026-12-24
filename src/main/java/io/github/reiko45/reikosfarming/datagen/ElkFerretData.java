@@ -128,7 +128,7 @@ final class ElkFerretData extends RecipeProvider {
             mooseMount();
             var items = provider.itemModels();
             for (var egg : List.of(ElkMoose.ELK_SPAWN_EGG, ElkMoose.MOOSE_SPAWN_EGG, Ferrets.SPAWN_EGG)) {
-                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
             }
             for (var item : ElkMoose.ANTLERS) {
                 items.basicItem(item.get());

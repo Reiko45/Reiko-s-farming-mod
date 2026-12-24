@@ -136,7 +136,7 @@ final class GuineaPigCapybaraData extends RecipeProvider {
             hutch();
             var items = provider.itemModels();
             for (var egg : List.of(GuineaPigs.SPAWN_EGG, Capybaras.SPAWN_EGG)) {
-                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
             }
             items.basicItem(GuineaPigs.MANURE.get());
         }

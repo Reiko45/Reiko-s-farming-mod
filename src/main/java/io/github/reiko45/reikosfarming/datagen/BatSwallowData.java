@@ -105,7 +105,7 @@ final class BatSwallowData extends RecipeProvider {
             swallowNest();
             var items = provider.itemModels();
             for (var egg : List.of(BatHouses.SPAWN_EGG, BarnSwallows.SPAWN_EGG)) {
-                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
             }
             items.basicItem(BatHouses.BAT_GUANO.get());
             // The nest is too small to make out as a block in a slot: it has its own picture.

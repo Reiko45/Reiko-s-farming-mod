@@ -191,7 +191,7 @@ final class AlligatorRheaData extends RecipeProvider {
             nestMound();
             var items = provider.itemModels();
             for (var egg : List.of(Rheas.SPAWN_EGG, Alligators.SPAWN_EGG)) {
-                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
             }
             for (var item : Rheas.GOODS) {
                 items.basicItem(item.get());

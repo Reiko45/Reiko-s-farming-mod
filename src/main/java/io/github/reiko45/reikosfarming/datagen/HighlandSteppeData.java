@@ -413,7 +413,7 @@ final class HighlandSteppeData extends RecipeProvider {
             items.basicItem(Highlands.CONDOR_GLIDER.get()).override().predicate(ReikosFarming.id("open"), 1.0F)
                     .model(items.getExistingFile(provider.modLoc("item/condor_glider_bar"))).end();
             Stream.concat(Highlands.SPAWN_EGGS.stream(), Steppes.SPAWN_EGGS.stream()).forEach(egg ->
-                    items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
+                    items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
         }
 
         private BlockModelBuilder start(String name, String... textures) {

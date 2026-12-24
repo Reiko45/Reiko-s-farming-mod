@@ -492,7 +492,7 @@ src/main/resources/           textures, models, lang files, recipes, tags
   assets/reikosfarming/models/item/  the items' 3D models: the shapes (shape/) that items share, each with its own
                               colours from textures/item/model/, and the machines' own models (mesh/). The data
                               generators skip an item that has a model here. ItemModelTests.java fails on any item
-                              that's only a flat picture
+                              that's only a flat picture, but for the spawn eggs, which are flat like vanilla's
 gradle.properties             versions, mod ID, name and licence
 ```
 

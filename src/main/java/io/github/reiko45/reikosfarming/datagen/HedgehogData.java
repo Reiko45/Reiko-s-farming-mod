@@ -99,7 +99,7 @@ final class HedgehogData extends RecipeProvider {
 
         void generate() {
             house();
-            provider.itemModels().withExistingParent(Hedgehogs.SPAWN_EGG.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+            provider.itemModels().withExistingParent(Hedgehogs.SPAWN_EGG.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
         }
 
         /** A box with each face cut from its texture where it lies in the block. */

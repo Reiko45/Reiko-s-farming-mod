@@ -235,7 +235,7 @@ final class SafariData extends RecipeProvider {
         items.basicItem(BigCats.DUNG.get());
         for (var eggs : List.of(Savanna.SPAWN_EGGS, BigCats.SPAWN_EGGS)) {
             for (var egg : eggs) {
-                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
             }
         }
     }

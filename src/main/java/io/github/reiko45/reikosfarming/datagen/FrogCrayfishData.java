@@ -188,7 +188,7 @@ final class FrogCrayfishData extends RecipeProvider {
             hide();
             lamp();
             var items = provider.itemModels();
-            items.withExistingParent(CrayfishPonds.SPAWN_EGG.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+            items.withExistingParent(CrayfishPonds.SPAWN_EGG.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
             items.basicItem(CrayfishPonds.CRAYFISH_BUCKET.get());
             items.basicItem(CrayfishPonds.CRAYFISH_ETOUFFEE.get());
             for (var item : FrogPonds.GOODS) {

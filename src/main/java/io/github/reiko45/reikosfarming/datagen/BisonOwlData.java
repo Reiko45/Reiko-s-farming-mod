@@ -254,7 +254,7 @@ final class BisonOwlData extends RecipeProvider {
             owlBox();
             var items = provider.itemModels();
             for (var egg : List.of(Bison.SPAWN_EGG, BarnOwls.SPAWN_EGG)) {
-                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
             }
             for (var item : Bison.GOODS) {
                 items.basicItem(item.get());

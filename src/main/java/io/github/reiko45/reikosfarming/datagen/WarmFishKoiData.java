@@ -142,10 +142,10 @@ final class WarmFishKoiData extends RecipeProvider {
     static void models(BlockStateProvider provider) {
         var items = provider.itemModels();
         for (var egg : WarmWaterFish.SPAWN_EGGS) {
-            items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+            items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
         }
         for (var egg : KoiPonds.SPAWN_EGGS) {
-            items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+            items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
         }
         WarmWaterFish.STOCK.forEach(item -> items.basicItem(item.get()));
         KoiPonds.STOCK.forEach(item -> items.basicItem(item.get()));

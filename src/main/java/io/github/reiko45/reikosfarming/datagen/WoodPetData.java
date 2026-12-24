@@ -336,7 +336,7 @@ final class WoodPetData extends RecipeProvider {
                         .model(provider.itemModels().withExistingParent(name, provider.mcLoc("item/generated")).texture("layer0", provider.modLoc("item/" + name))).end();
             }
             Stream.concat(Woodlands.SPAWN_EGGS.stream(), SmallPets.SPAWN_EGGS.stream()).forEach(egg ->
-                    provider.itemModels().withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
+                    provider.itemModels().withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
         }
 
         private BlockModelBuilder start(String name, String... textures) {

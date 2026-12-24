@@ -185,6 +185,6 @@ final class PetData extends RecipeProvider {
             items.basicItem(item.get());
         }
         Stream.concat(PetDogs.SPAWN_EGGS.stream(), PetCats.SPAWN_EGGS.stream()).forEach(egg ->
-                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
+                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
     }
 }

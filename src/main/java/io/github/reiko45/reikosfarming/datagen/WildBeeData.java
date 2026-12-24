@@ -148,8 +148,8 @@ final class WildBeeData extends RecipeProvider {
             bumblebeeBox();
             masonBeeHouse();
             var items = provider.itemModels();
-            items.withExistingParent(WildBees.BUMBLEBEE_SPAWN_EGG.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
-            items.withExistingParent(WildBees.MASON_BEE_SPAWN_EGG.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+            items.withExistingParent(WildBees.BUMBLEBEE_SPAWN_EGG.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
+            items.withExistingParent(WildBees.MASON_BEE_SPAWN_EGG.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
             for (var item : new Item[] {WildBees.BUMBLEBEE.get(), WildBees.BUMBLEBEE_QUEEN.get(), WildBees.MASON_BEE.get(),
                     WildBees.NESTING_TUBE.get(), WildBees.SEALED_NESTING_TUBE.get(), WildBees.MASON_BEE_COCOONS.get()}) {
                 items.basicItem(item);

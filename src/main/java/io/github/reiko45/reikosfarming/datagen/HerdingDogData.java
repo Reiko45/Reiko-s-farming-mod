@@ -50,7 +50,7 @@ final class HerdingDogData {
 
     static void models(BlockStateProvider provider) {
         for (var egg : HerdingDogs.SPAWN_EGGS) {
-            provider.itemModels().withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+            provider.itemModels().withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
         }
     }
 }

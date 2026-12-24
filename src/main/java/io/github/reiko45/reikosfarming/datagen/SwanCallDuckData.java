@@ -93,6 +93,6 @@ final class SwanCallDuckData {
         var items = provider.itemModels();
         items.withExistingParent(Swans.POND_ALGAE_ITEM.getId().getPath(), provider.mcLoc("item/generated"))
                 .texture("layer0", provider.modLoc("block/pond_algae"));
-        items.withExistingParent(Swans.SPAWN_EGG.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+        items.withExistingParent(Swans.SPAWN_EGG.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
     }
 }

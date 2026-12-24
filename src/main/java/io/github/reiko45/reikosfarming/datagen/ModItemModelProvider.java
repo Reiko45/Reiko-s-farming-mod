@@ -89,7 +89,6 @@ import io.github.reiko45.reikosfarming.canning.Canning;
 import io.github.reiko45.reikosfarming.traps.FishTraps;
 import io.github.reiko45.reikosfarming.winery.Winery;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -421,12 +420,6 @@ public final class ModItemModelProvider extends ItemModels {
     private void scythe(net.minecraft.world.item.Item scythe) {
         String name = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(scythe).getPath();
         withExistingParent(name, modLoc("item/scythe_in_hand")).texture("scythe", modLoc("item/model/" + name));
-    }
-
-    /** A spawn egg: the mod's own 3D egg, its shell and spots tinted by the egg's two colours. */
-    @Override
-    public ItemModelBuilder spawnEggItem(ResourceLocation item) {
-        return withExistingParent(item.getPath(), modLoc("item/template_spawn_egg"));
     }
 
     /** An item drawn from two textures: {@code item/<name>} under {@code item/<name>_overlay}. */

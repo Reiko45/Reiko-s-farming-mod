@@ -183,7 +183,7 @@ final class WildBirdData extends RecipeProvider {
             suetFeeder();
             var items = provider.itemModels();
             for (var egg : List.of(Raptors.HAWK_SPAWN_EGG, Raptors.EAGLE_SPAWN_EGG, Hummingbirds.SPAWN_EGG, Woodpeckers.SPAWN_EGG)) {
-                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
             }
             for (var item : List.of(Raptors.HAWK_FEATHER, Raptors.EAGLE_FEATHER, Hummingbirds.NECTAR, Woodpeckers.SUET_CAKE)) {
                 items.basicItem(item.get());

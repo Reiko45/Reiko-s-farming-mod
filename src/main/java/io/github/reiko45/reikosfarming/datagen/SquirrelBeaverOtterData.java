@@ -223,7 +223,7 @@ final class SquirrelBeaverOtterData extends RecipeProvider {
             holt();
             provider.itemModels().basicItem(Squirrels.ACORN.get());
             for (var egg : List.of(Squirrels.SPAWN_EGG, Beavers.SPAWN_EGG, Otters.SPAWN_EGG)) {
-                provider.itemModels().withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+                provider.itemModels().withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
             }
         }
 

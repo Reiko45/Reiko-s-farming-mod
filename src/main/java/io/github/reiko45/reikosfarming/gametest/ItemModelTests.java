@@ -19,13 +19,16 @@ import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Tests that every item of the mod has a 3D model, and isn't a flat picture given a pixel of thickness by the game. */
+/**
+ * Tests that every item of the mod has a 3D model, and isn't a flat picture given a pixel of thickness by the game. Only the spawn
+ * eggs are meant to be flat, like vanilla's.
+ */
 @GameTestHolder(ReikosFarming.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class ItemModelTests {
     /** The parents the game makes a flat picture for: item/generated and those built on it. */
     private static final Set<String> FLAT = Set.of("item/generated", "builtin/generated", "item/handheld", "item/handheld_rod",
-            "item/handheld_mace", "item/template_spawn_egg", "item/template_music_disc", "item/tooting_goat_horn");
+            "item/handheld_mace", "item/template_music_disc", "item/tooting_goat_horn");
 
     private ItemModelTests() {
     }

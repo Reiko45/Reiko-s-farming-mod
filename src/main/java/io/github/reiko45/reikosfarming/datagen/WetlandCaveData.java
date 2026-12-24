@@ -308,7 +308,7 @@ final class WetlandCaveData extends RecipeProvider {
                 provider.itemModels().basicItem(item.get());
             }
             Stream.concat(WetlandBirds.SPAWN_EGGS.stream(), CaveAnimals.SPAWN_EGGS.stream()).forEach(egg ->
-                    provider.itemModels().withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
+                    provider.itemModels().withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
         }
 
         private BlockModelBuilder start(String name, String... textures) {

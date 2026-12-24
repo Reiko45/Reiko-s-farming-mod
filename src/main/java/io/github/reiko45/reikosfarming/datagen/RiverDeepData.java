@@ -418,7 +418,7 @@ final class RiverDeepData extends RecipeProvider {
             Stream.concat(RiverLife.GOODS.stream(), DeepSea.GOODS.stream()).map(Supplier::get)
                     .filter(item -> item != RiverLife.EEL_TANK_ITEM.get() && item != DeepSea.LOBSTER_POT_ITEM.get() && item != DeepSea.MORAY_DEN_ITEM.get()).forEach(items::basicItem);
             Stream.concat(RiverLife.SPAWN_EGGS.stream(), DeepSea.SPAWN_EGGS.stream()).forEach(egg ->
-                    items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
+                    items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
             lobsters();
         }
 

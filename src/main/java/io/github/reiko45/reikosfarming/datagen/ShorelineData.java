@@ -189,7 +189,7 @@ final class ShorelineData extends RecipeProvider {
             nestBox();
             provider.itemModels().basicItem(Penguins.GUANO.get());
             for (var egg : List.of(Herons.SPAWN_EGG, Kingfishers.SPAWN_EGG, Seals.SPAWN_EGG, Penguins.SPAWN_EGG)) {
-                provider.itemModels().withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+                provider.itemModels().withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
             }
         }
 

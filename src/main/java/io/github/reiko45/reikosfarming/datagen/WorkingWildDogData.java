@@ -334,6 +334,6 @@ final class WorkingWildDogData extends RecipeProvider {
             items.basicItem(item.get());
         }
         Stream.concat(WorkingDogs.SPAWN_EGGS.stream(), WildDogs.SPAWN_EGGS.stream()).forEach(egg ->
-                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
+                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
     }
 }

@@ -200,7 +200,7 @@ final class PricklyBurrowerReptileData extends RecipeProvider {
             provider.itemModels().basicItem(Porcupines.QUILL.get());
             for (var egg : List.of(Porcupines.SPAWN_EGG, Chipmunks.SPAWN_EGG, PrairieDogs.SPAWN_EGG, Reptiles.LIZARD_SPAWN_EGG,
                     Reptiles.GARDEN_SNAKE_SPAWN_EGG)) {
-                provider.itemModels().withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+                provider.itemModels().withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
             }
         }
 

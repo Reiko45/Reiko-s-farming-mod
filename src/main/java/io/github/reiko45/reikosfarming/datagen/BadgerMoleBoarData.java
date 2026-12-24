@@ -218,7 +218,7 @@ final class BadgerMoleBoarData extends RecipeProvider {
             tuskMount();
             var items = provider.itemModels();
             for (var egg : List.of(Badgers.SPAWN_EGG, Moles.SPAWN_EGG, WildBoars.SPAWN_EGG)) {
-                items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+                items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
             }
             items.basicItem(Moles.MOLEHILL_SOIL.get());
             // The chaser is too thin to make out as a block in a slot: it has its own picture.

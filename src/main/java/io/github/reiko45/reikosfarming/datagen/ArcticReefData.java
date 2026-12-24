@@ -409,7 +409,7 @@ final class ArcticReefData extends RecipeProvider {
             ReefLife.STARFISH_ITEMS.forEach(starfish -> flat.add(starfish.get()));
             flat.forEach(items::basicItem);
             Stream.concat(ArcticLife.SPAWN_EGGS.stream(), ReefLife.SPAWN_EGGS.stream()).forEach(egg ->
-                    items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
+                    items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
             jellyfishBucket();
         }
 

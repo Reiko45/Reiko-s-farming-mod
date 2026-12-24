@@ -238,7 +238,7 @@ final class ReindeerData extends RecipeProvider {
 
     static void models(BlockStateProvider provider) {
         var items = provider.itemModels();
-        items.withExistingParent(Reindeer.SPAWN_EGG.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+        items.withExistingParent(Reindeer.SPAWN_EGG.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
         for (var item : Reindeer.DAIRY) {
             items.basicItem(item.get());
         }

@@ -192,7 +192,7 @@ final class BearPredatorData extends RecipeProvider {
         var items = provider.itemModels();
         for (var egg : List.of(Bears.BLACK_BEAR_SPAWN_EGG, Bears.GRIZZLY_BEAR_SPAWN_EGG, Predators.COYOTE_SPAWN_EGG,
                 Predators.BOBCAT_SPAWN_EGG)) {
-            items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg"));
+            items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg"));
         }
         items.basicItem(Bears.RAW_BEAR.get());
         items.basicItem(Bears.COOKED_BEAR.get());

@@ -213,7 +213,7 @@ final class BigReptileDownUnderData extends RecipeProvider {
         eggs(provider, "komodo_dragon_eggs", 5, new float[][] {{3.6F, 4}, {8.2F, 7}}, new float[] {4.2F, 3.8F});
         var items = provider.itemModels();
         for (var eggs : List.of(BigReptiles.SPAWN_EGGS, DownUnder.SPAWN_EGGS)) {
-            eggs.forEach(egg -> items.withExistingParent(egg.getId().getPath(), provider.modLoc("item/template_spawn_egg")));
+            eggs.forEach(egg -> items.withExistingParent(egg.getId().getPath(), provider.mcLoc("item/template_spawn_egg")));
         }
         DownUnder.ITEMS.forEach(item -> items.basicItem(item.get()));
         BigReptiles.EGGS.forEach(eggs -> items.basicItem(eggs.get().asItem()));
