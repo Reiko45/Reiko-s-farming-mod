@@ -1,7 +1,7 @@
 # Sound credits
 
 Reiko's Farming plays real recordings of these animals. Thank you to everyone who went out, recorded them and shared them.
-Where no free recording of an animal turned up, a relative stands in for it, and its part below says so.
+Where no free recording of an animal turned up, a relative or something that sounds like it stands in for it, and its part below says so.
 
 The recordings were changed for the game: cut into short clips, filtered, cleaned of background noise, made mono and evened out in loudness,
 and some clips are played a little higher or lower than recorded. The recordists don't endorse this mod.
@@ -1490,5 +1490,107 @@ No free recording of a kangaroo turned up, so another marsupial, the brushtail p
 - ambient1, ambient2, hurt1, hurt2, death: *Trichosurus vulpecula*, "Trichosurus vulpecula Grunts", recorded by digifishmusic, CC BY 4.0, https://freesound.org/s/53286/
 - ambient3: *a possum in Australia*, "Possum", recorded by olliehahn12, CC0 1.0, https://freesound.org/s/262006/
 - box1, box2, hop1, hop2, hop3, kick1, kick2, thump1, thump2: made for the mod
+
+## Aardvark (`aardvark`)
+
+No free recording of an aardvark turned up, so a giant anteater snuffles for it, and hyraxes, distant relatives of it, grunt and cry for it, played lower.
+
+- snuffle1, snuffle2, snuffle3: *Myrmecophaga tridactyla*, recorded by Martha Lucia Ortiz-Moreno, CC BY 4.0, https://www.inaturalist.org/observations/260551679
+- grunt1, grunt2: *Procavia capensis*, "SHAFAN", recorded by mamushkin, CC0 1.0, https://freesound.org/s/85182/
+- hurt1, hurt2, death: *Dendrohyrax arboreus*, recorded by Jono, CC BY 4.0, https://www.inaturalist.org/observations/391292267
+
+## Bongo (`bongo`)
+
+No free recording of a bongo turned up, so a greater kudu, its close relative, barks for it, and a calf bleats for it, played lower.
+
+- grunt1, grunt2, grunt3, hurt1: *Tragelaphus strepsiceros*, "Hiss and snort call types of wild-living giraffes", recorded by Elena V. Volodina, Ilya A. Volodin, Elena V. Chelysheva and Roland Frey, CC BY 4.0, https://doi.org/10.1186/s13104-017-3103-x
+- bleat1, bleat2, hurt2, death: *Bos taurus*, "Calf And Cow", recorded by Benboncan, CC BY 4.0, https://freesound.org/s/69422/
+
+## Cassowary (`cassowary`)
+
+The chicks are real cassowary chicks. No free recording of a grown one turned up: an emu, its closest living relative, booms for it, a goose hisses for it and a cormorant cries for it.
+
+- chick1, chick2, chick3, chick_hurt1, chick_hurt2: *Casuarius casuarius*, recorded by Wairambar Rainforest, CC BY 4.0, https://www.inaturalist.org/observations/372534020
+- boom1, boom2: *Dromaius novaehollandiae*, recorded by Christian Pietzsch, CC0 1.0, https://www.inaturalist.org/observations/247945994
+- hiss1: *Anser anser domesticus*, "Goose Hissing At Me", recorded by ChunaawChika09, CC0 1.0, https://freesound.org/s/581156/
+- hurt1, hurt2: *Phalacrocorax carbo*, recorded by Sonothèque ADVL, CC0 1.0, https://xeno-canto.org/1107811
+- kick1: made for the mod
+
+## Echidna (`echidna`)
+
+No free recording of an echidna turned up, so hedgehogs stand in for it.
+
+- snuffle1, snuffle2: *Erinaceus europaeus*, "hedgehog", recorded by soundmary, CC BY 4.0, https://freesound.org/s/194938/
+- dig1, dig2: *someone digging in soil*, "Digging", recorded by TheScarlettWitch89, CC BY 3.0, https://freesound.org/s/415282/
+- hurt1: *Erinaceus europaeus*, "Angry hedgehog huffing snorting 2", recorded by fthgurdy, CC0 1.0, https://freesound.org/s/528178/
+- hurt2: *Erinaceus europaeus*, "Angry hedgehog huffing snorting 1", recorded by fthgurdy, CC0 1.0, https://freesound.org/s/528177/
+
+## Frigatebird (`frigatebird`)
+
+No free recording of a frigatebird turned up that could be used, so boobies, relatives of it, rattle for it, and white storks clattering their bills drum for it, played lower.
+
+- rattle1: *Sula sula*, recorded by Quentin Groom, CC0 1.0, https://www.inaturalist.org/observations/163318605
+- rattle2: *Sula brewsteri*, recorded by Dan MacNeal, CC BY 4.0, https://www.inaturalist.org/observations/202391586
+- rattle3: *Sula sula*, recorded by Damien Wallace, CC0 1.0, https://www.inaturalist.org/observations/307906395
+- drum1, drum2: *Ciconia ciconia*, "StorkBeaks2", recorded by HerbertBoland, CC BY 4.0, https://freesound.org/s/28243/
+
+## Jerboa (`jerboa`)
+
+No free recording of a jerboa turned up, so degus chirp and squeak for it, played higher, and a pet mouse nibbles for it.
+
+- chirp1, chirp2, squeak2: *Octodon degus*, "10-01 Degu Squealing Soft", recorded by 14GPanskaZakopcanik_Jonas, CC0 1.0, https://freesound.org/s/420091/
+- squeak1: *Octodon degus*, "11-01 Degu Squealing Strong", recorded by 14GPanskaZakopcanik_Jonas, CC0 1.0, https://freesound.org/s/420095/
+- nibble1, nibble2: *Mus musculus*, "Mouse eating cracker", recorded by Jon285, CC0 1.0, https://freesound.org/s/75166/
+
+## Ostrich (`ostrich`)
+
+No free recording of an ostrich turned up, so a southern ground hornbill booms for it, geese hiss for it and a cormorant cries for it, played lower.
+
+- boom1, boom2: *Bucorvus leadbeateri*, recorded by Ian Webb, CC BY 4.0, https://www.inaturalist.org/observations/125128531
+- hiss1: *Anser anser domesticus*, "Goose Hiss Long", recorded by ChunaawChika09, CC0 1.0, https://freesound.org/s/581150/
+- hiss2, hurt1: *Anser anser domesticus*, "Goose Hissing At Me", recorded by ChunaawChika09, CC0 1.0, https://freesound.org/s/581156/
+- hurt2, death: *Phalacrocorax carbo*, recorded by Sonothèque ADVL, CC0 1.0, https://xeno-canto.org/1107811
+
+## Pangolin (`pangolin`)
+
+No free recording of a pangolin turned up, so hedgehogs huff for it, played lower, and pine cones rub together for its scales.
+
+- huff1, huff3: *Erinaceus europaeus*, "Angry hedgehog huffing snorting 2", recorded by fthgurdy, CC0 1.0, https://freesound.org/s/528178/
+- huff2, hurt2: *Erinaceus europaeus*, "Angry hedgehog sniffing 1", recorded by fthgurdy, CC0 1.0, https://freesound.org/s/528183/
+- roll1, roll2: *two pine cones*, "Crunchy Pine Cones", recorded by d.n.audio.uk, CC0 1.0, https://freesound.org/s/263810/
+- hurt1, death: *Erinaceus europaeus*, "Angry hedgehog huffing snorting 1", recorded by fthgurdy, CC0 1.0, https://freesound.org/s/528177/
+
+## Platypus (`platypus`)
+
+No free recording of a platypus turned up, so an otter and a small dog growl for it, and beavers splash and munch for it.
+
+- ambient1: *Lontra longicaudis*, "Airborne vocal communication in adult neotropical otters (Lontra longicaudis)", recorded by Sabrina Bettoni, Angela Stoeger, Camilo Rodriguez and W. Tecumseh Fitch, CC BY 4.0, https://doi.org/10.1371/journal.pone.0251974
+- ambient2, hurt2: *Canis familiaris*, "Dog Shih Tzu Growling 06.wav", recorded by Glitchedtones, CC0 1.0, https://freesound.org/s/372533/
+- ambient3, hurt1, death: *Canis familiaris*, "Dog Shih Tzu Growling 05.wav", recorded by Glitchedtones, CC0 1.0, https://freesound.org/s/372536/
+- forage1, forage2: *Castor fiber*, recorded by Andrejus Gaidamavičius, CC BY 4.0, https://www.inaturalist.org/observations/285731074
+- munch1, munch2: *Castor fiber*, recorded by Andrejus Gaidamavičius, CC BY 4.0, https://www.inaturalist.org/observations/347245584
+
+## Rhea (`rhea`)
+
+No free recording of a rhea turned up, so a bittern booms for it, a swan hisses for it and a cormorant cries for it.
+
+- call1, call2: *Botaurus stellaris*, "Bittern bellows in a canebrake on a lake in the spring, lots of other birds having a display", recorded by YleArkisto, CC BY 4.0, https://freesound.org/s/264325/
+- hiss1, hiss2: *Cygnus olor*, "hissing swan animal field recording", recorded by Garuda1982, CC BY 4.0, https://freesound.org/s/539299/
+- hurt1, hurt2, death: *Phalacrocorax carbo*, recorded by Sonothèque ADVL, CC0 1.0, https://xeno-canto.org/1107811
+
+## Skunk (`skunk`)
+
+No free recording of a skunk turned up that could be used, so a mink cries for it, a dog sniffs for it, a rabbit stamps for it and a spray can sprays for it.
+
+- sniff1, sniff2: *Canis familiaris*, "Dog Sniffing (Near Distance)", recorded by ralphwhitehead, CC0 1.0, https://freesound.org/s/331449/
+- stamp1, stamp2: *Oryctolagus cuniculus*, "Rabbit Thump on Soil", recorded by kessir, CC0 1.0, https://freesound.org/s/386007/
+- spray: *a spray can*, "Spray sound", recorded by Breviceps, CC0 1.0, https://freesound.org/s/457030/
+- hurt1, hurt2, death: *Neogale vison*, recorded by Cam Mackinnon, CC BY 4.0, https://www.inaturalist.org/observations/410169853
+
+## Sloth (`sloth`)
+
+No free recording of a sloth turned up, so a Richardson's ground squirrel whistles for it, played much lower.
+
+- call1, call2, hurt, death: *Urocitellus richardsonii*, "Richardson's Ground Squirrel squeek BADLANDS AB 190818", recorded by TRP, CC0 1.0, https://freesound.org/s/574380/
 
 Every other animal sound of the mod was made for it, or is one of the game's own.

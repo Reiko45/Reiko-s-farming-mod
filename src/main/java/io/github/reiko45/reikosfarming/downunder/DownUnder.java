@@ -54,6 +54,10 @@ public final class DownUnder {
     public static final DeferredHolder<SoundEvent, SoundEvent> CASSOWARY_HISS = sound("entity.cassowary.hiss");
     public static final DeferredHolder<SoundEvent, SoundEvent> CASSOWARY_KICK = sound("entity.cassowary.kick");
     public static final DeferredHolder<SoundEvent, SoundEvent> CASSOWARY_HURT = sound("entity.cassowary.hurt");
+    /** The chicks' chatter, which hardly ever stops. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> CASSOWARY_CHICK = sound("entity.cassowary.chick");
+    /** Chicks that have lost sight of their father, or of each other. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> CASSOWARY_CHICK_HURT = sound("entity.cassowary.chick_hurt");
     /** A shrill whistle, over and over, each higher than the last. */
     public static final DeferredHolder<SoundEvent, SoundEvent> KIWI_CALL = sound("entity.kiwi.call");
     public static final DeferredHolder<SoundEvent, SoundEvent> KIWI_SNUFFLE = sound("entity.kiwi.snuffle");
